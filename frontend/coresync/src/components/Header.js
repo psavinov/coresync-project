@@ -10,6 +10,7 @@ import Settings from './Settings';
 import { clickable } from '../util/a11y';
 import Icon from './common/Icon';
 import Logo from './common/Logo';
+import ThemeSwitcher from '../theme/ThemeSwitcher';
 import styles from './Header.module.css';
 
 const DAY_CHECK_INTERVAL = 60 * 1000;
@@ -185,6 +186,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen }
             {navItem("main", "Home")}
             {navItem("about", "About")}
             {navItem("contact", "Contact")}
+            <li className={styles.themeItem}><ThemeSwitcher /></li>
 
             {!profile && !initializing && (
               <>

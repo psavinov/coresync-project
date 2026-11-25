@@ -123,6 +123,13 @@ section {
   }
 }
 
+/* ThemeProvider adds this for one tick while switching theme, so colours don't animate (I-09.20). */
+.cs-theme-switching *,
+.cs-theme-switching *::before,
+.cs-theme-switching *::after {
+  transition: none !important;
+}
+
 /* Scroll-in entrance (components/common/Reveal.js, replaces AOS). */
 [data-reveal] {
   opacity: 0;

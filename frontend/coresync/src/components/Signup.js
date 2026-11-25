@@ -14,11 +14,13 @@ import DialogShell from './common/DialogShell';
 import PasswordStrengthMeter from './common/PasswordStrengthMeter';
 import { clickable } from '../util/a11y';
 import Icon from './common/Icon';
+import { useTheme } from '../theme/ThemeContext';
 
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 export const MIN_PASSWORD_LENGTH = 8;
 
 function Signup ({ setOpenSignup, signup }) {
+  const { preference: themePreference } = useTheme();
   const { setProfile } = useAuth();
 
   const googleLogin = useGoogleLogin({
@@ -121,6 +123,7 @@ function Signup ({ setOpenSignup, signup }) {
       subscribed_to_news: subscribeToNews,
       altcha: botCheckPayload,
       website,
+      theme: themePreference,          // the visitor's local choice carries over to the account (I-09.20)
     }, (data) => {
       setProfile(data);
       setOpenSignup(false);

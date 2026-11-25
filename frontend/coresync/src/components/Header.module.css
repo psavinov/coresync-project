@@ -225,3 +225,18 @@
   border: 0;
   text-decoration: none;
 }
+
+/* Theme menu (I-09.20): white on the dark header, text colour inside the mobile sheet. */
+.theme-item :global(.cs-theme-toggle) {
+  color: var(--cs-white);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.navbar-mobile .theme-item {
+  padding: 10px 20px;
+}
+
+.navbar-mobile .theme-item :global(.cs-theme-toggle) {
+  color: var(--cs-text);
+}

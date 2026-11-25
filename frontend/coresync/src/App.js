@@ -12,6 +12,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 import { EmailVerificationBanner, NoticeArea, VerifyEmailLanding } from './components/EmailVerification';
 import { PasswordResetLanding } from './components/PasswordReset';
 import ReConsent from './components/ReConsent';
+import { ThemeProvider } from './theme/ThemeContext';
 
 function App() {
   const [openCanvas, setOpenCanvas] = useState(false);
@@ -22,6 +23,7 @@ function App() {
         clientId={import.meta.env.REACT_APP_GOOGLE_CLIENT_ID}
       >
         <AuthProvider>
+          <ThemeProvider>
           <ScrollProvider>
             <ScrollHandler>
               <Header setOpenCanvas={setOpenCanvas} openCanvas={openCanvas} />
@@ -46,6 +48,7 @@ function App() {
               )}
             </ScrollHandler>
           </ScrollProvider>
+          </ThemeProvider>
         </AuthProvider>
       </GoogleOAuthProvider>
     </div>

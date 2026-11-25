@@ -1,8 +1,8 @@
 import React from 'react';
 import {
   Bell, BellOff, Calendar, CalendarCheck, CalendarPlus, ChevronDown, ChevronUp, CircleAlert, CircleCheck,
-  CircleHelp, CirclePause, CircleUser, CircleX, FileDown, FileText, Flag, Frown, GitBranchPlus, Heart, Info, Mail, MapPin,
-  LogOut, Menu, Network, Pencil, Settings, Smartphone, Smile, Sparkles, SquareArrowOutUpRight, Trash2, TriangleAlert, X, createLucideIcon,
+  Check, CircleHelp, CirclePause, CircleUser, CircleX, FileDown, FileText, Flag, Frown, GitBranchPlus, Heart, Info, Mail, MapPin,
+  LogOut, Menu, Monitor, Moon, Network, Pencil, Settings, Smartphone, Smile, Sparkles, SquareArrowOutUpRight, Sun, Trash2, TriangleAlert, X, createLucideIcon,
 } from 'lucide-react';
 
 // Lucide 1.x dropped brand marks; these are the ISC-licensed shapes from earlier Lucide releases.
@@ -33,6 +33,7 @@ export const ICONS = {
   'calendar-check': CalendarCheck,
   'calendar-plus': CalendarPlus,
   check: CircleCheck,
+  checkmark: Check,
   'chevron-down': ChevronDown,
   'chevron-up': ChevronUp,
   close: X,
@@ -52,11 +53,14 @@ export const ICONS = {
   location: MapPin,
   logout: LogOut,
   menu: Menu,
+  monitor: Monitor,
+  moon: Moon,
   pause: CirclePause,
   report: FileText,
   settings: Settings,
   smile: Smile,
   sparkles: Sparkles,
+  sun: Sun,
   'sub-goal': GitBranchPlus,
   trash: Trash2,
   twitter: Twitter,
