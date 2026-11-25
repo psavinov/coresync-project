@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Optional
 from pydantic import Field
 from db.model.base import BaseMongoModel, new_id
-from db.model.types import AgeRange, Email, Gender, Language, Name, ShortText, Timezone
+from db.model.types import AgeRange, Email, Gender, Language, Name, ShortText, Theme, Timezone
 from util.time_util import utcnow
 
 class User(BaseMongoModel):
@@ -18,6 +18,7 @@ class User(BaseMongoModel):
     location: Optional[ShortText] = None
     timezone: Timezone = None
     language: Language = "en"
+    theme: Theme = "system"            # absent on older documents → "system"; no migration
     date_of_birth: Optional[datetime] = None
     create_date: datetime = Field(default_factory=utcnow)
     last_modified_date: datetime = Field(default_factory=utcnow)
@@ -44,7 +45,7 @@ class User(BaseMongoModel):
         }
 
 class UserUpdate(BaseMongoModel):
-    NON_NULLABLE = frozenset({"name", "email", "subscribed_to_news", "language"})
+    NON_NULLABLE = frozenset({"name", "email", "subscribed_to_news", "language", "theme"})
 
     name: Optional[Name] = None
     subscribed_to_news: Optional[bool] = None
@@ -55,6 +56,7 @@ class UserUpdate(BaseMongoModel):
     location: Optional[ShortText] = None
     timezone: Timezone = None
     language: Optional[Language] = None
+    theme: Optional[Theme] = None
 
     class Config:
         json_schema_extra = {

@@ -24,7 +24,7 @@ bp = Blueprint("user", __name__)
 
 # Fields a client may provide at signup; everything else is server-controlled (BE-15).
 SIGNUP_FIELDS = ("name", "email", "password", "date_of_birth", "gender", "age_range",
-                 "location", "agreed_with_terms", "subscribed_to_news", "language")
+                 "location", "agreed_with_terms", "subscribed_to_news", "language", "theme")
 EMAIL_TAKEN = "User with this email already exists, please login instead."
 OWNED_COLLECTIONS = ("notifications", "actions", "goals", "values")
 

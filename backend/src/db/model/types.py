@@ -45,3 +45,7 @@ Timezone = Annotated[Optional[str], BeforeValidator(_blank_to_none), AfterValida
 # UI and email language (plans/11 I-01.05)
 LANGUAGES = ("en", "ru", "es")
 Language = Literal[LANGUAGES]
+
+# Colour theme; "system" follows prefers-color-scheme (plans/09 §9.7.5, I-09.19)
+THEMES = ("light", "dark", "system")
+Theme = Literal[THEMES]
