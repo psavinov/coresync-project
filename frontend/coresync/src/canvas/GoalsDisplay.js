@@ -10,6 +10,7 @@ import useStableRandom from '../util/useStableRandom';
 import { clickable } from '../util/a11y';
 import Icon from '../components/common/Icon';
 import styles from './canvas.module.css';
+import Illustration from '../illustrations/Illustration';
 
 
 function GoalsDisplay ({ value, goals, addGoal, updateGoal, setSelectedGoal, selectedGoal, deleteGoal, actions, addAction, updateAction, deleteAction}) {
@@ -61,6 +62,7 @@ function GoalsDisplay ({ value, goals, addGoal, updateGoal, setSelectedGoal, sel
 
             {!rootGoals.length && (
                 <div className="d-flex flex-column align-items-center h-100">
+                    <Illustration name="goals" className="mb-3" />
                     <Alert variant="warning" className="m-0 align-self-center">
                         <Icon name="alert" className="me-2" /> No goals found for this value, you can <span className="alert-link btn-link" {...clickable(() => setOpenEditGoal(true))}>create one</span>!
                     </Alert>

@@ -1,0 +1,35 @@
+/* Empty-state line art (I-09.15): every colour is a token, so dark mode needs nothing extra. */
+.art {
+  display: block;
+  width: 10rem;
+  max-width: 60%;
+  height: auto;
+  margin: 0 auto;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.backdrop {
+  fill: var(--cs-primary-subtle);
+  stroke: none;
+}
+
+.line {
+  stroke: var(--cs-text-muted);
+}
+
+.accent {
+  stroke: var(--cs-primary);
+}
+
+.star {
+  fill: var(--cs-accent);
+  stroke: none;
+}
+
+.dot {
+  fill: var(--cs-primary);
+  stroke: none;
+}

@@ -7,6 +7,7 @@ import useStableRandom from '../util/useStableRandom';
 import { clickable } from '../util/a11y';
 import Icon from '../components/common/Icon';
 import styles from './canvas.module.css';
+import Illustration from '../illustrations/Illustration';
 
 
 const ValuesDisplay = memo(function ValuesDisplay({values, goals, selectedValue, setSelectedValue, addValue, updateValue, deleteValue, setOpenGoals}) {
@@ -53,6 +54,7 @@ const ValuesDisplay = memo(function ValuesDisplay({values, goals, selectedValue,
 
             {!values.length && (
                 <div className="d-flex flex-column align-items-center h-100">
+                    <Illustration name="values" className="mt-auto mb-3" />
                     <Alert variant="warning" className="m-auto align-self-center">
                         <Icon name="alert" className="me-2" /> You don't have any values for now, <span className="alert-link btn-link" {...clickable(handleOpenEditValue)}>create one</span> would be a good start!
                     </Alert>

@@ -19,6 +19,7 @@ import { clickable } from "../util/a11y";
 import DialogShell from "../components/common/DialogShell";
 import Icon from '../components/common/Icon';
 import styles from './canvas.module.css';
+import Illustration from '../illustrations/Illustration';
 
 function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, updateAction, addAction}) {
   const { profile } = useAuth();
@@ -72,6 +73,7 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
               {!actions?.length && (
                 <>
                   <div className="d-flex flex-column align-items-center h-100">
+                    <Illustration name="today" className="mb-3" />
                     <Alert variant="warning" className="m-auto align-self-center mb-5">
                         <Icon name="alert" className="me-2" /> You don't have any actions for the "{goal.title}" goal, <span className="alert-link btn-link" {...clickable(() => handleAddAction())}>create one</span>, and start moving towards your goal!
                     </Alert>
