@@ -9,6 +9,7 @@ import { getDefaultValuesAPICall } from "../util/api/value.api";
 import ValuesDisplay from "./ValuesDisplay";
 import Alert from 'react-bootstrap/Alert';
 import Icon from '../components/common/Icon';
+import Reveal from '../components/common/Reveal';
 
 
 const MyCoreSync = memo(function MyCoreSync({ setOpenCanvas }) {
@@ -89,7 +90,7 @@ const MyCoreSync = memo(function MyCoreSync({ setOpenCanvas }) {
 
   return (
     <section id="canvas">
-      <div className="canvas-container" data-aos="zoom-in" data-aos-delay="100">
+      <Reveal className="canvas-container" effect="zoom-in" delay={100}>
         <CanvasToolbar
           selectedValue={selectedValue}
           setOpenGoals={handleSetOpenGoals}
@@ -138,7 +139,7 @@ const MyCoreSync = memo(function MyCoreSync({ setOpenCanvas }) {
             deleteAction={deleteAction}
           />
         )}
-      </div>
+      </Reveal>
     </section>
   )
 });

@@ -2,6 +2,7 @@ import { useAuth } from '../context/AuthContext';
 import { useState } from 'react';
 import Signup from './Signup';
 import Login from './Login';
+import Reveal from './common/Reveal';
 
 function Main ({ setOpenCanvas }) {
   const { profile, initializing, signup, login } = useAuth();
@@ -10,14 +11,14 @@ function Main ({ setOpenCanvas }) {
 
   return (
     <section id="main">
-      <div className="main-container" data-aos="zoom-in" data-aos-delay="100">
+      <Reveal className="main-container" effect="zoom-in" delay={100}>
         <h1>Welcome to CoreSync</h1>
         <h2>Empowering personal growth through aligned goals, values, and purpose-driven action</h2>
         <button type="button" className="lnk btn btn-get-started" disabled={initializing} onClick={profile ? () => setOpenCanvas(true) : () => setOpenSignup(true)}>
           {profile && (<span>Keep Improving</span>)}
           {!profile && (<span>Get Started</span>)}
         </button>
-      </div>
+      </Reveal>
 
       {(!profile && openSignup) && (
         <Signup setOpenSignup={(isSignup, isLogin) => {

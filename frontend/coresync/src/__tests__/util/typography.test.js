@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const ROOT = resolve(__dirname, '../../..');
@@ -23,7 +23,7 @@ describe('typography (I-09.09)', () => {
     for (const file of sources) {
       expect(read(file)).not.toMatch(/fonts\.googleapis|fonts\.gstatic|use\.typekit|cdn\./i);
     }
-    expect(readdirSync(resolve(ROOT, 'public/css'))).not.toContain('fonts.css');
+    expect(existsSync(resolve(ROOT, 'public/css/fonts.css'))).toBe(false);
   });
 
   test('body and headings use the Inter token; no leftover template fonts', () => {

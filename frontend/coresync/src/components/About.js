@@ -1,7 +1,9 @@
+import Reveal from './common/Reveal';
+
 function About () {
   return (
     <section id="about">
-      <div className="container" data-aos="fade-up">
+      <Reveal className="container" effect="fade-up">
         <div className="row about-container">
 
           <div className="pe-lg-5 pe-sm-1 col-lg-6 content order-lg-1 order-2 text-justify">
@@ -17,10 +19,10 @@ function About () {
             </p>
           </div>
 
-          <div className="col-lg-6 background order-lg-2 order-1" data-aos="fade-left" data-aos-delay="100"></div>
+          <Reveal className="col-lg-6 background order-lg-2 order-1" effect="fade-left" delay={100} />
         </div>
 
-      </div>
+      </Reveal>
     </section>
   )
 }
