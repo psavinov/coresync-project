@@ -6,6 +6,7 @@ import ValueEditor from './ValueEditor';
 import GoalEditor from './GoalEditor';
 import Button from 'react-bootstrap/Button';
 import ReportDisplay from './ReportDisplay';
+import Icon from '../components/common/Icon';
 
 function CanvasToolbar({
     selectedValue, selectedGoal, setOpenGoals, openGoals,
@@ -37,20 +38,20 @@ function CanvasToolbar({
             </Dropdown.Toggle>
 
             <Dropdown.Menu>
-              <Dropdown.Item onClick={() => setOpenValueModal(true)}><i className="bi bi-heart-fill me-2"></i>Add value</Dropdown.Item>
+              <Dropdown.Item onClick={() => setOpenValueModal(true)}><Icon name="heart" filled className="me-2" />Add value</Dropdown.Item>
               {selectedValue && (
                 <>
                 {!openGoals && (
-                  <Dropdown.Item onClick={() => setOpenGoals(true)}><i className="bi bi-diagram-3 me-2"></i>Show goals</Dropdown.Item>
+                  <Dropdown.Item onClick={() => setOpenGoals(true)}><Icon name="goals" className="me-2" />Show goals</Dropdown.Item>
                 )}
 
                 {openGoals && (
                   <>
-                    <Dropdown.Item onClick={() => handleAdd()}><i className="bi bi-flag-fill me-2"></i>Add goal</Dropdown.Item>
+                    <Dropdown.Item onClick={() => handleAdd()}><Icon name="flag" filled className="me-2" />Add goal</Dropdown.Item>
                     {
                       selectedGoal && (
                         <>
-                          <Dropdown.Item onClick={() => handleAddChild()}><i className="bi bi-node-plus me-2"></i>Add child goal</Dropdown.Item>
+                          <Dropdown.Item onClick={() => handleAddChild()}><Icon name="sub-goal" className="me-2" />Add child goal</Dropdown.Item>
                         </>
                       )
                     }
@@ -61,7 +62,7 @@ function CanvasToolbar({
             </Dropdown.Menu>
           </Dropdown>
           <Button className="ms-2 text-truncate" variant="success" onClick={() => setOpenReport(true)}>
-            <i className="bi bi-file-richtext me-2"></i>My CoreSync Report
+            <Icon name="report" className="me-2" />My CoreSync Report
           </Button>
       </div>
 

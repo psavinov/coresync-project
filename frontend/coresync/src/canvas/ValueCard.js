@@ -6,6 +6,7 @@ import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import Tooltip from 'react-bootstrap/Tooltip';
 import { useAuth } from '../context/AuthContext';
 import { clickable } from '../util/a11y';
+import Icon from '../components/common/Icon';
 
 
 const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValue, updateValue, deleteValue, setOpenGoals, goalsCount, defaultValue, coordinates}) {
@@ -29,7 +30,7 @@ const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValu
   }, []);
 
   const handleCardClick = useCallback((event) => {
-    if (selectedValue?._id !== value._id && !event.target?.classList?.contains("open-goals-handler")) {
+    if (selectedValue?._id !== value._id && !event.target?.closest?.(".open-goals-handler")) {
       setSelectedValue(value);
     }
   }, [value, selectedValue, setSelectedValue]);
@@ -56,16 +57,14 @@ const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValu
 
         {!value.custom && defaultValue && (
           <OverlayTrigger overlay={<Tooltip id={`${value._id}_tooltip`}>{defaultValue.description}</Tooltip>}>
-            <i
-              className="ms-1 bi bi-question-circle"
-              style={contrastStyle}
-            ></i>
+            <Icon name="help" className="ms-1"
+              style={contrastStyle} />
           </OverlayTrigger>
         )}
       </div>
       <div className="canvas-node-body">
         <div className="canvas-node-inner-text" style={contrastStyle}>
-          {goalsCount || 0} goal(s) <i className="bi bi-box-arrow-in-up-right open-goals-handler" style={contrastStyle} onMouseOver={iconMouseOverConstrastColor} onMouseOut={iconMouseOverConstrastColor} {...clickable(handleOpenGoals, `Show goals for ${value.title}`)}></i>
+          {goalsCount || 0} goal(s) <Icon name="arrow-out" className="open-goals-handler" style={contrastStyle} onMouseOver={iconMouseOverConstrastColor} onMouseOut={iconMouseOverConstrastColor} {...clickable(handleOpenGoals, `Show goals for ${value.title}`)} />
         </div>
         <Row>
           <Col className="col-6">
@@ -75,17 +74,14 @@ const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValu
           </Col>
           <Col className="d-flex align-items-end flex-row-reverse font-monospace node-actions-row">
             <OverlayTrigger delay={500} overlay={<Tooltip id={`${value._id}_delete_v_tt`}>Delete value</Tooltip>}>
-              <i
-                className="bi bi-trash-fill node-action-icon me-1 open-goals-handler"
+              <Icon name="trash" className="node-action-icon me-1 open-goals-handler"
                 style={actionColorStyle}
-                {...clickable(handleDelete, `Delete value ${value.title}`)}
-              ></i>
+                {...clickable(handleDelete, `Delete value ${value.title}`)} />
             </OverlayTrigger>
             <OverlayTrigger delay={500} overlay={<Tooltip id={`${value._id}_edit_v_tt`}>Edit value</Tooltip>}>
-              <i
-                className="bi bi-pencil-fill node-action-icon me-1 open-goals-handler"
+              <Icon name="edit" className="node-action-icon me-1 open-goals-handler"
                 style={actionColorStyle}
-                {...clickable(handleOpenEditValue, `Edit value ${value.title}`)}></i>
+                {...clickable(handleOpenEditValue, `Edit value ${value.title}`)} />
             </OverlayTrigger>
 
           </Col>

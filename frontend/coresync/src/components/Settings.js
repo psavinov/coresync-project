@@ -16,6 +16,7 @@ import Tab from 'react-bootstrap/Tab';
 import InputGroup from 'react-bootstrap/InputGroup';
 import Tooltip from 'react-bootstrap/Tooltip';
 import DialogShell from './common/DialogShell';
+import Icon from './common/Icon';
 
 // Only these fields are sent on save (FE-11); token, _id, source, dates are server-owned.
 export const EDITABLE_FIELDS = ['name', 'email', 'date_of_birth', 'subscribed_to_news', 'gender', 'age_range', 'location'];
@@ -113,13 +114,13 @@ function Settings ({setOpenSettings}) {
         <Modal.Body>
               {errorMessage && (
               <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
-                  <b className="bi bi-emoji-frown me-2 mb-2"></b><b>{errorMessage}</b>
+                  <Icon name="frown" className="me-2 mb-2" /><b>{errorMessage}</b>
               </Alert>
               )}
 
               {successMessage && (
               <Alert variant="success" onClose={() => setSuccessMessage('')} dismissible>
-                  <b className="bi bi-emoji-smile me-2 mb-2"></b><b>{successMessage}</b>
+                  <Icon name="smile" className="me-2 mb-2" /><b>{successMessage}</b>
               </Alert>
               )}
 
@@ -213,7 +214,7 @@ function Settings ({setOpenSettings}) {
                       <InputGroup.Text>
                         <OverlayTrigger delay={250} overlay={<Tooltip id="locate_me_tt">Locate me</Tooltip>}>
                           <Button variant="light" size="sm" onClick={handleGetLocation} disabled={loading}>
-                            <b className="bi bi-geo-alt-fill"></b>
+                            <Icon name="location" />
                           </Button>
                         </OverlayTrigger>
                       </InputGroup.Text>

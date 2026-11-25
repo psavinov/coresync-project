@@ -12,6 +12,7 @@ import Alert from 'react-bootstrap/Alert';
 import Spinner from 'react-bootstrap/Spinner';
 import { useAuth } from "../context/AuthContext";
 import DialogShell from "../components/common/DialogShell";
+import Icon from '../components/common/Icon';
 
 function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelectedValue, updateValue}) {
   const { profile } = useAuth();
@@ -120,7 +121,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
         <Modal.Body>
           {errorMessage && (
             <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
-                <b className="bi bi-emoji-frown me-2"></b><b>{errorMessage}</b>
+                <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
             </Alert>
           )}
           <div className="d-flex justify-content-center">

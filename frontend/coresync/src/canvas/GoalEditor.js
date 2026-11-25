@@ -14,6 +14,7 @@ import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import DatePickerPopover from '../util/DatePickerPopover';
 import { useAuth } from "../context/AuthContext";
 import DialogShell from "../components/common/DialogShell";
+import Icon from '../components/common/Icon';
 
 function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSelectedGoal, updateGoal, parentGoalId}) {
   const { profile } = useAuth();
@@ -124,7 +125,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
         <Modal.Body>
           {errorMessage && (
             <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
-                <b className="bi bi-emoji-frown me-2"></b><b>{errorMessage}</b>
+                <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
             </Alert>
           )}
           <div className="d-flex justify-content-center">

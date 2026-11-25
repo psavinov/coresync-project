@@ -171,9 +171,9 @@ describe('Header', () => {
     test('lists notifications and pauses one', async () => {
       notificationApi.setNotificationModeAPICall.mockImplementation((u, a, mode, t, ok) => ok({}));
       const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-      userEvent.click(container.querySelector('.bi-bell-fill'));
+      userEvent.click(container.querySelector('.cs-icon-bell'));
       expect(await screen.findByText('Call mom')).toBeInTheDocument();
-      userEvent.click(document.querySelectorAll('.bi-pause-circle-fill')[0]);
+      userEvent.click(document.querySelectorAll('.cs-icon-pause')[0]);
       expect(notificationApi.setNotificationModeAPICall).toHaveBeenCalledWith('u1', 'a1', 1, 'jwt-token', expect.any(Function), expect.any(Function));
       await waitFor(() => expect(screen.queryByText('Call mom')).not.toBeInTheDocument());
     });
@@ -182,25 +182,25 @@ describe('Header', () => {
       vi.spyOn(window, 'confirm').mockReturnValue(true);
       notificationApi.setNotificationModeAPICall.mockImplementation((u, a, mode, t, ok) => ok({}));
       const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-      userEvent.click(container.querySelector('.bi-bell-fill'));
+      userEvent.click(container.querySelector('.cs-icon-bell'));
       await screen.findByText('Gym');
-      userEvent.click(document.querySelectorAll('.bi-bell-slash-fill')[1]);
+      userEvent.click(document.querySelectorAll('.cs-icon-bell-off')[1]);
       expect(notificationApi.setNotificationModeAPICall).toHaveBeenCalledWith('u1', 'a2', 2, 'jwt-token', expect.any(Function), expect.any(Function));
     });
 
     test('does not stop a notification when not confirmed', async () => {
       vi.spyOn(window, 'confirm').mockReturnValue(false);
       const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-      userEvent.click(container.querySelector('.bi-bell-fill'));
+      userEvent.click(container.querySelector('.cs-icon-bell'));
       await screen.findByText('Gym');
-      userEvent.click(document.querySelectorAll('.bi-bell-slash-fill')[1]);
+      userEvent.click(document.querySelectorAll('.cs-icon-bell-off')[1]);
       expect(notificationApi.setNotificationModeAPICall).not.toHaveBeenCalled();
     });
 
     test('empty state', async () => {
       notificationApi.getNotificationsAPICall.mockImplementation((u, t, ok) => ok([]));
       const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-      userEvent.click(container.querySelector('.bi-bell-fill'));
+      userEvent.click(container.querySelector('.cs-icon-bell'));
       expect(await screen.findByText('No notifications')).toBeInTheDocument();
     });
 
@@ -213,7 +213,7 @@ describe('Header', () => {
 
     test('[FE-09] notification table renders valid DOM (<tr> needs <tbody>)', async () => {
       const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-      userEvent.click(container.querySelector('.bi-bell-fill'));
+      userEvent.click(container.querySelector('.cs-icon-bell'));
       await screen.findByText('Call mom');
       expect(document.querySelector('.notification-item').parentElement.tagName).toBe('TBODY');
     });
@@ -269,7 +269,7 @@ describe('Settings', () => {
     fetch.mockResolvedValue({ ok: true, json: () => Promise.resolve({ address: { city: 'Madrid', country: 'Spain' } }) });
     renderSettings();
     userEvent.click(screen.getByText('Social'));
-    await act(async () => { userEvent.click(document.querySelector('.bi-geo-alt-fill').closest('button')); });
+    await act(async () => { userEvent.click(document.querySelector('.cs-icon-location').closest('button')); });
     expect(await screen.findByDisplayValue('Madrid, Spain')).toBeInTheDocument();
     expect(fetch.mock.calls[0][0]).toContain('lat=40.4&lon=-3.7');
   });
@@ -278,7 +278,7 @@ describe('Settings', () => {
     navigator.geolocation = { getCurrentPosition: (ok, err) => err({ message: 'User denied Geolocation' }) };
     renderSettings();
     userEvent.click(screen.getByText('Social'));
-    userEvent.click(document.querySelector('.bi-geo-alt-fill').closest('button'));
+    userEvent.click(document.querySelector('.cs-icon-location').closest('button'));
     expect(screen.getByText('User denied Geolocation')).toBeInTheDocument();
   });
 
@@ -287,7 +287,7 @@ describe('Settings', () => {
     delete navigator.geolocation;
     renderSettings();
     userEvent.click(screen.getByText('Social'));
-    userEvent.click(document.querySelector('.bi-geo-alt-fill').closest('button'));
+    userEvent.click(document.querySelector('.cs-icon-location').closest('button'));
     expect(screen.getByText('Geolocation is not supported by this browser.')).toBeInTheDocument();
     navigator.geolocation = original;
   });
@@ -297,7 +297,7 @@ describe('Settings', () => {
     fetch.mockResolvedValue({ ok: true, json: () => Promise.resolve({ address: { town: 'Sitges', country: 'Spain' } }) });
     renderSettings();
     userEvent.click(screen.getByText('Social'));
-    await act(async () => { userEvent.click(document.querySelector('.bi-geo-alt-fill').closest('button')); });
+    await act(async () => { userEvent.click(document.querySelector('.cs-icon-location').closest('button')); });
     expect(await screen.findByDisplayValue('Sitges, Spain', {}, { timeout: 200 })).toBeInTheDocument();
   });
 

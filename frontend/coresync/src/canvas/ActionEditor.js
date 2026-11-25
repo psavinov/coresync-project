@@ -15,6 +15,7 @@ import { atTime, formatDisplayDate, plusHours, timeOf, toApiDateTime, toDate, to
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import { CORESYNC_URL } from "../util/constants/common";
 import DialogShell from "../components/common/DialogShell";
+import Icon from '../components/common/Icon';
 
 const addGoogleCalendarEvent = (accessToken, calendarId, event, sendNotification, successCallback, errorCallback) => {
   fetch(`https://www.googleapis.com/calendar/v3/calendars/${calendarId}/events?sendUpdates=${sendNotification ? "all" : "none"}`, {
@@ -277,7 +278,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
         <Modal.Body>
           {errorMessage && (
             <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
-                <b className="bi bi-emoji-frown me-2"></b><b>{errorMessage}</b>
+                <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
             </Alert>
           )}
           <div className="d-flex justify-content-center">

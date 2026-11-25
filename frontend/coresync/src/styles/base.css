@@ -20,6 +20,18 @@ h1, h2, h3, h4, h5, h6 {
   line-height: var(--cs-leading-heading);
 }
 
+/* SVG icons (components/common/Icon.js) sit on the text baseline and size with font-size. */
+.cs-icon {
+  display: inline-block;
+  vertical-align: -0.125em;
+  flex-shrink: 0;
+}
+
+/* Clicks land on the <svg> itself, so handlers and class checks see the icon, not an inner <path>. */
+.cs-icon > * {
+  pointer-events: none;
+}
+
 /* Scores, counts and dates line up in columns. */
 .tabular-nums,
 .progress-bar,

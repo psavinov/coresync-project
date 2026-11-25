@@ -155,7 +155,7 @@ describe('GoalCard', () => {
   test('marking as achieved updates and reloads goals', () => {
     const { props, container } = renderCard();
     props.updateGoal.mockImplementation((u, id, d, t, ok) => ok());
-    userEvent.click(container.querySelector('.bi-check-circle-fill.goal-handler'));
+    userEvent.click(container.querySelector('.cs-icon-check.goal-handler'));
     expect(props.updateGoal).toHaveBeenCalledWith('u1', 'g1', { achieved: true, update_children: false }, 'jwt-token', expect.any(Function), expect.any(Function));
     expect(canvas.getGoals).toHaveBeenCalledWith('u1', 'jwt-token', expect.any(Function), expect.any(Function));
   });
@@ -164,14 +164,14 @@ describe('GoalCard', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     const child = { ...GOAL, _id: 'g2', parent_goal_id: 'g1', title: 'Child' };
     const { props, container } = renderCard({ childGoals: [child], goals: [GOAL, child] });
-    userEvent.click(container.querySelector('.bi-check-circle-fill.goal-handler'));
+    userEvent.click(container.querySelector('.cs-icon-check.goal-handler'));
     expect(props.updateGoal.mock.calls[0][2]).toEqual({ achieved: true, update_children: true });
     expect(window.confirm).toHaveBeenCalledWith(expect.stringContaining('mark them as achieved'));
   });
 
   test('un-achieving an achieved goal', () => {
     const { props, container } = renderCard({ goal: { ...GOAL, achieved: true } });
-    userEvent.click(container.querySelector('.bi-x-circle-fill.goal-handler'));
+    userEvent.click(container.querySelector('.cs-icon-uncheck.goal-handler'));
     expect(props.updateGoal.mock.calls[0][2]).toEqual({ achieved: false, update_children: false });
   });
 
@@ -179,7 +179,7 @@ describe('GoalCard', () => {
     const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
     const { props, container } = renderCard();
     props.updateGoal.mockImplementation((u, id, d, t, ok, err) => err({ message: 'nope' }));
-    userEvent.click(container.querySelector('.bi-check-circle-fill.goal-handler'));
+    userEvent.click(container.querySelector('.cs-icon-check.goal-handler'));
     expect(alert).toHaveBeenCalledWith('nope');
   });
 
@@ -187,7 +187,7 @@ describe('GoalCard', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     const { props, container } = renderCard();
     props.deleteGoal.mockImplementation((u, id, t, ok) => ok());
-    userEvent.click(container.querySelector('.bi-trash-fill'));
+    userEvent.click(container.querySelector('.cs-icon-trash'));
     expect(props.deleteGoal).toHaveBeenCalledWith('u1', 'g1', 'jwt-token', expect.any(Function), expect.any(Function));
     expect(props.setSelectedGoal).toHaveBeenCalledWith(null);
   });
@@ -197,16 +197,16 @@ describe('GoalCard', () => {
     const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
     const { props, container } = renderCard();
     props.deleteGoal.mockImplementation((u, id, t, ok, err) => err({ message: 'Unable to delete goal which has associated children goals.' }));
-    userEvent.click(container.querySelector('.bi-trash-fill'));
+    userEvent.click(container.querySelector('.cs-icon-trash'));
     expect(alert).toHaveBeenCalledWith('Unable to delete goal which has associated children goals.');
   });
 
   test('edit and add-child open the goal editor', () => {
     const { container } = renderCard();
-    userEvent.click(container.querySelector('.bi-pencil-fill'));
+    userEvent.click(container.querySelector('.cs-icon-edit'));
     expect(screen.getByDisplayValue('Weekly dinner')).toBeInTheDocument();
     userEvent.click(screen.getByText('Close'));
-    userEvent.click(container.querySelector('.bi-node-plus-fill'));
+    userEvent.click(container.querySelector('.cs-icon-sub-goal'));
     expect(screen.getByText('New Goal')).toBeInTheDocument();
   });
 
@@ -220,7 +220,7 @@ describe('GoalCard', () => {
 
   test('[FE-04] action reminders are offered to every user, not only Google sign-ins', () => {
     renderCard();
-    expect(document.querySelectorAll('.bi-calendar-plus')).toHaveLength(3);
+    expect(document.querySelectorAll('.cs-icon-calendar-plus')).toHaveLength(3);
   });
 
   test('[FE-16] goal action icons are keyboard accessible', () => {
@@ -237,14 +237,14 @@ describe('GoalCard', () => {
     renderCard({ actions }, { ...PROFILE, source: 'google' });
     const counts = [...document.querySelectorAll('.action-count-label')].map((n) => n.textContent);
     expect(counts).toEqual(['2', '0', '1']);
-    userEvent.click(document.querySelectorAll('.bi-calendar2')[0].closest('button'));
+    userEvent.click(document.querySelectorAll('.cs-icon-calendar')[0].closest('button'));
     expect(screen.getAllByText('Call mom')).toHaveLength(2); // only the two 'min' actions
   });
 
   test('Google users can open the action editor for a target', () => {
     vi.spyOn(console, 'log').mockImplementation(() => {});
     renderCard({}, { ...PROFILE, source: 'google' });
-    userEvent.click(document.querySelectorAll('.bi-calendar-plus')[1].closest('button'));
+    userEvent.click(document.querySelectorAll('.cs-icon-calendar-plus')[1].closest('button'));
     expect(screen.getByText('Add action reminder')).toBeInTheDocument();
     expect(screen.getByDisplayValue('twice a month')).toBeInTheDocument();
   });

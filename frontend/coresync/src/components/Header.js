@@ -8,6 +8,7 @@ import { OverlayTrigger, Popover, Table, Tooltip } from 'react-bootstrap';
 import { getNotificationsAPICall, setNotificationModeAPICall } from '../util/api/notification.api';
 import Settings from './Settings';
 import { clickable } from '../util/a11y';
+import Icon from './common/Icon';
 
 const DAY_CHECK_INTERVAL = 60 * 1000;
 
@@ -28,12 +29,12 @@ const NotificationsPopover = forwardRef(function NotificationsPopover({ notifica
                   <td>{notification.summary}</td>
                   <td className="d-flex">
                     <OverlayTrigger delay={300} overlay={<Tooltip id={`${notification._id}_pause_tt`}>Don't show today</Tooltip>}>
-                      <i className="bi bi-pause-circle-fill notification-handler"
-                        {...clickable(() => onPause(notification), `Don't show "${notification.summary}" today`)}></i>
+                      <Icon name="pause" className="notification-handler"
+                        {...clickable(() => onPause(notification), `Don't show "${notification.summary}" today`)} />
                     </OverlayTrigger>
                     <OverlayTrigger delay={300} overlay={<Tooltip id={`${notification._id}_disable_tt`}>Don't show again</Tooltip>}>
-                      <i className="bi bi-bell-slash-fill notification-handler"
-                        {...clickable(() => onStop(notification), `Don't show "${notification.summary}" again`)}></i>
+                      <Icon name="bell-off" className="notification-handler"
+                        {...clickable(() => onStop(notification), `Don't show "${notification.summary}" again`)} />
                     </OverlayTrigger>
                   </td>
                 </tr>
@@ -197,11 +198,12 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen }
             {profile && ( <ProfileBar setOpenCanvas={setOpenCanvas} handleMenuClick={handleMenuClick} setOpenSettings={setOpenSettings} /> )}
           </ul>
 
-          <i
-            className={`bi mobile-nav-toggle ${mobileNavBar ? "bi-x" : "bi-list"}`}
+          <Icon
+            name={mobileNavBar ? "close" : "menu"}
+            className="mobile-nav-toggle"
             aria-expanded={mobileNavBar}
             {...clickable(() => setMobileNavBar((prev) => !prev), mobileNavBar ? "Close menu" : "Open menu")}
-          ></i>
+          />
 
           {profile && (
             <OverlayTrigger
@@ -215,11 +217,11 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen }
                 className={`btn btn-link p-0 mx-2 notifications-icon position-relative ${mobileNavBar ? "d-none" : "d-inline"}`}
                 aria-label={notifications.length ? `Notifications (${notifications.length})` : "Notifications"}
               >
-                <i className="bi bi-bell-fill" aria-hidden="true"></i>
+                <Icon name="bell" />
 
                 {notifications.length > 0 && (
                   <div className="notification-count position-absolute top-0 start-100 translate-middle rounded-circle bg-danger">
-                    <i className="bi bi-info-circle" aria-hidden="true"></i>
+                    <Icon name="info" />
                   </div>
                 )}
               </button>

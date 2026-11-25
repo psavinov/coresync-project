@@ -7,6 +7,7 @@ import { useAuth } from "../context/AuthContext";
 import { generateReportAPICall } from "../util/api/report.api";
 import Table from 'react-bootstrap/Table';
 import DialogShell from "../components/common/DialogShell";
+import Icon from '../components/common/Icon';
 
 export function scoreClass(coefficient) {
   if (typeof coefficient !== "number") return "bg-info";
@@ -73,13 +74,13 @@ function ReportDisplay({setOpen}) {
         <Modal.Header className="d-flex justify-content-between" closeButton={!loading} onHide={() => setOpen(false)}>
           <Modal.Title id="report-title" className="text-start flex-grow-1">CoreSync Report for {profile.name}</Modal.Title>
           <Button size="sm" variant="light" onClick={() => saveAsPDF()} disabled={exporting}>
-            <i className="bi bi-filetype-pdf fw-bold"></i>
+            <Icon name="file-pdf" className="fw-bold" />
           </Button>
         </Modal.Header>
         <Modal.Body>
           {errorMessage && (
             <Alert className="mt-1 mb-2" variant="danger" onClose={() => setErrorMessage('')} dismissible>
-                <b className="bi bi-emoji-frown me-2"></b><b>{errorMessage}</b>
+                <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
             </Alert>
           )}
 
@@ -119,7 +120,7 @@ function ReportDisplay({setOpen}) {
                     return (
                       <tr key={index}>
                         <td>
-                          <i className="bi bi-heart-fill me-1" style={{color: value.color}}></i>{value.title}
+                          <Icon name="heart" filled className="me-1" style={{color: value.color}} />{value.title}
                         </td>
                         <td className={`${backgroundColor} fw-bold text-center align-middle`}>{valueScore}</td>
                         <td>{explanation}</td>
@@ -140,7 +141,7 @@ function ReportDisplay({setOpen}) {
 
                     return (
                       <li key={index}>
-                        <i className="bi bi-heart-fill me-1" style={{color: value.color}}></i> {value.title}
+                        <Icon name="heart" filled className="me-1" style={{color: value.color}} /> {value.title}
                       </li>
                     );
                   })}
@@ -163,7 +164,7 @@ function ReportDisplay({setOpen}) {
 
                     return (
                       <li key={index}>
-                        <i className="bi bi-heart-fill me-1" style={{color: value.color}}></i> {value.title}
+                        <Icon name="heart" filled className="me-1" style={{color: value.color}} /> {value.title}
                       </li>
                     );
                   })}
@@ -195,7 +196,7 @@ function ReportDisplay({setOpen}) {
 
                     return (
                       <li key={index}>
-                        <i className="bi bi-flag-fill me-1" style={{color: value?.color}}></i> {goal.title}
+                        <Icon name="flag" filled className="me-1" style={{color: value?.color}} /> {goal.title}
                       </li>
                     );
                   })}
@@ -228,7 +229,7 @@ function ReportDisplay({setOpen}) {
 
                       return (
                         <li key={index}>
-                          <i className="bi bi-flag-fill me-1" style={{color: value?.color}}></i> {goal.title}
+                          <Icon name="flag" filled className="me-1" style={{color: value?.color}} /> {goal.title}
                           {missingMin && (<div className="target-label d-inline ms-1 translate-middle font-monospace p-1 border border-danger rounded-pill bg-white">min.</div>)}
                           {missingMid && (<div className="target-label d-inline ms-1 translate-middle font-monospace p-1 border border-danger rounded-pill bg-white">100%</div>)}
                           {missingMax && (<div className="target-label d-inline ms-1 translate-middle font-monospace p-1 border border-danger rounded-pill bg-white">max.</div>)}
@@ -265,7 +266,7 @@ function ReportDisplay({setOpen}) {
         </Modal.Body>
         <Modal.Footer>
             <Button variant="info" onClick={() => saveAsPDF()} disabled={exporting}>
-              <i className="bi bi-filetype-pdf fw-bold me-1"></i>Save as PDF
+              <Icon name="file-pdf" className="fw-bold me-1" />Save as PDF
             </Button>
             <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>Close</Button>
         </Modal.Footer>

@@ -228,13 +228,13 @@ describe('ActionsDisplay', () => {
 
   test('edit opens the editor for that action', () => {
     renderDisplay({ actions: [ACTION] });
-    userEvent.click(document.querySelector('.bi-pencil-fill').closest('button'));
+    userEvent.click(document.querySelector('.cs-icon-edit').closest('button'));
     expect(screen.getByDisplayValue('Call mom')).toBeInTheDocument();
   });
 
   test('add button opens a blank editor', () => {
     renderDisplay({ actions: [ACTION] });
-    userEvent.click(document.querySelector('.bi-calendar-plus').closest('button'));
+    userEvent.click(document.querySelector('.cs-icon-calendar-plus').closest('button'));
     expect(screen.getByText('Add action reminder')).toBeInTheDocument();
   });
 
@@ -242,7 +242,7 @@ describe('ActionsDisplay', () => {
     vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValue(true);
     const props = renderDisplay({ actions: [ACTION] });
     props.deleteAction.mockImplementation((u, id, t, ok, err) => err({ message: 'gone' }));
-    const btn = document.querySelector('.bi-trash-fill').closest('button');
+    const btn = document.querySelector('.cs-icon-trash').closest('button');
     userEvent.click(btn);
     expect(props.deleteAction).not.toHaveBeenCalled();
     userEvent.click(btn);

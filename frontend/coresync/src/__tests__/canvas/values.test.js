@@ -59,7 +59,7 @@ describe('ValueCard', () => {
 
   test('open-goals icon opens goals without selecting via card click', () => {
     const { props, container } = renderCard();
-    userEvent.click(container.querySelector('.bi-box-arrow-in-up-right'));
+    userEvent.click(container.querySelector('.cs-icon-arrow-out'));
     expect(props.setOpenGoals).toHaveBeenCalledWith(true);
     expect(props.setSelectedValue).not.toHaveBeenCalled();
   });
@@ -68,9 +68,9 @@ describe('ValueCard', () => {
     vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true);
     const { props, container } = renderCard();
     props.deleteValue.mockImplementation((u, v, t, ok) => ok());
-    userEvent.click(container.querySelector('.bi-trash-fill'));
+    userEvent.click(container.querySelector('.cs-icon-trash'));
     expect(props.deleteValue).not.toHaveBeenCalled();
-    userEvent.click(container.querySelector('.bi-trash-fill'));
+    userEvent.click(container.querySelector('.cs-icon-trash'));
     expect(props.deleteValue).toHaveBeenCalledWith('u1', 'v1', 'jwt-token', expect.any(Function), expect.any(Function));
     expect(props.setSelectedValue).toHaveBeenCalledWith(null);
   });
@@ -80,19 +80,19 @@ describe('ValueCard', () => {
     const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
     const { props, container } = renderCard();
     props.deleteValue.mockImplementation((u, v, t, ok, err) => err({ message: 'Unable to delete value which has associated goals.' }));
-    userEvent.click(container.querySelector('.bi-trash-fill'));
+    userEvent.click(container.querySelector('.cs-icon-trash'));
     expect(alert).toHaveBeenCalledWith('Unable to delete value which has associated goals.');
   });
 
   test('edit opens the editor in edit mode', () => {
     const { container } = renderCard();
-    userEvent.click(container.querySelector('.bi-pencil-fill'));
+    userEvent.click(container.querySelector('.cs-icon-edit'));
     expect(screen.getByDisplayValue('Family')).toHaveAttribute('readonly');
   });
 
   test('custom values have no catalogue tooltip icon', () => {
     const { container } = renderCard({ value: { ...VALUE, custom: true } });
-    expect(container.querySelector('.bi-question-circle')).toBeNull();
+    expect(container.querySelector('.cs-icon-help')).toBeNull();
   });
 });
 
@@ -123,7 +123,7 @@ describe('ValuesDisplay', () => {
     const p = props();
     p.values = [{ ...VALUE, coordinates: [0, 0] }];
     const { container } = render(<ValuesDisplay {...p} />);
-    userEvent.click(container.querySelector('.bi-box-arrow-in-up-right'));
+    userEvent.click(container.querySelector('.cs-icon-arrow-out'));
     expect(p.setSelectedValue).toHaveBeenCalledWith(expect.objectContaining({ _id: 'v1' }));
     expect(p.setOpenGoals).toHaveBeenCalledWith(true);
   });

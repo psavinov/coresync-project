@@ -17,6 +17,7 @@ import ActionEditor, { RECURRENCE_RULES, normalizeRepeatRule } from "./ActionEdi
 import useStableRandom from "../util/useStableRandom";
 import { clickable } from "../util/a11y";
 import DialogShell from "../components/common/DialogShell";
+import Icon from '../components/common/Icon';
 
 function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, updateAction, addAction}) {
   const { profile } = useAuth();
@@ -62,7 +63,7 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
         <Modal.Body>
           {errorMessage && (
             <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
-                <b className="bi bi-emoji-frown me-2"></b><b>{errorMessage}</b>
+                <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
             </Alert>
           )}
           <div className="d-flex justify-content-center">
@@ -71,7 +72,7 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
                 <>
                   <div className="d-flex flex-column align-items-center h-100">
                     <Alert variant="warning" className="m-auto align-self-center mb-5">
-                        <i className="bi bi-exclamation-circle me-2"></i> You don't have any actions for the "{goal.title}" goal, <span className="alert-link btn-link" {...clickable(() => handleAddAction())}>create one</span>, and start moving towards your goal!
+                        <Icon name="alert" className="me-2" /> You don't have any actions for the "{goal.title}" goal, <span className="alert-link btn-link" {...clickable(() => handleAddAction())}>create one</span>, and start moving towards your goal!
                     </Alert>
 
                     <figure className="text-center m-auto mt-5">
@@ -108,7 +109,7 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
                     <Col className="pb-1 text-end">
                       <OverlayTrigger delay={200} overlay={<Tooltip id={`${goal._id}_add_act_tt`}>Add new action</Tooltip>}>
                         <Button variant="light" size="sm" onClick={() => handleAddAction()}>
-                          <i className="bi bi-calendar-plus"></i>
+                          <Icon name="calendar-plus" />
                         </Button>
                       </OverlayTrigger>
                     </Col>
@@ -143,12 +144,12 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
                             <td className="text-center align-middle actions-column">
                               <OverlayTrigger delay={200} overlay={<Tooltip id={`${action._id}_edit_tt`}>Edit action</Tooltip>}>
                                 <Button className="me-1" variant="light" size="sm" onClick={() => handleEditAction(action)}>
-                                  <i className="bi bi-pencil-fill"></i>
+                                  <Icon name="edit" />
                                 </Button>
                               </OverlayTrigger>
                               <OverlayTrigger delay={200} overlay={<Tooltip id={`${action._id}_delete_tt`}>Delete action</Tooltip>}>
                                 <Button variant="light" size="sm" onClick={() => handleDeleteAction(action)}>
-                                  <i className="bi bi-trash-fill"></i>
+                                  <Icon name="trash" />
                                 </Button>
                               </OverlayTrigger>
                             </td>

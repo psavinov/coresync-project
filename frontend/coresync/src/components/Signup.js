@@ -13,6 +13,7 @@ import { useGoogleLogin } from '@react-oauth/google';
 import DialogShell from './common/DialogShell';
 import PasswordStrengthMeter from './common/PasswordStrengthMeter';
 import { clickable } from '../util/a11y';
+import Icon from './common/Icon';
 
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 export const MIN_PASSWORD_LENGTH = 8;
@@ -150,7 +151,7 @@ function Signup ({ setOpenSignup, signup }) {
             </div>
             {errorMessage && (
             <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
-                <b className="bi bi-emoji-frown me-2"></b><b>{errorMessage}</b>
+                <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
             </Alert>
             )}
             <Form.Check // prettier-ignore

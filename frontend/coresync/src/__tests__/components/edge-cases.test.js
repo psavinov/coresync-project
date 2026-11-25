@@ -94,7 +94,7 @@ describe('Settings edge cases', () => {
     fetch.mockResolvedValue({ ok: false });
     render(<Settings setOpenSettings={vi.fn()} />);
     userEvent.click(screen.getByText('Social'));
-    await act(async () => { userEvent.click(document.querySelector('.bi-geo-alt-fill').closest('button')); });
+    await act(async () => { userEvent.click(document.querySelector('.cs-icon-location').closest('button')); });
     expect(await screen.findByText('Error retrieving address')).toBeInTheDocument();
   });
 

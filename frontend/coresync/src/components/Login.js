@@ -9,6 +9,7 @@ import { Row } from 'react-bootstrap';
 import DialogShell from './common/DialogShell';
 import { clickable } from '../util/a11y';
 import { ForgotPasswordForm } from './PasswordReset';
+import Icon from './common/Icon';
 
 function Login ({setOpenLogin}) {
   const [email, setEmail] = useState('');
@@ -53,7 +54,7 @@ function Login ({setOpenLogin}) {
               </div>
               {errorMessage && (
               <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
-                  <b className="bi bi-emoji-frown me-2"></b><b>{errorMessage}</b>
+                  <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
               </Alert>
               )}
               <input autoFocus type="email" aria-label="Email" autoComplete="email" className="form-control my-2 login-control" placeholder="Email" value={email} onChange={(event) => setEmail(event.target.value)} />

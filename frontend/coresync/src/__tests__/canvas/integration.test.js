@@ -77,7 +77,7 @@ test('drilling into a value shows its goals', async () => {
   const { container } = render(<App />);
   userEvent.click(await screen.findByText('Keep Improving'));
   await screen.findByText('Health');
-  userEvent.click(container.querySelectorAll('.open-goals-handler.bi-box-arrow-in-up-right')[0]);
+  userEvent.click(container.querySelectorAll('.open-goals-handler.cs-icon-arrow-out')[0]);
   expect(await screen.findByText('Weekly dinner')).toBeInTheDocument();
   expect(screen.getByText('Hide achieved goals')).toBeInTheDocument();
   userEvent.click(screen.getByText('Values'));

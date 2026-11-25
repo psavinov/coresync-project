@@ -1,3 +1,4 @@
+import Icon from './common/Icon';
 // Social profiles are linked only when configured (FE-16): no fake, unclickable "links".
 export const SOCIAL_LINKS = [
   { network: 'twitter', label: 'CoreSync on X (Twitter)', url: import.meta.env.REACT_APP_SOCIAL_TWITTER },
@@ -22,12 +23,12 @@ function Contact () {
         <div className="row">
             <div className="info justify-content-center d-flex align-items-center flex-column">
               <div>
-                <i className="bi bi-geo-alt" aria-hidden="true"></i>
+                <Icon name="location" />
                 <p>Example Street<br />Example City, 00000</p>
               </div>
 
               <div>
-                <i className="bi bi-envelope" aria-hidden="true"></i>
+                <Icon name="email" />
                 <p>info@coresync.me</p>
               </div>
             </div>
@@ -35,10 +36,10 @@ function Contact () {
             <div className="social-links d-flex justify-content-center">
               {SOCIAL_LINKS.map(({ network, label, url }) => (url ? (
                 <a key={network} className={`lnk ${network} mx-1`} href={url} target="_blank" rel="noopener noreferrer" aria-label={label}>
-                  <i className={`bi bi-${network}`} aria-hidden="true"></i>
+                  <Icon name={network} />
                 </a>
               ) : (
-                <span key={network} className={`${network} mx-1`} aria-hidden="true"><i className={`bi bi-${network}`}></i></span>
+                <span key={network} className={`${network} mx-1`} aria-hidden="true"><Icon name={network} /></span>
               )))}
             </div>
 

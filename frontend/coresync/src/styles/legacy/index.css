@@ -92,12 +92,6 @@ code {
   width: 90%;
 }
 
-.bi-diagram {
-  height: 90% !important;
-  min-height: 90% !important;
-  overflow-y: scroll !important;
-}
-
 .canvas-node-body {
   margin-top: 20px;
   text-align: center;
@@ -120,7 +114,7 @@ code {
   margin-left: 10px;
 }
 
-.canvas-node-inner-text i.bi {
+.canvas-node-inner-text .cs-icon {
   margin-left: 10px;
   margin-right: 10px;
 }

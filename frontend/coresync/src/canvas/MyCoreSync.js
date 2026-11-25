@@ -8,6 +8,7 @@ import { calculateNodeCoordinates } from "../util/positionUtil";
 import { getDefaultValuesAPICall } from "../util/api/value.api";
 import ValuesDisplay from "./ValuesDisplay";
 import Alert from 'react-bootstrap/Alert';
+import Icon from '../components/common/Icon';
 
 
 const MyCoreSync = memo(function MyCoreSync({ setOpenCanvas }) {
@@ -105,7 +106,7 @@ const MyCoreSync = memo(function MyCoreSync({ setOpenCanvas }) {
 
         {loadError && (
           <Alert variant="danger" className="m-3" onClose={() => setLoadError("")} dismissible>
-            <i className="bi bi-emoji-frown me-2" aria-hidden="true"></i>{loadError}
+            <Icon name="frown" className="me-2" />{loadError}
           </Alert>
         )}
 
