@@ -86,10 +86,10 @@
 .main .btn-get-started {
   text-transform: uppercase;
   font-weight: 500;
-  font-size: 12px !important;
+  font-size: 12px;
   letter-spacing: 1px;
   display: inline-block;
-  padding: 5px 10px !important;
+  padding: 5px 10px;
   border-radius: 50px;
   transition: 0.5s;
   margin: 10px;

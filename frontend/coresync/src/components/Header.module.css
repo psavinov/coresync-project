@@ -77,17 +77,18 @@
   transition: all 0.3s ease-in-out 0s;
 }
 
-.nav span:global(.active):before,
-.nav span:global(.lnk):hover:before,
-.nav li:hover>span:global(.lnk):before {
-  visibility: visible !important;
-  transform: scaleX(1) !important;
+.nav>ul>li>span:global(.active):before,
+.nav>ul>li>span:global(.lnk):hover:before,
+.nav>ul>li:hover>span:global(.lnk):before {
+  visibility: visible;
+  transform: scaleX(1);
 }
 
-.navbar-mobile span:global(.active):before,
-.navbar-mobile span:global(.lnk):hover:before,
-.navbar-mobile li:hover>span:global(.lnk):before {
-  visibility: hidden !important;
+/* No underline in the mobile sheet; out-specifies the hover rule above without !important. */
+.navbar-mobile.nav>ul>li>span:global(.lnk):before,
+.navbar-mobile.nav>ul>li>span:global(.lnk):hover:before,
+.navbar-mobile.nav>ul>li:hover>span:global(.lnk):before {
+  visibility: hidden;
 }
 
 .nav span:global(.lnk):hover,
@@ -176,10 +177,10 @@
 .btn-top {
   text-transform: uppercase;
   font-weight: 500;
-  font-size: 12px !important;
+  font-size: 12px;
   letter-spacing: 1px;
   display: inline-block;
-  padding: 5px 10px !important;
+  padding: 5px 10px;
   border-radius: 50px;
   transition: 0.5s;
   margin: 10px;
@@ -203,7 +204,7 @@
 
 .notification-count {
   font-size: 1rem;
-  font-weight: 900 !important;
+  font-weight: 900;
   cursor: pointer;
   display: inline-flex;
   align-items: center;

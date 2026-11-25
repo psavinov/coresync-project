@@ -1,0 +1,39 @@
+import { resolve } from 'node:path';
+import stylelint from 'stylelint';
+import { ESLint } from 'eslint';
+
+const ROOT = resolve(__dirname, '../../..');
+
+const lintCss = async (code, file = 'src/components/Example.module.css') => {
+  const { results } = await stylelint.lint({ code, codeFilename: resolve(ROOT, file), configBasedir: ROOT });
+  return results[0].warnings.map((w) => w.rule);
+};
+
+const lintJs = async (code) => {
+  const eslint = new ESLint({ cwd: ROOT });
+  const [result] = await eslint.lintText(code, { filePath: resolve(ROOT, 'src/components/Example.js') });
+  return result.messages.map((m) => m.ruleId);
+};
+
+describe('design-system lint rules (I-09.08)', () => {
+  test('stylelint fails on a raw hex, a named colour, !important and an id selector in a module', async () => {
+    expect(await lintCss('.a { color: #ff0000; }')).toContain('color-no-hex');
+    expect(await lintCss('.a { color: red; }')).toContain('color-named');
+    expect(await lintCss('.a { color: var(--cs-text) !important; }')).toContain('declaration-no-important');
+    expect(await lintCss('#a { color: var(--cs-text); }')).toContain('selector-max-id');
+    expect(await lintCss('.a .b .c .d .e { color: var(--cs-text); }')).toContain('selector-max-specificity');
+    expect(await lintCss('.a :global(.b) { color: var(--cs-text); }')).toEqual([]);
+  });
+
+  test('tokens.css may hold hex; base/vendor/utilities may use !important', async () => {
+    expect(await lintCss(':root { --cs-x: #ffffff; }', 'src/styles/tokens.css')).toEqual([]);
+    expect(await lintCss('.a { cursor: pointer !important; }', 'src/styles/utilities.css')).toEqual([]);
+    expect(await lintCss(':root { --cs-x: #ffffff; }', 'src/styles/base.css')).toContain('color-no-hex');
+  });
+
+  test('ESLint fails on a raw hex in a JSX inline style, but not on variables or tokens', async () => {
+    expect(await lintJs("export const A = () => <div style={{ color: '#ff0000' }} />;\n")).toContain('no-restricted-syntax');
+    expect(await lintJs('export const A = () => <div style={{ border: `1px solid #abc` }} />;\n')).toContain('no-restricted-syntax');
+    expect(await lintJs("export const A = ({ c }) => <div style={{ color: 'var(--cs-text)', '--value-color': c }} />;\n")).toEqual([]);
+  });
+});

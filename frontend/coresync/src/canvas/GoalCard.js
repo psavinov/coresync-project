@@ -105,7 +105,7 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                 <Row className="ps-md-4 pt-sm-4 mb-2">
                     <Col md={2} className={`position-relative ${styles.canvasGoalNode} m-auto d-flex flex-column ${selectedGoal?._id === goal._id ? styles.selectedGoal : ""}`} style={{...valueColorVars(value.color, theme), borderRadius: "8px"}}>
                         {goal.achieved && (
-                            <div className={`${styles.labelBadge} bg-white position-absolute top-0 start-0 translate-middle font-monospace text-center border border-success rounded-circle text-success`}>
+                            <div className={`${styles.labelBadge} position-absolute top-0 start-0 translate-middle font-monospace text-center border-success rounded-circle text-success`}>
                                 <Icon name="check" className="mx-1 my-2" />
                             </div>
                         )}
@@ -184,7 +184,7 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                     <div className="d-flex">
                                         <div className="w-100">
                                             <div className={`${styles.goalMin} bg-warning bg-opacity-50 position-relative`}>
-                                                <div className={`${styles.targetLabel} position-absolute top-0 start-0 translate-middle font-monospace p-1 border border-warning rounded-pill bg-white`}>min.</div>
+                                                <div className={`${styles.targetLabel} position-absolute top-0 start-0 translate-middle font-monospace p-1 border-warning rounded-pill`}>min.</div>
                                                 {goal.min}
                                             </div>
                                         </div>
@@ -227,7 +227,7 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                     <div className="d-flex">
                                         <div className="w-100">
                                             <div className={`${styles.goalMid} bg-info bg-opacity-50 position-relative`}>
-                                                <div className={`${styles.targetLabel} position-absolute top-0 start-0 translate-middle font-monospace p-1 border border-info rounded-pill bg-white`}>100%</div>
+                                                <div className={`${styles.targetLabel} position-absolute top-0 start-0 translate-middle font-monospace p-1 border-info rounded-pill`}>100%</div>
                                                 {goal.mid}
                                             </div>
                                         </div>
@@ -271,7 +271,7 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                     <div className="d-flex">
                                         <div className="w-100">
                                             <div className={`${styles.goalMax} bg-success bg-opacity-50 position-relative`}>
-                                                <div className={`${styles.targetLabel} position-absolute top-0 start-0 translate-middle font-monospace p-1 border border-success rounded-pill bg-white`}>max.</div>
+                                                <div className={`${styles.targetLabel} position-absolute top-0 start-0 translate-middle font-monospace p-1 border-success rounded-pill`}>max.</div>
                                                 {goal.max}
                                             </div>
                                         </div>

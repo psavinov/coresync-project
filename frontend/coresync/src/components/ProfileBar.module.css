@@ -1,5 +1,5 @@
 .profile-bar {
-  color: var(--cs-primary) !important;
+  color: var(--cs-primary);
 }
 
 .profile-bar:hover {
@@ -8,7 +8,7 @@
 }
 
 .profile-bar-action {
-  color: var(--cs-text) !important;
+  color: var(--cs-text);
 }
 
 .profile-bar-action:hover {

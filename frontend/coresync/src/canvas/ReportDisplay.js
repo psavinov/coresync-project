@@ -234,9 +234,9 @@ function ReportDisplay({setOpen}) {
                       return (
                         <li key={index}>
                           <Icon name="flag" filled className={`me-1 ${styles.valueAccent}`} style={valueColorVars(value?.color, theme)} /> {goal.title}
-                          {missingMin && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border border-danger rounded-pill bg-white`}>min.</div>)}
-                          {missingMid && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border border-danger rounded-pill bg-white`}>100%</div>)}
-                          {missingMax && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border border-danger rounded-pill bg-white`}>max.</div>)}
+                          {missingMin && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border-danger rounded-pill`}>min.</div>)}
+                          {missingMid && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border-danger rounded-pill`}>100%</div>)}
+                          {missingMax && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border-danger rounded-pill`}>max.</div>)}
                         </li>
                       );
                     })}
