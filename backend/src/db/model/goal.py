@@ -1,0 +1,40 @@
+from datetime import datetime
+from typing import Optional
+
+from pydantic import Field
+
+from db.model.base import BaseMongoModel, new_id
+from db.model.types import LongText, Title, Weight
+from util.time_util import utcnow
+
+
+class Goal(BaseMongoModel):
+    id: str = Field(default_factory=new_id, alias="_id")
+    user_id: str = Field(...)
+    value_id: str = Field(...)
+    title: Title = Field(...)
+    weight: Weight = Field(...)
+    min: Optional[LongText] = None
+    mid: Optional[LongText] = None
+    max: Optional[LongText] = None
+    achieved: Optional[bool] = False
+    deadline: Optional[datetime] = None  # user's local date (see util/time_util.py)
+    parent_goal_id: Optional[str] = None
+    create_date: datetime = Field(default_factory=utcnow)
+    last_modified_date: datetime = Field(default_factory=utcnow)
+
+    class Config:
+        populate_by_name = True
+        json_schema_extra = {"example": {"title": "Earn money", "value_id": "066de609", "weight": 1}}
+
+
+class GoalUpdate(BaseMongoModel):
+    NON_NULLABLE = frozenset({"title", "weight", "achieved"})
+
+    title: Optional[Title] = None
+    weight: Optional[Weight] = None
+    min: Optional[LongText] = None
+    mid: Optional[LongText] = None
+    max: Optional[LongText] = None
+    achieved: Optional[bool] = None
+    deadline: Optional[datetime] = None  # explicit null clears the deadline

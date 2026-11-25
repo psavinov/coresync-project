@@ -1,0 +1,18 @@
+<mjml lang="ru">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Здравствуйте, {{ name }}!</mj-text>
+        <mj-text>Мы получили запрос на сброс пароля.</mj-text>
+        <mj-button href="{{ link }}">Задать новый пароль</mj-button>
+        <mj-text css-class="muted" font-size="14px">Ссылка действует 1 час и только один раз. Если вы не запрашивали сброс, проигнорируйте письмо — пароль не изменится.</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

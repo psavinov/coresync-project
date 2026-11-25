@@ -1,0 +1,11 @@
+{
+  "mongo_uri": "mongodb://localhost:27017",
+  "database_name": "noname_1",
+  "google_client_id": "",
+  "dev_mode": false,
+  "cors_origins": "http://localhost:3000",
+  "default_timezone": "UTC",
+  "session_max_age_hours": 168,
+  "access_token_minutes": 15,
+  "cookie_samesite": "Lax"
+}

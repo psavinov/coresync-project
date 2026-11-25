@@ -1,0 +1,18 @@
+<mjml lang="en">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Hi {{ name }},</mj-text>
+        <mj-text>The password for your account was changed on {{ time }}.</mj-text>
+        <mj-text>You were logged out on your other devices. If you didn't do this, reset your password now.</mj-text>
+        <mj-button href="{{ link }}">Reset password</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

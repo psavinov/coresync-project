@@ -1,0 +1,3 @@
+export REACT_APP_CORESYNC_SERVER="http://localhost:8000"
+export REACT_APP_GOOGLE_CLIENT_ID=""
+

@@ -1,0 +1,345 @@
+[
+  {
+    "system_name": "family",
+    "_id": "8bc3aeb6-9e27-4b4d-97f0-569d84862229",
+    "title": "Family",
+    "description": "The fundamental bond of love and support shared among relatives.",
+    "keywords": ["kinship", "bond", "relationship", "home", "unity"]
+  },
+  {
+    "system_name": "wealth",
+    "_id": "ae5fc9b0-9f25-48e5-bbf1-bd46b03428fd",
+    "title": "Wealth",
+    "description": "Material abundance and financial security enabling opportunities and comfort.",
+    "keywords": ["prosperity", "riches", "assets", "fortune", "affluence"]
+  },
+  {
+    "system_name": "health",
+    "_id": "b1a84754-59d6-4b53-bcd3-89c4dd2ef37e",
+    "title": "Health",
+    "description": "Physical, mental, and emotional well-being, vital for a fulfilling life.",
+    "keywords": ["wellness", "fitness", "vitality", "wholeness", "soundness"]
+  },
+  {
+    "system_name": "love",
+    "_id": "6275dc10-596a-43e8-a4d1-2e39cc0cc37b",
+    "title": "Love",
+    "description": "Deep affection, connection, and care shared between individuals.",
+    "keywords": ["affection", "devotion", "intimacy", "attachment", "tenderness"]
+  },
+  {
+    "system_name": "happiness",
+    "_id": "e06912a3-10c4-4da3-a60e-078c20df2c28",
+    "title": "Happiness",
+    "description": "A state of joy, contentment, and satisfaction with one's life and experiences.",
+    "keywords": ["joy", "contentment", "fulfillment", "pleasure", "bliss"]
+  },
+  {
+    "system_name": "freedom",
+    "_id": "93f7737d-4b81-4b92-85d7-1c174c81ac6b",
+    "title": "Freedom",
+    "description": "The ability to act, think, and live without constraint or oppression.",
+    "keywords": ["liberty", "autonomy", "independence", "emancipation", "self-determination"]
+  },
+  {
+    "system_name": "success",
+    "_id": "00515b4d-ec49-484e-9c49-13e11aa78d7d",
+    "title": "Success",
+    "description": "Achieving goals, realizing dreams, and fulfilling one's potential.",
+    "keywords": ["achievement", "accomplishment", "victory", "triumph", "attainment"]
+  },
+  {
+    "system_name": "integrity",
+    "_id": "94e761d8-87af-4c24-92b2-32da8ee3d0f7",
+    "title": "Integrity",
+    "description": "Adherence to moral and ethical principles, honesty, and consistency in actions.",
+    "keywords": ["honesty", "uprightness", "ethics", "virtue", "rectitude"]
+  },
+  {
+    "system_name": "respect",
+    "_id": "b9d1e09d-bf22-4da8-ba5a-623ffaf6745e",
+    "title": "Respect",
+    "description": "Recognition and consideration for the rights, dignity, and worth of others.",
+    "keywords": ["esteem", "regard", "admiration", "deference", "honor"]
+  },
+  {
+    "system_name": "wisdom",
+    "_id": "9d18e8e6-0918-4f29-9c15-ae5270751240",
+    "title": "Wisdom",
+    "description": "Insight, knowledge, and good judgment gained through experience and learning.",
+    "keywords": ["knowledge", "understanding", "insight", "sagacity", "discernment"]
+  },
+  {
+    "system_name": "friendship",
+    "_id": "9e65e0cf-8233-4588-91e7-234a1593e780",
+    "title": "Friendship",
+    "description": "Genuine connection, trust, and mutual support between companions.",
+    "keywords": ["companionship", "camaraderie", "fellowship", "loyalty", "bonds"]
+  },
+  {
+    "system_name": "honesty",
+    "_id": "dc3197f0-08a0-4e79-9e71-49036a0f7683",
+    "title": "Honesty",
+    "description": "Truthfulness, sincerity, and transparency in communication and behavior.",
+    "keywords": ["truth", "integrity", "candor", "forthrightness", "sincerity"]
+  },
+  {
+    "system_name": "gratitude",
+    "_id": "fa7335b5-3d3a-4741-850a-7bdf5826bf6a",
+    "title": "Gratitude",
+    "description": "Appreciation and acknowledgment of the blessings and positive aspects of life.",
+    "keywords": ["thankfulness", "appreciation", "recognition", "thanksgiving", "acknowledgment"]
+  },
+  {
+    "system_name": "compassion",
+    "_id": "cd0ecfe2-d6e9-496e-a2d3-279383a9cf3e",
+    "title": "Compassion",
+    "description": "Empathy, kindness, and understanding toward the suffering of others.",
+    "keywords": ["empathy", "sympathy", "kindness", "charity", "mercy"]
+  },
+  {
+    "system_name": "growth",
+    "_id": "e3b891ae-86cd-4fb0-ae90-ffde91f05d3b",
+    "title": "Growth",
+    "description": "Continuous personal development, learning, and self-improvement.",
+    "keywords": ["development", "evolution", "progress", "advancement", "maturity"]
+  },
+  {
+    "system_name": "purpose",
+    "_id": "7a24d54b-6e59-4c33-9cfc-13db979444c1",
+    "title": "Purpose",
+    "description": "A sense of direction, meaning, and significance in life's endeavors.",
+    "keywords": ["meaning", "mission", "calling", "direction", "significance"]
+  },
+  {
+    "system_name": "balance",
+    "_id": "c6bb0e4e-1487-493f-a84e-5ed4317a8143",
+    "title": "Balance",
+    "description": "Harmony and equilibrium in managing various aspects of life.",
+    "keywords": ["harmony", "equilibrium", "stability", "moderation", "symmetry"]
+  },
+  {
+    "system_name": "joy",
+    "_id": "09cb0115-18e1-40f3-af96-759ebf3f1cd0",
+    "title": "Joy",
+    "description": "A feeling of delight, exuberance, and inner happiness.",
+    "keywords": ["happiness", "delight", "glee", "elation", "bliss"]
+  },
+  {
+    "system_name": "generosity",
+    "_id": "9b65a834-1cc3-4160-a233-8182fc759bb9",
+    "title": "Generosity",
+    "description": "Willingness to give, share, and contribute to others without expecting anything in return.",
+    "keywords": ["kindness", "charity", "altruism", "liberality", "magnanimity"]
+  },
+  {
+    "system_name": "kindness",
+    "_id": "b15d1d43-91de-4d7f-8549-82bb56b7c854",
+    "title": "Kindness",
+    "description": "Acts of goodwill, warmth, and consideration towards others.",
+    "keywords": ["compassion", "benevolence", "empathy", "sympathy", "caring"]
+  },
+  {
+    "system_name": "courage",
+    "_id": "501c3db8-b69e-486a-824b-b38d79279c4b",
+    "title": "Courage",
+    "description": "Strength in the face of fear or adversity, willingness to take risks and confront challenges.",
+    "keywords": ["bravery", "valor", "fortitude", "fearlessness", "boldness"]
+  },
+  {
+    "system_name": "peace",
+    "_id": "2dce1e97-9f04-44e0-9ff1-1dfc61e5ed0d",
+    "title": "Peace",
+    "description": "Inner tranquility, harmony, and absence of conflict.",
+    "keywords": ["tranquility", "serenity", "calm", "harmony", "stillness"]
+  },
+  {
+    "system_name": "connection",
+    "_id": "a8765c0b-2e43-439a-ba24-2f37bb6365d3",
+    "title": "Connection",
+    "description": "Meaningful relationships, bonds, and ties with others and the world.",
+    "keywords": ["relationship", "bond", "link", "tie", "attachment"]
+  },
+  {
+    "system_name": "creativity",
+    "_id": "54e22539-4a3f-4698-920d-d1d5d80121f8",
+    "title": "Creativity",
+    "description": "Expression of originality, imagination, and innovation.",
+    "keywords": ["imagination", "innovation", "originality", "artistry", "inventiveness"]
+  },
+  {
+    "system_name": "service",
+    "_id": "233f87d6-312d-45d8-8188-c586a3ec48bb",
+    "title": "Service",
+    "description": "Contribution and assistance provided to others and the community.",
+    "keywords": ["assistance", "aid", "help", "contribution", "support"]
+  },
+  {
+    "system_name": "empathy",
+    "_id": "dd89e3e3-3641-40e5-bf32-7ed2c83b2b9e",
+    "title": "Empathy",
+    "description": "Understanding and sharing the feelings and perspectives of others.",
+    "keywords": ["sympathy", "compassion", "understanding", "sensitivity", "concern"]
+  },
+  {
+    "system_name": "authenticity",
+    "_id": "0b517de3-d31e-4b6c-bc39-3962b1491e62",
+    "title": "Authenticity",
+    "description": "Being genuine, true to oneself, and aligned with one's values.",
+    "keywords": ["genuineness", "sincerity", "realness", "integrity", "truthfulness"]
+  },
+  {
+    "system_name": "trust",
+    "_id": "6a10a4c8-5d9b-4435-a1ab-9ff6f6950c8d",
+    "title": "Trust",
+    "description": "Confidence and reliance on the integrity and reliability of others.",
+    "keywords": ["confidence", "reliance", "faith", "belief", "dependence"]
+  },
+  {
+    "system_name": "responsibility",
+    "_id": "9a47e5b3-2240-4cf5-a5a9-cdb4efbb28fb",
+    "title": "Responsibility",
+    "description": "Being accountable and dependable for one's actions and obligations.",
+    "keywords": ["accountability", "dependability", "duty", "obligation", "commitment"]
+  },
+  {
+    "system_name": "independence",
+    "_id": "cc01d8d1-af2d-4431-9e0d-6d230d731d7d",
+    "title": "Independence",
+    "description": "Autonomy, self-reliance, and freedom from external control.",
+    "keywords": ["autonomy", "self-reliance", "freedom", "self-sufficiency", "liberty"]
+  },
+  {
+    "system_name": "fulfillment",
+    "_id": "5010e4b7-3fa3-4e4f-8e6d-b5c91d665c43",
+    "title": "Fulfillment",
+    "description": "Satisfaction, contentment, and completeness in life's pursuits.",
+    "keywords": ["satisfaction", "contentment", "happiness", "achievement", "completion"]
+  },
+  {
+    "system_name": "patience",
+    "_id": "7843743b-5c56-4aa8-87ed-c4b0555b6148",
+    "title": "Patience",
+    "description": "Endurance and tolerance in facing difficulties or delays.",
+    "keywords": ["endurance", "tolerance", "perseverance", "resilience", "waiting"]
+  },
+  {
+    "system_name": "persistence",
+    "_id": "2e961b90-b509-4ae3-b3fc-6a1a27c53789",
+    "title": "Persistence",
+    "description": "Determination, resilience, and steadfastness in pursuing goals.",
+    "keywords": ["determination", "resilience", "tenacity", "perseverance", "steadfastness"]
+  },
+  {
+    "system_name": "acceptance",
+    "_id": "034c7005-fd1b-4fa1-9346-f3b1ee36418c",
+    "title": "Acceptance",
+    "description": "Embracing and acknowledging reality, oneself, and others without judgment.",
+    "keywords": ["acknowledgment", "tolerance", "understanding", "embracing", "adoption"]
+  },
+  {
+    "system_name": "determination",
+    "_id": "4ab142d7-7a0f-41ae-bc15-914b4a8bfc31",
+    "title": "Determination",
+    "description": "Firmness of purpose, resolve, and unwavering commitment to goals.",
+    "keywords": ["resolve", "dedication", "perseverance", "willpower", "resolve"]
+  },
+  {
+    "system_name": "loyalty",
+    "_id": "11084c9c-5703-4c51-9dd2-5eeb4fa342d8",
+    "title": "Loyalty",
+    "description": "Faithfulness, allegiance, and devotion to commitments and relationships.",
+    "keywords": ["faithfulness", "devotion", "allegiance", "fidelity", "commitment"]
+  },
+  {
+    "system_name": "resilience",
+    "_id": "0c6f9537-4469-4a15-bc59-675bedd892e3",
+    "title": "Resilience",
+    "description": "Adaptability, strength, and recovery from setbacks or adversity.",
+    "keywords": ["adaptability", "strength", "fortitude", "recovery", "bounce-back"]
+  },
+  {
+    "system_name": "simplicity",
+    "_id": "590375db-9f70-44d4-99d1-6ec3af6b762f",
+    "title": "Simplicity",
+    "description": "Clarity, minimalism, and focus on essentials in life and thought.",
+    "keywords": ["clarity", "minimalism", "ease", "efficiency", "uncomplicated"]
+  },
+  {
+    "system_name": "humility",
+    "_id": "a7a524fa-60b5-4f7d-8f11-32d85653527a",
+    "title": "Humility",
+    "description": "Modesty, self-awareness, and lack of arrogance or pride.",
+    "keywords": ["modesty", "self-awareness", "humbleness", "down-to-earth", "unpretentious"]
+  },
+  {
+    "system_name": "adventure",
+    "_id": "48f6f36f-1086-4341-a9cf-d347a42cfb3e",
+    "title": "Adventure",
+    "description": "Excitement, exploration, and openness to new experiences and challenges.",
+    "keywords": ["excitement", "exploration", "risk", "thrill", "journey"]
+  },
+  {
+    "system_name": "optimism",
+    "_id": "b373cace-5a32-4fb4-aa6e-03c6f452d7c7",
+    "title": "Optimism",
+    "description": "Positive outlook, hopefulness, and expectation of favorable outcomes.",
+    "keywords": ["hope", "positivity", "confidence", "cheerfulness", "belief"]
+  },
+  {
+    "system_name": "serenity",
+    "_id": "d96ed11b-b2dc-4e53-8153-83d0679fbf21",
+    "title": "Serenity",
+    "description": "Calmness, tranquility, and inner peace amidst life's turbulence.",
+    "keywords": ["calm", "tranquility", "peacefulness", "stillness", "quietude"]
+  },
+  {
+    "system_name": "discipline",
+    "_id": "65760d22-ef4b-49a5-8f4f-b4b8cd472a58",
+    "title": "Discipline",
+    "description": "Self-control, order, and adherence to routines and commitments.",
+    "keywords": ["self-control", "structure", "regimen", "orderliness", "control"]
+  },
+  {
+    "system_name": "justice",
+    "_id": "dc1c8a16-f134-464d-88e0-287d4f27a06a",
+    "title": "Justice",
+    "description": "Fairness, equality, and impartiality in treatment and decision-making.",
+    "keywords": ["fairness", "equality", "equity", "righteousness", "impartiality"]
+  },
+  {
+    "system_name": "understanding",
+    "_id": "c8ff76b8-eb76-42a0-9d50-2325e9d6df00",
+    "title": "Understanding",
+    "description": "Insight, empathy, and comprehension of complex ideas and perspectives.",
+    "keywords": ["comprehension", "empathy", "insight", "awareness", "sympathy"]
+  },
+  {
+    "system_name": "harmony",
+    "_id": "6c7b6b73-cf16-4d0b-9439-d1e828a10b81",
+    "title": "Harmony",
+    "description": "Unity, coherence, and compatibility in relationships and environments.",
+    "keywords": ["unity", "coherence", "compatibility", "balance", "peace"]
+  },
+  {
+    "system_name": "exploration",
+    "_id": "3d9a9b97-ea09-4d64-b56f-9a24f8828965",
+    "title": "Exploration",
+    "description": "Curiosity, discovery, and pursuit of new knowledge and experiences.",
+    "keywords": ["curiosity", "discovery", "adventure", "investigation", "journey"]
+  },
+  {
+    "system_name": "open-mindedness",
+    "_id": "132f52e5-14c1-4a34-9c87-f87d26b29916",
+    "title": "Open-mindedness",
+    "description": "Willingness to consider new ideas, perspectives, and possibilities.",
+    "keywords": ["flexibility", "tolerance", "acceptance", "broad-mindedness", "receptiveness"]
+  },
+  {
+    "system_name": "faith",
+    "_id": "b163f4ec-ff7c-4aaf-b0a3-7b1712b1ff2f",
+    "title": "Faith",
+    "description": "Trust, belief, and conviction in something greater than oneself.",
+    "keywords": ["belief", "conviction", "trust", "devotion", "loyalty"]
+  }
+]

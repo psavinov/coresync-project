@@ -1,0 +1,11 @@
+Subject: Se cambió tu contraseña de CoreSync
+Hola, {{ name }}:
+
+La contraseña de tu cuenta se cambió el {{ time }}.
+
+Cerramos la sesión en tus otros dispositivos. Si no fuiste tú, restablece tu contraseña ahora.
+
+Restablecer contraseña: {{ link }}
+
+--
+{{ footer_note }}

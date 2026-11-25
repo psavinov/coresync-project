@@ -1,0 +1,32 @@
+from datetime import datetime
+from typing import Optional
+
+from pydantic import Field
+
+from db.model.base import BaseMongoModel, new_id
+from db.model.types import HexColor, Title, Weight
+from util.time_util import utcnow
+
+
+class Value(BaseMongoModel):
+    id: str = Field(default_factory=new_id, alias="_id")
+    user_id: str = Field(...)
+    title: Title = Field(...)
+    custom: bool = Field(default=False)
+    weight: Weight = Field(...)
+    color: HexColor = Field(...)
+    create_date: datetime = Field(default_factory=utcnow)
+    last_modified_date: datetime = Field(default_factory=utcnow)
+
+    class Config:
+        populate_by_name = True
+        json_schema_extra = {"example": {"title": "family", "custom": False, "weight": 1, "color": "#ff0000"}}
+
+
+class ValueUpdate(BaseMongoModel):
+    NON_NULLABLE = frozenset({"title", "custom", "weight", "color"})
+
+    title: Optional[Title] = None
+    custom: Optional[bool] = None
+    weight: Optional[Weight] = None
+    color: Optional[HexColor] = None

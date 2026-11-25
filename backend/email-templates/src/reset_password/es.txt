@@ -1,0 +1,11 @@
+Subject: Restablece tu contraseña de CoreSync
+Hola, {{ name }}:
+
+Recibimos una solicitud para restablecer tu contraseña.
+
+Elegir una contraseña nueva: {{ link }}
+
+El enlace caduca en 1 hora y solo se puede usar una vez. Si no lo pediste, ignora este correo: tu contraseña no cambiará.
+
+--
+{{ footer_note }}

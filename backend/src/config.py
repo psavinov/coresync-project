@@ -1,0 +1,162 @@
+"""Application configuration (BE-22).
+
+Non-secret defaults live in `config.json` (committed). Secrets come from the
+environment, optionally pre-loaded from a git-ignored `backend/.env` file.
+Environment variables always win over both files.
+"""
+import json
+import logging
+import os
+import secrets
+
+log = logging.getLogger(__name__)
+
+SRC_DIR = os.path.dirname(os.path.abspath(__file__))
+BACKEND_DIR = os.path.dirname(SRC_DIR)
+DEFAULTS_FILE = os.path.join(SRC_DIR, "config.json")
+DEFAULT_ENV_FILE = os.path.join(BACKEND_DIR, ".env")
+
+# app.config key -> environment variable
+ENV_VARS = {
+    "mongo_uri": "MONGO_URI",
+    "database_name": "DATABASE_NAME",
+    "dev_mode": "DEV_MODE",
+    "debug": "FLASK_DEBUG",
+    "secret_key": "SECRET_KEY",
+    "altcha_max_number": "ALTCHA_MAX_NUMBER",
+    "google_client_id": "GOOGLE_CLIENT_ID",
+    "cors_origins": "CORS_ORIGINS",
+    "facebook_app_id": "FACEBOOK_APP_ID",
+    "facebook_app_secret": "FACEBOOK_APP_SECRET",
+    "trust_proxy": "TRUST_PROXY",
+    "RATELIMIT_ENABLED": "RATELIMIT_ENABLED",
+    "default_timezone": "DEFAULT_TIMEZONE",
+    "session_max_age_hours": "SESSION_MAX_AGE_HOURS",
+    "mongo_timeout_ms": "MONGO_TIMEOUT_MS",
+    "cookie_secure": "COOKIE_SECURE",
+    "cookie_samesite": "COOKIE_SAMESITE",
+    "cookie_domain": "COOKIE_DOMAIN",
+    "access_token_minutes": "ACCESS_TOKEN_MINUTES",
+    "redis_url": "REDIS_URL",
+    "log_format": "LOG_FORMAT",
+    "password_min_score": "PASSWORD_MIN_SCORE",
+    "email_backend": "EMAIL_BACKEND",
+    "app_base_url": "APP_BASE_URL",
+    "email_from": "EMAIL_FROM",
+    "smtp_host": "SMTP_HOST",
+    "smtp_port": "SMTP_PORT",
+    "smtp_username": "SMTP_USERNAME",
+    "smtp_password": "SMTP_PASSWORD",
+    "smtp_security": "SMTP_SECURITY",
+    "error_alert_email": "ERROR_ALERT_EMAIL",
+    "sourcemap_dir": "SOURCEMAP_DIR",
+    "admin_emails": "ADMIN_EMAILS",
+    "app_version": "APP_VERSION",
+    "analytics_salt_rotation_days": "ANALYTICS_SALT_ROTATION_DAYS",
+    "consent_versions": "CONSENT_VERSIONS",
+}
+BOOL_KEYS = {"dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure"}
+SAMESITE_VALUES = {"Lax", "Strict", "None"}
+MIN_SECRET_KEY_LENGTH = 32
+# Values that were committed to the repository and must never be accepted again.
+LEAKED_SECRETS = {"1234567890", "REMOVED"}
+
+
+class ConfigError(RuntimeError):
+    pass
+
+
+def _parse_bool(value):
+    if isinstance(value, bool):
+        return value
+    return str(value).strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _parse_origins(value):
+    """CORS allow-list from a list or comma-separated string; "*" means any origin (BE-20)."""
+    if isinstance(value, str):
+        value = [part.strip() for part in value.split(",")]
+    origins = [o for o in (value or []) if o]
+    return "*" if "*" in origins or not origins else origins
+
+
+def load_env_file(path):
+    """Minimal KEY=VALUE loader; existing environment variables are never overridden."""
+    if not path or not os.path.isfile(path):
+        return
+    with open(path, encoding="utf-8") as fh:
+        for raw in fh:
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip().removeprefix("export ").strip()
+            value = value.strip().strip('"').strip("'")
+            os.environ.setdefault(key, value)
+
+
+def load_config(environ=None, env_file=None):
+    if environ is None:
+        load_env_file(os.environ.get("CORESYNC_ENV_FILE", DEFAULT_ENV_FILE) if env_file is None else env_file)
+        environ = os.environ
+
+    config = {"dev_mode": False, "debug": False, "trust_proxy": False, "RATELIMIT_ENABLED": True}
+    if os.path.isfile(DEFAULTS_FILE):
+        with open(DEFAULTS_FILE, encoding="utf-8") as fh:
+            config.update(json.load(fh))
+
+    for key, var in ENV_VARS.items():
+        if environ.get(var) not in (None, ""):
+            config[key] = environ[var]
+
+    # Refresh cookie is Secure unless explicitly disabled; dev over plain http needs it off.
+    config.setdefault("cookie_secure", not _parse_bool(config.get("dev_mode", False)))
+    for key in BOOL_KEYS:
+        config[key] = _parse_bool(config.get(key, False))
+    config["cookie_samesite"] = str(config.get("cookie_samesite") or "Lax").capitalize()
+    config["cors_origins"] = _parse_origins(config.get("cors_origins"))
+
+    _validate(config)
+    return config
+
+
+def _validate(config):
+    dev = config["dev_mode"]
+
+    if config.get("secret_key") in LEAKED_SECRETS:
+        if not dev:
+            raise ConfigError("secret_key uses a value that was committed to the repository; rotate it.")
+        log.warning("secret_key uses a leaked value that was committed to the repository; rotate it.")
+
+    secret_key = config.get("secret_key")
+    if not secret_key:
+        if not dev:
+            raise ConfigError("SECRET_KEY is required (>= 32 random characters).")
+        config["secret_key"] = secrets.token_urlsafe(48)
+        log.warning("SECRET_KEY not set: using an ephemeral dev key; tokens will not survive a restart.")
+    elif len(secret_key) < MIN_SECRET_KEY_LENGTH:
+        if not dev:
+            raise ConfigError(f"SECRET_KEY must be at least {MIN_SECRET_KEY_LENGTH} characters.")
+        log.warning("SECRET_KEY is shorter than %s characters.", MIN_SECRET_KEY_LENGTH)
+
+    if config["debug"] and not dev:
+        raise ConfigError("FLASK_DEBUG may only be enabled together with DEV_MODE.")
+
+    if config["cors_origins"] == "*":
+        # Credentialed CORS (refresh cookie) must never be open to every origin.
+        if not dev:
+            raise ConfigError("CORS_ORIGINS must list the frontend origin(s) outside dev mode.")
+        log.warning("CORS allows every origin (dev mode only).")
+
+    if config["cookie_samesite"] not in SAMESITE_VALUES:
+        raise ConfigError("COOKIE_SAMESITE must be Lax, Strict or None.")
+    if config["cookie_samesite"] == "None" and not config["cookie_secure"]:
+        raise ConfigError("COOKIE_SAMESITE=None requires COOKIE_SECURE=true.")
+    if not config["cookie_secure"] and not dev:
+        log.warning("COOKIE_SECURE is off outside dev mode; the refresh cookie can leak over plain HTTP.")
+
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    try:
+        ZoneInfo(config.setdefault("default_timezone", "UTC"))
+    except (ZoneInfoNotFoundError, ValueError):
+        raise ConfigError(f"Unknown DEFAULT_TIMEZONE {config['default_timezone']!r}.")

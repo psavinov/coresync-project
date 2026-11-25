@@ -1,0 +1,88 @@
+// Bootstrap 5.3 from npm, only the parts the app uses (plans/09 §9.2, plans/11 I-09.05).
+// Brand values come from the design tokens (tokens.css): Sass variables are compile-time, so the
+// hex values below mirror tokens.css; a unit test keeps the two in sync. Dark mode arrives with
+// I-09.16 through Bootstrap's colour modes (data-bs-theme).
+
+// 1. Brand: must come before the Bootstrap variables
+$primary: #1565C0;       // --cs-primary
+$success: #15803D;       // --cs-success
+$danger: #C62828;        // --cs-danger
+$info: #0F766E;          // --cs-info
+$warning: #F59E0B;       // --cs-accent (decorative; text uses --cs-warning-text)
+$body-color: #1E293B;    // --cs-text
+$body-secondary-color: #475569;   // --cs-text-muted
+$link-color: #1565C0;
+$link-hover-color: #0D4F9E;   // --cs-primary-hover
+$border-color: #CBD5E1;  // --cs-border
+$input-border-color: #64748B;     // --cs-border-strong (>= 3:1 for form controls, WCAG 1.4.11)
+$border-radius: 0.5rem;
+$enable-shadows: false;
+$enable-negative-margins: false;
+$enable-cssgrid: false;
+$font-family-sans-serif: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-size-base: 1rem;
+$line-height-base: 1.5;
+$headings-line-height: 1.2;
+$headings-font-weight: 600;
+$h1-font-size: 2.25rem;
+$h2-font-size: 1.875rem;
+$h3-font-size: 1.5rem;
+$h4-font-size: 1.25rem;
+$h5-font-size: 1.125rem;
+$h6-font-size: 1rem;
+$small-font-size: 0.875em;
+$font-weight-lighter: 400;
+$font-weight-light: 400;
+
+// 2. Bootstrap
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// Keep only the utility families the app uses (the full set is ~100 KB of CSS).
+$utilities: map-get-multiple($utilities, (
+  "align", "align-items", "align-self", "justify-content", "display", "flex", "flex-direction", "flex-grow",
+  "flex-shrink", "flex-wrap", "order", "gap", "float", "overflow", "position", "top", "start", "end", "bottom",
+  "translate-middle", "z-index", "visibility",
+  "width", "max-width", "height", "max-height", "viewport-width", "viewport-height",
+  "margin", "margin-x", "margin-y", "margin-top", "margin-end", "margin-bottom", "margin-start",
+  "padding", "padding-x", "padding-y", "padding-top", "padding-end", "padding-bottom", "padding-start",
+  "border", "border-top", "border-end", "border-bottom", "border-start", "border-color", "border-width",
+  "border-opacity", "rounded", "rounded-top", "rounded-end", "rounded-bottom", "rounded-start", "shadow",
+  "color", "text-color", "background-color", "bg-opacity", "opacity",
+  "font-family", "font-size", "font-style", "font-weight", "line-height", "text-align", "text-decoration",
+  "text-transform", "white-space", "word-wrap"
+));
+
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/tables";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/dropdown";
+@import "bootstrap/scss/button-group";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/card";
+@import "bootstrap/scss/accordion";
+@import "bootstrap/scss/breadcrumb";
+@import "bootstrap/scss/progress";
+@import "bootstrap/scss/list-group";
+@import "bootstrap/scss/close";
+@import "bootstrap/scss/toasts";
+@import "bootstrap/scss/modal";
+@import "bootstrap/scss/tooltip";
+@import "bootstrap/scss/popover";
+@import "bootstrap/scss/spinners";
+@import "bootstrap/scss/alert";
+@import "bootstrap/scss/badge";
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";

@@ -1,0 +1,19 @@
+<mjml lang="en">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Hi {{ name }},</mj-text>
+        <mj-text>You asked to change your CoreSync email to {{ new_email }}.</mj-text>
+        <mj-text>Confirm it's yours to finish the change.</mj-text>
+        <mj-button href="{{ link }}">Confirm new email</mj-button>
+        <mj-text css-class="muted" font-size="14px">This link expires in 24 hours. If you didn't ask for this, ignore this email: nothing will change.</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

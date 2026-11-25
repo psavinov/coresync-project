@@ -1,0 +1,13 @@
+{
+  "name": "coresync-email-templates",
+  "private": true,
+  "type": "module",
+  "description": "MJML sources for CoreSync emails; compiled HTML is committed to backend/src/email_delivery/compiled (plans/11 I-11.02)",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "devDependencies": {
+    "mjml": "5.4.1"
+  }
+}

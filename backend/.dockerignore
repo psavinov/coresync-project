@@ -1,0 +1,14 @@
+# Keep the build context small and secret-free (plans/11 I-12.01).
+.env
+.env.*
+!.env.example
+.venv
+.git
+.pytest_cache
+.ruff_cache
+.coverage
+htmlcov
+**/__pycache__
+**/*.pyc
+test
+src/frontend

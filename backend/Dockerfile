@@ -1,0 +1,35 @@
+# CoreSync API image (plans/11 I-12.01).
+# Build:  docker build -t coresync-api backend
+# Run:    docker run --rm -p 8000:8000 --env-file backend/.env coresync-api
+# The same image runs the API (default CMD) and, later, the worker/events services
+# with a different command.
+
+FROM python:3.12-slim AS build
+ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+WORKDIR /build
+COPY requirements.txt .
+RUN python -m venv /opt/venv \
+ && /opt/venv/bin/pip install -r requirements.txt
+
+FROM python:3.12-slim AS runtime
+# tzdata: zoneinfo needs the system database for user timezones.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends tzdata \
+ && rm -rf /var/lib/apt/lists/* \
+ && groupadd --system --gid 10001 coresync \
+ && useradd --system --uid 10001 --gid coresync --home-dir /app --shell /usr/sbin/nologin coresync
+ENV PATH="/opt/venv/bin:$PATH" \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HOST=0.0.0.0 \
+    PORT=8000 \
+    GUNICORN_WORKERS=2 \
+    GUNICORN_THREADS=4
+COPY --from=build /opt/venv /opt/venv
+WORKDIR /app/src
+COPY --chown=coresync:coresync src/ /app/src/
+USER coresync
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+  CMD python -c "import os,urllib.request;urllib.request.urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\",\"8000\")}/health/live',timeout=2)" || exit 1
+CMD ["sh", "-c", "exec gunicorn --bind 0.0.0.0:${PORT} --workers ${GUNICORN_WORKERS} --worker-class gthread --threads ${GUNICORN_THREADS} --access-logfile - main:app"]

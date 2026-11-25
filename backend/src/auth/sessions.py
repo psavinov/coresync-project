@@ -1,0 +1,155 @@
+"""Refresh sessions in an httpOnly cookie (plans/03-cookie-session-plan.md).
+
+The browser holds `cs_refresh=<session_id>.<secret>` (HttpOnly, Secure,
+SameSite, Path=/auth). Only sha256(secret) is stored. Every refresh rotates
+the secret. Presenting an already-rotated secret outside a short grace period
+means the cookie was stolen and replayed, so the whole session is revoked.
+"""
+import datetime
+import hashlib
+import hmac
+import logging
+import secrets
+
+from flask import after_this_request, current_app, request
+
+from auth.tokens import AuthError
+from db.connection import get_db
+from db.model.base import new_id
+from util.time_util import utcnow
+
+log = logging.getLogger(__name__)
+
+COOKIE_NAME = "cs_refresh"
+COOKIE_PATH = "/auth"
+CSRF_HEADER = "X-CoreSync-Client"
+# Two tabs may refresh at the same moment with the same cookie; accept the
+# previous secret briefly instead of treating that as replay.
+ROTATION_GRACE = datetime.timedelta(seconds=30)
+
+
+def _hash(secret):
+    return hashlib.sha256(secret.encode("utf-8")).hexdigest()
+
+
+def _max_age():
+    return datetime.timedelta(hours=float(current_app.config.get("session_max_age_hours", 168)))
+
+
+def _schedule_cookie(value, expires_at):
+    """Set (or clear, with value=None) the refresh cookie on the outgoing response."""
+    config = current_app.config
+
+    @after_this_request
+    def apply(response):
+        common = dict(path=COOKIE_PATH, domain=config.get("cookie_domain") or None,
+                      secure=config.get("cookie_secure", True), httponly=True,
+                      samesite=config.get("cookie_samesite", "Lax"))
+        if value is None:
+            response.delete_cookie(COOKIE_NAME, **common)
+        else:
+            max_age = max(int((expires_at - utcnow()).total_seconds()), 0)
+            response.set_cookie(COOKIE_NAME, value, max_age=max_age, **common)
+        return response
+
+
+def clear_cookie():
+    _schedule_cookie(None, None)
+
+
+def create_session(user_doc):
+    """Start a session for the user; sets the cookie and returns the session document."""
+    now = utcnow()
+    secret = secrets.token_urlsafe(32)
+    session = {
+        "_id": new_id(),
+        "user_id": user_doc["_id"],
+        "current_hash": _hash(secret),
+        "previous_hash": None,
+        "rotated_at": None,
+        "created_at": now,
+        "last_used_at": now,
+        "expires_at": now + _max_age(),
+        "user_agent": (request.headers.get("User-Agent") or "")[:200],
+    }
+    get_db().sessions.insert_one(session)
+    _schedule_cookie(f"{session['_id']}.{secret}", session["expires_at"])
+    return session
+
+
+def _parse_cookie():
+    raw = request.cookies.get(COOKIE_NAME, "")
+    session_id, _, secret = raw.partition(".")
+    if not session_id or not secret:
+        return None, None
+    return session_id, secret
+
+
+def rotate_session():
+    """Validate the refresh cookie and rotate it. Returns (user, session). Raises AuthError."""
+    session_id, secret = _parse_cookie()
+    if not session_id:
+        raise AuthError("Not logged in.")
+
+    sessions = get_db().sessions
+    session = sessions.find_one({"_id": session_id})
+    now = utcnow()
+    if session is None or session["expires_at"] <= now:
+        if session is not None:
+            sessions.delete_one({"_id": session_id})
+        clear_cookie()
+        raise AuthError("Session expired, please log in again.")
+
+    presented = _hash(secret)
+    if hmac.compare_digest(presented, session["current_hash"]):
+        new_secret = secrets.token_urlsafe(32)
+        result = sessions.update_one({"_id": session_id, "current_hash": session["current_hash"]}, {"$set": {
+            "previous_hash": session["current_hash"], "current_hash": _hash(new_secret),
+            "rotated_at": now, "last_used_at": now,
+        }})
+        # Lost a race with a concurrent refresh: that response sets the new cookie.
+        if result.modified_count:
+            _schedule_cookie(f"{session_id}.{new_secret}", session["expires_at"])
+    elif (session.get("previous_hash") and hmac.compare_digest(presented, session["previous_hash"])
+          and session.get("rotated_at") and now - session["rotated_at"] <= ROTATION_GRACE):
+        # Concurrent refresh from another tab: the other response carries the new cookie.
+        sessions.update_one({"_id": session_id}, {"$set": {"last_used_at": now}})
+    else:
+        log.warning("Refresh token reuse detected for session %s (user %s); revoking it.",
+                    session_id, session["user_id"])
+        sessions.delete_one({"_id": session_id})
+        clear_cookie()
+        raise AuthError("Session has been revoked, please log in again.")
+
+    user = get_db().users.find_one({"_id": session["user_id"]})
+    if user is None:
+        sessions.delete_one({"_id": session_id})
+        clear_cookie()
+        raise AuthError("Session expired, please log in again.")
+    return user, session
+
+
+def revoke_current_session():
+    session_id, _ = _parse_cookie()
+    if session_id:
+        get_db().sessions.delete_one({"_id": session_id})
+    clear_cookie()
+
+
+def revoke_all_sessions(user_id):
+    get_db().sessions.delete_many({"user_id": user_id})
+
+
+def session_is_active(session_id, user_id):
+    session = get_db().sessions.find_one({"_id": session_id, "user_id": user_id}, {"expires_at": 1})
+    return session is not None and session["expires_at"] > utcnow()
+
+
+def require_same_origin_client():
+    """CSRF defence for cookie-authenticated endpoints. Raises AuthError (-> 403 by caller)."""
+    if not request.headers.get(CSRF_HEADER):
+        raise AuthError(f"Missing {CSRF_HEADER} header.")
+    origin = request.headers.get("Origin")
+    allowed = current_app.config.get("cors_origins", "*")
+    if origin and allowed != "*" and origin not in allowed:
+        raise AuthError("Origin not allowed.")

@@ -1,0 +1,66 @@
+/**
+ * WCAG 2.x contrast for design tokens (plans/11 I-09.01). Used by
+ * `npm run check:contrast` and by a unit test, so a token change that breaks
+ * contrast fails the build.
+ */
+
+/** `--cs-name: #hex;` declarations from a CSS text (only hex values; others are ignored). */
+export function parseTokens(css) {
+  const tokens = {};
+  const re = /--(cs-[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;/g;
+  let match = re.exec(css);
+  while (match) {
+    tokens[match[1]] = match[2];
+    match = re.exec(css);
+  }
+  return tokens;
+}
+
+function channels(hex) {
+  let h = hex.replace('#', '');
+  if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+}
+
+export function luminance(hex) {
+  const [r, g, b] = channels(hex).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+export function contrastRatio(a, b) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+const TEXT = 4.5;      // WCAG 1.4.3 normal text
+const UI = 3;          // WCAG 1.4.11 component boundaries
+
+/** Foreground/background token pairs the UI actually uses, with the minimum ratio. */
+export const PAIRS = [
+  ...['cs-text', 'cs-text-muted', 'cs-primary', 'cs-primary-hover', 'cs-navy', 'cs-accent-text', 'cs-success',
+    'cs-warning-text', 'cs-danger', 'cs-info'].flatMap((fg) => [
+    { fg, bg: 'cs-surface', min: TEXT },
+    { fg, bg: 'cs-bg', min: TEXT },
+  ]),
+  { fg: 'cs-warning-text', bg: 'cs-warning-bg', min: TEXT },
+  { fg: 'cs-primary', bg: 'cs-primary-subtle', min: TEXT },
+  { fg: 'cs-text', bg: 'cs-primary-subtle', min: TEXT },
+  ...['cs-primary', 'cs-primary-hover', 'cs-navy', 'cs-success', 'cs-danger', 'cs-info']
+    .map((bg) => ({ fg: 'cs-on-primary', bg, min: TEXT })),
+  { fg: 'cs-text', bg: 'cs-accent', min: TEXT },
+  { fg: 'cs-text-inverse', bg: 'cs-surface-inverse', min: TEXT },
+  { fg: 'cs-text-inverse-muted', bg: 'cs-surface-inverse', min: TEXT },
+  { fg: 'cs-border-strong', bg: 'cs-surface', min: UI },
+  { fg: 'cs-border-strong', bg: 'cs-bg', min: UI },
+  { fg: 'cs-brand-azure', bg: 'cs-surface', min: UI },     // focus glow
+];
+
+/** [{fg, bg, min, ratio, ok}] for every pair; a missing token is a failure. */
+export function checkPairs(tokens, pairs = PAIRS) {
+  return pairs.map((pair) => {
+    const fg = tokens[pair.fg];
+    const bg = tokens[pair.bg];
+    const ratio = fg && bg ? contrastRatio(fg, bg) : 0;
+    return { ...pair, ratio: Math.round(ratio * 100) / 100, ok: ratio >= pair.min };
+  });
+}

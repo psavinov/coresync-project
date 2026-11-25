@@ -1,0 +1,103 @@
+"""Sliding-window rate limiting for auth endpoints (BE-25, plans/11 I-12.05).
+
+The limiter lives in `app.extensions`, so each app (and each test app) is
+isolated. With `REDIS_URL` set, hits are stored in Redis sorted sets and the
+limit holds across gunicorn workers and hosts; without it, an in-memory
+limiter is used (fine for a single process, e.g. `python main.py`).
+If Redis is unreachable the request is allowed (fail open) and a warning is
+logged, so a cache outage never locks everyone out.
+"""
+import logging
+import threading
+import time
+import uuid
+from collections import defaultdict, deque
+from functools import wraps
+
+from flask import Response, current_app, request
+
+from util.http import error
+
+log = logging.getLogger(__name__)
+
+EXTENSION_KEY = "coresync_rate_limiter"
+MAX_TRACKED_KEYS = 10_000
+
+
+class RateLimiter:
+    def __init__(self, clock=time.monotonic):
+        self._clock = clock
+        self._hits = defaultdict(deque)
+        self._lock = threading.Lock()
+
+    def hit(self, key, limit, window):
+        """Record a hit. Returns 0 if allowed, else seconds until the next slot."""
+        now = self._clock()
+        with self._lock:
+            hits = self._hits[key]
+            while hits and hits[0] <= now - window:
+                hits.popleft()
+            if len(hits) >= limit:
+                return max(1, int(window - (now - hits[0])) + 1)
+            hits.append(now)
+            if len(self._hits) > MAX_TRACKED_KEYS:
+                for stale in [k for k, q in self._hits.items() if not q]:
+                    del self._hits[stale]
+            return 0
+
+
+class RedisRateLimiter:
+    """Same interface as RateLimiter; one sorted set per key, scored by hit time."""
+
+    PREFIX = "ratelimit:"
+
+    def __init__(self, redis_client, clock=time.time):
+        self._redis = redis_client
+        self._clock = clock
+
+    def hit(self, key, limit, window):
+        now = self._clock()
+        name = self.PREFIX + ":".join(str(part) for part in key)
+        member = f"{now:.6f}:{uuid.uuid4().hex[:8]}"
+        try:
+            pipe = self._redis.pipeline()
+            pipe.zremrangebyscore(name, "-inf", now - window)
+            pipe.zadd(name, {member: now})
+            pipe.zcard(name)
+            pipe.expire(name, int(window) + 1)
+            _, _, count, _ = pipe.execute()
+            if count <= limit:
+                return 0
+            # Over the limit: don't count the rejected hit, report when the oldest expires.
+            pipe = self._redis.pipeline()
+            pipe.zrem(name, member)
+            pipe.zrange(name, 0, 0, withscores=True)
+            _, oldest = pipe.execute()
+        except Exception as exc:  # fail open on cache outages
+            log.warning("Rate limiter unavailable (%s); allowing request.", exc.__class__.__name__)
+            return 0
+        oldest_score = oldest[0][1] if oldest else now
+        return max(1, int(window - (now - oldest_score)) + 1)
+
+
+def init_rate_limiter(app):
+    from util.redis_client import get_redis
+    client = get_redis(app)
+    app.extensions[EXTENSION_KEY] = RedisRateLimiter(client) if client is not None else RateLimiter()
+
+
+def rate_limit(limit, per_seconds, scope):
+    """Allow `limit` requests per `per_seconds` per client IP for this endpoint."""
+    def decorator(f):
+        @wraps(f)
+        def wrapped(*args, **kwargs):
+            limiter = current_app.extensions.get(EXTENSION_KEY)
+            if limiter is not None and current_app.config.get("RATELIMIT_ENABLED", True):
+                retry_after = limiter.hit((scope, request.remote_addr), limit, per_seconds)
+                if retry_after:
+                    body, status = error(429, "Too many requests, please try again later.")
+                    return Response(body, status, content_type="application/json; charset=utf-8",
+                                    headers={"Retry-After": str(retry_after)})
+            return f(*args, **kwargs)
+        return wrapped
+    return decorator

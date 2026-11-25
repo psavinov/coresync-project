@@ -1,0 +1,15 @@
+lang: en
+subject: Confirm your email for CoreSync
+
+Hi Ada,
+
+Please confirm your email address to finish setting up your account.
+
+Confirm email: http://localhost:3000/verify-email?token=sample
+
+This link expires in 24 hours. If you didn't sign up for CoreSync, you can ignore this email.
+
+--
+You received this email because you have a CoreSync account.
+
+--- html bytes: 10877 ---

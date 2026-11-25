@@ -1,0 +1,103 @@
+"""Index definitions (plans/11 I-12.07).
+
+Indexes are created by migrations (`migrations/versions/0001_initial_indexes.py`
+and later ones). At runtime the API only *verifies* them and logs what's missing.
+"""
+import logging
+
+from pymongo import ASCENDING, DESCENDING
+
+log = logging.getLogger(__name__)
+
+# (collection, keys, options) as of migration 0001. Later migrations add their own
+# indexes and append them to EXPECTED_INDEXES so the runtime check knows about them.
+INITIAL_INDEXES = [
+    ("users", [("email", ASCENDING)], {"unique": True, "name": "uniq_email"}),  # BE-15
+    ("values", [("user_id", ASCENDING)], {}),
+    ("goals", [("user_id", ASCENDING), ("parent_goal_id", ASCENDING)], {}),
+    ("actions", [("user_id", ASCENDING), ("goal_id", ASCENDING)], {}),
+    ("notifications", [("user_id", ASCENDING), ("action_id", ASCENDING)], {"unique": True}),
+    # BE-10: Mongo deletes skip records once they expire.
+    ("notifications", [("expire_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_expire_at"}),
+    # Refresh sessions (plans/03): looked up by user for logout-all, purged when expired.
+    ("sessions", [("user_id", ASCENDING)], {}),
+    ("sessions", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_session_expiry"}),
+]
+
+# 0002: per-user schedules (I-12.09)
+SCHEDULE_INDEXES = [
+    ("schedules", [("kind", ASCENDING), ("user_id", ASCENDING)], {"unique": True, "name": "uniq_kind_user"}),
+    ("schedules", [("kind", ASCENDING), ("next_run_at", ASCENDING)], {"name": "kind_next_run"}),
+]
+
+# 0003: used ALTCHA challenges expire (I-13.08)
+ALTCHA_INDEXES = [
+    ("altcha_used", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_altcha_used"}),
+]
+
+# 0004: email link tokens (I-11.03)
+EMAIL_TOKEN_INDEXES = [
+    ("email_tokens", [("user_id", ASCENDING), ("purpose", ASCENDING)], {"name": "user_purpose"}),
+    ("email_tokens", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_email_tokens"}),
+]
+
+# 0005: remembered login devices (I-11.05)
+LOGIN_DEVICE_INDEXES = [
+    ("login_devices", [("user_id", ASCENDING)], {"name": "user"}),
+    ("login_devices", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_login_devices"}),
+]
+
+# 0006: grouped error events (I-12.12); groups expire 90 days after the last occurrence
+ERROR_EVENT_INDEXES = [
+    ("error_events", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_error_events"}),
+    ("error_events", [("last_seen", DESCENDING)], {"name": "last_seen"}),
+    ("error_events", [("source", ASCENDING), ("last_seen", DESCENDING)], {"name": "source_last_seen"}),
+]
+
+# 0007: analytics events (I-14.02): kept 13 months; salts deleted after their overlap window
+ANALYTICS_INDEXES = [
+    ("events", [("ts", ASCENDING)], {"expireAfterSeconds": 396 * 24 * 3600, "name": "ttl_events"}),
+    ("events", [("name", ASCENDING), ("ts", ASCENDING)], {"name": "name_ts"}),
+    ("events", [("actor", ASCENDING), ("ts", ASCENDING)], {"name": "actor_ts"}),
+    ("analytics_salts", [("delete_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_analytics_salts"}),
+]
+
+# 0008: profiles split from users (I-05.01): handles are unique case-insensitively
+PROFILE_INDEXES = [
+    ("profiles", [("handle_lc", ASCENDING)], {"unique": True, "name": "uniq_handle_lc"}),
+]
+
+# 0009: consent audit trail (I-05.14): latest record per user and kind
+CONSENT_INDEXES = [
+    ("consents", [("user_id", ASCENDING), ("kind", ASCENDING), ("at", DESCENDING)], {"name": "user_kind_at"}),
+]
+
+EXPECTED_INDEXES = (INITIAL_INDEXES + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
+                    + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
+                    + CONSENT_INDEXES)
+
+
+def create_indexes(db, specs):
+    for collection, keys, options in specs:
+        db[collection].create_index(keys, **options)
+
+
+def missing_indexes(db, specs=None):
+    """Specs whose key pattern doesn't exist on the collection."""
+    missing = []
+    for collection, keys, options in (EXPECTED_INDEXES if specs is None else specs):
+        existing = [list(info["key"]) for info in db[collection].index_information().values()]
+        if [list(k) for k in keys] not in [[list(k) for k in e] for e in existing]:
+            missing.append((collection, keys, options))
+    return missing
+
+
+def verify_indexes(db):
+    """Log (never fail) when expected indexes are missing, e.g. migrations weren't run."""
+    try:
+        missing = missing_indexes(db)
+    except Exception as exc:
+        log.error("Could not verify indexes: %s", exc)
+        return
+    for collection, keys, _ in missing:
+        log.warning("Missing index on %s %s: run `python -m migrations upgrade`.", collection, keys)

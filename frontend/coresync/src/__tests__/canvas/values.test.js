@@ -1,0 +1,287 @@
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import ValueCard from '../../canvas/ValueCard';
+import ValuesDisplay from '../../canvas/ValuesDisplay';
+import ValueEditor from '../../canvas/ValueEditor';
+import ToolbarBreadcrumb from '../../canvas/ToolbarBreadcrumb';
+import CanvasToolbar from '../../canvas/CanvasToolbar';
+import { useAuth } from '../../context/AuthContext';
+import * as valueApi from '../../util/api/value.api';
+import * as reportApi from '../../util/api/report.api';
+import { GOAL, PROFILE, VALUE } from '../../test-utils';
+
+vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+vi.mock('../../util/api/value.api');
+vi.mock('../../util/api/report.api');
+
+const DEFAULTS = [
+  { _id: 'd1', title: 'Family', description: 'The fundamental bond of love' },
+  { _id: 'd2', title: 'Health', description: 'Physical and mental wellbeing' },
+];
+
+beforeEach(() => {
+  useAuth.mockReturnValue({ profile: PROFILE });
+  valueApi.getDefaultValuesAPICall.mockImplementation((ok) => ok(DEFAULTS));
+});
+
+describe('ValueCard', () => {
+  const renderCard = (overrides = {}) => {
+    const props = {
+      value: VALUE, selectedValue: null, setSelectedValue: vi.fn(), updateValue: vi.fn(),
+      deleteValue: vi.fn(), setOpenGoals: vi.fn(), goalsCount: 2,
+      defaultValue: DEFAULTS[0], coordinates: [20, 40], ...overrides,
+    };
+    const utils = render(<ValueCard {...props} />);
+    return { props, ...utils };
+  };
+
+  test('renders title, weight, goal count and position', () => {
+    const { container } = renderCard();
+    expect(screen.getByText('Family')).toBeInTheDocument();
+    expect(screen.getByText('4')).toBeInTheDocument();
+    expect(screen.getByText(/2 goal\(s\)/)).toBeInTheDocument();
+    const node = container.querySelector('.canvas-value-node');
+    expect(node).toHaveStyle({ left: '20px', top: '40px', background: '#ff0000' });
+  });
+
+  test('clicking the card selects the value', () => {
+    const { props, container } = renderCard();
+    userEvent.click(container.querySelector('.canvas-value-node'));
+    expect(props.setSelectedValue).toHaveBeenCalledWith(VALUE);
+  });
+
+  test('already selected value is not re-selected and is highlighted', () => {
+    const { props, container } = renderCard({ selectedValue: VALUE });
+    userEvent.click(container.querySelector('.canvas-value-node'));
+    expect(props.setSelectedValue).not.toHaveBeenCalled();
+    expect(container.querySelector('.canvas-value-node')).toHaveClass('selected-value');
+  });
+
+  test('open-goals icon opens goals without selecting via card click', () => {
+    const { props, container } = renderCard();
+    userEvent.click(container.querySelector('.bi-box-arrow-in-up-right'));
+    expect(props.setOpenGoals).toHaveBeenCalledWith(true);
+    expect(props.setSelectedValue).not.toHaveBeenCalled();
+  });
+
+  test('delete asks for confirmation', () => {
+    vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true);
+    const { props, container } = renderCard();
+    props.deleteValue.mockImplementation((u, v, t, ok) => ok());
+    userEvent.click(container.querySelector('.bi-trash-fill'));
+    expect(props.deleteValue).not.toHaveBeenCalled();
+    userEvent.click(container.querySelector('.bi-trash-fill'));
+    expect(props.deleteValue).toHaveBeenCalledWith('u1', 'v1', 'jwt-token', expect.any(Function), expect.any(Function));
+    expect(props.setSelectedValue).toHaveBeenCalledWith(null);
+  });
+
+  test('delete errors are alerted', () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
+    const { props, container } = renderCard();
+    props.deleteValue.mockImplementation((u, v, t, ok, err) => err({ message: 'Unable to delete value which has associated goals.' }));
+    userEvent.click(container.querySelector('.bi-trash-fill'));
+    expect(alert).toHaveBeenCalledWith('Unable to delete value which has associated goals.');
+  });
+
+  test('edit opens the editor in edit mode', () => {
+    const { container } = renderCard();
+    userEvent.click(container.querySelector('.bi-pencil-fill'));
+    expect(screen.getByDisplayValue('Family')).toHaveAttribute('readonly');
+  });
+
+  test('custom values have no catalogue tooltip icon', () => {
+    const { container } = renderCard({ value: { ...VALUE, custom: true } });
+    expect(container.querySelector('.bi-question-circle')).toBeNull();
+  });
+});
+
+describe('ValuesDisplay', () => {
+  const props = () => ({
+    values: [], goals: [], selectedValue: null, setSelectedValue: vi.fn(), addValue: vi.fn(),
+    updateValue: vi.fn(), deleteValue: vi.fn(), setOpenGoals: vi.fn(),
+  });
+
+  test('empty state offers to create a value', () => {
+    render(<ValuesDisplay {...props()} />);
+    userEvent.click(screen.getByText('create one'));
+    expect(screen.getByText('New Value')).toBeInTheDocument();
+  });
+
+  test('renders one card per value with its goal count', () => {
+    const p = props();
+    p.values = [{ ...VALUE, coordinates: [0, 0] }, { ...VALUE, _id: 'v2', title: 'Health', coordinates: [170, 0] }];
+    p.goals = [GOAL, { ...GOAL, _id: 'g2' }];
+    render(<ValuesDisplay {...p} />);
+    expect(screen.getByText('Family')).toBeInTheDocument();
+    expect(screen.getByText('Health')).toBeInTheDocument();
+    expect(screen.getByText(/2 goal\(s\)/)).toBeInTheDocument();
+    expect(screen.getByText(/0 goal\(s\)/)).toBeInTheDocument();
+  });
+
+  test('opening goals from a card selects that value', () => {
+    const p = props();
+    p.values = [{ ...VALUE, coordinates: [0, 0] }];
+    const { container } = render(<ValuesDisplay {...p} />);
+    userEvent.click(container.querySelector('.bi-box-arrow-in-up-right'));
+    expect(p.setSelectedValue).toHaveBeenCalledWith(expect.objectContaining({ _id: 'v1' }));
+    expect(p.setOpenGoals).toHaveBeenCalledWith(true);
+  });
+});
+
+describe('ValueEditor', () => {
+  const renderEditor = (overrides = {}) => {
+    const props = {
+      setOpen: vi.fn(), currentValues: [], addValue: vi.fn(), updateValue: vi.fn(),
+      setSelectedValue: vi.fn(), ...overrides,
+    };
+    render(<ValueEditor {...props} />);
+    return props;
+  };
+
+  test('loads the default values catalogue', () => {
+    renderEditor();
+    expect(valueApi.getDefaultValuesAPICall).toHaveBeenCalled();
+  });
+
+  test('creates a value picked from the catalogue', async () => {
+    const props = renderEditor();
+    props.addValue.mockImplementation((u, data, t, ok) => ok({ _id: 'new', ...data }));
+    userEvent.type(screen.getByPlaceholderText('Start typing to see available values...'), 'heal');
+    userEvent.click(await screen.findByText('Health'));
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(props.addValue).toHaveBeenCalledWith('u1', expect.objectContaining({ title: 'Health', custom: false, weight: 1, color: '#ffffff' }), 'jwt-token', expect.any(Function), expect.any(Function));
+    expect(props.setSelectedValue).toHaveBeenCalledWith(expect.objectContaining({ _id: 'new' }));
+    expect(props.setOpen).toHaveBeenCalledWith(false);
+  });
+
+  test('catalogue search also matches descriptions', async () => {
+    renderEditor();
+    userEvent.type(screen.getByPlaceholderText('Start typing to see available values...'), 'wellbeing');
+    expect(await screen.findByText('Health')).toBeInTheDocument();
+    expect(screen.queryByText('Family')).toBeNull();
+  });
+
+  test('creates a custom value with weight', () => {
+    const props = renderEditor();
+    userEvent.click(screen.getByText('Add your own'));
+    userEvent.type(screen.getByPlaceholderText('Enter your custom value title...'), 'Curiosity');
+    const range = document.querySelector('input[type=range]');
+    require('@testing-library/react').fireEvent.change(range, { target: { value: '5' } });
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(props.addValue).toHaveBeenCalledWith('u1', expect.objectContaining({ title: 'Curiosity', custom: true, weight: 5 }), 'jwt-token', expect.any(Function), expect.any(Function));
+  });
+
+  test('Save is disabled without a title and for duplicates', () => {
+    renderEditor({ currentValues: [VALUE] });
+    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    userEvent.click(screen.getByText('Add your own'));
+    userEvent.type(screen.getByPlaceholderText('Enter your custom value title...'), 'Family');
+    expect(screen.getByText(/You already have a value with the same title/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+  });
+
+  test('colour is chosen from the swatch picker (I-09.03)', () => {
+    render(<ValueEditor setOpen={vi.fn()} currentValues={[]} addValue={vi.fn()} setSelectedValue={vi.fn()} />);
+    expect(within(screen.getByRole('radiogroup', { name: 'Value colour' })).getAllByRole('radio')).toHaveLength(12);
+    userEvent.click(screen.getByRole('radio', { name: 'Coral' }));
+    expect(screen.getByRole('radio', { name: 'Coral' })).toBeChecked();
+  });
+
+  test('edit mode updates weight/color but keeps the title', () => {
+    const props = renderEditor({ selectedValue: VALUE });
+    props.updateValue.mockImplementation((u, id, data, t, ok) => ok({ ...VALUE, ...data }));
+    expect(screen.getByDisplayValue('Family')).toHaveAttribute('readonly');
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(props.updateValue).toHaveBeenCalledWith('u1', 'v1', { color: '#ff0000', weight: 4, title: 'Family', custom: false }, 'jwt-token', expect.any(Function), expect.any(Function));
+    expect(props.setOpen).toHaveBeenCalledWith(false);
+  });
+
+  test('shows fallback errors on create and update', () => {
+    const props = renderEditor({ selectedValue: VALUE });
+    props.updateValue.mockImplementation((u, id, data, t, ok, err) => err({}));
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(screen.getByText('Unable to update a value, please try again later.')).toBeInTheDocument();
+  });
+
+  test('shows catalogue loading errors', () => {
+    valueApi.getDefaultValuesAPICall.mockImplementation((ok, err) => err({ message: 'offline' }));
+    renderEditor();
+    expect(screen.getByText('offline')).toBeInTheDocument();
+  });
+
+  test('[FE-07] shows the server error message on create', () => {
+    const props = renderEditor();
+    props.addValue.mockImplementation((u, d, t, ok, err) => err({ error: 'Bad Request', message: 'Value already exists' }));
+    userEvent.click(screen.getByText('Add your own'));
+    userEvent.type(screen.getByPlaceholderText('Enter your custom value title...'), 'X');
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(screen.getByText('Value already exists')).toBeInTheDocument();
+  });
+});
+
+describe('ToolbarBreadcrumb', () => {
+  const setters = () => ({ setSelectedValue: vi.fn(), setSelectedGoal: vi.fn(), setOpenGoals: vi.fn(), setOpenActions: vi.fn() });
+
+  test('root level shows only Values', () => {
+    render(<ToolbarBreadcrumb {...setters()} />);
+    expect(screen.getByText('Values')).toBeInTheDocument();
+    expect(screen.queryByText('Goals')).toBeNull();
+  });
+
+  test('value + goals level', () => {
+    render(<ToolbarBreadcrumb {...setters()} selectedValue={VALUE} openGoals />);
+    expect(screen.getByText('Family')).toBeInTheDocument();
+    expect(screen.getByText('Goals')).toBeInTheDocument();
+  });
+
+  test('goal level and navigation', () => {
+    const s = setters();
+    render(<ToolbarBreadcrumb {...s} selectedValue={VALUE} selectedGoal={GOAL} openGoals />);
+    expect(screen.getByText('Weekly dinner')).toBeInTheDocument();
+    userEvent.click(screen.getByText('Goals'));
+    expect(s.setSelectedGoal).toHaveBeenCalledWith(null);
+    userEvent.click(screen.getByText('Family'));
+    expect(s.setOpenGoals).toHaveBeenCalledWith(false);
+    userEvent.click(screen.getByText('Values'));
+    expect(s.setSelectedValue).toHaveBeenCalledWith(null);
+  });
+});
+
+describe('CanvasToolbar', () => {
+  const props = (overrides = {}) => ({
+    selectedValue: null, selectedGoal: null, setOpenGoals: vi.fn(), openGoals: false,
+    setSelectedValue: vi.fn(), setSelectedGoal: vi.fn(), values: [], addValue: vi.fn(),
+    goals: [], addGoal: vi.fn(), updateGoal: vi.fn(), ...overrides,
+  });
+
+  test('"Add value" opens the value editor', () => {
+    render(<CanvasToolbar {...props()} />);
+    userEvent.click(screen.getByText('Actions...'));
+    userEvent.click(screen.getByText('Add value'));
+    expect(screen.getByText('New Value')).toBeInTheDocument();
+  });
+
+  test('"Show goals" is offered once a value is selected', () => {
+    const p = props({ selectedValue: VALUE });
+    render(<CanvasToolbar {...p} />);
+    userEvent.click(screen.getByText('Actions...'));
+    userEvent.click(screen.getByText('Show goals'));
+    expect(p.setOpenGoals).toHaveBeenCalledWith(true);
+  });
+
+  test('"Add goal" and "Add child goal" open the goal editor', () => {
+    render(<CanvasToolbar {...props({ selectedValue: VALUE, openGoals: true, selectedGoal: GOAL })} />);
+    userEvent.click(screen.getByText('Actions...'));
+    userEvent.click(screen.getByText('Add child goal'));
+    expect(screen.getByText('New Goal')).toBeInTheDocument();
+  });
+
+  test('report button opens the report', async () => {
+    reportApi.generateReportAPICall.mockImplementation(() => {});
+    render(<CanvasToolbar {...props()} />);
+    userEvent.click(screen.getByText('My CoreSync Report'));
+    await waitFor(() => expect(screen.getByText(`CoreSync Report for ${PROFILE.name}`)).toBeInTheDocument());
+  });
+});

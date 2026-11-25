@@ -1,0 +1,13 @@
+Subject: Nuevo inicio de sesión en tu cuenta de CoreSync
+Hola, {{ name }}:
+
+Alguien acaba de iniciar sesión en tu cuenta desde un dispositivo nuevo.
+
+Cuándo: {{ time }} · Dispositivo: {{ device }}
+
+Si fuiste tú, no tienes que hacer nada. Si no, cierra esa sesión y cambia tu contraseña.
+
+Revisar sesiones activas: {{ sessions_link }}
+
+--
+{{ footer_note }}

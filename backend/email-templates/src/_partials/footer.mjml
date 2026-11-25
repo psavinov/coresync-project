@@ -1,0 +1,6 @@
+<mj-section padding="8px 0 24px">
+  <mj-column>
+    <mj-divider border-color="#CBD5E1" border-width="1px" />
+    <mj-text css-class="muted" align="center" font-size="13px">{{ footer_note }}</mj-text>
+  </mj-column>
+</mj-section>

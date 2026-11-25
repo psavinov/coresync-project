@@ -1,0 +1,51 @@
+import React, { useEffect, useRef } from 'react';
+import { apiUrl } from '../../util/api/client';
+
+/**
+ * Self-hosted, accessible bot check (plans/11 I-13.08): the ALTCHA widget solves a
+ * small proof-of-work challenge from our own API (`GET /auth/challenge`) in the
+ * background. No third-party requests, no puzzles. `onChange(payload | '')` gets
+ * the solution to send as `altcha` with the form.
+ */
+export default function BotCheck({ onChange }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    import('altcha').catch(() => {});      // registers <altcha-widget>
+    const widget = ref.current;
+    const handle = (event) => {
+      if (cancelled) return;
+      const { state, payload } = event.detail || {};
+      onChange(state === 'verified' && payload ? payload : '');
+    };
+    widget?.addEventListener('statechange', handle);
+    return () => {
+      cancelled = true;
+      widget?.removeEventListener('statechange', handle);
+    };
+  }, [onChange]);
+
+  return (
+    <div className="d-flex justify-content-center mt-4">
+      <altcha-widget
+        ref={ref}
+        challengeurl={apiUrl('/auth/challenge')}
+        auto="onload"
+        hidelogo=""
+        hidefooter=""
+      />
+    </div>
+  );
+}
+
+/** Hidden field people never see or fill in; bots that fill every input reveal themselves. */
+export function Honeypot({ value, onChange }) {
+  return (
+    <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+      <label htmlFor="website">Website</label>
+      <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off"
+        value={value} onChange={(event) => onChange(event.target.value)} />
+    </div>
+  );
+}

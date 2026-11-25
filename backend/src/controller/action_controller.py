@@ -1,0 +1,117 @@
+from analytics import track
+import datetime
+import json
+
+from flask import Blueprint, g
+from pymongo import ReturnDocument
+
+from db.connection import get_db
+from db.model.action import Action, ActionUpdate
+from db.model.base import new_id
+from db.model.notification import Notification, NotificationUpdate
+from decorator.returns_json import returns_json
+from decorator.token_required import token_required
+from util.http import create_body, error, json_body, not_found
+from util.json_util import custom_json_util
+from util.time_util import end_of_day, local_now, local_to_utc, resolve_timezone, utcnow
+
+bp = Blueprint("action", __name__)
+
+END_OF_TIME = datetime.datetime(9999, 12, 31)
+
+
+@bp.route("/users/<user_id>/actions", methods=["POST"])
+@returns_json
+@token_required
+def create_action(user_id):
+    action_json = create_body(user_id)
+
+    # BE-14: the goal must be this user's; the value is always the goal's value.
+    goal = get_db().goals.find_one({"_id": action_json.get("goal_id"), "user_id": user_id})
+    if not goal:
+        return not_found("Goal")
+    if action_json.get("value_id") not in (None, goal["value_id"]):
+        return error(400, "value_id does not match the goal's value.")
+    action_json["value_id"] = goal["value_id"]
+
+    action = Action(**action_json)
+    action_bson = action.to_bson()
+    action_bson["_id"] = action.id
+
+    get_db().actions.insert_one(action_bson)
+    repeat = (action.repeat_rule or "none").replace("-", "") if action.repeat else "none"
+    track("action_created", {"action_id": action.id, "goal_id": action.goal_id, "level": action.type,
+                             "repeat": repeat}, user_id=user_id)
+
+    return action.to_json()
+
+
+@bp.route("/users/<user_id>/actions/<action_id>/notifications", methods=["PATCH"])
+@returns_json
+@token_required
+def update_action_notification(user_id, action_id):
+    # BE-09: only the mode comes from the body; ids come from the (authorised) URL.
+    mode = NotificationUpdate(**json_body()).mode
+    action = get_db().actions.find_one({"_id": action_id, "user_id": user_id})
+    if action is None:
+        return not_found("Action")
+
+    # BE-18: "end of today" / "end of the action's last day" in the user's timezone, stored as UTC.
+    tz = resolve_timezone(g.current_user)
+    if mode == 1:
+        expire_at = local_to_utc(end_of_day(local_now(tz)), tz)
+    else:
+        last_day = action.get("end_date") or action.get("start_date")
+        expire_at = local_to_utc(end_of_day(last_day), tz) if last_day else END_OF_TIME
+    now = utcnow()
+
+    updated_notification = get_db().notifications.find_one_and_update(
+        {"user_id": user_id, "action_id": action_id},
+        {
+            "$set": {"mode": mode, "expire_at": expire_at, "last_modified_date": now},
+            "$setOnInsert": {"_id": new_id(), "create_date": now},
+        },
+        upsert=True,
+        return_document=ReturnDocument.AFTER,
+    )
+
+    return Notification(**updated_notification).to_json()
+
+
+@bp.route("/users/<user_id>/actions/<action_id>", methods=["PATCH"])
+@returns_json
+@token_required
+def update_action(user_id, action_id):
+    update = ActionUpdate(**json_body()).to_update_bson()
+    existing = get_db().actions.find_one({"_id": action_id, "user_id": user_id})
+    if existing is None:
+        return not_found("Action")
+    Action(**{**existing, **update})  # BE-13: the resulting schedule must be valid as a whole
+
+    updated_action = get_db().actions.find_one_and_update(
+        {"_id": action_id, "user_id": user_id}, {"$set": update}, return_document=ReturnDocument.AFTER)
+    if updated_action is None:
+        return not_found("Action")
+
+    return Action(**updated_action).to_json()
+
+
+@bp.route("/users/<user_id>/actions/<action_id>", methods=["DELETE"])
+@returns_json
+@token_required
+def delete_action(user_id, action_id):
+    removed = get_db().actions.find_one_and_delete({"_id": action_id, "user_id": user_id})
+    if removed is None:
+        return not_found("Action")
+    get_db().notifications.delete_many({"action_id": action_id, "user_id": user_id})
+
+    return Action(**removed).to_json()
+
+
+@bp.route("/users/<user_id>/actions", methods=["GET"])
+@returns_json
+@token_required
+def get_actions(user_id):
+    actions = get_db().actions.find({ "user_id": user_id })
+
+    return json.dumps(list(actions), default=custom_json_util)

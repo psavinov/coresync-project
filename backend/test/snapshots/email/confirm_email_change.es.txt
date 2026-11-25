@@ -1,0 +1,17 @@
+lang: es
+subject: Confirma tu nueva dirección de correo
+
+Hola, Ada:
+
+Pediste cambiar tu correo de CoreSync a ada.new@example.com.
+
+Confirma que es tuyo para terminar el cambio.
+
+Confirmar correo nuevo: http://localhost:3000/confirm-email?token=sample
+
+El enlace caduca en 24 horas. Si no lo pediste, ignora este correo: no cambiará nada.
+
+--
+Recibes este correo porque tienes una cuenta de CoreSync.
+
+--- html bytes: 11335 ---

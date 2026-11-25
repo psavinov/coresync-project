@@ -1,0 +1,85 @@
+from analytics import track
+import json
+import re
+
+from flask import Blueprint
+from pymongo import ReturnDocument
+
+from db.connection import get_db
+from db.model.value import Value, ValueUpdate
+from decorator.returns_json import returns_json
+from decorator.token_required import token_required
+from util.http import create_body, error, json_body, not_found
+from util.json_util import custom_json_util
+
+bp = Blueprint("value", __name__)
+
+DUPLICATE_TITLE = "You already have a value with the same title."
+
+
+def title_taken(user_id, title, exclude_id=None):
+    """Case-insensitive per-user uniqueness of value titles (BE-13)."""
+    query = {"user_id": user_id, "title": {"$regex": f"^{re.escape(title)}$", "$options": "i"}}
+    if exclude_id:
+        query["_id"] = {"$ne": exclude_id}
+    return get_db().values.count_documents(query) > 0
+
+
+@bp.route("/users/<user_id>/values", methods=["POST"])
+@returns_json
+@token_required
+def create_value(user_id):
+    value = Value(**create_body(user_id))
+    if title_taken(user_id, value.title):
+        return error(400, DUPLICATE_TITLE)
+    value_bson = value.to_bson()
+    value_bson["_id"] = value.id
+
+    get_db().values.insert_one(value_bson)
+    track("value_created", {"value_id": value.id, "from_template": not value.custom}, user_id=user_id)
+
+    return value.to_json()
+
+
+@bp.route("/users/<user_id>/values/<value_id>", methods=["PATCH"])
+@returns_json
+@token_required
+def update_value(user_id, value_id):
+    update = ValueUpdate(**json_body()).to_update_bson()
+    if "title" in update and title_taken(user_id, update["title"], exclude_id=value_id):
+        return error(400, DUPLICATE_TITLE)
+    updated_value = get_db().values.find_one_and_update(
+        {"_id": value_id, "user_id": user_id}, {"$set": update}, return_document=ReturnDocument.AFTER)
+    if updated_value is None:
+        return not_found("Value")
+
+    return Value(**updated_value).to_json()
+
+
+@bp.route("/users/<user_id>/values/<value_id>", methods=["DELETE"])
+@returns_json
+@token_required
+def delete_value(user_id, value_id):
+    # BE-14: only this user's goals block the delete.
+    if get_db().goals.count_documents({"value_id": value_id, "user_id": user_id}) > 0:
+        return error(400, "Unable to delete value which has associated goals.")
+
+    removed = get_db().values.find_one_and_delete({"_id": value_id, "user_id": user_id})
+    if removed is None:
+        return not_found("Value")
+
+    action_ids = [a["_id"] for a in get_db().actions.find({"value_id": value_id, "user_id": user_id}, {"_id": 1})]
+    if action_ids:
+        get_db().notifications.delete_many({"action_id": {"$in": action_ids}, "user_id": user_id})
+        get_db().actions.delete_many({"_id": {"$in": action_ids}})
+
+    return Value(**removed).to_json()
+
+
+@bp.route("/users/<user_id>/values", methods=["GET"])
+@returns_json
+@token_required
+def get_values(user_id):
+    values = get_db().values.find({ "user_id": user_id })
+
+    return json.dumps(list(values), default=custom_json_util)

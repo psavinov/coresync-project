@@ -1,0 +1,42 @@
+# CoreSync frontend
+
+React 18 SPA built with [Vite](https://vitejs.dev/) and tested with [Vitest](https://vitest.dev/) + React Testing Library.
+(Migrated from Create React App, see `plans/02-frontend-improvement-plan.md`, FE-15/FE-19.)
+
+## Setup
+
+```bash
+npm ci
+source Envs.sh          # REACT_APP_* settings (API URL, Google client id)
+```
+
+| Variable | Purpose |
+|----------|---------|
+| `REACT_APP_CORESYNC_SERVER` | API base URL, e.g. `http://localhost:8000`. Unset = same origin. |
+| `REACT_APP_GOOGLE_CLIENT_ID` | Google OAuth client id |
+| `REACT_APP_SOCIAL_TWITTER` / `_FACEBOOK` / `_INSTAGRAM` / `_LINKEDIN` | Optional social profile URLs (Contact section) |
+
+Variables are read through `import.meta.env` and inlined at build time. Vite also accepts the `VITE_` prefix.
+
+## Scripts
+
+| Command | What it does |
+|---------|--------------|
+| `npm start` / `npm run dev` | Dev server on http://localhost:3000 (the backend's default CORS origin) |
+| `npm run build` | Production build into `build/` |
+| `npm run preview` | Serve the production build on port 3000 |
+| `npm test` | Vitest in watch mode |
+| `npm run test:ci` | Run all tests once |
+| `npm run test:coverage` | Tests + coverage (`coverage/`, thresholds: 90% lines, 85% branches) |
+| `npm run lint` | ESLint (`eslint-config-react-app` rules), zero warnings allowed |
+
+## Wording and translations
+
+Before writing or translating any user-visible text, follow the glossary and tone guide in [`docs/i18n/glossary.md`](../../docs/i18n/glossary.md) (EN · RU · ES terms, tone rules, open decisions).
+
+## Notes
+
+- Source files keep the `.js` extension; `vite.config.js` enables JSX for them.
+- Dates use `date-fns` through `src/util/dates.js`. API values are local ISO strings without an offset.
+- The PDF export library (`html2pdf.js`) is loaded on demand, only when a report is exported.
+- Login state: the access token is kept in memory only, and a reload restores it from the httpOnly refresh cookie (`plans/03-cookie-session-plan.md`).

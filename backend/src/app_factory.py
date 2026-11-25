@@ -1,0 +1,99 @@
+"""Application factory (BE-02).
+
+Controllers expose Blueprints and never import the app object, so the app can
+be created by `python main.py`, `flask --app main run` or `gunicorn main:app`
+without the circular-import double app.
+"""
+import logging
+
+from flask import Flask, Response
+from flask_cors import CORS
+from pydantic import ValidationError
+from werkzeug.exceptions import HTTPException
+from werkzeug.middleware.proxy_fix import ProxyFix
+
+from config import load_config
+from util.error_tracking import capture_exception
+from util.http import error
+from util.logging_setup import configure_logging, init_request_logging
+from util.security_headers import init_security_headers
+from util.rate_limit import init_rate_limiter
+
+log = logging.getLogger(__name__)
+
+
+def _json_response(body_and_status, headers=None):
+    body, status = body_and_status
+    return Response(body, status, content_type="application/json; charset=utf-8", headers=headers)
+
+
+def register_error_handlers(app):
+    """JSON for every error; never leak internals to the client (BE-12/BE-13)."""
+
+    @app.errorhandler(HTTPException)
+    def handle_http_error(exc):
+        return _json_response(error(exc.code, exc.description, exc.name))
+
+    @app.errorhandler(ValidationError)
+    def handle_validation_error(exc):
+        details = "; ".join(
+            f"{'.'.join(str(p) for p in e['loc']) or 'body'}: {e['msg']}" for e in exc.errors())
+        return _json_response(error(400, f"Invalid request: {details}"))
+
+    @app.errorhandler(Exception)
+    def handle_unexpected_error(exc):
+        log.exception("Unhandled error")
+        capture_exception(exc)   # error_events + new-group alert (I-12.12)
+        return _json_response(error(500, "Something went wrong, please try again later."))
+
+
+def create_app(config_overrides=None):
+    app = Flask(__name__)
+    app.config.update(load_config())
+    if config_overrides:
+        app.config.update(config_overrides)
+
+    if app.config.get("trust_proxy"):
+        # Needed for per-IP rate limiting behind a load balancer.
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
+
+    CORS(app, origins=app.config.get("cors_origins", "*"), supports_credentials=True,
+         allow_headers=["Authorization", "Content-Type", "X-Timezone", "X-CoreSync-Client", "X-Request-ID"],
+         expose_headers=["Retry-After", "X-Request-ID"])
+    configure_logging(app.config.get("log_format") or ("text" if app.config.get("dev_mode") else "json"))
+    init_request_logging(app)
+    init_security_headers(app)
+    init_rate_limiter(app)
+    register_error_handlers(app)
+
+    @app.route("/ping")
+    def ping():
+        return "pong"
+
+    from auth.auth_controller import bp as auth_bp
+    from controller.action_controller import bp as action_bp
+    from controller.analytics_controller import bp as analytics_bp
+    from controller.default_value_controller import bp as default_value_bp
+    from controller.error_controller import bp as error_bp
+    from controller.goal_controller import bp as goal_bp
+    from auth.account import bp as account_bp
+    from auth.consents import bp as consents_bp
+    from auth.password_reset import bp as password_reset_bp
+    from auth.verification import bp as verification_bp
+    from controller.health_controller import bp as health_bp
+    from controller.notification_controller import bp as notification_bp
+    from controller.report_controller import bp as report_bp
+    from controller.user_controller import bp as user_bp
+    from controller.value_controller import bp as value_bp
+
+    for blueprint in (auth_bp, user_bp, notification_bp, report_bp, value_bp,
+                      action_bp, default_value_bp, goal_bp, health_bp, verification_bp,
+                      password_reset_bp, account_bp, error_bp, consents_bp,
+                      analytics_bp):
+        app.register_blueprint(blueprint)
+
+    if app.config.get("dev_mode"):
+        from controller.dev_email_controller import bp as dev_email_bp
+        app.register_blueprint(dev_email_bp)
+
+    return app

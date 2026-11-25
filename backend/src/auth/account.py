@@ -1,0 +1,82 @@
+"""Account security endpoints: change password, active sessions (plans/11 I-05.07, I-05.08)."""
+import json
+
+import bcrypt
+from flask import Blueprint, g
+
+from auth.password_reset import set_password
+from auth.tokens import authenticate
+from db.connection import get_db
+from decorator.returns_json import returns_json
+from decorator.token_required import token_required
+from util.http import error, json_body
+from util.passwords import password_problem
+from util.rate_limit import rate_limit
+
+bp = Blueprint("account", __name__)
+
+NO_PASSWORD = "Your account signs in with Google. Use \"Forgot your password?\" to set a password."
+
+
+def _current_session_id():
+    _, claims = authenticate(with_claims=True)
+    return claims.get("sid")
+
+
+@bp.route("/users/<user_id>/password", methods=["POST"])
+@rate_limit(5, 600, "change_password")
+@returns_json
+@token_required
+def change_password(user_id):
+    body = json_body()
+    current, new = body.get("current_password"), body.get("new_password")
+    user = g.current_user
+    if not user.get("password"):
+        return error(400, NO_PASSWORD)
+    if not isinstance(current, str) or not bcrypt.checkpw(current.encode("utf-8")[:72], user["password"].encode()):
+        return error(400, "Your current password is incorrect.")
+    if not isinstance(new, str) or not new:
+        return error(400, "New password is required.")
+    if new == current:
+        return error(400, "Choose a password different from the current one.")
+    problem = password_problem(new, (user.get("name"), user.get("email")))
+    if problem:
+        return error(400, problem)
+
+    session_id = _current_session_id()
+    set_password(user, new, keep_session_id=session_id)
+    # Old access tokens are now invalid; hand this device a fresh one for its session.
+    from auth.auth_controller import session_response
+    session = get_db().sessions.find_one({"_id": session_id}) if session_id else None
+    fresh_user = get_db().users.find_one({"_id": user_id})
+    return session_response(fresh_user, session=session)
+
+
+def _session_json(doc, current_id):
+    return {
+        "id": doc["_id"],
+        "created_at": doc["created_at"].isoformat(),
+        "last_used_at": (doc.get("last_used_at") or doc["created_at"]).isoformat(),
+        "user_agent": doc.get("user_agent") or "",
+        "current": doc["_id"] == current_id,
+    }
+
+
+@bp.route("/users/<user_id>/sessions", methods=["GET"])
+@returns_json
+@token_required
+def list_sessions(user_id):
+    current_id = _current_session_id()
+    docs = get_db().sessions.find({"user_id": user_id}).sort("last_used_at", -1)
+    return json.dumps([_session_json(d, current_id) for d in docs])
+
+
+@bp.route("/users/<user_id>/sessions/<session_id>", methods=["DELETE"])
+@returns_json
+@token_required
+def revoke_session(user_id, session_id):
+    current_id = _current_session_id()
+    result = get_db().sessions.delete_one({"_id": session_id, "user_id": user_id})
+    if not result.deleted_count:
+        return error(404, "Session not found.")
+    return json.dumps({"revoked": session_id, "current": session_id == current_id})

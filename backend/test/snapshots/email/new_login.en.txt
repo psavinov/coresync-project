@@ -1,0 +1,17 @@
+lang: en
+subject: New login to your CoreSync account
+
+Hi Ada,
+
+Your account was just accessed from a new device.
+
+When: 25 Nov 2026, 18:04 (Europe/Madrid) · Device: Firefox on macOS
+
+If this was you, there's nothing to do. If not, log out that session and change your password.
+
+Review active sessions: http://localhost:3000/settings/security
+
+--
+You received this email because you have a CoreSync account.
+
+--- html bytes: 11326 ---

@@ -1,0 +1,49 @@
+"""Email previews for development (plans/11 I-11.02). Registered only when DEV_MODE=true.
+
+    http://localhost:8000/dev/emails                    list of templates
+    http://localhost:8000/dev/emails/<name>?lang=ru     HTML preview (add &format=text for plain text)
+
+Sample parameters come from SAMPLE_PARAMS; any query-string value overrides them.
+"""
+import html as html_lib
+
+from flask import Blueprint, Response, abort, request
+
+from email_delivery.templates import TemplateNotFound, available_templates, render_parts
+
+bp = Blueprint("dev_email", __name__)
+
+SAMPLE_PARAMS = {
+    "verify_email": {"name": "Ada", "link": "http://localhost:3000/verify-email?token=sample"},
+    "reset_password": {"name": "Ada", "link": "http://localhost:3000/reset-password?token=sample"},
+    "confirm_email_change": {"name": "Ada", "new_email": "ada.new@example.com",
+                             "link": "http://localhost:3000/confirm-email?token=sample"},
+    "new_login": {"name": "Ada", "time": "25 Nov 2026, 18:04 (Europe/Madrid)", "device": "Firefox on macOS",
+                  "sessions_link": "http://localhost:3000/settings/security"},
+    "password_changed": {"name": "Ada", "time": "25 Nov 2026, 18:04 (Europe/Madrid)",
+                         "link": "http://localhost:3000/forgot-password"},
+}
+
+
+@bp.route("/dev/emails", methods=["GET"])
+def list_emails():
+    items = "".join(f'<li><a href="/dev/emails/{n}">{n}</a> '
+                    + " ".join(f'<a href="/dev/emails/{n}?lang={lang}">{lang}</a>' for lang in ("en", "ru", "es"))
+                    + "</li>" for n in available_templates())
+    return Response(f"<h1>Email templates</h1><ul>{items}</ul>", content_type="text/html; charset=utf-8")
+
+
+@bp.route("/dev/emails/<name>", methods=["GET"])
+def preview_email(name):
+    if name not in available_templates():
+        abort(404)
+    params = {**SAMPLE_PARAMS.get(name, {}), **{k: v for k, v in request.args.items() if k not in ("lang", "format")}}
+    try:
+        subject, text, html, lang = render_parts(name, request.args.get("lang", "en"), params)
+    except TemplateNotFound:
+        abort(404)
+    if request.args.get("format") == "text" or html is None:
+        return Response(f"Subject: {subject}\n\n{text}", content_type="text/plain; charset=utf-8")
+    banner = (f'<div style="font:13px sans-serif;background:#FEF3C7;padding:8px">Preview · {html_lib.escape(name)} · '
+              f'{lang} · subject: <b>{html_lib.escape(subject)}</b></div>')
+    return Response(banner + html, content_type="text/html; charset=utf-8")

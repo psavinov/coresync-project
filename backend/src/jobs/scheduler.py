@@ -1,0 +1,56 @@
+"""Periodic job scheduler (plans/11 I-12.08): `python -m jobs.scheduler` (run from backend/src).
+
+Declare periodic jobs in PERIODIC_JOBS as (actor, APScheduler cron kwargs). Each tick
+takes a Redis lock keyed by job + fire time, so several scheduler replicas never
+enqueue the same tick twice. Per-user schedules (e.g. "Sunday 18:00 local") don't go
+here; they use the `next_run_at` pattern (I-12.09).
+"""
+import logging
+import os
+
+from jobs import enqueue, maintenance
+
+log = logging.getLogger("jobs.scheduler")
+
+PERIODIC_JOBS = [
+    (maintenance.worker_heartbeat, {"minute": "*/5"}),
+]
+
+
+def tick(actor, fire_key, redis_client=None, lock_seconds=300):
+    """Enqueue `actor` for this tick unless another scheduler already did."""
+    if redis_client is not None:
+        if not redis_client.set(f"schedlock:{actor.actor_name}:{fire_key}", "1", nx=True, ex=lock_seconds):
+            return False
+    enqueue(actor, idempotency_key=f"periodic:{fire_key}")
+    return True
+
+
+def build_scheduler(redis_client=None):
+    from apscheduler.schedulers.blocking import BlockingScheduler
+    from apscheduler.triggers.cron import CronTrigger
+    scheduler = BlockingScheduler(timezone="UTC")
+    for actor, cron in PERIODIC_JOBS:
+        trigger = CronTrigger(**cron, timezone="UTC")
+
+        def fire(actor=actor):
+            import datetime
+            key = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M")
+            if tick(actor, key, redis_client):
+                log.info("enqueued %s for %s", actor.actor_name, key)
+        scheduler.add_job(fire, trigger, id=actor.actor_name, coalesce=True, max_instances=1)
+    return scheduler
+
+
+def main():
+    logging.basicConfig(level=logging.INFO)
+    redis_url = os.environ.get("REDIS_URL")
+    client = None
+    if redis_url:
+        import redis
+        client = redis.Redis.from_url(redis_url)
+    build_scheduler(client).start()
+
+
+if __name__ == "__main__":  # pragma: no cover
+    main()

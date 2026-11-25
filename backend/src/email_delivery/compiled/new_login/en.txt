@@ -1,0 +1,13 @@
+Subject: New login to your CoreSync account
+Hi {{ name }},
+
+Your account was just accessed from a new device.
+
+When: {{ time }} · Device: {{ device }}
+
+If this was you, there's nothing to do. If not, log out that session and change your password.
+
+Review active sessions: {{ sessions_link }}
+
+--
+{{ footer_note }}

@@ -1,0 +1,238 @@
+import { useEffect, useState, useCallback, memo, forwardRef, useRef } from 'react';
+import { useScroll } from '../context/ScrollContext';
+import { useAuth } from '../context/AuthContext';
+import Login from './Login';
+import ProfileBar from './ProfileBar';
+import Signup from './Signup';
+import { OverlayTrigger, Popover, Table, Tooltip } from 'react-bootstrap';
+import { getNotificationsAPICall, setNotificationModeAPICall } from '../util/api/notification.api';
+import Settings from './Settings';
+import { clickable } from '../util/a11y';
+
+const DAY_CHECK_INTERVAL = 60 * 1000;
+
+const todayKey = () => new Date().toDateString();
+
+// Defined once at module level (FE-09): a component created inside render remounts every time.
+// forwardRef + prop spreading lets OverlayTrigger position the popover.
+const NotificationsPopover = forwardRef(function NotificationsPopover({ notifications, onPause, onStop, ...popoverProps }, ref) {
+  return (
+    <Popover id="popover-notifications" ref={ref} {...popoverProps}>
+      <Popover.Header as="h3" className="text-center">Actions for today</Popover.Header>
+      <Popover.Body>
+        {notifications.length > 0 && (
+          <Table striped hover>
+            <tbody>
+              {notifications.map((notification) => (
+                <tr key={notification._id} className="notification-item align-middle">
+                  <td>{notification.summary}</td>
+                  <td className="d-flex">
+                    <OverlayTrigger delay={300} overlay={<Tooltip id={`${notification._id}_pause_tt`}>Don't show today</Tooltip>}>
+                      <i className="bi bi-pause-circle-fill notification-handler"
+                        {...clickable(() => onPause(notification), `Don't show "${notification.summary}" today`)}></i>
+                    </OverlayTrigger>
+                    <OverlayTrigger delay={300} overlay={<Tooltip id={`${notification._id}_disable_tt`}>Don't show again</Tooltip>}>
+                      <i className="bi bi-bell-slash-fill notification-handler"
+                        {...clickable(() => onStop(notification), `Don't show "${notification.summary}" again`)}></i>
+                    </OverlayTrigger>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        )}
+
+        {!notifications.length && (
+          <p className="text-center m-auto">No notifications</p>
+        )}
+      </Popover.Body>
+    </Popover>
+  );
+});
+
+const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen }) {
+  const { scrollToElement, scrollRef, setTargetRef } = useScroll();
+  const { profile, initializing, login, signup } = useAuth();
+  const [openSettings, setOpenSettings] = useState(false);
+
+  const [mobileNavBar, setMobileNavBar] = useState(false);
+  const [activeSection, setActiveSection] = useState(window.location.hash || sectionToOpen || 'main');
+  const [openLogin, setOpenLogin] = useState(false);
+  const [openSignup, setOpenSignup] = useState(false);
+  const [notifications, setNotifications] = useState([]);
+
+  const userId = profile?._id;
+  // Tokens rotate on every refresh; read the latest one without re-subscribing.
+  const tokenRef = useRef(profile?.token);
+  tokenRef.current = profile?.token;
+
+  // Effect to close canvas when user logs out
+  useEffect(() => {
+    if (!profile) {
+      setOpenCanvas(false);
+      setActiveSection("main");
+      setNotifications([]);
+    }
+  }, [profile, setOpenCanvas]);
+
+  const loadNotifications = useCallback(() => {
+    if (!userId || !tokenRef.current) return;
+    getNotificationsAPICall(userId, tokenRef.current, (response) => setNotifications(response || []), () => {});
+  }, [userId]);
+
+  // Load on login, then whenever the tab regains focus or the day changes (FE-09).
+  useEffect(() => {
+    if (!userId) return undefined;
+    loadNotifications();
+    let day = todayKey();
+    const interval = setInterval(() => {
+      if (todayKey() !== day) {
+        day = todayKey();
+        loadNotifications();
+      }
+    }, DAY_CHECK_INTERVAL);
+    window.addEventListener('focus', loadNotifications);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('focus', loadNotifications);
+    };
+  }, [userId, loadNotifications]);
+
+  // Effect to scroll to active section
+  useEffect(() => {
+    if (activeSection) {
+      scrollToElement(activeSection);
+    }
+  }, [activeSection, scrollToElement]);
+
+  // Effect to update active section based on scroll position
+  useEffect(() => {
+    if (scrollRef) {
+      const newSection = scrollRef.getAttribute("id") || "main";
+      if (newSection !== activeSection) {
+        setActiveSection(newSection);
+      }
+
+      // Clear target ref after a delay
+      const timeoutId = setTimeout(() => setTargetRef(null), 1000);
+      return () => clearTimeout(timeoutId);
+    }
+  }, [scrollRef, setTargetRef, activeSection]);
+
+  const scrollToRef = useCallback((section) => {
+    if (openCanvas) {
+      setOpenCanvas(false);
+    }
+    setTargetRef(section);
+    setActiveSection(section);
+  }, [openCanvas, setOpenCanvas, setTargetRef]);
+
+  const handleMenuClick = useCallback((clickHandler, closeNavBar) => {
+    clickHandler();
+    if (closeNavBar) {
+      setMobileNavBar(false);
+    }
+  }, []);
+
+  const removeNotification = (notification) =>
+    setNotifications((prev) => prev.filter((n) => n._id !== notification._id));
+
+  const handlePauseNotification = (notification) => {
+    setNotificationModeAPICall(profile._id, notification._id, 1, profile.token, () => removeNotification(notification), () => {});
+  };
+
+  const handleStopNotification = (notification) => {
+    if (window.confirm(`Are you sure you do not want to get any notifications for the "${notification.summary}" action?`)) {
+      setNotificationModeAPICall(profile._id, notification._id, 2, profile.token, () => removeNotification(notification), () => {});
+    }
+  };
+
+  const handleSetOpenLogin = useCallback((isLogin, isSignup) => {
+    setOpenLogin(isLogin);
+    setOpenSignup(isSignup);
+  }, []);
+
+  const handleSetOpenSignup = useCallback((isSignup, isLogin) => {
+    setOpenSignup(isSignup);
+    setOpenLogin(isLogin);
+  }, []);
+
+  const navItem = (section, label) => (
+    <li>
+      <span
+        className={`lnk nav-link scrollto ${!openCanvas && activeSection === section ? "active" : ""}`}
+        data-hash={section}
+        aria-current={!openCanvas && activeSection === section ? "page" : undefined}
+        {...clickable(() => handleMenuClick(() => scrollToRef(section), true))}
+      >{label}</span>
+    </li>
+  );
+
+  return (
+    <header id="header" className={`fixed-top d-flex align-items-center header-transparent ${(!openCanvas && activeSection !== "main") ? "header-scrolled" : ""}`}>
+      <div className="container d-flex justify-content-between align-items-center">
+
+        <div id="logo">
+          <a href="/">
+          <img src="/img/new_logo_2.png" alt="CoreSync" /></a>
+        </div>
+
+        <nav id="navbar" className={`top-nav navbar ${mobileNavBar ? "navbar-mobile" : ""}`} aria-label="Main">
+          <ul className="top-nav">
+            {navItem("main", "Home")}
+            {navItem("about", "About")}
+            {navItem("contact", "Contact")}
+
+            {!profile && !initializing && (
+              <>
+                <span className={`lnk ${mobileNavBar ? "nav-link" : "btn btn btn-top ms-2"}`} {...clickable(() => handleMenuClick(() => setOpenLogin(true)))}>Login</span>
+                <span className={`lnk ${mobileNavBar ? "nav-link" : "btn btn btn-top ms-1"}`} {...clickable(() => handleMenuClick(() => setOpenSignup(true)))}>Sign Up</span>
+
+                {openLogin && ( <Login setOpenLogin={handleSetOpenLogin} login={login} /> )}
+
+                {openSignup && ( <Signup setOpenSignup={handleSetOpenSignup} signup={signup} /> )}
+              </>
+            )}
+
+            {profile && ( <ProfileBar setOpenCanvas={setOpenCanvas} handleMenuClick={handleMenuClick} setOpenSettings={setOpenSettings} /> )}
+          </ul>
+
+          <i
+            className={`bi mobile-nav-toggle ${mobileNavBar ? "bi-x" : "bi-list"}`}
+            aria-expanded={mobileNavBar}
+            {...clickable(() => setMobileNavBar((prev) => !prev), mobileNavBar ? "Close menu" : "Open menu")}
+          ></i>
+
+          {profile && (
+            <OverlayTrigger
+              placement="bottom"
+              trigger="click"
+              rootClose
+              overlay={<NotificationsPopover notifications={notifications} onPause={handlePauseNotification} onStop={handleStopNotification} />}
+            >
+              <button
+                type="button"
+                className={`btn btn-link p-0 mx-2 notifications-icon position-relative ${mobileNavBar ? "d-none" : "d-inline"}`}
+                aria-label={notifications.length ? `Notifications (${notifications.length})` : "Notifications"}
+              >
+                <i className="bi bi-bell-fill" aria-hidden="true"></i>
+
+                {notifications.length > 0 && (
+                  <div className="notification-count position-absolute top-0 start-100 translate-middle rounded-circle bg-danger">
+                    <i className="bi bi-info-circle" aria-hidden="true"></i>
+                  </div>
+                )}
+              </button>
+            </OverlayTrigger>
+          )}
+        </nav>
+      </div>
+
+      {openSettings && (
+        <Settings setOpenSettings={setOpenSettings}/>
+      )}
+    </header>
+  );
+});
+
+export default Header;

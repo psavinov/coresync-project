@@ -1,0 +1,11 @@
+Subject: Your CoreSync password was changed
+Hi {{ name }},
+
+The password for your account was changed on {{ time }}.
+
+You were logged out on your other devices. If you didn't do this, reset your password now.
+
+Reset password: {{ link }}
+
+--
+{{ footer_note }}

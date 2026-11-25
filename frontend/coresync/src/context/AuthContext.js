@@ -1,0 +1,195 @@
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import {
+  loginAPICall, loginWithGoogleAPICall, logoutAllAPICall, logoutAPICall, profileUpdateAPICall, refreshTokenAPICall,
+  signupAPICall,
+} from '../util/api/user.api';
+import { setUnauthorizedHandler } from '../util/api/client';
+import { setAnalyticsUser } from '../analytics/client';
+
+/**
+ * Session handling (plans/03-cookie-session-plan.md).
+ *
+ * The access token lives in React state only; nothing secret touches web
+ * storage. The long-lived credential is the httpOnly `cs_refresh` cookie, which
+ * JS can't read: on load (and before the access token expires) we call
+ * /auth/refresh and the browser sends the cookie.
+ *
+ * `localStorage[coreSyncHasSession]` is a non-secret hint ("a session probably
+ * exists") so anonymous visitors don't trigger a pointless refresh call, and so
+ * logging out in one tab logs out the others.
+ */
+const AuthContext = createContext();
+
+export const SESSION_HINT_KEY = 'coreSyncHasSession';
+const LEGACY_STORAGE_KEY = 'coreSyncProfile';
+// Used when a token's `exp` can't be read (server default: 15 minutes).
+export const FALLBACK_TOKEN_TTL = 15 * 60 * 1000;
+// Refresh this long before the access token expires.
+export const REFRESH_MARGIN = 2 * 60 * 1000;
+const MIN_REFRESH_DELAY = 30 * 1000;
+
+/** Expiry (ms epoch) from the JWT `exp` claim, or now + fallback TTL. */
+export function tokenExpiry(token, now = Date.now()) {
+  try {
+    const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const { exp } = JSON.parse(atob(payload));
+    if (typeof exp === 'number') return exp * 1000;
+  } catch (e) {
+    // not a JWT we can read: fall through
+  }
+  return now + FALLBACK_TOKEN_TTL;
+}
+
+const storage = {
+  hasHint() {
+    try { return localStorage.getItem(SESSION_HINT_KEY) === '1'; } catch (e) { return false; }
+  },
+  setHint(on) {
+    try {
+      if (on) localStorage.setItem(SESSION_HINT_KEY, '1');
+      else localStorage.removeItem(SESSION_HINT_KEY);
+    } catch (e) {
+      // storage unavailable (private mode): the hint is only an optimisation
+    }
+  },
+  dropLegacy() {
+    try { sessionStorage.removeItem(LEGACY_STORAGE_KEY); } catch (e) { /* ignore */ }
+  },
+};
+
+export const AuthProvider = ({ children }) => {
+  const [session, setSessionState] = useState(null);
+  const [initializing, setInitializing] = useState(storage.hasHint);
+  const refreshTimer = useRef(null);
+  const profile = session?.profile || null;
+
+  const clearTimer = () => {
+    if (refreshTimer.current) {
+      clearTimeout(refreshTimer.current);
+      refreshTimer.current = null;
+    }
+  };
+
+  /** The only place a session is set, so every flow behaves the same. */
+  const setSession = useCallback((data) => {
+    if (!data?.token) {
+      clearTimer();
+      storage.setHint(false);
+      setSessionState(null);
+      return;
+    }
+    storage.setHint(true);
+    setSessionState({ profile: data, expiresAt: tokenExpiry(data.token) });
+  }, []);
+
+  const clearSession = useCallback(() => setSession(null), [setSession]);
+
+  /** Exchange the refresh cookie for a new access token. */
+  const refresh = useCallback(() => new Promise((resolve) => {
+    refreshTokenAPICall(
+      (data) => { setSession(data); resolve(true); },
+      (error) => {
+        // 401/403: no valid cookie any more. Anything else (offline) keeps the hint for a retry.
+        if (error?.status === 401 || error?.status === 403) {
+          clearSession();
+        }
+        resolve(false);
+      });
+  }), [setSession, clearSession]);
+
+  // Restore the session after a reload, using only the httpOnly cookie.
+  useEffect(() => {
+    storage.dropLegacy(); // tokens were kept in sessionStorage before plans/03
+    if (!storage.hasHint()) return;
+    refresh().finally(() => setInitializing(false));
+  }, [refresh]);
+
+  // (Re-)arm the refresh timer whenever the access token changes.
+  useEffect(() => {
+    clearTimer();
+    if (!session) return undefined;
+    const delay = Math.max(session.expiresAt - Date.now() - REFRESH_MARGIN, MIN_REFRESH_DELAY);
+    refreshTimer.current = setTimeout(refresh, delay);
+    return clearTimer;
+  }, [session, refresh]);
+
+  // Identified analytics only for users who consented (I-14.05); everyone else stays anonymous.
+  useEffect(() => {
+    setAnalyticsUser(profile?.analytics_consent ? profile.token : null);
+  }, [profile]);
+
+  // Any 401 from an authenticated API call ends the session.
+  useEffect(() => setUnauthorizedHandler(clearSession), [clearSession]);
+
+  // Returning to the tab: renew an expired or soon-expiring access token from the cookie.
+  useEffect(() => {
+    const onFocus = () => {
+      if (!session || document.hidden) return;
+      if (session.expiresAt - Date.now() < REFRESH_MARGIN) {
+        refresh();
+      }
+    };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, [session, refresh]);
+
+  // Other tabs: logout there logs out here; login there restores the session here.
+  useEffect(() => {
+    const onStorage = (event) => {
+      if (event.key !== SESSION_HINT_KEY) return;
+      if (event.newValue !== '1') {
+        clearTimer();
+        setSessionState(null);
+      } else if (!session) {
+        refresh();
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [session, refresh]);
+
+  const authFlow = useCallback((apiCall) => (args, successCallback, errorCallback) => {
+    apiCall(...args, (data) => {
+      setSession(data);
+      successCallback && successCallback(data);
+    }, (error) => errorCallback && errorCallback(error));
+  }, [setSession]);
+
+  const login = useCallback((email, password, ok, err) => authFlow(loginAPICall)([email, password], ok, err), [authFlow]);
+  const loginWithGoogle = useCallback((credentialResponse, ok, err) => authFlow(loginWithGoogleAPICall)([credentialResponse], ok, err), [authFlow]);
+  const signup = useCallback((userData, ok, err) => authFlow(signupAPICall)([userData], ok, err), [authFlow]);
+
+  const logout = useCallback((callback, { everywhere = false } = {}) => {
+    const done = () => {};
+    if (everywhere && profile?.token) {
+      logoutAllAPICall(profile.token, done, done);
+    } else {
+      logoutAPICall(done, done); // server revokes the session and clears the cookie
+    }
+    clearSession();
+    callback && callback();
+  }, [profile, clearSession]);
+
+  const updateProfile = useCallback((id, token, update, successCallback, errorCallback) => {
+    profileUpdateAPICall(id, token, update, (data) => {
+      const updated = { ...data, token };
+      setSession(updated);
+      successCallback && successCallback(updated);
+    }, (error) => errorCallback && errorCallback(error));
+  }, [setSession]);
+
+  /** Kept for callers that already hold a full profile (incl. token). */
+  const setProfile = useCallback((data) => setSession(data), [setSession]);
+
+  const contextValue = useMemo(() => ({
+    profile, initializing, setProfile, login, logout, updateProfile, signup, loginWithGoogle,
+  }), [profile, initializing, setProfile, login, logout, updateProfile, signup, loginWithGoogle]);
+
+  return (
+    <AuthContext.Provider value={contextValue}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+export const useAuth = () => useContext(AuthContext);

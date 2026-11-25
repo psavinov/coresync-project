@@ -1,0 +1,76 @@
+import { request, utf8ToBase64, withCallbacks } from './client';
+
+export function loginAPICall(email, password, successCallback, errorCallback) {
+  const authorization = `Basic ${utf8ToBase64(`${email}:${password}`)}`;
+  return withCallbacks(request('POST', '/auth/login', { authorization }), successCallback, errorCallback);
+}
+
+export function loginWithGoogleAPICall(credentialResponse, successCallback, errorCallback) {
+  return withCallbacks(request('POST', '/auth/google', { body: credentialResponse }), successCallback, errorCallback);
+}
+
+/** New access token from the httpOnly refresh cookie (the cookie is rotated by the server). */
+export function refreshTokenAPICall(successCallback, errorCallback) {
+  return withCallbacks(request('POST', '/auth/refresh'), successCallback, errorCallback);
+}
+
+/** Ends this browser's session and clears the refresh cookie. */
+export function logoutAPICall(successCallback, errorCallback) {
+  return withCallbacks(request('POST', '/auth/logout'), successCallback, errorCallback);
+}
+
+/** Ends every session of the user on every device. */
+export function logoutAllAPICall(token, successCallback, errorCallback) {
+  return withCallbacks(request('POST', '/auth/logout-all', { token }), successCallback, errorCallback);
+}
+
+export function profileUpdateAPICall(id, token, profileUpdate, successCallback, errorCallback) {
+  return withCallbacks(request('PATCH', `/users/${id}`, { token, body: profileUpdate }), successCallback, errorCallback);
+}
+
+export function signupAPICall(userData, successCallback, errorCallback) {
+  return withCallbacks(request('POST', '/users', { body: userData }), successCallback, errorCallback);
+}
+
+/** Confirms an email address with the token from the emailed link (public, plans/11 I-05.05). */
+export function verifyEmailAPICall(emailToken, successCallback, errorCallback) {
+  return withCallbacks(request('POST', '/auth/verify-email', { body: { token: emailToken } }), successCallback, errorCallback);
+}
+
+/** Sends a new verification link to the logged-in user's address. */
+export function resendVerificationAPICall(token, successCallback, errorCallback) {
+  return withCallbacks(request('POST', '/auth/verify-email/resend', { token }), successCallback, errorCallback);
+}
+
+/** Emails a password-reset link if the address has an account (always "sent", plans/11 I-05.06). */
+export function forgotPasswordAPICall(email, successCallback, errorCallback) {
+  return withCallbacks(request('POST', '/auth/forgot', { body: { email } }), successCallback, errorCallback);
+}
+
+/** Sets a new password with the token from the emailed link. */
+export function resetPasswordAPICall(resetToken, password, successCallback, errorCallback) {
+  return withCallbacks(request('POST', '/auth/reset', { body: { token: resetToken, password } }), successCallback, errorCallback);
+}
+
+/** Changes the password; resolves to a fresh profile + token for this session (plans/11 I-05.07). */
+export function changePasswordAPICall(id, token, currentPassword, newPassword, successCallback, errorCallback) {
+  return withCallbacks(request('POST', `/users/${id}/password`, {
+    token, body: { current_password: currentPassword, new_password: newPassword },
+  }), successCallback, errorCallback);
+}
+
+/** Active sessions of the user, the current one flagged (plans/11 I-05.08). */
+export function getSessionsAPICall(id, token, successCallback, errorCallback) {
+  return withCallbacks(request('GET', `/users/${id}/sessions`, { token }), successCallback, errorCallback);
+}
+
+export function revokeSessionAPICall(id, token, sessionId, successCallback, errorCallback) {
+  return withCallbacks(request('DELETE', `/users/${id}/sessions/${sessionId}`, { token }), successCallback, errorCallback);
+}
+
+/** Records a consent (plans/11 I-05.14); the server stores its current version of the document. */
+export function consentAPICall(id, token, kind, granted, source, successCallback, errorCallback) {
+  return withCallbacks(request('POST', `/users/${id}/consents`, {
+    token, body: { kind, granted, source },
+  }), successCallback, errorCallback);
+}

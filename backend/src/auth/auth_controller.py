@@ -1,0 +1,217 @@
+## Auth routes
+from analytics import track
+import datetime
+import json
+import logging
+
+import bcrypt
+import requests as http_requests
+from flask import Blueprint, current_app, request
+from google.auth.transport import requests as google_requests
+from google.oauth2 import id_token
+
+from auth.sessions import (create_session, require_same_origin_client, revoke_all_sessions,
+                           revoke_current_session, rotate_session)
+from auth.tokens import AuthError, authenticate, issue_token
+from db.connection import get_db
+from db.model.user import User
+from decorator.returns_json import returns_json
+from util.bot_protection import new_challenge
+from util.http import error, json_body
+from util.rate_limit import rate_limit
+from util.users import find_user_by_email
+
+log = logging.getLogger(__name__)
+
+bp = Blueprint("auth", __name__)
+
+GRAPH_API = "https://graph.facebook.com"
+HTTP_TIMEOUT = 5
+# Compared against when the email is unknown so response timing doesn't reveal which emails exist.
+_DUMMY_HASH = bcrypt.hashpw(b"timing-equaliser", bcrypt.gensalt()).decode()
+
+
+def session_response(user_doc, session=None):
+    """Profile + short-lived access token. Starts a cookie session unless one is given.
+
+    A new session means a login: remember the device and alert on unknown ones (I-11.05)."""
+    if session is None:
+        from auth.security_alerts import on_login
+        on_login(user_doc)
+    session = session or create_session(user_doc)
+    user = User(**user_doc)
+    auth_time = session["created_at"].replace(tzinfo=datetime.timezone.utc).timestamp()
+    user.token = issue_token(user_doc, auth_time=auth_time, session_id=session["_id"])
+    return user_json_with_flags(user, user_doc)
+
+
+def user_json_with_flags(user, user_doc):
+    """User JSON plus `consent_required`: legal documents whose new version the user must
+    accept (I-13.10). Every login, refresh, sign-up and profile update carries it, so a
+    version bump reaches every signed-in user within one refresh."""
+    from auth.consents import outdated_consents
+    data = json.loads(user.to_json())
+    data["consent_required"] = outdated_consents(user_doc)
+    return json.dumps(data)
+
+
+# Authenticate using internal users database and return corresponding JWT
+@bp.route("/auth/challenge", methods=["GET"])
+@rate_limit(30, 60, "challenge")
+@returns_json
+def bot_challenge():
+    """ALTCHA proof-of-work challenge for public forms (plans/11 I-13.08)."""
+    return json.dumps(new_challenge())
+
+
+@bp.route("/auth/login", methods=["POST"])
+@rate_limit(10, 60, "login")
+@returns_json
+def login():
+    credentials = request.authorization
+    if not credentials or not credentials.username or credentials.password is None:
+        return error(401, "Invalid credentials.")
+    if len(credentials.password.encode("utf-8")) > 72:  # bcrypt refuses longer input
+        return error(401, "Invalid credentials.")
+
+    user = find_user_by_email(credentials.username)
+    hashed = (user or {}).get("password")
+    password_ok = bcrypt.checkpw(credentials.password.encode("utf-8"), (hashed or _DUMMY_HASH).encode("utf-8"))
+    if user is None or not hashed or not password_ok:
+        return error(401, "Invalid credentials.")
+
+    track("user_logged_in", {"method": "password"}, user_id=user["_id"], locale=user.get("language"))
+    return session_response(user)
+
+
+@bp.route("/auth/refresh", methods=["POST"])
+@rate_limit(30, 60, "refresh")
+@returns_json
+def refresh():
+    """Rotate the httpOnly refresh cookie and return a fresh access token."""
+    try:
+        require_same_origin_client()
+    except AuthError as exc:
+        return error(403, str(exc))
+    try:
+        user, session = rotate_session()
+    except AuthError as exc:
+        return error(401, str(exc))
+    return session_response(user, session)
+
+
+@bp.route("/auth/logout", methods=["POST"])
+@returns_json
+def logout():
+    """End this browser's session (cookie + its access tokens)."""
+    try:
+        require_same_origin_client()
+    except AuthError as exc:
+        return error(403, str(exc))
+    revoke_current_session()
+    return json.dumps({"message": "Logged out."})
+
+
+@bp.route("/auth/logout-all", methods=["POST"])
+@returns_json
+def logout_all():
+    """End every session of the user on every device."""
+    try:
+        require_same_origin_client()
+        user = authenticate()
+    except AuthError as exc:
+        return error(401, str(exc))
+    get_db().users.update_one({"_id": user["_id"]}, {"$inc": {"token_version": 1}})
+    revoke_all_sessions(user["_id"])
+    revoke_current_session()
+    return json.dumps({"message": "Logged out everywhere."})
+
+
+# Authenticate using Google OAuth and return corresponding JWT
+@bp.route("/auth/google", methods=["POST"])
+@rate_limit(10, 60, "google")
+@returns_json
+def google():
+    credential = json_body().get("credential")
+    if not isinstance(credential, str) or not credential:
+        return error(400, "Google credential is required.")
+
+    try:
+        google_user = id_token.verify_oauth2_token(credential, google_requests.Request(), current_app.config["google_client_id"])
+    except ValueError:
+        return error(401, "Invalid Google credential.")
+
+    if not google_user.get("email_verified"):
+        return error(401, "Google account email is not verified.")
+
+    user = find_user_by_email(google_user.get("email"))
+    if not user:
+        return error(404, "User not found. Please sign up first.", "Not Found.")
+
+    update = {"$set": {"source": "google", "email_verified": True}}
+    if not user.get("email_verified") and user.get("password"):
+        # BE-15 account pre-hijacking: Google just proved who owns this email, so a
+        # password set by an unverified signup can't be trusted. Revoke it and every
+        # session issued with it.
+        log.warning("Verified Google login took over unverified account %s; password revoked.", user["_id"])
+        update["$set"]["password"] = None
+        update["$inc"] = {"token_version": 1}
+        revoke_all_sessions(user["_id"])
+
+    get_db().users.update_one({"_id": user["_id"]}, update)
+    track("user_logged_in", {"method": "google"}, user_id=user["_id"], locale=user.get("language"))
+    return session_response(get_db().users.find_one({"_id": user["_id"]}))
+
+
+def _verify_facebook_token(access_token):
+    """True if the token is valid *and* was issued to our Facebook app (BE-15)."""
+    app_id = current_app.config.get("facebook_app_id")
+    app_secret = current_app.config.get("facebook_app_secret")
+    response = http_requests.get(
+        f"{GRAPH_API}/debug_token",
+        params={"input_token": access_token, "access_token": f"{app_id}|{app_secret}"},
+        timeout=HTTP_TIMEOUT,
+    )
+    if response.status_code != 200:
+        return False
+    data = response.json().get("data") or {}
+    return bool(data.get("is_valid")) and str(data.get("app_id")) == str(app_id)
+
+
+@bp.route("/auth/fb", methods=["POST"])
+@rate_limit(10, 60, "facebook")
+@returns_json
+def fb():
+    if not current_app.config.get("facebook_app_id") or not current_app.config.get("facebook_app_secret"):
+        return error(503, "Facebook login is not configured.")
+
+    access_token = json_body().get("access_token")
+    if not isinstance(access_token, str) or not access_token:
+        return error(400, "Facebook access token is required.")
+
+    try:
+        if not _verify_facebook_token(access_token):
+            return error(401, "Invalid Facebook token.")
+        fb_response = http_requests.get(
+            f"{GRAPH_API}/me",
+            params={"fields": "email,name", "access_token": access_token},
+            timeout=HTTP_TIMEOUT,
+        )
+    except http_requests.RequestException:
+        log.exception("Facebook Graph API unavailable")
+        return error(503, "Facebook login is temporarily unavailable.")
+
+    if fb_response.status_code != 200:
+        return error(401, "Invalid Facebook token.")
+
+    email = fb_response.json().get("email")
+    if not email:
+        return error(400, "Your Facebook account did not share an email address.")
+
+    user = find_user_by_email(email)
+    if not user:
+        return error(404, "User not found. Please sign up first.", "Not Found.")
+
+    get_db().users.update_one({"_id": user["_id"]}, {"$set": {"source": "facebook"}})
+    track("user_logged_in", {"method": "facebook"}, user_id=user["_id"], locale=user.get("language"))
+    return session_response(get_db().users.find_one({"_id": user["_id"]}))

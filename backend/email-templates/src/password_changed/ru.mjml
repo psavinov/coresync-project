@@ -1,0 +1,18 @@
+<mjml lang="ru">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Здравствуйте, {{ name }}!</mj-text>
+        <mj-text>Пароль вашего аккаунта был изменён {{ time }}.</mj-text>
+        <mj-text>Мы завершили сеансы на других устройствах. Если это были не вы, сразу сбросьте пароль.</mj-text>
+        <mj-button href="{{ link }}">Сбросить пароль</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

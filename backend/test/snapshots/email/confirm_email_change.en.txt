@@ -1,0 +1,17 @@
+lang: en
+subject: Confirm your new email address
+
+Hi Ada,
+
+You asked to change your CoreSync email to ada.new@example.com.
+
+Confirm it's yours to finish the change.
+
+Confirm new email: http://localhost:3000/confirm-email?token=sample
+
+This link expires in 24 hours. If you didn't ask for this, ignore this email: nothing will change.
+
+--
+You received this email because you have a CoreSync account.
+
+--- html bytes: 11327 ---

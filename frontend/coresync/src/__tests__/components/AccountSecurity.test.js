@@ -1,0 +1,80 @@
+import React from 'react';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { ChangePasswordForm, SessionsList } from '../../components/AccountSecurity';
+import { useAuth } from '../../context/AuthContext';
+import { jsonResponse, PROFILE } from '../../test-utils';
+
+vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+
+const SESSIONS = [
+  { id: 's1', current: true, user_agent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) Gecko/20100101 Firefox/133.0', last_used_at: '2026-11-25T10:00:00', created_at: '2026-11-20T10:00:00' },
+  { id: 's2', current: false, user_agent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1', last_used_at: '2026-11-24T10:00:00', created_at: '2026-11-19T10:00:00' },
+];
+
+describe('ChangePasswordForm (I-05.07)', () => {
+  test('changes the password and stores the fresh token', async () => {
+    const setProfile = vi.fn();
+    useAuth.mockReturnValue({ profile: PROFILE, setProfile });
+    fetch.mockReturnValue(jsonResponse({ ...PROFILE, token: 'new-token' }));
+    render(<ChangePasswordForm />);
+    userEvent.type(screen.getByLabelText('Current password'), 'old-password');
+    userEvent.type(screen.getByLabelText('New password'), 'brand-New-passphrase-7');
+    userEvent.type(screen.getByLabelText('Confirm new password'), 'brand-New-passphrase-7');
+    userEvent.click(screen.getByRole('button', { name: 'Change password' }));
+    expect(await screen.findByText(/Password changed/)).toBeInTheDocument();
+    expect(setProfile).toHaveBeenCalledWith(expect.objectContaining({ token: 'new-token' }));
+    const [url, init] = fetch.mock.calls[0];
+    expect(url).toBe('http://api.test/users/u1/password');
+    expect(JSON.parse(init.body)).toEqual({ current_password: 'old-password', new_password: 'brand-New-passphrase-7' });
+  });
+
+  test('mismatch and server errors', async () => {
+    useAuth.mockReturnValue({ profile: PROFILE, setProfile: vi.fn() });
+    render(<ChangePasswordForm />);
+    userEvent.type(screen.getByLabelText('Current password'), 'x');
+    userEvent.type(screen.getByLabelText('New password'), 'brand-New-passphrase-7');
+    userEvent.type(screen.getByLabelText('Confirm new password'), 'nope');
+    userEvent.click(screen.getByRole('button', { name: 'Change password' }));
+    expect(screen.getByText('Passwords do not match.')).toBeInTheDocument();
+    fetch.mockReturnValue(jsonResponse({ error: 'Bad Request', message: 'Your current password is incorrect.' }, { ok: false, status: 400 }));
+    userEvent.clear(screen.getByLabelText('Confirm new password'));
+    userEvent.type(screen.getByLabelText('Confirm new password'), 'brand-New-passphrase-7');
+    userEvent.click(screen.getByRole('button', { name: 'Change password' }));
+    expect(await screen.findByText('Your current password is incorrect.')).toBeInTheDocument();
+  });
+});
+
+describe('SessionsList (I-05.08)', () => {
+  test('lists sessions with readable device names and revokes another one', async () => {
+    const logout = vi.fn();
+    useAuth.mockReturnValue({ profile: PROFILE, logout });
+    fetch.mockReturnValueOnce(jsonResponse(SESSIONS))
+      .mockReturnValueOnce(jsonResponse({ revoked: 's2', current: false }))
+      .mockReturnValueOnce(jsonResponse([SESSIONS[0]]));
+    render(<SessionsList />);
+    expect(await screen.findByText('Firefox on macOS')).toBeInTheDocument();
+    expect(screen.getByText('Safari on iOS')).toBeInTheDocument();
+    expect(screen.getByText('This device')).toBeInTheDocument();
+    userEvent.click(screen.getAllByRole('button', { name: 'Log out' })[1]);
+    await waitFor(() => expect(screen.queryByText('Safari on iOS')).toBeNull());
+    expect(fetch.mock.calls[1][0]).toBe('http://api.test/users/u1/sessions/s2');
+    expect(logout).not.toHaveBeenCalled();
+  });
+
+  test('revoking this device logs out', async () => {
+    const logout = vi.fn();
+    useAuth.mockReturnValue({ profile: PROFILE, logout });
+    fetch.mockReturnValueOnce(jsonResponse([SESSIONS[0]])).mockReturnValueOnce(jsonResponse({ revoked: 's1', current: true }));
+    render(<SessionsList />);
+    userEvent.click(await screen.findByRole('button', { name: 'Log out' }));
+    await waitFor(() => expect(logout).toHaveBeenCalled());
+  });
+
+  test('load error', async () => {
+    useAuth.mockReturnValue({ profile: PROFILE, logout: vi.fn() });
+    fetch.mockReturnValue(jsonResponse({ error: 'Internal Server Error', message: 'boom' }, { ok: false, status: 500 }));
+    render(<SessionsList />);
+    expect(await screen.findByText('boom')).toBeInTheDocument();
+  });
+});

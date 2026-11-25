@@ -1,0 +1,90 @@
+/*
+ * CoreSync design tokens, light theme (plans/09 §9.3, plans/11 I-09.01).
+ *
+ * Every colour in the app comes from here. Text tokens are >= 4.5:1 on the
+ * backgrounds they're used on; `npm run check:contrast` (and a unit test) verify
+ * the pairs listed in src/styles/contrast.js. Decorative tokens (azure, accent,
+ * border) must never be used for text.
+ * Dark theme values come with I-09.16 ([data-bs-theme="dark"]).
+ */
+:root {
+  /* Brand */
+  --cs-brand-azure: #0A94F5;        /* decorative only: logo, illustrations, focus glow (3.2:1) */
+  --cs-primary: #1565C0;            /* buttons, links, active nav; white text on it 5.75:1 */
+  --cs-primary-hover: #0D4F9E;
+  --cs-primary-subtle: #E3F0FD;     /* tinted backgrounds behind primary text */
+  --cs-navy: #00508A;               /* heading accents, header background */
+  --cs-on-primary: #FFFFFF;         /* text/icons on primary, navy, danger, success */
+
+  /* Accent (the logo star) */
+  --cs-accent: #F59E0B;             /* decorative: achievement star, streaks; dark text on it */
+  --cs-accent-text: #B45309;        /* accent-coloured text on white */
+
+  /* Status (always with an icon + text, WCAG 1.4.1) */
+  --cs-success: #15803D;
+  --cs-warning-text: #92400E;
+  --cs-warning-bg: #FEF3C7;
+  --cs-danger: #C62828;
+  --cs-info: #0F766E;
+
+  /* Text */
+  --cs-text: #1E293B;
+  --cs-text-muted: #475569;
+  --cs-text-inverse: #FFFFFF;       /* on --cs-surface-inverse and photo overlays */
+  --cs-text-inverse-muted: #CBD5E1;
+
+  /* Surfaces and borders */
+  --cs-bg: #F8FAFC;
+  --cs-surface: #FFFFFF;
+  --cs-surface-inverse: #1E293B;    /* footer, back-to-top, dark bands */
+  --cs-border: #CBD5E1;             /* decorative dividers only (1.48:1) */
+  --cs-border-strong: #64748B;      /* form-control and component boundaries (>= 3:1) */
+  --cs-white: #FFFFFF;
+  --cs-overlay: rgba(15, 23, 42, 0.6);         /* photo / modal scrims */
+  --cs-overlay-strong: rgba(15, 23, 42, 0.9);
+
+  /* Focus: 1px white inner ring + 3px azure glow, visible on light and coloured cards */
+  --cs-focus-ring: 0 0 0 1px #FFFFFF, 0 0 0 4px #0A94F5;
+
+  /* Typography: Inter Variable self-hosted (fonts.css) with Cyrillic; system fonts as fallback */
+  --cs-font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --cs-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Scale: 16px base, ratio 1.25 (rem) */
+  --cs-text-sm: 0.875rem;
+  --cs-text-base: 1rem;
+  --cs-text-md: 1.125rem;
+  --cs-text-lg: 1.25rem;
+  --cs-text-xl: 1.5rem;
+  --cs-text-2xl: 1.875rem;
+  --cs-text-3xl: 2.25rem;
+  --cs-leading-body: 1.5;
+  --cs-leading-heading: 1.2;
+
+  /* Spacing (4px grid) */
+  --cs-space-1: 0.25rem;
+  --cs-space-2: 0.5rem;
+  --cs-space-3: 0.75rem;
+  --cs-space-4: 1rem;
+  --cs-space-5: 1.5rem;
+  --cs-space-6: 2rem;
+  --cs-space-7: 3rem;
+
+  /* Radius */
+  --cs-radius-sm: 4px;
+  --cs-radius-md: 8px;
+  --cs-radius-lg: 12px;
+  --cs-radius-pill: 999px;
+
+  /* Shadows */
+  --cs-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --cs-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.12);
+  --cs-shadow-lg: 0 0 30px rgba(15, 23, 42, 0.16);
+
+  /* Bootstrap (static CSS until I-09.05): body text, background and links follow the tokens */
+  --bs-body-color: var(--cs-text);
+  --bs-body-bg: var(--cs-surface);
+  --bs-link-color: var(--cs-primary);
+  --bs-link-color-rgb: 21, 101, 192;
+  --bs-link-hover-color: var(--cs-primary-hover);
+  --bs-link-hover-color-rgb: 13, 79, 158;
+}

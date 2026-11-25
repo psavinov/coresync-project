@@ -1,0 +1,60 @@
+from datetime import datetime
+from typing import Optional
+
+from pydantic import Field, model_validator
+
+from db.model.base import BaseMongoModel, new_id
+from db.model.types import ActionType, LongText, RepeatRule
+from util.time_util import utcnow
+
+
+def _check_schedule(model):
+    if model.repeat and not model.repeat_rule:
+        raise ValueError("repeat_rule is required for repeating actions")
+    if model.repeat and model.start_date and model.end_date and model.end_date.date() < model.start_date.date():
+        raise ValueError("end_date must not be before start_date")
+    return model
+
+
+class Action(BaseMongoModel):
+    id: str = Field(default_factory=new_id, alias="_id")
+    user_id: str = Field(...)
+    goal_id: str = Field(...)
+    value_id: str = Field(...)
+    summary: LongText = Field(..., min_length=1)
+    repeat: bool = Field(default=False)
+    notify: bool = Field(default=False)
+    google: bool = Field(default=False)
+    type: ActionType = Field(...)
+    # User's local wall-clock times (see util/time_util.py).
+    start_date: Optional[datetime] = None
+    end_date: Optional[datetime] = None
+    repeat_rule: Optional[RepeatRule] = None
+    create_date: datetime = Field(default_factory=utcnow)
+    last_modified_date: datetime = Field(default_factory=utcnow)
+
+    @model_validator(mode="after")
+    def _schedule(self):
+        return _check_schedule(self)
+
+    class Config:
+        populate_by_name = True
+        json_schema_extra = {"example": {"summary": "Earn money", "goal_id": "066de609", "type": "min"}}
+
+
+class ActionUpdate(BaseMongoModel):
+    NON_NULLABLE = frozenset({"summary", "repeat", "notify"})
+
+    summary: Optional[LongText] = Field(default=None, min_length=1)
+    repeat: Optional[bool] = None
+    notify: Optional[bool] = None
+    start_date: Optional[datetime] = None
+    end_date: Optional[datetime] = None
+    repeat_rule: Optional[RepeatRule] = None
+
+    @model_validator(mode="after")
+    def _date_order(self):
+        # The full schedule is re-validated on the merged document in the controller.
+        if self.start_date and self.end_date and self.repeat and self.end_date.date() < self.start_date.date():
+            raise ValueError("end_date must not be before start_date")
+        return self

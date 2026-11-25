@@ -1,0 +1,234 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import Login from '../../components/Login';
+import Signup from '../../components/Signup';
+import { useAuth } from '../../context/AuthContext';
+import { PROFILE } from '../../test-utils';
+import * as googleOAuth from '@react-oauth/google'; // mocked in setupTests.js
+
+vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+
+let auth;
+beforeEach(() => {
+  auth = { login: vi.fn(), loginWithGoogle: vi.fn(), setProfile: vi.fn(), profile: null };
+  useAuth.mockReturnValue(auth);
+});
+
+describe('Login', () => {
+  const renderLogin = () => {
+    const setOpenLogin = vi.fn();
+    render(<Login setOpenLogin={setOpenLogin} />);
+    return setOpenLogin;
+  };
+
+  const fill = () => {
+    userEvent.type(screen.getByPlaceholderText('Email'), 'ada@example.com');
+    userEvent.type(screen.getByPlaceholderText('Password'), 'pw');
+  };
+
+  test('submits credentials and closes on success', () => {
+    auth.login.mockImplementation((e, p, ok) => ok(PROFILE));
+    const setOpenLogin = renderLogin();
+    fill();
+    userEvent.click(screen.getByRole('button', { name: 'Login' }));
+    expect(auth.login).toHaveBeenCalledWith('ada@example.com', 'pw', expect.any(Function), expect.any(Function));
+    expect(setOpenLogin).toHaveBeenCalledWith(false);
+  });
+
+  test('Enter submits the form (once)', () => {
+    renderLogin();
+    fill();
+    userEvent.type(screen.getByPlaceholderText('Password'), '{enter}');
+    expect(auth.login).toHaveBeenCalledTimes(1);
+  });
+
+  test('empty credentials are rejected client-side', () => {
+    renderLogin();
+    userEvent.click(screen.getByRole('button', { name: 'Login' }));
+    expect(screen.getByText('Please enter your email and password.')).toBeInTheDocument();
+    expect(auth.login).not.toHaveBeenCalled();
+  });
+
+  test('Escape closes the dialog', () => {
+    const setOpenLogin = renderLogin();
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    expect(setOpenLogin).toHaveBeenCalledWith(false);
+  });
+
+  test('the dialog is labelled for assistive technology', () => {
+    renderLogin();
+    expect(screen.getByRole('dialog', { name: 'CORESYNC Login' })).toHaveAttribute('aria-modal', 'true');
+  });
+
+  test('shows a spinner while logging in', () => {
+    renderLogin();
+    fill();
+    userEvent.click(screen.getByRole('button', { name: 'Login' }));
+    expect(screen.getByText('Logging in...')).toBeInTheDocument();
+  });
+
+  test('shows a fallback error message', () => {
+    auth.login.mockImplementation((e, p, ok, err) => err({}));
+    renderLogin();
+    fill();
+    userEvent.click(screen.getByRole('button', { name: 'Login' }));
+    expect(screen.getByText('Unable to login, please try again later.')).toBeInTheDocument();
+  });
+
+  test('[FE-07] shows the server error message (reads axios-style error.response.data)', () => {
+    auth.login.mockImplementation((e, p, ok, err) => err({ error: 'Unauthorized', message: 'Invalid credentials.' }));
+    renderLogin();
+    fill();
+    userEvent.click(screen.getByRole('button', { name: 'Login' }));
+    expect(screen.getByText('Invalid credentials.')).toBeInTheDocument();
+  });
+
+  test('switches to signup', () => {
+    const setOpenLogin = renderLogin();
+    userEvent.click(screen.getByText('Sign Up'));
+    expect(setOpenLogin).toHaveBeenCalledWith(false, true);
+  });
+
+  test('close button closes', () => {
+    const setOpenLogin = renderLogin();
+    userEvent.click(screen.getByText('Close'));
+    expect(setOpenLogin).toHaveBeenCalledWith(false);
+  });
+
+  test('Google login forwards the credential and closes on success', () => {
+    auth.loginWithGoogle.mockImplementation((cred, ok) => ok(PROFILE));
+    const setOpenLogin = renderLogin();
+    userEvent.click(screen.getByText('Google success'));
+    expect(auth.loginWithGoogle).toHaveBeenCalledWith({ credential: 'google-credential' }, expect.any(Function), expect.any(Function));
+    expect(setOpenLogin).toHaveBeenCalledWith(false);
+  });
+
+  test('Google login errors are shown', () => {
+    auth.loginWithGoogle.mockImplementation((cred, ok, err) => err({ message: 'User not found. Please sign up first.' }));
+    renderLogin();
+    userEvent.click(screen.getByText('Google success'));
+    expect(screen.getByText('User not found. Please sign up first.')).toBeInTheDocument();
+  });
+
+  test('Google widget failure is shown', () => {
+    renderLogin();
+    userEvent.click(screen.getByText('Google failure'));
+    expect(screen.getByText('Unable to login with Google, please try again later.')).toBeInTheDocument();
+  });
+});
+
+describe('Signup', () => {
+  const renderSignup = () => {
+    const setOpenSignup = vi.fn();
+    const signup = vi.fn();
+    render(<Signup setOpenSignup={setOpenSignup} signup={signup} />);
+    return { setOpenSignup, signup };
+  };
+
+  const fill = ({ password = 'pw123456', confirm = 'pw123456', terms = true } = {}) => {
+    userEvent.type(screen.getByLabelText('Name'), 'Ada');
+    userEvent.type(screen.getByLabelText('Email'), 'ada@example.com');
+    userEvent.type(screen.getByLabelText('Password'), password);
+    userEvent.type(screen.getByLabelText('Confirm password'), confirm);
+    if (terms) userEvent.click(screen.getByLabelText('I agree to the Terms of service and Privacy policy'));
+    userEvent.click(screen.getByText('I am not a robot'));
+  };
+
+  test('rejects mismatching passwords', () => {
+    const { signup } = renderSignup();
+    fill({ confirm: 'other' });
+    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    expect(screen.getByText('Passwords do not match.')).toBeInTheDocument();
+    expect(signup).not.toHaveBeenCalled();
+  });
+
+  test('requires agreeing with terms', () => {
+    const { signup } = renderSignup();
+    fill({ terms: false });
+    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    expect(screen.getByText('You must agree with terms and conditions.')).toBeInTheDocument();
+    expect(signup).not.toHaveBeenCalled();
+  });
+
+  test('submits the form and stores the profile', () => {
+    const { signup, setOpenSignup } = renderSignup();
+    signup.mockImplementation((data, ok) => ok(PROFILE));
+    fill();
+    userEvent.click(screen.getByLabelText('Subscribe to the latest project news'));
+    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    expect(signup).toHaveBeenCalledWith(expect.objectContaining({
+      name: 'Ada', email: 'ada@example.com', password: 'pw123456', date_of_birth: null,
+      agreed_with_terms: true, subscribed_to_news: true, altcha: 'altcha-payload', website: '',
+    }), expect.any(Function), expect.any(Function));
+    expect(auth.setProfile).toHaveBeenCalledWith(PROFILE);
+    expect(setOpenSignup).toHaveBeenCalledWith(false);
+  });
+
+  test('shows signup errors', () => {
+    const { signup } = renderSignup();
+    signup.mockImplementation((data, ok, err) => err({ message: 'User with this email already exists, please login instead.' }));
+    fill();
+    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    expect(screen.getByText('User with this email already exists, please login instead.')).toBeInTheDocument();
+  });
+
+  test('switches to login', () => {
+    const { setOpenSignup } = renderSignup();
+    userEvent.click(screen.getByText('Login'));
+    expect(setOpenSignup).toHaveBeenCalledWith(false, true);
+  });
+
+  test('Google switch prefills name and email from Google', async () => {
+    const google = googleOAuth.__googleLoginTrigger;
+    fetch.mockResolvedValue({ json: () => Promise.resolve({ email: 'g@example.com', name: 'G User' }) });
+    renderSignup();
+    userEvent.click(screen.getByLabelText('Use Google account to signup'));
+    expect(google).toHaveBeenCalled();
+    google.options.onSuccess({ access_token: 'at' });
+    expect(await screen.findByDisplayValue('g@example.com')).toBeDisabled();
+    expect(fetch).toHaveBeenCalledWith('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer at' } });
+  });
+
+  test('[FE-10] does not send today as date of birth when the user left it empty', () => {
+    const { signup } = renderSignup();
+    fill();
+    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    expect(signup.mock.calls[0][0].date_of_birth).toBeNull();
+    expect(signup.mock.calls[0][0]).not.toHaveProperty('source');
+  });
+
+  test('[FE-10] date of birth field has a meaningful placeholder (currently "Email")', () => {
+    renderSignup();
+    expect(screen.getByLabelText('Date of birth')).not.toHaveAttribute('placeholder', 'Email');
+  });
+
+  test.each([
+    [{ email: 'not-an-email' }, 'Please enter a valid email address.'],
+    [{ password: 'short', confirm: 'short' }, 'Password must be at least 8 characters.'],
+    [{ name: '' }, 'Please enter your name.'],
+  ])('client-side validation %#', (override, message) => {
+    const { signup } = renderSignup();
+    const values = { name: 'Ada', email: 'ada@example.com', password: 'pw123456', confirm: 'pw123456', ...override };
+    if (values.name) userEvent.type(screen.getByLabelText('Name'), values.name);
+    userEvent.type(screen.getByLabelText('Email'), values.email);
+    userEvent.type(screen.getByLabelText('Password'), values.password);
+    userEvent.type(screen.getByLabelText('Confirm password'), values.confirm);
+    userEvent.click(screen.getByLabelText('I agree to the Terms of service and Privacy policy'));
+    userEvent.click(screen.getByText('I am not a robot'));
+    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    expect(screen.getByText(message)).toBeInTheDocument();
+    expect(signup).not.toHaveBeenCalled();
+  });
+
+  test('[FE-10/I-13.08] Signup cannot be submitted before the bot check passes', () => {
+    const { signup } = renderSignup();
+    userEvent.type(screen.getByLabelText('Name'), 'Ada');
+    userEvent.type(screen.getByLabelText('Email'), 'ada@example.com');
+    userEvent.type(screen.getByLabelText('Password'), 'pw123456');
+    userEvent.type(screen.getByLabelText('Confirm password'), 'pw123456');
+    userEvent.click(screen.getByLabelText('I agree to the Terms of service and Privacy policy'));
+    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    expect(screen.getByText("Please wait a moment while we check you're not a bot.")).toBeInTheDocument();
+    expect(signup).not.toHaveBeenCalled();
+  });
+});

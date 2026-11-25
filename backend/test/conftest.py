@@ -1,0 +1,118 @@
+"""Shared fixtures for the CoreSync backend test suite.
+
+Configuration comes from the environment (never from backend/.env), the app is
+built once via `main`, and the Mongo database is swapped for an in-memory
+mongomock instance per test.
+"""
+import datetime
+import os
+import sys
+
+import bcrypt
+import jwt
+import mongomock
+import pytest
+
+SRC = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src"))
+if SRC not in sys.path:
+    sys.path.insert(0, SRC)
+
+TEST_ENV = {
+    "CORESYNC_ENV_FILE": os.path.join(SRC, "__no_env_file_in_tests__"),
+    "DEV_MODE": "false",
+    "FLASK_DEBUG": "false",
+    "SECRET_KEY": "test-secret-key-that-is-long-enough-0123456789",
+    "RATELIMIT_ENABLED": "false",  # covered explicitly in test_hardening.py
+    "EMAIL_BACKEND": "memory",     # sent emails land in get_email_sender(APP).outbox
+}
+os.environ.update(TEST_ENV)
+
+import main  # noqa: E402  (builds the app via create_app())
+
+APP = main.app
+SECRET = APP.config["secret_key"]
+
+
+@pytest.fixture
+def app():
+    APP.config.update(TESTING=True)
+    return APP
+
+
+@pytest.fixture
+def db(monkeypatch):
+    """Fresh in-memory database for every app created during the test.
+
+    `MongoClient` is swapped for a mongomock client, so `get_db()` follows the
+    real code path (per-app cache + index creation).
+    """
+    from db import connection
+    client = mongomock.MongoClient()
+    monkeypatch.setattr(connection, "MongoClient", lambda *args, **kwargs: client)
+    APP.extensions.pop(connection.EXTENSION_KEY, None)
+    database = client.get_database(APP.config["database_name"])
+    from migrations import MigrationRunner
+    MigrationRunner(database).upgrade()   # indexes etc., as `python -m migrations upgrade` would
+    yield database
+    APP.extensions.pop(connection.EXTENSION_KEY, None)
+
+
+@pytest.fixture
+def outbox(app):
+    """Emails sent during the test (memory backend), as email.message.EmailMessage objects."""
+    from email_delivery import get_email_sender
+    sender = get_email_sender(app)
+    sender.outbox.clear()
+    yield sender.outbox
+    sender.outbox.clear()
+
+
+@pytest.fixture
+def client(app, db):
+    return app.test_client()
+
+
+def make_token(user_id, minutes=45, secret=SECRET, **extra):
+    payload = {
+        "iss": "VGF",
+        "sub": user_id,
+        "exp": datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=minutes),
+    }
+    payload.update(extra)
+    return jwt.encode(payload, secret, "HS256")
+
+
+def auth(user_id, **kwargs):
+    return {"Authorization": f"Bearer {make_token(user_id, **kwargs)}"}
+
+
+def insert_user(db, user_id="u1", email="user@example.com", password="secret123", **overrides):
+    doc = {
+        "_id": user_id,
+        "name": "Test User",
+        "email": email,
+        "source": "CORESYNC",
+        "password": bcrypt.hashpw(password.encode(), bcrypt.gensalt(rounds=4)).decode(),
+        "agreed_with_terms": True,
+        "subscribed_to_news": False,
+        "create_date": datetime.datetime(2024, 1, 1),
+        "last_modified_date": datetime.datetime(2024, 1, 1),
+    }
+    doc.update(overrides)
+    db.users.insert_one(doc)
+    return doc
+
+
+@pytest.fixture
+def user(db):
+    return insert_user(db)
+
+
+@pytest.fixture
+def headers(user):
+    return auth(user["_id"])
+
+
+@pytest.fixture
+def other_user(db):
+    return insert_user(db, user_id="u2", email="other@example.com")

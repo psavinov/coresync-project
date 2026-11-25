@@ -1,0 +1,19 @@
+<mjml lang="es">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Hola, {{ name }}:</mj-text>
+        <mj-text>Alguien acaba de iniciar sesión en tu cuenta desde un dispositivo nuevo.</mj-text>
+        <mj-text>Cuándo: {{ time }} · Dispositivo: {{ device }}</mj-text>
+        <mj-text>Si fuiste tú, no tienes que hacer nada. Si no, cierra esa sesión y cambia tu contraseña.</mj-text>
+        <mj-button href="{{ sessions_link }}">Revisar sesiones activas</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

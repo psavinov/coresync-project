@@ -1,0 +1,5 @@
+"""Imports every job module so `dramatiq jobs.registry` registers all actors."""
+from jobs import maintenance  # noqa: F401
+from email_delivery import outbox  # noqa: F401
+from jobs import alerts  # noqa: F401
+from jobs import analytics  # noqa: F401

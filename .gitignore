@@ -1,0 +1,23 @@
+# Local planning docs (not tracked)
+plans/
+
+# OS / editor
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# LibreOffice lock files
+.~lock.*#

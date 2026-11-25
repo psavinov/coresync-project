@@ -1,0 +1,17 @@
+lang: es
+subject: Nuevo inicio de sesión en tu cuenta de CoreSync
+
+Hola, Ada:
+
+Alguien acaba de iniciar sesión en tu cuenta desde un dispositivo nuevo.
+
+Cuándo: 25 Nov 2026, 18:04 (Europe/Madrid) · Dispositivo: Firefox on macOS
+
+Si fuiste tú, no tienes que hacer nada. Si no, cierra esa sesión y cambia tu contraseña.
+
+Revisar sesiones activas: http://localhost:3000/settings/security
+
+--
+Recibes este correo porque tienes una cuenta de CoreSync.
+
+--- html bytes: 11378 ---

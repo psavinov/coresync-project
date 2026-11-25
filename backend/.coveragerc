@@ -1,0 +1,6 @@
+[run]
+source = src
+omit =
+    src/frontend/*
+[report]
+show_missing = true

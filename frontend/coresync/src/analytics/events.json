@@ -1,0 +1,26 @@
+{
+  "_comment": "Product analytics event schema (plans/11 I-14.01). Canonical copy: backend/src/analytics/events.json; frontend/coresync/src/analytics/events.json must be identical (a backend test checks). Property types: id, key (template/step slug), count, bool, or a list of allowed values. No free text, titles, emails or names ever.",
+  "events": {
+    "user_signed_up": {"source": "server", "props": {"method": ["password", "google", "facebook"]}},
+    "user_logged_in": {"source": "server", "props": {"method": ["password", "google", "facebook"]}},
+    "email_verified": {"source": "server", "props": {}},
+    "value_created": {"source": "server", "props": {"value_id": "id", "from_template": "bool"}},
+    "goal_created": {"source": "server", "props": {"goal_id": "id", "value_id": "id", "has_deadline": "bool", "from_template": "bool", "is_sub_goal": "bool"}},
+    "goal_achieved": {"source": "server", "props": {"goal_id": "id", "value_id": "id"}},
+    "action_created": {"source": "server", "props": {"action_id": "id", "goal_id": "id", "level": ["min", "mid", "max"], "repeat": ["none", "daily", "weekly", "biweekly", "monthly", "yearly"]}},
+    "check_in_recorded": {"source": "server", "props": {"action_id": "id", "status": ["done", "skipped"]}},
+    "report_generated": {"source": "server", "props": {"trigger": ["manual", "weekly", "review", "preview"], "insights": "count"}},
+    "invite_sent": {"source": "server", "props": {"preset": "bool"}},
+    "invite_accepted": {"source": "server", "props": {}},
+    "subscription_started": {"source": "server", "props": {"plan": ["advanced", "premium"], "interval": ["month", "year"], "trial": "bool"}},
+    "subscription_canceled": {"source": "server", "props": {"plan": ["advanced", "premium"]}},
+    "onboarding_step_viewed": {"source": "client", "props": {"step": "key"}},
+    "onboarding_completed": {"source": "client", "props": {"values": "count", "goals": "count", "actions": "count"}},
+    "suggestion_shown": {"source": "client", "props": {"kind": ["value", "goal", "action"], "template_id": "key"}},
+    "suggestion_accepted": {"source": "client", "props": {"kind": ["value", "goal", "action"], "template_id": "key"}},
+    "suggestion_dismissed": {"source": "client", "props": {"kind": ["value", "goal", "action"], "template_id": "key"}},
+    "report_viewed": {"source": "client", "props": {"section": ["summary", "values", "health", "focus", "wins", "history"]}},
+    "theme_changed": {"source": "client", "props": {"theme": ["light", "dark", "system"]}},
+    "language_changed": {"source": "client", "props": {"language": ["en", "ru", "es"]}}
+  }
+}

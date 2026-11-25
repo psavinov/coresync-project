@@ -1,0 +1,13 @@
+Subject: Confirm your new email address
+Hi {{ name }},
+
+You asked to change your CoreSync email to {{ new_email }}.
+
+Confirm it's yours to finish the change.
+
+Confirm new email: {{ link }}
+
+This link expires in 24 hours. If you didn't ask for this, ignore this email: nothing will change.
+
+--
+{{ footer_note }}

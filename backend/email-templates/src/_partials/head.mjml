@@ -1,0 +1,9 @@
+<mj-attributes>
+  <mj-all font-family="Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" />
+  <mj-text font-size="16px" line-height="1.5" color="#1E293B" />
+  <mj-button background-color="#1565C0" color="#FFFFFF" font-size="16px" font-weight="600" border-radius="10px" inner-padding="12px 24px" />
+</mj-attributes>
+<mj-style>
+  a { color: #1565C0; }
+  .muted div { color: #475569 !important; }
+</mj-style>

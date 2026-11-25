@@ -1,0 +1,105 @@
+/**
+ * Single HTTP client for the CoreSync API (FE-07).
+ *
+ * - checks `response.ok`, parses JSON defensively, and rejects with ApiError
+ *   carrying the server's `message`, `error` and HTTP `status`;
+ * - only sends Content-Type when there is a body (no needless CORS preflight)
+ *   and never sets the forbidden User-Agent header;
+ * - sends the user's IANA timezone in `X-Timezone` (backend BE-18);
+ * - reports 401s on authenticated calls to a handler (AuthContext logs out);
+ * - sends cookies (`credentials: 'include'`) so the httpOnly refresh cookie
+ *   reaches /auth/*, plus the `X-CoreSync-Client` header the API requires on
+ *   cookie-authenticated endpoints as CSRF protection (plans/03);
+ * - keeps the server's request id (`request_id` / `X-Request-ID`) on errors and
+ *   appends it as "Error ID" to server-error messages, so users can quote it
+ *   to support (plans/11 I-12.11).
+ */
+import { TIMEZONE } from '../dateUtil';
+
+export class ApiError extends Error {
+  constructor(message, { status = 0, error = null, body = null, requestId = null } = {}) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.error = error;
+    this.body = body;
+    this.requestId = requestId;
+  }
+}
+
+export const NETWORK_ERROR_MESSAGE = 'Unable to reach CoreSync, please check your connection and try again.';
+
+let unauthorizedHandler = null;
+
+/** Register a callback invoked when an authenticated request gets a 401. Returns an unregister fn. */
+export function setUnauthorizedHandler(handler) {
+  unauthorizedHandler = handler;
+  return () => {
+    if (unauthorizedHandler === handler) {
+      unauthorizedHandler = null;
+    }
+  };
+}
+
+export function apiUrl(path) {
+  // Unset -> same origin (e.g. API behind the same reverse proxy).
+  return `${import.meta.env.REACT_APP_CORESYNC_SERVER || ''}${path}`;
+}
+
+async function parseBody(response) {
+  try {
+    return await response.json();
+  } catch (e) {
+    return null;
+  }
+}
+
+export async function request(method, path, { token, body, authorization } = {}) {
+  const headers = { Accept: 'application/json', 'X-CoreSync-Client': 'web' };
+  if (TIMEZONE) headers['X-Timezone'] = TIMEZONE;
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (authorization) headers.Authorization = authorization;
+  else if (token) headers.Authorization = `Bearer ${token}`;
+
+  let response;
+  try {
+    response = await fetch(apiUrl(path), {
+      method,
+      headers,
+      credentials: 'include',
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch (cause) {
+    throw new ApiError(NETWORK_ERROR_MESSAGE, { status: 0 });
+  }
+
+  const data = await parseBody(response);
+  if (!response.ok || (data && typeof data === 'object' && !Array.isArray(data) && data.error)) {
+    const status = response.status || 0;
+    if (status === 401 && token && unauthorizedHandler) {
+      unauthorizedHandler();
+    }
+    const requestId = data?.request_id || response.headers?.get?.('X-Request-ID') || null;
+    let message = data?.message || `Request failed (HTTP ${status}).`;
+    if (status >= 500 && requestId) message = `${message} (Error ID: ${requestId})`;
+    throw new ApiError(message, {
+      status, error: data?.error || null, body: data, requestId,
+    });
+  }
+  return data;
+}
+
+/** Bridge to the callback style used across the app. */
+export function withCallbacks(promise, successCallback, errorCallback) {
+  promise.then(
+    (data) => successCallback && successCallback(data),
+    (error) => errorCallback && errorCallback(error),
+  );
+  return promise;
+}
+
+/** Base64 of a UTF-8 string (btoa alone throws on non-Latin-1 characters). */
+export function utf8ToBase64(text) {
+  const binary = encodeURIComponent(text).replace(/%([0-9A-F]{2})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+  return btoa(binary);
+}

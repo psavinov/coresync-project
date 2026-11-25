@@ -1,0 +1,11 @@
+Subject: Confirm your email for CoreSync
+Hi {{ name }},
+
+Please confirm your email address to finish setting up your account.
+
+Confirm email: {{ link }}
+
+This link expires in 24 hours. If you didn't sign up for CoreSync, you can ignore this email.
+
+--
+{{ footer_note }}

@@ -1,0 +1,76 @@
+/*
+ * Base rules (plans/09 §9.2, plans/11 I-09.04): one focus ring for everything,
+ * forced-colors (Windows high contrast) and reduced-motion support.
+ * No `outline: none` anywhere without a :focus-visible replacement.
+ */
+
+/* Keyboard focus: white inner ring + azure glow, visible on light surfaces and on value-coloured cards. */
+:focus-visible {
+  outline: 2px solid transparent;      /* shows in forced-colors mode, where box-shadow is dropped */
+  outline-offset: 2px;
+  box-shadow: var(--cs-focus-ring);
+}
+
+body {
+  font-family: var(--cs-font-sans);
+  line-height: var(--cs-leading-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: var(--cs-leading-heading);
+}
+
+/* Scores, counts and dates line up in columns. */
+.tabular-nums,
+.progress-bar,
+.badge {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mouse clicks don't draw a ring; keyboard and programmatic focus do. */
+:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Bootstrap draws its own glow on form controls and buttons; use the one ring instead. */
+.form-control:focus-visible,
+.form-select:focus-visible,
+.btn:focus-visible,
+.form-check-input:focus-visible,
+.nav-link:focus-visible,
+.page-link:focus-visible,
+.accordion-button:focus-visible {
+  box-shadow: var(--cs-focus-ring);
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  /* Colour is the only cue on these: give them a real border so they stay visible. */
+  .color-swatch,
+  .color-preview {
+    border: 2px solid CanvasText;
+    forced-color-adjust: none;         /* swatches must keep their own colour */
+  }
+
+  .color-swatch[aria-checked="true"] {
+    outline: 3px solid Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

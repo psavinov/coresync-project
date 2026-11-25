@@ -1,0 +1,122 @@
+# CoreSync local stack (plans/11 I-12.03).
+#
+#   docker compose up -d                 # api, worker, scheduler, mongo, redis, mailpit (+ seed, migrations)
+#   docker compose --profile web up -d   # also the production-like SPA image on :8080
+#   docker compose down                  # stop (data stays in named volumes); add -v to wipe
+#
+# Ports (override with MONGO_PORT, REDIS_PORT, API_PORT if already taken):
+#        API http://localhost:8000 · Mailpit UI http://localhost:8025 (SMTP :1025)
+#        MongoDB localhost:27017 · Redis localhost:6379 · SPA (profile web) http://localhost:8080
+# Day-to-day frontend work still uses `npm start` on :3000 against this API.
+# Later tasks add services/profiles here: minio (I-05.11),
+# greenmail (I-11.10), proxy (I-08.19), monitoring (I-12.13).
+
+x-api-env: &api-env
+  DEV_MODE: "true"
+  SECRET_KEY: ${SECRET_KEY:-local-dev-secret-key-change-me-0123456789abcdef}
+  MONGO_URI: mongodb://mongo:27017
+  DATABASE_NAME: ${DATABASE_NAME:-noname_1}
+  REDIS_URL: redis://redis:6379/0
+  SMTP_HOST: mailpit
+  SMTP_PORT: "1025"
+  SMTP_SECURITY: none
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:8080}
+  GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+  DEFAULT_TIMEZONE: ${DEFAULT_TIMEZONE:-Europe/Madrid}
+  # Error tracking (I-12.12): new error groups are emailed (caught by Mailpit locally);
+  # client stacks are de-minified with the maps from `npm run build` (mounted below).
+  ERROR_ALERT_EMAIL: ${ERROR_ALERT_EMAIL:-ops@coresync.local}
+  SOURCEMAP_DIR: /srv/sourcemaps
+  ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+
+services:
+  mongo:
+    image: mongo:7
+    ports: ["${MONGO_PORT:-27017}:27017"]
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports: ["${REDIS_PORT:-6379}:6379"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["8025:8025", "1025:1025"]
+
+  # One-off: loads the value catalogue (idempotent upsert by _id).
+  seed:
+    image: mongo:7
+    depends_on:
+      mongo: {condition: service_healthy}
+    volumes: [./default_values.json:/seed/default_values.json:ro]
+    command: >
+      mongoimport --uri mongodb://mongo:27017 --db ${DATABASE_NAME:-noname_1}
+      --collection default_values --jsonArray --mode upsert --file /seed/default_values.json
+    restart: "no"
+
+  # One-off: applies pending DB migrations before the API starts (I-12.06).
+  migrate:
+    image: coresync-api
+    build: ./backend
+    environment: *api-env
+    command: ["python", "-m", "migrations", "upgrade"]
+    depends_on:
+      mongo: {condition: service_healthy}
+    restart: "no"
+
+  api:
+    build: ./backend
+    image: coresync-api
+    environment: *api-env
+    ports: ["${API_PORT:-8000}:8000"]
+    volumes: ["./frontend/coresync/build:/srv/sourcemaps:ro"]
+    depends_on:
+      mongo: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      seed: {condition: service_completed_successfully}
+      migrate: {condition: service_completed_successfully}
+
+  # Background jobs (I-12.08): queued jobs + periodic scheduler.
+  worker:
+    image: coresync-api
+    build: ./backend
+    environment: *api-env
+    command: ["dramatiq", "jobs.registry", "--processes", "1", "--threads", "4"]
+    depends_on:
+      redis: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+
+  scheduler:
+    image: coresync-api
+    build: ./backend
+    environment: *api-env
+    command: ["python", "-m", "jobs.scheduler"]
+    depends_on:
+      redis: {condition: service_healthy}
+
+  web:
+    profiles: [web]
+    build:
+      context: ./frontend/coresync
+      args:
+        REACT_APP_CORESYNC_SERVER: http://localhost:8000
+        REACT_APP_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+        VITE_RELEASE: ${VITE_RELEASE:-local}
+    image: coresync-web
+    ports: ["8080:8080"]
+    depends_on: [api]
+
+volumes:
+  mongo-data:
+  redis-data:

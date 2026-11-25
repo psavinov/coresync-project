@@ -1,0 +1,5 @@
+<mj-section padding="24px 0 8px">
+  <mj-column>
+    <mj-text align="center" font-size="22px" font-weight="700" color="#00508A" letter-spacing="1px">CoreSync</mj-text>
+  </mj-column>
+</mj-section>
