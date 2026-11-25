@@ -26,13 +26,15 @@
     "start": "vite",
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "node scripts/check-budget.mjs build",
     "preview": "vite preview",
     "test": "vitest",
     "test:ci": "vitest run",
     "test:coverage": "vitest run --coverage",
     "lint": "eslint --max-warnings=0 --ext .js src --ignore-pattern \"src/__tests__/**\" --ignore-pattern \"src/test-utils/**\" --ignore-pattern src/setupTests.js && npm run -s lint:css",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "lint:css": "stylelint \"src/**/*.{css,scss}\""
+    "lint:css": "stylelint \"src/**/*.{css,scss}\"",
+    "check:budget": "node scripts/check-budget.mjs build"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",
