@@ -2,10 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- Theme before first paint (I-09.18). Keep this script byte-identical to src/theme/headScript.js: its
+         sha256 is THEME_SCRIPT_CSP_HASH there (allowed in the SPA CSP by hash, never 'unsafe-inline'). -->
+    <script>(function(){var p='system';try{p=localStorage.getItem('coresync.theme')||'system'}catch(e){}if(p!=='light'&&p!=='dark')p='system';var d=p==='dark'||(p==='system'&&!!window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.setAttribute('data-bs-theme',d?'dark':'light');r.setAttribute('data-theme-pref',p)})()</script>
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#00508A" />
+    <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)" />
     <meta
       name="description"
       content="CoreSync: align your goals with your core values"

@@ -42,6 +42,6 @@ describe('<Reveal> and the removed template runtime (I-09.06)', () => {
       expect(existsSync(resolve(ROOT, file))).toBe(false));
     const html = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
     expect(html).not.toMatch(/bootstrap\.bundle|aos\.|AOS\.init/);
-    expect(html.match(/<script/g)).toHaveLength(1);
+    expect(html.match(/<script/g)).toHaveLength(2);       // the theme head script (I-09.18) + the Vite entry
   });
 });
