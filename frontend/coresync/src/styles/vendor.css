@@ -101,3 +101,45 @@
   color: var(--cs-on-primary) !important;
   background-color: var(--cs-primary) !important;
 }
+
+/* Third-party widgets follow the tokens in both themes (I-09.22). */
+.rdp {
+  --rdp-accent-color: var(--cs-primary);
+  --rdp-accent-color-dark: var(--cs-primary-hover);
+  --rdp-background-color: var(--cs-primary-subtle);
+  --rdp-background-color-dark: var(--cs-primary-subtle);
+  --rdp-selected-color: var(--cs-on-primary);
+  --rdp-outline: 2px solid var(--cs-brand-azure);
+  --rdp-outline-selected: 3px solid var(--cs-brand-azure);
+  color: var(--cs-text);
+}
+
+.rdp-dropdown,
+.rdp-caption_dropdowns select {
+  color: var(--cs-text);
+  background-color: var(--cs-surface);
+}
+
+.rbt-token {
+  color: var(--cs-primary);
+  background-color: var(--cs-primary-subtle);
+}
+
+.rbt-token-active {
+  color: var(--cs-on-primary);
+  background-color: var(--cs-primary);
+}
+
+.rbt-input-hint,
+.rbt-input-multi .rbt-input-main::placeholder {
+  color: var(--cs-text-muted);
+}
+
+.rbt-highlight-text {
+  color: inherit;
+  background-color: transparent;
+}
+
+.react-colorful__pointer {
+  border-color: var(--cs-surface);
+}

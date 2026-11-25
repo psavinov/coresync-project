@@ -10,7 +10,7 @@ vi.mock('@react-oauth/google', async () => {
   const googleLoginTrigger = vi.fn();
   return {
     GoogleOAuthProvider: ({ children }) => React.createElement(React.Fragment, null, children),
-    GoogleLogin: ({ onSuccess, onError }) => React.createElement('div', null,
+    GoogleLogin: ({ onSuccess, onError, theme }) => React.createElement('div', { 'data-testid': 'google-login', 'data-theme': theme },
       React.createElement('button', { type: 'button', onClick: () => onSuccess({ credential: 'google-credential' }) }, 'Google success'),
       React.createElement('button', { type: 'button', onClick: () => onError() }, 'Google failure')),
     // Plain function (not vi.fn) so `mockReset` doesn't wipe it.

@@ -8,7 +8,8 @@
  * "CoreSync Night" (I-09.16, plans/09 §9.7.2) redefines the same names under
  * [data-bs-theme="dark"]; the contrast check runs on both themes.
  */
-:root {
+:root,
+[data-bs-theme="light"] {   /* also on a subtree: forces light, e.g. the PDF export */
   /* Brand */
   --cs-brand-azure: #0A94F5;        /* decorative only: logo, illustrations, focus glow (3.2:1) */
   --cs-primary: #1565C0;            /* buttons, links, active nav; white text on it 5.75:1 */
@@ -45,6 +46,16 @@
   --cs-white: #FFFFFF;
   --cs-overlay: rgba(15, 23, 42, 0.6);         /* photo / modal scrims */
   --cs-overlay-strong: rgba(15, 23, 42, 0.9);
+
+  /* Chart series (plans/02 charts): colour-blind-friendly order, each >= 3:1 on the surface */
+  --cs-chart-1: #1565C0;
+  --cs-chart-2: #C2410C;
+  --cs-chart-3: #047857;
+  --cs-chart-4: #A21CAF;
+  --cs-chart-5: #B45309;
+  --cs-chart-6: #0E7490;
+  --cs-chart-7: #4338CA;
+  --cs-chart-8: #BE123C;
 
   /* Focus: 1px white inner ring + 3px azure glow, visible on light and coloured cards */
   --cs-focus-ring: 0 0 0 1px #FFFFFF, 0 0 0 4px #0A94F5;
@@ -92,70 +103,98 @@
   --bs-link-hover-color-rgb: 13, 79, 158;
 }
 
-/* CoreSync Night: deep navy surfaces, softened text, lighter brand blue with dark text on it. */
-[data-bs-theme="dark"] {
-  color-scheme: dark;
+@media screen {
+  /* CoreSync Night: deep navy surfaces, softened text, lighter brand blue with dark text on it. */
+  [data-bs-theme="dark"] {
+    color-scheme: dark;
 
-  --cs-brand-azure: #38A3FF;
-  --cs-primary: #5AA9FF;            /* dark text on it (--cs-on-primary) 7.3:1 */
-  --cs-primary-hover: #8CC4FF;
-  --cs-primary-subtle: #172E4D;
-  --cs-navy: #93C5FD;               /* in dark mode a light brand blue for accents and borders */
-  --cs-on-primary: #0F172A;
+    --cs-brand-azure: #38A3FF;
+    --cs-primary: #5AA9FF;            /* dark text on it (--cs-on-primary) 7.3:1 */
+    --cs-primary-hover: #8CC4FF;
+    --cs-primary-subtle: #172E4D;
+    --cs-navy: #93C5FD;               /* in dark mode a light brand blue for accents and borders */
+    --cs-on-primary: #0F172A;
 
-  --cs-accent: #FBBF24;
-  --cs-accent-text: #FBBF24;
-  --cs-on-accent: #0F172A;
+    --cs-accent: #FBBF24;
+    --cs-accent-text: #FBBF24;
+    --cs-on-accent: #0F172A;
 
-  --cs-success: #4ADE80;
-  --cs-warning-text: #FBBF24;
-  --cs-warning-bg: #3B2A06;
-  --cs-danger: #F87171;
-  --cs-info: #2DD4BF;
+    --cs-success: #4ADE80;
+    --cs-warning-text: #FBBF24;
+    --cs-warning-bg: #3B2A06;
+    --cs-danger: #F87171;
+    --cs-info: #2DD4BF;
 
-  --cs-text: #E2E8F0;
-  --cs-text-muted: #94A3B8;
-  --cs-text-inverse: #FFFFFF;       /* still on photo overlays and the darkest bands */
-  --cs-text-inverse-muted: #CBD5E1;
+    --cs-text: #E2E8F0;
+    --cs-text-muted: #94A3B8;
+    --cs-text-inverse: #FFFFFF;       /* still on photo overlays and the darkest bands */
+    --cs-text-inverse-muted: #CBD5E1;
 
-  --cs-bg: #0F172A;
-  --cs-surface: #1E293B;
-  --cs-surface-2: #273449;
-  --cs-surface-inverse: #020617;
-  --cs-border: #334155;
-  --cs-border-strong: #64748B;      /* 3.07:1 on surface, 3.75:1 on bg */
-  --cs-overlay: rgba(2, 6, 23, 0.7);
-  --cs-overlay-strong: rgba(2, 6, 23, 0.92);
+    --cs-bg: #0F172A;
+    --cs-surface: #1E293B;
+    --cs-surface-2: #273449;
+    --cs-surface-inverse: #020617;
+    --cs-border: #334155;
+    --cs-border-strong: #64748B;      /* 3.07:1 on surface, 3.75:1 on bg */
+    --cs-overlay: rgba(2, 6, 23, 0.7);
+    --cs-overlay-strong: rgba(2, 6, 23, 0.92);
 
-  --cs-focus-ring: 0 0 0 1px #0F172A, 0 0 0 4px #38A3FF;
+    --cs-focus-ring: 0 0 0 1px #0F172A, 0 0 0 4px #38A3FF;
 
-  /* Elevation comes mostly from the lighter surface; shadows are faint. */
-  --cs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --cs-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
-  --cs-shadow-lg: 0 0 30px rgba(0, 0, 0, 0.45);
+  
+    /* Chart series: same hues, lighter */
+    --cs-chart-1: #5AA9FF;
+    --cs-chart-2: #FB923C;
+    --cs-chart-3: #34D399;
+    --cs-chart-4: #E879F9;
+    --cs-chart-5: #FBBF24;
+    --cs-chart-6: #22D3EE;
+    --cs-chart-7: #A5B4FC;
+    --cs-chart-8: #FB7185;
 
-  /* Bootstrap colour mode: react-bootstrap components (dropdowns, modals, tooltips, alerts, forms) follow. */
-  --bs-body-color: var(--cs-text);
-  --bs-body-color-rgb: 226, 232, 240;
-  --bs-body-bg: var(--cs-bg);
-  --bs-body-bg-rgb: 15, 23, 42;
-  --bs-emphasis-color: #FFFFFF;
-  --bs-secondary-color: var(--cs-text-muted);
-  --bs-secondary-bg: var(--cs-surface);
-  --bs-tertiary-bg: var(--cs-surface-2);
-  --bs-border-color: var(--cs-border);
-  --bs-border-color-translucent: rgba(148, 163, 184, 0.2);
-  --bs-primary: var(--cs-primary);
-  --bs-primary-rgb: 90, 169, 255;
-  --bs-primary-text-emphasis: var(--cs-primary-hover);
-  --bs-primary-bg-subtle: var(--cs-primary-subtle);
-  --bs-link-color: var(--cs-primary);
-  --bs-link-color-rgb: 90, 169, 255;
-  --bs-link-hover-color: var(--cs-primary-hover);
-  --bs-link-hover-color-rgb: 140, 196, 255;
-  --bs-success: var(--cs-success);
-  --bs-danger: var(--cs-danger);
-  --bs-info: var(--cs-info);
-  --bs-warning: var(--cs-accent);
-  --bs-focus-ring-color: rgba(56, 163, 255, 0.5);
+    /* Elevation comes mostly from the lighter surface; shadows are faint. */
+    --cs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --cs-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+    --cs-shadow-lg: 0 0 30px rgba(0, 0, 0, 0.45);
+
+    /* Bootstrap colour mode: react-bootstrap components (dropdowns, modals, tooltips, alerts, forms) follow. */
+    --bs-body-color: var(--cs-text);
+    --bs-body-color-rgb: 226, 232, 240;
+    --bs-body-bg: var(--cs-bg);
+    --bs-body-bg-rgb: 15, 23, 42;
+    --bs-emphasis-color: #FFFFFF;
+    --bs-secondary-color: var(--cs-text-muted);
+    --bs-secondary-bg: var(--cs-surface);
+    --bs-tertiary-bg: var(--cs-surface-2);
+    --bs-border-color: var(--cs-border);
+    --bs-border-color-translucent: rgba(148, 163, 184, 0.2);
+    --bs-primary: var(--cs-primary);
+    --bs-primary-rgb: 90, 169, 255;
+    --bs-primary-text-emphasis: var(--cs-primary-hover);
+    --bs-primary-bg-subtle: var(--cs-primary-subtle);
+    --bs-link-color: var(--cs-primary);
+    --bs-link-color-rgb: 90, 169, 255;
+    --bs-link-hover-color: var(--cs-primary-hover);
+    --bs-link-hover-color-rgb: 140, 196, 255;
+    --bs-success: var(--cs-success);
+    --bs-danger: var(--cs-danger);
+    --bs-info: var(--cs-info);
+    --bs-warning: var(--cs-accent);
+    --bs-focus-ring-color: rgba(56, 163, 255, 0.5);
+  }
+}
+
+/* Print / PDF always uses the light theme (plans/09 §9.7.4): undo Bootstrap's own dark colour-mode values too. */
+@media print {
+  [data-bs-theme="dark"] {
+    color-scheme: light;
+    --bs-body-color: var(--cs-text);
+    --bs-body-bg: var(--cs-surface);
+    --bs-emphasis-color: var(--cs-text);
+    --bs-secondary-color: var(--cs-text-muted);
+    --bs-secondary-bg: var(--cs-surface-2);
+    --bs-tertiary-bg: var(--cs-bg);
+    --bs-border-color: var(--cs-border);
+    --bs-link-color: var(--cs-primary);
+  }
 }

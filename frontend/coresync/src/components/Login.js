@@ -10,8 +10,11 @@ import DialogShell from './common/DialogShell';
 import { clickable } from '../util/a11y';
 import { ForgotPasswordForm } from './PasswordReset';
 import Icon from './common/Icon';
+import { useTheme } from '../theme/ThemeContext';
 
 function Login ({setOpenLogin}) {
+  // Google renders its own button: dark variant in dark mode, re-mounted when the theme changes (I-09.22).
+  const googleTheme = useTheme().resolved === 'dark' ? 'filled_black' : 'outline';
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -66,6 +69,8 @@ function Login ({setOpenLogin}) {
 
               <Row className="mt-4 d-flex social-login">
                 <GoogleLogin
+                  key={googleTheme}
+                  theme={googleTheme}
                   onSuccess={(credentialResponse) => {
                     setLoading(true);
                     loginWithGoogle(

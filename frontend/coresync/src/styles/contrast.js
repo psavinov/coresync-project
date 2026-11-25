@@ -68,6 +68,7 @@ export const PAIRS = [
   { fg: 'cs-border-strong', bg: 'cs-bg', min: UI },
   { fg: 'cs-brand-azure', bg: 'cs-surface', min: UI },     // focus glow
   { fg: 'cs-text', bg: 'cs-surface-2', min: TEXT },
+  ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ fg: `cs-chart-${n}`, bg: 'cs-surface', min: UI })),
   { fg: 'cs-text-muted', bg: 'cs-surface-2', min: TEXT },
 ];
 

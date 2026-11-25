@@ -22,7 +22,7 @@ export function scoreClass(coefficient) {
 const byId = (items) => Object.fromEntries((items || []).map((item) => [item._id, item]));
 
 function ReportDisplay({setOpen}) {
-  const { resolved: theme } = useTheme();
+  const { resolved: screenTheme } = useTheme();
   const { profile } = useAuth();
 
   const [loading, setLoading] = useState(true);
@@ -48,11 +48,14 @@ function ReportDisplay({setOpen}) {
   const goalsById = byId(report?.goals);
 
   const [exporting, setExporting] = useState(false);
+  const theme = exporting ? 'light' : screenTheme;      // value accents for the light PDF
 
   // html2pdf (jsPDF + html2canvas, ~800 kB) is only downloaded when a PDF is requested (FE-19).
   const saveAsPDF = async () => {
     const element = document.getElementById('coresync-report');
     setExporting(true);
+    // PDFs are always light (plans/09 §9.7.4): the tokens are re-declared on [data-bs-theme="light"] subtrees.
+    element.setAttribute('data-bs-theme', 'light');
     try {
       const { default: html2pdf } = await import('html2pdf.js');
       await html2pdf().from(element).save(
@@ -61,6 +64,7 @@ function ReportDisplay({setOpen}) {
     } catch (error) {
       setErrorMessage("Unable to create the PDF, please try again.");
     } finally {
+      element.removeAttribute('data-bs-theme');
       setExporting(false);
     }
   };

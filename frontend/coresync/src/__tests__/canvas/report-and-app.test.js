@@ -93,6 +93,16 @@ describe('ReportDisplay', () => {
     expect(html2pdf.chain.element).toBe(document.getElementById('coresync-report'));
   });
 
+  test('the PDF is captured in the light theme, then the attribute is removed (I-09.22)', async () => {
+    let themeAtCapture;
+    html2pdf.chain.save.mockImplementation(() => { themeAtCapture = html2pdf.chain.element.getAttribute('data-bs-theme'); });
+    renderReport();
+    userEvent.click(screen.getByText('Save as PDF'));
+    await waitFor(() => expect(html2pdf.chain.save).toHaveBeenCalled());
+    expect(themeAtCapture).toBe('light');
+    await waitFor(() => expect(document.getElementById('coresync-report')).not.toHaveAttribute('data-bs-theme'));
+  });
+
   test('PDF export failures are reported', async () => {
     html2pdf.chain.save.mockRejectedValueOnce(new Error('canvas tainted'));
     renderReport();
