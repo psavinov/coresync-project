@@ -4,6 +4,7 @@ import {
   Check, CircleHelp, CirclePause, CircleUser, CircleX, FileDown, FileText, Flag, Frown, GitBranchPlus, Heart, Info, Mail, MapPin,
   LogOut, Menu, Monitor, Moon, Network, Pencil, Settings, Smartphone, Smile, Sparkles, SquareArrowOutUpRight, Sun, Trash2, TriangleAlert, X, createLucideIcon,
 } from 'lucide-react';
+import { CUSTOM_ICONS, CUSTOM_STROKE_WIDTH } from '../../icons';
 
 // Lucide 1.x dropped brand marks; these are the ISC-licensed shapes from earlier Lucide releases.
 const Twitter = createLucideIcon('twitter', [
@@ -67,6 +68,7 @@ export const ICONS = {
   uncheck: CircleX,
   user: CircleUser,
   warning: TriangleAlert,
+  ...CUSTOM_ICONS,     // CoreSync domain icons (I-09.11)
 };
 
 /**
@@ -75,6 +77,7 @@ export const ICONS = {
  * `filled` paints the shape with currentColor, for the solid look of the old `-fill` glyphs.
  */
 export default function Icon({ name, label, size = '1em', filled = false, className = '', ...rest }) {
+  const custom = name in CUSTOM_ICONS;
   const Component = ICONS[name];
   if (!Component) throw new Error(`Unknown icon "${name}"`);
   const classes = `cs-icon cs-icon-${name}${className ? ` ${className}` : ''}`;
@@ -90,6 +93,7 @@ export default function Icon({ name, label, size = '1em', filled = false, classN
       size={size}
       className={classes}
       fill={filled ? 'currentColor' : 'none'}
+      {...(custom ? { strokeWidth: CUSTOM_STROKE_WIDTH } : {})}
       focusable="false"
       {...a11y}
       {...rest}

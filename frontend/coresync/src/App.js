@@ -6,13 +6,16 @@ import { ScrollProvider } from './context/ScrollContext';
 import { AuthProvider } from './context/AuthContext';
 import { CanvasProvider } from "./context/CanvasContext";
 import ScrollHandler from './util/ScrollHandler';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import MyCoreSync from './canvas/MyCoreSync';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { EmailVerificationBanner, NoticeArea, VerifyEmailLanding } from './components/EmailVerification';
 import { PasswordResetLanding } from './components/PasswordReset';
 import ReConsent from './components/ReConsent';
 import { ThemeProvider } from './theme/ThemeContext';
+
+// Dev-only review page for icons (I-09.11): http://localhost:3000/#icons
+const IconPreview = import.meta.env.DEV ? lazy(() => import('./icons/IconPreview')) : null;
 
 function App() {
   const [openCanvas, setOpenCanvas] = useState(false);
@@ -37,6 +40,10 @@ function App() {
                 <CanvasProvider>
                   <MyCoreSync setOpenCanvas={setOpenCanvas} />
                 </CanvasProvider>
+              )}
+
+              {IconPreview && window.location.hash === '#icons' && (
+                <Suspense fallback={null}><IconPreview /></Suspense>
               )}
 
               {!openCanvas && (
