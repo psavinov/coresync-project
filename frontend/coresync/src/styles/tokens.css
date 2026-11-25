@@ -5,7 +5,8 @@
  * backgrounds they're used on; `npm run check:contrast` (and a unit test) verify
  * the pairs listed in src/styles/contrast.js. Decorative tokens (azure, accent,
  * border) must never be used for text.
- * Dark theme values come with I-09.16 ([data-bs-theme="dark"]).
+ * "CoreSync Night" (I-09.16, plans/09 §9.7.2) redefines the same names under
+ * [data-bs-theme="dark"]; the contrast check runs on both themes.
  */
 :root {
   /* Brand */
@@ -19,6 +20,7 @@
   /* Accent (the logo star) */
   --cs-accent: #F59E0B;             /* decorative: achievement star, streaks; dark text on it */
   --cs-accent-text: #B45309;        /* accent-coloured text on white */
+  --cs-on-accent: #1E293B;          /* text/icons on the accent */
 
   /* Status (always with an icon + text, WCAG 1.4.1) */
   --cs-success: #15803D;
@@ -36,6 +38,7 @@
   /* Surfaces and borders */
   --cs-bg: #F8FAFC;
   --cs-surface: #FFFFFF;
+  --cs-surface-2: #F1F5F9;          /* raised / hover surface */
   --cs-surface-inverse: #1E293B;    /* footer, back-to-top, dark bands */
   --cs-border: #CBD5E1;             /* decorative dividers only (1.48:1) */
   --cs-border-strong: #64748B;      /* form-control and component boundaries (>= 3:1) */
@@ -80,11 +83,79 @@
   --cs-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.12);
   --cs-shadow-lg: 0 0 30px rgba(15, 23, 42, 0.16);
 
-  /* Bootstrap (static CSS until I-09.05): body text, background and links follow the tokens */
+  /* Bootstrap: body text, background and links follow the tokens */
   --bs-body-color: var(--cs-text);
   --bs-body-bg: var(--cs-surface);
   --bs-link-color: var(--cs-primary);
   --bs-link-color-rgb: 21, 101, 192;
   --bs-link-hover-color: var(--cs-primary-hover);
   --bs-link-hover-color-rgb: 13, 79, 158;
+}
+
+/* CoreSync Night: deep navy surfaces, softened text, lighter brand blue with dark text on it. */
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+
+  --cs-brand-azure: #38A3FF;
+  --cs-primary: #5AA9FF;            /* dark text on it (--cs-on-primary) 7.3:1 */
+  --cs-primary-hover: #8CC4FF;
+  --cs-primary-subtle: #172E4D;
+  --cs-navy: #93C5FD;               /* in dark mode a light brand blue for accents and borders */
+  --cs-on-primary: #0F172A;
+
+  --cs-accent: #FBBF24;
+  --cs-accent-text: #FBBF24;
+  --cs-on-accent: #0F172A;
+
+  --cs-success: #4ADE80;
+  --cs-warning-text: #FBBF24;
+  --cs-warning-bg: #3B2A06;
+  --cs-danger: #F87171;
+  --cs-info: #2DD4BF;
+
+  --cs-text: #E2E8F0;
+  --cs-text-muted: #94A3B8;
+  --cs-text-inverse: #FFFFFF;       /* still on photo overlays and the darkest bands */
+  --cs-text-inverse-muted: #CBD5E1;
+
+  --cs-bg: #0F172A;
+  --cs-surface: #1E293B;
+  --cs-surface-2: #273449;
+  --cs-surface-inverse: #020617;
+  --cs-border: #334155;
+  --cs-border-strong: #64748B;      /* 3.07:1 on surface, 3.75:1 on bg */
+  --cs-overlay: rgba(2, 6, 23, 0.7);
+  --cs-overlay-strong: rgba(2, 6, 23, 0.92);
+
+  --cs-focus-ring: 0 0 0 1px #0F172A, 0 0 0 4px #38A3FF;
+
+  /* Elevation comes mostly from the lighter surface; shadows are faint. */
+  --cs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --cs-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --cs-shadow-lg: 0 0 30px rgba(0, 0, 0, 0.45);
+
+  /* Bootstrap colour mode: react-bootstrap components (dropdowns, modals, tooltips, alerts, forms) follow. */
+  --bs-body-color: var(--cs-text);
+  --bs-body-color-rgb: 226, 232, 240;
+  --bs-body-bg: var(--cs-bg);
+  --bs-body-bg-rgb: 15, 23, 42;
+  --bs-emphasis-color: #FFFFFF;
+  --bs-secondary-color: var(--cs-text-muted);
+  --bs-secondary-bg: var(--cs-surface);
+  --bs-tertiary-bg: var(--cs-surface-2);
+  --bs-border-color: var(--cs-border);
+  --bs-border-color-translucent: rgba(148, 163, 184, 0.2);
+  --bs-primary: var(--cs-primary);
+  --bs-primary-rgb: 90, 169, 255;
+  --bs-primary-text-emphasis: var(--cs-primary-hover);
+  --bs-primary-bg-subtle: var(--cs-primary-subtle);
+  --bs-link-color: var(--cs-primary);
+  --bs-link-color-rgb: 90, 169, 255;
+  --bs-link-hover-color: var(--cs-primary-hover);
+  --bs-link-hover-color-rgb: 140, 196, 255;
+  --bs-success: var(--cs-success);
+  --bs-danger: var(--cs-danger);
+  --bs-info: var(--cs-info);
+  --bs-warning: var(--cs-accent);
+  --bs-focus-ring-color: rgba(56, 163, 255, 0.5);
 }

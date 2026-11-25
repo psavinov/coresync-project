@@ -13,7 +13,7 @@
 
 body {
   margin: 0;
-  background: var(--cs-white);
+  background: var(--cs-surface);
   color: var(--cs-text);
   font-family: var(--cs-font-sans);
   line-height: var(--cs-leading-body);

@@ -144,7 +144,7 @@
   bottom: 15px;
   left: 15px;
   padding: 10px 0;
-  background-color: var(--cs-white);
+  background-color: var(--cs-surface);
   overflow-y: auto;
   transition: 0.3s;
   max-height: fit-content;

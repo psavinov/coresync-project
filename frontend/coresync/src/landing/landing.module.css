@@ -118,7 +118,7 @@
 }
 
 .about {
-  background: var(--cs-white);
+  background: var(--cs-surface);
   padding: 80px 0;
 }
 
@@ -130,7 +130,7 @@
 }
 
 .about .about-container .content {
-  background: var(--cs-white);
+  background: var(--cs-surface);
 }
 
 .about .about-container .title {

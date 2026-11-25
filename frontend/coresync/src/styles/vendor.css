@@ -57,3 +57,47 @@
   margin: auto;
   width: auto;
 }
+
+/* Dark mode (I-09.16): Bootstrap compiles button colours from Sass, so map the solid variants to tokens. */
+[data-bs-theme="dark"] .btn-primary {
+  --bs-btn-color: var(--cs-on-primary);
+  --bs-btn-bg: var(--cs-primary);
+  --bs-btn-border-color: var(--cs-primary);
+  --bs-btn-hover-color: var(--cs-on-primary);
+  --bs-btn-hover-bg: var(--cs-primary-hover);
+  --bs-btn-hover-border-color: var(--cs-primary-hover);
+  --bs-btn-active-color: var(--cs-on-primary);
+  --bs-btn-active-bg: var(--cs-primary-hover);
+  --bs-btn-active-border-color: var(--cs-primary-hover);
+  --bs-btn-disabled-color: var(--cs-on-primary);
+  --bs-btn-disabled-bg: var(--cs-primary);
+  --bs-btn-disabled-border-color: var(--cs-primary);
+}
+
+[data-bs-theme="dark"] .btn-outline-primary {
+  --bs-btn-color: var(--cs-primary);
+  --bs-btn-border-color: var(--cs-primary);
+  --bs-btn-hover-color: var(--cs-on-primary);
+  --bs-btn-hover-bg: var(--cs-primary);
+  --bs-btn-hover-border-color: var(--cs-primary);
+  --bs-btn-active-color: var(--cs-on-primary);
+  --bs-btn-active-bg: var(--cs-primary);
+}
+
+[data-bs-theme="dark"] .btn-success,
+[data-bs-theme="dark"] .btn-danger,
+[data-bs-theme="dark"] .btn-info {
+  --bs-btn-color: var(--cs-on-primary);
+  --bs-btn-hover-color: var(--cs-on-primary);
+  --bs-btn-active-color: var(--cs-on-primary);
+}
+
+[data-bs-theme="dark"] .btn-success { --bs-btn-bg: var(--cs-success); --bs-btn-border-color: var(--cs-success); }
+[data-bs-theme="dark"] .btn-danger { --bs-btn-bg: var(--cs-danger); --bs-btn-border-color: var(--cs-danger); }
+[data-bs-theme="dark"] .btn-info { --bs-btn-bg: var(--cs-info); --bs-btn-border-color: var(--cs-info); }
+
+[data-bs-theme="dark"] .text-bg-primary,
+[data-bs-theme="dark"] .bg-primary {
+  color: var(--cs-on-primary) !important;
+  background-color: var(--cs-primary) !important;
+}

@@ -6,6 +6,20 @@
 
 /** `--cs-name: #hex;` declarations from a CSS text (only hex values; others are ignored). */
 export function parseTokens(css) {
+  return parseHexTokens(css.replace(/\[data-bs-theme="dark"\]\s*{[\s\S]*?}/g, ''));
+}
+
+/**
+ * Both themes from tokens.css (I-09.16): `light` is `:root`, `dark` is `:root` overlaid with the
+ * `[data-bs-theme="dark"]` block, which is how the browser resolves them.
+ */
+export function parseThemes(css) {
+  const light = parseTokens(css);
+  const block = css.match(/\[data-bs-theme="dark"\]\s*{([\s\S]*?)}/)?.[1] || '';
+  return { light, dark: { ...light, ...parseHexTokens(block) } };
+}
+
+function parseHexTokens(css) {
   const tokens = {};
   const re = /--(cs-[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;/g;
   let match = re.exec(css);
@@ -47,12 +61,14 @@ export const PAIRS = [
   { fg: 'cs-text', bg: 'cs-primary-subtle', min: TEXT },
   ...['cs-primary', 'cs-primary-hover', 'cs-navy', 'cs-success', 'cs-danger', 'cs-info']
     .map((bg) => ({ fg: 'cs-on-primary', bg, min: TEXT })),
-  { fg: 'cs-text', bg: 'cs-accent', min: TEXT },
+  { fg: 'cs-on-accent', bg: 'cs-accent', min: TEXT },
   { fg: 'cs-text-inverse', bg: 'cs-surface-inverse', min: TEXT },
   { fg: 'cs-text-inverse-muted', bg: 'cs-surface-inverse', min: TEXT },
   { fg: 'cs-border-strong', bg: 'cs-surface', min: UI },
   { fg: 'cs-border-strong', bg: 'cs-bg', min: UI },
   { fg: 'cs-brand-azure', bg: 'cs-surface', min: UI },     // focus glow
+  { fg: 'cs-text', bg: 'cs-surface-2', min: TEXT },
+  { fg: 'cs-text-muted', bg: 'cs-surface-2', min: TEXT },
 ];
 
 /** [{fg, bg, min, ratio, ok}] for every pair; a missing token is a failure. */
