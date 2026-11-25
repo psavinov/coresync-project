@@ -132,10 +132,20 @@ describe('Header', () => {
     expect(screen.getByText('CORESYNC Signup')).toBeInTheDocument();
   });
 
-  test('anonymous: closes the canvas', () => {
+  test('logging out closes the canvas; a first render without a profile does not (session may be restoring)', () => {
+    const setOpenCanvas = vi.fn();
+    auth.profile = PROFILE;
+    const { rerender } = withScroll(<Header setOpenCanvas={setOpenCanvas} openCanvas />);
+    expect(setOpenCanvas).not.toHaveBeenCalled();
+    auth = { ...auth, profile: null };
+    rerender(<ScrollProvider><Header setOpenCanvas={setOpenCanvas} openCanvas sectionToOpen="main" /></ScrollProvider>);   // new prop: Header is memo()ed
+    expect(setOpenCanvas).toHaveBeenCalledWith(false);
+  });
+
+  test('anonymous first render leaves the route alone', () => {
     const setOpenCanvas = vi.fn();
     withScroll(<Header setOpenCanvas={setOpenCanvas} openCanvas />);
-    expect(setOpenCanvas).toHaveBeenCalledWith(false);
+    expect(setOpenCanvas).not.toHaveBeenCalled();
   });
 
   test('nav links scroll to sections and close the canvas', () => {

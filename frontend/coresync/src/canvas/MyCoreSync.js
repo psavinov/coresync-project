@@ -1,7 +1,7 @@
 import { useCanvas } from "../context/CanvasContext";
 import GoalsDisplay from "./GoalsDisplay";
 import CanvasToolbar from "./CanvasToolbar";
-import { useEffect, useState, useMemo, useCallback, memo } from 'react';
+import { useEffect, useState, useMemo, useCallback, useRef, memo } from 'react';
 import { useAuth } from "../context/AuthContext";
 import { useWindowSize } from "@uidotdev/usehooks";
 import { calculateNodeCoordinates } from "../util/positionUtil";
@@ -13,7 +13,14 @@ import Reveal from '../components/common/Reveal';
 import styles from './canvas.module.css';
 
 
-const MyCoreSync = memo(function MyCoreSync({ setOpenCanvas }) {
+/**
+ * The canvas. Standalone it keeps "goals open" and "report open" in local state; under the router (CanvasRoute,
+ * I-04.01) they are controlled by the URL through `routeValueId`/`routeGoalId`/`onOpenGoals` and
+ * `reportOpen`/`onReportOpenChange`.
+ */
+const MyCoreSync = memo(function MyCoreSync({
+  setOpenCanvas, routeValueId, routeGoalId, onOpenGoals, reportOpen, onReportOpenChange,
+}) {
   const { profile } = useAuth();
 
   const {
@@ -37,7 +44,12 @@ const MyCoreSync = memo(function MyCoreSync({ setOpenCanvas }) {
   const [displayValues, setDisplayValues] = useState([]);
   const [selectedValue, setSelectedValue] = useState(null);
   const [selectedGoal, setSelectedGoal] = useState(null);
-  const [openGoals, setOpenGoals] = useState(false);
+  const [localOpenGoals, setLocalOpenGoals] = useState(false);
+  const routed = typeof onOpenGoals === 'function';
+  const routeGoal = routeGoalId ? goals.find((goal) => goal._id === routeGoalId) : null;
+  const routedValueId = routeValueId || routeGoal?.value_id || null;
+  const openGoals = routed ? !!routedValueId : localOpenGoals;
+  const selectedValueRef = useRef(null);
 
   const windowSize = useWindowSize();
   const [loadError, setLoadError] = useState("");
@@ -69,6 +81,7 @@ const MyCoreSync = memo(function MyCoreSync({ setOpenCanvas }) {
 
   // Memoize callback functions
   const handleSetSelectedValue = useCallback((value) => {
+    selectedValueRef.current = value;
     setSelectedValue(value);
   }, []);
 
@@ -77,8 +90,17 @@ const MyCoreSync = memo(function MyCoreSync({ setOpenCanvas }) {
   }, []);
 
   const handleSetOpenGoals = useCallback((isOpen) => {
-    setOpenGoals(isOpen);
-  }, []);
+    if (routed) onOpenGoals(isOpen ? selectedValueRef.current?._id || null : null);
+    else setLocalOpenGoals(isOpen);
+  }, [routed, onOpenGoals]);
+
+  // URL → selection: a deep link (/app/values/:id, /app/goals/:id) or back/forward selects the value (and goal).
+  useEffect(() => {
+    if (!routed || !routedValueId) return;
+    const value = values.find((item) => item._id === routedValueId);
+    if (value && selectedValueRef.current?._id !== value._id) handleSetSelectedValue(value);
+    if (routeGoal) setSelectedGoal(routeGoal);
+  }, [routed, routedValueId, routeGoal, values, handleSetSelectedValue]);
 
   // Memoize filtered goals and actions
   const filteredGoals = useMemo(() => {
@@ -104,6 +126,8 @@ const MyCoreSync = memo(function MyCoreSync({ setOpenCanvas }) {
           goals={goals}
           addGoal={addGoal}
           updateGoal={updateGoal}
+          reportOpen={reportOpen}
+          onReportOpenChange={onReportOpenChange}
         />
 
         {loadError && (

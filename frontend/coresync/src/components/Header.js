@@ -54,10 +54,15 @@ const NotificationsPopover = forwardRef(function NotificationsPopover({ notifica
   );
 });
 
-const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen }) {
+const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, onOpenSettings, loginRequested }) {
   const { scrollToElement, scrollRef, setTargetRef } = useScroll();
   const { profile, initializing, login, signup } = useAuth();
-  const [openSettings, setOpenSettings] = useState(false);
+  const [localOpenSettings, setLocalOpenSettings] = useState(false);
+  // Under the router /settings shows the dialog (I-04.01); standalone the header keeps it local.
+  const setOpenSettings = useCallback((open) => {
+    if (onOpenSettings) { if (open) onOpenSettings(); } else setLocalOpenSettings(open);
+  }, [onOpenSettings]);
+  const openSettings = !onOpenSettings && localOpenSettings;
 
   const [mobileNavBar, setMobileNavBar] = useState(false);
   const [activeSection, setActiveSection] = useState(window.location.hash || sectionToOpen || 'main');
@@ -70,14 +75,23 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen }
   const tokenRef = useRef(profile?.token);
   tokenRef.current = profile?.token;
 
-  // Effect to close canvas when user logs out
+  // Close the canvas when the user logs out (not on first render: the session may still be restoring).
+  const hadProfile = useRef(false);
   useEffect(() => {
-    if (!profile) {
-      setOpenCanvas(false);
-      setActiveSection("main");
-      setNotifications([]);
+    if (profile) {
+      hadProfile.current = true;
+      return;
     }
+    if (hadProfile.current) setOpenCanvas(false);
+    hadProfile.current = false;
+    setActiveSection("main");
+    setNotifications([]);
   }, [profile, setOpenCanvas]);
+
+  // A guarded route sent an anonymous visitor here: offer the login dialog.
+  useEffect(() => {
+    if (loginRequested && !profile && !initializing) setOpenLogin(true);
+  }, [loginRequested, profile, initializing]);
 
   const loadNotifications = useCallback(() => {
     if (!userId || !tokenRef.current) return;

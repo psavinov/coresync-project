@@ -1,60 +1,82 @@
+import { lazy, Suspense, useCallback } from 'react';
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { GoogleOAuthProvider } from '@react-oauth/google';
 import Header from './components/Header';
-import Main from './components/Main';
-import About from './components/About';
-import Contact from './components/Contact';
 import { ScrollProvider } from './context/ScrollContext';
 import { AuthProvider } from './context/AuthContext';
-import { CanvasProvider } from "./context/CanvasContext";
 import ScrollHandler from './util/ScrollHandler';
-import { lazy, Suspense, useState } from 'react';
-import MyCoreSync from './canvas/MyCoreSync';
-import { GoogleOAuthProvider } from '@react-oauth/google';
-import { EmailVerificationBanner, NoticeArea, VerifyEmailLanding } from './components/EmailVerification';
-import { PasswordResetLanding } from './components/PasswordReset';
+import { EmailVerificationBanner, NoticeArea, VerifyEmailLanding, VERIFY_PATH } from './components/EmailVerification';
+import { FORGOT_PATH, PasswordResetLanding, RESET_PATH } from './components/PasswordReset';
 import ReConsent from './components/ReConsent';
 import { ThemeProvider } from './theme/ThemeContext';
+import RequireAuth from './routes/RequireAuth';
 
+// Route components load on demand (I-04.01): the landing page doesn't download the canvas and vice versa.
+const Landing = lazy(() => import('./routes/Landing'));
+const CanvasRoute = lazy(() => import('./routes/CanvasRoute'));
+const NotFound = lazy(() => import('./routes/NotFound'));
 // Dev-only review page for icons (I-09.11): http://localhost:3000/#icons
 const IconPreview = import.meta.env.DEV ? lazy(() => import('./icons/IconPreview')) : null;
 
-function App() {
-  const [openCanvas, setOpenCanvas] = useState(false);
+/** Everything inside the router: the URL decides between the landing page and the app (plans/04 §4.2). */
+export function AppShell() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const openCanvas = /^\/(app|settings)(\/|$)/.test(location.pathname);
+  // Components written before the router still call setOpenCanvas(true|false); it now navigates.
+  const setOpenCanvas = useCallback((open) => {
+    const inApp = /^\/(app|settings)(\/|$)/.test(window.location.pathname);
+    if (open && !inApp) navigate('/app');
+    if (!open && inApp) navigate('/');
+  }, [navigate]);
+  const openSettings = useCallback(() => navigate('/settings'), [navigate]);
+
+  const app = (element) => <RequireAuth>{element}</RequireAuth>;
+  const canvas = <CanvasRoute setOpenCanvas={setOpenCanvas} />;
+  const landing = <Landing setOpenCanvas={setOpenCanvas} />;
 
   return (
+    <ScrollProvider>
+      <ScrollHandler>
+        <Header setOpenCanvas={setOpenCanvas} openCanvas={openCanvas} onOpenSettings={openSettings}
+          loginRequested={!!location.state?.login} />
+        <NoticeArea>
+          <VerifyEmailLanding />
+          <EmailVerificationBanner />
+        </NoticeArea>
+        <PasswordResetLanding />
+        <ReConsent />
+        {IconPreview && location.hash === '#icons' && <Suspense fallback={null}><IconPreview /></Suspense>}
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={landing} />
+            {/* Links from emails land on these paths; the landing components above handle them. */}
+            <Route path={VERIFY_PATH} element={landing} />
+            <Route path={RESET_PATH} element={landing} />
+            <Route path={FORGOT_PATH} element={landing} />
+            <Route path="/app" element={app(canvas)} />
+            <Route path="/app/values" element={app(canvas)} />
+            <Route path="/app/values/:valueId" element={app(canvas)} />
+            <Route path="/app/goals/:goalId" element={app(canvas)} />
+            <Route path="/app/report" element={app(canvas)} />
+            <Route path="/settings/*" element={app(<CanvasRoute setOpenCanvas={setOpenCanvas} settings />)} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </ScrollHandler>
+    </ScrollProvider>
+  );
+}
+
+function App() {
+  return (
     <div className="App">
-      <GoogleOAuthProvider
-        clientId={import.meta.env.REACT_APP_GOOGLE_CLIENT_ID}
-      >
+      <GoogleOAuthProvider clientId={import.meta.env.REACT_APP_GOOGLE_CLIENT_ID}>
         <AuthProvider>
           <ThemeProvider>
-          <ScrollProvider>
-            <ScrollHandler>
-              <Header setOpenCanvas={setOpenCanvas} openCanvas={openCanvas} />
-              <NoticeArea>
-                <VerifyEmailLanding />
-                <EmailVerificationBanner />
-              </NoticeArea>
-              <PasswordResetLanding />
-              <ReConsent />
-              {openCanvas && (
-                <CanvasProvider>
-                  <MyCoreSync setOpenCanvas={setOpenCanvas} />
-                </CanvasProvider>
-              )}
-
-              {IconPreview && window.location.hash === '#icons' && (
-                <Suspense fallback={null}><IconPreview /></Suspense>
-              )}
-
-              {!openCanvas && (
-                <>
-                  <Main setOpenCanvas={setOpenCanvas} />
-                  <About />
-                  <Contact />
-                </>
-              )}
-            </ScrollHandler>
-          </ScrollProvider>
+            <BrowserRouter>
+              <AppShell />
+            </BrowserRouter>
           </ThemeProvider>
         </AuthProvider>
       </GoogleOAuthProvider>

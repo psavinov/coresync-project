@@ -42,6 +42,7 @@ vi.mock('html2pdf.js', () => {
 Element.prototype.scrollIntoView = vi.fn();
 
 beforeEach(() => {
+  window.history.replaceState(null, '', '/');   // BrowserRouter reads the jsdom URL; start every test at /
   sessionStorage.clear();
   localStorage.clear();
   global.fetch = vi.fn();

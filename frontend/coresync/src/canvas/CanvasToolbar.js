@@ -12,12 +12,15 @@ import styles from './canvas.module.css';
 function CanvasToolbar({
     selectedValue, selectedGoal, setOpenGoals, openGoals,
     setSelectedValue, setSelectedGoal, values, addValue,
-    goals, addGoal, updateGoal
+    goals, addGoal, updateGoal, reportOpen, onReportOpenChange,
   }) {
   const [openValueModal, setOpenValueModal] = useState(false);
   const [openGoalModal, setOpenGoalModal] = useState(false);
   const [parentGoalId, setParentGoalId] = useState(null);
-  const [openReport, setOpenReport] = useState(false);
+  const [localOpenReport, setLocalOpenReport] = useState(false);
+  // Controlled by the /app/report route when rendered under the router (I-04.01).
+  const openReport = onReportOpenChange ? !!reportOpen : localOpenReport;
+  const setOpenReport = onReportOpenChange || setLocalOpenReport;
 
   const handleAddChild = () => {
     setParentGoalId(selectedGoal._id);
