@@ -20,6 +20,26 @@ h1, h2, h3, h4, h5, h6 {
   line-height: var(--cs-leading-heading);
 }
 
+/* Logo (components/common/Logo.js): width follows the artwork's 1600×528 ratio. */
+.cs-logo {
+  display: inline-block;
+  height: 2.5rem;
+  aspect-ratio: 1600 / 528;
+  vertical-align: middle;
+}
+
+.cs-logo-mono {
+  background-color: currentColor;
+  -webkit-mask: url("/brand/logo-mono.svg") center / contain no-repeat;
+  mask: url("/brand/logo-mono.svg") center / contain no-repeat;
+}
+
+ (forced-colors: active) {
+  .cs-logo-mono {
+    background-color: CanvasText;
+  }
+}
+
 /* SVG icons (components/common/Icon.js) sit on the text baseline and size with font-size. */
 .cs-icon {
   display: inline-block;

@@ -118,10 +118,10 @@ describe('Header notifications refresh (FE-09)', () => {
     expect(screen.getByRole('button', { name: 'Notifications (1)' })).toBeInTheDocument();
   });
 
-  test('nav items are keyboard accessible and the logo has alt text', () => {
+  test('nav items are keyboard accessible and the logo has an accessible name', () => {
     renderHeader();
     expect(screen.getByRole('button', { name: 'About' })).toHaveAttribute('tabindex', '0');
-    expect(screen.getByAltText('CoreSync')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'CoreSync' })).toBeInTheDocument();
   });
 });
 

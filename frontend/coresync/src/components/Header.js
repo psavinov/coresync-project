@@ -9,6 +9,7 @@ import { getNotificationsAPICall, setNotificationModeAPICall } from '../util/api
 import Settings from './Settings';
 import { clickable } from '../util/a11y';
 import Icon from './common/Icon';
+import Logo from './common/Logo';
 
 const DAY_CHECK_INTERVAL = 60 * 1000;
 
@@ -174,8 +175,8 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen }
       <div className="container d-flex justify-content-between align-items-center">
 
         <div id="logo">
-          <a href="/">
-          <img src="/img/new_logo_2.png" alt="CoreSync" /></a>
+          <a href="/" className="text-white">
+          <Logo variant="mono" /></a>
         </div>
 
         <nav id="navbar" className={`top-nav navbar ${mobileNavBar ? "navbar-mobile" : ""}`} aria-label="Main">
