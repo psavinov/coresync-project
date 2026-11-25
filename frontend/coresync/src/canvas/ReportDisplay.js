@@ -9,6 +9,8 @@ import Table from 'react-bootstrap/Table';
 import DialogShell from "../components/common/DialogShell";
 import Icon from '../components/common/Icon';
 import styles from './canvas.module.css';
+import { useTheme } from '../theme/ThemeContext';
+import { valueColorVars } from '../theme/valuePalette';
 
 export function scoreClass(coefficient) {
   if (typeof coefficient !== "number") return "bg-info";
@@ -20,6 +22,7 @@ export function scoreClass(coefficient) {
 const byId = (items) => Object.fromEntries((items || []).map((item) => [item._id, item]));
 
 function ReportDisplay({setOpen}) {
+  const { resolved: theme } = useTheme();
   const { profile } = useAuth();
 
   const [loading, setLoading] = useState(true);
@@ -121,7 +124,7 @@ function ReportDisplay({setOpen}) {
                     return (
                       <tr key={index}>
                         <td>
-                          <Icon name="heart" filled className="me-1" style={{color: value.color}} />{value.title}
+                          <Icon name="heart" filled className={`me-1 ${styles.valueAccent}`} style={valueColorVars(value.color, theme)} />{value.title}
                         </td>
                         <td className={`${backgroundColor} fw-bold text-center align-middle`}>{valueScore}</td>
                         <td>{explanation}</td>
@@ -142,7 +145,7 @@ function ReportDisplay({setOpen}) {
 
                     return (
                       <li key={index}>
-                        <Icon name="heart" filled className="me-1" style={{color: value.color}} /> {value.title}
+                        <Icon name="heart" filled className={`me-1 ${styles.valueAccent}`} style={valueColorVars(value.color, theme)} /> {value.title}
                       </li>
                     );
                   })}
@@ -165,7 +168,7 @@ function ReportDisplay({setOpen}) {
 
                     return (
                       <li key={index}>
-                        <Icon name="heart" filled className="me-1" style={{color: value.color}} /> {value.title}
+                        <Icon name="heart" filled className={`me-1 ${styles.valueAccent}`} style={valueColorVars(value.color, theme)} /> {value.title}
                       </li>
                     );
                   })}
@@ -197,7 +200,7 @@ function ReportDisplay({setOpen}) {
 
                     return (
                       <li key={index}>
-                        <Icon name="flag" filled className="me-1" style={{color: value?.color}} /> {goal.title}
+                        <Icon name="flag" filled className={`me-1 ${styles.valueAccent}`} style={valueColorVars(value?.color, theme)} /> {goal.title}
                       </li>
                     );
                   })}
@@ -230,7 +233,7 @@ function ReportDisplay({setOpen}) {
 
                       return (
                         <li key={index}>
-                          <Icon name="flag" filled className="me-1" style={{color: value?.color}} /> {goal.title}
+                          <Icon name="flag" filled className={`me-1 ${styles.valueAccent}`} style={valueColorVars(value?.color, theme)} /> {goal.title}
                           {missingMin && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border border-danger rounded-pill bg-white`}>min.</div>)}
                           {missingMid && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border border-danger rounded-pill bg-white`}>100%</div>)}
                           {missingMax && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border border-danger rounded-pill bg-white`}>max.</div>)}

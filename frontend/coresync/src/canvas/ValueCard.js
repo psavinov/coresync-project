@@ -8,6 +8,8 @@ import { useAuth } from '../context/AuthContext';
 import { clickable } from '../util/a11y';
 import Icon from '../components/common/Icon';
 import styles from './canvas.module.css';
+import { useTheme } from '../theme/ThemeContext';
+import { valueColorVars } from '../theme/valuePalette';
 
 
 const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValue, updateValue, deleteValue, setOpenGoals, goalsCount, defaultValue, coordinates}) {
@@ -40,6 +42,7 @@ const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValu
     setOpenGoals(true);
   }, [setOpenGoals]);
 
+  const { resolved: theme } = useTheme();
   // Memoize contrast style to prevent recalculation
   const contrastStyle = contrastColorStyle(value);
   const actionColorStyle = {
@@ -50,7 +53,7 @@ const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValu
   return (
     <div
       className={`${styles.canvasValueNode} ${selectedValue && selectedValue?._id === value._id ? styles.selectedValue : ""}`}
-      style={{ background: value.color, left: coordinates[0], top: coordinates[1]}}
+      style={{ ...valueColorVars(value.color, theme), left: coordinates[0], top: coordinates[1]}}
       onClick={handleCardClick}
     >
       <div className={styles.canvasNodeTitle} style={contrastStyle}>

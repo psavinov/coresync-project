@@ -37,6 +37,7 @@
 }
 
 .canvas-value-node {
+  background: var(--value-fill);
   border-radius: 10px;
   min-width: 120px;
   box-shadow: var(--cs-shadow-md);
@@ -71,6 +72,7 @@
 }
 
 .canvas-node-body {
+  background-color: var(--value-fill);
   margin-top: 20px;
   text-align: center;
 }
@@ -107,6 +109,7 @@
 }
 
 .canvas-goal-node {
+  border-color: var(--value-color);
   border-width: 4px;
   border-style: solid;
   border-radius: 5px;
@@ -218,4 +221,14 @@
 
 .actions-column {
   min-width: 90px;
+}
+
+/* Value colours (I-09.17): `--value-fill` is the stored colour (fills with contrast text), `--value-color` its
+   per-theme accent (>= 3:1 on the surface) for borders, stripes and icons. Set by valueColorVars(). */
+.canvas-node-footer {
+  background-color: var(--value-fill);
+}
+
+.value-accent {
+  color: var(--value-color);
 }

@@ -41,7 +41,9 @@ describe('ValueCard', () => {
     expect(screen.getByText('4')).toBeInTheDocument();
     expect(screen.getByText(/2 goal\(s\)/)).toBeInTheDocument();
     const node = container.querySelector('.canvas-value-node');
-    expect(node).toHaveStyle({ left: '20px', top: '40px', background: '#ff0000' });
+    expect(node).toHaveStyle({ left: '20px', top: '40px' });
+    expect(node.style.getPropertyValue('--value-fill')).toBe('#ff0000');          // fill: stored colour (I-09.17)
+    expect(node.style.getPropertyValue('--value-color')).toBe('#FF0000');         // accent: already >= 3:1 on white
   });
 
   test('clicking the card selects the value', () => {

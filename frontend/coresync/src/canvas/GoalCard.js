@@ -18,6 +18,8 @@ import ActionsDisplay from './ActionsDisplay';
 import { clickable } from '../util/a11y';
 import Icon from '../components/common/Icon';
 import styles from './canvas.module.css';
+import { useTheme } from '../theme/ThemeContext';
+import { valueColorVars } from '../theme/valuePalette';
 
 
 function ExpandChildren({ eventKey }) {
@@ -94,13 +96,14 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
         setOpenActionDisplay(true)
     };
 
+    const { resolved: theme } = useTheme();
     const switchAchievedIcon = goal.achieved ? "uncheck" : "check";
 
     return (
         <Card onClick={(event) => { if (!event.target?.closest?.(".goal-handler")) { event.stopPropagation(); setSelectedGoal(goal);}}}>
             <Card.Header className="pb-0">
                 <Row className="ps-md-4 pt-sm-4 mb-2">
-                    <Col md={2} className={`position-relative ${styles.canvasGoalNode} m-auto d-flex flex-column ${selectedGoal?._id === goal._id ? styles.selectedGoal : ""}`} style={{borderColor: value.color, borderRadius: "8px"}}>
+                    <Col md={2} className={`position-relative ${styles.canvasGoalNode} m-auto d-flex flex-column ${selectedGoal?._id === goal._id ? styles.selectedGoal : ""}`} style={{...valueColorVars(value.color, theme), borderRadius: "8px"}}>
                         {goal.achieved && (
                             <div className={`${styles.labelBadge} bg-white position-absolute top-0 start-0 translate-middle font-monospace text-center border border-success rounded-circle text-success`}>
                                 <Icon name="check" className="mx-1 my-2" />
@@ -109,7 +112,7 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                         <div className={styles.canvasNodeTitle}>
                             {goal.title}
                         </div>
-                        <div className={styles.canvasNodeBody} style={{backgroundColor: value.color, marginTop: "0px", ...contrastColorStyle(value)}}>
+                        <div className={styles.canvasNodeBody} style={{marginTop: "0px", ...contrastColorStyle(value)}}>
                             <Row>
                                 <Col className={`pt-2 font-monospace ${styles.goalDeadline}`}>
                                     {goal.deadline && (
@@ -122,7 +125,7 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                 </Col>
                             </Row>
                         </div>
-                        <div className="canvas-node-footer d-flex flex-grow-1" style={{backgroundColor: value.color}}>
+                        <div className={`${styles.canvasNodeFooter} d-flex flex-grow-1`}>
                             <Col className="d-flex align-items-and">
                                 <div className={`${styles.canvasNodeWeight} align-self-end`}>
                                 {goal.weight}
