@@ -3,6 +3,7 @@ import {
   Bell, BellOff, Calendar, CalendarCheck, CalendarPlus, ChevronDown, ChevronUp, CircleAlert, CircleCheck,
   Check, CircleHelp, CirclePause, CircleUser, CircleX, FileDown, FileText, Flag, Frown, GitBranchPlus, Heart, Info, Mail, MapPin,
   LogOut, Menu, Monitor, Moon, Network, Pencil, Settings, Smartphone, Smile, Sparkles, SquareArrowOutUpRight, Sun, Trash2, TriangleAlert, X, createLucideIcon,
+  Activity, Briefcase, Coins, HeartHandshake, PartyPopper, Sprout, Tag, Users,
 } from 'lucide-react';
 import { CUSTOM_ICONS, CUSTOM_STROKE_WIDTH } from '../../icons';
 
@@ -69,6 +70,16 @@ export const ICONS = {
   user: CircleUser,
   warning: TriangleAlert,
   ...CUSTOM_ICONS,     // CoreSync domain icons (I-09.11)
+  // Value catalogue categories (I-09.12; mapping in src/icons/categories.js)
+  'category-relationships': HeartHandshake,
+  'category-health': Activity,
+  'category-growth': Sprout,
+  'category-career': Briefcase,
+  'category-finance': Coins,
+  'category-community': Users,
+  'category-spirit': Sparkles,
+  'category-fun': PartyPopper,
+  'category-other': Tag,
 };
 
 /**
