@@ -1,0 +1,221 @@
+/* Canvas (values → goals → actions) and report styles (I-09.07: was legacy/index.css + style.css). */
+
+.canvas {
+  width: 100%;
+  height: 100vh;
+  background-size: cover;
+  position: relative;
+}
+
+.canvas:before {
+  content: "";
+  background: var(--cs-overlay);
+  position: absolute;
+  bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.canvas .canvas-container {
+  position: absolute;
+  bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.canvas-container {
+  top: 90px !important;
+  border-top: 1px solid var(--cs-white);
+  padding: 2vh;
+}
+
+.canvas-value-node {
+  border-radius: 10px;
+  min-width: 120px;
+  box-shadow: var(--cs-shadow-md);
+  position: absolute;
+}
+
+.canvas-goal-node:hover,
+.canvas-goal-node.selected-goal,
+.canvas-value-node:hover,
+.canvas-value-node.selected-value {
+  box-shadow: 0px 0px 10px 3px var(--cs-brand-azure);
+  cursor: pointer;
+}
+
+.canvas-node-title {
+  padding: 10px;
+  border-bottom: 1px solid;
+}
+
+.canvas-toolbar {
+  position: relative;
+  padding-top: 5px;
+}
+
+.toolbar-button {
+  width: 120px;
+  text-align: left;
+}
+
+.toolbar-button-text {
+  width: 90%;
+}
+
+.canvas-node-body {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.canvas-node-weight {
+  width: 25px;
+  height: 25px;
+  background: var(--cs-text);
+  color: var(--cs-white);
+  border: 1px solid var(--cs-white);
+  border-radius: 8px;
+  bottom: 0px;
+  position: relative;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.canvas-node-inner-text {
+  margin-left: 10px;
+}
+
+.canvas-node-inner-text :global(.cs-icon) {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.toolbar-breadcrumb ol {
+  margin-bottom: 0px !important;
+}
+
+.toolbar-breadcrumb :global(.breadcrumb-item)::before,
+:global(.breadcrumb-item.active) {
+  color: var(--cs-white);
+}
+
+.canvas-goal-node {
+  border-width: 4px;
+  border-style: solid;
+  border-radius: 5px;
+  padding: 0px;
+  max-width: 120px;
+}
+
+.values-container,
+.goals-container {
+  box-sizing: border-box;
+  width: 100%;
+  height: 90% !important;
+  min-height: 90% !important;
+  border: .07rem solid var(--cs-border);
+  border-radius: .25rem;
+  box-shadow: var(--cs-shadow-md);
+  min-height: 100%;
+  background-color: var(--cs-bg);
+  position: relative;
+  overflow: hidden;
+  overflow-y: scroll;
+  padding: 1rem;
+}
+
+.btn-expand {
+  width: 150px;
+}
+
+.goal-deadline {
+  font-size: 0.8rem !important;
+}
+
+.goals-container :global(.alert) {
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+}
+
+.node-action-icon {
+  cursor: pointer;
+}
+
+.node-action-icon {
+  color: var(--action-color);
+}
+
+.node-action-icon:hover {
+  color: var(--action-hover-color);
+}
+
+.goal-min,
+.goal-mid,
+.goal-max {
+  border-radius: 5px;
+  padding: 5px;
+  width: 100%;
+}
+
+.target-label,
+.label-badge {
+  background-color: var(--cs-surface) !important;
+  border-width: 0.15rem !important;
+}
+
+.target-label {
+  font-size: 0.75rem;
+  margin-top: 5px;
+}
+
+.node-actions-row {
+  font-size: 0.85rem;
+}
+
+.report-section {
+  text-align: justify;
+}
+
+.report-section-description {
+  font-size: 0.9rem;
+}
+
+.report-section .target-label {
+  font-size: 0.5rem;
+  vertical-align: middle;
+}
+
+.report h4 {
+  color: var(--cs-text);
+}
+
+.action-toolbar-button {
+  position: relative;
+  display: inline-block;
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+  font-size: 1.3rem;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.action-count-label {
+  position: absolute;
+  top: 57%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.5em;
+  color: var(--cs-danger);
+  pointer-events: none;
+}
+
+.actions-column {
+  min-width: 90px;
+}

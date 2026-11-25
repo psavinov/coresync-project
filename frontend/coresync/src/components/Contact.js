@@ -1,4 +1,5 @@
 import Icon from './common/Icon';
+import styles from '../landing/landing.module.css';
 // Social profiles are linked only when configured (FE-16): no fake, unclickable "links".
 export const SOCIAL_LINKS = [
   { network: 'twitter', label: 'CoreSync on X (Twitter)', url: import.meta.env.REACT_APP_SOCIAL_TWITTER },
@@ -9,11 +10,11 @@ export const SOCIAL_LINKS = [
 
 function Contact () {
   return (
-    <section id="contact">
+    <section id="contact" className={styles.contact}>
       <div className="container">
-        <div className="section-header">
-          <h3 className="section-title">Contact</h3>
-          <p className="section-description">Any questions / proposals / complains? Let's get it touch!</p>
+        <div className={styles.sectionHeader}>
+          <h3 className={styles.sectionTitle}>Contact</h3>
+          <p className={styles.sectionDescription}>Any questions / proposals / complains? Let's get it touch!</p>
         </div>
       </div>
 
@@ -21,7 +22,7 @@ function Contact () {
 
       <div className="container mt-5">
         <div className="row">
-            <div className="info justify-content-center d-flex align-items-center flex-column">
+            <div className={`${styles.info} justify-content-center d-flex align-items-center flex-column`}>
               <div>
                 <Icon name="location" />
                 <p>Example Street<br />Example City, 00000</p>
@@ -33,7 +34,7 @@ function Contact () {
               </div>
             </div>
 
-            <div className="social-links d-flex justify-content-center">
+            <div className={`${styles.socialLinks} d-flex justify-content-center`}>
               {SOCIAL_LINKS.map(({ network, label, url }) => (url ? (
                 <a key={network} className={`lnk ${network} mx-1`} href={url} target="_blank" rel="noopener noreferrer" aria-label={label}>
                   <Icon name={network} />

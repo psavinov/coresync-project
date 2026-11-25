@@ -12,12 +12,40 @@
 }
 
 body {
+  margin: 0;
+  background: var(--cs-white);
+  color: var(--cs-text);
   font-family: var(--cs-font-sans);
   line-height: var(--cs-leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Element defaults (the only place element margins/fonts are set; plans/09 §9.6). */
+a {
+  color: var(--cs-primary);
+  text-decoration: none;
+}
+
+p {
+  padding: 0;
+  margin: 0 0 30px 0;
 }
 
 h1, h2, h3, h4, h5, h6 {
+  font-family: var(--cs-font-sans);
+  font-weight: 400;
   line-height: var(--cs-leading-heading);
+  margin: 0 0 20px 0;
+  padding: 0;
+}
+
+code {
+  font-family: var(--cs-font-mono);
+}
+
+section {
+  overflow: hidden;
 }
 
 /* Logo (components/common/Logo.js): width follows the artwork's 1600×528 ratio. */

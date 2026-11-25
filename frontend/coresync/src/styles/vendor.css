@@ -1,0 +1,59 @@
+/*
+ * Overrides of Bootstrap / react-bootstrap / react-day-picker classes (I-09.07). Global by nature:
+ * these style markup rendered by libraries. Theming of third-party widgets continues in I-09.22.
+ */
+
+.nav-link {
+  cursor: pointer;
+}
+
+.report-modal,
+.action-modal,
+.goal-modal,
+.settings-modal,
+.login-modal,
+.value-modal {
+  display: block;
+}
+
+.modal-content {
+  box-shadow: var(--cs-shadow-lg), var(--cs-shadow-md);
+}
+
+.settings-modal form,
+.login-modal form {
+  width: 90%;
+}
+
+.rdp-day_today {
+  background-color: var(--cs-primary) !important;
+}
+
+.dob-popover {
+  max-width: fit-content;
+}
+
+.alert-link:hover {
+  color: var(--cs-warning-text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.settings-modal .modal-content,
+.add-entity-modal .modal-content {
+  border: 2px solid var(--cs-navy);
+}
+
+.settings-modal .modal-content {
+  min-height: 45rem;
+}
+
+.btn-link,
+.btn {
+  cursor: pointer !important;
+}
+
+.social-login > div {
+  margin: auto;
+  width: auto;
+}

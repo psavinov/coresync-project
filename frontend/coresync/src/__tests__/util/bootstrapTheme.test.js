@@ -36,9 +36,9 @@ describe('Bootstrap from npm (I-09.05)', () => {
     expect(existsSync(resolve(ROOT, 'public/css/bootstrap.min.css'))).toBe(false);
   });
 
-  test('cascade order: Bootstrap < tokens < base < legacy styles', () => {
+  test('cascade order: Bootstrap < tokens < base < vendor < utilities', () => {
     const index = read('src/index.js');
-    const order = ['bootstrap.scss', 'tokens.css', 'base.css', 'legacy/style.css', 'legacy/index.css'].map((f) => index.indexOf(f));
+    const order = ['bootstrap.scss', 'tokens.css', 'base.css', 'vendor.css', 'utilities.css'].map((f) => index.indexOf(f));
     expect(order.every((i) => i > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });

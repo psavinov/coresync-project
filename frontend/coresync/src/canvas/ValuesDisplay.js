@@ -6,6 +6,7 @@ import ValueEditor from './ValueEditor';
 import useStableRandom from '../util/useStableRandom';
 import { clickable } from '../util/a11y';
 import Icon from '../components/common/Icon';
+import styles from './canvas.module.css';
 
 
 const ValuesDisplay = memo(function ValuesDisplay({values, goals, selectedValue, setSelectedValue, addValue, updateValue, deleteValue, setOpenGoals}) {
@@ -29,7 +30,7 @@ const ValuesDisplay = memo(function ValuesDisplay({values, goals, selectedValue,
     }, [setSelectedValue, setOpenGoals]);
 
     return (
-        <div className="values-container">
+        <div className={styles.valuesContainer}>
             {values.length > 0 &&
                 values.map((valueItem) => {
                     const goalsForValue = goals.filter(goal => goal.value_id === valueItem._id).length;

@@ -7,6 +7,7 @@ import GoalEditor from './GoalEditor';
 import Button from 'react-bootstrap/Button';
 import ReportDisplay from './ReportDisplay';
 import Icon from '../components/common/Icon';
+import styles from './canvas.module.css';
 
 function CanvasToolbar({
     selectedValue, selectedGoal, setOpenGoals, openGoals,
@@ -29,12 +30,12 @@ function CanvasToolbar({
   };
 
   return (
-    <div className="canvas-toolbar d-flex flex-column fixed-top py-2 w-100">
+    <div className={`${styles.canvasToolbar} d-flex flex-column fixed-top py-2 w-100`}>
       <div className="d-flex flex-row">
 
           <Dropdown className="ms-2">
-            <Dropdown.Toggle variant="light" id="dropdown-basic" className="toolbar-button">
-              <div className="toolbar-button-text align-text-bottom d-inline-block text-truncate">Actions...</div>
+            <Dropdown.Toggle variant="light" id="dropdown-basic" className={styles.toolbarButton}>
+              <div className={`${styles.toolbarButtonText} align-text-bottom d-inline-block text-truncate`}>Actions...</div>
             </Dropdown.Toggle>
 
             <Dropdown.Menu>

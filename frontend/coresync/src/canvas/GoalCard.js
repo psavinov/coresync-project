@@ -17,6 +17,7 @@ import ActionEditor from './ActionEditor';
 import ActionsDisplay from './ActionsDisplay';
 import { clickable } from '../util/a11y';
 import Icon from '../components/common/Icon';
+import styles from './canvas.module.css';
 
 
 function ExpandChildren({ eventKey }) {
@@ -25,7 +26,7 @@ function ExpandChildren({ eventKey }) {
 
     return (
       <button
-        className="btn-expand btn btn-sm align-self-end"
+        className={`${styles.btnExpand} btn btn-sm align-self-end`}
         type="button"
         onClick={decoratedOnClick}
       >
@@ -99,18 +100,18 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
         <Card onClick={(event) => { if (!event.target?.closest?.(".goal-handler")) { event.stopPropagation(); setSelectedGoal(goal);}}}>
             <Card.Header className="pb-0">
                 <Row className="ps-md-4 pt-sm-4 mb-2">
-                    <Col md={2} className={`position-relative canvas-goal-node m-auto d-flex flex-column ${selectedGoal?._id === goal._id ? "selected-goal" : ""}`} style={{borderColor: value.color, borderRadius: "8px"}}>
+                    <Col md={2} className={`position-relative ${styles.canvasGoalNode} m-auto d-flex flex-column ${selectedGoal?._id === goal._id ? styles.selectedGoal : ""}`} style={{borderColor: value.color, borderRadius: "8px"}}>
                         {goal.achieved && (
-                            <div className="label-badge bg-white position-absolute top-0 start-0 translate-middle font-monospace text-center border border-success rounded-circle text-success">
+                            <div className={`${styles.labelBadge} bg-white position-absolute top-0 start-0 translate-middle font-monospace text-center border border-success rounded-circle text-success`}>
                                 <Icon name="check" className="mx-1 my-2" />
                             </div>
                         )}
-                        <div className="canvas-node-title">
+                        <div className={styles.canvasNodeTitle}>
                             {goal.title}
                         </div>
-                        <div className="canvas-node-body" style={{backgroundColor: value.color, marginTop: "0px", ...contrastColorStyle(value)}}>
+                        <div className={styles.canvasNodeBody} style={{backgroundColor: value.color, marginTop: "0px", ...contrastColorStyle(value)}}>
                             <Row>
-                                <Col className="pt-2 font-monospace goal-deadline">
+                                <Col className={`pt-2 font-monospace ${styles.goalDeadline}`}>
                                     {goal.deadline && (
                                         <span className="fw-light"><Icon name="calendar-check" /> {formatDisplayDate(goal.deadline)}</span>
                                     )}
@@ -123,15 +124,15 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                         </div>
                         <div className="canvas-node-footer d-flex flex-grow-1" style={{backgroundColor: value.color}}>
                             <Col className="d-flex align-items-and">
-                                <div className="canvas-node-weight align-self-end">
+                                <div className={`${styles.canvasNodeWeight} align-self-end`}>
                                 {goal.weight}
                                 </div>
                             </Col>
-                            <Col className="d-flex align-items-end flex-grow-1 flex-row-reverse node-actions-row">
+                            <Col className={`d-flex align-items-end flex-grow-1 flex-row-reverse ${styles.nodeActionsRow}`}>
                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_delete_tt`}>Delete goal</Tooltip>}>
                                     <Icon
                                         name="trash"
-                                        className="node-action-icon me-1 goal-handler"
+                                        className={`${styles.nodeActionIcon} me-1 goal-handler`}
                                         style={{
                                             ...contrastColorStyle(value, "--action-color"),
                                             ...contrastColorStyle(contrastColorStyle(value), "--action-hover-color")
@@ -141,7 +142,7 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_edit_tt`}>Edit goal</Tooltip>}>
                                     <Icon
                                         name="edit"
-                                        className="node-action-icon me-1 goal-handler"
+                                        className={`${styles.nodeActionIcon} me-1 goal-handler`}
                                         style={{
                                             ...contrastColorStyle(value, "--action-color"),
                                             ...contrastColorStyle(contrastColorStyle(value), "--action-hover-color")
@@ -151,7 +152,7 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_addchild_tt`}>Add child goal</Tooltip>}>
                                     <Icon
                                         name="sub-goal"
-                                        className="node-action-icon me-1 goal-handler"
+                                        className={`${styles.nodeActionIcon} me-1 goal-handler`}
                                         style={{
                                             ...contrastColorStyle(value, "--action-color"),
                                             ...contrastColorStyle(contrastColorStyle(value), "--action-hover-color")
@@ -163,7 +164,7 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                 }</Tooltip>}>
                                     <Icon
                                         name={switchAchievedIcon}
-                                        className="node-action-icon me-1 goal-handler"
+                                        className={`${styles.nodeActionIcon} me-1 goal-handler`}
                                         style={{
                                             ...contrastColorStyle(value, "--action-color"),
                                             ...contrastColorStyle(contrastColorStyle(value), "--action-hover-color")
@@ -179,23 +180,23 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                 {goal.min && (
                                     <div className="d-flex">
                                         <div className="w-100">
-                                            <div className="goal-min bg-warning bg-opacity-50 position-relative">
-                                                <div className="target-label position-absolute top-0 start-0 translate-middle font-monospace p-1 border border-warning rounded-pill bg-white">min.</div>
+                                            <div className={`${styles.goalMin} bg-warning bg-opacity-50 position-relative`}>
+                                                <div className={`${styles.targetLabel} position-absolute top-0 start-0 translate-middle font-monospace p-1 border border-warning rounded-pill bg-white`}>min.</div>
                                                 {goal.min}
                                             </div>
                                         </div>
                                         {(
                                             <div className="flex-shrink-0 ps-2 align-self-center">
                                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_min_tt`}>Add minimum target reminder</Tooltip>}>
-                                                    <Button variant="light" className="action-toolbar-button" onClick={() => handleAddAction("min")}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} onClick={() => handleAddAction("min")}>
                                                         <Icon name="calendar-plus" />
                                                     </Button>
                                                 </OverlayTrigger>
 
                                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_min_show_tt`}>Show minimum target action reminders</Tooltip>}>
-                                                    <Button variant="light" className="action-toolbar-button" onClick={() => handleOpenActionDisplay("min")}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} onClick={() => handleOpenActionDisplay("min")}>
                                                         <Icon name="calendar" />
-                                                        <span className="action-count-label">
+                                                        <span className={styles.actionCountLabel}>
                                                             {
                                                                 (() => {
                                                                                                     const filtered = actions?.filter((item) => item.type === "min");
@@ -222,23 +223,23 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                 {goal.mid && (
                                     <div className="d-flex">
                                         <div className="w-100">
-                                            <div className="goal-mid bg-info bg-opacity-50 position-relative">
-                                                <div className="target-label position-absolute top-0 start-0 translate-middle font-monospace p-1 border border-info rounded-pill bg-white">100%</div>
+                                            <div className={`${styles.goalMid} bg-info bg-opacity-50 position-relative`}>
+                                                <div className={`${styles.targetLabel} position-absolute top-0 start-0 translate-middle font-monospace p-1 border border-info rounded-pill bg-white`}>100%</div>
                                                 {goal.mid}
                                             </div>
                                         </div>
                                         {(
                                             <div className="flex-shrink-0 ps-2 align-self-center">
                                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_mid_tt`}>Add acceptable target reminder</Tooltip>}>
-                                                    <Button variant="light" className="action-toolbar-button" onClick={() => handleAddAction("mid")}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} onClick={() => handleAddAction("mid")}>
                                                         <Icon name="calendar-plus" />
                                                     </Button>
                                                 </OverlayTrigger>
 
                                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_mid_show_tt`}>Show acceptable target action reminders</Tooltip>}>
-                                                    <Button variant="light" className="action-toolbar-button" onClick={() => handleOpenActionDisplay("mid")}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} onClick={() => handleOpenActionDisplay("mid")}>
                                                         <Icon name="calendar" />
-                                                        <span className="action-count-label">
+                                                        <span className={styles.actionCountLabel}>
                                                            {
                                                             (() => {
                                                                 const filtered = actions?.filter((item) => item.type === "mid");
@@ -266,23 +267,23 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                 {goal.max && (
                                     <div className="d-flex">
                                         <div className="w-100">
-                                            <div className="goal-max bg-success bg-opacity-50 position-relative">
-                                                <div className="target-label position-absolute top-0 start-0 translate-middle font-monospace p-1 border border-success rounded-pill bg-white">max.</div>
+                                            <div className={`${styles.goalMax} bg-success bg-opacity-50 position-relative`}>
+                                                <div className={`${styles.targetLabel} position-absolute top-0 start-0 translate-middle font-monospace p-1 border border-success rounded-pill bg-white`}>max.</div>
                                                 {goal.max}
                                             </div>
                                         </div>
                                         {(
                                             <div className="flex-shrink-0 ps-2 align-self-center">
                                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_max_tt`}>Add maximum target reminder</Tooltip>}>
-                                                    <Button variant="light" className="action-toolbar-button" onClick={() => handleAddAction("max")}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} onClick={() => handleAddAction("max")}>
                                                         <Icon name="calendar-plus" />
                                                     </Button>
                                                 </OverlayTrigger>
 
                                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_max_show_tt`}>Show maximum target action reminders</Tooltip>}>
-                                                    <Button variant="light" className="action-toolbar-button" onClick={() => handleOpenActionDisplay("max")}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} onClick={() => handleOpenActionDisplay("max")}>
                                                         <Icon name="calendar" />
-                                                        <span className="action-count-label">
+                                                        <span className={styles.actionCountLabel}>
                                                             {
                                                                 (() => {
                                                                     const filtered = actions?.filter((item) => item.type === "max");

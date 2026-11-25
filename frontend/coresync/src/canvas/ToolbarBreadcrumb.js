@@ -1,4 +1,5 @@
 import Breadcrumb from 'react-bootstrap/Breadcrumb';
+import styles from './canvas.module.css';
 
 function ToolbarBreadcrumb({
   selectedValue, selectedGoal, openGoals, setSelectedValue, setSelectedGoal, setOpenGoals
@@ -10,7 +11,7 @@ function ToolbarBreadcrumb({
   };
 
   return (
-    <div className="d-flex flex-row toolbar-breadcrumb mt-3 mb-1">
+    <div className={`d-flex flex-row ${styles.toolbarBreadcrumb} mt-3 mb-1`}>
       <Breadcrumb>
         <Breadcrumb.Item active={!selectedValue} onClick={() => {goBackToValues(); }}>Values</Breadcrumb.Item>
         {selectedValue && (

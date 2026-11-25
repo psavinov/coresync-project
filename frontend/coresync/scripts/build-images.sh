@@ -4,7 +4,7 @@
 set -eu
 cd "$(dirname "$0")/../public/img"
 tmp=$(mktemp -d)
-for n in hero-bg call-to-action-bg; do
+for n in hero-bg; do
   sips -s format png "$n.jpg" --out "$tmp/$n-lg.png" >/dev/null
   sips -s format png -Z 1280 "$n.jpg" --out "$tmp/$n-md.png" >/dev/null
   h=$(sips -g pixelHeight "$n.jpg" | awk '/pixelHeight/{print $2}')

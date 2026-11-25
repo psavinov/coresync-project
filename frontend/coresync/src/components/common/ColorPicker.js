@@ -4,6 +4,7 @@ import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
 import { VALUE_PALETTE, nearestPaletteColor } from '../../styles/palette';
 import { bestTextContrast, getContrastColor, normalizeHex } from '../../util/colorUtil';
+import styles from './ColorPicker.module.css';
 
 const MIN_CONTRAST = 4.5;
 const HEX_INPUT = /^#?[0-9a-f]{0,6}$/i;
@@ -77,7 +78,7 @@ export default function ColorPicker({ value, onChange, id = 'value-color' }) {
               tabIndex={index === tabbable ? 0 : -1}
               onClick={() => { setCustom(false); pick(swatch.hex); }}
               onKeyDown={(event) => onKeyDown(event, index)}
-              className="color-swatch"
+              className={styles.colorSwatch}
               style={{
                 background: swatch.hex, color: getContrastColor(swatch.hex),
                 outline: selected ? '3px solid var(--cs-text)' : 'none', outlineOffset: 2,
@@ -114,7 +115,7 @@ export default function ColorPicker({ value, onChange, id = 'value-color' }) {
 
       <div className="d-flex align-items-center gap-2">
         <span
-          className="color-preview" data-testid="color-preview"
+          className={styles.colorPreview} data-testid="color-preview"
           style={{ background: color, color: getContrastColor(color) }}
         >
           Aa

@@ -25,7 +25,8 @@ export default defineConfig({
   // Keep the existing REACT_APP_* variable names (Envs.sh, CI); read via import.meta.env.
   envPrefix: ['VITE_', 'REACT_APP_'],
   // Bootstrap 5.3 still uses Sass @import; quiet its deprecation noise until Bootstrap 6 (plans/09 §9.2).
-  css: { preprocessorOptions: { scss: { api: 'modern-compiler', quietDeps: true, silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function'] } } },
+  // CSS Modules (I-09.07): `foo-bar` in X.module.css is `styles.fooBar` in JS.
+  css: { modules: { localsConvention: 'camelCaseOnly' }, preprocessorOptions: { scss: { api: 'modern-compiler', quietDeps: true, silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function'] } } },
   esbuild: { loader: 'jsx', include: JSX_IN_JS, exclude: [] },
   optimizeDeps: { esbuildOptions: { loader: { '.js': 'jsx' } } },
   server: { port: 3000, strictPort: true },   // the backend's default CORS_ORIGINS is http://localhost:3000
@@ -40,7 +41,8 @@ export default defineConfig({
     setupFiles: ['./src/setupTests.js'],
     include: ['src/**/*.test.js'],
     mockReset: true,          // same semantics as CRA's `resetMocks: true`
-    css: false,
+    // Only CSS Modules are processed, unscoped, so tests can keep querying `.canvas-value-node` etc.
+    css: { include: /\.module\.css$/, modules: { classNameStrategy: 'non-scoped' } },
     env: {
       REACT_APP_CORESYNC_SERVER: 'http://api.test',
       REACT_APP_GOOGLE_CLIENT_ID: 'google-client-id',

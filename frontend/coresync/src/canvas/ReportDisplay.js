@@ -8,6 +8,7 @@ import { generateReportAPICall } from "../util/api/report.api";
 import Table from 'react-bootstrap/Table';
 import DialogShell from "../components/common/DialogShell";
 import Icon from '../components/common/Icon';
+import styles from './canvas.module.css';
 
 export function scoreClass(coefficient) {
   if (typeof coefficient !== "number") return "bg-info";
@@ -84,9 +85,9 @@ function ReportDisplay({setOpen}) {
             </Alert>
           )}
 
-          <div id="coresync-report" className="report p-2">
+          <div id="coresync-report" className={`${styles.report} p-2`}>
 
-            <div className="report-section">
+            <div className={styles.reportSection}>
               <h5>Values insights</h5>
               <Table striped bordered hover responsive>
                 <thead>
@@ -132,7 +133,7 @@ function ReportDisplay({setOpen}) {
             </div>
 
             {report && report.values_without_goals.length > 0 && (
-              <div className="report-section">
+              <div className={styles.reportSection}>
                 <h5>You have some values without corresponding goals</h5>
                 <ul>
                   {report.values_without_goals.map((valueId, index) => {
@@ -147,7 +148,7 @@ function ReportDisplay({setOpen}) {
                   })}
                 </ul>
 
-                <p className="report-section-description">
+                <p className={styles.reportSectionDescription}>
                   Proper planning could help you to contribute more to the things which are important for you (your core values).
                   Or the reason could be that those values are not really important and it's time to find something else?
                 </p>
@@ -155,7 +156,7 @@ function ReportDisplay({setOpen}) {
             )}
 
             {report && report.values_with_too_many_goals.length > 0 && (
-              <div className="report-section">
+              <div className={styles.reportSection}>
                 <h5>You have some values with too many lifetime goals</h5>
                 <ul>
                   {report.values_with_too_many_goals.map((valueId, index) => {
@@ -170,23 +171,23 @@ function ReportDisplay({setOpen}) {
                   })}
                 </ul>
 
-                <p className="report-section-description">
+                <p className={styles.reportSectionDescription}>
                   Having many lifetime goals simultaneously can lead to dilution of focus and energy, making it challenging to make significant progress in any single direction. Prioritizing and concentrating efforts on a few key goals allows for better allocation of resources and increases the likelihood of achieving meaningful outcomes.
                 </p>
               </div>
             )}
 
             {report && report.many_low_priority_values && (
-              <div className="report-section">
+              <div className={styles.reportSection}>
                 <h5>More than 70% of your values are low-priority values</h5>
-                <p className="report-section-description">
+                <p className={styles.reportSectionDescription}>
                   Having numerous low-priority life values can lead to a lack of focus and clarity, causing individuals to invest time and energy in pursuits that do not align with their long-term aspirations or contribute meaningfully to their overall well-being.
                 </p>
               </div>
             )}
 
             {report && report.expired_goals.length > 0 && (
-              <div className="report-section">
+              <div className={styles.reportSection}>
                 <h5>You have some goals with missed deadline</h5>
                 <ul>
                   {report.expired_goals.map((goalId, index) => {
@@ -202,7 +203,7 @@ function ReportDisplay({setOpen}) {
                   })}
                 </ul>
 
-                <p className="report-section-description">
+                <p className={styles.reportSectionDescription}>
                   Meeting goal deadlines is crucial as it fosters accountability, maintains momentum, and provides a sense of accomplishment. However, flexibility in adjusting deadlines enables individuals to adapt to changing circumstances, refine strategies, and set realistic targets conducive to sustained progress and personal growth. Please review deadlines and adjust as necessary to ensure continued progress towards your goals.
                 </p>
               </div>
@@ -215,7 +216,7 @@ function ReportDisplay({setOpen}) {
               report.goals_without_max.forEach((goalId) => missingCriteria.add(goalId));
 
               return (
-                <div className="report-section">
+                <div className={styles.reportSection}>
                   <h5>You have some goals with missing acceptance criteria</h5>
                   <ul>
                     {(Array.from(missingCriteria)).map((goalId, index) => {
@@ -230,15 +231,15 @@ function ReportDisplay({setOpen}) {
                       return (
                         <li key={index}>
                           <Icon name="flag" filled className="me-1" style={{color: value?.color}} /> {goal.title}
-                          {missingMin && (<div className="target-label d-inline ms-1 translate-middle font-monospace p-1 border border-danger rounded-pill bg-white">min.</div>)}
-                          {missingMid && (<div className="target-label d-inline ms-1 translate-middle font-monospace p-1 border border-danger rounded-pill bg-white">100%</div>)}
-                          {missingMax && (<div className="target-label d-inline ms-1 translate-middle font-monospace p-1 border border-danger rounded-pill bg-white">max.</div>)}
+                          {missingMin && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border border-danger rounded-pill bg-white`}>min.</div>)}
+                          {missingMid && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border border-danger rounded-pill bg-white`}>100%</div>)}
+                          {missingMax && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border border-danger rounded-pill bg-white`}>max.</div>)}
                         </li>
                       );
                     })}
                   </ul>
 
-                  <p className="report-section-description">
+                  <p className={styles.reportSectionDescription}>
                     Establishing clear measurement criteria for goals is essential as it provides a tangible benchmark for progress evaluation and enables individuals to track their advancement effectively. Moreover, well-defined measurement criteria facilitate informed decision-making, allowing for adjustments in strategies and resource allocation to optimize goal attainment.
                   </p>
                 </div>
@@ -246,18 +247,18 @@ function ReportDisplay({setOpen}) {
             })()}
 
             {report && report.many_high_priority_goals && (
-              <div className="report-section">
+              <div className={styles.reportSection}>
                 <h5>More than a half of your goals are high-priority goals</h5>
-                <p className="report-section-description">
+                <p className={styles.reportSectionDescription}>
                   Having many high priority goals can lead to overwhelm and difficulty in allocating adequate time and resources to each goal, potentially resulting in decreased effectiveness and a higher likelihood of burnout.
                 </p>
               </div>
             )}
 
             {report && report.many_low_priority_goals && (
-              <div className="report-section">
+              <div className={styles.reportSection}>
                 <h5>More than 70% of your goals are low-priority goals</h5>
-                <p className="report-section-description">
+                <p className={styles.reportSectionDescription}>
                   Maintaining numerous low-priority goals can scatter focus and resources, hindering meaningful progress on more significant objectives and potentially leading to a sense of dissatisfaction or unfulfillment due to spreading efforts too thin.
                 </p>
               </div>

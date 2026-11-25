@@ -1,0 +1,227 @@
+/* Header + navigation (I-09.07: was legacy/style.css). `.navbar` stays Bootstrap's class; `.nav` scopes ours. */
+.header {
+  height: 90px;
+  transition: all 0.5s;
+  z-index: 997;
+  background: var(--cs-overlay-strong);
+}
+
+.header .logo :global(.cs-logo) {
+  padding: 0;
+  margin: 0;
+}
+
+.header.header-transparent {
+  background: transparent;
+}
+
+.header.header-scrolled {
+  background: var(--cs-overlay-strong);
+  height: 70px;
+  transition: all 0.5s;
+}
+
+.nav {
+  padding: 0;
+}
+
+.nav ul {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  list-style: none;
+  align-items: center;
+}
+
+.nav li {
+  position: relative;
+}
+
+.nav>ul>li {
+  white-space: nowrap;
+  padding: 10px 0 10px 24px;
+}
+
+.nav span:global(.lnk),
+.nav span:global(.lnk):focus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--cs-white);
+  font-size: 14px;
+  padding: 0 4px;
+  white-space: nowrap;
+  transition: 0.3s;
+  letter-spacing: 0.4px;
+  position: relative;
+  text-transform: uppercase;
+}
+
+.nav span:global(.lnk) :global(.cs-icon),
+.nav span:global(.lnk):focus :global(.cs-icon) {
+  font-size: 12px;
+  line-height: 0;
+  margin-left: 5px;
+}
+
+.nav>ul>li>span:global(.lnk):before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: -6px;
+  left: 0;
+  background-color: var(--cs-primary);
+  visibility: hidden;
+  transform: scaleX(0);
+  transition: all 0.3s ease-in-out 0s;
+}
+
+.nav span:global(.active):before,
+.nav span:global(.lnk):hover:before,
+.nav li:hover>span:global(.lnk):before {
+  visibility: visible !important;
+  transform: scaleX(1) !important;
+}
+
+.navbar-mobile span:global(.active):before,
+.navbar-mobile span:global(.lnk):hover:before,
+.navbar-mobile li:hover>span:global(.lnk):before {
+  visibility: hidden !important;
+}
+
+.nav span:global(.lnk):hover,
+.nav :global(.active),
+.nav :global(.active):focus,
+.nav li:hover>span:global(.lnk) {
+  color: var(--cs-white);
+}
+
+.mobile-nav-toggle {
+  color: var(--cs-white);
+  font-size: 28px;
+  cursor: pointer;
+  display: none;
+  line-height: 0;
+  transition: 0.5s;
+}
+
+@media (max-width: 991px) {
+  .mobile-nav-toggle {
+    display: block;
+  }
+}
+
+@media (max-width: 991px) {
+  .nav ul.top-nav {
+    display: none;
+  }
+}
+
+.navbar-mobile {
+  position: fixed;
+  overflow: hidden;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  background: var(--cs-overlay-strong);
+  transition: 0.3s;
+  z-index: 999;
+}
+
+.navbar-mobile .mobile-nav-toggle {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+.navbar-mobile ul.top-nav {
+  display: block;
+  position: absolute;
+  top: 55px;
+  right: 15px;
+  bottom: 15px;
+  left: 15px;
+  padding: 10px 0;
+  background-color: var(--cs-white);
+  overflow-y: auto;
+  transition: 0.3s;
+  max-height: fit-content;
+}
+
+.navbar-mobile>ul.top-nav>li {
+  padding: 0;
+}
+
+.navbar-mobile span:global(.lnk):hover:before,
+.navbar-mobile li:hover>span:global(.lnk):before,
+.navbar-mobile :global(.active):before {
+  visibility: hidden;
+}
+
+.navbar-mobile span:global(.lnk),
+.navbar-mobile span:global(.lnk):focus {
+  padding: 10px 20px;
+  font-size: 15px;
+  color: var(--cs-text);
+}
+
+.navbar-mobile span:global(.lnk):hover,
+.navbar-mobile :global(.active),
+.navbar-mobile li:hover>span:global(.lnk) {
+  color: var(--cs-primary);
+}
+
+.btn-top {
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 12px !important;
+  letter-spacing: 1px;
+  display: inline-block;
+  padding: 5px 10px !important;
+  border-radius: 50px;
+  transition: 0.5s;
+  margin: 10px;
+  border: 2px solid var(--cs-white);
+  color: var(--cs-white);
+}
+
+.btn-top:hover {
+  background: var(--cs-primary);
+  border: 2px solid var(--cs-primary);
+}
+
+.notification-handler {
+  cursor: pointer;
+}
+
+.notifications-icon {
+  color: var(--cs-white);
+  cursor: pointer;
+}
+
+.notification-count {
+  font-size: 1rem;
+  font-weight: 900 !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--cs-white);
+}
+
+.popover-notifications {
+  width: 20rem;
+}
+
+/* FE-16: the bell is a real <button>; keep the original icon look. */
+.notifications-icon:global(.btn),
+.notifications-icon:global(.btn):hover,
+.notifications-icon:global(.btn):focus {
+  color: var(--cs-white);
+  border: 0;
+  text-decoration: none;
+}

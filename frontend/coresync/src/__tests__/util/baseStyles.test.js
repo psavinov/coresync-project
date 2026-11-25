@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { APP_CSS } from '../../test-utils/appCss';
 import { contrastRatio, parseTokens } from '../../styles/contrast';
 
 const ROOT = resolve(__dirname, '../../..');
 const read = (path) => readFileSync(resolve(ROOT, path), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const BASE = read('src/styles/base.css');
 const TOKENS = read('src/styles/tokens.css');
-const APP_CSS = ['src/styles/legacy/style.css', 'src/styles/legacy/index.css'];
 
 describe('base styles (I-09.04)', () => {
   test('one global :focus-visible ring from the focus token', () => {

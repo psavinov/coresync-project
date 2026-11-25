@@ -1,0 +1,19 @@
+.color-swatch {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--cs-radius-md);
+  border: 1px solid var(--cs-border-strong);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.color-preview {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 2.25rem;
+  border-radius: var(--cs-radius-md);
+  border: 1px solid var(--cs-border-strong);
+  font-weight: 700;
+}

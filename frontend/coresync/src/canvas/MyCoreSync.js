@@ -10,6 +10,7 @@ import ValuesDisplay from "./ValuesDisplay";
 import Alert from 'react-bootstrap/Alert';
 import Icon from '../components/common/Icon';
 import Reveal from '../components/common/Reveal';
+import styles from './canvas.module.css';
 
 
 const MyCoreSync = memo(function MyCoreSync({ setOpenCanvas }) {
@@ -89,8 +90,8 @@ const MyCoreSync = memo(function MyCoreSync({ setOpenCanvas }) {
   }, [actions, selectedValue]);
 
   return (
-    <section id="canvas">
-      <Reveal className="canvas-container" effect="zoom-in" delay={100}>
+    <section id="canvas" className={styles.canvas}>
+      <Reveal className={styles.canvasContainer} effect="zoom-in" delay={100}>
         <CanvasToolbar
           selectedValue={selectedValue}
           setOpenGoals={handleSetOpenGoals}

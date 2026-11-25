@@ -10,6 +10,7 @@ import Settings from './Settings';
 import { clickable } from '../util/a11y';
 import Icon from './common/Icon';
 import Logo from './common/Logo';
+import styles from './Header.module.css';
 
 const DAY_CHECK_INTERVAL = 60 * 1000;
 
@@ -19,7 +20,7 @@ const todayKey = () => new Date().toDateString();
 // forwardRef + prop spreading lets OverlayTrigger position the popover.
 const NotificationsPopover = forwardRef(function NotificationsPopover({ notifications, onPause, onStop, ...popoverProps }, ref) {
   return (
-    <Popover id="popover-notifications" ref={ref} {...popoverProps}>
+    <Popover id="popover-notifications" className={styles.popoverNotifications} ref={ref} {...popoverProps}>
       <Popover.Header as="h3" className="text-center">Actions for today</Popover.Header>
       <Popover.Body>
         {notifications.length > 0 && (
@@ -30,11 +31,11 @@ const NotificationsPopover = forwardRef(function NotificationsPopover({ notifica
                   <td>{notification.summary}</td>
                   <td className="d-flex">
                     <OverlayTrigger delay={300} overlay={<Tooltip id={`${notification._id}_pause_tt`}>Don't show today</Tooltip>}>
-                      <Icon name="pause" className="notification-handler"
+                      <Icon name="pause" className={styles.notificationHandler}
                         {...clickable(() => onPause(notification), `Don't show "${notification.summary}" today`)} />
                     </OverlayTrigger>
                     <OverlayTrigger delay={300} overlay={<Tooltip id={`${notification._id}_disable_tt`}>Don't show again</Tooltip>}>
-                      <Icon name="bell-off" className="notification-handler"
+                      <Icon name="bell-off" className={styles.notificationHandler}
                         {...clickable(() => onStop(notification), `Don't show "${notification.summary}" again`)} />
                     </OverlayTrigger>
                   </td>
@@ -171,24 +172,24 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen }
   );
 
   return (
-    <header id="header" className={`fixed-top d-flex align-items-center header-transparent ${(!openCanvas && activeSection !== "main") ? "header-scrolled" : ""}`}>
+    <header id="header" className={`${styles.header} fixed-top d-flex align-items-center ${styles.headerTransparent} ${(!openCanvas && activeSection !== "main") ? styles.headerScrolled : ""}`}>
       <div className="container d-flex justify-content-between align-items-center">
 
-        <div id="logo">
+        <div id="logo" className={styles.logo}>
           <a href="/" className="text-white">
           <Logo variant="mono" /></a>
         </div>
 
-        <nav id="navbar" className={`top-nav navbar ${mobileNavBar ? "navbar-mobile" : ""}`} aria-label="Main">
-          <ul className="top-nav">
+        <nav id="navbar" className={`${styles.topNav} ${styles.nav} navbar ${mobileNavBar ? styles.navbarMobile : ""}`} aria-label="Main">
+          <ul className={styles.topNav}>
             {navItem("main", "Home")}
             {navItem("about", "About")}
             {navItem("contact", "Contact")}
 
             {!profile && !initializing && (
               <>
-                <span className={`lnk ${mobileNavBar ? "nav-link" : "btn btn btn-top ms-2"}`} {...clickable(() => handleMenuClick(() => setOpenLogin(true)))}>Login</span>
-                <span className={`lnk ${mobileNavBar ? "nav-link" : "btn btn btn-top ms-1"}`} {...clickable(() => handleMenuClick(() => setOpenSignup(true)))}>Sign Up</span>
+                <span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenLogin(true)))}>Login</span>
+                <span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ms-1`}`} {...clickable(() => handleMenuClick(() => setOpenSignup(true)))}>Sign Up</span>
 
                 {openLogin && ( <Login setOpenLogin={handleSetOpenLogin} login={login} /> )}
 
@@ -201,7 +202,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen }
 
           <Icon
             name={mobileNavBar ? "close" : "menu"}
-            className="mobile-nav-toggle"
+            className={styles.mobileNavToggle}
             aria-expanded={mobileNavBar}
             {...clickable(() => setMobileNavBar((prev) => !prev), mobileNavBar ? "Close menu" : "Open menu")}
           />
@@ -215,13 +216,13 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen }
             >
               <button
                 type="button"
-                className={`btn btn-link p-0 mx-2 notifications-icon position-relative ${mobileNavBar ? "d-none" : "d-inline"}`}
+                className={`btn btn-link p-0 mx-2 ${styles.notificationsIcon} position-relative ${mobileNavBar ? "d-none" : "d-inline"}`}
                 aria-label={notifications.length ? `Notifications (${notifications.length})` : "Notifications"}
               >
                 <Icon name="bell" />
 
                 {notifications.length > 0 && (
-                  <div className="notification-count position-absolute top-0 start-100 translate-middle rounded-circle bg-danger">
+                  <div className={`${styles.notificationCount} position-absolute top-0 start-100 translate-middle rounded-circle bg-danger`}>
                     <Icon name="info" />
                   </div>
                 )}

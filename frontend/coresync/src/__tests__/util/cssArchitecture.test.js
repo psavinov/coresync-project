@@ -1,0 +1,36 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import postcss from 'postcss';
+import { APP_CSS } from '../../test-utils/appCss';
+
+const ROOT = resolve(__dirname, '../../..');
+const read = (path) => readFileSync(resolve(ROOT, path), 'utf8');
+
+describe('CSS architecture (I-09.07)', () => {
+  test('legacy global stylesheets are gone; component styles are CSS Modules', () => {
+    expect(existsSync(resolve(ROOT, 'src/styles/legacy'))).toBe(false);
+    expect(existsSync(resolve(ROOT, 'public/css'))).toBe(false);
+    expect(APP_CSS).toEqual(expect.arrayContaining([
+      'src/components/Header.module.css', 'src/landing/landing.module.css', 'src/canvas/canvas.module.css']));
+  });
+
+  test.each(APP_CSS)('no element-level selectors outside base.css: %s', (file) => {
+    const bare = [];
+    postcss.parse(read(file)).walkRules((rule) => {
+      if (rule.parent.type === 'atrule' && /keyframes/.test(rule.parent.name)) return;
+      rule.selectors.forEach((selector) => { if (!/[.#[]/.test(selector)) bare.push(selector); });
+    });
+    expect(bare).toEqual([]);
+  });
+
+  test.each(APP_CSS)('no font-family in %s', (file) => {
+    const css = read(file);
+    expect(css).not.toMatch(/font-family:/);          // fonts are inherited from base.css
+  });
+
+  test('modules only reach library classes through :global()', () => {
+    const css = read('src/canvas/canvas.module.css');
+    expect(css).toContain(':global(.breadcrumb-item');
+    expect(css).toContain(':global(.alert)');
+  });
+});

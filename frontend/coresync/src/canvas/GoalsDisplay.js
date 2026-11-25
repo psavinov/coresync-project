@@ -9,6 +9,7 @@ import { Form } from 'react-bootstrap';
 import useStableRandom from '../util/useStableRandom';
 import { clickable } from '../util/a11y';
 import Icon from '../components/common/Icon';
+import styles from './canvas.module.css';
 
 
 function GoalsDisplay ({ value, goals, addGoal, updateGoal, setSelectedGoal, selectedGoal, deleteGoal, actions, addAction, updateAction, deleteAction}) {
@@ -22,7 +23,7 @@ function GoalsDisplay ({ value, goals, addGoal, updateGoal, setSelectedGoal, sel
     }, [hideAchieved, setRootGoals, goals]);
 
     return (
-        <div className="goals-container">
+        <div className={styles.goalsContainer}>
             <Form.Check // prettier-ignore
                 type="switch"
                 id="hide-achieved-switch"

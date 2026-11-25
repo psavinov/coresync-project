@@ -7,6 +7,7 @@ import Tooltip from 'react-bootstrap/Tooltip';
 import { useAuth } from '../context/AuthContext';
 import { clickable } from '../util/a11y';
 import Icon from '../components/common/Icon';
+import styles from './canvas.module.css';
 
 
 const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValue, updateValue, deleteValue, setOpenGoals, goalsCount, defaultValue, coordinates}) {
@@ -48,11 +49,11 @@ const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValu
 
   return (
     <div
-      className={`canvas-value-node ${selectedValue && selectedValue?._id === value._id ? "selected-value" : ""}`}
+      className={`${styles.canvasValueNode} ${selectedValue && selectedValue?._id === value._id ? styles.selectedValue : ""}`}
       style={{ background: value.color, left: coordinates[0], top: coordinates[1]}}
       onClick={handleCardClick}
     >
-      <div className="canvas-node-title" style={contrastStyle}>
+      <div className={styles.canvasNodeTitle} style={contrastStyle}>
         {value.title}
 
         {!value.custom && defaultValue && (
@@ -62,24 +63,24 @@ const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValu
           </OverlayTrigger>
         )}
       </div>
-      <div className="canvas-node-body">
-        <div className="canvas-node-inner-text" style={contrastStyle}>
+      <div className={styles.canvasNodeBody}>
+        <div className={styles.canvasNodeInnerText} style={contrastStyle}>
           {goalsCount || 0} goal(s) <Icon name="arrow-out" className="open-goals-handler" style={contrastStyle} onMouseOver={iconMouseOverConstrastColor} onMouseOut={iconMouseOverConstrastColor} {...clickable(handleOpenGoals, `Show goals for ${value.title}`)} />
         </div>
         <Row>
           <Col className="col-6">
-            <div className="canvas-node-weight">
+            <div className={styles.canvasNodeWeight}>
             {value.weight}
             </div>
           </Col>
-          <Col className="d-flex align-items-end flex-row-reverse font-monospace node-actions-row">
+          <Col className={`d-flex align-items-end flex-row-reverse font-monospace ${styles.nodeActionsRow}`}>
             <OverlayTrigger delay={500} overlay={<Tooltip id={`${value._id}_delete_v_tt`}>Delete value</Tooltip>}>
-              <Icon name="trash" className="node-action-icon me-1 open-goals-handler"
+              <Icon name="trash" className={`${styles.nodeActionIcon} me-1 open-goals-handler`}
                 style={actionColorStyle}
                 {...clickable(handleDelete, `Delete value ${value.title}`)} />
             </OverlayTrigger>
             <OverlayTrigger delay={500} overlay={<Tooltip id={`${value._id}_edit_v_tt`}>Edit value</Tooltip>}>
-              <Icon name="edit" className="node-action-icon me-1 open-goals-handler"
+              <Icon name="edit" className={`${styles.nodeActionIcon} me-1 open-goals-handler`}
                 style={actionColorStyle}
                 {...clickable(handleOpenEditValue, `Edit value ${value.title}`)} />
             </OverlayTrigger>

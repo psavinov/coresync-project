@@ -18,6 +18,7 @@ import useStableRandom from "../util/useStableRandom";
 import { clickable } from "../util/a11y";
 import DialogShell from "../components/common/DialogShell";
 import Icon from '../components/common/Icon';
+import styles from './canvas.module.css';
 
 function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, updateAction, addAction}) {
   const { profile } = useAuth();
@@ -118,7 +119,7 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
                         <tr>
                           <th>Summary</th>
                           <th>Date</th>
-                          <th className="text-center actions-column"></th>
+                          <th className={`text-center ${styles.actionsColumn}`}></th>
                         </tr>
                       </thead>
                       <tbody>
@@ -141,7 +142,7 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
                               );
                             })()
                             }</td>
-                            <td className="text-center align-middle actions-column">
+                            <td className={`text-center align-middle ${styles.actionsColumn}`}>
                               <OverlayTrigger delay={200} overlay={<Tooltip id={`${action._id}_edit_tt`}>Edit action</Tooltip>}>
                                 <Button className="me-1" variant="light" size="sm" onClick={() => handleEditAction(action)}>
                                   <Icon name="edit" />

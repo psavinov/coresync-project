@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { APP_CSS } from '../../test-utils/appCss';
 import {
   PAIRS, checkPairs, contrastRatio, parseTokens,
 } from '../../styles/contrast';
@@ -7,7 +8,6 @@ import {
 const ROOT = resolve(__dirname, '../../..');
 const read = (path) => readFileSync(resolve(ROOT, path), 'utf8');
 const TOKENS = parseTokens(read('src/styles/tokens.css'));
-const APP_CSS = ['src/styles/legacy/style.css', 'src/styles/legacy/index.css'];
 
 describe('design tokens (I-09.01)', () => {
   test('contrast maths matches WCAG reference values', () => {

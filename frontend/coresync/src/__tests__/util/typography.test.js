@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { APP_CSS } from '../../test-utils/appCss';
 
 const ROOT = resolve(__dirname, '../../..');
 const read = (path) => readFileSync(resolve(ROOT, path), 'utf8');
@@ -19,7 +20,7 @@ describe('typography (I-09.09)', () => {
 
   test('no external font requests anywhere (GDPR)', () => {
     const sources = ['index.html', 'src/styles/fonts.css', 'src/styles/base.css', 'src/styles/tokens.css',
-      'src/styles/bootstrap.scss', 'src/styles/legacy/style.css', 'src/styles/legacy/index.css'];
+      'src/styles/bootstrap.scss', ...APP_CSS];
     for (const file of sources) {
       expect(read(file)).not.toMatch(/fonts\.googleapis|fonts\.gstatic|use\.typekit|cdn\./i);
     }
@@ -28,7 +29,7 @@ describe('typography (I-09.09)', () => {
 
   test('body and headings use the Inter token; no leftover template fonts', () => {
     expect(read('src/styles/base.css')).toMatch(/body\s*{[^}]*font-family:\s*var\(--cs-font-sans\)/);
-    expect(read('src/styles/legacy/style.css')).not.toMatch(/Poppins|Open Sans/);
+    APP_CSS.forEach((file) => expect(read(file)).not.toMatch(/Poppins|Open Sans|font-family:\s*-apple-system/));
     expect(read('src/styles/tokens.css')).toMatch(/--cs-font-sans:\s*"Inter Variable"/);
     expect(read('src/styles/bootstrap.scss')).toMatch(/\$font-family-sans-serif:\s*"Inter Variable"/);
   });
