@@ -59,3 +59,18 @@ def test_new_skips_are_written_to_reminder_skips(client, db, headers):
     assert client.patch("/users/u1/actions/a1/notifications", headers=headers, json={"mode": 1}).status_code == 200
     assert db.reminder_skips.count_documents({"action_id": "a1"}) == 1
     assert db.notifications.count_documents({}) == 0
+
+
+# ------------------------------------------------------- due-today rename (I-08.06)
+
+@freeze_time("2024-05-15 12:00:00")
+def test_due_today_and_the_deprecated_alias_return_the_same_data(client, db, headers):
+    db.actions.insert_many([action_doc(_id="a1", start_date=datetime.datetime(2024, 5, 15, 9)),
+                            action_doc(_id="a2", start_date=datetime.datetime(2024, 5, 16, 9))])
+    new = client.get("/users/u1/actions/due-today", headers=headers)
+    old = client.get("/users/u1/notifications", headers=headers)
+    assert new.status_code == old.status_code == 200
+    assert body(new) == body(old) and [a["_id"] for a in body(new)] == ["a1"]
+    assert "Deprecation" not in new.headers
+    assert old.headers["Deprecation"] == "true" and "/users/u1/actions/due-today" in old.headers["Link"]
+    assert client.get("/users/u1/actions/due-today").status_code == 401

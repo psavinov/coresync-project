@@ -16,7 +16,7 @@ beforeEach(() => {
     [`${API}/users/u1/values`]: VALUES,
     [`${API}/users/u1/goals`]: [GOAL],
     [`${API}/users/u1/actions`]: [],
-    [`${API}/users/u1/notifications`]: [],
+    [`${API}/users/u1/actions/due-today`]: [],
     [`${API}/default_values`]: [],
     [`${API}/auth/refresh`]: PROFILE,
   };

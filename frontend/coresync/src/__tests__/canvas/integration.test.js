@@ -17,7 +17,7 @@ function routeFetch(overrides = {}) {
     [`${API}/users/u1/values`]: VALUES,
     [`${API}/users/u1/goals`]: [GOAL],
     [`${API}/users/u1/actions`]: [ACTION],
-    [`${API}/users/u1/notifications`]: [],
+    [`${API}/users/u1/actions/due-today`]: [],
     [`${API}/default_values`]: [{ _id: 'd1', title: 'Family', description: 'Family bond' }],
     [`${API}/auth/refresh`]: PROFILE,
     [`${API}/auth/logout`]: { message: 'Logged out.' },
@@ -62,7 +62,7 @@ test('logged-in user opens the canvas and sees values loaded from the API', asyn
   expect(screen.getByText('Family', CARD)).toBeInTheDocument();
   expect(screen.queryByText('Welcome to CoreSync')).toBeNull();
   const urls = fetch.mock.calls.map((c) => c[0]);
-  expect(urls).toEqual(expect.arrayContaining([`${API}/users/u1/values`, `${API}/users/u1/goals`, `${API}/users/u1/actions`, `${API}/default_values`, `${API}/users/u1/notifications`]));
+  expect(urls).toEqual(expect.arrayContaining([`${API}/users/u1/values`, `${API}/users/u1/goals`, `${API}/users/u1/actions`, `${API}/default_values`, `${API}/users/u1/actions/due-today`]));
 });
 
 test('values are ordered by weight', async () => {

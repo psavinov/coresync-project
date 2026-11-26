@@ -28,7 +28,7 @@ const CASES = [
   ['deleteValueAPICall', valueApi.deleteValueAPICall, ['u1', 'v1', T], `${API}/users/u1/values/v1`, 'DELETE', true, undefined],
   ['getValuesAPICall', valueApi.getValuesAPICall, ['u1', T], `${API}/users/u1/values`, 'GET', true, undefined],
   ['getDefaultValuesAPICall', valueApi.getDefaultValuesAPICall, [], `${API}/default_values`, 'GET', false, undefined],
-  ['getNotificationsAPICall', notificationApi.getNotificationsAPICall, ['u1', T], `${API}/users/u1/notifications`, 'GET', true, undefined],
+  ['getNotificationsAPICall', notificationApi.getNotificationsAPICall, ['u1', T], `${API}/users/u1/actions/due-today`, 'GET', true, undefined],
   ['setNotificationModeAPICall', notificationApi.setNotificationModeAPICall, ['u1', 'a1', 2, T], `${API}/users/u1/actions/a1/notifications`, 'PATCH', true, { mode: 2 }],
   ['generateReportAPICall', reportApi.generateReportAPICall, ['u1', T], `${API}/users/u1/report?v=1`, 'GET', true, undefined],
   ['loginWithGoogleAPICall', userApi.loginWithGoogleAPICall, [{ credential: 'c' }], `${API}/auth/google`, 'POST', false, { credential: 'c' }],

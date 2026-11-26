@@ -17,11 +17,29 @@ log = logging.getLogger(__name__)
 bp = Blueprint("notification", __name__)
 
 
+# I-08.06: today's due actions moved to `/actions/due-today`; `/notifications` is a deprecated alias for one
+# release (the name now belongs to the inbox, plans/08).
+DEPRECATION = {"Deprecation": "true", "Link": '</users/{user_id}/actions/due-today>; rel="successor-version"'}
+
+
+@bp.route("/users/<user_id>/actions/due-today", methods=["GET"])
+@returns_json
+@token_required
+def get_due_today(user_id):
+    return due_today(user_id), 200
+
+
 @bp.route("/users/<user_id>/notifications", methods=["GET"])
 @returns_json
 @token_required
 def get_notifications(user_id):
-    """Actions due today in the user's timezone, minus ones paused/stopped (BE-10)."""
+    """Deprecated alias of `get_due_today` (I-08.06)."""
+    headers = {**DEPRECATION, "Link": DEPRECATION["Link"].format(user_id=user_id)}
+    return due_today(user_id), 200, headers
+
+
+def due_today(user_id):
+    """Actions due today in the user's timezone, minus ones paused/stopped (BE-10) or checked in (I-02.03)."""
     today = local_now(resolve_timezone(g.current_user)).date()
 
     # Skips only count until they expire (the TTL index removes them later on its own schedule).
@@ -40,4 +58,4 @@ def get_notifications(user_id):
         except ValueError:
             log.warning("Skipping action %s with invalid repeat_rule %r", action["_id"], action.get("repeat_rule"))
 
-    return json.dumps(due, default=custom_json_util), 200
+    return json.dumps(due, default=custom_json_util)

@@ -53,7 +53,7 @@ test('RU smoke: goals view, value / goal / action editors have no hard-coded Eng
     'http://api.test/users/u1/values': [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }],
     'http://api.test/users/u1/goals': [GOAL],
     'http://api.test/users/u1/actions': [ACTION],
-    'http://api.test/users/u1/notifications': [],
+    'http://api.test/users/u1/actions/due-today': [],
     'http://api.test/default_values': [],
     'http://api.test/auth/refresh': PROFILE,
   };
