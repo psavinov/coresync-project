@@ -17,7 +17,7 @@ OWNED_BY_USER_ID = (
     "reminder_schedule", "deliveries", "consents", "sessions", "email_tokens", "login_devices", "schedules",
     "reports", "insight_dismissals",
 )
-OWNED_BY_ID = ("profiles",)
+OWNED_BY_ID = ("profiles", "notification_preferences")
 
 
 def erase_user_data(db, user_id, secret_key):

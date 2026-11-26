@@ -59,3 +59,22 @@ def read_all_notifications(user_id):
     count = repository.mark_all_read(get_db(), user_id)
     publish_control(user_id, "notification.read_all", {"unread": 0})
     return json.dumps({"marked": count, "unread": 0})
+
+
+# --- preferences (I-08.05) -----------------------------------------------------------------------------------------
+
+@bp.route("/users/<user_id>/notification-preferences", methods=["GET"])
+@returns_json
+@token_required
+def get_notification_preferences(user_id):
+    from notifications import preferences
+    return json.dumps(preferences.get(get_db(), user_id))
+
+
+@bp.route("/users/<user_id>/notification-preferences", methods=["PATCH"])
+@returns_json
+@token_required
+def update_notification_preferences(user_id):
+    from notifications import preferences
+    from util.http import json_body
+    return json.dumps(preferences.update(get_db(), user_id, json_body()))
