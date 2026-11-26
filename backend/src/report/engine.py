@@ -1,0 +1,113 @@
+"""Report engine v2 (I-02.06, plans/02 §2.3): pure functions from the user's plan and check-ins to metrics.
+
+    Importance share   I_v = w_v / Σ w
+    Planned effort     P_v = Σ expected occurrences in the next 30 days × goal.weight / 3
+    Done effort        D_v = Σ done occurrences in the last 30 days × goal.weight / 3
+    Effort share       E_v = ½·P_v/ΣP + ½·D_v/ΣD   (no logs → P share; no plan → D share; neither → goals share)
+    Alignment          A   = round(100 · (1 − ½ Σ |I_v − E_v|))
+    Value status       none (no goals) · aligned (|I − E| < band) · needs_attention (E < I) · over_invested (E > I)
+    Follow-through     done / expected over the last 28 days
+
+Every number comes with the inputs it was computed from (`inputs`), for the "How is this calculated?" panel.
+Windows, weights and thresholds come from `report.rules`. Achieved goals and their actions don't count as effort.
+"""
+import datetime as dt
+
+from report import rules
+from report.occurrences import aggregate
+
+STATUS_NONE, STATUS_ALIGNED, STATUS_UNDER, STATUS_OVER = "none", "aligned", "needs_attention", "over_invested"
+MAX_GAP = 2   # Σ|I − E| of two share distributions is at most 2, so the gap / MAX_GAP is in [0, 1]
+
+
+def _share(part, total):
+    return part / total if total else 0.0
+
+
+def importance_shares(values):
+    total = sum(v.get("weight", 0) for v in values)
+    return {v["_id"]: _share(v.get("weight", 0), total) for v in values}, total
+
+
+def _goal_factor(goal):
+    return goal.get("weight", rules.GOAL_WEIGHT_NEUTRAL) / rules.GOAL_WEIGHT_NEUTRAL
+
+
+def weighted_effort(values, goals, actions, logs, start, end, field):
+    """Σ per value of occurrence counts (`expected` or `done`) in [start, end], each × its goal's factor."""
+    open_goals = {g["_id"]: g for g in goals if not g.get("achieved")}
+    effort = {v["_id"]: 0.0 for v in values}
+    counted = [a for a in actions if a.get("goal_id") in open_goals]
+    per_action = aggregate(counted, logs, start, end)["actions"]
+    for action in counted:
+        if action.get("value_id") in effort:
+            effort[action["value_id"]] += per_action[action["_id"]][field] * _goal_factor(open_goals[action["goal_id"]])
+    return effort
+
+
+def effort_shares(values, goals, planned, done):
+    """(E per value, basis). Basis says which formula applied: blend | planned | done | goals."""
+    total_p, total_d = sum(planned.values()), sum(done.values())
+    if total_p and total_d:
+        weight = rules.PLANNED_WEIGHT
+        return {v: weight * _share(planned[v], total_p) + (1 - weight) * _share(done[v], total_d) for v in planned}, "blend"
+    if total_p:
+        return {v: _share(planned[v], total_p) for v in planned}, "planned"
+    if total_d:
+        return {v: _share(done[v], total_d) for v in done}, "done"
+    counts = {v["_id"]: sum(1 for g in goals if g.get("value_id") == v["_id"]) for v in values}
+    return {v: _share(n, sum(counts.values())) for v, n in counts.items()}, "goals"
+
+
+def value_status(importance, effort, has_goals):
+    if not has_goals:
+        return STATUS_NONE
+    if abs(importance - effort) < rules.ALIGNED_BAND:
+        return STATUS_ALIGNED
+    return STATUS_UNDER if effort < importance else STATUS_OVER
+
+
+def alignment_score(importance, effort):
+    if not importance:
+        return None
+    gap = sum(abs(importance[v] - effort.get(v, 0.0)) for v in importance)
+    return round(rules.SCORE_MAX * (1 - gap / MAX_GAP))
+
+
+def follow_through(actions, logs, today):
+    start = today - dt.timedelta(days=rules.FOLLOW_THROUGH_WINDOW_DAYS - 1)
+    total = aggregate(actions, logs, start, today)["total"]
+    rate = total["done"] / total["expected"] if total["expected"] else None
+    return rate, {"from": start.isoformat(), "to": today.isoformat(), **total}
+
+
+def compute(values, goals, actions, logs, today):
+    """All v2 metrics for one user on `today` (their local date). Inputs are lists of plain dicts."""
+    importance, total_weight = importance_shares(values)
+    planned = weighted_effort(values, goals, actions, logs, today,
+                              today + dt.timedelta(days=rules.PLANNED_WINDOW_DAYS - 1), "expected")
+    done = weighted_effort(values, goals, actions, logs, today - dt.timedelta(days=rules.DONE_WINDOW_DAYS - 1),
+                           today, "done")
+    effort, basis = effort_shares(values, goals, planned, done)
+    goal_counts = {v["_id"]: sum(1 for g in goals if g.get("value_id") == v["_id"]) for v in values}
+    rate, ft_inputs = follow_through(actions, logs, today)
+
+    by_value = {}
+    for value in values:
+        vid = value["_id"]
+        by_value[vid] = {
+            "importance": importance[vid], "effort": effort[vid],
+            "status": value_status(importance[vid], effort[vid], goal_counts[vid] > 0),
+            "inputs": {"weight": value.get("weight", 0), "total_weight": total_weight,
+                       "planned": planned[vid], "planned_total": sum(planned.values()),
+                       "done": done[vid], "done_total": sum(done.values()),
+                       "goals": goal_counts[vid], "goals_total": sum(goal_counts.values())},
+        }
+    return {
+        "algorithm_version": rules.ALGORITHM_VERSION,
+        "alignment": alignment_score(importance, effort),
+        "follow_through": rate,
+        "effort_basis": basis,
+        "by_value": by_value,
+        "inputs": {"today": today.isoformat(), "follow_through": ft_inputs, "rules": rules.as_dict()},
+    }

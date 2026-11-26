@@ -8,6 +8,7 @@ ALGORITHM_VERSION = "2.0"
 
 # --- v2 engine (I-02.06): alignment between importance and effort -------------------------------------------------
 ALIGNED_BAND = 0.05              # |importance share − effort share| below this → "Aligned"
+SCORE_MAX = 100                  # alignment score scale (100 = effort exactly matches importance)
 PLANNED_WINDOW_DAYS = 30         # planned effort: expected occurrences in the next N days
 DONE_WINDOW_DAYS = 30            # done effort: done occurrences in the last N days
 PLANNED_WEIGHT = 0.5             # effort share = PLANNED_WEIGHT · planned + (1 − PLANNED_WEIGHT) · done
