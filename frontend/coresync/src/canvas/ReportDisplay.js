@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { formatNumber } from '../util/numbers';
 import { useTranslation } from 'react-i18next';
 import Modal from 'react-bootstrap/Modal';
 import Button from 'react-bootstrap/Button';
@@ -113,7 +114,7 @@ function ReportDisplay({setOpen}) {
                     // FE-06: a coefficient of 0 is a perfect score, not "no goals".
                     const coefficient = report.values_coefficients[value._id];
                     const hasGoals = typeof coefficient === "number";
-                    const valueScore = hasGoals ? coefficient.toFixed(2) : "N/A";
+                    const valueScore = hasGoals ? formatNumber(coefficient, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "N/A";
                     const backgroundColor = scoreClass(coefficient);
 
                     const valueGoals = report.goals.filter((goal) => goal.value_id === value._id);

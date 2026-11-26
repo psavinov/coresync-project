@@ -6,7 +6,7 @@ import ListGroup from 'react-bootstrap/ListGroup';
 import { useAuth } from '../context/AuthContext';
 import PasswordStrengthMeter from './common/PasswordStrengthMeter';
 import { changePasswordAPICall, getSessionsAPICall, revokeSessionAPICall } from '../util/api/user.api';
-import { formatIsoDay } from '../util/dates';
+import { formatDisplayDate } from '../util/dates';
 
 /** Settings › Security: change password (I-05.07) and active sessions (I-05.08). */
 export function ChangePasswordForm() {
@@ -98,7 +98,7 @@ export function SessionsList() {
                 <strong>{describeAgent(s.user_agent, t)}</strong>
                 {s.current && <span className="badge bg-success ms-2">{t('security.this_device')}</span>}
                 <br />
-                <small className="text-muted">{t('security.last_active', { date: formatIsoDay(s.last_used_at) })}</small>
+                <small className="text-muted">{t('security.last_active', { date: formatDisplayDate(s.last_used_at) })}</small>
               </span>
               <Button size="sm" variant="outline-danger" onClick={() => revoke(s)}>
                 {t('security.log_out')}

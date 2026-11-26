@@ -6,7 +6,15 @@
  * local time and formatted back the same way.
  */
 import { addDays, addHours, format, formatISO, isValid, parseISO, set } from 'date-fns';
+import { enUS, es, ru } from 'date-fns/locale';
 import { DATE_FORMAT } from './dateUtil';
+import { activeLanguage } from '../i18n';
+
+// I-01.12: display formats follow the active language (05/10/2024 · 10.05.2024 · 10/05/2024).
+export const DATE_LOCALES = { en: enUS, ru, es };
+export const dateLocale = (lang = activeLanguage()) => DATE_LOCALES[lang] || enUS;
+/** First day of the week for calendars: Sunday in English (US), Monday in Russian and Spanish. */
+export const weekStartsOn = (lang = activeLanguage()) => dateLocale(lang).options?.weekStartsOn ?? 0;
 
 /** Date | ISO string | null -> Date | null. */
 export function toDate(value) {
@@ -18,13 +26,13 @@ export function toDate(value) {
 /** Short localized date for display, e.g. "05/10/2024". */
 export function formatDisplayDate(value) {
   const date = toDate(value);
-  return date ? format(date, DATE_FORMAT) : '';
+  return date ? format(date, DATE_FORMAT, { locale: dateLocale() }) : '';
 }
 
 /** Short localized date + 24h time, e.g. "05/10/2024 09:00". */
 export function formatDisplayDateTime(value) {
   const date = toDate(value);
-  return date ? format(date, `${DATE_FORMAT} HH:mm`) : '';
+  return date ? format(date, `${DATE_FORMAT} HH:mm`, { locale: dateLocale() }) : '';
 }
 
 /** "2024-05-10" for date inputs. */
