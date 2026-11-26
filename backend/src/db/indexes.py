@@ -89,9 +89,15 @@ SUGGESTION_INDEXES = [
     ("action_templates", [("goal_template_ids", ASCENDING), ("active", ASCENDING)], {"name": "goal_ids_active"}),
 ]
 
+# 0013: check-ins (I-02.01): one log per action occurrence; a user's logs by day for the report
+ACTION_LOG_INDEXES = [
+    ("action_logs", [("action_id", ASCENDING), ("occurrence_date", ASCENDING)], {"unique": True, "name": "uniq_action_occurrence"}),
+    ("action_logs", [("user_id", ASCENDING), ("occurrence_date", ASCENDING)], {"name": "user_occurrence"}),
+]
+
 EXPECTED_INDEXES = (INITIAL_INDEXES + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
-                    + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES)
+                    + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES + ACTION_LOG_INDEXES)
 
 
 def create_indexes(db, specs):

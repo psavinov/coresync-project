@@ -1,0 +1,98 @@
+"""Check-in API (I-02.02, plans/02): mark an action occurrence done or skipped, undo it, list logs.
+
+    POST   /users/<id>/actions/<action_id>/logs          {date: "YYYY-MM-DD", status: done|skipped, note?}
+    DELETE /users/<id>/actions/<action_id>/logs/<date>   undo
+    GET    /users/<id>/action-logs?from=&to=[&action_id=]
+Dates are the user's local calendar days. Only expected occurrences (the days the reminder shows) up to today
+can be logged; archived and other users' actions are 404.
+"""
+import datetime as dt
+import json
+
+from flask import Blueprint, g, request
+
+from analytics import track
+from db.connection import get_db
+from db.model.action_log import ActionLog
+from decorator.returns_json import returns_json
+from decorator.token_required import token_required
+from util.action_logs import delete_check_in, list_logs, record_check_in
+from util.archive import ACTIVE
+from util.date_util import is_action_due
+from util.http import error, json_body, not_found
+from util.json_util import custom_json_util
+from util.rate_limit import rate_limit
+from util.time_util import local_now, resolve_timezone
+
+bp = Blueprint("action_log", __name__)
+
+
+def _parse_day(text, field="date"):
+    try:
+        return dt.date.fromisoformat(str(text)), None
+    except (TypeError, ValueError):
+        return None, error(400, f"`{field}` must be a date like 2024-05-10.", code="INVALID_DATE", params={"field": field})
+
+
+def _owned_action(user_id, action_id):
+    return get_db().actions.find_one({"_id": action_id, "user_id": user_id, **ACTIVE})
+
+
+def _out(log):
+    return ActionLog(**log).to_json()
+
+
+@bp.route("/users/<user_id>/actions/<action_id>/logs", methods=["POST"])
+@rate_limit(120, 60, "check_ins")
+@returns_json
+@token_required
+def check_in(user_id, action_id):
+    action = _owned_action(user_id, action_id)
+    if action is None:
+        return not_found("Action")
+    body = json_body()
+    day, problem = _parse_day(body.get("date"))
+    if problem:
+        return problem
+    today = local_now(resolve_timezone(g.current_user)).date()
+    if day > today:
+        return error(400, "You can only check in up to today.", code="FUTURE_OCCURRENCE")
+    try:
+        due = is_action_due(action, day)
+    except ValueError:
+        due = False
+    if not due:
+        return error(400, "This action isn't scheduled on that day.", code="NOT_AN_OCCURRENCE",
+                     params={"date": day.isoformat()})
+    log, created = record_check_in(get_db(), user_id, action, day.isoformat(), body.get("status"), body.get("note"))
+    track("check_in_recorded", {"action_id": action_id, "status": log["status"]}, user_id=user_id)
+    return _out(log), 201 if created else 200
+
+
+@bp.route("/users/<user_id>/actions/<action_id>/logs/<date>", methods=["DELETE"])
+@returns_json
+@token_required
+def undo_check_in(user_id, action_id, date):
+    if _owned_action(user_id, action_id) is None:
+        return not_found("Action")
+    day, problem = _parse_day(date)
+    if problem:
+        return problem
+    if not delete_check_in(get_db(), user_id, action_id, day.isoformat()):
+        return not_found("Check-in")
+    return json.dumps({"deleted": True, "action_id": action_id, "date": day.isoformat()})
+
+
+@bp.route("/users/<user_id>/action-logs", methods=["GET"])
+@returns_json
+@token_required
+def get_action_logs(user_id):
+    bounds = {}
+    for field in ("from", "to"):
+        if request.args.get(field):
+            day, problem = _parse_day(request.args[field], field)
+            if problem:
+                return problem
+            bounds[field] = day.isoformat()
+    logs = list_logs(get_db(), user_id, bounds.get("from"), bounds.get("to"), request.args.get("action_id"))
+    return json.dumps(logs, default=custom_json_util)
