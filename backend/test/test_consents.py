@@ -130,7 +130,7 @@ from unittest import mock  # noqa: E402
 from controller import user_controller  # noqa: E402
 from test_auth import basic  # noqa: E402
 
-SIGNUP = {"name": "Ada", "email": "ada@example.com", "password": "s3cure-Pa55word", "agreed_with_terms": True,
+SIGNUP = {"date_of_birth": "1990-06-01T00:00:00", "name": "Ada", "email": "ada@example.com", "password": "s3cure-Pa55word", "agreed_with_terms": True,
           "subscribed_to_news": True, "altcha": "p"}
 
 

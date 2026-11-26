@@ -8,7 +8,7 @@ import controller.user_controller as user_controller
 from helpers import body, goal_doc, value_doc
 from util.http import STATUS_CODES, error, validation_fields
 
-SIGNUP = {"name": "New", "email": "new@example.com", "password": "s3cure-Pa55word", "agreed_with_terms": True,
+SIGNUP = {"date_of_birth": "1990-06-01T00:00:00", "name": "New", "email": "new@example.com", "password": "s3cure-Pa55word", "agreed_with_terms": True,
           "subscribed_to_news": False, "altcha": "payload"}
 
 

@@ -125,7 +125,8 @@ describe('Signup', () => {
     return { setOpenSignup, signup };
   };
 
-  const fill = ({ password = 'pw123456', confirm = 'pw123456', terms = true } = {}) => {
+  const fill = ({ password = 'pw123456', confirm = 'pw123456', terms = true, dob = '1990-06-15' } = {}) => {
+    if (dob) fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: dob } });
     userEvent.type(screen.getByLabelText('Name'), 'Ada');
     userEvent.type(screen.getByLabelText('Email'), 'ada@example.com');
     userEvent.type(screen.getByLabelText('Password'), password);
@@ -157,7 +158,7 @@ describe('Signup', () => {
     userEvent.click(screen.getByLabelText('Send me CoreSync news'));
     userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
     expect(signup).toHaveBeenCalledWith(expect.objectContaining({
-      name: 'Ada', email: 'ada@example.com', password: 'pw123456', date_of_birth: null,
+      name: 'Ada', email: 'ada@example.com', password: 'pw123456', date_of_birth: '1990-06-15T00:00:00',
       agreed_with_terms: true, subscribed_to_news: true, altcha: 'altcha-payload', website: '',
     }), expect.any(Function), expect.any(Function));
     expect(auth.setProfile).toHaveBeenCalledWith(PROFILE);
@@ -185,6 +186,7 @@ describe('Signup', () => {
     expect(screen.queryByLabelText('Password')).toBeNull();
     expect(screen.queryByLabelText('Confirm password')).toBeNull();
     expect(screen.queryByLabelText('Email')).toBeNull();
+    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '1990-06-15' } });
     userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
     expect(signup).not.toHaveBeenCalled();            // terms and bot check are still required
     expect(screen.getByText('Please agree to the Terms and Conditions.')).toBeInTheDocument();
@@ -214,17 +216,30 @@ describe('Signup', () => {
     expect(googleIdentity('not-a-jwt')).toEqual({ name: '', email: '' });
   });
 
-  test('[FE-10] does not send today as date of birth when the user left it empty', () => {
+  test('[FE-10/I-13.11] the date of birth is required, never defaulted to today, and under-16s are told kindly', () => {
     const { signup } = renderSignup();
-    fill();
+    fill({ dob: null });
     userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
-    expect(signup.mock.calls[0][0].date_of_birth).toBeNull();
+    expect(screen.getByText('Please enter your date of birth.')).toBeInTheDocument();
+    expect(signup).not.toHaveBeenCalled();
+    const sixteenTomorrow = new Date();
+    sixteenTomorrow.setFullYear(sixteenTomorrow.getFullYear() - 16);
+    sixteenTomorrow.setDate(sixteenTomorrow.getDate() + 1);
+    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: iso(sixteenTomorrow) } });
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
+    expect(screen.getByText(/CoreSync is for people aged 16 and over/)).toBeInTheDocument();
+    expect(signup).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '1990-06-15' } });
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
+    expect(signup.mock.calls[0][0].date_of_birth).toBe('1990-06-15T00:00:00');
     expect(signup.mock.calls[0][0]).not.toHaveProperty('source');
   });
 
-  test('[FE-10] date of birth field has a meaningful placeholder (currently "Email")', () => {
+  test('the date of birth is a native date field with birthday autofill', () => {
     renderSignup();
-    expect(screen.getByLabelText('Date of birth')).not.toHaveAttribute('placeholder', 'Email');
+    expect(screen.getByLabelText('Date of birth')).toHaveAttribute('type', 'date');
+    expect(screen.getByLabelText('Date of birth')).toHaveAttribute('autocomplete', 'bday');
   });
 
   test.each([
@@ -247,6 +262,7 @@ describe('Signup', () => {
 
   test('[FE-10/I-13.08] Signup cannot be submitted before the bot check passes', () => {
     const { signup } = renderSignup();
+    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '1990-06-15' } });
     userEvent.type(screen.getByLabelText('Name'), 'Ada');
     userEvent.type(screen.getByLabelText('Email'), 'ada@example.com');
     userEvent.type(screen.getByLabelText('Password'), 'pw123456');

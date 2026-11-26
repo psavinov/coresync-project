@@ -1,3 +1,4 @@
+import { differenceInYears } from 'date-fns';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from 'react-bootstrap/Modal';
@@ -5,8 +6,6 @@ import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
 import Spinner from 'react-bootstrap/Spinner';
 import { formatIsoDay, toApiDate, toDate } from '../util/dates';
-import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
-import DatePickerPopover from '../util/DatePickerPopover';
 import Form from 'react-bootstrap/Form';
 import BotCheck, { Honeypot } from './common/BotCheck';
 import { useAuth } from '../context/AuthContext';
@@ -31,6 +30,7 @@ export function googleIdentity(credential) {
   }
 }
 export const MIN_PASSWORD_LENGTH = 8;
+export const MIN_AGE = 16;
 
 function Signup ({ setOpenSignup, signup }) {
   const { preference: themePreference, resolved: resolvedTheme } = useTheme();
@@ -47,7 +47,6 @@ function Signup ({ setOpenSignup, signup }) {
   const [agreeWithTerms, setAgreeWithTerms] = useState(false);
   const [botCheckPayload, setBotCheckPayload] = useState('');
   const [website, setWebsite] = useState('');
-  const [openDatePicker, setOpenDatePicker] = useState(false);
   // I-04.14: a Google ID token replaces name, email and password; the server reads them from the token.
   const [googleCredential, setGoogleCredential] = useState(null);
   const google = !!googleCredential;
@@ -57,14 +56,6 @@ function Signup ({ setOpenSignup, signup }) {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  const dobPopover = DatePickerPopover({
-    show: openDatePicker,
-    selectedDate: toDate(dateOfBirth) || undefined,
-    selectedCallback: (date) => {
-      setDateOfBirth(toApiDate(date) || '');
-      setOpenDatePicker(false);
-    }
-  });
 
   const handleSignup = () => {
     if (!google && !name.trim()) {
@@ -87,6 +78,16 @@ function Signup ({ setOpenSignup, signup }) {
       return;
     }
 
+    // I-13.11: 16+ only (the server checks too).
+    if (!toDate(dateOfBirth)) {
+      setErrorMessage(t('validation.dob_required'));
+      return;
+    }
+    if (differenceInYears(new Date(), toDate(dateOfBirth)) < MIN_AGE) {
+      setErrorMessage(t('validation.age_restricted', { age: MIN_AGE }));
+      return;
+    }
+
     if (!agreeWithTerms) {
       setErrorMessage(t('validation.terms_required'));
       return;
@@ -101,7 +102,7 @@ function Signup ({ setOpenSignup, signup }) {
 
     signup({
       ...(google ? { google_credential: googleCredential } : { name: name.trim(), email: email.trim(), password }),
-      // Optional: never default to today (FE-10). The server decides `source`.
+      // Required since I-13.11; never defaulted to today (FE-10). The server decides `source`.
       date_of_birth: toApiDate(dateOfBirth),
       agreed_with_terms: agreeWithTerms,
       subscribed_to_news: subscribeToNews,
@@ -176,9 +177,10 @@ function Signup ({ setOpenSignup, signup }) {
               </>
             )}
             <label htmlFor="dob" className="form-label">{t('signup.dob')}</label>
-            <OverlayTrigger trigger="click" placement="bottom" overlay={dobPopover} show={openDatePicker}>
-              <input id="dob" type="text" className="form-control mb-2" placeholder={t('signup.dob_placeholder')} value={formatIsoDay(dateOfBirth)} onClick={() => setOpenDatePicker(true)} readOnly={true}/>
-            </OverlayTrigger>
+            {/* Native date field (I-13.11): keyboard-, screen-reader- and phone-friendly; autofill knows "bday". */}
+            <input id="dob" type="date" autoComplete="bday" required className="form-control mb-2"
+              max={formatIsoDay(new Date())} value={dateOfBirth ? formatIsoDay(dateOfBirth) : ''}
+              onChange={(event) => setDateOfBirth(event.target.value ? toApiDate(toDate(event.target.value)) || '' : '')} />
 
             <Form.Check // prettier-ignore
               type="switch"

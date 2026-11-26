@@ -21,6 +21,7 @@ from util.json_util import custom_json_util
 from util.profiles import ensure_profile
 from util.rate_limit import rate_limit
 from util.time_util import utcnow
+from util.age import MIN_SOCIAL_AGE, may_use_social
 
 
 bp = Blueprint("profile", __name__)
@@ -28,6 +29,7 @@ bp = Blueprint("profile", __name__)
 HANDLE_CHANGE_DAYS = 30
 HANDLE_TAKEN = "That handle is taken. Please choose another one."
 HANDLE_TOO_SOON = "You can change your handle once every 30 days."
+SOCIAL_AGE_RESTRICTED = "Community features are for people aged 18 and over."
 
 
 def _merge(base, patch):
@@ -77,7 +79,10 @@ def update_profile(user_id):
             return error(409, HANDLE_TAKEN, code="HANDLE_TAKEN")
         merged["handle_changed_at"] = now
     merged["updated_at"] = now
-    doc = Profile(**merged).to_bson()
+    doc = Profile(**merged).to_bson()            # validates first (e.g. discoverable needs matching consent)
+    if doc["social"]["discoverable"] and not may_use_social(        # I-13.11: social features are 18+
+            get_db().users.find_one({"_id": user_id}, {"date_of_birth": 1}), now.date()):
+        return error(403, SOCIAL_AGE_RESTRICTED, code="SOCIAL_AGE_RESTRICTED", params={"min_age": MIN_SOCIAL_AGE})
     try:
         get_db().profiles.replace_one({"_id": user_id}, doc)
     except DuplicateKeyError:                       # lost a race for the same handle

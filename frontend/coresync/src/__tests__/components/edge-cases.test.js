@@ -33,8 +33,7 @@ describe('Signup edge cases', () => {
   test('date of birth can be picked and is sent', () => {
     const signup = vi.fn();
     render(<Signup setOpenSignup={vi.fn()} signup={signup} />);
-    userEvent.click(screen.getByLabelText('Date of birth'));
-    fireEvent.click(screen.getAllByText('15').pop());
+    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '1990-06-15' } });
     userEvent.type(screen.getByLabelText('Name'), 'Ada');
     userEvent.type(screen.getByLabelText('Email'), 'ada@example.com');
     userEvent.type(screen.getByLabelText('Password'), 'password1');
@@ -42,7 +41,7 @@ describe('Signup edge cases', () => {
     userEvent.click(screen.getByLabelText('I agree to the Terms and Conditions and the Privacy Policy'));
     userEvent.click(screen.getByText('I am not a robot'));
     userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
-    expect(signup.mock.calls[0][0].date_of_birth).toMatch(/-15T00:00:00$/);
+    expect(signup.mock.calls[0][0].date_of_birth).toBe('1990-06-15T00:00:00');
   });
 
   test('close', () => {

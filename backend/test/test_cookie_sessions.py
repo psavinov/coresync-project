@@ -70,7 +70,7 @@ def test_access_token_is_short_lived_and_bound_to_the_session(client, db, user):
 
 def test_signup_starts_a_cookie_session(client, db):
     with mock.patch.object(user_controller, "check_human", return_value=None):
-        resp = client.post("/users", json={"name": "N", "email": "n@example.com", "password": "s3cure-Pa55word",
+        resp = client.post("/users", json={"date_of_birth": "1990-06-01", "name": "N", "email": "n@example.com", "password": "s3cure-Pa55word",
                                            "agreed_with_terms": True, "subscribed_to_news": False, "altcha": "payload"})
     assert resp.status_code == 200 and set_cookie_headers(resp)
     assert db.sessions.count_documents({"user_id": body(resp)["_id"]}) == 1

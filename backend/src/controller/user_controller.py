@@ -1,6 +1,10 @@
 from analytics import track
 from util import reminder_schedule
 from util.profiles import ensure_profile
+from util.age import MIN_APP_AGE, may_use_app
+from datetime import datetime
+from pydantic import TypeAdapter
+from util.time_util import utcnow
 from util.account_deletion import erase_user_data
 import bcrypt
 from flask import Blueprint, g, request
@@ -32,6 +36,9 @@ bp = Blueprint("user", __name__)
 SIGNUP_FIELDS = ("name", "email", "password", "date_of_birth", "gender", "age_range",
                  "location", "agreed_with_terms", "subscribed_to_news", "language", "theme")
 EMAIL_TAKEN = "User with this email already exists, please login instead."
+DOB = TypeAdapter(datetime)
+AGE_RESTRICTED = ("Thanks for your interest! CoreSync is for people aged 16 and over, "
+                  "so we can't create an account for you yet.")
 
 
 @bp.route("/users", methods=["POST"])
@@ -67,6 +74,12 @@ def create_user():
             return error(400, problem, code=problem_code(problem))
     if user_json.get("agreed_with_terms") is not True:
         return error(400, "You must agree with terms and conditions.", code="TERMS_REQUIRED")
+    # I-13.11: 16+ only. The date of birth is validated as a date by the User model below.
+    dob = DOB.validate_python(user_json["date_of_birth"]) if user_json.get("date_of_birth") else None
+    if dob is None:
+        return error(400, "Please enter your date of birth.", code="DOB_REQUIRED")
+    if not may_use_app(dob, utcnow().date()):
+        return error(400, AGE_RESTRICTED, code="AGE_RESTRICTED", params={"min_age": MIN_APP_AGE})
 
     # The source is decided by how the user authenticates, never by the client (BE-15).
     if google_user is None:

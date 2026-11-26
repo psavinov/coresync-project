@@ -190,7 +190,7 @@ def test_find_user_by_email_handles_legacy_and_regex_chars(app, db):
 
 # ------------------------------------------------------------------- signup
 
-SIGNUP = {"name": "N", "email": "  New@Example.COM ", "password": "s3cure-Pa55word", "agreed_with_terms": True,
+SIGNUP = {"date_of_birth": "1990-06-01T00:00:00", "name": "N", "email": "  New@Example.COM ", "password": "s3cure-Pa55word", "agreed_with_terms": True,
           "subscribed_to_news": False, "altcha": "payload"}
 
 

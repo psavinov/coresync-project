@@ -7,7 +7,7 @@ import pytest
 from controller import user_controller
 from helpers import body
 
-SIGNUP = {"name": "Ada", "email": "ada@example.com", "password": "s3cure-Pa55word", "agreed_with_terms": True,
+SIGNUP = {"date_of_birth": "1990-06-01T00:00:00", "name": "Ada", "email": "ada@example.com", "password": "s3cure-Pa55word", "agreed_with_terms": True,
           "subscribed_to_news": False, "altcha": "p", "language": "es"}
 
 

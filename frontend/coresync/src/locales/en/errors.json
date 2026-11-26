@@ -73,5 +73,8 @@
   "NOT_AN_OCCURRENCE": "This action isn’t scheduled on that day.",
   "HANDLE_TAKEN": "That handle is taken. Please choose another one.",
   "HANDLE_CHANGE_TOO_SOON": "You can change your handle once every 30 days.",
-  "CONFIRMATION_MISMATCH": "That doesn’t match your account email."
+  "CONFIRMATION_MISMATCH": "That doesn’t match your account email.",
+  "DOB_REQUIRED": "Please enter your date of birth.",
+  "AGE_RESTRICTED": "Thanks for your interest! CoreSync is for people aged {{min_age}} and over, so we can't create an account for you yet.",
+  "SOCIAL_AGE_RESTRICTED": "Community features are for people aged {{min_age}} and over."
 }

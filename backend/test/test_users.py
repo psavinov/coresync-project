@@ -156,7 +156,7 @@ def test_signup_rejects_password_based_on_email(client, db, captcha_ok):
 
 # ------------------------------------------------------- Google sign-up (I-04.14)
 
-GOOGLE_SIGNUP = {"google_credential": "id-token", "agreed_with_terms": True, "subscribed_to_news": False,
+GOOGLE_SIGNUP = {"date_of_birth": "1990-06-01T00:00:00", "google_credential": "id-token", "agreed_with_terms": True, "subscribed_to_news": False,
                  "altcha": "payload", "email": "spoofed@example.com", "password": "ignored-Pa55word"}
 
 

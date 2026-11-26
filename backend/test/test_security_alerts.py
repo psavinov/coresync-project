@@ -37,7 +37,7 @@ def test_failed_login_never_alerts(client, db, user, outbox):
 
 
 def test_signup_device_is_known(client, db, outbox):
-    signup = {"name": "N", "email": "n@example.com", "password": "s3cure-Pa55word", "agreed_with_terms": True,
+    signup = {"date_of_birth": "1990-06-01", "name": "N", "email": "n@example.com", "password": "s3cure-Pa55word", "agreed_with_terms": True,
               "subscribed_to_news": False, "altcha": "p"}
     with mock.patch.object(user_controller, "check_human", return_value=None):
         client.post("/users", json=signup, headers={"User-Agent": FIREFOX_MAC})

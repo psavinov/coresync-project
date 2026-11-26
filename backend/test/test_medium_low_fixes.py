@@ -218,7 +218,7 @@ def test_user_update_validation(client, headers, payload):
     assert client.patch("/users/u1", headers=headers, json=payload).status_code == 400
 
 
-SIGNUP = {"name": "N", "email": "new@example.com", "password": "s3cure-Pa55word", "agreed_with_terms": True,
+SIGNUP = {"date_of_birth": "1990-06-01T00:00:00", "name": "N", "email": "new@example.com", "password": "s3cure-Pa55word", "agreed_with_terms": True,
           "subscribed_to_news": False, "altcha": "payload"}
 
 
