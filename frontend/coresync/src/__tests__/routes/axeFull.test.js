@@ -81,8 +81,7 @@ describe('axe: screens and dialogs (I-04.21)', () => {
     await screen.findByText('New value');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Choose a value from the catalogue.');
-    // react-bootstrap-typeahead's combobox misses aria-controls while open: replaced by our own combobox in I-04.18.
-    expect(await axeViolations(document.body, { 'aria-required-attr': { enabled: false } })).toEqual([]);
+    expect(await axeViolations()).toEqual([]);
   });
 
   test('action editor and actions list drawers', async () => {

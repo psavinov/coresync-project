@@ -2,7 +2,6 @@ import Dropdown from 'react-bootstrap/Dropdown';
 import ToolbarBreadcrumb from './ToolbarBreadcrumb';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import 'react-bootstrap-typeahead/css/Typeahead.css';
 import ValueEditor from './ValueEditor';
 import GoalEditor from './GoalEditor';
 import Button from 'react-bootstrap/Button';

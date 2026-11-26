@@ -32,7 +32,7 @@ function unmarked(root) {
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const text = node.textContent.trim();
     if (!text || !/[A-Za-z]{2}/.test(text) || DATA.has(text) || text.startsWith(MARK.trim())) continue;
-    if (node.parentElement.closest('[aria-hidden="true"], svg, .rdp, .rbt-menu, figure, .swatch')) continue;
+    if (node.parentElement.closest('[aria-hidden="true"], svg, .rdp, figure, .swatch')) continue;
     found.push(text);
   }
   const attrs = [...root.querySelectorAll('[aria-label], [placeholder]')]

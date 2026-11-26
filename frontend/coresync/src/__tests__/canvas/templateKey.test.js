@@ -30,12 +30,11 @@ describe('values link to the catalogue by template_key (I-03.07)', () => {
 
   test('picking from the catalogue sends template_key; "Add your own" does not', () => {
     useAuth.mockReturnValue({ profile: PROFILE });
-    valueApi.getDefaultValuesAPICall.mockImplementation((ok) => ok(CATALOGUE));
+    valueApi.getValueCatalogueAPICall.mockImplementation((lang, q, ok) => ok(CATALOGUE.map((e) => ({ ...e, category: 'relationships' }))));
     const addValue = vi.fn();
     const { unmount } = render(<ValueEditor setOpen={vi.fn()} addValue={addValue} updateValue={vi.fn()} currentValues={[]}
       setSelectedValue={vi.fn()} />, FEEDBACK);
-    userEvent.type(screen.getByLabelText('Value'), 'Fam');
-    userEvent.click(screen.getByText('Family'));
+    userEvent.click(screen.getByRole('button', { name: 'Family' }));
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(addValue.mock.calls[0][1]).toMatchObject({ title: 'Family', custom: false, template_key: 'family' });
     unmount();

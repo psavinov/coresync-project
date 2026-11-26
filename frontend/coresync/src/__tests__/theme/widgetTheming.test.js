@@ -22,11 +22,11 @@ describe('third-party widget theming (I-09.22)', () => {
     expect(screen.getByTestId('google-login')).toHaveAttribute('data-theme', expected);
   });
 
-  test('day picker, typeahead and colour picker take their colours from tokens', () => {
+  test('day picker and colour picker take their colours from tokens (the typeahead was removed in I-03.11)', () => {
     const vendor = read('src/styles/vendor.css');
     expect(vendor).toMatch(/\.rdp {[^}]*--rdp-accent-color: var\(--cs-primary\)/);
     expect(vendor).toMatch(/\.rdp {[^}]*--rdp-background-color: var\(--cs-primary-subtle\)/);
-    expect(vendor).toMatch(/\.rbt-token {[^}]*background-color: var\(--cs-primary-subtle\)/);
+    expect(vendor).not.toMatch(/\.rbt-/);
     expect(vendor).toMatch(/\.react-colorful__pointer {[^}]*var\(--cs-surface\)/);
   });
 

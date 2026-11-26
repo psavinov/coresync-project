@@ -56,7 +56,16 @@
       "update_failed": "We couldn't update the value. Please try again later."
     },
     "deleted": "Deleted '{{title}}' and its goals.",
-    "delete_failed": "We couldn't delete the value. Please try again."
+    "delete_failed": "We couldn't delete the value. Please try again.",
+    "catalogue": {
+      "search": "Search values",
+      "search_placeholder": "Search, e.g. family or health…",
+      "no_results": "No values match. Try another word or add your own.",
+      "loading": "Loading values…",
+      "failed": "We couldn’t load the values. Please try again later.",
+      "owned": "already added",
+      "selected": "selected"
+    }
   },
   "goal": {
     "count_one": "{{count}} goal",
@@ -181,5 +190,15 @@
     },
     "deleted": "Deleted \"{{summary}}\".",
     "delete_failed": "We couldn't delete the action. Please try again."
+  },
+  "category": {
+    "relationships": "Relationships",
+    "health": "Health",
+    "growth": "Growth",
+    "career": "Career",
+    "finance": "Finance",
+    "community": "Community",
+    "spirit": "Spirit",
+    "fun": "Fun"
   }
 }

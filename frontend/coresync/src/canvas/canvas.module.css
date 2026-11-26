@@ -245,3 +245,52 @@
   line-clamp: 2;
   overflow: hidden;
 }
+
+/* Value catalogue grid (I-03.11). */
+.catalogue-groups {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+.catalogue-heading {
+  margin: var(--cs-space-2) 0 var(--cs-space-1);
+  font-size: var(--cs-text-sm);
+  font-weight: 600;
+  color: var(--cs-text-muted);
+}
+
+.catalogue-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-1);
+}
+
+.catalogue-chip {
+  min-height: 44px;
+  padding: 0 var(--cs-space-3);
+  border: 1px solid var(--cs-border-strong);
+  border-radius: var(--cs-radius-pill);
+  background: var(--cs-surface);
+  color: var(--cs-text);
+}
+
+.catalogue-chip:hover {
+  background: var(--cs-surface-2);
+}
+
+.catalogue-chip[aria-pressed="true"] {
+  border-color: var(--cs-primary);
+  background: var(--cs-primary);
+  color: var(--cs-on-primary);
+}
+
+.catalogue-chip:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.catalogue-description {
+  min-height: 2.5em;
+  margin: var(--cs-space-2) 0 0;
+  color: var(--cs-text-muted);
+}

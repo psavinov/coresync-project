@@ -28,3 +28,13 @@ export function archiveValueAPICall(userId, valueId, token, successCallback, err
 export function restoreValueAPICall(userId, valueId, token, successCallback, errorCallback) {
   return withCallbacks(request('POST', `/users/${userId}/values/${valueId}/restore`, { token }), successCallback, errorCallback);
 }
+
+/** Localized value catalogue (I-03.11, `GET /suggestions/values`): `[{ key, template_key, category, title, description, … }]`. */
+export function getValueCatalogueAPICall(lang, query, successCallback, errorCallback) {
+  const params = new URLSearchParams({ lang });
+  if (query) params.set('q', query);
+  return withCallbacks(
+    request('GET', `/suggestions/values?${params}`).then((data) => (data?.items || []).map((item) => ({ ...item, template_key: item.key }))),
+    successCallback, errorCallback,
+  );
+}

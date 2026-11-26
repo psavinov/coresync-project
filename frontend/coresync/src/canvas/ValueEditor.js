@@ -1,8 +1,6 @@
 import { useState, useEffect } from "react";
-import { getDefaultValuesAPICall } from "../util/api/value.api";
 import ColorPicker from "../components/common/ColorPicker";
-import { Typeahead } from 'react-bootstrap-typeahead';
-import 'react-bootstrap-typeahead/css/Typeahead.css';
+import ValueCatalogue from './ValueCatalogue';
 import Modal from 'react-bootstrap/Modal';
 import Form from 'react-bootstrap/Form';
 import Col from 'react-bootstrap/Col';
@@ -82,21 +80,9 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
     );
   };
 
-  const [defaultValues, setDefaultValues] = useState([]);
   const [title, setTitle] = useState(selectedValue?.title || "") ;
   const [sameTitle, setSameTitle] = useState(false);
   const [selectedDefaultValue, setSelectedDefaultValue] = useState([]);
-
-  useEffect(() => {
-    getDefaultValuesAPICall(
-      (response) => {
-        setDefaultValues(response);
-      },
-      (error) => {
-        setErrorMessage(error.message || t('value.editor.catalog_failed'))
-      }
-    );
-  }, [t]);   // the catalogue will be per language (plans/03)
 
   useEffect(() => {
     const normalized = (title || '').trim().toLowerCase();
@@ -127,11 +113,6 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
   if (serverErrors.title && !problems.length) problems.push({ field: titleField, immediate: true, message: serverErrors.title });
   if (serverErrors.weight) problems.push({ field: 'value-weight', immediate: true, message: serverErrors.weight });
   const validation = useFieldErrors(problems);
-
-  const filterByCallback = (option, props) => {
-    return option.title.toLowerCase().indexOf(props.text.toLowerCase()) !== -1 ||
-      option.description.toLowerCase().indexOf(props.text.toLowerCase()) !== -1;
-  };
 
   return (
     <EditorSurface className="value-modal" onClose={loading ? undefined : () => setOpen(false)} labelledBy="value-editor-title">
@@ -169,24 +150,13 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
                 <Col className="text-justify">
                   <Form.Group>
                     <Form.Label htmlFor="defaultValuesInput">{t('value.editor.field')}</Form.Label>
-                    <Typeahead
-                      inputProps={{ id: 'defaultValuesInput', ...validation.fieldProps('defaultValuesInput', 'defaulValueHelpBlock') }}
-                      isInvalid={validation.invalid('defaultValuesInput')}
-                      id="defaultValuesSelector"
-                      filterBy={filterByCallback}
-                      onChange={setSelectedDefaultValue}
-                      options={defaultValues}
-                      labelKey={"title"}
-                      placeholder={t('value.editor.catalog_placeholder')}
-                      selected={selectedDefaultValue}
-                      renderMenuItemChildren={(option) => (
-                        <div>
-                          <b>{option.title}</b>
-                          <div>
-                            <small className="text-wrap value-description fw-lighter ">{option.description}</small>
-                          </div>
-                        </div>
-                      )}
+                    <ValueCatalogue
+                      inputId="defaultValuesInput"
+                      inputProps={{ ...validation.fieldProps('defaultValuesInput', 'defaulValueHelpBlock'), className: `form-control mb-2 ${validation.invalid('defaultValuesInput') ? 'is-invalid' : ''}` }}
+                      selectedKey={selectedDefaultValue[0]?.template_key}
+                      onSelect={(entry) => setSelectedDefaultValue([entry])}
+                      ownedKeys={currentValues.map((v) => v.template_key).filter(Boolean)}
+                      ownedTitles={currentValues.map((v) => v.title)}
                     />
                     <FieldError id={validation.errorId('defaultValuesInput')}>{validation.messageFor('defaultValuesInput')}</FieldError>
                     <FieldHelp id="defaulValueHelpBlock">{t('value.editor.catalog_help')}</FieldHelp>

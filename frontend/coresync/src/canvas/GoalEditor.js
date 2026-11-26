@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import 'react-bootstrap-typeahead/css/Typeahead.css';
 import Modal from 'react-bootstrap/Modal';
 import Form from 'react-bootstrap/Form';
 import Col from 'react-bootstrap/Col';

@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ValueCard from '../../canvas/ValueCard';
 import ValuesDisplay from '../../canvas/ValuesDisplay';
@@ -19,10 +19,17 @@ const DEFAULTS = [
   { _id: 'd1', title: 'Family', description: 'The fundamental bond of love' },
   { _id: 'd2', title: 'Health', description: 'Physical and mental wellbeing' },
 ];
+const CATALOGUE = [
+  { key: 'family', template_key: 'family', category: 'relationships', title: 'Family', description: 'The fundamental bond of love' },
+  { key: 'health', template_key: 'health', category: 'health', title: 'Health', description: 'Physical and mental wellbeing' },
+];
 
 beforeEach(() => {
   useAuth.mockReturnValue({ profile: PROFILE });
   valueApi.getDefaultValuesAPICall.mockImplementation((ok) => ok(DEFAULTS));
+  // I-03.11: the editor's catalogue grid (search on title and description, like the API).
+  valueApi.getValueCatalogueAPICall.mockImplementation((lang, q, ok) => ok(CATALOGUE.filter((e) => !q
+    || `${e.title} ${e.description}`.toLowerCase().includes(q.toLowerCase()))));
 });
 
 describe('ValueCard', () => {
@@ -143,27 +150,37 @@ describe('ValueEditor', () => {
     return props;
   };
 
-  test('loads the default values catalogue', () => {
-    renderEditor();
-    expect(valueApi.getDefaultValuesAPICall).toHaveBeenCalled();
+  test('loads the localized catalogue as chips grouped by category (I-03.11)', async () => {
+    renderEditor({ currentValues: [{ ...VALUE, template_key: 'family' }] });
+    expect(valueApi.getValueCatalogueAPICall).toHaveBeenCalledWith('en', '', expect.any(Function), expect.any(Function));
+    expect(await screen.findByRole('group', { name: 'Relationships' })).toBeInTheDocument();
+    const family = screen.getByRole('button', { name: /^Family/ });
+    expect(family).toBeDisabled();                                   // already one of the user's values
+    expect(family).toHaveAccessibleName('Family (already added)');
+    const health = screen.getByRole('button', { name: 'Health' });
+    expect(health).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.focus(health);
+    expect(screen.getByText('Health: Physical and mental wellbeing')).toBeInTheDocument();
   });
 
   test('creates a value picked from the catalogue', async () => {
     const props = renderEditor();
     props.addValue.mockImplementation((u, data, t, ok) => ok({ _id: 'new', ...data }));
-    userEvent.type(screen.getByPlaceholderText('Start typing to find a value…'), 'heal');
-    userEvent.click(await screen.findByText('Health'));
+    userEvent.click(await screen.findByRole('button', { name: 'Health' }));
+    expect(screen.getByRole('button', { name: 'Health' })).toHaveAttribute('aria-pressed', 'true');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
-    expect(props.addValue).toHaveBeenCalledWith('u1', expect.objectContaining({ title: 'Health', custom: false, weight: 1, color: '#ffffff' }), 'jwt-token', expect.any(Function), expect.any(Function));
+    expect(props.addValue).toHaveBeenCalledWith('u1', expect.objectContaining({ title: 'Health', custom: false, weight: 1, color: '#ffffff', template_key: 'health' }), 'jwt-token', expect.any(Function), expect.any(Function));
     expect(props.setSelectedValue).toHaveBeenCalledWith(expect.objectContaining({ _id: 'new' }));
     expect(props.setOpen).toHaveBeenCalledWith(false);
   });
 
-  test('catalogue search also matches descriptions', async () => {
+  test('catalogue search (debounced) asks the API in the UI language', async () => {
     renderEditor();
-    userEvent.type(screen.getByPlaceholderText('Start typing to find a value…'), 'wellbeing');
-    expect(await screen.findByText('Health')).toBeInTheDocument();
-    expect(screen.queryByText('Family')).toBeNull();
+    await screen.findByRole('button', { name: 'Family' });
+    userEvent.type(screen.getByPlaceholderText('Search, e.g. family or health…'), 'wellbeing');
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Family' })).toBeNull());
+    expect(screen.getByRole('button', { name: 'Health' })).toBeInTheDocument();
+    expect(valueApi.getValueCatalogueAPICall).toHaveBeenLastCalledWith('en', 'wellbeing', expect.any(Function), expect.any(Function));
   });
 
   test('creates a custom value with weight', () => {
@@ -214,9 +231,9 @@ describe('ValueEditor', () => {
   });
 
   test('shows catalogue loading errors', () => {
-    valueApi.getDefaultValuesAPICall.mockImplementation((ok, err) => err({ message: 'offline' }));
+    valueApi.getValueCatalogueAPICall.mockImplementation((lang, q, ok, err) => err({ message: 'offline' }));
     renderEditor();
-    expect(screen.getByText('offline')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent(/couldn.t load the values/);
   });
 
   test('[FE-07] shows the server error message on create', () => {
