@@ -10,26 +10,21 @@ import Icon from '../components/common/Icon';
 import styles from './canvas.module.css';
 import { useTheme } from '../theme/ThemeContext';
 import { valueColorVars } from '../theme/valuePalette';
-import { useConfirm, useToast } from '../components/feedback/FeedbackProvider';
+import { useToast } from '../components/feedback/FeedbackProvider';
 
 
 const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValue, updateValue, deleteValue, setOpenGoals, goalsCount, defaultValue, coordinates}) {
   const [openEditValue, setOpenEditValue] = useState(false);
   const { profile } = useAuth();
-  const confirm = useConfirm();
   const toast = useToast();
 
-  const handleDelete = useCallback(async () => {
-    const ok = await confirm({
-      title: `Delete '${value.title}'?`,
-      message: 'This value will be removed from your CoreSync.',
-      confirmLabel: 'Delete',
-      danger: true,
-    });
-    if (!ok) return;
-    deleteValue(profile._id, value._id, profile.token, () => setSelectedValue(null),
-      (error) => toast.error(error, 'An error occurred while deleting the value.'));
-  }, [value, profile, deleteValue, setSelectedValue, confirm, toast]);
+  // Soft delete with Undo (I-04.06): no "are you sure?", the toast offers Undo for 10 s instead.
+  const handleDelete = useCallback(() => {
+    deleteValue(profile._id, value._id, profile.token, (response, undo) => {
+      setSelectedValue(null);
+      toast.undoable(`Deleted '${value.title}' and its goals.`, undo);
+    }, (error) => toast.error(error, 'An error occurred while deleting the value.'));
+  }, [value, profile, deleteValue, setSelectedValue, toast]);
 
   const handleOpenEditValue = useCallback(() => {
     setOpenEditValue(true);

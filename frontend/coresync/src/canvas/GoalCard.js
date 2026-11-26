@@ -59,16 +59,12 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
         setOpenEditGoal(true);
     }
 
-    const handleDelete = async () => {
-        const ok = await confirm({
-            title: `Delete '${goal.title}'?`,
-            message: 'This goal will be removed from your CoreSync.',
-            confirmLabel: 'Delete',
-            danger: true,
-        });
-        if (!ok) return;
-        deleteGoal(profile?._id, goal._id, profile?.token, () => setSelectedGoal(null),
-            (error) => toast.error(error, 'An error occurred while deleting the goal.'));
+    // Soft delete with Undo (I-04.06): child goals and actions go with it and come back with Undo.
+    const handleDelete = () => {
+        deleteGoal(profile?._id, goal._id, profile?.token, (response, undo) => {
+            setSelectedGoal(null);
+            toast.undoable(`Deleted '${goal.title}'.`, undo);
+        }, (error) => toast.error(error, 'An error occurred while deleting the goal.'));
     };
 
     const handleSwitchAchieved = async () => {

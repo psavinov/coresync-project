@@ -11,7 +11,7 @@ from db.model.base import new_id
 from db.model.notification import Notification, NotificationUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
-from util.archive import ACTIVE, list_query
+from util.archive import ACTIVE, list_query, restore_group
 from util.http import create_body, error, json_body, not_found
 from util.json_util import custom_json_util
 from util.time_util import end_of_day, local_now, local_to_utc, resolve_timezone, utcnow
@@ -116,3 +116,33 @@ def get_actions(user_id):
     actions = get_db().actions.find(list_query(user_id))  # archived ones only with ?archived=true
 
     return json.dumps(list(actions), default=custom_json_util)
+
+
+@bp.route("/users/<user_id>/actions/<action_id>/archive", methods=["POST"])
+@returns_json
+@token_required
+def archive_action(user_id, action_id):
+    """Archive one action (I-04.06: delete with Undo); idempotent. Purged after 30 days."""
+    action = get_db().actions.find_one({"_id": action_id, "user_id": user_id})
+    if action is None:
+        return not_found("Action")
+    if action.get("archived_at") is None:
+        get_db().actions.update_one({"_id": action_id, "user_id": user_id},
+                                    {"$set": {"archived_at": utcnow(), "archive_group": action_id}})
+    return Action(**get_db().actions.find_one({"_id": action_id})).to_json()
+
+
+@bp.route("/users/<user_id>/actions/<action_id>/restore", methods=["POST"])
+@returns_json
+@token_required
+def restore_action(user_id, action_id):
+    """Undo an action archive; refused while its goal is archived (restore the goal instead)."""
+    action = get_db().actions.find_one({"_id": action_id, "user_id": user_id})
+    if action is None:
+        return not_found("Action")
+    if action.get("archived_at") is not None:
+        if (action.get("archive_group") or action_id) != action_id or not get_db().goals.find_one(
+                {"_id": action["goal_id"], "user_id": user_id, **ACTIVE}):
+            return error(409, "This action's goal is archived; restore the goal instead.")
+        restore_group(get_db(), user_id, action_id)
+    return Action(**get_db().actions.find_one({"_id": action_id})).to_json()

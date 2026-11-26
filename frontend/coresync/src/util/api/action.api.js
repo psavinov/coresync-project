@@ -15,3 +15,12 @@ export function deleteActionAPICall(userId, actionId, token, successCallback, er
 export function getActionsAPICall(userId, token, successCallback, errorCallback) {
   return withCallbacks(request('GET', `/users/${userId}/actions`, { token }), successCallback, errorCallback);
 }
+
+/** Soft delete (I-04.06): archived with its children; `restoreActionAPICall` undoes it. */
+export function archiveActionAPICall(userId, actionId, token, successCallback, errorCallback) {
+  return withCallbacks(request('POST', `/users/${userId}/actions/${actionId}/archive`, { token }), successCallback, errorCallback);
+}
+
+export function restoreActionAPICall(userId, actionId, token, successCallback, errorCallback) {
+  return withCallbacks(request('POST', `/users/${userId}/actions/${actionId}/restore`, { token }), successCallback, errorCallback);
+}

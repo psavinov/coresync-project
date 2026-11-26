@@ -236,18 +236,18 @@ describe('ActionsDisplay', () => {
     expect(screen.getByText('Add action reminder')).toBeInTheDocument();
   });
 
-  test('delete after confirmation, errors are shown', async () => {
+  test('delete is soft with Undo; errors are shown (I-04.06)', async () => {
     const props = renderDisplay({ actions: [ACTION] });
-    props.deleteAction.mockImplementation((u, id, t, ok, err) => err({ message: 'gone' }));
+    const undo = vi.fn();
+    props.deleteAction.mockImplementationOnce((u, id, t, ok) => ok({}, undo))
+      .mockImplementationOnce((u, id, t, ok, err) => err({ message: 'gone' }));
     const btn = document.querySelector('.cs-icon-trash').closest('button');
     userEvent.click(btn);
-    userEvent.click(await screen.findByRole('button', { name: 'Cancel' }));
-    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Delete action?' })).toBeNull());
-    expect(props.deleteAction).not.toHaveBeenCalled();
+    expect(props.deleteAction).toHaveBeenCalledWith('u1', 'a1', 'jwt-token', expect.any(Function), expect.any(Function));
+    expect(screen.getByText('Deleted "Call mom".')).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(undo).toHaveBeenCalled();
     userEvent.click(btn);
-    expect(await screen.findByText(/"Call mom" and its reminders/)).toBeInTheDocument();
-    userEvent.click(screen.getByRole('button', { name: 'Delete' }));
-    await waitFor(() => expect(props.deleteAction).toHaveBeenCalledWith('u1', 'a1', 'jwt-token', expect.any(Function), expect.any(Function)));
     expect(await screen.findByText('gone')).toBeInTheDocument();
   });
 

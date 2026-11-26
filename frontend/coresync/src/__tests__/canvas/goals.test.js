@@ -191,30 +191,22 @@ describe('GoalCard', () => {
     expect(await screen.findByText('nope')).toBeInTheDocument();
   });
 
-  test('delete after confirmation', async () => {
+  test('delete is soft with Undo (I-04.06)', async () => {
     const { props, container } = renderCard();
-    props.deleteGoal.mockImplementation((u, id, t, ok) => ok());
+    const undo = vi.fn((done, fail) => fail({ message: 'Restore the value first.' }));
+    props.deleteGoal.mockImplementation((u, id, t, ok) => ok({}, undo));
     userEvent.click(container.querySelector('.cs-icon-trash'));
-    expect(await screen.findByRole('dialog', { name: `Delete '${GOAL.title}'?` })).toBeInTheDocument();
-    userEvent.click(screen.getByRole('button', { name: 'Delete' }));
-    await waitFor(() => expect(props.deleteGoal).toHaveBeenCalledWith('u1', 'g1', 'jwt-token', expect.any(Function), expect.any(Function)));
+    expect(props.deleteGoal).toHaveBeenCalledWith('u1', 'g1', 'jwt-token', expect.any(Function), expect.any(Function));
     expect(props.setSelectedGoal).toHaveBeenCalledWith(null);
-  });
-
-  test('cancelled delete does nothing', async () => {
-    const { props, container } = renderCard();
-    userEvent.click(container.querySelector('.cs-icon-trash'));
-    userEvent.click(await screen.findByRole('button', { name: 'Cancel' }));
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    expect(props.deleteGoal).not.toHaveBeenCalled();
+    userEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(await screen.findByText('Restore the value first.')).toBeInTheDocument(); // a failed undo is reported
   });
 
   test('delete errors are shown as an error toast', async () => {
     const { props, container } = renderCard();
-    props.deleteGoal.mockImplementation((u, id, t, ok, err) => err({ message: 'Unable to delete goal which has associated children goals.' }));
+    props.deleteGoal.mockImplementation((u, id, t, ok, err) => err({ message: 'Server is down.' }));
     userEvent.click(container.querySelector('.cs-icon-trash'));
-    userEvent.click(await screen.findByRole('button', { name: 'Delete' }));
-    expect(await screen.findByText('Unable to delete goal which has associated children goals.')).toBeInTheDocument();
+    expect(await screen.findByText('Server is down.')).toBeInTheDocument();
   });
 
   test('edit and add-child open the goal editor', () => {

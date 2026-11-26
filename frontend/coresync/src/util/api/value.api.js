@@ -19,3 +19,12 @@ export function getDefaultValuesAPICall(successCallback, errorCallback) {
 export function getValuesAPICall(userId, token, successCallback, errorCallback) {
   return withCallbacks(request('GET', `/users/${userId}/values`, { token }), successCallback, errorCallback);
 }
+
+/** Soft delete (I-04.06): archived with its children; `restoreValueAPICall` undoes it. */
+export function archiveValueAPICall(userId, valueId, token, successCallback, errorCallback) {
+  return withCallbacks(request('POST', `/users/${userId}/values/${valueId}/archive`, { token }), successCallback, errorCallback);
+}
+
+export function restoreValueAPICall(userId, valueId, token, successCallback, errorCallback) {
+  return withCallbacks(request('POST', `/users/${userId}/values/${valueId}/restore`, { token }), successCallback, errorCallback);
+}

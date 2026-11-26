@@ -20,11 +20,11 @@ import EditorSurface from "../components/common/EditorSurface";
 import Icon from '../components/common/Icon';
 import styles from './canvas.module.css';
 import Illustration from '../illustrations/Illustration';
-import { useConfirm } from '../components/feedback/FeedbackProvider';
+import { useToast } from '../components/feedback/FeedbackProvider';
 
 function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, updateAction, addAction}) {
   const { profile } = useAuth();
-  const confirm = useConfirm();
+  const toast = useToast();
   const randomActionQuote = useStableRandom(getRandomActionQuote);
 
   const [loading] = useState(false);
@@ -43,18 +43,13 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
     setOpenEditAction(true);
   };
 
-  const handleDeleteAction = async (action) => {
-    const ok = await confirm({
-      title: 'Delete action?',
-      message: `"${action.summary}" and its reminders will be removed.`,
-      confirmLabel: 'Delete',
-      danger: true,
+  // Soft delete with Undo (I-04.06).
+  const handleDeleteAction = (action) => {
+    deleteAction(profile._id, action._id, profile.token, (response, undo) => {
+      toast.undoable(`Deleted "${action.summary}".`, undo);
+    }, (error) => {
+      setErrorMessage(error?.message || "An error occurred while deleting the action.");
     });
-    if (ok) {
-      deleteAction(profile._id, action._id, profile.token, () => {}, (error) => {
-        setErrorMessage(error?.message || "An error occurred while deleting the action.");
-      });
-    }
   };
 
   // One editor surface at a time (I-04.11): the action editor replaces the list, and closing it comes back here.

@@ -16,13 +16,15 @@ import styles from './Feedback.module.css';
  */
 
 export const TOAST_DURATION = { info: 5000, success: 5000, warning: 8000, danger: null };
+/** How long a soft delete can be undone from its toast (I-04.06, plans/04 §4.4). */
+export const UNDO_DURATION = 10000;
 const ICONS = { info: 'info', success: 'check', warning: 'warning', danger: 'alert' };
 
 const ToastContext = createContext(null);
 const ConfirmContext = createContext(null);
 
 const missing = (hook) => () => { throw new Error(`${hook}() needs <FeedbackProvider> (App renders it)`); };
-const MISSING_TOAST = { show: missing('useToast'), info: missing('useToast'), success: missing('useToast'),
+const MISSING_TOAST = { show: missing('useToast'), undoable: missing('useToast'), info: missing('useToast'), success: missing('useToast'),
   warning: missing('useToast'), error: missing('useToast'), dismiss: missing('useToast') };
 
 export const useToast = () => useContext(ToastContext) || MISSING_TOAST;
@@ -103,6 +105,19 @@ export default function FeedbackProvider({ children }) {
     success: (message, options) => show({ ...options, message, variant: 'success' }),
     warning: (message, options) => show({ ...options, message, variant: 'warning' }),
     error: (error, fallback, options) => show({ ...options, ...errorDetails(error, fallback), variant: 'danger' }),
+    // "Deleted" with Undo for 10 s (I-04.06). `undo(onDone, onError)` restores; without one, a plain message.
+    undoable: (message, undo) => show({
+      message,
+      variant: 'info',
+      duration: UNDO_DURATION,
+      action: undo ? {
+        label: 'Undo',
+        onClick: () => undo(
+          () => show({ message: 'Restored.', variant: 'success' }),
+          (error) => show({ ...errorDetails(error, 'Could not undo.'), variant: 'danger' }),
+        ),
+      } : undefined,
+    }),
   }), [show, dismiss]);
 
   const pending = useRef(null);

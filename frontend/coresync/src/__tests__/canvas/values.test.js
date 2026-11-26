@@ -67,26 +67,25 @@ describe('ValueCard', () => {
     expect(props.setSelectedValue).not.toHaveBeenCalled();
   });
 
-  test('delete asks for confirmation in an in-app dialog', async () => {
+  test('delete is soft: no confirmation, a toast offers Undo (I-04.06)', async () => {
     const { props, container } = renderCard();
-    props.deleteValue.mockImplementation((u, v, t, ok) => ok());
+    const undo = vi.fn((done) => done());
+    props.deleteValue.mockImplementation((u, v, t, ok) => ok({}, undo));
     userEvent.click(container.querySelector('.cs-icon-trash'));
-    const dialog = await screen.findByRole('dialog', { name: "Delete 'Family'?" });
-    userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    expect(props.deleteValue).not.toHaveBeenCalled();
-    userEvent.click(container.querySelector('.cs-icon-trash'));
-    userEvent.click(await screen.findByRole('button', { name: 'Delete' }));
-    await waitFor(() => expect(props.deleteValue).toHaveBeenCalledWith('u1', 'v1', 'jwt-token', expect.any(Function), expect.any(Function)));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(props.deleteValue).toHaveBeenCalledWith('u1', 'v1', 'jwt-token', expect.any(Function), expect.any(Function));
     expect(props.setSelectedValue).toHaveBeenCalledWith(null);
+    expect(screen.getByText("Deleted 'Family' and its goals.")).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(undo).toHaveBeenCalled();
+    expect(await screen.findByText('Restored.')).toBeInTheDocument();
   });
 
   test('delete errors are shown as an error toast', async () => {
     const { props, container } = renderCard();
-    props.deleteValue.mockImplementation((u, v, t, ok, err) => err({ message: 'Unable to delete value which has associated goals.' }));
+    props.deleteValue.mockImplementation((u, v, t, ok, err) => err({ message: 'Server is down.' }));
     userEvent.click(container.querySelector('.cs-icon-trash'));
-    userEvent.click(await screen.findByRole('button', { name: 'Delete' }));
-    expect(await screen.findByText('Unable to delete value which has associated goals.')).toBeInTheDocument();
+    expect(await screen.findByText('Server is down.')).toBeInTheDocument();
   });
 
   test('edit opens the editor in edit mode', () => {

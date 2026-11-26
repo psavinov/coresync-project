@@ -126,3 +126,28 @@ test('[FE-07] a failed values request is surfaced to the user', async () => {
   userEvent.click(await screen.findByText('Keep Improving'));
   expect(await screen.findByText('Request failed (HTTP 500).')).toBeInTheDocument();
 });
+
+test('deleting a value archives it; Undo restores it with its goals (I-04.06)', async () => {
+  login();
+  let archived = false;
+  routeFetch();
+  const base = fetch.getMockImplementation();
+  fetch.mockImplementation((url, init) => {
+    if (url === `${API}/users/u1/values/v1/archive`) { archived = true; return jsonResponse({ ...VALUE, archived_at: '2026-11-26T10:00:00' }); }
+    if (url === `${API}/users/u1/values/v1/restore`) { archived = false; return jsonResponse(VALUE); }
+    if (url === `${API}/users/u1/values`) return jsonResponse(archived ? VALUES.slice(1) : VALUES);
+    if (url === `${API}/users/u1/goals`) return jsonResponse(archived ? [] : [GOAL]);
+    return base(url, init);
+  });
+  const { container } = render(<App />);
+  userEvent.click(await screen.findByText('Keep Improving'));
+  await screen.findByText('Family', CARD);
+  const card = [...container.querySelectorAll('.canvas-value-node')].find((n) => n.textContent.includes('Family'));
+  userEvent.click(card.querySelector('.cs-icon-trash'));
+  expect(await screen.findByText("Deleted 'Family' and its goals.")).toBeInTheDocument();
+  await waitFor(() => expect(screen.queryByText('Family', CARD)).toBeNull());
+  expect(fetch.mock.calls.some(([url, init]) => url.endsWith('/values/v1/archive') && init.method === 'POST')).toBe(true);
+  userEvent.click(screen.getByRole('button', { name: 'Undo' }));
+  expect(await screen.findByText('Family', CARD)).toBeInTheDocument();
+  expect(await screen.findByText('Restored.')).toBeInTheDocument();
+});

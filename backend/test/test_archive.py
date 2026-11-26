@@ -146,3 +146,26 @@ def test_purge_deletes_only_items_archived_over_30_days_ago(client, db, headers)
     assert db.notifications.count_documents({}) == 0
     assert purge_archived(db, now=datetime.datetime(2024, 2, 5)) == {"actions": 0, "goals": 0, "values": 0}
 
+
+
+def test_archive_and_restore_one_action(client, db, headers):
+    seed(db)
+    resp = client.post("/users/u1/actions/a1/archive", headers=headers)
+    assert resp.status_code == 200 and body(resp)["archived_at"] is not None
+    assert ids(client.get("/users/u1/actions", headers=headers)) == ["a2", "a4"]
+    assert client.post("/users/u1/actions/a1/restore", headers=headers).status_code == 200
+    assert ids(client.get("/users/u1/actions", headers=headers)) == ["a1", "a2", "a4"]
+    assert client.post("/users/u1/actions/nope/archive", headers=headers).status_code == 404
+
+
+def test_action_restore_refused_while_its_goal_is_archived(client, db, headers):
+    seed(db)
+    client.post("/users/u1/actions/a1/archive", headers=headers)
+    client.post("/users/u1/goals/g1/archive", headers=headers)
+    assert client.post("/users/u1/actions/a1/restore", headers=headers).status_code == 409
+    client.post("/users/u1/goals/g1/restore", headers=headers)
+    assert ids(client.get("/users/u1/actions", headers=headers)) == ["a2", "a4"]   # a1 was archived on its own
+    assert client.post("/users/u1/actions/a2/archive", headers=headers).status_code == 200
+    client.post("/users/u1/goals/g2/archive", headers=headers)
+    client.post("/users/u1/goals/g2/restore", headers=headers)
+    assert "a2" not in ids(client.get("/users/u1/actions", headers=headers))

@@ -1,17 +1,35 @@
-import React, { createContext, useCallback, useContext, useState, useMemo } from 'react';
-import { addValueAPICall, deleteValueAPICall, getValuesAPICall, updateValueAPICall } from '../util/api/value.api';
-import { addGoalAPICall, deleteGoalAPICall, getGoalsAPICall, updateGoalAPICall } from '../util/api/goal.api';
-import { addActionAPICall, deleteActionAPICall, getActionsAPICall, updateActionAPICall } from '../util/api/action.api';
+import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
+import { addValueAPICall, archiveValueAPICall, getValuesAPICall, restoreValueAPICall, updateValueAPICall } from '../util/api/value.api';
+import { addGoalAPICall, archiveGoalAPICall, getGoalsAPICall, restoreGoalAPICall, updateGoalAPICall } from '../util/api/goal.api';
+import { addActionAPICall, archiveActionAPICall, getActionsAPICall, restoreActionAPICall, updateActionAPICall } from '../util/api/action.api';
 
 const CanvasContext = createContext();
 
 // Values are always shown most important first (FE-14).
 const sortByWeight = (values) => [...values].sort((a, b) => b.weight - a.weight);
 
+/** Goal ids under `rootId` (inclusive), following parent_goal_id. */
+const subtreeIds = (goals, rootId) => {
+  const ids = new Set([rootId]);
+  const frontier = [rootId];
+  while (frontier.length) {
+    const parent = frontier.pop();
+    for (const goal of goals) {
+      if (goal.parent_goal_id === parent && !ids.has(goal._id)) {
+        ids.add(goal._id);
+        frontier.push(goal._id);
+      }
+    }
+  }
+  return ids;
+};
+
 export const CanvasProvider = ({ children }) => {
   const [values, setValues] = useState([]);
   const [goals, setGoals] = useState([]);
   const [actions, setActions] = useState([]);
+  const goalsRef = useRef(goals);
+  goalsRef.current = goals;
 
   /** Value-related routines */
   const getValues = useCallback((userId, token, successCallback, errorCallback) => {
@@ -49,17 +67,30 @@ export const CanvasProvider = ({ children }) => {
     );
   }, []);
 
+  // Deletes are soft (I-04.06): the item is archived with its children and `successCallback(response, undo)`
+  // gets an `undo(onDone, onError)` that restores it on the server and reloads the canvas.
+  const reload = useCallback((userId, token, done = () => {}, fail = () => {}) => {
+    let pending = 3;
+    const settle = () => { pending -= 1; if (!pending) done(); };
+    getValuesAPICall(userId, token, (r) => { setValues(sortByWeight(r)); settle(); }, fail);
+    getGoalsAPICall(userId, token, (r) => { setGoals(r); settle(); }, fail);
+    getActionsAPICall(userId, token, (r) => { setActions(r); settle(); }, fail);
+  }, []);
+
+  const undoWith = useCallback((restoreCall, userId, id, token) => (onDone = () => {}, onError = () => {}) => {
+    restoreCall(userId, id, token, () => reload(userId, token, onDone, onError), onError);
+  }, [reload]);
+
   const deleteValue = useCallback((userId, valueId, token, successCallback, errorCallback) => {
-    deleteValueAPICall(userId, valueId, token,
+    archiveValueAPICall(userId, valueId, token,
       (response) => {
         setValues(prevValues => prevValues.filter(item => item._id !== valueId));
-        successCallback(response);
+        setGoals(prevGoals => prevGoals.filter(item => item.value_id !== valueId));
+        setActions(prevActions => prevActions.filter(item => item.value_id !== valueId));
+        successCallback(response, undoWith(restoreValueAPICall, userId, valueId, token));
       },
-      (error) => {
-        errorCallback(error);
-      }
-    );
-  }, []);
+      (error) => errorCallback(error));
+  }, [undoWith]);
 
   /** Goal-related routines */
   const getGoals = useCallback((userId, token, successCallback, errorCallback) => {
@@ -103,16 +134,15 @@ export const CanvasProvider = ({ children }) => {
   }, []);
 
   const deleteGoal = useCallback((userId, goalId, token, successCallback, errorCallback) => {
-    deleteGoalAPICall(userId, goalId, token,
+    archiveGoalAPICall(userId, goalId, token,
       (response) => {
-        setGoals(prevGoals => prevGoals.filter(item => item._id !== goalId));
-        successCallback(response);
+        const gone = subtreeIds(goalsRef.current, goalId);
+        setGoals(prevGoals => prevGoals.filter(item => !gone.has(item._id)));
+        setActions(prevActions => prevActions.filter(item => !gone.has(item.goal_id)));
+        successCallback(response, undoWith(restoreGoalAPICall, userId, goalId, token));
       },
-      (error) => {
-        errorCallback(error);
-      }
-    );
-  }, []);
+      (error) => errorCallback(error));
+  }, [undoWith]);
 
 /** Action-related routines */
 const getActions = useCallback((userId, token, successCallback, errorCallback) => {
@@ -156,16 +186,13 @@ const updateAction = useCallback((userId, actionId, actionData, token, successCa
 }, []);
 
 const deleteAction = useCallback((userId, actionId, token, successCallback, errorCallback) => {
-  deleteActionAPICall(userId, actionId, token,
+  archiveActionAPICall(userId, actionId, token,
     (response) => {
       setActions(prevActions => prevActions.filter(item => item._id !== actionId));
-      successCallback(response);
+      successCallback(response, undoWith(restoreActionAPICall, userId, actionId, token));
     },
-    (error) => {
-      errorCallback(error);
-    }
-  );
-}, []);
+    (error) => errorCallback(error));
+}, [undoWith]);
 
   // Memoize the context value to prevent unnecessary re-renders
   const contextValue = useMemo(() => ({

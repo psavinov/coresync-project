@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import FeedbackProvider, { errorDetails, TOAST_DURATION, useConfirm, useToast } from '../../components/feedback/FeedbackProvider';
+import FeedbackProvider, { errorDetails, TOAST_DURATION, UNDO_DURATION, useConfirm, useToast } from '../../components/feedback/FeedbackProvider';
 import { ApiError } from '../../util/api/client';
 
 function Harness({ onReady }) {
@@ -53,6 +53,20 @@ describe('toasts (I-04.04)', () => {
     expect(screen.getByText('Saved')).toBeInTheDocument();
     act(() => { userEvent.unhover(card); vi.advanceTimersByTime(TOAST_DURATION.success); });
     expect(screen.queryByText('Saved')).toBeNull();
+  });
+
+  test('undoable toasts offer Undo for 10 s (I-04.06)', () => {
+    vi.useFakeTimers();
+    const { toast } = setup();
+    const undo = vi.fn();
+    act(() => { toast.undoable('Deleted it.', undo); });
+    expect(UNDO_DURATION).toBe(10000);
+    act(() => { vi.advanceTimersByTime(9000); });
+    expect(screen.getByRole('button', { name: 'Undo' })).toBeInTheDocument();
+    act(() => { vi.advanceTimersByTime(1500); });
+    expect(screen.queryByText('Deleted it.')).toBeNull();
+    act(() => { toast.undoable('No undo here.'); });
+    expect(screen.queryByRole('button', { name: 'Undo' })).toBeNull();
   });
 
   test('an action button runs and closes the toast', () => {

@@ -15,9 +15,9 @@ const setup = () => renderHook(() => useCanvas(), { wrapper: ({ children }) => <
 beforeEach(() => vi.resetAllMocks());
 
 const ENTITIES = [
-  ['value', 'Values', valueApi, 'values', { get: 'getValuesAPICall', add: 'addValueAPICall', update: 'updateValueAPICall', del: 'deleteValueAPICall' }],
-  ['goal', 'Goals', goalApi, 'goals', { get: 'getGoalsAPICall', add: 'addGoalAPICall', update: 'updateGoalAPICall', del: 'deleteGoalAPICall' }],
-  ['action', 'Actions', actionApi, 'actions', { get: 'getActionsAPICall', add: 'addActionAPICall', update: 'updateActionAPICall', del: 'deleteActionAPICall' }],
+  ['value', 'Values', valueApi, 'values', { get: 'getValuesAPICall', add: 'addValueAPICall', update: 'updateValueAPICall', del: 'archiveValueAPICall' }],
+  ['goal', 'Goals', goalApi, 'goals', { get: 'getGoalsAPICall', add: 'addGoalAPICall', update: 'updateGoalAPICall', del: 'archiveGoalAPICall' }],
+  ['action', 'Actions', actionApi, 'actions', { get: 'getActionsAPICall', add: 'addActionAPICall', update: 'updateActionAPICall', del: 'archiveActionAPICall' }],
 ];
 
 describe.each(ENTITIES)('CanvasContext %s CRUD', (entity, plural, api, key, fns) => {
@@ -54,7 +54,7 @@ describe.each(ENTITIES)('CanvasContext %s CRUD', (entity, plural, api, key, fns)
     expect(result.current[key].find((i) => i._id === '1').weight).toBe(9);
   });
 
-  test(`delete${Single} removes the item`, () => {
+  test(`delete${Single} archives (soft delete, I-04.06) and removes the item`, () => {
     api[fns.get].mockImplementation((u, t, ok) => ok([...items]));
     api[fns.del].mockImplementation((u, id, t, ok) => ok({ _id: id }));
     const { result } = setup();
@@ -92,6 +92,59 @@ test('[FE-14] addValue keeps values sorted by weight', () => {
   act(() => result.current.getValues('u1', 't', vi.fn(), vi.fn()));
   act(() => result.current.addValue('u1', {}, 't', vi.fn(), vi.fn()));
   expect(result.current.values.map((v) => v._id)).toEqual(['b', 'a']);
+});
+
+describe('soft delete cascade and undo (I-04.06)', () => {
+  const load = (result) => {
+    valueApi.getValuesAPICall.mockImplementation((u, t, ok) => ok([{ _id: 'v1', weight: 3 }, { _id: 'v2', weight: 1 }]));
+    goalApi.getGoalsAPICall.mockImplementation((u, t, ok) => ok([
+      { _id: 'g1', value_id: 'v1' }, { _id: 'g2', value_id: 'v1', parent_goal_id: 'g1' }, { _id: 'g3', value_id: 'v2' },
+    ]));
+    actionApi.getActionsAPICall.mockImplementation((u, t, ok) => ok([
+      { _id: 'a1', goal_id: 'g1', value_id: 'v1' }, { _id: 'a2', goal_id: 'g2', value_id: 'v1' }, { _id: 'a3', goal_id: 'g3', value_id: 'v2' },
+    ]));
+    act(() => { result.current.getValues('u1', 't', vi.fn(), vi.fn()); result.current.getGoals('u1', 't', vi.fn(), vi.fn()); result.current.getActions('u1', 't', vi.fn(), vi.fn()); });
+  };
+  const ids = (list) => list.map((item) => item._id).sort();
+
+  test('deleting a value removes its goals and actions; undo restores and reloads', () => {
+    const { result } = setup();
+    load(result);
+    valueApi.archiveValueAPICall.mockImplementation((u, id, t, ok) => ok({ _id: id }));
+    valueApi.restoreValueAPICall.mockImplementation((u, id, t, ok) => ok({ _id: id }));
+    let undo;
+    act(() => result.current.deleteValue('u1', 'v1', 't', (r, u) => { undo = u; }, vi.fn()));
+    expect(ids(result.current.values)).toEqual(['v2']);
+    expect(ids(result.current.goals)).toEqual(['g3']);
+    expect(ids(result.current.actions)).toEqual(['a3']);
+    const done = vi.fn();
+    act(() => undo(done));
+    expect(valueApi.restoreValueAPICall).toHaveBeenCalledWith('u1', 'v1', 't', expect.any(Function), expect.any(Function));
+    expect(ids(result.current.goals)).toEqual(['g1', 'g2', 'g3']);
+    expect(ids(result.current.actions)).toEqual(['a1', 'a2', 'a3']);
+    expect(done).toHaveBeenCalled();
+  });
+
+  test('deleting a goal removes its child goals and their actions', () => {
+    const { result } = setup();
+    load(result);
+    goalApi.archiveGoalAPICall.mockImplementation((u, id, t, ok) => ok({ _id: id }));
+    act(() => result.current.deleteGoal('u1', 'g1', 't', vi.fn(), vi.fn()));
+    expect(ids(result.current.goals)).toEqual(['g3']);
+    expect(ids(result.current.actions)).toEqual(['a3']);
+  });
+
+  test('a failed undo reports the error', () => {
+    const { result } = setup();
+    load(result);
+    actionApi.archiveActionAPICall.mockImplementation((u, id, t, ok) => ok({ _id: id }));
+    actionApi.restoreActionAPICall.mockImplementation((u, id, t, ok, err) => err({ message: 'goal archived' }));
+    let undo;
+    act(() => result.current.deleteAction('u1', 'a1', 't', (r, u) => { undo = u; }, vi.fn()));
+    const onError = vi.fn();
+    act(() => undo(vi.fn(), onError));
+    expect(onError).toHaveBeenCalledWith({ message: 'goal archived' });
+  });
 });
 
 describe('ScrollContext', () => {
