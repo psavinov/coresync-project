@@ -14,3 +14,4 @@ dramatiq[redis]==2.2.1
 APScheduler==3.11.3
 zxcvbn==4.5.0
 altcha==2.5.0
+PyYAML==6.0.3
