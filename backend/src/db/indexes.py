@@ -118,6 +118,9 @@ INSIGHT_DISMISSAL_INDEXES = [
 # 0020: report snapshots (I-02.17): history per user, newest first
 REPORT_INDEXES = [
     ("reports", [("user_id", ASCENDING), ("created_at", DESCENDING)], {"name": "user_created_desc"}),
+    # I-02.21: one weekly snapshot per user and local week (the week's Sunday)
+    ("reports", [("user_id", ASCENDING), ("week", ASCENDING)],
+     {"unique": True, "partialFilterExpression": {"week": {"$type": "string"}}, "name": "uniq_user_week"}),
 ]
 
 # 0021: in-app inbox (I-08.02) in the `notifications` name freed by 0015: paging newest first, dedupe, 90-day TTL

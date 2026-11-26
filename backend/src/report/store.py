@@ -95,7 +95,7 @@ def _metrics(values, goals, actions, logs, today):
     return metrics
 
 
-def create_snapshot(db, user_id, today, trigger="manual", now=None):
+def create_snapshot(db, user_id, today, trigger="manual", now=None, extra=None):
     if trigger not in TRIGGERS:
         raise ValueError(f"unknown trigger {trigger!r}")
     values, goals, actions, logs = load_inputs(db, user_id, today)
@@ -108,6 +108,7 @@ def create_snapshot(db, user_id, today, trigger="manual", now=None):
         "inputs": compact(values, goals, actions, logs, today),
         "metrics": _metrics(values, goals, actions, logs, today),
         "insights": report_insights.build(values, goals, actions, logs, today),
+        **(extra or {}),
     }
     db[COLLECTION].insert_one(doc)
     if trigger != "manual":                    # I-08.18: the user didn't ask for it, so tell them it's ready
