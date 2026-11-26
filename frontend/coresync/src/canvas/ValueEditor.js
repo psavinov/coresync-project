@@ -27,6 +27,12 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
   const [color, setColor] = useState(selectedValue?.color || '#ffffff');
   const [weight, setWeight] = useState(selectedValue?.weight || 1);
   const [errorMessage, setErrorMessage] = useState("");
+  const [serverErrors, setServerErrors] = useState({});
+  // Field-level problems go next to the inputs; anything else goes to the alert at the top.
+  const showSaveError = (error, fallback) => {
+    if (error?.fields && Object.keys(error.fields).length) setServerErrors(error.fields);
+    else setErrorMessage(error?.message || fallback);
+  };
 
   const handleSave = () => {
     if (!validation.validate()) return;
@@ -54,7 +60,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
         },
         (error) => {
           setLoading(false);
-          setErrorMessage(error?.message || t('value.editor.update_failed'))
+          showSaveError(error, t('value.editor.update_failed'))
         }
       );
       return;
@@ -69,7 +75,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
       },
       (error) => {
         setLoading(false);
-        setErrorMessage(error?.message || t('value.editor.create_failed'))
+        showSaveError(error, t('value.editor.create_failed'))
       }
     );
   };
@@ -114,6 +120,10 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
   } else if (!title.trim()) {
     problems.push({ field: titleField, message: isCustom ? t('value.editor.title_required') : t('value.editor.catalog_required') });
   }
+  useEffect(() => { setServerErrors({}); }, [title, weight]);
+  // I-01.11: server VALIDATION_ERROR fields show next to their inputs (cleared when the user edits).
+  if (serverErrors.title && !problems.length) problems.push({ field: titleField, immediate: true, message: serverErrors.title });
+  if (serverErrors.weight) problems.push({ field: 'value-weight', immediate: true, message: serverErrors.weight });
   const validation = useFieldErrors(problems);
 
   const filterByCallback = (option, props) => {
@@ -211,7 +221,8 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
             <Row className="my-3">
               <Col className="text-justify">
                 <Form.Label htmlFor="value-weight">{t('importance.label', { value: weight })}</Form.Label>
-                <Form.Range id="value-weight" aria-describedby="weightHelpBlock" min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
+                <Form.Range id="value-weight" {...validation.fieldProps('value-weight', 'weightHelpBlock')} min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
+                    <FieldError id={validation.errorId('value-weight')}>{validation.messageFor('value-weight')}</FieldError>
                 <FieldHelp id="weightHelpBlock">{t('importance.help')}</FieldHelp>
               </Col>
             </Row>

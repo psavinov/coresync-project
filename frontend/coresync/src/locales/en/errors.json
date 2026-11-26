@@ -7,8 +7,13 @@
   "EMAIL_TAKEN": "An account with this email already exists. Please log in instead.",
   "VALIDATION_ERROR": "Please check the highlighted fields.",
   "validation": {
+    "required": "{{field}} is required.",
     "range": "{{field}} must be between {{min}} and {{max}}.",
-    "required": "{{field}} is required."
+    "min_length": "{{field}} must be at least {{min}} characters.",
+    "max_length": "{{field}} must be at most {{max}} characters.",
+    "format": "{{field}} isn’t in the right format.",
+    "one_of": "Choose a valid {{field}}.",
+    "other": "{{field}} isn’t valid."
   },
   "BAD_REQUEST": "That request didn’t look right. Please try again.",
   "UNAUTHORIZED": "Please log in again.",
@@ -46,5 +51,20 @@
   "PARENT_VALUE_MISMATCH": "A sub-goal must belong to the same value as its goal.",
   "VALUE_MISMATCH": "This action doesn’t belong to that goal’s value.",
   "RESTORE_PARENT_FIRST": "Restore the value or goal it belongs to first.",
-  "CONSENT_REQUIRED": "The terms can’t be withdrawn. Delete your account instead."
+  "CONSENT_REQUIRED": "The terms can’t be withdrawn. Delete your account instead.",
+  "field": {
+    "title": "Title",
+    "weight": "Importance",
+    "color": "Colour",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "summary": "Summary",
+    "deadline": "Deadline",
+    "min": "Minimum",
+    "mid": "Target",
+    "max": "Stretch",
+    "date_of_birth": "Date of birth",
+    "body": "The request"
+  }
 }

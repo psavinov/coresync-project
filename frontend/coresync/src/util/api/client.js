@@ -16,15 +16,18 @@
  */
 import { TIMEZONE } from '../dateUtil';
 import i18n, { activeLanguage } from '../../i18n';
+import { fieldErrors, toUserMessage } from './errorMessages';
 
 export class ApiError extends Error {
-  constructor(message, { status = 0, error = null, body = null, requestId = null } = {}) {
+  constructor(message, { status = 0, error = null, body = null, requestId = null, code = null, fields = {} } = {}) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.error = error;
     this.body = body;
     this.requestId = requestId;
+    this.code = code;       // stable server code (I-01.10)
+    this.fields = fields;   // { field: translated message } for VALIDATION_ERROR (I-01.11)
   }
 }
 
@@ -86,10 +89,11 @@ export async function request(method, path, { token, body, authorization } = {})
       unauthorizedHandler();
     }
     const requestId = data?.request_id || response.headers?.get?.('X-Request-ID') || null;
-    let message = data?.message || i18n.t('errors:http', { status });
+    // I-01.11: translated by `code`, falling back to the server message.
+    let message = toUserMessage(data, i18n.t('errors:http', { status }));
     if (status >= 500 && requestId) message = `${message} (Error ID: ${requestId})`;
     throw new ApiError(message, {
-      status, error: data?.error || null, body: data, requestId,
+      status, error: data?.error || null, body: data, requestId, code: data?.code || null, fields: fieldErrors(data),
     });
   }
   return data;

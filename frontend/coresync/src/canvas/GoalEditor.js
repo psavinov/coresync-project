@@ -25,6 +25,12 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
   const [loading, setLoading] = useState(false);
   const [weight, setWeight] = useState(selectedGoal?.weight || 1);
   const [errorMessage, setErrorMessage] = useState("");
+  const [serverErrors, setServerErrors] = useState({});
+  // Field-level problems go next to the inputs; anything else goes to the alert at the top.
+  const showSaveError = (error, fallback) => {
+    if (error?.fields && Object.keys(error.fields).length) setServerErrors(error.fields);
+    else setErrorMessage(error?.message || fallback);
+  };
   const { t } = useTranslation('canvas');
   const { t: tc } = useTranslation();
   const [section, setSection] = useState('details');
@@ -72,7 +78,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
         },
         (error) => {
           setLoading(false);
-          setErrorMessage(error?.message || t('goal.editor.update_failed'))
+          showSaveError(error, t('goal.editor.update_failed'))
         }
       );
       return;
@@ -87,7 +93,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
       },
       (error) => {
         setLoading(false);
-        setErrorMessage(error?.message || t('goal.editor.create_failed'))
+        showSaveError(error, t('goal.editor.create_failed'))
       }
     );
   };
@@ -108,6 +114,10 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
   const problems = sameTitle
     ? [{ field: 'customTitle', immediate: true, message: t('goal.editor.duplicate') }]
     : (!title.trim() ? [{ field: 'customTitle', message: t('goal.editor.title_required') }] : []);
+  useEffect(() => { setServerErrors({}); }, [title, weight]);
+  // I-01.11: server VALIDATION_ERROR fields show next to their inputs (cleared when the user edits).
+  if (serverErrors.title && !problems.length) problems.push({ field: 'customTitle', immediate: true, message: serverErrors.title });
+  if (serverErrors.weight) problems.push({ field: 'goal-weight', immediate: true, message: serverErrors.weight });
   const validation = useFieldErrors(problems);
 
   const [openDatePicker, setOpenDatePicker] = useState(false);
@@ -173,7 +183,8 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                <Row className="my-2">
                   <Col className="text-justify">
                     <Form.Label htmlFor="goal-weight">{t('importance.label', { value: weight })}</Form.Label>
-                    <Form.Range id="goal-weight" aria-describedby="weightHelpBlock" min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
+                    <Form.Range id="goal-weight" {...validation.fieldProps('goal-weight', 'weightHelpBlock')} min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
+                    <FieldError id={validation.errorId('goal-weight')}>{validation.messageFor('goal-weight')}</FieldError>
                     <FieldHelp id="weightHelpBlock">{t('importance.help')}</FieldHelp>
                   </Col>
                 </Row>
