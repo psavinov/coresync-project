@@ -3,6 +3,7 @@ import Dropdown from 'react-bootstrap/Dropdown';
 import { useTranslation } from 'react-i18next';
 import Icon from './common/Icon';
 import { LANGUAGES, setLanguage } from '../i18n';
+import { useLanguageSync } from './LanguageSync';
 
 /** Each language is named in itself, never with a flag (plans/01 §1.3, glossary §3.8). */
 export const LANGUAGE_NAMES = { en: 'English', ru: 'Русский', es: 'Español' };
@@ -13,6 +14,7 @@ export const LANGUAGE_NAMES = { en: 'English', ru: 'Русский', es: 'Españ
  */
 export default function LanguageSelector({ className = '', variant = 'link', onChange }) {
   const { t, i18n } = useTranslation();
+  const saveChoice = useLanguageSync();   // account sync when signed in (I-01.06)
   // `language`, not `resolvedLanguage`: the latter stays "en" while a translation is still missing.
   const base = String(i18n.language || '').split('-')[0];
   const current = LANGUAGES.includes(base) ? base : 'en';
@@ -20,6 +22,7 @@ export default function LanguageSelector({ className = '', variant = 'link', onC
 
   const choose = (lang) => {
     setLanguage(lang);
+    saveChoice(lang);
     onChange?.(lang);
   };
 

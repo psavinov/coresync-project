@@ -51,6 +51,7 @@
   },
   "language": {
     "label": "Language: {{name}}",
+    "save_failed": "We couldn't save your language to your account. It applies on this device.",
     "en": "English",
     "ru": "Русский",
     "es": "Español"

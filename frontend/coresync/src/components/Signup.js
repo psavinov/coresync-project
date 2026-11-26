@@ -15,6 +15,7 @@ import PasswordStrengthMeter from './common/PasswordStrengthMeter';
 import { clickable } from '../util/a11y';
 import Icon from './common/Icon';
 import { useTheme } from '../theme/ThemeContext';
+import { activeLanguage } from '../i18n';
 
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -104,6 +105,7 @@ function Signup ({ setOpenSignup, signup }) {
       altcha: botCheckPayload,
       website,
       theme: themePreference,          // the visitor's local choice carries over to the account (I-09.20)
+      language: activeLanguage(),      // and so does the language (I-01.06)
     }, (data) => {
       setProfile(data);
       setOpenSignup(false);

@@ -36,6 +36,9 @@ function safeStorage() {
   try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; }
 }
 
+/** The active language as a supported code (en|ru|es). */
+export const activeLanguage = () => supported(i18n.language) || DEFAULT_LANGUAGE;
+
 /** Switch language and remember the choice on this device (the selector, I-01.04, calls this). */
 export function setLanguage(lang) {
   const next = supported(lang) || DEFAULT_LANGUAGE;

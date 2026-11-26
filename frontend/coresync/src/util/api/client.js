@@ -15,6 +15,7 @@
  *   to support (plans/11 I-12.11).
  */
 import { TIMEZONE } from '../dateUtil';
+import { activeLanguage } from '../../i18n';
 
 export class ApiError extends Error {
   constructor(message, { status = 0, error = null, body = null, requestId = null } = {}) {
@@ -56,6 +57,8 @@ async function parseBody(response) {
 
 export async function request(method, path, { token, body, authorization } = {}) {
   const headers = { Accept: 'application/json', 'X-CoreSync-Client': 'web' };
+  // I-01.06: the server can answer in the active language (emails, catalogue, messages).
+  headers['Accept-Language'] = activeLanguage();
   if (TIMEZONE) headers['X-Timezone'] = TIMEZONE;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (authorization) headers.Authorization = authorization;
