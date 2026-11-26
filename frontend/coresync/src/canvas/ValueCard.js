@@ -62,7 +62,7 @@ const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValu
       style={{ ...valueColorVars(value.color, theme), left: coordinates[0], top: coordinates[1]}}
       onClick={handleCardClick}
     >
-      <div className={`${styles.canvasNodeTitle} ${styles.canvasNodeSelect}`} style={contrastStyle}
+      <div className={`${styles.canvasNodeTitle} ${styles.canvasNodeSelect}`} style={contrastStyle} title={value.title}
         aria-pressed={selectedValue?._id === value._id} {...clickable(() => setSelectedValue(value))}>
         {value.title}
 

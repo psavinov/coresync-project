@@ -55,6 +55,9 @@
 .canvas-node-title {
   padding: 10px;
   border-bottom: 1px solid;
+  /* I-01.19: long words in any language wrap instead of overflowing the card (hyphens follow <html lang>). */
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .canvas-toolbar {
@@ -235,4 +238,10 @@
 /* Value title: the keyboard way to select a card (I-04.21). */
 .canvas-node-select {
   cursor: pointer;
+  /* Value titles: at most two lines; the full text is in the title attribute (I-01.19). */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
