@@ -231,3 +231,8 @@
 .value-accent {
   color: var(--value-color);
 }
+
+/* Value title: the keyboard way to select a card (I-04.21). */
+.canvas-node-select {
+  cursor: pointer;
+}

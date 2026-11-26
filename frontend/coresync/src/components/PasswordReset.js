@@ -15,6 +15,9 @@ export function ForgotPasswordForm({ onBack }) {
   const [email, setEmail] = useState('');
   const [state, setState] = useState('idle');   // idle | sending | sent | error
   const [message, setMessage] = useState('');
+  // Shown inside an already-open dialog, so the dialog's own initial focus doesn't reach it.
+  const emailRef = useRef(null);
+  useEffect(() => { emailRef.current?.focus(); }, []);
 
   const submit = (event) => {
     event?.preventDefault();
@@ -38,8 +41,8 @@ export function ForgotPasswordForm({ onBack }) {
       <p>Enter your email and we'll send you a link to choose a new password.</p>
       {state === 'error' && <Alert variant="danger" role="alert">{message}</Alert>}
       <label htmlFor="forgot-email" className="form-label">Email</label>
-      <input id="forgot-email" type="email" autoComplete="email" className="form-control my-2" value={email}
-        onChange={(event) => setEmail(event.target.value)} autoFocus />
+      <input id="forgot-email" ref={emailRef} type="email" autoComplete="email" className="form-control my-2" value={email}
+        onChange={(event) => setEmail(event.target.value)} />
       <div className="d-flex justify-content-between mt-3">
         {onBack && <Button variant="link" onClick={onBack}>Back to log in</Button>}
         <Button type="submit" variant="primary" disabled={state === 'sending' || !email.trim()}>
@@ -79,7 +82,7 @@ function ResetPasswordForm({ resetToken, onDone }) {
       {state === 'error' && <Alert variant="danger" role="alert">{message}</Alert>}
       <label htmlFor="new-password" className="form-label">New password</label>
       <input id="new-password" type="password" autoComplete="new-password" className="form-control my-2"
-        aria-describedby="password-strength" value={password} onChange={(event) => setPassword(event.target.value)} autoFocus />
+        aria-describedby="password-strength" value={password} onChange={(event) => setPassword(event.target.value)} data-autofocus />
       <PasswordStrengthMeter password={password} />
       <label htmlFor="confirm-new-password" className="form-label">Confirm new password</label>
       <input id="confirm-new-password" type="password" autoComplete="new-password" className="form-control my-2"

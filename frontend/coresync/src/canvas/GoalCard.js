@@ -191,13 +191,13 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                         {(
                                             <div className="flex-shrink-0 ps-2 align-self-center">
                                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_min_tt`}>Add minimum target reminder</Tooltip>}>
-                                                    <Button variant="light" className={styles.actionToolbarButton} onClick={() => handleAddAction("min")}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label="Add minimum target reminder" onClick={() => handleAddAction("min")}>
                                                         <Icon name="calendar-plus" />
                                                     </Button>
                                                 </OverlayTrigger>
 
                                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_min_show_tt`}>Show minimum target action reminders</Tooltip>}>
-                                                    <Button variant="light" className={styles.actionToolbarButton} onClick={() => handleOpenActionDisplay("min")}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label="Show minimum target action reminders" onClick={() => handleOpenActionDisplay("min")}>
                                                         <Icon name="calendar" />
                                                         <span className={styles.actionCountLabel}>
                                                             {
@@ -234,13 +234,13 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                         {(
                                             <div className="flex-shrink-0 ps-2 align-self-center">
                                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_mid_tt`}>Add acceptable target reminder</Tooltip>}>
-                                                    <Button variant="light" className={styles.actionToolbarButton} onClick={() => handleAddAction("mid")}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label="Add acceptable target reminder" onClick={() => handleAddAction("mid")}>
                                                         <Icon name="calendar-plus" />
                                                     </Button>
                                                 </OverlayTrigger>
 
                                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_mid_show_tt`}>Show acceptable target action reminders</Tooltip>}>
-                                                    <Button variant="light" className={styles.actionToolbarButton} onClick={() => handleOpenActionDisplay("mid")}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label="Show acceptable target action reminders" onClick={() => handleOpenActionDisplay("mid")}>
                                                         <Icon name="calendar" />
                                                         <span className={styles.actionCountLabel}>
                                                            {
@@ -278,13 +278,13 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                         {(
                                             <div className="flex-shrink-0 ps-2 align-self-center">
                                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_max_tt`}>Add maximum target reminder</Tooltip>}>
-                                                    <Button variant="light" className={styles.actionToolbarButton} onClick={() => handleAddAction("max")}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label="Add maximum target reminder" onClick={() => handleAddAction("max")}>
                                                         <Icon name="calendar-plus" />
                                                     </Button>
                                                 </OverlayTrigger>
 
                                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_max_show_tt`}>Show maximum target action reminders</Tooltip>}>
-                                                    <Button variant="light" className={styles.actionToolbarButton} onClick={() => handleOpenActionDisplay("max")}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label="Show maximum target action reminders" onClick={() => handleOpenActionDisplay("max")}>
                                                         <Icon name="calendar" />
                                                         <span className={styles.actionCountLabel}>
                                                             {

@@ -37,6 +37,14 @@ describe('design-system lint rules (I-09.08)', () => {
     expect(await lintJs("export const A = ({ c }) => <div style={{ color: 'var(--cs-text)', '--value-color': c }} />;\n")).toEqual([]);
   });
 
+  test('jsx-a11y strict: a missing label, an icon-only button and autoFocus fail lint (I-04.21)', async () => {
+    expect(await lintJs('export const A = () => <label>Email</label>;\n')).toContain('jsx-a11y/label-has-associated-control');
+    expect(await lintJs('export const A = () => <button type="button"><svg /></button>;\n')).toContain('jsx-a11y/control-has-associated-label');
+    expect(await lintJs('export const A = () => <input autoFocus />;\n')).toContain('jsx-a11y/no-autofocus');
+    expect(await lintJs('export const A = () => <div onClick={() => {}} />;\n')).toContain('jsx-a11y/no-static-element-interactions');
+    expect(await lintJs('export const A = () => <><label htmlFor="e">Email</label><input id="e" /><button type="button" aria-label="Close"><svg /></button></>;\n')).toEqual([]);
+  });
+
   test('ESLint bans browser dialogs but allows the confirm() from useConfirm() (I-04.04)', async () => {
     expect(await lintJs("export const a = () => window.alert('x');\n")).toContain('no-restricted-properties');
     expect(await lintJs("export const a = () => window.confirm('x');\n")).toContain('no-restricted-properties');

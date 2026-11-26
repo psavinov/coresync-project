@@ -158,7 +158,7 @@ function Signup ({ setOpenSignup, signup }) {
                 </div>
                 <p className="text-center text-muted small my-2">or sign up with email</p>
                 <label htmlFor="name" className="form-label">Name</label>
-                <input id="name" type="text" className="form-control my-2 login-control" placeholder="Name" value={name} onChange={(event) => setName(event.target.value)} autoFocus />
+                <input id="name" type="text" className="form-control my-2 login-control" placeholder="Name" value={name} onChange={(event) => setName(event.target.value)} data-autofocus />
                 <label htmlFor="email" className="form-label">Email</label>
                 <input id="email" type="email" className="form-control my-2 login-control" placeholder="Email" value={email} onChange={(event) => setEmail(event.target.value)} />
                 <label htmlFor="password" className="form-label">Password</label>

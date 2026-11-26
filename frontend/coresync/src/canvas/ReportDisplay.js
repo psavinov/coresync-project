@@ -81,7 +81,7 @@ function ReportDisplay({setOpen}) {
         )}
         <Modal.Header className="d-flex justify-content-between" closeButton={!loading} onHide={() => setOpen(false)}>
           <Modal.Title as="h2" id="report-title" className="h4 text-start flex-grow-1">CoreSync Report for {profile.name}</Modal.Title>
-          <Button size="sm" variant="light" onClick={() => saveAsPDF()} disabled={exporting}>
+          <Button size="sm" variant="light" onClick={() => saveAsPDF()} disabled={exporting} aria-label="Download the report as PDF" title="Download PDF">
             <Icon name="file-pdf" className="fw-bold" />
           </Button>
         </Modal.Header>

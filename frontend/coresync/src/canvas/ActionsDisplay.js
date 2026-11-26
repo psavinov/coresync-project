@@ -138,7 +138,7 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
                       <tr>
                         <th>Summary</th>
                         <th>Date</th>
-                        <th className={`text-center ${styles.actionsColumn}`}></th>
+                        <th className={`text-center ${styles.actionsColumn}`}><span className="visually-hidden">Edit or delete</span></th>
                       </tr>
                     </thead>
                     <tbody>

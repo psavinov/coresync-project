@@ -11,8 +11,9 @@ export function useDialogFocus(onClose) {
 
   useEffect(() => {
     const previouslyFocused = document.activeElement;
+    // The first field marked `data-autofocus` gets focus (instead of the autoFocus prop, I-04.21); else the dialog.
     if (ref.current && !ref.current.contains(document.activeElement)) {
-      ref.current.focus();
+      (ref.current.querySelector('[data-autofocus]') || ref.current).focus();
     }
     return () => {
       if (previouslyFocused && typeof previouslyFocused.focus === 'function' && document.contains(previouslyFocused)) {

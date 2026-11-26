@@ -53,12 +53,15 @@ const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValu
   };
 
   return (
+    // Clicking anywhere on the card is a pointer shortcut; the title below is the keyboard way to select (I-04.21).
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
     <div
       className={`${styles.canvasValueNode} ${selectedValue && selectedValue?._id === value._id ? styles.selectedValue : ""}`}
       style={{ ...valueColorVars(value.color, theme), left: coordinates[0], top: coordinates[1]}}
       onClick={handleCardClick}
     >
-      <div className={styles.canvasNodeTitle} style={contrastStyle}>
+      <div className={`${styles.canvasNodeTitle} ${styles.canvasNodeSelect}`} style={contrastStyle}
+        aria-pressed={selectedValue?._id === value._id} {...clickable(() => setSelectedValue(value))}>
         {value.title}
 
         {!value.custom && defaultValue && (

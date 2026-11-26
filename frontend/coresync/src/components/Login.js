@@ -60,7 +60,7 @@ function Login ({setOpenLogin}) {
                   <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
               </Alert>
               )}
-              <input autoFocus type="email" aria-label="Email" autoComplete="email" className="form-control my-2 login-control" placeholder="Email" value={email} onChange={(event) => setEmail(event.target.value)} />
+              <input data-autofocus type="email" aria-label="Email" autoComplete="email" className="form-control my-2 login-control" placeholder="Email" value={email} onChange={(event) => setEmail(event.target.value)} />
               <input type="password" aria-label="Password" autoComplete="current-password" className="form-control my-2 login-control" placeholder="Password" value={password} onChange={(event) => setPassword(event.target.value)} />
               <div className="text-end">
                 <span className="btn-link small" {...clickable(() => setForgot(true))}>Forgot your password?</span>

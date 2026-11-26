@@ -141,6 +141,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
               <Tab eventKey="details" title="Details">
                <Row className="my-2">
                 <Col className="text-justify">
+                    <Form.Label htmlFor="customTitle">Goal</Form.Label>
                     <Form.Control
                       type="text"
                       id="customTitle"
@@ -162,8 +163,8 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                </Row>
                <Row className="my-2">
                   <Col className="text-justify">
-                    <Form.Label>Weight: <b>{weight}</b></Form.Label>
-                    <Form.Range aria-describedby="weightHelpBlock" min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
+                    <Form.Label htmlFor="goal-weight">Weight: <b>{weight}</b></Form.Label>
+                    <Form.Range id="goal-weight" aria-describedby="weightHelpBlock" min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
                     <FieldHelp id="weightHelpBlock">
                       Weight indicates the importance or priority of the goal to you, with a minimum of 1(less important) and a maximum of 5(more important).
                     </FieldHelp>
@@ -187,6 +188,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                     <OverlayTrigger className="" trigger="click" placement="top" overlay={deadlinePopover} show={openDatePicker}>
                       <input
                         id="dob"
+                        aria-label="Deadline"
                         type="text"
                         className="form-control mt-2"
                         placeholder="Deadline"
@@ -202,6 +204,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
               <Tab eventKey="measurements" title="Measurements">
                 <Row className="my-3">
                   <Col className="text-justify">
+                  <Form.Label htmlFor="min">Minimum target</Form.Label>
                   <Form.Control
                       as="textarea"
                       rows={2}
@@ -219,6 +222,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                 </Row>
                 <Row className="my-3">
                   <Col className="text-justify">
+                    <Form.Label htmlFor="mid">Acceptable target</Form.Label>
                     <Form.Control
                       as="textarea"
                       rows={2}
@@ -236,6 +240,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                 </Row>
                 <Row className="my-3">
                   <Col className="text-justify" style={{paddingBottom: "2px"}}>
+                    <Form.Label htmlFor="max">Maximum target</Form.Label>
                     <Form.Control
                       as="textarea"
                       rows={2}

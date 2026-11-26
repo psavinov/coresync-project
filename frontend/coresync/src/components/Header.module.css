@@ -263,3 +263,8 @@
 .navbar-mobile .theme-item :global(.cs-theme-toggle) {
   color: var(--cs-text);
 }
+
+/* Log in / Sign up / profile menu items keep their own button spacing (I-04.21: they are <li>s now). */
+.nav > ul > li.auth-item {
+  padding-left: 0;
+}

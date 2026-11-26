@@ -128,19 +128,21 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
           <Form className="w-90 " onSubmit={(event) => event.preventDefault()}>
             <Row className="my-3" style={{display: !!selectedValue ? "none" : ""}}>
               <Col className="text-justify" sm={12} md={6}>
-                <Form.Check className="c-pointer" type="radio" name="customValue" checked={!isCustom} onChange={() => setIsCustom(false)} inline/>
-                <Form.Check.Label className="c-pointer" onClick={() => setIsCustom(false)}>Choose from catalog</Form.Check.Label>
+                <Form.Check className="c-pointer" type="radio" name="customValue" id="value-source-catalog" label="Choose from catalog"
+                  checked={!isCustom} onChange={() => setIsCustom(false)} inline/>
               </Col>
               <Col className="text-justify" sm={12} md={6}>
-                <Form.Check className="c-pointer" type="radio" name="customValue" checked={isCustom} onChange={() => setIsCustom(true)} inline/>
-                <Form.Check.Label className="c-pointer" onClick={() => setIsCustom(true)}>Add your own</Form.Check.Label>
+                <Form.Check className="c-pointer" type="radio" name="customValue" id="value-source-custom" label="Add your own"
+                  checked={isCustom} onChange={() => setIsCustom(true)} inline/>
               </Col>
             </Row>
             <Row className="my-3">
               {!selectedValue && !isCustom && (
                 <Col className="text-justify">
                   <Form.Group>
+                    <Form.Label htmlFor="defaultValuesInput">Value</Form.Label>
                     <Typeahead
+                      inputProps={{ id: 'defaultValuesInput' }}
                       aria-describedby="defaulValueHelpBlock"
                       isInvalid={sameTitle}
                       id="defaultValuesSelector"
@@ -173,6 +175,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
 
               {(selectedValue || isCustom) && (
                 <Col className="text-justify">
+                  <Form.Label htmlFor="customTitle">Value</Form.Label>
                   <Form.Control
                     type="text"
                     id="customTitle"
@@ -206,8 +209,8 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
             </Row>
             <Row className="my-3">
               <Col className="text-justify">
-                <Form.Label>Weight: <b>{weight}</b></Form.Label>
-                <Form.Range aria-describedby="weightHelpBlock" min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
+                <Form.Label htmlFor="value-weight">Weight: <b>{weight}</b></Form.Label>
+                <Form.Range id="value-weight" aria-describedby="weightHelpBlock" min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
                 <FieldHelp id="weightHelpBlock">
                   Weight indicates the importance or priority of the value to you, with a minimum of 1(less important) and a maximum of 5(more important).
                 </FieldHelp>

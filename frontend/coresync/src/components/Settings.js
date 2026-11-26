@@ -213,7 +213,7 @@ function Settings ({setOpenSettings}) {
                         />
                       <InputGroup.Text>
                         <OverlayTrigger delay={250} overlay={<Tooltip id="locate_me_tt">Locate me</Tooltip>}>
-                          <Button variant="light" size="sm" onClick={handleGetLocation} disabled={loading}>
+                          <Button variant="light" size="sm" onClick={handleGetLocation} disabled={loading} aria-label="Use my current location" title="Use my current location">
                             <Icon name="location" />
                           </Button>
                         </OverlayTrigger>

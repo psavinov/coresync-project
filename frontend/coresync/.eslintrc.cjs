@@ -1,10 +1,10 @@
 // Same rules CRA used (eslint-config-react-app), without the Jest preset.
 const DIALOG_MESSAGE = 'Use useToast() or useConfirm() (components/feedback/FeedbackProvider) instead of browser dialogs.';
-const HEX ='/^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/';
+const HEX = '/^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/';
 
 module.exports = {
   root: true,
-  extends: ['react-app'],
+  extends: ['react-app', 'plugin:jsx-a11y/strict'],
   env: { browser: true, es2022: true },
   parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
   rules: {
@@ -21,6 +21,10 @@ module.exports = {
     'no-restricted-globals': ['error', ...require('confusing-browser-globals'), ...['alert', 'prompt'].map((name) => ({
       name, message: DIALOG_MESSAGE,
     }))],
+    // I-04.21: strict jsx-a11y (extends above) plus: every control has a text label (icon buttons need aria-label).
+    'jsx-a11y/control-has-associated-label': ['error', {
+      ignoreElements: ['audio', 'canvas', 'embed', 'input', 'textarea', 'tr', 'video'], depth: 3,
+    }],
     'no-restricted-properties': ['error', ...['alert', 'confirm', 'prompt'].map((property) => ({
       object: 'window', property, message: DIALOG_MESSAGE,
     }))],

@@ -48,10 +48,17 @@ function Toast({ toast, onDismiss }) {
   }, [duration, onDismiss, toast.id]);
   const stop = useCallback(() => clearTimeout(timer.current), []);
   useEffect(() => { start(); return stop; }, [start, stop]);
+  // Pause while hovered or focused (WCAG 2.2.1). Native listeners: the toast itself isn't a control.
+  const ref = useRef(null);
+  useEffect(() => {
+    const node = ref.current;
+    const events = [['mouseenter', stop], ['mouseleave', start], ['focusin', stop], ['focusout', start]];
+    events.forEach(([name, fn]) => node.addEventListener(name, fn));
+    return () => events.forEach(([name, fn]) => node.removeEventListener(name, fn));
+  }, [start, stop]);
 
   return (
-    <div className={styles.toast} data-variant={toast.variant}
-      onMouseEnter={stop} onMouseLeave={start} onFocus={stop} onBlur={start}>
+    <div ref={ref} className={styles.toast} data-variant={toast.variant}>
       <Icon name={ICONS[toast.variant]} className={styles.toastIcon} />
       <div className={styles.toastBody}>
         <p className={styles.toastMessage}>{toast.message}</p>

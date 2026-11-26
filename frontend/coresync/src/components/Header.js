@@ -235,17 +235,16 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
 
             {!profile && !initializing && (
               <>
-                <span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenLogin(true)))}>Login</span>
-                <span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ms-1`}`} {...clickable(() => handleMenuClick(() => setOpenSignup(true)))}>Sign Up</span>
-
-                {openLogin && ( <Login setOpenLogin={handleSetOpenLogin} login={login} /> )}
-
-                {openSignup && ( <Signup setOpenSignup={handleSetOpenSignup} signup={signup} /> )}
+                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenLogin(true)))}>Login</span></li>
+                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ms-1`}`} {...clickable(() => handleMenuClick(() => setOpenSignup(true)))}>Sign Up</span></li>
               </>
             )}
 
-            {profile && ( <ProfileBar setOpenCanvas={setOpenCanvas} handleMenuClick={handleMenuClick} setOpenSettings={setOpenSettings} /> )}
+            {profile && <li className={styles.authItem}><ProfileBar setOpenCanvas={setOpenCanvas} handleMenuClick={handleMenuClick} setOpenSettings={setOpenSettings} /></li>}
           </ul>
+          {/* Dialogs live outside the list: a <ul> may only contain <li> (I-04.21). */}
+          {!profile && openLogin && <Login setOpenLogin={handleSetOpenLogin} login={login} />}
+          {!profile && openSignup && <Signup setOpenSignup={handleSetOpenSignup} signup={signup} />}
 
           <Icon
             name={mobileNavBar ? "close" : "menu"}
