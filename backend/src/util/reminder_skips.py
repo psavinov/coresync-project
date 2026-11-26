@@ -6,7 +6,7 @@ replica keeps working. Set READ_LEGACY to False (and drop the legacy name) in th
 """
 COLLECTION = "reminder_skips"
 LEGACY_COLLECTION = "notifications"
-READ_LEGACY = True   # I-08.01 compatibility window; remove one day after migration 0015 is deployed
+READ_LEGACY = False  # I-08.01 compatibility window closed: the inbox (I-08.02) now owns `notifications`
 
 
 def _collections(db):

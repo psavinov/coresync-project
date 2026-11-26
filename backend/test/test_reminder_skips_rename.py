@@ -42,7 +42,9 @@ def test_up_merges_when_both_exist_and_down_reverts():
 
 
 @freeze_time("2024-05-15 12:00:00")
-def test_skips_left_under_the_old_name_still_hide_reminders_and_are_cleaned_up(client, db, headers):
+def test_skips_left_under_the_old_name_still_hide_reminders_and_are_cleaned_up(client, db, headers, monkeypatch):
+    from util import reminder_skips
+    monkeypatch.setattr(reminder_skips, "READ_LEGACY", True)       # the window is closed since I-08.02
     db.actions.insert_one(action_doc(_id="a1", start_date=datetime.datetime(2024, 5, 15, 9),
                                      end_date=datetime.datetime(2024, 5, 15, 10)))
     due = lambda: [a["_id"] for a in body(client.get("/users/u1/notifications", headers=headers))]  # noqa: E731

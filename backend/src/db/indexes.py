@@ -120,6 +120,14 @@ REPORT_INDEXES = [
     ("reports", [("user_id", ASCENDING), ("created_at", DESCENDING)], {"name": "user_created_desc"}),
 ]
 
+# 0021: in-app inbox (I-08.02) in the `notifications` name freed by 0015: paging newest first, dedupe, 90-day TTL
+INBOX_INDEXES = [
+    ("notifications", [("user_id", ASCENDING), ("_id", DESCENDING)], {"name": "user_id_desc"}),
+    ("notifications", [("user_id", ASCENDING), ("dedupe_key", ASCENDING)],
+     {"unique": True, "partialFilterExpression": {"dedupe_key": {"$type": "string"}}, "name": "uniq_user_dedupe"}),
+    ("notifications", [("created_at", ASCENDING)], {"expireAfterSeconds": 90 * 24 * 3600, "name": "ttl_created_90d"}),
+]
+
 # 0014: change log (I-02.23): history per entity; entries expire after a year
 CHANGE_LOG_INDEXES = [
     ("entity_changes", [("user_id", ASCENDING), ("entity_type", ASCENDING), ("entity_id", ASCENDING), ("at", ASCENDING)],
@@ -139,7 +147,7 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
                     + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES + ACTION_LOG_INDEXES + CHANGE_LOG_INDEXES
                     + REMINDER_SCHEDULE_INDEXES + DELIVERY_INDEXES
-                    + INSIGHT_DISMISSAL_INDEXES + REPORT_INDEXES)
+                    + INSIGHT_DISMISSAL_INDEXES + REPORT_INDEXES + INBOX_INDEXES)
 
 
 def create_indexes(db, specs):
