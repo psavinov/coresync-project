@@ -1,0 +1,125 @@
+"""Per-process stream router (I-08.08, plans/08 §8.3.5).
+
+One pub/sub subscription per process (`PSUBSCRIBE user:*`) feeds a background reader that hands each message to
+the in-memory queues of that user's open streams — O(1) Redis connections per process, not per client. Under
+gunicorn's gevent worker, threads and queues are cooperative (monkey-patched), so 2,000 streams fit one process.
+"""
+import itertools
+import logging
+import queue
+import threading
+import time
+
+from util.pubsub import get_pubsub
+
+log = logging.getLogger(__name__)
+CLOSE = object()          # sentinel: the stream must end (revoked, replaced by a newer stream, shutdown)
+
+
+class Stream:
+    _ids = itertools.count(1)
+
+    def __init__(self, user_id, session_id=None, ip=None):
+        self.id = next(self._ids)
+        self.user_id, self.session_id, self.ip = user_id, session_id, ip
+        self.opened_at = time.monotonic()
+        self.queue = queue.Queue()
+        self.close_reason = None
+
+    def close(self, reason):
+        if self.close_reason is None:
+            self.close_reason = reason
+            self.queue.put(CLOSE)
+
+
+class StreamRouter:
+    def __init__(self, bus):
+        self.bus = bus
+        self._streams = {}            # user_id -> {stream_id: Stream}
+        self._lock = threading.Lock()
+        self._thread = None
+        self._stop = threading.Event()
+
+    # --- lifecycle --------------------------------------------------------------------------------------------
+    def start(self):
+        with self._lock:
+            if self._thread is None or not self._thread.is_alive():
+                self._stop.clear()
+                self._subscription = self.bus.subscribe("user:*")
+                self._thread = threading.Thread(target=self._read, name="sse-router", daemon=True)
+                self._thread.start()
+        return self
+
+    def stop(self):
+        self._stop.set()
+        if self._thread:
+            self._thread.join(timeout=2)
+        self._subscription.close()
+        for stream in self.all_streams():
+            stream.close("shutdown")
+
+    def _read(self):
+        while not self._stop.is_set():
+            try:
+                message = self._subscription.get(timeout=0.5)
+            except Exception:                  # Redis hiccup: back off, keep the process alive
+                log.warning("pub/sub read failed", exc_info=True)
+                time.sleep(1)
+                continue
+            if message:
+                self.dispatch(message["channel"].split(":", 1)[-1], message["data"])
+
+    # --- streams ----------------------------------------------------------------------------------------------
+    def register(self, stream):
+        with self._lock:
+            self._streams.setdefault(stream.user_id, {})[stream.id] = stream
+        return stream
+
+    def unregister(self, stream):
+        with self._lock:
+            streams = self._streams.get(stream.user_id, {})
+            streams.pop(stream.id, None)
+            if not streams:
+                self._streams.pop(stream.user_id, None)
+
+    def streams_of(self, user_id):
+        with self._lock:
+            return list(self._streams.get(user_id, {}).values())
+
+    def all_streams(self):
+        with self._lock:
+            return [s for streams in self._streams.values() for s in streams.values()]
+
+    def dispatch(self, user_id, message):
+        """Route one pub/sub message to the user's streams (control events may close some)."""
+        event = message.get("event")
+        for stream in self.streams_of(user_id):
+            if event == "session.revoked":
+                data = message.get("data") or {}
+                if data.get("all") or data.get("session_id") == stream.session_id:
+                    stream.queue.put(message)
+                    stream.close("revoked")
+                continue
+            stream.queue.put(message)
+
+
+_router = None
+_router_lock = threading.Lock()
+
+
+def get_router(app=None):
+    """The process-wide router, started on first use."""
+    global _router
+    with _router_lock:
+        if _router is None:
+            _router = StreamRouter(get_pubsub(app)).start()
+        return _router
+
+
+def reset_router():
+    """Tests: stop and forget the router (e.g. after swapping the pub/sub backend)."""
+    global _router
+    with _router_lock:
+        if _router is not None:
+            _router.stop()
+        _router = None

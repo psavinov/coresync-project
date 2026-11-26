@@ -15,3 +15,4 @@ APScheduler==3.11.3
 zxcvbn==4.5.0
 altcha==2.5.0
 PyYAML==6.0.3
+gevent==26.9.0          # events process only (I-08.08): gunicorn -k gevent events_app:app

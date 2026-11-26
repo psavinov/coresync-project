@@ -100,6 +100,19 @@ services:
       seed: {condition: service_completed_successfully}
       migrate: {condition: service_completed_successfully}
 
+  # Live notifications (I-08.08): same image, only /events/*, gevent worker for many long-lived SSE streams.
+  # The reverse proxy (I-08.19) routes /events/* here; locally it's also reachable directly on :8001.
+  events:
+    image: coresync-api
+    environment:
+      <<: *api-env
+      PORT: "8001"                      # the image healthcheck probes /health/live on $PORT
+    command: gunicorn -k gevent --worker-connections 2000 -w 1 --bind 0.0.0.0:8001 --timeout 0 events_app:app
+    ports: ["${EVENTS_PORT:-8001}:8001"]
+    depends_on:
+      redis: {condition: service_healthy}
+      api: {condition: service_started}
+
   # Background jobs (I-12.08): queued jobs + periodic scheduler.
   worker:
     image: coresync-api

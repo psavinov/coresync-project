@@ -48,7 +48,8 @@ def register_error_handlers(app):
         return _json_response(error(500, "Something went wrong, please try again later.", code="SERVER_ERROR"))
 
 
-def create_app(config_overrides=None):
+def create_app(config_overrides=None, service="api"):
+    """`service="api"` (default) or `"events"` (I-08.08: only the SSE blueprint, run under gevent)."""
     app = Flask(__name__)
     app.config.update(load_config())
     if config_overrides:
@@ -71,6 +72,13 @@ def create_app(config_overrides=None):
     def ping():
         return "pong"
 
+    from events.blueprint import bp as events_bp
+    from controller.health_controller import bp as health_bp
+    if service == "events":
+        app.register_blueprint(events_bp)
+        app.register_blueprint(health_bp)          # /health/live for the container healthcheck
+        return app
+
     from auth.auth_controller import bp as auth_bp
     from controller.action_controller import bp as action_bp
     from controller.analytics_controller import bp as analytics_bp
@@ -81,7 +89,6 @@ def create_app(config_overrides=None):
     from auth.consents import bp as consents_bp
     from auth.password_reset import bp as password_reset_bp
     from auth.verification import bp as verification_bp
-    from controller.health_controller import bp as health_bp
     from controller.notification_controller import bp as notification_bp
     from controller.report_controller import bp as report_bp
     from controller.user_controller import bp as user_bp
@@ -101,5 +108,8 @@ def create_app(config_overrides=None):
     if app.config.get("dev_mode"):
         from controller.dev_email_controller import bp as dev_email_bp
         app.register_blueprint(dev_email_bp)
+    # Single-process development (and tests): the API serves /events/* too; production runs events_app.py.
+    if app.config.get("dev_mode") or app.config.get("events_in_api") or app.config.get("TESTING"):
+        app.register_blueprint(events_bp)
 
     return app
