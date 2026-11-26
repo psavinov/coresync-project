@@ -86,11 +86,12 @@ def create_app(config_overrides=None):
     from controller.report_controller import bp as report_bp
     from controller.user_controller import bp as user_bp
     from controller.value_controller import bp as value_bp
+    from suggestions.controller import bp as suggestions_bp
 
     for blueprint in (auth_bp, user_bp, notification_bp, report_bp, value_bp,
                       action_bp, default_value_bp, goal_bp, health_bp, verification_bp,
                       password_reset_bp, account_bp, error_bp, consents_bp,
-                      analytics_bp):
+                      analytics_bp, suggestions_bp):
         app.register_blueprint(blueprint)
 
     if app.config.get("dev_mode"):
