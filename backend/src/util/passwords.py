@@ -40,7 +40,7 @@ def load_blocklist(path=BLOCKLIST_FILE):
 
 
 def sha1_hex(password):
-    return hashlib.sha1(password.encode("utf-8")).hexdigest()
+    return hashlib.sha1(password.encode("utf-8"), usedforsecurity=False).hexdigest()  # HIBP k-anonymity range key
 
 
 def is_breached(password):

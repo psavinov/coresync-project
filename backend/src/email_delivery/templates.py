@@ -24,8 +24,9 @@ COMMON_PARAMS = {
 
 _html_env = Environment(loader=FileSystemLoader(COMPILED_DIR), undefined=StrictUndefined,
                         autoescape=select_autoescape(["html"]))
-_text_env = Environment(loader=FileSystemLoader(COMPILED_DIR), undefined=StrictUndefined, autoescape=False,
-                        keep_trailing_newline=True)
+# Plain-text bodies must not be HTML-escaped; the HTML environment above escapes.
+_text_env = Environment(loader=FileSystemLoader(COMPILED_DIR), undefined=StrictUndefined,
+                        autoescape=False, keep_trailing_newline=True)  # nosec B701
 
 
 class TemplateNotFound(LookupError):

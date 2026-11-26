@@ -69,7 +69,7 @@ def fingerprint(source, error_type, frames, message=None):
     in_app = [f for f in frames if f.get("in_app")] or frames
     for frame in in_app[:5]:
         parts.append(f"{frame.get('file')}:{frame.get('function')}")
-    return hashlib.sha1("\n".join(parts).encode()).hexdigest()
+    return hashlib.sha1("\n".join(parts).encode(), usedforsecurity=False).hexdigest()
 
 
 # --- backend / worker exceptions ---------------------------------------------------------

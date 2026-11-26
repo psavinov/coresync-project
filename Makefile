@@ -1,0 +1,55 @@
+# Local quality gate (I-12.16): `make check` runs what CI runs and exits non-zero on the first failure.
+#   make check          everything below
+#   make backend | frontend | security | budget    one part
+#   make install        exact dependencies from the lockfiles (npm ci, pinned pip requirements)
+# gitleaks runs from PATH or, failing that, Docker; SKIP_GITLEAKS=1 skips it (e.g. offline).
+
+SHELL := /bin/bash
+.SHELLFLAGS := -eu -o pipefail -c
+PY := backend/.venv/bin/python
+FE := frontend/coresync
+COVERAGE_MIN := 95
+
+.PHONY: check install backend frontend security budget gitleaks lockfiles
+
+check: lockfiles backend frontend security budget
+	@echo "✔ make check passed"
+
+install:
+	cd backend && python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+	cd $(FE) && npm ci
+
+lockfiles:
+	@cd $(FE) && npm ls --all >/dev/null || { echo "✘ node_modules doesn't match package-lock.json: run 'npm ci'"; exit 1; }
+	@$(PY) -c 'import re,sys; bad=[f"{f}:{n}: {l.strip()}" for f in sys.argv[1:] for n,l in enumerate(open(f),1) \
+	  if (x:=l.split("#")[0].strip()) and not x.startswith("-r ") and not re.fullmatch(r"[A-Za-z0-9_.\[\],-]+==\S+",x)]; \
+	  print("\n".join(bad)) or sys.exit(1) if bad else None' backend/requirements.txt backend/requirements-dev.txt \
+	  || { echo "✘ every Python requirement must be pinned with =="; exit 1; }
+
+backend:
+	cd backend && .venv/bin/ruff check src test
+	cd backend && .venv/bin/python -m pytest -q --cov=src --cov-report=term --cov-fail-under=$(COVERAGE_MIN)
+	cd backend/email-templates && npm run -s check
+
+frontend:
+	cd $(FE) && npm run -s lint
+	cd $(FE) && npm run -s test:coverage
+	cd $(FE) && npm run -s i18n:check
+	cd $(FE) && npm run -s check:contrast
+
+security: gitleaks
+	cd backend && .venv/bin/pip-audit -r requirements.txt
+	cd backend && .venv/bin/bandit -q -r src -x src/frontend -lll
+	cd $(FE) && npm run -s audit
+
+gitleaks:
+ifeq ($(SKIP_GITLEAKS),1)
+	@echo "gitleaks skipped (SKIP_GITLEAKS=1)"
+else
+	@if command -v gitleaks >/dev/null; then gitleaks detect --no-banner --redact --source .; \
+	elif command -v docker >/dev/null; then docker run --rm -v "$$PWD:/repo" zricethezav/gitleaks:latest detect --no-banner --redact --source /repo; \
+	else echo "✘ gitleaks not found (install it, or SKIP_GITLEAKS=1)"; exit 1; fi
+endif
+
+budget:
+	cd $(FE) && npm run -s build     # postbuild: CSS/font budgets + no pseudo-locale

@@ -5,3 +5,5 @@ mongomock==4.3.0
 freezegun==1.5.5
 ruff==0.14.0
 fakeredis==2.41.0
+pip-audit==2.10.1
+bandit==1.9.4

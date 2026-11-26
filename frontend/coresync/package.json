@@ -41,7 +41,8 @@
     "i18n:export": "node scripts/i18n-transfer.mjs export",
     "i18n:import": "node scripts/i18n-transfer.mjs import",
     "lint:css": "stylelint \"src/**/*.{css,scss}\"",
-    "check:budget": "node scripts/check-budget.mjs build"
+    "check:budget": "node scripts/check-budget.mjs build",
+    "audit": "node scripts/audit.mjs"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",

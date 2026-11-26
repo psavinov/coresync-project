@@ -99,4 +99,4 @@ def search_values(db, lang="en", query="", category=None):
 
 
 def etag(*parts):
-    return '"' + hashlib.sha1("|".join(str(p) for p in parts).encode()).hexdigest()[:20] + '"'
+    return '"' + hashlib.sha1("|".join(str(p) for p in parts).encode(), usedforsecurity=False).hexdigest()[:20] + '"'
