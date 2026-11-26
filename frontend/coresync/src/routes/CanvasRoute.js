@@ -68,6 +68,8 @@ function CanvasShell({ setOpenCanvas, settings = false }) {
         onReportOpenChange={onReportOpenChange}
         reservedWidth={reservedWidth}
         addRequest={addRequest}
+        grid={routeKey(pathname) === 'values'}
+        onAdd={onAdd}
       />
       <AddFab onAdd={onAdd} />
       <BottomTabBar />

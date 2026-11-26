@@ -27,7 +27,7 @@ const open = async (path, signedIn = true) => {
   if (signedIn) localStorage.setItem('coreSyncHasSession', '1');
   window.history.replaceState(null, '', path);
   const utils = render(<App />);
-  if (signedIn) await screen.findByRole('link', { name: 'Health' });  // the sidebar: values are loaded
+  if (signedIn) (await screen.findAllByRole('link', { name: 'Health' }))[0];  // the sidebar: values are loaded
   return utils;
 };
 

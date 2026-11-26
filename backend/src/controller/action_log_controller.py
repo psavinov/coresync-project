@@ -96,3 +96,31 @@ def get_action_logs(user_id):
             bounds[field] = day.isoformat()
     logs = list_logs(get_db(), user_id, bounds.get("from"), bounds.get("to"), request.args.get("action_id"))
     return json.dumps(logs, default=custom_json_util)
+
+
+FOLLOW_THROUGH_DAYS = (7, 28)
+
+
+@bp.route("/users/<user_id>/follow-through", methods=["GET"])
+@returns_json
+@token_required
+def get_follow_through(user_id):
+    """Expected / done / skipped occurrences per value and goal over the last `days` (7 or 28) local days, ending
+    today (I-04.07 value cards). Archived actions don't count."""
+    from report.occurrences import aggregate
+    try:
+        days = int(request.args.get("days", FOLLOW_THROUGH_DAYS[0]))
+    except ValueError:
+        days = 0
+    if days not in FOLLOW_THROUGH_DAYS:
+        return error(400, "`days` must be 7 or 28.", code="VALIDATION_ERROR",
+                     fields=[{"field": "days", "rule": "one_of", "params": {"values": list(FOLLOW_THROUGH_DAYS)}}])
+    today = local_now(resolve_timezone(g.current_user)).date()
+    start = today - dt.timedelta(days=days - 1)
+    actions = list(get_db().actions.find({"user_id": user_id, **ACTIVE},
+                                         {"goal_id": 1, "value_id": 1, "repeat": 1, "repeat_rule": 1,
+                                          "start_date": 1, "end_date": 1}))
+    logs = list_logs(get_db(), user_id, start.isoformat(), today.isoformat())
+    result = aggregate(actions, logs, start, today)
+    return json.dumps({"from": start.isoformat(), "to": today.isoformat(), "values": result["values"],
+                       "goals": result["goals"], "total": result["total"]}, default=custom_json_util)

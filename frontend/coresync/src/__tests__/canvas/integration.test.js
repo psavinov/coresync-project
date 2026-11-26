@@ -83,7 +83,8 @@ test('drilling into a value shows its goals', async () => {
   expect(await screen.findByText('Weekly dinner')).toBeInTheDocument();
   expect(screen.getByText('Hide achieved goals')).toBeInTheDocument();
   userEvent.click(within(container.querySelector('.toolbar-breadcrumb')).getByText('Values'));
-  expect(await screen.findByText('Health', CARD)).toBeInTheDocument();
+  // "Values" goes to /app/values, the grid (I-04.07)
+  expect(await screen.findByRole('heading', { level: 2, name: 'Health' })).toBeInTheDocument();
 });
 
 test('logging out returns to the landing page', async () => {

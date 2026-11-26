@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  Bell, BellOff, Calendar, CalendarCheck, CalendarPlus, ChevronDown, ChevronUp, CircleAlert, CircleCheck,
+  Bell, BellOff, Ellipsis, Calendar, CalendarCheck, CalendarPlus, ChevronDown, ChevronUp, CircleAlert, CircleCheck,
   Check, CircleHelp, CirclePause, CircleUser, CircleX, FileDown, FileText, Flag, Frown, GitBranchPlus, Heart, Info, Mail, MapPin,
   Globe, LogOut, Menu, Monitor, Moon, Network, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Settings, Smartphone, Smile, Sparkles, SquareArrowOutUpRight, Sun, Trash2, TriangleAlert, X, createLucideIcon,
   Activity, Briefcase, Coins, HeartHandshake, PartyPopper, Sprout, Tag, Users,
@@ -56,6 +56,7 @@ export const ICONS = {
   location: MapPin,
   logout: LogOut,
   menu: Menu,
+  more: Ellipsis,
   monitor: Monitor,
   moon: Moon,
   pause: CirclePause,

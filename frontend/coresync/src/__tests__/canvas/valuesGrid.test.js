@@ -1,0 +1,73 @@
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import ValuesGrid from '../../canvas/ValuesGrid';
+import { useAuth } from '../../context/AuthContext';
+import FeedbackProvider from '../../components/feedback/FeedbackProvider';
+import { GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
+import { axeViolations } from '../../test-utils/axe';
+
+vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+
+const HEALTH = { ...VALUE, _id: 'v2', title: 'Health and a very long title that wraps over more than two lines', weight: 2, color: '#00aa00' };
+
+function renderGrid(props = {}) {
+  const all = { values: [VALUE, HEALTH], goals: [GOAL, { ...GOAL, _id: 'g2' }], updateValue: vi.fn(), deleteValue: vi.fn(),
+    onAddValue: vi.fn(), ...props };
+  const utils = render(<MemoryRouter><FeedbackProvider><ValuesGrid {...all} /></FeedbackProvider></MemoryRouter>);
+  return { ...utils, props: all };
+}
+
+beforeEach(() => {
+  useAuth.mockReturnValue({ profile: PROFILE });
+  fetch.mockReturnValue(jsonResponse({ values: { v1: { expected: 7, done: 5, skipped: 1 } } }));
+});
+
+describe('ValuesGrid (I-04.07)', () => {
+  test('one card per value with importance, goals and this week\'s follow-through', async () => {
+    renderGrid();
+    const cards = screen.getAllByRole('listitem');
+    expect(cards).toHaveLength(2);
+    const family = within(cards[0]);
+    expect(family.getByRole('link', { name: 'Family' })).toHaveAttribute('href', '/app/values/v1');
+    expect(family.getByRole('img', { name: 'Importance 4 of 5' })).toBeInTheDocument();
+    expect(family.getByText('2 goals')).toBeInTheDocument();
+    expect(await family.findByText(/This week: 5 of 7 done \(71\s?%\)/)).toBeInTheDocument();
+    expect(within(cards[1]).getByText('Nothing planned this week')).toBeInTheDocument();
+    expect(within(cards[1]).getByRole('heading', { level: 2 })).toHaveAttribute('title', HEALTH.title);
+    expect(fetch.mock.calls[0][0]).toBe('http://api.test/users/u1/follow-through?days=7');
+  });
+
+  test('the ⋯ menu is a visible button and offers open, edit and delete', async () => {
+    const { props } = renderGrid();
+    const menu = screen.getByRole('button', { name: 'Actions for Family' });
+    expect(menu).toBeVisible();
+    userEvent.click(menu);
+    expect(await screen.findByRole('button', { name: 'Edit value' })).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Delete value' }));
+    expect(props.deleteValue).toHaveBeenCalledWith('u1', 'v1', PROFILE.token, expect.any(Function), expect.any(Function));
+    props.deleteValue.mock.calls[0][3]({}, vi.fn());
+    expect(await screen.findByRole('button', { name: 'Undo' })).toBeInTheDocument();
+  });
+
+  test('edit opens the value editor', async () => {
+    renderGrid();
+    userEvent.click(screen.getByRole('button', { name: 'Actions for Family' }));
+    userEvent.click(await screen.findByRole('button', { name: 'Edit value' }));
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+  });
+
+  test('empty state offers a primary "Add a value" button', () => {
+    const { props } = renderGrid({ values: [], goals: [] });
+    expect(screen.getByText(/You have no values yet/)).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Add a value' }));
+    expect(props.onAddValue).toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  test('no axe violations', async () => {
+    const { container } = renderGrid();
+    await waitFor(() => expect(fetch).toHaveBeenCalled());
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});

@@ -118,3 +118,20 @@ def test_checked_in_occurrences_leave_the_due_list(client, headers, actions):
     assert "a2" not in due()
     client.delete("/users/u1/actions/a2/logs/2024-05-15", headers=headers)
     assert "a2" in due()
+
+
+@freeze_time("2024-05-20 12:00:00")
+def test_follow_through_per_value_over_the_last_week(client, db, headers):
+    daily = action_doc(_id="d", repeat=True, repeat_rule="daily", start_date=datetime.datetime(2024, 5, 1, 8), end_date=None)
+    db.actions.insert_many([daily, dict(WEEKLY)])          # weekly a2: Wednesdays (May 15 in the window)
+    for day in ("2024-05-14", "2024-05-15", "2024-05-20"):
+        client.post("/users/u1/actions/d/logs", headers=headers, json={"date": day, "status": "done"})
+    client.post("/users/u1/actions/a2/logs", headers=headers, json={"date": "2024-05-15", "status": "skipped"})
+    client.post("/users/u1/actions/d/logs", headers=headers, json={"date": "2024-05-10", "status": "done"})  # too old
+    data = body(client.get("/users/u1/follow-through", headers=headers))
+    assert data["from"] == "2024-05-14" and data["to"] == "2024-05-20"
+    assert data["values"]["v1"] == {"expected": 8, "done": 3, "skipped": 1}
+    assert data["total"] == data["values"]["v1"]
+    assert body(client.get("/users/u1/follow-through?days=28", headers=headers))["values"]["v1"]["done"] == 4
+    assert body(client.get("/users/u1/follow-through?days=3", headers=headers))["code"] == "VALIDATION_ERROR"
+    assert body(client.get("/users/u1/follow-through?days=x", headers=headers))["code"] == "VALIDATION_ERROR"

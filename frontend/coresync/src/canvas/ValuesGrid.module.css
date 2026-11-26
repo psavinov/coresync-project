@@ -1,0 +1,99 @@
+/* Values grid (I-04.07): a responsive card grid that replaces the absolutely positioned canvas on /app/values. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: var(--cs-space-3);
+  padding: var(--cs-space-3);
+  margin: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+  min-height: 9rem;
+  padding: var(--cs-space-3) var(--cs-space-3) var(--cs-space-3) calc(var(--cs-space-3) + 6px);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-lg);
+  background: var(--cs-surface);
+  color: var(--cs-text);
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: var(--value-color);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cs-space-2);
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--cs-text-lg);
+  font-weight: 600;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.titleLink:hover,
+.titleLink:focus-visible {
+  text-decoration: underline;
+}
+
+/* The whole card is clickable through the title link's stretched hit area. */
+.titleLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.menu {
+  position: relative;
+  z-index: 1;
+}
+
+.dots {
+  display: flex;
+  gap: 4px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--value-color);
+}
+
+.dotOn {
+  background: var(--value-color);
+}
+
+.meta {
+  margin: 0;
+  color: var(--cs-text-muted);
+  font-size: var(--cs-text-sm);
+}
+
+.empty {
+  padding: var(--cs-space-5) var(--cs-space-3);
+  text-align: center;
+}

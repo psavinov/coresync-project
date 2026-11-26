@@ -10,3 +10,8 @@ export function undoCheckInAPICall(userId, actionId, date, token, successCallbac
   return withCallbacks(request('DELETE', `/users/${userId}/actions/${actionId}/logs/${date}`, { token }),
     successCallback, errorCallback);
 }
+
+/** Expected / done / skipped occurrences per value and goal over the last `days` (7 or 28) days (I-04.07). */
+export function getFollowThroughAPICall(userId, days, token, successCallback, errorCallback) {
+  return withCallbacks(request('GET', `/users/${userId}/follow-through?days=${days}`, { token }), successCallback, errorCallback);
+}

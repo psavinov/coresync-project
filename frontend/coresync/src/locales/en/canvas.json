@@ -200,5 +200,12 @@
     "community": "Community",
     "spirit": "Spirit",
     "fun": "Fun"
+  },
+  "grid": {
+    "importance": "Importance {{value}} of {{max}}",
+    "follow_through": "This week: {{done}} of {{expected}} done ({{percent}})",
+    "follow_through_none": "Nothing planned this week",
+    "menu": "Actions for {{title}}",
+    "open": "Open"
   }
 }

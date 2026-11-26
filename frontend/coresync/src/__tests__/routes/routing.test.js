@@ -36,7 +36,7 @@ describe('routes (I-04.01)', () => {
     signedIn();
     visit('/app');
     render(<App />);
-    expect(await screen.findByText('Health', CARD)).toBeInTheDocument();
+    expect((await screen.findAllByRole('link', { name: 'Health' }))[0]).toBeInTheDocument();
     expect(window.location.pathname).toBe('/app');
   });
 
@@ -48,7 +48,7 @@ describe('routes (I-04.01)', () => {
     expect((await screen.findAllByText(GOAL.title)).length).toBeGreaterThan(0);
     act(() => window.history.back());
     await waitFor(() => expect(window.location.pathname).toBe('/app/values'));
-    expect(await screen.findByText('Health', CARD)).toBeInTheDocument();
+    expect((await screen.findAllByRole('link', { name: 'Health' }))[0]).toBeInTheDocument();
   });
 
   test('deep link to a goal opens its value with the goal', async () => {
@@ -62,7 +62,7 @@ describe('routes (I-04.01)', () => {
     signedIn();
     visit('/app');
     const { container } = render(<App />);
-    await screen.findByText('Health', CARD);
+    await screen.findByText('Health', CARD);   // /app (Today) still shows the canvas until I-04.15
     userEvent.click(container.querySelectorAll('.open-goals-handler.cs-icon-arrow-out')[0]);
     await waitFor(() => expect(window.location.pathname).toMatch(/^\/app\/values\/v\d$/));
   });
@@ -78,7 +78,7 @@ describe('routes (I-04.01)', () => {
     signedIn();
     visit('/settings');
     render(<App />);
-    expect(await screen.findByText('Health', CARD)).toBeInTheDocument();
+    expect((await screen.findAllByRole('link', { name: 'Health' }))[0]).toBeInTheDocument();
     expect(document.querySelector('.settings-modal')).not.toBeNull();
   });
 

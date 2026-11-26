@@ -1,5 +1,5 @@
 import axe from 'axe-core';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../../App';
 import { documentTitle, pageHeading, routeKey } from '../../routes/routeTitles';
@@ -68,7 +68,7 @@ describe('landmarks, headings and skip link per route (I-04.03)', () => {
   ])('%s: title, one h1, no axe landmark/heading issues', async (path, name) => {
     visit(path);
     render(<App />);
-    await screen.findByText('Health', CARD);
+    (await screen.findAllByRole('link', { name: 'Health' }))[0];
     await waitFor(() => expect(document.title).toBe(`${name} – CoreSync`));
     expect(h1s()).toEqual([name]);
     expect(screen.getAllByRole('main')).toHaveLength(1);
@@ -112,7 +112,7 @@ describe('landmarks, headings and skip link per route (I-04.03)', () => {
   test('"Skip to content" is the first tab stop and moves focus to <main>', async () => {
     visit('/app/values');
     render(<App />);
-    await screen.findByText('Health', CARD);
+    (await screen.findAllByRole('link', { name: 'Health' }))[0];
     userEvent.tab();
     const skip = screen.getByRole('link', { name: 'Skip to content' });
     expect(skip).toHaveFocus();
