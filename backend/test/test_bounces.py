@@ -102,7 +102,8 @@ def test_changing_the_email_makes_it_deliverable_again(client, db, ann, headers)
     resp = client.patch("/users/u1", headers=headers, json={"email": "ann.new@example.com"})
     assert resp.status_code == 200, body(resp)
     user = db.users.find_one({"_id": "u1"})
-    assert user["email_status"] is None and user["soft_bounces"] == 0
+    assert user["email_status"] == "unverified_fix" and user["soft_bounces"] == 0    # sendable; banner until verified
+    assert not bounces.is_undeliverable(user)
 
 
 class FakeImap:
@@ -143,3 +144,16 @@ def test_mailbox_job_processes_and_deletes_reports(app, db, ann, monkeypatch):
 def test_job_is_a_no_op_without_a_mailbox(app):
     with app.app_context():
         assert bounce_job.read_bounce_mailbox.fn() == []
+
+
+def test_banner_flag_stays_until_the_new_address_is_verified(client, db, ann, headers, outbox):
+    """I-11.12: user JSON carries `email_status`; a change after a bounce keeps it until verified."""
+    from test_email_verification import token_from
+    db.users.update_one({"_id": "u1"}, {"$set": {"email_status": "undeliverable"}})
+    resp = body(client.patch("/users/u1", headers=headers, json={"name": "Ann"}))
+    assert resp["email_status"] == "undeliverable"
+    resp = body(client.patch("/users/u1", headers=headers, json={"email": "ann.fixed@example.com"}))
+    assert resp["email_status"] == "unverified_fix"
+    assert client.post("/auth/verify-email", json={"token": token_from(outbox[-1])}).status_code == 200
+    assert "email_status" not in db.users.find_one({"_id": "u1"})
+    assert body(client.patch("/users/u1", headers=headers, json={"name": "Ann B"}))["email_status"] is None

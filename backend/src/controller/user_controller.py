@@ -110,7 +110,9 @@ def update_user(user_id):
         current = get_db().users.find_one({"_id": user_id}) or {}
         if normalize_email(current.get("email")) != update["email"]:
             update["email_verified"] = False
-            update.update(email_status=None, soft_bounces=0)   # I-11.10: a new address starts deliverable
+            # I-11.10/12: a new address starts deliverable; after a bounce the banner stays until it's verified
+            fixing = current.get("email_status") in ("undeliverable", "unverified_fix")
+            update.update(email_status="unverified_fix" if fixing else None, soft_bounces=0)
 
     try:
         updated_user = get_db().users.find_one_and_update(

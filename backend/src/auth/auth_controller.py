@@ -53,6 +53,9 @@ def user_json_with_flags(user, user_doc):
     data = json.loads(user.to_json())
     data["consent_required"] = outdated_consents(user_doc)
     data["has_password"] = bool(user_doc.get("password"))   # I-05.09: how to re-authenticate
+    # I-11.12: "undeliverable" (bounced) or "unverified_fix" (changed, not confirmed yet) shows the email banner
+    data["email_status"] = user_doc.get("email_status") if user_doc.get("email_status") in (
+        "undeliverable", "unverified_fix") else None
     return json.dumps(data)
 
 

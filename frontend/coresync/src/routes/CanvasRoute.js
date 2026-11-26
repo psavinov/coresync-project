@@ -7,6 +7,7 @@ import Settings from '../components/Settings';
 import ValuesSidebar, { readSidebarOpen, SIDEBAR_WIDTH, storeSidebarOpen } from '../components/shell/ValuesSidebar';
 import BottomTabBar from '../components/shell/BottomTabBar';
 import AddFab from '../components/shell/AddFab';
+import EmailBanner from '../components/shell/EmailBanner';
 import shellStyles from '../components/shell/Shell.module.css';
 import { documentTitle, pageHeading, routeKey, useDocumentTitle } from './routeTitles';
 import { useTranslation } from 'react-i18next';
@@ -59,6 +60,7 @@ function CanvasShell({ setOpenCanvas, settings = false }) {
     <div className={`${shellStyles.shell} ${sidebarOpen ? shellStyles.shellSidebarOpen : ''}`}>
       <h1 className="visually-hidden">{heading}</h1>
       <ValuesSidebar values={values} activeValueId={activeValueId} open={sidebarOpen} onToggle={toggleSidebar} />
+      <EmailBanner />
       <MyCoreSync
         setOpenCanvas={setOpenCanvas}
         routeValueId={valueId}

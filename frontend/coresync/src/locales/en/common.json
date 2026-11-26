@@ -105,5 +105,10 @@
     "add_value": "Add value",
     "add_goal": "Add goal",
     "add_sub_goal": "Add sub-goal"
+  },
+  "email_banner": {
+    "undeliverable": "Emails to {{email}} are bouncing. Update your email so you don't miss password resets and reminders.",
+    "unverified": "Check your inbox at {{email}} and confirm your new address.",
+    "fix": "Update email"
   }
 }

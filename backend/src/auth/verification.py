@@ -41,7 +41,8 @@ def verify_email():
     # The link only verifies the address it was sent to.
     if user is None or normalize_email(user.get("email")) != doc["data"].get("email"):
         return error(400, INVALID_LINK, code="INVALID_LINK")
-    get_db().users.update_one({"_id": user["_id"]}, {"$set": {"email_verified": True}})
+    get_db().users.update_one({"_id": user["_id"]}, {"$set": {"email_verified": True},
+                                                     "$unset": {"email_status": ""}})   # I-11.12: banner off
     track("email_verified", user_id=user["_id"])
     return json.dumps({"email_verified": True})
 
