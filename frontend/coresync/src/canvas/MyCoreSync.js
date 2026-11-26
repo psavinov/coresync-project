@@ -19,6 +19,16 @@ import styles from './canvas.module.css';
  * I-04.01) they are controlled by the URL through `routeValueId`/`routeGoalId`/`onOpenGoals` and
  * `reportOpen`/`onReportOpenChange`.
  */
+/**
+ * The catalogue entry a value came from (I-03.07): by `template_key`, so a renamed value keeps its description;
+ * values created before the key existed fall back to matching the title. Custom values have none.
+ */
+export function catalogueEntryFor(value, catalogue) {
+  if (value.template_key) return catalogue.find((entry) => (entry.template_key || entry._id) === value.template_key) || '';
+  if (value.custom) return '';
+  return catalogue.find((entry) => entry.title === value.title) || '';
+}
+
 const MyCoreSync = memo(function MyCoreSync({
   setOpenCanvas, routeValueId, routeGoalId, onOpenGoals, reportOpen, onReportOpenChange, reservedWidth = 0, addRequest,
 }) {
@@ -77,7 +87,7 @@ const MyCoreSync = memo(function MyCoreSync({
         values.map((valueItem, index) => ({
           ...valueItem,
           coordinates: calculateNodeCoordinates(index, canvasWidth),
-          defaultValue: valueItem.custom ? '' : defaultValues.find((defaultValue) => defaultValue.title === valueItem.title)
+          defaultValue: catalogueEntryFor(valueItem, defaultValues)
         }))
       );
     }

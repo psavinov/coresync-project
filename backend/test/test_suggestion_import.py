@@ -118,7 +118,7 @@ def test_migration_seeds_templates_and_default_values_serves_them(db, client, mo
     assert resp.status_code == 200 and resp.headers["Deprecation"] == "true"
     assert "successor-version" in resp.headers["Link"]
     family = next(v for v in resp.get_json() if v["_id"] == "family")
-    assert family["title"] == "Family" and family["description"] and "keywords" in family
+    assert family["title"] == "Family" and family["description"] and "keywords" in family and family["template_key"] == "family"
     db.value_templates.update_one({"_id": "family"}, {"$set": {"active": False}})
     assert "family" not in {v["_id"] for v in client.get("/default_values").get_json()}
 

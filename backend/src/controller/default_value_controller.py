@@ -18,7 +18,7 @@ DEPRECATION = {"Deprecation": "true", "Link": '</api/v1/suggestions/values>; rel
 def get_default_values():
     templates = list(get_db().value_templates.find({"active": True}, {"i18n.en": 1}).sort("_id", 1))
     if templates:
-        body = [{"_id": t["_id"], "title": t["i18n"]["en"]["title"], "description": t["i18n"]["en"]["description"],
+        body = [{"_id": t["_id"], "template_key": t["_id"], "title": t["i18n"]["en"]["title"], "description": t["i18n"]["en"]["description"],
                  "keywords": t["i18n"]["en"].get("keywords", [])} for t in templates]
     else:   # not migrated yet: the legacy collection
         body = list(get_db().default_values.find({}))

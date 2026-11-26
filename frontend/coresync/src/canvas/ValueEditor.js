@@ -47,7 +47,9 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
       title: title.trim(),
       color,
       weight: parseInt(weight),
-      custom: isCustom
+      custom: isCustom,
+      // I-03.07: link catalogue picks to their template (the alias marks template-backed entries).
+      ...(!isCustom && selectedDefaultValue[0]?.template_key ? { template_key: selectedDefaultValue[0].template_key } : {}),
     };
 
     if (selectedValue) {
