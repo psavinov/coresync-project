@@ -1,0 +1,213 @@
+/* App shell (I-04.02): desktop values sidebar, mobile bottom tab bar and floating "+".
+   Every interactive element here is at least 44 × 44 px (WCAG 2.5.5); a unit test checks the rules. */
+
+/* Space the canvas reserves for the shell; read by canvas.module.css. */
+.shell {
+  --cs-shell-left: 0px;
+  --cs-shell-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 992px) {
+  .shell {
+    --cs-shell-left: 56px;
+    --cs-shell-bottom: 0px;
+  }
+
+  .shell.shell-sidebar-open {
+    --cs-shell-left: 240px;
+  }
+}
+
+/* Sidebar (desktop). Sits under the fixed header, left of the canvas. */
+.sidebar {
+  position: fixed;
+  top: 90px;
+  bottom: 0;
+  left: 0;
+  width: 56px;
+  z-index: 996;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--cs-space-1);
+  padding: var(--cs-space-2) 0;
+  background: var(--cs-surface);
+  border-right: 1px solid var(--cs-border);
+  overflow-y: auto;
+}
+
+.sidebar.sidebar-open {
+  width: 240px;
+  align-items: stretch;
+  padding: var(--cs-space-2);
+}
+
+.sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  align-self: flex-start;
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cs-radius-md);
+  background: transparent;
+  color: var(--cs-text);
+  font-size: 1.25rem;
+}
+
+.sidebar-open .sidebar-toggle {
+  margin-left: 0;
+}
+
+.sidebar-toggle:hover {
+  background: var(--cs-surface-2);
+}
+
+.sidebar-heading {
+  margin: var(--cs-space-2) var(--cs-space-2) var(--cs-space-1);
+  font-size: var(--cs-text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cs-text-muted);
+}
+
+.sidebar-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: var(--cs-space-2);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--cs-space-2);
+  border-radius: var(--cs-radius-md);
+  color: var(--cs-text);
+  text-decoration: none;
+}
+
+.sidebar:not(.sidebar-open) .sidebar-link {
+  justify-content: center;
+  padding: 0;
+}
+
+.sidebar-link:hover,
+.sidebar-link.sidebar-link-active {
+  background: var(--cs-primary-subtle);
+  color: var(--cs-text);
+}
+
+.sidebar-link.sidebar-link-active {
+  font-weight: 600;
+}
+
+.dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--value-fill);
+  box-shadow: 0 0 0 1px var(--cs-border-strong);
+}
+
+.sidebar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-empty {
+  margin: var(--cs-space-2);
+  font-size: var(--cs-text-sm);
+  color: var(--cs-text-muted);
+}
+
+/* Bottom tab bar (mobile). */
+.tab-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 996;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--cs-surface);
+  border-top: 1px solid var(--cs-border);
+  box-shadow: var(--cs-shadow-sm);
+}
+
+.tab-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tab-item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 64px;
+  padding: var(--cs-space-1) 2px;
+  color: var(--cs-text-muted);
+  font-size: var(--cs-text-sm);
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.tab :global(.cs-icon) {
+  font-size: 1.375rem;
+}
+
+.tab:hover,
+.tab.tab-active {
+  color: var(--cs-primary);
+}
+
+.tab.tab-active {
+  font-weight: 600;
+}
+
+.tab-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Floating "+" (mobile, Values and Goal screens): above the tab bar, thumb side. */
+.fab {
+  position: fixed;
+  right: var(--cs-space-4);
+  bottom: calc(var(--cs-shell-bottom) + var(--cs-space-4));
+  z-index: 996;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cs-primary);
+  color: var(--cs-on-primary);
+  font-size: 1.75rem;
+  box-shadow: var(--cs-shadow-lg);
+}
+
+.fab:hover {
+  background: var(--cs-primary-hover);
+}

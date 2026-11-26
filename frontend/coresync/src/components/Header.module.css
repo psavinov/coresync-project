@@ -21,7 +21,13 @@
   transition: all 0.5s;
 }
 
+/* Layout Bootstrap's .navbar partial gave us; the partial isn't imported (CSS budget, I-04.02). */
 .nav {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   padding: 0;
 }
 
@@ -42,11 +48,13 @@
   padding: 10px 0 10px 24px;
 }
 
-.nav span:global(.lnk),
-.nav span:global(.lnk):focus {
+.nav :global(.lnk),
+.nav :global(.lnk):focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: 44px;
+  text-decoration: none;
   color: var(--cs-white);
   font-size: 14px;
   padding: 0 4px;
@@ -57,14 +65,14 @@
   text-transform: uppercase;
 }
 
-.nav span:global(.lnk) :global(.cs-icon),
-.nav span:global(.lnk):focus :global(.cs-icon) {
+.nav :global(.lnk) :global(.cs-icon),
+.nav :global(.lnk):focus :global(.cs-icon) {
   font-size: 12px;
   line-height: 0;
   margin-left: 5px;
 }
 
-.nav>ul>li>span:global(.lnk):before {
+.nav>ul>li>:global(.lnk):before {
   content: "";
   position: absolute;
   width: 100%;
@@ -78,29 +86,33 @@
 }
 
 .nav>ul>li>span:global(.active):before,
-.nav>ul>li>span:global(.lnk):hover:before,
-.nav>ul>li:hover>span:global(.lnk):before {
+.nav>ul>li>:global(.lnk):hover:before,
+.nav>ul>li:hover>:global(.lnk):before {
   visibility: visible;
   transform: scaleX(1);
 }
 
 /* No underline in the mobile sheet; out-specifies the hover rule above without !important. */
-.navbar-mobile.nav>ul>li>span:global(.lnk):before,
-.navbar-mobile.nav>ul>li>span:global(.lnk):hover:before,
-.navbar-mobile.nav>ul>li:hover>span:global(.lnk):before {
+.navbar-mobile.nav>ul>li>:global(.lnk):before,
+.navbar-mobile.nav>ul>li>:global(.lnk):hover:before,
+.navbar-mobile.nav>ul>li:hover>:global(.lnk):before {
   visibility: hidden;
 }
 
-.nav span:global(.lnk):hover,
+.nav :global(.lnk):hover,
 .nav :global(.active),
 .nav :global(.active):focus,
-.nav li:hover>span:global(.lnk) {
+.nav li:hover>:global(.lnk) {
   color: var(--cs-white);
 }
 
 .mobile-nav-toggle {
   color: var(--cs-white);
   font-size: 28px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  box-sizing: border-box;
   cursor: pointer;
   display: none;
   line-height: 0;
@@ -155,22 +167,22 @@
   padding: 0;
 }
 
-.navbar-mobile span:global(.lnk):hover:before,
-.navbar-mobile li:hover>span:global(.lnk):before,
+.navbar-mobile :global(.lnk):hover:before,
+.navbar-mobile li:hover>:global(.lnk):before,
 .navbar-mobile :global(.active):before {
   visibility: hidden;
 }
 
-.navbar-mobile span:global(.lnk),
-.navbar-mobile span:global(.lnk):focus {
+.navbar-mobile :global(.lnk),
+.navbar-mobile :global(.lnk):focus {
   padding: 10px 20px;
   font-size: 15px;
   color: var(--cs-text);
 }
 
-.navbar-mobile span:global(.lnk):hover,
+.navbar-mobile :global(.lnk):hover,
 .navbar-mobile :global(.active),
-.navbar-mobile li:hover>span:global(.lnk) {
+.navbar-mobile li:hover>:global(.lnk) {
   color: var(--cs-primary);
 }
 
@@ -223,6 +235,11 @@
 .notifications-icon:global(.btn):hover,
 .notifications-icon:global(.btn):focus {
   color: var(--cs-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   border: 0;
   text-decoration: none;
 }
@@ -230,6 +247,11 @@
 /* Theme menu (I-09.20): white on the dark header, text colour inside the mobile sheet. */
 .theme-item :global(.cs-theme-toggle) {
   color: var(--cs-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   font-size: 1.1rem;
   line-height: 1;
 }

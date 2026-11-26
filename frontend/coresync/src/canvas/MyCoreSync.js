@@ -19,7 +19,7 @@ import styles from './canvas.module.css';
  * `reportOpen`/`onReportOpenChange`.
  */
 const MyCoreSync = memo(function MyCoreSync({
-  setOpenCanvas, routeValueId, routeGoalId, onOpenGoals, reportOpen, onReportOpenChange,
+  setOpenCanvas, routeValueId, routeGoalId, onOpenGoals, reportOpen, onReportOpenChange, reservedWidth = 0, addRequest,
 }) {
   const { profile } = useAuth();
 
@@ -52,6 +52,8 @@ const MyCoreSync = memo(function MyCoreSync({
   const selectedValueRef = useRef(null);
 
   const windowSize = useWindowSize();
+  // The desktop values sidebar (I-04.02) takes part of the window.
+  const canvasWidth = windowSize.width ? Math.max(1, windowSize.width - reservedWidth) : windowSize.width;
   const [loadError, setLoadError] = useState("");
 
   // Load once per user; token refreshes don't need a reload (FE-07: failures are shown).
@@ -72,12 +74,12 @@ const MyCoreSync = memo(function MyCoreSync({
       setDisplayValues(
         values.map((valueItem, index) => ({
           ...valueItem,
-          coordinates: calculateNodeCoordinates(index, windowSize.width),
+          coordinates: calculateNodeCoordinates(index, canvasWidth),
           defaultValue: valueItem.custom ? '' : defaultValues.find((defaultValue) => defaultValue.title === valueItem.title)
         }))
       );
     }
-  }, [values, windowSize.width, openGoals, defaultValues]);
+  }, [values, canvasWidth, openGoals, defaultValues]);
 
   // Memoize callback functions
   const handleSetSelectedValue = useCallback((value) => {
@@ -128,6 +130,7 @@ const MyCoreSync = memo(function MyCoreSync({
           updateGoal={updateGoal}
           reportOpen={reportOpen}
           onReportOpenChange={onReportOpenChange}
+          addRequest={addRequest}
         />
 
         {loadError && (

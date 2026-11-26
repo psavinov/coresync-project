@@ -1,6 +1,6 @@
 import Dropdown from 'react-bootstrap/Dropdown';
 import ToolbarBreadcrumb from './ToolbarBreadcrumb';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import ValueEditor from './ValueEditor';
 import GoalEditor from './GoalEditor';
@@ -12,7 +12,7 @@ import styles from './canvas.module.css';
 function CanvasToolbar({
     selectedValue, selectedGoal, setOpenGoals, openGoals,
     setSelectedValue, setSelectedGoal, values, addValue,
-    goals, addGoal, updateGoal, reportOpen, onReportOpenChange,
+    goals, addGoal, updateGoal, reportOpen, onReportOpenChange, addRequest,
   }) {
   const [openValueModal, setOpenValueModal] = useState(false);
   const [openGoalModal, setOpenGoalModal] = useState(false);
@@ -31,6 +31,21 @@ function CanvasToolbar({
     setParentGoalId(null);
     setOpenGoalModal(true);
   };
+
+  // The mobile floating "+" (I-04.02) asks for an editor: a value on the grid, a goal or child goal under a value.
+  useEffect(() => {
+    if (!addRequest) return;
+    if (addRequest.kind === 'value' || !selectedValue) setOpenValueModal(true);
+    else if (addRequest.kind === 'child' && selectedGoal) {
+      setParentGoalId(selectedGoal._id);
+      setOpenGoalModal(true);
+    } else {
+      setParentGoalId(null);
+      setOpenGoalModal(true);
+    }
+    // Only a new request opens an editor, not a selection change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [addRequest]);
 
   return (
     <div className={`${styles.canvasToolbar} d-flex flex-column fixed-top py-2 w-100`}>

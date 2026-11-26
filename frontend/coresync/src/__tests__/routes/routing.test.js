@@ -4,6 +4,8 @@ import App from '../../App';
 import { GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
 
 const API = 'http://api.test';
+// Value titles also appear in the shell's values sidebar (I-04.02): match the canvas card only.
+const CARD = { selector: '.canvas-node-title' };
 const VALUES = [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }];
 
 beforeEach(() => {
@@ -34,7 +36,7 @@ describe('routes (I-04.01)', () => {
     signedIn();
     visit('/app');
     render(<App />);
-    expect(await screen.findByText('Health')).toBeInTheDocument();
+    expect(await screen.findByText('Health', CARD)).toBeInTheDocument();
     expect(window.location.pathname).toBe('/app');
   });
 
@@ -46,7 +48,7 @@ describe('routes (I-04.01)', () => {
     expect((await screen.findAllByText(GOAL.title)).length).toBeGreaterThan(0);
     act(() => window.history.back());
     await waitFor(() => expect(window.location.pathname).toBe('/app/values'));
-    expect(await screen.findByText('Health')).toBeInTheDocument();
+    expect(await screen.findByText('Health', CARD)).toBeInTheDocument();
   });
 
   test('deep link to a goal opens its value with the goal', async () => {
@@ -60,7 +62,7 @@ describe('routes (I-04.01)', () => {
     signedIn();
     visit('/app');
     const { container } = render(<App />);
-    await screen.findByText('Health');
+    await screen.findByText('Health', CARD);
     userEvent.click(container.querySelectorAll('.open-goals-handler.cs-icon-arrow-out')[0]);
     await waitFor(() => expect(window.location.pathname).toMatch(/^\/app\/values\/v\d$/));
   });
@@ -76,7 +78,7 @@ describe('routes (I-04.01)', () => {
     signedIn();
     visit('/settings');
     render(<App />);
-    expect(await screen.findByText('Health')).toBeInTheDocument();
+    expect(await screen.findByText('Health', CARD)).toBeInTheDocument();
     expect(document.querySelector('.settings-modal')).not.toBeNull();
   });
 

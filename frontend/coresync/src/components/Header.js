@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback, memo, forwardRef, useRef } from 'react';
+import { Link, useInRouterContext, useLocation } from 'react-router-dom';
 import { useScroll } from '../context/ScrollContext';
 import { useAuth } from '../context/AuthContext';
 import Login from './Login';
@@ -12,6 +13,7 @@ import Icon from './common/Icon';
 import Logo from './common/Logo';
 import ThemeSwitcher from '../theme/ThemeSwitcher';
 import styles from './Header.module.css';
+import { HEADER_NAV } from './shell/navItems';
 
 const DAY_CHECK_INTERVAL = 60 * 1000;
 
@@ -54,9 +56,24 @@ const NotificationsPopover = forwardRef(function NotificationsPopover({ notifica
   );
 });
 
+/** In-app primary nav (I-04.02): Today · Values · Report as real links; needs the router. */
+function AppNavItems({ onNavigate }) {
+  const { pathname } = useLocation();
+  return HEADER_NAV.map((item) => {
+    const active = item.match(pathname);
+    return (
+      <li key={item.key}>
+        <Link to={item.to} className={`lnk nav-link ${active ? "active" : ""}`} aria-current={active ? "page" : undefined}
+          onClick={onNavigate}>{item.label}</Link>
+      </li>
+    );
+  });
+}
+
 const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, onOpenSettings, loginRequested }) {
   const { scrollToElement, scrollRef, setTargetRef } = useScroll();
   const { profile, initializing, login, signup } = useAuth();
+  const inRouter = useInRouterContext();
   const [localOpenSettings, setLocalOpenSettings] = useState(false);
   // Under the router /settings shows the dialog (I-04.01); standalone the header keeps it local.
   const setOpenSettings = useCallback((open) => {
@@ -197,9 +214,15 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
 
         <nav id="navbar" className={`${styles.topNav} ${styles.nav} navbar ${mobileNavBar ? styles.navbarMobile : ""}`} aria-label="Main">
           <ul className={styles.topNav}>
-            {navItem("main", "Home")}
-            {navItem("about", "About")}
-            {navItem("contact", "Contact")}
+            {inRouter && openCanvas && profile ? (
+              <AppNavItems onNavigate={() => setMobileNavBar(false)} />
+            ) : (
+              <>
+                {navItem("main", "Home")}
+                {navItem("about", "About")}
+                {navItem("contact", "Contact")}
+              </>
+            )}
             <li className={styles.themeItem}><ThemeSwitcher /></li>
 
             {!profile && !initializing && (

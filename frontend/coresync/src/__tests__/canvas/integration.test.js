@@ -2,12 +2,14 @@
  * Integration tests: real providers (Auth, Canvas, Scroll) with fetch() mocked
  * at the network boundary.
  */
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../../App';
 import { ACTION, GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
 
 const API = 'http://api.test';
+// Value titles also appear in the shell's values sidebar (I-04.02): match the canvas card only.
+const CARD = { selector: '.canvas-node-title' };
 const VALUES = [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }];
 
 function routeFetch(overrides = {}) {
@@ -56,8 +58,8 @@ test('logged-in user opens the canvas and sees values loaded from the API', asyn
   login();
   render(<App />);
   userEvent.click(await screen.findByText('Keep Improving'));
-  expect(await screen.findByText('Health')).toBeInTheDocument();
-  expect(screen.getByText('Family')).toBeInTheDocument();
+  expect(await screen.findByText('Health', CARD)).toBeInTheDocument();
+  expect(screen.getByText('Family', CARD)).toBeInTheDocument();
   expect(screen.queryByText('Welcome to CoreSync')).toBeNull();
   const urls = fetch.mock.calls.map((c) => c[0]);
   expect(urls).toEqual(expect.arrayContaining([`${API}/users/u1/values`, `${API}/users/u1/goals`, `${API}/users/u1/actions`, `${API}/default_values`, `${API}/users/u1/notifications`]));
@@ -67,7 +69,7 @@ test('values are ordered by weight', async () => {
   login();
   const { container } = render(<App />);
   userEvent.click(await screen.findByText('Keep Improving'));
-  await screen.findByText('Health');
+  await screen.findByText('Health', CARD);
   const titles = [...container.querySelectorAll('.canvas-value-node .canvas-node-title')].map((n) => n.textContent);
   expect(titles).toEqual(['Family', 'Health']);
 });
@@ -76,19 +78,19 @@ test('drilling into a value shows its goals', async () => {
   login();
   const { container } = render(<App />);
   userEvent.click(await screen.findByText('Keep Improving'));
-  await screen.findByText('Health');
+  await screen.findByText('Health', CARD);
   userEvent.click(container.querySelectorAll('.open-goals-handler.cs-icon-arrow-out')[0]);
   expect(await screen.findByText('Weekly dinner')).toBeInTheDocument();
   expect(screen.getByText('Hide achieved goals')).toBeInTheDocument();
-  userEvent.click(screen.getByText('Values'));
-  expect(await screen.findByText('Health')).toBeInTheDocument();
+  userEvent.click(within(container.querySelector('.toolbar-breadcrumb')).getByText('Values'));
+  expect(await screen.findByText('Health', CARD)).toBeInTheDocument();
 });
 
 test('logging out returns to the landing page', async () => {
   login();
   render(<App />);
   userEvent.click(await screen.findByText('Keep Improving'));
-  await screen.findByText('Health');
+  await screen.findByText('Health', CARD);
   userEvent.click(screen.getByText(PROFILE.name));
   userEvent.click(screen.getByText('Logout'));
   await waitFor(() => expect(screen.getByText('Get Started')).toBeInTheDocument());
@@ -109,7 +111,7 @@ test('[FE-05] clicking a value card highlights it', async () => {
   login();
   const { container } = render(<App />);
   userEvent.click(await screen.findByText('Keep Improving'));
-  await screen.findByText('Health');
+  await screen.findByText('Health', CARD);
   userEvent.click(container.querySelectorAll('.canvas-value-node')[1]);
   expect(container.querySelectorAll('.canvas-value-node')[1]).toHaveClass('selected-value');
 });

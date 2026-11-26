@@ -19,9 +19,10 @@
 
 .canvas .canvas-container {
   position: absolute;
-  bottom: 0;
+  /* The app shell (I-04.02) reserves room for the desktop sidebar and the mobile tab bar. */
+  bottom: var(--cs-shell-bottom, 0px);
   top: 90px;
-  left: 0;
+  left: var(--cs-shell-left, 0px);
   right: 0;
   display: flex;
   justify-content: center;
