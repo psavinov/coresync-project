@@ -132,7 +132,10 @@ def rotate_session():
 def revoke_current_session():
     session_id, _ = _parse_cookie()
     if session_id:
-        get_db().sessions.delete_one({"_id": session_id})
+        session = get_db().sessions.find_one_and_delete({"_id": session_id})
+        if session:                                          # I-08.10: this session's event streams close
+            from notifications.service import publish_control
+            publish_control(session["user_id"], "session.revoked", {"session_id": session_id})
     clear_cookie()
 
 

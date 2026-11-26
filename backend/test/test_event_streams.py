@@ -50,3 +50,19 @@ def test_events_service_app_has_only_the_events_blueprint():
     with events_app.app_context():
         assert events_app.test_client().get("/events/health").get_json()["status"] == "ok"
     streams.reset_router()
+
+
+def test_sixth_stream_closes_the_oldest_and_ip_cap(router):
+    from events import streams as s
+    opened = [router.register(Stream("u1", f"s{i}", ip="10.0.0.1")) for i in range(5)]
+    sixth = router.register(Stream("u1", "s5", ip="10.0.0.1"))
+    assert opened[0].close_reason == "replaced" and drain(opened[0]) is CLOSE
+    assert all(st.close_reason is None for st in opened[1:]) and sixth.close_reason is None
+    original = s.MAX_PER_IP
+    s.MAX_PER_IP = 6
+    try:
+        with pytest.raises(s.TooManyStreams):
+            router.register(Stream("u2", "x", ip="10.0.0.1"))
+        router.register(Stream("u2", "y", ip="10.0.0.2"))
+    finally:
+        s.MAX_PER_IP = original

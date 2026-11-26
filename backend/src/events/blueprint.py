@@ -41,13 +41,16 @@ def events_health():
 
 @bp.route("/events/stream", methods=["GET"])
 def event_stream():
-    from events.streams import CLOSE, Stream, get_router
+    from events.streams import CLOSE, Stream, TooManyStreams, get_router
     try:
         user, claims = authenticate(with_claims=True)        # token + session (`sid`) checks
     except AuthError as exc:
         return error(401, str(exc))
     router = get_router()
-    stream = router.register(Stream(user["_id"], claims.get("sid"), request.remote_addr))
+    try:
+        stream = router.register(Stream(user["_id"], claims.get("sid"), request.remote_addr))
+    except TooManyStreams:
+        return error(429, "Too many open connections.", code="RATE_LIMITED")
     last_id = request.headers.get("Last-Event-ID") or request.args.get("last_event_id")
     expires_at = float(claims["exp"])
     heartbeat = float(current_app.config.get("sse_heartbeat_seconds") or HEARTBEAT_SECONDS)
@@ -75,6 +78,8 @@ def event_stream():
                     yield ": keep-alive\n\n"
                     continue
                 if message is CLOSE:
+                    if stream.close_reason == "replaced":   # tell the client why, so it doesn't reconnect at once
+                        yield frame("stream.closed", {"reason": "replaced"})
                     return
                 event_id = message.get("id")
                 if event_id and event_id <= newest_sent:      # already replayed

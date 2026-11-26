@@ -14,6 +14,12 @@ from util.pubsub import get_pubsub
 
 log = logging.getLogger(__name__)
 CLOSE = object()          # sentinel: the stream must end (revoked, replaced by a newer stream, shutdown)
+MAX_PER_USER = 5          # I-08.10: a 6th stream closes the user's oldest one
+MAX_PER_IP = 50           # per process; more from one address is refused (429)
+
+
+class TooManyStreams(Exception):
+    pass
 
 
 class Stream:
@@ -71,8 +77,15 @@ class StreamRouter:
 
     # --- streams ----------------------------------------------------------------------------------------------
     def register(self, stream):
+        """Add a stream; closes the user's oldest beyond MAX_PER_USER, refuses past MAX_PER_IP (TooManyStreams)."""
         with self._lock:
-            self._streams.setdefault(stream.user_id, {})[stream.id] = stream
+            if stream.ip and sum(s.ip == stream.ip for u in self._streams.values() for s in u.values()) >= MAX_PER_IP:
+                raise TooManyStreams(stream.ip)
+            mine = self._streams.setdefault(stream.user_id, {})
+            mine[stream.id] = stream
+            oldest = sorted(mine.values(), key=lambda s: (s.opened_at, s.id))[:max(0, len(mine) - MAX_PER_USER)]
+        for old in oldest:
+            old.close("replaced")
         return stream
 
     def unregister(self, stream):

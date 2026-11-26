@@ -110,3 +110,30 @@ def test_auth_reauth_at_expiry_and_revocation(live, client, db):
     assert next_event(it, "session.revoked")["data"] == {"all": True}
     assert list(it) == []                                            # the stream ended
     assert streams.get_router().streams_of("u1") == []
+
+
+def test_replaced_stream_is_told_why_and_logout_closes_its_session_stream(live, client, db):
+    from events import streams as s
+    resp = client.get("/events/stream", headers=auth("u1"), buffered=False)
+    it = frames(resp)
+    next(it)
+    wait_for_stream()
+    [stream] = s.get_router().streams_of("u1")
+    stream.close("replaced")
+    assert next_event(it, "stream.closed")["data"] == {"reason": "replaced"}
+    assert list(it) == []
+    # logout of one session publishes session.revoked for it
+    sub = live.extensions["coresync_pubsub"].subscribe("user:u1")
+    db.sessions.insert_one({"_id": "sess-1", "user_id": "u1", "token_hash": "x"})
+    from auth import sessions
+    with live.test_request_context(headers={"Cookie": "x"}):
+        from unittest import mock
+        with mock.patch.object(sessions, "_parse_cookie", return_value=("sess-1", None)):
+            sessions.revoke_current_session()
+    assert sub.get(timeout=1)["data"] == {"event": "session.revoked", "data": {"session_id": "sess-1"}}
+
+
+def test_too_many_streams_from_one_address_is_429(live, client, monkeypatch):
+    from events import streams as s
+    monkeypatch.setattr(s, "MAX_PER_IP", 0)
+    assert client.get("/events/stream", headers=auth("u1")).status_code == 429
