@@ -115,6 +115,11 @@ INSIGHT_DISMISSAL_INDEXES = [
     ("insight_dismissals", [("until", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_until"}),
 ]
 
+# 0020: report snapshots (I-02.17): history per user, newest first
+REPORT_INDEXES = [
+    ("reports", [("user_id", ASCENDING), ("created_at", DESCENDING)], {"name": "user_created_desc"}),
+]
+
 # 0014: change log (I-02.23): history per entity; entries expire after a year
 CHANGE_LOG_INDEXES = [
     ("entity_changes", [("user_id", ASCENDING), ("entity_type", ASCENDING), ("entity_id", ASCENDING), ("at", ASCENDING)],
@@ -134,7 +139,7 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
                     + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES + ACTION_LOG_INDEXES + CHANGE_LOG_INDEXES
                     + REMINDER_SCHEDULE_INDEXES + DELIVERY_INDEXES
-                    + INSIGHT_DISMISSAL_INDEXES)
+                    + INSIGHT_DISMISSAL_INDEXES + REPORT_INDEXES)
 
 
 def create_indexes(db, specs):

@@ -10,7 +10,8 @@ from flask import Blueprint, g, request
 
 import datetime as dt
 from report import engine, insights as report_insights
-from util.action_logs import list_logs
+from report import store as report_store
+from util.rate_limit import rate_limit
 from util import insight_dismissals
 from util.http import error
 from util.time_util import utcnow
@@ -31,16 +32,8 @@ def generate_report(user_id):
 
 def report_v2(user_id):
     db = get_db()
-    values = list(db.values.find({"user_id": user_id, **ACTIVE}, {"title": 1, "weight": 1}))
-    goals = list(db.goals.find({"user_id": user_id, **ACTIVE},
-                               {"value_id": 1, "weight": 1, "achieved": 1, "deadline": 1, "min": 1, "mid": 1, "max": 1,
-                                "create_date": 1, "last_modified_date": 1}))
-    actions = list(db.actions.find({"user_id": user_id, **ACTIVE},
-                                   {"goal_id": 1, "value_id": 1, "repeat": 1, "repeat_rule": 1, "start_date": 1,
-                                    "end_date": 1}))
     today = local_now(resolve_timezone(g.current_user)).date()
-    lookback = max(rules.DONE_WINDOW_DAYS, rules.FOLLOW_THROUGH_WINDOW_DAYS, rules.STALE_AFTER_DAYS + 1)
-    logs = list_logs(db, user_id, (today - dt.timedelta(days=lookback)).isoformat(), today.isoformat())
+    values, goals, actions, logs = report_store.load_inputs(db, user_id, today)
 
     metrics = engine.compute(values, goals, actions, logs, today)
     found = report_insights.without_dismissed(report_insights.build(values, goals, actions, logs, today),
@@ -142,3 +135,45 @@ def dismiss_insight(user_id, code, entity_id):
 def restore_insight(user_id, code, entity_id):
     insight_dismissals.restore(get_db(), user_id, code, entity_id)
     return json.dumps({"code": code, "entity_id": entity_id, "restored": True}), 200
+
+
+# --- snapshots (I-02.17) ------------------------------------------------------------------------------------------
+
+SNAPSHOTS_PER_DAY = 5
+DAY_SECONDS = 86400
+
+@bp.route("/users/<user_id>/reports", methods=["POST"])
+@rate_limit(SNAPSHOTS_PER_DAY, DAY_SECONDS, "report_snapshot")
+@returns_json
+@token_required
+def create_report_snapshot(user_id):
+    today = local_now(resolve_timezone(g.current_user)).date()
+    doc = report_store.create_snapshot(get_db(), user_id, today, "manual")
+    return json.dumps(report_store.summary(doc), default=custom_json_util), 201
+
+
+@bp.route("/users/<user_id>/reports", methods=["GET"])
+@returns_json
+@token_required
+def list_report_snapshots(user_id):
+    before = None
+    if request.args.get("before"):
+        try:
+            before = dt.datetime.fromisoformat(request.args["before"].replace("Z", "+00:00")).replace(tzinfo=None)
+        except ValueError:
+            return error(400, "`before` must be an ISO date-time.", code="INVALID_DATE", params={"field": "before"})
+    try:
+        limit = int(request.args.get("limit", report_store.LIST_LIMIT))
+    except ValueError:
+        limit = report_store.LIST_LIMIT
+    return json.dumps(report_store.list_snapshots(get_db(), user_id, limit, before), default=custom_json_util), 200
+
+
+@bp.route("/users/<user_id>/reports/<report_id>", methods=["GET"])
+@returns_json
+@token_required
+def get_report_snapshot(user_id, report_id):
+    doc = report_store.get_snapshot(get_db(), user_id, report_id)
+    if doc is None:
+        return error(404, "Report not found.", code="NOT_FOUND")
+    return json.dumps(doc, default=custom_json_util), 200

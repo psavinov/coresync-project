@@ -1,0 +1,139 @@
+"""Report snapshots (I-02.17, plans/02 §2.7): stored with compact inputs and the algorithm version, so any past
+report can be shown, compared and reproduced after the user edits their data.
+
+    {_id, user_id, created_at, trigger, algorithm_version, period {from, to}, rules,
+     inputs {values, goals, actions, logs}, metrics, insights}
+
+`inputs` keep only what the engine reads (targets as has_min/has_mid/has_max). Check-ins are packed per action as
+one character per day of the look-back window (`d` done, `s` skipped, `.` none), which keeps a typical snapshot
+well under 20 KB.
+"""
+import datetime as dt
+
+from bson import ObjectId
+
+from report import engine, rules
+from report import insights as report_insights
+from util.action_logs import list_logs
+from util.archive import ACTIVE
+from util.time_util import utcnow
+
+COLLECTION = "reports"
+TRIGGERS = ("manual", "weekly", "review")
+LIST_LIMIT, MAX_LIST_LIMIT = 10, 50
+TARGETS = ("min", "mid", "max")
+STATUS_CHAR = {"done": "d", "skipped": "s"}
+CHAR_STATUS = {v: k for k, v in STATUS_CHAR.items()}
+NO_LOG = "."
+VALUE_FIELDS = {"title": 1, "weight": 1}
+GOAL_FIELDS = {"value_id": 1, "parent_goal_id": 1, "weight": 1, "achieved": 1, "deadline": 1, "min": 1, "mid": 1,
+               "max": 1, "create_date": 1, "last_modified_date": 1}
+ACTION_FIELDS = {"goal_id": 1, "value_id": 1, "repeat": 1, "repeat_rule": 1, "start_date": 1, "end_date": 1}
+
+
+def lookback_days():
+    return max(rules.DONE_WINDOW_DAYS, rules.FOLLOW_THROUGH_WINDOW_DAYS, rules.STALE_AFTER_DAYS + 1)
+
+
+def load_inputs(db, user_id, today):
+    """Active values, goals and actions plus the check-ins the engine looks at, for `today` (user's local date)."""
+    values = list(db.values.find({"user_id": user_id, **ACTIVE}, VALUE_FIELDS))
+    goals = list(db.goals.find({"user_id": user_id, **ACTIVE}, GOAL_FIELDS))
+    actions = list(db.actions.find({"user_id": user_id, **ACTIVE}, ACTION_FIELDS))
+    start = (today - dt.timedelta(days=lookback_days())).isoformat()
+    logs = list_logs(db, user_id, start, today.isoformat())
+    return values, goals, actions, logs
+
+
+def pack_logs(logs, start, today):
+    width = (today - start).days + 1
+    rows = {}
+    for log in logs:
+        offset = (dt.date.fromisoformat(log["occurrence_date"]) - start).days
+        if 0 <= offset < width and log["status"] in STATUS_CHAR:
+            row = rows.setdefault(log["action_id"], [NO_LOG] * width)
+            row[offset] = STATUS_CHAR[log["status"]]
+    return {"from": start.isoformat(), "days": {aid: "".join(row) for aid, row in rows.items()}}
+
+
+def unpack_logs(packed):
+    start = dt.date.fromisoformat(packed["from"])
+    return [{"action_id": aid, "occurrence_date": (start + dt.timedelta(days=i)).isoformat(), "status": CHAR_STATUS[c]}
+            for aid, row in sorted(packed["days"].items()) for i, c in enumerate(row) if c != NO_LOG]
+
+
+def compact(values, goals, actions, logs, today):
+    goal_docs = []
+    for goal in goals:
+        doc = {k: goal.get(k) for k in GOAL_FIELDS if k not in TARGETS}
+        doc["_id"] = goal["_id"]
+        doc.update({f"has_{level}": bool(goal.get(level)) for level in TARGETS})
+        goal_docs.append(doc)
+    return {
+        "values": [{"_id": v["_id"], **{k: v.get(k) for k in VALUE_FIELDS}} for v in values],
+        "goals": goal_docs,
+        "actions": [{"_id": a["_id"], **{k: a.get(k) for k in ACTION_FIELDS}} for a in actions],
+        "logs": pack_logs(logs, today - dt.timedelta(days=lookback_days()), today),
+    }
+
+
+def expand(inputs):
+    """Stored inputs → engine inputs (targets back as truthy placeholders)."""
+    goals = []
+    for goal in inputs["goals"]:
+        doc = {k: v for k, v in goal.items() if not k.startswith("has_")}
+        doc.update({level: "✓" if goal.get(f"has_{level}") else None for level in TARGETS})
+        goals.append(doc)
+    return inputs["values"], goals, inputs["actions"], unpack_logs(inputs["logs"])
+
+
+def _metrics(values, goals, actions, logs, today):
+    metrics = engine.compute(values, goals, actions, logs, today)
+    metrics.pop("algorithm_version")
+    inputs = metrics.pop("inputs")
+    metrics["follow_through_counts"] = inputs["follow_through"]
+    return metrics
+
+
+def create_snapshot(db, user_id, today, trigger="manual", now=None):
+    if trigger not in TRIGGERS:
+        raise ValueError(f"unknown trigger {trigger!r}")
+    values, goals, actions, logs = load_inputs(db, user_id, today)
+    doc = {
+        "_id": str(ObjectId()), "user_id": user_id, "created_at": now or utcnow(), "trigger": trigger,
+        "algorithm_version": rules.ALGORITHM_VERSION,
+        "period": {"from": (today - dt.timedelta(days=rules.FOLLOW_THROUGH_WINDOW_DAYS - 1)).isoformat(),
+                   "to": today.isoformat()},
+        "rules": rules.as_dict(),
+        "inputs": compact(values, goals, actions, logs, today),
+        "metrics": _metrics(values, goals, actions, logs, today),
+        "insights": report_insights.build(values, goals, actions, logs, today),
+    }
+    db[COLLECTION].insert_one(doc)
+    return doc
+
+
+def reproduce(snapshot):
+    """Re-run the engine on a snapshot's stored inputs (same algorithm version) → metrics."""
+    today = dt.date.fromisoformat(snapshot["period"]["to"])
+    return _metrics(*expand(snapshot["inputs"]), today)
+
+
+def summary(doc):
+    m = doc["metrics"]
+    return {"id": doc["_id"], "created_at": doc["created_at"], "trigger": doc["trigger"],
+            "algorithm_version": doc["algorithm_version"], "period": doc["period"],
+            "alignment": m.get("alignment"), "follow_through": m.get("follow_through"),
+            "insights": len(doc["insights"]["problems"])}
+
+
+def list_snapshots(db, user_id, limit=LIST_LIMIT, before=None):
+    query = {"user_id": user_id}
+    if before is not None:
+        query["created_at"] = {"$lt": before}
+    limit = max(1, min(int(limit), MAX_LIST_LIMIT))
+    return [summary(d) for d in db[COLLECTION].find(query, {"inputs": 0}).sort("created_at", -1).limit(limit)]
+
+
+def get_snapshot(db, user_id, report_id):
+    return db[COLLECTION].find_one({"_id": report_id, "user_id": user_id}, {"inputs": 0})
