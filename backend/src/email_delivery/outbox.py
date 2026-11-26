@@ -17,8 +17,17 @@ log = logging.getLogger(__name__)
 
 
 def _send_now(template, to, lang, params, category):
+    from db.connection import get_db
+    from email_delivery import bounces
     from email_delivery.sender import get_email_sender
-    get_email_sender().send(template, to, lang, params, category=category)
+    from util.users import normalize_email
+    # I-11.10: nothing goes to an address that hard-bounced; mail to known users carries a VERP return path.
+    user = get_db().users.find_one({"email": normalize_email(to)}, {"email_status": 1})
+    if bounces.is_undeliverable(user):
+        log.info("Not sending %s email: address is undeliverable", template)
+        return None
+    return_path = bounces.verp_address(user["_id"]) if user else None
+    return get_email_sender().send(template, to, lang, params, category=category, return_path=return_path)
 
 
 @job(queue="email", max_retries=8)

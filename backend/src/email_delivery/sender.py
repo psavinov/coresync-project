@@ -35,6 +35,7 @@ class EmailMessage:
     headers: dict = field(default_factory=dict)
     sender: str | None = None       # defaults to the configured EMAIL_FROM
     category: str = "transactional"
+    return_path: str | None = None  # envelope sender (VERP bounce address, I-11.10)
 
     def to_mime(self, default_sender):
         mime = email.message.EmailMessage()
@@ -60,9 +61,11 @@ class EmailSender:
         self._deliver(mime, message)
         return mime["Message-ID"]
 
-    def send(self, template, to, lang="en", params=None, **kwargs):
+    def send(self, template, to, lang="en", params=None, return_path=None, **kwargs):
         from email_delivery.templates import render   # I-11.02
-        return self.send_message(render(template, to, lang, params or {}, **kwargs))
+        message = render(template, to, lang, params or {}, **kwargs)
+        message.return_path = return_path
+        return self.send_message(message)
 
     def _deliver(self, mime, message):  # pragma: no cover - abstract
         raise NotImplementedError
@@ -90,7 +93,7 @@ class SmtpBackend(EmailSender):
         with self._connect() as smtp:
             if self.username:
                 smtp.login(self.username, self.password or "")
-            smtp.send_message(mime)
+            smtp.send_message(mime, from_addr=message.return_path)
         log.info("Email sent: category=%s subject=%r", message.category, message.subject)
 
 
@@ -105,6 +108,7 @@ class MemoryBackend(EmailSender):
         self.outbox = []
 
     def _deliver(self, mime, message):
+        mime.envelope_from = message.return_path
         self.outbox.append(mime)
 
 

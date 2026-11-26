@@ -43,6 +43,12 @@ ENV_VARS = {
     "email_backend": "EMAIL_BACKEND",
     "app_base_url": "APP_BASE_URL",
     "api_base_url": "API_BASE_URL",
+    "bounce_domain": "BOUNCE_DOMAIN",
+    "bounce_imap_host": "BOUNCE_IMAP_HOST",
+    "bounce_imap_port": "BOUNCE_IMAP_PORT",
+    "bounce_imap_user": "BOUNCE_IMAP_USER",
+    "bounce_imap_password": "BOUNCE_IMAP_PASSWORD",
+    "bounce_imap_ssl": "BOUNCE_IMAP_SSL",
     "email_from": "EMAIL_FROM",
     "smtp_host": "SMTP_HOST",
     "smtp_port": "SMTP_PORT",
@@ -56,7 +62,7 @@ ENV_VARS = {
     "analytics_salt_rotation_days": "ANALYTICS_SALT_ROTATION_DAYS",
     "consent_versions": "CONSENT_VERSIONS",
 }
-BOOL_KEYS = {"dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure"}
+BOOL_KEYS = {"dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure", "bounce_imap_ssl"}
 SAMESITE_VALUES = {"Lax", "Strict", "None"}
 MIN_SECRET_KEY_LENGTH = 32
 # Values that were committed to the repository and must never be accepted again.

@@ -8,13 +8,14 @@ here; they use the `next_run_at` pattern (I-12.09).
 import logging
 import os
 
-from jobs import archive, enqueue, maintenance
+from jobs import archive, bounces, enqueue, maintenance
 
 log = logging.getLogger("jobs.scheduler")
 
 PERIODIC_JOBS = [
     (maintenance.worker_heartbeat, {"minute": "*/5"}),
     (archive.purge_archived, {"hour": 3, "minute": 30}),   # I-04.05: daily, 30 days after archiving
+    (bounces.read_bounce_mailbox, {"minute": "*/5"}),       # I-11.10: no-op without BOUNCE_IMAP_HOST
 ]
 
 

@@ -4,3 +4,4 @@ from email_delivery import outbox  # noqa: F401
 from jobs import alerts  # noqa: F401
 from jobs import analytics  # noqa: F401
 from jobs import archive  # noqa: F401
+from jobs import bounces  # noqa: F401

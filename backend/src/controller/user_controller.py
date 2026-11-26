@@ -108,6 +108,7 @@ def update_user(user_id):
         current = get_db().users.find_one({"_id": user_id}) or {}
         if normalize_email(current.get("email")) != update["email"]:
             update["email_verified"] = False
+            update.update(email_status=None, soft_bounces=0)   # I-11.10: a new address starts deliverable
 
     try:
         updated_user = get_db().users.find_one_and_update(
