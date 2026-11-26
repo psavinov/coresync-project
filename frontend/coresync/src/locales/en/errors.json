@@ -66,5 +66,6 @@
     "max": "Stretch",
     "date_of_birth": "Date of birth",
     "body": "The request"
-  }
+  },
+  "UNKNOWN_TEMPLATE": "That suggestion is no longer available. Please pick another one."
 }

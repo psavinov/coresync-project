@@ -9,6 +9,7 @@ from db.model.goal import Goal, GoalUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.archive import ACTIVE, archive_goal, list_query, restore_group
+from suggestions.links import template_problem
 from util.http import create_body, error, json_body, not_found
 from util.json_util import custom_json_util
 
@@ -34,6 +35,9 @@ def create_goal(user_id):
             return error(400, "A child goal must belong to the same value as its parent.", code="PARENT_VALUE_MISMATCH")
 
     goal = Goal(**goal_json)
+    problem = template_problem(get_db(), "goal", goal.template_id)   # I-03.05
+    if problem:
+        return problem
     goal_bson = goal.to_bson()
     goal_bson["_id"] = goal.id
 

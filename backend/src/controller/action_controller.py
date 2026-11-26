@@ -12,6 +12,7 @@ from db.model.notification import Notification, NotificationUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.archive import ACTIVE, list_query, restore_group
+from suggestions.links import template_problem
 from util.http import create_body, error, json_body, not_found
 from util.json_util import custom_json_util
 from util.time_util import end_of_day, local_now, local_to_utc, resolve_timezone, utcnow
@@ -36,6 +37,9 @@ def create_action(user_id):
     action_json["value_id"] = goal["value_id"]
 
     action = Action(**action_json)
+    problem = template_problem(get_db(), "action", action.template_id)   # I-03.05
+    if problem:
+        return problem
     action_bson = action.to_bson()
     action_bson["_id"] = action.id
 

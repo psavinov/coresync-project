@@ -4,7 +4,7 @@ from typing import Optional
 from pydantic import Field
 
 from db.model.base import BaseMongoModel, new_id
-from db.model.types import LongText, Title, Weight
+from db.model.types import LongText, Title, Weight, TemplateKey
 from util.time_util import utcnow
 
 
@@ -23,6 +23,7 @@ class Goal(BaseMongoModel):
     create_date: datetime = Field(default_factory=utcnow)
     last_modified_date: datetime = Field(default_factory=utcnow)
     archived_at: Optional[datetime] = None  # I-04.05: set while archived; purged 30 days later
+    template_id: Optional[TemplateKey] = None  # I-03.05: the suggestion template it came from (null = own wording)
 
     class Config:
         populate_by_name = True

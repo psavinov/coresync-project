@@ -134,3 +134,53 @@ def test_an_empty_content_tree_is_refused_so_nothing_is_deactivated(db, tmp_path
     assert not result["ok"] and "SUGGESTIONS_CONTENT_DIR" in result["errors"][0]
     assert db.value_templates.count_documents({"active": True}) == 2
     assert load_tree(tmp_path) == {"values": [], "goals": [], "actions": [], "files": {}, "pending": {}}
+
+
+def _seed_templates(db):
+    run_import(db, copy.deepcopy(RAW))
+
+
+def test_value_goal_action_creation_validates_template_links(db, client, headers):
+    _seed_templates(db)
+    value = {"title": "Family", "weight": 3, "color": "#ff0000", "custom": False, "template_key": "family"}
+    resp = client.post("/users/u1/values", headers=headers, json=value)
+    assert resp.status_code == 200 and resp.get_json()["template_key"] == "family"
+    bad = client.post("/users/u1/values", headers=headers, json={**value, "title": "Other", "template_key": "nope"})
+    assert bad.status_code == 400 and bad.get_json()["code"] == "UNKNOWN_TEMPLATE"
+    db.value_templates.update_one({"_id": "health"}, {"$set": {"active": False}})
+    inactive = client.post("/users/u1/values", headers=headers, json={**value, "title": "Health", "template_key": "health"})
+    assert inactive.status_code == 400
+    value_id = resp.get_json()["_id"]
+
+    goal = {"title": "Weekly dinner", "weight": 3, "value_id": value_id, "template_id": "family.weekly-dinner"}
+    g = client.post("/users/u1/goals", headers=headers, json=goal)
+    assert g.status_code == 200 and g.get_json()["template_id"] == "family.weekly-dinner"
+    assert client.post("/users/u1/goals", headers=headers, json={**goal, "template_id": "family.nope"}).status_code == 400
+    action = {"goal_id": g.get_json()["_id"], "summary": "Plan", "type": "mid", "repeat": False, "notify": False,
+              "google": False, "start_date": "2024-05-10T09:00:00", "end_date": "2024-05-10T10:00:00",
+              "template_id": "family.weekly-dinner.plan-menu"}
+    a = client.post("/users/u1/actions", headers=headers, json=action)
+    assert a.status_code == 200 and a.get_json()["template_id"] == "family.weekly-dinner.plan-menu"
+
+    patched = client.patch(f"/users/u1/values/{value_id}", headers=headers, json={"template_key": None})
+    assert patched.status_code == 200 and patched.get_json()["template_key"] is None
+    assert client.patch(f"/users/u1/values/{value_id}", headers=headers, json={"template_key": "nope"}).status_code == 400
+
+
+def test_template_key_backfill_matches_any_language_and_is_idempotent(db):
+    import importlib
+    from helpers import value_doc
+    _seed_templates(db)
+    db.values.insert_many([
+        value_doc(_id="v1", title="  family EN "),         # the EN title, other case and spaces
+        value_doc(_id="v2", title="Health ru"),            # a RU title
+        value_doc(_id="v3", title="Kite surfing", custom=True),
+        value_doc(_id="v4", title="Family", template_key="family"),
+    ])
+    migration = importlib.import_module("migrations.versions.0012_value_template_keys")
+    assert migration.up(db) == {"matched": 2, "unmatched": 1}
+    assert db.values.find_one({"_id": "v1"})["template_key"] == "family"
+    assert db.values.find_one({"_id": "v2"})["template_key"] == "health"
+    v3 = db.values.find_one({"_id": "v3"})
+    assert v3.get("template_key") is None and v3["custom"] is True
+    assert migration.up(db) == {"matched": 0, "unmatched": 1}

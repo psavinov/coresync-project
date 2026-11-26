@@ -10,6 +10,7 @@ from db.model.value import Value, ValueUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.archive import ACTIVE, archive_value, list_query, restore_group
+from suggestions.links import template_problem
 from util.http import create_body, error, json_body, not_found
 from util.json_util import custom_json_util
 
@@ -32,6 +33,9 @@ def title_taken(user_id, title, exclude_id=None):
 @token_required
 def create_value(user_id):
     value = Value(**create_body(user_id))
+    problem = template_problem(get_db(), "value", value.template_key)   # I-03.05
+    if problem:
+        return problem
     if title_taken(user_id, value.title):
         return error(400, DUPLICATE_TITLE, code="DUPLICATE_TITLE")
     value_bson = value.to_bson()
@@ -48,6 +52,9 @@ def create_value(user_id):
 @token_required
 def update_value(user_id, value_id):
     update = ValueUpdate(**json_body()).to_update_bson()
+    problem = template_problem(get_db(), "value", update.get("template_key"))   # I-03.05
+    if problem:
+        return problem
     if "title" in update and title_taken(user_id, update["title"], exclude_id=value_id):
         return error(400, DUPLICATE_TITLE, code="DUPLICATE_TITLE")
     updated_value = get_db().values.find_one_and_update(

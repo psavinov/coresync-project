@@ -31,6 +31,8 @@ def _valid_timezone(value):
 
 Weight = Annotated[int, Field(ge=1, le=5)]
 HexColor = Annotated[str, StringConstraints(pattern=r"^#(?:[0-9a-fA-F]{3}){1,2}$")]
+# I-03.05: links to suggestion templates (`family`, `family.weekly-dinner`, `family.weekly-dinner.plan-menu`).
+TemplateKey = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*){0,2}$", max_length=150)]
 Title = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
 ShortText = Annotated[str, StringConstraints(max_length=200)]

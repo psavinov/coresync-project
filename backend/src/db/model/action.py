@@ -4,7 +4,7 @@ from typing import Optional
 from pydantic import Field, model_validator
 
 from db.model.base import BaseMongoModel, new_id
-from db.model.types import ActionType, LongText, RepeatRule
+from db.model.types import ActionType, LongText, RepeatRule, TemplateKey
 from util.time_util import utcnow
 
 
@@ -33,6 +33,7 @@ class Action(BaseMongoModel):
     create_date: datetime = Field(default_factory=utcnow)
     last_modified_date: datetime = Field(default_factory=utcnow)
     archived_at: Optional[datetime] = None  # I-04.05: set while archived; purged 30 days later
+    template_id: Optional[TemplateKey] = None  # I-03.05: the suggestion template it came from (null = own wording)
 
     @model_validator(mode="after")
     def _schedule(self):
