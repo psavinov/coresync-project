@@ -8,6 +8,7 @@ from db.connection import get_db
 from db.model.goal import Goal, GoalUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
+from util.archive import ACTIVE, archive_goal, list_query, restore_group
 from util.http import create_body, error, json_body, not_found
 from util.json_util import custom_json_util
 
@@ -21,11 +22,12 @@ def create_goal(user_id):
     goal_json = create_body(user_id)
 
     # BE-14: referenced value / parent goal must belong to this user.
-    if not get_db().values.find_one({"_id": goal_json.get("value_id"), "user_id": user_id}):
+    # I-04.05: nothing new goes under an archived value or goal.
+    if not get_db().values.find_one({"_id": goal_json.get("value_id"), "user_id": user_id, **ACTIVE}):
         return not_found("Value")
     parent_id = goal_json.get("parent_goal_id")
     if parent_id:
-        parent = get_db().goals.find_one({"_id": parent_id, "user_id": user_id})
+        parent = get_db().goals.find_one({"_id": parent_id, "user_id": user_id, **ACTIVE})
         if not parent:
             return not_found("Parent goal")
         if parent["value_id"] != goal_json["value_id"]:
@@ -107,6 +109,41 @@ def delete_goal(user_id, goal_id):
 @returns_json
 @token_required
 def get_goals(user_id):
-    goals = get_db().goals.find({ "user_id": user_id })
+    goals = get_db().goals.find(list_query(user_id))  # archived ones only with ?archived=true
 
     return json.dumps(list(goals), default=custom_json_util)
+
+
+@bp.route("/users/<user_id>/goals/<goal_id>/archive", methods=["POST"])
+@returns_json
+@token_required
+def archive_goal_route(user_id, goal_id):
+    """Archive a goal with its child goals and their actions (I-04.05); idempotent. Purged after 30 days."""
+    goal = get_db().goals.find_one({"_id": goal_id, "user_id": user_id})
+    if goal is None:
+        return not_found("Goal")
+    if goal.get("archived_at") is None:
+        archive_goal(get_db(), user_id, goal_id)
+    return Goal(**get_db().goals.find_one({"_id": goal_id})).to_json()
+
+
+@bp.route("/users/<user_id>/goals/<goal_id>/restore", methods=["POST"])
+@returns_json
+@token_required
+def restore_goal_route(user_id, goal_id):
+    """Undo an archive (I-04.05). A goal archived together with its value or parent comes back with that one."""
+    db = get_db()
+    goal = db.goals.find_one({"_id": goal_id, "user_id": user_id})
+    if goal is None:
+        return not_found("Goal")
+    if goal.get("archived_at") is not None:
+        group = goal.get("archive_group") or goal_id
+        if group != goal_id:
+            return error(409, "This goal was archived with its value or parent goal; restore that instead.")
+        if not db.values.find_one({"_id": goal["value_id"], "user_id": user_id, **ACTIVE}):
+            return error(409, "Restore this goal's value first.")
+        parent_id = goal.get("parent_goal_id")
+        if parent_id and not db.goals.find_one({"_id": parent_id, "user_id": user_id, **ACTIVE}):
+            return error(409, "Restore the parent goal first.")
+        restore_group(db, user_id, goal_id)
+    return Goal(**db.goals.find_one({"_id": goal_id})).to_json()

@@ -11,6 +11,7 @@ from db.model.base import new_id
 from db.model.notification import Notification, NotificationUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
+from util.archive import ACTIVE, list_query
 from util.http import create_body, error, json_body, not_found
 from util.json_util import custom_json_util
 from util.time_util import end_of_day, local_now, local_to_utc, resolve_timezone, utcnow
@@ -27,7 +28,7 @@ def create_action(user_id):
     action_json = create_body(user_id)
 
     # BE-14: the goal must be this user's; the value is always the goal's value.
-    goal = get_db().goals.find_one({"_id": action_json.get("goal_id"), "user_id": user_id})
+    goal = get_db().goals.find_one({"_id": action_json.get("goal_id"), "user_id": user_id, **ACTIVE})  # I-04.05
     if not goal:
         return not_found("Goal")
     if action_json.get("value_id") not in (None, goal["value_id"]):
@@ -112,6 +113,6 @@ def delete_action(user_id, action_id):
 @returns_json
 @token_required
 def get_actions(user_id):
-    actions = get_db().actions.find({ "user_id": user_id })
+    actions = get_db().actions.find(list_query(user_id))  # archived ones only with ?archived=true
 
     return json.dumps(list(actions), default=custom_json_util)

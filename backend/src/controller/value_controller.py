@@ -9,6 +9,7 @@ from db.connection import get_db
 from db.model.value import Value, ValueUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
+from util.archive import ACTIVE, archive_value, list_query, restore_group
 from util.http import create_body, error, json_body, not_found
 from util.json_util import custom_json_util
 
@@ -19,7 +20,8 @@ DUPLICATE_TITLE = "You already have a value with the same title."
 
 def title_taken(user_id, title, exclude_id=None):
     """Case-insensitive per-user uniqueness of value titles (BE-13)."""
-    query = {"user_id": user_id, "title": {"$regex": f"^{re.escape(title)}$", "$options": "i"}}
+    # Archived values don't count (I-04.05): the title is free again until the archived one is restored.
+    query = {"user_id": user_id, "title": {"$regex": f"^{re.escape(title)}$", "$options": "i"}, **ACTIVE}
     if exclude_id:
         query["_id"] = {"$ne": exclude_id}
     return get_db().values.count_documents(query) > 0
@@ -80,6 +82,34 @@ def delete_value(user_id, value_id):
 @returns_json
 @token_required
 def get_values(user_id):
-    values = get_db().values.find({ "user_id": user_id })
+    values = get_db().values.find(list_query(user_id))  # archived ones only with ?archived=true
 
     return json.dumps(list(values), default=custom_json_util)
+
+
+@bp.route("/users/<user_id>/values/<value_id>/archive", methods=["POST"])
+@returns_json
+@token_required
+def archive_value_route(user_id, value_id):
+    """Archive a value with its goals and actions (I-04.05); idempotent. Purged after 30 days."""
+    value = get_db().values.find_one({"_id": value_id, "user_id": user_id})
+    if value is None:
+        return not_found("Value")
+    if value.get("archived_at") is None:
+        archive_value(get_db(), user_id, value_id)
+    return Value(**get_db().values.find_one({"_id": value_id})).to_json()
+
+
+@bp.route("/users/<user_id>/values/<value_id>/restore", methods=["POST"])
+@returns_json
+@token_required
+def restore_value_route(user_id, value_id):
+    """Undo an archive: the value and everything archived with it come back (I-04.05)."""
+    value = get_db().values.find_one({"_id": value_id, "user_id": user_id})
+    if value is None:
+        return not_found("Value")
+    if value.get("archived_at") is not None:
+        if title_taken(user_id, value["title"], exclude_id=value_id):
+            return error(409, f"You already have another value called \"{value['title']}\". Rename it first.")
+        restore_group(get_db(), user_id, value.get("archive_group") or value_id)
+    return Value(**get_db().values.find_one({"_id": value_id})).to_json()

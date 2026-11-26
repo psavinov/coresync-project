@@ -2,6 +2,7 @@ from analytics import track
 import json
 from db.connection import get_db
 from util.json_util import custom_json_util
+from util.archive import ACTIVE
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from flask import Blueprint, g
@@ -15,9 +16,10 @@ bp = Blueprint("report", __name__)
 @token_required
 def generate_report(user_id):
 
-    values_cursor = get_db().values.find({ "user_id": user_id })
+    # Archived values and goals are not report inputs (I-04.05).
+    values_cursor = get_db().values.find({"user_id": user_id, **ACTIVE})
     values = [value for value in values_cursor]
-    goals_cursor = get_db().goals.find({ "user_id": user_id })
+    goals_cursor = get_db().goals.find({"user_id": user_id, **ACTIVE})
     goals = [goal for goal in goals_cursor]
 
 

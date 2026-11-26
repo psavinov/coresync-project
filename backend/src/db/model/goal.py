@@ -22,6 +22,7 @@ class Goal(BaseMongoModel):
     parent_goal_id: Optional[str] = None
     create_date: datetime = Field(default_factory=utcnow)
     last_modified_date: datetime = Field(default_factory=utcnow)
+    archived_at: Optional[datetime] = None  # I-04.05: set while archived; purged 30 days later
 
     class Config:
         populate_by_name = True

@@ -72,9 +72,19 @@ CONSENT_INDEXES = [
     ("consents", [("user_id", ASCENDING), ("kind", ASCENDING), ("at", DESCENDING)], {"name": "user_kind_at"}),
 ]
 
+# 0010: archive (I-04.05): restore finds an archive group, the purge job finds old archived items
+ARCHIVE_INDEXES = [
+    (collection, keys, {"name": name, "sparse": True})
+    for collection in ("values", "goals", "actions")
+    for keys, name in (
+        ([("user_id", ASCENDING), ("archive_group", ASCENDING)], "user_archive_group"),
+        ([("archived_at", ASCENDING)], "archived_at"),
+    )
+]
+
 EXPECTED_INDEXES = (INITIAL_INDEXES + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
-                    + CONSENT_INDEXES)
+                    + CONSENT_INDEXES + ARCHIVE_INDEXES)
 
 
 def create_indexes(db, specs):

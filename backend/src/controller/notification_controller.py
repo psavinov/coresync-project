@@ -8,6 +8,7 @@ from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.date_util import is_action_due
 from util.json_util import custom_json_util
+from util.archive import ACTIVE
 from util.time_util import local_now, resolve_timezone, utcnow
 
 log = logging.getLogger(__name__)
@@ -27,7 +28,7 @@ def get_notifications(user_id):
         {"user_id": user_id, "expire_at": {"$gte": utcnow()}}, {"action_id": 1})}
 
     due = []
-    for action in get_db().actions.find({"user_id": user_id}):
+    for action in get_db().actions.find({"user_id": user_id, **ACTIVE}):  # archived actions never remind (I-04.05)
         if action["_id"] in skipped:
             continue
         try:

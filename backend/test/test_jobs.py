@@ -129,3 +129,13 @@ def test_build_broker_with_redis_url():
 def test_registry_imports():
     import jobs.registry  # noqa: F401
     assert "worker_heartbeat" in jobs.runtime.broker.actors
+
+
+def test_purge_archived_job_runs_daily(stub, db):
+    import datetime
+    from jobs import archive
+    assert (archive.purge_archived, {"hour": 3, "minute": 30}) in scheduler.PERIODIC_JOBS
+    db.values.insert_one({"_id": "old", "user_id": "u1", "archived_at": datetime.datetime(2000, 1, 1)})
+    enqueue(archive.purge_archived)
+    stub.join("default")
+    assert db.values.count_documents({}) == 0

@@ -32,6 +32,7 @@ class Action(BaseMongoModel):
     repeat_rule: Optional[RepeatRule] = None
     create_date: datetime = Field(default_factory=utcnow)
     last_modified_date: datetime = Field(default_factory=utcnow)
+    archived_at: Optional[datetime] = None  # I-04.05: set while archived; purged 30 days later
 
     @model_validator(mode="after")
     def _schedule(self):
