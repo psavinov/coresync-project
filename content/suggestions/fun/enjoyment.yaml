@@ -1,0 +1,22 @@
+# Value template: Enjoyment (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: enjoyment
+  category: fun
+  suggested_color: '#ef476f'
+  i18n:
+    en:
+      title: Enjoyment
+      description: Taking pleasure in everyday things.
+      keywords:
+      - pleasure
+      - savouring
+      - hobbies
+      - delight
+translations_pending:
+  ru:
+    title: Наслаждение
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

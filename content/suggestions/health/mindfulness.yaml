@@ -1,0 +1,21 @@
+# Value template: Mindfulness (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: mindfulness
+  category: health
+  suggested_color: '#2a9d8f'
+  i18n:
+    en:
+      title: Mindfulness
+      description: Paying full attention to the present moment.
+      keywords:
+      - presence
+      - awareness
+      - meditation
+      - attention
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

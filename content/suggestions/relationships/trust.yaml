@@ -1,0 +1,23 @@
+# Value template: Trust (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: trust
+  category: relationships
+  suggested_color: '#e76f51'
+  i18n:
+    en:
+      title: Trust
+      description: Confidence and reliance on the integrity and reliability of others.
+      keywords:
+      - confidence
+      - reliance
+      - faith
+      - belief
+      - dependence
+translations_pending:
+  ru:
+    title: Доверие
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

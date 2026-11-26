@@ -1,0 +1,23 @@
+# Value template: Happiness (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: happiness
+  category: fun
+  suggested_color: '#ef476f'
+  i18n:
+    en:
+      title: Happiness
+      description: A state of joy, contentment, and satisfaction with one's life and experiences.
+      keywords:
+      - joy
+      - contentment
+      - fulfillment
+      - pleasure
+      - bliss
+translations_pending:
+  ru:
+    title: Счастье
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

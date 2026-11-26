@@ -1,0 +1,22 @@
+# Value template: Purpose (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: purpose
+  category: spirit
+  suggested_color: '#7b6fd0'
+  i18n:
+    en:
+      title: Purpose
+      description: A sense of direction, meaning, and significance in life's endeavors.
+      keywords:
+      - meaning
+      - mission
+      - calling
+      - direction
+      - significance
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

@@ -1,0 +1,22 @@
+# Value template: Contribution (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: contribution
+  category: community
+  suggested_color: '#f4a261'
+  i18n:
+    en:
+      title: Contribution
+      description: Adding something good to the world around you.
+      keywords:
+      - impact
+      - giving
+      - help
+      - difference
+translations_pending:
+  ru:
+    title: Вклад в общее дело
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

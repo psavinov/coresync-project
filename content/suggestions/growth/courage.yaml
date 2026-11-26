@@ -1,0 +1,22 @@
+# Value template: Courage (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: courage
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Courage
+      description: Strength in the face of fear or adversity, willingness to take risks and confront challenges.
+      keywords:
+      - bravery
+      - valor
+      - fortitude
+      - fearlessness
+      - boldness
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

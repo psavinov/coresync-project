@@ -1,0 +1,22 @@
+# Value template: Self-awareness (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: self-awareness
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Self-awareness
+      description: Knowing your feelings, strengths and patterns.
+      keywords:
+      - reflection
+      - insight
+      - journaling
+      - honesty
+translations_pending:
+  ru:
+    title: Самосознание
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

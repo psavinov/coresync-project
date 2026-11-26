@@ -1,0 +1,22 @@
+# Value template: Nature (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: nature
+  category: spirit
+  suggested_color: '#7b6fd0'
+  i18n:
+    en:
+      title: Nature
+      description: Spending time outdoors and caring for the natural world.
+      keywords:
+      - outdoors
+      - environment
+      - hiking
+      - garden
+translations_pending:
+  ru:
+    title: Природа
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

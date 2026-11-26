@@ -1,0 +1,23 @@
+# Value template: Understanding (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: understanding
+  category: relationships
+  suggested_color: '#e76f51'
+  i18n:
+    en:
+      title: Understanding
+      description: Insight, empathy, and comprehension of complex ideas and perspectives.
+      keywords:
+      - comprehension
+      - empathy
+      - insight
+      - awareness
+      - sympathy
+translations_pending:
+  ru:
+    title: Понимание
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

@@ -1,0 +1,22 @@
+# Value template: Generosity (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: generosity
+  category: community
+  suggested_color: '#f4a261'
+  i18n:
+    en:
+      title: Generosity
+      description: Willingness to give, share, and contribute to others without expecting anything in return.
+      keywords:
+      - kindness
+      - charity
+      - altruism
+      - liberality
+      - magnanimity
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

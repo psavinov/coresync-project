@@ -1,0 +1,22 @@
+# Value template: Ambition (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: ambition
+  category: career
+  suggested_color: '#264653'
+  i18n:
+    en:
+      title: Ambition
+      description: Aiming high and working toward big goals.
+      keywords:
+      - drive
+      - aspiration
+      - goals
+      - success
+translations_pending:
+  ru:
+    title: Амбициозность
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

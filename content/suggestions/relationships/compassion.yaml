@@ -1,0 +1,23 @@
+# Value template: Compassion (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: compassion
+  category: relationships
+  suggested_color: '#e76f51'
+  i18n:
+    en:
+      title: Compassion
+      description: Empathy, kindness, and understanding toward the suffering of others.
+      keywords:
+      - empathy
+      - sympathy
+      - kindness
+      - charity
+      - mercy
+translations_pending:
+  ru:
+    title: Сострадание
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

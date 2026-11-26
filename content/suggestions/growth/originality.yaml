@@ -1,0 +1,22 @@
+# Value template: Originality (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: originality
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Originality
+      description: Finding your own way of seeing and doing things.
+      keywords:
+      - uniqueness
+      - ideas
+      - style
+      - imagination
+translations_pending:
+  ru:
+    title: Оригинальность
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

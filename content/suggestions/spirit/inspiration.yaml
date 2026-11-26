@@ -1,0 +1,22 @@
+# Value template: Inspiration (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: inspiration
+  category: spirit
+  suggested_color: '#7b6fd0'
+  i18n:
+    en:
+      title: Inspiration
+      description: Finding and sharing ideas that lift you up.
+      keywords:
+      - motivation
+      - creativity
+      - ideas
+      - role models
+translations_pending:
+  ru:
+    title: Вдохновение
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

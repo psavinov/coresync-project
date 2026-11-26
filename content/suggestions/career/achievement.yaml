@@ -1,0 +1,22 @@
+# Value template: Achievement (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: achievement
+  category: career
+  suggested_color: '#264653'
+  i18n:
+    en:
+      title: Achievement
+      description: Reaching goals you set and seeing your progress.
+      keywords:
+      - accomplishment
+      - goals
+      - results
+      - progress
+translations_pending:
+  ru:
+    title: Достижение
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

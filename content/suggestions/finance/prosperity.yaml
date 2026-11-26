@@ -1,0 +1,21 @@
+# Value template: Prosperity (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: prosperity
+  category: finance
+  suggested_color: '#e9c46a'
+  i18n:
+    en:
+      title: Prosperity
+      description: Doing well financially and sharing it.
+      keywords:
+      - abundance
+      - income
+      - growth
+      - generosity
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

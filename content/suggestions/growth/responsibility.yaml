@@ -1,0 +1,22 @@
+# Value template: Responsibility (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: responsibility
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Responsibility
+      description: Being accountable and dependable for one's actions and obligations.
+      keywords:
+      - accountability
+      - dependability
+      - duty
+      - obligation
+      - commitment
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

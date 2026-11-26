@@ -1,0 +1,22 @@
+# Value template: Partnership (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: partnership
+  category: relationships
+  suggested_color: '#e76f51'
+  i18n:
+    en:
+      title: Partnership
+      description: Building something together as equals, at home or at work.
+      keywords:
+      - teamwork
+      - equality
+      - couple
+      - cooperation
+translations_pending:
+  ru:
+    title: Партнерство
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

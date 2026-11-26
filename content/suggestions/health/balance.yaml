@@ -1,0 +1,23 @@
+# Value template: Balance (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: balance
+  category: health
+  suggested_color: '#2a9d8f'
+  i18n:
+    en:
+      title: Balance
+      description: Harmony and equilibrium in managing various aspects of life.
+      keywords:
+      - harmony
+      - equilibrium
+      - stability
+      - moderation
+      - symmetry
+translations_pending:
+  ru:
+    title: Душевное равновесие
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

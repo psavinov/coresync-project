@@ -1,0 +1,23 @@
+# Value template: Determination (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: determination
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Determination
+      description: Firmness of purpose, resolve, and unwavering commitment to goals.
+      keywords:
+      - resolve
+      - dedication
+      - perseverance
+      - willpower
+      - resolve
+translations_pending:
+  ru:
+    title: Определение
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

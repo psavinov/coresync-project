@@ -1,0 +1,22 @@
+# Value template: Guidance (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: guidance
+  category: community
+  suggested_color: '#f4a261'
+  i18n:
+    en:
+      title: Guidance
+      description: Helping others find their way.
+      keywords:
+      - mentoring
+      - advice
+      - support
+      - leadership
+translations_pending:
+  ru:
+    title: Руководство
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

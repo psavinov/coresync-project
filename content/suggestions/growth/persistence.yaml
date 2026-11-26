@@ -1,0 +1,22 @@
+# Value template: Persistence (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: persistence
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Persistence
+      description: Determination, resilience, and steadfastness in pursuing goals.
+      keywords:
+      - determination
+      - resilience
+      - tenacity
+      - perseverance
+      - steadfastness
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

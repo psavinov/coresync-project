@@ -1,0 +1,22 @@
+# Value template: Change (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: change
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Change
+      description: Welcoming new chapters and learning from them.
+      keywords:
+      - transition
+      - renewal
+      - adaptation
+      - new
+translations_pending:
+  ru:
+    title: Перемены
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

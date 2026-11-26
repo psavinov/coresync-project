@@ -1,0 +1,22 @@
+# Value template: Organization (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: organization
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Organization
+      description: Keeping your time, space and plans in order.
+      keywords:
+      - planning
+      - order
+      - structure
+      - tidiness
+translations_pending:
+  ru:
+    title: Организация
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

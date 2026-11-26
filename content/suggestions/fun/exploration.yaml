@@ -1,0 +1,23 @@
+# Value template: Exploration (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: exploration
+  category: fun
+  suggested_color: '#ef476f'
+  i18n:
+    en:
+      title: Exploration
+      description: Curiosity, discovery, and pursuit of new knowledge and experiences.
+      keywords:
+      - curiosity
+      - discovery
+      - adventure
+      - investigation
+      - journey
+translations_pending:
+  ru:
+    title: Исследование
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

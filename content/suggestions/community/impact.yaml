@@ -1,0 +1,21 @@
+# Value template: Impact (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: impact
+  category: community
+  suggested_color: '#f4a261'
+  i18n:
+    en:
+      title: Impact
+      description: Making a real, visible difference.
+      keywords:
+      - difference
+      - change
+      - results
+      - contribution
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

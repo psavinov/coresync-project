@@ -1,0 +1,21 @@
+# Value template: Commitment (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: commitment
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Commitment
+      description: Keeping your promises to yourself and others.
+      keywords:
+      - dedication
+      - promises
+      - loyalty
+      - follow-through
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

@@ -1,0 +1,23 @@
+# Value template: Optimism (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: optimism
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Optimism
+      description: Positive outlook, hopefulness, and expectation of favorable outcomes.
+      keywords:
+      - hope
+      - positivity
+      - confidence
+      - cheerfulness
+      - belief
+translations_pending:
+  ru:
+    title: Оптимизм
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

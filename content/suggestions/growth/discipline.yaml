@@ -1,0 +1,22 @@
+# Value template: Discipline (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: discipline
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Discipline
+      description: Self-control, order, and adherence to routines and commitments.
+      keywords:
+      - self-control
+      - structure
+      - regimen
+      - orderliness
+      - control
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

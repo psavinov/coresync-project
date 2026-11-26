@@ -1,0 +1,23 @@
+# Value template: Kindness (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: kindness
+  category: relationships
+  suggested_color: '#e76f51'
+  i18n:
+    en:
+      title: Kindness
+      description: Acts of goodwill, warmth, and consideration towards others.
+      keywords:
+      - compassion
+      - benevolence
+      - empathy
+      - sympathy
+      - caring
+translations_pending:
+  ru:
+    title: Доброта
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

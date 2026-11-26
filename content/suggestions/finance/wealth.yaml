@@ -1,0 +1,23 @@
+# Value template: Wealth (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: wealth
+  category: finance
+  suggested_color: '#e9c46a'
+  i18n:
+    en:
+      title: Wealth
+      description: Material abundance and financial security enabling opportunities and comfort.
+      keywords:
+      - prosperity
+      - riches
+      - assets
+      - fortune
+      - affluence
+translations_pending:
+  ru:
+    title: Богатство
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

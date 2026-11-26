@@ -1,0 +1,22 @@
+# Value template: Fulfillment (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: fulfillment
+  category: spirit
+  suggested_color: '#7b6fd0'
+  i18n:
+    en:
+      title: Fulfillment
+      description: Satisfaction, contentment, and completeness in life's pursuits.
+      keywords:
+      - satisfaction
+      - contentment
+      - happiness
+      - achievement
+      - completion
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

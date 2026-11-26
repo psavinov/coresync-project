@@ -1,0 +1,22 @@
+# Value template: Confidence (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: confidence
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Confidence
+      description: Trusting yourself and your abilities.
+      keywords:
+      - self-esteem
+      - belief
+      - courage
+      - assurance
+translations_pending:
+  ru:
+    title: Уверенность
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

@@ -1,0 +1,22 @@
+# Value template: Calm (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: calm
+  category: health
+  suggested_color: '#2a9d8f'
+  i18n:
+    en:
+      title: Calm
+      description: Staying steady and clear-headed, even under pressure.
+      keywords:
+      - composure
+      - steadiness
+      - patience
+      - stress
+translations_pending:
+  ru:
+    title: Умиротворение
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

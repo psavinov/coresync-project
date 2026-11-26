@@ -1,0 +1,23 @@
+# Value template: Patience (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: patience
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Patience
+      description: Endurance and tolerance in facing difficulties or delays.
+      keywords:
+      - endurance
+      - tolerance
+      - perseverance
+      - resilience
+      - waiting
+translations_pending:
+  ru:
+    title: Терпение
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

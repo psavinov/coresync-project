@@ -1,0 +1,22 @@
+# Value template: Leadership (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: leadership
+  category: career
+  suggested_color: '#264653'
+  i18n:
+    en:
+      title: Leadership
+      description: Guiding and supporting others toward a shared goal.
+      keywords:
+      - guidance
+      - vision
+      - team
+      - influence
+translations_pending:
+  ru:
+    title: Лидерство
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

@@ -1,0 +1,22 @@
+# Value template: Work-life balance (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: work-life-balance
+  category: health
+  suggested_color: '#2a9d8f'
+  i18n:
+    en:
+      title: Work-life balance
+      description: Making room for rest, family and hobbies next to work.
+      keywords:
+      - rest
+      - boundaries
+      - time
+      - wellbeing
+translations_pending:
+  ru:
+    title: Баланс работы и жизни
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

@@ -1,0 +1,22 @@
+# Value template: Strength (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: strength
+  category: health
+  suggested_color: '#2a9d8f'
+  i18n:
+    en:
+      title: Strength
+      description: A strong body and mind that carry you through hard times.
+      keywords:
+      - fitness
+      - power
+      - endurance
+      - resilience
+translations_pending:
+  ru:
+    title: Сила
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

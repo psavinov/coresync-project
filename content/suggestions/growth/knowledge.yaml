@@ -1,0 +1,22 @@
+# Value template: Knowledge (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: knowledge
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Knowledge
+      description: Learning and understanding how the world works.
+      keywords:
+      - learning
+      - study
+      - curiosity
+      - reading
+translations_pending:
+  ru:
+    title: Знание
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

@@ -1,0 +1,21 @@
+# Value template: Initiative (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: initiative
+  category: career
+  suggested_color: '#264653'
+  i18n:
+    en:
+      title: Initiative
+      description: Acting before you're asked and making things happen.
+      keywords:
+      - proactivity
+      - action
+      - ownership
+      - drive
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

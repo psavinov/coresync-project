@@ -1,0 +1,22 @@
+# Value template: Simplicity (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: simplicity
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Simplicity
+      description: Clarity, minimalism, and focus on essentials in life and thought.
+      keywords:
+      - clarity
+      - minimalism
+      - ease
+      - efficiency
+      - uncomplicated
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

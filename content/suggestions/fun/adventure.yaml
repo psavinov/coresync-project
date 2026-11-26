@@ -1,0 +1,23 @@
+# Value template: Adventure (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: adventure
+  category: fun
+  suggested_color: '#ef476f'
+  i18n:
+    en:
+      title: Adventure
+      description: Excitement, exploration, and openness to new experiences and challenges.
+      keywords:
+      - excitement
+      - exploration
+      - risk
+      - thrill
+      - journey
+translations_pending:
+  ru:
+    title: Приключения
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

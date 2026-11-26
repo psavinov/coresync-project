@@ -1,0 +1,22 @@
+# Value template: Quality (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: quality
+  category: career
+  suggested_color: '#264653'
+  i18n:
+    en:
+      title: Quality
+      description: Caring about doing things well.
+      keywords:
+      - excellence
+      - craft
+      - detail
+      - standards
+translations_pending:
+  ru:
+    title: Качество
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

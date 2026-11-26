@@ -1,0 +1,21 @@
+# Value template: Spontaneity (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: spontaneity
+  category: fun
+  suggested_color: '#ef476f'
+  i18n:
+    en:
+      title: Spontaneity
+      description: Saying yes to the unplanned moment.
+      keywords:
+      - surprise
+      - impulse
+      - fun
+      - flexibility
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

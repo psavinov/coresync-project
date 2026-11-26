@@ -1,0 +1,22 @@
+# Value template: Connection (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: connection
+  category: relationships
+  suggested_color: '#e76f51'
+  i18n:
+    en:
+      title: Connection
+      description: Meaningful relationships, bonds, and ties with others and the world.
+      keywords:
+      - relationship
+      - bond
+      - link
+      - tie
+      - attachment
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

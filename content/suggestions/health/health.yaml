@@ -1,0 +1,23 @@
+# Value template: Health (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: health
+  category: health
+  suggested_color: '#2a9d8f'
+  i18n:
+    en:
+      title: Health
+      description: Physical, mental, and emotional well-being, vital for a fulfilling life.
+      keywords:
+      - wellness
+      - fitness
+      - vitality
+      - wholeness
+      - soundness
+translations_pending:
+  ru:
+    title: Здоровье
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

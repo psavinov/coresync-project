@@ -1,0 +1,23 @@
+# Value template: Humility (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: humility
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Humility
+      description: Modesty, self-awareness, and lack of arrogance or pride.
+      keywords:
+      - modesty
+      - self-awareness
+      - humbleness
+      - down-to-earth
+      - unpretentious
+translations_pending:
+  ru:
+    title: Смирение
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

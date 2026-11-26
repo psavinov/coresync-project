@@ -1,0 +1,22 @@
+# Value template: Justice (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: justice
+  category: community
+  suggested_color: '#f4a261'
+  i18n:
+    en:
+      title: Justice
+      description: Fairness, equality, and impartiality in treatment and decision-making.
+      keywords:
+      - fairness
+      - equality
+      - equity
+      - righteousness
+      - impartiality
+translations_pending:
+  ru:
+    status: missing
+  es:
+    status: missing
+goals: []

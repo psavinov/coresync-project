@@ -1,0 +1,22 @@
+# Value template: Motivation (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: motivation
+  category: growth
+  suggested_color: '#8ab17d'
+  i18n:
+    en:
+      title: Motivation
+      description: The inner drive that gets you started and keeps you going.
+      keywords:
+      - drive
+      - energy
+      - goals
+      - enthusiasm
+translations_pending:
+  ru:
+    title: Мотивация
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []

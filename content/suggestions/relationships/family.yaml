@@ -1,0 +1,23 @@
+# Value template: Family (I-03.01). Format: content/suggestions/README.md.
+# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+value:
+  id: family
+  category: relationships
+  suggested_color: '#e76f51'
+  i18n:
+    en:
+      title: Family
+      description: The fundamental bond of love and support shared among relatives.
+      keywords:
+      - kinship
+      - bond
+      - relationship
+      - home
+      - unity
+translations_pending:
+  ru:
+    title: Семья
+    status: draft title, needs description, keywords and review
+  es:
+    status: missing
+goals: []
