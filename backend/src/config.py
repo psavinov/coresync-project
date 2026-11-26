@@ -39,6 +39,8 @@ ENV_VARS = {
     "cookie_domain": "COOKIE_DOMAIN",
     "access_token_minutes": "ACCESS_TOKEN_MINUTES",
     "redis_url": "REDIS_URL",
+    "events_in_api": "EVENTS_IN_API",   # I-08.08: serve /events/* from the API process (no events service)
+    "sse_heartbeat_seconds": "SSE_HEARTBEAT_SECONDS",
     "log_format": "LOG_FORMAT",
     "password_min_score": "PASSWORD_MIN_SCORE",
     "email_backend": "EMAIL_BACKEND",
@@ -63,7 +65,8 @@ ENV_VARS = {
     "analytics_salt_rotation_days": "ANALYTICS_SALT_ROTATION_DAYS",
     "consent_versions": "CONSENT_VERSIONS",
 }
-BOOL_KEYS = {"dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure", "bounce_imap_ssl"}
+BOOL_KEYS = {"dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure", "bounce_imap_ssl",
+             "events_in_api"}
 SAMESITE_VALUES = {"Lax", "Strict", "None"}
 MIN_SECRET_KEY_LENGTH = 32
 # Values that were committed to the repository and must never be accepted again.

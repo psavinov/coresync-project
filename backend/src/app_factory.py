@@ -109,7 +109,7 @@ def create_app(config_overrides=None, service="api"):
         from controller.dev_email_controller import bp as dev_email_bp
         app.register_blueprint(dev_email_bp)
     # Single-process development (and tests): the API serves /events/* too; production runs events_app.py.
-    if app.config.get("dev_mode") or app.config.get("events_in_api") or app.config.get("TESTING"):
+    if app.config.get("dev_mode") or app.config.get("events_in_api"):
         app.register_blueprint(events_bp)
 
     return app
