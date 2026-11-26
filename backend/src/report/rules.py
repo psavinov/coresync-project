@@ -34,3 +34,16 @@ SNOOZE_DAYS = 30                 # "I know, it's intentional" hides an insight t
 def as_dict():
     """All rules with the version, for snapshots and the "How is this calculated?" panel."""
     return {name: value for name, value in globals().items() if name.isupper()}
+
+# --- insights (I-02.07): severity 1 (nice to fix) … 3 (fix first); priority = severity × value importance ---------
+SEVERITY = {
+    "GOALS_OVERDUE": 3,
+    "VALUES_WITHOUT_GOALS": 3,
+    "GOALS_NO_ACTIONS": 2,
+    "GOALS_STALE": 2,
+    "GOALS_WITHOUT_TARGETS": 2,
+    "GOALS_DUE_SOON": 1,
+    "FOCUS": 1,
+    "WINS": 1,
+}
+WINS_WINDOW_DAYS = 30            # goals achieved within this many days are celebrated
