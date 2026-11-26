@@ -182,8 +182,8 @@ export const AuthProvider = ({ children }) => {
   const setProfile = useCallback((data) => setSession(data), [setSession]);
 
   const contextValue = useMemo(() => ({
-    profile, initializing, setProfile, login, logout, updateProfile, signup, loginWithGoogle,
-  }), [profile, initializing, setProfile, login, logout, updateProfile, signup, loginWithGoogle]);
+    profile, initializing, setProfile, login, logout, updateProfile, signup, loginWithGoogle, refresh,
+  }), [profile, initializing, setProfile, login, logout, updateProfile, signup, loginWithGoogle, refresh]);
 
   return (
     <AuthContext.Provider value={contextValue}>

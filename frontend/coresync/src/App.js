@@ -6,6 +6,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 import Header from './components/Header';
 import { ScrollProvider } from './context/ScrollContext';
 import { AuthProvider } from './context/AuthContext';
+import { NotificationsProvider } from './context/NotificationsContext';
 import ScrollHandler from './util/ScrollHandler';
 import { EmailVerificationBanner, NoticeArea, VerifyEmailLanding, VERIFY_PATH } from './components/EmailVerification';
 import { FORGOT_PATH, PasswordResetLanding, RESET_PATH } from './components/PasswordReset';
@@ -96,16 +97,18 @@ function App() {
     <div className="App">
       <GoogleOAuthProvider clientId={import.meta.env.REACT_APP_GOOGLE_CLIENT_ID}>
         <AuthProvider>
-          <ThemeProvider>
-            <FeedbackProvider>
-              {/* While a language's first namespace downloads (I-01.03). */}
-              <Suspense fallback={<LoadingScreen />}>
-                <BrowserRouter>
-                  <AppShell />
-                </BrowserRouter>
-              </Suspense>
-            </FeedbackProvider>
-          </ThemeProvider>
+          <NotificationsProvider>
+            <ThemeProvider>
+              <FeedbackProvider>
+                {/* While a language's first namespace downloads (I-01.03). */}
+                <Suspense fallback={<LoadingScreen />}>
+                  <BrowserRouter>
+                    <AppShell />
+                  </BrowserRouter>
+                </Suspense>
+              </FeedbackProvider>
+            </ThemeProvider>
+          </NotificationsProvider>
         </AuthProvider>
       </GoogleOAuthProvider>
     </div>
