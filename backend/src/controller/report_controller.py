@@ -3,6 +3,7 @@ import json
 from db.connection import get_db
 from util.json_util import custom_json_util
 from util.archive import ACTIVE
+from report import rules
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from flask import Blueprint, g
@@ -33,13 +34,13 @@ def generate_report(user_id):
     # A "lifetime" goal is one without a deadline.
     values_with_too_many_goals = [
         value for value in values
-        if sum(1 for goal in goals if goal["value_id"] == value["_id"] and goal.get("deadline") is None) > 5
+        if sum(1 for goal in goals if goal["value_id"] == value["_id"] and goal.get("deadline") is None) > rules.TOO_MANY_ONGOING_GOALS
     ]
     values_coefficients = dict()
 
-    many_high_priority_goals = sum(1 for goal in goals if "weight" in goal and goal["weight"] >= 4) > len(goals) / 2
-    many_low_priority_values = sum(1 for value in values if "weight" in value and value["weight"] <= 2) > len(values) * 0.70
-    many_low_priority_goals = sum(1 for goal in goals if "weight" in goal and goal["weight"] <= 2) > len(goals) * 0.70
+    many_high_priority_goals = sum(1 for goal in goals if "weight" in goal and goal["weight"] >= rules.HIGH_IMPORTANCE) > len(goals) * rules.MANY_HIGH_PRIORITY_SHARE
+    many_low_priority_values = sum(1 for value in values if "weight" in value and value["weight"] <= rules.LOW_IMPORTANCE) > len(values) * rules.MANY_LOW_PRIORITY_SHARE
+    many_low_priority_goals = sum(1 for goal in goals if "weight" in goal and goal["weight"] <= rules.LOW_IMPORTANCE) > len(goals) * rules.MANY_LOW_PRIORITY_SHARE
 
     for value in values:
         value_goals = list(filter(lambda goal: goal["value_id"] == value["_id"], goals))

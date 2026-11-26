@@ -1,0 +1,35 @@
+"""Report thresholds in one versioned place (I-02.05, plans/02 §2.3 "All thresholds live in one config").
+
+Bump ALGORITHM_VERSION whenever a number here changes meaning: report snapshots store it (I-02.17), so an old
+report can be explained with the rules it was computed with. Engine code imports these names; it never hard-codes
+a threshold.
+"""
+ALGORITHM_VERSION = "2.0"
+
+# --- v2 engine (I-02.06): alignment between importance and effort -------------------------------------------------
+ALIGNED_BAND = 0.05              # |importance share − effort share| below this → "Aligned"
+PLANNED_WINDOW_DAYS = 30         # planned effort: expected occurrences in the next N days
+DONE_WINDOW_DAYS = 30            # done effort: done occurrences in the last N days
+PLANNED_WEIGHT = 0.5             # effort share = PLANNED_WEIGHT · planned + (1 − PLANNED_WEIGHT) · done
+GOAL_WEIGHT_NEUTRAL = 3          # goal importance factor = goal.weight / GOAL_WEIGHT_NEUTRAL
+FOLLOW_THROUGH_WINDOW_DAYS = 28  # follow-through = done / expected over the last N days
+
+# --- goal health checklist ---------------------------------------------------------------------------------------
+STALE_AFTER_DAYS = 30            # a goal with no check-ins for this long is "stale"
+DUE_SOON_DAYS = 14               # deadlines within this many days are "due soon"
+TOO_MANY_ONGOING_GOALS = 5       # more ongoing (no-deadline) goals than this on one value is flagged
+
+# --- importance extremes (the "focus" insights) ------------------------------------------------------------------
+HIGH_IMPORTANCE = 4              # weight >= this counts as high priority (values and goals are 1–5)
+LOW_IMPORTANCE = 2               # weight <= this counts as low priority
+MANY_HIGH_PRIORITY_SHARE = 0.5   # more than this share of goals being high priority is flagged
+MANY_LOW_PRIORITY_SHARE = 0.7    # more than this share of values / goals being low priority is flagged
+
+# --- ranking and nagging -------------------------------------------------------------------------------------------
+TOP_INSIGHTS = 3                 # shown in the summary (priority = severity × value importance)
+SNOOZE_DAYS = 30                 # "I know, it's intentional" hides an insight this long
+
+
+def as_dict():
+    """All rules with the version, for snapshots and the "How is this calculated?" panel."""
+    return {name: value for name, value in globals().items() if name.isupper()}
