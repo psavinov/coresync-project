@@ -47,7 +47,7 @@ KINDS = ("terms", "privacy", "marketing", "matching_values", "analytics")
 REQUIRED_KINDS = ("terms", "privacy")          # accepting is a condition of using the app
 DEFAULT_VERSIONS = {"terms": "2026-11", "privacy": "2026-11", "marketing": "2026-11",
                     "matching_values": "2026-11", "analytics": "2026-11"}
-SOURCES = ("signup", "settings", "reconsent", "migration", "community_setup", "unsubscribe_link")
+SOURCES = ("signup", "settings", "reconsent", "migration", "community_setup", "unsubscribe_link", "complaint")
 HISTORY_LIMIT = 200
 
 # kind -> callbacks(db, user_id) run after a withdrawal is recorded (plan 6 adds its purges here)

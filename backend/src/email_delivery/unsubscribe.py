@@ -58,6 +58,8 @@ def wants(user, category):
     """Whether the user still receives this category. Transactional mail is always sent."""
     if not is_unsubscribable(category):
         return True
+    if (user or {}).get("email_complained_at"):          # I-11.11: a spam complaint stops all of it
+        return False
     if category == "marketing" and not (user or {}).get("subscribed_to_news"):
         return False
     return (user or {}).get("email_preferences", {}).get(category, True) is not False

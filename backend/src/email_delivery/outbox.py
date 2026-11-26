@@ -22,9 +22,15 @@ def _send_now(template, to, lang, params, category):
     from email_delivery.sender import get_email_sender
     from util.users import normalize_email
     # I-11.10: nothing goes to an address that hard-bounced; mail to known users carries a VERP return path.
-    user = get_db().users.find_one({"email": normalize_email(to)}, {"email_status": 1})
+    user = get_db().users.find_one({"email": normalize_email(to)},
+                                   {"email_status": 1, "email_preferences": 1, "subscribed_to_news": 1,
+                                    "email_complained_at": 1})
     if bounces.is_undeliverable(user):
         log.info("Not sending %s email: address is undeliverable", template)
+        return None
+    from email_delivery import unsubscribe
+    if user and not unsubscribe.wants(user, category):     # I-11.09/I-11.11: opted out or complained
+        log.info("Not sending %s email: the user opted out of %s mail", template, category)
         return None
     return_path = bounces.verp_address(user["_id"]) if user else None
     return get_email_sender().send(template, to, lang, params, category=category, return_path=return_path)

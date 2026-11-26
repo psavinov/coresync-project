@@ -107,7 +107,12 @@ def is_undeliverable(user):
 
 
 def process_message(db, raw):
-    return [apply_bounce(db, b) for b in parse_dsn(raw)]
+    """A DSN (bounce) or, failing that, an ARF spam complaint (I-11.11)."""
+    bounces = parse_dsn(raw)
+    if bounces:
+        return [apply_bounce(db, b) for b in bounces]
+    from email_delivery.complaints import process_message as process_complaint
+    return process_complaint(db, raw)
 
 
 def read_mailbox(db, imap):
