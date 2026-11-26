@@ -42,6 +42,7 @@ ENV_VARS = {
     "password_min_score": "PASSWORD_MIN_SCORE",
     "email_backend": "EMAIL_BACKEND",
     "app_base_url": "APP_BASE_URL",
+    "api_base_url": "API_BASE_URL",
     "email_from": "EMAIL_FROM",
     "smtp_host": "SMTP_HOST",
     "smtp_port": "SMTP_PORT",
