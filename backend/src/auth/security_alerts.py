@@ -55,3 +55,5 @@ def on_login(user_doc):
             "device": device_label(ua),
             "sessions_link": app_link("/settings/security"),
         }, category="security")
+        from notifications import producers   # I-08.18: also in the inbox (the email above stays the guarantee)
+        producers.new_login(user_doc["_id"], device_label(ua))

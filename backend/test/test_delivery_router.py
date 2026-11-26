@@ -31,9 +31,9 @@ def n(type_):
 
 # One row per line of the plans/11 §11.1 matrix (email column + push column), with the default preferences.
 @pytest.mark.parametrize("type_, overrides, local, kw, expected", [
-    # security alert: email always, at once, even at night and even if the user read it in-app
-    ("security.alert", {}, NIGHT, {"seen": True}, {"email": "send", "push": "skip:no_device"}),
-    ("security.alert", {}, NOON, {"has_push_device": True}, {"email": "send", "push": "send"}),
+    # security alert: the email always goes, sent directly by the auth flow (never twice); push even at night
+    ("security.alert", {}, NIGHT, {"seen": True}, {"email": "skip:transactional", "push": "skip:no_device"}),
+    ("security.alert", {}, NIGHT, {"has_push_device": True}, {"email": "skip:transactional", "push": "send"}),
     # reminder: in-app + push by default; email optional instant
     ("reminder.due", {}, NOON, {"has_push_device": True}, {"email": "skip:off", "push": "send"}),
     ("reminder.due", {"email": "instant"}, NOON, {}, {"email": "send", "push": "skip:no_device"}),
@@ -59,7 +59,7 @@ def test_email_state_overrides_preferences():
     assert decide(n("reminder.due"), p, {**USER, "email_preferences": {"reminders": False}}, NOON)["email"] == "skip:opted_out"
     assert decide(n("system.notice"), p, {**USER, "subscribed_to_news": False}, NOON)["email"] == "skip:opted_out"
     assert decide(n("reminder.due"), p, {**USER, "email_complained_at": dt.datetime(2024, 1, 1)}, NOON)["email"] == "skip:opted_out"
-    assert decide(n("security.alert"), p, {**USER, "email_complained_at": dt.datetime(2024, 1, 1)}, NOON)["email"] == "send"
+    assert decide(n("security.alert"), p, {**USER, "email_status": "undeliverable"}, NOON)["email"] == "skip:transactional"
 
 
 @pytest.fixture

@@ -6,7 +6,8 @@ local time; it returns one decision per channel:
     send               deliver now
     digest:<daily|weekly>   leave for the digest job (I-11.08)
     defer              quiet hours: try again when they end (security alerts ignore quiet hours)
-    skip:<reason>      off | seen | no_device | undeliverable | opted_out | rate_capped
+    skip:<reason>      off | seen | no_device | undeliverable | opted_out | rate_capped | transactional
+                       (security alerts are emailed directly by the auth flow, so the router never emails them)
 
 `route()` applies the decisions through idempotent `deliveries` records (retries with backoff, dead-letter after
 `deliveries.MAX_ATTEMPTS`). A job (jobs/delivery.py) routes inbox notifications once they're PRESENCE_WINDOW old,
@@ -46,7 +47,9 @@ def decide(notification, prefs, user, local_now, seen=False, has_push_device=Fal
     out = {}
 
     mode = "instant" if security else prefs["types"][type_]["email"]
-    if mode == "off":
+    if security:                       # the auth flow already sent its transactional email (always, unconditionally)
+        out["email"] = "skip:transactional"
+    elif mode == "off":
         out["email"] = "skip:off"
     elif bounces.is_undeliverable(user):
         out["email"] = "skip:undeliverable"

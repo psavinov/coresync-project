@@ -110,6 +110,9 @@ def create_snapshot(db, user_id, today, trigger="manual", now=None):
         "insights": report_insights.build(values, goals, actions, logs, today),
     }
     db[COLLECTION].insert_one(doc)
+    if trigger != "manual":                    # I-08.18: the user didn't ask for it, so tell them it's ready
+        from notifications import producers
+        producers.report_ready(user_id, doc, db=db)
     return doc
 
 

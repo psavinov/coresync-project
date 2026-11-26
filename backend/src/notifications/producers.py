@@ -1,0 +1,51 @@
+"""Notification producers (I-08.18): the app events that put something in the inbox. Each calls `notify()` only.
+
+    report_ready(user_id, report)          weekly / review snapshot stored (report/store.py)
+    role_changed(user_id, old, new)        role assignment changed (called by plan 7 billing / admin)
+    new_login(user_id, device)             login from a new device (auth/security_alerts.py)
+    password_changed(user_id)              password changed or reset (auth/password_reset.py)
+
+Social producers (invites, messages) come with plan 6. A producer never breaks its caller: errors are logged.
+"""
+import logging
+
+from notifications.service import notify
+
+log = logging.getLogger(__name__)
+
+
+def _safe(fn):
+    def wrapper(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except Exception:
+            log.exception("notification producer %s failed", fn.__name__)
+            return None
+    wrapper.__name__ = fn.__name__
+    wrapper.__doc__ = fn.__doc__
+    return wrapper
+
+
+@_safe
+def report_ready(user_id, report, db=None):
+    m = report.get("metrics") or {}
+    return notify(user_id, "report.ready", "REPORT_READY",
+                  {"alignment": m.get("alignment"), "follow_through": m.get("follow_through")},
+                  data={"report_id": report["_id"], "trigger": report.get("trigger")},
+                  dedupe_key=f"report:{report['_id']}", db=db)
+
+
+@_safe
+def role_changed(user_id, old_role, new_role, db=None):
+    return notify(user_id, "system.notice", "ROLE_CHANGED", {"old": old_role, "new": new_role},
+                  data={"role": new_role}, db=db)
+
+
+@_safe
+def new_login(user_id, device, db=None):
+    return notify(user_id, "security.alert", "NEW_LOGIN", {"device": device}, priority="high", db=db)
+
+
+@_safe
+def password_changed(user_id, db=None):
+    return notify(user_id, "security.alert", "PASSWORD_CHANGED", priority="high", db=db)

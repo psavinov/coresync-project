@@ -41,6 +41,8 @@ def set_password(user, new_password, keep_session_id=None):
     send_email_later("password_changed", user["email"], user.get("language") or "en",
                      {"name": user.get("name") or "", "time": _now_text(),
                       "link": app_link("/forgot-password")}, category="security")
+    from notifications import producers       # I-08.18
+    producers.password_changed(user["_id"])
 
 
 @bp.route("/auth/forgot", methods=["POST"])
