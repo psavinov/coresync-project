@@ -29,7 +29,7 @@ bp = Blueprint("user", __name__)
 SIGNUP_FIELDS = ("name", "email", "password", "date_of_birth", "gender", "age_range",
                  "location", "agreed_with_terms", "subscribed_to_news", "language", "theme")
 EMAIL_TAKEN = "User with this email already exists, please login instead."
-OWNED_COLLECTIONS = ("notifications", "actions", "goals", "values")
+OWNED_COLLECTIONS = ("reminder_skips", "notifications", "actions", "goals", "values")
 
 
 @bp.route("/users", methods=["POST"])

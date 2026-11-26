@@ -80,7 +80,7 @@ def test_pause_today_expires_end_of_today(client, db, headers):
     db.actions.insert_one(action_doc(end_date=datetime.datetime(2024, 6, 1, 10)))
     resp = _set_mode(client, headers, 1)
     assert resp.status_code == 200
-    stored = db.notifications.find_one({"action_id": "a1"})
+    stored = db.reminder_skips.find_one({"action_id": "a1"})
     assert stored["mode"] == 1
     assert stored["expire_at"] == datetime.datetime(2024, 5, 10, 23, 59, 59, 999000)  # Mongo stores ms precision
 
@@ -89,7 +89,7 @@ def test_pause_today_expires_end_of_today(client, db, headers):
 def test_stop_expires_at_action_end_date(client, db, headers):
     db.actions.insert_one(action_doc(end_date=datetime.datetime(2024, 6, 1, 10)))
     _set_mode(client, headers, 2)
-    stored = db.notifications.find_one({"action_id": "a1"})
+    stored = db.reminder_skips.find_one({"action_id": "a1"})
     assert stored["expire_at"] == datetime.datetime(2024, 6, 1, 23, 59, 59, 999000)  # Mongo stores ms precision
 
 
@@ -97,9 +97,9 @@ def test_stop_expires_at_action_end_date(client, db, headers):
 def test_changing_mode_twice_updates_same_document(client, db, headers):
     db.actions.insert_one(action_doc(end_date=datetime.datetime(2024, 6, 1, 10)))
     _set_mode(client, headers, 1)
-    first_id = db.notifications.find_one({"action_id": "a1"})["_id"]
+    first_id = db.reminder_skips.find_one({"action_id": "a1"})["_id"]
     assert _set_mode(client, headers, 2).status_code == 200
-    docs = list(db.notifications.find({"action_id": "a1"}))
+    docs = list(db.reminder_skips.find({"action_id": "a1"}))
     assert len(docs) == 1 and docs[0]["_id"] == first_id and docs[0]["mode"] == 2
 
 
@@ -115,7 +115,7 @@ def test_set_mode_for_foreign_action_404(client, db, headers, other_user):
 def test_set_mode_ignores_body_user_id(client, db, headers, other_user):
     db.actions.insert_one(action_doc(end_date=datetime.datetime(2030, 1, 1)))
     _set_mode(client, headers, 1, user_id="u2")
-    assert db.notifications.find_one({"action_id": "a1"})["user_id"] == "u1"
+    assert db.reminder_skips.find_one({"action_id": "a1"})["user_id"] == "u1"
 
 
 # ----------------------------------------------------- GET /notifications
@@ -142,7 +142,7 @@ def test_notifications_recurring_and_skipped(client, db, headers):
         action_doc(_id="ended", repeat=True, repeat_rule="daily",
                    start_date=datetime.datetime(2024, 4, 1, 8), end_date=datetime.datetime(2024, 5, 9, 8)),
     ])
-    db.notifications.insert_one({"_id": "n1", "user_id": "u1", "action_id": "paused", "mode": 1,
+    db.reminder_skips.insert_one({"_id": "n1", "user_id": "u1", "action_id": "paused", "mode": 1,
                                  "expire_at": datetime.datetime(2024, 5, 10, 23, 59)})
     data = body(client.get("/users/u1/notifications", headers=headers))
     assert sorted(a["_id"] for a in data) == ["daily"]

@@ -134,7 +134,7 @@ def test_archived_items_are_not_report_inputs(client, db, headers):
 
 def test_purge_deletes_only_items_archived_over_30_days_ago(client, db, headers):
     seed(db)
-    db.notifications.insert_one({"_id": "n1", "user_id": "u1", "action_id": "a1", "mode": 2})
+    db.reminder_skips.insert_one({"_id": "n1", "user_id": "u1", "action_id": "a1", "mode": 2})
     with freeze_time("2024-01-01"):
         client.post("/users/u1/values/v1/archive", headers=headers)
     with freeze_time("2024-01-25"):
@@ -143,7 +143,7 @@ def test_purge_deletes_only_items_archived_over_30_days_ago(client, db, headers)
     assert counts == {"actions": 2, "goals": 3, "values": 1}
     assert sorted(v["_id"] for v in db.values.find()) == ["v2"]
     assert sorted(g["_id"] for g in db.goals.find()) == ["g4"]          # archived 11 days ago: kept
-    assert db.notifications.count_documents({}) == 0
+    assert db.reminder_skips.count_documents({}) == 0
     assert purge_archived(db, now=datetime.datetime(2024, 2, 5)) == {"actions": 0, "goals": 0, "values": 0}
 
 

@@ -1,4 +1,5 @@
 from analytics import track
+from util import reminder_skips
 import json
 
 from flask import Blueprint
@@ -107,7 +108,7 @@ def delete_goal(user_id, goal_id):
     # BE-14: no orphaned actions/notifications.
     action_ids = [a["_id"] for a in get_db().actions.find({"goal_id": goal_id, "user_id": user_id}, {"_id": 1})]
     if action_ids:
-        get_db().notifications.delete_many({"action_id": {"$in": action_ids}, "user_id": user_id})
+        reminder_skips.delete_many(get_db(), {"action_id": {"$in": action_ids}, "user_id": user_id})
         get_db().actions.delete_many({"_id": {"$in": action_ids}})
 
     return Goal(**removed).to_json()

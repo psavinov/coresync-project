@@ -64,7 +64,7 @@ def test_notifications_include_open_ended_recurrence(client, db, headers):
 def test_expired_skips_no_longer_hide_actions(client, db, headers):
     db.actions.insert_one(action_doc(_id="a1", start_date=datetime.datetime(2024, 5, 10, 18),
                                      end_date=datetime.datetime(2024, 5, 10, 19)))
-    db.notifications.insert_one({"_id": "n", "user_id": "u1", "action_id": "a1", "mode": 1,
+    db.reminder_skips.insert_one({"_id": "n", "user_id": "u1", "action_id": "a1", "mode": 1,
                                  "expire_at": datetime.datetime(2024, 5, 9, 23, 59)})
     assert [a["_id"] for a in body(client.get("/users/u1/notifications", headers=headers))] == ["a1"]
 
@@ -95,12 +95,12 @@ def test_pause_expires_at_end_of_users_day_in_utc(client, db, headers):
     client.patch("/users/u1/actions/a1/notifications", headers={**headers, "X-Timezone": "Europe/Madrid"},
                  json={"mode": 1})
     # 23:59:59.999 Madrid (UTC+2 in May) == 21:59:59.999 UTC
-    assert db.notifications.find_one({"action_id": "a1"})["expire_at"] == datetime.datetime(2024, 5, 10, 21, 59, 59, 999000)
+    assert db.reminder_skips.find_one({"action_id": "a1"})["expire_at"] == datetime.datetime(2024, 5, 10, 21, 59, 59, 999000)
 
 
 def test_ttl_index_is_created(client, db, headers):
     client.get("/users/u1/values", headers=headers)
-    ttl = [i for i in db.notifications.index_information().values() if "expireAfterSeconds" in i]
+    ttl = [i for i in db.reminder_skips.index_information().values() if "expireAfterSeconds" in i]
     assert ttl and ttl[0]["key"] == [("expire_at", 1)]
 
 

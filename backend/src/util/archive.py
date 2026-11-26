@@ -6,6 +6,7 @@ group, so a goal archived on its own earlier stays archived when its value comes
 out of lists, the report and notifications; `purge_archived()` hard-deletes them 30 days later.
 """
 from datetime import timedelta
+from util import reminder_skips
 
 from flask import request
 
@@ -80,7 +81,7 @@ def purge_archived(db, now=None):
     old = {"archived_at": {"$lt": cutoff}}
     action_ids = [a["_id"] for a in db.actions.find(old, {"_id": 1})]
     if action_ids:
-        db.notifications.delete_many({"action_id": {"$in": action_ids}})
+        reminder_skips.delete_many(db, {"action_id": {"$in": action_ids}})
     counts = {
         "actions": db.actions.delete_many(old).deleted_count,
         "goals": db.goals.delete_many(old).deleted_count,

@@ -1,4 +1,5 @@
 from analytics import track
+from util import reminder_skips
 import datetime
 import json
 
@@ -71,7 +72,7 @@ def update_action_notification(user_id, action_id):
         expire_at = local_to_utc(end_of_day(last_day), tz) if last_day else END_OF_TIME
     now = utcnow()
 
-    updated_notification = get_db().notifications.find_one_and_update(
+    updated_notification = reminder_skips.collection(get_db()).find_one_and_update(
         {"user_id": user_id, "action_id": action_id},
         {
             "$set": {"mode": mode, "expire_at": expire_at, "last_modified_date": now},
@@ -112,7 +113,7 @@ def delete_action(user_id, action_id):
     if removed is None:
         return not_found("Action")
     record_lifecycle(get_db(), user_id, "action", action_id, "deleted")
-    get_db().notifications.delete_many({"action_id": action_id, "user_id": user_id})
+    reminder_skips.delete_many(get_db(), {"action_id": action_id, "user_id": user_id})
 
     return Action(**removed).to_json()
 

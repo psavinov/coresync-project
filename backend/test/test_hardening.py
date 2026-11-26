@@ -318,24 +318,24 @@ def test_notification_mode_is_validated(client, db, headers, payload):
 def test_stop_notification_without_dates_never_expires(client, db, headers):
     db.actions.insert_one(action_doc(start_date=None, end_date=None))
     client.patch("/users/u1/actions/a1/notifications", headers=headers, json={"mode": 2})
-    assert db.notifications.find_one({"action_id": "a1"})["expire_at"].year == 9999
+    assert db.reminder_skips.find_one({"action_id": "a1"})["expire_at"].year == 9999
 
 
 def test_deleting_action_removes_its_notifications(client, db, headers):
     db.actions.insert_one(action_doc())
-    db.notifications.insert_one({"_id": "n1", "user_id": "u1", "action_id": "a1", "mode": 1,
+    db.reminder_skips.insert_one({"_id": "n1", "user_id": "u1", "action_id": "a1", "mode": 1,
                                  "expire_at": datetime.datetime(2030, 1, 1)})
     client.delete("/users/u1/actions/a1", headers=headers)
-    assert db.notifications.count_documents({}) == 0
+    assert db.reminder_skips.count_documents({}) == 0
 
 
 def test_deleting_value_removes_its_actions(client, db, headers):
     db.values.insert_one(value_doc())
     db.actions.insert_one(action_doc())
-    db.notifications.insert_one({"_id": "n1", "user_id": "u1", "action_id": "a1", "mode": 1,
+    db.reminder_skips.insert_one({"_id": "n1", "user_id": "u1", "action_id": "a1", "mode": 1,
                                  "expire_at": datetime.datetime(2030, 1, 1)})
     assert client.delete("/users/u1/values/v1", headers=headers).status_code == 200
-    assert db.actions.count_documents({}) == 0 and db.notifications.count_documents({}) == 0
+    assert db.actions.count_documents({}) == 0 and db.reminder_skips.count_documents({}) == 0
 
 
 # --------------------------------------------------------------- indexes
@@ -353,7 +353,7 @@ def test_initial_migration_is_idempotent_and_reversible(db):
     m.up(db)                                   # second run: no error, no duplicates
     assert missing_indexes(db) == []
     m.down(db)
-    assert len(missing_indexes(db)) == len(INITIAL_INDEXES)
+    assert len(missing_indexes(db, INITIAL_INDEXES)) == len(INITIAL_INDEXES)
 
 
 def test_verify_indexes_logs_missing(caplog):

@@ -102,7 +102,15 @@ CHANGE_LOG_INDEXES = [
     ("entity_changes", [("at", ASCENDING)], {"expireAfterSeconds": 365 * 24 * 3600, "name": "ttl_entity_changes"}),
 ]
 
-EXPECTED_INDEXES = (INITIAL_INDEXES + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
+# 0015: `notifications` (reminder skips) renamed to `reminder_skips` (I-08.01); INITIAL_INDEXES keeps the old
+# name because migration 0001 created them there and the rename carries them over.
+REMINDER_SKIP_INDEXES = [
+    ("reminder_skips", [("user_id", ASCENDING), ("action_id", ASCENDING)], {"unique": True}),
+    ("reminder_skips", [("expire_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_expire_at"}),
+]
+
+EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notifications"] + REMINDER_SKIP_INDEXES
+                    + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
                     + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES + ACTION_LOG_INDEXES + CHANGE_LOG_INDEXES)
 
