@@ -177,3 +177,42 @@ def provisional_handle(name, rng=random):
     if base in RESERVED_HANDLES:
         base = "member"
     return f"{base}-{rng.randint(1000, 9999)}"
+
+
+# --- PATCH body (I-05.04): only user-editable fields; unknown keys are a validation error -----------------------
+
+class ShowPatch(_Strict):
+    values: Optional[bool] = None
+    goals_categories: Optional[bool] = None
+    life_stage: Optional[bool] = None
+    city: Optional[bool] = None
+    age_bracket: Optional[bool] = None
+    bio: Optional[bool] = None
+
+
+class SocialPatch(_Strict):
+    discoverable: Optional[bool] = None
+    invites_from: Optional[Literal[INVITES_FROM]] = None
+    show: Optional[ShowPatch] = None
+
+
+class NotifyPatch(_Strict):
+    invites: Optional[bool] = None
+    messages: Optional[bool] = None
+    email_digest: Optional[Literal[EMAIL_DIGEST]] = None
+
+
+class ProfilePatch(_Strict):
+    """`derived`, consent and the handle bookkeeping are never client-writable."""
+    display_name: Optional[DisplayName] = None
+    handle: Optional[Handle] = None
+    bio: Optional[str] = None
+    pronouns: Optional[str] = None
+    intents: Optional[list[Intent]] = None
+    life_stage: Optional[Literal[LIFE_STAGES]] = None
+    languages: Optional[list[LanguageCode]] = None
+    country: Optional[CountryCode] = None
+    city_id: Optional[CityId] = None
+    focus_areas_override: Optional[list[Key]] = None
+    social: Optional[SocialPatch] = None
+    notify: Optional[NotifyPatch] = None

@@ -89,11 +89,12 @@ def create_app(config_overrides=None):
     from suggestions.controller import bp as suggestions_bp
     from controller.action_log_controller import bp as action_log_bp
     from controller.unsubscribe_controller import bp as unsubscribe_bp
+    from controller.profile_controller import bp as profile_bp
 
     for blueprint in (auth_bp, user_bp, notification_bp, report_bp, value_bp,
                       action_bp, default_value_bp, goal_bp, health_bp, verification_bp,
                       password_reset_bp, account_bp, error_bp, consents_bp,
-                      analytics_bp, suggestions_bp, action_log_bp, unsubscribe_bp):
+                      analytics_bp, suggestions_bp, action_log_bp, unsubscribe_bp, profile_bp):
         app.register_blueprint(blueprint)
 
     if app.config.get("dev_mode"):
