@@ -10,6 +10,7 @@ from db.model.value import Value, ValueUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.archive import ACTIVE, archive_value, list_query, restore_group
+from util.change_log import record_changes, record_lifecycle
 from suggestions.links import template_problem
 from util.http import create_body, error, json_body, not_found
 from util.json_util import custom_json_util
@@ -57,10 +58,12 @@ def update_value(user_id, value_id):
         return problem
     if "title" in update and title_taken(user_id, update["title"], exclude_id=value_id):
         return error(400, DUPLICATE_TITLE, code="DUPLICATE_TITLE")
-    updated_value = get_db().values.find_one_and_update(
-        {"_id": value_id, "user_id": user_id}, {"$set": update}, return_document=ReturnDocument.AFTER)
-    if updated_value is None:
+    before = get_db().values.find_one_and_update(
+        {"_id": value_id, "user_id": user_id}, {"$set": update}, return_document=ReturnDocument.BEFORE)
+    if before is None:
         return not_found("Value")
+    record_changes(get_db(), user_id, "value", value_id, before, update)   # I-02.23
+    updated_value = {**before, **update}
 
     return Value(**updated_value).to_json()
 
@@ -76,6 +79,7 @@ def delete_value(user_id, value_id):
     removed = get_db().values.find_one_and_delete({"_id": value_id, "user_id": user_id})
     if removed is None:
         return not_found("Value")
+    record_lifecycle(get_db(), user_id, "value", value_id, "deleted")
 
     action_ids = [a["_id"] for a in get_db().actions.find({"value_id": value_id, "user_id": user_id}, {"_id": 1})]
     if action_ids:
@@ -104,6 +108,7 @@ def archive_value_route(user_id, value_id):
         return not_found("Value")
     if value.get("archived_at") is None:
         archive_value(get_db(), user_id, value_id)
+        record_lifecycle(get_db(), user_id, "value", value_id, "archived")
     return Value(**get_db().values.find_one({"_id": value_id})).to_json()
 
 
@@ -119,4 +124,5 @@ def restore_value_route(user_id, value_id):
         if title_taken(user_id, value["title"], exclude_id=value_id):
             return error(409, f"You already have another value called \"{value['title']}\". Rename it first.", code="DUPLICATE_TITLE")
         restore_group(get_db(), user_id, value.get("archive_group") or value_id)
+        record_lifecycle(get_db(), user_id, "value", value_id, "restored")
     return Value(**get_db().values.find_one({"_id": value_id})).to_json()

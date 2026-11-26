@@ -12,6 +12,7 @@ from db.model.notification import Notification, NotificationUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.archive import ACTIVE, list_query, restore_group
+from util.change_log import record_changes, record_lifecycle
 from suggestions.links import template_problem
 from util.http import create_body, error, json_body, not_found
 from util.json_util import custom_json_util
@@ -93,10 +94,12 @@ def update_action(user_id, action_id):
         return not_found("Action")
     Action(**{**existing, **update})  # BE-13: the resulting schedule must be valid as a whole
 
-    updated_action = get_db().actions.find_one_and_update(
-        {"_id": action_id, "user_id": user_id}, {"$set": update}, return_document=ReturnDocument.AFTER)
-    if updated_action is None:
+    before = get_db().actions.find_one_and_update(
+        {"_id": action_id, "user_id": user_id}, {"$set": update}, return_document=ReturnDocument.BEFORE)
+    if before is None:
         return not_found("Action")
+    record_changes(get_db(), user_id, "action", action_id, before, update)   # I-02.23
+    updated_action = {**before, **update}
 
     return Action(**updated_action).to_json()
 
@@ -108,6 +111,7 @@ def delete_action(user_id, action_id):
     removed = get_db().actions.find_one_and_delete({"_id": action_id, "user_id": user_id})
     if removed is None:
         return not_found("Action")
+    record_lifecycle(get_db(), user_id, "action", action_id, "deleted")
     get_db().notifications.delete_many({"action_id": action_id, "user_id": user_id})
 
     return Action(**removed).to_json()
@@ -133,6 +137,7 @@ def archive_action(user_id, action_id):
     if action.get("archived_at") is None:
         get_db().actions.update_one({"_id": action_id, "user_id": user_id},
                                     {"$set": {"archived_at": utcnow(), "archive_group": action_id}})
+        record_lifecycle(get_db(), user_id, "action", action_id, "archived")
     return Action(**get_db().actions.find_one({"_id": action_id})).to_json()
 
 
@@ -149,4 +154,5 @@ def restore_action(user_id, action_id):
                 {"_id": action["goal_id"], "user_id": user_id, **ACTIVE}):
             return error(409, "This action's goal is archived; restore the goal instead.", code="RESTORE_PARENT_FIRST")
         restore_group(get_db(), user_id, action_id)
+        record_lifecycle(get_db(), user_id, "action", action_id, "restored")
     return Action(**get_db().actions.find_one({"_id": action_id})).to_json()

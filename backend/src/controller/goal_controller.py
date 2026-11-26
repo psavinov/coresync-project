@@ -9,6 +9,7 @@ from db.model.goal import Goal, GoalUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.archive import ACTIVE, archive_goal, list_query, restore_group
+from util.change_log import record_changes, record_lifecycle
 from suggestions.links import template_problem
 from util.http import create_body, error, json_body, not_found
 from util.json_util import custom_json_util
@@ -61,10 +62,12 @@ def update_goal(user_id, goal_id):
     if update.get("achieved") is True:
         before = get_db().goals.find_one({"_id": goal_id, "user_id": user_id}, {"achieved": 1})
         was_achieved = bool(before and before.get("achieved"))
-    updated_goal = get_db().goals.find_one_and_update(
-        {"_id": goal_id, "user_id": user_id}, {"$set": update}, return_document=ReturnDocument.AFTER)
-    if updated_goal is None:
+    before = get_db().goals.find_one_and_update(
+        {"_id": goal_id, "user_id": user_id}, {"$set": update}, return_document=ReturnDocument.BEFORE)
+    if before is None:
         return not_found("Goal")
+    record_changes(get_db(), user_id, "goal", goal_id, before, update)   # I-02.23
+    updated_goal = {**before, **update}
 
     if update_children and "achieved" in update:
         cascade_achieved(user_id, goal_id, update["achieved"], update["last_modified_date"])
@@ -99,6 +102,7 @@ def delete_goal(user_id, goal_id):
     removed = get_db().goals.find_one_and_delete({"_id": goal_id, "user_id": user_id})
     if removed is None:
         return not_found("Goal")
+    record_lifecycle(get_db(), user_id, "goal", goal_id, "deleted")
 
     # BE-14: no orphaned actions/notifications.
     action_ids = [a["_id"] for a in get_db().actions.find({"goal_id": goal_id, "user_id": user_id}, {"_id": 1})]
@@ -128,6 +132,7 @@ def archive_goal_route(user_id, goal_id):
         return not_found("Goal")
     if goal.get("archived_at") is None:
         archive_goal(get_db(), user_id, goal_id)
+        record_lifecycle(get_db(), user_id, "goal", goal_id, "archived")
     return Goal(**get_db().goals.find_one({"_id": goal_id})).to_json()
 
 
@@ -150,4 +155,5 @@ def restore_goal_route(user_id, goal_id):
         if parent_id and not db.goals.find_one({"_id": parent_id, "user_id": user_id, **ACTIVE}):
             return error(409, "Restore the parent goal first.", code="RESTORE_PARENT_FIRST")
         restore_group(db, user_id, goal_id)
+        record_lifecycle(db, user_id, "goal", goal_id, "restored")
     return Goal(**db.goals.find_one({"_id": goal_id})).to_json()

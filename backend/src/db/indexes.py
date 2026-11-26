@@ -95,9 +95,16 @@ ACTION_LOG_INDEXES = [
     ("action_logs", [("user_id", ASCENDING), ("occurrence_date", ASCENDING)], {"name": "user_occurrence"}),
 ]
 
+# 0014: change log (I-02.23): history per entity; entries expire after a year
+CHANGE_LOG_INDEXES = [
+    ("entity_changes", [("user_id", ASCENDING), ("entity_type", ASCENDING), ("entity_id", ASCENDING), ("at", ASCENDING)],
+     {"name": "user_entity_at"}),
+    ("entity_changes", [("at", ASCENDING)], {"expireAfterSeconds": 365 * 24 * 3600, "name": "ttl_entity_changes"}),
+]
+
 EXPECTED_INDEXES = (INITIAL_INDEXES + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
-                    + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES + ACTION_LOG_INDEXES)
+                    + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES + ACTION_LOG_INDEXES + CHANGE_LOG_INDEXES)
 
 
 def create_indexes(db, specs):
