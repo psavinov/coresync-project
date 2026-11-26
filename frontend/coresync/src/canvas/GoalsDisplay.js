@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import Accordion from 'react-bootstrap/Accordion';
 import GoalCard from './GoalCard';
 import Alert from 'react-bootstrap/Alert';
@@ -14,6 +15,7 @@ import Illustration from '../illustrations/Illustration';
 
 
 function GoalsDisplay ({ value, goals, addGoal, updateGoal, setSelectedGoal, selectedGoal, deleteGoal, actions, addAction, updateAction, deleteAction}) {
+  const { t } = useTranslation('canvas');
     const [rootGoals, setRootGoals] = useState(goals.filter(goal => !goal.parent_goal_id));
     const randomGoalQuote = useStableRandom(getRandomGoalQuote);
     const [openEditGoal, setOpenEditGoal] = useState(false);
@@ -30,7 +32,7 @@ function GoalsDisplay ({ value, goals, addGoal, updateGoal, setSelectedGoal, sel
                 id="hide-achieved-switch"
                 className="my-2 text-justify"
                 checked={hideAchieved}
-                label="Hide achieved goals"
+                label={t('goal.hide_achieved')}
                 onChange={(event) => setHideAchieved(event.target.checked)}
             />
             {(rootGoals.length > 0) && (
@@ -64,7 +66,7 @@ function GoalsDisplay ({ value, goals, addGoal, updateGoal, setSelectedGoal, sel
                 <div className="d-flex flex-column align-items-center h-100">
                     <Illustration name="goals" className="mb-3" />
                     <Alert variant="warning" className="m-0 align-self-center">
-                        <Icon name="alert" className="me-2" /> No goals found for this value, you can <span className="alert-link btn-link" {...clickable(() => setOpenEditGoal(true))}>create one</span>!
+                        <Icon name="alert" className="me-2" /> {t('goal.empty')} <span className="alert-link btn-link" {...clickable(() => setOpenEditGoal(true))}>{t('goal.empty_cta')}</span>
                     </Alert>
 
                     <figure className="text-center m-auto">

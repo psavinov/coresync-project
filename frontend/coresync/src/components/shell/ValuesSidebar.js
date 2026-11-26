@@ -3,6 +3,7 @@ import Icon from '../common/Icon';
 import { useTheme } from '../../theme/ThemeContext';
 import { valueColorVars } from '../../theme/valuePalette';
 import styles from './Shell.module.css';
+import { useTranslation } from 'react-i18next';
 
 export const SIDEBAR_KEY = 'coresync.sidebar';
 /** Rail and expanded widths in px; CanvasRoute reserves this much of the canvas on desktop. */
@@ -22,14 +23,15 @@ export function storeSidebarOpen(open) {
  */
 export default function ValuesSidebar({ values, activeValueId, open, onToggle }) {
   const { resolved: theme } = useTheme();
-  const toggleLabel = open ? 'Collapse values sidebar' : 'Expand values sidebar';
+  const { t } = useTranslation();
+  const toggleLabel = open ? t('sidebar.collapse') : t('sidebar.expand');
   return (
-    <nav id="values-sidebar" className={`${styles.sidebar} ${open ? styles.sidebarOpen : ''} d-none d-lg-flex`} aria-label="Your values">
+    <nav id="values-sidebar" className={`${styles.sidebar} ${open ? styles.sidebarOpen : ''} d-none d-lg-flex`} aria-label={t('sidebar.label')}>
       <button type="button" className={styles.sidebarToggle} onClick={() => onToggle(!open)}
         aria-expanded={open} aria-controls="values-sidebar-list" aria-label={toggleLabel} title={toggleLabel}>
         <Icon name={open ? 'sidebar-close' : 'sidebar-open'} />
       </button>
-      {open && <h2 className={styles.sidebarHeading}>Values</h2>}
+      {open && <h2 className={styles.sidebarHeading}>{t('sidebar.heading')}</h2>}
       <ul id="values-sidebar-list" className={styles.sidebarList}>
         {values.map((value) => {
           const active = value._id === activeValueId;
@@ -45,7 +47,7 @@ export default function ValuesSidebar({ values, activeValueId, open, onToggle })
           );
         })}
       </ul>
-      {open && !values.length && <p className={styles.sidebarEmpty}>No values yet</p>}
+      {open && !values.length && <p className={styles.sidebarEmpty}>{t('sidebar.empty')}</p>}
     </nav>
   );
 }

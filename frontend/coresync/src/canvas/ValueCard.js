@@ -1,4 +1,5 @@
 import { useState, useCallback, memo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { contrastColorStyle, iconMouseOverConstrastColor } from '../util/colorUtil';
 import { Row, Col } from 'react-bootstrap';
 import ValueEditor from './ValueEditor';
@@ -17,14 +18,15 @@ const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValu
   const [openEditValue, setOpenEditValue] = useState(false);
   const { profile } = useAuth();
   const toast = useToast();
+  const { t } = useTranslation('canvas');
 
   // Soft delete with Undo (I-04.06): no "are you sure?", the toast offers Undo for 10 s instead.
   const handleDelete = useCallback(() => {
     deleteValue(profile._id, value._id, profile.token, (response, undo) => {
       setSelectedValue(null);
-      toast.undoable(`Deleted '${value.title}' and its goals.`, undo);
-    }, (error) => toast.error(error, 'An error occurred while deleting the value.'));
-  }, [value, profile, deleteValue, setSelectedValue, toast]);
+      toast.undoable(t('value.deleted', { title: value.title }), undo);
+    }, (error) => toast.error(error, t('value.delete_failed')));
+  }, [value, profile, deleteValue, setSelectedValue, toast, t]);
 
   const handleOpenEditValue = useCallback(() => {
     setOpenEditValue(true);
@@ -73,7 +75,7 @@ const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValu
       </div>
       <div className={styles.canvasNodeBody}>
         <div className={styles.canvasNodeInnerText} style={contrastStyle}>
-          {goalsCount || 0} goal(s) <Icon name="arrow-out" className="open-goals-handler" style={contrastStyle} onMouseOver={iconMouseOverConstrastColor} onMouseOut={iconMouseOverConstrastColor} {...clickable(handleOpenGoals, `Show goals for ${value.title}`)} />
+          {t('value.card.goals', { count: goalsCount || 0 })} <Icon name="arrow-out" className="open-goals-handler" style={contrastStyle} onMouseOver={iconMouseOverConstrastColor} onMouseOut={iconMouseOverConstrastColor} {...clickable(handleOpenGoals, t('value.card.show_goals', { title: value.title }))} />
         </div>
         <Row>
           <Col className="col-6">
@@ -82,15 +84,15 @@ const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValu
             </div>
           </Col>
           <Col className={`d-flex align-items-end flex-row-reverse font-monospace ${styles.nodeActionsRow}`}>
-            <OverlayTrigger delay={500} overlay={<Tooltip id={`${value._id}_delete_v_tt`}>Delete value</Tooltip>}>
+            <OverlayTrigger delay={500} overlay={<Tooltip id={`${value._id}_delete_v_tt`}>{t('value.card.delete')}</Tooltip>}>
               <Icon name="trash" className={`${styles.nodeActionIcon} me-1 open-goals-handler`}
                 style={actionColorStyle}
-                {...clickable(handleDelete, `Delete value ${value.title}`)} />
+                {...clickable(handleDelete, t('value.card.delete_named', { title: value.title }))} />
             </OverlayTrigger>
-            <OverlayTrigger delay={500} overlay={<Tooltip id={`${value._id}_edit_v_tt`}>Edit value</Tooltip>}>
+            <OverlayTrigger delay={500} overlay={<Tooltip id={`${value._id}_edit_v_tt`}>{t('value.card.edit')}</Tooltip>}>
               <Icon name="edit" className={`${styles.nodeActionIcon} me-1 open-goals-handler`}
                 style={actionColorStyle}
-                {...clickable(handleOpenEditValue, `Edit value ${value.title}`)} />
+                {...clickable(handleOpenEditValue, t('value.card.edit_named', { title: value.title }))} />
             </OverlayTrigger>
 
           </Col>

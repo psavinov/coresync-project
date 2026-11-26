@@ -101,9 +101,9 @@ describe('CanvasToolbar edge cases', () => {
   test('"Add goal" creates a root goal for the selected value', () => {
     const p = props();
     render(<CanvasToolbar {...p} />);
-    userEvent.click(screen.getByText('Actions...'));
+    userEvent.click(screen.getByText('Add ▾'));
     userEvent.click(screen.getByText('Add goal'));
-    userEvent.type(screen.getByPlaceholderText('Enter your goal here...'), 'Root');
+    userEvent.type(screen.getByPlaceholderText('Describe your goal…'), 'Root');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(p.addGoal.mock.calls[0][1]).toEqual(expect.objectContaining({ title: 'Root', value_id: 'v1' }));
     expect(p.addGoal.mock.calls[0][1]).not.toHaveProperty('parent_goal_id');
@@ -113,10 +113,10 @@ describe('CanvasToolbar edge cases', () => {
     const p = props({ openGoals: false });
     p.addValue.mockImplementation((u, d, t, ok) => ok({ ...VALUE, _id: 'new' }));
     render(<CanvasToolbar {...p} />);
-    userEvent.click(screen.getByText('Actions...'));
+    userEvent.click(screen.getByText('Add ▾'));
     userEvent.click(screen.getByText('Add value'));
     userEvent.click(screen.getByText('Add your own'));
-    userEvent.type(screen.getByPlaceholderText('Enter your custom value title...'), 'New one');
+    userEvent.type(screen.getByPlaceholderText('Name your value…'), 'New one');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(p.setSelectedValue).toHaveBeenCalledWith(expect.objectContaining({ _id: 'new' }));
     expect(p.setOpenGoals).toHaveBeenCalledWith(false);

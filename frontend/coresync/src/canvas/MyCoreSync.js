@@ -10,6 +10,7 @@ import ValuesDisplay from "./ValuesDisplay";
 import Alert from 'react-bootstrap/Alert';
 import Icon from '../components/common/Icon';
 import Reveal from '../components/common/Reveal';
+import { useTranslation } from 'react-i18next';
 import styles from './canvas.module.css';
 
 
@@ -22,6 +23,7 @@ const MyCoreSync = memo(function MyCoreSync({
   setOpenCanvas, routeValueId, routeGoalId, onOpenGoals, reportOpen, onReportOpenChange, reservedWidth = 0, addRequest,
 }) {
   const { profile } = useAuth();
+  const { t } = useTranslation('canvas');
 
   const {
     values, goals, actions,
@@ -61,7 +63,7 @@ const MyCoreSync = memo(function MyCoreSync({
   const token = profile?.token;
   useEffect(() => {
     if (!userId || !token) return;
-    const onError = (error) => setLoadError(error?.message || "Unable to load your CoreSync data, please try again later.");
+    const onError = (error) => setLoadError(error?.message || t('load_failed'));
     getValues(userId, token, () => {}, onError);
     getGoals(userId, token, () => {}, onError);
     getActions(userId, token, () => {}, onError);

@@ -1,6 +1,7 @@
 import Dropdown from 'react-bootstrap/Dropdown';
 import ToolbarBreadcrumb from './ToolbarBreadcrumb';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import ValueEditor from './ValueEditor';
 import GoalEditor from './GoalEditor';
@@ -14,6 +15,7 @@ function CanvasToolbar({
     setSelectedValue, setSelectedGoal, values, addValue,
     goals, addGoal, updateGoal, reportOpen, onReportOpenChange, addRequest,
   }) {
+  const { t } = useTranslation('canvas');
   const [openValueModal, setOpenValueModal] = useState(false);
   const [openGoalModal, setOpenGoalModal] = useState(false);
   const [parentGoalId, setParentGoalId] = useState(null);
@@ -53,24 +55,24 @@ function CanvasToolbar({
 
           <Dropdown className="ms-2">
             <Dropdown.Toggle variant="light" id="dropdown-basic" className={styles.toolbarButton}>
-              <div className={`${styles.toolbarButtonText} align-text-bottom d-inline-block text-truncate`}>Actions...</div>
+              <div className={`${styles.toolbarButtonText} align-text-bottom d-inline-block text-truncate`}>{t('toolbar.add_menu')}</div>
             </Dropdown.Toggle>
 
             <Dropdown.Menu>
-              <Dropdown.Item onClick={() => setOpenValueModal(true)}><Icon name="heart" filled className="me-2" />Add value</Dropdown.Item>
+              <Dropdown.Item onClick={() => setOpenValueModal(true)}><Icon name="heart" filled className="me-2" />{t('toolbar.add_value')}</Dropdown.Item>
               {selectedValue && (
                 <>
                 {!openGoals && (
-                  <Dropdown.Item onClick={() => setOpenGoals(true)}><Icon name="goals" className="me-2" />Show goals</Dropdown.Item>
+                  <Dropdown.Item onClick={() => setOpenGoals(true)}><Icon name="goals" className="me-2" />{t('toolbar.show_goals')}</Dropdown.Item>
                 )}
 
                 {openGoals && (
                   <>
-                    <Dropdown.Item onClick={() => handleAdd()}><Icon name="flag" filled className="me-2" />Add goal</Dropdown.Item>
+                    <Dropdown.Item onClick={() => handleAdd()}><Icon name="flag" filled className="me-2" />{t('toolbar.add_goal')}</Dropdown.Item>
                     {
                       selectedGoal && (
                         <>
-                          <Dropdown.Item onClick={() => handleAddChild()}><Icon name="sub-goal" className="me-2" />Add child goal</Dropdown.Item>
+                          <Dropdown.Item onClick={() => handleAddChild()}><Icon name="sub-goal" className="me-2" />{t('toolbar.add_sub_goal')}</Dropdown.Item>
                         </>
                       )
                     }
@@ -81,7 +83,7 @@ function CanvasToolbar({
             </Dropdown.Menu>
           </Dropdown>
           <Button className="ms-2 text-truncate" variant="success" onClick={() => setOpenReport(true)}>
-            <Icon name="report" className="me-2" />My CoreSync Report
+            <Icon name="report" className="me-2" />{t('toolbar.report')}
           </Button>
       </div>
 

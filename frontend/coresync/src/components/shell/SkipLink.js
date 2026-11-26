@@ -1,4 +1,5 @@
 import styles from './Shell.module.css';
+import { useTranslation } from 'react-i18next';
 
 export const MAIN_ID = 'content';
 
@@ -7,6 +8,7 @@ export const MAIN_ID = 'content';
  * to <main> itself, so the next Tab starts inside the content.
  */
 export default function SkipLink() {
+  const { t } = useTranslation();
   const skip = (event) => {
     const main = document.getElementById(MAIN_ID);
     if (!main) return;
@@ -14,5 +16,5 @@ export default function SkipLink() {
     main.focus();
     main.scrollIntoView?.({ block: 'start' });
   };
-  return <a href={`#${MAIN_ID}`} className={`${styles.skipLink} visually-hidden-focusable`} onClick={skip}>Skip to content</a>;
+  return <a href={`#${MAIN_ID}`} className={`${styles.skipLink} visually-hidden-focusable`} onClick={skip}>{t('app.skip_to_content')}</a>;
 }

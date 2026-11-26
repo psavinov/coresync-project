@@ -17,6 +17,7 @@ import { CORESYNC_URL } from "../util/constants/common";
 import EditorSurface from "../components/common/EditorSurface";
 import FieldHelp from "../components/common/FieldHelp";
 import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/FormErrors";
+import { useTranslation } from "react-i18next";
 import Icon from '../components/common/Icon';
 import { useToast } from '../components/feedback/FeedbackProvider';
 
@@ -65,11 +66,11 @@ const getGoogleCalendars = (accessToken, successCallback, errorCallback) => {
 
 // Keys are the backend's canonical rule names (FE-02, backend BE-11).
 export const RECURRENCE_RULES = {
-  daily: { label: 'Daily', rrule: 'RRULE:FREQ=DAILY' },
-  weekly: { label: 'Weekly', rrule: 'RRULE:FREQ=WEEKLY' },
-  'bi-weekly': { label: 'Bi-weekly', rrule: 'RRULE:FREQ=WEEKLY;INTERVAL=2' },
-  monthly: { label: 'Monthly', rrule: 'RRULE:FREQ=MONTHLY' },
-  yearly: { label: 'Yearly', rrule: 'RRULE:FREQ=YEARLY' },
+  daily: { rrule: 'RRULE:FREQ=DAILY' },
+  weekly: { rrule: 'RRULE:FREQ=WEEKLY' },
+  'bi-weekly': { rrule: 'RRULE:FREQ=WEEKLY;INTERVAL=2' },
+  monthly: { rrule: 'RRULE:FREQ=MONTHLY' },
+  yearly: { rrule: 'RRULE:FREQ=YEARLY' },
 };
 
 const RULE_ALIASES = { biweekly: 'bi-weekly', biWeekly: 'bi-weekly', bi_weekly: 'bi-weekly' };
@@ -81,6 +82,8 @@ export function normalizeRepeatRule(rule) {
 
 function ActionEditor({value, goal, setOpen, type, addAction, updateAction, action }) {
   const { profile } = useAuth();
+  const { t } = useTranslation('canvas');
+  const { t: tc } = useTranslation();
   const toast = useToast();
 
   const [loading, setLoading] = useState(false);
@@ -102,11 +105,11 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
 
   // I-04.12: inline validation (was: Save disabled with no reason given).
   const problems = [
-    !startDate && { field: 'startDate', message: 'Choose a date.' },
-    !startTime && { field: 'start-time', message: 'Choose a start time.' },
-    repeat && !endDate && { field: 'endDate', message: 'Choose an end date for the repeating reminder.' },
-    repeat && !endTime && { field: 'end-time', message: 'Choose an end time.' },
-    !(summary || '').trim() && { field: 'summary', message: 'Describe the action.' },
+    !startDate && { field: 'startDate', message: t('action.editor.date_required') },
+    !startTime && { field: 'start-time', message: t('action.editor.start_time_required') },
+    repeat && !endDate && { field: 'endDate', message: t('action.editor.end_date_required') },
+    repeat && !endTime && { field: 'end-time', message: t('action.editor.end_time_required') },
+    !(summary || '').trim() && { field: 'summary', message: t('action.editor.summary_required') },
   ].filter(Boolean);
   const validation = useFieldErrors(problems);
 
@@ -198,12 +201,12 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
         addGoogleCalendarEvent(
           accessToken, calendarId, event, sendNotification,
           () => {
-            toast.success("Action reminder successfully added to your Google Calendar!");
+            toast.success(t('action.editor.google_added'));
             setLoading(false);
             setOpen(false);
           },
           () => {
-            toast.warning("Action reminder added successfully, but there was an error adding it to your Google Calendar.");
+            toast.warning(t('action.editor.google_partial'));
             setLoading(false);
             setOpen(false);
           }
@@ -218,14 +221,14 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
       addAction(profile._id, actionData, profile.token,
         successCallback,
         (error) => {
-          setErrorMessage(error?.message || "Unable to add action reminder, please try again later.");
+          setErrorMessage(error?.message || t('action.editor.create_failed'));
           setLoading(false);
       });
     } else {
       updateAction(profile._id, action._id, actionData, profile.token,
         successCallback,
         (error) => {
-          setErrorMessage(error?.message || "Unable to update action reminder, please try again later.");
+          setErrorMessage(error?.message || t('action.editor.update_failed'));
           setLoading(false);
       });
     }
@@ -242,11 +245,11 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
         setLoading(false);
       }, () => {
         setLoading(false);
-        setErrorMessage("Unable to get Google calendars, please try again later.");
+        setErrorMessage(t('action.editor.google_list_failed'));
       });
     },
     onError: () => {
-      setErrorMessage("Unable to get Google calendars, please try again later.");
+      setErrorMessage(t('action.editor.google_list_failed'));
     }
   });
 
@@ -267,12 +270,12 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
       {loading && (
         <div className="spinner-overlay d-flex">
           <Spinner animation="border" role="status" className="loading-spinner">
-            <span className="visually-hidden">Loading...</span>
+            <span className="visually-hidden">{tc('app.loading')}</span>
           </Spinner>
         </div>
       )}
       <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>
-        <Modal.Title as="h2" id="action-editor-title" className="h4 text-truncate">{action ? action.summary : "Add action reminder"}</Modal.Title>
+        <Modal.Title as="h2" id="action-editor-title" className="h4 text-truncate">{action ? action.summary : t('action.editor.title_new')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <ErrorSummary problems={validation.summary} />
@@ -285,7 +288,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
           <Form className="w-90 " onSubmit={(event) => event.preventDefault()}>
             <Row>
               <Col className="text-justify mt-3 row pe-0">
-                <label htmlFor="startDate" className="form-label">{repeat ? "Start date" : "Date"}</label>
+                <label htmlFor="startDate" className="form-label">{repeat ? t('action.editor.start_date') : t('action.editor.date')}</label>
                 <Col className="w-md-70 w-sm-50">
                   <OverlayTrigger trigger="click" placement="bottom" overlay={startDatePopover} show={startDatePicker}>
                     <input id="startDate" type="text" className="form-control" {...validation.fieldProps('startDate')} value={formatDisplayDate(startDate || new Date())} onClick={() => setStartDatePicker(true)} readOnly={true}/>
@@ -296,7 +299,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                   <input
                     id="start-time"
                     type="time"
-                    aria-label="Start time"
+                    aria-label={t('action.editor.start_time')}
                     className={`form-control ${validation.invalid('start-time') ? 'is-invalid' : ''}`}
                     value={startTime}
                     onChange={(event) => setStartTime(event.target.value)}
@@ -313,20 +316,20 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                   id="repeat-switch"
                   className={`mt-3 ${!repeat ? "mb-3" : ""}`}
                   checked={repeat}
-                  label="Repeat this action reminder"
+                  label={t('action.editor.repeat_toggle')}
                   onChange={(event) => setRepeat(event.target.checked)}
                 />
                 {repeat && (
                   <>
-                    <Form.Label htmlFor="repeat-rule" className="mt-2 mb-1">Repeat</Form.Label>
+                    <Form.Label htmlFor="repeat-rule" className="mt-2 mb-1">{t('action.editor.repeat')}</Form.Label>
                     <Form.Select id="repeat-rule" value={repeatRule} onChange={(event) => setRepeatRule(event.target.value)}>
-                      {Object.entries(RECURRENCE_RULES).map(([id, rule]) => (
-                        <option key={id} value={id}>{rule.label}</option>
+                      {Object.keys(RECURRENCE_RULES).map((id) => (
+                        <option key={id} value={id}>{t(`action.repeat.${id}`)}</option>
                       ))}
                     </Form.Select>
 
                     <Row className="pe-0">
-                      <label htmlFor="endDate" className="form-label mt-2">End date</label>
+                      <label htmlFor="endDate" className="form-label mt-2">{t('action.editor.end_date')}</label>
                       <Col className="w-md-70 w-sm-50">
                         <OverlayTrigger trigger="click" placement="bottom" overlay={endDatePopover} show={endDatePicker}>
                           <input id="endDate" type="text" className="form-control mb-3" {...validation.fieldProps('endDate')} value={formatDisplayDate(endDate || new Date())} onClick={() => setEndDatePicker(true)} readOnly={true}/>
@@ -337,7 +340,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                         <input
                           id="end-time"
                           type="time"
-                          aria-label="End time"
+                          aria-label={t('action.editor.end_time')}
                           className={`form-control ${validation.invalid('end-time') ? 'is-invalid' : ''}`}
                           value={endTime}
                           onChange={(event) => setEndTime(event.target.value)}
@@ -353,22 +356,20 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
             </Row>
             <Row>
                 <Col className="text-justify">
-                  <label htmlFor="summary" className="form-label">Summary</label>
+                  <label htmlFor="summary" className="form-label">{t('action.editor.summary')}</label>
                   <Form.Control
                     as="textarea"
                     rows={2}
                     id="summary"
                     isInvalid={validation.invalid('summary')}
                     {...validation.fieldProps('summary', 'summaryHelpBlock')}
-                    placeholder="Describe the action..."
+                    placeholder={t('action.editor.summary_placeholder')}
                     value={summary}
                     onChange={(event) => setSummary(event.target.value)}
                     style={{resize: "none"}}
                   />
                   <FieldError id={validation.errorId('summary')}>{validation.messageFor('summary')}</FieldError>
-                  <FieldHelp id="summaryHelpBlock">
-                    Please provide a short description of the action reminder. By default it includes your target criteria, but feel free to specify any details which you think are important for this action.
-                  </FieldHelp>
+                  <FieldHelp id="summaryHelpBlock">{t('action.editor.summary_help')}</FieldHelp>
                 </Col>
             </Row>
             <Row className="text-justify mt-2 mb-2">
@@ -378,7 +379,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                   id="gcal-switch"
                   className=""
                   checked={addToGoogleCalendar}
-                  label="Add to my Google Calendar"
+                  label={t('action.editor.google')}
                   onChange={(event) => setAddToGoogleCalendar(event.target.checked)}
                   disabled={!!action}
                 />
@@ -389,9 +390,9 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
             {addToGoogleCalendar && accessToken && googleCalendars.length > 0 && (
               <Row>
                 <Col>
-                  <Form.Label htmlFor="google-calendar" className="mb-1">Google Calendar</Form.Label>
+                  <Form.Label htmlFor="google-calendar" className="mb-1">{t('action.editor.google_calendar')}</Form.Label>
                   <Form.Select id="google-calendar" onChange={(event) => setCalendarId(event.target.value)}>
-                    <option value="">Choose your calendar...</option>
+                    <option value="">{t('action.editor.google_calendar_placeholder')}</option>
                     {googleCalendars.map((calendar) => (
                       <option key={calendar.id} value={calendar.id}>{calendar.name}</option>
                     ))}
@@ -407,7 +408,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                   id="notify-switch"
                   className="mt-2"
                   checked={sendNotification}
-                  label="Notify me"
+                  label={t('action.editor.notify')}
                   onChange={(event) => setSendNotification(event.target.checked)}
                 />
               </Col>
@@ -416,8 +417,8 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
         </div>
       </Modal.Body>
       <Modal.Footer>
-        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>Close</Button>
-        <Button variant="primary" onClick={handleSave} disabled={loading}>Save</Button>
+        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>{tc('action.close')}</Button>
+        <Button variant="primary" onClick={handleSave} disabled={loading}>{tc('action.save')}</Button>
       </Modal.Footer>
     </EditorSurface>
   );

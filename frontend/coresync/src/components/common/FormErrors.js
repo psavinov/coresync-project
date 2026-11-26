@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import Alert from 'react-bootstrap/Alert';
+import { useTranslation } from 'react-i18next';
 
 /**
  * Inline validation (I-04.12, WCAG 1.3.1 / 3.3.1 / 4.1.3).
@@ -59,6 +60,7 @@ export function FieldError({ id, children }) {
 
 /** After a failed Save: "Please fix …" with a link to each field. Announced (role=alert). */
 export function ErrorSummary({ problems }) {
+  const { t } = useTranslation();
   if (!problems.length) return null;
   const focus = (event, field) => {
     event.preventDefault();
@@ -67,7 +69,7 @@ export function ErrorSummary({ problems }) {
   return (
     <Alert variant="danger" role="alert" className="error-summary">
       <p className="mb-1 fw-semibold">
-        {problems.length === 1 ? 'Please fix this problem:' : `Please fix these ${problems.length} problems:`}
+        {t('form.errors', { count: problems.length })}
       </p>
       <ul className="mb-0">
         {problems.map((p) => (

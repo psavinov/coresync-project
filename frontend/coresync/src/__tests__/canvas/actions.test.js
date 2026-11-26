@@ -37,13 +37,13 @@ describe('ActionEditor', () => {
   test('defaults the summary to the goal target text', () => {
     renderEditor();
     expect(screen.getByDisplayValue('once a month')).toBeInTheDocument();
-    expect(screen.getByText('Add action reminder')).toBeInTheDocument();
+    expect(screen.getByText('New action')).toBeInTheDocument();
   });
 
   test('creates a repeating action with an end date', () => {
     const { props } = renderEditor();
     props.addAction.mockImplementation((u, d, t, ok) => ok({ _id: 'new', ...d }));
-    userEvent.click(screen.getByLabelText('Repeat this action reminder'));
+    userEvent.click(screen.getByLabelText('Repeat this action'));
     userEvent.selectOptions(screen.getByLabelText('Repeat'), 'weekly');
     userEvent.click(document.getElementById('endDate'));
     pickDay('20');
@@ -61,7 +61,7 @@ describe('ActionEditor', () => {
     const { props } = renderEditor();
     userEvent.click(document.getElementById('startDate'));
     pickDay('15');
-    userEvent.click(screen.getByLabelText('Repeat this action reminder'));
+    userEvent.click(screen.getByLabelText('Repeat this action'));
     userEvent.click(document.getElementById('endDate'));
     pickDay('25');
     save();
@@ -83,10 +83,10 @@ describe('ActionEditor', () => {
 
   test('repeating actions require an end date', () => {
     const { props } = renderEditor();
-    userEvent.click(screen.getByLabelText('Repeat this action reminder'));
+    userEvent.click(screen.getByLabelText('Repeat this action'));
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(props.addAction).not.toHaveBeenCalled();
-    expect(screen.getByRole('alert')).toHaveTextContent('Choose an end date for the repeating reminder.');
+    expect(screen.getByRole('alert')).toHaveTextContent('Choose an end date for the repeating action.');
   });
 
   test('edit mode updates the existing action', () => {
@@ -94,7 +94,7 @@ describe('ActionEditor', () => {
     const { props } = renderEditor({ action });
     props.updateAction.mockImplementation((u, id, d, t, ok) => ok(d));
     expect(screen.getByLabelText('Add to my Google Calendar')).toBeDisabled();
-    expect(screen.getByLabelText('Repeat this action reminder')).toBeChecked();
+    expect(screen.getByLabelText('Repeat this action')).toBeChecked();
     save();
     expect(props.updateAction).toHaveBeenCalledWith('u1', 'a1', expect.objectContaining({ summary: 'Call mom', repeat: true, repeat_rule: 'weekly' }), 'jwt-token', expect.any(Function), expect.any(Function));
     expect(props.setOpen).toHaveBeenCalledWith(false);
@@ -138,7 +138,7 @@ describe('ActionEditor', () => {
     expect(new Date(event.end.dateTime) - new Date(event.start.dateTime)).toBe(60 * 60 * 1000);
     expect(event.recurrence).toEqual([]);
     expect(event.attendees).toEqual([{ email: 'ada@example.com' }]);
-    expect(screen.getByText('Action reminder successfully added to your Google Calendar!')).toBeInTheDocument();
+    expect(screen.getByText('Action added to your Google Calendar.')).toBeInTheDocument();
   });
 
   test('[FE-02] recurring Google events: UNTIL in UTC, occurrence ends at the chosen end time', async () => {
@@ -148,7 +148,7 @@ describe('ActionEditor', () => {
       .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({}) });
     const { props } = renderEditor();
     props.addAction.mockImplementation((u, d, t, ok) => ok(d));
-    userEvent.click(screen.getByLabelText('Repeat this action reminder'));
+    userEvent.click(screen.getByLabelText('Repeat this action'));
     userEvent.selectOptions(screen.getByLabelText('Repeat'), 'weekly');
     userEvent.click(document.getElementById('endDate'));
     pickDay('20');
@@ -175,7 +175,7 @@ describe('ActionEditor', () => {
     userEvent.click(screen.getByLabelText('Add to my Google Calendar'));
     await act(async () => { trigger.options.onSuccess({ access_token: 'gat' }); await flushMicrotasks(); });
     await act(async () => { save(); await flushMicrotasks(); });
-    expect(screen.getByText('Action reminder added successfully, but there was an error adding it to your Google Calendar.')).toBeInTheDocument();
+    expect(screen.getByText("Action saved, but we couldn't add it to your Google Calendar.")).toBeInTheDocument();
     expect(props.setOpen).toHaveBeenCalledWith(false);
   });
 
@@ -184,7 +184,7 @@ describe('ActionEditor', () => {
     renderEditor();
     userEvent.click(screen.getByLabelText('Add to my Google Calendar'));
     act(() => trigger.options.onError());
-    expect(screen.getByText('Unable to get Google calendars, please try again later.')).toBeInTheDocument();
+    expect(screen.getByText("We couldn't load your Google calendars. Please try again later.")).toBeInTheDocument();
   });
 
   test('[FE-01] a one-off action keeps the chosen start time (dates are never mutated)', () => {
@@ -196,7 +196,7 @@ describe('ActionEditor', () => {
 
   test('[FE-02] "Bi-weekly" is saved as the backend rule "bi-weekly"', () => {
     const { props } = renderEditor();
-    userEvent.click(screen.getByLabelText('Repeat this action reminder'));
+    userEvent.click(screen.getByLabelText('Repeat this action'));
     userEvent.selectOptions(screen.getByLabelText('Repeat'), 'bi-weekly');
     userEvent.click(document.getElementById('endDate'));
     pickDay('20');
@@ -219,16 +219,16 @@ describe('ActionsDisplay', () => {
 
   test('empty state offers to create an action', () => {
     renderDisplay();
-    expect(screen.getByText(/You don't have any actions for the "Weekly dinner" goal/)).toBeInTheDocument();
-    userEvent.click(screen.getByText('create one'));
-    expect(screen.getByText('Add action reminder')).toBeInTheDocument();
+    expect(screen.getByText(/No actions for 'Weekly dinner' yet/)).toBeInTheDocument();
+    userEvent.click(screen.getByText('Create one and start moving!'));
+    expect(screen.getByText('New action')).toBeInTheDocument();
   });
 
   test('lists actions with dates and repeat info', () => {
     renderDisplay({ actions: [ACTION, { ...ACTION, _id: 'a2', summary: 'Gym', repeat: true, repeat_rule: 'weekly', end_date: '2024-06-01T10:00:00' }] });
     expect(screen.getByText('Call mom')).toBeInTheDocument();
     expect(screen.getByText('05/10/2024 09:00')).toBeInTheDocument();
-    expect(screen.getByText(/\(repeat weekly\)/)).toBeInTheDocument();
+    expect(screen.getByText(/\(repeats weekly\)/)).toBeInTheDocument();
     expect(screen.getByText(/Family/)).toBeInTheDocument();
   });
 
@@ -241,7 +241,7 @@ describe('ActionsDisplay', () => {
   test('add button opens a blank editor', () => {
     renderDisplay({ actions: [ACTION] });
     userEvent.click(document.querySelector('.cs-icon-calendar-plus').closest('button'));
-    expect(screen.getByText('Add action reminder')).toBeInTheDocument();
+    expect(screen.getByText('New action')).toBeInTheDocument();
   });
 
   test('delete is soft with Undo; errors are shown (I-04.06)', async () => {

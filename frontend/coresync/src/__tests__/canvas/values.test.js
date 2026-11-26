@@ -40,7 +40,7 @@ describe('ValueCard', () => {
     const { container } = renderCard();
     expect(screen.getByText('Family')).toBeInTheDocument();
     expect(screen.getByText('4')).toBeInTheDocument();
-    expect(screen.getByText(/2 goal\(s\)/)).toBeInTheDocument();
+    expect(screen.getByText(/2 goals/)).toBeInTheDocument();
     const node = container.querySelector('.canvas-value-node');
     expect(node).toHaveStyle({ left: '20px', top: '40px' });
     expect(node.style.getPropertyValue('--value-fill')).toBe('#ff0000');          // fill: stored colour (I-09.17)
@@ -108,8 +108,8 @@ describe('ValuesDisplay', () => {
 
   test('empty state offers to create a value', () => {
     render(<ValuesDisplay {...props()} />);
-    userEvent.click(screen.getByText('create one'));
-    expect(screen.getByText('New Value')).toBeInTheDocument();
+    userEvent.click(screen.getByText('Add a value'));
+    expect(screen.getByText('New value')).toBeInTheDocument();
   });
 
   test('renders one card per value with its goal count', () => {
@@ -119,8 +119,8 @@ describe('ValuesDisplay', () => {
     render(<ValuesDisplay {...p} />);
     expect(screen.getByText('Family')).toBeInTheDocument();
     expect(screen.getByText('Health')).toBeInTheDocument();
-    expect(screen.getByText(/2 goal\(s\)/)).toBeInTheDocument();
-    expect(screen.getByText(/0 goal\(s\)/)).toBeInTheDocument();
+    expect(screen.getByText(/2 goals/)).toBeInTheDocument();
+    expect(screen.getByText(/0 goals/)).toBeInTheDocument();
   });
 
   test('opening goals from a card selects that value', () => {
@@ -151,7 +151,7 @@ describe('ValueEditor', () => {
   test('creates a value picked from the catalogue', async () => {
     const props = renderEditor();
     props.addValue.mockImplementation((u, data, t, ok) => ok({ _id: 'new', ...data }));
-    userEvent.type(screen.getByPlaceholderText('Start typing to see available values...'), 'heal');
+    userEvent.type(screen.getByPlaceholderText('Start typing to find a value…'), 'heal');
     userEvent.click(await screen.findByText('Health'));
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(props.addValue).toHaveBeenCalledWith('u1', expect.objectContaining({ title: 'Health', custom: false, weight: 1, color: '#ffffff' }), 'jwt-token', expect.any(Function), expect.any(Function));
@@ -161,7 +161,7 @@ describe('ValueEditor', () => {
 
   test('catalogue search also matches descriptions', async () => {
     renderEditor();
-    userEvent.type(screen.getByPlaceholderText('Start typing to see available values...'), 'wellbeing');
+    userEvent.type(screen.getByPlaceholderText('Start typing to find a value…'), 'wellbeing');
     expect(await screen.findByText('Health')).toBeInTheDocument();
     expect(screen.queryByText('Family')).toBeNull();
   });
@@ -169,7 +169,7 @@ describe('ValueEditor', () => {
   test('creates a custom value with weight', () => {
     const props = renderEditor();
     userEvent.click(screen.getByText('Add your own'));
-    userEvent.type(screen.getByPlaceholderText('Enter your custom value title...'), 'Curiosity');
+    userEvent.type(screen.getByPlaceholderText('Name your value…'), 'Curiosity');
     const range = document.querySelector('input[type=range]');
     require('@testing-library/react').fireEvent.change(range, { target: { value: '5' } });
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
@@ -182,8 +182,8 @@ describe('ValueEditor', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Choose a value from the catalogue.');
     expect(props.addValue).not.toHaveBeenCalled();
     userEvent.click(screen.getByText('Add your own'));
-    userEvent.type(screen.getByPlaceholderText('Enter your custom value title...'), 'Family');
-    expect(screen.getAllByText(/You already have a value with the same title/).length).toBeGreaterThan(0);
+    userEvent.type(screen.getByPlaceholderText('Name your value…'), 'Family');
+    expect(screen.getAllByText(/You already have a value with this name/).length).toBeGreaterThan(0);
     expect(screen.getByLabelText('Value')).toHaveAttribute('aria-invalid', 'true');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(props.addValue).not.toHaveBeenCalled();
@@ -191,7 +191,7 @@ describe('ValueEditor', () => {
 
   test('colour is chosen from the swatch picker (I-09.03)', () => {
     render(<ValueEditor setOpen={vi.fn()} currentValues={[]} addValue={vi.fn()} setSelectedValue={vi.fn()} />);
-    expect(within(screen.getByRole('radiogroup', { name: 'Value colour' })).getAllByRole('radio')).toHaveLength(12);
+    expect(within(screen.getByRole('radiogroup', { name: 'Colour' })).getAllByRole('radio')).toHaveLength(12);
     userEvent.click(screen.getByRole('radio', { name: 'Coral' }));
     expect(screen.getByRole('radio', { name: 'Coral' })).toBeChecked();
   });
@@ -210,7 +210,7 @@ describe('ValueEditor', () => {
     props.updateValue.mockImplementation((u, id, data, t, ok, err) => err({}));
     vi.spyOn(console, 'log').mockImplementation(() => {});
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
-    expect(screen.getByText('Unable to update a value, please try again later.')).toBeInTheDocument();
+    expect(screen.getByText("We couldn't update the value. Please try again later.")).toBeInTheDocument();
   });
 
   test('shows catalogue loading errors', () => {
@@ -223,7 +223,7 @@ describe('ValueEditor', () => {
     const props = renderEditor();
     props.addValue.mockImplementation((u, d, t, ok, err) => err({ error: 'Bad Request', message: 'Value already exists' }));
     userEvent.click(screen.getByText('Add your own'));
-    userEvent.type(screen.getByPlaceholderText('Enter your custom value title...'), 'X');
+    userEvent.type(screen.getByPlaceholderText('Name your value…'), 'X');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(screen.getByText('Value already exists')).toBeInTheDocument();
   });
@@ -266,30 +266,30 @@ describe('CanvasToolbar', () => {
 
   test('"Add value" opens the value editor', () => {
     render(<CanvasToolbar {...props()} />);
-    userEvent.click(screen.getByText('Actions...'));
+    userEvent.click(screen.getByText('Add ▾'));
     userEvent.click(screen.getByText('Add value'));
-    expect(screen.getByText('New Value')).toBeInTheDocument();
+    expect(screen.getByText('New value')).toBeInTheDocument();
   });
 
   test('"Show goals" is offered once a value is selected', () => {
     const p = props({ selectedValue: VALUE });
     render(<CanvasToolbar {...p} />);
-    userEvent.click(screen.getByText('Actions...'));
+    userEvent.click(screen.getByText('Add ▾'));
     userEvent.click(screen.getByText('Show goals'));
     expect(p.setOpenGoals).toHaveBeenCalledWith(true);
   });
 
   test('"Add goal" and "Add child goal" open the goal editor', () => {
     render(<CanvasToolbar {...props({ selectedValue: VALUE, openGoals: true, selectedGoal: GOAL })} />);
-    userEvent.click(screen.getByText('Actions...'));
-    userEvent.click(screen.getByText('Add child goal'));
-    expect(screen.getByText('New Goal')).toBeInTheDocument();
+    userEvent.click(screen.getByText('Add ▾'));
+    userEvent.click(screen.getByText('Add sub-goal'));
+    expect(screen.getByText('New goal')).toBeInTheDocument();
   });
 
   test('report button opens the report', async () => {
     reportApi.generateReportAPICall.mockImplementation(() => {});
     render(<CanvasToolbar {...props()} />);
-    userEvent.click(screen.getByText('My CoreSync Report'));
+    userEvent.click(screen.getByText('My report'));
     await waitFor(() => expect(screen.getByText(`CoreSync Report for ${PROFILE.name}`)).toBeInTheDocument());
   });
 });

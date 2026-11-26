@@ -32,12 +32,12 @@ describe('GoalEditor', () => {
   test('creates a goal with targets', () => {
     const props = renderEditor();
     props.addGoal.mockImplementation((u, data, t, ok) => ok({ _id: 'new', ...data }));
-    userEvent.type(screen.getByPlaceholderText('Enter your goal here...'), 'Read more');
+    userEvent.type(screen.getByPlaceholderText('Describe your goal…'), 'Read more');
     fireEvent.change(document.querySelector('input[type=range]'), { target: { value: '4' } });
-    userEvent.click(screen.getByText('Measurements'));
-    userEvent.type(screen.getByPlaceholderText('Describe minimum goal target...'), '1 book');
-    userEvent.type(screen.getByPlaceholderText('Describe acceptable goal target...'), '2 books');
-    userEvent.type(screen.getByPlaceholderText('Describe maximum goal target...'), '4 books');
+    userEvent.click(screen.getByText('Targets'));
+    userEvent.type(screen.getByPlaceholderText("The least you'd be happy with…"), '1 book');
+    userEvent.type(screen.getByPlaceholderText('What success looks like…'), '2 books');
+    userEvent.type(screen.getByPlaceholderText('Your best-case result…'), '4 books');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(props.addGoal).toHaveBeenCalledWith('u1', {
       title: 'Read more', weight: 4, value_id: 'v1',
@@ -49,15 +49,15 @@ describe('GoalEditor', () => {
 
   test('creates a child goal', () => {
     const props = renderEditor({ parentGoalId: 'g1' });
-    userEvent.type(screen.getByPlaceholderText('Enter your goal here...'), 'Child');
+    userEvent.type(screen.getByPlaceholderText('Describe your goal…'), 'Child');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(props.addGoal.mock.calls[0][1].parent_goal_id).toBe('g1');
   });
 
   test('deadline switch adds a deadline (defaults to tomorrow)', () => {
     const props = renderEditor();
-    userEvent.type(screen.getByPlaceholderText('Enter your goal here...'), 'With deadline');
-    userEvent.click(screen.getByLabelText('Set Deadline'));
+    userEvent.type(screen.getByPlaceholderText('Describe your goal…'), 'With deadline');
+    userEvent.click(screen.getByLabelText('Set a deadline'));
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     const tomorrow = new Date(Date.now() + 86400000);
     const expected = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}T00:00:00`;
@@ -66,7 +66,7 @@ describe('GoalEditor', () => {
 
   test('switching the deadline off sends an explicit null so the API clears it', () => {
     const props = renderEditor({ selectedGoal: { ...GOAL, deadline: '2030-01-01T00:00:00' } });
-    userEvent.click(screen.getByLabelText('Set Deadline'));
+    userEvent.click(screen.getByLabelText('Set a deadline'));
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(props.updateGoal.mock.calls[0][2]).toHaveProperty('deadline', null);
   });
@@ -75,7 +75,7 @@ describe('GoalEditor', () => {
     const props = renderEditor({ currentGoals: [GOAL] });
     const title = screen.getByLabelText('Goal');
     userEvent.type(title, 'Weekly dinner');
-    expect(title).toHaveAccessibleDescription(expect.stringContaining('You already have a goal with the same title'));
+    expect(title).toHaveAccessibleDescription(expect.stringContaining('You already have a goal with this name.'));
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(props.addGoal).not.toHaveBeenCalled();
   });
@@ -85,9 +85,9 @@ describe('GoalEditor', () => {
     const title = screen.getByLabelText('Goal');
     userEvent.type(title, 'x');
     userEvent.clear(title);
-    expect(screen.queryByText('Enter a title for your goal.')).toBeNull();
+    expect(screen.queryByText('Describe your goal.')).toBeNull();
     fireEvent.blur(title);
-    expect(screen.getByText('Enter a title for your goal.')).toBeInTheDocument();
+    expect(screen.getByText('Describe your goal.')).toBeInTheDocument();
     expect(title).toHaveAttribute('aria-invalid', 'true');
   });
 
@@ -95,7 +95,7 @@ describe('GoalEditor', () => {
     const props = renderEditor({ selectedGoal: { ...GOAL, deadline: '2030-01-01T00:00:00' }, currentGoals: [GOAL] });
     props.updateGoal.mockImplementation((u, id, d, t, ok) => ok({ ...GOAL, ...d }));
     expect(screen.getByDisplayValue('Weekly dinner')).toBeInTheDocument();
-    expect(screen.getByLabelText('Set Deadline')).toBeChecked();
+    expect(screen.getByLabelText('Set a deadline')).toBeChecked();
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(props.updateGoal).toHaveBeenCalledWith('u1', 'g1', expect.objectContaining({ deadline: '2030-01-01T00:00:00', min: 'once a month' }), 'jwt-token', expect.any(Function), expect.any(Function));
     expect(props.setOpen).toHaveBeenCalledWith(false);
@@ -104,9 +104,9 @@ describe('GoalEditor', () => {
   test('shows fallback errors', () => {
     const props = renderEditor();
     props.addGoal.mockImplementation((u, d, t, ok, err) => err({}));
-    userEvent.type(screen.getByPlaceholderText('Enter your goal here...'), 'X');
+    userEvent.type(screen.getByPlaceholderText('Describe your goal…'), 'X');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
-    expect(screen.getByText('Unable to create a goal, please try again later.')).toBeInTheDocument();
+    expect(screen.getByText("We couldn't create the goal. Please try again later.")).toBeInTheDocument();
   });
 
   test('[FE-03] editing a goal saves the new title', () => {
@@ -120,7 +120,7 @@ describe('GoalEditor', () => {
 
   test('[FE-03] duplicate-title check is scoped to the current value', () => {
     renderEditor({ currentGoals: [{ ...GOAL, value_id: 'other-value' }] });
-    userEvent.type(screen.getByPlaceholderText('Enter your goal here...'), 'Weekly dinner');
+    userEvent.type(screen.getByPlaceholderText('Describe your goal…'), 'Weekly dinner');
     expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled();
   });
 });
@@ -143,14 +143,14 @@ describe('GoalCard', () => {
     expect(screen.getByText('once a month')).toBeInTheDocument();
     expect(screen.getByText('twice a month')).toBeInTheDocument();
     expect(screen.getByText('every week')).toBeInTheDocument();
-    expect(screen.getByText('Lifetime goal')).toBeInTheDocument();
+    expect(screen.getByText('Ongoing goal')).toBeInTheDocument();
   });
 
   test('missing targets show warnings; deadline is shown', () => {
     renderCard({ goal: { ...GOAL, min: '', mid: '', max: '', deadline: '2030-01-15T00:00:00' } });
-    expect(screen.getByText(/No minimum target set/)).toBeInTheDocument();
-    expect(screen.getByText(/No acceptable target set/)).toBeInTheDocument();
-    expect(screen.getByText(/No maximum target set/)).toBeInTheDocument();
+    expect(screen.getByText(/No minimum yet/)).toBeInTheDocument();
+    expect(screen.getByText(/No target yet/)).toBeInTheDocument();
+    expect(screen.getByText(/No stretch yet/)).toBeInTheDocument();
     expect(screen.getByText('01/15/2030')).toBeInTheDocument();
   });
 
@@ -178,7 +178,7 @@ describe('GoalCard', () => {
     const child = { ...GOAL, _id: 'g2', parent_goal_id: 'g1', title: 'Child' };
     const { props, container } = renderCard({ childGoals: [child], goals: [GOAL, child] });
     userEvent.click(container.querySelector('.cs-icon-check.goal-handler'));
-    expect(await screen.findByText(/mark them as achieved/)).toBeInTheDocument();
+    expect(await screen.findByText(/Mark them as achieved/)).toBeInTheDocument();
     userEvent.click(screen.getByRole('button', { name: 'Yes, all of them' }));
     await waitFor(() => expect(props.updateGoal.mock.calls[0][2]).toEqual({ achieved: true, update_children: true }));
   });
@@ -228,15 +228,15 @@ describe('GoalCard', () => {
     expect(screen.getByDisplayValue('Weekly dinner')).toBeInTheDocument();
     userEvent.click(screen.getByText('Close'));
     userEvent.click(container.querySelector('.cs-icon-sub-goal'));
-    expect(screen.getByText('New Goal')).toBeInTheDocument();
+    expect(screen.getByText('New goal')).toBeInTheDocument();
   });
 
   test('children are rendered with an expand toggle', () => {
     const child = { ...GOAL, _id: 'g2', parent_goal_id: 'g1', title: 'Child goal' };
     renderCard({ childGoals: [child], goals: [GOAL, child] });
     expect(screen.getByText('Child goal')).toBeInTheDocument();
-    userEvent.click(screen.getByText('Show child goals'));
-    expect(screen.getByText('Hide child goals')).toBeInTheDocument();
+    userEvent.click(screen.getByText('Show sub-goals'));
+    expect(screen.getByText('Hide sub-goals')).toBeInTheDocument();
   });
 
   test('[FE-04] action reminders are offered to every user, not only Google sign-ins', () => {
@@ -248,7 +248,7 @@ describe('GoalCard', () => {
     const { props } = renderCard();
     const edit = screen.getByRole('button', { name: 'Edit goal Weekly dinner' });
     expect(edit).toHaveAttribute('tabindex', '0');
-    require('@testing-library/react').fireEvent.keyDown(screen.getByRole('button', { name: 'Mark Weekly dinner as achieved' }), { key: 'Enter' });
+    require('@testing-library/react').fireEvent.keyDown(screen.getByRole('button', { name: 'Mark as achieved: Weekly dinner' }), { key: 'Enter' });
     expect(props.updateGoal).toHaveBeenCalled();
   });
 
@@ -266,7 +266,7 @@ describe('GoalCard', () => {
     vi.spyOn(console, 'log').mockImplementation(() => {});
     renderCard({}, { ...PROFILE, source: 'google' });
     userEvent.click(document.querySelectorAll('.cs-icon-calendar-plus')[1].closest('button'));
-    expect(screen.getByText('Add action reminder')).toBeInTheDocument();
+    expect(screen.getByText('New action')).toBeInTheDocument();
     expect(screen.getByDisplayValue('twice a month')).toBeInTheDocument();
   });
 
@@ -293,8 +293,8 @@ describe('GoalsDisplay', () => {
 
   test('empty state offers to create a goal', () => {
     render(<GoalsDisplay {...props()} />);
-    userEvent.click(screen.getByText('create one'));
-    expect(screen.getByText('New Goal')).toBeInTheDocument();
+    userEvent.click(screen.getByText('Create a goal'));
+    expect(screen.getByText('New goal')).toBeInTheDocument();
   });
 
   test('renders root goals with their children', () => {

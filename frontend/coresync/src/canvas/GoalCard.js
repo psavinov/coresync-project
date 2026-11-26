@@ -21,9 +21,11 @@ import styles from './canvas.module.css';
 import { useTheme } from '../theme/ThemeContext';
 import { valueColorVars } from '../theme/valuePalette';
 import { useConfirm, useToast } from '../components/feedback/FeedbackProvider';
+import { useTranslation } from 'react-i18next';
 
 
 function ExpandChildren({ eventKey }) {
+    const { t } = useTranslation('canvas');
     const [expanded, setExpanded] = useState(false);
     const decoratedOnClick = useAccordionButton(eventKey, () => setExpanded(!expanded));
 
@@ -33,7 +35,7 @@ function ExpandChildren({ eventKey }) {
         type="button"
         onClick={decoratedOnClick}
       >
-        {expanded ? "Hide child goals" : "Show child goals"}
+        {expanded ? t('goal.card.hide_sub_goals') : t('goal.card.show_sub_goals')}
         <Icon name={expanded ? 'chevron-up' : 'chevron-down'} className="ms-2" />
       </button>
     );
@@ -43,6 +45,8 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
     const { profile } = useAuth();
     const confirm = useConfirm();
     const toast = useToast();
+    const { t } = useTranslation('canvas');
+    const countFor = (type) => actions?.filter((item) => item.type === type).length || 0;
     const { getGoals } = useCanvas();
 
     const [openEditGoal, setOpenEditGoal] = useState(false);
@@ -63,23 +67,23 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
     const handleDelete = () => {
         deleteGoal(profile?._id, goal._id, profile?.token, (response, undo) => {
             setSelectedGoal(null);
-            toast.undoable(`Deleted '${goal.title}'.`, undo);
-        }, (error) => toast.error(error, 'An error occurred while deleting the goal.'));
+            toast.undoable(t('goal.deleted', { title: goal.title }), undo);
+        }, (error) => toast.error(error, t('goal.delete_failed')));
     };
 
     const handleSwitchAchieved = async () => {
-        const state = goal.achieved ? 'not achieved' : 'achieved';
+        const state = goal.achieved ? t('goal.cascade.state_not_achieved') : t('goal.cascade.state_achieved');
         // Not destructive: "No" (or closing the dialog) still updates this goal, just not its children.
         const update_children = childGoals.length > 0 && await confirm({
-            title: `Mark child goals as ${state} too?`,
-            message: `Goal '${goal.title}' has children goals, do you want to mark them as ${state} as well?`,
-            confirmLabel: 'Yes, all of them',
-            cancelLabel: 'Only this goal',
+            title: t('goal.cascade.title', { state }),
+            message: t('goal.cascade.body', { title: goal.title, state }),
+            confirmLabel: t('goal.cascade.all'),
+            cancelLabel: t('goal.cascade.only_this'),
         });
 
         updateGoal(profile?._id, goal._id, {achieved: !goal.achieved, update_children}, profile?.token, () => {
             getGoals(profile?._id, profile?.token, () => {}, (error) => {});
-        }, (error) => toast.error(error, 'An error occurred while updating the goal.'));
+        }, (error) => toast.error(error, t('goal.update_failed')));
     };
 
     const [openActionEditor, setOpenActionEditor] = useState(false);
@@ -120,7 +124,7 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                     )}
 
                                     {!goal.deadline && (
-                                        <span className="fw-light">Lifetime goal</span>
+                                        <span className="fw-light">{t('goal.ongoing')}</span>
                                     )}
                                 </Col>
                             </Row>
@@ -132,7 +136,7 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                 </div>
                             </Col>
                             <Col className={`d-flex align-items-end flex-grow-1 flex-row-reverse ${styles.nodeActionsRow}`}>
-                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_delete_tt`}>Delete goal</Tooltip>}>
+                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_delete_tt`}>{t('goal.card.delete')}</Tooltip>}>
                                     <Icon
                                         name="trash"
                                         className={`${styles.nodeActionIcon} me-1 goal-handler`}
@@ -140,9 +144,9 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                             ...contrastColorStyle(value, "--action-color"),
                                             ...contrastColorStyle(contrastColorStyle(value), "--action-hover-color")
                                         }}
-                                        {...clickable(() => handleDelete(), `Delete goal ${goal.title}`)} />
+                                        {...clickable(() => handleDelete(), t('goal.card.delete_named', { title: goal.title }))} />
                                 </OverlayTrigger>
-                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_edit_tt`}>Edit goal</Tooltip>}>
+                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_edit_tt`}>{t('goal.card.edit')}</Tooltip>}>
                                     <Icon
                                         name="edit"
                                         className={`${styles.nodeActionIcon} me-1 goal-handler`}
@@ -150,9 +154,9 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                             ...contrastColorStyle(value, "--action-color"),
                                             ...contrastColorStyle(contrastColorStyle(value), "--action-hover-color")
                                         }}
-                                        {...clickable(() => handleEdit(), `Edit goal ${goal.title}`)} />
+                                        {...clickable(() => handleEdit(), t('goal.card.edit_named', { title: goal.title }))} />
                                 </OverlayTrigger>
-                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_addchild_tt`}>Add child goal</Tooltip>}>
+                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_addchild_tt`}>{t('goal.card.add_sub_goal')}</Tooltip>}>
                                     <Icon
                                         name="sub-goal"
                                         className={`${styles.nodeActionIcon} me-1 goal-handler`}
@@ -160,10 +164,10 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                             ...contrastColorStyle(value, "--action-color"),
                                             ...contrastColorStyle(contrastColorStyle(value), "--action-hover-color")
                                         }}
-                                        {...clickable(() => handleAddChild(), `Add child goal ${goal.title}`)} />
+                                        {...clickable(() => handleAddChild(), t('goal.card.add_sub_goal_named', { title: goal.title }))} />
                                 </OverlayTrigger>
                                 <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_achieved_tt`}>{
-                                    goal.achieved ? "Mark as not achieved" : "Mark as achieved"
+                                    goal.achieved ? t('goal.card.unachieve') : t('goal.card.achieve')
                                 }</Tooltip>}>
                                     <Icon
                                         name={switchAchievedIcon}
@@ -172,7 +176,7 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                             ...contrastColorStyle(value, "--action-color"),
                                             ...contrastColorStyle(contrastColorStyle(value), "--action-hover-color")
                                         }}
-                                        {...clickable(() => handleSwitchAchieved(), goal.achieved ? `Mark ${goal.title} as not achieved` : `Mark ${goal.title} as achieved`)} />
+                                        {...clickable(() => handleSwitchAchieved(), `${goal.achieved ? t('goal.card.unachieve') : t('goal.card.achieve')}: ${goal.title}`)} />
                                 </OverlayTrigger>
                             </Col>
                         </div>
@@ -184,20 +188,20 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                     <div className="d-flex">
                                         <div className="w-100">
                                             <div className={`${styles.goalMin} bg-warning bg-opacity-50 position-relative`}>
-                                                <div className={`${styles.targetLabel} position-absolute top-0 start-0 translate-middle font-monospace p-1 border-warning rounded-pill`}>min.</div>
+                                                <div className={`${styles.targetLabel} position-absolute top-0 start-0 translate-middle font-monospace p-1 border-warning rounded-pill`}>{t('target.min_short')}</div>
                                                 {goal.min}
                                             </div>
                                         </div>
                                         {(
                                             <div className="flex-shrink-0 ps-2 align-self-center">
-                                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_min_tt`}>Add minimum target reminder</Tooltip>}>
-                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label="Add minimum target reminder" onClick={() => handleAddAction("min")}>
+                                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_min_tt`}>{t('goal.card.add_action')}</Tooltip>}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label={t('goal.card.add_action_for', { target: t('target.min') })} onClick={() => handleAddAction("min")}>
                                                         <Icon name="calendar-plus" />
                                                     </Button>
                                                 </OverlayTrigger>
 
-                                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_min_show_tt`}>Show minimum target action reminders</Tooltip>}>
-                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label="Show minimum target action reminders" onClick={() => handleOpenActionDisplay("min")}>
+                                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_min_show_tt`}>{t('goal.card.show_actions', { count: countFor('min') })}</Tooltip>}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label={t('goal.card.show_actions_for', { target: t('target.min'), count: countFor('min') })} onClick={() => handleOpenActionDisplay("min")}>
                                                         <Icon name="calendar" />
                                                         <span className={styles.actionCountLabel}>
                                                             {
@@ -216,7 +220,7 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
 
                                 {!goal.min && (
                                     <Alert variant="secondary" className="m-2 p-1 align-self-center">
-                                        <Icon name="warning" className="me-2" /> No minimum target set for this goal!
+                                        <Icon name="warning" className="me-2" /> {t('goal.card.target_missing.min')} <span className="alert-link btn-link" {...clickable(() => handleEdit())}>{t('goal.card.target_add')}</span>
                                     </Alert>
                                 )}
                             </Col>
@@ -227,20 +231,20 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                     <div className="d-flex">
                                         <div className="w-100">
                                             <div className={`${styles.goalMid} bg-info bg-opacity-50 position-relative`}>
-                                                <div className={`${styles.targetLabel} position-absolute top-0 start-0 translate-middle font-monospace p-1 border-info rounded-pill`}>100%</div>
+                                                <div className={`${styles.targetLabel} position-absolute top-0 start-0 translate-middle font-monospace p-1 border-info rounded-pill`}>{t('target.mid_short')}</div>
                                                 {goal.mid}
                                             </div>
                                         </div>
                                         {(
                                             <div className="flex-shrink-0 ps-2 align-self-center">
-                                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_mid_tt`}>Add acceptable target reminder</Tooltip>}>
-                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label="Add acceptable target reminder" onClick={() => handleAddAction("mid")}>
+                                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_mid_tt`}>{t('goal.card.add_action')}</Tooltip>}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label={t('goal.card.add_action_for', { target: t('target.mid') })} onClick={() => handleAddAction("mid")}>
                                                         <Icon name="calendar-plus" />
                                                     </Button>
                                                 </OverlayTrigger>
 
-                                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_mid_show_tt`}>Show acceptable target action reminders</Tooltip>}>
-                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label="Show acceptable target action reminders" onClick={() => handleOpenActionDisplay("mid")}>
+                                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_mid_show_tt`}>{t('goal.card.show_actions', { count: countFor('mid') })}</Tooltip>}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label={t('goal.card.show_actions_for', { target: t('target.mid'), count: countFor('mid') })} onClick={() => handleOpenActionDisplay("mid")}>
                                                         <Icon name="calendar" />
                                                         <span className={styles.actionCountLabel}>
                                                            {
@@ -260,7 +264,7 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
 
                                 {!goal.mid && (
                                     <Alert variant="secondary" className="m-2 p-1 align-self-center">
-                                        <Icon name="warning" className="me-2" /> No acceptable target set for this goal!
+                                        <Icon name="warning" className="me-2" /> {t('goal.card.target_missing.mid')} <span className="alert-link btn-link" {...clickable(() => handleEdit())}>{t('goal.card.target_add')}</span>
                                     </Alert>
                                 )}
                             </Col>
@@ -271,20 +275,20 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
                                     <div className="d-flex">
                                         <div className="w-100">
                                             <div className={`${styles.goalMax} bg-success bg-opacity-50 position-relative`}>
-                                                <div className={`${styles.targetLabel} position-absolute top-0 start-0 translate-middle font-monospace p-1 border-success rounded-pill`}>max.</div>
+                                                <div className={`${styles.targetLabel} position-absolute top-0 start-0 translate-middle font-monospace p-1 border-success rounded-pill`}>{t('target.max_short')}</div>
                                                 {goal.max}
                                             </div>
                                         </div>
                                         {(
                                             <div className="flex-shrink-0 ps-2 align-self-center">
-                                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_max_tt`}>Add maximum target reminder</Tooltip>}>
-                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label="Add maximum target reminder" onClick={() => handleAddAction("max")}>
+                                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_max_tt`}>{t('goal.card.add_action')}</Tooltip>}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label={t('goal.card.add_action_for', { target: t('target.max') })} onClick={() => handleAddAction("max")}>
                                                         <Icon name="calendar-plus" />
                                                     </Button>
                                                 </OverlayTrigger>
 
-                                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_max_show_tt`}>Show maximum target action reminders</Tooltip>}>
-                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label="Show maximum target action reminders" onClick={() => handleOpenActionDisplay("max")}>
+                                                <OverlayTrigger delay={500} overlay={<Tooltip id={`${goal._id}_max_show_tt`}>{t('goal.card.show_actions', { count: countFor('max') })}</Tooltip>}>
+                                                    <Button variant="light" className={styles.actionToolbarButton} aria-label={t('goal.card.show_actions_for', { target: t('target.max'), count: countFor('max') })} onClick={() => handleOpenActionDisplay("max")}>
                                                         <Icon name="calendar" />
                                                         <span className={styles.actionCountLabel}>
                                                             {
@@ -303,7 +307,7 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
 
                                 {!goal.max && (
                                     <Alert variant="secondary" className="m-2 p-1 align-self-center">
-                                        <Icon name="warning" className="me-2" /> No maximum target set for this goal!
+                                        <Icon name="warning" className="me-2" /> {t('goal.card.target_missing.max')} <span className="alert-link btn-link" {...clickable(() => handleEdit())}>{t('goal.card.target_add')}</span>
                                     </Alert>
                                 )}
                             </Col>

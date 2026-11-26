@@ -1,3 +1,5 @@
+// The translation layer (I-01.03) for every test, including components rendered without <App/>.
+import './i18n';
 // Vitest setup: jest-dom matchers, third-party stand-ins, per-test storage/fetch reset.
 // REACT_APP_* test values are defined in vite.config.js (`test.env`).
 import '@testing-library/jest-dom/vitest';

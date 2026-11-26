@@ -13,7 +13,7 @@ import { formatDisplayDateTime } from "../util/dates";
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import Tooltip from 'react-bootstrap/Tooltip';
 import { useAuth } from "../context/AuthContext";
-import ActionEditor, { RECURRENCE_RULES, normalizeRepeatRule } from "./ActionEditor";
+import ActionEditor, { normalizeRepeatRule } from "./ActionEditor";
 import useStableRandom from "../util/useStableRandom";
 import { clickable } from "../util/a11y";
 import EditorSurface from "../components/common/EditorSurface";
@@ -21,10 +21,13 @@ import Icon from '../components/common/Icon';
 import styles from './canvas.module.css';
 import Illustration from '../illustrations/Illustration';
 import { useToast } from '../components/feedback/FeedbackProvider';
+import { useTranslation } from 'react-i18next';
 
 function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, updateAction, addAction}) {
   const { profile } = useAuth();
   const toast = useToast();
+  const { t } = useTranslation('canvas');
+  const { t: tc } = useTranslation();
   const randomActionQuote = useStableRandom(getRandomActionQuote);
 
   const [loading] = useState(false);
@@ -46,9 +49,9 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
   // Soft delete with Undo (I-04.06).
   const handleDeleteAction = (action) => {
     deleteAction(profile._id, action._id, profile.token, (response, undo) => {
-      toast.undoable(`Deleted "${action.summary}".`, undo);
+      toast.undoable(t('action.deleted', { summary: action.summary }), undo);
     }, (error) => {
-      setErrorMessage(error?.message || "An error occurred while deleting the action.");
+      setErrorMessage(error?.message || t('action.delete_failed'));
     });
   };
 
@@ -72,12 +75,12 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
       {loading && (
         <div className="spinner-overlay d-flex">
           <Spinner animation="border" role="status" className="loading-spinner">
-            <span className="visually-hidden">Loading...</span>
+            <span className="visually-hidden">{tc('app.loading')}</span>
           </Spinner>
         </div>
       )}
       <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>
-        <Modal.Title as="h2" id="actions-title" className="h4">Actions</Modal.Title>
+        <Modal.Title as="h2" id="actions-title" className="h4">{t('action.list.title')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         {errorMessage && (
@@ -92,7 +95,7 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
                 <div className="d-flex flex-column align-items-center h-100">
                   <Illustration name="today" className="mb-3" />
                   <Alert variant="warning" className="m-auto align-self-center mb-5">
-                      <Icon name="alert" className="me-2" /> You don't have any actions for the "{goal.title}" goal, <span className="alert-link btn-link" {...clickable(() => handleAddAction())}>create one</span>, and start moving towards your goal!
+                      <Icon name="alert" className="me-2" /> {t('action.list.empty', { goal: goal.title })} <span className="alert-link btn-link" {...clickable(() => handleAddAction())}>{t('action.list.empty_cta')}</span>
                   </Alert>
 
                   <figure className="text-center m-auto mt-5">
@@ -111,7 +114,7 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
               <>
                 <div className="d-flex flex-row">
                   <div className="pe-2 text-start">
-                    <b>Value:</b>
+                    <b>{t('action.list.value')}</b>
                   </div>
                   <div className="flex-grow-1 text-start">
                     {value.title} (<b>{value.weight}</b>)
@@ -119,7 +122,7 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
                 </div>
                 <div className="d-flex flex-row border-bottom">
                   <div className="pe-2 text-start">
-                  <b>Goal:</b>
+                  <b>{t('action.list.goal')}</b>
                   </div>
                   <div className="flex-grow-1 text-start">
                     {goal.title} (<b>{goal.weight}</b>)
@@ -127,8 +130,8 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
                 </div>
                 <Row className="my-3">
                   <Col className="pb-1 text-end">
-                    <OverlayTrigger delay={200} overlay={<Tooltip id={`${goal._id}_add_act_tt`}>Add new action</Tooltip>}>
-                      <Button variant="light" size="sm" onClick={() => handleAddAction()} aria-label="Add new action">
+                    <OverlayTrigger delay={200} overlay={<Tooltip id={`${goal._id}_add_act_tt`}>{t('action.list.add')}</Tooltip>}>
+                      <Button variant="light" size="sm" onClick={() => handleAddAction()} aria-label={t('action.list.add')}>
                         <Icon name="calendar-plus" />
                       </Button>
                     </OverlayTrigger>
@@ -136,9 +139,9 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
                   <Table striped bordered hover responsive>
                     <thead>
                       <tr>
-                        <th>Summary</th>
-                        <th>Date</th>
-                        <th className={`text-center ${styles.actionsColumn}`}><span className="visually-hidden">Edit or delete</span></th>
+                        <th>{t('action.list.summary')}</th>
+                        <th>{t('action.list.date')}</th>
+                        <th className={`text-center ${styles.actionsColumn}`}><span className="visually-hidden">{t('action.list.controls')}</span></th>
                       </tr>
                     </thead>
                     <tbody>
@@ -156,19 +159,19 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
 
                             return (
                               <>
-                                {startDate} - {endDate}<br/>(repeat {RECURRENCE_RULES[normalizeRepeatRule(repeatRule)].label.toLowerCase()})
+                                {startDate} - {endDate}<br/>{t('action.list.repeat', { rule: t(`action.repeat.${normalizeRepeatRule(repeatRule)}`).toLowerCase() })}
                               </>
                             );
                           })()
                           }</td>
                           <td className={`text-center align-middle ${styles.actionsColumn}`}>
-                            <OverlayTrigger delay={200} overlay={<Tooltip id={`${action._id}_edit_tt`}>Edit action</Tooltip>}>
-                              <Button className="me-1" variant="light" size="sm" onClick={() => handleEditAction(action)} aria-label={`Edit "${action.summary}"`}>
+                            <OverlayTrigger delay={200} overlay={<Tooltip id={`${action._id}_edit_tt`}>{tc('action.edit')}</Tooltip>}>
+                              <Button className="me-1" variant="light" size="sm" onClick={() => handleEditAction(action)} aria-label={t('action.list.edit_named', { summary: action.summary })}>
                                 <Icon name="edit" />
                               </Button>
                             </OverlayTrigger>
-                            <OverlayTrigger delay={200} overlay={<Tooltip id={`${action._id}_delete_tt`}>Delete action</Tooltip>}>
-                              <Button variant="light" size="sm" onClick={() => handleDeleteAction(action)} aria-label={`Delete "${action.summary}"`}>
+                            <OverlayTrigger delay={200} overlay={<Tooltip id={`${action._id}_delete_tt`}>{tc('action.delete')}</Tooltip>}>
+                              <Button variant="light" size="sm" onClick={() => handleDeleteAction(action)} aria-label={t('action.list.delete_named', { summary: action.summary })}>
                                 <Icon name="trash" />
                               </Button>
                             </OverlayTrigger>
@@ -185,7 +188,7 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
 
       </Modal.Body>
       <Modal.Footer>
-        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>Close</Button>
+        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>{tc('action.close')}</Button>
       </Modal.Footer>
     </EditorSurface>
   );

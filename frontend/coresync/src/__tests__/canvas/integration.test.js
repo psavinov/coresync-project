@@ -51,7 +51,7 @@ test('anonymous visitor sees the landing page', () => {
   expect(screen.getByText('Welcome to CoreSync')).toBeInTheDocument();
   expect(screen.getByText('Get started')).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'What it is all about' })).toBeInTheDocument();
-  expect(screen.queryByText('Actions...')).toBeNull();
+  expect(screen.queryByText('Add ▾')).toBeNull();
 });
 
 test('logged-in user opens the canvas and sees values loaded from the API', async () => {
@@ -104,7 +104,7 @@ test('empty account shows the "create one" hint', async () => {
   routeFetch({ [`${API}/users/u1/values`]: [], [`${API}/users/u1/goals`]: [], [`${API}/users/u1/actions`]: [] });
   render(<App />);
   userEvent.click(await screen.findByText('Keep improving'));
-  expect(await screen.findByText(/You don't have any values for now/)).toBeInTheDocument();
+  expect(await screen.findByText(/You have no values yet/)).toBeInTheDocument();
 });
 
 test('[FE-05] clicking a value card highlights it', async () => {

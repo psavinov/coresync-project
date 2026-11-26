@@ -96,24 +96,24 @@ describe('app shell (I-04.02)', () => {
   test('floating "+" is not on Today; adds a value on the grid', async () => {
     const { unmount } = await openApp('/app');
     await screen.findByText('Health', CARD);
-    expect(screen.queryByRole('button', { name: /^Add / })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Add (value|goal|sub-goal)$/ })).toBeNull();
     unmount();
     await openApp('/app/values');
     await screen.findByText('Health', CARD);
     userEvent.click(screen.getByRole('button', { name: 'Add value' }));
-    expect(await screen.findByText('New Value')).toBeInTheDocument();
+    expect(await screen.findByText('New value')).toBeInTheDocument();
   });
 
   test('floating "+" adds a goal under a value and a child goal on a goal screen', async () => {
     const { unmount } = await openApp('/app/values/v1');
     await screen.findByText('Hide achieved goals'); // the goals view is open (the h1 names the goal earlier)
     userEvent.click(screen.getByRole('button', { name: 'Add goal' }));
-    expect(await screen.findByText('New Goal')).toBeInTheDocument();
+    expect(await screen.findByText('New goal')).toBeInTheDocument();
     unmount();
     await openApp('/app/goals/g1');
     await screen.findByText('Hide achieved goals'); // the goals view is open (the h1 names the goal earlier)
     userEvent.click(screen.getByRole('button', { name: 'Add sub-goal' }));
-    expect(await screen.findByText('New Goal')).toBeInTheDocument();
+    expect(await screen.findByText('New goal')).toBeInTheDocument();
   });
 });
 

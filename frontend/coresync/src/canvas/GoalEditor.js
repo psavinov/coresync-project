@@ -16,6 +16,7 @@ import { useAuth } from "../context/AuthContext";
 import EditorSurface from "../components/common/EditorSurface";
 import FieldHelp from "../components/common/FieldHelp";
 import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/FormErrors";
+import { useTranslation } from "react-i18next";
 import Icon from '../components/common/Icon';
 
 function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSelectedGoal, updateGoal, parentGoalId}) {
@@ -24,6 +25,8 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
   const [loading, setLoading] = useState(false);
   const [weight, setWeight] = useState(selectedGoal?.weight || 1);
   const [errorMessage, setErrorMessage] = useState("");
+  const { t } = useTranslation('canvas');
+  const { t: tc } = useTranslation();
   const [section, setSection] = useState('details');
   const [hasDeadline, setHasDeadline] = useState(!!selectedGoal?.deadline || false);
   // Kept as a Date; only formatted for display (FE-03: no parsing of locale strings).
@@ -69,7 +72,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
         },
         (error) => {
           setLoading(false);
-          setErrorMessage(error?.message || "Unable to update a goal, please try again later.")
+          setErrorMessage(error?.message || t('goal.editor.update_failed'))
         }
       );
       return;
@@ -84,7 +87,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
       },
       (error) => {
         setLoading(false);
-        setErrorMessage(error?.message || "Unable to create a goal, please try again later.")
+        setErrorMessage(error?.message || t('goal.editor.create_failed'))
       }
     );
   };
@@ -103,8 +106,8 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
 
   // I-04.12: inline validation.
   const problems = sameTitle
-    ? [{ field: 'customTitle', immediate: true, message: 'You already have a goal with the same title. Please use a different goal title.' }]
-    : (!title.trim() ? [{ field: 'customTitle', message: 'Enter a title for your goal.' }] : []);
+    ? [{ field: 'customTitle', immediate: true, message: t('goal.editor.duplicate') }]
+    : (!title.trim() ? [{ field: 'customTitle', message: t('goal.editor.title_required') }] : []);
   const validation = useFieldErrors(problems);
 
   const [openDatePicker, setOpenDatePicker] = useState(false);
@@ -126,12 +129,12 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
       {loading && (
         <div className="spinner-overlay d-flex">
           <Spinner animation="border" role="status" className="loading-spinner">
-            <span className="visually-hidden">Loading...</span>
+            <span className="visually-hidden">{tc('app.loading')}</span>
           </Spinner>
         </div>
       )}
       <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>
-        <Modal.Title as="h2" id="goal-editor-title" className="h4 text-truncate">{title || "New Goal"}</Modal.Title>
+        <Modal.Title as="h2" id="goal-editor-title" className="h4 text-truncate">{title || t('goal.editor.title_new')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <ErrorSummary problems={validation.summary} />
@@ -150,32 +153,28 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
               justify
               variant="pills"
             >
-              <Tab eventKey="details" title="Details">
+              <Tab eventKey="details" title={t('goal.editor.tab_details')}>
                <Row className="my-2">
                 <Col className="text-justify">
-                    <Form.Label htmlFor="customTitle">Goal</Form.Label>
+                    <Form.Label htmlFor="customTitle">{t('goal.editor.field')}</Form.Label>
                     <Form.Control
                       type="text"
                       id="customTitle"
                       isInvalid={validation.invalid('customTitle')}
                       {...validation.fieldProps('customTitle', 'customTitleHelpBlock')}
-                      placeholder="Enter your goal here..."
+                      placeholder={t('goal.editor.placeholder')}
                       value={title}
                       onChange={(event) => setTitle(event.target.value)}
                     />
                     <FieldError id={validation.errorId('customTitle')}>{validation.messageFor('customTitle')}</FieldError>
-                    <FieldHelp id="customTitleHelpBlock">
-                      Enter the title of the goal you want to add, typically one phrase should be enough. Make sure that it reflects the essence of the goal.
-                    </FieldHelp>
+                    <FieldHelp id="customTitleHelpBlock">{t('goal.editor.help')}</FieldHelp>
                 </Col>
                </Row>
                <Row className="my-2">
                   <Col className="text-justify">
-                    <Form.Label htmlFor="goal-weight">Weight: <b>{weight}</b></Form.Label>
+                    <Form.Label htmlFor="goal-weight">{t('importance.label', { value: weight })}</Form.Label>
                     <Form.Range id="goal-weight" aria-describedby="weightHelpBlock" min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
-                    <FieldHelp id="weightHelpBlock">
-                      Weight indicates the importance or priority of the goal to you, with a minimum of 1(less important) and a maximum of 5(more important).
-                    </FieldHelp>
+                    <FieldHelp id="weightHelpBlock">{t('importance.help')}</FieldHelp>
                   </Col>
                 </Row>
                 <Row className="my-2">
@@ -186,20 +185,18 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                       id="custom-switch"
                       className="mt-3"
                       checked={hasDeadline}
-                      label="Set Deadline"
+                      label={t('goal.editor.deadline_toggle')}
                       onChange={(event) => setHasDeadline(event.target.checked)}
                     />
-                    <FieldHelp id="dealinetHelpBlock">
-                      A deadline transforms a dream into a goal, providing a sense of urgency and direction. Lifetime goals don't have a deadline.
-                    </FieldHelp>
+                    <FieldHelp id="dealinetHelpBlock">{t('goal.editor.deadline_help')}</FieldHelp>
 
                     <OverlayTrigger className="" trigger="click" placement="top" overlay={deadlinePopover} show={openDatePicker}>
                       <input
                         id="dob"
-                        aria-label="Deadline"
+                        aria-label={t('goal.editor.deadline')}
                         type="text"
                         className="form-control mt-2"
-                        placeholder="Deadline"
+                        placeholder={t('goal.editor.deadline')}
                         value={formatDisplayDate(deadline || tomorrow())}
                         onClick={() => setOpenDatePicker(true)}
                         readOnly={true}
@@ -209,59 +206,53 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                   </Col>
                 </Row>
               </Tab>
-              <Tab eventKey="measurements" title="Measurements">
+              <Tab eventKey="measurements" title={t('goal.editor.tab_targets')}>
                 <Row className="my-3">
                   <Col className="text-justify">
-                  <Form.Label htmlFor="min">Minimum target</Form.Label>
+                  <Form.Label htmlFor="min">{t('target.min')}</Form.Label>
                   <Form.Control
                       as="textarea"
                       rows={2}
                       id="min"
                       aria-describedby="minHelpBlock"
-                      placeholder="Describe minimum goal target..."
+                      placeholder={t('target.min_placeholder')}
                       value={min}
                       onChange={(event) => setMin(event.target.value)}
                       style={{resize: "none"}}
                     />
-                    <FieldHelp id="minHelpBlock">
-                      The baseline threshold representing the minimum acceptable level of progress or achievement, ensuring forward momentum.
-                    </FieldHelp>
+                    <FieldHelp id="minHelpBlock">{t('target.min_help')}</FieldHelp>
                   </Col>
                 </Row>
                 <Row className="my-3">
                   <Col className="text-justify">
-                    <Form.Label htmlFor="mid">Acceptable target</Form.Label>
+                    <Form.Label htmlFor="mid">{t('target.mid')}</Form.Label>
                     <Form.Control
                       as="textarea"
                       rows={2}
                       id="mid"
                       aria-describedby="midHelpBlock"
-                      placeholder="Describe acceptable goal target..."
+                      placeholder={t('target.mid_placeholder')}
                       value={mid}
                       onChange={(event) => setMid(event.target.value)}
                       style={{resize: "none"}}
                     />
-                    <FieldHelp id="midHelpBlock">
-                      The ideal or optimal level of attainment, signifying successful and satisfactory accomplishment of the goal.
-                    </FieldHelp>
+                    <FieldHelp id="midHelpBlock">{t('target.mid_help')}</FieldHelp>
                   </Col>
                 </Row>
                 <Row className="my-3">
                   <Col className="text-justify" style={{paddingBottom: "2px"}}>
-                    <Form.Label htmlFor="max">Maximum target</Form.Label>
+                    <Form.Label htmlFor="max">{t('target.max')}</Form.Label>
                     <Form.Control
                       as="textarea"
                       rows={2}
                       id="max"
                       aria-describedby="maxHelpBlock"
-                      placeholder="Describe maximum goal target..."
+                      placeholder={t('target.max_placeholder')}
                       value={max}
                       onChange={(event) => setMax(event.target.value)}
                       style={{resize: "none"}}
                     />
-                    <FieldHelp id="maxHelpBlock">
-                      The highest achievable level or peak of potential goal success, setting ambitious yet realistic aspirations.
-                    </FieldHelp>
+                    <FieldHelp id="maxHelpBlock">{t('target.max_help')}</FieldHelp>
                   </Col>
                 </Row>
               </Tab>
@@ -271,8 +262,8 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
 
       </Modal.Body>
       <Modal.Footer>
-        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>Close</Button>
-        <Button variant="primary" onClick={handleSave} disabled={loading}>Save</Button>
+        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>{tc('action.close')}</Button>
+        <Button variant="primary" onClick={handleSave} disabled={loading}>{tc('action.save')}</Button>
       </Modal.Footer>
     </EditorSurface>
   );

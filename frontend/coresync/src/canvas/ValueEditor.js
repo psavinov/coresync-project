@@ -14,11 +14,14 @@ import { useAuth } from "../context/AuthContext";
 import EditorSurface from "../components/common/EditorSurface";
 import FieldHelp from "../components/common/FieldHelp";
 import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/FormErrors";
+import { useTranslation } from "react-i18next";
 import Icon from '../components/common/Icon';
 
 function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelectedValue, updateValue}) {
   const { profile } = useAuth();
 
+  const { t } = useTranslation('canvas');
+  const { t: tc } = useTranslation();
   const [isCustom, setIsCustom] = useState(false);
   const [loading, setLoading] = useState(false);
   const [color, setColor] = useState(selectedValue?.color || '#ffffff');
@@ -51,7 +54,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
         },
         (error) => {
           setLoading(false);
-          setErrorMessage(error?.message || "Unable to update a value, please try again later.")
+          setErrorMessage(error?.message || t('value.editor.update_failed'))
         }
       );
       return;
@@ -66,7 +69,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
       },
       (error) => {
         setLoading(false);
-        setErrorMessage(error?.message || "Unable to create a value, please try again later.")
+        setErrorMessage(error?.message || t('value.editor.create_failed'))
       }
     );
   };
@@ -82,10 +85,10 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
         setDefaultValues(response);
       },
       (error) => {
-        setErrorMessage(error.message || "Unable to fetch default values, please try again later.")
+        setErrorMessage(error.message || t('value.editor.catalog_failed'))
       }
     );
-  }, [setDefaultValues]);
+  }, [t]);   // the catalogue will be per language (plans/03)
 
   useEffect(() => {
     const normalized = (title || '').trim().toLowerCase();
@@ -107,11 +110,9 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
   const titleField = (selectedValue || isCustom) ? 'customTitle' : 'defaultValuesInput';
   const problems = [];
   if (sameTitle) {
-    problems.push({ field: titleField, immediate: true, message: (selectedValue || isCustom)
-      ? 'You already have a value with the same title. Please use a different value title or update existing one.'
-      : 'You already have a value with the same title. Please choose a different value.' });
+    problems.push({ field: titleField, immediate: true, message: t('value.editor.duplicate') });
   } else if (!title.trim()) {
-    problems.push({ field: titleField, message: isCustom ? 'Enter a title for your value.' : 'Choose a value from the catalogue.' });
+    problems.push({ field: titleField, message: isCustom ? t('value.editor.title_required') : t('value.editor.catalog_required') });
   }
   const validation = useFieldErrors(problems);
 
@@ -125,12 +126,12 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
       {loading && (
         <div className="spinner-overlay d-flex">
           <Spinner animation="border" role="status" className="loading-spinner">
-            <span className="visually-hidden">Loading...</span>
+            <span className="visually-hidden">{tc('app.loading')}</span>
           </Spinner>
         </div>
       )}
       <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>
-        <Modal.Title as="h2" id="value-editor-title" className="h4">{title || "New Value"}</Modal.Title>
+        <Modal.Title as="h2" id="value-editor-title" className="h4">{title || t('value.editor.title_new')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <ErrorSummary problems={validation.summary} />
@@ -143,11 +144,11 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
           <Form className="w-90 " onSubmit={(event) => event.preventDefault()}>
             <Row className="my-3" style={{display: !!selectedValue ? "none" : ""}}>
               <Col className="text-justify" sm={12} md={6}>
-                <Form.Check className="c-pointer" type="radio" name="customValue" id="value-source-catalog" label="Choose from catalog"
+                <Form.Check className="c-pointer" type="radio" name="customValue" id="value-source-catalog" label={t('value.editor.source_catalog')}
                   checked={!isCustom} onChange={() => setIsCustom(false)} inline/>
               </Col>
               <Col className="text-justify" sm={12} md={6}>
-                <Form.Check className="c-pointer" type="radio" name="customValue" id="value-source-custom" label="Add your own"
+                <Form.Check className="c-pointer" type="radio" name="customValue" id="value-source-custom" label={t('value.editor.source_custom')}
                   checked={isCustom} onChange={() => setIsCustom(true)} inline/>
               </Col>
             </Row>
@@ -155,7 +156,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
               {!selectedValue && !isCustom && (
                 <Col className="text-justify">
                   <Form.Group>
-                    <Form.Label htmlFor="defaultValuesInput">Value</Form.Label>
+                    <Form.Label htmlFor="defaultValuesInput">{t('value.editor.field')}</Form.Label>
                     <Typeahead
                       inputProps={{ id: 'defaultValuesInput', ...validation.fieldProps('defaultValuesInput', 'defaulValueHelpBlock') }}
                       isInvalid={validation.invalid('defaultValuesInput')}
@@ -164,7 +165,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
                       onChange={setSelectedDefaultValue}
                       options={defaultValues}
                       labelKey={"title"}
-                      placeholder="Start typing to see available values..."
+                      placeholder={t('value.editor.catalog_placeholder')}
                       selected={selectedDefaultValue}
                       renderMenuItemChildren={(option) => (
                         <div>
@@ -176,50 +177,42 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
                       )}
                     />
                     <FieldError id={validation.errorId('defaultValuesInput')}>{validation.messageFor('defaultValuesInput')}</FieldError>
-                    <FieldHelp id="defaulValueHelpBlock">
-                      Choose a value from our default values catalog.Just start typing what's on your mind. If you can't find the value you are looking for, you can add your own value.
-                    </FieldHelp>
+                    <FieldHelp id="defaulValueHelpBlock">{t('value.editor.catalog_help')}</FieldHelp>
                   </Form.Group>
                 </Col>
               )}
 
               {(selectedValue || isCustom) && (
                 <Col className="text-justify">
-                  <Form.Label htmlFor="customTitle">Value</Form.Label>
+                  <Form.Label htmlFor="customTitle">{t('value.editor.field')}</Form.Label>
                   <Form.Control
                     type="text"
                     id="customTitle"
                     isInvalid={validation.invalid('customTitle')}
                     {...validation.fieldProps('customTitle', 'customTitleHelpBlock')}
-                    placeholder="Enter your custom value title..."
+                    placeholder={t('value.editor.custom_placeholder')}
                     value={title}
                     onChange={(event) => setTitle(event.target.value)}
                     readOnly={!!selectedValue}
                   />
                   <FieldError id={validation.errorId('customTitle')}>{validation.messageFor('customTitle')}</FieldError>
-                  <FieldHelp id="customTitleHelpBlock">
-                    Enter the title of the value you want to add, typically one word should be enough. Make sure that it reflects the essence of the value and your feelings about it.
-                  </FieldHelp>
+                  <FieldHelp id="customTitleHelpBlock">{t('value.editor.custom_help')}</FieldHelp>
                 </Col>
               )}
             </Row>
             <Row className="my-3">
               <Col className="text-justify">
-                <Form.Label id="colorLabel">Value colour</Form.Label>
+                <Form.Label id="colorLabel">{t('value.editor.colour')}</Form.Label>
                 <ColorPicker value={color} onChange={setColor} />
 
-                <FieldHelp id="colorHelpBlock">
-                  Value color helps you to distinguish it (and also it's goals and actions) from other values. Choose a color that you feel represents the value best.
-                </FieldHelp>
+                <FieldHelp id="colorHelpBlock">{t('value.editor.colour_help')}</FieldHelp>
               </Col>
             </Row>
             <Row className="my-3">
               <Col className="text-justify">
-                <Form.Label htmlFor="value-weight">Weight: <b>{weight}</b></Form.Label>
+                <Form.Label htmlFor="value-weight">{t('importance.label', { value: weight })}</Form.Label>
                 <Form.Range id="value-weight" aria-describedby="weightHelpBlock" min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
-                <FieldHelp id="weightHelpBlock">
-                  Weight indicates the importance or priority of the value to you, with a minimum of 1(less important) and a maximum of 5(more important).
-                </FieldHelp>
+                <FieldHelp id="weightHelpBlock">{t('importance.help')}</FieldHelp>
               </Col>
             </Row>
           </Form>
@@ -227,8 +220,8 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
 
       </Modal.Body>
       <Modal.Footer>
-        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>Close</Button>
-        <Button variant="primary" onClick={handleSave} disabled={loading}>Save</Button>
+        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>{tc('action.close')}</Button>
+        <Button variant="primary" onClick={handleSave} disabled={loading}>{tc('action.save')}</Button>
       </Modal.Footer>
     </EditorSurface>
   );

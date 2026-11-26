@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { HexColorPicker } from 'react-colorful';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
@@ -27,6 +28,7 @@ export function ColorDot({ color, size = '0.75rem', className = '' }) {
  * colour that no text colour can read at 4.5:1 gets a warning with the nearest palette swatch.
  */
 export default function ColorPicker({ value, onChange, id = 'value-color' }) {
+  const { t } = useTranslation('canvas');
   const color = normalizeHex(value) || '#ffffff';
   const inPalette = VALUE_PALETTE.find((c) => c.hex.toLowerCase() === color.toLowerCase());
   const [custom, setCustom] = useState(!inPalette && !!value);
@@ -63,7 +65,7 @@ export default function ColorPicker({ value, onChange, id = 'value-color' }) {
 
   return (
     <div className="color-picker" id={id}>
-      <div role="radiogroup" aria-label="Value colour" className="d-flex flex-wrap gap-2 mb-2">
+      <div role="radiogroup" aria-label={t('value.editor.colour')} className="d-flex flex-wrap gap-2 mb-2">
         {VALUE_PALETTE.map((swatch, index) => {
           const selected = !!inPalette && inPalette.hex === swatch.hex;
           return (
@@ -94,20 +96,20 @@ export default function ColorPicker({ value, onChange, id = 'value-color' }) {
         variant="link" size="sm" className="p-0 mb-2" aria-expanded={custom}
         aria-controls={`${id}-custom`} onClick={() => setCustom(!custom)}
       >
-        Custom colour
+        {t('value.editor.custom_colour')}
       </Button>
 
       {custom && (
         <div id={`${id}-custom`} className="mb-2">
           <HexColorPicker color={color} onChange={pick} />
           <Form.Group className="mt-2" controlId={`${id}-hex`}>
-            <Form.Label className="mb-1">Hex colour</Form.Label>
+            <Form.Label className="mb-1">{t('value.editor.hex')}</Form.Label>
             <Form.Control
               value={draft} onChange={onHexInput} maxLength={7} spellCheck={false} autoComplete="off"
               isInvalid={!hexValid} aria-invalid={!hexValid} aria-describedby={`${id}-hex-error`} style={{ maxWidth: '8rem' }}
             />
             <Form.Control.Feedback type="invalid" id={`${id}-hex-error`}>
-              Enter a 6-digit hex colour like #1565C0.
+              {t('value.editor.hex_invalid')}
             </Form.Control.Feedback>
           </Form.Group>
         </div>
@@ -120,15 +122,13 @@ export default function ColorPicker({ value, onChange, id = 'value-color' }) {
         >
           Aa
         </span>
-        <span className="small">Preview of the text colour on this value</span>
+        <span className="small">{t('value.editor.preview')}</span>
       </div>
 
       {weak && (
         <div role="alert" className="small mt-2" style={{ color: 'var(--cs-warning-text)' }}>
-          Text on this colour is hard to read. Try{' '}
-          <button type="button" className="btn btn-link btn-sm p-0 align-baseline" onClick={() => { setCustom(false); pick(suggestion.hex); }}>
-            {suggestion.name} ({suggestion.hex})
-          </button>.
+          <Trans t={t} i18nKey="value.editor.low_contrast" values={{ suggestion: `${suggestion.name} (${suggestion.hex})` }}
+            components={[<button type="button" className="btn btn-link btn-sm p-0 align-baseline" onClick={() => { setCustom(false); pick(suggestion.hex); }}>{suggestion.name}</button>]} />
         </div>
       )}
     </div>

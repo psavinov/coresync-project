@@ -1,4 +1,5 @@
 import React, { useState, useCallback, memo } from 'react';
+import { useTranslation } from 'react-i18next';
 import ValueCard from './ValueCard';
 import Alert from 'react-bootstrap/Alert';
 import { getRandomValueQuote } from '../util/constants/popularValueQuotes';
@@ -11,6 +12,7 @@ import Illustration from '../illustrations/Illustration';
 
 
 const ValuesDisplay = memo(function ValuesDisplay({values, goals, selectedValue, setSelectedValue, addValue, updateValue, deleteValue, setOpenGoals}) {
+    const { t } = useTranslation('canvas');
     const randomValueQuote = useStableRandom(getRandomValueQuote);
     const [openEditValue, setOpenEditValue] = useState(false);
 
@@ -56,7 +58,7 @@ const ValuesDisplay = memo(function ValuesDisplay({values, goals, selectedValue,
                 <div className="d-flex flex-column align-items-center h-100">
                     <Illustration name="values" className="mt-auto mb-3" />
                     <Alert variant="warning" className="m-auto align-self-center">
-                        <Icon name="alert" className="me-2" /> You don't have any values for now, <span className="alert-link btn-link" {...clickable(handleOpenEditValue)}>create one</span> would be a good start!
+                        <Icon name="alert" className="me-2" /> {t('value.empty')} <span className="alert-link btn-link" {...clickable(handleOpenEditValue)}>{t('value.empty_cta')}</span>
                     </Alert>
 
                     <figure className="text-center m-auto">

@@ -12,7 +12,7 @@ function Harness({ initial = '#E5533D', onChange = () => {} }) {
 describe('ColorPicker (I-09.03)', () => {
   test('shows 12 swatches as a radio group with the current one checked', () => {
     render(<Harness />);
-    expect(screen.getByRole('radiogroup', { name: 'Value colour' })).toBeInTheDocument();
+    expect(screen.getByRole('radiogroup', { name: 'Colour' })).toBeInTheDocument();
     const radios = screen.getAllByRole('radio');
     expect(radios).toHaveLength(12);
     expect(screen.getByRole('radio', { name: 'Coral' })).toBeChecked();

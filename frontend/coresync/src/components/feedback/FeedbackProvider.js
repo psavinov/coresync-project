@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import Modal from 'react-bootstrap/Modal';
+import { useTranslation } from 'react-i18next';
+import i18n from '../../i18n';
 import Button from 'react-bootstrap/Button';
 import Icon from '../common/Icon';
 import styles from './Feedback.module.css';
@@ -31,7 +33,7 @@ export const useToast = () => useContext(ToastContext) || MISSING_TOAST;
 export const useConfirm = () => useContext(ConfirmContext) || missing('useConfirm');
 
 /** Message and request id from an ApiError (or anything with `message`), without the "(Error ID: …)" suffix. */
-export function errorDetails(error, fallback = 'Something went wrong. Please try again.') {
+export function errorDetails(error, fallback = i18n.t('toast.generic_error')) {
   const requestId = error?.requestId || null;
   let message = (typeof error === 'string' ? error : error?.message) || fallback;
   if (requestId) message = message.replace(` (Error ID: ${requestId})`, '');
@@ -41,6 +43,7 @@ export function errorDetails(error, fallback = 'Something went wrong. Please try
 let nextId = 0;
 
 function Toast({ toast, onDismiss }) {
+  const { t } = useTranslation();
   const timer = useRef(null);
   const duration = toast.duration === undefined ? TOAST_DURATION[toast.variant] : toast.duration;
   const start = useCallback(() => {
@@ -62,13 +65,13 @@ function Toast({ toast, onDismiss }) {
       <Icon name={ICONS[toast.variant]} className={styles.toastIcon} />
       <div className={styles.toastBody}>
         <p className={styles.toastMessage}>{toast.message}</p>
-        {toast.requestId && <p className={styles.toastMeta}>Error ID: <code>{toast.requestId}</code></p>}
+        {toast.requestId && <p className={styles.toastMeta}>{t('toast.error_id')} <code>{toast.requestId}</code></p>}
       </div>
       {toast.action && (
         <button type="button" className={styles.toastAction}
           onClick={() => { toast.action.onClick(); onDismiss(toast.id); }}>{toast.action.label}</button>
       )}
-      <button type="button" className={styles.toastClose} aria-label="Dismiss" onClick={() => onDismiss(toast.id)}>
+      <button type="button" className={styles.toastClose} aria-label={t('action.dismiss')} onClick={() => onDismiss(toast.id)}>
         <Icon name="close" />
       </button>
     </div>
@@ -76,14 +79,15 @@ function Toast({ toast, onDismiss }) {
 }
 
 function ConfirmDialog({ request, onDone }) {
+  const { t } = useTranslation();
   const cancelRef = useRef(null);
-  const { title, message, confirmLabel = 'OK', cancelLabel = 'Cancel', danger = false } = request;
+  const { title, message, confirmLabel = t('action.ok'), cancelLabel = t('action.cancel'), danger = false } = request;
   return (
     <Modal show centered onHide={() => onDone(false)} aria-labelledby="confirm-title"
       aria-describedby={message ? 'confirm-message' : undefined} className="confirm-dialog"
       // The safe choice gets focus first, so Enter never deletes by accident.
       onEntered={() => cancelRef.current?.focus()}>
-      <Modal.Header closeButton closeLabel="Close">
+      <Modal.Header closeButton closeLabel={t('action.close')}>
         <Modal.Title as="h2" id="confirm-title" className="h5">{title}</Modal.Title>
       </Modal.Header>
       {message && <Modal.Body><p id="confirm-message" className="mb-0">{message}</p></Modal.Body>}
@@ -96,6 +100,7 @@ function ConfirmDialog({ request, onDone }) {
 }
 
 export default function FeedbackProvider({ children }) {
+  const { t } = useTranslation();
   const [toasts, setToasts] = useState([]);
   const [request, setRequest] = useState(null);
 
@@ -118,14 +123,14 @@ export default function FeedbackProvider({ children }) {
       variant: 'info',
       duration: UNDO_DURATION,
       action: undo ? {
-        label: 'Undo',
+        label: t('action.undo'),
         onClick: () => undo(
-          () => show({ message: 'Restored.', variant: 'success' }),
-          (error) => show({ ...errorDetails(error, 'Could not undo.'), variant: 'danger' }),
+          () => show({ message: t('toast.restored'), variant: 'success' }),
+          (error) => show({ ...errorDetails(error, t('toast.undo_failed')), variant: 'danger' }),
         ),
       } : undefined,
     }),
-  }), [show, dismiss]);
+  }), [show, dismiss, t]);
 
   const pending = useRef(null);
   const confirm = useCallback((options) => new Promise((resolve) => {
@@ -146,7 +151,7 @@ export default function FeedbackProvider({ children }) {
     <ToastContext.Provider value={toastApi}>
       <ConfirmContext.Provider value={confirm}>
         {children}
-        <section className={styles.toastRegion} aria-label="Messages">
+        <section className={styles.toastRegion} aria-label={t('toast.region')}>
           <div aria-live="assertive" className={styles.toastStack}>
             {urgent.map((t) => <Toast key={t.id} toast={t} onDismiss={dismiss} />)}
           </div>
