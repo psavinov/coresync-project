@@ -62,7 +62,7 @@ section {
   mask: url("/brand/logo-mono.svg") center / contain no-repeat;
 }
 
- (forced-colors: active) {
+@media (forced-colors: active) {
   .cs-logo-mono {
     background-color: CanvasText;
   }
