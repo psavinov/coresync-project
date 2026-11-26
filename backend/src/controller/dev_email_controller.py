@@ -22,6 +22,8 @@ SAMPLE_PARAMS = {
                   "sessions_link": "http://localhost:3000/settings/security"},
     "password_changed": {"name": "Ada", "time": "25 Nov 2026, 18:04 (Europe/Madrid)",
                          "link": "http://localhost:3000/forgot-password"},
+    "reminder_due": {"name": "Ada", "summary": "Call mom", "link": "http://localhost:3000/app",
+                     "settings_link": "http://localhost:3000/settings"},
 }
 
 

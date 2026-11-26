@@ -1,0 +1,18 @@
+<mjml lang="ru">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Здравствуйте, {{ name }}!</mj-text>
+        <mj-text>Напоминание на сегодня: <strong>{{ summary }}</strong></mj-text>
+        <mj-button href="{{ link }}">Открыть «Сегодня»</mj-button>
+        <mj-text font-size="13px" color="#64748B">Вы получаете эти письма, потому что включили напоминания по почте. <a href="{{ settings_link }}">Изменить настройки уведомлений</a></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

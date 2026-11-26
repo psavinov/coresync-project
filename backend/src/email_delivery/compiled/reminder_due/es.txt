@@ -1,0 +1,11 @@
+Subject: Recordatorio: {{ summary }}
+Hola, {{ name }}:
+
+Un recordatorio para hoy: {{ summary }}
+
+Abrir Hoy: {{ link }}
+
+Recibes estos correos porque tienes activados los recordatorios por correo. Cambiar la configuración de notificaciones: {{ settings_link }}
+
+--
+{{ footer_note }}

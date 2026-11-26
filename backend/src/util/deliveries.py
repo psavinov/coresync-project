@@ -48,7 +48,8 @@ def begin_attempt(db, notification_id, channel, now=None):
     """Atomically take the record for one send attempt, or None when no attempt should happen now."""
     now = now or utcnow()
     retryable = {"$or": [
-        {"status": PENDING},
+        {"status": PENDING, "next_attempt_at": None},
+        {"status": PENDING, "next_attempt_at": {"$lte": now}},     # deferred (quiet hours)
         {"status": FAILED, "next_attempt_at": {"$lte": now}},
         {"status": SENDING, "lease_until": {"$lt": now}},
     ]}
@@ -89,3 +90,20 @@ def mark_suppressed(db, notification_id, channel, reason, now=None):
         {**_key(notification_id, channel), "status": {"$in": [PENDING, FAILED]}},
         {"$set": {"status": SUPPRESSED, "last_error": reason, "next_attempt_at": None, "updated_at": now}},
         return_document=ReturnDocument.AFTER)
+
+
+def defer(db, notification_id, channel, until, reason, now=None):
+    """Keep a pending delivery for later (quiet hours, digests). `begin_attempt` ignores it until `until`."""
+    now = now or utcnow()
+    return db[COLLECTION].find_one_and_update(
+        {**_key(notification_id, channel), "status": {"$in": [PENDING, FAILED]}},
+        {"$set": {"status": PENDING, "next_attempt_at": until, "last_error": reason, "updated_at": now}},
+        return_document=ReturnDocument.AFTER)
+
+
+def due_retries(db, now=None, limit=200):
+    """(notification_id, channel) pairs whose next attempt is due: failed retries and deferred deliveries."""
+    now = now or utcnow()
+    query = {"status": {"$in": [FAILED, PENDING]}, "next_attempt_at": {"$lte": now}, "digest": {"$exists": False}}
+    return [(d["notification_id"], d["channel"]) for d in db[COLLECTION].find(query, {"notification_id": 1, "channel": 1})
+            .sort("next_attempt_at", 1).limit(limit)]

@@ -1,0 +1,11 @@
+Subject: Reminder: {{ summary }}
+Hi {{ name }},
+
+A reminder for today: {{ summary }}
+
+Open Today: {{ link }}
+
+You get these because reminder emails are on. Change notification settings: {{ settings_link }}
+
+--
+{{ footer_note }}

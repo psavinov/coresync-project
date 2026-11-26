@@ -1,0 +1,15 @@
+lang: en
+subject: Reminder: Call mom
+
+Hi Ada,
+
+A reminder for today: Call mom
+
+Open Today: http://localhost:3000/app
+
+You get these because reminder emails are on. Change notification settings: http://localhost:3000/settings
+
+--
+You received this email because you have a CoreSync account.
+
+--- html bytes: 10817 ---
