@@ -138,6 +138,8 @@ def revoke_current_session():
 
 def revoke_all_sessions(user_id):
     get_db().sessions.delete_many({"user_id": user_id})
+    from notifications.service import publish_control   # I-08.03: open event streams close (I-08.10)
+    publish_control(user_id, "session.revoked", {"all": True})
 
 
 def session_is_active(session_id, user_id):

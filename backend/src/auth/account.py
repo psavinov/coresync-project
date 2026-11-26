@@ -79,4 +79,6 @@ def revoke_session(user_id, session_id):
     result = get_db().sessions.delete_one({"_id": session_id, "user_id": user_id})
     if not result.deleted_count:
         return error(404, "Session not found.")
+    from notifications.service import publish_control   # I-08.03: that device's stream closes (I-08.10)
+    publish_control(user_id, "session.revoked", {"session_id": session_id})
     return json.dumps({"revoked": session_id, "current": session_id == current_id})

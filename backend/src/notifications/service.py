@@ -1,0 +1,57 @@
+"""`notify()` (I-08.03, plans/08 §8.3.3): the one function producers call.
+
+    notify(user_id, "reminder.due", "REMINDER_DUE", {"summary": "Call mom"}, data={"action_id": "a1"},
+           priority="high", dedupe_key="reminder:a1:2026-11-25")
+
+It stores the notification (a repeated dedupe key is a no-op and returns None) and publishes a
+`notification.created` frame on `user:<id>`; the events process (I-08.08/09) turns frames into SSE. Producers
+never touch SSE code. `publish_control()` sends control events (`notification.read`, `session.revoked`, …) to the
+user's open streams. Publishing is best-effort: a pub/sub outage never fails the producer.
+"""
+import logging
+
+from db.connection import get_db
+from notifications import repository
+from notifications.model import InboxNotification
+from util.pubsub import get_pubsub
+
+log = logging.getLogger(__name__)
+
+CONTROL_EVENTS = ("notification.read", "notification.read_all", "session.revoked", "session.reauth")
+
+
+def channel(user_id):
+    return f"user:{user_id}"
+
+
+def public(doc):
+    """What clients see of a notification (no user id, no dedupe key)."""
+    return {"id": doc["_id"], "type": doc["type"], "i18n": doc["i18n"], "data": doc.get("data") or {},
+            "priority": doc.get("priority", "normal"), "created_at": doc["created_at"].isoformat(),
+            "read_at": doc["read_at"].isoformat() if doc.get("read_at") else None}
+
+
+def _publish(user_id, message):
+    try:
+        get_pubsub().publish(channel(user_id), message)
+        return True
+    except Exception:          # Redis down: the inbox still has it; clients catch up via replay / unread-count
+        log.warning("could not publish %s for a user", message.get("event"), exc_info=True)
+        return False
+
+
+def notify(user_id, type, code, params=None, data=None, priority="normal", dedupe_key=None, db=None):
+    db = db if db is not None else get_db()
+    notification = InboxNotification(user_id=user_id, type=type, i18n={"code": code, "params": params or {}},
+                                     data=data or {}, priority=priority, dedupe_key=dedupe_key)
+    doc = repository.insert(db, notification)
+    if doc is None:
+        return None
+    _publish(user_id, {"event": "notification.created", "id": doc["_id"], "data": public(doc)})
+    return doc
+
+
+def publish_control(user_id, event, data=None):
+    if event not in CONTROL_EVENTS:
+        raise ValueError(f"unknown control event {event!r}")
+    return _publish(user_id, {"event": event, "data": data or {}})
