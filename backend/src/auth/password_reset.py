@@ -12,7 +12,7 @@ from db.connection import get_db
 from decorator.returns_json import returns_json
 from email_delivery.outbox import send_email_later
 from util.http import error, json_body
-from util.passwords import password_problem
+from util.passwords import password_problem, problem_code
 from util.rate_limit import rate_limit
 from util.users import find_user_by_email, normalize_email
 
@@ -64,17 +64,17 @@ def reset_password():
     body = json_body()
     password = body.get("password")
     if not isinstance(password, str) or not password:
-        return error(400, "Password is required.")
+        return error(400, "Password is required.", code="PASSWORD_REQUIRED")
     # Validate before consuming, so a weak password doesn't burn the link.
     doc = peek_token(body.get("token"), "reset_password")
     user = get_db().users.find_one({"_id": doc["user_id"]}) if doc else None
     if user is not None:
         problem = password_problem(password, (user.get("name"), user.get("email")))
         if problem:
-            return error(400, problem)
+            return error(400, problem, code=problem_code(problem))
     doc = consume_token(body.get("token"), "reset_password")
     if doc is None or user is None or doc["user_id"] != user["_id"]:
-        return error(400, INVALID_LINK)
+        return error(400, INVALID_LINK, code="INVALID_LINK")
     set_password(user, password)
     # Clicking the emailed link also proves the user owns the address.
     get_db().users.update_one({"_id": user["_id"]}, {"$set": {"email_verified": True}})

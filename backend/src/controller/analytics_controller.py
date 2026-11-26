@@ -35,10 +35,7 @@ THEMES = ("light", "dark", "system")
 
 
 def _batch_error(code, message):
-    body, status = error(400, message)
-    data = json.loads(body)
-    data["code"] = code
-    return json.dumps(data), status
+    return error(400, message, code=code)
 
 
 def _event_problem(item):

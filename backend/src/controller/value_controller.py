@@ -33,7 +33,7 @@ def title_taken(user_id, title, exclude_id=None):
 def create_value(user_id):
     value = Value(**create_body(user_id))
     if title_taken(user_id, value.title):
-        return error(400, DUPLICATE_TITLE)
+        return error(400, DUPLICATE_TITLE, code="DUPLICATE_TITLE")
     value_bson = value.to_bson()
     value_bson["_id"] = value.id
 
@@ -49,7 +49,7 @@ def create_value(user_id):
 def update_value(user_id, value_id):
     update = ValueUpdate(**json_body()).to_update_bson()
     if "title" in update and title_taken(user_id, update["title"], exclude_id=value_id):
-        return error(400, DUPLICATE_TITLE)
+        return error(400, DUPLICATE_TITLE, code="DUPLICATE_TITLE")
     updated_value = get_db().values.find_one_and_update(
         {"_id": value_id, "user_id": user_id}, {"$set": update}, return_document=ReturnDocument.AFTER)
     if updated_value is None:
@@ -64,7 +64,7 @@ def update_value(user_id, value_id):
 def delete_value(user_id, value_id):
     # BE-14: only this user's goals block the delete.
     if get_db().goals.count_documents({"value_id": value_id, "user_id": user_id}) > 0:
-        return error(400, "Unable to delete value which has associated goals.")
+        return error(400, "Unable to delete value which has associated goals.", code="VALUE_HAS_GOALS")
 
     removed = get_db().values.find_one_and_delete({"_id": value_id, "user_id": user_id})
     if removed is None:
@@ -110,6 +110,6 @@ def restore_value_route(user_id, value_id):
         return not_found("Value")
     if value.get("archived_at") is not None:
         if title_taken(user_id, value["title"], exclude_id=value_id):
-            return error(409, f"You already have another value called \"{value['title']}\". Rename it first.")
+            return error(409, f"You already have another value called \"{value['title']}\". Rename it first.", code="DUPLICATE_TITLE")
         restore_group(get_db(), user_id, value.get("archive_group") or value_id)
     return Value(**get_db().values.find_one({"_id": value_id})).to_json()

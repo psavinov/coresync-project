@@ -70,15 +70,15 @@ def bot_challenge():
 def login():
     credentials = request.authorization
     if not credentials or not credentials.username or credentials.password is None:
-        return error(401, "Invalid credentials.")
+        return error(401, "Invalid credentials.", code="INVALID_CREDENTIALS")
     if len(credentials.password.encode("utf-8")) > 72:  # bcrypt refuses longer input
-        return error(401, "Invalid credentials.")
+        return error(401, "Invalid credentials.", code="INVALID_CREDENTIALS")
 
     user = find_user_by_email(credentials.username)
     hashed = (user or {}).get("password")
     password_ok = bcrypt.checkpw(credentials.password.encode("utf-8"), (hashed or _DUMMY_HASH).encode("utf-8"))
     if user is None or not hashed or not password_ok:
-        return error(401, "Invalid credentials.")
+        return error(401, "Invalid credentials.", code="INVALID_CREDENTIALS")
 
     track("user_logged_in", {"method": "password"}, user_id=user["_id"], locale=user.get("language"))
     return session_response(user)
@@ -134,19 +134,19 @@ def logout_all():
 def google():
     credential = json_body().get("credential")
     if not isinstance(credential, str) or not credential:
-        return error(400, "Google credential is required.")
+        return error(400, "Google credential is required.", code="GOOGLE_CREDENTIAL_REQUIRED")
 
     try:
         google_user = id_token.verify_oauth2_token(credential, google_requests.Request(), current_app.config["google_client_id"])
     except ValueError:
-        return error(401, "Invalid Google credential.")
+        return error(401, "Invalid Google credential.", code="INVALID_GOOGLE_CREDENTIAL")
 
     if not google_user.get("email_verified"):
-        return error(401, "Google account email is not verified.")
+        return error(401, "Google account email is not verified.", code="GOOGLE_EMAIL_UNVERIFIED")
 
     user = find_user_by_email(google_user.get("email"))
     if not user:
-        return error(404, "User not found. Please sign up first.", "Not Found.")
+        return error(404, "User not found. Please sign up first.", "Not Found.", code="USER_NOT_FOUND")
 
     update = {"$set": {"source": "google", "email_verified": True}}
     if not user.get("email_verified") and user.get("password"):
@@ -183,15 +183,15 @@ def _verify_facebook_token(access_token):
 @returns_json
 def fb():
     if not current_app.config.get("facebook_app_id") or not current_app.config.get("facebook_app_secret"):
-        return error(503, "Facebook login is not configured.")
+        return error(503, "Facebook login is not configured.", code="FACEBOOK_UNAVAILABLE")
 
     access_token = json_body().get("access_token")
     if not isinstance(access_token, str) or not access_token:
-        return error(400, "Facebook access token is required.")
+        return error(400, "Facebook access token is required.", code="FACEBOOK_TOKEN_REQUIRED")
 
     try:
         if not _verify_facebook_token(access_token):
-            return error(401, "Invalid Facebook token.")
+            return error(401, "Invalid Facebook token.", code="INVALID_FACEBOOK_TOKEN")
         fb_response = http_requests.get(
             f"{GRAPH_API}/me",
             params={"fields": "email,name", "access_token": access_token},
@@ -199,18 +199,18 @@ def fb():
         )
     except http_requests.RequestException:
         log.exception("Facebook Graph API unavailable")
-        return error(503, "Facebook login is temporarily unavailable.")
+        return error(503, "Facebook login is temporarily unavailable.", code="FACEBOOK_UNAVAILABLE")
 
     if fb_response.status_code != 200:
-        return error(401, "Invalid Facebook token.")
+        return error(401, "Invalid Facebook token.", code="INVALID_FACEBOOK_TOKEN")
 
     email = fb_response.json().get("email")
     if not email:
-        return error(400, "Your Facebook account did not share an email address.")
+        return error(400, "Your Facebook account did not share an email address.", code="FACEBOOK_NO_EMAIL")
 
     user = find_user_by_email(email)
     if not user:
-        return error(404, "User not found. Please sign up first.", "Not Found.")
+        return error(404, "User not found. Please sign up first.", "Not Found.", code="USER_NOT_FOUND")
 
     get_db().users.update_one({"_id": user["_id"]}, {"$set": {"source": "facebook"}})
     track("user_logged_in", {"method": "facebook"}, user_id=user["_id"], locale=user.get("language"))

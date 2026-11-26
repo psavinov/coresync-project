@@ -4,22 +4,37 @@ import json
 from flask import abort, request
 
 STATUS_NAMES = {
-    400: "Bad Request", 401: "Unauthorized", 403: "Forbidden", 404: "Not Found",
-    409: "Conflict", 429: "Too Many Requests", 500: "Internal Server Error",
-    503: "Service Unavailable",
+    400: "Bad Request", 401: "Unauthorized", 403: "Forbidden", 404: "Not Found", 405: "Method Not Allowed",
+    409: "Conflict", 413: "Payload Too Large", 415: "Unsupported Media Type", 429: "Too Many Requests",
+    500: "Internal Server Error", 503: "Service Unavailable",
 }
+
+# I-01.10: every error body has a stable `code` the frontend translates (`errors.<CODE>`), falling back to
+# `message` (English, for logs and API clients). Specific codes are passed by the call site; otherwise the
+# status decides. Keep docs/api/error-codes.md in sync.
+STATUS_CODES = {
+    400: "BAD_REQUEST", 401: "UNAUTHORIZED", 403: "FORBIDDEN", 404: "NOT_FOUND", 405: "METHOD_NOT_ALLOWED",
+    409: "CONFLICT", 413: "PAYLOAD_TOO_LARGE", 415: "UNSUPPORTED_MEDIA_TYPE", 429: "RATE_LIMITED",
+    500: "SERVER_ERROR", 503: "SERVICE_UNAVAILABLE",
+}
+
+
+def default_code(status):
+    return STATUS_CODES.get(status) or ("SERVER_ERROR" if status >= 500 else "BAD_REQUEST")
 
 # Server-controlled fields a client must never set on create.
 PROTECTED_CREATE_FIELDS = ("_id", "id", "user_id", "create_date", "last_modified_date")
 
 
-def error(status, message, name=None):
-    """`(json_body, status)` tuple for handlers wrapped with @returns_json."""
-    return json.dumps({"message": message, "error": name or STATUS_NAMES.get(status, "Error")}), status
+def error(status, message, name=None, code=None, **extra):
+    """`(json_body, status)` tuple for handlers wrapped with @returns_json: `{code, message, error, ...extra}`."""
+    body = {"code": code or default_code(status), "message": message, "error": name or STATUS_NAMES.get(status, "Error")}
+    body.update(extra)
+    return json.dumps(body), status
 
 
 def not_found(entity):
-    return error(404, f"{entity} not found.")
+    return error(404, f"{entity} not found.", code="NOT_FOUND", params={"entity": entity.lower()})
 
 
 def json_body():
@@ -35,3 +50,45 @@ def create_body(user_id):
     body = {k: v for k, v in json_body().items() if k not in PROTECTED_CREATE_FIELDS}
     body["user_id"] = user_id
     return body
+
+
+# Pydantic error type → (rule, params from ctx). Number bounds become `range` with both ends when the field's
+# bounds are known (validation_fields), so the FE can say "Importance must be between 1 and 5".
+_RULES = {
+    "missing": ("required", {}),
+    "string_too_short": ("min_length", {"min_length": "min"}),
+    "string_too_long": ("max_length", {"max_length": "max"}),
+    "string_pattern_mismatch": ("format", {}),
+    "greater_than_equal": ("range", {"ge": "min"}),
+    "less_than_equal": ("range", {"le": "max"}),
+    "greater_than": ("range", {"gt": "min"}),
+    "less_than": ("range", {"lt": "max"}),
+    "literal_error": ("one_of", {"expected": "allowed"}),
+    "enum": ("one_of", {"expected": "allowed"}),
+}
+
+
+def _field_bounds():
+    from db.model.types import Weight
+    bounds = {}
+    for item in Weight.__metadata__[0].metadata:   # annotated_types Ge / Le
+        if hasattr(item, "ge"):
+            bounds["min"] = item.ge
+        if hasattr(item, "le"):
+            bounds["max"] = item.le
+    return {"weight": bounds}
+
+
+def validation_fields(exc):
+    """`[{field, rule, params}]` for a pydantic ValidationError (I-01.10)."""
+    bounds = _field_bounds()
+    fields = []
+    for e in exc.errors():
+        field = ".".join(str(p) for p in e["loc"]) or "body"
+        rule, ctx_map = _RULES.get(e["type"], (e["type"], {}))
+        ctx = e.get("ctx") or {}
+        params = {name: ctx[key] for key, name in ctx_map.items() if key in ctx}
+        if rule == "range" and field.split(".")[-1] in bounds:
+            params = dict(bounds[field.split(".")[-1]])
+        fields.append({"field": field, "rule": rule, "params": {k: v if isinstance(v, (int, float, str, bool, type(None))) else str(v) for k, v in params.items()}})
+    return fields

@@ -95,7 +95,7 @@ def rate_limit(limit, per_seconds, scope):
             if limiter is not None and current_app.config.get("RATELIMIT_ENABLED", True):
                 retry_after = limiter.hit((scope, request.remote_addr), limit, per_seconds)
                 if retry_after:
-                    body, status = error(429, "Too many requests, please try again later.")
+                    body, status = error(429, "Too many requests, please try again later.", code="RATE_LIMITED")
                     return Response(body, status, content_type="application/json; charset=utf-8",
                                     headers={"Retry-After": str(retry_after)})
             return f(*args, **kwargs)

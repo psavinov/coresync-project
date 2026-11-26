@@ -193,7 +193,7 @@ def change_consent(user_id):
     if change.kind not in KINDS:
         return error(400, f"Unknown consent kind. Use one of: {', '.join(KINDS)}.")
     if change.kind in REQUIRED_KINDS and not change.granted:
-        return error(400, "The terms and privacy policy can't be withdrawn; delete your account instead.")
+        return error(400, "The terms and privacy policy can't be withdrawn; delete your account instead.", code="CONSENT_REQUIRED")
     doc = record_consent(user_id, change.kind, change.granted, source=change.source)
     return json.dumps(_public(doc)), 201
 

@@ -10,7 +10,7 @@ from db.connection import get_db
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.http import error, json_body
-from util.passwords import password_problem
+from util.passwords import password_problem, problem_code
 from util.rate_limit import rate_limit
 
 bp = Blueprint("account", __name__)
@@ -32,16 +32,16 @@ def change_password(user_id):
     current, new = body.get("current_password"), body.get("new_password")
     user = g.current_user
     if not user.get("password"):
-        return error(400, NO_PASSWORD)
+        return error(400, NO_PASSWORD, code="NO_PASSWORD")
     if not isinstance(current, str) or not bcrypt.checkpw(current.encode("utf-8")[:72], user["password"].encode()):
-        return error(400, "Your current password is incorrect.")
+        return error(400, "Your current password is incorrect.", code="WRONG_PASSWORD")
     if not isinstance(new, str) or not new:
-        return error(400, "New password is required.")
+        return error(400, "New password is required.", code="PASSWORD_REQUIRED")
     if new == current:
-        return error(400, "Choose a password different from the current one.")
+        return error(400, "Choose a password different from the current one.", code="PASSWORD_UNCHANGED")
     problem = password_problem(new, (user.get("name"), user.get("email")))
     if problem:
-        return error(400, problem)
+        return error(400, problem, code=problem_code(problem))
 
     session_id = _current_session_id()
     set_password(user, new, keep_session_id=session_id)

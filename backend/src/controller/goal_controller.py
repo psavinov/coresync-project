@@ -31,7 +31,7 @@ def create_goal(user_id):
         if not parent:
             return not_found("Parent goal")
         if parent["value_id"] != goal_json["value_id"]:
-            return error(400, "A child goal must belong to the same value as its parent.")
+            return error(400, "A child goal must belong to the same value as its parent.", code="PARENT_VALUE_MISMATCH")
 
     goal = Goal(**goal_json)
     goal_bson = goal.to_bson()
@@ -90,7 +90,7 @@ def cascade_achieved(user_id, goal_id, achieved, modified):
 @token_required
 def delete_goal(user_id, goal_id):
     if get_db().goals.count_documents({"parent_goal_id": goal_id, "user_id": user_id}) > 0:
-        return error(400, "Unable to delete goal which has associated children goals.")
+        return error(400, "Unable to delete goal which has associated children goals.", code="GOAL_HAS_SUB_GOALS")
 
     removed = get_db().goals.find_one_and_delete({"_id": goal_id, "user_id": user_id})
     if removed is None:
@@ -139,11 +139,11 @@ def restore_goal_route(user_id, goal_id):
     if goal.get("archived_at") is not None:
         group = goal.get("archive_group") or goal_id
         if group != goal_id:
-            return error(409, "This goal was archived with its value or parent goal; restore that instead.")
+            return error(409, "This goal was archived with its value or parent goal; restore that instead.", code="RESTORE_PARENT_FIRST")
         if not db.values.find_one({"_id": goal["value_id"], "user_id": user_id, **ACTIVE}):
-            return error(409, "Restore this goal's value first.")
+            return error(409, "Restore this goal's value first.", code="RESTORE_PARENT_FIRST")
         parent_id = goal.get("parent_goal_id")
         if parent_id and not db.goals.find_one({"_id": parent_id, "user_id": user_id, **ACTIVE}):
-            return error(409, "Restore the parent goal first.")
+            return error(409, "Restore the parent goal first.", code="RESTORE_PARENT_FIRST")
         restore_group(db, user_id, goal_id)
     return Goal(**db.goals.find_one({"_id": goal_id})).to_json()

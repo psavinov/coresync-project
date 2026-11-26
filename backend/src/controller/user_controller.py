@@ -11,7 +11,7 @@ from db.model.user import User, UserUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.http import error, json_body, not_found
-from util.passwords import password_problem
+from util.passwords import password_problem, problem_code
 from auth.verification import send_verification_email
 from auth.security_alerts import remember_device
 from auth.auth_controller import user_json_with_flags
@@ -38,7 +38,7 @@ OWNED_COLLECTIONS = ("notifications", "actions", "goals", "values")
 def create_user():
     body = json_body()
     if check_human(body):
-        return error(400, FAILURE_MESSAGE)
+        return error(400, FAILURE_MESSAGE, code="CAPTCHA_FAILED")
 
     user_json = {k: body[k] for k in SIGNUP_FIELDS if k in body}
 
@@ -54,17 +54,17 @@ def create_user():
 
     user_json["email"] = normalize_email(user_json.get("email"))
     if find_user_by_email(user_json["email"]):
-        return error(400, EMAIL_TAKEN)
+        return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")
 
     if google_user is None:
         password = user_json.get("password")
         if not isinstance(password, str) or not password:
-            return error(400, "Password is required.")
+            return error(400, "Password is required.", code="PASSWORD_REQUIRED")
         problem = password_problem(password, (user_json.get("name"), user_json.get("email")))
         if problem:
-            return error(400, problem)
+            return error(400, problem, code=problem_code(problem))
     if user_json.get("agreed_with_terms") is not True:
-        return error(400, "You must agree with terms and conditions.")
+        return error(400, "You must agree with terms and conditions.", code="TERMS_REQUIRED")
 
     # The source is decided by how the user authenticates, never by the client (BE-15).
     if google_user is None:
@@ -79,7 +79,7 @@ def create_user():
     try:
         get_db().users.insert_one(user_bson)
     except DuplicateKeyError:
-        return error(400, EMAIL_TAKEN)
+        return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")
 
     record_signup_consents(user.id, user_bson.get("subscribed_to_news"))   # I-13.10
     user_bson = get_db().users.find_one({"_id": user.id})
@@ -103,7 +103,7 @@ def update_user(user_id):
         update["email"] = normalize_email(update["email"])
         existing = find_user_by_email(update["email"])
         if existing and existing["_id"] != user_id:
-            return error(400, EMAIL_TAKEN)
+            return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")
         current = get_db().users.find_one({"_id": user_id}) or {}
         if normalize_email(current.get("email")) != update["email"]:
             update["email_verified"] = False
@@ -112,7 +112,7 @@ def update_user(user_id):
         updated_user = get_db().users.find_one_and_update(
             {"_id": user_id}, {"$set": update}, return_document=ReturnDocument.AFTER)
     except DuplicateKeyError:
-        return error(400, EMAIL_TAKEN)
+        return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")
     if updated_user is None:
         return not_found("User")
     if update.get("email_verified") is False:
@@ -142,11 +142,11 @@ def delete_user(user_id):
 def verify_google_signup(credential):
     """(google_user, None) for a valid Google ID token with a verified email, else (None, error response)."""
     if not isinstance(credential, str) or not credential:
-        return None, error(400, "Google credential is required.")
+        return None, error(400, "Google credential is required.", code="GOOGLE_CREDENTIAL_REQUIRED")
     try:
         google_user = id_token.verify_oauth2_token(credential, google_requests.Request(), current_app.config["google_client_id"])
     except ValueError:
-        return None, error(401, "Invalid Google credential.")
+        return None, error(401, "Invalid Google credential.", code="INVALID_GOOGLE_CREDENTIAL")
     if not google_user.get("email_verified") or not google_user.get("email"):
-        return None, error(401, "Google account email is not verified.")
+        return None, error(401, "Google account email is not verified.", code="GOOGLE_EMAIL_UNVERIFIED")
     return google_user, None

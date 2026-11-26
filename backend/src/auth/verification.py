@@ -36,11 +36,11 @@ def verify_email():
     """Public: the link may be opened in another browser than the one that's logged in."""
     doc = consume_token(json_body().get("token"), "verify_email")
     if doc is None:
-        return error(400, INVALID_LINK)
+        return error(400, INVALID_LINK, code="INVALID_LINK")
     user = get_db().users.find_one({"_id": doc["user_id"]})
     # The link only verifies the address it was sent to.
     if user is None or normalize_email(user.get("email")) != doc["data"].get("email"):
-        return error(400, INVALID_LINK)
+        return error(400, INVALID_LINK, code="INVALID_LINK")
     get_db().users.update_one({"_id": user["_id"]}, {"$set": {"email_verified": True}})
     track("email_verified", user_id=user["_id"])
     return json.dumps({"email_verified": True})

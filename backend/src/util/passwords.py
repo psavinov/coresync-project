@@ -22,6 +22,14 @@ TOO_LONG = "Password is too long."
 BREACHED = "This password has appeared in data breaches. Please choose a different one."
 TOO_WEAK = "This password is too easy to guess. Try a longer phrase or mix in more words."
 
+# Stable codes for the frontend (I-01.10).
+PROBLEM_CODES = {TOO_SHORT: "PASSWORD_TOO_SHORT", TOO_LONG: "PASSWORD_TOO_LONG", BREACHED: "PASSWORD_BREACHED",
+                 TOO_WEAK: "PASSWORD_TOO_WEAK"}
+
+
+def problem_code(problem):
+    return PROBLEM_CODES.get(problem, "PASSWORD_REJECTED")
+
 
 @functools.lru_cache(maxsize=1)
 def load_blocklist(path=BLOCKLIST_FILE):

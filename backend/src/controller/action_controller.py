@@ -32,7 +32,7 @@ def create_action(user_id):
     if not goal:
         return not_found("Goal")
     if action_json.get("value_id") not in (None, goal["value_id"]):
-        return error(400, "value_id does not match the goal's value.")
+        return error(400, "value_id does not match the goal's value.", code="VALUE_MISMATCH")
     action_json["value_id"] = goal["value_id"]
 
     action = Action(**action_json)
@@ -143,6 +143,6 @@ def restore_action(user_id, action_id):
     if action.get("archived_at") is not None:
         if (action.get("archive_group") or action_id) != action_id or not get_db().goals.find_one(
                 {"_id": action["goal_id"], "user_id": user_id, **ACTIVE}):
-            return error(409, "This action's goal is archived; restore the goal instead.")
+            return error(409, "This action's goal is archived; restore the goal instead.", code="RESTORE_PARENT_FIRST")
         restore_group(get_db(), user_id, action_id)
     return Action(**get_db().actions.find_one({"_id": action_id})).to_json()

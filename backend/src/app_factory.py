@@ -14,7 +14,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 
 from config import load_config
 from util.error_tracking import capture_exception
-from util.http import error
+from util.http import error, validation_fields
 from util.logging_setup import configure_logging, init_request_logging
 from util.security_headers import init_security_headers
 from util.rate_limit import init_rate_limiter
@@ -38,13 +38,14 @@ def register_error_handlers(app):
     def handle_validation_error(exc):
         details = "; ".join(
             f"{'.'.join(str(p) for p in e['loc']) or 'body'}: {e['msg']}" for e in exc.errors())
-        return _json_response(error(400, f"Invalid request: {details}"))
+        return _json_response(error(400, f"Invalid request: {details}", code="VALIDATION_ERROR",
+                                    fields=validation_fields(exc)))
 
     @app.errorhandler(Exception)
     def handle_unexpected_error(exc):
         log.exception("Unhandled error")
         capture_exception(exc)   # error_events + new-group alert (I-12.12)
-        return _json_response(error(500, "Something went wrong, please try again later."))
+        return _json_response(error(500, "Something went wrong, please try again later.", code="SERVER_ERROR"))
 
 
 def create_app(config_overrides=None):
