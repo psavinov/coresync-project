@@ -1,8 +1,9 @@
 from analytics import track
+from util import reminder_schedule
 from util import reminder_skips
 import json
 
-from flask import Blueprint
+from flask import Blueprint, g
 from pymongo import ReturnDocument
 
 from db.connection import get_db
@@ -109,6 +110,7 @@ def delete_goal(user_id, goal_id):
     action_ids = [a["_id"] for a in get_db().actions.find({"goal_id": goal_id, "user_id": user_id}, {"_id": 1})]
     if action_ids:
         reminder_skips.delete_many(get_db(), {"action_id": {"$in": action_ids}, "user_id": user_id})
+        reminder_schedule.remove_actions(get_db(), action_ids)
         get_db().actions.delete_many({"_id": {"$in": action_ids}})
 
     return Goal(**removed).to_json()
@@ -134,6 +136,7 @@ def archive_goal_route(user_id, goal_id):
     if goal.get("archived_at") is None:
         archive_goal(get_db(), user_id, goal_id)
         record_lifecycle(get_db(), user_id, "goal", goal_id, "archived")
+        reminder_schedule.resync_user(get_db(), user_id, reminder_schedule.user_timezone(g.current_user))   # I-08.11
     return Goal(**get_db().goals.find_one({"_id": goal_id})).to_json()
 
 
@@ -157,4 +160,5 @@ def restore_goal_route(user_id, goal_id):
             return error(409, "Restore the parent goal first.", code="RESTORE_PARENT_FIRST")
         restore_group(db, user_id, goal_id)
         record_lifecycle(db, user_id, "goal", goal_id, "restored")
+        reminder_schedule.resync_user(db, user_id, reminder_schedule.user_timezone(g.current_user))   # I-08.11
     return Goal(**db.goals.find_one({"_id": goal_id})).to_json()

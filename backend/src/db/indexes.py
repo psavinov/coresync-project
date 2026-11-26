@@ -95,6 +95,12 @@ ACTION_LOG_INDEXES = [
     ("action_logs", [("user_id", ASCENDING), ("occurrence_date", ASCENDING)], {"name": "user_occurrence"}),
 ]
 
+# 0016: next reminder per action (I-08.11); the worker scans by next_fire_at
+REMINDER_SCHEDULE_INDEXES = [
+    ("reminder_schedule", [("next_fire_at", ASCENDING)], {"name": "next_fire_at"}),
+    ("reminder_schedule", [("user_id", ASCENDING)], {"name": "user_id"}),
+]
+
 # 0014: change log (I-02.23): history per entity; entries expire after a year
 CHANGE_LOG_INDEXES = [
     ("entity_changes", [("user_id", ASCENDING), ("entity_type", ASCENDING), ("entity_id", ASCENDING), ("at", ASCENDING)],
@@ -112,7 +118,8 @@ REMINDER_SKIP_INDEXES = [
 EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notifications"] + REMINDER_SKIP_INDEXES
                     + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
-                    + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES + ACTION_LOG_INDEXES + CHANGE_LOG_INDEXES)
+                    + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES + ACTION_LOG_INDEXES + CHANGE_LOG_INDEXES
+                    + REMINDER_SCHEDULE_INDEXES)
 
 
 def create_indexes(db, specs):

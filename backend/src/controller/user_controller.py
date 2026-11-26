@@ -1,4 +1,5 @@
 from analytics import track
+from util import reminder_schedule
 import bcrypt
 from flask import Blueprint, g
 from pymongo import ReturnDocument
@@ -29,7 +30,7 @@ bp = Blueprint("user", __name__)
 SIGNUP_FIELDS = ("name", "email", "password", "date_of_birth", "gender", "age_range",
                  "location", "agreed_with_terms", "subscribed_to_news", "language", "theme")
 EMAIL_TAKEN = "User with this email already exists, please login instead."
-OWNED_COLLECTIONS = ("reminder_skips", "notifications", "actions", "goals", "values")
+OWNED_COLLECTIONS = ("reminder_schedule", "reminder_skips", "notifications", "actions", "goals", "values")
 
 
 @bp.route("/users", methods=["POST"])
@@ -117,6 +118,8 @@ def update_user(user_id):
         return not_found("User")
     if update.get("email_verified") is False:
         send_verification_email(updated_user)       # confirm the new address
+    if "timezone" in update and update["timezone"] != (g.current_user or {}).get("timezone"):
+        reminder_schedule.resync_user(get_db(), user_id, reminder_schedule.user_timezone(updated_user))   # I-08.11
     if "subscribed_to_news" in update and update["subscribed_to_news"] != previous_news:
         record_consent(user_id, "marketing", update["subscribed_to_news"], source="settings")
 

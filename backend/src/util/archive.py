@@ -82,6 +82,7 @@ def purge_archived(db, now=None):
     action_ids = [a["_id"] for a in db.actions.find(old, {"_id": 1})]
     if action_ids:
         reminder_skips.delete_many(db, {"action_id": {"$in": action_ids}})
+        db.reminder_schedule.delete_many({"_id": {"$in": action_ids}})   # normally gone already (I-08.11)
     counts = {
         "actions": db.actions.delete_many(old).deleted_count,
         "goals": db.goals.delete_many(old).deleted_count,

@@ -1,4 +1,5 @@
 from analytics import track
+from util import reminder_schedule
 from util import reminder_skips
 import datetime
 import json
@@ -46,6 +47,7 @@ def create_action(user_id):
     action_bson["_id"] = action.id
 
     get_db().actions.insert_one(action_bson)
+    reminder_schedule.sync_action(get_db(), action_bson, reminder_schedule.user_timezone(g.current_user))   # I-08.11
     repeat = (action.repeat_rule or "none").replace("-", "") if action.repeat else "none"
     track("action_created", {"action_id": action.id, "goal_id": action.goal_id, "level": action.type,
                              "repeat": repeat}, user_id=user_id)
@@ -101,6 +103,7 @@ def update_action(user_id, action_id):
         return not_found("Action")
     record_changes(get_db(), user_id, "action", action_id, before, update)   # I-02.23
     updated_action = {**before, **update}
+    reminder_schedule.sync_action(get_db(), updated_action, reminder_schedule.user_timezone(g.current_user))
 
     return Action(**updated_action).to_json()
 
@@ -113,6 +116,7 @@ def delete_action(user_id, action_id):
     if removed is None:
         return not_found("Action")
     record_lifecycle(get_db(), user_id, "action", action_id, "deleted")
+    reminder_schedule.remove_actions(get_db(), [action_id])
     reminder_skips.delete_many(get_db(), {"action_id": action_id, "user_id": user_id})
 
     return Action(**removed).to_json()
@@ -139,6 +143,7 @@ def archive_action(user_id, action_id):
         get_db().actions.update_one({"_id": action_id, "user_id": user_id},
                                     {"$set": {"archived_at": utcnow(), "archive_group": action_id}})
         record_lifecycle(get_db(), user_id, "action", action_id, "archived")
+        reminder_schedule.remove_actions(get_db(), [action_id])
     return Action(**get_db().actions.find_one({"_id": action_id})).to_json()
 
 
@@ -156,4 +161,5 @@ def restore_action(user_id, action_id):
             return error(409, "This action's goal is archived; restore the goal instead.", code="RESTORE_PARENT_FIRST")
         restore_group(get_db(), user_id, action_id)
         record_lifecycle(get_db(), user_id, "action", action_id, "restored")
+        reminder_schedule.sync_action(get_db(), get_db().actions.find_one({"_id": action_id}), reminder_schedule.user_timezone(g.current_user))
     return Action(**get_db().actions.find_one({"_id": action_id})).to_json()

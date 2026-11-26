@@ -1,9 +1,10 @@
 from analytics import track
+from util import reminder_schedule
 from util import reminder_skips
 import json
 import re
 
-from flask import Blueprint
+from flask import Blueprint, g
 from pymongo import ReturnDocument
 
 from db.connection import get_db
@@ -85,6 +86,7 @@ def delete_value(user_id, value_id):
     action_ids = [a["_id"] for a in get_db().actions.find({"value_id": value_id, "user_id": user_id}, {"_id": 1})]
     if action_ids:
         reminder_skips.delete_many(get_db(), {"action_id": {"$in": action_ids}, "user_id": user_id})
+        reminder_schedule.remove_actions(get_db(), action_ids)
         get_db().actions.delete_many({"_id": {"$in": action_ids}})
 
     return Value(**removed).to_json()
@@ -110,6 +112,7 @@ def archive_value_route(user_id, value_id):
     if value.get("archived_at") is None:
         archive_value(get_db(), user_id, value_id)
         record_lifecycle(get_db(), user_id, "value", value_id, "archived")
+        reminder_schedule.resync_user(get_db(), user_id, reminder_schedule.user_timezone(g.current_user))   # I-08.11
     return Value(**get_db().values.find_one({"_id": value_id})).to_json()
 
 
@@ -126,4 +129,5 @@ def restore_value_route(user_id, value_id):
             return error(409, f"You already have another value called \"{value['title']}\". Rename it first.", code="DUPLICATE_TITLE")
         restore_group(get_db(), user_id, value.get("archive_group") or value_id)
         record_lifecycle(get_db(), user_id, "value", value_id, "restored")
+        reminder_schedule.resync_user(get_db(), user_id, reminder_schedule.user_timezone(g.current_user))   # I-08.11
     return Value(**get_db().values.find_one({"_id": value_id})).to_json()
