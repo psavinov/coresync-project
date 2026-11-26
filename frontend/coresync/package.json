@@ -37,6 +37,8 @@
     "test:coverage": "vitest run --coverage",
     "lint": "eslint --max-warnings=0 --ext .js src --ignore-pattern \"src/__tests__/**\" --ignore-pattern \"src/test-utils/**\" --ignore-pattern src/setupTests.js && npm run -s lint:css",
     "check:contrast": "node scripts/check-contrast.mjs",
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "i18n:extract": "node scripts/i18n-check.mjs",
     "lint:css": "stylelint \"src/**/*.{css,scss}\"",
     "check:budget": "node scripts/check-budget.mjs build"
   },
@@ -49,6 +51,7 @@
     "axe-core": "4.14.1",
     "eslint": "^8.57.1",
     "eslint-config-react-app": "^7.0.1",
+    "eslint-plugin-i18next": "^6.1.5",
     "jsdom": "^25.0.1",
     "postcss-scss": "^4.0.9",
     "sass": "^1.108.2",

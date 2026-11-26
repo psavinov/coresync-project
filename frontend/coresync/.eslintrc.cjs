@@ -5,6 +5,8 @@ const HEX = '/^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/';
 module.exports = {
   root: true,
   extends: ['react-app', 'plugin:jsx-a11y/strict'],
+  plugins: ['i18next'],
+  overrides: [{ files: ['src/icons/IconPreview.js'], rules: { 'i18next/no-literal-string': 'off' } }],   // dev-only page
   env: { browser: true, es2022: true },
   parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
   rules: {
@@ -24,6 +26,17 @@ module.exports = {
     // I-04.21: strict jsx-a11y (extends above) plus: every control has a text label (icon buttons need aria-label).
     'jsx-a11y/control-has-associated-label': ['error', {
       ignoreElements: ['audio', 'canvas', 'embed', 'input', 'textarea', 'tr', 'video'], depth: 3,
+    }],
+    // I-01.13: user-visible JSX text and text props come from the catalogues (t(), <Trans>). Allowed: brand/data
+    // constants rendered through variables, symbols and the dev-only icon preview (override below).
+    'i18next/no-literal-string': ['error', {
+      mode: 'jsx-only',
+      'jsx-attributes': { include: ['label', 'placeholder', 'aria-label', 'title', 'alt', 'confirmLabel', 'cancelLabel', 'closeLabel', 'message'] },
+      callees: { exclude: ['i18n(ext)?', 't', 'tc', 'tCanvas', 'tAuth', 'require', 'addEventListener', 'removeEventListener',
+        'getElementById', 'querySelector', 'includes', 'indexOf', 'endsWith', 'startsWith', 'match', 'test', 'replace', 'split',
+        'fieldProps', 'messageFor', 'errorId', 'invalid', 'useTranslation', 'clickable', 'navItem', 'formatNumber', 'navigate'] },
+      words: { exclude: ['[0-9!-/:-@[-`{-~]+', '[A-Z_-]+', '✓', 'Aa', 'CoreSync'] },
+      'object-properties': { exclude: ['[A-Z_-]+', 'role', 'aria-hidden', 'focusable'] },
     }],
     'no-restricted-properties': ['error', ...['alert', 'confirm', 'prompt'].map((property) => ({
       object: 'window', property, message: DIALOG_MESSAGE,

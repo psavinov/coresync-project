@@ -85,6 +85,7 @@ export function AppShell() {
 function LoadingScreen() {
   return (
     <div className="d-flex justify-content-center align-items-center vh-100" role="status">
+      {/* eslint-disable-next-line i18next/no-literal-string -- shown before any catalogue has loaded */}
       <span className="spinner-border" aria-hidden="true" /><span className="visually-hidden">Loading…</span>
     </div>
   );

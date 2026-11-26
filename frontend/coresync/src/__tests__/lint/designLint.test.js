@@ -45,6 +45,12 @@ describe('design-system lint rules (I-09.08)', () => {
     expect(await lintJs('export const A = () => <><label htmlFor="e">Email</label><input id="e" /><button type="button" aria-label="Close"><svg /></button></>;\n')).toEqual([]);
   });
 
+  test('a hard-coded JSX string fails lint; t() and data variables pass (I-01.13)', async () => {
+    expect(await lintJs('export function A() { return <p>Hello there</p>; }\n')).toContain('i18next/no-literal-string');
+    expect(await lintJs('export function A() { return <input placeholder="Your name" aria-label="x" />; }\n')).toContain('i18next/no-literal-string');
+    expect(await lintJs('export function A({ t, name }) { return <p title={t("a.b")}>{t("a.c")} {name} 42</p>; }\n')).toEqual([]);
+  });
+
   test('ESLint bans browser dialogs but allows the confirm() from useConfirm() (I-04.04)', async () => {
     expect(await lintJs("export const a = () => window.alert('x');\n")).toContain('no-restricted-properties');
     expect(await lintJs("export const a = () => window.confirm('x');\n")).toContain('no-restricted-properties');

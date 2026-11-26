@@ -38,6 +38,7 @@ Before writing or translating any user-visible text, follow the glossary and ton
 - In components: `const { t } = useTranslation('canvas')` and `t('goal.editor.title_new')` (react-i18next, set up in `src/i18n.js`). Each language/namespace file is its own chunk and loads on demand; missing translations fall back to English.
 - Language: profile → `localStorage['coresync.lang']` → browser → `en`. `setLanguage(lang)` from `src/i18n.js` switches and remembers it; `<html lang>` follows.
 - Which files still have hard-coded strings: [`docs/i18n/en-inventory.md`](../../docs/i18n/en-inventory.md).
+- Checks: `npm run i18n:check` (missing keys, locale/placeholder parity, unused keys; also part of `npm test`). ESLint `i18next/no-literal-string` fails on hard-coded JSX text and text props; put brand/data strings in constants, not JSX literals.
 
 ## Notes
 

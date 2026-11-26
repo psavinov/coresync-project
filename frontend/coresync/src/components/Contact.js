@@ -2,6 +2,9 @@ import { useTranslation } from 'react-i18next';
 import Icon from './common/Icon';
 import styles from '../landing/landing.module.css';
 // Social profiles are linked only when configured (FE-16): no fake, unclickable "links".
+// Contact details are data, the same in every language.
+export const CONTACT = { street: 'Example Street', city: 'Example City, 00000', email: 'info@coresync.me' };
+
 export const SOCIAL_LINKS = [
   { network: 'twitter', labelKey: 'contact.twitter', url: import.meta.env.REACT_APP_SOCIAL_TWITTER },
   { network: 'facebook', labelKey: 'contact.facebook', url: import.meta.env.REACT_APP_SOCIAL_FACEBOOK },
@@ -27,12 +30,12 @@ function Contact () {
             <div className={`${styles.info} justify-content-center d-flex align-items-center flex-column`}>
               <div>
                 <Icon name="location" />
-                <p>Example Street<br />Example City, 00000</p>
+                <p>{CONTACT.street}<br />{CONTACT.city}</p>
               </div>
 
               <div>
                 <Icon name="email" />
-                <p>info@coresync.me</p>
+                <p>{CONTACT.email}</p>
               </div>
             </div>
 
