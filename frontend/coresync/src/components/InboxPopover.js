@@ -44,10 +44,15 @@ function Target({ inRouter, to, children, ...props }) {
   return inRouter ? <Link to={to} {...props}>{children}</Link> : <a href={to} {...props}>{children}</a>;
 }
 
+/** The sentence for a notification, from its i18n code and params (plan 1); a generic line for unknown codes. */
+export function notificationText(t, item) {
+  const code = item.i18n?.code?.toLowerCase() || 'generic';
+  return t(`inbox.codes.${code}`, { ...(item.i18n?.params || {}), defaultValue: t('inbox.generic') });
+}
+
 function InboxItem({ item, onOpen, inRouter }) {
   const { t } = useTranslation();
-  const code = item.i18n?.code?.toLowerCase() || 'generic';
-  const text = t(`inbox.codes.${code}`, { ...(item.i18n?.params || {}), defaultValue: t('inbox.generic') });
+  const text = notificationText(t, item);
   return (
     <li>
       <Target inRouter={inRouter} to={linkFor(item)}

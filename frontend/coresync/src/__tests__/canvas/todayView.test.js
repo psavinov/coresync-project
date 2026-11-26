@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { addDays, subDays } from 'date-fns';
@@ -10,6 +10,10 @@ import { axeViolations } from '../../test-utils/axe';
 import { formatIsoDay } from '../../util/dates';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+let liveListener = () => {};
+vi.mock('../../context/NotificationsContext', () => ({
+  useNotifications: () => ({ subscribe: (fn) => { liveListener = fn; return () => {}; } }),
+}));
 
 const API = 'http://api.test';
 const NOW = new Date();
@@ -125,4 +129,15 @@ test('the top insight can be hidden for 30 days and restored (I-02.16)', async (
   userEvent.click(await screen.findByRole('button', { name: 'Undo' }));
   expect(await screen.findByText('Some goals are past their deadline.')).toBeInTheDocument();
   expect(fetch.mock.calls.some(([url, init]) => url.endsWith('/dismiss') && init.method === 'DELETE')).toBe(true);
+});
+
+test('a reminder arriving now shows up without a reload (I-08.17)', async () => {
+  routes({ [`${API}/users/u1/actions/due-today`]: [] });
+  renderToday();
+  expect(await screen.findByText('Nothing is due today.')).toBeInTheDocument();
+  routes({ [`${API}/users/u1/actions/due-today`]: [ACTION] });
+  act(() => { liveListener({ event: 'notification.created', data: { type: 'reminder.due', id: '01R' } }); });
+  expect(await screen.findByText('Call mom')).toBeInTheDocument();
+  act(() => { liveListener({ event: 'notification.created', data: { type: 'report.ready', id: '01S' } }); });
+  expect(fetch.mock.calls.filter(([url]) => url.endsWith('/actions/due-today'))).toHaveLength(2);
 });

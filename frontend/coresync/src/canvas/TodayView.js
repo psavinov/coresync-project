@@ -7,6 +7,7 @@ import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../components/feedback/FeedbackProvider';
 import { useTheme } from '../theme/ThemeContext';
+import { useNotifications } from '../context/NotificationsContext';
 import { valueColorVars } from '../theme/valuePalette';
 import { checkInAPICall, getActionLogsAPICall, undoCheckInAPICall } from '../util/api/actionLog.api';
 import { getNotificationsAPICall } from '../util/api/notification.api';
@@ -97,6 +98,14 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
     getActionLogsAPICall(userId, formatIsoDay(subDays(new Date(), STREAK_LOOKBACK_DAYS)), formatIsoDay(new Date()),
       tokenRef.current, (data) => setLogs(Array.isArray(data) ? data : []), () => setLogs([]));
   }, [userId]);
+
+  // I-08.17: a reminder arriving now (e.g. 18:00) shows up without a reload.
+  const { subscribe } = useNotifications();
+  useEffect(() => subscribe((event) => {
+    if (event.event === 'notification.created' && event.data?.type === 'reminder.due') {
+      getNotificationsAPICall(userId, tokenRef.current, (data) => setDue(Array.isArray(data) ? data : []), () => {});
+    }
+  }), [subscribe, userId]);
 
   useEffect(() => {
     load();

@@ -19,3 +19,8 @@ export function markReadAPICall(userId, notificationId, token, successCallback, 
 export function markAllReadAPICall(userId, token, successCallback, errorCallback) {
   return withCallbacks(request('POST', `/users/${userId}/inbox/read-all`, { token }), successCallback, errorCallback);
 }
+
+/** Notification preferences (I-08.05): per type × channel, quiet hours, morning summary. */
+export function getNotificationPreferencesAPICall(userId, token, successCallback, errorCallback) {
+  return withCallbacks(request('GET', `/users/${userId}/notification-preferences`, { token }), successCallback, errorCallback);
+}

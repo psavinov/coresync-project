@@ -7,6 +7,7 @@ import Header from './components/Header';
 import { ScrollProvider } from './context/ScrollContext';
 import { AuthProvider } from './context/AuthContext';
 import { NotificationsProvider } from './context/NotificationsContext';
+import NotificationToasts from './components/NotificationToasts';
 import ScrollHandler from './util/ScrollHandler';
 import { EmailVerificationBanner, NoticeArea, VerifyEmailLanding, VERIFY_PATH } from './components/EmailVerification';
 import { FORGOT_PATH, PasswordResetLanding, RESET_PATH } from './components/PasswordReset';
@@ -54,6 +55,7 @@ export function AppShell() {
           loginRequested={!!location.state?.login} />
         <PasswordResetLanding />
         <ReConsent />
+        <NotificationToasts />
         <main id={MAIN_ID} tabIndex={-1} className={shellStyles.main}>
           <NoticeArea>
             <VerifyEmailLanding />
