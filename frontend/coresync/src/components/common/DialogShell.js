@@ -1,13 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
- * Accessible wrapper for the app's static modal dialogs (FE-16): role=dialog,
- * aria-modal, Escape closes, focus moves into the dialog, Tab is trapped, and
- * focus returns to the previously focused element on close.
+ * Focus handling shared by DialogShell and EditorSurface (FE-16): focus moves into the dialog, Tab is trapped,
+ * Escape closes, and focus returns to the previously focused element on close. Returns the ref and onKeyDown.
  */
-function DialogShell({ className = '', onClose, labelledBy, children }) {
+export function useDialogFocus(onClose) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -22,7 +21,7 @@ function DialogShell({ className = '', onClose, labelledBy, children }) {
     };
   }, []);
 
-  const onKeyDown = (event) => {
+  const onKeyDown = useCallback((event) => {
     if (event.key === 'Escape' && onClose) {
       event.stopPropagation();
       onClose();
@@ -40,7 +39,17 @@ function DialogShell({ className = '', onClose, labelledBy, children }) {
       event.preventDefault();
       first.focus();
     }
-  };
+  }, [onClose]);
+
+  return { ref, onKeyDown };
+}
+
+/**
+ * Accessible wrapper for the app's static modal dialogs (FE-16): role=dialog, aria-modal, plus useDialogFocus.
+ * Editors use EditorSurface instead (I-04.11).
+ */
+function DialogShell({ className = '', onClose, labelledBy, children }) {
+  const { ref, onKeyDown } = useDialogFocus(onClose);
 
   return (
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions

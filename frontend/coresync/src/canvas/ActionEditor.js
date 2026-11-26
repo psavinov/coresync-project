@@ -14,7 +14,8 @@ import { isAfter } from "date-fns";
 import { atTime, formatDisplayDate, plusHours, timeOf, toApiDateTime, toDate, toOffsetIso, toUtcBasic, tomorrow } from "../util/dates";
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import { CORESYNC_URL } from "../util/constants/common";
-import DialogShell from "../components/common/DialogShell";
+import EditorSurface from "../components/common/EditorSurface";
+import FieldHelp from "../components/common/FieldHelp";
 import Icon from '../components/common/Icon';
 import { useToast } from '../components/feedback/FeedbackProvider';
 
@@ -265,152 +266,150 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
   }, [action, addToGoogleCalendar, accessToken, googleLogin]);
 
   return (
-    <DialogShell className="value-modal" onClose={loading ? undefined : () => setOpen(false)} labelledBy="action-editor-title">
-      <Modal.Dialog centered={true} fullscreen="sm-down" className="add-entity-modal">
-        {loading && (
-          <div className="spinner-overlay d-flex">
-            <Spinner animation="border" role="status" className="loading-spinner">
-              <span className="visually-hidden">Loading...</span>
-            </Spinner>
-          </div>
+    <EditorSurface className="action-editor" onClose={loading ? undefined : () => setOpen(false)} labelledBy="action-editor-title">
+      {loading && (
+        <div className="spinner-overlay d-flex">
+          <Spinner animation="border" role="status" className="loading-spinner">
+            <span className="visually-hidden">Loading...</span>
+          </Spinner>
+        </div>
+      )}
+      <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>
+        <Modal.Title as="h2" id="action-editor-title" className="h4 text-truncate">{action ? action.summary : "Add action reminder"}</Modal.Title>
+      </Modal.Header>
+      <Modal.Body>
+        {errorMessage && (
+          <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
+              <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
+          </Alert>
         )}
-        <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>
-          <Modal.Title as="h2" id="action-editor-title" className="h4 text-truncate">{action ? action.summary : "Add action reminder"}</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          {errorMessage && (
-            <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
-                <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
-            </Alert>
-          )}
-          <div className="d-flex justify-content-center">
-            <Form className="w-90 " onSubmit={(event) => event.preventDefault()}>
-              <Row>
-                <Col className="text-justify mt-3 row pe-0">
-                  <label htmlFor="startDate" className="form-label">{repeat ? "Start date" : "Date"}</label>
-                  <Col className="w-md-70 w-sm-50">
-                    <OverlayTrigger trigger="click" placement="bottom" overlay={startDatePopover} show={startDatePicker}>
-                      <input id="startDate" type="text" className="form-control" placeholder="Date" value={formatDisplayDate(startDate || new Date())} onClick={() => setStartDatePicker(true)} readOnly={true}/>
-                    </OverlayTrigger>
-                  </Col>
-                  <Col className="w-md-30 w-sm-50 px-0">
-                    <input
-                      type="time"
-                      aria-label="Start time"
-                      className="form-control"
-                      value={startTime}
-                      onChange={(event) => setStartTime(event.target.value)}
-                    />
-                  </Col>
+        <div className="d-flex justify-content-center">
+          <Form className="w-90 " onSubmit={(event) => event.preventDefault()}>
+            <Row>
+              <Col className="text-justify mt-3 row pe-0">
+                <label htmlFor="startDate" className="form-label">{repeat ? "Start date" : "Date"}</label>
+                <Col className="w-md-70 w-sm-50">
+                  <OverlayTrigger trigger="click" placement="bottom" overlay={startDatePopover} show={startDatePicker}>
+                    <input id="startDate" type="text" className="form-control" placeholder="Date" value={formatDisplayDate(startDate || new Date())} onClick={() => setStartDatePicker(true)} readOnly={true}/>
+                  </OverlayTrigger>
                 </Col>
-              </Row>
-              <Row>
-                <Col className="text-justify">
-                  <Form.Check // prettier-ignore
-                    type="switch"
-                    id="repeat-switch"
-                    className={`mt-3 ${!repeat ? "mb-3" : ""}`}
-                    checked={repeat}
-                    label="Repeat this action reminder"
-                    onChange={(event) => setRepeat(event.target.checked)}
-                  />
-                  {repeat && (
-                    <>
-                      <Form.Select className="mt-2" aria-label="Repeat" value={repeatRule} onChange={(event) => setRepeatRule(event.target.value)}>
-                        {Object.entries(RECURRENCE_RULES).map(([id, rule]) => (
-                          <option key={id} value={id}>{rule.label}</option>
-                        ))}
-                      </Form.Select>
-
-                      <Row className="pe-0">
-                        <label htmlFor="endDate" className="form-label mt-2">End date</label>
-                        <Col className="w-md-70 w-sm-50">
-                          <OverlayTrigger trigger="click" placement="bottom" overlay={endDatePopover} show={endDatePicker}>
-                            <input id="endDate" type="text" className="form-control mb-3" placeholder="End date" value={formatDisplayDate(endDate || new Date())} onClick={() => setEndDatePicker(true)} readOnly={true}/>
-                          </OverlayTrigger>
-                        </Col>
-                        <Col className="ps-0 w-md-30 w-sm-50">
-                          <input
-                            type="time"
-                            aria-label="End time"
-                            className="form-control"
-                            value={endTime}
-                            onChange={(event) => setEndTime(event.target.value)}
-                          />
-                        </Col>
-                      </Row>
-
-                    </>
-                  )}
-                </Col>
-              </Row>
-              <Row>
-                  <Col className="text-justify">
-                    <label htmlFor="summary" className="form-label">Summary</label>
-                    <Form.Control
-                      as="textarea"
-                      rows={2}
-                      id="summary"
-                      aria-describedby="summaryHelpBlock"
-                      placeholder="Describe the action..."
-                      value={summary}
-                      onChange={(event) => setSummary(event.target.value)}
-                      style={{resize: "none"}}
-                    />
-                    <Form.Text className="fw-light helper-text" id="summaryHelpBlock" muted>
-                      Please provide a short description of the action reminder. By default it includes your target criteria, but feel free to specify any details which you think are important for this action.
-                    </Form.Text>
-                  </Col>
-              </Row>
-              <Row className="text-justify mt-2 mb-2">
-                <Col>
-                  <Form.Check // prettier-ignore
-                    type="switch"
-                    id="gcal-switch"
-                    className=""
-                    checked={addToGoogleCalendar}
-                    label="Add to my Google Calendar"
-                    onChange={(event) => setAddToGoogleCalendar(event.target.checked)}
-                    disabled={!!action}
+                <Col className="w-md-30 w-sm-50 px-0">
+                  <input
+                    type="time"
+                    aria-label="Start time"
+                    className="form-control"
+                    value={startTime}
+                    onChange={(event) => setStartTime(event.target.value)}
                   />
                 </Col>
-              </Row>
-
-
-              {addToGoogleCalendar && accessToken && googleCalendars.length > 0 && (
-                <Row>
-                  <Col>
-                    <Form.Select aria-label="Google Calendar" onChange={(event) => setCalendarId(event.target.value)}>
-                      <option value="">Choose your calendar...</option>
-                      {googleCalendars.map((calendar) => (
-                        <option key={calendar.id} value={calendar.id}>{calendar.name}</option>
+              </Col>
+            </Row>
+            <Row>
+              <Col className="text-justify">
+                <Form.Check // prettier-ignore
+                  type="switch"
+                  id="repeat-switch"
+                  className={`mt-3 ${!repeat ? "mb-3" : ""}`}
+                  checked={repeat}
+                  label="Repeat this action reminder"
+                  onChange={(event) => setRepeat(event.target.checked)}
+                />
+                {repeat && (
+                  <>
+                    <Form.Select className="mt-2" aria-label="Repeat" value={repeatRule} onChange={(event) => setRepeatRule(event.target.value)}>
+                      {Object.entries(RECURRENCE_RULES).map(([id, rule]) => (
+                        <option key={id} value={id}>{rule.label}</option>
                       ))}
                     </Form.Select>
-                  </Col>
-                </Row>
-              )}
 
-              <Row>
+                    <Row className="pe-0">
+                      <label htmlFor="endDate" className="form-label mt-2">End date</label>
+                      <Col className="w-md-70 w-sm-50">
+                        <OverlayTrigger trigger="click" placement="bottom" overlay={endDatePopover} show={endDatePicker}>
+                          <input id="endDate" type="text" className="form-control mb-3" placeholder="End date" value={formatDisplayDate(endDate || new Date())} onClick={() => setEndDatePicker(true)} readOnly={true}/>
+                        </OverlayTrigger>
+                      </Col>
+                      <Col className="ps-0 w-md-30 w-sm-50">
+                        <input
+                          type="time"
+                          aria-label="End time"
+                          className="form-control"
+                          value={endTime}
+                          onChange={(event) => setEndTime(event.target.value)}
+                        />
+                      </Col>
+                    </Row>
+
+                  </>
+                )}
+              </Col>
+            </Row>
+            <Row>
                 <Col className="text-justify">
-                  <Form.Check // prettier-ignore
-                    type="switch"
-                    id="notify-switch"
-                    className="mt-2"
-                    checked={sendNotification}
-                    label="Notify me"
-                    onChange={(event) => setSendNotification(event.target.checked)}
+                  <label htmlFor="summary" className="form-label">Summary</label>
+                  <Form.Control
+                    as="textarea"
+                    rows={2}
+                    id="summary"
+                    aria-describedby="summaryHelpBlock"
+                    placeholder="Describe the action..."
+                    value={summary}
+                    onChange={(event) => setSummary(event.target.value)}
+                    style={{resize: "none"}}
                   />
+                  <FieldHelp id="summaryHelpBlock">
+                    Please provide a short description of the action reminder. By default it includes your target criteria, but feel free to specify any details which you think are important for this action.
+                  </FieldHelp>
+                </Col>
+            </Row>
+            <Row className="text-justify mt-2 mb-2">
+              <Col>
+                <Form.Check // prettier-ignore
+                  type="switch"
+                  id="gcal-switch"
+                  className=""
+                  checked={addToGoogleCalendar}
+                  label="Add to my Google Calendar"
+                  onChange={(event) => setAddToGoogleCalendar(event.target.checked)}
+                  disabled={!!action}
+                />
+              </Col>
+            </Row>
+
+
+            {addToGoogleCalendar && accessToken && googleCalendars.length > 0 && (
+              <Row>
+                <Col>
+                  <Form.Select aria-label="Google Calendar" onChange={(event) => setCalendarId(event.target.value)}>
+                    <option value="">Choose your calendar...</option>
+                    {googleCalendars.map((calendar) => (
+                      <option key={calendar.id} value={calendar.id}>{calendar.name}</option>
+                    ))}
+                  </Form.Select>
                 </Col>
               </Row>
-            </Form>
-          </div>
-        </Modal.Body>
-        <Modal.Footer>
-          <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>Close</Button>
-          <Button variant="primary" onClick={handleSave} disabled={loading || missingField}>Save</Button>
-        </Modal.Footer>
-      </Modal.Dialog>
-    </DialogShell>
+            )}
+
+            <Row>
+              <Col className="text-justify">
+                <Form.Check // prettier-ignore
+                  type="switch"
+                  id="notify-switch"
+                  className="mt-2"
+                  checked={sendNotification}
+                  label="Notify me"
+                  onChange={(event) => setSendNotification(event.target.checked)}
+                />
+              </Col>
+            </Row>
+          </Form>
+        </div>
+      </Modal.Body>
+      <Modal.Footer>
+        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>Close</Button>
+        <Button variant="primary" onClick={handleSave} disabled={loading || missingField}>Save</Button>
+      </Modal.Footer>
+    </EditorSurface>
   );
 }
 

@@ -11,7 +11,8 @@ import Button from 'react-bootstrap/Button';
 import Alert from 'react-bootstrap/Alert';
 import Spinner from 'react-bootstrap/Spinner';
 import { useAuth } from "../context/AuthContext";
-import DialogShell from "../components/common/DialogShell";
+import EditorSurface from "../components/common/EditorSurface";
+import FieldHelp from "../components/common/FieldHelp";
 import Icon from '../components/common/Icon';
 
 function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelectedValue, updateValue}) {
@@ -106,123 +107,121 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
   };
 
   return (
-    <DialogShell className="value-modal" onClose={loading ? undefined : () => setOpen(false)} labelledBy="value-editor-title">
-      <Modal.Dialog centered={true} fullscreen="sm-down" className="add-entity-modal">
-        {loading && (
-          <div className="spinner-overlay d-flex">
-            <Spinner animation="border" role="status" className="loading-spinner">
-              <span className="visually-hidden">Loading...</span>
-            </Spinner>
-          </div>
+    <EditorSurface className="value-modal" onClose={loading ? undefined : () => setOpen(false)} labelledBy="value-editor-title">
+      {loading && (
+        <div className="spinner-overlay d-flex">
+          <Spinner animation="border" role="status" className="loading-spinner">
+            <span className="visually-hidden">Loading...</span>
+          </Spinner>
+        </div>
+      )}
+      <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>
+        <Modal.Title as="h2" id="value-editor-title" className="h4">{title || "New Value"}</Modal.Title>
+      </Modal.Header>
+      <Modal.Body>
+        {errorMessage && (
+          <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
+              <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
+          </Alert>
         )}
-        <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>
-          <Modal.Title as="h2" id="value-editor-title" className="h4">{title || "New Value"}</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          {errorMessage && (
-            <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
-                <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
-            </Alert>
-          )}
-          <div className="d-flex justify-content-center">
-            <Form className="w-90 " onSubmit={(event) => event.preventDefault()}>
-              <Row className="my-3" style={{display: !!selectedValue ? "none" : ""}}>
-                <Col className="text-justify" sm={12} md={6}>
-                  <Form.Check className="c-pointer" type="radio" name="customValue" checked={!isCustom} onChange={() => setIsCustom(false)} inline/>
-                  <Form.Check.Label className="c-pointer" onClick={() => setIsCustom(false)}>Choose from catalog</Form.Check.Label>
-                </Col>
-                <Col className="text-justify" sm={12} md={6}>
-                  <Form.Check className="c-pointer" type="radio" name="customValue" checked={isCustom} onChange={() => setIsCustom(true)} inline/>
-                  <Form.Check.Label className="c-pointer" onClick={() => setIsCustom(true)}>Add your own</Form.Check.Label>
-                </Col>
-              </Row>
-              <Row className="my-3">
-                {!selectedValue && !isCustom && (
-                  <Col className="text-justify">
-                    <Form.Group>
-                      <Typeahead
-                        aria-describedby="defaulValueHelpBlock"
-                        isInvalid={sameTitle}
-                        id="defaultValuesSelector"
-                        filterBy={filterByCallback}
-                        onChange={setSelectedDefaultValue}
-                        options={defaultValues}
-                        labelKey={"title"}
-                        placeholder="Start typing to see available values..."
-                        selected={selectedDefaultValue}
-                        renderMenuItemChildren={(option) => (
-                          <div>
-                            <b>{option.title}</b>
-                            <div>
-                              <small className="text-wrap value-description fw-lighter ">{option.description}</small>
-                            </div>
-                          </div>
-                        )}
-                      />
-                      {sameTitle && (
-                        <Form.Control.Feedback className="text-justify d-block helper-text" type="invalid">
-                          You already have a value with the same title. Please choose a different value.
-                        </Form.Control.Feedback>
-                      )}
-                      <Form.Text className="fw-light helper-text" id="defaulValueHelpBlock" muted>
-                        Choose a value from our default values catalog.Just start typing what's on your mind. If you can't find the value you are looking for, you can add your own value.
-                      </Form.Text>
-                    </Form.Group>
-                  </Col>
-                )}
-
-                {(selectedValue || isCustom) && (
-                  <Col className="text-justify">
-                    <Form.Control
-                      type="text"
-                      id="customTitle"
+        <div className="d-flex justify-content-center">
+          <Form className="w-90 " onSubmit={(event) => event.preventDefault()}>
+            <Row className="my-3" style={{display: !!selectedValue ? "none" : ""}}>
+              <Col className="text-justify" sm={12} md={6}>
+                <Form.Check className="c-pointer" type="radio" name="customValue" checked={!isCustom} onChange={() => setIsCustom(false)} inline/>
+                <Form.Check.Label className="c-pointer" onClick={() => setIsCustom(false)}>Choose from catalog</Form.Check.Label>
+              </Col>
+              <Col className="text-justify" sm={12} md={6}>
+                <Form.Check className="c-pointer" type="radio" name="customValue" checked={isCustom} onChange={() => setIsCustom(true)} inline/>
+                <Form.Check.Label className="c-pointer" onClick={() => setIsCustom(true)}>Add your own</Form.Check.Label>
+              </Col>
+            </Row>
+            <Row className="my-3">
+              {!selectedValue && !isCustom && (
+                <Col className="text-justify">
+                  <Form.Group>
+                    <Typeahead
+                      aria-describedby="defaulValueHelpBlock"
                       isInvalid={sameTitle}
-                      aria-describedby="customTitleHelpBlock"
-                      placeholder="Enter your custom value title..."
-                      value={title}
-                      onChange={(event) => setTitle(event.target.value)}
-                      readOnly={!!selectedValue}
+                      id="defaultValuesSelector"
+                      filterBy={filterByCallback}
+                      onChange={setSelectedDefaultValue}
+                      options={defaultValues}
+                      labelKey={"title"}
+                      placeholder="Start typing to see available values..."
+                      selected={selectedDefaultValue}
+                      renderMenuItemChildren={(option) => (
+                        <div>
+                          <b>{option.title}</b>
+                          <div>
+                            <small className="text-wrap value-description fw-lighter ">{option.description}</small>
+                          </div>
+                        </div>
+                      )}
                     />
                     {sameTitle && (
                       <Form.Control.Feedback className="text-justify d-block helper-text" type="invalid">
-                        You already have a value with the same title. Please use a different value title or update existing one.
+                        You already have a value with the same title. Please choose a different value.
                       </Form.Control.Feedback>
                     )}
-                    <Form.Text className="fw-light helper-text" id="customTitleHelpBlock" muted>
-                      Enter the title of the value you want to add, typically one word should be enough. Make sure that it reflects the essence of the value and your feelings about it.
-                    </Form.Text>
-                  </Col>
-                )}
-              </Row>
-              <Row className="my-3">
-                <Col className="text-justify">
-                  <Form.Label id="colorLabel">Value colour</Form.Label>
-                  <ColorPicker value={color} onChange={setColor} />
-
-                  <Form.Text className="fw-light helper-text" id="colorHelpBlock" muted>
-                    Value color helps you to distinguish it (and also it's goals and actions) from other values. Choose a color that you feel represents the value best.
-                  </Form.Text>
+                    <FieldHelp id="defaulValueHelpBlock">
+                      Choose a value from our default values catalog.Just start typing what's on your mind. If you can't find the value you are looking for, you can add your own value.
+                    </FieldHelp>
+                  </Form.Group>
                 </Col>
-              </Row>
-              <Row className="my-3">
-                <Col className="text-justify">
-                  <Form.Label>Weight: <b>{weight}</b></Form.Label>
-                  <Form.Range aria-describedby="weightHelpBlock" min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
-                  <Form.Text className="fw-light helper-text" id="weightHelpBlock" muted>
-                    Weight indicates the importance or priority of the value to you, with a minimum of 1(less important) and a maximum of 5(more important).
-                  </Form.Text>
-                </Col>
-              </Row>
-            </Form>
-          </div>
+              )}
 
-        </Modal.Body>
-        <Modal.Footer>
-          <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>Close</Button>
-          <Button variant="primary" onClick={handleSave} disabled={loading || sameTitle || !title.trim()}>Save</Button>
-        </Modal.Footer>
-      </Modal.Dialog>
-    </DialogShell>
+              {(selectedValue || isCustom) && (
+                <Col className="text-justify">
+                  <Form.Control
+                    type="text"
+                    id="customTitle"
+                    isInvalid={sameTitle}
+                    aria-describedby="customTitleHelpBlock"
+                    placeholder="Enter your custom value title..."
+                    value={title}
+                    onChange={(event) => setTitle(event.target.value)}
+                    readOnly={!!selectedValue}
+                  />
+                  {sameTitle && (
+                    <Form.Control.Feedback className="text-justify d-block helper-text" type="invalid">
+                      You already have a value with the same title. Please use a different value title or update existing one.
+                    </Form.Control.Feedback>
+                  )}
+                  <FieldHelp id="customTitleHelpBlock">
+                    Enter the title of the value you want to add, typically one word should be enough. Make sure that it reflects the essence of the value and your feelings about it.
+                  </FieldHelp>
+                </Col>
+              )}
+            </Row>
+            <Row className="my-3">
+              <Col className="text-justify">
+                <Form.Label id="colorLabel">Value colour</Form.Label>
+                <ColorPicker value={color} onChange={setColor} />
+
+                <FieldHelp id="colorHelpBlock">
+                  Value color helps you to distinguish it (and also it's goals and actions) from other values. Choose a color that you feel represents the value best.
+                </FieldHelp>
+              </Col>
+            </Row>
+            <Row className="my-3">
+              <Col className="text-justify">
+                <Form.Label>Weight: <b>{weight}</b></Form.Label>
+                <Form.Range aria-describedby="weightHelpBlock" min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
+                <FieldHelp id="weightHelpBlock">
+                  Weight indicates the importance or priority of the value to you, with a minimum of 1(less important) and a maximum of 5(more important).
+                </FieldHelp>
+              </Col>
+            </Row>
+          </Form>
+        </div>
+
+      </Modal.Body>
+      <Modal.Footer>
+        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>Close</Button>
+        <Button variant="primary" onClick={handleSave} disabled={loading || sameTitle || !title.trim()}>Save</Button>
+      </Modal.Footer>
+    </EditorSurface>
   );
 }
 

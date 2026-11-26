@@ -8,11 +8,8 @@
 }
 
 .report-modal,
-.action-modal,
-.goal-modal,
 .settings-modal,
-.login-modal,
-.value-modal {
+.login-modal {
   display: block;
 }
 
@@ -39,8 +36,7 @@
   text-decoration-thickness: 2px;
 }
 
-.settings-modal .modal-content,
-.add-entity-modal .modal-content {
+.settings-modal .modal-content {
   border: 2px solid var(--cs-navy);
 }
 
