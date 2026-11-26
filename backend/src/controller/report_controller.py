@@ -169,6 +169,46 @@ def list_report_snapshots(user_id):
     return json.dumps(report_store.list_snapshots(get_db(), user_id, limit, before), default=custom_json_util), 200
 
 
+def _pair(user_id, a_id, b_id):
+    docs = [get_db().reports.find_one({"_id": rid, "user_id": user_id}) for rid in (a_id, b_id)]
+    if None in docs:
+        return None
+    return sorted(docs, key=lambda d: d["created_at"])
+
+
+@bp.route("/users/<user_id>/reports/compare", methods=["GET"])
+@returns_json
+@token_required
+def compare_report_snapshots(user_id):
+    """I-02.19: diff of two snapshots (older first, whatever the order of `a` and `b`)."""
+    from report.compare import diff
+    pair = _pair(user_id, request.args.get("a"), request.args.get("b"))
+    if pair is None:
+        return error(404, "Report not found.", code="NOT_FOUND")
+    return json.dumps(diff(*pair), default=custom_json_util), 200
+
+
+@bp.route("/users/<user_id>/reports/why", methods=["GET"])
+@returns_json
+@token_required
+def explain_score_change(user_id):
+    """I-02.24: why the score changed between the latest two snapshots (or `?a=&b=`)."""
+    from report.compare import explain
+    from util.change_log import COLLECTION as CHANGES
+    if request.args.get("a") and request.args.get("b"):
+        pair = _pair(user_id, request.args["a"], request.args["b"])
+    else:
+        latest = list(get_db().reports.find({"user_id": user_id}).sort("created_at", -1).limit(2))
+        pair = list(reversed(latest)) if len(latest) == 2 else None
+    if pair is None:
+        return json.dumps({"reasons": [], "a": None, "b": None}), 200
+    older, newer = pair
+    changes = list(get_db()[CHANGES].find({"user_id": user_id,
+                                           "at": {"$gt": older["created_at"], "$lte": newer["created_at"]}}))
+    return json.dumps({"a": older["_id"], "b": newer["_id"], "reasons": explain(older, newer, changes)},
+                      default=custom_json_util), 200
+
+
 @bp.route("/users/<user_id>/reports/<report_id>", methods=["GET"])
 @returns_json
 @token_required

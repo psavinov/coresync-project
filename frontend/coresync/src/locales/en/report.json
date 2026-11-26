@@ -67,5 +67,23 @@
     "goals_stale": "Some goals had no check-ins for a month.",
     "focus": "Your priorities could use a closer look.",
     "wins": "You achieved goals recently. Well done!"
+  },
+  "why": {
+    "score_changed": "Score {{delta}} since {{since}}",
+    "targets_added_one": "You added targets to {{count}} goal.",
+    "targets_added_other": "You added targets to {{count}} goals.",
+    "check_ins_done_one": "You completed {{count}} action in the last {{days}} days.",
+    "check_ins_done_other": "You completed {{count}} actions in the last {{days}} days.",
+    "goals_achieved_one": "You achieved {{count}} goal.",
+    "goals_achieved_other": "You achieved {{count}} goals.",
+    "goals_added_one": "You added {{count}} goal.",
+    "goals_added_other": "You added {{count}} goals.",
+    "values_added_one": "You added {{count}} value.",
+    "values_added_other": "You added {{count}} values.",
+    "importance_changed_one": "You changed the importance of {{count}} value.",
+    "importance_changed_other": "You changed the importance of {{count}} values.",
+    "items_removed_one": "You removed {{count}} goal or value.",
+    "items_removed_other": "You removed {{count}} goals or values.",
+    "value_status_changed": "{{title}}: {{from}} → {{to}}"
   }
 }
