@@ -29,7 +29,7 @@ describe('routes (I-04.01)', () => {
     render(<App />);
     expect(await screen.findByText('Welcome to CoreSync')).toBeInTheDocument();
     expect(window.location.pathname).toBe('/');
-    expect(await screen.findByText('CORESYNC Login')).toBeInTheDocument();
+    expect(await screen.findByText('Log in to CoreSync')).toBeInTheDocument();
   });
 
   test('/app restores the session first (spinner), then shows the canvas', async () => {

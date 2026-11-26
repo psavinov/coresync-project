@@ -182,9 +182,9 @@ describe('ThemeProvider (I-09.20, resolution rules §9.7.6)', () => {
     userEvent.type(screen.getByLabelText('Email'), 'ada@example.com');
     userEvent.type(screen.getByLabelText('Password'), 'pw123456');
     userEvent.type(screen.getByLabelText('Confirm password'), 'pw123456');
-    userEvent.click(screen.getByLabelText('I agree to the Terms of service and Privacy policy'));
+    userEvent.click(screen.getByLabelText('I agree to the Terms and Conditions and the Privacy Policy'));
     userEvent.click(screen.getByText('I am not a robot'));
-    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
     expect(signup).toHaveBeenCalledWith(expect.objectContaining({ theme: 'dark' }), expect.any(Function), expect.any(Function));
   });
 

@@ -1,6 +1,7 @@
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Spinner from 'react-bootstrap/Spinner';
 import { useAuth } from '../context/AuthContext';
 import Alert from 'react-bootstrap/Alert';
@@ -20,13 +21,15 @@ function Login ({setOpenLogin}) {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [forgot, setForgot] = useState(false);
+  const { t } = useTranslation('auth');
+  const { t: tc } = useTranslation();
 
   const { login, loginWithGoogle } = useAuth();
 
   const handleLogin = (event) => {
     event?.preventDefault?.();
     if (!email.trim() || !password) {
-      setErrorMessage("Please enter your email and password.");
+      setErrorMessage(t('login.missing_fields'));
       return;
     }
     setLoading(true);
@@ -36,7 +39,7 @@ function Login ({setOpenLogin}) {
       setLoading(false);
     }, (error) => {
       setLoading(false);
-      setErrorMessage(error?.message || "Unable to login, please try again later.");
+      setErrorMessage(error?.message || t('login.failed'));
     });
   };
 
@@ -45,27 +48,27 @@ function Login ({setOpenLogin}) {
   return (
     <DialogShell className="login-modal" onClose={loading ? undefined : close} labelledBy="login-title">
       <Modal.Dialog centered={true} fullscreen="sm-down">
-        <Modal.Header closeButton={!loading} onHide={close}>
-          <Modal.Title as="h2" id="login-title" className="h4">CORESYNC Login</Modal.Title>
+        <Modal.Header closeButton={!loading} closeLabel={tc('action.close')} onHide={close}>
+          <Modal.Title as="h2" id="login-title" className="h4">{t('login.title')}</Modal.Title>
         </Modal.Header>
         <Modal.Body className="d-flex justify-content-center">
           {forgot && <ForgotPasswordForm onBack={() => setForgot(false)} />}
           {!loading && !forgot && (
             <form onSubmit={handleLogin} noValidate>
               <div className="text-center my-1 pb-3">
-                <span>Don't have an account yet?</span> <span className="btn-link" {...clickable(() => setOpenLogin(false, true))}>Sign Up</span>!
+                <span>{t('login.no_account')}</span> <span className="btn-link" {...clickable(() => setOpenLogin(false, true))}>{t('login.sign_up_link')}</span>
               </div>
               {errorMessage && (
               <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
                   <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
               </Alert>
               )}
-              <label htmlFor="login-email" className="form-label mb-0">Email</label>
-              <input id="login-email" data-autofocus type="email" autoComplete="email" className="form-control my-2 login-control" placeholder="Email" value={email} onChange={(event) => setEmail(event.target.value)} />
-              <label htmlFor="login-password" className="form-label mb-0 mt-2">Password</label>
-              <input id="login-password" type="password" autoComplete="current-password" className="form-control my-2 login-control" placeholder="Password" value={password} onChange={(event) => setPassword(event.target.value)} />
+              <label htmlFor="login-email" className="form-label mb-0">{t('login.email')}</label>
+              <input id="login-email" data-autofocus type="email" autoComplete="email" className="form-control my-2 login-control" placeholder={t('login.email')} value={email} onChange={(event) => setEmail(event.target.value)} />
+              <label htmlFor="login-password" className="form-label mb-0 mt-2">{t('login.password')}</label>
+              <input id="login-password" type="password" autoComplete="current-password" className="form-control my-2 login-control" placeholder={t('login.password')} value={password} onChange={(event) => setPassword(event.target.value)} />
               <div className="text-end">
-                <span className="btn-link small" {...clickable(() => setForgot(true))}>Forgot your password?</span>
+                <span className="btn-link small" {...clickable(() => setForgot(true))}>{t('login.forgot')}</span>
               </div>
               <button type="submit" hidden aria-hidden="true" tabIndex={-1} />
 
@@ -83,11 +86,11 @@ function Login ({setOpenLogin}) {
                       },
                       (error) => {
                         setLoading(false);
-                        setErrorMessage(error?.message || "Unable to login with Google, please try again later.");
+                        setErrorMessage(error?.message || t('login.google_failed'));
                       });
                   }}
                   onError={() =>
-                    setErrorMessage("Unable to login with Google, please try again later.")
+                    setErrorMessage(t('login.google_failed'))
                   }
                 />
               </Row>
@@ -96,14 +99,14 @@ function Login ({setOpenLogin}) {
 
           {loading && (
             <Spinner animation="border" role="status" className="my-4 pt-1">
-              <span className="visually-hidden">Logging in...</span>
+              <span className="visually-hidden">{t('login.busy')}</span>
             </Spinner>
           )}
         </Modal.Body>
         {!forgot && (
         <Modal.Footer>
-          <Button variant="secondary" onClick={close} disabled={loading}>Close</Button>
-          <Button variant="primary" onClick={handleLogin} disabled={loading}>Login</Button>
+          <Button variant="secondary" onClick={close} disabled={loading}>{tc('action.close')}</Button>
+          <Button variant="primary" onClick={handleLogin} disabled={loading}>{t('login.submit')}</Button>
         </Modal.Footer>
         )}
       </Modal.Dialog>

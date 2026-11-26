@@ -1,6 +1,7 @@
 {
   "app": {
     "name": "CoreSync",
+    "description": "Set goals that match what matters to you, and follow through.",
     "skip_to_content": "Skip to content",
     "loading": "Loading…"
   },

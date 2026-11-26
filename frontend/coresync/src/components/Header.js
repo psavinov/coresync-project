@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback, memo, forwardRef, useRef } from 'react';
 import { Link, useInRouterContext, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useScroll } from '../context/ScrollContext';
 import { useAuth } from '../context/AuthContext';
 import Login from './Login';
@@ -24,9 +25,10 @@ const todayKey = () => new Date().toDateString();
 // Defined once at module level (FE-09): a component created inside render remounts every time.
 // forwardRef + prop spreading lets OverlayTrigger position the popover.
 const NotificationsPopover = forwardRef(function NotificationsPopover({ notifications, onPause, onStop, ...popoverProps }, ref) {
+  const { t } = useTranslation();
   return (
     <Popover id="popover-notifications" className={styles.popoverNotifications} ref={ref} {...popoverProps}>
-      <Popover.Header as="h2" className="text-center">Actions for today</Popover.Header>
+      <Popover.Header as="h2" className="text-center">{t('notifications.title')}</Popover.Header>
       <Popover.Body>
         {notifications.length > 0 && (
           <Table striped hover>
@@ -35,13 +37,13 @@ const NotificationsPopover = forwardRef(function NotificationsPopover({ notifica
                 <tr key={notification._id} className="notification-item align-middle">
                   <td>{notification.summary}</td>
                   <td className="d-flex">
-                    <OverlayTrigger delay={300} overlay={<Tooltip id={`${notification._id}_pause_tt`}>Don't show today</Tooltip>}>
+                    <OverlayTrigger delay={300} overlay={<Tooltip id={`${notification._id}_pause_tt`}>{t('notifications.skip_today')}</Tooltip>}>
                       <Icon name="pause" className={styles.notificationHandler}
-                        {...clickable(() => onPause(notification), `Don't show "${notification.summary}" today`)} />
+                        {...clickable(() => onPause(notification), t('notifications.skip_today_named', { summary: notification.summary }))} />
                     </OverlayTrigger>
-                    <OverlayTrigger delay={300} overlay={<Tooltip id={`${notification._id}_disable_tt`}>Don't show again</Tooltip>}>
+                    <OverlayTrigger delay={300} overlay={<Tooltip id={`${notification._id}_disable_tt`}>{t('notifications.stop')}</Tooltip>}>
                       <Icon name="bell-off" className={styles.notificationHandler}
-                        {...clickable(() => onStop(notification), `Don't show "${notification.summary}" again`)} />
+                        {...clickable(() => onStop(notification), t('notifications.stop_named', { summary: notification.summary }))} />
                     </OverlayTrigger>
                   </td>
                 </tr>
@@ -51,7 +53,7 @@ const NotificationsPopover = forwardRef(function NotificationsPopover({ notifica
         )}
 
         {!notifications.length && (
-          <p className="text-center m-auto">No notifications</p>
+          <p className="text-center m-auto">{t('notifications.empty')}</p>
         )}
       </Popover.Body>
     </Popover>
@@ -61,12 +63,13 @@ const NotificationsPopover = forwardRef(function NotificationsPopover({ notifica
 /** In-app primary nav (I-04.02): Today · Values · Report as real links; needs the router. */
 function AppNavItems({ onNavigate }) {
   const { pathname } = useLocation();
+  const { t } = useTranslation();
   return HEADER_NAV.map((item) => {
     const active = item.match(pathname);
     return (
       <li key={item.key}>
         <Link to={item.to} className={`lnk nav-link ${active ? "active" : ""}`} aria-current={active ? "page" : undefined}
-          onClick={onNavigate}>{item.label}</Link>
+          onClick={onNavigate}>{t(item.labelKey)}</Link>
       </li>
     );
   });
@@ -76,6 +79,8 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   const { scrollToElement, scrollRef, setTargetRef } = useScroll();
   const { profile, initializing, login, signup } = useAuth();
   const inRouter = useInRouterContext();
+  const { t } = useTranslation();
+  const { t: tAuth } = useTranslation('auth');
   const confirm = useConfirm();
   const [localOpenSettings, setLocalOpenSettings] = useState(false);
   // Under the router /settings shows the dialog (I-04.01); standalone the header keeps it local.
@@ -181,9 +186,10 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
 
   const handleStopNotification = async (notification) => {
     const ok = await confirm({
-      title: 'Stop these notifications?',
-      message: `You won't get any more notifications for the "${notification.summary}" action.`,
-      confirmLabel: 'Stop notifications',
+      title: t('notifications.stop_confirm.title'),
+      message: t('notifications.stop_confirm.body', { summary: notification.summary }),
+      confirmLabel: t('notifications.stop_confirm.confirm'),
+      cancelLabel: t('action.cancel'),
       danger: true,
     });
     if (ok) {
@@ -221,7 +227,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
           <Logo variant="mono" /></a>
         </div>
 
-        <nav id="navbar" className={`${styles.topNav} ${styles.nav} navbar ${mobileNavBar ? styles.navbarMobile : ""}`} aria-label="Main">
+        <nav id="navbar" className={`${styles.topNav} ${styles.nav} navbar ${mobileNavBar ? styles.navbarMobile : ""}`} aria-label={t('nav.label')}>
           <ul className={styles.topNav}>
             {/* First in the DOM so it tops the mobile menu; CSS order puts it before theme and log-in on desktop (I-01.04). */}
             <li className={styles.langItem}><LanguageSelector /></li>
@@ -229,17 +235,17 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
               <AppNavItems onNavigate={() => setMobileNavBar(false)} />
             ) : (
               <>
-                {navItem("main", "Home")}
-                {navItem("about", "About")}
-                {navItem("contact", "Contact")}
+                {navItem("main", t('nav.home'))}
+                {navItem("about", t('nav.about'))}
+                {navItem("contact", t('nav.contact'))}
               </>
             )}
             <li className={styles.themeItem}><ThemeSwitcher /></li>
 
             {!profile && !initializing && (
               <>
-                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenLogin(true)))}>Login</span></li>
-                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ms-1`}`} {...clickable(() => handleMenuClick(() => setOpenSignup(true)))}>Sign Up</span></li>
+                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenLogin(true)))}>{tAuth('login.open')}</span></li>
+                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ms-1`}`} {...clickable(() => handleMenuClick(() => setOpenSignup(true)))}>{tAuth('signup.open')}</span></li>
               </>
             )}
 
@@ -253,7 +259,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
             name={mobileNavBar ? "close" : "menu"}
             className={styles.mobileNavToggle}
             aria-expanded={mobileNavBar}
-            {...clickable(() => setMobileNavBar((prev) => !prev), mobileNavBar ? "Close menu" : "Open menu")}
+            {...clickable(() => setMobileNavBar((prev) => !prev), mobileNavBar ? t('nav.menu_close') : t('nav.menu_open'))}
           />
 
           {profile && (
@@ -266,7 +272,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
               <button
                 type="button"
                 className={`btn btn-link p-0 mx-2 ${styles.notificationsIcon} position-relative ${mobileNavBar ? "d-none" : "d-inline"}`}
-                aria-label={notifications.length ? `Notifications (${notifications.length})` : "Notifications"}
+                aria-label={notifications.length ? t('notifications.bell_count', { count: notifications.length }) : t('notifications.bell')}
               >
                 <Icon name="bell" />
 

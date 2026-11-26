@@ -91,8 +91,8 @@ test('sign-up sends the visitor\'s current language (I-01.06)', async () => {
   userEvent.type(screen.getByLabelText('Email'), 'ana@example.com');
   userEvent.type(screen.getByLabelText('Password'), 'correct-Horse-9');
   userEvent.type(screen.getByLabelText('Confirm password'), 'correct-Horse-9');
-  userEvent.click(screen.getByLabelText('I agree to the Terms of service and Privacy policy'));
+  userEvent.click(screen.getByLabelText('I agree to the Terms and Conditions and the Privacy Policy'));
   userEvent.click(screen.getByText('I am not a robot'));
-  userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+  userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
   expect(signup.mock.calls[0][0].language).toBe('es');
 });

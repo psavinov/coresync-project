@@ -54,7 +54,12 @@ export const loadNamespace = (lang, ns) => {
 };
 
 const syncHtmlLang = (lang) => {
-  if (typeof document !== 'undefined') document.documentElement.lang = supported(lang) || DEFAULT_LANGUAGE;
+  if (typeof document === 'undefined') return;
+  document.documentElement.lang = supported(lang) || DEFAULT_LANGUAGE;
+  // index.html ships the EN description (build-time default); keep it in the active language (I-01.07).
+  const description = document.querySelector('meta[name="description"]');
+  const text = i18n.t('app.description', { defaultValue: '' });
+  if (description && text) description.setAttribute('content', text);
 };
 i18n.on('languageChanged', syncHtmlLang);
 

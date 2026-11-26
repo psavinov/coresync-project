@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Modal from 'react-bootstrap/Modal';
 import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
@@ -34,6 +35,8 @@ export const MIN_PASSWORD_LENGTH = 8;
 function Signup ({ setOpenSignup, signup }) {
   const { preference: themePreference, resolved: resolvedTheme } = useTheme();
   const { setProfile } = useAuth();
+  const { t } = useTranslation('auth');
+  const { t: tc } = useTranslation();
 
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
@@ -65,32 +68,32 @@ function Signup ({ setOpenSignup, signup }) {
 
   const handleSignup = () => {
     if (!google && !name.trim()) {
-      setErrorMessage("Please enter your name.");
+      setErrorMessage(t('validation.name_required'));
       return;
     }
 
     if (!google && !EMAIL_PATTERN.test(email.trim())) {
-      setErrorMessage("Please enter a valid email address.");
+      setErrorMessage(t('validation.email_invalid'));
       return;
     }
 
     if (!google && password.length < MIN_PASSWORD_LENGTH) {
-      setErrorMessage(`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`);
+      setErrorMessage(t('validation.password_min', { min: MIN_PASSWORD_LENGTH }));
       return;
     }
 
     if (!google && password !== confirmPassword) {
-      setErrorMessage("Passwords do not match.");
+      setErrorMessage(t('validation.password_mismatch'));
       return;
     }
 
     if (!agreeWithTerms) {
-      setErrorMessage("You must agree with terms and conditions.");
+      setErrorMessage(t('validation.terms_required'));
       return;
     }
 
     if (!botCheckPayload) {
-      setErrorMessage("Please wait a moment while we check you're not a bot.");
+      setErrorMessage(t('validation.bot_check_pending'));
       return;
     }
 
@@ -112,27 +115,27 @@ function Signup ({ setOpenSignup, signup }) {
       setLoading(false);
     }, (error) => {
       setLoading(false);
-      setErrorMessage(error?.message || "Unable to signup, please try again later.")
+      setErrorMessage(error?.message || t('signup.failed'))
     });
   };
 
   return (
     <DialogShell className="login-modal" onClose={loading ? undefined : () => setOpenSignup(false)} labelledBy="signup-title">
       <Modal.Dialog centered={true} fullscreen="sm-down">
-        <Modal.Header closeButton={!loading} onHide={() => setOpenSignup(false)}>
-          <Modal.Title as="h2" id="signup-title" className="h4">CORESYNC Signup</Modal.Title>
+        <Modal.Header closeButton={!loading} closeLabel={tc('action.close')} onHide={() => setOpenSignup(false)}>
+          <Modal.Title as="h2" id="signup-title" className="h4">{t('signup.title')}</Modal.Title>
         </Modal.Header>
         <Modal.Body className="d-flex justify-content-center">
         {loading && (
           <div className="spinner-overlay d-flex">
             <Spinner animation="border" role="status" className="loading-spinner">
-              <span className="visually-hidden">Loading...</span>
+              <span className="visually-hidden">{tc('app.loading')}</span>
             </Spinner>
           </div>
         )}
           <form onSubmit={(event) => { event.preventDefault(); handleSignup(); }} noValidate>
             <div className="text-center my-1 py-2">
-              <span>Already have account?</span> <span className="btn-link" {...clickable(() => setOpenSignup(false, true))}>Login</span>!
+              <span>{t('signup.have_account')}</span> <span className="btn-link" {...clickable(() => setOpenSignup(false, true))}>{t('signup.log_in_link')}</span>
             </div>
             {errorMessage && (
             <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
@@ -143,8 +146,10 @@ function Signup ({ setOpenSignup, signup }) {
               <div className="alert alert-info d-flex align-items-start gap-2" role="status">
                 <Icon name="check" className="mt-1" />
                 <div>
-                  <div>Signing up with Google{googleUser.email ? ` as ${googleUser.name || googleUser.email}` : ''}{googleUser.name && googleUser.email ? ` (${googleUser.email})` : ''}. No password needed.</div>
-                  <button type="button" className="btn btn-link p-0" onClick={() => setGoogleCredential(null)}>Use email and password instead</button>
+                  <div>{googleUser.email
+                    ? t('signup.google_as', { who: googleUser.name ? `${googleUser.name} (${googleUser.email})` : googleUser.email })
+                    : t('signup.google_generic')}</div>
+                  <button type="button" className="btn btn-link p-0" onClick={() => setGoogleCredential(null)}>{t('signup.google_undo')}</button>
                 </div>
               </div>
             ) : (
@@ -155,24 +160,24 @@ function Signup ({ setOpenSignup, signup }) {
                     theme={googleTheme}
                     text="signup_with"
                     onSuccess={(response) => { setErrorMessage(''); setGoogleCredential(response.credential); }}
-                    onError={() => setErrorMessage("Unable to sign up with Google, please try again later.")}
+                    onError={() => setErrorMessage(t('signup.google_failed'))}
                   />
                 </div>
-                <p className="text-center text-muted small my-2">or sign up with email</p>
-                <label htmlFor="name" className="form-label">Name</label>
-                <input id="name" type="text" className="form-control my-2 login-control" placeholder="Name" value={name} onChange={(event) => setName(event.target.value)} data-autofocus />
-                <label htmlFor="email" className="form-label">Email</label>
-                <input id="email" type="email" className="form-control my-2 login-control" placeholder="Email" value={email} onChange={(event) => setEmail(event.target.value)} />
-                <label htmlFor="password" className="form-label">Password</label>
-                <input id="password" type="password" autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} className="form-control my-2 login-control" placeholder="Password" aria-describedby="password-strength" value={password} onChange={(event) => setPassword(event.target.value)} />
+                <p className="text-center text-muted small my-2">{t('signup.or_email')}</p>
+                <label htmlFor="name" className="form-label">{t('signup.name')}</label>
+                <input id="name" type="text" className="form-control my-2 login-control" placeholder={t('signup.name')} value={name} onChange={(event) => setName(event.target.value)} data-autofocus />
+                <label htmlFor="email" className="form-label">{t('signup.email')}</label>
+                <input id="email" type="email" className="form-control my-2 login-control" placeholder={t('signup.email')} value={email} onChange={(event) => setEmail(event.target.value)} />
+                <label htmlFor="password" className="form-label">{t('signup.password')}</label>
+                <input id="password" type="password" autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} className="form-control my-2 login-control" placeholder={t('signup.password')} aria-describedby="password-strength" value={password} onChange={(event) => setPassword(event.target.value)} />
                 <PasswordStrengthMeter password={password} userInputs={[name, email]} />
-                <label htmlFor="confirmPassword" className="form-label">Confirm password</label>
-                <input id="confirmPassword" type="password" autoComplete="new-password" className="form-control my-2 login-control" placeholder="Confirm password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} />
+                <label htmlFor="confirmPassword" className="form-label">{t('signup.password_confirm')}</label>
+                <input id="confirmPassword" type="password" autoComplete="new-password" className="form-control my-2 login-control" placeholder={t('signup.password_confirm')} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} />
               </>
             )}
-            <label htmlFor="dob" className="form-label">Date of birth</label>
+            <label htmlFor="dob" className="form-label">{t('signup.dob')}</label>
             <OverlayTrigger trigger="click" placement="bottom" overlay={dobPopover} show={openDatePicker}>
-              <input id="dob" type="text" className="form-control mb-2" placeholder="Date of birth (optional)" value={formatIsoDay(dateOfBirth)} onClick={() => setOpenDatePicker(true)} readOnly={true}/>
+              <input id="dob" type="text" className="form-control mb-2" placeholder={t('signup.dob_placeholder')} value={formatIsoDay(dateOfBirth)} onClick={() => setOpenDatePicker(true)} readOnly={true}/>
             </OverlayTrigger>
 
             <Form.Check // prettier-ignore
@@ -180,7 +185,7 @@ function Signup ({ setOpenSignup, signup }) {
               id="subscribe-switch"
               className="mt-3"
               checked={subscribeToNews}
-              label="Subscribe to the latest project news"
+              label={t('signup.news')}
               onChange={(event) => setSubscribeToNews(event.target.checked)}
             />
 
@@ -189,7 +194,7 @@ function Signup ({ setOpenSignup, signup }) {
               id="terms-switch"
               className="mt-3"
               checked={agreeWithTerms}
-              label="I agree to the Terms of service and Privacy policy"
+              label={t('signup.terms')}
               onChange={(event) => setAgreeWithTerms(event.target.checked)}
             />
 
@@ -198,8 +203,8 @@ function Signup ({ setOpenSignup, signup }) {
           </form>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={() => setOpenSignup(false)} disabled={loading}>Close</Button>
-          <Button variant="primary" onClick={handleSignup} disabled={loading}>Signup</Button>
+          <Button variant="secondary" onClick={() => setOpenSignup(false)} disabled={loading}>{tc('action.close')}</Button>
+          <Button variant="primary" onClick={handleSignup} disabled={loading}>{t('signup.submit')}</Button>
         </Modal.Footer>
       </Modal.Dialog>
     </DialogShell>

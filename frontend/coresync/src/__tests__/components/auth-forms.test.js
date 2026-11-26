@@ -30,7 +30,7 @@ describe('Login', () => {
     auth.login.mockImplementation((e, p, ok) => ok(PROFILE));
     const setOpenLogin = renderLogin();
     fill();
-    userEvent.click(screen.getByRole('button', { name: 'Login' }));
+    userEvent.click(screen.getByRole('button', { name: 'Log in' }));
     expect(auth.login).toHaveBeenCalledWith('ada@example.com', 'pw', expect.any(Function), expect.any(Function));
     expect(setOpenLogin).toHaveBeenCalledWith(false);
   });
@@ -44,8 +44,8 @@ describe('Login', () => {
 
   test('empty credentials are rejected client-side', () => {
     renderLogin();
-    userEvent.click(screen.getByRole('button', { name: 'Login' }));
-    expect(screen.getByText('Please enter your email and password.')).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Log in' }));
+    expect(screen.getByText('Enter your email and password.')).toBeInTheDocument();
     expect(auth.login).not.toHaveBeenCalled();
   });
 
@@ -57,35 +57,35 @@ describe('Login', () => {
 
   test('the dialog is labelled for assistive technology', () => {
     renderLogin();
-    expect(screen.getByRole('dialog', { name: 'CORESYNC Login' })).toHaveAttribute('aria-modal', 'true');
+    expect(screen.getByRole('dialog', { name: 'Log in to CoreSync' })).toHaveAttribute('aria-modal', 'true');
   });
 
   test('shows a spinner while logging in', () => {
     renderLogin();
     fill();
-    userEvent.click(screen.getByRole('button', { name: 'Login' }));
-    expect(screen.getByText('Logging in...')).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Log in' }));
+    expect(screen.getByText('Logging in…')).toBeInTheDocument();
   });
 
   test('shows a fallback error message', () => {
     auth.login.mockImplementation((e, p, ok, err) => err({}));
     renderLogin();
     fill();
-    userEvent.click(screen.getByRole('button', { name: 'Login' }));
-    expect(screen.getByText('Unable to login, please try again later.')).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Log in' }));
+    expect(screen.getByText("We couldn't log you in. Please try again later.")).toBeInTheDocument();
   });
 
   test('[FE-07] shows the server error message (reads axios-style error.response.data)', () => {
     auth.login.mockImplementation((e, p, ok, err) => err({ error: 'Unauthorized', message: 'Invalid credentials.' }));
     renderLogin();
     fill();
-    userEvent.click(screen.getByRole('button', { name: 'Login' }));
+    userEvent.click(screen.getByRole('button', { name: 'Log in' }));
     expect(screen.getByText('Invalid credentials.')).toBeInTheDocument();
   });
 
   test('switches to signup', () => {
     const setOpenLogin = renderLogin();
-    userEvent.click(screen.getByText('Sign Up'));
+    userEvent.click(screen.getByText('Sign up'));
     expect(setOpenLogin).toHaveBeenCalledWith(false, true);
   });
 
@@ -113,7 +113,7 @@ describe('Login', () => {
   test('Google widget failure is shown', () => {
     renderLogin();
     userEvent.click(screen.getByText('Google failure'));
-    expect(screen.getByText('Unable to login with Google, please try again later.')).toBeInTheDocument();
+    expect(screen.getByText("We couldn't log you in with Google. Please try again later.")).toBeInTheDocument();
   });
 });
 
@@ -130,23 +130,23 @@ describe('Signup', () => {
     userEvent.type(screen.getByLabelText('Email'), 'ada@example.com');
     userEvent.type(screen.getByLabelText('Password'), password);
     userEvent.type(screen.getByLabelText('Confirm password'), confirm);
-    if (terms) userEvent.click(screen.getByLabelText('I agree to the Terms of service and Privacy policy'));
+    if (terms) userEvent.click(screen.getByLabelText('I agree to the Terms and Conditions and the Privacy Policy'));
     userEvent.click(screen.getByText('I am not a robot'));
   };
 
   test('rejects mismatching passwords', () => {
     const { signup } = renderSignup();
     fill({ confirm: 'other' });
-    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
-    expect(screen.getByText('Passwords do not match.')).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
+    expect(screen.getByText("The passwords don't match.")).toBeInTheDocument();
     expect(signup).not.toHaveBeenCalled();
   });
 
   test('requires agreeing with terms', () => {
     const { signup } = renderSignup();
     fill({ terms: false });
-    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
-    expect(screen.getByText('You must agree with terms and conditions.')).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
+    expect(screen.getByText('Please agree to the Terms and Conditions.')).toBeInTheDocument();
     expect(signup).not.toHaveBeenCalled();
   });
 
@@ -154,8 +154,8 @@ describe('Signup', () => {
     const { signup, setOpenSignup } = renderSignup();
     signup.mockImplementation((data, ok) => ok(PROFILE));
     fill();
-    userEvent.click(screen.getByLabelText('Subscribe to the latest project news'));
-    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    userEvent.click(screen.getByLabelText('Send me CoreSync news'));
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
     expect(signup).toHaveBeenCalledWith(expect.objectContaining({
       name: 'Ada', email: 'ada@example.com', password: 'pw123456', date_of_birth: null,
       agreed_with_terms: true, subscribed_to_news: true, altcha: 'altcha-payload', website: '',
@@ -168,13 +168,13 @@ describe('Signup', () => {
     const { signup } = renderSignup();
     signup.mockImplementation((data, ok, err) => err({ message: 'User with this email already exists, please login instead.' }));
     fill();
-    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
     expect(screen.getByText('User with this email already exists, please login instead.')).toBeInTheDocument();
   });
 
   test('switches to login', () => {
     const { setOpenSignup } = renderSignup();
-    userEvent.click(screen.getByText('Login'));
+    userEvent.click(screen.getByText('Log in'));
     expect(setOpenSignup).toHaveBeenCalledWith(false, true);
   });
 
@@ -185,12 +185,12 @@ describe('Signup', () => {
     expect(screen.queryByLabelText('Password')).toBeNull();
     expect(screen.queryByLabelText('Confirm password')).toBeNull();
     expect(screen.queryByLabelText('Email')).toBeNull();
-    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
     expect(signup).not.toHaveBeenCalled();            // terms and bot check are still required
-    expect(screen.getByText('You must agree with terms and conditions.')).toBeInTheDocument();
-    userEvent.click(screen.getByLabelText('I agree to the Terms of service and Privacy policy'));
+    expect(screen.getByText('Please agree to the Terms and Conditions.')).toBeInTheDocument();
+    userEvent.click(screen.getByLabelText('I agree to the Terms and Conditions and the Privacy Policy'));
     userEvent.click(screen.getByText('I am not a robot'));
-    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
     const payload = signup.mock.calls[0][0];
     expect(payload.google_credential).toBe('google-credential');
     expect(payload).not.toHaveProperty('password');
@@ -200,7 +200,7 @@ describe('Signup', () => {
   test('Google sign-up can be undone, and a widget failure is shown', () => {
     renderSignup();
     userEvent.click(screen.getByText('Google failure'));
-    expect(screen.getByText('Unable to sign up with Google, please try again later.')).toBeInTheDocument();
+    expect(screen.getByText("We couldn't sign you up with Google. Please try again later.")).toBeInTheDocument();
     userEvent.click(screen.getByText('Google success'));
     userEvent.click(screen.getByRole('button', { name: 'Use email and password instead' }));
     expect(screen.getByLabelText('Password')).toBeInTheDocument();
@@ -217,7 +217,7 @@ describe('Signup', () => {
   test('[FE-10] does not send today as date of birth when the user left it empty', () => {
     const { signup } = renderSignup();
     fill();
-    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
     expect(signup.mock.calls[0][0].date_of_birth).toBeNull();
     expect(signup.mock.calls[0][0]).not.toHaveProperty('source');
   });
@@ -228,9 +228,9 @@ describe('Signup', () => {
   });
 
   test.each([
-    [{ email: 'not-an-email' }, 'Please enter a valid email address.'],
-    [{ password: 'short', confirm: 'short' }, 'Password must be at least 8 characters.'],
-    [{ name: '' }, 'Please enter your name.'],
+    [{ email: 'not-an-email' }, 'Enter a valid email address.'],
+    [{ password: 'short', confirm: 'short' }, 'Use at least 8 characters.'],
+    [{ name: '' }, 'Enter your name.'],
   ])('client-side validation %#', (override, message) => {
     const { signup } = renderSignup();
     const values = { name: 'Ada', email: 'ada@example.com', password: 'pw123456', confirm: 'pw123456', ...override };
@@ -238,9 +238,9 @@ describe('Signup', () => {
     userEvent.type(screen.getByLabelText('Email'), values.email);
     userEvent.type(screen.getByLabelText('Password'), values.password);
     userEvent.type(screen.getByLabelText('Confirm password'), values.confirm);
-    userEvent.click(screen.getByLabelText('I agree to the Terms of service and Privacy policy'));
+    userEvent.click(screen.getByLabelText('I agree to the Terms and Conditions and the Privacy Policy'));
     userEvent.click(screen.getByText('I am not a robot'));
-    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
     expect(screen.getByText(message)).toBeInTheDocument();
     expect(signup).not.toHaveBeenCalled();
   });
@@ -251,9 +251,9 @@ describe('Signup', () => {
     userEvent.type(screen.getByLabelText('Email'), 'ada@example.com');
     userEvent.type(screen.getByLabelText('Password'), 'pw123456');
     userEvent.type(screen.getByLabelText('Confirm password'), 'pw123456');
-    userEvent.click(screen.getByLabelText('I agree to the Terms of service and Privacy policy'));
-    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
-    expect(screen.getByText("Please wait a moment while we check you're not a bot.")).toBeInTheDocument();
+    userEvent.click(screen.getByLabelText('I agree to the Terms and Conditions and the Privacy Policy'));
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
+    expect(screen.getByText("One moment, we're checking you're not a bot.")).toBeInTheDocument();
     expect(signup).not.toHaveBeenCalled();
   });
 });

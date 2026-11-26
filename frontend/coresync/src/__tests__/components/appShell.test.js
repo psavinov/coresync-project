@@ -112,7 +112,7 @@ describe('app shell (I-04.02)', () => {
     unmount();
     await openApp('/app/goals/g1');
     await screen.findByText('Hide achieved goals'); // the goals view is open (the h1 names the goal earlier)
-    userEvent.click(screen.getByRole('button', { name: 'Add child goal' }));
+    userEvent.click(screen.getByRole('button', { name: 'Add sub-goal' }));
     expect(await screen.findByText('New Goal')).toBeInTheDocument();
   });
 });

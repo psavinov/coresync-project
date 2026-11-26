@@ -32,7 +32,7 @@ describe('static sections', () => {
   test('Contact renders contact info and map', () => {
     render(<Contact />);
     expect(screen.getByText('info@coresync.me')).toBeInTheDocument();
-    expect(screen.getByTitle('CoreSync Location')).toBeInTheDocument();
+    expect(screen.getByTitle('CoreSync location')).toBeInTheDocument();
   });
 
   test('[FE-16] social icons are decorative until a profile URL is configured', () => {
@@ -54,24 +54,24 @@ describe('static sections', () => {
 });
 
 describe('Main', () => {
-  test('anonymous visitor gets "Get Started", which opens signup', () => {
+  test('anonymous visitor gets "Get started", which opens signup', () => {
     render(<Main setOpenCanvas={vi.fn()} />);
-    userEvent.click(screen.getByText('Get Started'));
-    expect(screen.getByText('CORESYNC Signup')).toBeInTheDocument();
+    userEvent.click(screen.getByText('Get started'));
+    expect(screen.getByText('Create your account')).toBeInTheDocument();
   });
 
   test('signup modal can switch to login', () => {
     render(<Main setOpenCanvas={vi.fn()} />);
-    userEvent.click(screen.getByText('Get Started'));
-    userEvent.click(screen.getByText('Login'));
-    expect(screen.getByText('CORESYNC Login')).toBeInTheDocument();
+    userEvent.click(screen.getByText('Get started'));
+    userEvent.click(screen.getByText('Log in'));
+    expect(screen.getByText('Log in to CoreSync')).toBeInTheDocument();
   });
 
-  test('logged-in user gets "Keep Improving", which opens the canvas', () => {
+  test('logged-in user gets "Keep improving", which opens the canvas', () => {
     auth.profile = PROFILE;
     const setOpenCanvas = vi.fn();
     render(<Main setOpenCanvas={setOpenCanvas} />);
-    userEvent.click(screen.getByText('Keep Improving'));
+    userEvent.click(screen.getByText('Keep improving'));
     expect(setOpenCanvas).toHaveBeenCalledWith(true);
   });
 });
@@ -100,7 +100,7 @@ describe('ProfileBar', () => {
   test('logs out and closes the canvas', () => {
     auth.logout.mockImplementation((cb) => cb());
     const props = renderBar();
-    userEvent.click(screen.getByText('Logout'));
+    userEvent.click(screen.getByText('Log out'));
     expect(auth.logout).toHaveBeenCalled();
     expect(props.setOpenCanvas).toHaveBeenCalledWith(false);
   });
@@ -112,7 +112,7 @@ test('ProfileBar: logout everywhere', () => {
   auth.logout.mockImplementation((cb) => cb());
   render(<ProfileBar {...props} />);
   userEvent.click(screen.getByText(PROFILE.name));
-  userEvent.click(screen.getByText('Logout everywhere'));
+  userEvent.click(screen.getByText('Log out on all devices'));
   expect(auth.logout).toHaveBeenCalledWith(expect.any(Function), { everywhere: true });
   expect(props.setOpenCanvas).toHaveBeenCalledWith(false);
 });
@@ -121,16 +121,16 @@ test('Header hides Login / Sign Up while the session is being restored', () => {
   auth.initializing = true;
   withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
   expect(screen.queryByText('Login')).toBeNull();
-  expect(screen.queryByText('Sign Up')).toBeNull();
+  expect(screen.queryByText('Sign up')).toBeNull();
 });
 
 describe('Header', () => {
   test('anonymous: shows Login / Sign Up and opens the modals', () => {
     withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-    userEvent.click(screen.getByText('Login'));
-    expect(screen.getByText('CORESYNC Login')).toBeInTheDocument();
-    userEvent.click(screen.getByText('Sign Up', { selector: '.btn-link' }));
-    expect(screen.getByText('CORESYNC Signup')).toBeInTheDocument();
+    userEvent.click(screen.getByText('Log in'));
+    expect(screen.getByText('Log in to CoreSync')).toBeInTheDocument();
+    userEvent.click(screen.getByText('Sign up', { selector: '.btn-link' }));
+    expect(screen.getByText('Create your account')).toBeInTheDocument();
   });
 
   test('logging out closes the canvas; a first render without a profile does not (session may be restoring)', () => {
@@ -195,8 +195,8 @@ describe('Header', () => {
       userEvent.click(container.querySelector('.cs-icon-bell'));
       await screen.findByText('Gym');
       userEvent.click(document.querySelectorAll('.cs-icon-bell-off')[1]);
-      expect(await screen.findByText(/notifications for the "Gym" action/)).toBeInTheDocument();
-      userEvent.click(screen.getByRole('button', { name: 'Stop notifications' }));
+      expect(await screen.findByText(/reminders for "Gym"/)).toBeInTheDocument();
+      userEvent.click(screen.getByRole('button', { name: 'Stop reminders' }));
       await waitFor(() => expect(notificationApi.setNotificationModeAPICall).toHaveBeenCalledWith('u1', 'a2', 2, 'jwt-token', expect.any(Function), expect.any(Function)));
     });
 
@@ -214,7 +214,7 @@ describe('Header', () => {
       notificationApi.getNotificationsAPICall.mockImplementation((u, t, ok) => ok([]));
       const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
       userEvent.click(container.querySelector('.cs-icon-bell'));
-      expect(await screen.findByText('No notifications')).toBeInTheDocument();
+      expect(await screen.findByText('No actions for today')).toBeInTheDocument();
     });
 
     test('opens settings from the profile menu', () => {

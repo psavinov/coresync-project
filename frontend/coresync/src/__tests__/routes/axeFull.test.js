@@ -40,12 +40,12 @@ describe('axe: screens and dialogs (I-04.21)', () => {
 
   test('login and sign-up dialogs', async () => {
     await open('/', false);
-    userEvent.click(await screen.findByText('Login'));
-    await screen.findByText('CORESYNC Login');
+    userEvent.click(await screen.findByText('Log in'));
+    await screen.findByText('Log in to CoreSync');
     expect(await axeViolations()).toEqual([]);
     userEvent.click(screen.getByText('Close'));
-    userEvent.click(screen.getByText('Sign Up'));
-    await screen.findByText('CORESYNC Signup');
+    userEvent.click(screen.getByText('Sign up'));
+    await screen.findByText('Create your account');
     expect(await axeViolations()).toEqual([]);
   });
 

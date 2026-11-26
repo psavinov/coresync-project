@@ -20,12 +20,12 @@ beforeEach(() => {
 
 test('Main: login modal can switch back to signup and close', () => {
   render(<Main setOpenCanvas={vi.fn()} />);
-  userEvent.click(screen.getByText('Get Started'));
-  userEvent.click(screen.getByText('Login'));
-  userEvent.click(screen.getByText('Sign Up'));
-  expect(screen.getByText('CORESYNC Signup')).toBeInTheDocument();
+  userEvent.click(screen.getByText('Get started'));
+  userEvent.click(screen.getByText('Log in'));
+  userEvent.click(screen.getByText('Sign up'));
+  expect(screen.getByText('Create your account')).toBeInTheDocument();
   userEvent.click(screen.getByText('Close'));
-  expect(screen.queryByText('CORESYNC Signup')).toBeNull();
+  expect(screen.queryByText('Create your account')).toBeNull();
 });
 
 describe('Signup edge cases', () => {
@@ -39,9 +39,9 @@ describe('Signup edge cases', () => {
     userEvent.type(screen.getByLabelText('Email'), 'ada@example.com');
     userEvent.type(screen.getByLabelText('Password'), 'password1');
     userEvent.type(screen.getByLabelText('Confirm password'), 'password1');
-    userEvent.click(screen.getByLabelText('I agree to the Terms of service and Privacy policy'));
+    userEvent.click(screen.getByLabelText('I agree to the Terms and Conditions and the Privacy Policy'));
     userEvent.click(screen.getByText('I am not a robot'));
-    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
     expect(signup.mock.calls[0][0].date_of_birth).toMatch(/-15T00:00:00$/);
   });
 
