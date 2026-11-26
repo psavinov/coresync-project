@@ -14,10 +14,12 @@ def returns_json(f):
 
         # BE-01: detect the status tuple by type, not by len(): a 2-char body
         # such as "[]" or "{}" must not be unpacked into (body, status).
+        headers = None
         if isinstance(result, tuple):
-            r, status = result
+            r, status, *rest = result   # optional third item: extra headers
+            headers = rest[0] if rest else None
         else:
             r = result
 
-        return Response(r, status, content_type="application/json; charset=utf-8")
+        return Response(r, status, content_type="application/json; charset=utf-8", headers=headers)
     return decorated

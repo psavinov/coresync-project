@@ -10,6 +10,21 @@ cd backend/src
 
 In Docker: `docker compose run --rm migrate` (runs automatically before `api` starts).
 
+## Suggestion templates (seed)
+
+Migration `0011_suggestion_templates` seeds `value_templates` (and goal/action templates once the content waves
+land) from `content/suggestions/` as an EN draft import. After editing the YAML, publish with:
+
+```bash
+cd backend/src
+../.venv/bin/python -m suggestions.importer --dry-run --draft   # what would change
+../.venv/bin/python -m suggestions.importer --draft             # apply (drop --draft once RU/ES are complete)
+```
+
+The import never deletes: removed ids are deactivated. In Docker the `migrate` service mounts `./content` and sets
+`SUGGESTIONS_CONTENT_DIR`; set `SUGGESTIONS_SEED=0` to skip the seed. `GET /default_values` now serves the active
+templates (EN) with a `Deprecation` header until the suggestions API (I-03.06) replaces it.
+
 ## Writing a migration
 
 1. Add `versions/NNNN_short_description.py` (next free number, lowercase snake case).

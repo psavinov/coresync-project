@@ -4,11 +4,14 @@ Each file holds one value template (`value:`), its goal templates with nested ac
 content waves) and `translations_pending:` notes for languages that still need a translator. The import script
 (I-03.03) validates the result with `suggestions.models.validate_catalogue`.
 """
+import os
 from pathlib import Path
 
 import yaml
 
-CONTENT_DIR = Path(__file__).resolve().parents[3] / "content" / "suggestions"
+# The repo checkout by default; containers mount the content and point SUGGESTIONS_CONTENT_DIR at it.
+CONTENT_DIR = Path(os.environ.get("SUGGESTIONS_CONTENT_DIR")
+                   or Path(__file__).resolve().parents[3] / "content" / "suggestions")
 
 
 def load_file(path):

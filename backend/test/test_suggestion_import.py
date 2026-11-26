@@ -103,3 +103,34 @@ def test_cli_dry_run(capsys, monkeypatch, db, app):
     assert "dry run:" in capsys.readouterr().out
     assert importer.main(["--dry-run"]) == 1                          # RU/ES missing: refused
     assert "Import refused" in capsys.readouterr().err
+
+
+def test_migration_seeds_templates_and_default_values_serves_them(db, client, monkeypatch):
+    import importlib
+    migration = importlib.import_module("migrations.versions.0011_suggestion_templates")
+    monkeypatch.setenv("SUGGESTIONS_SEED", "1")
+    migration.up(db)
+    assert db.value_templates.count_documents({"active": True}) >= 110
+    migration.up(db)                                                    # idempotent
+    assert db.value_templates.find_one({"_id": "family"})["version"] == 1
+
+    resp = client.get("/default_values")
+    assert resp.status_code == 200 and resp.headers["Deprecation"] == "true"
+    assert "successor-version" in resp.headers["Link"]
+    family = next(v for v in resp.get_json() if v["_id"] == "family")
+    assert family["title"] == "Family" and family["description"] and "keywords" in family
+    db.value_templates.update_one({"_id": "family"}, {"$set": {"active": False}})
+    assert "family" not in {v["_id"] for v in client.get("/default_values").get_json()}
+
+
+def test_default_values_falls_back_to_the_legacy_collection_before_migration(db, client):
+    db.default_values.insert_one({"_id": "d1", "title": "Family", "description": "x"})
+    assert client.get("/default_values").get_json() == [{"_id": "d1", "title": "Family", "description": "x"}]
+
+
+def test_an_empty_content_tree_is_refused_so_nothing_is_deactivated(db, tmp_path):
+    run_import(db, copy.deepcopy(RAW))
+    result = run_import(db, {"values": [], "goals": [], "actions": []})
+    assert not result["ok"] and "SUGGESTIONS_CONTENT_DIR" in result["errors"][0]
+    assert db.value_templates.count_documents({"active": True}) == 2
+    assert load_tree(tmp_path) == {"values": [], "goals": [], "actions": [], "files": {}, "pending": {}}

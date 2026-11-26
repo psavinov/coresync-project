@@ -78,6 +78,9 @@ def apply_changes(db, plan, now=None):
 def run_import(db, raw=None, *, dry_run=False, required_languages=LANGUAGES):
     """Returns {"ok", "errors", "changes", "summary"}. Nothing is written when there are errors or on dry run."""
     raw = raw if raw is not None else load_tree()
+    if not raw.get("values"):
+        # An empty tree would deactivate every template: refuse instead (wrong path, content not mounted, …).
+        return {"ok": False, "errors": ["no value templates found; check SUGGESTIONS_CONTENT_DIR"], "changes": 0, "summary": {}}
     catalogue, errors = validate_catalogue(raw, required_languages=required_languages)
     if errors:
         return {"ok": False, "errors": errors, "changes": 0, "summary": {}}

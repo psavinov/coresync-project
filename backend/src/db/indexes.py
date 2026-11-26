@@ -82,9 +82,16 @@ ARCHIVE_INDEXES = [
     )
 ]
 
+# 0011: suggestion templates (I-03.04): active templates by category / value / goal
+SUGGESTION_INDEXES = [
+    ("value_templates", [("active", ASCENDING), ("category", ASCENDING)], {"name": "active_category"}),
+    ("goal_templates", [("value_keys", ASCENDING), ("active", ASCENDING)], {"name": "value_keys_active"}),
+    ("action_templates", [("goal_template_ids", ASCENDING), ("active", ASCENDING)], {"name": "goal_ids_active"}),
+]
+
 EXPECTED_INDEXES = (INITIAL_INDEXES + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
-                    + CONSENT_INDEXES + ARCHIVE_INDEXES)
+                    + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES)
 
 
 def create_indexes(db, specs):

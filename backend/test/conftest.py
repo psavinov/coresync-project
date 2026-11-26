@@ -48,6 +48,7 @@ def db(monkeypatch):
     """
     from db import connection
     client = mongomock.MongoClient()
+    monkeypatch.setenv("SUGGESTIONS_SEED", "0")   # I-03.04: tests start with an empty template catalogue
     monkeypatch.setattr(connection, "MongoClient", lambda *args, **kwargs: client)
     APP.extensions.pop(connection.EXTENSION_KEY, None)
     database = client.get_database(APP.config["database_name"])
