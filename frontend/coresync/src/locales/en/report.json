@@ -1,0 +1,60 @@
+{
+  "title": "Report for {{name}}",
+  "title_short": "My report",
+  "loading": "Loading your report…",
+  "load_failed": "We couldn't load the report. Please try again later.",
+  "pdf": {
+    "download": "Download PDF",
+    "download_label": "Download the report as PDF",
+    "save": "Save as PDF",
+    "failed": "We couldn't create the PDF. Please try again."
+  },
+  "overview": {
+    "title": "Values overview",
+    "value": "Value",
+    "score": "Score",
+    "explanation": "Explanation",
+    "status": {
+      "aligned": "Aligned",
+      "under": "Needs attention",
+      "over": "Over-invested",
+      "none": "No goals"
+    },
+    "explain": {
+      "aligned": "Your goals match how important this value is to you.",
+      "under": "This value matters a lot to you, but your goals don't reflect it yet. Consider adding a goal or an action.",
+      "over": "You're investing more here than this value's importance suggests. Is that intentional?",
+      "none": "No goals yet. Add one, or lower this value's importance."
+    }
+  },
+  "insight": {
+    "values_without_goals": {
+      "title": "Values without goals",
+      "body": "A goal for each value helps you act on what matters. Or maybe a value isn't that important after all?"
+    },
+    "too_many_ongoing": {
+      "title": "Too many ongoing goals",
+      "body": "Many goals without a deadline spread your energy thin. Pick a few to focus on, or give them deadlines."
+    },
+    "many_low_priority_values": {
+      "title": "Most of your values have low importance",
+      "body": "When most values feel unimportant, it's hard to know where to focus. Review them and keep the ones that matter."
+    },
+    "overdue_goals": {
+      "title": "Overdue goals",
+      "body": "Deadlines keep you moving. If plans changed, move the deadline so it still helps you."
+    },
+    "goals_without_targets": {
+      "title": "Goals without clear targets",
+      "body": "Clear targets make progress easy to see. Add a minimum, a target and a stretch."
+    },
+    "many_high_priority_goals": {
+      "title": "More than half of your goals are high priority",
+      "body": "When everything is a priority, nothing is. Pick the few that matter most right now."
+    },
+    "many_low_priority_goals": {
+      "title": "Most of your goals have low importance",
+      "body": "Many low-importance goals scatter your focus. Consider dropping some, or raising the ones you care about."
+    }
+  }
+}

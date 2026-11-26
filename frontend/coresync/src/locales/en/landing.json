@@ -1,0 +1,22 @@
+{
+  "hero": {
+    "title": "Welcome to CoreSync",
+    "subtitle": "Set goals that match what matters to you, and follow through.",
+    "cta_signed_in": "Keep improving",
+    "cta": "Get started"
+  },
+  "about": {
+    "title": "What it is all about",
+    "p1": "Life is busy, and it's easy to lose sight of what really matters to you.",
+    "p2": "CoreSync helps you name your values, set goals that serve them and plan small actions that move you forward.",
+    "p3": "You get a clear picture of where your time goes, and a report that shows what to change."
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Questions, ideas or feedback? Get in touch!",
+    "map": "CoreSync location",
+    "facebook": "CoreSync on Facebook",
+    "instagram": "CoreSync on Instagram",
+    "linkedin": "CoreSync on LinkedIn"
+  }
+}

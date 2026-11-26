@@ -1,0 +1,13 @@
+{
+  "network": "We can't reach CoreSync. Please check your connection and try again.",
+  "http": "Request failed (HTTP {{status}}).",
+  "generic": "Something went wrong. Please try again.",
+  "SERVER_ERROR": "Something went wrong on our side. Please try again.",
+  "CAPTCHA_FAILED": "We couldn't verify you're human. Please try again.",
+  "EMAIL_TAKEN": "An account with this email already exists. Please log in instead.",
+  "VALIDATION_ERROR": "Please check the highlighted fields.",
+  "validation": {
+    "range": "{{field}} must be between {{min}} and {{max}}.",
+    "required": "{{field}} is required."
+  }
+}

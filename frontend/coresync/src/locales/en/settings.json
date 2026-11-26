@@ -1,0 +1,64 @@
+{
+  "title": "Settings",
+  "tabs": {
+    "general": "General",
+    "social": "Social",
+    "privacy": "Privacy",
+    "security": "Security"
+  },
+  "general": {
+    "name": "Name",
+    "name_help": "This name appears in your reports.",
+    "email": "Email",
+    "email_help": "You log in with this email, unless you use Google.",
+    "dob": "Date of birth",
+    "dob_help": "Used to make your report more accurate.",
+    "news": "Send me CoreSync news",
+    "news_help": "Only important updates, never spam."
+  },
+  "social": {
+    "gender": "Gender",
+    "gender_placeholder": "Select your gender",
+    "gender_options": {
+      "male": "Male",
+      "female": "Female",
+      "other": "Other",
+      "prefer_not_to_say": "Prefer not to say"
+    },
+    "gender_help": "Private. Only used to personalise your report.",
+    "location": "Location",
+    "location_placeholder": "Your location (city, country)…",
+    "locate": "Locate me",
+    "locate_label": "Use my current location",
+    "location_help": "Helps you find like-minded people nearby. \"Locate me\" asks your browser for your position and looks up your city with OpenStreetMap.",
+    "location_not_found": "We couldn't find your address.",
+    "location_unsupported": "Your browser can't share your location.",
+    "age_range": "Age range",
+    "age_range_placeholder": "Select an age range"
+  },
+  "privacy": {
+    "analytics": "Use my activity to improve CoreSync",
+    "analytics_help": "Off: we only count anonymous, aggregated usage. On: your usage is linked to a random ID (never your name or email) so we can see which features help. You can change this any time.",
+    "saved": "Saved.",
+    "save_failed": "Could not save. Please try again."
+  },
+  "security": {
+    "change_password": "Change password",
+    "current_password": "Current password",
+    "new_password": "New password",
+    "confirm_password": "Confirm new password",
+    "password_mismatch": "The passwords don't match.",
+    "password_changed": "Password changed. You were logged out on your other devices.",
+    "sessions": "Where you're logged in",
+    "sessions_failed": "Could not load sessions.",
+    "this_device": "This device",
+    "unknown_device": "Unknown device",
+    "last_active": "Last active",
+    "log_out": "Log out",
+    "log_out_failed": "Could not log out that session.",
+    "failed": "Please try again later."
+  },
+  "saved": "Profile updated.",
+  "saved_email_changed": "Profile updated. Please confirm your new email address.",
+  "save_failed": "We couldn't update your profile. Please try again later."
+}

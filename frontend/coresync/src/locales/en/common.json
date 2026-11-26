@@ -1,0 +1,100 @@
+{
+  "app": {
+    "name": "CoreSync",
+    "skip_to_content": "Skip to content",
+    "loading": "Loading…"
+  },
+  "action": {
+    "save": "Save",
+    "close": "Close",
+    "cancel": "Cancel",
+    "dismiss": "Dismiss",
+    "undo": "Undo",
+    "edit": "Edit",
+    "delete": "Delete",
+    "add": "Add",
+    "back": "Back",
+    "ok": "OK"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact",
+    "today": "Today",
+    "values": "Values",
+    "report": "Report",
+    "profile": "Profile",
+    "settings": "Settings",
+    "my_coresync": "My CoreSync",
+    "app_sections": "App sections",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu",
+    "breadcrumb": "Breadcrumb"
+  },
+  "page_title": {
+    "pattern": "{{page}} – CoreSync",
+    "not_found": "Page not found"
+  },
+  "not_found": {
+    "title": "Page not found",
+    "body": "The page you're looking for doesn't exist or has moved.",
+    "home_link": "Go to the home page"
+  },
+  "theme": {
+    "label": "Theme: {{name}}",
+    "label_system": "Theme: System ({{resolved}})",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "sync_failed": "Couldn't save to your account. It applies on this device."
+  },
+  "language": {
+    "label": "Language: {{name}}",
+    "en": "English",
+    "ru": "Русский",
+    "es": "Español"
+  },
+  "sidebar": {
+    "label": "Your values",
+    "heading": "Values",
+    "collapse": "Collapse values sidebar",
+    "expand": "Expand values sidebar",
+    "empty": "No values yet"
+  },
+  "notifications": {
+    "bell": "Notifications",
+    "bell_count_one": "Notifications ({{count}})",
+    "bell_count_other": "Notifications ({{count}})",
+    "title": "Today's actions",
+    "empty": "No actions for today",
+    "skip_today": "Skip today",
+    "skip_today_named": "Skip \"{{summary}}\" today",
+    "stop": "Don't remind again",
+    "stop_named": "Don't remind me about \"{{summary}}\" again",
+    "stop_confirm": {
+      "title": "Stop these reminders?",
+      "body": "You won't get any more reminders for \"{{summary}}\".",
+      "confirm": "Stop reminders"
+    }
+  },
+  "toast": {
+    "region": "Messages",
+    "error_id": "Error ID:",
+    "restored": "Restored.",
+    "undo_failed": "Could not undo.",
+    "generic_error": "Something went wrong. Please try again."
+  },
+  "form": {
+    "help_show": "More about this field",
+    "help_hide": "Hide help",
+    "errors_one": "Please fix this problem:",
+    "errors_other": "Please fix these {{count}} problems:",
+    "optional": "(optional)"
+  },
+  "fab": {
+    "add_value": "Add value",
+    "add_goal": "Add goal",
+    "add_sub_goal": "Add sub-goal"
+  }
+}

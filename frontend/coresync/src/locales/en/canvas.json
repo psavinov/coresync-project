@@ -1,0 +1,182 @@
+{
+  "load_failed": "We couldn't load your CoreSync data. Please try again later.",
+  "toolbar": {
+    "add_menu": "Add ▾",
+    "add_value": "Add value",
+    "add_goal": "Add goal",
+    "add_sub_goal": "Add sub-goal",
+    "show_goals": "Show goals",
+    "report": "My report"
+  },
+  "breadcrumb": {
+    "values": "Values",
+    "goals": "Goals"
+  },
+  "importance": {
+    "label": "Importance: {{value}}",
+    "help": "How important is this to you? 1 = a little, 5 = a lot."
+  },
+  "value": {
+    "count_one": "{{count}} value",
+    "count_other": "{{count}} values",
+    "empty": "You have no values yet. Adding one is a great start!",
+    "empty_cta": "Add a value",
+    "card": {
+      "goals_one": "{{count}} goal",
+      "goals_other": "{{count}} goals",
+      "select": "Select {{title}}",
+      "show_goals": "Show goals for {{title}}",
+      "edit": "Edit value",
+      "edit_named": "Edit value {{title}}",
+      "delete": "Delete value",
+      "delete_named": "Delete value {{title}}"
+    },
+    "editor": {
+      "title_new": "New value",
+      "source_catalog": "Choose from the catalogue",
+      "source_custom": "Add your own",
+      "field": "Value",
+      "catalog_placeholder": "Start typing to find a value…",
+      "catalog_help": "Start typing to find a value. Can't find it? Add your own.",
+      "custom_placeholder": "Name your value…",
+      "custom_help": "One or two words that capture what matters to you.",
+      "colour": "Colour",
+      "colour_help": "The colour marks this value and its goals and actions.",
+      "colour_choose": "Choose a colour",
+      "custom_colour": "Custom colour",
+      "hex": "Hex colour",
+      "hex_invalid": "Enter a 6-digit hex colour like #1565C0.",
+      "preview": "Preview of the text colour on this value",
+      "low_contrast": "Text on this colour is hard to read. Try {{suggestion}}.",
+      "duplicate": "You already have a value with this name.",
+      "title_required": "Enter a name for your value.",
+      "catalog_required": "Choose a value from the catalogue.",
+      "catalog_failed": "We couldn't load the catalogue. Please try again later.",
+      "create_failed": "We couldn't create the value. Please try again later.",
+      "update_failed": "We couldn't update the value. Please try again later."
+    },
+    "deleted": "Deleted '{{title}}' and its goals.",
+    "delete_failed": "We couldn't delete the value. Please try again."
+  },
+  "goal": {
+    "count_one": "{{count}} goal",
+    "count_other": "{{count}} goals",
+    "empty": "No goals here yet. Create your first one!",
+    "empty_cta": "Create a goal",
+    "hide_achieved": "Hide achieved goals",
+    "ongoing": "Ongoing goal",
+    "card": {
+      "achieve": "Mark as achieved",
+      "unachieve": "Mark as not achieved",
+      "edit": "Edit goal",
+      "edit_named": "Edit goal {{title}}",
+      "delete": "Delete goal",
+      "delete_named": "Delete goal {{title}}",
+      "add_sub_goal": "Add sub-goal",
+      "add_sub_goal_named": "Add sub-goal to {{title}}",
+      "show_sub_goals": "Show sub-goals",
+      "hide_sub_goals": "Hide sub-goals",
+      "target_missing": {
+        "min": "No minimum yet",
+        "mid": "No target yet",
+        "max": "No stretch yet"
+      },
+      "target_add": "Add",
+      "add_action": "Add action",
+      "show_actions_one": "Show actions ({{count}})",
+      "show_actions_other": "Show actions ({{count}})"
+    },
+    "cascade": {
+      "title": "Mark sub-goals as {{state}} too?",
+      "body": "'{{title}}' has sub-goals. Mark them as {{state}} as well?",
+      "state_achieved": "achieved",
+      "state_not_achieved": "not achieved",
+      "all": "Yes, all of them",
+      "only_this": "Only this goal"
+    },
+    "editor": {
+      "title_new": "New goal",
+      "tab_details": "Details",
+      "tab_targets": "Targets",
+      "field": "Goal",
+      "placeholder": "Describe your goal…",
+      "help": "Describe your goal in a few words.",
+      "deadline_toggle": "Set a deadline",
+      "deadline_help": "A deadline turns a wish into a plan. Leave it off for ongoing goals.",
+      "deadline": "Deadline",
+      "duplicate": "You already have a goal with this name.",
+      "title_required": "Describe your goal.",
+      "create_failed": "We couldn't create the goal. Please try again later.",
+      "update_failed": "We couldn't update the goal. Please try again later."
+    },
+    "deleted": "Deleted '{{title}}'.",
+    "delete_failed": "We couldn't delete the goal. Please try again.",
+    "update_failed": "We couldn't update the goal. Please try again."
+  },
+  "target": {
+    "min": "Minimum",
+    "mid": "Target",
+    "max": "Stretch",
+    "min_short": "Min",
+    "mid_short": "Target",
+    "max_short": "Stretch",
+    "min_placeholder": "The least you'd be happy with…",
+    "mid_placeholder": "What success looks like…",
+    "max_placeholder": "Your best-case result…",
+    "min_help": "The least you'd be happy with.",
+    "mid_help": "What success looks like.",
+    "max_help": "Your best-case result."
+  },
+  "action": {
+    "list": {
+      "title": "Actions",
+      "empty": "No actions for '{{goal}}' yet.",
+      "empty_cta": "Create one and start moving!",
+      "value": "Value:",
+      "goal": "Goal:",
+      "add": "Add action",
+      "summary": "Summary",
+      "date": "Date",
+      "controls": "Edit or delete",
+      "repeat": "(repeats {{rule}})",
+      "edit_named": "Edit \"{{summary}}\"",
+      "delete_named": "Delete \"{{summary}}\""
+    },
+    "editor": {
+      "title_new": "New action",
+      "date": "Date",
+      "start_date": "Start date",
+      "start_time": "Start time",
+      "repeat_toggle": "Repeat",
+      "repeat": "Repeat",
+      "end_date": "End date",
+      "end_time": "End time",
+      "summary": "Summary",
+      "summary_placeholder": "What will you do?",
+      "summary_help": "A short description. It starts with your target; add any details you need.",
+      "notify": "Notify me",
+      "google": "Add to my Google Calendar",
+      "google_calendar": "Google Calendar",
+      "google_calendar_placeholder": "Choose your calendar…",
+      "date_required": "Choose a date.",
+      "start_time_required": "Choose a start time.",
+      "end_date_required": "Choose an end date for the repeating action.",
+      "end_time_required": "Choose an end time.",
+      "summary_required": "Describe the action.",
+      "create_failed": "We couldn't add the action. Please try again later.",
+      "update_failed": "We couldn't update the action. Please try again later.",
+      "google_added": "Action added to your Google Calendar.",
+      "google_partial": "Action saved, but we couldn't add it to your Google Calendar.",
+      "google_list_failed": "We couldn't load your Google calendars. Please try again later."
+    },
+    "repeat": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "bi-weekly": "Every 2 weeks",
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "deleted": "Deleted \"{{summary}}\".",
+    "delete_failed": "We couldn't delete the action. Please try again."
+  }
+}
