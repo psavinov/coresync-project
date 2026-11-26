@@ -73,6 +73,8 @@ def create_session(user_doc):
         "user_agent": (request.headers.get("User-Agent") or "")[:200],
     }
     get_db().sessions.insert_one(session)
+    from util.retention import touch            # I-13.12: activity for the retention schedule
+    touch(get_db(), user_doc["_id"], now)
     _schedule_cookie(f"{session['_id']}.{secret}", session["expires_at"])
     return session
 
@@ -126,6 +128,8 @@ def rotate_session():
         sessions.delete_one({"_id": session_id})
         clear_cookie()
         raise AuthError("Session expired, please log in again.")
+    from util.retention import touch            # I-13.12
+    touch(get_db(), user["_id"], now)
     return user, session
 
 

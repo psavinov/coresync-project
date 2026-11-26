@@ -1,0 +1,19 @@
+<mjml lang="ru">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Здравствуйте, {{ name }}!</mj-text>
+        <mj-text>Вы давно не заходили в CoreSync.</mj-text>
+        <mj-text>Чтобы защитить ваши данные, мы удалим аккаунт и всё, что в нём есть, {{ date }}, если вы не войдёте до этой даты.</mj-text>
+        <mj-button href="{{ link }}">Войти и сохранить аккаунт</mj-button>
+        <mj-text>Если вы хотите, чтобы мы его удалили, ничего делать не нужно.</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

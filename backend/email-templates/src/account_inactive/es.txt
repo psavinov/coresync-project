@@ -1,0 +1,13 @@
+Subject: Tu cuenta de CoreSync se eliminará el {{ date }}
+Hola, {{ name }}:
+
+Hace mucho que no te vemos por CoreSync.
+
+Para proteger tus datos, eliminaremos tu cuenta y todo su contenido el {{ date }} si no inicias sesión antes.
+
+Iniciar sesión y conservar mi cuenta: {{ link }}
+
+Si prefieres que la eliminemos, no tienes que hacer nada.
+
+--
+{{ footer_note }}

@@ -22,6 +22,7 @@ SAMPLE_PARAMS = {
                   "sessions_link": "http://localhost:3000/settings/security"},
     "password_changed": {"name": "Ada", "time": "25 Nov 2026, 18:04 (Europe/Madrid)",
                          "link": "http://localhost:3000/forgot-password"},
+    "account_inactive": {"name": "Ada", "date": "26 Dec 2026", "link": "http://localhost:3000/?login=1"},
     "digest": {"name": "Ada", "period": "this week", "lines": ["Reminder: Call mom", "Your weekly report is ready"],
                "link": "http://localhost:3000/app", "settings_link": "http://localhost:3000/settings"},
     "reminder_due": {"name": "Ada", "summary": "Call mom", "link": "http://localhost:3000/app",

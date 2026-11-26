@@ -1,0 +1,17 @@
+lang: en
+subject: Your CoreSync account will be deleted on 26 Dec 2026
+
+Hi Ada,
+
+We haven't seen you in CoreSync for a long time.
+
+To protect your data, we'll delete your account and everything in it on 26 Dec 2026 unless you log in before then.
+
+Log in to keep my account: http://localhost:3000/?login=1
+
+If you'd rather we delete it, you don't need to do anything.
+
+--
+You received this email because you have a CoreSync account.
+
+--- html bytes: 11368 ---

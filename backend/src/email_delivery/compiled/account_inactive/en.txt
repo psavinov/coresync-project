@@ -1,0 +1,13 @@
+Subject: Your CoreSync account will be deleted on {{ date }}
+Hi {{ name }},
+
+We haven't seen you in CoreSync for a long time.
+
+To protect your data, we'll delete your account and everything in it on {{ date }} unless you log in before then.
+
+Log in to keep my account: {{ link }}
+
+If you'd rather we delete it, you don't need to do anything.
+
+--
+{{ footer_note }}

@@ -1,0 +1,17 @@
+lang: es
+subject: Tu cuenta de CoreSync se eliminará el 26 Dec 2026
+
+Hola, Ada:
+
+Hace mucho que no te vemos por CoreSync.
+
+Para proteger tus datos, eliminaremos tu cuenta y todo su contenido el 26 Dec 2026 si no inicias sesión antes.
+
+Iniciar sesión y conservar mi cuenta: http://localhost:3000/?login=1
+
+Si prefieres que la eliminemos, no tienes que hacer nada.
+
+--
+Recibes este correo porque tienes una cuenta de CoreSync.
+
+--- html bytes: 11358 ---
