@@ -49,3 +49,16 @@ def test_history_is_per_user_and_ignores_bookkeeping_fields(db):
 def test_entries_expire_after_a_year(db):
     info = db.entity_changes.index_information()["ttl_entity_changes"]
     assert info["expireAfterSeconds"] == 365 * 24 * 3600
+
+
+def test_goal_ladder_level_persists_and_can_be_cleared(client, db, headers):
+    """I-04.09: the targets ladder state is stored on the goal (and logged)."""
+    db.values.insert_one(value_doc())
+    db.goals.insert_one(goal_doc())
+    resp = client.patch("/users/u1/goals/g1", headers=headers, json={"reached": "mid"})
+    assert resp.status_code == 200 and resp.get_json()["reached"] == "mid" and resp.get_json()["reached_at"]
+    assert db.goals.find_one({"_id": "g1"})["reached"] == "mid"
+    assert client.patch("/users/u1/goals/g1", headers=headers, json={"reached": "top"}).status_code == 400
+    cleared = client.patch("/users/u1/goals/g1", headers=headers, json={"reached": None}).get_json()
+    assert cleared["reached"] is None and cleared["reached_at"] is None
+    assert [(f, o, n) for f, o, n in fields(db, "goal", "g1") if f == "reached"] == [("reached", None, "mid"), ("reached", "mid", None)]

@@ -1,0 +1,54 @@
+/* Goal detail (I-04.09): targets ladder, deadline countdown, actions per level with recent check-ins. */
+.ladder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--cs-space-2);
+  margin: 0 0 var(--cs-space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+  padding: var(--cs-space-3);
+  border: 2px solid var(--cs-border);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface);
+}
+
+.stepReached {
+  border-color: var(--cs-success);
+  background: var(--cs-primary-subtle);
+}
+
+.stepName {
+  font-weight: 600;
+  margin: 0;
+}
+
+.stepText {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.weeks {
+  display: inline-flex;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+.week {
+  min-width: 1.75rem;
+  padding: 0 4px;
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-surface-2);
+  text-align: center;
+  font-size: var(--cs-text-sm);
+}
+
+.weekDone {
+  background: var(--cs-success);
+  color: var(--cs-white);
+}

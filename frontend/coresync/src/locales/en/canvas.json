@@ -223,5 +223,21 @@
       "overdue": "Overdue",
       "on_track": "On track"
     }
+  },
+  "ladder": {
+    "title": "Targets",
+    "mark": "Mark {{level}} reached",
+    "reached": "{{level}} reached",
+    "no_target": "No target set yet.",
+    "no_actions": "No actions at this level.",
+    "weeks": "Check-ins done per week, last 4 weeks (oldest first): {{counts}}",
+    "deadline": {
+      "none": "No deadline",
+      "due_today": "Due today",
+      "due_in_one": "Due in {{count}} day",
+      "due_in_other": "Due in {{count}} days",
+      "overdue_one": "Overdue by {{count}} day",
+      "overdue_other": "Overdue by {{count}} days"
+    }
   }
 }

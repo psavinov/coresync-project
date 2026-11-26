@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import Field
 
@@ -18,6 +18,9 @@ class Goal(BaseMongoModel):
     mid: Optional[LongText] = None
     max: Optional[LongText] = None
     achieved: Optional[bool] = False
+    # I-04.09: highest target level reached on the ladder (Minimum → Target → Stretch); null = none yet
+    reached: Optional[Literal["min", "mid", "max"]] = None
+    reached_at: Optional[datetime] = None
     deadline: Optional[datetime] = None  # user's local date (see util/time_util.py)
     parent_goal_id: Optional[str] = None
     create_date: datetime = Field(default_factory=utcnow)
@@ -39,4 +42,5 @@ class GoalUpdate(BaseMongoModel):
     mid: Optional[LongText] = None
     max: Optional[LongText] = None
     achieved: Optional[bool] = None
+    reached: Optional[Literal["min", "mid", "max"]] = None  # explicit null clears it (I-04.09)
     deadline: Optional[datetime] = None  # explicit null clears the deadline

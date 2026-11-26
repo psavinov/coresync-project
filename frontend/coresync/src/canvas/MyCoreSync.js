@@ -9,6 +9,7 @@ import { getDefaultValuesAPICall } from "../util/api/value.api";
 import ValuesDisplay from "./ValuesDisplay";
 import ValuesGrid from "./ValuesGrid";
 import GoalTree from "./GoalTree";
+import GoalDetail from "./GoalDetail";
 import Alert from 'react-bootstrap/Alert';
 import Icon from '../components/common/Icon';
 import Reveal from '../components/common/Reveal';
@@ -174,6 +175,11 @@ const MyCoreSync = memo(function MyCoreSync({
         {selectedValue && openGoals && tree && (
           <GoalTree key={selectedValue._id} value={selectedValue} goals={filteredGoals} actions={filteredActions}
             onAddGoal={() => onAdd && onAdd('goal')} />
+        )}
+
+        {routeGoal && openGoals && !tree && (
+          <GoalDetail key={routeGoal._id} goal={routeGoal} updateGoal={updateGoal}
+            actions={actions.filter((action) => action.goal_id === routeGoal._id)} />
         )}
 
         {selectedValue && openGoals && !tree && (

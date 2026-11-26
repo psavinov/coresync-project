@@ -15,3 +15,8 @@ export function undoCheckInAPICall(userId, actionId, date, token, successCallbac
 export function getFollowThroughAPICall(userId, days, token, successCallback, errorCallback) {
   return withCallbacks(request('GET', `/users/${userId}/follow-through?days=${days}`, { token }), successCallback, errorCallback);
 }
+
+/** Check-ins between two local days (inclusive, "YYYY-MM-DD"), oldest first. */
+export function getActionLogsAPICall(userId, from, to, token, successCallback, errorCallback) {
+  return withCallbacks(request('GET', `/users/${userId}/action-logs?from=${from}&to=${to}`, { token }), successCallback, errorCallback);
+}

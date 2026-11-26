@@ -1,0 +1,83 @@
+import { act, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import GoalDetail, { deadlineState, nextReached, weeklyDone } from '../../canvas/GoalDetail';
+import { useAuth } from '../../context/AuthContext';
+import FeedbackProvider from '../../components/feedback/FeedbackProvider';
+import { ACTION, GOAL, jsonResponse, PROFILE } from '../../test-utils';
+import { axeViolations } from '../../test-utils/axe';
+import { formatIsoDay } from '../../util/dates';
+import { subDays } from 'date-fns';
+
+vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+
+const TODAY = new Date();
+const day = (ago) => formatIsoDay(subDays(TODAY, ago));
+const ACTIONS = [
+  { ...ACTION, _id: 'a1', type: 'min', summary: 'Call mom', repeat: true, repeat_rule: 'weekly' },
+  { ...ACTION, _id: 'a2', type: 'max', summary: 'Visit', repeat: false },
+];
+
+function renderDetail(goal = GOAL, updateGoal = vi.fn()) {
+  const utils = render(<FeedbackProvider><GoalDetail goal={goal} actions={ACTIONS} updateGoal={updateGoal} /></FeedbackProvider>);
+  return { ...utils, updateGoal };
+}
+
+beforeEach(() => {
+  useAuth.mockReturnValue({ profile: PROFILE });
+  fetch.mockReturnValue(jsonResponse([
+    { action_id: 'a1', occurrence_date: day(0), status: 'done' },
+    { action_id: 'a1', occurrence_date: day(8), status: 'done' },
+    { action_id: 'a1', occurrence_date: day(9), status: 'skipped' },
+  ]));
+});
+
+describe('GoalDetail (I-04.09)', () => {
+  test('ladder with the three targets, actions per level and 4 weeks of check-ins', async () => {
+    renderDetail({ ...GOAL, reached: 'min' });
+    const steps = screen.getAllByRole('listitem').filter((li) => li.parentElement.tagName === 'OL');
+    expect(steps).toHaveLength(3);
+    expect(within(steps[0]).getByText('once a month')).toBeInTheDocument();
+    expect(within(steps[0]).getByRole('button', { name: 'Minimum reached' })).toHaveAttribute('aria-pressed', 'true');
+    expect(within(steps[1]).getByRole('button', { name: 'Mark Target reached' })).toHaveAttribute('aria-pressed', 'false');
+    expect(within(steps[0]).getByText('Call mom')).toBeInTheDocument();
+    expect(within(steps[0]).getByText('Weekly')).toBeInTheDocument();
+    expect(within(steps[1]).getByText('No actions at this level.')).toBeInTheDocument();
+    expect(await within(steps[0]).findByRole('img', { name: /last 4 weeks \(oldest first\): 0, 0, 1, 1/ })).toBeInTheDocument();
+    expect(fetch.mock.calls[0][0]).toBe(`http://api.test/users/u1/action-logs?from=${day(27)}&to=${day(0)}`);
+  });
+
+  test('ticking a step persists the reached level through the API callback', async () => {
+    const { updateGoal } = renderDetail({ ...GOAL, reached: 'min' });
+    userEvent.click(screen.getByRole('button', { name: 'Mark Stretch reached' }));
+    expect(updateGoal).toHaveBeenCalledWith('u1', 'g1', { reached: 'max' }, PROFILE.token, expect.any(Function), expect.any(Function));
+    act(() => updateGoal.mock.calls[0][4]({}));
+    userEvent.click(screen.getByRole('button', { name: 'Minimum reached' }));
+    expect(updateGoal.mock.calls[1][2]).toEqual({ reached: null });
+    act(() => updateGoal.mock.calls[1][5]({ message: 'nope' }));
+    expect(await screen.findByText(/nope|couldn.t update the goal/)).toBeInTheDocument();
+  });
+
+  test('deadline countdown', () => {
+    const now = new Date(2024, 4, 10);
+    expect(deadlineState(null, now)).toEqual({ key: 'none', days: 0 });
+    expect(deadlineState('2024-05-22T00:00:00', now)).toEqual({ key: 'due_in', days: 12 });
+    expect(deadlineState('2024-05-10T00:00:00', now)).toEqual({ key: 'due_today', days: 0 });
+    expect(deadlineState('2024-05-07T00:00:00', now)).toEqual({ key: 'overdue', days: 3 });
+    renderDetail({ ...GOAL, deadline: formatIsoDay(subDays(TODAY, -12)) });
+    expect(screen.getByText('Due in 12 days')).toBeInTheDocument();
+  });
+
+  test('helpers', () => {
+    expect(nextReached(null, 'mid')).toBe('mid');
+    expect(nextReached('mid', 'mid')).toBe('min');
+    expect(nextReached('min', 'min')).toBeNull();
+    expect(weeklyDone([{ action_id: 'x', occurrence_date: day(1), status: 'done' }], 'a1')).toEqual([0, 0, 0, 0]);
+    expect(weeklyDone([{ action_id: 'a1', occurrence_date: day(40), status: 'done' }], 'a1')).toEqual([0, 0, 0, 0]);
+  });
+
+  test('no axe violations', async () => {
+    const { container } = renderDetail();
+    await waitFor(() => expect(fetch).toHaveBeenCalled());
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});

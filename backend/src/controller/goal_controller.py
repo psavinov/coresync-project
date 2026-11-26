@@ -11,6 +11,7 @@ from db.model.goal import Goal, GoalUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.archive import ACTIVE, archive_goal, list_query, restore_group
+from util.time_util import utcnow
 from util.change_log import record_changes, record_lifecycle
 from suggestions.links import template_problem
 from util.http import create_body, error, json_body, not_found
@@ -60,6 +61,8 @@ def update_goal(user_id, goal_id):
 
     # BE-05: only fields actually sent are written; an explicit null deadline clears it.
     update = GoalUpdate(**goal_update_json).to_update_bson()
+    if "reached" in update:
+        update["reached_at"] = utcnow() if update["reached"] else None   # I-04.09
     was_achieved = None
     if update.get("achieved") is True:
         before = get_db().goals.find_one({"_id": goal_id, "user_id": user_id}, {"achieved": 1})
