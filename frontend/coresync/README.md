@@ -34,6 +34,11 @@ Variables are read through `import.meta.env` and inlined at build time. Vite als
 
 Before writing or translating any user-visible text, follow the glossary and tone guide in [`docs/i18n/glossary.md`](../../docs/i18n/glossary.md) (EN · RU · ES terms, tone rules, open decisions).
 
+- Strings live in `src/locales/<lang>/<namespace>.json` (`common`, `auth`, `canvas`, `report`, `settings`, `landing`, `errors`; plus `quotes`). Keys are semantic (`goal.editor.deadline_help`), plurals use `_one`/`_other`, placeholders `{{name}}`.
+- In components: `const { t } = useTranslation('canvas')` and `t('goal.editor.title_new')` (react-i18next, set up in `src/i18n.js`). Each language/namespace file is its own chunk and loads on demand; missing translations fall back to English.
+- Language: profile → `localStorage['coresync.lang']` → browser → `en`. `setLanguage(lang)` from `src/i18n.js` switches and remembers it; `<html lang>` follows.
+- Which files still have hard-coded strings: [`docs/i18n/en-inventory.md`](../../docs/i18n/en-inventory.md).
+
 ## Notes
 
 - Source files keep the `.js` extension; `vite.config.js` enables JSX for them.

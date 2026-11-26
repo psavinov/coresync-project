@@ -1,4 +1,6 @@
 import { lazy, Suspense, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
+import './i18n';   // translation layer first (I-01.03)
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import Header from './components/Header';
@@ -25,6 +27,7 @@ const IconPreview = import.meta.env.DEV ? lazy(() => import('./icons/IconPreview
 /** Everything inside the router: the URL decides between the landing page and the app (plans/04 §4.2). */
 export function AppShell() {
   const location = useLocation();
+  const { t } = useTranslation();   // re-renders on a language change, so titles follow it
   const navigate = useNavigate();
   const openCanvas = /^\/(app|settings)(\/|$)/.test(location.pathname);
   // Components written before the router still call setOpenCanvas(true|false); it now navigates.
@@ -36,7 +39,7 @@ export function AppShell() {
   const openSettings = useCallback(() => navigate('/settings'), [navigate]);
   // Value and goal pages name the item, so CanvasRoute titles those once the data is in (I-04.03).
   const titledHere = !['value', 'goal'].includes(routeKey(location.pathname));
-  useDocumentTitle(titledHere ? documentTitle(location.pathname) : null);
+  useDocumentTitle(titledHere ? documentTitle(location.pathname, {}, t) : null);
 
   const app = (element) => <RequireAuth>{element}</RequireAuth>;
   const canvas = <CanvasRoute setOpenCanvas={setOpenCanvas} />;
@@ -78,6 +81,15 @@ export function AppShell() {
   );
 }
 
+/** Shown only while translations load; plain text because the catalogue isn't there yet. */
+function LoadingScreen() {
+  return (
+    <div className="d-flex justify-content-center align-items-center vh-100" role="status">
+      <span className="spinner-border" aria-hidden="true" /><span className="visually-hidden">Loading…</span>
+    </div>
+  );
+}
+
 function App() {
   return (
     <div className="App">
@@ -85,9 +97,12 @@ function App() {
         <AuthProvider>
           <ThemeProvider>
             <FeedbackProvider>
-              <BrowserRouter>
-                <AppShell />
-              </BrowserRouter>
+              {/* While a language's first namespace downloads (I-01.03). */}
+              <Suspense fallback={<LoadingScreen />}>
+                <BrowserRouter>
+                  <AppShell />
+                </BrowserRouter>
+              </Suspense>
             </FeedbackProvider>
           </ThemeProvider>
         </AuthProvider>

@@ -51,3 +51,9 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
 });
+
+// I-01.03: a test that switches language must not leak it into the next one.
+afterEach(async () => {
+  const { default: i18n } = await import('./i18n');
+  if (i18n.language !== 'en') await i18n.changeLanguage('en');
+});

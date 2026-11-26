@@ -1,0 +1,83 @@
+/**
+ * Translation layer (I-01.03, plans/01 §1.3): i18next + react-i18next with one JSON file per language and
+ * namespace (`src/locales/<lang>/<ns>.json`). Each file is its own Vite chunk, loaded on demand through
+ * `i18next-resources-to-backend`, so only the active language (plus the English fallback while a translation is
+ * incomplete) is downloaded. Tests load the files eagerly so the first render is synchronous.
+ *
+ * Language: profile `language` (set by I-01.06) → `localStorage['coresync.lang']` → `navigator.languages`
+ * (first of en|ru|es) → `en`. On every change `<html lang>` follows.
+ */
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import resourcesToBackend from 'i18next-resources-to-backend';
+
+export const LANGUAGES = ['en', 'ru', 'es'];
+export const DEFAULT_LANGUAGE = 'en';
+export const NAMESPACES = ['common', 'auth', 'canvas', 'report', 'settings', 'landing', 'errors'];
+export const LANG_KEY = 'coresync.lang';
+
+const supported = (lang) => {
+  const base = String(lang || '').toLowerCase().split(/[-_]/)[0];
+  return LANGUAGES.includes(base) ? base : null;
+};
+
+/** The language to start with. Every source is optional; the first supported one wins. */
+export function detectLanguage({ profileLanguage, storage, navigatorLanguages } = {}) {
+  const store = storage === undefined ? safeStorage() : storage;
+  let stored = null;
+  try { stored = store?.getItem(LANG_KEY); } catch { /* private mode */ }
+  const browser = navigatorLanguages === undefined
+    ? (typeof navigator !== 'undefined' ? navigator.languages || [navigator.language] : [])
+    : navigatorLanguages;
+  return supported(profileLanguage) || supported(stored) || (browser || []).map(supported).find(Boolean) || DEFAULT_LANGUAGE;
+}
+
+function safeStorage() {
+  try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; }
+}
+
+/** Switch language and remember the choice on this device (the selector, I-01.04, calls this). */
+export function setLanguage(lang) {
+  const next = supported(lang) || DEFAULT_LANGUAGE;
+  try { safeStorage()?.setItem(LANG_KEY, next); } catch { /* private mode: this session only */ }
+  return i18n.changeLanguage(next);
+}
+
+// Lazy: one chunk per language and namespace. Missing files (a language not translated yet) fall back to EN.
+const lazyFiles = import.meta.glob('./locales/*/*.json');
+export const loadNamespace = (lang, ns) => {
+  const load = lazyFiles[`./locales/${lang}/${ns}.json`];
+  return load ? load().then((mod) => mod.default || mod) : Promise.resolve({});
+};
+
+const syncHtmlLang = (lang) => {
+  if (typeof document !== 'undefined') document.documentElement.lang = supported(lang) || DEFAULT_LANGUAGE;
+};
+i18n.on('languageChanged', syncHtmlLang);
+
+const options = {
+  lng: detectLanguage(),
+  fallbackLng: DEFAULT_LANGUAGE,
+  supportedLngs: LANGUAGES,
+  ns: ['common'],
+  defaultNS: 'common',
+  interpolation: { escapeValue: false },   // React already escapes
+  returnNull: false,
+  react: { useSuspense: true },
+};
+
+if (import.meta.env.MODE === 'test') {
+  // Synchronous in tests: every EN file bundled up front, no Suspense round-trip on first render.
+  const eager = import.meta.glob('./locales/*/*.json', { eager: true });
+  const resources = {};
+  for (const [path, mod] of Object.entries(eager)) {
+    const [, lang, ns] = path.match(/\.\/locales\/([^/]+)\/([^/]+)\.json$/);
+    (resources[lang] ||= {})[ns] = mod.default || mod;
+  }
+  i18n.use(initReactI18next).init({ ...options, ns: NAMESPACES, resources, initImmediate: false });
+} else {
+  i18n.use(resourcesToBackend(loadNamespace)).use(initReactI18next).init(options);
+}
+syncHtmlLang(i18n.language || options.lng);
+
+export default i18n;

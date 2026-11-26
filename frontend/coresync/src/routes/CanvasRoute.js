@@ -9,6 +9,7 @@ import BottomTabBar from '../components/shell/BottomTabBar';
 import AddFab from '../components/shell/AddFab';
 import shellStyles from '../components/shell/Shell.module.css';
 import { documentTitle, pageHeading, routeKey, useDocumentTitle } from './routeTitles';
+import { useTranslation } from 'react-i18next';
 
 const DESKTOP_MIN = 992; // Bootstrap `lg`: sidebar from here up, tab bar below
 
@@ -32,6 +33,7 @@ function CanvasShell({ setOpenCanvas, settings = false }) {
   const navigate = useNavigate();
   const { values, goals } = useCanvas();
   const { width } = useWindowSize();
+  const { t } = useTranslation();
   const [sidebarOpen, setSidebarOpen] = useState(readSidebarOpen);
   const [addRequest, setAddRequest] = useState(null);
   const reportOpen = pathname === '/app/report';
@@ -47,9 +49,9 @@ function CanvasShell({ setOpenCanvas, settings = false }) {
   const activeValueId = valueId || routeGoal?.value_id || null;
   // One h1 per route (I-04.03); value and goal pages are named after the item, and title the document too.
   const items = { value: values.find((value) => value._id === valueId), goal: routeGoal };
-  const heading = pageHeading(pathname, items);
+  const heading = pageHeading(pathname, items, t);
   const detail = ['value', 'goal'].includes(routeKey(pathname));
-  useDocumentTitle(detail ? documentTitle(pathname, items) : null);
+  useDocumentTitle(detail ? documentTitle(pathname, items, t) : null);
   const desktop = (width || window.innerWidth) >= DESKTOP_MIN;
   const reservedWidth = desktop ? SIDEBAR_WIDTH[sidebarOpen ? 'open' : 'closed'] : 0;
 
