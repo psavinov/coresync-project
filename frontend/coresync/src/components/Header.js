@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, memo, forwardRef, useRef } from 'react';
+import { useEffect, useState, useCallback, memo, useRef } from 'react';
 import { Link, useInRouterContext, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useScroll } from '../context/ScrollContext';
@@ -6,8 +6,10 @@ import { useAuth } from '../context/AuthContext';
 import Login from './Login';
 import ProfileBar from './ProfileBar';
 import Signup from './Signup';
-import { OverlayTrigger, Popover, Table, Tooltip } from 'react-bootstrap';
-import { getNotificationsAPICall, setNotificationModeAPICall } from '../util/api/notification.api';
+import { OverlayTrigger } from 'react-bootstrap';
+import InboxPopover from './InboxPopover';
+import { useNotifications } from '../context/NotificationsContext';
+import { getInboxAPICall, getUnreadCountAPICall, markAllReadAPICall, markReadAPICall } from '../util/api/inbox.api';
 import Settings from './Settings';
 import { clickable } from '../util/a11y';
 import Icon from './common/Icon';
@@ -16,59 +18,6 @@ import ThemeSwitcher from '../theme/ThemeSwitcher';
 import LanguageSelector from './LanguageSelector';
 import styles from './Header.module.css';
 import { HEADER_NAV } from './shell/navItems';
-import { useConfirm, useToast } from './feedback/FeedbackProvider';
-import { checkInAPICall, undoCheckInAPICall } from '../util/api/actionLog.api';
-import { formatIsoDay } from '../util/dates';
-
-const DAY_CHECK_INTERVAL = 60 * 1000;
-
-const todayKey = () => new Date().toDateString();
-
-// Defined once at module level (FE-09): a component created inside render remounts every time.
-// forwardRef + prop spreading lets OverlayTrigger position the popover.
-const NotificationsPopover = forwardRef(function NotificationsPopover({ notifications, onCheckIn, onPause, onStop, ...popoverProps }, ref) {
-  const { t } = useTranslation();
-  return (
-    <Popover id="popover-notifications" className={styles.popoverNotifications} ref={ref} {...popoverProps}>
-      <Popover.Header as="h2" className="text-center">{t('notifications.title')}</Popover.Header>
-      <Popover.Body>
-        {notifications.length > 0 && (
-          <Table striped hover>
-            <tbody>
-              {notifications.map((notification) => (
-                <tr key={notification._id} className="notification-item align-middle">
-                  <td>{notification.summary}</td>
-                  <td className="d-flex">
-                    <button type="button" className={`btn btn-sm btn-success me-1 ${styles.checkInButton}`}
-                      aria-label={t('notifications.done_named', { summary: notification.summary })} onClick={() => onCheckIn(notification, 'done')}>
-                      <Icon name="checkmark" /><span className="ms-1">{t('notifications.done')}</span>
-                    </button>
-                    <button type="button" className={`btn btn-sm btn-outline-secondary me-2 ${styles.checkInButton}`}
-                      aria-label={t('notifications.skipped_named', { summary: notification.summary })} onClick={() => onCheckIn(notification, 'skipped')}>
-                      {t('notifications.skipped')}
-                    </button>
-                    <OverlayTrigger delay={300} overlay={<Tooltip id={`${notification._id}_pause_tt`}>{t('notifications.skip_today')}</Tooltip>}>
-                      <Icon name="pause" className={styles.notificationHandler}
-                        {...clickable(() => onPause(notification), t('notifications.skip_today_named', { summary: notification.summary }))} />
-                    </OverlayTrigger>
-                    <OverlayTrigger delay={300} overlay={<Tooltip id={`${notification._id}_disable_tt`}>{t('notifications.stop')}</Tooltip>}>
-                      <Icon name="bell-off" className={styles.notificationHandler}
-                        {...clickable(() => onStop(notification), t('notifications.stop_named', { summary: notification.summary }))} />
-                    </OverlayTrigger>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        )}
-
-        {!notifications.length && (
-          <p className="text-center m-auto">{t('notifications.empty')}</p>
-        )}
-      </Popover.Body>
-    </Popover>
-  );
-});
 
 /** In-app primary nav (I-04.02): Today · Values · Report as real links; needs the router. */
 function AppNavItems({ onNavigate }) {
@@ -91,8 +40,6 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   const inRouter = useInRouterContext();
   const { t } = useTranslation();
   const { t: tAuth } = useTranslation('auth');
-  const confirm = useConfirm();
-  const toast = useToast();
   const [localOpenSettings, setLocalOpenSettings] = useState(false);
   // Under the router /settings shows the dialog (I-04.01); standalone the header keeps it local.
   const setOpenSettings = useCallback((open) => {
@@ -104,7 +51,11 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   const [activeSection, setActiveSection] = useState(window.location.hash || sectionToOpen || 'main');
   const [openLogin, setOpenLogin] = useState(false);
   const [openSignup, setOpenSignup] = useState(false);
-  const [notifications, setNotifications] = useState([]);
+  // I-08.15: the bell is the notification inbox; the count is live over SSE (NotificationsProvider).
+  const live = useNotifications();
+  const [ownUnread, setOwnUnread] = useState(null);       // without a provider (tests, embedding)
+  const unread = live.unread ?? ownUnread ?? 0;
+  const [inbox, setInbox] = useState({ items: [], loading: false });
 
   const userId = profile?._id;
   // Tokens rotate on every refresh; read the latest one without re-subscribing.
@@ -121,7 +72,8 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
     if (hadProfile.current) setOpenCanvas(false);
     hadProfile.current = false;
     setActiveSection("main");
-    setNotifications([]);
+    setInbox({ items: [], loading: false });
+    setOwnUnread(null);
   }, [profile, setOpenCanvas]);
 
   // A guarded route sent an anonymous visitor here: offer the login dialog.
@@ -129,28 +81,32 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
     if (loginRequested && !profile && !initializing) setOpenLogin(true);
   }, [loginRequested, profile, initializing]);
 
-  const loadNotifications = useCallback(() => {
-    if (!userId || !tokenRef.current) return;
-    getNotificationsAPICall(userId, tokenRef.current, (response) => setNotifications(response || []), () => {});
+  // Initial count when no live provider has one yet (the provider keeps it current over SSE / polling).
+  useEffect(() => {
+    if (!userId || live.unread !== null) return;
+    getUnreadCountAPICall(userId, tokenRef.current, (data) => setOwnUnread(data?.unread ?? 0), () => {});
+  }, [userId, live.unread]);
+
+  const loadInbox = useCallback(() => {
+    if (!userId) return;
+    setInbox((prev) => ({ ...prev, loading: true }));
+    getInboxAPICall(userId, tokenRef.current, {}, (data) => setInbox({ items: data?.items || [], loading: false }),
+      () => setInbox((prev) => ({ ...prev, loading: false })));
   }, [userId]);
 
-  // Load on login, then whenever the tab regains focus or the day changes (FE-09).
-  useEffect(() => {
-    if (!userId) return undefined;
-    loadNotifications();
-    let day = todayKey();
-    const interval = setInterval(() => {
-      if (todayKey() !== day) {
-        day = todayKey();
-        loadNotifications();
-      }
-    }, DAY_CHECK_INTERVAL);
-    window.addEventListener('focus', loadNotifications);
-    return () => {
-      clearInterval(interval);
-      window.removeEventListener('focus', loadNotifications);
-    };
-  }, [userId, loadNotifications]);
+  // Live updates of the open list: new items on top, read state from other tabs / devices.
+  useEffect(() => live.subscribe((event) => {
+    if (event.event === 'notification.created') {
+      setInbox((prev) => (prev.items.some((n) => n.id === event.data.id) ? prev : { ...prev, items: [event.data, ...prev.items] }));
+      setOwnUnread((n) => (n ?? 0) + 1);
+    } else if (event.event === 'notification.read') {
+      const now = new Date().toISOString();
+      setInbox((prev) => ({ ...prev, items: prev.items.map((n) => (n.id === event.data.id ? { ...n, read_at: n.read_at || now } : n)) }));
+    } else if (event.event === 'notification.read_all') {
+      const now = new Date().toISOString();
+      setInbox((prev) => ({ ...prev, items: prev.items.map((n) => ({ ...n, read_at: n.read_at || now })) }));
+    }
+  }), [live]);
 
   // Effect to scroll to active section
   useEffect(() => {
@@ -188,40 +144,19 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
     }
   }, []);
 
-  const removeNotification = (notification) =>
-    setNotifications((prev) => prev.filter((n) => n._id !== notification._id));
+  const setCount = (count) => { live.setUnread(count); setOwnUnread(count); };
 
-  // I-02.03: Done / Skip check-ins. Optimistic: the item leaves the list at once and comes back if saving fails;
-  // the toast offers Undo (deletes the log and reloads the due list).
-  const handleCheckIn = (notification, status) => {
-    const today = formatIsoDay(new Date());
-    removeNotification(notification);
-    checkInAPICall(profile._id, notification._id, today, status, profile.token, () => {
-      const undo = (done, fail) => undoCheckInAPICall(profile._id, notification._id, today, tokenRef.current,
-        () => { loadNotifications(); done(); }, fail);
-      toast.undoable(t(status === 'done' ? 'notifications.checked_done' : 'notifications.checked_skipped',
-        { summary: notification.summary }), undo);
-    }, (error) => {
-      setNotifications((prev) => (prev.some((n) => n._id === notification._id) ? prev : [...prev, notification]));
-      toast.error(error, t('notifications.check_in_failed'));
-    });
-  };
-
-  const handlePauseNotification = (notification) => {
-    setNotificationModeAPICall(profile._id, notification._id, 1, profile.token, () => removeNotification(notification), () => {});
-  };
-
-  const handleStopNotification = async (notification) => {
-    const ok = await confirm({
-      title: t('notifications.stop_confirm.title'),
-      message: t('notifications.stop_confirm.body', { summary: notification.summary }),
-      confirmLabel: t('notifications.stop_confirm.confirm'),
-      cancelLabel: t('action.cancel'),
-      danger: true,
-    });
-    if (ok) {
-      setNotificationModeAPICall(profile._id, notification._id, 2, profile.token, () => removeNotification(notification), () => {});
+  const openNotification = (item) => {
+    if (!item.read_at) {
+      markReadAPICall(userId, item.id, tokenRef.current, (data) => setCount(data?.unread ?? Math.max(0, unread - 1)), () => {});
+      setInbox((prev) => ({ ...prev, items: prev.items.map((n) => (n.id === item.id ? { ...n, read_at: new Date().toISOString() } : n)) }));
     }
+    document.body.click();                       // close the popover (rootClose); the item's link navigates
+  };
+
+  const markAllRead = () => {
+    markAllReadAPICall(userId, tokenRef.current, () => setCount(0), () => {});
+    setInbox((prev) => ({ ...prev, items: prev.items.map((n) => ({ ...n, read_at: n.read_at || new Date().toISOString() })) }));
   };
 
   const handleSetOpenLogin = useCallback((isLogin, isSignup) => {
@@ -294,16 +229,18 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
               placement="bottom"
               trigger="click"
               rootClose
-              overlay={<NotificationsPopover notifications={notifications} onCheckIn={handleCheckIn} onPause={handlePauseNotification} onStop={handleStopNotification} />}
+              overlay={<InboxPopover items={inbox.items} loading={inbox.loading} unread={unread} inRouter={inRouter}
+                onOpen={openNotification} onMarkAll={markAllRead} />}
+              onToggle={(show) => { if (show) loadInbox(); }}
             >
               <button
                 type="button"
                 className={`btn btn-link p-0 mx-2 ${styles.notificationsIcon} position-relative ${mobileNavBar ? "d-none" : "d-inline"}`}
-                aria-label={notifications.length ? t('notifications.bell_count', { count: notifications.length }) : t('notifications.bell')}
+                aria-label={unread ? t('notifications.bell_count', { count: unread }) : t('notifications.bell')}
               >
                 <Icon name="bell" />
 
-                {notifications.length > 0 && (
+                {unread > 0 && (
                   <div className={`${styles.notificationCount} position-absolute top-0 start-100 translate-middle rounded-circle bg-danger`}>
                     <Icon name="info" />
                   </div>

@@ -6,7 +6,7 @@ import DialogShell from '../../components/common/DialogShell';
 import Header from '../../components/Header';
 import { ScrollProvider } from '../../context/ScrollContext';
 import { useAuth } from '../../context/AuthContext';
-import * as notificationApi from '../../util/api/notification.api';
+import * as inboxApi from '../../util/api/inbox.api';
 import { clickable } from '../../util/a11y';
 import { getContrastColor, normalizeHex, rgbToHex } from '../../util/colorUtil';
 import { scoreClass } from '../../canvas/ReportDisplay';
@@ -15,7 +15,7 @@ import { placeFromAddress, EDITABLE_FIELDS } from '../../components/Settings';
 import { PROFILE } from '../../test-utils';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
-vi.mock('../../util/api/notification.api');
+vi.mock('../../util/api/inbox.api');
 
 describe('DialogShell', () => {
   function Harness({ onClose }) {
@@ -78,42 +78,23 @@ describe('clickable()', () => {
   });
 });
 
-describe('Header notifications refresh (FE-09)', () => {
+describe('Header bell (FE-09 → I-08.15)', () => {
   beforeEach(() => {
     useAuth.mockReturnValue({ profile: PROFILE, login: vi.fn(), signup: vi.fn(), logout: vi.fn() });
-    notificationApi.getNotificationsAPICall.mockImplementation((u, t, ok) => ok([]));
+    inboxApi.getUnreadCountAPICall.mockImplementation((u, t, ok) => ok({ unread: 0 }));
   });
 
   const renderHeader = () => render(<ScrollProvider><Header setOpenCanvas={vi.fn()} openCanvas={false} /></ScrollProvider>);
 
-  test('reloads when the tab regains focus', () => {
+  test('no more focus / day-change polling: the count comes from the live provider', () => {
     renderHeader();
-    expect(notificationApi.getNotificationsAPICall).toHaveBeenCalledTimes(1);
+    expect(inboxApi.getUnreadCountAPICall).toHaveBeenCalledTimes(1);
     act(() => { window.dispatchEvent(new Event('focus')); });
-    expect(notificationApi.getNotificationsAPICall).toHaveBeenCalledTimes(2);
-  });
-
-  test('reloads when the day changes', () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date(2024, 4, 10, 23, 59, 30));
-    renderHeader();
-    act(() => { vi.advanceTimersByTime(30 * 1000); });
-    expect(notificationApi.getNotificationsAPICall).toHaveBeenCalledTimes(1);
-    act(() => { vi.advanceTimersByTime(60 * 1000); });
-    expect(notificationApi.getNotificationsAPICall).toHaveBeenCalledTimes(2);
-  });
-
-  test('uses the latest token after a refresh without re-subscribing', () => {
-    const { rerender } = renderHeader();
-    useAuth.mockReturnValue({ profile: { ...PROFILE, token: 'rotated' }, login: vi.fn(), signup: vi.fn(), logout: vi.fn() });
-    rerender(<ScrollProvider><Header setOpenCanvas={vi.fn()} openCanvas={false} /></ScrollProvider>);
-    expect(notificationApi.getNotificationsAPICall).toHaveBeenCalledTimes(1);
-    act(() => { window.dispatchEvent(new Event('focus')); });
-    expect(notificationApi.getNotificationsAPICall).toHaveBeenLastCalledWith('u1', 'rotated', expect.any(Function), expect.any(Function));
+    expect(inboxApi.getUnreadCountAPICall).toHaveBeenCalledTimes(1);
   });
 
   test('the bell is a labelled button', () => {
-    notificationApi.getNotificationsAPICall.mockImplementation((u, t, ok) => ok([{ _id: 'a1', summary: 'x' }]));
+    inboxApi.getUnreadCountAPICall.mockImplementation((u, t, ok) => ok({ unread: 1 }));
     renderHeader();
     expect(screen.getByRole('button', { name: 'Notifications (1)' })).toBeInTheDocument();
   });

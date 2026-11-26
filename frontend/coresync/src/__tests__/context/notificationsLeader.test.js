@@ -84,6 +84,8 @@ describe('one stream per browser (I-08.14)', () => {
     expect(streamCalls()).toHaveLength(1);                           // ten tabs, one connection
     await act(async () => { first.push(frame('notification.created', { read_at: null }, '01X')); });
     expect(await screen.findByText(/B: unread 3/)).toBeInTheDocument();   // snapshot (2) + rebroadcast (+1)
+    await act(async () => { first.push(frame('notification.read', { id: '01W', unread: 2 })); });
+    expect(await screen.findByText(/B: unread 2/)).toBeInTheDocument();   // read in one tab → every tab updates
     a.unmount();                                                      // the leader tab closes
     expect(await screen.findByText(/B: .* leader/)).toBeInTheDocument();
     await waitFor(() => expect(streamCalls()).toHaveLength(2));

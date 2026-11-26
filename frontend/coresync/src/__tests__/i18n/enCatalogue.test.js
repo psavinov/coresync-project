@@ -108,7 +108,7 @@ const FIXES = {
   28: [['settings', 'social.location_not_found', "We couldn't find your address."]],
   29: [['settings', 'social.gender_help', 'Private. Only used to personalise your report.']],
   30: [['canvas', 'toolbar.add_menu', 'Add ▾']],
-  31: [['common', 'notifications.title', "Today's actions"]],
+  31: [['canvas', 'today.due', 'Due today']],          // the due list moved from the bell to Today (I-04.15 / I-08.15)
   32: [['landing', 'hero.subtitle', 'Set goals that match what matters to you, and follow through.']],
   35: [['errors', 'CAPTCHA_FAILED', /^We couldn't verify you're human/], ['errors', 'SERVER_ERROR', /^Something went wrong on our side/]],
 };

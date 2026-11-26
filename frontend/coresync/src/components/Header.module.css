@@ -205,10 +205,6 @@
   border: 2px solid var(--cs-primary);
 }
 
-.notification-handler {
-  cursor: pointer;
-}
-
 .notifications-icon {
   color: var(--cs-white);
   cursor: pointer;
@@ -296,12 +292,4 @@
 
 .navbar-mobile .lang-item :global(.cs-language-toggle) {
   color: var(--cs-text);
-}
-
-/* Done / Skip check-in buttons in the bell (I-02.03). */
-.check-in-button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  white-space: nowrap;
 }

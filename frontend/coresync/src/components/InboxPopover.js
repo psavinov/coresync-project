@@ -1,0 +1,95 @@
+import { forwardRef } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import Popover from 'react-bootstrap/Popover';
+import Icon from './common/Icon';
+import { activeLanguage } from '../i18n';
+import styles from './Header.module.css';
+
+const GROUPS = ['today', 'earlier'];
+const ICON = { 'reminder.due': 'bell', 'report.ready': 'report', 'security.alert': 'warning', 'system.notice': 'info' };
+
+/** Where a notification leads (I-08.15): reminders → Today, reports → Report, security → Settings › Security. */
+export function linkFor(notification) {
+  switch (notification.type) {
+    case 'reminder.due': return '/app';
+    case 'report.ready': return '/app/report';
+    case 'security.alert': return '/settings/security';
+    case 'system.notice': return '/settings';
+    default: return '/app';
+  }
+}
+
+export function relativeTime(iso, now = new Date(), lang = activeLanguage()) {
+  const seconds = Math.round((new Date(iso).getTime() - now.getTime()) / 1000);
+  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+  const abs = Math.abs(seconds);
+  if (abs < 60) return rtf.format(seconds, 'second');
+  if (abs < 3600) return rtf.format(Math.round(seconds / 60), 'minute');
+  if (abs < 86400) return rtf.format(Math.round(seconds / 3600), 'hour');
+  return rtf.format(Math.round(seconds / 86400), 'day');
+}
+
+/** Today / Earlier, by the reader's local calendar day. */
+export function groupByDay(items, now = new Date()) {
+  const today = now.toDateString();
+  return {
+    today: items.filter((n) => new Date(n.created_at).toDateString() === today),
+    earlier: items.filter((n) => new Date(n.created_at).toDateString() !== today),
+  };
+}
+
+/** A router link inside the app; a plain link when the header renders outside the router. */
+function Target({ inRouter, to, children, ...props }) {
+  return inRouter ? <Link to={to} {...props}>{children}</Link> : <a href={to} {...props}>{children}</a>;
+}
+
+function InboxItem({ item, onOpen, inRouter }) {
+  const { t } = useTranslation();
+  const code = item.i18n?.code?.toLowerCase() || 'generic';
+  const text = t(`inbox.codes.${code}`, { ...(item.i18n?.params || {}), defaultValue: t('inbox.generic') });
+  return (
+    <li>
+      <Target inRouter={inRouter} to={linkFor(item)}
+        className={`btn btn-link text-start text-reset w-100 d-flex gap-2 ${item.read_at ? '' : 'fw-semibold'}`}
+        onClick={() => onOpen(item)}>
+        <Icon name={ICON[item.type] || 'info'} />
+        <span className="flex-grow-1">
+          {text}
+          <small className="d-block text-muted fw-normal">{relativeTime(item.created_at)}</small>
+        </span>
+        {!item.read_at && <span className="visually-hidden">{t('inbox.unread')}</span>}
+      </Target>
+    </li>
+  );
+}
+
+/** The bell's dropdown (I-08.15): newest notifications grouped Today / Earlier, Mark all read. */
+const InboxPopover = forwardRef(function InboxPopover({ items, loading, unread, onOpen, onMarkAll, inRouter = false, ...popoverProps }, ref) {
+  const { t } = useTranslation();
+  const groups = groupByDay(items || []);
+  return (
+    <Popover id="popover-notifications" className={styles.popoverNotifications} ref={ref} {...popoverProps}>
+      <Popover.Header as="h2" className="d-flex align-items-center justify-content-between gap-2">
+        <span>{t('inbox.title')}</span>
+        {unread > 0 && (
+          <button type="button" className="btn btn-link btn-sm p-0" onClick={onMarkAll}>{t('inbox.mark_all')}</button>
+        )}
+      </Popover.Header>
+      <Popover.Body>
+        {loading && !items?.length && <p className="text-center m-auto">{t('app.loading')}</p>}
+        {!loading && !items?.length && <p className="text-center m-auto">{t('inbox.empty')}</p>}
+        {GROUPS.filter((key) => groups[key].length).map((key) => (
+          <section key={key} aria-label={t(`inbox.${key}`)}>
+            <h3 className="h6 text-muted mt-2">{t(`inbox.${key}`)}</h3>
+            <ul className="list-unstyled m-0">
+              {groups[key].map((item) => <InboxItem key={item.id} item={item} onOpen={onOpen} inRouter={inRouter} />)}
+            </ul>
+          </section>
+        ))}
+      </Popover.Body>
+    </Popover>
+  );
+});
+
+export default InboxPopover;

@@ -67,25 +67,7 @@
   "notifications": {
     "bell": "Notifications",
     "bell_count_one": "Notifications ({{count}})",
-    "bell_count_other": "Notifications ({{count}})",
-    "title": "Today's actions",
-    "empty": "No actions for today",
-    "skip_today": "Hide for today",
-    "skip_today_named": "Hide \"{{summary}}\" for today",
-    "stop": "Don't remind again",
-    "stop_named": "Don't remind me about \"{{summary}}\" again",
-    "stop_confirm": {
-      "title": "Stop these reminders?",
-      "body": "You won't get any more reminders for \"{{summary}}\".",
-      "confirm": "Stop reminders"
-    },
-    "done": "Done",
-    "done_named": "Mark \"{{summary}}\" as done",
-    "skipped": "Skip",
-    "skipped_named": "Skip \"{{summary}}\" today",
-    "checked_done": "Nice! \"{{summary}}\" is done.",
-    "checked_skipped": "Skipped \"{{summary}}\" for today.",
-    "check_in_failed": "We couldn’t save that. Please try again."
+    "bell_count_other": "Notifications ({{count}})"
   },
   "toast": {
     "region": "Messages",
@@ -110,5 +92,21 @@
     "undeliverable": "Emails to {{email}} are bouncing. Update your email so you don't miss password resets and reminders.",
     "unverified": "Check your inbox at {{email}} and confirm your new address.",
     "fix": "Update email"
+  },
+  "inbox": {
+    "title": "Notifications",
+    "empty": "You're all caught up.",
+    "mark_all": "Mark all read",
+    "today": "Today",
+    "earlier": "Earlier",
+    "unread": "(unread)",
+    "generic": "New notification",
+    "codes": {
+      "reminder_due": "Reminder: {{summary}}",
+      "report_ready": "Your weekly report is ready",
+      "role_changed": "Your plan changed to {{new}}",
+      "new_login": "New login from {{device}}",
+      "password_changed": "Your password was changed"
+    }
   }
 }

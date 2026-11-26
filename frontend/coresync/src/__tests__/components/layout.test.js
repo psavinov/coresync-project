@@ -8,15 +8,12 @@ import ProfileBar from '../../components/ProfileBar';
 import Settings from '../../components/Settings';
 import { ScrollProvider } from '../../context/ScrollContext';
 import { useAuth } from '../../context/AuthContext';
-import * as notificationApi from '../../util/api/notification.api';
+import * as inboxApi from '../../util/api/inbox.api';
 import { PROFILE } from '../../test-utils';
 import { FEEDBACK } from '../../test-utils/feedback';
-import * as actionLogApi from '../../util/api/actionLog.api';
-import { formatIsoDay } from '../../util/dates';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
-vi.mock('../../util/api/notification.api');
-vi.mock('../../util/api/actionLog.api');
+vi.mock('../../util/api/inbox.api');
 
 let auth;
 beforeEach(() => {
@@ -155,7 +152,7 @@ describe('Header', () => {
   test('nav links scroll to sections and close the canvas', () => {
     const setOpenCanvas = vi.fn();
     auth.profile = PROFILE;
-    notificationApi.getNotificationsAPICall.mockImplementation(() => {});
+    inboxApi.getUnreadCountAPICall.mockImplementation(() => {});
     withScroll(<Header setOpenCanvas={setOpenCanvas} openCanvas />);
     userEvent.click(screen.getByText('About'));
     expect(setOpenCanvas).toHaveBeenCalledWith(false);
@@ -168,81 +165,63 @@ describe('Header', () => {
   });
 
   describe('logged in', () => {
-    const NOTIFS = [{ _id: 'a1', summary: 'Call mom' }, { _id: 'a2', summary: 'Gym' }];
+    const NOW = new Date();
+    const ITEMS = [
+      { id: '01B', type: 'reminder.due', i18n: { code: 'REMINDER_DUE', params: { summary: 'Call mom' } }, data: {},
+        priority: 'high', created_at: new Date(NOW.getTime() - 5 * 60 * 1000).toISOString(), read_at: null },
+      { id: '01A', type: 'report.ready', i18n: { code: 'REPORT_READY', params: {} }, data: { report_id: 'r1' },
+        priority: 'normal', created_at: new Date(NOW.getTime() - 3 * 86400 * 1000).toISOString(), read_at: '2026-01-01T00:00:00' },
+    ];
 
     beforeEach(() => {
       auth.profile = PROFILE;
-      notificationApi.getNotificationsAPICall.mockImplementation((u, t, ok) => ok(NOTIFS));
+      inboxApi.getUnreadCountAPICall.mockImplementation((u, t, ok) => ok({ unread: 1 }));
+      inboxApi.getInboxAPICall.mockImplementation((u, t, opts, ok) => ok({ items: ITEMS, next_before: null }));
     });
 
-    test('Done checks the occurrence of today in, removes the item and offers Undo (I-02.03)', async () => {
-      actionLogApi.checkInAPICall.mockImplementation((u, a, d, s, t, ok) => ok({}));
-      actionLogApi.undoCheckInAPICall.mockImplementation((u, a, d, t, ok) => ok({}));
+    test('the badge shows the unread count (I-08.15)', () => {
       const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-      userEvent.click(container.querySelector('.cs-icon-bell'));
-      userEvent.click(await screen.findByRole('button', { name: 'Mark "Call mom" as done' }));
-      expect(actionLogApi.checkInAPICall).toHaveBeenCalledWith('u1', 'a1', formatIsoDay(new Date()), 'done', 'jwt-token', expect.any(Function), expect.any(Function));
-      expect(screen.queryByText('Call mom', { selector: 'td' })).toBeNull();
-      expect(screen.getByText('Nice! "Call mom" is done.')).toBeInTheDocument();
-      const loads = notificationApi.getNotificationsAPICall.mock.calls.length;
-      userEvent.click(screen.getByRole('button', { name: 'Undo' }));
-      expect(actionLogApi.undoCheckInAPICall).toHaveBeenCalledWith('u1', 'a1', formatIsoDay(new Date()), 'jwt-token', expect.any(Function), expect.any(Function));
-      expect(notificationApi.getNotificationsAPICall.mock.calls.length).toBe(loads + 1);   // the item is due again
-    });
-
-    test('Skip records a skipped check-in; a failed save puts the item back with an error', async () => {
-      actionLogApi.checkInAPICall.mockImplementation((u, a, d, s, t, ok, err) => err({ message: 'Offline' }));
-      const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-      userEvent.click(container.querySelector('.cs-icon-bell'));
-      userEvent.click(await screen.findByRole('button', { name: 'Skip "Gym" today' }));
-      expect(actionLogApi.checkInAPICall.mock.calls[0][3]).toBe('skipped');
-      expect(await screen.findByText('Gym', { selector: 'td' })).toBeInTheDocument();
-      expect(screen.getByText('Offline')).toBeInTheDocument();
-    });
-
-    test('loads notifications for the user and shows the badge', () => {
-      const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-      expect(notificationApi.getNotificationsAPICall).toHaveBeenCalledWith('u1', 'jwt-token', expect.any(Function), expect.any(Function));
+      expect(inboxApi.getUnreadCountAPICall).toHaveBeenCalledWith('u1', 'jwt-token', expect.any(Function), expect.any(Function));
       expect(container.querySelector('.notification-count')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Notifications (1)' })).toBeInTheDocument();
       expect(screen.getByText(PROFILE.name)).toBeInTheDocument();
     });
 
-    test('lists notifications and pauses one', async () => {
-      notificationApi.setNotificationModeAPICall.mockImplementation((u, a, mode, t, ok) => ok({}));
-      const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-      userEvent.click(container.querySelector('.cs-icon-bell'));
-      expect(await screen.findByText('Call mom')).toBeInTheDocument();
-      userEvent.click(document.querySelectorAll('.cs-icon-pause')[0]);
-      expect(notificationApi.setNotificationModeAPICall).toHaveBeenCalledWith('u1', 'a1', 1, 'jwt-token', expect.any(Function), expect.any(Function));
-      await waitFor(() => expect(screen.queryByText('Call mom')).not.toBeInTheDocument());
+    test('opening the bell lists notifications grouped Today / Earlier with texts from their codes', async () => {
+      withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+      userEvent.click(screen.getByRole('button', { name: 'Notifications (1)' }));
+      const today = await screen.findByRole('region', { name: 'Today' });
+      expect(today).toHaveTextContent('Reminder: Call mom');
+      expect(today).toHaveTextContent('5 minutes ago');
+      expect(screen.getByRole('region', { name: 'Earlier' })).toHaveTextContent('Your weekly report is ready');
+      expect(screen.getByRole('link', { name: /Your weekly report is ready/ })).toHaveAttribute('href', '/app/report');
+      expect(screen.getByRole('link', { name: /Reminder: Call mom/ })).toHaveAttribute('href', '/app');
     });
 
-    test('stops a notification after confirmation', async () => {
-      notificationApi.setNotificationModeAPICall.mockImplementation((u, a, mode, t, ok) => ok({}));
-      const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-      userEvent.click(container.querySelector('.cs-icon-bell'));
-      await screen.findByText('Gym');
-      userEvent.click(document.querySelectorAll('.cs-icon-bell-off')[1]);
-      expect(await screen.findByText(/reminders for "Gym"/)).toBeInTheDocument();
-      userEvent.click(screen.getByRole('button', { name: 'Stop reminders' }));
-      await waitFor(() => expect(notificationApi.setNotificationModeAPICall).toHaveBeenCalledWith('u1', 'a2', 2, 'jwt-token', expect.any(Function), expect.any(Function)));
+    test('opening an unread item marks it read and updates the badge', async () => {
+      inboxApi.markReadAPICall.mockImplementation((u, id, t, ok) => ok({ unread: 0 }));
+      withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+      userEvent.click(screen.getByRole('button', { name: 'Notifications (1)' }));
+      userEvent.click(await screen.findByRole('link', { name: /Reminder: Call mom/ }));
+      expect(inboxApi.markReadAPICall).toHaveBeenCalledWith('u1', '01B', 'jwt-token', expect.any(Function), expect.any(Function));
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Notifications' })).toBeInTheDocument());
     });
 
-    test('does not stop a notification when not confirmed', async () => {
-      const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-      userEvent.click(container.querySelector('.cs-icon-bell'));
-      await screen.findByText('Gym');
-      userEvent.click(document.querySelectorAll('.cs-icon-bell-off')[1]);
-      userEvent.click(await screen.findByRole('button', { name: 'Cancel' }));
-      await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Stop these notifications?' })).toBeNull());
-      expect(notificationApi.setNotificationModeAPICall).not.toHaveBeenCalled();
+    test('Mark all read', async () => {
+      inboxApi.markAllReadAPICall.mockImplementation((u, t, ok) => ok({ marked: 1, unread: 0 }));
+      withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+      userEvent.click(screen.getByRole('button', { name: 'Notifications (1)' }));
+      userEvent.click(await screen.findByRole('button', { name: 'Mark all read' }));
+      expect(inboxApi.markAllReadAPICall).toHaveBeenCalledWith('u1', 'jwt-token', expect.any(Function), expect.any(Function));
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Notifications' })).toBeInTheDocument());
     });
 
     test('empty state', async () => {
-      notificationApi.getNotificationsAPICall.mockImplementation((u, t, ok) => ok([]));
-      const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-      userEvent.click(container.querySelector('.cs-icon-bell'));
-      expect(await screen.findByText('No actions for today')).toBeInTheDocument();
+      inboxApi.getInboxAPICall.mockImplementation((u, t, opts, ok) => ok({ items: [] }));
+      inboxApi.getUnreadCountAPICall.mockImplementation((u, t, ok) => ok({ unread: 0 }));
+      withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+      userEvent.click(screen.getByRole('button', { name: 'Notifications' }));
+      expect(await screen.findByText("You're all caught up.")).toBeInTheDocument();
     });
 
     test('opens settings from the profile menu', () => {
@@ -250,13 +229,6 @@ describe('Header', () => {
       userEvent.click(screen.getByText(PROFILE.name));
       userEvent.click(screen.getByText('Settings'));
       expect(screen.getByText('This name appears in your reports.')).toBeInTheDocument();
-    });
-
-    test('[FE-09] notification table renders valid DOM (<tr> needs <tbody>)', async () => {
-      const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-      userEvent.click(container.querySelector('.cs-icon-bell'));
-      await screen.findByText('Call mom');
-      expect(document.querySelector('.notification-item').parentElement.tagName).toBe('TBODY');
     });
   });
 });
