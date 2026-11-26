@@ -8,3 +8,14 @@ export function generateReportAPICall(userId, token, successCallback, errorCallb
 export function getReportV2APICall(userId, token, successCallback, errorCallback) {
   return withCallbacks(request('GET', `/users/${userId}/report`, { token }), successCallback, errorCallback);
 }
+
+/** Hide an insight entity (or `_`, the whole insight) for 30 days (I-02.16); `restoreInsightAPICall` undoes it. */
+export function dismissInsightAPICall(userId, code, entityId, token, successCallback, errorCallback) {
+  return withCallbacks(request('PUT', `/users/${userId}/insights/${code}/${entityId}/dismiss`, { token, body: {} }),
+    successCallback, errorCallback);
+}
+
+export function restoreInsightAPICall(userId, code, entityId, token, successCallback, errorCallback) {
+  return withCallbacks(request('DELETE', `/users/${userId}/insights/${code}/${entityId}/dismiss`, { token }),
+    successCallback, errorCallback);
+}

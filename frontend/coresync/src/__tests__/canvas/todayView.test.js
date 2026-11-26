@@ -109,3 +109,20 @@ describe('TodayView (I-04.15)', () => {
     expect(await axeViolations(container)).toEqual([]);
   });
 });
+
+test('the top insight can be hidden for 30 days and restored (I-02.16)', async () => {
+  routes();
+  const base = fetch.getMockImplementation();
+  fetch.mockImplementation((url, init) => {
+    if (url.includes('/insights/')) return jsonResponse({ code: 'GOALS_OVERDUE', entity_id: '_' });
+    return base(url, init);
+  });
+  renderToday();
+  userEvent.click(await screen.findByRole('button', { name: 'Hide for 30 days' }));
+  expect(screen.queryByText('Some goals are past their deadline.')).toBeNull();
+  const put = fetch.mock.calls.find(([url]) => url.endsWith('/insights/GOALS_OVERDUE/_/dismiss'));
+  expect(put[1].method).toBe('PUT');
+  userEvent.click(await screen.findByRole('button', { name: 'Undo' }));
+  expect(await screen.findByText('Some goals are past their deadline.')).toBeInTheDocument();
+  expect(fetch.mock.calls.some(([url, init]) => url.endsWith('/dismiss') && init.method === 'DELETE')).toBe(true);
+});

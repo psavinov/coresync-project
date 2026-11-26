@@ -108,6 +108,13 @@ DELIVERY_INDEXES = [
     ("deliveries", [("user_id", ASCENDING)], {"name": "user_id"}),
 ]
 
+# 0019: dismissed / snoozed insights (I-02.16): one per (user, code, entity); gone when `until` passes
+INSIGHT_DISMISSAL_INDEXES = [
+    ("insight_dismissals", [("user_id", ASCENDING), ("code", ASCENDING), ("entity_id", ASCENDING)],
+     {"unique": True, "name": "uniq_user_code_entity"}),
+    ("insight_dismissals", [("until", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_until"}),
+]
+
 # 0014: change log (I-02.23): history per entity; entries expire after a year
 CHANGE_LOG_INDEXES = [
     ("entity_changes", [("user_id", ASCENDING), ("entity_type", ASCENDING), ("entity_id", ASCENDING), ("at", ASCENDING)],
@@ -126,7 +133,8 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
                     + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES + ACTION_LOG_INDEXES + CHANGE_LOG_INDEXES
-                    + REMINDER_SCHEDULE_INDEXES + DELIVERY_INDEXES)
+                    + REMINDER_SCHEDULE_INDEXES + DELIVERY_INDEXES
+                    + INSIGHT_DISMISSAL_INDEXES)
 
 
 def create_indexes(db, specs):

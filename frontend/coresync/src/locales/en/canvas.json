@@ -262,6 +262,8 @@
     "due_on": "due {{date}}",
     "focus": "Next step",
     "open_report": "Open report",
-    "swipe_hint": "Swipe right for Done, left for Skip"
+    "swipe_hint": "Swipe right for Done, left for Skip",
+    "dismiss_insight": "Hide for 30 days",
+    "insight_dismissed": "Hidden for 30 days."
   }
 }

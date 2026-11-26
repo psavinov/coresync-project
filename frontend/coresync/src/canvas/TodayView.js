@@ -10,7 +10,7 @@ import { useTheme } from '../theme/ThemeContext';
 import { valueColorVars } from '../theme/valuePalette';
 import { checkInAPICall, getActionLogsAPICall, undoCheckInAPICall } from '../util/api/actionLog.api';
 import { getNotificationsAPICall } from '../util/api/notification.api';
-import { getReportV2APICall } from '../util/api/report.api';
+import { dismissInsightAPICall, getReportV2APICall, restoreInsightAPICall } from '../util/api/report.api';
 import { formatDisplayDate, formatIsoDay, toDate } from '../util/dates';
 import styles from './TodayView.module.css';
 
@@ -118,6 +118,16 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
     });
   }, [userId, today, load, toast, t]);
 
+  // I-02.16: "I know, it's intentional" hides the insight for 30 days (Undo restores it).
+  const dismissInsight = () => {
+    const current = insight;
+    setInsight(null);
+    dismissInsightAPICall(userId, current.code, '_', tokenRef.current, () => {
+      toast.undoable(t('today.insight_dismissed'), (done, fail) => restoreInsightAPICall(userId, current.code, '_',
+        tokenRef.current, () => { setInsight(current); done(); }, fail));
+    }, (error) => { setInsight(current); toast.error(error, t('today.check_in_failed')); });
+  };
+
   const todayLogs = logs.filter((log) => log.occurrence_date === today);
   const doneToday = todayLogs.filter((log) => log.status === 'done').length;
   const total = (due?.length || 0) + todayLogs.length;
@@ -144,6 +154,7 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
           <Icon name="sparkles" />
           <span className="flex-grow-1">{tr(`code.${insight.code.toLowerCase()}`, { defaultValue: insight.code })}</span>
           <Link to="/app/report" className="alert-link">{t('today.open_report')}</Link>
+          <Button variant="link" size="sm" className="p-0" onClick={dismissInsight}>{t('today.dismiss_insight')}</Button>
         </aside>
       )}
 

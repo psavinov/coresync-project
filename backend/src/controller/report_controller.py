@@ -11,6 +11,9 @@ from flask import Blueprint, g, request
 import datetime as dt
 from report import engine, insights as report_insights
 from util.action_logs import list_logs
+from util import insight_dismissals
+from util.http import error
+from util.time_util import utcnow
 
 from util.time_util import local_now, resolve_timezone
 
@@ -40,7 +43,8 @@ def report_v2(user_id):
     logs = list_logs(db, user_id, (today - dt.timedelta(days=lookback)).isoformat(), today.isoformat())
 
     metrics = engine.compute(values, goals, actions, logs, today)
-    found = report_insights.build(values, goals, actions, logs, today)
+    found = report_insights.without_dismissed(report_insights.build(values, goals, actions, logs, today),
+                                              insight_dismissals.active(db, user_id))   # I-02.16
     track("report_generated", {"trigger": "manual", "insights": len(found["problems"])}, user_id=user_id)
     inputs = metrics.pop("inputs")
     return json.dumps({
@@ -106,3 +110,35 @@ def legacy_report(user_id):
         "many_low_priority_values": many_low_priority_values,
         "many_low_priority_goals": many_low_priority_goals
     }, default = custom_json_util), 200
+
+
+INSIGHT_CODES = tuple(rules.SEVERITY)
+DISMISS_PATH = "/users/<user_id>/insights/<code>/<entity_id>/dismiss"
+
+
+@bp.route(DISMISS_PATH, methods=["PUT"])
+@returns_json
+@token_required
+def dismiss_insight(user_id, code, entity_id):
+    """Hide one insight entity (or `_` = the whole insight) until `until` (ISO time; default 30 days, max a year)."""
+    if code not in INSIGHT_CODES:
+        return error(404, "Unknown insight.", code="NOT_FOUND")
+    body = request.get_json(silent=True) or {}
+    until = None
+    if body.get("until"):
+        try:
+            until = dt.datetime.fromisoformat(str(body["until"]).replace("Z", "+00:00")).replace(tzinfo=None)
+        except ValueError:
+            return error(400, "`until` must be an ISO date-time.", code="INVALID_DATE", params={"field": "until"})
+        if until <= utcnow():
+            return error(400, "`until` must be in the future.", code="INVALID_DATE", params={"field": "until"})
+    until = insight_dismissals.dismiss(get_db(), user_id, code, entity_id, until)
+    return json.dumps({"code": code, "entity_id": entity_id, "until": until}, default=custom_json_util), 200
+
+
+@bp.route(DISMISS_PATH, methods=["DELETE"])
+@returns_json
+@token_required
+def restore_insight(user_id, code, entity_id):
+    insight_dismissals.restore(get_db(), user_id, code, entity_id)
+    return json.dumps({"code": code, "entity_id": entity_id, "restored": True}), 200

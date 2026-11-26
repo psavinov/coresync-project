@@ -103,3 +103,29 @@ def focus_insight(values, goals, weights):
     distribution = {str(w): sum(g["weight"] == w for g in graded) for w in sorted({g["weight"] for g in graded})}
     return _insight("FOCUS", crowded, _max_weight(crowded, weights) or max(weights.values(), default=0),
                     reasons=reasons, goal_importance=distribution)
+
+
+WHOLE_INSIGHT = "_"   # entity id for dismissing an insight that has no entities (e.g. FOCUS without crowded values)
+
+
+def without_dismissed(result, dismissed):
+    """`build()` output minus dismissed (code, entity_id) pairs (I-02.16). An insight loses the dismissed entities;
+    it disappears when none are left (or when it was dismissed as a whole). `top` is recomputed."""
+    def keep(insight):
+        if (insight["code"], WHOLE_INSIGHT) in dismissed:
+            return None
+        ids = [eid for eid in insight["entity_ids"] if (insight["code"], eid) not in dismissed]
+        if insight["entity_ids"] and not ids:
+            return None
+        if len(ids) == len(insight["entity_ids"]):
+            return insight
+        params = dict(insight["params"])
+        if "count" in params:
+            params["count"] = len(ids)
+        if isinstance(params.get("missing"), dict):
+            params["missing"] = {k: v for k, v in params["missing"].items() if k in ids}
+        return {**insight, "entity_ids": ids, "params": params}
+
+    problems = [i for i in (keep(i) for i in result["problems"]) if i]
+    wins = [i for i in (keep(i) for i in result["wins"]) if i]
+    return {"problems": problems, "top": problems[:rules.TOP_INSIGHTS], "wins": wins}

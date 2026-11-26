@@ -15,7 +15,7 @@ from util.logging_setup import user_hash
 OWNED_BY_USER_ID = (
     "values", "goals", "actions", "action_logs", "entity_changes", "reminder_skips", "notifications",
     "reminder_schedule", "deliveries", "consents", "sessions", "email_tokens", "login_devices", "schedules",
-    "reports",
+    "reports", "insight_dismissals",
 )
 OWNED_BY_ID = ("profiles",)
 
