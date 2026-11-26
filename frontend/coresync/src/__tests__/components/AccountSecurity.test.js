@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { ChangePasswordForm, SessionsList } from '../../components/AccountSecurity';
+import { ChangePasswordForm, DeleteAccount, SessionsList } from '../../components/AccountSecurity';
 import { useAuth } from '../../context/AuthContext';
 import { jsonResponse, PROFILE } from '../../test-utils';
 
@@ -76,5 +76,40 @@ describe('SessionsList (I-05.08)', () => {
     fetch.mockReturnValue(jsonResponse({ error: 'Internal Server Error', message: 'boom' }, { ok: false, status: 500 }));
     render(<SessionsList />);
     expect(await screen.findByText('boom')).toBeInTheDocument();
+  });
+});
+
+describe('DeleteAccount (I-05.09)', () => {
+  test('re-authenticates with the password, deletes and logs out', async () => {
+    const logout = vi.fn();
+    useAuth.mockReturnValue({ profile: { ...PROFILE, has_password: true }, logout });
+    fetch.mockReturnValue(jsonResponse({ _id: 'u1' }));
+    render(<DeleteAccount />);
+    userEvent.click(screen.getByRole('button', { name: 'Delete account' }));
+    const dialog = screen.getByRole('dialog', { name: 'Delete your account?' });
+    expect(screen.getByRole('button', { name: 'Delete forever' })).toBeDisabled();
+    userEvent.type(screen.getByLabelText('Current password'), 'secret123');
+    userEvent.click(screen.getByRole('button', { name: 'Delete forever' }));
+    await waitFor(() => expect(logout).toHaveBeenCalled());
+    const [url, init] = fetch.mock.calls[0];
+    expect(url).toBe('http://api.test/users/u1');
+    expect(init.method).toBe('DELETE');
+    expect(JSON.parse(init.body)).toEqual({ password: 'secret123' });
+    expect(dialog).toBeInTheDocument();
+  });
+
+  test('Google-only accounts confirm with their email; errors are shown', async () => {
+    const logout = vi.fn();
+    useAuth.mockReturnValue({ profile: { ...PROFILE, has_password: false }, logout });
+    fetch.mockReturnValue(jsonResponse({ code: 'CONFIRMATION_MISMATCH', message: 'x' }, { ok: false, status: 400 }));
+    render(<DeleteAccount />);
+    userEvent.click(screen.getByRole('button', { name: 'Delete account' }));
+    userEvent.type(screen.getByLabelText(/Type your email/), 'wrong@example.com');
+    userEvent.click(screen.getByRole('button', { name: 'Delete forever' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('That doesn’t match your account email.');
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ confirm_email: 'wrong@example.com' });
+    expect(logout).not.toHaveBeenCalled();
+    userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

@@ -28,6 +28,11 @@ export function profileUpdateAPICall(id, token, profileUpdate, successCallback, 
   return withCallbacks(request('PATCH', `/users/${id}`, { token, body: profileUpdate }), successCallback, errorCallback);
 }
 
+/** Deletes the account for good (I-05.09): `confirmation` is {password} or, for Google-only accounts, {confirm_email}. */
+export function deleteAccountAPICall(id, token, confirmation, successCallback, errorCallback) {
+  return withCallbacks(request('DELETE', `/users/${id}`, { token, body: confirmation }), successCallback, errorCallback);
+}
+
 export function signupAPICall(userData, successCallback, errorCallback) {
   return withCallbacks(request('POST', '/users', { body: userData }), successCallback, errorCallback);
 }

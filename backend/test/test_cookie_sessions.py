@@ -216,7 +216,7 @@ def test_google_takeover_revokes_existing_sessions(client, app, db):
 
 def test_deleting_the_account_removes_sessions(client, db, user):
     token = body(login(client))["token"]
-    assert client.delete("/users/u1", headers=bearer(token)).status_code == 200
+    assert client.delete("/users/u1", headers=bearer(token), json={"password": "secret123"}).status_code == 200
     assert db.sessions.count_documents({}) == 0
 
 

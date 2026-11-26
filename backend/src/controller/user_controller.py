@@ -1,8 +1,9 @@
 from analytics import track
 from util import reminder_schedule
 from util.profiles import ensure_profile
+from util.account_deletion import erase_user_data
 import bcrypt
-from flask import Blueprint, g
+from flask import Blueprint, g, request
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
@@ -31,7 +32,6 @@ bp = Blueprint("user", __name__)
 SIGNUP_FIELDS = ("name", "email", "password", "date_of_birth", "gender", "age_range",
                  "location", "agreed_with_terms", "subscribed_to_news", "language", "theme")
 EMAIL_TAKEN = "User with this email already exists, please login instead."
-OWNED_COLLECTIONS = ("deliveries", "reminder_schedule", "reminder_skips", "notifications", "actions", "goals", "values")
 
 
 @bp.route("/users", methods=["POST"])
@@ -130,16 +130,27 @@ def update_user(user_id):
 
 
 @bp.route("/users/<user_id>", methods=["DELETE"])
+@rate_limit(5, 600, "delete_account")
 @returns_json
 @token_required
 def delete_user(user_id):
+    """I-05.09: re-authenticate (current password, or the account email for Google-only accounts), then erase."""
+    body = request.get_json(silent=True) or {}
+    user = g.current_user or {}
+    if user.get("password"):
+        password = body.get("password")
+        if not isinstance(password, str) or not bcrypt.checkpw(password.encode("utf-8")[:72], user["password"].encode()):
+            return error(400, "Your current password is incorrect.", code="WRONG_PASSWORD")
+    elif not isinstance(body.get("confirm_email"), str) or not user.get("email") \
+            or normalize_email(body["confirm_email"]) != normalize_email(user["email"]):
+        return error(400, "Type your account email to confirm.", code="CONFIRMATION_MISMATCH")
+
     # BE-08: remove the account first so a failure part-way never leaves a user
-    # without data; then cascade to everything the user owns.
+    # without data; then cascade to everything the user owns (idempotent).
     removed = get_db().users.find_one_and_delete({"_id": user_id})
     if removed is None:
         return not_found("User")
-    for collection in OWNED_COLLECTIONS:
-        get_db()[collection].delete_many({"user_id": user_id})
+    erase_user_data(get_db(), user_id, current_app.config["secret_key"])
     revoke_all_sessions(user_id)
 
     return User(**removed).to_json()

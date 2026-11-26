@@ -111,7 +111,7 @@ def test_delete_user_removes_user_and_owned_data(client, db, headers):
     db.values.insert_one(value_doc())
     db.goals.insert_one(goal_doc())
     db.actions.insert_one(action_doc())
-    resp = client.delete("/users/u1", headers=headers)
+    resp = client.delete("/users/u1", headers=headers, json={"password": "secret123"})
     assert resp.status_code == 200
     assert db.users.count_documents({"_id": "u1"}) == 0
     assert db.values.count_documents({"user_id": "u1"}) == 0
@@ -133,7 +133,7 @@ def test_delete_user_failure_does_not_lose_data(client, db, headers):
 
     with mock.patch.object(collection_cls, "find_one_and_delete", strict_find_one_and_delete):
         try:
-            client.delete("/users/u1", headers=headers)
+            client.delete("/users/u1", headers=headers, json={"password": "secret123"})
         except Exception:
             pass
     user_still_exists = db.users.count_documents({"_id": "u1"}) == 1

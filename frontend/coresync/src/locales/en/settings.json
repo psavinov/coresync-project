@@ -58,7 +58,14 @@
     "saving": "Saving…",
     "log_out": "Log out",
     "log_out_failed": "Could not log out that session.",
-    "failed": "Please try again later."
+    "failed": "Please try again later.",
+    "delete_account": "Delete account",
+    "delete_account_info": "Permanently delete your account, values, goals, actions, check-ins and profile.",
+    "delete_confirm_title": "Delete your account?",
+    "delete_confirm_body": "This can’t be undone. Everything you’ve added is erased and you’ll be logged out on all devices.",
+    "delete_type_email": "Type your email ({{email}}) to confirm",
+    "delete_forever": "Delete forever",
+    "deleting": "Deleting…"
   },
   "saved": "Profile updated.",
   "saved_email_changed": "Profile updated. Please confirm your new email address.",

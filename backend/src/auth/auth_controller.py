@@ -52,6 +52,7 @@ def user_json_with_flags(user, user_doc):
     from auth.consents import outdated_consents
     data = json.loads(user.to_json())
     data["consent_required"] = outdated_consents(user_doc)
+    data["has_password"] = bool(user_doc.get("password"))   # I-05.09: how to re-authenticate
     return json.dumps(data)
 
 

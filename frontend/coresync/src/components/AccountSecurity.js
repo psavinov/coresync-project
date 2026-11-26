@@ -3,9 +3,12 @@ import { useTranslation } from 'react-i18next';
 import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
 import ListGroup from 'react-bootstrap/ListGroup';
+import Modal from 'react-bootstrap/Modal';
+import DialogShell from './common/DialogShell';
 import { useAuth } from '../context/AuthContext';
 import PasswordStrengthMeter from './common/PasswordStrengthMeter';
-import { changePasswordAPICall, getSessionsAPICall, revokeSessionAPICall } from '../util/api/user.api';
+import { changePasswordAPICall, deleteAccountAPICall, getSessionsAPICall, revokeSessionAPICall } from '../util/api/user.api';
+import { toUserMessage } from '../util/api/errorMessages';
 import { formatDisplayDate } from '../util/dates';
 
 /** Settings › Security: change password (I-05.07) and active sessions (I-05.08). */
@@ -111,11 +114,68 @@ export function SessionsList() {
   );
 }
 
+/** Settings › Security › Delete account (I-05.09): a confirm dialog that re-authenticates, then erases everything. */
+export function DeleteAccount() {
+  const { t } = useTranslation('settings');
+  const { t: tc } = useTranslation();
+  const { profile, logout } = useAuth();
+  const [open, setOpen] = useState(false);
+  const [secret, setSecret] = useState('');
+  const [state, setState] = useState({ status: 'idle', message: '' });
+  const usesPassword = profile?.has_password !== false;
+
+  const close = () => { if (state.status !== 'deleting') { setOpen(false); setSecret(''); setState({ status: 'idle', message: '' }); } };
+  const submit = (event) => {
+    event?.preventDefault();
+    setState({ status: 'deleting', message: '' });
+    const confirmation = usesPassword ? { password: secret } : { confirm_email: secret };
+    deleteAccountAPICall(profile._id, profile.token, confirmation,
+      () => logout(),
+      (error) => setState({ status: 'error', message: toUserMessage(error, t('security.failed')) }));
+  };
+
+  return (
+    <section aria-labelledby="delete-account-title" className="mt-4">
+      <h3 id="delete-account-title" className="h6">{t('security.delete_account')}</h3>
+      <p className="mb-2">{t('security.delete_account_info')}</p>
+      <Button size="sm" variant="outline-danger" onClick={() => setOpen(true)}>{t('security.delete_account')}</Button>
+      {open && (
+        <DialogShell onClose={close} labelledBy="delete-account-dialog-title">
+          <Modal.Dialog centered={true} fullscreen="sm-down">
+            <form onSubmit={submit} noValidate>
+              <Modal.Header closeButton closeLabel={tc('action.close')} onHide={close}>
+                <Modal.Title as="h2" id="delete-account-dialog-title" className="h4">{t('security.delete_confirm_title')}</Modal.Title>
+              </Modal.Header>
+              <Modal.Body>
+                <p>{t('security.delete_confirm_body')}</p>
+                {state.status === 'error' && <Alert variant="danger" role="alert">{state.message}</Alert>}
+                <label htmlFor="delete-account-secret" className="form-label">
+                  {usesPassword ? t('security.current_password') : t('security.delete_type_email', { email: profile?.email })}
+                </label>
+                <input id="delete-account-secret" data-autofocus type={usesPassword ? 'password' : 'email'}
+                  autoComplete={usesPassword ? 'current-password' : 'off'} className="form-control"
+                  value={secret} onChange={(e) => setSecret(e.target.value)} />
+              </Modal.Body>
+              <Modal.Footer>
+                <Button variant="secondary" onClick={close} disabled={state.status === 'deleting'}>{tc('action.cancel')}</Button>
+                <Button type="submit" variant="danger" disabled={state.status === 'deleting' || !secret}>
+                  {state.status === 'deleting' ? t('security.deleting') : t('security.delete_forever')}
+                </Button>
+              </Modal.Footer>
+            </form>
+          </Modal.Dialog>
+        </DialogShell>
+      )}
+    </section>
+  );
+}
+
 export default function AccountSecurity() {
   return (
     <div>
       <ChangePasswordForm />
       <SessionsList />
+      <DeleteAccount />
     </div>
   );
 }
