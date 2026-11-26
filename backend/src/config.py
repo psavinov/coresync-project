@@ -23,6 +23,7 @@ ENV_VARS = {
     "dev_mode": "DEV_MODE",
     "debug": "FLASK_DEBUG",
     "secret_key": "SECRET_KEY",
+    "secret_key_previous": "SECRET_KEY_PREVIOUS",   # I-13.18: still accepted while rotating
     "altcha_max_number": "ALTCHA_MAX_NUMBER",
     "google_client_id": "GOOGLE_CLIENT_ID",
     "cors_origins": "CORS_ORIGINS",
@@ -130,6 +131,9 @@ def load_config(environ=None, env_file=None):
 def _validate(config):
     dev = config["dev_mode"]
 
+    previous = config.get("secret_key_previous")
+    if previous and (len(previous) < MIN_SECRET_KEY_LENGTH or previous in LEAKED_SECRETS):
+        raise ConfigError(f"SECRET_KEY_PREVIOUS must be at least {MIN_SECRET_KEY_LENGTH} characters and not a published value.")
     if config.get("secret_key") in LEAKED_SECRETS:
         if not dev:
             raise ConfigError("secret_key uses a value that was committed to the repository; rotate it.")

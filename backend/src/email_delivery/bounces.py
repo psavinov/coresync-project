@@ -25,8 +25,8 @@ SIG_LENGTH = 10
 VERP_RE = re.compile(r"bounce\+([A-Za-z0-9_-]+)\.([0-9a-f]{%d})@" % SIG_LENGTH, re.IGNORECASE)
 
 
-def _sig(user_id):
-    key = current_app.config["secret_key"].encode()
+def _sig(user_id, secret=None):
+    key = (secret or current_app.config["secret_key"]).encode()
     return hmac.new(key, f"verp:{user_id}".encode(), hashlib.sha256).hexdigest()[:SIG_LENGTH]
 
 
@@ -45,8 +45,9 @@ def verp_address(user_id):
 
 def user_from_verp(address):
     match = VERP_RE.search(address or "")
-    if not match or not hmac.compare_digest(match.group(2).lower(), _sig(match.group(1))):
-        return None
+    secrets = [current_app.config["secret_key"], current_app.config.get("secret_key_previous")]
+    if not match or not any(s and hmac.compare_digest(match.group(2).lower(), _sig(match.group(1), s)) for s in secrets):
+        return None   # bounces of mail sent before a key rotation still match (I-13.18)
     return match.group(1)
 
 

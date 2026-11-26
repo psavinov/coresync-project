@@ -165,7 +165,7 @@ def delete_user(user_id):
     removed = get_db().users.find_one_and_delete({"_id": user_id})
     if removed is None:
         return not_found("User")
-    erase_user_data(get_db(), user_id, current_app.config["secret_key"])
+    erase_user_data(get_db(), user_id, current_app.config["secret_key"], current_app.config.get("secret_key_previous"))
     revoke_all_sessions(user_id)
 
     return User(**removed).to_json()

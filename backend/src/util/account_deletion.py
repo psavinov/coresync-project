@@ -20,13 +20,14 @@ OWNED_BY_USER_ID = (
 OWNED_BY_ID = ("profiles", "notification_preferences")
 
 
-def erase_user_data(db, user_id, secret_key):
+def erase_user_data(db, user_id, secret_key, previous_secret_key=None):
     """Returns {collection: deleted count} (and `error_events` cleared)."""
     counts = {name: db[name].delete_many({"user_id": user_id}).deleted_count for name in OWNED_BY_USER_ID}
     for name in OWNED_BY_ID:
         counts[name] = db[name].delete_many({"_id": user_id}).deleted_count
     actors = [actor_for(user_id, salt["secret"]) for salt in db[SALTS_COLLECTION].find({}, {"secret": 1})]
     counts["events"] = db.events.delete_many({"actor": {"$in": actors}}).deleted_count if actors else 0
+    hashes = [user_hash(user_id, key) for key in (secret_key, previous_secret_key) if key]
     counts["error_events"] = db.error_events.update_many(
-        {"last.user": user_hash(user_id, secret_key)}, {"$unset": {"last.user": ""}}).modified_count
+        {"last.user": {"$in": hashes}}, {"$unset": {"last.user": ""}}).modified_count
     return counts

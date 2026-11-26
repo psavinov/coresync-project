@@ -20,7 +20,10 @@ def is_unsubscribable(category):
 
 
 def _serializer():
-    return URLSafeSerializer(current_app.config["secret_key"], salt=SALT)
+    keys = [current_app.config["secret_key"]]          # itsdangerous signs with the last, verifies with any
+    if current_app.config.get("secret_key_previous"):
+        keys.insert(0, current_app.config["secret_key_previous"])
+    return URLSafeSerializer(keys, salt=SALT)
 
 
 def make_token(user_id, category):
