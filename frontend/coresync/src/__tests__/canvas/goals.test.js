@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Accordion from 'react-bootstrap/Accordion';
 import GoalEditor from '../../canvas/GoalEditor';
@@ -7,6 +7,7 @@ import GoalsDisplay from '../../canvas/GoalsDisplay';
 import { useAuth } from '../../context/AuthContext';
 import { useCanvas } from '../../context/CanvasContext';
 import { ACTION, GOAL, PROFILE, VALUE } from '../../test-utils';
+import { FEEDBACK } from '../../test-utils/feedback';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../../context/CanvasContext', () => ({ useCanvas: vi.fn() }));
@@ -119,7 +120,7 @@ describe('GoalCard', () => {
       addGoal: vi.fn(), updateGoal: vi.fn(), selectedGoal: null, deleteGoal: vi.fn(),
       actions: [], addAction: vi.fn(), updateAction: vi.fn(), deleteAction: vi.fn(), ...overrides,
     };
-    const utils = render(<Accordion alwaysOpen><GoalCard {...props} /></Accordion>);
+    const utils = render(<Accordion alwaysOpen><GoalCard {...props} /></Accordion>, FEEDBACK);
     return { props, ...utils };
   };
 
@@ -160,13 +161,21 @@ describe('GoalCard', () => {
     expect(canvas.getGoals).toHaveBeenCalledWith('u1', 'jwt-token', expect.any(Function), expect.any(Function));
   });
 
-  test('marking a parent as achieved can cascade to children', () => {
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
+  test('marking a parent as achieved can cascade to children', async () => {
     const child = { ...GOAL, _id: 'g2', parent_goal_id: 'g1', title: 'Child' };
     const { props, container } = renderCard({ childGoals: [child], goals: [GOAL, child] });
     userEvent.click(container.querySelector('.cs-icon-check.goal-handler'));
-    expect(props.updateGoal.mock.calls[0][2]).toEqual({ achieved: true, update_children: true });
-    expect(window.confirm).toHaveBeenCalledWith(expect.stringContaining('mark them as achieved'));
+    expect(await screen.findByText(/mark them as achieved/)).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Yes, all of them' }));
+    await waitFor(() => expect(props.updateGoal.mock.calls[0][2]).toEqual({ achieved: true, update_children: true }));
+  });
+
+  test('"Only this goal" updates the parent without its children', async () => {
+    const child = { ...GOAL, _id: 'g2', parent_goal_id: 'g1', title: 'Child' };
+    const { props, container } = renderCard({ childGoals: [child], goals: [GOAL, child] });
+    userEvent.click(container.querySelector('.cs-icon-check.goal-handler'));
+    userEvent.click(await screen.findByRole('button', { name: 'Only this goal' }));
+    await waitFor(() => expect(props.updateGoal.mock.calls[0][2]).toEqual({ achieved: true, update_children: false }));
   });
 
   test('un-achieving an achieved goal', () => {
@@ -175,30 +184,37 @@ describe('GoalCard', () => {
     expect(props.updateGoal.mock.calls[0][2]).toEqual({ achieved: false, update_children: false });
   });
 
-  test('update errors are alerted', () => {
-    const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
+  test('update errors are shown as an error toast', async () => {
     const { props, container } = renderCard();
     props.updateGoal.mockImplementation((u, id, d, t, ok, err) => err({ message: 'nope' }));
     userEvent.click(container.querySelector('.cs-icon-check.goal-handler'));
-    expect(alert).toHaveBeenCalledWith('nope');
+    expect(await screen.findByText('nope')).toBeInTheDocument();
   });
 
-  test('delete after confirmation', () => {
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
+  test('delete after confirmation', async () => {
     const { props, container } = renderCard();
     props.deleteGoal.mockImplementation((u, id, t, ok) => ok());
     userEvent.click(container.querySelector('.cs-icon-trash'));
-    expect(props.deleteGoal).toHaveBeenCalledWith('u1', 'g1', 'jwt-token', expect.any(Function), expect.any(Function));
+    expect(await screen.findByRole('dialog', { name: `Delete '${GOAL.title}'?` })).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    await waitFor(() => expect(props.deleteGoal).toHaveBeenCalledWith('u1', 'g1', 'jwt-token', expect.any(Function), expect.any(Function)));
     expect(props.setSelectedGoal).toHaveBeenCalledWith(null);
   });
 
-  test('delete errors are alerted', () => {
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
-    const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
+  test('cancelled delete does nothing', async () => {
+    const { props, container } = renderCard();
+    userEvent.click(container.querySelector('.cs-icon-trash'));
+    userEvent.click(await screen.findByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(props.deleteGoal).not.toHaveBeenCalled();
+  });
+
+  test('delete errors are shown as an error toast', async () => {
     const { props, container } = renderCard();
     props.deleteGoal.mockImplementation((u, id, t, ok, err) => err({ message: 'Unable to delete goal which has associated children goals.' }));
     userEvent.click(container.querySelector('.cs-icon-trash'));
-    expect(alert).toHaveBeenCalledWith('Unable to delete goal which has associated children goals.');
+    userEvent.click(await screen.findByRole('button', { name: 'Delete' }));
+    expect(await screen.findByText('Unable to delete goal which has associated children goals.')).toBeInTheDocument();
   });
 
   test('edit and add-child open the goal editor', () => {

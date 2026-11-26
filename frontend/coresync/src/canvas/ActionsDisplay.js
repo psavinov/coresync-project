@@ -20,9 +20,11 @@ import DialogShell from "../components/common/DialogShell";
 import Icon from '../components/common/Icon';
 import styles from './canvas.module.css';
 import Illustration from '../illustrations/Illustration';
+import { useConfirm } from '../components/feedback/FeedbackProvider';
 
 function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, updateAction, addAction}) {
   const { profile } = useAuth();
+  const confirm = useConfirm();
   const randomActionQuote = useStableRandom(getRandomActionQuote);
 
   const [loading] = useState(false);
@@ -41,8 +43,14 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
     setOpenEditAction(true);
   };
 
-  const handleDeleteAction = (action) => {
-    if (window.confirm(`Are you sure you want to delete the action "${action.summary}"?`)) {
+  const handleDeleteAction = async (action) => {
+    const ok = await confirm({
+      title: 'Delete action?',
+      message: `"${action.summary}" and its reminders will be removed.`,
+      confirmLabel: 'Delete',
+      danger: true,
+    });
+    if (ok) {
       deleteAction(profile._id, action._id, profile.token, () => {}, (error) => {
         setErrorMessage(error?.message || "An error occurred while deleting the action.");
       });

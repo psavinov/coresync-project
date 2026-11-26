@@ -36,4 +36,12 @@ describe('design-system lint rules (I-09.08)', () => {
     expect(await lintJs('export const A = () => <div style={{ border: `1px solid #abc` }} />;\n')).toContain('no-restricted-syntax');
     expect(await lintJs("export const A = ({ c }) => <div style={{ color: 'var(--cs-text)', '--value-color': c }} />;\n")).toEqual([]);
   });
+
+  test('ESLint bans browser dialogs but allows the confirm() from useConfirm() (I-04.04)', async () => {
+    expect(await lintJs("export const a = () => window.alert('x');\n")).toContain('no-restricted-properties');
+    expect(await lintJs("export const a = () => window.confirm('x');\n")).toContain('no-restricted-properties');
+    expect(await lintJs("export const a = () => alert('x');\n")).toContain('no-restricted-globals');
+    expect(await lintJs("export const a = () => confirm('x');\n")).toContain('no-restricted-globals');
+    expect(await lintJs('export const a = (confirm) => confirm({ title: "x" });\n')).toEqual([]);
+  });
 });

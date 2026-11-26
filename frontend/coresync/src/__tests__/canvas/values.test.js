@@ -9,6 +9,7 @@ import { useAuth } from '../../context/AuthContext';
 import * as valueApi from '../../util/api/value.api';
 import * as reportApi from '../../util/api/report.api';
 import { GOAL, PROFILE, VALUE } from '../../test-utils';
+import { FEEDBACK } from '../../test-utils/feedback';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../../util/api/value.api');
@@ -31,7 +32,7 @@ describe('ValueCard', () => {
       deleteValue: vi.fn(), setOpenGoals: vi.fn(), goalsCount: 2,
       defaultValue: DEFAULTS[0], coordinates: [20, 40], ...overrides,
     };
-    const utils = render(<ValueCard {...props} />);
+    const utils = render(<ValueCard {...props} />, FEEDBACK);
     return { props, ...utils };
   };
 
@@ -66,24 +67,26 @@ describe('ValueCard', () => {
     expect(props.setSelectedValue).not.toHaveBeenCalled();
   });
 
-  test('delete asks for confirmation', () => {
-    vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true);
+  test('delete asks for confirmation in an in-app dialog', async () => {
     const { props, container } = renderCard();
     props.deleteValue.mockImplementation((u, v, t, ok) => ok());
     userEvent.click(container.querySelector('.cs-icon-trash'));
+    const dialog = await screen.findByRole('dialog', { name: "Delete 'Family'?" });
+    userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(props.deleteValue).not.toHaveBeenCalled();
     userEvent.click(container.querySelector('.cs-icon-trash'));
-    expect(props.deleteValue).toHaveBeenCalledWith('u1', 'v1', 'jwt-token', expect.any(Function), expect.any(Function));
+    userEvent.click(await screen.findByRole('button', { name: 'Delete' }));
+    await waitFor(() => expect(props.deleteValue).toHaveBeenCalledWith('u1', 'v1', 'jwt-token', expect.any(Function), expect.any(Function)));
     expect(props.setSelectedValue).toHaveBeenCalledWith(null);
   });
 
-  test('delete errors are alerted', () => {
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
-    const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
+  test('delete errors are shown as an error toast', async () => {
     const { props, container } = renderCard();
     props.deleteValue.mockImplementation((u, v, t, ok, err) => err({ message: 'Unable to delete value which has associated goals.' }));
     userEvent.click(container.querySelector('.cs-icon-trash'));
-    expect(alert).toHaveBeenCalledWith('Unable to delete value which has associated goals.');
+    userEvent.click(await screen.findByRole('button', { name: 'Delete' }));
+    expect(await screen.findByText('Unable to delete value which has associated goals.')).toBeInTheDocument();
   });
 
   test('edit opens the editor in edit mode', () => {

@@ -1,0 +1,139 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import Modal from 'react-bootstrap/Modal';
+import Button from 'react-bootstrap/Button';
+import Icon from '../common/Icon';
+import styles from './Feedback.module.css';
+
+/**
+ * Toasts and in-app confirm dialogs (I-04.04, plans/04 §4.4): replace the browser's blocking alert/confirm dialogs.
+ *
+ *   const toast = useToast();      toast.success('Saved'); toast.error(error, 'Could not save');
+ *   const confirm = useConfirm();  if (await confirm({ title: 'Delete value?', confirmLabel: 'Delete', danger: true })) …
+ *
+ * Toasts render into live regions that exist from the start (errors assertive, the rest polite), so screen
+ * readers announce them. Errors stay until dismissed and show the server's request id; others hide after a
+ * few seconds, paused while hovered or focused.
+ */
+
+export const TOAST_DURATION = { info: 5000, success: 5000, warning: 8000, danger: null };
+const ICONS = { info: 'info', success: 'check', warning: 'warning', danger: 'alert' };
+
+const ToastContext = createContext(null);
+const ConfirmContext = createContext(null);
+
+const missing = (hook) => () => { throw new Error(`${hook}() needs <FeedbackProvider> (App renders it)`); };
+const MISSING_TOAST = { show: missing('useToast'), info: missing('useToast'), success: missing('useToast'),
+  warning: missing('useToast'), error: missing('useToast'), dismiss: missing('useToast') };
+
+export const useToast = () => useContext(ToastContext) || MISSING_TOAST;
+export const useConfirm = () => useContext(ConfirmContext) || missing('useConfirm');
+
+/** Message and request id from an ApiError (or anything with `message`), without the "(Error ID: …)" suffix. */
+export function errorDetails(error, fallback = 'Something went wrong. Please try again.') {
+  const requestId = error?.requestId || null;
+  let message = (typeof error === 'string' ? error : error?.message) || fallback;
+  if (requestId) message = message.replace(` (Error ID: ${requestId})`, '');
+  return { message, requestId };
+}
+
+let nextId = 0;
+
+function Toast({ toast, onDismiss }) {
+  const timer = useRef(null);
+  const duration = toast.duration === undefined ? TOAST_DURATION[toast.variant] : toast.duration;
+  const start = useCallback(() => {
+    if (duration) timer.current = setTimeout(() => onDismiss(toast.id), duration);
+  }, [duration, onDismiss, toast.id]);
+  const stop = useCallback(() => clearTimeout(timer.current), []);
+  useEffect(() => { start(); return stop; }, [start, stop]);
+
+  return (
+    <div className={styles.toast} data-variant={toast.variant}
+      onMouseEnter={stop} onMouseLeave={start} onFocus={stop} onBlur={start}>
+      <Icon name={ICONS[toast.variant]} className={styles.toastIcon} />
+      <div className={styles.toastBody}>
+        <p className={styles.toastMessage}>{toast.message}</p>
+        {toast.requestId && <p className={styles.toastMeta}>Error ID: <code>{toast.requestId}</code></p>}
+      </div>
+      {toast.action && (
+        <button type="button" className={styles.toastAction}
+          onClick={() => { toast.action.onClick(); onDismiss(toast.id); }}>{toast.action.label}</button>
+      )}
+      <button type="button" className={styles.toastClose} aria-label="Dismiss" onClick={() => onDismiss(toast.id)}>
+        <Icon name="close" />
+      </button>
+    </div>
+  );
+}
+
+function ConfirmDialog({ request, onDone }) {
+  const cancelRef = useRef(null);
+  const { title, message, confirmLabel = 'OK', cancelLabel = 'Cancel', danger = false } = request;
+  return (
+    <Modal show centered onHide={() => onDone(false)} aria-labelledby="confirm-title"
+      aria-describedby={message ? 'confirm-message' : undefined} className="confirm-dialog"
+      // The safe choice gets focus first, so Enter never deletes by accident.
+      onEntered={() => cancelRef.current?.focus()}>
+      <Modal.Header closeButton closeLabel="Close">
+        <Modal.Title as="h2" id="confirm-title" className="h5">{title}</Modal.Title>
+      </Modal.Header>
+      {message && <Modal.Body><p id="confirm-message" className="mb-0">{message}</p></Modal.Body>}
+      <Modal.Footer>
+        <Button ref={cancelRef} variant="outline-secondary" onClick={() => onDone(false)}>{cancelLabel}</Button>
+        <Button variant={danger ? 'danger' : 'primary'} onClick={() => onDone(true)}>{confirmLabel}</Button>
+      </Modal.Footer>
+    </Modal>
+  );
+}
+
+export default function FeedbackProvider({ children }) {
+  const [toasts, setToasts] = useState([]);
+  const [request, setRequest] = useState(null);
+
+  const dismiss = useCallback((id) => setToasts((list) => list.filter((t) => t.id !== id)), []);
+  const show = useCallback((toast) => {
+    const id = ++nextId;
+    setToasts((list) => [...list, { variant: 'info', ...toast, id }]);
+    return id;
+  }, []);
+  const toastApi = useMemo(() => ({
+    show,
+    dismiss,
+    info: (message, options) => show({ ...options, message, variant: 'info' }),
+    success: (message, options) => show({ ...options, message, variant: 'success' }),
+    warning: (message, options) => show({ ...options, message, variant: 'warning' }),
+    error: (error, fallback, options) => show({ ...options, ...errorDetails(error, fallback), variant: 'danger' }),
+  }), [show, dismiss]);
+
+  const pending = useRef(null);
+  const confirm = useCallback((options) => new Promise((resolve) => {
+    pending.current?.(false); // only one question at a time: a new one cancels the old
+    pending.current = resolve;
+    setRequest(options);
+  }), []);
+  const done = useCallback((answer) => {
+    pending.current?.(answer);
+    pending.current = null;
+    setRequest(null);
+  }, []);
+
+  const polite = toasts.filter((t) => t.variant !== 'danger');
+  const urgent = toasts.filter((t) => t.variant === 'danger');
+
+  return (
+    <ToastContext.Provider value={toastApi}>
+      <ConfirmContext.Provider value={confirm}>
+        {children}
+        <section className={styles.toastRegion} aria-label="Messages">
+          <div aria-live="assertive" className={styles.toastStack}>
+            {urgent.map((t) => <Toast key={t.id} toast={t} onDismiss={dismiss} />)}
+          </div>
+          <div aria-live="polite" className={styles.toastStack}>
+            {polite.map((t) => <Toast key={t.id} toast={t} onDismiss={dismiss} />)}
+          </div>
+        </section>
+        {request && <ConfirmDialog request={request} onDone={done} />}
+      </ConfirmContext.Provider>
+    </ToastContext.Provider>
+  );
+}

@@ -10,6 +10,7 @@ import { FORGOT_PATH, PasswordResetLanding, RESET_PATH } from './components/Pass
 import ReConsent from './components/ReConsent';
 import { ThemeProvider } from './theme/ThemeContext';
 import RequireAuth from './routes/RequireAuth';
+import FeedbackProvider from './components/feedback/FeedbackProvider';
 import SkipLink, { MAIN_ID } from './components/shell/SkipLink';
 import shellStyles from './components/shell/Shell.module.css';
 import { documentTitle, routeKey, useDocumentTitle } from './routes/routeTitles';
@@ -83,9 +84,11 @@ function App() {
       <GoogleOAuthProvider clientId={import.meta.env.REACT_APP_GOOGLE_CLIENT_ID}>
         <AuthProvider>
           <ThemeProvider>
-            <BrowserRouter>
-              <AppShell />
-            </BrowserRouter>
+            <FeedbackProvider>
+              <BrowserRouter>
+                <AppShell />
+              </BrowserRouter>
+            </FeedbackProvider>
           </ThemeProvider>
         </AuthProvider>
       </GoogleOAuthProvider>

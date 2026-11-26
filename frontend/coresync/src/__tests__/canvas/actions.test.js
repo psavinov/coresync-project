@@ -1,9 +1,10 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ActionEditor from '../../canvas/ActionEditor';
 import ActionsDisplay from '../../canvas/ActionsDisplay';
 import { useAuth } from '../../context/AuthContext';
 import { ACTION, GOAL, PROFILE, VALUE } from '../../test-utils';
+import { FEEDBACK } from '../../test-utils/feedback';
 import * as googleOAuth from '@react-oauth/google'; // mocked in setupTests.js
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
@@ -23,7 +24,7 @@ beforeEach(() => {
 
 const renderEditor = (overrides = {}) => {
   const props = { value: VALUE, goal: GOAL, setOpen: vi.fn(), type: 'min', addAction: vi.fn(), updateAction: vi.fn(), ...overrides };
-  const utils = render(<ActionEditor {...props} />);
+  const utils = render(<ActionEditor {...props} />, FEEDBACK);
   return { props, ...utils };
 };
 
@@ -100,7 +101,6 @@ describe('ActionEditor', () => {
 
   test('Google Calendar: lists owned calendars and creates the event', async () => {
     const trigger = googleOAuth.__googleLoginTrigger;
-    const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
     fetch
       .mockResolvedValueOnce({ json: () => Promise.resolve({ items: [
         { id: 'c1', summary: 'Main', accessRole: 'owner' },
@@ -130,12 +130,11 @@ describe('ActionEditor', () => {
     expect(new Date(event.end.dateTime) - new Date(event.start.dateTime)).toBe(60 * 60 * 1000);
     expect(event.recurrence).toEqual([]);
     expect(event.attendees).toEqual([{ email: 'ada@example.com' }]);
-    expect(alert).toHaveBeenCalledWith('Action reminder successfully added to your Google Calendar!');
+    expect(screen.getByText('Action reminder successfully added to your Google Calendar!')).toBeInTheDocument();
   });
 
   test('[FE-02] recurring Google events: UNTIL in UTC, occurrence ends at the chosen end time', async () => {
     const trigger = googleOAuth.__googleLoginTrigger;
-    vi.spyOn(window, 'alert').mockImplementation(() => {});
     fetch
       .mockResolvedValueOnce({ json: () => Promise.resolve({ items: [{ id: 'c1', summary: 'Main', accessRole: 'owner' }] }) })
       .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({}) });
@@ -159,7 +158,6 @@ describe('ActionEditor', () => {
 
   test('Google Calendar failures are reported but the action is kept', async () => {
     const trigger = googleOAuth.__googleLoginTrigger;
-    const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
     vi.spyOn(console, 'log').mockImplementation(() => {});
     fetch
       .mockResolvedValueOnce({ json: () => Promise.resolve({ items: [{ id: 'c1', summary: 'Main', accessRole: 'owner' }] }) })
@@ -169,7 +167,7 @@ describe('ActionEditor', () => {
     userEvent.click(screen.getByLabelText('Add to my Google Calendar'));
     await act(async () => { trigger.options.onSuccess({ access_token: 'gat' }); await flushMicrotasks(); });
     await act(async () => { save(); await flushMicrotasks(); });
-    expect(alert).toHaveBeenCalledWith('Action reminder added successfully, but there was an error adding it to your Google Calendar.');
+    expect(screen.getByText('Action reminder added successfully, but there was an error adding it to your Google Calendar.')).toBeInTheDocument();
     expect(props.setOpen).toHaveBeenCalledWith(false);
   });
 
@@ -207,7 +205,7 @@ describe('ActionEditor', () => {
 describe('ActionsDisplay', () => {
   const renderDisplay = (overrides = {}) => {
     const props = { goal: GOAL, value: VALUE, actions: [], setOpen: vi.fn(), type: 'min', deleteAction: vi.fn(), updateAction: vi.fn(), addAction: vi.fn(), ...overrides };
-    render(<ActionsDisplay {...props} />);
+    render(<ActionsDisplay {...props} />, FEEDBACK);
     return props;
   };
 
@@ -238,16 +236,19 @@ describe('ActionsDisplay', () => {
     expect(screen.getByText('Add action reminder')).toBeInTheDocument();
   });
 
-  test('delete after confirmation, errors are shown', () => {
-    vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValue(true);
+  test('delete after confirmation, errors are shown', async () => {
     const props = renderDisplay({ actions: [ACTION] });
     props.deleteAction.mockImplementation((u, id, t, ok, err) => err({ message: 'gone' }));
     const btn = document.querySelector('.cs-icon-trash').closest('button');
     userEvent.click(btn);
+    userEvent.click(await screen.findByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Delete action?' })).toBeNull());
     expect(props.deleteAction).not.toHaveBeenCalled();
     userEvent.click(btn);
-    expect(props.deleteAction).toHaveBeenCalledWith('u1', 'a1', 'jwt-token', expect.any(Function), expect.any(Function));
-    expect(screen.getByText('gone')).toBeInTheDocument();
+    expect(await screen.findByText(/"Call mom" and its reminders/)).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    await waitFor(() => expect(props.deleteAction).toHaveBeenCalledWith('u1', 'a1', 'jwt-token', expect.any(Function), expect.any(Function)));
+    expect(await screen.findByText('gone')).toBeInTheDocument();
   });
 
   test('close', () => {

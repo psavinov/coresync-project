@@ -16,6 +16,7 @@ import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import { CORESYNC_URL } from "../util/constants/common";
 import DialogShell from "../components/common/DialogShell";
 import Icon from '../components/common/Icon';
+import { useToast } from '../components/feedback/FeedbackProvider';
 
 const addGoogleCalendarEvent = (accessToken, calendarId, event, sendNotification, successCallback, errorCallback) => {
   fetch(`https://www.googleapis.com/calendar/v3/calendars/${calendarId}/events?sendUpdates=${sendNotification ? "all" : "none"}`, {
@@ -78,6 +79,7 @@ export function normalizeRepeatRule(rule) {
 
 function ActionEditor({value, goal, setOpen, type, addAction, updateAction, action }) {
   const { profile } = useAuth();
+  const toast = useToast();
 
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -198,12 +200,12 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
         addGoogleCalendarEvent(
           accessToken, calendarId, event, sendNotification,
           () => {
-            alert("Action reminder successfully added to your Google Calendar!");
+            toast.success("Action reminder successfully added to your Google Calendar!");
             setLoading(false);
             setOpen(false);
           },
           () => {
-            alert("Action reminder added successfully, but there was an error adding it to your Google Calendar.");
+            toast.warning("Action reminder added successfully, but there was an error adding it to your Google Calendar.");
             setLoading(false);
             setOpen(false);
           }

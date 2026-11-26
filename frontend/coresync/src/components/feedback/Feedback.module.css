@@ -1,0 +1,102 @@
+/* Toasts (I-04.04). Bottom-centre on phones (above the tab bar), bottom-right from `lg` up. */
+.toast-region {
+  position: fixed;
+  right: var(--cs-space-3);
+  bottom: calc(64px + env(safe-area-inset-bottom, 0px) + var(--cs-space-3));
+  left: var(--cs-space-3);
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--cs-space-2);
+  pointer-events: none;
+}
+
+@media (min-width: 992px) {
+  .toast-region {
+    bottom: var(--cs-space-4);
+    left: auto;
+    align-items: flex-end;
+  }
+}
+
+.toast-stack {
+  display: contents;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cs-space-2);
+  width: min(100%, 24rem);
+  padding: var(--cs-space-2) var(--cs-space-2) var(--cs-space-2) var(--cs-space-3);
+  border: 1px solid var(--cs-border);
+  border-left: 4px solid var(--toast-accent, var(--cs-info));
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface);
+  color: var(--cs-text);
+  box-shadow: var(--cs-shadow-lg);
+  pointer-events: auto;
+}
+
+.toast[data-variant="success"] {
+  --toast-accent: var(--cs-success);
+}
+
+.toast[data-variant="warning"] {
+  --toast-accent: var(--cs-warning-text);
+}
+
+.toast[data-variant="danger"] {
+  --toast-accent: var(--cs-danger);
+}
+
+.toast-icon {
+  flex: none;
+  margin-top: 12px;
+  color: var(--toast-accent, var(--cs-info));
+  font-size: 1.25rem;
+}
+
+.toast-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 0;
+}
+
+.toast-message,
+.toast-meta {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.toast-meta {
+  margin-top: var(--cs-space-1);
+  font-size: var(--cs-text-sm);
+  color: var(--cs-text-muted);
+}
+
+.toast-action,
+.toast-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--cs-space-2);
+  border: 0;
+  border-radius: var(--cs-radius-sm);
+  background: transparent;
+  color: var(--cs-text);
+}
+
+.toast-action {
+  color: var(--cs-primary);
+  font-weight: 600;
+}
+
+.toast-action:hover,
+.toast-close:hover {
+  background: var(--cs-surface-2);
+}

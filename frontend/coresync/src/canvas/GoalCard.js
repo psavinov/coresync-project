@@ -20,6 +20,7 @@ import Icon from '../components/common/Icon';
 import styles from './canvas.module.css';
 import { useTheme } from '../theme/ThemeContext';
 import { valueColorVars } from '../theme/valuePalette';
+import { useConfirm, useToast } from '../components/feedback/FeedbackProvider';
 
 
 function ExpandChildren({ eventKey }) {
@@ -40,6 +41,8 @@ function ExpandChildren({ eventKey }) {
 
 function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, updateGoal, selectedGoal, deleteGoal, actions, addAction, updateAction, deleteAction, hideAchieved = false}) {
     const { profile } = useAuth();
+    const confirm = useConfirm();
+    const toast = useToast();
     const { getGoals } = useCanvas();
 
     const [openEditGoal, setOpenEditGoal] = useState(false);
@@ -56,30 +59,31 @@ function GoalCard ({ value, goal, childGoals, goals, setSelectedGoal, addGoal, u
         setOpenEditGoal(true);
     }
 
-    const handleDelete = () => {
-        if (window.confirm(`Are you sure you want to delete '${goal.title}' goal?`)) {
-            deleteGoal(profile?._id, goal._id, profile?.token, () => setSelectedGoal(null), (error) => {
-                window.alert(error.message || "An error occurred while deleting the goal.")
-            });
-        }
-      };
+    const handleDelete = async () => {
+        const ok = await confirm({
+            title: `Delete '${goal.title}'?`,
+            message: 'This goal will be removed from your CoreSync.',
+            confirmLabel: 'Delete',
+            danger: true,
+        });
+        if (!ok) return;
+        deleteGoal(profile?._id, goal._id, profile?.token, () => setSelectedGoal(null),
+            (error) => toast.error(error, 'An error occurred while deleting the goal.'));
+    };
 
-    const handleSwitchAchieved = () => {
-        const statusText = goal.achieved ?
-            `Goal '${goal.title}' has children goals, do you want to mark them as not achieved as well?` :
-            `Goal '${goal.title}' has children goals, do you want to mark them as achieved as well?`;
-
-        let update_children = false;
-
-        if (childGoals.length && window.confirm(statusText)) {
-            update_children = true;
-        }
+    const handleSwitchAchieved = async () => {
+        const state = goal.achieved ? 'not achieved' : 'achieved';
+        // Not destructive: "No" (or closing the dialog) still updates this goal, just not its children.
+        const update_children = childGoals.length > 0 && await confirm({
+            title: `Mark child goals as ${state} too?`,
+            message: `Goal '${goal.title}' has children goals, do you want to mark them as ${state} as well?`,
+            confirmLabel: 'Yes, all of them',
+            cancelLabel: 'Only this goal',
+        });
 
         updateGoal(profile?._id, goal._id, {achieved: !goal.achieved, update_children}, profile?.token, () => {
             getGoals(profile?._id, profile?.token, () => {}, (error) => {});
-        }, (error) => {
-            window.alert(error.message || "An error occurred while updating the goal.")
-        });
+        }, (error) => toast.error(error, 'An error occurred while updating the goal.'));
     };
 
     const [openActionEditor, setOpenActionEditor] = useState(false);

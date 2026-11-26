@@ -14,6 +14,7 @@ import Logo from './common/Logo';
 import ThemeSwitcher from '../theme/ThemeSwitcher';
 import styles from './Header.module.css';
 import { HEADER_NAV } from './shell/navItems';
+import { useConfirm } from './feedback/FeedbackProvider';
 
 const DAY_CHECK_INTERVAL = 60 * 1000;
 
@@ -74,6 +75,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   const { scrollToElement, scrollRef, setTargetRef } = useScroll();
   const { profile, initializing, login, signup } = useAuth();
   const inRouter = useInRouterContext();
+  const confirm = useConfirm();
   const [localOpenSettings, setLocalOpenSettings] = useState(false);
   // Under the router /settings shows the dialog (I-04.01); standalone the header keeps it local.
   const setOpenSettings = useCallback((open) => {
@@ -176,8 +178,14 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
     setNotificationModeAPICall(profile._id, notification._id, 1, profile.token, () => removeNotification(notification), () => {});
   };
 
-  const handleStopNotification = (notification) => {
-    if (window.confirm(`Are you sure you do not want to get any notifications for the "${notification.summary}" action?`)) {
+  const handleStopNotification = async (notification) => {
+    const ok = await confirm({
+      title: 'Stop these notifications?',
+      message: `You won't get any more notifications for the "${notification.summary}" action.`,
+      confirmLabel: 'Stop notifications',
+      danger: true,
+    });
+    if (ok) {
       setNotificationModeAPICall(profile._id, notification._id, 2, profile.token, () => removeNotification(notification), () => {});
     }
   };

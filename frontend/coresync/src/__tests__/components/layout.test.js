@@ -10,6 +10,7 @@ import { ScrollProvider } from '../../context/ScrollContext';
 import { useAuth } from '../../context/AuthContext';
 import * as notificationApi from '../../util/api/notification.api';
 import { PROFILE } from '../../test-utils';
+import { FEEDBACK } from '../../test-utils/feedback';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../../util/api/notification.api');
@@ -20,7 +21,7 @@ beforeEach(() => {
   useAuth.mockImplementation(() => auth);
 });
 
-const withScroll = (ui) => render(<ScrollProvider>{ui}</ScrollProvider>);
+const withScroll = (ui) => render(<ScrollProvider>{ui}</ScrollProvider>, FEEDBACK);
 
 describe('static sections', () => {
   test('About renders its copy', () => {
@@ -189,21 +190,23 @@ describe('Header', () => {
     });
 
     test('stops a notification after confirmation', async () => {
-      vi.spyOn(window, 'confirm').mockReturnValue(true);
       notificationApi.setNotificationModeAPICall.mockImplementation((u, a, mode, t, ok) => ok({}));
       const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
       userEvent.click(container.querySelector('.cs-icon-bell'));
       await screen.findByText('Gym');
       userEvent.click(document.querySelectorAll('.cs-icon-bell-off')[1]);
-      expect(notificationApi.setNotificationModeAPICall).toHaveBeenCalledWith('u1', 'a2', 2, 'jwt-token', expect.any(Function), expect.any(Function));
+      expect(await screen.findByText(/notifications for the "Gym" action/)).toBeInTheDocument();
+      userEvent.click(screen.getByRole('button', { name: 'Stop notifications' }));
+      await waitFor(() => expect(notificationApi.setNotificationModeAPICall).toHaveBeenCalledWith('u1', 'a2', 2, 'jwt-token', expect.any(Function), expect.any(Function)));
     });
 
     test('does not stop a notification when not confirmed', async () => {
-      vi.spyOn(window, 'confirm').mockReturnValue(false);
       const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
       userEvent.click(container.querySelector('.cs-icon-bell'));
       await screen.findByText('Gym');
       userEvent.click(document.querySelectorAll('.cs-icon-bell-off')[1]);
+      userEvent.click(await screen.findByRole('button', { name: 'Cancel' }));
+      await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Stop these notifications?' })).toBeNull());
       expect(notificationApi.setNotificationModeAPICall).not.toHaveBeenCalled();
     });
 

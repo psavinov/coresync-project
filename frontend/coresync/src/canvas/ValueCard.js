@@ -10,19 +10,26 @@ import Icon from '../components/common/Icon';
 import styles from './canvas.module.css';
 import { useTheme } from '../theme/ThemeContext';
 import { valueColorVars } from '../theme/valuePalette';
+import { useConfirm, useToast } from '../components/feedback/FeedbackProvider';
 
 
 const ValueCard = memo(function ValueCard({value, selectedValue, setSelectedValue, updateValue, deleteValue, setOpenGoals, goalsCount, defaultValue, coordinates}) {
   const [openEditValue, setOpenEditValue] = useState(false);
   const { profile } = useAuth();
+  const confirm = useConfirm();
+  const toast = useToast();
 
-  const handleDelete = useCallback(() => {
-    if (window.confirm(`Are you sure you want to delete '${value.title}' value?`)) {
-      deleteValue(profile._id, value._id, profile.token, () => setSelectedValue(null), (error) => {
-        window.alert(error.message || "An error occurred while deleting the value.");
-      });
-    }
-  }, [value, profile, deleteValue, setSelectedValue]);
+  const handleDelete = useCallback(async () => {
+    const ok = await confirm({
+      title: `Delete '${value.title}'?`,
+      message: 'This value will be removed from your CoreSync.',
+      confirmLabel: 'Delete',
+      danger: true,
+    });
+    if (!ok) return;
+    deleteValue(profile._id, value._id, profile.token, () => setSelectedValue(null),
+      (error) => toast.error(error, 'An error occurred while deleting the value.'));
+  }, [value, profile, deleteValue, setSelectedValue, confirm, toast]);
 
   const handleOpenEditValue = useCallback(() => {
     setOpenEditValue(true);
