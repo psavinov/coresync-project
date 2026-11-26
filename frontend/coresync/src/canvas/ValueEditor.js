@@ -13,6 +13,7 @@ import Spinner from 'react-bootstrap/Spinner';
 import { useAuth } from "../context/AuthContext";
 import EditorSurface from "../components/common/EditorSurface";
 import FieldHelp from "../components/common/FieldHelp";
+import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/FormErrors";
 import Icon from '../components/common/Icon';
 
 function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelectedValue, updateValue}) {
@@ -25,6 +26,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
   const [errorMessage, setErrorMessage] = useState("");
 
   const handleSave = () => {
+    if (!validation.validate()) return;
     setLoading(true);
 
     const valueObject = selectedValue ? {
@@ -101,6 +103,18 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
     }
   }, [selectedDefaultValue]);
 
+  // I-04.12: inline validation. The title field is the catalogue search or the custom title input.
+  const titleField = (selectedValue || isCustom) ? 'customTitle' : 'defaultValuesInput';
+  const problems = [];
+  if (sameTitle) {
+    problems.push({ field: titleField, immediate: true, message: (selectedValue || isCustom)
+      ? 'You already have a value with the same title. Please use a different value title or update existing one.'
+      : 'You already have a value with the same title. Please choose a different value.' });
+  } else if (!title.trim()) {
+    problems.push({ field: titleField, message: isCustom ? 'Enter a title for your value.' : 'Choose a value from the catalogue.' });
+  }
+  const validation = useFieldErrors(problems);
+
   const filterByCallback = (option, props) => {
     return option.title.toLowerCase().indexOf(props.text.toLowerCase()) !== -1 ||
       option.description.toLowerCase().indexOf(props.text.toLowerCase()) !== -1;
@@ -119,6 +133,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
         <Modal.Title as="h2" id="value-editor-title" className="h4">{title || "New Value"}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
+        <ErrorSummary problems={validation.summary} />
         {errorMessage && (
           <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
               <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
@@ -142,9 +157,8 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
                   <Form.Group>
                     <Form.Label htmlFor="defaultValuesInput">Value</Form.Label>
                     <Typeahead
-                      inputProps={{ id: 'defaultValuesInput' }}
-                      aria-describedby="defaulValueHelpBlock"
-                      isInvalid={sameTitle}
+                      inputProps={{ id: 'defaultValuesInput', ...validation.fieldProps('defaultValuesInput', 'defaulValueHelpBlock') }}
+                      isInvalid={validation.invalid('defaultValuesInput')}
                       id="defaultValuesSelector"
                       filterBy={filterByCallback}
                       onChange={setSelectedDefaultValue}
@@ -161,11 +175,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
                         </div>
                       )}
                     />
-                    {sameTitle && (
-                      <Form.Control.Feedback className="text-justify d-block helper-text" type="invalid">
-                        You already have a value with the same title. Please choose a different value.
-                      </Form.Control.Feedback>
-                    )}
+                    <FieldError id={validation.errorId('defaultValuesInput')}>{validation.messageFor('defaultValuesInput')}</FieldError>
                     <FieldHelp id="defaulValueHelpBlock">
                       Choose a value from our default values catalog.Just start typing what's on your mind. If you can't find the value you are looking for, you can add your own value.
                     </FieldHelp>
@@ -179,18 +189,14 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
                   <Form.Control
                     type="text"
                     id="customTitle"
-                    isInvalid={sameTitle}
-                    aria-describedby="customTitleHelpBlock"
+                    isInvalid={validation.invalid('customTitle')}
+                    {...validation.fieldProps('customTitle', 'customTitleHelpBlock')}
                     placeholder="Enter your custom value title..."
                     value={title}
                     onChange={(event) => setTitle(event.target.value)}
                     readOnly={!!selectedValue}
                   />
-                  {sameTitle && (
-                    <Form.Control.Feedback className="text-justify d-block helper-text" type="invalid">
-                      You already have a value with the same title. Please use a different value title or update existing one.
-                    </Form.Control.Feedback>
-                  )}
+                  <FieldError id={validation.errorId('customTitle')}>{validation.messageFor('customTitle')}</FieldError>
                   <FieldHelp id="customTitleHelpBlock">
                     Enter the title of the value you want to add, typically one word should be enough. Make sure that it reflects the essence of the value and your feelings about it.
                   </FieldHelp>
@@ -222,7 +228,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
       </Modal.Body>
       <Modal.Footer>
         <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>Close</Button>
-        <Button variant="primary" onClick={handleSave} disabled={loading || sameTitle || !title.trim()}>Save</Button>
+        <Button variant="primary" onClick={handleSave} disabled={loading}>Save</Button>
       </Modal.Footer>
     </EditorSurface>
   );

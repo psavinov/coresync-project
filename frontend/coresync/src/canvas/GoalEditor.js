@@ -15,6 +15,7 @@ import DatePickerPopover from '../util/DatePickerPopover';
 import { useAuth } from "../context/AuthContext";
 import EditorSurface from "../components/common/EditorSurface";
 import FieldHelp from "../components/common/FieldHelp";
+import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/FormErrors";
 import Icon from '../components/common/Icon';
 
 function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSelectedGoal, updateGoal, parentGoalId}) {
@@ -33,6 +34,10 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
   const [mid, setMid] = useState(selectedGoal?.mid || "");
 
   const handleSave = () => {
+    if (!validation.validate()) {
+      setSection('details');   // the title lives on the first tab
+      return;
+    }
     setLoading(true);
 
     const goalObject = {
@@ -96,6 +101,12 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
     }
   }, [title, setSameTitle, currentGoals, selectedGoal, value._id]);
 
+  // I-04.12: inline validation.
+  const problems = sameTitle
+    ? [{ field: 'customTitle', immediate: true, message: 'You already have a goal with the same title. Please use a different goal title.' }]
+    : (!title.trim() ? [{ field: 'customTitle', message: 'Enter a title for your goal.' }] : []);
+  const validation = useFieldErrors(problems);
+
   const [openDatePicker, setOpenDatePicker] = useState(false);
 
 
@@ -123,6 +134,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
         <Modal.Title as="h2" id="goal-editor-title" className="h4 text-truncate">{title || "New Goal"}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
+        <ErrorSummary problems={validation.summary} />
         {errorMessage && (
           <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
               <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
@@ -145,17 +157,13 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                     <Form.Control
                       type="text"
                       id="customTitle"
-                      isInvalid={sameTitle}
-                      aria-describedby="customTitleHelpBlock"
+                      isInvalid={validation.invalid('customTitle')}
+                      {...validation.fieldProps('customTitle', 'customTitleHelpBlock')}
                       placeholder="Enter your goal here..."
                       value={title}
                       onChange={(event) => setTitle(event.target.value)}
                     />
-                    {sameTitle && (
-                      <Form.Control.Feedback className="text-justify d-block helper-text" type="invalid">
-                        You already have a goal with the same title. Please use a different goal title.
-                      </Form.Control.Feedback>
-                    )}
+                    <FieldError id={validation.errorId('customTitle')}>{validation.messageFor('customTitle')}</FieldError>
                     <FieldHelp id="customTitleHelpBlock">
                       Enter the title of the goal you want to add, typically one phrase should be enough. Make sure that it reflects the essence of the goal.
                     </FieldHelp>
@@ -264,7 +272,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
       </Modal.Body>
       <Modal.Footer>
         <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>Close</Button>
-        <Button variant="primary" onClick={handleSave} disabled={loading || sameTitle || !title.trim()}>Save</Button>
+        <Button variant="primary" onClick={handleSave} disabled={loading}>Save</Button>
       </Modal.Footer>
     </EditorSurface>
   );

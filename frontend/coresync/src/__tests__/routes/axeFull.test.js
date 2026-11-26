@@ -75,6 +75,28 @@ describe('axe: screens and dialogs (I-04.21)', () => {
     expect(await axeViolations()).toEqual([]);
   });
 
+  test('value editor with errors after a failed Save (I-04.12)', async () => {
+    await open('/app/values');
+    userEvent.click(screen.getByRole('button', { name: 'Add value' }));
+    await screen.findByText('New Value');
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Choose a value from the catalogue.');
+    // react-bootstrap-typeahead's combobox misses aria-controls while open: replaced by our own combobox in I-04.18.
+    expect(await axeViolations(document.body, { 'aria-required-attr': { enabled: false } })).toEqual([]);
+  });
+
+  test('action editor and actions list drawers', async () => {
+    await open('/app/values/v1');
+    await screen.findByText('Hide achieved goals');
+    userEvent.click(screen.getAllByRole('button', { name: 'Add minimum target reminder' })[0]);
+    await screen.findByRole('dialog', { name: 'Add action reminder' });
+    expect(await axeViolations()).toEqual([]);
+    userEvent.keyboard('{Escape}');
+    userEvent.click(screen.getAllByRole('button', { name: 'Show minimum target action reminders' })[0]);
+    await screen.findByRole('dialog', { name: 'Actions' });
+    expect(await axeViolations()).toEqual([]);
+  });
+
   test('report and settings', async () => {
     const { unmount } = await open('/app/report');
     await screen.findByText(/CoreSync Report for/);

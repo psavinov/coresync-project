@@ -69,16 +69,24 @@ describe('ActionEditor', () => {
     expect(props.addAction.mock.calls[0][1].repeat_rule).toBe('daily');
   });
 
-  test('Save requires a summary', () => {
-    renderEditor();
-    userEvent.clear(screen.getByDisplayValue('once a month'));
-    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+  test('Save requires a summary: inline error, announced summary, focus on the field (I-04.12)', async () => {
+    const { props } = renderEditor();
+    const summary = screen.getByDisplayValue('once a month');
+    userEvent.clear(summary);
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(props.addAction).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent('Describe the action.');
+    expect(summary).toHaveAttribute('aria-invalid', 'true');
+    expect(summary).toHaveAccessibleDescription(expect.stringContaining('Describe the action.'));
+    await waitFor(() => expect(summary).toHaveFocus());
   });
 
   test('repeating actions require an end date', () => {
-    renderEditor();
+    const { props } = renderEditor();
     userEvent.click(screen.getByLabelText('Repeat this action reminder'));
-    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(props.addAction).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent('Choose an end date for the repeating reminder.');
   });
 
   test('edit mode updates the existing action', () => {

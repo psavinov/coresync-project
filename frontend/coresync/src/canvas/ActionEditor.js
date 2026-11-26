@@ -16,6 +16,7 @@ import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import { CORESYNC_URL } from "../util/constants/common";
 import EditorSurface from "../components/common/EditorSurface";
 import FieldHelp from "../components/common/FieldHelp";
+import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/FormErrors";
 import Icon from '../components/common/Icon';
 import { useToast } from '../components/feedback/FeedbackProvider';
 
@@ -95,24 +96,19 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
   const [endDate, setEndDate] = useState(action ? toDate(action.end_date) : null);
   const [endDatePicker, setEndDatePicker] = useState(false);
   const [summary, setSummary] = useState(action ? action.summary : goal[type]);
-  const [missingField, setMissingField] = useState(true);
   const [startTime, setStartTime] = useState(timeOf(startDate));
   const [endTime, setEndTime] = useState(timeOf(endDate));
   const [addToGoogleCalendar, setAddToGoogleCalendar] = useState(action ? action.google : false);
 
-  useEffect(() => {
-    if (!summary || !startDate || !startTime) {
-      setMissingField(true);
-      return;
-    }
-
-    if (repeat && (!endDate || !endTime)) {
-      setMissingField(true);
-      return;
-    }
-
-    setMissingField(false);
-  }, [startDate, summary, repeat, endDate, repeatRule, startTime, endTime]);
+  // I-04.12: inline validation (was: Save disabled with no reason given).
+  const problems = [
+    !startDate && { field: 'startDate', message: 'Choose a date.' },
+    !startTime && { field: 'start-time', message: 'Choose a start time.' },
+    repeat && !endDate && { field: 'endDate', message: 'Choose an end date for the repeating reminder.' },
+    repeat && !endTime && { field: 'end-time', message: 'Choose an end time.' },
+    !(summary || '').trim() && { field: 'summary', message: 'Describe the action.' },
+  ].filter(Boolean);
+  const validation = useFieldErrors(problems);
 
   const startDatePopover = DatePickerPopover({
     show: startDatePicker,
@@ -137,6 +133,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
   });
 
   const handleSave = () => {
+    if (!validation.validate()) return;
     setLoading(true);
 
     // FE-01: date-fns never mutates, so the start keeps the chosen time.
@@ -278,6 +275,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
         <Modal.Title as="h2" id="action-editor-title" className="h4 text-truncate">{action ? action.summary : "Add action reminder"}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
+        <ErrorSummary problems={validation.summary} />
         {errorMessage && (
           <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
               <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
@@ -290,17 +288,21 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                 <label htmlFor="startDate" className="form-label">{repeat ? "Start date" : "Date"}</label>
                 <Col className="w-md-70 w-sm-50">
                   <OverlayTrigger trigger="click" placement="bottom" overlay={startDatePopover} show={startDatePicker}>
-                    <input id="startDate" type="text" className="form-control" placeholder="Date" value={formatDisplayDate(startDate || new Date())} onClick={() => setStartDatePicker(true)} readOnly={true}/>
+                    <input id="startDate" type="text" className="form-control" {...validation.fieldProps('startDate')} value={formatDisplayDate(startDate || new Date())} onClick={() => setStartDatePicker(true)} readOnly={true}/>
                   </OverlayTrigger>
+                  <FieldError id={validation.errorId('startDate')}>{validation.messageFor('startDate')}</FieldError>
                 </Col>
                 <Col className="w-md-30 w-sm-50 px-0">
                   <input
+                    id="start-time"
                     type="time"
                     aria-label="Start time"
-                    className="form-control"
+                    className={`form-control ${validation.invalid('start-time') ? 'is-invalid' : ''}`}
                     value={startTime}
                     onChange={(event) => setStartTime(event.target.value)}
+                    {...validation.fieldProps('start-time')}
                   />
+                  <FieldError id={validation.errorId('start-time')}>{validation.messageFor('start-time')}</FieldError>
                 </Col>
               </Col>
             </Row>
@@ -316,7 +318,8 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                 />
                 {repeat && (
                   <>
-                    <Form.Select className="mt-2" aria-label="Repeat" value={repeatRule} onChange={(event) => setRepeatRule(event.target.value)}>
+                    <Form.Label htmlFor="repeat-rule" className="mt-2 mb-1">Repeat</Form.Label>
+                    <Form.Select id="repeat-rule" value={repeatRule} onChange={(event) => setRepeatRule(event.target.value)}>
                       {Object.entries(RECURRENCE_RULES).map(([id, rule]) => (
                         <option key={id} value={id}>{rule.label}</option>
                       ))}
@@ -326,17 +329,21 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                       <label htmlFor="endDate" className="form-label mt-2">End date</label>
                       <Col className="w-md-70 w-sm-50">
                         <OverlayTrigger trigger="click" placement="bottom" overlay={endDatePopover} show={endDatePicker}>
-                          <input id="endDate" type="text" className="form-control mb-3" placeholder="End date" value={formatDisplayDate(endDate || new Date())} onClick={() => setEndDatePicker(true)} readOnly={true}/>
+                          <input id="endDate" type="text" className="form-control mb-3" {...validation.fieldProps('endDate')} value={formatDisplayDate(endDate || new Date())} onClick={() => setEndDatePicker(true)} readOnly={true}/>
                         </OverlayTrigger>
+                        <FieldError id={validation.errorId('endDate')}>{validation.messageFor('endDate')}</FieldError>
                       </Col>
                       <Col className="ps-0 w-md-30 w-sm-50">
                         <input
+                          id="end-time"
                           type="time"
                           aria-label="End time"
-                          className="form-control"
+                          className={`form-control ${validation.invalid('end-time') ? 'is-invalid' : ''}`}
                           value={endTime}
                           onChange={(event) => setEndTime(event.target.value)}
+                          {...validation.fieldProps('end-time')}
                         />
+                        <FieldError id={validation.errorId('end-time')}>{validation.messageFor('end-time')}</FieldError>
                       </Col>
                     </Row>
 
@@ -351,12 +358,14 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                     as="textarea"
                     rows={2}
                     id="summary"
-                    aria-describedby="summaryHelpBlock"
+                    isInvalid={validation.invalid('summary')}
+                    {...validation.fieldProps('summary', 'summaryHelpBlock')}
                     placeholder="Describe the action..."
                     value={summary}
                     onChange={(event) => setSummary(event.target.value)}
                     style={{resize: "none"}}
                   />
+                  <FieldError id={validation.errorId('summary')}>{validation.messageFor('summary')}</FieldError>
                   <FieldHelp id="summaryHelpBlock">
                     Please provide a short description of the action reminder. By default it includes your target criteria, but feel free to specify any details which you think are important for this action.
                   </FieldHelp>
@@ -380,7 +389,8 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
             {addToGoogleCalendar && accessToken && googleCalendars.length > 0 && (
               <Row>
                 <Col>
-                  <Form.Select aria-label="Google Calendar" onChange={(event) => setCalendarId(event.target.value)}>
+                  <Form.Label htmlFor="google-calendar" className="mb-1">Google Calendar</Form.Label>
+                  <Form.Select id="google-calendar" onChange={(event) => setCalendarId(event.target.value)}>
                     <option value="">Choose your calendar...</option>
                     {googleCalendars.map((calendar) => (
                       <option key={calendar.id} value={calendar.id}>{calendar.name}</option>
@@ -407,7 +417,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
       </Modal.Body>
       <Modal.Footer>
         <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>Close</Button>
-        <Button variant="primary" onClick={handleSave} disabled={loading || missingField}>Save</Button>
+        <Button variant="primary" onClick={handleSave} disabled={loading}>Save</Button>
       </Modal.Footer>
     </EditorSurface>
   );

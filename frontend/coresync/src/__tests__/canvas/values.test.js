@@ -176,13 +176,17 @@ describe('ValueEditor', () => {
     expect(props.addValue).toHaveBeenCalledWith('u1', expect.objectContaining({ title: 'Curiosity', custom: true, weight: 5 }), 'jwt-token', expect.any(Function), expect.any(Function));
   });
 
-  test('Save is disabled without a title and for duplicates', () => {
-    renderEditor({ currentValues: [VALUE] });
-    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+  test('Save without a title or with a duplicate shows why (I-04.12)', () => {
+    const props = renderEditor({ currentValues: [VALUE] });
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('Choose a value from the catalogue.');
+    expect(props.addValue).not.toHaveBeenCalled();
     userEvent.click(screen.getByText('Add your own'));
     userEvent.type(screen.getByPlaceholderText('Enter your custom value title...'), 'Family');
-    expect(screen.getByText(/You already have a value with the same title/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    expect(screen.getAllByText(/You already have a value with the same title/).length).toBeGreaterThan(0);
+    expect(screen.getByLabelText('Value')).toHaveAttribute('aria-invalid', 'true');
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(props.addValue).not.toHaveBeenCalled();
   });
 
   test('colour is chosen from the swatch picker (I-09.03)', () => {

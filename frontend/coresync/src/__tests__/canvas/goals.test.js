@@ -71,11 +71,24 @@ describe('GoalEditor', () => {
     expect(props.updateGoal.mock.calls[0][2]).toHaveProperty('deadline', null);
   });
 
-  test('duplicate title disables Save', () => {
-    renderEditor({ currentGoals: [GOAL] });
-    userEvent.type(screen.getByPlaceholderText('Enter your goal here...'), 'Weekly dinner');
-    expect(screen.getByText(/You already have a goal with the same title/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+  test('duplicate title shows while typing and blocks Save; an empty title shows after leaving the field (I-04.12)', () => {
+    const props = renderEditor({ currentGoals: [GOAL] });
+    const title = screen.getByLabelText('Goal');
+    userEvent.type(title, 'Weekly dinner');
+    expect(title).toHaveAccessibleDescription(expect.stringContaining('You already have a goal with the same title'));
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(props.addGoal).not.toHaveBeenCalled();
+  });
+
+  test('an empty title is reported once the field is left, not while typing (I-04.12)', () => {
+    renderEditor();
+    const title = screen.getByLabelText('Goal');
+    userEvent.type(title, 'x');
+    userEvent.clear(title);
+    expect(screen.queryByText('Enter a title for your goal.')).toBeNull();
+    fireEvent.blur(title);
+    expect(screen.getByText('Enter a title for your goal.')).toBeInTheDocument();
+    expect(title).toHaveAttribute('aria-invalid', 'true');
   });
 
   test('edit mode prefills and updates', () => {

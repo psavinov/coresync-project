@@ -128,7 +128,7 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
                 <Row className="my-3">
                   <Col className="pb-1 text-end">
                     <OverlayTrigger delay={200} overlay={<Tooltip id={`${goal._id}_add_act_tt`}>Add new action</Tooltip>}>
-                      <Button variant="light" size="sm" onClick={() => handleAddAction()}>
+                      <Button variant="light" size="sm" onClick={() => handleAddAction()} aria-label="Add new action">
                         <Icon name="calendar-plus" />
                       </Button>
                     </OverlayTrigger>
@@ -163,12 +163,12 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
                           }</td>
                           <td className={`text-center align-middle ${styles.actionsColumn}`}>
                             <OverlayTrigger delay={200} overlay={<Tooltip id={`${action._id}_edit_tt`}>Edit action</Tooltip>}>
-                              <Button className="me-1" variant="light" size="sm" onClick={() => handleEditAction(action)}>
+                              <Button className="me-1" variant="light" size="sm" onClick={() => handleEditAction(action)} aria-label={`Edit "${action.summary}"`}>
                                 <Icon name="edit" />
                               </Button>
                             </OverlayTrigger>
                             <OverlayTrigger delay={200} overlay={<Tooltip id={`${action._id}_delete_tt`}>Delete action</Tooltip>}>
-                              <Button variant="light" size="sm" onClick={() => handleDeleteAction(action)}>
+                              <Button variant="light" size="sm" onClick={() => handleDeleteAction(action)} aria-label={`Delete "${action.summary}"`}>
                                 <Icon name="trash" />
                               </Button>
                             </OverlayTrigger>
