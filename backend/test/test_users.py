@@ -152,3 +152,52 @@ def test_signup_rejects_password_based_on_email(client, db, captcha_ok):
     resp = client.post("/users", json={**SIGNUP, "email": "marisol.quintero@example.com",
                                        "password": "marisolquintero"})
     assert resp.status_code == 400
+
+
+# ------------------------------------------------------- Google sign-up (I-04.14)
+
+GOOGLE_SIGNUP = {"google_credential": "id-token", "agreed_with_terms": True, "subscribed_to_news": False,
+                 "altcha": "payload", "email": "spoofed@example.com", "password": "ignored-Pa55word"}
+
+
+@pytest.fixture
+def google_verified():
+    with mock.patch.object(user_controller.id_token, "verify_oauth2_token",
+                           return_value={"email": "Ada@Example.com", "email_verified": True, "name": "Ada L"}) as verify:
+        yield verify
+
+
+def test_google_signup_needs_no_password_and_trusts_only_the_token(client, db, captcha_ok, google_verified, outbox):
+    resp = client.post("/users", json=dict(GOOGLE_SIGNUP))
+    assert resp.status_code == 200
+    stored = db.users.find_one({"email": "ada@example.com"})
+    assert stored["source"] == "google" and stored["email_verified"] is True
+    assert stored.get("password") is None            # the client's password is ignored
+    assert stored["name"] == "Ada L"
+    assert db.users.find_one({"email": "spoofed@example.com"}) is None
+    assert google_verified.call_args.args[0] == "id-token"
+    assert body(resp)["token"]                       # signed in straight away
+    assert outbox == []                              # no verification email: Google verified the address
+
+
+def test_google_signup_still_requires_terms_and_bot_check(client, db, google_verified):
+    with mock.patch.object(user_controller, "check_human", return_value=None):
+        assert client.post("/users", json={**GOOGLE_SIGNUP, "agreed_with_terms": False}).status_code == 400
+    assert client.post("/users", json={**GOOGLE_SIGNUP, "altcha": ""}).status_code == 400
+    assert db.users.count_documents({}) == 0
+
+
+def test_google_signup_rejects_bad_or_unverified_tokens(client, db, captcha_ok):
+    with mock.patch.object(user_controller.id_token, "verify_oauth2_token", side_effect=ValueError("bad")):
+        assert client.post("/users", json=dict(GOOGLE_SIGNUP)).status_code == 401
+    with mock.patch.object(user_controller.id_token, "verify_oauth2_token",
+                           return_value={"email": "x@example.com", "email_verified": False}):
+        assert client.post("/users", json=dict(GOOGLE_SIGNUP)).status_code == 401
+    assert client.post("/users", json={**GOOGLE_SIGNUP, "google_credential": ""}).status_code == 400
+    assert db.users.count_documents({}) == 0
+
+
+def test_google_signup_with_an_existing_email_is_refused(client, db, captcha_ok, google_verified, user):
+    db.users.update_one({"_id": "u1"}, {"$set": {"email": "ada@example.com"}})
+    resp = client.post("/users", json=dict(GOOGLE_SIGNUP))
+    assert resp.status_code == 400 and "already exists" in body(resp)["message"]

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Modal from 'react-bootstrap/Modal';
 import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
@@ -9,7 +9,7 @@ import DatePickerPopover from '../util/DatePickerPopover';
 import Form from 'react-bootstrap/Form';
 import BotCheck, { Honeypot } from './common/BotCheck';
 import { useAuth } from '../context/AuthContext';
-import { useGoogleLogin } from '@react-oauth/google';
+import { GoogleLogin } from '@react-oauth/google';
 import DialogShell from './common/DialogShell';
 import PasswordStrengthMeter from './common/PasswordStrengthMeter';
 import { clickable } from '../util/a11y';
@@ -17,38 +17,22 @@ import Icon from './common/Icon';
 import { useTheme } from '../theme/ThemeContext';
 
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+/** Name and email from a Google ID token, for display only (the server verifies the token itself). */
+export function googleIdentity(credential) {
+  try {
+    const payload = credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const data = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(payload), (c) => c.charCodeAt(0))));
+    return { name: data.name || '', email: data.email || '' };
+  } catch {
+    return { name: '', email: '' };
+  }
+}
 export const MIN_PASSWORD_LENGTH = 8;
 
 function Signup ({ setOpenSignup, signup }) {
-  const { preference: themePreference } = useTheme();
+  const { preference: themePreference, resolved: resolvedTheme } = useTheme();
   const { setProfile } = useAuth();
-
-  const googleLogin = useGoogleLogin({
-    flow: 'implicit',
-    onSuccess: (tokenResponse) => {
-      setLoading(true);
-      fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-        headers: {
-          Authorization: `Bearer ${tokenResponse.access_token}`,
-        },
-      })
-      .then((response) => response.json())
-      .then((data) => {
-        setLoading(false);
-        setEmail(data.email);
-        setName(data.name);
-      })
-      .catch((error) => {
-        setLoading(false);
-        setGoogle(false);
-        setErrorMessage("Unable to signup with Google, please try again later.");
-      });
-    },
-    onError: () => {
-      setGoogle(false);
-      setErrorMessage("Unable to signup with Google, please try again later.");
-    }
-  });
 
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
@@ -60,13 +44,11 @@ function Signup ({ setOpenSignup, signup }) {
   const [botCheckPayload, setBotCheckPayload] = useState('');
   const [website, setWebsite] = useState('');
   const [openDatePicker, setOpenDatePicker] = useState(false);
-  const [google, setGoogle] = useState(false);
-
-  useEffect(() => {
-    if (google) {
-      googleLogin();
-    }
-  }, [google, googleLogin]);
+  // I-04.14: a Google ID token replaces name, email and password; the server reads them from the token.
+  const [googleCredential, setGoogleCredential] = useState(null);
+  const google = !!googleCredential;
+  const googleUser = google ? googleIdentity(googleCredential) : null;
+  const googleTheme = resolvedTheme === 'dark' ? 'filled_black' : 'outline';
 
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -81,22 +63,22 @@ function Signup ({ setOpenSignup, signup }) {
   });
 
   const handleSignup = () => {
-    if (!name.trim()) {
+    if (!google && !name.trim()) {
       setErrorMessage("Please enter your name.");
       return;
     }
 
-    if (!EMAIL_PATTERN.test(email.trim())) {
+    if (!google && !EMAIL_PATTERN.test(email.trim())) {
       setErrorMessage("Please enter a valid email address.");
       return;
     }
 
-    if (password.length < MIN_PASSWORD_LENGTH) {
+    if (!google && password.length < MIN_PASSWORD_LENGTH) {
       setErrorMessage(`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`);
       return;
     }
 
-    if (password !== confirmPassword) {
+    if (!google && password !== confirmPassword) {
       setErrorMessage("Passwords do not match.");
       return;
     }
@@ -114,9 +96,7 @@ function Signup ({ setOpenSignup, signup }) {
     setLoading(true);
 
     signup({
-      name: name.trim(),
-      email: email.trim(),
-      password,
+      ...(google ? { google_credential: googleCredential } : { name: name.trim(), email: email.trim(), password }),
       // Optional: never default to today (FE-10). The server decides `source`.
       date_of_birth: toApiDate(dateOfBirth),
       agreed_with_terms: agreeWithTerms,
@@ -157,23 +137,37 @@ function Signup ({ setOpenSignup, signup }) {
                 <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
             </Alert>
             )}
-            <Form.Check // prettier-ignore
-              type="switch"
-              id="google-switch"
-              className="mb-2"
-              checked={google}
-              label="Use Google account to signup"
-              onChange={(event) => setGoogle(event.target.checked)}
-            />
-            <label htmlFor="name" className="form-label">Name</label>
-            <input id="name" type="text" className="form-control my-2 login-control" placeholder="Name" value={name} onChange={(event) => setName(event.target.value)} autoFocus disabled={google}/>
-            <label htmlFor="email" className="form-label">Email</label>
-            <input id="email" type="email" className="form-control my-2 login-control" placeholder="Email" value={email} onChange={(event) => setEmail(event.target.value)} disabled={google}/>
-            <label htmlFor="password" className="form-label">Password</label>
-            <input id="password" type="password" autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} className="form-control my-2 login-control" placeholder="Password" aria-describedby="password-strength" value={password} onChange={(event) => setPassword(event.target.value)} />
-            <PasswordStrengthMeter password={password} userInputs={[name, email]} />
-            <label htmlFor="confirmPassword" className="form-label">Confirm password</label>
-            <input id="confirmPassword" type="password" autoComplete="new-password" className="form-control my-2 login-control" placeholder="Confirm password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} />
+            {google ? (
+              <div className="alert alert-info d-flex align-items-start gap-2" role="status">
+                <Icon name="check" className="mt-1" />
+                <div>
+                  <div>Signing up with Google{googleUser.email ? ` as ${googleUser.name || googleUser.email}` : ''}{googleUser.name && googleUser.email ? ` (${googleUser.email})` : ''}. No password needed.</div>
+                  <button type="button" className="btn btn-link p-0" onClick={() => setGoogleCredential(null)}>Use email and password instead</button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="d-flex justify-content-center social-login my-2">
+                  <GoogleLogin
+                    key={googleTheme}
+                    theme={googleTheme}
+                    text="signup_with"
+                    onSuccess={(response) => { setErrorMessage(''); setGoogleCredential(response.credential); }}
+                    onError={() => setErrorMessage("Unable to sign up with Google, please try again later.")}
+                  />
+                </div>
+                <p className="text-center text-muted small my-2">or sign up with email</p>
+                <label htmlFor="name" className="form-label">Name</label>
+                <input id="name" type="text" className="form-control my-2 login-control" placeholder="Name" value={name} onChange={(event) => setName(event.target.value)} autoFocus />
+                <label htmlFor="email" className="form-label">Email</label>
+                <input id="email" type="email" className="form-control my-2 login-control" placeholder="Email" value={email} onChange={(event) => setEmail(event.target.value)} />
+                <label htmlFor="password" className="form-label">Password</label>
+                <input id="password" type="password" autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} className="form-control my-2 login-control" placeholder="Password" aria-describedby="password-strength" value={password} onChange={(event) => setPassword(event.target.value)} />
+                <PasswordStrengthMeter password={password} userInputs={[name, email]} />
+                <label htmlFor="confirmPassword" className="form-label">Confirm password</label>
+                <input id="confirmPassword" type="password" autoComplete="new-password" className="form-control my-2 login-control" placeholder="Confirm password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} />
+              </>
+            )}
             <label htmlFor="dob" className="form-label">Date of birth</label>
             <OverlayTrigger trigger="click" placement="bottom" overlay={dobPopover} show={openDatePicker}>
               <input id="dob" type="text" className="form-control mb-2" placeholder="Date of birth (optional)" value={formatIsoDay(dateOfBirth)} onClick={() => setOpenDatePicker(true)} readOnly={true}/>

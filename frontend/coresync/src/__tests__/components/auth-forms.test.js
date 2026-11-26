@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Login from '../../components/Login';
-import Signup from '../../components/Signup';
+import Signup, { googleIdentity } from '../../components/Signup';
 import { useAuth } from '../../context/AuthContext';
 import { PROFILE } from '../../test-utils';
 import * as googleOAuth from '@react-oauth/google'; // mocked in setupTests.js
@@ -178,15 +178,40 @@ describe('Signup', () => {
     expect(setOpenSignup).toHaveBeenCalledWith(false, true);
   });
 
-  test('Google switch prefills name and email from Google', async () => {
-    const google = googleOAuth.__googleLoginTrigger;
-    fetch.mockResolvedValue({ json: () => Promise.resolve({ email: 'g@example.com', name: 'G User' }) });
+  test('Google sign-up skips name, email and password and sends only the ID token (I-04.14)', () => {
+    const { signup } = renderSignup();
+    userEvent.click(screen.getByText('Google success'));
+    expect(screen.getByText(/Signing up with Google/)).toHaveTextContent('No password needed.');
+    expect(screen.queryByLabelText('Password')).toBeNull();
+    expect(screen.queryByLabelText('Confirm password')).toBeNull();
+    expect(screen.queryByLabelText('Email')).toBeNull();
+    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    expect(signup).not.toHaveBeenCalled();            // terms and bot check are still required
+    expect(screen.getByText('You must agree with terms and conditions.')).toBeInTheDocument();
+    userEvent.click(screen.getByLabelText('I agree to the Terms of service and Privacy policy'));
+    userEvent.click(screen.getByText('I am not a robot'));
+    userEvent.click(screen.getByRole('button', { name: 'Signup' }));
+    const payload = signup.mock.calls[0][0];
+    expect(payload.google_credential).toBe('google-credential');
+    expect(payload).not.toHaveProperty('password');
+    expect(payload).not.toHaveProperty('email');
+  });
+
+  test('Google sign-up can be undone, and a widget failure is shown', () => {
     renderSignup();
-    userEvent.click(screen.getByLabelText('Use Google account to signup'));
-    expect(google).toHaveBeenCalled();
-    google.options.onSuccess({ access_token: 'at' });
-    expect(await screen.findByDisplayValue('g@example.com')).toBeDisabled();
-    expect(fetch).toHaveBeenCalledWith('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer at' } });
+    userEvent.click(screen.getByText('Google failure'));
+    expect(screen.getByText('Unable to sign up with Google, please try again later.')).toBeInTheDocument();
+    userEvent.click(screen.getByText('Google success'));
+    userEvent.click(screen.getByRole('button', { name: 'Use email and password instead' }));
+    expect(screen.getByLabelText('Password')).toBeInTheDocument();
+  });
+
+  test('googleIdentity reads name and email from an ID token, and survives junk', () => {
+    // A real JWT payload: UTF-8 JSON, base64url without padding.
+    const utf8 = String.fromCharCode(...new TextEncoder().encode(JSON.stringify({ name: 'Zo\u00eb', email: 'z@example.com' })));
+    const payload = btoa(utf8).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+    expect(googleIdentity(`h.${payload}.s`)).toEqual({ name: 'Zo\u00eb', email: 'z@example.com' });
+    expect(googleIdentity('not-a-jwt')).toEqual({ name: '', email: '' });
   });
 
   test('[FE-10] does not send today as date of birth when the user left it empty', () => {

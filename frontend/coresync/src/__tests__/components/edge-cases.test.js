@@ -7,7 +7,6 @@ import CanvasToolbar from '../../canvas/CanvasToolbar';
 import { useAuth } from '../../context/AuthContext';
 import * as valueApi from '../../util/api/value.api';
 import { GOAL, PROFILE, VALUE } from '../../test-utils';
-import * as googleOAuth from '@react-oauth/google'; // mocked in setupTests.js
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../../util/api/value.api');
@@ -30,23 +29,6 @@ test('Main: login modal can switch back to signup and close', () => {
 });
 
 describe('Signup edge cases', () => {
-  const google = () => googleOAuth.__googleLoginTrigger;
-
-  test('Google popup failure resets the switch', () => {
-    render(<Signup setOpenSignup={vi.fn()} signup={vi.fn()} />);
-    userEvent.click(screen.getByLabelText('Use Google account to signup'));
-    act(() => google().options.onError());
-    expect(screen.getByText('Unable to signup with Google, please try again later.')).toBeInTheDocument();
-    expect(screen.getByLabelText('Use Google account to signup')).not.toBeChecked();
-  });
-
-  test('Google userinfo failure resets the switch', async () => {
-    fetch.mockRejectedValue(new Error('offline'));
-    render(<Signup setOpenSignup={vi.fn()} signup={vi.fn()} />);
-    userEvent.click(screen.getByLabelText('Use Google account to signup'));
-    await act(async () => { google().options.onSuccess({ access_token: 'x' }); await Promise.resolve(); await Promise.resolve(); });
-    expect(screen.getByText('Unable to signup with Google, please try again later.')).toBeInTheDocument();
-  });
 
   test('date of birth can be picked and is sent', () => {
     const signup = vi.fn();

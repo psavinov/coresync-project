@@ -19,6 +19,9 @@ from auth.consents import record_consent, record_signup_consents
 from util.rate_limit import rate_limit
 from util.bot_protection import FAILURE_MESSAGE, check_human
 from util.users import find_user_by_email, normalize_email
+from flask import current_app
+from google.auth.transport import requests as google_requests
+from google.oauth2 import id_token
 
 bp = Blueprint("user", __name__)
 
@@ -38,22 +41,37 @@ def create_user():
         return error(400, FAILURE_MESSAGE)
 
     user_json = {k: body[k] for k in SIGNUP_FIELDS if k in body}
+
+    # I-04.14: signing up with Google needs no password; email and name come from the verified ID token.
+    google_user = None
+    if body.get("google_credential") is not None:
+        google_user, problem = verify_google_signup(body.get("google_credential"))
+        if problem:
+            return problem
+        user_json["email"] = google_user["email"]
+        user_json["name"] = (google_user.get("name") or user_json.get("name") or "").strip() or google_user["email"].split("@")[0]
+        user_json.pop("password", None)
+
     user_json["email"] = normalize_email(user_json.get("email"))
     if find_user_by_email(user_json["email"]):
         return error(400, EMAIL_TAKEN)
 
-    password = user_json.get("password")
-    if not isinstance(password, str) or not password:
-        return error(400, "Password is required.")
-    problem = password_problem(password, (user_json.get("name"), user_json.get("email")))
-    if problem:
-        return error(400, problem)
+    if google_user is None:
+        password = user_json.get("password")
+        if not isinstance(password, str) or not password:
+            return error(400, "Password is required.")
+        problem = password_problem(password, (user_json.get("name"), user_json.get("email")))
+        if problem:
+            return error(400, problem)
     if user_json.get("agreed_with_terms") is not True:
         return error(400, "You must agree with terms and conditions.")
 
-    user_json["password"] = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
     # The source is decided by how the user authenticates, never by the client (BE-15).
-    user_json.update(source="CORESYNC", email_verified=False, token_version=0)
+    if google_user is None:
+        user_json["password"] = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+        user_json.update(source="CORESYNC", email_verified=False, token_version=0)
+    else:
+        user_json.update(source="google", email_verified=True, token_version=0)
 
     user = User(**user_json)
     user_bson = user.to_bson()
@@ -65,9 +83,10 @@ def create_user():
 
     record_signup_consents(user.id, user_bson.get("subscribed_to_news"))   # I-13.10
     user_bson = get_db().users.find_one({"_id": user.id})
-    send_verification_email(user_bson)
+    if google_user is None:
+        send_verification_email(user_bson)   # Google already verified the address
     remember_device(user.id)                 # the sign-up device is known, not "new"
-    track("user_signed_up", {"method": "password"}, user_id=user.id, locale=user_bson.get("language"))
+    track("user_signed_up", {"method": "google" if google_user else "password"}, user_id=user.id, locale=user_bson.get("language"))
     session = create_session(user_bson)
     user.token = issue_token(user_bson, session_id=session["_id"])
     return user_json_with_flags(user, user_bson)
@@ -118,3 +137,16 @@ def delete_user(user_id):
     revoke_all_sessions(user_id)
 
     return User(**removed).to_json()
+
+
+def verify_google_signup(credential):
+    """(google_user, None) for a valid Google ID token with a verified email, else (None, error response)."""
+    if not isinstance(credential, str) or not credential:
+        return None, error(400, "Google credential is required.")
+    try:
+        google_user = id_token.verify_oauth2_token(credential, google_requests.Request(), current_app.config["google_client_id"])
+    except ValueError:
+        return None, error(401, "Invalid Google credential.")
+    if not google_user.get("email_verified") or not google_user.get("email"):
+        return None, error(401, "Google account email is not verified.")
+    return google_user, None
