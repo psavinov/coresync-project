@@ -3,10 +3,6 @@ import GoalsDisplay from "./GoalsDisplay";
 import CanvasToolbar from "./CanvasToolbar";
 import { useEffect, useState, useMemo, useCallback, useRef, memo } from 'react';
 import { useAuth } from "../context/AuthContext";
-import { useWindowSize } from "@uidotdev/usehooks";
-import { calculateNodeCoordinates } from "../util/positionUtil";
-import { getDefaultValuesAPICall } from "../util/api/value.api";
-import ValuesDisplay from "./ValuesDisplay";
 import ValuesGrid from "./ValuesGrid";
 import GoalTree from "./GoalTree";
 import GoalDetail from "./GoalDetail";
@@ -34,7 +30,7 @@ export function catalogueEntryFor(value, catalogue) {
 }
 
 const MyCoreSync = memo(function MyCoreSync({
-  setOpenCanvas, routeValueId, routeGoalId, onOpenGoals, reportOpen, onReportOpenChange, reservedWidth = 0, addRequest, grid = false, tree = false, today = false, onAdd,
+  setOpenCanvas, routeValueId, routeGoalId, onOpenGoals, reportOpen, onReportOpenChange, addRequest, grid = false, tree = false, today = false, onAdd,
 }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
@@ -46,18 +42,6 @@ const MyCoreSync = memo(function MyCoreSync({
     getActions, addAction, updateAction, deleteAction
   } = useCanvas();
 
-  const [defaultValues, setDefaultValues] = useState([]);
-
-  useEffect(() => {
-    getDefaultValuesAPICall(
-      (response) => {
-        setDefaultValues(response);
-      },
-      () => {}
-    );
-  }, []);
-
-  const [displayValues, setDisplayValues] = useState([]);
   const [selectedValue, setSelectedValue] = useState(null);
   const [selectedGoal, setSelectedGoal] = useState(null);
   const [localOpenGoals, setLocalOpenGoals] = useState(false);
@@ -67,9 +51,6 @@ const MyCoreSync = memo(function MyCoreSync({
   const openGoals = routed ? !!routedValueId : localOpenGoals;
   const selectedValueRef = useRef(null);
 
-  const windowSize = useWindowSize();
-  // The desktop values sidebar (I-04.02) takes part of the window.
-  const canvasWidth = windowSize.width ? Math.max(1, windowSize.width - reservedWidth) : windowSize.width;
   const [loadError, setLoadError] = useState("");
 
   // Load once per user; token refreshes don't need a reload (FE-07: failures are shown).
@@ -83,19 +64,6 @@ const MyCoreSync = memo(function MyCoreSync({
     getActions(userId, token, () => {}, onError);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [getValues, getGoals, getActions, userId]);
-
-  // Memoize the displayValues calculation to prevent unnecessary recalculations
-  useEffect(() => {
-    if (!openGoals) {
-      setDisplayValues(
-        values.map((valueItem, index) => ({
-          ...valueItem,
-          coordinates: calculateNodeCoordinates(index, canvasWidth),
-          defaultValue: catalogueEntryFor(valueItem, defaultValues)
-        }))
-      );
-    }
-  }, [values, canvasWidth, openGoals, defaultValues]);
 
   // Memoize callback functions
   const handleSetSelectedValue = useCallback((value) => {
@@ -164,18 +132,6 @@ const MyCoreSync = memo(function MyCoreSync({
           <TodayView values={values} goals={goals} onAddValue={() => onAdd && onAdd('value')} />
         )}
 
-        {!openGoals && !grid && !today && (
-          <ValuesDisplay
-            values={displayValues}
-            goals={goals}
-            selectedValue={selectedValue}
-            setSelectedValue={handleSetSelectedValue}
-            addValue={addValue}
-            updateValue={updateValue}
-            deleteValue={deleteValue}
-            setOpenGoals={handleSetOpenGoals}
-          />
-        )}
 
         {selectedValue && openGoals && tree && (
           <GoalTree key={selectedValue._id} value={selectedValue} goals={filteredGoals} actions={filteredActions}

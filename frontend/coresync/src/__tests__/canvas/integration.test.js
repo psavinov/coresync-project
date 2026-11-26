@@ -68,7 +68,7 @@ test('logged-in user opens the canvas and sees values loaded from the API', asyn
   expect(screen.getByText('Family', CARD)).toBeInTheDocument();
   expect(screen.queryByText('Welcome to CoreSync')).toBeNull();
   const urls = fetch.mock.calls.map((c) => c[0]);
-  expect(urls).toEqual(expect.arrayContaining([`${API}/users/u1/values`, `${API}/users/u1/goals`, `${API}/users/u1/actions`, `${API}/default_values`, `${API}/users/u1/actions/due-today`]));
+  expect(urls).toEqual(expect.arrayContaining([`${API}/users/u1/values`, `${API}/users/u1/goals`, `${API}/users/u1/actions`, `${API}/users/u1/actions/due-today`]));
 });
 
 test('values are ordered by weight', async () => {

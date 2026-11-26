@@ -1,6 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { getContrastColor, rgbToHex, iconMouseOverConstrastColor, contrastColorStyle } from '../../util/colorUtil';
-import { calculateNodeCoordinates } from '../../util/positionUtil';
 import { width, height } from '../../util/screenUtil';
 import { DATE_FORMAT, TIMEZONE } from '../../util/dateUtil';
 import { CORESYNC_URL } from '../../util/constants/common';
@@ -44,26 +43,6 @@ describe('colorUtil', () => {
     expect(target.style.color).toBe('rgb(255, 255, 255)');
     iconMouseOverConstrastColor({ target });
     expect(target.style.color).toBe('rgb(17, 24, 39)');   // DARK_TEXT #111827 (I-09.02)
-  });
-});
-
-describe('positionUtil', () => {
-  test('calculateNodeCoordinates lays nodes out in rows', () => {
-    // 1024 / (150 + 30) -> 6 nodes per row
-    expect(calculateNodeCoordinates(0, 1024)).toEqual([20, 20]);
-    expect(calculateNodeCoordinates(5, 1024)).toEqual([770, 20]);
-    expect(calculateNodeCoordinates(6, 1024)).toEqual([20, 170]);
-    expect(calculateNodeCoordinates(13, 1024)).toEqual([170, 320]);
-  });
-
-  test('calculateNodeCoordinates falls back to the window width', () => {
-    window.innerWidth = 1024;
-    expect(calculateNodeCoordinates(6)).toEqual([20, 170]);
-  });
-
-  test('[FE-12] narrow screens still get one card per row instead of looping forever', () => {
-    expect(calculateNodeCoordinates(0, 50)).toEqual([20, 20]);
-    expect(calculateNodeCoordinates(2, 50)).toEqual([20, 320]);
   });
 });
 

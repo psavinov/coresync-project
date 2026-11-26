@@ -1,7 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import ValueCard from '../../canvas/ValueCard';
-import ValuesDisplay from '../../canvas/ValuesDisplay';
 import ValueEditor from '../../canvas/ValueEditor';
 import ToolbarBreadcrumb from '../../canvas/ToolbarBreadcrumb';
 import CanvasToolbar from '../../canvas/CanvasToolbar';
@@ -30,114 +28,6 @@ beforeEach(() => {
   // I-03.11: the editor's catalogue grid (search on title and description, like the API).
   valueApi.getValueCatalogueAPICall.mockImplementation((lang, q, ok) => ok(CATALOGUE.filter((e) => !q
     || `${e.title} ${e.description}`.toLowerCase().includes(q.toLowerCase()))));
-});
-
-describe('ValueCard', () => {
-  const renderCard = (overrides = {}) => {
-    const props = {
-      value: VALUE, selectedValue: null, setSelectedValue: vi.fn(), updateValue: vi.fn(),
-      deleteValue: vi.fn(), setOpenGoals: vi.fn(), goalsCount: 2,
-      defaultValue: DEFAULTS[0], coordinates: [20, 40], ...overrides,
-    };
-    const utils = render(<ValueCard {...props} />, FEEDBACK);
-    return { props, ...utils };
-  };
-
-  test('renders title, weight, goal count and position', () => {
-    const { container } = renderCard();
-    expect(screen.getByText('Family')).toBeInTheDocument();
-    expect(screen.getByText('4')).toBeInTheDocument();
-    expect(screen.getByText(/2 goals/)).toBeInTheDocument();
-    const node = container.querySelector('.canvas-value-node');
-    expect(node).toHaveStyle({ left: '20px', top: '40px' });
-    expect(node.style.getPropertyValue('--value-fill')).toBe('#ff0000');          // fill: stored colour (I-09.17)
-    expect(node.style.getPropertyValue('--value-color')).toBe('#FF0000');         // accent: already >= 3:1 on white
-  });
-
-  test('clicking the card selects the value', () => {
-    const { props, container } = renderCard();
-    userEvent.click(container.querySelector('.canvas-value-node'));
-    expect(props.setSelectedValue).toHaveBeenCalledWith(VALUE);
-  });
-
-  test('already selected value is not re-selected and is highlighted', () => {
-    const { props, container } = renderCard({ selectedValue: VALUE });
-    userEvent.click(container.querySelector('.canvas-value-node'));
-    expect(props.setSelectedValue).not.toHaveBeenCalled();
-    expect(container.querySelector('.canvas-value-node')).toHaveClass('selected-value');
-  });
-
-  test('open-goals icon opens goals without selecting via card click', () => {
-    const { props, container } = renderCard();
-    userEvent.click(container.querySelector('.cs-icon-arrow-out'));
-    expect(props.setOpenGoals).toHaveBeenCalledWith(true);
-    expect(props.setSelectedValue).not.toHaveBeenCalled();
-  });
-
-  test('delete is soft: no confirmation, a toast offers Undo (I-04.06)', async () => {
-    const { props, container } = renderCard();
-    const undo = vi.fn((done) => done());
-    props.deleteValue.mockImplementation((u, v, t, ok) => ok({}, undo));
-    userEvent.click(container.querySelector('.cs-icon-trash'));
-    expect(screen.queryByRole('dialog')).toBeNull();
-    expect(props.deleteValue).toHaveBeenCalledWith('u1', 'v1', 'jwt-token', expect.any(Function), expect.any(Function));
-    expect(props.setSelectedValue).toHaveBeenCalledWith(null);
-    expect(screen.getByText("Deleted 'Family' and its goals.")).toBeInTheDocument();
-    userEvent.click(screen.getByRole('button', { name: 'Undo' }));
-    expect(undo).toHaveBeenCalled();
-    expect(await screen.findByText('Restored.')).toBeInTheDocument();
-  });
-
-  test('delete errors are shown as an error toast', async () => {
-    const { props, container } = renderCard();
-    props.deleteValue.mockImplementation((u, v, t, ok, err) => err({ message: 'Server is down.' }));
-    userEvent.click(container.querySelector('.cs-icon-trash'));
-    expect(await screen.findByText('Server is down.')).toBeInTheDocument();
-  });
-
-  test('edit opens the editor in edit mode', () => {
-    const { container } = renderCard();
-    userEvent.click(container.querySelector('.cs-icon-edit'));
-    expect(screen.getByDisplayValue('Family')).toHaveAttribute('readonly');
-  });
-
-  test('custom values have no catalogue tooltip icon', () => {
-    const { container } = renderCard({ value: { ...VALUE, custom: true } });
-    expect(container.querySelector('.cs-icon-help')).toBeNull();
-  });
-});
-
-describe('ValuesDisplay', () => {
-  const props = () => ({
-    values: [], goals: [], selectedValue: null, setSelectedValue: vi.fn(), addValue: vi.fn(),
-    updateValue: vi.fn(), deleteValue: vi.fn(), setOpenGoals: vi.fn(),
-  });
-
-  test('empty state offers to create a value', () => {
-    render(<ValuesDisplay {...props()} />);
-    userEvent.click(screen.getByText('Add a value'));
-    expect(screen.getByText('New value')).toBeInTheDocument();
-  });
-
-  test('renders one card per value with its goal count', () => {
-    const p = props();
-    p.values = [{ ...VALUE, coordinates: [0, 0] }, { ...VALUE, _id: 'v2', title: 'Health', coordinates: [170, 0] }];
-    p.goals = [GOAL, { ...GOAL, _id: 'g2' }];
-    render(<ValuesDisplay {...p} />);
-    expect(screen.getByText('Family')).toBeInTheDocument();
-    expect(screen.getByText('Health')).toBeInTheDocument();
-    expect(screen.getByText(/2 goals/)).toBeInTheDocument();
-    expect(screen.getByText(/0 goals/)).toBeInTheDocument();
-  });
-
-  test('opening goals from a card selects that value', () => {
-    const p = props();
-    p.values = [{ ...VALUE, coordinates: [0, 0] }];
-    const { container } = render(<ValuesDisplay {...p} />);
-    userEvent.click(container.querySelector('.cs-icon-arrow-out'));
-    expect(p.setSelectedValue).toHaveBeenCalledWith(expect.objectContaining({ _id: 'v1' }));
-    expect(p.setOpenGoals).toHaveBeenCalledWith(true);
-  });
 });
 
 describe('ValueEditor', () => {

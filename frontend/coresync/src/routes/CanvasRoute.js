@@ -1,10 +1,9 @@
 import React, { useCallback, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { useWindowSize } from '@uidotdev/usehooks';
 import { CanvasProvider, useCanvas } from '../context/CanvasContext';
 import MyCoreSync from '../canvas/MyCoreSync';
 import Settings from '../components/Settings';
-import ValuesSidebar, { readSidebarOpen, SIDEBAR_WIDTH, storeSidebarOpen } from '../components/shell/ValuesSidebar';
+import ValuesSidebar, { readSidebarOpen, storeSidebarOpen } from '../components/shell/ValuesSidebar';
 import BottomTabBar from '../components/shell/BottomTabBar';
 import AddFab from '../components/shell/AddFab';
 import EmailBanner from '../components/shell/EmailBanner';
@@ -12,7 +11,6 @@ import shellStyles from '../components/shell/Shell.module.css';
 import { documentTitle, pageHeading, routeKey, useDocumentTitle } from './routeTitles';
 import { useTranslation } from 'react-i18next';
 
-const DESKTOP_MIN = 992; // Bootstrap `lg`: sidebar from here up, tab bar below
 
 /**
  * The canvas behind real URLs (I-04.01): /app, /app/values, /app/values/:valueId, /app/goals/:goalId,
@@ -33,7 +31,6 @@ function CanvasShell({ setOpenCanvas, settings = false }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { values, goals } = useCanvas();
-  const { width } = useWindowSize();
   const { t } = useTranslation();
   const [sidebarOpen, setSidebarOpen] = useState(readSidebarOpen);
   const [addRequest, setAddRequest] = useState(null);
@@ -53,8 +50,6 @@ function CanvasShell({ setOpenCanvas, settings = false }) {
   const heading = pageHeading(pathname, items, t);
   const detail = ['value', 'goal'].includes(routeKey(pathname));
   useDocumentTitle(detail ? documentTitle(pathname, items, t) : null);
-  const desktop = (width || window.innerWidth) >= DESKTOP_MIN;
-  const reservedWidth = desktop ? SIDEBAR_WIDTH[sidebarOpen ? 'open' : 'closed'] : 0;
 
   return (
     <div className={`${shellStyles.shell} ${sidebarOpen ? shellStyles.shellSidebarOpen : ''}`}>
@@ -68,7 +63,6 @@ function CanvasShell({ setOpenCanvas, settings = false }) {
         onOpenGoals={onOpenGoals}
         reportOpen={reportOpen}
         onReportOpenChange={onReportOpenChange}
-        reservedWidth={reservedWidth}
         addRequest={addRequest}
         grid={routeKey(pathname) === 'values'}
         tree={routeKey(pathname) === 'value'}
