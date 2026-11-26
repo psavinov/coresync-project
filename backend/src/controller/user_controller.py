@@ -1,5 +1,6 @@
 from analytics import track
 from util import reminder_schedule
+from util.profiles import ensure_profile
 import bcrypt
 from flask import Blueprint, g
 from pymongo import ReturnDocument
@@ -83,6 +84,7 @@ def create_user():
         return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")
 
     record_signup_consents(user.id, user_bson.get("subscribed_to_news"))   # I-13.10
+    ensure_profile(get_db(), {**user_bson, "_id": user.id})               # I-05.03: private defaults
     user_bson = get_db().users.find_one({"_id": user.id})
     if google_user is None:
         send_verification_email(user_bson)   # Google already verified the address
