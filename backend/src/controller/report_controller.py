@@ -199,7 +199,7 @@ def explain_score_change(user_id):
         pair = _pair(user_id, request.args["a"], request.args["b"])
     else:
         latest = list(get_db().reports.find({"user_id": user_id}).sort("created_at", -1).limit(2))
-        pair = list(reversed(latest)) if len(latest) == 2 else None
+        pair = list(reversed(latest)) if len(latest) > 1 else None
     if pair is None:
         return json.dumps({"reasons": [], "a": None, "b": None}), 200
     older, newer = pair
