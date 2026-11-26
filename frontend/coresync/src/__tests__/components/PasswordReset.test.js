@@ -42,7 +42,7 @@ describe('PasswordResetLanding (I-05.06)', () => {
     userEvent.type(screen.getByLabelText('New password'), 'brand-New-passphrase-7');
     userEvent.type(screen.getByLabelText('Confirm new password'), 'different-passphrase-7');
     userEvent.click(screen.getByRole('button', { name: 'Save new password' }));
-    expect(screen.getByText('Passwords do not match.')).toBeInTheDocument();
+    expect(screen.getByText("The passwords don't match.")).toBeInTheDocument();
     expect(fetch).not.toHaveBeenCalled();
     fetch.mockReturnValue(jsonResponse({ error: 'Bad Request', message: 'This link is invalid or has expired.' }, { ok: false, status: 400 }));
     userEvent.clear(screen.getByLabelText('Confirm new password'));

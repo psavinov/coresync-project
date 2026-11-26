@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
@@ -7,8 +8,8 @@ import { consentAPICall } from '../util/api/user.api';
 
 /** Legal documents the server can ask the user to (re-)accept (plans/11 I-13.10). */
 export const DOCUMENTS = {
-  terms: { label: 'Terms of service', href: '/terms' },
-  privacy: { label: 'Privacy policy', href: '/privacy' },
+  terms: { labelKey: 'reconsent.terms', href: '/terms' },
+  privacy: { labelKey: 'reconsent.privacy', href: '/privacy' },
 };
 
 /**
@@ -18,6 +19,7 @@ export const DOCUMENTS = {
  * server records the version it currently serves (source "reconsent").
  */
 export default function ReConsent() {
+  const { t } = useTranslation('auth');
   const { profile, setProfile, logout } = useAuth();
   const [state, setState] = useState({ busy: false, error: null });
   const required = (profile?.consent_required || []).filter((kind) => DOCUMENTS[kind]);
@@ -33,7 +35,7 @@ export default function ReConsent() {
       }
       setProfile({ ...profile, consent_required: [] });
     } catch (error) {
-      setState({ busy: false, error: error?.message || 'Could not save, please try again.' });
+      setState({ busy: false, error: error?.message || t('reconsent.failed') });
     }
   };
 
@@ -42,24 +44,24 @@ export default function ReConsent() {
     <Modal show backdrop="static" keyboard={false} centered aria-labelledby="reconsent-title">
       <Modal.Header>
         <Modal.Title as="h2" id="reconsent-title" className="h4">
-          {several ? 'We updated our terms' : `We updated our ${DOCUMENTS[required[0]].label.toLowerCase()}`}
+          {several ? t('reconsent.title_several') : t('reconsent.title_single', { document: t(DOCUMENTS[required[0]].labelKey).toLowerCase() })}
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <p>Please review and accept the current version to keep using CoreSync:</p>
+        <p>{t('reconsent.body')}</p>
         <ul>
           {required.map((kind) => (
             <li key={kind}>
-              <a href={DOCUMENTS[kind].href} target="_blank" rel="noreferrer">{DOCUMENTS[kind].label}</a>
+              <a href={DOCUMENTS[kind].href} target="_blank" rel="noreferrer">{t(DOCUMENTS[kind].labelKey)}</a>
             </li>
           ))}
         </ul>
         {state.error && <Alert variant="danger" className="mb-0">{state.error}</Alert>}
       </Modal.Body>
       <Modal.Footer>
-        <Button variant="outline-secondary" onClick={() => logout()} disabled={state.busy}>Log out</Button>
+        <Button variant="outline-secondary" onClick={() => logout()} disabled={state.busy}>{t('reconsent.log_out')}</Button>
         <Button variant="primary" onClick={accept} disabled={state.busy}>
-          {state.busy ? 'Saving…' : 'Accept and continue'}
+          {state.busy ? t('reconsent.saving') : t('reconsent.accept')}
         </Button>
       </Modal.Footer>
     </Modal>

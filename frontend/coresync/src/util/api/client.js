@@ -15,7 +15,7 @@
  *   to support (plans/11 I-12.11).
  */
 import { TIMEZONE } from '../dateUtil';
-import { activeLanguage } from '../../i18n';
+import i18n, { activeLanguage } from '../../i18n';
 
 export class ApiError extends Error {
   constructor(message, { status = 0, error = null, body = null, requestId = null } = {}) {
@@ -28,7 +28,10 @@ export class ApiError extends Error {
   }
 }
 
-export const NETWORK_ERROR_MESSAGE = 'Unable to reach CoreSync, please check your connection and try again.';
+/** Shown when the API can't be reached at all (translated: `errors:network`). */
+export const networkErrorMessage = () => i18n.t('errors:network');
+/**  EN text of networkErrorMessage(), kept for existing callers. */
+export const NETWORK_ERROR_MESSAGE = networkErrorMessage();
 
 let unauthorizedHandler = null;
 
@@ -73,7 +76,7 @@ export async function request(method, path, { token, body, authorization } = {})
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch (cause) {
-    throw new ApiError(NETWORK_ERROR_MESSAGE, { status: 0 });
+    throw new ApiError(networkErrorMessage(), { status: 0 });
   }
 
   const data = await parseBody(response);
@@ -83,7 +86,7 @@ export async function request(method, path, { token, body, authorization } = {})
       unauthorizedHandler();
     }
     const requestId = data?.request_id || response.headers?.get?.('X-Request-ID') || null;
-    let message = data?.message || `Request failed (HTTP ${status}).`;
+    let message = data?.message || i18n.t('errors:http', { status });
     if (status >= 500 && requestId) message = `${message} (Error ID: ${requestId})`;
     throw new ApiError(message, {
       status, error: data?.error || null, body: data, requestId,

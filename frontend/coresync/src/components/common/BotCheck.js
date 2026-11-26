@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { apiUrl } from '../../util/api/client';
 
 /**
@@ -41,9 +42,10 @@ export default function BotCheck({ onChange }) {
 
 /** Hidden field people never see or fill in; bots that fill every input reveal themselves. */
 export function Honeypot({ value, onChange }) {
+  const { t } = useTranslation('auth');
   return (
     <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
-      <label htmlFor="website">Website</label>
+      <label htmlFor="website">{t('bot_check.honeypot')}</label>
       <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off"
         value={value} onChange={(event) => onChange(event.target.value)} />
     </div>

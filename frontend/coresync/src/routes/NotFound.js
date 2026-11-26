@@ -1,13 +1,15 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 /** 404 page; rendered inside the app's <main> (I-04.03). */
 export default function NotFound() {
+  const { t } = useTranslation();
   return (
     <div className="container text-center" style={{ paddingTop: '160px', paddingBottom: '80px' }}>
-      <h1 className="h2">Page not found</h1>
-      <p>The page you're looking for doesn't exist or has moved.</p>
-      <Link to="/" className="btn btn-primary">Go to the home page</Link>
+      <h1 className="h2">{t('not_found.title')}</h1>
+      <p>{t('not_found.body')}</p>
+      <Link to="/" className="btn btn-primary">{t('not_found.home_link')}</Link>
     </div>
   );
 }

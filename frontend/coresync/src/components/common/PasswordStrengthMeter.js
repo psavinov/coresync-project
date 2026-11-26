@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import ProgressBar from 'react-bootstrap/ProgressBar';
 import { estimatePasswordStrength, MIN_ACCEPTED_SCORE } from '../../util/passwordStrength';
 
@@ -6,6 +7,7 @@ const VARIANTS = ['danger', 'danger', 'warning', 'success', 'success'];
 
 /** Live, accessible strength hint for a new password (plans/11 I-13.07). */
 export default function PasswordStrengthMeter({ password, userInputs = [], id = 'password-strength' }) {
+  const { t } = useTranslation('auth');
   const [strength, setStrength] = useState(null);
   const inputsKey = userInputs.join('|');
 
@@ -32,8 +34,8 @@ export default function PasswordStrengthMeter({ password, userInputs = [], id = 
         aria-hidden="true"
       />
       <small className={tooWeak ? 'text-danger' : 'text-muted'}>
-        Password strength: {strength.label}
-        {tooWeak ? '. Try a longer phrase or mix in more words.' : ''}
+        {t('password_strength.label', { label: t(`password_strength.${strength.score}`) })}
+        {tooWeak ? ` ${t('password_strength.too_weak')}` : ''}
         {strength.warning ? ` ${strength.warning}` : ''}
       </small>
     </div>

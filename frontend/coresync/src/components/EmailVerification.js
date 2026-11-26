@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
 import { useAuth } from '../context/AuthContext';
@@ -23,6 +24,7 @@ export function NoticeArea({ children }) {
  * it's a path check on load.
  */
 export function VerifyEmailLanding() {
+  const { t } = useTranslation('auth');
   const { profile, setProfile } = useAuth();
   const [result, setResult] = useState(null);
   const handled = useRef(false);
@@ -46,13 +48,14 @@ export function VerifyEmailLanding() {
   if (!result) return null;
   return (
     <Alert variant={result.ok ? 'success' : 'danger'} dismissible onClose={() => setResult(null)} className="mt-2 mb-0" style={NOTICE_STYLE} role="status">
-      {result.ok ? 'Thanks! Your email address is confirmed.' : (result.message || 'This link is invalid or has expired.')}
+      {result.ok ? t('verify.confirmed') : (result.message || t('verify.invalid'))}
     </Alert>
   );
 }
 
 /** Reminder shown to logged-in users whose address isn't confirmed yet, with a resend button. */
 export function EmailVerificationBanner() {
+  const { t } = useTranslation('auth');
   const { profile } = useAuth();
   const [state, setState] = useState('idle');   // idle | sending | sent | error
   const [hidden, setHidden] = useState(false);
@@ -66,12 +69,12 @@ export function EmailVerificationBanner() {
 
   return (
     <Alert variant="warning" dismissible onClose={() => setHidden(true)} className="mt-2 mb-0 d-flex flex-wrap align-items-center gap-2" style={NOTICE_STYLE}>
-      <span>Please confirm your email address. We sent a link to <strong>{profile.email}</strong>.</span>
-      {state === 'sent' && <span role="status">Sent! Check your inbox.</span>}
-      {state === 'error' && <span role="alert">We couldn't send the link. Please try again later.</span>}
+      <span><Trans t={t} i18nKey="verify.pending" values={{ email: profile.email }} components={{ strong: <strong /> }} /></span>
+      {state === 'sent' && <span role="status">{t('verify.resent')}</span>}
+      {state === 'error' && <span role="alert">{t('verify.resend_failed')}</span>}
       {state !== 'sent' && (
         <Button size="sm" variant="outline-dark" onClick={resend} disabled={state === 'sending'}>
-          {state === 'sending' ? 'Sending…' : 'Resend link'}
+          {state === 'sending' ? t('verify.sending') : t('verify.resend')}
         </Button>
       )}
     </Alert>
