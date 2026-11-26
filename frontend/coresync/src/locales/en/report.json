@@ -57,5 +57,15 @@
       "title": "Most of your goals have low importance",
       "body": "Many low-importance goals scatter your focus. Consider dropping some, or raising the ones you care about."
     }
+  },
+  "code": {
+    "values_without_goals": "Some values have no goals yet.",
+    "goals_without_targets": "Some goals have no clear targets.",
+    "goals_overdue": "Some goals are past their deadline.",
+    "goals_due_soon": "Some goals are due in the next two weeks.",
+    "goals_no_actions": "Some goals have no actions planned.",
+    "goals_stale": "Some goals had no check-ins for a month.",
+    "focus": "Your priorities could use a closer look.",
+    "wins": "You achieved goals recently. Well done!"
   }
 }

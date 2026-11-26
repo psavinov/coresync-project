@@ -1,0 +1,111 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { addDays, subDays } from 'date-fns';
+import TodayView, { dueSoonGoals, streakDays } from '../../canvas/TodayView';
+import { useAuth } from '../../context/AuthContext';
+import FeedbackProvider from '../../components/feedback/FeedbackProvider';
+import { ACTION, GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
+import { axeViolations } from '../../test-utils/axe';
+import { formatIsoDay } from '../../util/dates';
+
+vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+
+const API = 'http://api.test';
+const NOW = new Date();
+const iso = (date) => formatIsoDay(date);
+const HEALTH = { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00aa00' };
+const DUE = [ACTION, { ...ACTION, _id: 'a2', summary: 'Run 5k', value_id: 'v2', goal_id: 'g2' }];
+
+function routes(overrides = {}) {
+  const table = {
+    [`${API}/users/u1/actions/due-today`]: DUE,
+    [`${API}/users/u1/report`]: { insights: { top: [{ code: 'GOALS_OVERDUE' }] } },
+    ...overrides,
+  };
+  fetch.mockImplementation((url, init) => {
+    if (url.startsWith(`${API}/users/u1/action-logs`)) return jsonResponse(table.logs || []);
+    if (url.endsWith('/logs') && init?.method === 'POST') return table.checkIn || jsonResponse({});
+    return url in table ? jsonResponse(table[url]) : jsonResponse({}, { ok: false, status: 404 });
+  });
+}
+
+function renderToday(props = {}) {
+  const all = { values: [VALUE, HEALTH], goals: [GOAL], onAddValue: vi.fn(), ...props };
+  const utils = render(<MemoryRouter><FeedbackProvider><TodayView {...all} /></FeedbackProvider></MemoryRouter>);
+  return { ...utils, props: all };
+}
+
+beforeEach(() => useAuth.mockReturnValue({ profile: PROFILE }));
+
+describe('TodayView (I-04.15)', () => {
+  test('due actions grouped by value with progress, streak and the top insight', async () => {
+    routes({ logs: [{ action_id: 'x', occurrence_date: iso(subDays(NOW, 1)), status: 'done' },
+      { action_id: 'x', occurrence_date: iso(subDays(NOW, 2)), status: 'done' }] });
+    renderToday();
+    expect(await screen.findByRole('heading', { level: 3, name: 'Family' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Health' })).toBeInTheDocument();
+    expect(screen.getByText('Weekly dinner')).toBeInTheDocument();          // the action's goal
+    expect(await screen.findByText('2-day streak')).toBeInTheDocument();
+    expect(screen.getByText('0 of 2 done today')).toBeInTheDocument();
+    expect(await screen.findByText('Some goals are past their deadline.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open report' })).toHaveAttribute('href', '/app/report');
+  });
+
+  test('swipe right is Done, swipe left is Skip; a failure puts the action back', async () => {
+    routes({ checkIn: jsonResponse({ code: 'NOT_AN_OCCURRENCE', message: 'x' }, { ok: false, status: 400 }) });
+    renderToday();
+    const run = (await screen.findByText('Run 5k')).closest('li');
+    fireEvent.touchStart(run, { touches: [{ clientX: 200 }] });
+    fireEvent.touchEnd(run, { changedTouches: [{ clientX: 50 }] });
+    const call = fetch.mock.calls.find(([url]) => url.endsWith('/actions/a2/logs'));
+    expect(JSON.parse(call[1].body).status).toBe('skipped');
+    expect(await screen.findByText('Run 5k')).toBeInTheDocument();        // rolled back after the error
+    const mom = screen.getByText('Call mom').closest('li');
+    fireEvent.touchStart(mom, { touches: [{ clientX: 10 }] });
+    fireEvent.touchEnd(mom, { changedTouches: [{ clientX: 30 }] });         // too short: nothing happens
+    expect(fetch.mock.calls.filter(([url]) => url.endsWith('/actions/a1/logs'))).toHaveLength(0);
+    fireEvent.touchStart(mom, { touches: [{ clientX: 10 }] });
+    fireEvent.touchEnd(mom, { changedTouches: [{ clientX: 200 }] });
+    const done = fetch.mock.calls.find(([url]) => url.endsWith('/actions/a1/logs'));
+    expect(JSON.parse(done[1].body).status).toBe('done');
+  });
+
+  test('nothing due suggests planning for the most important value; no values suggests adding one', async () => {
+    routes({ [`${API}/users/u1/actions/due-today`]: [], [`${API}/users/u1/report`]: { insights: { top: [] } } });
+    const { unmount } = renderToday();
+    expect(await screen.findByText('Nothing is due today.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Plan an action for Family' })).toHaveAttribute('href', '/app/values/v1');
+    unmount();
+    const { props } = renderToday({ values: [], goals: [] });
+    userEvent.click(await screen.findByRole('button', { name: 'Add a value' }));
+    expect(props.onAddValue).toHaveBeenCalled();
+  });
+
+  test('goals due in the next 14 days', async () => {
+    routes();
+    renderToday({ goals: [{ ...GOAL, deadline: iso(addDays(NOW, 3)) }, { ...GOAL, _id: 'g9', title: 'Far', deadline: iso(addDays(NOW, 40)) }] });
+    expect(await screen.findByRole('heading', { name: 'Due in the next 14 days' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Weekly dinner' })).toHaveAttribute('href', '/app/goals/g1');
+    expect(screen.queryByRole('link', { name: 'Far' })).toBeNull();
+  });
+
+  test('helpers', () => {
+    const day = (n) => ({ action_id: 'a', occurrence_date: iso(subDays(NOW, n)), status: 'done' });
+    expect(streakDays([day(0), day(1), day(2), day(4)])).toBe(3);
+    expect(streakDays([day(1), day(2)])).toBe(2);
+    expect(streakDays([day(2)])).toBe(0);
+    expect(streakDays([{ ...day(0), status: 'skipped' }])).toBe(0);
+    const goals = [{ _id: 'b', deadline: iso(addDays(NOW, 5)) }, { _id: 'a', deadline: iso(NOW) },
+      { _id: 'c', deadline: iso(subDays(NOW, 1)) }, { _id: 'd', deadline: iso(addDays(NOW, 2)), achieved: true }, { _id: 'e' }];
+    expect(dueSoonGoals(goals).map((g) => g._id)).toEqual(['a', 'b']);
+  });
+
+  test('no axe violations', async () => {
+    routes();
+    const { container } = renderToday();
+    await screen.findByText('Run 5k');
+    await waitFor(() => expect(fetch.mock.calls.length).toBeGreaterThan(2));
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});

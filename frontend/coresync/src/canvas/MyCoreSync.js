@@ -10,6 +10,7 @@ import ValuesDisplay from "./ValuesDisplay";
 import ValuesGrid from "./ValuesGrid";
 import GoalTree from "./GoalTree";
 import GoalDetail from "./GoalDetail";
+import TodayView from "./TodayView";
 import Alert from 'react-bootstrap/Alert';
 import Icon from '../components/common/Icon';
 import Reveal from '../components/common/Reveal';
@@ -33,7 +34,7 @@ export function catalogueEntryFor(value, catalogue) {
 }
 
 const MyCoreSync = memo(function MyCoreSync({
-  setOpenCanvas, routeValueId, routeGoalId, onOpenGoals, reportOpen, onReportOpenChange, reservedWidth = 0, addRequest, grid = false, tree = false, onAdd,
+  setOpenCanvas, routeValueId, routeGoalId, onOpenGoals, reportOpen, onReportOpenChange, reservedWidth = 0, addRequest, grid = false, tree = false, today = false, onAdd,
 }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
@@ -159,7 +160,11 @@ const MyCoreSync = memo(function MyCoreSync({
             onAddValue={() => onAdd && onAdd('value')} />
         )}
 
-        {!openGoals && !grid && (
+        {!openGoals && today && (
+          <TodayView values={values} goals={goals} onAddValue={() => onAdd && onAdd('value')} />
+        )}
+
+        {!openGoals && !grid && !today && (
           <ValuesDisplay
             values={displayValues}
             goals={goals}

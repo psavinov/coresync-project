@@ -60,10 +60,9 @@ describe('routes (I-04.01)', () => {
 
   test('opening goals from the grid pushes /app/values/:id', async () => {
     signedIn();
-    visit('/app');
-    const { container } = render(<App />);
-    await screen.findByText('Health', CARD);   // /app (Today) still shows the canvas until I-04.15
-    userEvent.click(container.querySelectorAll('.open-goals-handler.cs-icon-arrow-out')[0]);
+    visit('/app/values');
+    render(<App />);
+    userEvent.click(await screen.findByText('Health', { selector: 'li h2 a' }));
     await waitFor(() => expect(window.location.pathname).toMatch(/^\/app\/values\/v\d$/));
   });
 

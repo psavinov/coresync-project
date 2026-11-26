@@ -1,0 +1,196 @@
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { addDays, differenceInCalendarDays, subDays } from 'date-fns';
+import Button from 'react-bootstrap/Button';
+import Icon from '../components/common/Icon';
+import { useAuth } from '../context/AuthContext';
+import { useToast } from '../components/feedback/FeedbackProvider';
+import { useTheme } from '../theme/ThemeContext';
+import { valueColorVars } from '../theme/valuePalette';
+import { checkInAPICall, getActionLogsAPICall, undoCheckInAPICall } from '../util/api/actionLog.api';
+import { getNotificationsAPICall } from '../util/api/notification.api';
+import { getReportV2APICall } from '../util/api/report.api';
+import { formatDisplayDate, formatIsoDay, toDate } from '../util/dates';
+import styles from './TodayView.module.css';
+
+const STREAK_LOOKBACK_DAYS = 60;
+const DUE_SOON_DAYS = 14;
+const SWIPE_PX = 80;
+
+/** Consecutive days with at least one done check-in, ending today (or yesterday, if today has none yet). */
+export function streakDays(logs, today = new Date()) {
+  const days = new Set(logs.filter((log) => log.status === 'done').map((log) => log.occurrence_date));
+  let day = days.has(formatIsoDay(today)) ? today : subDays(today, 1);
+  let streak = 0;
+  while (days.has(formatIsoDay(day))) {
+    streak += 1;
+    day = subDays(day, 1);
+  }
+  return streak;
+}
+
+/** Open goals whose deadline is today or within the next 14 days, soonest first. */
+export function dueSoonGoals(goals, today = new Date()) {
+  const end = addDays(today, DUE_SOON_DAYS);
+  return goals
+    .filter((goal) => !goal.achieved && toDate(goal.deadline))
+    .filter((goal) => {
+      const deadline = toDate(goal.deadline);
+      return differenceInCalendarDays(deadline, today) >= 0 && differenceInCalendarDays(deadline, end) <= 0;
+    })
+    .sort((a, b) => toDate(a.deadline) - toDate(b.deadline));
+}
+
+function DueAction({ action, goalTitle, onCheckIn }) {
+  const { t } = useTranslation('canvas');
+  const start = useRef(null);
+  const onTouchStart = (event) => { start.current = event.touches[0].clientX; };
+  const onTouchEnd = (event) => {
+    if (start.current === null) return;
+    const dx = event.changedTouches[0].clientX - start.current;
+    start.current = null;
+    if (dx > SWIPE_PX) onCheckIn(action, 'done');
+    else if (dx < -SWIPE_PX) onCheckIn(action, 'skipped');
+  };
+  return (
+    // Swiping is a touch shortcut; the Done / Skip buttons are the accessible way (and work one-handed).
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
+    <li className={styles.item} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} title={t('today.swipe_hint')}>
+      <span className={styles.summary}>
+        {action.summary}
+        {goalTitle && <small className="d-block text-muted">{goalTitle}</small>}
+      </span>
+      <span className={styles.buttons}>
+        <Button variant="success" aria-label={t('today.done_named', { summary: action.summary })}
+          onClick={() => onCheckIn(action, 'done')}><Icon name="checkmark" className="me-1" />{t('today.done')}</Button>
+        <Button variant="outline-secondary" aria-label={t('today.skip_named', { summary: action.summary })}
+          onClick={() => onCheckIn(action, 'skipped')}>{t('today.skip')}</Button>
+      </span>
+    </li>
+  );
+}
+
+/**
+ * /app (I-04.15): what to do today. Due actions grouped by value (colour stripe) with one-tap Done / Skip (and
+ * swipe on touch screens), today's progress and streak (updated without a reload), goals due in the next 14 days
+ * and the report's top insight. With nothing due it suggests planning an action for the most important value.
+ */
+const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
+  const { t } = useTranslation('canvas');
+  const { t: tr } = useTranslation('report');
+  const { profile } = useAuth();
+  const toast = useToast();
+  const { resolved: theme } = useTheme();
+  const [due, setDue] = useState(null);
+  const [logs, setLogs] = useState([]);
+  const [insight, setInsight] = useState(null);
+  const userId = profile?._id;
+  const token = profile?.token;
+  const tokenRef = useRef(token);
+  tokenRef.current = token;
+  const today = formatIsoDay(new Date());
+
+  const load = useCallback(() => {
+    if (!userId) return;
+    getNotificationsAPICall(userId, tokenRef.current, (data) => setDue(Array.isArray(data) ? data : []), () => setDue([]));
+    getActionLogsAPICall(userId, formatIsoDay(subDays(new Date(), STREAK_LOOKBACK_DAYS)), formatIsoDay(new Date()),
+      tokenRef.current, (data) => setLogs(Array.isArray(data) ? data : []), () => setLogs([]));
+  }, [userId]);
+
+  useEffect(() => {
+    load();
+    if (!userId) return;
+    getReportV2APICall(userId, tokenRef.current, (data) => setInsight(data?.insights?.top?.[0] || null), () => setInsight(null));
+  }, [load, userId]);
+
+  const checkIn = useCallback((action, status) => {
+    setDue((prev) => prev.filter((item) => item._id !== action._id));
+    const log = { action_id: action._id, occurrence_date: today, status };
+    setLogs((prev) => [...prev.filter((l) => !(l.action_id === action._id && l.occurrence_date === today)), log]);
+    checkInAPICall(userId, action._id, today, status, tokenRef.current, () => {
+      const undo = (done, fail) => undoCheckInAPICall(userId, action._id, today, tokenRef.current, () => { load(); done(); }, fail);
+      toast.undoable(t(status === 'done' ? 'today.checked_done' : 'today.checked_skipped', { summary: action.summary }), undo);
+    }, (error) => {
+      setDue((prev) => (prev.some((item) => item._id === action._id) ? prev : [...prev, action]));
+      setLogs((prev) => prev.filter((l) => l !== log));
+      toast.error(error, t('today.check_in_failed'));
+    });
+  }, [userId, today, load, toast, t]);
+
+  const todayLogs = logs.filter((log) => log.occurrence_date === today);
+  const doneToday = todayLogs.filter((log) => log.status === 'done').length;
+  const total = (due?.length || 0) + todayLogs.length;
+  const streak = streakDays(logs);
+  const soon = useMemo(() => dueSoonGoals(goals), [goals]);
+  const goalTitle = (id) => goals.find((goal) => goal._id === id)?.title;
+  const groups = values
+    .map((value) => ({ value, actions: (due || []).filter((action) => action.value_id === value._id) }))
+    .filter((group) => group.actions.length);
+  const topValue = values[0];
+
+  return (
+    <div className={styles.today}>
+      <div className={styles.stats} aria-live="polite">
+        {total > 0 && <strong>{t('today.progress', { done: doneToday, total })}</strong>}
+        <span>
+          <Icon name="flag" className="me-1" />
+          {streak ? t('today.streak', { count: streak }) : t('today.streak_none')}
+        </span>
+      </div>
+
+      {insight && (
+        <aside className="alert alert-info d-flex flex-wrap align-items-center gap-2" aria-label={t('today.focus')}>
+          <Icon name="sparkles" />
+          <span className="flex-grow-1">{tr(`code.${insight.code.toLowerCase()}`, { defaultValue: insight.code })}</span>
+          <Link to="/app/report" className="alert-link">{t('today.open_report')}</Link>
+        </aside>
+      )}
+
+      <section aria-labelledby="today-due-title">
+        <h2 id="today-due-title" className="h5">{t('today.due')}</h2>
+        {due !== null && groups.length === 0 && (
+          values.length ? (
+            <div className="mb-3">
+              <p>{t('today.nothing_due')}</p>
+              <Link className="btn btn-primary" to={`/app/values/${topValue._id}`}>
+                <Icon name="plus" className="me-1" />{t('today.plan_for', { title: topValue.title })}
+              </Link>
+            </div>
+          ) : (
+            <div className="mb-3">
+              <p>{t('today.no_values')}</p>
+              <Button variant="primary" onClick={onAddValue}><Icon name="plus" className="me-1" />{t('today.add_value')}</Button>
+            </div>
+          )
+        )}
+        {groups.map(({ value, actions }) => (
+          <div key={value._id} className={styles.group} style={valueColorVars(value.color, theme)}>
+            <h3 className={styles.groupTitle}>{value.title}</h3>
+            <ul className={styles.list}>
+              {actions.map((action) => (
+                <DueAction key={action._id} action={action} goalTitle={goalTitle(action.goal_id)} onCheckIn={checkIn} />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      {soon.length > 0 && (
+        <section aria-labelledby="today-soon-title">
+          <h2 id="today-soon-title" className="h5">{t('today.due_soon')}</h2>
+          <ul className="list-unstyled">
+            {soon.map((goal) => (
+              <li key={goal._id} className="py-1">
+                <Link to={`/app/goals/${goal._id}`}>{goal.title}</Link>{' '}
+                <small className="text-muted">{t('today.due_on', { date: formatDisplayDate(goal.deadline) })}</small>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+});
+
+export default TodayView;

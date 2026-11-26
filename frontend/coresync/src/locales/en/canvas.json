@@ -239,5 +239,29 @@
       "overdue_one": "Overdue by {{count}} day",
       "overdue_other": "Overdue by {{count}} days"
     }
+  },
+  "today": {
+    "title": "Today",
+    "progress": "{{done}} of {{total}} done today",
+    "streak_one": "{{count}}-day streak",
+    "streak_other": "{{count}}-day streak",
+    "streak_none": "Check in today to start a streak",
+    "due": "Due today",
+    "done": "Done",
+    "skip": "Skip",
+    "done_named": "Mark {{summary}} done",
+    "skip_named": "Skip {{summary}} today",
+    "checked_done": "Done: {{summary}}",
+    "checked_skipped": "Skipped: {{summary}}",
+    "check_in_failed": "We couldn't save that check-in. Please try again.",
+    "nothing_due": "Nothing is due today.",
+    "plan_for": "Plan an action for {{title}}",
+    "no_values": "Start by adding the values that matter to you.",
+    "add_value": "Add a value",
+    "due_soon": "Due in the next 14 days",
+    "due_on": "due {{date}}",
+    "focus": "Next step",
+    "open_report": "Open report",
+    "swipe_hint": "Swipe right for Done, left for Skip"
   }
 }

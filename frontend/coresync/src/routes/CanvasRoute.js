@@ -70,6 +70,7 @@ function CanvasShell({ setOpenCanvas, settings = false }) {
         addRequest={addRequest}
         grid={routeKey(pathname) === 'values'}
         tree={routeKey(pathname) === 'value'}
+        today={routeKey(pathname) === 'today'}
         onAdd={onAdd}
       />
       <AddFab onAdd={onAdd} />

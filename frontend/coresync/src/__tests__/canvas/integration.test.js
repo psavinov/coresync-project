@@ -8,8 +8,15 @@ import App from '../../App';
 import { ACTION, GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
 
 const API = 'http://api.test';
-// Value titles also appear in the shell's values sidebar (I-04.02): match the canvas card only.
-const CARD = { selector: '.canvas-node-title' };
+// Value titles also appear in the shell's values sidebar (I-04.02): match the values grid card only (I-04.07).
+const CARD = { selector: 'li h2 a' };
+/** "Keep improving" lands on Today (I-04.15); the values grid is one tab away. */
+async function openGrid() {
+  userEvent.click(await screen.findByText('Keep improving'));
+  userEvent.click((await screen.findAllByRole('link', { name: 'Values' }))[0]);
+  await screen.findByText('Health', CARD);
+}
+
 const VALUES = [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }];
 
 function routeFetch(overrides = {}) {
@@ -57,8 +64,7 @@ test('anonymous visitor sees the landing page', () => {
 test('logged-in user opens the canvas and sees values loaded from the API', async () => {
   login();
   render(<App />);
-  userEvent.click(await screen.findByText('Keep improving'));
-  expect(await screen.findByText('Health', CARD)).toBeInTheDocument();
+  await openGrid();
   expect(screen.getByText('Family', CARD)).toBeInTheDocument();
   expect(screen.queryByText('Welcome to CoreSync')).toBeNull();
   const urls = fetch.mock.calls.map((c) => c[0]);
@@ -68,30 +74,26 @@ test('logged-in user opens the canvas and sees values loaded from the API', asyn
 test('values are ordered by weight', async () => {
   login();
   const { container } = render(<App />);
-  userEvent.click(await screen.findByText('Keep improving'));
-  await screen.findByText('Health', CARD);
-  const titles = [...container.querySelectorAll('.canvas-value-node .canvas-node-title')].map((n) => n.textContent);
+  await openGrid();
+  const titles = [...container.querySelectorAll('li h2 a')].map((n) => n.textContent);
   expect(titles).toEqual(['Family', 'Health']);
 });
 
 test('drilling into a value shows its goals', async () => {
   login();
   const { container } = render(<App />);
-  userEvent.click(await screen.findByText('Keep improving'));
-  await screen.findByText('Health', CARD);
-  userEvent.click(container.querySelectorAll('.open-goals-handler.cs-icon-arrow-out')[0]);
+  await openGrid();
+  userEvent.click(screen.getByText('Family', CARD));
   expect(await screen.findByText('Weekly dinner')).toBeInTheDocument();
   expect(screen.getByText('Hide achieved goals')).toBeInTheDocument();
   userEvent.click(within(container.querySelector('.toolbar-breadcrumb')).getByText('Values'));
-  // "Values" goes to /app/values, the grid (I-04.07)
-  expect(await screen.findByRole('heading', { level: 2, name: 'Health' })).toBeInTheDocument();
+  expect(await screen.findByText('Health', CARD)).toBeInTheDocument();
 });
 
 test('logging out returns to the landing page', async () => {
   login();
   render(<App />);
-  userEvent.click(await screen.findByText('Keep improving'));
-  await screen.findByText('Health', CARD);
+  await openGrid();
   userEvent.click(screen.getByText(PROFILE.name));
   userEvent.click(screen.getByText('Log out'));
   await waitFor(() => expect(screen.getByText('Get started')).toBeInTheDocument());
@@ -105,16 +107,29 @@ test('empty account shows the "create one" hint', async () => {
   routeFetch({ [`${API}/users/u1/values`]: [], [`${API}/users/u1/goals`]: [], [`${API}/users/u1/actions`]: [] });
   render(<App />);
   userEvent.click(await screen.findByText('Keep improving'));
-  expect(await screen.findByText(/You have no values yet/)).toBeInTheDocument();
+  expect(await screen.findByText('Start by adding the values that matter to you.')).toBeInTheDocument();
 });
 
-test('[FE-05] clicking a value card highlights it', async () => {
+test('Today: Done checks an action in and updates the count without a reload (I-04.15)', async () => {
   login();
-  const { container } = render(<App />);
+  const today = new Date();
+  const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  routeFetch({ [`${API}/users/u1/actions/due-today`]: [ACTION, { ...ACTION, _id: 'a2', summary: 'Plan trip' }] });
+  const base = fetch.getMockImplementation();
+  fetch.mockImplementation((url, init) => {
+    if (url.startsWith(`${API}/users/u1/action-logs`)) return jsonResponse([]);
+    if (url === `${API}/users/u1/actions/a1/logs`) return jsonResponse({ action_id: 'a1', occurrence_date: iso, status: 'done' });
+    return base(url, init);
+  });
+  render(<App />);
   userEvent.click(await screen.findByText('Keep improving'));
-  await screen.findByText('Health', CARD);
-  userEvent.click(container.querySelectorAll('.canvas-value-node')[1]);
-  expect(container.querySelectorAll('.canvas-value-node')[1]).toHaveClass('selected-value');
+  expect(await screen.findByText('0 of 2 done today')).toBeInTheDocument();
+  userEvent.click(screen.getByRole('button', { name: 'Mark Call mom done' }));
+  expect(await screen.findByText('1 of 2 done today')).toBeInTheDocument();
+  expect(screen.getByText('1-day streak')).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Mark Call mom done' })).toBeNull();
+  const call = fetch.mock.calls.find(([url]) => url === `${API}/users/u1/actions/a1/logs`);
+  expect(JSON.parse(call[1].body)).toEqual({ date: iso, status: 'done' });
 });
 
 test('[FE-07] a failed values request is surfaced to the user', async () => {
@@ -141,10 +156,9 @@ test('deleting a value archives it; Undo restores it with its goals (I-04.06)', 
     return base(url, init);
   });
   const { container } = render(<App />);
-  userEvent.click(await screen.findByText('Keep improving'));
-  await screen.findByText('Family', CARD);
-  const card = [...container.querySelectorAll('.canvas-value-node')].find((n) => n.textContent.includes('Family'));
-  userEvent.click(card.querySelector('.cs-icon-trash'));
+  await openGrid();
+  userEvent.click(screen.getByRole('button', { name: 'Actions for Family' }));
+  userEvent.click(await screen.findByRole('button', { name: 'Delete value' }));
   expect(await screen.findByText("Deleted 'Family' and its goals.")).toBeInTheDocument();
   await waitFor(() => expect(screen.queryByText('Family', CARD)).toBeNull());
   expect(fetch.mock.calls.some(([url, init]) => url.endsWith('/values/v1/archive') && init.method === 'POST')).toBe(true);
