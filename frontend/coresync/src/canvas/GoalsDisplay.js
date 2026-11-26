@@ -3,11 +3,10 @@ import { useTranslation } from 'react-i18next';
 import Accordion from 'react-bootstrap/Accordion';
 import GoalCard from './GoalCard';
 import Alert from 'react-bootstrap/Alert';
-import { getRandomGoalQuote } from '../util/constants/popularGoalQuotes';
+import useQuote from '../util/useQuote';
 import { useState } from 'react';
 import GoalEditor from './GoalEditor';
 import { Form } from 'react-bootstrap';
-import useStableRandom from '../util/useStableRandom';
 import { clickable } from '../util/a11y';
 import Icon from '../components/common/Icon';
 import styles from './canvas.module.css';
@@ -17,7 +16,7 @@ import Illustration from '../illustrations/Illustration';
 function GoalsDisplay ({ value, goals, addGoal, updateGoal, setSelectedGoal, selectedGoal, deleteGoal, actions, addAction, updateAction, deleteAction}) {
   const { t } = useTranslation('canvas');
     const [rootGoals, setRootGoals] = useState(goals.filter(goal => !goal.parent_goal_id));
-    const randomGoalQuote = useStableRandom(getRandomGoalQuote);
+    const randomGoalQuote = useQuote('goal');
     const [openEditGoal, setOpenEditGoal] = useState(false);
     const [hideAchieved, setHideAchieved] = useState(false);
 
@@ -69,14 +68,16 @@ function GoalsDisplay ({ value, goals, addGoal, updateGoal, setSelectedGoal, sel
                         <Icon name="alert" className="me-2" /> {t('goal.empty')} <span className="alert-link btn-link" {...clickable(() => setOpenEditGoal(true))}>{t('goal.empty_cta')}</span>
                     </Alert>
 
+                    {randomGoalQuote && (
                     <figure className="text-center m-auto">
                         <blockquote className="blockquote">
-                            <p>{randomGoalQuote.quote}</p>
+                            <p>{randomGoalQuote.text}</p>
                         </blockquote>
                         <figcaption className="blockquote-footer">
                             {randomGoalQuote.author}
                         </figcaption>
                     </figure>
+                )}
                 </div>
             )}
 

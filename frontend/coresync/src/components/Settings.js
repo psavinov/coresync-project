@@ -1,4 +1,5 @@
 import { useAuth } from '../context/AuthContext';
+import { useTranslation } from 'react-i18next';
 import AccountSecurity from './AccountSecurity';
 import PrivacySettings from './PrivacySettings';
 import Button from 'react-bootstrap/Button';
@@ -28,6 +29,8 @@ export function placeFromAddress(address = {}) {
 
 function Settings ({setOpenSettings}) {
   const { profile, updateProfile } = useAuth();
+  const { t } = useTranslation('settings');
+  const { t: tc } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
@@ -49,7 +52,7 @@ function Settings ({setOpenSettings}) {
       setUpdatedProfile((current) => ({ ...current, location }));
       setLoading(false);
     } catch (error) {
-      setErrorMessage('Error retrieving address');
+      setErrorMessage(t('social.location_not_found'));
       setLoading(false);
     }
   };
@@ -68,7 +71,7 @@ function Settings ({setOpenSettings}) {
         }
       );
     } else {
-      setErrorMessage('Geolocation is not supported by this browser.');
+      setErrorMessage(t('social.location_unsupported'));
     }
   };
 
@@ -77,12 +80,12 @@ function Settings ({setOpenSettings}) {
     const update = Object.fromEntries(EDITABLE_FIELDS.map((field) => [field, updatedProfile[field] ?? null]));
     updateProfile(profile._id, profile.token, update, () => {
       setSuccessMessage(update.email !== profile.email
-        ? "Profile updated successfully. Your new email address will need to be verified."
-        : "Profile updated successfully.");
+        ? t('saved_email_changed')
+        : t('saved'));
       setLoading(false);
     }, (error) => {
       setLoading(false);
-      setErrorMessage(error?.message || "Unable to update profile, please try again later.")
+      setErrorMessage(error?.message || t('save_failed'))
     }
   )};
 
@@ -104,11 +107,11 @@ function Settings ({setOpenSettings}) {
       {loading && (
           <div className="spinner-overlay d-flex">
             <Spinner animation="border" role="status" className="loading-spinner">
-              <span className="visually-hidden">Loading...</span>
+              <span className="visually-hidden">{tc('app.loading')}</span>
             </Spinner>
           </div>
         )}
-        <Modal.Header closeButton={!loading} onHide={() => setOpenSettings(false)}>
+        <Modal.Header closeButton={!loading} closeLabel={tc('action.close')} onHide={() => setOpenSettings(false)}>
           <Modal.Title as="h2" id="settings-title" className="h4">{profile.name}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
@@ -132,37 +135,37 @@ function Settings ({setOpenSettings}) {
                 variant="pills"
                 justify
                 >
-                  <Tab className="text-black" eventKey="general" title="General">
+                  <Tab className="text-black" eventKey="general" title={t('tabs.general')}>
                     <div className="mb-3">
-                        <label htmlFor="username" className="form-label">Name</label>
-                        <input id="username" type="text" className="form-control" placeholder="Name" value={updatedProfile.name || ''} onChange={(event) => setUpdatedProfile({
+                        <label htmlFor="username" className="form-label">{t('general.name')}</label>
+                        <input id="username" type="text" className="form-control" placeholder={t('general.name')} value={updatedProfile.name || ''} onChange={(event) => setUpdatedProfile({
                           ...updatedProfile,
                           name: event.target.value
                         })} />
                         <Form.Text className="fw-light helper-text" id="nameHelpBlock" muted>
-                          This name will appear in your CoreSync reports.
+                          {t('general.name_help')}
                         </Form.Text>
                       </div>
 
 
                       <div className="mb-3">
-                        <label htmlFor="email" className="form-label">Email address</label>
-                        <input id="email" type="email" className="form-control" placeholder="Email" value={updatedProfile.email || ''} onChange={(event) => setUpdatedProfile({
+                        <label htmlFor="email" className="form-label">{t('general.email')}</label>
+                        <input id="email" type="email" className="form-control" placeholder={t('general.email')} value={updatedProfile.email || ''} onChange={(event) => setUpdatedProfile({
                           ...updatedProfile,
                           email: event.target.value
                         })} />
                         <Form.Text className="fw-light helper-text" id="emailHelpBlock" muted>
-                          You will use your email address to log in unless you're logging in with a social account.
+                          {t('general.email_help')}
                         </Form.Text>
                       </div>
 
                       <div className="mb-3">
-                        <label htmlFor="dob" className="form-label">Date of birth</label>
+                        <label htmlFor="dob" className="form-label">{t('general.dob')}</label>
                         <OverlayTrigger trigger="click" placement="bottom" overlay={dobPopover} show={openDatePicker}>
-                          <input id="dob" type="text" className="form-control" placeholder="Date of birth" value={formatIsoDay(updatedProfile.date_of_birth)} onClick={() => setOpenDatePicker(true)} readOnly={true}/>
+                          <input id="dob" type="text" className="form-control" placeholder={t('general.dob')} value={formatIsoDay(updatedProfile.date_of_birth)} onClick={() => setOpenDatePicker(true)} readOnly={true}/>
                         </OverlayTrigger>
                         <Form.Text className="fw-light helper-text" id="dobHelpBlock" muted>
-                          We will take your date of birth into account when analyzing your data for the most accurate CoreSync report.
+                          {t('general.dob_help')}
                         </Form.Text>
                       </div>
 
@@ -172,39 +175,39 @@ function Settings ({setOpenSettings}) {
                           id="custom-switch"
                           className="mt-3"
                           checked={!!updatedProfile.subscribed_to_news}
-                          label="Subscribe to the latest project news"
+                          label={t('general.news')}
                           onChange={(event) => setUpdatedProfile({
                             ...updatedProfile,
                             subscribed_to_news: event.target.checked
                           })}
                         />
-                        <Form.Text className="fw-light helper-text" id="dobHelpBlock" muted>
-                          Don't worry, we aren't going to spam you. We'll only send you the most important updates.
+                        <Form.Text className="fw-light helper-text" id="newsHelpBlock" muted>
+                          {t('general.news_help')}
                         </Form.Text>
                     </div>
                   </Tab>
-                  <Tab className="text-black text-justify" eventKey="social" title="Social">
+                  <Tab className="text-black text-justify" eventKey="social" title={t('tabs.social')}>
                     <Form.Group className="mb-3" controlId="genderSelector">
-                      <Form.Label>Gender</Form.Label>
+                      <Form.Label>{t('social.gender')}</Form.Label>
                       <Form.Select value={updatedProfile.gender || ""} onChange={(event) => setUpdatedProfile({
                             ...updatedProfile,
                             gender: event.target.value
                           })}
                       >
-                        <option value="">Select your gender</option>
-                        <option value="male">Male</option>
-                        <option value="female">Female</option>
-                        <option value="other">Other</option>
-                        <option value="preferNotToSay">Prefer not to say</option>
+                        <option value="">{t('social.gender_placeholder')}</option>
+                        <option value="male">{t('social.gender_options.male')}</option>
+                        <option value="female">{t('social.gender_options.female')}</option>
+                        <option value="other">{t('social.gender_options.other')}</option>
+                        <option value="preferNotToSay">{t('social.gender_options.prefer_not_to_say')}</option>
                       </Form.Select>
                       <Form.Text className="fw-light helper-text" id="genderHelpBlock" muted>
-                          We are not going to share your gender with anyone without your explicit permission. We will use it to provide you with the most accurate CoreSync report.
+                          {t('social.gender_help')}
                       </Form.Text>
                     </Form.Group>
                     <InputGroup className="mb-3">
                         <Form.Control
-                          placeholder="Your location (city, country)..."
-                          aria-label="User's location"
+                          placeholder={t('social.location_placeholder')}
+                          aria-label={t('social.location')}
                           value={updatedProfile.location || ''}
                           onChange={(event) => setUpdatedProfile({
                             ...updatedProfile,
@@ -212,24 +215,23 @@ function Settings ({setOpenSettings}) {
                           })}
                         />
                       <InputGroup.Text>
-                        <OverlayTrigger delay={250} overlay={<Tooltip id="locate_me_tt">Locate me</Tooltip>}>
-                          <Button variant="light" size="sm" onClick={handleGetLocation} disabled={loading} aria-label="Use my current location" title="Use my current location">
+                        <OverlayTrigger delay={250} overlay={<Tooltip id="locate_me_tt">{t('social.locate')}</Tooltip>}>
+                          <Button variant="light" size="sm" onClick={handleGetLocation} disabled={loading} aria-label={t('social.locate_label')} title={t('social.locate_label')}>
                             <Icon name="location" />
                           </Button>
                         </OverlayTrigger>
                       </InputGroup.Text>
                       <Form.Text className="fw-light helper-text" id="locationHelpBlock" muted>
-                          Setting your location (city, country) will help us to find like-minded people in your area, please ignore this section if you don't want to share your location.
-                          "Locate me" asks your browser for your position and sends the coordinates to OpenStreetMap (Nominatim) to look up your city.
+                          {t('social.location_help')}
                       </Form.Text>
                     </InputGroup>
                       <Form.Group controlId="ageRangeSelect">
-                        <Form.Label>Age Range</Form.Label>
+                        <Form.Label>{t('social.age_range')}</Form.Label>
                         <Form.Select value={updatedProfile.age_range || ""} onChange={(event) => setUpdatedProfile({
                             ...updatedProfile,
                             age_range: event.target.value
                           })}>
-                          <option value="">Select an age range</option>
+                          <option value="">{t('social.age_range_placeholder')}</option>
                           <option value="0-17">0-17</option>
                           <option value="18-24">18-24</option>
                           <option value="25-34">25-34</option>
@@ -240,17 +242,17 @@ function Settings ({setOpenSettings}) {
                         </Form.Select>
                       </Form.Group>
                   </Tab>
-                  <Tab eventKey="privacy" title="Privacy" mountOnEnter>
+                  <Tab eventKey="privacy" title={t('tabs.privacy')} mountOnEnter>
                     <PrivacySettings />
                   </Tab>
-                  <Tab eventKey="security" title="Security" mountOnEnter>
+                  <Tab eventKey="security" title={t('tabs.security')} mountOnEnter>
                     <AccountSecurity />
                   </Tab>
               </Tabs>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={() => setOpenSettings(false)} disabled={loading}>Close</Button>
-          <Button variant="primary" onClick={handleSave} disabled={loading}>Save</Button>
+          <Button variant="secondary" onClick={() => setOpenSettings(false)} disabled={loading}>{tc('action.close')}</Button>
+          <Button variant="primary" onClick={handleSave} disabled={loading}>{tc('action.save')}</Button>
         </Modal.Footer>
       </Modal.Dialog>
     </DialogShell>

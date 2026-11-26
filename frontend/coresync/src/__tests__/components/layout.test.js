@@ -221,7 +221,7 @@ describe('Header', () => {
       withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
       userEvent.click(screen.getByText(PROFILE.name));
       userEvent.click(screen.getByText('Settings'));
-      expect(screen.getByText('This name will appear in your CoreSync reports.')).toBeInTheDocument();
+      expect(screen.getByText('This name appears in your reports.')).toBeInTheDocument();
     });
 
     test('[FE-09] notification table renders valid DOM (<tr> needs <tbody>)', async () => {
@@ -244,7 +244,7 @@ describe('Settings', () => {
   test('renders the current profile', () => {
     renderSettings();
     expect(screen.getByLabelText('Name')).toHaveValue('Ada Lovelace');
-    expect(screen.getByLabelText('Email address')).toHaveValue('ada@example.com');
+    expect(screen.getByLabelText('Email')).toHaveValue('ada@example.com');
     expect(screen.getByLabelText('Date of birth')).toHaveValue('1990-01-02');
   });
 
@@ -253,22 +253,22 @@ describe('Settings', () => {
     renderSettings();
     userEvent.clear(screen.getByLabelText('Name'));
     userEvent.type(screen.getByLabelText('Name'), 'Ada K.');
-    userEvent.click(screen.getByLabelText('Subscribe to the latest project news'));
+    userEvent.click(screen.getByLabelText('Send me CoreSync news'));
     userEvent.click(screen.getByText('Social'));
     userEvent.selectOptions(screen.getByLabelText('Gender'), 'female');
-    userEvent.selectOptions(screen.getByLabelText('Age Range'), '25-34');
+    userEvent.selectOptions(screen.getByLabelText('Age range'), '25-34');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(auth.updateProfile).toHaveBeenCalledWith('u1', 'jwt-token', expect.objectContaining({
       name: 'Ada K.', subscribed_to_news: true, gender: 'female', age_range: '25-34',
     }), expect.any(Function), expect.any(Function));
-    expect(screen.getByText('Profile updated successfully.')).toBeInTheDocument();
+    expect(screen.getByText('Profile updated.')).toBeInTheDocument();
   });
 
   test('shows a fallback error', () => {
     auth.updateProfile.mockImplementation((id, token, update, ok, err) => err({}));
     renderSettings();
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
-    expect(screen.getByText('Unable to update profile, please try again later.')).toBeInTheDocument();
+    expect(screen.getByText("We couldn't update your profile. Please try again later.")).toBeInTheDocument();
   });
 
   test('closes', () => {
@@ -301,7 +301,7 @@ describe('Settings', () => {
     renderSettings();
     userEvent.click(screen.getByText('Social'));
     userEvent.click(document.querySelector('.cs-icon-location').closest('button'));
-    expect(screen.getByText('Geolocation is not supported by this browser.')).toBeInTheDocument();
+    expect(screen.getByText("Your browser can't share your location.")).toBeInTheDocument();
     navigator.geolocation = original;
   });
 

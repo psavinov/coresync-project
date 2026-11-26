@@ -99,7 +99,7 @@ describe('axe: screens and dialogs (I-04.21)', () => {
 
   test('report and settings', async () => {
     const { unmount } = await open('/app/report');
-    await screen.findByText(/CoreSync Report for/);
+    await screen.findByText(/Report for/);
     expect(await axeViolations()).toEqual([]);
     unmount();
     await open('/settings');

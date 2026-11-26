@@ -2,9 +2,8 @@ import React, { useState, useCallback, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import ValueCard from './ValueCard';
 import Alert from 'react-bootstrap/Alert';
-import { getRandomValueQuote } from '../util/constants/popularValueQuotes';
+import useQuote from '../util/useQuote';
 import ValueEditor from './ValueEditor';
-import useStableRandom from '../util/useStableRandom';
 import { clickable } from '../util/a11y';
 import Icon from '../components/common/Icon';
 import styles from './canvas.module.css';
@@ -13,7 +12,7 @@ import Illustration from '../illustrations/Illustration';
 
 const ValuesDisplay = memo(function ValuesDisplay({values, goals, selectedValue, setSelectedValue, addValue, updateValue, deleteValue, setOpenGoals}) {
     const { t } = useTranslation('canvas');
-    const randomValueQuote = useStableRandom(getRandomValueQuote);
+    const randomValueQuote = useQuote('value');
     const [openEditValue, setOpenEditValue] = useState(false);
 
     const handleOpenEditValue = useCallback(() => {
@@ -61,14 +60,16 @@ const ValuesDisplay = memo(function ValuesDisplay({values, goals, selectedValue,
                         <Icon name="alert" className="me-2" /> {t('value.empty')} <span className="alert-link btn-link" {...clickable(handleOpenEditValue)}>{t('value.empty_cta')}</span>
                     </Alert>
 
+                    {randomValueQuote && (
                     <figure className="text-center m-auto">
                         <blockquote className="blockquote">
-                            <p>{randomValueQuote.quote}</p>
+                            <p>{randomValueQuote.text}</p>
                         </blockquote>
                         <figcaption className="blockquote-footer">
                             {randomValueQuote.author}
                         </figcaption>
                     </figure>
+                )}
                 </div>
             )}
 

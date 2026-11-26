@@ -45,32 +45,32 @@ describe('ReportDisplay', () => {
   test('requests the report for the current user', () => {
     renderReport();
     expect(generateReportAPICall).toHaveBeenCalledWith('u1', 'jwt-token', expect.any(Function), expect.any(Function));
-    expect(screen.getByText(`CoreSync Report for ${PROFILE.name}`)).toBeInTheDocument();
+    expect(screen.getByText(`Report for ${PROFILE.name}`)).toBeInTheDocument();
   });
 
   test('scores and explains each value', () => {
     renderReport();
     expect(within(rowFor('Family')).getByText('1.00')).toHaveClass('bg-warning');
-    expect(within(rowFor('Family')).getByText(/prioritize more goals/)).toBeInTheDocument();
+    expect(within(rowFor('Family')).getByText(/your goals don.t reflect it yet/)).toBeInTheDocument();
     expect(within(rowFor('Wealth')).getByText('N/A')).toBeInTheDocument();
-    expect(within(rowFor('Wealth')).getByText(/There are no goals for this value/)).toBeInTheDocument();
+    expect(within(rowFor('Wealth')).getByText(/No goals yet. Add one/)).toBeInTheDocument();
     expect(within(rowFor('Fun')).getByText('4.00')).toHaveClass('bg-danger');
-    expect(within(rowFor('Fun')).getByText(/too much effort/)).toBeInTheDocument();
+    expect(within(rowFor('Fun')).getByText(/investing more here/)).toBeInTheDocument();
   });
 
   test('renders every insight section', () => {
     renderReport();
-    expect(screen.getByText('You have some values without corresponding goals')).toBeInTheDocument();
-    expect(screen.getByText('You have some values with too many lifetime goals')).toBeInTheDocument();
-    expect(screen.getByText('More than 70% of your values are low-priority values')).toBeInTheDocument();
-    expect(screen.getByText('You have some goals with missed deadline')).toBeInTheDocument();
+    expect(screen.getByText('Values without goals')).toBeInTheDocument();
+    expect(screen.getByText('Too many ongoing goals')).toBeInTheDocument();
+    expect(screen.getByText('Most of your values have low importance')).toBeInTheDocument();
+    expect(screen.getByText('Overdue goals')).toBeInTheDocument();
     expect(screen.getByText('Expired goal')).toBeInTheDocument();
-    expect(screen.getByText('You have some goals with missing acceptance criteria')).toBeInTheDocument();
+    expect(screen.getByText('Goals without clear targets')).toBeInTheDocument();
     const missing = screen.getByText('No min goal').closest('li');
-    expect(within(missing).getByText('min.')).toBeInTheDocument();
-    expect(within(missing).getByText('max.')).toBeInTheDocument();
+    expect(within(missing).getByText('Min')).toBeInTheDocument();
+    expect(within(missing).getByText('Stretch')).toBeInTheDocument();
     expect(within(missing).queryByText('100%')).toBeNull();
-    expect(screen.getByText('More than a half of your goals are high-priority goals')).toBeInTheDocument();
+    expect(screen.getByText('More than half of your goals are high priority')).toBeInTheDocument();
   });
 
   test('hides sections without findings', () => {
@@ -107,7 +107,7 @@ describe('ReportDisplay', () => {
     html2pdf.chain.save.mockRejectedValueOnce(new Error('canvas tainted'));
     renderReport();
     userEvent.click(screen.getByText('Save as PDF'));
-    expect(await screen.findByText('Unable to create the PDF, please try again.')).toBeInTheDocument();
+    expect(await screen.findByText("We couldn't create the PDF. Please try again.")).toBeInTheDocument();
   });
 
   test('closes', () => {
@@ -123,7 +123,7 @@ describe('ReportDisplay', () => {
 
   test('[FE-06] does not crash when a goal points to a value missing from the report', () => {
     renderReport({ ...REPORT, expired_goals: ['orphan'], goals: [...REPORT.goals, { ...GOAL, _id: 'orphan', value_id: 'deleted' }] });
-    expect(screen.getByText('You have some goals with missed deadline')).toBeInTheDocument();
+    expect(screen.getByText('Overdue goals')).toBeInTheDocument();
   });
 
   test('[FE-06] copy has no typos ("arw")', () => {
@@ -137,8 +137,8 @@ describe('ReportDisplay loading state', () => {
     let resolve;
     generateReportAPICall.mockImplementation((u, t, ok) => { resolve = ok; });
     render(<ReportDisplay setOpen={vi.fn()} />);
-    expect(screen.getByText('Loading...')).toBeInTheDocument();
+    expect(screen.getByText('Loading…')).toBeInTheDocument();
     resolve(REPORT);
-    await waitFor(() => expect(screen.queryByText('Loading...')).toBeNull());
+    await waitFor(() => expect(screen.queryByText('Loading…')).toBeNull());
   });
 });

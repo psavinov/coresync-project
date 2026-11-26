@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from 'react-i18next';
 import Modal from 'react-bootstrap/Modal';
 import Button from 'react-bootstrap/Button';
 import Alert from 'react-bootstrap/Alert';
@@ -24,6 +25,9 @@ const byId = (items) => Object.fromEntries((items || []).map((item) => [item._id
 function ReportDisplay({setOpen}) {
   const { resolved: screenTheme } = useTheme();
   const { profile } = useAuth();
+  const { t } = useTranslation('report');
+  const { t: tc } = useTranslation();
+  const { t: tCanvas } = useTranslation('canvas');
 
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
@@ -39,10 +43,10 @@ function ReportDisplay({setOpen}) {
       },
       (error) => {
         setLoading(false);
-        setErrorMessage(error.message || "An error occurred while fetching the report, please try again later.");
+        setErrorMessage(error.message || t('load_failed'));
       }
     );
-  }, [setReport, profile._id, profile.token]);
+  }, [setReport, profile._id, profile.token, t]);
 
   const valuesById = byId(report?.values);
   const goalsById = byId(report?.goals);
@@ -62,7 +66,7 @@ function ReportDisplay({setOpen}) {
         `${profile.name.replace(/[^\w]/g, '_')}_coresync_report.pdf`,
       );
     } catch (error) {
-      setErrorMessage("Unable to create the PDF, please try again.");
+      setErrorMessage(t('pdf.failed'));
     } finally {
       element.removeAttribute('data-bs-theme');
       setExporting(false);
@@ -75,13 +79,13 @@ function ReportDisplay({setOpen}) {
         {loading && (
           <div className="spinner-overlay d-flex">
             <Spinner animation="border" role="status" className="loading-spinner">
-              <span className="visually-hidden">Loading...</span>
+              <span className="visually-hidden">{tc('app.loading')}</span>
             </Spinner>
           </div>
         )}
         <Modal.Header className="d-flex justify-content-between" closeButton={!loading} onHide={() => setOpen(false)}>
-          <Modal.Title as="h2" id="report-title" className="h4 text-start flex-grow-1">CoreSync Report for {profile.name}</Modal.Title>
-          <Button size="sm" variant="light" onClick={() => saveAsPDF()} disabled={exporting} aria-label="Download the report as PDF" title="Download PDF">
+          <Modal.Title as="h2" id="report-title" className="h4 text-start flex-grow-1">{t('title', { name: profile.name })}</Modal.Title>
+          <Button size="sm" variant="light" onClick={() => saveAsPDF()} disabled={exporting} aria-label={t('pdf.download_label')} title={t('pdf.download')}>
             <Icon name="file-pdf" className="fw-bold" />
           </Button>
         </Modal.Header>
@@ -95,13 +99,13 @@ function ReportDisplay({setOpen}) {
           <div id="coresync-report" className={`${styles.report} p-2`}>
 
             <div className={styles.reportSection}>
-              <h3 className="h5">Values insights</h3>
+              <h3 className="h5">{t('overview.title')}</h3>
               <Table striped bordered hover responsive>
                 <thead>
                   <tr>
-                    <th style={{ width: '30%' }}>Value</th>
-                    <th className="text-center" style={{ width: '10%' }}>Score</th>
-                    <th style={{ width: 'auto' }}>Explanation</th>
+                    <th style={{ width: '30%' }}>{t('overview.value')}</th>
+                    <th className="text-center" style={{ width: '10%' }}>{t('overview.score')}</th>
+                    <th style={{ width: 'auto' }}>{t('overview.explanation')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -115,14 +119,14 @@ function ReportDisplay({setOpen}) {
                     const valueGoals = report.goals.filter((goal) => goal.value_id === value._id);
                     const goalsAverage = valueGoals.reduce((acc, goal) => acc + goal.weight, 0) / (valueGoals.length || 1);
 
-                    let explanation = "Your goals are well balanced with the importance of this value.";
+                    let explanation = t('overview.explain.aligned');
 
                     if (!hasGoals) {
-                      explanation = "There are no goals for this value, it is either not important at all or you need to set some goals for it.";
+                      explanation = t('overview.explain.none');
                     } else if (goalsAverage > value.weight) {
-                      explanation = "It seems that there is too much effort to reach the goal which is not super-important for you. Maybe you can start taking more actions contributing to something more important than this value.";
+                      explanation = t('overview.explain.over');
                     } else if (goalsAverage < value.weight) {
-                      explanation = "It makes sense to prioritize more goals / action items you have related to this value. There is not enough keeping in mind the importance of the value.";
+                      explanation = t('overview.explain.under');
                     }
 
                     return (
@@ -141,7 +145,7 @@ function ReportDisplay({setOpen}) {
 
             {report && report.values_without_goals.length > 0 && (
               <div className={styles.reportSection}>
-                <h3 className="h5">You have some values without corresponding goals</h3>
+                <h3 className="h5">{t('insight.values_without_goals.title')}</h3>
                 <ul>
                   {report.values_without_goals.map((valueId, index) => {
                     const value = valuesById[valueId];
@@ -155,16 +159,13 @@ function ReportDisplay({setOpen}) {
                   })}
                 </ul>
 
-                <p className={styles.reportSectionDescription}>
-                  Proper planning could help you to contribute more to the things which are important for you (your core values).
-                  Or the reason could be that those values are not really important and it's time to find something else?
-                </p>
+                <p className={styles.reportSectionDescription}>{t('insight.values_without_goals.body')}</p>
               </div>
             )}
 
             {report && report.values_with_too_many_goals.length > 0 && (
               <div className={styles.reportSection}>
-                <h3 className="h5">You have some values with too many lifetime goals</h3>
+                <h3 className="h5">{t('insight.too_many_ongoing.title')}</h3>
                 <ul>
                   {report.values_with_too_many_goals.map((valueId, index) => {
                     const value = valuesById[valueId];
@@ -178,24 +179,20 @@ function ReportDisplay({setOpen}) {
                   })}
                 </ul>
 
-                <p className={styles.reportSectionDescription}>
-                  Having many lifetime goals simultaneously can lead to dilution of focus and energy, making it challenging to make significant progress in any single direction. Prioritizing and concentrating efforts on a few key goals allows for better allocation of resources and increases the likelihood of achieving meaningful outcomes.
-                </p>
+                <p className={styles.reportSectionDescription}>{t('insight.too_many_ongoing.body')}</p>
               </div>
             )}
 
             {report && report.many_low_priority_values && (
               <div className={styles.reportSection}>
-                <h3 className="h5">More than 70% of your values are low-priority values</h3>
-                <p className={styles.reportSectionDescription}>
-                  Having numerous low-priority life values can lead to a lack of focus and clarity, causing individuals to invest time and energy in pursuits that do not align with their long-term aspirations or contribute meaningfully to their overall well-being.
-                </p>
+                <h3 className="h5">{t('insight.many_low_priority_values.title')}</h3>
+                <p className={styles.reportSectionDescription}>{t('insight.many_low_priority_values.body')}</p>
               </div>
             )}
 
             {report && report.expired_goals.length > 0 && (
               <div className={styles.reportSection}>
-                <h3 className="h5">You have some goals with missed deadline</h3>
+                <h3 className="h5">{t('insight.overdue_goals.title')}</h3>
                 <ul>
                   {report.expired_goals.map((goalId, index) => {
                     const goal = goalsById[goalId];
@@ -210,9 +207,7 @@ function ReportDisplay({setOpen}) {
                   })}
                 </ul>
 
-                <p className={styles.reportSectionDescription}>
-                  Meeting goal deadlines is crucial as it fosters accountability, maintains momentum, and provides a sense of accomplishment. However, flexibility in adjusting deadlines enables individuals to adapt to changing circumstances, refine strategies, and set realistic targets conducive to sustained progress and personal growth. Please review deadlines and adjust as necessary to ensure continued progress towards your goals.
-                </p>
+                <p className={styles.reportSectionDescription}>{t('insight.overdue_goals.body')}</p>
               </div>
             )}
 
@@ -224,7 +219,7 @@ function ReportDisplay({setOpen}) {
 
               return (
                 <div className={styles.reportSection}>
-                  <h3 className="h5">You have some goals with missing acceptance criteria</h3>
+                  <h3 className="h5">{t('insight.goals_without_targets.title')}</h3>
                   <ul>
                     {(Array.from(missingCriteria)).map((goalId, index) => {
                       const goal = goalsById[goalId];
@@ -238,45 +233,39 @@ function ReportDisplay({setOpen}) {
                       return (
                         <li key={index}>
                           <Icon name="flag" filled className={`me-1 ${styles.valueAccent}`} style={valueColorVars(value?.color, theme)} /> {goal.title}
-                          {missingMin && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border-danger rounded-pill`}>min.</div>)}
-                          {missingMid && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border-danger rounded-pill`}>100%</div>)}
-                          {missingMax && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border-danger rounded-pill`}>max.</div>)}
+                          {missingMin && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border-danger rounded-pill`}>{tCanvas('target.min_short')}</div>)}
+                          {missingMid && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border-danger rounded-pill`}>{tCanvas('target.mid_short')}</div>)}
+                          {missingMax && (<div className={`${styles.targetLabel} d-inline ms-1 translate-middle font-monospace p-1 border-danger rounded-pill`}>{tCanvas('target.max_short')}</div>)}
                         </li>
                       );
                     })}
                   </ul>
 
-                  <p className={styles.reportSectionDescription}>
-                    Establishing clear measurement criteria for goals is essential as it provides a tangible benchmark for progress evaluation and enables individuals to track their advancement effectively. Moreover, well-defined measurement criteria facilitate informed decision-making, allowing for adjustments in strategies and resource allocation to optimize goal attainment.
-                  </p>
+                  <p className={styles.reportSectionDescription}>{t('insight.goals_without_targets.body')}</p>
                 </div>
               );
             })()}
 
             {report && report.many_high_priority_goals && (
               <div className={styles.reportSection}>
-                <h3 className="h5">More than a half of your goals are high-priority goals</h3>
-                <p className={styles.reportSectionDescription}>
-                  Having many high priority goals can lead to overwhelm and difficulty in allocating adequate time and resources to each goal, potentially resulting in decreased effectiveness and a higher likelihood of burnout.
-                </p>
+                <h3 className="h5">{t('insight.many_high_priority_goals.title')}</h3>
+                <p className={styles.reportSectionDescription}>{t('insight.many_high_priority_goals.body')}</p>
               </div>
             )}
 
             {report && report.many_low_priority_goals && (
               <div className={styles.reportSection}>
-                <h3 className="h5">More than 70% of your goals are low-priority goals</h3>
-                <p className={styles.reportSectionDescription}>
-                  Maintaining numerous low-priority goals can scatter focus and resources, hindering meaningful progress on more significant objectives and potentially leading to a sense of dissatisfaction or unfulfillment due to spreading efforts too thin.
-                </p>
+                <h3 className="h5">{t('insight.many_low_priority_goals.title')}</h3>
+                <p className={styles.reportSectionDescription}>{t('insight.many_low_priority_goals.body')}</p>
               </div>
             )}
           </div>
         </Modal.Body>
         <Modal.Footer>
             <Button variant="info" onClick={() => saveAsPDF()} disabled={exporting}>
-              <Icon name="file-pdf" className="fw-bold me-1" />Save as PDF
+              <Icon name="file-pdf" className="fw-bold me-1" />{t('pdf.save')}
             </Button>
-            <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>Close</Button>
+            <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>{tc('action.close')}</Button>
         </Modal.Footer>
       </Modal.Dialog>
     </DialogShell>

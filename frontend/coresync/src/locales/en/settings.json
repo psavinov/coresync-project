@@ -53,7 +53,9 @@
     "sessions_failed": "Could not load sessions.",
     "this_device": "This device",
     "unknown_device": "Unknown device",
-    "last_active": "Last active",
+    "last_active": "Last active {{date}}",
+    "device_on": "{{browser}} on {{os}}",
+    "saving": "Saving…",
     "log_out": "Log out",
     "log_out_failed": "Could not log out that session.",
     "failed": "Please try again later."

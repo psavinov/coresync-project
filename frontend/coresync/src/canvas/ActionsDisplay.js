@@ -7,14 +7,13 @@ import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 import Alert from 'react-bootstrap/Alert';
 import Spinner from 'react-bootstrap/Spinner';
-import { getRandomActionQuote } from "../util/constants/popularActionQuotes";
+import useQuote from '../util/useQuote';
 import Table from 'react-bootstrap/Table';
 import { formatDisplayDateTime } from "../util/dates";
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import Tooltip from 'react-bootstrap/Tooltip';
 import { useAuth } from "../context/AuthContext";
 import ActionEditor, { normalizeRepeatRule } from "./ActionEditor";
-import useStableRandom from "../util/useStableRandom";
 import { clickable } from "../util/a11y";
 import EditorSurface from "../components/common/EditorSurface";
 import Icon from '../components/common/Icon';
@@ -28,7 +27,7 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
   const toast = useToast();
   const { t } = useTranslation('canvas');
   const { t: tc } = useTranslation();
-  const randomActionQuote = useStableRandom(getRandomActionQuote);
+  const randomActionQuote = useQuote('action');
 
   const [loading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -98,14 +97,16 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
                       <Icon name="alert" className="me-2" /> {t('action.list.empty', { goal: goal.title })} <span className="alert-link btn-link" {...clickable(() => handleAddAction())}>{t('action.list.empty_cta')}</span>
                   </Alert>
 
+                  {randomActionQuote && (
                   <figure className="text-center m-auto mt-5">
                       <blockquote className="blockquote">
-                          <p>{randomActionQuote.quote}</p>
+                          <p>{randomActionQuote.text}</p>
                       </blockquote>
                       <figcaption className="blockquote-footer">
                           {randomActionQuote.author}
                       </figcaption>
                   </figure>
+                )}
                 </div>
               </>
             )}

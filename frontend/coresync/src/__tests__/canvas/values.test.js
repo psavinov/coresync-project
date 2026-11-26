@@ -290,6 +290,6 @@ describe('CanvasToolbar', () => {
     reportApi.generateReportAPICall.mockImplementation(() => {});
     render(<CanvasToolbar {...props()} />);
     userEvent.click(screen.getByText('My report'));
-    await waitFor(() => expect(screen.getByText(`CoreSync Report for ${PROFILE.name}`)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(`Report for ${PROFILE.name}`)).toBeInTheDocument());
   });
 });

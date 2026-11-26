@@ -36,7 +36,7 @@ describe('ChangePasswordForm (I-05.07)', () => {
     userEvent.type(screen.getByLabelText('New password'), 'brand-New-passphrase-7');
     userEvent.type(screen.getByLabelText('Confirm new password'), 'nope');
     userEvent.click(screen.getByRole('button', { name: 'Change password' }));
-    expect(screen.getByText('Passwords do not match.')).toBeInTheDocument();
+    expect(screen.getByText("The passwords don't match.")).toBeInTheDocument();
     fetch.mockReturnValue(jsonResponse({ error: 'Bad Request', message: 'Your current password is incorrect.' }, { ok: false, status: 400 }));
     userEvent.clear(screen.getByLabelText('Confirm new password'));
     userEvent.type(screen.getByLabelText('Confirm new password'), 'brand-New-passphrase-7');

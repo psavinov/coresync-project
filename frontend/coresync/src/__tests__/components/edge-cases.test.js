@@ -58,12 +58,12 @@ describe('Settings edge cases', () => {
 
   test('edits email, location and date of birth', () => {
     render(<Settings setOpenSettings={vi.fn()} />);
-    userEvent.clear(screen.getByLabelText('Email address'));
-    userEvent.type(screen.getByLabelText('Email address'), 'new@example.com');
+    userEvent.clear(screen.getByLabelText('Email'));
+    userEvent.type(screen.getByLabelText('Email'), 'new@example.com');
     userEvent.click(screen.getByLabelText('Date of birth'));
     fireEvent.click(screen.getAllByText('20').pop());
     userEvent.click(screen.getByText('Social'));
-    userEvent.type(screen.getByLabelText("User's location"), 'Lisbon');
+    userEvent.type(screen.getByLabelText('Location'), 'Lisbon');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     const payload = auth.updateProfile.mock.calls[0][2];
     expect(payload.email).toBe('new@example.com');
@@ -77,7 +77,7 @@ describe('Settings edge cases', () => {
     render(<Settings setOpenSettings={vi.fn()} />);
     userEvent.click(screen.getByText('Social'));
     await act(async () => { userEvent.click(document.querySelector('.cs-icon-location').closest('button')); });
-    expect(await screen.findByText('Error retrieving address')).toBeInTheDocument();
+    expect(await screen.findByText("We couldn't find your address.")).toBeInTheDocument();
   });
 
   test('alerts can be dismissed', () => {
@@ -85,7 +85,7 @@ describe('Settings edge cases', () => {
     render(<Settings setOpenSettings={vi.fn()} />);
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     userEvent.click(document.querySelector('.alert .btn-close'));
-    expect(screen.queryByText('Profile updated successfully.')).toBeNull();
+    expect(screen.queryByText('Profile updated.')).toBeNull();
   });
 });
 

@@ -124,7 +124,7 @@ describe('landmarks, headings and skip link per route (I-04.03)', () => {
   test('every nav is labelled and dialogs title themselves with a real h2', async () => {
     visit('/app/report');
     render(<App />);
-    await screen.findByText(/CoreSync Report for/);
+    await screen.findByText(/Report for/);
     const navs = [...document.querySelectorAll('nav')];
     expect(navs.length).toBeGreaterThan(0);
     navs.forEach((nav) => expect(nav).toHaveAttribute('aria-label'));

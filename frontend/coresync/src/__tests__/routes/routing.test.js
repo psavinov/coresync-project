@@ -71,7 +71,7 @@ describe('routes (I-04.01)', () => {
     signedIn();
     visit('/app/report');
     render(<App />);
-    expect(await screen.findByText(/CoreSync Report for/)).toBeInTheDocument();
+    expect(await screen.findByText(/Report for/)).toBeInTheDocument();
   });
 
   test('/settings shows the settings dialog over the canvas', async () => {
