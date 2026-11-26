@@ -8,6 +8,7 @@ import { calculateNodeCoordinates } from "../util/positionUtil";
 import { getDefaultValuesAPICall } from "../util/api/value.api";
 import ValuesDisplay from "./ValuesDisplay";
 import ValuesGrid from "./ValuesGrid";
+import GoalTree from "./GoalTree";
 import Alert from 'react-bootstrap/Alert';
 import Icon from '../components/common/Icon';
 import Reveal from '../components/common/Reveal';
@@ -31,7 +32,7 @@ export function catalogueEntryFor(value, catalogue) {
 }
 
 const MyCoreSync = memo(function MyCoreSync({
-  setOpenCanvas, routeValueId, routeGoalId, onOpenGoals, reportOpen, onReportOpenChange, reservedWidth = 0, addRequest, grid = false, onAdd,
+  setOpenCanvas, routeValueId, routeGoalId, onOpenGoals, reportOpen, onReportOpenChange, reservedWidth = 0, addRequest, grid = false, tree = false, onAdd,
 }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
@@ -170,7 +171,12 @@ const MyCoreSync = memo(function MyCoreSync({
           />
         )}
 
-        {selectedValue && openGoals && (
+        {selectedValue && openGoals && tree && (
+          <GoalTree key={selectedValue._id} value={selectedValue} goals={filteredGoals} actions={filteredActions}
+            onAddGoal={() => onAdd && onAdd('goal')} />
+        )}
+
+        {selectedValue && openGoals && !tree && (
           <GoalsDisplay
             goals={filteredGoals}
             actions={filteredActions}

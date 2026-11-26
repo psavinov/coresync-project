@@ -69,6 +69,7 @@ function CanvasShell({ setOpenCanvas, settings = false }) {
         reservedWidth={reservedWidth}
         addRequest={addRequest}
         grid={routeKey(pathname) === 'values'}
+        tree={routeKey(pathname) === 'value'}
         onAdd={onAdd}
       />
       <AddFab onAdd={onAdd} />

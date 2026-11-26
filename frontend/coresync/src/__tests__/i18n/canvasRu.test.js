@@ -70,7 +70,10 @@ test('RU smoke: goals view, value / goal / action editors have no hard-coded Eng
   expect(unmarked(goalEditor)).toEqual([]);
   userEvent.keyboard('{Escape}');
 
-  userEvent.click(screen.getAllByRole('button', { name: new RegExp(`^\\[ru\\] Add action for`) })[0]);
+  // Action editors live on the goal page (/app/values/:id is the goal tree since I-04.08).
+  window.history.pushState(null, '', '/app/goals/g1');
+  await act(async () => { window.dispatchEvent(new PopStateEvent('popstate')); });
+  userEvent.click((await screen.findAllByRole('button', { name: new RegExp(`^\\[ru\\] Add action for`) }))[0]);
   const actionEditor = await screen.findByRole('dialog', { name: `${MARK}New action` });
   expect(unmarked(actionEditor)).toEqual([]);
   userEvent.keyboard('{Escape}');

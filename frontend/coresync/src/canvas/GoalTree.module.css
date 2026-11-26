@@ -1,0 +1,63 @@
+/* Value detail goal tree (I-04.08): indented, collapsible, status shown as icon + text. */
+.tree,
+.children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.children {
+  padding-left: var(--cs-space-5);
+  border-left: 2px solid var(--cs-border);
+  margin-left: var(--cs-space-3);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--cs-space-2);
+  min-height: 44px;
+  padding: var(--cs-space-1) 0;
+}
+
+.toggle {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cs-text);
+}
+
+.spacer {
+  width: 32px;
+  flex-shrink: 0;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--cs-text);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--cs-space-2);
+  border-radius: var(--cs-radius-pill);
+  font-size: var(--cs-text-sm);
+  white-space: nowrap;
+  background: var(--cs-surface-2);
+  color: var(--cs-text);
+}
+
+.overdue {
+  background: var(--cs-warning-bg);
+  color: var(--cs-warning-text);
+}
+
+.achieved {
+  background: var(--cs-primary-subtle);
+}

@@ -207,5 +207,21 @@
     "follow_through_none": "Nothing planned this week",
     "menu": "Actions for {{title}}",
     "open": "Open"
+  },
+  "tree": {
+    "title": "Goals for {{title}}",
+    "add_goal": "Add a goal",
+    "expand": "Show sub-goals of {{title}}",
+    "collapse": "Hide sub-goals of {{title}}",
+    "expand_all": "Expand all",
+    "collapse_all": "Collapse all",
+    "all_hidden": "All goals here are achieved.",
+    "actions_one": "{{count}} action",
+    "actions_other": "{{count}} actions",
+    "status": {
+      "achieved": "Achieved",
+      "overdue": "Overdue",
+      "on_track": "On track"
+    }
   }
 }

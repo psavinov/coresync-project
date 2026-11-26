@@ -85,7 +85,7 @@ describe('axe: screens and dialogs (I-04.21)', () => {
   });
 
   test('action editor and actions list drawers', async () => {
-    await open('/app/values/v1');
+    await open('/app/goals/g1');
     await screen.findByText('Hide achieved goals');
     userEvent.click(screen.getAllByRole('button', { name: 'Add action for Minimum' })[0]);
     await screen.findByRole('dialog', { name: 'New action' });
