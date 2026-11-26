@@ -69,3 +69,68 @@ def resync_user(db, user_id, tz, now=None):
     for action in db.actions.find({"user_id": user_id, "notify": True, **ACTIVE}):
         kept += sync_action(db, action, tz, now) is not None
     return kept
+
+
+# --- worker loop (I-08.12) ----------------------------------------------------------------------------------------
+
+LEASE = dt.timedelta(seconds=120)
+BATCH = 500
+LATE_AFTER = dt.timedelta(hours=6)   # a reminder this late (worker was down) is dropped, not sent the next day
+
+
+def lease_due(db, worker_id, now=None):
+    """Atomically take one due row (next_fire_at <= now) that no live worker holds, or None."""
+    now = now or utcnow()
+    from pymongo import ReturnDocument
+    return db[COLLECTION].find_one_and_update(
+        {"next_fire_at": {"$lte": now}, "$or": [{"lease_until": None}, {"lease_until": {"$lt": now}}]},
+        {"$set": {"lease_until": now + LEASE, "leased_by": worker_id}},
+        sort=[("next_fire_at", 1)], return_document=ReturnDocument.AFTER)
+
+
+def _skipped(db, action, day, now):
+    from util import reminder_skips
+    if action["_id"] in reminder_skips.skipped_action_ids(db, action["user_id"], now):
+        return True
+    return db.action_logs.find_one({"action_id": action["_id"], "occurrence_date": day.isoformat()}) is not None
+
+
+def fire(db, row, worker_id, now=None):
+    """Send the reminder for a leased row (unless skipped or already checked in) and move it to the next fire.
+    Returns "sent", "duplicate", "skipped", "late" or "removed"."""
+    from notifications.service import notify
+    now = now or utcnow()
+    action = db.actions.find_one({"_id": row["_id"], **ACTIVE})
+    if not action or not action.get("notify"):
+        db[COLLECTION].delete_one({"_id": row["_id"], "leased_by": worker_id})
+        return "removed"
+    tz = parse_timezone(row.get("tz")) or parse_timezone("UTC")
+    day = row["next_fire_at"].replace(tzinfo=UTC).astimezone(tz).date()
+    outcome = "skipped"
+    if now - row["next_fire_at"] > LATE_AFTER:
+        outcome = "late"
+    elif not _skipped(db, action, day, now):
+        doc = notify(action["user_id"], "reminder.due", "REMINDER_DUE", {"summary": action.get("summary", "")},
+                     data={"action_id": action["_id"], "goal_id": action.get("goal_id"),
+                           "value_id": action.get("value_id"), "date": day.isoformat()},
+                     priority="high", dedupe_key=f"reminder:{action['_id']}:{day.isoformat()}", db=db)
+        outcome = "sent" if doc else "duplicate"
+    upcoming = next_fire_at(action, tz, max(now, row["next_fire_at"]))
+    if upcoming is None:
+        db[COLLECTION].delete_one({"_id": row["_id"], "leased_by": worker_id})
+    else:   # only the lease holder moves the row on (a worker whose lease expired changes nothing)
+        db[COLLECTION].update_one({"_id": row["_id"], "leased_by": worker_id},
+                                  {"$set": {"next_fire_at": upcoming, "lease_until": None, "leased_by": None}})
+    return outcome
+
+
+def run_due(db, worker_id, now=None, limit=BATCH):
+    """Process up to `limit` due rows. Returns {outcome: count}."""
+    counts = {}
+    for _ in range(limit):
+        row = lease_due(db, worker_id, now)
+        if row is None:
+            break
+        outcome = fire(db, row, worker_id, now)
+        counts[outcome] = counts.get(outcome, 0) + 1
+    return counts
