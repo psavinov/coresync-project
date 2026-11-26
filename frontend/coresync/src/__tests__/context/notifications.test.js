@@ -99,6 +99,7 @@ describe('NotificationsProvider (I-08.13)', () => {
     fetch.mockReturnValueOnce(Promise.resolve({ ok: true, status: 200, body: null }));
     render(<NotificationsProvider><Probe /></NotificationsProvider>);
     expect(await screen.findByText(/unsupported/)).toBeInTheDocument();
+    await waitFor(() => expect(fetch.mock.calls.some(([url]) => url.endsWith('/users/u1/inbox/unread-count'))).toBe(true));
   });
 
   test('no stream when logged out', () => {
