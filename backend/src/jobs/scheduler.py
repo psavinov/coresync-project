@@ -8,7 +8,7 @@ here; they use the `next_run_at` pattern (I-12.09).
 import logging
 import os
 
-from jobs import archive, bounces, delivery, enqueue, maintenance, reminders, weekly_reports
+from jobs import archive, bounces, delivery, digests, enqueue, maintenance, reminders, weekly_reports
 
 log = logging.getLogger("jobs.scheduler")
 
@@ -20,6 +20,8 @@ PERIODIC_JOBS = [
     (delivery.route_notifications, {"minute": "*"}),        # I-11.07: inbox → email / push
     (weekly_reports.dispatch_weekly_reports, {"minute": "*/5"}),     # I-02.21: Sunday 18:00 local
     (weekly_reports.sync_weekly_report_schedules, {"hour": 2, "minute": 15}),
+    (digests.dispatch_digests, {"minute": "*/5"}),          # I-11.08: 08:00 daily / Sunday 18:00 weekly local
+    (digests.sync_digest_schedules, {"hour": 2, "minute": 30}),
 ]
 
 

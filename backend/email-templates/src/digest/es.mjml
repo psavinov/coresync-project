@@ -1,0 +1,19 @@
+<mjml lang="es">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Hola, {{ name }}:</mj-text>
+        <mj-text>Esto es lo que pasó en CoreSync {{ period }}:</mj-text>
+        <mj-text>{% for line in lines %}• {{ line }}<br />{% endfor %}</mj-text>
+        <mj-button href="{{ link }}">Abrir CoreSync</mj-button>
+        <mj-text font-size="13px" color="#64748B">Recibes este resumen porque tienes activados los correos de resumen. <a href="{{ settings_link }}">Cambiar la configuración de notificaciones</a></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

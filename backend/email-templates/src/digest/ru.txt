@@ -1,0 +1,13 @@
+Subject: Ваша сводка CoreSync {{ period }}
+Здравствуйте, {{ name }}!
+
+Вот что произошло в CoreSync {{ period }}:
+
+{% for line in lines %}- {{ line }}
+{% endfor %}
+Открыть CoreSync: {{ link }}
+
+Вы получаете эту сводку, потому что включили письма-сводки. Изменить настройки уведомлений: {{ settings_link }}
+
+--
+{{ footer_note }}

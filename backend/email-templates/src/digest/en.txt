@@ -1,0 +1,13 @@
+Subject: Your CoreSync summary {{ period }}
+Hi {{ name }},
+
+Here's what happened in CoreSync {{ period }}:
+
+{% for line in lines %}- {{ line }}
+{% endfor %}
+Open CoreSync: {{ link }}
+
+You get this summary because digest emails are on. Change notification settings: {{ settings_link }}
+
+--
+{{ footer_note }}

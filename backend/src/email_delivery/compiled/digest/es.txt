@@ -1,0 +1,13 @@
+Subject: Tu resumen de CoreSync {{ period }}
+Hola, {{ name }}:
+
+Esto es lo que pasó en CoreSync {{ period }}:
+
+{% for line in lines %}- {{ line }}
+{% endfor %}
+Abrir CoreSync: {{ link }}
+
+Recibes este resumen porque tienes activados los correos de resumen. Cambiar la configuración de notificaciones: {{ settings_link }}
+
+--
+{{ footer_note }}

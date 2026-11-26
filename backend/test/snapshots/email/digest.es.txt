@@ -1,0 +1,18 @@
+lang: es
+subject: Tu resumen de CoreSync this week
+
+Hola, Ada:
+
+Esto es lo que pasó en CoreSync this week:
+
+- Reminder: Call mom
+- Your weekly report is ready
+
+Abrir CoreSync: http://localhost:3000/app
+
+Recibes este resumen porque tienes activados los correos de resumen. Cambiar la configuración de notificaciones: http://localhost:3000/settings
+
+--
+Recibes este correo porque tienes una cuenta de CoreSync.
+
+--- html bytes: 11349 ---

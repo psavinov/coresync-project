@@ -1,0 +1,18 @@
+lang: en
+subject: Your CoreSync summary this week
+
+Hi Ada,
+
+Here's what happened in CoreSync this week:
+
+- Reminder: Call mom
+- Your weekly report is ready
+
+Open CoreSync: http://localhost:3000/app
+
+You get this summary because digest emails are on. Change notification settings: http://localhost:3000/settings
+
+--
+You received this email because you have a CoreSync account.
+
+--- html bytes: 11315 ---

@@ -1,0 +1,19 @@
+<mjml lang="en">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Hi {{ name }},</mj-text>
+        <mj-text>Here's what happened in CoreSync {{ period }}:</mj-text>
+        <mj-text>{% for line in lines %}• {{ line }}<br />{% endfor %}</mj-text>
+        <mj-button href="{{ link }}">Open CoreSync</mj-button>
+        <mj-text font-size="13px" color="#64748B">You get this summary because digest emails are on. <a href="{{ settings_link }}">Change notification settings</a></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>
