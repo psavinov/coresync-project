@@ -1,0 +1,50 @@
+import React from 'react';
+import Dropdown from 'react-bootstrap/Dropdown';
+import { useTranslation } from 'react-i18next';
+import Icon from './common/Icon';
+import { LANGUAGES, setLanguage } from '../i18n';
+
+/** Each language is named in itself, never with a flag (plans/01 §1.3, glossary §3.8). */
+export const LANGUAGE_NAMES = { en: 'English', ru: 'Русский', es: 'Español' };
+
+/**
+ * Header language menu (I-01.04): globe + ISO code; options in their own language with `lang` attributes.
+ * Switching is instant (no reload) and remembered on this device; I-01.06 also saves it to the account.
+ */
+export default function LanguageSelector({ className = '', variant = 'link', onChange }) {
+  const { t, i18n } = useTranslation();
+  // `language`, not `resolvedLanguage`: the latter stays "en" while a translation is still missing.
+  const base = String(i18n.language || '').split('-')[0];
+  const current = LANGUAGES.includes(base) ? base : 'en';
+  const label = t('language.label', { name: LANGUAGE_NAMES[current] });
+
+  const choose = (lang) => {
+    setLanguage(lang);
+    onChange?.(lang);
+  };
+
+  return (
+    <Dropdown className={className} align="end">
+      <Dropdown.Toggle variant={variant} className="cs-language-toggle p-0 border-0" aria-label={label} title={label}>
+        <Icon name="globe" /><span className="ms-1 text-uppercase" aria-hidden="true">{current}</span>
+      </Dropdown.Toggle>
+      <Dropdown.Menu>
+        {LANGUAGES.map((lang) => (
+          <Dropdown.Item
+            key={lang}
+            as="button"
+            role="menuitemradio"
+            aria-checked={lang === current}
+            active={lang === current}
+            lang={lang}
+            onClick={() => choose(lang)}
+            className="d-flex align-items-center gap-2"
+          >
+            <span className="flex-grow-1">{LANGUAGE_NAMES[lang]}</span>
+            {lang === current && <Icon name="checkmark" />}
+          </Dropdown.Item>
+        ))}
+      </Dropdown.Menu>
+    </Dropdown>
+  );
+}

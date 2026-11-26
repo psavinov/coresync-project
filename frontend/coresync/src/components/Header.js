@@ -12,6 +12,7 @@ import { clickable } from '../util/a11y';
 import Icon from './common/Icon';
 import Logo from './common/Logo';
 import ThemeSwitcher from '../theme/ThemeSwitcher';
+import LanguageSelector from './LanguageSelector';
 import styles from './Header.module.css';
 import { HEADER_NAV } from './shell/navItems';
 import { useConfirm } from './feedback/FeedbackProvider';
@@ -222,6 +223,8 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
 
         <nav id="navbar" className={`${styles.topNav} ${styles.nav} navbar ${mobileNavBar ? styles.navbarMobile : ""}`} aria-label="Main">
           <ul className={styles.topNav}>
+            {/* First in the DOM so it tops the mobile menu; CSS order puts it before theme and log-in on desktop (I-01.04). */}
+            <li className={styles.langItem}><LanguageSelector /></li>
             {inRouter && openCanvas && profile ? (
               <AppNavItems onNavigate={() => setMobileNavBar(false)} />
             ) : (

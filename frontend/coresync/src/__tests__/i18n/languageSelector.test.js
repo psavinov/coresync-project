@@ -1,0 +1,51 @@
+import { act, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import LanguageSelector, { LANGUAGE_NAMES } from '../../components/LanguageSelector';
+import { detectLanguage, LANG_KEY } from '../../i18n';
+import App from '../../App';
+
+describe('LanguageSelector (I-01.04)', () => {
+  test('announced as "Language: English" with the ISO code visible; options in their own language, no flags', () => {
+    render(<LanguageSelector />);
+    const toggle = screen.getByRole('button', { name: 'Language: English' });
+    expect(toggle).toHaveTextContent('en');
+    userEvent.click(toggle);
+    const options = screen.getAllByRole('menuitemradio');
+    expect(options.map((o) => o.textContent)).toEqual(['English', 'Русский', 'Español']);
+    expect(options.map((o) => o.getAttribute('lang'))).toEqual(['en', 'ru', 'es']);
+    expect(options[0]).toHaveAttribute('aria-checked', 'true');
+    expect(Object.values(LANGUAGE_NAMES).join('')).not.toMatch(/\p{Regional_Indicator}/u);
+  });
+
+  test('choosing a language switches without reload, sets <html lang> and survives a reload', async () => {
+    const onChange = vi.fn();
+    render(<LanguageSelector onChange={onChange} />);
+    userEvent.click(screen.getByRole('button', { name: 'Language: English' }));
+    await act(async () => { userEvent.click(screen.getByRole('menuitemradio', { name: 'Русский' })); });
+    await waitFor(() => expect(document.documentElement.lang).toBe('ru'));
+    expect(screen.getByRole('button', { name: 'Language: Русский' })).toHaveTextContent('ru');
+    expect(localStorage.getItem(LANG_KEY)).toBe('ru');
+    expect(onChange).toHaveBeenCalledWith('ru');
+    // "Reload": a fresh detection with the browser saying English still picks the stored choice.
+    expect(detectLanguage({ navigatorLanguages: ['en-US'] })).toBe('ru');
+  });
+
+  test('keyboard: Enter opens the menu, arrows move, Enter picks', async () => {
+    render(<LanguageSelector />);
+    const toggle = screen.getByRole('button', { name: 'Language: English' });
+    toggle.focus();
+    userEvent.keyboard('{Enter}');
+    await screen.findAllByRole('menuitemradio');
+    userEvent.keyboard('{ArrowDown}');   // react-bootstrap moves focus into the menu
+    userEvent.keyboard('{ArrowDown}');
+    userEvent.keyboard('{ArrowDown}');
+    expect(screen.getByRole('menuitemradio', { name: 'Español' })).toHaveFocus();
+    await act(async () => { userEvent.keyboard('{Enter}'); });
+    await waitFor(() => expect(document.documentElement.lang).toBe('es'));
+  });
+
+  test('the header shows it on the landing page and in the app', async () => {
+    render(<App />);
+    expect(await screen.findByRole('button', { name: 'Language: English' })).toBeInTheDocument();
+  });
+});
