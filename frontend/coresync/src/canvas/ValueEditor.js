@@ -116,7 +116,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
           </div>
         )}
         <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>
-          <Modal.Title id="value-editor-title">{title || "New Value"}</Modal.Title>
+          <Modal.Title as="h2" id="value-editor-title" className="h4">{title || "New Value"}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           {errorMessage && (

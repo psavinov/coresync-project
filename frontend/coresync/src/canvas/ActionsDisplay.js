@@ -60,7 +60,7 @@ function ActionsDisplay({goal, value, actions, setOpen, type, deleteAction, upda
           </div>
         )}
         <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>
-          <Modal.Title id="actions-title">Actions</Modal.Title>
+          <Modal.Title as="h2" id="actions-title" className="h4">Actions</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           {errorMessage && (

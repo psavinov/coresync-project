@@ -120,7 +120,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
           </div>
         )}
         <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>
-          <Modal.Title id="goal-editor-title" className="text-truncate">{title || "New Goal"}</Modal.Title>
+          <Modal.Title as="h2" id="goal-editor-title" className="h4 text-truncate">{title || "New Goal"}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           {errorMessage && (

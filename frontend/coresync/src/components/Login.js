@@ -46,7 +46,7 @@ function Login ({setOpenLogin}) {
     <DialogShell className="login-modal" onClose={loading ? undefined : close} labelledBy="login-title">
       <Modal.Dialog centered={true} fullscreen="sm-down">
         <Modal.Header closeButton={!loading} onHide={close}>
-          <Modal.Title id="login-title">CORESYNC Login</Modal.Title>
+          <Modal.Title as="h2" id="login-title" className="h4">CORESYNC Login</Modal.Title>
         </Modal.Header>
         <Modal.Body className="d-flex justify-content-center">
           {forgot && <ForgotPasswordForm onBack={() => setForgot(false)} />}

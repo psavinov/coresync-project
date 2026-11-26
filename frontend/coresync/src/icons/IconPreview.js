@@ -31,7 +31,7 @@ export default function IconPreview() {
   const custom = Object.keys(CUSTOM_ICONS);
   const neighbours = LUCIDE_NEIGHBOURS.filter((name) => name in ICONS);
   return (
-    <main className="container py-5" style={{ marginTop: '90px' }}>
+    <div className="container py-5" style={{ marginTop: '90px' }}>
       <h1 className="h3">Icon preview</h1>
       <div className="row">
         {['light', 'dark'].map((theme) => (
@@ -44,6 +44,6 @@ export default function IconPreview() {
           </section>
         ))}
       </div>
-    </main>
+    </div>
   );
 }

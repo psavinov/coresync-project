@@ -12,7 +12,7 @@ function ToolbarBreadcrumb({
 
   return (
     <div className={`d-flex flex-row ${styles.toolbarBreadcrumb} mt-3 mb-1`}>
-      <Breadcrumb>
+      <Breadcrumb label="Breadcrumb">
         <Breadcrumb.Item active={!selectedValue} onClick={() => {goBackToValues(); }}>Values</Breadcrumb.Item>
         {selectedValue && (
           <>

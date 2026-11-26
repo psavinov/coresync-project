@@ -273,7 +273,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
           </div>
         )}
         <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>
-          <Modal.Title id="action-editor-title" className="text-truncate">{action ? action.summary : "Add action reminder"}</Modal.Title>
+          <Modal.Title as="h2" id="action-editor-title" className="h4 text-truncate">{action ? action.summary : "Add action reminder"}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           {errorMessage && (

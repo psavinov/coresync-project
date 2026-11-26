@@ -119,7 +119,7 @@ export function PasswordResetLanding() {
     <DialogShell onClose={close} labelledBy="reset-title">
       <Modal.Dialog centered={true} fullscreen="sm-down">
         <Modal.Header closeButton onHide={close}>
-          <Modal.Title id="reset-title">{title}</Modal.Title>
+          <Modal.Title as="h2" id="reset-title" className="h4">{title}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           {mode.kind === 'reset' ? <ResetPasswordForm resetToken={mode.token} onDone={close} /> : <ForgotPasswordForm />}

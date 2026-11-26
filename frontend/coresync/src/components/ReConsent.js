@@ -41,7 +41,7 @@ export default function ReConsent() {
   return (
     <Modal show backdrop="static" keyboard={false} centered aria-labelledby="reconsent-title">
       <Modal.Header>
-        <Modal.Title id="reconsent-title">
+        <Modal.Title as="h2" id="reconsent-title" className="h4">
           {several ? 'We updated our terms' : `We updated our ${DOCUMENTS[required[0]].label.toLowerCase()}`}
         </Modal.Title>
       </Modal.Header>

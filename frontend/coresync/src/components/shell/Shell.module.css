@@ -211,3 +211,20 @@
 .fab:hover {
   background: var(--cs-primary-hover);
 }
+
+/* Skip link (I-04.03): `visually-hidden-focusable` hides it until focused; then it sits above the header. */
+.skip-link {
+  position: fixed;
+  top: var(--cs-space-2);
+  left: var(--cs-space-2);
+  z-index: 1100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--cs-space-3);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface);
+  color: var(--cs-text);
+  font-weight: 600;
+  box-shadow: var(--cs-shadow-lg);
+}

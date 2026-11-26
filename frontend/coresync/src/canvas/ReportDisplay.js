@@ -80,7 +80,7 @@ function ReportDisplay({setOpen}) {
           </div>
         )}
         <Modal.Header className="d-flex justify-content-between" closeButton={!loading} onHide={() => setOpen(false)}>
-          <Modal.Title id="report-title" className="text-start flex-grow-1">CoreSync Report for {profile.name}</Modal.Title>
+          <Modal.Title as="h2" id="report-title" className="h4 text-start flex-grow-1">CoreSync Report for {profile.name}</Modal.Title>
           <Button size="sm" variant="light" onClick={() => saveAsPDF()} disabled={exporting}>
             <Icon name="file-pdf" className="fw-bold" />
           </Button>
@@ -95,7 +95,7 @@ function ReportDisplay({setOpen}) {
           <div id="coresync-report" className={`${styles.report} p-2`}>
 
             <div className={styles.reportSection}>
-              <h5>Values insights</h5>
+              <h3 className="h5">Values insights</h3>
               <Table striped bordered hover responsive>
                 <thead>
                   <tr>
@@ -141,7 +141,7 @@ function ReportDisplay({setOpen}) {
 
             {report && report.values_without_goals.length > 0 && (
               <div className={styles.reportSection}>
-                <h5>You have some values without corresponding goals</h5>
+                <h3 className="h5">You have some values without corresponding goals</h3>
                 <ul>
                   {report.values_without_goals.map((valueId, index) => {
                     const value = valuesById[valueId];
@@ -164,7 +164,7 @@ function ReportDisplay({setOpen}) {
 
             {report && report.values_with_too_many_goals.length > 0 && (
               <div className={styles.reportSection}>
-                <h5>You have some values with too many lifetime goals</h5>
+                <h3 className="h5">You have some values with too many lifetime goals</h3>
                 <ul>
                   {report.values_with_too_many_goals.map((valueId, index) => {
                     const value = valuesById[valueId];
@@ -186,7 +186,7 @@ function ReportDisplay({setOpen}) {
 
             {report && report.many_low_priority_values && (
               <div className={styles.reportSection}>
-                <h5>More than 70% of your values are low-priority values</h5>
+                <h3 className="h5">More than 70% of your values are low-priority values</h3>
                 <p className={styles.reportSectionDescription}>
                   Having numerous low-priority life values can lead to a lack of focus and clarity, causing individuals to invest time and energy in pursuits that do not align with their long-term aspirations or contribute meaningfully to their overall well-being.
                 </p>
@@ -195,7 +195,7 @@ function ReportDisplay({setOpen}) {
 
             {report && report.expired_goals.length > 0 && (
               <div className={styles.reportSection}>
-                <h5>You have some goals with missed deadline</h5>
+                <h3 className="h5">You have some goals with missed deadline</h3>
                 <ul>
                   {report.expired_goals.map((goalId, index) => {
                     const goal = goalsById[goalId];
@@ -224,7 +224,7 @@ function ReportDisplay({setOpen}) {
 
               return (
                 <div className={styles.reportSection}>
-                  <h5>You have some goals with missing acceptance criteria</h5>
+                  <h3 className="h5">You have some goals with missing acceptance criteria</h3>
                   <ul>
                     {(Array.from(missingCriteria)).map((goalId, index) => {
                       const goal = goalsById[goalId];
@@ -255,7 +255,7 @@ function ReportDisplay({setOpen}) {
 
             {report && report.many_high_priority_goals && (
               <div className={styles.reportSection}>
-                <h5>More than a half of your goals are high-priority goals</h5>
+                <h3 className="h5">More than a half of your goals are high-priority goals</h3>
                 <p className={styles.reportSectionDescription}>
                   Having many high priority goals can lead to overwhelm and difficulty in allocating adequate time and resources to each goal, potentially resulting in decreased effectiveness and a higher likelihood of burnout.
                 </p>
@@ -264,7 +264,7 @@ function ReportDisplay({setOpen}) {
 
             {report && report.many_low_priority_goals && (
               <div className={styles.reportSection}>
-                <h5>More than 70% of your goals are low-priority goals</h5>
+                <h3 className="h5">More than 70% of your goals are low-priority goals</h3>
                 <p className={styles.reportSectionDescription}>
                   Maintaining numerous low-priority goals can scatter focus and resources, hindering meaningful progress on more significant objectives and potentially leading to a sense of dissatisfaction or unfulfillment due to spreading efforts too thin.
                 </p>

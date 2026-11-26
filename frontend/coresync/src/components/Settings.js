@@ -109,7 +109,7 @@ function Settings ({setOpenSettings}) {
           </div>
         )}
         <Modal.Header closeButton={!loading} onHide={() => setOpenSettings(false)}>
-          <Modal.Title id="settings-title">{profile.name}</Modal.Title>
+          <Modal.Title as="h2" id="settings-title" className="h4">{profile.name}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
               {errorMessage && (

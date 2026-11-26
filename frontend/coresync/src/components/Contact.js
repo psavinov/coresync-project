@@ -13,7 +13,7 @@ function Contact () {
     <section id="contact" className={styles.contact}>
       <div className="container">
         <div className={styles.sectionHeader}>
-          <h3 className={styles.sectionTitle}>Contact</h3>
+          <h2 className={styles.sectionTitle}>Contact</h2>
           <p className={styles.sectionDescription}>Any questions / proposals / complains? Let's get it touch!</p>
         </div>
       </div>

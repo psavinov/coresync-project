@@ -24,7 +24,7 @@ export default function ValuesSidebar({ values, activeValueId, open, onToggle })
   const { resolved: theme } = useTheme();
   const toggleLabel = open ? 'Collapse values sidebar' : 'Expand values sidebar';
   return (
-    <aside id="values-sidebar" className={`${styles.sidebar} ${open ? styles.sidebarOpen : ''} d-none d-lg-flex`} aria-label="Your values">
+    <nav id="values-sidebar" className={`${styles.sidebar} ${open ? styles.sidebarOpen : ''} d-none d-lg-flex`} aria-label="Your values">
       <button type="button" className={styles.sidebarToggle} onClick={() => onToggle(!open)}
         aria-expanded={open} aria-controls="values-sidebar-list" aria-label={toggleLabel} title={toggleLabel}>
         <Icon name={open ? 'sidebar-close' : 'sidebar-open'} />
@@ -46,6 +46,6 @@ export default function ValuesSidebar({ values, activeValueId, open, onToggle })
         })}
       </ul>
       {open && !values.length && <p className={styles.sidebarEmpty}>No values yet</p>}
-    </aside>
+    </nav>
   );
 }

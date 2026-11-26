@@ -10,6 +10,9 @@ import { FORGOT_PATH, PasswordResetLanding, RESET_PATH } from './components/Pass
 import ReConsent from './components/ReConsent';
 import { ThemeProvider } from './theme/ThemeContext';
 import RequireAuth from './routes/RequireAuth';
+import SkipLink, { MAIN_ID } from './components/shell/SkipLink';
+import shellStyles from './components/shell/Shell.module.css';
+import { documentTitle, routeKey, useDocumentTitle } from './routes/routeTitles';
 
 // Route components load on demand (I-04.01): the landing page doesn't download the canvas and vice versa.
 const Landing = lazy(() => import('./routes/Landing'));
@@ -30,6 +33,9 @@ export function AppShell() {
     if (!open && inApp) navigate('/');
   }, [navigate]);
   const openSettings = useCallback(() => navigate('/settings'), [navigate]);
+  // Value and goal pages name the item, so CanvasRoute titles those once the data is in (I-04.03).
+  const titledHere = !['value', 'goal'].includes(routeKey(location.pathname));
+  useDocumentTitle(titledHere ? documentTitle(location.pathname) : null);
 
   const app = (element) => <RequireAuth>{element}</RequireAuth>;
   const canvas = <CanvasRoute setOpenCanvas={setOpenCanvas} />;
@@ -38,31 +44,34 @@ export function AppShell() {
   return (
     <ScrollProvider>
       <ScrollHandler>
+        <SkipLink />
         <Header setOpenCanvas={setOpenCanvas} openCanvas={openCanvas} onOpenSettings={openSettings}
           loginRequested={!!location.state?.login} />
-        <NoticeArea>
-          <VerifyEmailLanding />
-          <EmailVerificationBanner />
-        </NoticeArea>
         <PasswordResetLanding />
         <ReConsent />
-        {IconPreview && location.hash === '#icons' && <Suspense fallback={null}><IconPreview /></Suspense>}
-        <Suspense fallback={null}>
-          <Routes>
-            <Route path="/" element={landing} />
-            {/* Links from emails land on these paths; the landing components above handle them. */}
-            <Route path={VERIFY_PATH} element={landing} />
-            <Route path={RESET_PATH} element={landing} />
-            <Route path={FORGOT_PATH} element={landing} />
-            <Route path="/app" element={app(canvas)} />
-            <Route path="/app/values" element={app(canvas)} />
-            <Route path="/app/values/:valueId" element={app(canvas)} />
-            <Route path="/app/goals/:goalId" element={app(canvas)} />
-            <Route path="/app/report" element={app(canvas)} />
-            <Route path="/settings/*" element={app(<CanvasRoute setOpenCanvas={setOpenCanvas} settings />)} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+        <main id={MAIN_ID} tabIndex={-1} className={shellStyles.main}>
+          <NoticeArea>
+            <VerifyEmailLanding />
+            <EmailVerificationBanner />
+          </NoticeArea>
+          {IconPreview && location.hash === '#icons' && <Suspense fallback={null}><IconPreview /></Suspense>}
+          <Suspense fallback={null}>
+            <Routes>
+              <Route path="/" element={landing} />
+              {/* Links from emails land on these paths; the landing components above handle them. */}
+              <Route path={VERIFY_PATH} element={landing} />
+              <Route path={RESET_PATH} element={landing} />
+              <Route path={FORGOT_PATH} element={landing} />
+              <Route path="/app" element={app(canvas)} />
+              <Route path="/app/values" element={app(canvas)} />
+              <Route path="/app/values/:valueId" element={app(canvas)} />
+              <Route path="/app/goals/:goalId" element={app(canvas)} />
+              <Route path="/app/report" element={app(canvas)} />
+              <Route path="/settings/*" element={app(<CanvasRoute setOpenCanvas={setOpenCanvas} settings />)} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </main>
       </ScrollHandler>
     </ScrollProvider>
   );

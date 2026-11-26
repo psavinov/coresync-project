@@ -138,7 +138,7 @@ function Signup ({ setOpenSignup, signup }) {
     <DialogShell className="login-modal" onClose={loading ? undefined : () => setOpenSignup(false)} labelledBy="signup-title">
       <Modal.Dialog centered={true} fullscreen="sm-down">
         <Modal.Header closeButton={!loading} onHide={() => setOpenSignup(false)}>
-          <Modal.Title id="signup-title">CORESYNC Signup</Modal.Title>
+          <Modal.Title as="h2" id="signup-title" className="h4">CORESYNC Signup</Modal.Title>
         </Modal.Header>
         <Modal.Body className="d-flex justify-content-center">
         {loading && (

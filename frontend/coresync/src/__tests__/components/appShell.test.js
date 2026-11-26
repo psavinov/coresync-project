@@ -33,7 +33,7 @@ const openApp = async (path) => {
 };
 const tabBar = () => within(screen.getByRole('navigation', { name: 'App sections' }));
 const headerNav = () => within(screen.getByRole('navigation', { name: 'Main' }));
-const sidebar = () => within(screen.getByRole('complementary', { name: 'Your values' }));
+const sidebar = () => within(screen.getByRole('navigation', { name: 'Your values' }));
 
 describe('app shell (I-04.02)', () => {
   test('in the app the header offers Today · Values · Report instead of the landing sections', async () => {
@@ -106,12 +106,12 @@ describe('app shell (I-04.02)', () => {
 
   test('floating "+" adds a goal under a value and a child goal on a goal screen', async () => {
     const { unmount } = await openApp('/app/values/v1');
-    await waitFor(() => expect(screen.getAllByText(GOAL.title).length).toBeGreaterThan(0));
+    await screen.findByText('Hide achieved goals'); // the goals view is open (the h1 names the goal earlier)
     userEvent.click(screen.getByRole('button', { name: 'Add goal' }));
     expect(await screen.findByText('New Goal')).toBeInTheDocument();
     unmount();
     await openApp('/app/goals/g1');
-    await waitFor(() => expect(screen.getAllByText(GOAL.title).length).toBeGreaterThan(0));
+    await screen.findByText('Hide achieved goals'); // the goals view is open (the h1 names the goal earlier)
     userEvent.click(screen.getByRole('button', { name: 'Add child goal' }));
     expect(await screen.findByText('New Goal')).toBeInTheDocument();
   });

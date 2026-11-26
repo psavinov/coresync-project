@@ -8,6 +8,7 @@ import ValuesSidebar, { readSidebarOpen, SIDEBAR_WIDTH, storeSidebarOpen } from 
 import BottomTabBar from '../components/shell/BottomTabBar';
 import AddFab from '../components/shell/AddFab';
 import shellStyles from '../components/shell/Shell.module.css';
+import { documentTitle, pageHeading, routeKey, useDocumentTitle } from './routeTitles';
 
 const DESKTOP_MIN = 992; // Bootstrap `lg`: sidebar from here up, tab bar below
 
@@ -42,12 +43,19 @@ function CanvasShell({ setOpenCanvas, settings = false }) {
   // A fresh object each tap, so tapping "+" twice opens the editor twice.
   const onAdd = useCallback((kind) => setAddRequest({ kind }), []);
 
-  const activeValueId = valueId || goals.find((goal) => goal._id === goalId)?.value_id || null;
+  const routeGoal = goalId ? goals.find((goal) => goal._id === goalId) : null;
+  const activeValueId = valueId || routeGoal?.value_id || null;
+  // One h1 per route (I-04.03); value and goal pages are named after the item, and title the document too.
+  const items = { value: values.find((value) => value._id === valueId), goal: routeGoal };
+  const heading = pageHeading(pathname, items);
+  const detail = ['value', 'goal'].includes(routeKey(pathname));
+  useDocumentTitle(detail ? documentTitle(pathname, items) : null);
   const desktop = (width || window.innerWidth) >= DESKTOP_MIN;
   const reservedWidth = desktop ? SIDEBAR_WIDTH[sidebarOpen ? 'open' : 'closed'] : 0;
 
   return (
     <div className={`${shellStyles.shell} ${sidebarOpen ? shellStyles.shellSidebarOpen : ''}`}>
+      <h1 className="visually-hidden">{heading}</h1>
       <ValuesSidebar values={values} activeValueId={activeValueId} open={sidebarOpen} onToggle={toggleSidebar} />
       <MyCoreSync
         setOpenCanvas={setOpenCanvas}

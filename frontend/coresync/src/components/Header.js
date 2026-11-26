@@ -24,7 +24,7 @@ const todayKey = () => new Date().toDateString();
 const NotificationsPopover = forwardRef(function NotificationsPopover({ notifications, onPause, onStop, ...popoverProps }, ref) {
   return (
     <Popover id="popover-notifications" className={styles.popoverNotifications} ref={ref} {...popoverProps}>
-      <Popover.Header as="h3" className="text-center">Actions for today</Popover.Header>
+      <Popover.Header as="h2" className="text-center">Actions for today</Popover.Header>
       <Popover.Body>
         {notifications.length > 0 && (
           <Table striped hover>
