@@ -15,6 +15,10 @@ export const LANGUAGES = ['en', 'ru', 'es'];
 export const DEFAULT_LANGUAGE = 'en';
 export const NAMESPACES = ['common', 'auth', 'canvas', 'report', 'settings', 'landing', 'errors'];
 export const LANG_KEY = 'coresync.lang';
+// I-01.18: the pseudo-locale exists only in `npm start` (never in tests or production builds).
+export const PSEUDO_LANGUAGE = 'en-XA';
+export const PSEUDO_ENABLED = import.meta.env.DEV && import.meta.env.MODE !== 'test';
+export const SELECTABLE_LANGUAGES = PSEUDO_ENABLED ? [...LANGUAGES, PSEUDO_LANGUAGE] : LANGUAGES;
 
 const supported = (lang) => {
   const base = String(lang || '').toLowerCase().split(/[-_]/)[0];
@@ -29,6 +33,7 @@ export function detectLanguage({ profileLanguage, storage, navigatorLanguages } 
   const browser = navigatorLanguages === undefined
     ? (typeof navigator !== 'undefined' ? navigator.languages || [navigator.language] : [])
     : navigatorLanguages;
+  if (PSEUDO_ENABLED && stored === PSEUDO_LANGUAGE) return PSEUDO_LANGUAGE;
   return supported(profileLanguage) || supported(stored) || (browser || []).map(supported).find(Boolean) || DEFAULT_LANGUAGE;
 }
 
@@ -41,7 +46,7 @@ export const activeLanguage = () => supported(i18n.language) || DEFAULT_LANGUAGE
 
 /** Switch language and remember the choice on this device (the selector, I-01.04, calls this). */
 export function setLanguage(lang) {
-  const next = supported(lang) || DEFAULT_LANGUAGE;
+  const next = PSEUDO_ENABLED && lang === PSEUDO_LANGUAGE ? PSEUDO_LANGUAGE : supported(lang) || DEFAULT_LANGUAGE;
   try { safeStorage()?.setItem(LANG_KEY, next); } catch { /* private mode: this session only */ }
   return i18n.changeLanguage(next);
 }
@@ -49,6 +54,9 @@ export function setLanguage(lang) {
 // Lazy: one chunk per language and namespace. Missing files (a language not translated yet) fall back to EN.
 const lazyFiles = import.meta.glob('./locales/*/*.json');
 export const loadNamespace = (lang, ns) => {
+  if (PSEUDO_ENABLED && lang === PSEUDO_LANGUAGE) {
+    return Promise.all([import('./i18n-dev/pseudo'), loadNamespace(DEFAULT_LANGUAGE, ns)]).then(([m, bundle]) => m.pseudoBundle(bundle));
+  }
   const load = lazyFiles[`./locales/${lang}/${ns}.json`];
   return load ? load().then((mod) => mod.default || mod) : Promise.resolve({});
 };
@@ -66,7 +74,7 @@ i18n.on('languageChanged', syncHtmlLang);
 const options = {
   lng: detectLanguage(),
   fallbackLng: DEFAULT_LANGUAGE,
-  supportedLngs: LANGUAGES,
+  supportedLngs: SELECTABLE_LANGUAGES,
   ns: ['common'],
   defaultNS: 'common',
   interpolation: { escapeValue: false },   // React already escapes

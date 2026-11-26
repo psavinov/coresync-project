@@ -2,11 +2,14 @@ import React from 'react';
 import Dropdown from 'react-bootstrap/Dropdown';
 import { useTranslation } from 'react-i18next';
 import Icon from './common/Icon';
-import { LANGUAGES, setLanguage } from '../i18n';
+import { LANGUAGES, PSEUDO_LANGUAGE, SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
 import { useLanguageSync } from './LanguageSync';
 
 /** Each language is named in itself, never with a flag (plans/01 §1.3, glossary §3.8). */
-export const LANGUAGE_NAMES = { en: 'English', ru: 'Русский', es: 'Español' };
+export const LANGUAGE_NAMES = {
+  en: 'English', ru: 'Русский', es: 'Español',
+  ...(import.meta.env.DEV ? { [PSEUDO_LANGUAGE]: 'Pseudo (en-XA, dev)' } : {}),   // dropped from production builds
+};
 
 /**
  * Header language menu (I-01.04): globe + ISO code; options in their own language with `lang` attributes.
@@ -17,7 +20,7 @@ export default function LanguageSelector({ className = '', variant = 'link', onC
   const saveChoice = useLanguageSync();   // account sync when signed in (I-01.06)
   // `language`, not `resolvedLanguage`: the latter stays "en" while a translation is still missing.
   const base = String(i18n.language || '').split('-')[0];
-  const current = LANGUAGES.includes(base) ? base : 'en';
+  const current = i18n.language === PSEUDO_LANGUAGE ? PSEUDO_LANGUAGE : (LANGUAGES.includes(base) ? base : 'en');
   const label = t('language.label', { name: LANGUAGE_NAMES[current] });
 
   const choose = (lang) => {
@@ -32,7 +35,7 @@ export default function LanguageSelector({ className = '', variant = 'link', onC
         <Icon name="globe" /><span className="ms-1 text-uppercase" aria-hidden="true">{current}</span>
       </Dropdown.Toggle>
       <Dropdown.Menu>
-        {LANGUAGES.map((lang) => (
+        {SELECTABLE_LANGUAGES.map((lang) => (
           <Dropdown.Item
             key={lang}
             as="button"

@@ -30,7 +30,7 @@
     "start": "vite",
     "dev": "vite",
     "build": "vite build",
-    "postbuild": "node scripts/check-budget.mjs build",
+    "postbuild": "node scripts/check-budget.mjs build && node scripts/check-no-pseudo.mjs build",
     "preview": "vite preview",
     "test": "vitest",
     "test:ci": "vitest run",

@@ -40,6 +40,7 @@ Before writing or translating any user-visible text, follow the glossary and ton
 - Which files still have hard-coded strings: [`docs/i18n/en-inventory.md`](../../docs/i18n/en-inventory.md).
 - Checks: `npm run i18n:check` (missing keys, locale/placeholder parity, unused keys; also part of `npm test`). ESLint `i18next/no-literal-string` fails on hard-coded JSX text and text props; put brand/data strings in constants, not JSX literals.
 - Translators without git: `npm run i18n:export -- --lang ru` writes `i18n-ru.csv` (key, English, translation, length hint); `npm run i18n:import -- --lang ru` checks placeholders and writes `src/locales/ru/*.json`.
+- Pseudo-locale: in `npm start` the language menu offers "Pseudo (en-XA, dev)" — accented, bracketed, +40 % long text to spot untranslated strings, truncation and tight layouts. Never in tests or builds (`scripts/check-no-pseudo.mjs` runs after `npm run build`).
 
 ## Notes
 
