@@ -16,7 +16,9 @@ import ThemeSwitcher from '../theme/ThemeSwitcher';
 import LanguageSelector from './LanguageSelector';
 import styles from './Header.module.css';
 import { HEADER_NAV } from './shell/navItems';
-import { useConfirm } from './feedback/FeedbackProvider';
+import { useConfirm, useToast } from './feedback/FeedbackProvider';
+import { checkInAPICall, undoCheckInAPICall } from '../util/api/actionLog.api';
+import { formatIsoDay } from '../util/dates';
 
 const DAY_CHECK_INTERVAL = 60 * 1000;
 
@@ -24,7 +26,7 @@ const todayKey = () => new Date().toDateString();
 
 // Defined once at module level (FE-09): a component created inside render remounts every time.
 // forwardRef + prop spreading lets OverlayTrigger position the popover.
-const NotificationsPopover = forwardRef(function NotificationsPopover({ notifications, onPause, onStop, ...popoverProps }, ref) {
+const NotificationsPopover = forwardRef(function NotificationsPopover({ notifications, onCheckIn, onPause, onStop, ...popoverProps }, ref) {
   const { t } = useTranslation();
   return (
     <Popover id="popover-notifications" className={styles.popoverNotifications} ref={ref} {...popoverProps}>
@@ -37,6 +39,14 @@ const NotificationsPopover = forwardRef(function NotificationsPopover({ notifica
                 <tr key={notification._id} className="notification-item align-middle">
                   <td>{notification.summary}</td>
                   <td className="d-flex">
+                    <button type="button" className={`btn btn-sm btn-success me-1 ${styles.checkInButton}`}
+                      aria-label={t('notifications.done_named', { summary: notification.summary })} onClick={() => onCheckIn(notification, 'done')}>
+                      <Icon name="checkmark" /><span className="ms-1">{t('notifications.done')}</span>
+                    </button>
+                    <button type="button" className={`btn btn-sm btn-outline-secondary me-2 ${styles.checkInButton}`}
+                      aria-label={t('notifications.skipped_named', { summary: notification.summary })} onClick={() => onCheckIn(notification, 'skipped')}>
+                      {t('notifications.skipped')}
+                    </button>
                     <OverlayTrigger delay={300} overlay={<Tooltip id={`${notification._id}_pause_tt`}>{t('notifications.skip_today')}</Tooltip>}>
                       <Icon name="pause" className={styles.notificationHandler}
                         {...clickable(() => onPause(notification), t('notifications.skip_today_named', { summary: notification.summary }))} />
@@ -82,6 +92,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   const { t } = useTranslation();
   const { t: tAuth } = useTranslation('auth');
   const confirm = useConfirm();
+  const toast = useToast();
   const [localOpenSettings, setLocalOpenSettings] = useState(false);
   // Under the router /settings shows the dialog (I-04.01); standalone the header keeps it local.
   const setOpenSettings = useCallback((open) => {
@@ -180,6 +191,22 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   const removeNotification = (notification) =>
     setNotifications((prev) => prev.filter((n) => n._id !== notification._id));
 
+  // I-02.03: Done / Skip check-ins. Optimistic: the item leaves the list at once and comes back if saving fails;
+  // the toast offers Undo (deletes the log and reloads the due list).
+  const handleCheckIn = (notification, status) => {
+    const today = formatIsoDay(new Date());
+    removeNotification(notification);
+    checkInAPICall(profile._id, notification._id, today, status, profile.token, () => {
+      const undo = (done, fail) => undoCheckInAPICall(profile._id, notification._id, today, tokenRef.current,
+        () => { loadNotifications(); done(); }, fail);
+      toast.undoable(t(status === 'done' ? 'notifications.checked_done' : 'notifications.checked_skipped',
+        { summary: notification.summary }), undo);
+    }, (error) => {
+      setNotifications((prev) => (prev.some((n) => n._id === notification._id) ? prev : [...prev, notification]));
+      toast.error(error, t('notifications.check_in_failed'));
+    });
+  };
+
   const handlePauseNotification = (notification) => {
     setNotificationModeAPICall(profile._id, notification._id, 1, profile.token, () => removeNotification(notification), () => {});
   };
@@ -267,7 +294,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
               placement="bottom"
               trigger="click"
               rootClose
-              overlay={<NotificationsPopover notifications={notifications} onPause={handlePauseNotification} onStop={handleStopNotification} />}
+              overlay={<NotificationsPopover notifications={notifications} onCheckIn={handleCheckIn} onPause={handlePauseNotification} onStop={handleStopNotification} />}
             >
               <button
                 type="button"

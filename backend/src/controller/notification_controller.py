@@ -26,6 +26,9 @@ def get_notifications(user_id):
     # Skips only count until they expire (the TTL index removes them later on its own schedule).
     skipped = {n["action_id"] for n in get_db().notifications.find(
         {"user_id": user_id, "expire_at": {"$gte": utcnow()}}, {"action_id": 1})}
+    # I-02.03: occurrences already checked in today (done or skipped) are no longer due.
+    skipped |= {log["action_id"] for log in get_db().action_logs.find(
+        {"user_id": user_id, "occurrence_date": today.isoformat()}, {"action_id": 1})}
 
     due = []
     for action in get_db().actions.find({"user_id": user_id, **ACTIVE}):  # archived actions never remind (I-04.05)

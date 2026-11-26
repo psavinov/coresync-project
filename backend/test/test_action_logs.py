@@ -108,3 +108,13 @@ def test_other_users_and_archived_actions_are_404(client, db, headers, actions, 
     assert client.post("/users/u1/actions/a2/logs", headers=headers, json={"date": "2024-05-15", "status": "done"}).status_code == 404
     assert client.get("/users/u2/action-logs", headers=headers).status_code == 403
     assert client.post("/users/u1/actions/a1/logs", json={"date": "2024-05-10", "status": "done"}).status_code == 401
+
+
+@freeze_time("2024-05-15 12:00:00")
+def test_checked_in_occurrences_leave_the_due_list(client, headers, actions):
+    due = lambda: [a["_id"] for a in body(client.get("/users/u1/notifications", headers=headers))]  # noqa: E731
+    assert "a2" in due()
+    client.post("/users/u1/actions/a2/logs", headers=headers, json={"date": "2024-05-15", "status": "skipped"})
+    assert "a2" not in due()
+    client.delete("/users/u1/actions/a2/logs/2024-05-15", headers=headers)
+    assert "a2" in due()

@@ -297,3 +297,11 @@
 .navbar-mobile .lang-item :global(.cs-language-toggle) {
   color: var(--cs-text);
 }
+
+/* Done / Skip check-in buttons in the bell (I-02.03). */
+.check-in-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}

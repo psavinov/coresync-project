@@ -11,9 +11,12 @@ import { useAuth } from '../../context/AuthContext';
 import * as notificationApi from '../../util/api/notification.api';
 import { PROFILE } from '../../test-utils';
 import { FEEDBACK } from '../../test-utils/feedback';
+import * as actionLogApi from '../../util/api/actionLog.api';
+import { formatIsoDay } from '../../util/dates';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../../util/api/notification.api');
+vi.mock('../../util/api/actionLog.api');
 
 let auth;
 beforeEach(() => {
@@ -170,6 +173,31 @@ describe('Header', () => {
     beforeEach(() => {
       auth.profile = PROFILE;
       notificationApi.getNotificationsAPICall.mockImplementation((u, t, ok) => ok(NOTIFS));
+    });
+
+    test('Done checks the occurrence of today in, removes the item and offers Undo (I-02.03)', async () => {
+      actionLogApi.checkInAPICall.mockImplementation((u, a, d, s, t, ok) => ok({}));
+      actionLogApi.undoCheckInAPICall.mockImplementation((u, a, d, t, ok) => ok({}));
+      const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+      userEvent.click(container.querySelector('.cs-icon-bell'));
+      userEvent.click(await screen.findByRole('button', { name: 'Mark "Call mom" as done' }));
+      expect(actionLogApi.checkInAPICall).toHaveBeenCalledWith('u1', 'a1', formatIsoDay(new Date()), 'done', 'jwt-token', expect.any(Function), expect.any(Function));
+      expect(screen.queryByText('Call mom', { selector: 'td' })).toBeNull();
+      expect(screen.getByText('Nice! "Call mom" is done.')).toBeInTheDocument();
+      const loads = notificationApi.getNotificationsAPICall.mock.calls.length;
+      userEvent.click(screen.getByRole('button', { name: 'Undo' }));
+      expect(actionLogApi.undoCheckInAPICall).toHaveBeenCalledWith('u1', 'a1', formatIsoDay(new Date()), 'jwt-token', expect.any(Function), expect.any(Function));
+      expect(notificationApi.getNotificationsAPICall.mock.calls.length).toBe(loads + 1);   // the item is due again
+    });
+
+    test('Skip records a skipped check-in; a failed save puts the item back with an error', async () => {
+      actionLogApi.checkInAPICall.mockImplementation((u, a, d, s, t, ok, err) => err({ message: 'Offline' }));
+      const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+      userEvent.click(container.querySelector('.cs-icon-bell'));
+      userEvent.click(await screen.findByRole('button', { name: 'Skip "Gym" today' }));
+      expect(actionLogApi.checkInAPICall.mock.calls[0][3]).toBe('skipped');
+      expect(await screen.findByText('Gym', { selector: 'td' })).toBeInTheDocument();
+      expect(screen.getByText('Offline')).toBeInTheDocument();
     });
 
     test('loads notifications for the user and shows the badge', () => {

@@ -1,0 +1,12 @@
+import { request, withCallbacks } from './client';
+
+/** Check-ins (I-02.02/I-02.03): mark today's occurrence of an action done or skipped, or undo it. */
+export function checkInAPICall(userId, actionId, date, status, token, successCallback, errorCallback) {
+  return withCallbacks(request('POST', `/users/${userId}/actions/${actionId}/logs`, { token, body: { date, status } }),
+    successCallback, errorCallback);
+}
+
+export function undoCheckInAPICall(userId, actionId, date, token, successCallback, errorCallback) {
+  return withCallbacks(request('DELETE', `/users/${userId}/actions/${actionId}/logs/${date}`, { token }),
+    successCallback, errorCallback);
+}
