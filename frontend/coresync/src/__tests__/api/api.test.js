@@ -30,7 +30,7 @@ const CASES = [
   ['getDefaultValuesAPICall', valueApi.getDefaultValuesAPICall, [], `${API}/default_values`, 'GET', false, undefined],
   ['getNotificationsAPICall', notificationApi.getNotificationsAPICall, ['u1', T], `${API}/users/u1/notifications`, 'GET', true, undefined],
   ['setNotificationModeAPICall', notificationApi.setNotificationModeAPICall, ['u1', 'a1', 2, T], `${API}/users/u1/actions/a1/notifications`, 'PATCH', true, { mode: 2 }],
-  ['generateReportAPICall', reportApi.generateReportAPICall, ['u1', T], `${API}/users/u1/report`, 'GET', true, undefined],
+  ['generateReportAPICall', reportApi.generateReportAPICall, ['u1', T], `${API}/users/u1/report?v=1`, 'GET', true, undefined],
   ['loginWithGoogleAPICall', userApi.loginWithGoogleAPICall, [{ credential: 'c' }], `${API}/auth/google`, 'POST', false, { credential: 'c' }],
   ['refreshTokenAPICall', userApi.refreshTokenAPICall, [], `${API}/auth/refresh`, 'POST', false, undefined],
   ['logoutAPICall', userApi.logoutAPICall, [], `${API}/auth/logout`, 'POST', false, undefined],

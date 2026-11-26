@@ -6,7 +6,11 @@ from util.archive import ACTIVE
 from report import rules
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
-from flask import Blueprint, g
+from flask import Blueprint, g, request
+
+import datetime as dt
+from report import engine, insights as report_insights
+from util.action_logs import list_logs
 
 from util.time_util import local_now, resolve_timezone
 
@@ -16,7 +20,41 @@ bp = Blueprint("report", __name__)
 @returns_json
 @token_required
 def generate_report(user_id):
+    """v2 payload by default (I-02.08); `?v=1` keeps the legacy payload until the new report page ships."""
+    if request.args.get("v") == "1":
+        return legacy_report(user_id)
+    return report_v2(user_id)
 
+
+def report_v2(user_id):
+    db = get_db()
+    values = list(db.values.find({"user_id": user_id, **ACTIVE}, {"title": 1, "weight": 1}))
+    goals = list(db.goals.find({"user_id": user_id, **ACTIVE},
+                               {"value_id": 1, "weight": 1, "achieved": 1, "deadline": 1, "min": 1, "mid": 1, "max": 1,
+                                "create_date": 1, "last_modified_date": 1}))
+    actions = list(db.actions.find({"user_id": user_id, **ACTIVE},
+                                   {"goal_id": 1, "value_id": 1, "repeat": 1, "repeat_rule": 1, "start_date": 1,
+                                    "end_date": 1}))
+    today = local_now(resolve_timezone(g.current_user)).date()
+    lookback = max(rules.DONE_WINDOW_DAYS, rules.FOLLOW_THROUGH_WINDOW_DAYS, rules.STALE_AFTER_DAYS + 1)
+    logs = list_logs(db, user_id, (today - dt.timedelta(days=lookback)).isoformat(), today.isoformat())
+
+    metrics = engine.compute(values, goals, actions, logs, today)
+    found = report_insights.build(values, goals, actions, logs, today)
+    track("report_generated", {"trigger": "manual", "insights": len(found["problems"])}, user_id=user_id)
+    inputs = metrics.pop("inputs")
+    return json.dumps({
+        "algorithm_version": metrics.pop("algorithm_version"),
+        "metrics": metrics,
+        "insights": found,
+        "inputs_summary": {"today": inputs["today"], "follow_through": inputs["follow_through"],
+                           "counts": {"values": len(values), "goals": len(goals), "actions": len(actions),
+                                      "logs": len(logs)},
+                           "rules": inputs["rules"]},
+    }, default=custom_json_util), 200
+
+
+def legacy_report(user_id):
     # Archived values and goals are not report inputs (I-04.05).
     values_cursor = get_db().values.find({"user_id": user_id, **ACTIVE})
     values = [value for value in values_cursor]

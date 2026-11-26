@@ -22,7 +22,7 @@ def test_report_full(client, db, headers):
         goal_doc(_id="g1", value_id="v1", weight=5, deadline=datetime.datetime(2024, 1, 1)),
         goal_doc(_id="g2", value_id="v1", weight=3, min="", mid="", max=""),
     ])
-    resp = client.get("/users/u1/report", headers=headers)
+    resp = client.get("/users/u1/report?v=1", headers=headers)
     assert resp.status_code == 200
     r = body(resp)
     assert r["values_without_goals"] == ["v2"]
@@ -37,7 +37,7 @@ def test_report_full(client, db, headers):
 
 
 def test_report_empty_user(client, headers):
-    r = body(client.get("/users/u1/report", headers=headers))
+    r = body(client.get("/users/u1/report?v=1", headers=headers))
     assert r["values"] == [] and r["values_coefficients"] == {}
     assert r["many_high_priority_goals"] is False
 
@@ -45,7 +45,7 @@ def test_report_empty_user(client, headers):
 def test_report_priority_flags(client, db, headers):
     db.values.insert_many([value_doc(_id=f"v{i}", weight=1) for i in range(4)])
     db.goals.insert_many([goal_doc(_id=f"g{i}", value_id="v0", weight=5) for i in range(3)])
-    r = body(client.get("/users/u1/report", headers=headers))
+    r = body(client.get("/users/u1/report?v=1", headers=headers))
     assert r["many_high_priority_goals"] is True
     assert r["many_low_priority_values"] is True
 
@@ -56,20 +56,20 @@ def test_report_with_goal_missing_targets(client, db, headers):
     for key in ("min", "mid", "max"):
         goal.pop(key)
     db.goals.insert_one(goal)
-    assert client.get("/users/u1/report", headers=headers).status_code == 200
+    assert client.get("/users/u1/report?v=1", headers=headers).status_code == 200
 
 
 @freeze_time("2024-05-10")
 def test_report_too_many_lifetime_goals_ignores_deadlined(client, db, headers):
     db.values.insert_one(value_doc())
     db.goals.insert_many([goal_doc(_id=f"g{i}", deadline=datetime.datetime(2030, 1, 1)) for i in range(6)])
-    assert body(client.get("/users/u1/report", headers=headers))["values_with_too_many_goals"] == []
+    assert body(client.get("/users/u1/report?v=1", headers=headers))["values_with_too_many_goals"] == []
 
 
 def test_report_too_many_lifetime_goals(client, db, headers):
     db.values.insert_one(value_doc())
     db.goals.insert_many([goal_doc(_id=f"g{i}") for i in range(6)])
-    assert body(client.get("/users/u1/report", headers=headers))["values_with_too_many_goals"] == ["v1"]
+    assert body(client.get("/users/u1/report?v=1", headers=headers))["values_with_too_many_goals"] == ["v1"]
 
 
 # -------------------------------------------------------------- default values
@@ -158,3 +158,42 @@ def test_secret_key_is_strong():
 def test_main_does_not_enable_debug():
     with open(f"{SRC}/main.py") as fh:
         assert "debug=True" not in fh.read()
+
+
+# ------------------------------------------------------------------- report v2 (I-02.08)
+
+@freeze_time("2024-05-31 12:00:00")
+def test_report_v2_payload(client, db, headers):
+    from helpers import action_doc
+    db.values.insert_many([value_doc(_id="v1", weight=5), value_doc(_id="v2", weight=1, title="Lonely")])
+    db.goals.insert_many([goal_doc(_id="g1", value_id="v1", weight=5, deadline=datetime.datetime(2024, 5, 1)),
+                          goal_doc(_id="g2", value_id="v1", weight=3)])
+    db.actions.insert_one(action_doc(_id="a1", goal_id="g1", value_id="v1", repeat=True, repeat_rule="daily",
+                                     start_date=datetime.datetime(2024, 5, 1, 8), end_date=None))
+    db.action_logs.insert_many([{"_id": f"l{d}", "user_id": "u1", "action_id": "a1", "goal_id": "g1", "value_id": "v1",
+                                 "occurrence_date": f"2024-05-{d:02d}", "status": "done"} for d in range(17, 31)])
+    resp = client.get("/users/u1/report", headers=headers)
+    assert resp.status_code == 200
+    r = body(resp)
+    assert set(r) == {"algorithm_version", "metrics", "insights", "inputs_summary"}
+    assert r["algorithm_version"] == "2.0" and "values" not in r and "goals" not in r
+    assert r["metrics"]["follow_through"] == 14 / 28
+    assert r["metrics"]["by_value"]["v2"]["status"] == "none"
+    codes = [i["code"] for i in r["insights"]["top"]]
+    assert codes[0] in ("GOALS_OVERDUE", "GOALS_NO_ACTIONS") and "GOALS_OVERDUE" in [i["code"] for i in r["insights"]["problems"]]
+    assert r["inputs_summary"]["counts"] == {"values": 2, "goals": 2, "actions": 1, "logs": 14}
+
+
+def test_report_v2_empty_user_and_size(client, db, headers):
+    r = body(client.get("/users/u1/report", headers=headers))
+    assert r["metrics"]["alignment"] is None and r["insights"] == {"problems": [], "top": [], "wins": []}
+    from helpers import action_doc
+    db.values.insert_many([value_doc(_id=f"v{i}", title=f"V{i}", weight=1 + i % 5) for i in range(8)])
+    db.goals.insert_many([goal_doc(_id=f"g{i}", value_id=f"v{i % 8}", title=f"G{i}") for i in range(30)])
+    db.actions.insert_many([action_doc(_id=f"a{i}", goal_id=f"g{i % 30}", value_id=f"v{i % 8}") for i in range(60)])
+    resp = client.get("/users/u1/report", headers=headers)
+    assert resp.status_code == 200 and len(resp.data) < 20 * 1024
+
+
+def test_report_requires_auth(client):
+    assert client.get("/users/u1/report").status_code == 401
