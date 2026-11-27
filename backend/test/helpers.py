@@ -53,3 +53,12 @@ def action_doc(user_id="u1", _id="a1", **overrides):
     }
     doc.update(overrides)
     return doc
+
+
+def unstamped(message):
+    """A published pub/sub message without its `published_at` stamp (I-08.20), after checking the stamp."""
+    import time
+    message = dict(message)
+    stamp = message.pop("published_at")
+    assert isinstance(stamp, float) and abs(time.time() - stamp) < 60
+    return message

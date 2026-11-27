@@ -41,6 +41,7 @@ ENV_VARS = {
     "redis_url": "REDIS_URL",
     "events_in_api": "EVENTS_IN_API",   # I-08.08: serve /events/* from the API process (no events service)
     "sse_heartbeat_seconds": "SSE_HEARTBEAT_SECONDS",
+    "sse_max_streams_per_ip": "SSE_MAX_STREAMS_PER_IP",   # default 50 per process; raised for load tests (I-08.20)
     "log_format": "LOG_FORMAT",
     "password_min_score": "PASSWORD_MIN_SCORE",
     "email_backend": "EMAIL_BACKEND",

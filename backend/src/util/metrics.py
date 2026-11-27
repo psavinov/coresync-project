@@ -7,7 +7,7 @@ Off unless METRICS_ENABLED=true. Then `GET /metrics` serves, in the Prometheus t
   `coresync_http_request_total`, plus `coresync_app_info`. Under gunicorn with several workers set
   PROMETHEUS_MULTIPROC_DIR (gunicorn.conf.py prepares the directory and cleans up after dead workers).
 * Events service (`service="events"`): the same, minus the long-lived stream itself, plus
-  `coresync_sse_open_streams` (I-08.20 builds on it).
+  `coresync_sse_open_streams` and the SSE counters/latency of `events/metrics.py` (I-08.20).
 * Worker: dramatiq's own Prometheus middleware on :9191 (`jobs/runtime.py`), not this module.
 
 Outside DEV_MODE the endpoint needs `Authorization: Bearer <METRICS_TOKEN>` (config refuses to start
@@ -50,6 +50,8 @@ def init_metrics(app, service="api"):
         metrics = PrometheusMetrics(app, registry=CollectorRegistry(auto_describe=True), **kwargs)
     metrics.info("coresync_app_info", "CoreSync build", version=str(app.config.get("app_version") or "dev"),
                  service=service)
+    from events import metrics as sse_metrics          # the API serves /events/* too in dev mode
+    app.extensions["coresync_sse_metrics"] = sse_metrics.create(metrics.registry)
     if service == "events":
         from prometheus_client import Gauge
         from events.streams import get_router

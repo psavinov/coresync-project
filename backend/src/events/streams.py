@@ -42,6 +42,7 @@ class StreamRouter:
     def __init__(self, bus):
         self.bus = bus
         self._streams = {}            # user_id -> {stream_id: Stream}
+        self._per_ip = {}             # ip -> open streams (O(1) limit check; I-08.20)
         self._lock = threading.Lock()
         self._thread = None
         self._stop = threading.Event()
@@ -76,13 +77,16 @@ class StreamRouter:
                 self.dispatch(message["channel"].split(":", 1)[-1], message["data"])
 
     # --- streams ----------------------------------------------------------------------------------------------
-    def register(self, stream):
-        """Add a stream; closes the user's oldest beyond MAX_PER_USER, refuses past MAX_PER_IP (TooManyStreams)."""
+    def register(self, stream, max_per_ip=None):
+        """Add a stream; closes the user's oldest beyond MAX_PER_USER, refuses past max_per_ip (TooManyStreams)."""
+        max_per_ip = MAX_PER_IP if max_per_ip is None else max_per_ip
         with self._lock:
-            if stream.ip and sum(s.ip == stream.ip for u in self._streams.values() for s in u.values()) >= MAX_PER_IP:
+            if stream.ip and self._per_ip.get(stream.ip, 0) >= max_per_ip:
                 raise TooManyStreams(stream.ip)
             mine = self._streams.setdefault(stream.user_id, {})
             mine[stream.id] = stream
+            if stream.ip:
+                self._per_ip[stream.ip] = self._per_ip.get(stream.ip, 0) + 1
             oldest = sorted(mine.values(), key=lambda s: (s.opened_at, s.id))[:max(0, len(mine) - MAX_PER_USER)]
         for old in oldest:
             old.close("replaced")
@@ -91,7 +95,12 @@ class StreamRouter:
     def unregister(self, stream):
         with self._lock:
             streams = self._streams.get(stream.user_id, {})
-            streams.pop(stream.id, None)
+            if streams.pop(stream.id, None) is not None and stream.ip:
+                left = self._per_ip.get(stream.ip, 1) - 1
+                if left > 0:
+                    self._per_ip[stream.ip] = left
+                else:
+                    self._per_ip.pop(stream.ip, None)
             if not streams:
                 self._streams.pop(stream.user_id, None)
 

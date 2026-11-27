@@ -9,6 +9,7 @@ never touch SSE code. `publish_control()` sends control events (`notification.re
 user's open streams. Publishing is best-effort: a pub/sub outage never fails the producer.
 """
 import logging
+import time
 
 from db.connection import get_db
 from notifications import repository
@@ -33,6 +34,7 @@ def public(doc):
 
 
 def _publish(user_id, message):
+    message = {**message, "published_at": time.time()}     # I-08.20: delivery latency on the events side
     try:
         get_pubsub().publish(channel(user_id), message)
         return True

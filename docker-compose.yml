@@ -15,7 +15,7 @@ x-api-env: &api-env
   DEV_MODE: "true"
   SECRET_KEY: ${SECRET_KEY:-local-dev-secret-key-change-me-0123456789abcdef}
   MONGO_URI: mongodb://mongo:27017
-  DATABASE_NAME: ${DATABASE_NAME:-coresync}
+  DATABASE_NAME: ${DATABASE_NAME:-noname_1}
   REDIS_URL: redis://redis:6379/0
   SMTP_HOST: mailpit
   SMTP_PORT: "1025"
@@ -103,7 +103,7 @@ services:
     environment:
       <<: *api-env
       PORT: "8001"                      # the image healthcheck probes /health/live on $PORT
-    command: gunicorn -k gevent --worker-connections 2000 -w 1 --bind 0.0.0.0:8001 --timeout 0 events_app:app
+    command: gunicorn -k gevent --worker-connections ${EVENTS_WORKER_CONNECTIONS:-2000} -w 1 --bind 0.0.0.0:8001 --timeout 0 events_app:app
     ports: ["${EVENTS_PORT:-8001}:8001"]
     depends_on:
       redis: {condition: service_healthy}

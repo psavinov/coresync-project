@@ -1,7 +1,7 @@
 """Inbox REST API (I-08.04)."""
 import pytest
 
-from helpers import body
+from helpers import body, unstamped
 from notifications.service import notify
 from util.pubsub import InProcessPubSub, set_pubsub
 
@@ -38,7 +38,7 @@ def test_mark_read_publishes_notification_read(app, client, db, headers, bus):
     assert body(client.get("/users/u1/inbox/unread-count", headers=headers)) == {"unread": 3}
     resp = body(client.post(f"/users/u1/inbox/{ids[0]}/read", headers=headers))
     assert resp["read_at"] and resp["unread"] == 2
-    assert sub.get(timeout=1)["data"] == {"event": "notification.read", "data": {"id": ids[0], "unread": 2}}
+    assert unstamped(sub.get(timeout=1)["data"]) == {"event": "notification.read", "data": {"id": ids[0], "unread": 2}}
     assert body(client.post("/users/u1/inbox/read-all", headers=headers)) == {"marked": 2, "unread": 0}
     assert sub.get(timeout=1)["data"]["event"] == "notification.read_all"
     assert body(client.get("/users/u1/inbox/unread-count", headers=headers)) == {"unread": 0}

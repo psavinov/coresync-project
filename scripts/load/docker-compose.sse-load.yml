@@ -1,0 +1,25 @@
+# SSE load test (I-08.20): overlay for the repo docker-compose.yml, used by scripts/load/run_sse_load.sh.
+# `events` loses its host port so it can be scaled (--scale events=2), accepts many streams from one address
+# (the load generator) and more connections per gevent worker; `loadtest` runs sse_load.py inside the network.
+services:
+  events:
+    ports: !reset []
+    environment:
+      SSE_MAX_STREAMS_PER_IP: "1000000"
+    ulimits:
+      nofile: {soft: 65536, hard: 65536}
+
+  loadtest:
+    image: coresync-api
+    profiles: [load]
+    working_dir: /app/src
+    environment:
+      DEV_MODE: "true"
+      SECRET_KEY: ${SECRET_KEY:-local-dev-secret-key-change-me-0123456789abcdef}
+      MONGO_URI: mongodb://mongo:27017
+      DATABASE_NAME: ${DATABASE_NAME:-coresync}
+      REDIS_URL: redis://redis:6379/0
+    volumes: ["./scripts/load:/load"]
+    ulimits:
+      nofile: {soft: 65536, hard: 65536}
+    depends_on: [events, api, redis, mongo]

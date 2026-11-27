@@ -8,6 +8,7 @@ from conftest import auth, make_token
 from events import streams
 from notifications.service import notify, publish_control
 from util.pubsub import InProcessPubSub, set_pubsub
+from helpers import unstamped
 
 
 @pytest.fixture
@@ -130,10 +131,52 @@ def test_replaced_stream_is_told_why_and_logout_closes_its_session_stream(live, 
         from unittest import mock
         with mock.patch.object(sessions, "_parse_cookie", return_value=("sess-1", None)):
             sessions.revoke_current_session()
-    assert sub.get(timeout=1)["data"] == {"event": "session.revoked", "data": {"session_id": "sess-1"}}
+    assert unstamped(sub.get(timeout=1)["data"]) == {"event": "session.revoked", "data": {"session_id": "sess-1"}}
 
 
 def test_too_many_streams_from_one_address_is_429(live, client, monkeypatch):
     from events import streams as s
     monkeypatch.setattr(s, "MAX_PER_IP", 0)
     assert client.get("/events/stream", headers=auth("u1")).status_code == 429
+
+
+def test_sse_metrics_count_connections_frames_latency_and_close_reason(live, client, db):
+    """I-08.20: connections by outcome, reconnects, frames by event, publish → frame latency, close reasons."""
+    from prometheus_client import CollectorRegistry
+    from events import metrics as sse_metrics
+    registry = CollectorRegistry()
+    live.extensions["coresync_sse_metrics"] = sse_metrics.create(registry)
+    value = lambda name, **labels: registry.get_sample_value(name, labels) or 0   # noqa: E731
+    try:
+        assert client.get("/events/stream").status_code == 401
+        resp = client.get("/events/stream", headers=auth("u1"), buffered=False)
+        it = frames(resp)
+        next_event(it, "unread.count")
+        wait_for_stream()
+        with live.app_context():
+            notify("u1", "reminder.due", "REMINDER_DUE", {"summary": "Run"}, db=db)
+        next_event(it, "notification.created")
+        resp.close()
+        resumed = client.get("/events/stream", headers={**auth("u1"), "Last-Event-ID": "0"}, buffered=False)
+        next(frames(resumed), None)
+        resumed.close()
+
+        assert value("coresync_sse_connections_total", outcome="unauthorized") == 1
+        assert value("coresync_sse_connections_total", outcome="opened") == 2
+        assert value("coresync_sse_reconnects_total") == 1
+        assert value("coresync_sse_events_sent_total", event="unread.count") == 1
+        assert value("coresync_sse_events_sent_total", event="notification.created") >= 2   # live + replay
+        assert value("coresync_sse_delivery_latency_seconds_count") == 1                   # live frames only
+        assert 0 <= value("coresync_sse_delivery_latency_seconds_sum") < 1
+        assert value("coresync_sse_streams_closed_total", reason="client_gone") == 2
+    finally:
+        live.extensions.pop("coresync_sse_metrics", None)
+
+
+def test_per_ip_limit_comes_from_config(live, client, db, monkeypatch):
+    monkeypatch.setitem(live.config, "sse_max_streams_per_ip", "1")
+    first = client.get("/events/stream", headers=auth("u1"), buffered=False)
+    next(frames(first))
+    wait_for_stream()
+    assert client.get("/events/stream", headers=auth("u1")).status_code == 429
+    first.close()

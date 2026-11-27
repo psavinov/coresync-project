@@ -6,6 +6,7 @@ import pytest
 
 from notifications import service
 from util.pubsub import InProcessPubSub, set_pubsub
+from helpers import unstamped
 
 
 @pytest.fixture
@@ -52,14 +53,14 @@ def test_control_events(app, bus, client, db, headers):
         assert service.publish_control("u1", "notification.read", {"id": "n1"}) is True
         with pytest.raises(ValueError):
             service.publish_control("u1", "party")
-    assert sub.get(timeout=1)["data"] == {"event": "notification.read", "data": {"id": "n1"}}
+    assert unstamped(sub.get(timeout=1)["data"]) == {"event": "notification.read", "data": {"id": "n1"}}
     db.sessions.insert_one({"_id": "s-x", "user_id": "u1"})
     client.delete("/users/u1/sessions/s-x", headers=headers)
-    assert sub.get(timeout=1)["data"] == {"event": "session.revoked", "data": {"session_id": "s-x"}}
+    assert unstamped(sub.get(timeout=1)["data"]) == {"event": "session.revoked", "data": {"session_id": "s-x"}}
     from auth.sessions import revoke_all_sessions          # logout-all, password change, account deletion
     with app.app_context():
         revoke_all_sessions("u1")
-    assert sub.get(timeout=1)["data"] == {"event": "session.revoked", "data": {"all": True}}
+    assert unstamped(sub.get(timeout=1)["data"]) == {"event": "session.revoked", "data": {"all": True}}
 
 
 def test_producers_never_import_sse_code():
@@ -67,5 +68,5 @@ def test_producers_never_import_sse_code():
     tree = ast.parse((Path(service.__file__)).read_text())
     imported = {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)} | {
         a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
-    assert imported <= {"logging", "db.connection", "notifications", "notifications.model", "util.pubsub",
+    assert imported <= {"logging", "time", "db.connection", "notifications", "notifications.model", "util.pubsub",
                         "util.time_util"}

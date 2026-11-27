@@ -15,6 +15,7 @@ import time
 from flask import Blueprint, Response, current_app, request, stream_with_context
 
 from auth.tokens import AuthError, authenticate
+from events import metrics
 from db.connection import get_db
 from notifications import repository
 from notifications.service import public
@@ -45,31 +46,41 @@ def event_stream():
     try:
         user, claims = authenticate(with_claims=True)        # token + session (`sid`) checks
     except AuthError as exc:
+        metrics.connection("unauthorized")
         return error(401, str(exc))
     router = get_router()
+    max_per_ip = int(current_app.config.get("sse_max_streams_per_ip") or 0) or None
     try:
-        stream = router.register(Stream(user["_id"], claims.get("sid"), request.remote_addr))
+        stream = router.register(Stream(user["_id"], claims.get("sid"), request.remote_addr),
+                                 **({"max_per_ip": max_per_ip} if max_per_ip else {}))
     except TooManyStreams:
+        metrics.connection("rejected")
         return error(429, "Too many open connections.", code="RATE_LIMITED")
     last_id = request.headers.get("Last-Event-ID") or request.args.get("last_event_id")
+    metrics.connection("opened", resumed=bool(last_id))
     expires_at = float(claims["exp"])
     heartbeat = float(current_app.config.get("sse_heartbeat_seconds") or HEARTBEAT_SECONDS)
     db = get_db()
 
     def generate():
         newest_sent = last_id or ""
+        reason = "client_gone"          # unless the loop ends for a known reason
         try:
             if last_id:
                 replay = list(db[repository.COLLECTION].find({"user_id": user["_id"], "_id": {"$gt": last_id}})
                               .sort("_id", 1).limit(REPLAY_LIMIT))
                 for doc in replay:
+                    metrics.sent("notification.created")
                     yield frame("notification.created", public(doc), doc["_id"])
                     newest_sent = doc["_id"]
             else:
+                metrics.sent("unread.count")
                 yield frame("unread.count", {"unread": repository.unread_count(db, user["_id"])})
             while True:
                 remaining = expires_at - time.time()
                 if remaining <= 0:
+                    reason = "reauth"
+                    metrics.sent("session.reauth")
                     yield frame("session.reauth", {})
                     return
                 try:
@@ -78,16 +89,19 @@ def event_stream():
                     yield ": keep-alive\n\n"
                     continue
                 if message is CLOSE:
+                    reason = stream.close_reason or "shutdown"
                     if stream.close_reason == "replaced":   # tell the client why, so it doesn't reconnect at once
                         yield frame("stream.closed", {"reason": "replaced"})
                     return
                 event_id = message.get("id")
                 if event_id and event_id <= newest_sent:      # already replayed
                     continue
+                metrics.sent(message["event"], message.get("published_at"))   # as the frame goes to the server
                 yield frame(message["event"], message.get("data") or {}, event_id)
                 if event_id:
                     newest_sent = event_id
         finally:
+            metrics.closed(reason)
             router.unregister(stream)
 
     return Response(stream_with_context(generate()), mimetype="text/event-stream", headers=HEADERS)

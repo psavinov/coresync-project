@@ -6,8 +6,8 @@ global:
 scrape_configs:
   - job_name: api              # prometheus-flask-exporter, gunicorn multiprocess (util/metrics.py)
     static_configs: [{targets: ["api:8000"]}]
-  - job_name: events           # SSE service: request metrics + coresync_sse_open_streams
-    static_configs: [{targets: ["events:8001"]}]
+  - job_name: events           # SSE service: request + SSE metrics (events/metrics.py); every scaled container
+    dns_sd_configs: [{names: ["events"], type: A, port: 8001, refresh_interval: 10s}]
   - job_name: worker           # dramatiq Prometheus middleware (jobs/runtime.py)
     static_configs: [{targets: ["worker:9191"]}]
   - job_name: prometheus

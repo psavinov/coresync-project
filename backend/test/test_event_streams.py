@@ -66,3 +66,18 @@ def test_sixth_stream_closes_the_oldest_and_ip_cap(router):
         router.register(Stream("u2", "y", ip="10.0.0.2"))
     finally:
         s.MAX_PER_IP = original
+
+
+def test_per_ip_count_follows_register_and_unregister():
+    from events.streams import Stream, StreamRouter, TooManyStreams
+    router = StreamRouter(bus=None)
+    a, b = Stream("u1", ip="1.1.1.1"), Stream("u2", ip="1.1.1.1")
+    router.register(a, max_per_ip=2)
+    router.register(b, max_per_ip=2)
+    with pytest.raises(TooManyStreams):
+        router.register(Stream("u3", ip="1.1.1.1"), max_per_ip=2)
+    router.unregister(a)
+    router.unregister(a)                       # twice: no double decrement
+    router.register(Stream("u3", ip="1.1.1.1"), max_per_ip=2)
+    router.unregister(b)
+    assert router._per_ip == {"1.1.1.1": 1}
