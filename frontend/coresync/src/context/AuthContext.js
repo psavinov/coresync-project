@@ -3,6 +3,7 @@ import {
   loginAPICall, loginWithGoogleAPICall, logoutAllAPICall, logoutAPICall, profileUpdateAPICall, refreshTokenAPICall,
   signupAPICall,
 } from '../util/api/user.api';
+import { clearOfflineData } from '../util/serviceWorker';
 import { setUnauthorizedHandler } from '../util/api/client';
 import { setAnalyticsUser } from '../analytics/client';
 
@@ -21,6 +22,8 @@ import { setAnalyticsUser } from '../analytics/client';
 const AuthContext = createContext();
 
 export const SESSION_HINT_KEY = 'coreSyncHasSession';
+// I-04.24: who was signed in, for the read-only offline Today (id and name only; never a token). Cleared on logout.
+export const OFFLINE_PROFILE_KEY = 'coresync.offlineProfile';
 const LEGACY_STORAGE_KEY = 'coreSyncProfile';
 // Used when a token's `exp` can't be read (server default: 15 minutes).
 export const FALLBACK_TOKEN_TTL = 15 * 60 * 1000;
@@ -52,6 +55,15 @@ const storage = {
       // storage unavailable (private mode): the hint is only an optimisation
     }
   },
+  saveOffline(profile) {
+    try {
+      if (profile) localStorage.setItem(OFFLINE_PROFILE_KEY, JSON.stringify({ _id: profile._id, name: profile.name, language: profile.language }));
+      else localStorage.removeItem(OFFLINE_PROFILE_KEY);
+    } catch (e) { /* storage unavailable */ }
+  },
+  offlineProfile() {
+    try { return JSON.parse(localStorage.getItem(OFFLINE_PROFILE_KEY)) || null; } catch (e) { return null; }
+  },
   dropLegacy() {
     try { sessionStorage.removeItem(LEGACY_STORAGE_KEY); } catch (e) { /* ignore */ }
   },
@@ -75,10 +87,13 @@ export const AuthProvider = ({ children }) => {
     if (!data?.token) {
       clearTimer();
       storage.setHint(false);
+      storage.saveOffline(null);
+      clearOfflineData();
       setSessionState(null);
       return;
     }
     storage.setHint(true);
+    storage.saveOffline(data);
     setSessionState({ profile: data, expiresAt: tokenExpiry(data.token) });
   }, []);
 
@@ -92,6 +107,10 @@ export const AuthProvider = ({ children }) => {
         // 401/403: no valid cookie any more. Anything else (offline) keeps the hint for a retry.
         if (error?.status === 401 || error?.status === 403) {
           clearSession();
+        } else if (!error?.status && storage.hasHint()) {
+          // I-04.24: no network — open read-only with the last profile; the cached Today data comes from the SW.
+          const cached = storage.offlineProfile();
+          if (cached) setSessionState((current) => current || { profile: { ...cached, token: null, offline: true }, offline: true });
         }
         resolve(false);
       });
@@ -107,10 +126,18 @@ export const AuthProvider = ({ children }) => {
   // (Re-)arm the refresh timer whenever the access token changes.
   useEffect(() => {
     clearTimer();
-    if (!session) return undefined;
+    if (!session || session.offline) return undefined;
     const delay = Math.max(session.expiresAt - Date.now() - REFRESH_MARGIN, MIN_REFRESH_DELAY);
     refreshTimer.current = setTimeout(refresh, delay);
     return clearTimer;
+  }, [session, refresh]);
+
+  // Back online after an offline start: get a real session again.
+  useEffect(() => {
+    if (!session?.offline) return undefined;
+    const onOnline = () => refresh();
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
   }, [session, refresh]);
 
   // Identified analytics only for users who consented (I-14.05); everyone else stays anonymous.

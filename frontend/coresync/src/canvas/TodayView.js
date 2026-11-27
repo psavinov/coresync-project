@@ -10,6 +10,7 @@ import { useTheme } from '../theme/ThemeContext';
 import { useNotifications } from '../context/NotificationsContext';
 import { valueColorVars } from '../theme/valuePalette';
 import { checkInAPICall, getActionLogsAPICall, undoCheckInAPICall } from '../util/api/actionLog.api';
+import useOnline from '../util/useOnline';
 import { getNotificationsAPICall } from '../util/api/notification.api';
 import { dismissInsightAPICall, getReportV2APICall, restoreInsightAPICall } from '../util/api/report.api';
 import { formatDisplayDate, formatIsoDay, toDate } from '../util/dates';
@@ -43,12 +44,12 @@ export function dueSoonGoals(goals, today = new Date()) {
     .sort((a, b) => toDate(a.deadline) - toDate(b.deadline));
 }
 
-function DueAction({ action, goalTitle, onCheckIn }) {
+function DueAction({ action, goalTitle, onCheckIn, readOnly = false }) {
   const { t } = useTranslation('canvas');
   const start = useRef(null);
   const onTouchStart = (event) => { start.current = event.touches[0].clientX; };
   const onTouchEnd = (event) => {
-    if (start.current === null) return;
+    if (start.current === null || readOnly) return;
     const dx = event.changedTouches[0].clientX - start.current;
     start.current = null;
     if (dx > SWIPE_PX) onCheckIn(action, 'done');
@@ -63,9 +64,9 @@ function DueAction({ action, goalTitle, onCheckIn }) {
         {goalTitle && <small className="d-block text-muted">{goalTitle}</small>}
       </span>
       <span className={styles.buttons}>
-        <Button variant="success" aria-label={t('today.done_named', { summary: action.summary })}
+        <Button variant="success" aria-label={t('today.done_named', { summary: action.summary })} disabled={readOnly}
           onClick={() => onCheckIn(action, 'done')}><Icon name="checkmark" className="me-1" />{t('today.done')}</Button>
-        <Button variant="outline-secondary" aria-label={t('today.skip_named', { summary: action.summary })}
+        <Button variant="outline-secondary" aria-label={t('today.skip_named', { summary: action.summary })} disabled={readOnly}
           onClick={() => onCheckIn(action, 'skipped')}>{t('today.skip')}</Button>
       </span>
     </li>
@@ -83,6 +84,8 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
   const { profile } = useAuth();
   const toast = useToast();
   const { resolved: theme } = useTheme();
+  const online = useOnline();
+  const readOnly = !online || !!profile?.offline;     // I-04.24: offline Today is read-only
   const [due, setDue] = useState(null);
   const [logs, setLogs] = useState([]);
   const [insight, setInsight] = useState(null);
@@ -189,7 +192,7 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
             <h3 className={styles.groupTitle}>{value.title}</h3>
             <ul className={styles.list}>
               {actions.map((action) => (
-                <DueAction key={action._id} action={action} goalTitle={goalTitle(action.goal_id)} onCheckIn={checkIn} />
+                <DueAction key={action._id} action={action} goalTitle={goalTitle(action.goal_id)} onCheckIn={checkIn} readOnly={readOnly} />
               ))}
             </ul>
           </div>

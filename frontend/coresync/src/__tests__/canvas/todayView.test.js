@@ -94,6 +94,15 @@ describe('TodayView (I-04.15)', () => {
     expect(screen.queryByRole('link', { name: 'Far' })).toBeNull();
   });
 
+  test('offline, Today is read-only (I-04.24)', async () => {
+    useAuth.mockReturnValue({ profile: { ...PROFILE, token: null, offline: true } });
+    routes();
+    renderToday();
+    const done = (await screen.findAllByRole('button', { name: /^Mark .* done$/ }))[0];
+    expect(done).toBeDisabled();
+    expect(screen.getAllByRole('button', { name: /^Skip / })[0]).toBeDisabled();
+  });
+
   test('helpers', () => {
     const day = (n) => ({ action_id: 'a', occurrence_date: iso(subDays(NOW, n)), status: 'done' });
     expect(streakDays([day(0), day(1), day(2), day(4)])).toBe(3);

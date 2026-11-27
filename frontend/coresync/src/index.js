@@ -8,9 +8,11 @@ import './styles/vendor.css';           // overrides of library-rendered classes
 import './styles/utilities.css';        // the few app-wide utilities; component styles live in X.module.css (I-09.07)
 import App from './App';
 import { installErrorReporter } from './util/errorReporter';
+import { registerServiceWorker } from './util/serviceWorker';
 
 // Uncaught errors go to /api/v1/client-errors (plans/11 I-12.12); not in `vite` dev.
 if (import.meta.env.PROD) installErrorReporter();
+registerServiceWorker();   // I-04.24: installable, read-only Today offline (production only)
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

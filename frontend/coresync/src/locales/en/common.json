@@ -118,5 +118,14 @@
     "accessibility": "Accessibility",
     "security": "Security",
     "copyright": "© {{year}} CoreSync"
+  },
+  "offline": {
+    "banner": "You're offline. You're seeing your last saved data; check-ins and changes need a connection."
+  },
+  "install": {
+    "label": "Install CoreSync",
+    "body": "Add CoreSync to your home screen to open Today in one tap, even offline.",
+    "install": "Install",
+    "later": "Not now"
   }
 }
