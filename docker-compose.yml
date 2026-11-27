@@ -4,7 +4,7 @@
 #   docker compose --profile web up -d   # also the production-like SPA image on :8080
 #   docker compose down                  # stop (data stays in named volumes); add -v to wipe
 #
-# Ports (override with MONGO_PORT, REDIS_PORT, API_PORT if already taken):
+# Ports (override with MONGO_PORT, REDIS_PORT, API_PORT, EVENTS_PORT, MAILPIT_PORT, MAILPIT_SMTP_PORT if taken):
 #        API http://localhost:8000 · Mailpit UI http://localhost:8025 (SMTP :1025)
 #        MongoDB localhost:27017 · Redis localhost:6379 · SPA (profile web) http://localhost:8080
 # Day-to-day frontend work still uses `npm start` on :3000 against this API. Full guide: docs/local-development.md.
@@ -28,6 +28,10 @@ x-api-env: &api-env
   ERROR_ALERT_EMAIL: ${ERROR_ALERT_EMAIL:-ops@coresync.local}
   SOURCEMAP_DIR: /srv/sourcemaps
   ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+  # Links in emails; the E2E stack (I-12.15, frontend/coresync/e2e/e2e.env) points them at its own SPA port.
+  APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
+  API_BASE_URL: ${API_BASE_URL:-http://localhost:8000}
+  RATELIMIT_ENABLED: ${RATELIMIT_ENABLED:-true}
 
 services:
   mongo:
@@ -52,7 +56,7 @@ services:
 
   mailpit:
     image: axllent/mailpit:latest
-    ports: ["8025:8025", "1025:1025"]
+    ports: ["${MAILPIT_PORT:-8025}:8025", "${MAILPIT_SMTP_PORT:-1025}:1025"]
 
   # Bounce mailbox for I-11.10 (`--profile mail`): IMAP on :3143 for the worker, SMTP on :3025 to drop sample DSNs
   # (user bounces / password bounces). Set BOUNCE_IMAP_HOST=greenmail BOUNCE_IMAP_PORT=3143 on the worker to use it.
@@ -107,6 +111,11 @@ services:
     build: ./backend
     environment: *api-env
     command: ["dramatiq", "jobs.registry", "--processes", "1", "--threads", "4"]
+    healthcheck: &queue-health        # the image probes HTTP /health/live, but workers serve no HTTP: check Redis instead
+      test: ["CMD", "python", "-c", "import os,redis;redis.Redis.from_url(os.environ['REDIS_URL'],socket_timeout=2).ping()"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
     depends_on:
       redis: {condition: service_healthy}
       migrate: {condition: service_completed_successfully}
@@ -116,6 +125,7 @@ services:
     build: ./backend
     environment: *api-env
     command: ["python", "-m", "jobs.scheduler"]
+    healthcheck: *queue-health
     depends_on:
       redis: {condition: service_healthy}
 
@@ -124,12 +134,14 @@ services:
     build:
       context: ./frontend/coresync
       args:
-        REACT_APP_CORESYNC_SERVER: http://localhost:8000
+        REACT_APP_CORESYNC_SERVER: http://localhost:${API_PORT:-8000}
+        # Live notifications straight from the events service (B-012): no proxy in front locally yet (I-08.19).
+        REACT_APP_EVENTS_SERVER: http://localhost:${EVENTS_PORT:-8001}
         REACT_APP_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
         VITE_RELEASE: ${VITE_RELEASE:-local}
     image: coresync-web
     ports: ["8080:8080"]
-    depends_on: [api]
+    depends_on: [api, events]
 
 volumes:
   mongo-data:

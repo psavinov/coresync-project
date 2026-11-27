@@ -12,7 +12,7 @@ PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock
+.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock e2e
 
 check: lockfiles backend frontend security budget
 	@echo "✔ make check passed"
@@ -65,3 +65,7 @@ lock:
 # I-04.26: Lighthouse on the production preview (needs local Chrome; not part of `make check`).
 lighthouse:
 	cd $(FE) && npm run -s lighthouse
+
+# I-12.15: Playwright E2E against the isolated compose stack `coresync-e2e` (needs Docker; not part of `make check`).
+e2e:
+	cd $(FE) && npm run -s e2e

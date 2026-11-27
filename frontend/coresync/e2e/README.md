@@ -1,0 +1,55 @@
+# End-to-end tests (Playwright, I-12.15)
+
+Browser tests of the main journeys against the real backend in Docker. Nothing is mocked: sign-up solves the
+ALTCHA proof of work in the browser, emails go through the worker to Mailpit, and live notifications come from the
+events service over SSE.
+
+```sh
+npm run e2e              # start/refresh the E2E stack, then run the suite (≈ 1–2 min cold, ≈ 20 s warm)
+npm run e2e:test         # suite only (stack already up); add -- --headed, --ui, -g "bell", --repeat-each 5
+npm run e2e:report       # last HTML report (traces and screenshots of failures)
+npm run e2e:reset        # wipe the E2E database and mailbox, start again
+npm run e2e:down         # stop it and delete its volumes
+```
+
+First run only: `npx playwright install chromium`.
+
+## How it runs
+
+- **Stack**: `e2e/stack.mjs` runs the repo's `docker-compose.yml` as project `coresync-e2e` with `e2e/e2e.env`:
+  its own database (`coresync_e2e`), volumes and ports, so it runs next to the everyday stack:
+  API :18000 · events :18001 · Mailpit :18025 (UI) / :11025 · MongoDB :27018 · Redis :6380.
+  Rate limits are off there (many sign-ups and logins from one IP in a minute).
+- **SPA**: Playwright's `webServer` builds the app (`vite build`, ≈ 5 s) into `e2e/.build` with
+  `REACT_APP_CORESYNC_SERVER=:18000` and `REACT_APP_EVENTS_SERVER=:18001`, and serves it with `vite preview` on
+  :3100. Service workers are blocked so the PWA cache can't leak between tests.
+- **Data**: every test makes its own user (`createUser()` in `helpers.js`, unique `e2e+…@example.com`), so tests
+  run in parallel and never need a reset. `globalSetup` only empties the Mailpit mailbox.
+
+## Helpers (`helpers.js`)
+
+| Helper | What |
+|--------|------|
+| `createUser({ language, theme, tag })` | sign-up through the API with the ALTCHA solved in Node (takes ≈ 3 s: the minimum fill time) |
+| `seedValueGoalAction(user, …)` | value → goal → daily action through the API |
+| `api(method, path, { token, body })` | any API call; throws on non-2xx |
+| `openApp(page, user)` / `logIn(page, user)` | log in through the header dialog (then open `/app`) |
+| `waitForEmail(to, { subject })`, `firstLink(text, '/verify-email')` | read emails from Mailpit |
+
+## Flows
+
+| Spec | Journey |
+|------|---------|
+| `signup.spec.js` | sign-up form → "confirm your email" banner → link from Mailpit → confirmed, banner gone |
+| `planning.spec.js` | catalogue value → goal with a minimum target → repeating action → Done on Today → report counts it |
+| `report.spec.js` | report sections, History and Weekly review for a seeded plan |
+| `notifications.spec.js` | new-login alert in the bell, a second login arrives live over SSE (and by email), Mark all read |
+| `preferences.spec.js` | dark theme + Spanish apply at once and come back in a fresh browser after login |
+
+## Writing tests
+
+Select by role and accessible name (`getByRole`, `getByLabel`), as a screen-reader user would; editor dialogs
+are named after the text you type, so use `page.getByRole('dialog')` while one is open. Don't sleep: wait for
+the UI (`expect(...).toBeVisible()`) or for the request (`page.waitForResponse`), e.g. for the debounced
+language/theme PATCH. Next in line: Playwright + axe on every route (I-04.22), live Today (I-08.17), screenshots
+per locale (I-01.20).

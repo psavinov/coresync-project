@@ -25,3 +25,8 @@ yarn-error.log*
 
 # I-01.14: translator CSVs from npm run i18n:export
 i18n-*.csv
+
+# I-12.15: E2E build, reports and traces
+/e2e/.build
+/e2e/.results
+/e2e/.report

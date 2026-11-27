@@ -41,9 +41,16 @@
     "lint:css": "stylelint \"src/**/*.{css,scss}\"",
     "check:budget": "node scripts/check-budget.mjs build",
     "audit": "node scripts/audit.mjs",
-    "lighthouse": "npm run -s build && npx --yes @lhci/cli@0.14 autorun"
+    "lighthouse": "npm run -s build && npx --yes @lhci/cli@0.14 autorun",
+    "e2e": "node e2e/stack.mjs up && playwright test",
+    "e2e:test": "playwright test",
+    "e2e:up": "node e2e/stack.mjs up",
+    "e2e:down": "node e2e/stack.mjs down",
+    "e2e:reset": "node e2e/stack.mjs reset",
+    "e2e:report": "playwright show-report e2e/.report"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
