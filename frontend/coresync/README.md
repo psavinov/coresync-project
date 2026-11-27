@@ -7,8 +7,10 @@ React 18 SPA built with [Vite](https://vitejs.dev/) and tested with [Vitest](htt
 
 ```bash
 npm ci
-source Envs.sh          # REACT_APP_* settings (API URL, Google client id)
+source Envs.sh          # optional, untracked: your REACT_APP_* settings (or export them / use .env.local)
 ```
+
+Running the whole app locally (API, jobs, databases): see [`docs/local-development.md`](../../docs/local-development.md).
 
 | Variable | Purpose |
 |----------|---------|
@@ -24,11 +26,16 @@ Variables are read through `import.meta.env` and inlined at build time. Vite als
 |---------|--------------|
 | `npm start` / `npm run dev` | Dev server on http://localhost:3000 (the backend's default CORS origin) |
 | `npm run build` | Production build into `build/` |
-| `npm run preview` | Serve the production build on port 3000 |
+| `npm run preview` | Serve the production build on port 3000 (registers the service worker, like production) |
 | `npm test` | Vitest in watch mode |
 | `npm run test:ci` | Run all tests once |
 | `npm run test:coverage` | Tests + coverage (`coverage/`, thresholds: 90% lines, 85% branches) |
 | `npm run lint` | ESLint (`eslint-config-react-app` rules), zero warnings allowed |
+| `npm run i18n:check` | Missing / unused keys and placeholder parity |
+| `npm run check:contrast` | Design-token contrast pairs (run after any token change) |
+| `npm run lighthouse` | Build + Lighthouse on `/` and `/accessibility` (needs local Chrome; asserts ≥ 90) |
+
+`npm run build` also enforces the budgets (CSS ≤ 35 KB gzip, page fonts ≤ 120 KB, initial JS ≤ 250 KB gzip).
 
 ## Wording and translations
 
@@ -46,5 +53,7 @@ Before writing or translating any user-visible text, follow the glossary and ton
 
 - Source files keep the `.js` extension; `vite.config.js` enables JSX for them.
 - Dates use `date-fns` through `src/util/dates.js`. API values are local ISO strings without an offset.
-- The PDF export library (`html2pdf.js`) is loaded on demand, only when a report is exported.
+- The report's "Save as PDF" is the browser's print dialog with a print stylesheet (no PDF library).
+- Google's sign-in script is loaded only where it's used (`src/components/common/WithGoogle.js`).
+- The service worker (`public/sw.js`) only runs in production builds (`npm run build` + `preview`), never in `npm start`.
 - Login state: the access token is kept in memory only, and a reload restores it from the httpOnly refresh cookie (`plans/03-cookie-session-plan.md`).

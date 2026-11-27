@@ -33,7 +33,7 @@ export default defineConfig({
   preview: { port: 3000, strictPort: true },
   // Source maps are 'hidden' (no sourceMappingURL in bundles, nginx 404s *.map); the API reads them
   // from SOURCEMAP_DIR to de-minify client errors (I-12.12).
-  // html2pdf (~640 kB) is a lazily loaded chunk, only fetched when exporting a PDF.
+  // The big lazy chunk is the password-strength dictionary (zxcvbn), fetched on the sign-up form only.
   build: { outDir: 'build', sourcemap: 'hidden', chunkSizeWarningLimit: 700 },
   test: {
     environment: 'jsdom',

@@ -7,6 +7,8 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 PY := backend/.venv/bin/python
+# The backend targets Python 3.12 (as in the Docker image); plain python3 may be an older system build.
+PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
@@ -16,7 +18,7 @@ check: lockfiles backend frontend security budget
 	@echo "✔ make check passed"
 
 install:
-	cd backend && python3 -m venv .venv && .venv/bin/pip install --require-hashes -r requirements-dev.lock
+	cd backend && $(PYTHON312) -m venv .venv && .venv/bin/pip install --require-hashes -r requirements-dev.lock
 	cd $(FE) && npm ci
 
 lockfiles:

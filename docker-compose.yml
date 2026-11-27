@@ -1,15 +1,15 @@
 # CoreSync local stack (plans/11 I-12.03).
 #
-#   docker compose up -d                 # api, worker, scheduler, mongo, redis, mailpit (+ migrations)
+#   docker compose up -d                 # api, events, worker, scheduler, mongo, redis, mailpit (+ migrations)
 #   docker compose --profile web up -d   # also the production-like SPA image on :8080
 #   docker compose down                  # stop (data stays in named volumes); add -v to wipe
 #
 # Ports (override with MONGO_PORT, REDIS_PORT, API_PORT if already taken):
 #        API http://localhost:8000 · Mailpit UI http://localhost:8025 (SMTP :1025)
 #        MongoDB localhost:27017 · Redis localhost:6379 · SPA (profile web) http://localhost:8080
-# Day-to-day frontend work still uses `npm start` on :3000 against this API.
-# Later tasks add services/profiles here: minio (I-05.11),
-# greenmail (I-11.10), proxy (I-08.19), monitoring (I-12.13).
+# Day-to-day frontend work still uses `npm start` on :3000 against this API. Full guide: docs/local-development.md.
+# Profiles: web (SPA image), mail (GreenMail bounce mailbox). Still to come: minio (I-05.11), proxy (I-08.19),
+# monitoring (I-12.13).
 
 x-api-env: &api-env
   DEV_MODE: "true"
