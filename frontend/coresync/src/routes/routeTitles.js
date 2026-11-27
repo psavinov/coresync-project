@@ -14,6 +14,7 @@ export const ROUTE_TITLES = {
   report: 'nav.report',
   review: 'nav.review',
   settings: 'nav.settings',
+  accessibility: 'page_title.accessibility',
   notFound: 'page_title.not_found',
 };
 const defaultT = (key, opts) => i18n.t(key, opts);
@@ -27,6 +28,7 @@ export function routeKey(pathname) {
   if (/^\/app\/report(\/|$)/.test(pathname)) return 'report';
   if (/^\/app\/review\/?$/.test(pathname)) return 'review';
   if (/^\/settings(\/|$)/.test(pathname)) return 'settings';
+  if (/^\/accessibility\/?$/.test(pathname)) return 'accessibility';
   if (/^\/(verify-email|reset-password|forgot-password)?\/?$/.test(pathname)) return 'landing';
   return 'notFound';
 }

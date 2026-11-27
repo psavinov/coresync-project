@@ -36,7 +36,8 @@
   },
   "page_title": {
     "pattern": "{{page}} – CoreSync",
-    "not_found": "Page not found"
+    "not_found": "Page not found",
+    "accessibility": "Accessibility"
   },
   "not_found": {
     "title": "Page not found",
@@ -111,5 +112,11 @@
       "morning_summary_one": "Today you have {{count}} action",
       "morning_summary_other": "Today you have {{count}} actions"
     }
+  },
+  "footer": {
+    "label": "Footer",
+    "accessibility": "Accessibility",
+    "security": "Security",
+    "copyright": "© {{year}} CoreSync"
   }
 }

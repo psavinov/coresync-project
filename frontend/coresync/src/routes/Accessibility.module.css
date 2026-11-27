@@ -1,0 +1,6 @@
+/* Accessibility statement (I-04.23): one readable column. */
+.page {
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: calc(90px + var(--cs-space-4)) var(--cs-space-3) var(--cs-space-4);
+}

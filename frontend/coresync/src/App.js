@@ -15,6 +15,7 @@ import ReConsent from './components/ReConsent';
 import { ThemeProvider } from './theme/ThemeContext';
 import RequireAuth from './routes/RequireAuth';
 import Skeleton from './components/common/Skeleton';
+import Footer from './components/Footer';
 import FeedbackProvider from './components/feedback/FeedbackProvider';
 import SkipLink, { MAIN_ID } from './components/shell/SkipLink';
 import shellStyles from './components/shell/Shell.module.css';
@@ -23,6 +24,7 @@ import { documentTitle, routeKey, useDocumentTitle } from './routes/routeTitles'
 // Route components load on demand (I-04.01): the landing page doesn't download the canvas and vice versa.
 const Landing = lazy(() => import('./routes/Landing'));
 const CanvasRoute = lazy(() => import('./routes/CanvasRoute'));
+const Accessibility = lazy(() => import('./routes/Accessibility'));
 const NotFound = lazy(() => import('./routes/NotFound'));
 // Dev-only review page for icons (I-09.11): http://localhost:3000/#icons
 const IconPreview = import.meta.env.DEV ? lazy(() => import('./icons/IconPreview')) : null;
@@ -78,10 +80,12 @@ export function AppShell() {
               <Route path="/app/report/history" element={app(canvas)} />
               <Route path="/app/review" element={app(canvas)} />
               <Route path="/settings/*" element={app(<CanvasRoute settings />)} />
+              <Route path="/accessibility" element={<Accessibility />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </main>
+        <Footer />
       </ScrollHandler>
     </ScrollProvider>
   );

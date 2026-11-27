@@ -19,5 +19,30 @@
     "facebook": "CoreSync on Facebook",
     "instagram": "CoreSync on Instagram",
     "linkedin": "CoreSync on LinkedIn"
+  },
+  "accessibility": {
+    "title": "Accessibility statement",
+    "updated": "Last reviewed: {{date}}",
+    "commitment_title": "Our commitment",
+    "commitment": "We want everyone to be able to use CoreSync, including people who use a keyboard, a screen reader, zoom or other assistive technology. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.",
+    "done_title": "What we do",
+    "done": {
+      "keyboard": "Everything works with a keyboard, with a visible focus ring and a \"Skip to content\" link.",
+      "screen_readers": "Pages have one main heading, labelled landmarks and named controls; changes such as saving or reordering are announced.",
+      "colour": "Text meets a contrast of at least 4.5:1 in light and dark themes, and status is never shown by colour alone.",
+      "motion": "Animations stop when your device asks for reduced motion.",
+      "zoom": "Pages work when zoomed to 400 % and on screens 320 pixels wide.",
+      "forms": "Form errors are shown next to the field and in a summary, in plain language."
+    },
+    "limits_title": "Known limitations",
+    "limits": {
+      "audit": "CoreSync has not yet been audited by an independent accessibility expert. Our checks are automated tests and manual reviews before each release.",
+      "dates": "Date fields use your browser's date picker, so their language and format follow your browser, not your CoreSync language.",
+      "translations": "Some screens are not yet translated into Russian and Spanish."
+    },
+    "feedback_title": "Tell us about a problem",
+    "feedback": "If something is hard or impossible to use, please tell us what you tried and on which device. We answer within 5 working days.",
+    "feedback_email": "Email {{email}}",
+    "enforcement": "If our answer doesn't help, you can contact the accessibility authority in your country."
   }
 }
