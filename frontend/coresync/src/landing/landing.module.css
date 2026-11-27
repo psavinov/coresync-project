@@ -123,11 +123,17 @@
   padding: 80px 0;
 }
 
+/* Transparent figure (scripts/recolor-about.py): original colours on the light section, shades of white on dark. */
 .about .about-container .background {
   min-height: 300px;
-  background: url(/img/about-img_2.jpg) center top no-repeat;
-  background-image: image-set(url(/img/about.avif) type("image/avif"), url(/img/about.webp) type("image/webp"));
+  background: url(/img/about-light.png) center top no-repeat;
+  background-image: image-set(url(/img/about-light.webp) type("image/webp"), url(/img/about-light.png) type("image/png"));
   margin-bottom: 10px;
+}
+
+:global([data-bs-theme="dark"]) .about .about-container .background {
+  background-image: url(/img/about-dark.png);
+  background-image: image-set(url(/img/about-dark.webp) type("image/webp"), url(/img/about-dark.png) type("image/png"));
 }
 
 .about .about-container .content {

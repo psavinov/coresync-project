@@ -15,7 +15,5 @@ for n in hero-bg; do
     cwebp -quiet -q 70 "$tmp/$n-$s.png" -o "$n-$s.webp"
   done
 done
-sips -s format png about-img_2.jpg --out "$tmp/about.png" >/dev/null
-avifenc -q 50 -s 4 "$tmp/about.png" about.avif >/dev/null
-cwebp -quiet -q 75 "$tmp/about.png" -o about.webp
+python3 ../../scripts/recolor-about.py   # About figure: transparent, per theme (about-light / about-dark)
 rm -rf "$tmp"
