@@ -122,7 +122,7 @@ const MyCoreSync = memo(function MyCoreSync({
             parentGoalId={adding.kind === 'child' ? routeGoal?._id : null} />
         )}
 
-        {reportOpen && <ReportPage />}
+        {reportOpen && <ReportPage values={values} />}
       </Reveal>
     </section>
   )

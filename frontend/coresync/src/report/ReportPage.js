@@ -9,7 +9,10 @@ import { useToast } from '../components/feedback/FeedbackProvider';
 import {
   dismissInsightAPICall, getReportV2APICall, listReportSnapshotsAPICall, restoreInsightAPICall,
 } from '../util/api/report.api';
-import { formatDisplayDate } from '../util/dates';
+import { getActionLogsAPICall } from '../util/api/actionLog.api';
+import { formatDisplayDate, formatIsoDay } from '../util/dates';
+import { subDays } from 'date-fns';
+import ValueCards, { SPARK_WEEKS, weeklyDoneByValue } from './ValueCards';
 import { formatPercent } from '../util/numbers';
 import styles from './ReportPage.module.css';
 
@@ -113,9 +116,10 @@ function NextSteps({ insights, onHide }) {
  * /app/report (I-02.09, plans/02 §2.5 + §2.8): a page, not a dialog, so the back button and deep links work.
  * The summary card leads: alignment 0–100 with the trend against the latest snapshot, follow-through over 4 weeks,
  * and the top 3 next steps, each with a button to fix it and "Hide for 30 days" (I-02.16, Undo restores).
+ * The second column holds the value cards (I-02.10).
  * Two columns from 992 px, one below.
  */
-const ReportPage = memo(function ReportPage() {
+const ReportPage = memo(function ReportPage({ values = [] }) {
   const { t } = useTranslation('report');
   const { profile } = useAuth();
   const toast = useToast();
@@ -125,12 +129,16 @@ const ReportPage = memo(function ReportPage() {
   const [report, setReport] = useState(null);
   const [previous, setPrevious] = useState(null);
   const [error, setError] = useState('');
+  const [weekly, setWeekly] = useState({});
 
   useEffect(() => {
     if (!userId) return;
     getReportV2APICall(userId, tokenRef.current, setReport, (err) => setError(err?.message || t('load_failed')));
     listReportSnapshotsAPICall(userId, 1, tokenRef.current, (list) => setPrevious(Array.isArray(list) ? list[0] || null : null),
       () => setPrevious(null));
+    const today = new Date();
+    getActionLogsAPICall(userId, formatIsoDay(subDays(today, SPARK_WEEKS * 7 - 1)), formatIsoDay(today), tokenRef.current,
+      (logs) => setWeekly(weeklyDoneByValue(Array.isArray(logs) ? logs : [], today)), () => setWeekly({}));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
@@ -161,6 +169,9 @@ const ReportPage = memo(function ReportPage() {
       <div className={styles.main}>
         <SummaryCard report={report} previous={previous} />
         <NextSteps insights={report.insights?.top || []} onHide={hide} />
+      </div>
+      <div className={styles.side}>
+        <ValueCards values={values} byValue={report.metrics?.by_value} weekly={weekly} />
       </div>
     </div>
   );

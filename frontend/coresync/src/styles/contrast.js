@@ -70,6 +70,8 @@ export const PAIRS = [
   { fg: 'cs-text', bg: 'cs-surface-2', min: TEXT },
   ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ fg: `cs-chart-${n}`, bg: 'cs-surface', min: UI })),
   { fg: 'cs-text-muted', bg: 'cs-surface-2', min: TEXT },
+  { fg: 'cs-success', bg: 'cs-surface-2', min: TEXT },     // report status chips on value cards (I-02.10)
+  { fg: 'cs-info', bg: 'cs-surface-2', min: TEXT },
 ];
 
 /** [{fg, bg, min, ratio, ok}] for every pair; a missing token is a failure. */

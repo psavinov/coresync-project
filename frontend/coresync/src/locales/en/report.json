@@ -115,5 +115,13 @@
     "plan_action": "Plan an action",
     "check_in": "Check in",
     "review_importance": "Review importance"
+  },
+  "values": {
+    "title": "Your values",
+    "importance": "Importance",
+    "effort": "Effort",
+    "spark_label": "Check-ins, 8 weeks",
+    "spark": "Check-ins done per week, last 8 weeks (oldest first): {{counts}}",
+    "empty": "Add a value to see how your effort compares."
   }
 }
