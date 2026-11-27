@@ -123,5 +123,22 @@
     "spark_label": "Check-ins, 8 weeks",
     "spark": "Check-ins done per week, last 8 weeks (oldest first): {{counts}}",
     "empty": "Add a value to see how your effort compares."
+  },
+  "checklist": {
+    "title": "Goal health",
+    "healthy": "All your goals look healthy.",
+    "goals_overdue": "past its deadline",
+    "goals_due_soon": "due within {{days}} days",
+    "goals_no_actions": "no actions planned",
+    "goals_stale": "no check-ins for {{days}} days",
+    "targets": "missing {{levels}}",
+    "level": {
+      "min": "minimum",
+      "mid": "target",
+      "max": "stretch"
+    },
+    "achieve": "Mark achieved",
+    "achieved": "'{{title}}' is achieved. Well done!",
+    "achieve_failed": "We couldn't update the goal. Please try again."
   }
 }

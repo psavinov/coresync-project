@@ -13,6 +13,7 @@ import { getActionLogsAPICall } from '../util/api/actionLog.api';
 import { formatDisplayDate, formatIsoDay } from '../util/dates';
 import { subDays } from 'date-fns';
 import ValueCards, { SPARK_WEEKS, weeklyDoneByValue } from './ValueCards';
+import HealthChecklist from './HealthChecklist';
 import { formatPercent } from '../util/numbers';
 import styles from './ReportPage.module.css';
 
@@ -32,6 +33,14 @@ export function insightCta(insight) {
     case 'GOALS_STALE': return goal('cta.check_in');
     default: return { labelKey: 'cta.review_importance', to: first ? `/app/values/${first}` : '/app/values' };
   }
+}
+
+/** `problems` without entity `id` in insight `code` (or in every insight when `code` is null); empty insights go. */
+export function withoutEntity(problems, code, id) {
+  return problems
+    .map((item) => ((code === null || item.code === code) && item.entity_ids.includes(id)
+      ? { ...item, entity_ids: item.entity_ids.filter((eid) => eid !== id) } : item))
+    .filter((item) => item.entity_ids.length || !(code === null || item.code === code));
 }
 
 /** "up" / "down" / "same" against the previous snapshot, or null when there is nothing to compare. */
@@ -116,10 +125,10 @@ function NextSteps({ insights, onHide }) {
  * /app/report (I-02.09, plans/02 §2.5 + §2.8): a page, not a dialog, so the back button and deep links work.
  * The summary card leads: alignment 0–100 with the trend against the latest snapshot, follow-through over 4 weeks,
  * and the top 3 next steps, each with a button to fix it and "Hide for 30 days" (I-02.16, Undo restores).
- * The second column holds the value cards (I-02.10).
+ * Then the goal health checklist (I-02.11); the second column holds the value cards (I-02.10).
  * Two columns from 992 px, one below.
  */
-const ReportPage = memo(function ReportPage({ values = [] }) {
+const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoal }) {
   const { t } = useTranslation('report');
   const { profile } = useAuth();
   const toast = useToast();
@@ -154,6 +163,25 @@ const ReportPage = memo(function ReportPage({ values = [] }) {
     }, (err) => { putBack(); toast.error(err, t('page.hide_failed')); });
   };
 
+  const setProblems = (update) => setReport((prev) => ({ ...prev, insights: { ...prev.insights, problems: update(prev.insights.problems || []) } }));
+
+  // I-02.16 per entity: hide one goal from one insight for 30 days; Undo brings the row back.
+  const hideEntity = (code, id) => {
+    const before = report.insights?.problems || [];
+    setProblems(() => withoutEntity(before, code, id));
+    dismissInsightAPICall(userId, code, id, tokenRef.current, () => {
+      toast.undoable(t('page.hidden'), (done, fail) => restoreInsightAPICall(userId, code, id, tokenRef.current,
+        () => { setProblems(() => before); done(); }, fail));
+    }, (err) => { setProblems(() => before); toast.error(err, t('page.hide_failed')); });
+  };
+
+  const achieve = (goal) => {
+    updateGoal(userId, goal._id, { achieved: true }, tokenRef.current, () => {
+      setProblems((problems) => withoutEntity(problems, null, goal._id));
+      toast.success(t('checklist.achieved', { title: goal.title }));
+    }, (err) => toast.error(err, t('checklist.achieve_failed')));
+  };
+
   if (error) {
     return <Alert variant="danger" className="m-3"><Icon name="frown" className="me-2" />{error}</Alert>;
   }
@@ -169,6 +197,7 @@ const ReportPage = memo(function ReportPage({ values = [] }) {
       <div className={styles.main}>
         <SummaryCard report={report} previous={previous} />
         <NextSteps insights={report.insights?.top || []} onHide={hide} />
+        <HealthChecklist problems={report.insights?.problems || []} goals={goals} onHide={hideEntity} onAchieve={achieve} />
       </div>
       <div className={styles.side}>
         <ValueCards values={values} byValue={report.metrics?.by_value} weekly={weekly} />

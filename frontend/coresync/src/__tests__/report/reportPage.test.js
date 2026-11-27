@@ -1,14 +1,15 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import ReportPage, { insightCta, trendOf } from '../../report/ReportPage';
+import ReportPage, { insightCta, trendOf, withoutEntity } from '../../report/ReportPage';
+import { checklistRows } from '../../report/HealthChecklist';
 import { weeklyDoneByValue } from '../../report/ValueCards';
 import * as logApi from '../../util/api/actionLog.api';
 import { formatIsoDay } from '../../util/dates';
 import { subDays } from 'date-fns';
 import { useAuth } from '../../context/AuthContext';
 import FeedbackProvider from '../../components/feedback/FeedbackProvider';
-import { PROFILE, VALUE } from '../../test-utils';
+import { GOAL, PROFILE, VALUE } from '../../test-utils';
 import { axeViolations } from '../../test-utils/axe';
 import * as reportApi from '../../util/api/report.api';
 
@@ -24,7 +25,20 @@ const VALUES = [
   { ...VALUE, _id: 'v3', title: 'Fun', weight: 1 },
 ];
 
-const insight = (code, entityIds, priority) => ({ code, severity: 2, entity_ids: entityIds, params: {}, priority });
+const insight = (code, entityIds, priority, params = {}) => ({ code, severity: 2, entity_ids: entityIds, params, priority });
+const GOALS = [
+  { ...GOAL, _id: 'g1', title: 'Weekly dinner' },
+  { ...GOAL, _id: 'g2', title: 'Run 5k' },
+  { ...GOAL, _id: 'g3', title: 'Read more' },
+];
+const PROBLEMS = [
+  insight('GOALS_WITHOUT_TARGETS', ['g2'], 10, { count: 1, missing: { g2: ['min', 'max'] } }),
+  insight('GOALS_OVERDUE', ['g1', 'gone'], 15, { count: 2 }),
+  insight('GOALS_NO_ACTIONS', ['g3'], 6, { count: 1 }),
+  insight('GOALS_STALE', ['g3'], 5, { count: 1, days: 30 }),
+  insight('GOALS_DUE_SOON', ['g2'], 4, { count: 1, days: 14 }),
+  insight('VALUES_WITHOUT_GOALS', ['v3'], 2, { count: 1 }),
+];
 const REPORT = {
   algorithm_version: 1,
   metrics: {
@@ -37,13 +51,13 @@ const REPORT = {
   },
   inputs_summary: { follow_through: { done: 9, expected: 12 } },
   insights: {
-    problems: [],
+    problems: PROBLEMS,
     top: [insight('GOALS_OVERDUE', ['g1'], 15), insight('VALUES_WITHOUT_GOALS', ['v2'], 8), insight('FOCUS', [], 4)],
     wins: [],
   },
 };
 
-function renderPage({ report = REPORT, snapshots = [{ id: 'r1', created_at: '2026-11-03T08:00:00', alignment: 64 }] } = {}) {
+function renderPage({ report = REPORT, snapshots = [{ id: 'r1', created_at: '2026-11-03T08:00:00', alignment: 64 }], updateGoal = vi.fn() } = {}) {
   reportApi.getReportV2APICall.mockImplementation((u, tk, ok) => ok(report));
   reportApi.listReportSnapshotsAPICall.mockImplementation((u, limit, tk, ok) => ok(snapshots));
   logApi.getActionLogsAPICall.mockImplementation((u, from, to, tk, ok) => ok([
@@ -52,7 +66,7 @@ function renderPage({ report = REPORT, snapshots = [{ id: 'r1', created_at: '202
     { value_id: 'v2', occurrence_date: day(8), status: 'skipped' },
     { value_id: 'v1', occurrence_date: day(50), status: 'done' },
   ]));
-  return render(<MemoryRouter><FeedbackProvider><ReportPage values={VALUES} /></FeedbackProvider></MemoryRouter>);
+  return render(<MemoryRouter><FeedbackProvider><ReportPage values={VALUES} goals={GOALS} updateGoal={updateGoal} /></FeedbackProvider></MemoryRouter>);
 }
 
 beforeEach(() => useAuth.mockReturnValue({ profile: PROFILE }));
@@ -145,6 +159,53 @@ describe('ReportPage (I-02.09)', () => {
     expect(within(cards[0]).getByText('Aligned')).toBeInTheDocument();
     expect(within(cards[0]).queryByRole('link')).toBeNull();
     expect(weeklyDoneByValue([{ value_id: 'v1', occurrence_date: day(-1), status: 'done' }], TODAY)).toEqual({});
+  });
+
+  test('goal health checklist (I-02.11): a row per goal problem, Fix opens the right editor', () => {
+    renderPage();
+    const rows = within(screen.getByRole('region', { name: 'Goal health' })).getAllByRole('listitem');
+    expect(rows.map((r) => r.querySelector('span').textContent)).toEqual([
+      'Weekly dinner: past its deadline', 'Run 5k: due within 14 days', 'Run 5k: missing minimum, stretch',
+      'Read more: no actions planned', 'Read more: no check-ins for 30 days',
+    ]);
+    expect(within(rows[0]).getByRole('link', { name: 'Update deadline: Weekly dinner' })).toHaveAttribute('href', '/app/goals/g1?edit=deadline');
+    expect(within(rows[1]).getByRole('link', { name: 'Open goal: Run 5k' })).toHaveAttribute('href', '/app/goals/g2');
+    expect(within(rows[2]).getByRole('link', { name: 'Add targets: Run 5k' })).toHaveAttribute('href', '/app/goals/g2?edit=targets');
+    expect(within(rows[3]).getByRole('link', { name: 'Plan an action: Read more' })).toHaveAttribute('href', '/app/goals/g3?edit=action&level=min');
+    expect(within(rows[0]).getByRole('button', { name: 'Mark achieved: Weekly dinner' })).toBeInTheDocument();
+    expect(within(rows[1]).queryByRole('button', { name: /Mark achieved/ })).toBeNull();
+  });
+
+  test('overdue goals can be marked achieved from the checklist', async () => {
+    const updateGoal = vi.fn((u, id, data, tk, ok) => ok({}));
+    renderPage({ updateGoal });
+    userEvent.click(screen.getByRole('button', { name: 'Mark achieved: Weekly dinner' }));
+    expect(updateGoal).toHaveBeenCalledWith('u1', 'g1', { achieved: true }, PROFILE.token, expect.any(Function), expect.any(Function));
+    expect(await screen.findByText("'Weekly dinner' is achieved. Well done!")).toBeInTheDocument();
+    expect(within(screen.getByRole('region', { name: 'Goal health' })).queryByText(/past its deadline/)).toBeNull();
+  });
+
+  test('a checklist row hides for 30 days per goal, with Undo', async () => {
+    reportApi.dismissInsightAPICall.mockImplementation((u, code, id, tk, ok) => ok({}));
+    reportApi.restoreInsightAPICall.mockImplementation((u, code, id, tk, ok) => ok({}));
+    renderPage();
+    const region = () => within(screen.getByRole('region', { name: 'Goal health' }));
+    userEvent.click(region().getByRole('button', { name: 'Hide "Read more: no actions planned" for 30 days' }));
+    expect(reportApi.dismissInsightAPICall).toHaveBeenCalledWith('u1', 'GOALS_NO_ACTIONS', 'g3', PROFILE.token, expect.any(Function), expect.any(Function));
+    expect(region().queryByText(/no actions planned/)).toBeNull();
+    userEvent.click(await screen.findByRole('button', { name: 'Undo' }));
+    expect(await region().findByText(/no actions planned/)).toBeInTheDocument();
+  });
+
+  test('healthy goals show the empty state', () => {
+    renderPage({ report: { ...REPORT, insights: { ...REPORT.insights, problems: [] } } });
+    expect(screen.getByText('All your goals look healthy.')).toBeInTheDocument();
+  });
+
+  test('checklist helpers', () => {
+    expect(checklistRows(PROBLEMS, GOALS).map((r) => r.code)).toEqual(['GOALS_OVERDUE', 'GOALS_DUE_SOON', 'GOALS_WITHOUT_TARGETS', 'GOALS_NO_ACTIONS', 'GOALS_STALE']);
+    expect(withoutEntity(PROBLEMS, null, 'g3').map((i) => i.code)).not.toContain('GOALS_STALE');
+    expect(withoutEntity(PROBLEMS, 'GOALS_OVERDUE', 'g1').find((i) => i.code === 'GOALS_OVERDUE').entity_ids).toEqual(['gone']);
   });
 
   test('helpers', () => {

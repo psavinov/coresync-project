@@ -219,3 +219,12 @@
 .sparkOff {
   fill: var(--cs-border-strong);
 }
+
+/* Goal health checklist (I-02.11). */
+.checklist {
+  display: grid;
+  gap: var(--cs-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

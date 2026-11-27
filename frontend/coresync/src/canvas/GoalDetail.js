@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Button from 'react-bootstrap/Button';
 import Dropdown from 'react-bootstrap/Dropdown';
@@ -25,6 +25,18 @@ export function deadlineState(deadline, today = new Date()) {
   if (days > 0) return { key: 'due_in', days };
   if (days === 0) return { key: 'due_today', days };
   return { key: 'overdue', days: -days };
+}
+
+/**
+ * The editor a deep link asks for (I-02.11, the report's Fix buttons): `?edit=deadline` / `?edit=targets` open the
+ * goal editor on its details / targets tab, `?edit=action&level=min|mid|max` a new action for that level.
+ */
+export function editorFromSearch(params) {
+  const edit = params.get('edit');
+  if (edit === 'deadline') return { kind: 'goal', section: 'details' };
+  if (edit === 'targets') return { kind: 'goal', section: 'measurements' };
+  if (edit === 'action') return { kind: 'action', type: LEVELS.includes(params.get('level')) ? params.get('level') : 'min' };
+  return null;
 }
 
 /** Clicking the top reached step steps back down one level; any other step becomes the reached level. */
@@ -93,8 +105,13 @@ const GoalDetail = memo(function GoalDetail({
   const toast = useToast();
   const confirm = useConfirm();
   const navigate = useNavigate();
-  // { kind: 'goal' | 'sub' } or { kind: 'action', type, action? }
-  const [editor, setEditor] = useState(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  // { kind: 'goal' | 'sub', section? } or { kind: 'action', type, action? }; a deep link may open one at once.
+  const [editor, setEditor] = useState(() => editorFromSearch(searchParams));
+  useEffect(() => {
+    if (searchParams.has('edit')) setSearchParams({}, { replace: true });   // a reload doesn't reopen it
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const subGoals = goals.filter((item) => item.parent_goal_id === goal._id);
   const [logs, setLogs] = useState([]);
   const [saving, setSaving] = useState(false);
@@ -262,7 +279,7 @@ const GoalDetail = memo(function GoalDetail({
       {editor && editor.kind !== 'action' && value && (
         <GoalEditor value={value} setOpen={closeEditor} currentGoals={goals} addGoal={addGoal} updateGoal={updateGoal}
           selectedGoal={editor.kind === 'goal' ? goal : null} parentGoalId={editor.kind === 'sub' ? goal._id : null}
-          setSelectedGoal={() => {}} />
+          initialSection={editor.section} setSelectedGoal={() => {}} />
       )}
       {editor?.kind === 'action' && value && (
         <ActionEditor value={value} goal={goal} type={editor.type} action={editor.action || null} setOpen={closeEditor}

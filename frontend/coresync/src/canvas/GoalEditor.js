@@ -18,7 +18,7 @@ import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/F
 import { useTranslation } from "react-i18next";
 import Icon from '../components/common/Icon';
 
-function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSelectedGoal, updateGoal, parentGoalId}) {
+function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSelectedGoal, updateGoal, parentGoalId, initialSection = 'details'}) {
   const { profile } = useAuth();
 
   const [loading, setLoading] = useState(false);
@@ -32,7 +32,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
   };
   const { t } = useTranslation('canvas');
   const { t: tc } = useTranslation();
-  const [section, setSection] = useState('details');
+  const [section, setSection] = useState(initialSection);
   const [hasDeadline, setHasDeadline] = useState(!!selectedGoal?.deadline || false);
   // Kept as a Date; only formatted for display (FE-03: no parsing of locale strings).
   const [deadline, setDeadline] = useState(toDate(selectedGoal?.deadline));

@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import GoalDetail, { deadlineState, nextReached, weeklyDone } from '../../canvas/GoalDetail';
+import GoalDetail, { deadlineState, editorFromSearch, nextReached, weeklyDone } from '../../canvas/GoalDetail';
 import { useAuth } from '../../context/AuthContext';
 import FeedbackProvider from '../../components/feedback/FeedbackProvider';
 import { ACTION, GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
@@ -20,14 +20,14 @@ const ACTIONS = [
   { ...ACTION, _id: 'a2', type: 'max', summary: 'Visit', repeat: false, notify: false },
 ];
 
-function renderDetail(goal = GOAL, updateGoal = vi.fn(), extra = {}) {
+function renderDetail(goal = GOAL, updateGoal = vi.fn(), extra = {}, search = '') {
   const props = {
     goal, value: VALUE, goals: [goal, { ...GOAL, _id: 'g2', title: 'Sunday lunch', parent_goal_id: goal._id }],
     actions: ACTIONS, updateGoal, addGoal: vi.fn(), deleteGoal: vi.fn(), reloadGoals: vi.fn(),
     addAction: vi.fn(), updateAction: vi.fn(), deleteAction: vi.fn(), ...extra,
   };
   const utils = render(
-    <MemoryRouter initialEntries={[`/app/goals/${goal._id}`]}>
+    <MemoryRouter initialEntries={[`/app/goals/${goal._id}${search}`]}>
       <FeedbackProvider>
         <Routes>
           <Route path="/app/goals/:goalId" element={<GoalDetail {...props} />} />
@@ -176,6 +176,17 @@ describe('GoalDetail (I-04.09)', () => {
     userEvent.click(await openMenu('Call mom').findByRole('button', { name: 'Stop reminders' }));
     userEvent.click(within(await screen.findByRole('dialog', { name: 'Stop these reminders?' })).getByRole('button', { name: 'Stop reminders' }));
     await waitFor(() => expect(notificationApi.setNotificationModeAPICall).toHaveBeenLastCalledWith('u1', 'a1', 2, PROFILE.token, expect.any(Function), expect.any(Function)));
+  });
+
+  test('deep links from the report open the right editor (I-02.11)', async () => {
+    const { unmount } = renderDetail(GOAL, vi.fn(), {}, '?edit=targets');
+    expect(await screen.findByPlaceholderText("The least you'd be happy with…")).toBeVisible();
+    unmount();
+    renderDetail(GOAL, vi.fn(), {}, '?edit=action&level=max');
+    expect(await screen.findByDisplayValue('every week')).toBeInTheDocument();     // the stretch target text
+    expect(editorFromSearch(new URLSearchParams('edit=deadline'))).toEqual({ kind: 'goal', section: 'details' });
+    expect(editorFromSearch(new URLSearchParams('edit=action&level=x'))).toEqual({ kind: 'action', type: 'min' });
+    expect(editorFromSearch(new URLSearchParams(''))).toBeNull();
   });
 
   test('no axe violations', async () => {
