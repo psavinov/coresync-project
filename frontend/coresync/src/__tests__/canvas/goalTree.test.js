@@ -77,4 +77,15 @@ describe('GoalTree (I-04.08)', () => {
     const { container } = renderTree();
     expect(await axeViolations(container)).toEqual([]);
   });
+  test('[B-006] the header (title, count, add) is apart from the goals card', () => {
+    const { container } = renderTree();
+    const header = container.querySelector('.header');
+    const card = container.querySelector('.card');
+    expect(header).toContainElement(screen.getByRole('heading', { level: 2 }));
+    expect(header).toContainElement(screen.getByRole('button', { name: /Add a goal/ }));
+    expect(header).toHaveTextContent(/\d+ goals?/);
+    expect(card).toContainElement(screen.getByLabelText('Hide achieved goals'));
+    expect(card.querySelector('ul')).not.toBeNull();
+    expect(header.contains(card)).toBe(false);
+  });
 });

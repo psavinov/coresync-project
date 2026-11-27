@@ -78,9 +78,11 @@ const GoalTree = memo(function GoalTree({ value, goals, actions, onAddGoal }) {
   const parents = visible.filter((goal) => childrenOf(goal._id).length);
 
   return (
-    <section aria-labelledby="goal-tree-title" className="p-3">
-      <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
-        <h2 id="goal-tree-title" className="h5 m-0 me-auto">{t('tree.title', { title: value.title })}</h2>
+    <section aria-labelledby="goal-tree-title" className={styles.page}>
+      {/* B-006: a header (title, count, actions) clearly apart from the goals card below */}
+      <div className={`${styles.header} d-flex flex-wrap align-items-center gap-2`}>
+        <h2 id="goal-tree-title" className="h5 m-0">{t('tree.title', { title: value.title })}</h2>
+        <span className={`${styles.count} me-auto`}>{t('goal.count', { count: goals.length })}</span>
         {parents.length > 0 && (
           <>
             <Button size="sm" variant="outline-secondary" onClick={() => setExpanded(new Set(goals.map((g) => g._id)))}>{t('tree.expand_all')}</Button>
@@ -89,7 +91,8 @@ const GoalTree = memo(function GoalTree({ value, goals, actions, onAddGoal }) {
         )}
         <Button size="sm" variant="primary" onClick={onAddGoal}><Icon name="plus" className="me-1" />{t('tree.add_goal')}</Button>
       </div>
-      <Form.Check type="switch" id="hide-achieved-switch" className="my-2" checked={hideAchieved}
+      <div className={styles.card}>
+      <Form.Check type="switch" id="hide-achieved-switch" className={styles.filter} checked={hideAchieved}
         label={t('goal.hide_achieved')} onChange={(event) => setHideAchieved(event.target.checked)} />
       {roots.length ? (
         <ul className={styles.tree}>
@@ -99,8 +102,9 @@ const GoalTree = memo(function GoalTree({ value, goals, actions, onAddGoal }) {
           ))}
         </ul>
       ) : (
-        <p className="text-muted">{goals.length ? t('tree.all_hidden') : t('goal.empty')}</p>
+        <p className={`${styles.empty} text-muted`}>{goals.length ? t('tree.all_hidden') : t('goal.empty')}</p>
       )}
+      </div>
     </section>
   );
 });

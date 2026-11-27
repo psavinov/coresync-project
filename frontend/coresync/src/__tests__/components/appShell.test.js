@@ -92,6 +92,11 @@ describe('app shell (I-04.02)', () => {
     expect(await sidebar().findByRole('link', { name: GOAL.title })).toHaveAttribute('aria-current', 'page');
   });
 
+  test('[B-001] the header is a solid band on app pages (transparent only over the landing photo)', async () => {
+    await openApp('/app/values');
+    expect(document.getElementById('header').className).not.toMatch(/header-transparent/);
+  });
+
   test('[B-005] values show their goal count and expand to their goals, sub-goals indented', async () => {
     await openApp('/app/values/v2');
     await sidebar().findByRole('link', { name: 'Health' });

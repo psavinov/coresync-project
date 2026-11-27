@@ -18,8 +18,7 @@
   left: var(--cs-shell-left, 0px);
   right: 0;
   display: flex;
-  justify-content: center;
-  justify-content: safe center;   /* long pages (report, goal detail) start at the top and scroll */
+  justify-content: flex-start;    /* pages start at the top (B-006); the old canvas was vertically centred */
   overflow-y: auto;
   align-items: center;
   flex-direction: column;

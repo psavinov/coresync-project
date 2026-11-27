@@ -18,6 +18,7 @@ import ThemeSwitcher from '../theme/ThemeSwitcher';
 import LanguageSelector from './LanguageSelector';
 import styles from './Header.module.css';
 import { HEADER_NAV } from './shell/navItems';
+import { routeKey } from '../routes/routeTitles';
 
 /** In-app primary nav (I-04.02): Today · Values · Report as real links; needs the router. */
 function AppNavItems({ onNavigate }) {
@@ -123,6 +124,9 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
 
   // Explicit navigation: highlight and scroll there. While the smooth scroll runs, ScrollHandler doesn't
   // re-highlight the sections passed on the way (targetRef).
+  // Transparent only over the landing hero photo; everywhere else (app pages, accessibility, 404) the header is a solid
+  // band, so its white text stays readable on light pages (found with B-001: the old canvas scrim used to hide this).
+  const overHero = !openCanvas && activeSection === 'main' && routeKey(window.location.pathname) === 'landing';
   const scrollTimer = useRef(null);
   const scrollToRef = useCallback((section) => {
     if (openCanvas) {
@@ -180,7 +184,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   );
 
   return (
-    <header id="header" className={`${styles.header} fixed-top d-flex d-print-none align-items-center ${styles.headerTransparent} ${(!openCanvas && activeSection !== "main") ? styles.headerScrolled : ""}`}>
+    <header id="header" className={`${styles.header} fixed-top d-flex d-print-none align-items-center ${overHero ? styles.headerTransparent : ''} ${(!openCanvas && activeSection !== "main") ? styles.headerScrolled : ""}`}>
       <div className="container d-flex justify-content-between align-items-center">
 
         <div id="logo" className={styles.logo}>

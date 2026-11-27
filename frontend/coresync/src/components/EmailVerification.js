@@ -7,8 +7,10 @@ import { resendVerificationAPICall, verifyEmailAPICall } from '../util/api/user.
 
 export const VERIFY_PATH = '/verify-email';
 
+// Sticky, not fixed: pinned below the header, but it takes its own space, so pages (which start at the top) are
+// pushed down instead of hidden under it.
 const NOTICE_AREA_STYLE = {
-  position: 'fixed', top: 96, left: 0, right: 0, zIndex: 996,
+  position: 'sticky', top: 96, left: 0, right: 0, zIndex: 996,
   display: 'flex', flexDirection: 'column', alignItems: 'center', pointerEvents: 'none',
 };
 const NOTICE_STYLE = { pointerEvents: 'auto', maxWidth: 720, width: 'calc(100% - 2rem)' };
@@ -73,7 +75,7 @@ export function EmailVerificationBanner() {
       {state === 'sent' && <span role="status">{t('verify.resent')}</span>}
       {state === 'error' && <span role="alert">{t('verify.resend_failed')}</span>}
       {state !== 'sent' && (
-        <Button size="sm" variant="outline-dark" onClick={resend} disabled={state === 'sending'}>
+        <Button size="sm" variant="outline-secondary" onClick={resend} disabled={state === 'sending'}>
           {state === 'sending' ? t('verify.sending') : t('verify.resend')}
         </Button>
       )}
