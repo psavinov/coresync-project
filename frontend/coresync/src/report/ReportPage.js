@@ -17,6 +17,7 @@ import HealthChecklist from './HealthChecklist';
 import { FocusSection, WinsSection } from './FocusAndWins';
 import { streakDays } from '../canvas/TodayView';
 import HowCalculated from './HowCalculated';
+import { CompareSection, WhyChanged } from './Compare';
 import { formatPercent } from '../util/numbers';
 import styles from './ReportPage.module.css';
 
@@ -81,6 +82,7 @@ function SummaryCard({ report, previous }) {
             </>
           ) : <p>{t('page.score_none')}</p>}
           <p className={styles.help}>{t('page.score_help')}</p>
+          <WhyChanged />
         </div>
         <div>
           <h3 className={styles.metricName}>{t('page.follow_through')}</h3>
@@ -231,6 +233,7 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
           focus={(report.insights?.problems || []).find((item) => item.code === 'FOCUS')} />
         <WinsSection wins={report.insights?.wins || []} goals={goals} streak={streak} />
       </div>
+      <CompareSection goals={goals} />
       <HowCalculated report={report} values={values} />
     </div>
   );

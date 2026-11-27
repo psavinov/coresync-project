@@ -5,6 +5,7 @@ import ReportPage, { insightCta, trendOf, withoutEntity } from '../../report/Rep
 import { checklistRows } from '../../report/HealthChecklist';
 import { importanceDistribution, ongoingPerValue } from '../../report/FocusAndWins';
 import { effortWhy } from '../../report/HowCalculated';
+import { reasonText } from '../../report/Compare';
 import { weeklyDoneByValue } from '../../report/ValueCards';
 import * as logApi from '../../util/api/actionLog.api';
 import { formatIsoDay } from '../../util/dates';
@@ -62,7 +63,7 @@ const REPORT = {
   },
 };
 
-function renderPage({ report = REPORT, snapshots = [{ id: 'r1', created_at: '2026-11-03T08:00:00', alignment: 64 }], updateGoal = vi.fn() } = {}) {
+function renderPage({ report = REPORT, snapshots = [{ id: 'r1', created_at: '2026-11-03T08:00:00', alignment: 64 }], updateGoal = vi.fn(), path = '/app/report' } = {}) {
   reportApi.getReportV2APICall.mockImplementation((u, tk, ok) => ok(report));
   reportApi.listReportSnapshotsAPICall.mockImplementation((u, limit, tk, ok) => ok(snapshots));
   logApi.getActionLogsAPICall.mockImplementation((u, from, to, tk, ok) => ok([
@@ -71,7 +72,7 @@ function renderPage({ report = REPORT, snapshots = [{ id: 'r1', created_at: '202
     { value_id: 'v2', occurrence_date: day(8), status: 'skipped' },
     { value_id: 'v1', occurrence_date: day(50), status: 'done' },
   ]));
-  return render(<MemoryRouter><FeedbackProvider><ReportPage values={VALUES} goals={GOALS} updateGoal={updateGoal} /></FeedbackProvider></MemoryRouter>);
+  return render(<MemoryRouter initialEntries={[path]}><FeedbackProvider><ReportPage values={VALUES} goals={GOALS} updateGoal={updateGoal} /></FeedbackProvider></MemoryRouter>);
 }
 
 beforeEach(() => useAuth.mockReturnValue({ profile: PROFILE }));
@@ -269,6 +270,64 @@ describe('ReportPage (I-02.09)', () => {
     act(() => { window.dispatchEvent(new Event('beforeprint')); });   // Ctrl+P too
     details.forEach((item) => expect(item.open).toBe(true));
     print.mockRestore();
+  });
+
+  test('"Why it changed" on the summary card (I-02.24)', () => {
+    reportApi.explainScoreAPICall.mockImplementation((u, a, b, tk, ok) => ok({ reasons: [
+      { code: 'SCORE_CHANGED', params: { delta: 8, since: '2026-11-03T08:00:00' } },
+      { code: 'TARGETS_ADDED', params: { count: 2 } },
+      { code: 'VALUE_STATUS_CHANGED', params: { title: 'Health', from: 'needs_attention', to: 'aligned' } },
+    ] }));
+    renderPage();
+    expect(reportApi.explainScoreAPICall).toHaveBeenCalledWith('u1', null, null, PROFILE.token, expect.any(Function), expect.any(Function));
+    const summary = within(screen.getByRole('region', { name: 'Summary' }));
+    expect(summary.getByRole('heading', { name: 'Why it changed' })).toBeInTheDocument();
+    expect(summary.getByText(/^Score \+8 since/)).toBeInTheDocument();
+    expect(summary.getByText('You added targets to 2 goals.')).toBeInTheDocument();
+    expect(summary.getByText('Health: Needs attention → Aligned')).toBeInTheDocument();
+  });
+
+  test('compare (I-02.19): defaults to the latest two snapshots, keeps the pair in the URL, shows the diff', async () => {
+    const snaps = [
+      { id: 'r3', created_at: '2026-11-22T08:00:00', trigger: 'weekly', alignment: 72 },
+      { id: 'r2', created_at: '2026-11-15T08:00:00', trigger: 'weekly', alignment: 64 },
+      { id: 'r1', created_at: '2026-11-08T08:00:00', trigger: 'manual', alignment: 60 },
+    ];
+    reportApi.compareReportsAPICall.mockImplementation((u, a, b, tk, ok) => ok({
+      a: { id: a, created_at: '2026-11-15T08:00:00' }, b: { id: b, created_at: '2026-11-22T08:00:00' }, same_algorithm: true,
+      values_added: [{ id: 'v9', title: 'Art' }], values_removed: [], goals_added: ['g2', 'gx'], goals_removed: ['g7'],
+      goals_achieved: ['g4'], goals_with_new_targets: [], status_changes: [], by_value: {},
+      alignment: { from: 64, to: 72, delta: 8 }, follow_through: { from: 0.5, to: 0.75, delta: 0.25 }, check_ins_done: {},
+    }));
+    reportApi.explainScoreAPICall.mockImplementation((u, a, b, tk, ok) => ok({ reasons: a ? [{ code: 'GOALS_ADDED', params: { count: 2 } }] : [] }));
+    renderPage({ snapshots: snaps });
+    await waitFor(() => expect(reportApi.compareReportsAPICall).toHaveBeenCalledWith('u1', 'r2', 'r3', PROFILE.token, expect.any(Function), expect.any(Function)));
+    const section = screen.getByText('Compare reports').closest('details');
+    expect(within(section).getByLabelText('From')).toHaveValue('r2');
+    expect(within(section).getByLabelText('To')).toHaveValue('r3');
+    expect(within(section).getByText('Alignment: 64 → 72')).toBeInTheDocument();
+    expect(within(section).getByText('Follow-through: 50% → 75%')).toBeInTheDocument();
+    expect(within(section).getByText('Values added: Art')).toBeInTheDocument();
+    expect(within(section).getByText('2 goals added: Run 5k')).toBeInTheDocument();
+    expect(within(section).getByText('1 goal removed')).toBeInTheDocument();
+    expect(within(section).getByText('1 goal achieved: Learn guitar')).toBeInTheDocument();
+    expect(within(section).getByText('You added 2 goals.')).toBeInTheDocument();
+    userEvent.selectOptions(within(section).getByLabelText('From'), 'r3');
+    expect(await within(section).findByText('Choose two different reports.')).toBeInTheDocument();
+    userEvent.selectOptions(within(section).getByLabelText('From'), 'r1');
+    await waitFor(() => expect(reportApi.compareReportsAPICall).toHaveBeenLastCalledWith('u1', 'r1', 'r3', PROFILE.token, expect.any(Function), expect.any(Function)));
+  });
+
+  test('compare: a shared ?a=&b= link opens the section; fewer than two reports says so; errors show', async () => {
+    reportApi.compareReportsAPICall.mockImplementation((u, a, b, tk, ok, err) => err({}));
+    const { unmount } = renderPage({ path: '/app/report?a=r1&b=r2', snapshots: [{ id: 'r1' }, { id: 'r2' }] });
+    const section = screen.getByText('Compare reports').closest('details');
+    expect(section).toHaveAttribute('open');
+    expect(await within(section).findByRole('alert')).toHaveTextContent("We couldn't compare these reports.");
+    unmount();
+    renderPage({ snapshots: [] });
+    expect(screen.getByText(/You need at least two saved reports/)).toBeInTheDocument();
+    expect(reasonText((k, p) => p.defaultValue || k, { code: 'NEW_CODE', params: {} })).toBe('NEW_CODE');
   });
 
   test('checklist helpers', () => {

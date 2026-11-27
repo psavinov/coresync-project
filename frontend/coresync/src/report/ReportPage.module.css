@@ -349,3 +349,16 @@
     -webkit-print-color-adjust: exact;
   }
 }
+
+/* Why it changed (I-02.24) and Compare reports (I-02.19). */
+.why {
+  margin-top: var(--cs-space-2);
+}
+
+.pickers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: var(--cs-space-2);
+  margin-top: var(--cs-space-2);
+  max-width: 40rem;
+}

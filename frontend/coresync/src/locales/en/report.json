@@ -165,5 +165,33 @@
     "rule_ongoing": "More than {{count}} ongoing goals (no deadline) on one value is flagged.",
     "rule_hide": "\"Hide for 30 days\" hides an item for {{days}} days.",
     "version": "Calculation version {{version}}."
+  },
+  "why_title": "Why it changed",
+  "compare": {
+    "title": "Compare reports",
+    "need_two": "You need at least two saved reports to compare. A weekly report is saved every Sunday.",
+    "from": "From",
+    "to": "To",
+    "choose": "Choose a report",
+    "option": "{{date}} · {{trigger}} · score {{score}}",
+    "trigger": {
+      "manual": "saved",
+      "weekly": "weekly",
+      "review": "weekly review"
+    },
+    "same": "Choose two different reports.",
+    "failed": "We couldn't compare these reports. Please try again.",
+    "period": "From {{from}} to {{to}}.",
+    "algorithm_changed": "The calculation changed in between, so some differences may come from that.",
+    "none": "–",
+    "delta": "{{label}}: {{from}} → {{to}}",
+    "values_added": "Values added: {{titles}}",
+    "values_removed": "Values removed: {{titles}}",
+    "goals_added_one": "{{count}} goal added",
+    "goals_added_other": "{{count}} goals added",
+    "goals_removed_one": "{{count}} goal removed",
+    "goals_removed_other": "{{count}} goals removed",
+    "goals_achieved_one": "{{count}} goal achieved",
+    "goals_achieved_other": "{{count}} goals achieved"
   }
 }

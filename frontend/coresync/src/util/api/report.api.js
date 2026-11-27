@@ -20,3 +20,15 @@ export function restoreInsightAPICall(userId, code, entityId, token, successCall
 export function listReportSnapshotsAPICall(userId, limit, token, successCallback, errorCallback) {
   return withCallbacks(request('GET', `/users/${userId}/reports?limit=${limit}`, { token }), successCallback, errorCallback);
 }
+
+/** Diff of two snapshots, older first whatever the order (I-02.19). */
+export function compareReportsAPICall(userId, a, b, token, successCallback, errorCallback) {
+  const query = new URLSearchParams({ a, b }).toString();
+  return withCallbacks(request('GET', `/users/${userId}/reports/compare?${query}`, { token }), successCallback, errorCallback);
+}
+
+/** Why the score changed (I-02.24): between the latest two snapshots, or `a` and `b` when given. */
+export function explainScoreAPICall(userId, a, b, token, successCallback, errorCallback) {
+  const query = a && b ? `?${new URLSearchParams({ a, b }).toString()}` : '';
+  return withCallbacks(request('GET', `/users/${userId}/reports/why${query}`, { token }), successCallback, errorCallback);
+}
