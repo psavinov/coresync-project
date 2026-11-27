@@ -1,0 +1,60 @@
+/* Skeleton loaders (I-04.16): grey shapes of the content they stand in for. The pulse runs only without
+   prefers-reduced-motion. */
+.page {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--cs-space-3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: var(--cs-space-3);
+}
+
+.stack {
+  display: grid;
+  gap: var(--cs-space-2);
+}
+
+.card {
+  display: grid;
+  gap: var(--cs-space-2);
+  padding: var(--cs-space-3);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-lg);
+  background: var(--cs-surface);
+}
+
+.block {
+  display: block;
+  height: 0.9rem;
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-surface-2);
+}
+
+.title {
+  height: 1.4rem;
+  width: 60%;
+}
+
+.short {
+  width: 40%;
+}
+
+.row {
+  height: 2.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .block {
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}

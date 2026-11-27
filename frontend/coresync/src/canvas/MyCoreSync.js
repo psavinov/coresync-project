@@ -13,6 +13,7 @@ import ReviewPage from "../report/ReviewPage";
 import Alert from 'react-bootstrap/Alert';
 import Icon from '../components/common/Icon';
 import Reveal from '../components/common/Reveal';
+import Skeleton from '../components/common/Skeleton';
 import { useTranslation } from 'react-i18next';
 import styles from './canvas.module.css';
 
@@ -37,9 +38,10 @@ const MyCoreSync = memo(function MyCoreSync({
 }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
+  const { t: tc } = useTranslation();
 
   const {
-    values, goals, actions,
+    values, goals, actions, loaded,
     getValues, addValue, updateValue, deleteValue, reorderValues,
     getGoals, addGoal, updateGoal, deleteGoal,
     getActions, addAction, updateAction, deleteAction
@@ -92,12 +94,18 @@ const MyCoreSync = memo(function MyCoreSync({
           </Alert>
         )}
 
-        {!routedValueId && grid && (
+        {/* I-04.16: the shape of the page while the first load runs, never a misleading empty state */}
+        {grid && !loaded.values && <Skeleton kind="grid" label={tc('app.loading')} />}
+        {today && !(loaded.values && loaded.goals) && <Skeleton kind="list" label={tc('app.loading')} />}
+        {tree && !selectedValue && !(loaded.values && loaded.goals) && <Skeleton kind="list" label={tc('app.loading')} />}
+        {routeGoalId && !tree && !routeGoal && !loaded.goals && <Skeleton kind="detail" label={tc('app.loading')} />}
+
+        {!routedValueId && grid && loaded.values && (
           <ValuesGrid values={values} goals={goals} updateValue={updateValue} deleteValue={deleteValue} reorderValues={reorderValues}
             onAddValue={() => onAdd && onAdd('value')} />
         )}
 
-        {!routedValueId && today && (
+        {!routedValueId && today && loaded.values && loaded.goals && (
           <TodayView values={values} goals={goals} onAddValue={() => onAdd && onAdd('value')} />
         )}
 

@@ -14,6 +14,7 @@ import { FORGOT_PATH, PasswordResetLanding, RESET_PATH } from './components/Pass
 import ReConsent from './components/ReConsent';
 import { ThemeProvider } from './theme/ThemeContext';
 import RequireAuth from './routes/RequireAuth';
+import Skeleton from './components/common/Skeleton';
 import FeedbackProvider from './components/feedback/FeedbackProvider';
 import SkipLink, { MAIN_ID } from './components/shell/SkipLink';
 import shellStyles from './components/shell/Shell.module.css';
@@ -86,14 +87,10 @@ export function AppShell() {
   );
 }
 
-/** Shown only while translations load; plain text because the catalogue isn't there yet. */
+/** Shown only while translations load (plain text: the catalogue isn't there yet); a skeleton, not a spinner (I-04.16). */
 function LoadingScreen() {
-  return (
-    <div className="d-flex justify-content-center align-items-center vh-100" role="status">
-      {/* eslint-disable-next-line i18next/no-literal-string -- shown before any catalogue has loaded */}
-      <span className="spinner-border" aria-hidden="true" /><span className="visually-hidden">Loading…</span>
-    </div>
-  );
+  // eslint-disable-next-line i18next/no-literal-string -- shown before any catalogue has loaded
+  return <Skeleton kind="grid" label="Loading…" />;
 }
 
 function App() {

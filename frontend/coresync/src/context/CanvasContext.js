@@ -32,42 +32,69 @@ export const CanvasProvider = ({ children }) => {
   const [actions, setActions] = useState([]);
   const goalsRef = useRef(goals);
   goalsRef.current = goals;
+  // I-04.16: false until the first load, so pages show skeletons instead of an empty state.
+  const [loaded, setLoaded] = useState({ values: false, goals: false, actions: false });
+  const markLoaded = useCallback((key) => setLoaded((prev) => (prev[key] ? prev : { ...prev, [key]: true })), []);
+
+  /**
+   * Optimistic changes (I-04.16): the list changes at once; the server's answer replaces the item, and a failure
+   * rolls back only what this call changed (the caller shows the error toast).
+   */
+  const optimisticUpdate = useCallback((setList, id, patch, sort = (l) => l) => {
+    let before = null;
+    setList((list) => sort(list.map((item) => {
+      if (item._id !== id) return item;
+      before = item;
+      return { ...item, ...patch };
+    })));
+    return {
+      commit: (response) => setList((list) => sort(list.map((item) => (item._id === id ? response : item)))),
+      rollback: () => setList((list) => sort(list.map((item) => (item._id === id && before ? before : item)))),
+    };
+  }, []);
+
+  const optimisticCreate = useCallback((setList, data, sort = (l) => l) => {
+    const tempId = `pending-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    setList((list) => sort([...list, { ...data, _id: tempId, pending: true }]));
+    return {
+      commit: (response) => setList((list) => sort(list.map((item) => (item._id === tempId ? response : item)))),
+      rollback: () => setList((list) => list.filter((item) => item._id !== tempId)),
+    };
+  }, []);
+
+  const optimisticRemove = useCallback((setList, keep, sort = (l) => l) => {
+    let removed = [];
+    setList((list) => { removed = list.filter((item) => !keep(item)); return list.filter(keep); });
+    return { rollback: () => setList((list) => sort([...list, ...removed.filter((r) => !list.some((i) => i._id === r._id))])) };
+  }, []);
 
   /** Value-related routines */
   const getValues = useCallback((userId, token, successCallback, errorCallback) => {
     getValuesAPICall(userId, token,
       (response) => {
         setValues(sortValues(response));
+        markLoaded('values');
         successCallback(response);
       },
       (error) => {
+        markLoaded('values');
         errorCallback(error);
       });
-  }, []);
+  }, [markLoaded]);
 
   const addValue = useCallback((userId, valueData, token, successCallback, errorCallback) => {
+    const change = optimisticCreate(setValues, { position: Number.MAX_SAFE_INTEGER, ...valueData }, sortValues);
     addValueAPICall(userId, valueData, token,
-      (response) => {
-        setValues(prevValues => sortValues([...prevValues, response]));
-        successCallback(response);
-      },
-      (error) => {
-        errorCallback(error);
-      }
-    );
-  }, []);
+      (response) => { change.commit(response); successCallback(response); },
+      (error) => { change.rollback(); errorCallback(error); });
+  }, [optimisticCreate]);
 
   const updateValue = useCallback((userId, valueId, valueData, token, successCallback, errorCallback) => {
+    const change = optimisticUpdate(setValues, valueId, valueData, sortValues);
     updateValueAPICall(userId, valueId, token, valueData,
-      (response) => {
-        setValues(prevValues => sortValues(prevValues.map(item => (item._id === valueId ? response : item))));
-        successCallback(response);
-      },
-      (error) => {
-        errorCallback(error);
-      }
-    );
-  }, []);
+      (response) => { change.commit(response); successCallback(response); },
+      (error) => { change.rollback(); errorCallback(error); });
+  }, [optimisticUpdate]);
 
   // Deletes are soft (I-04.06): the item is archived with its children and `successCallback(response, undo)`
   // gets an `undo(onDone, onError)` that restores it on the server and reloads the canvas.
@@ -84,117 +111,90 @@ export const CanvasProvider = ({ children }) => {
   }, [reload]);
 
   const deleteValue = useCallback((userId, valueId, token, successCallback, errorCallback) => {
+    const changes = [
+      optimisticRemove(setValues, (item) => item._id !== valueId, sortValues),
+      optimisticRemove(setGoals, (item) => item.value_id !== valueId),
+      optimisticRemove(setActions, (item) => item.value_id !== valueId),
+    ];
     archiveValueAPICall(userId, valueId, token,
-      (response) => {
-        setValues(prevValues => prevValues.filter(item => item._id !== valueId));
-        setGoals(prevGoals => prevGoals.filter(item => item.value_id !== valueId));
-        setActions(prevActions => prevActions.filter(item => item.value_id !== valueId));
-        successCallback(response, undoWith(restoreValueAPICall, userId, valueId, token));
-      },
-      (error) => errorCallback(error));
-  }, [undoWith]);
+      (response) => successCallback(response, undoWith(restoreValueAPICall, userId, valueId, token)),
+      (error) => { changes.forEach((c) => c.rollback()); errorCallback(error); });
+  }, [undoWith, optimisticRemove]);
 
   /** Goal-related routines */
   const getGoals = useCallback((userId, token, successCallback, errorCallback) => {
     getGoalsAPICall(userId, token,
       (response) => {
         setGoals(response);
+        markLoaded('goals');
         successCallback(response);
       },
       (error) => {
+        markLoaded('goals');
         errorCallback(error);
       });
-  }, []);
+  }, [markLoaded]);
 
   const addGoal = useCallback((userId, goalData, token, successCallback, errorCallback) => {
+    const change = optimisticCreate(setGoals, goalData);
     addGoalAPICall(userId, goalData, token,
-      (response) => {
-        setGoals(prevGoals => [...prevGoals, response]);
-        successCallback(response);
-      },
-      (error) => {
-        errorCallback(error);
-      }
-    );
-  }, []);
+      (response) => { change.commit(response); successCallback(response); },
+      (error) => { change.rollback(); errorCallback(error); });
+  }, [optimisticCreate]);
 
   const updateGoal = useCallback((userId, goalId, goalData, token, successCallback, errorCallback) => {
+    const { update_children: _children, ...patch } = goalData;   // the cascade is applied by the server (callers reload)
+    const change = optimisticUpdate(setGoals, goalId, patch);
     updateGoalAPICall(userId, goalId, token, goalData,
-      (response) => {
-        setGoals(prevGoals => prevGoals.map(item => {
-          if (item._id === goalId) {
-            return response;
-          }
-          return item;
-        }));
-        successCallback(response);
-      },
-      (error) => {
-        errorCallback(error);
-      }
-    );
-  }, []);
+      (response) => { change.commit(response); successCallback(response); },
+      (error) => { change.rollback(); errorCallback(error); });
+  }, [optimisticUpdate]);
 
   const deleteGoal = useCallback((userId, goalId, token, successCallback, errorCallback) => {
+    const gone = subtreeIds(goalsRef.current, goalId);
+    const changes = [
+      optimisticRemove(setGoals, (item) => !gone.has(item._id)),
+      optimisticRemove(setActions, (item) => !gone.has(item.goal_id)),
+    ];
     archiveGoalAPICall(userId, goalId, token,
-      (response) => {
-        const gone = subtreeIds(goalsRef.current, goalId);
-        setGoals(prevGoals => prevGoals.filter(item => !gone.has(item._id)));
-        setActions(prevActions => prevActions.filter(item => !gone.has(item.goal_id)));
-        successCallback(response, undoWith(restoreGoalAPICall, userId, goalId, token));
-      },
-      (error) => errorCallback(error));
-  }, [undoWith]);
+      (response) => successCallback(response, undoWith(restoreGoalAPICall, userId, goalId, token)),
+      (error) => { changes.forEach((c) => c.rollback()); errorCallback(error); });
+  }, [undoWith, optimisticRemove]);
 
 /** Action-related routines */
 const getActions = useCallback((userId, token, successCallback, errorCallback) => {
   getActionsAPICall(userId, token,
     (response) => {
       setActions(response);
+      markLoaded('actions');
       successCallback(response);
     },
     (error) => {
+      markLoaded('actions');
       errorCallback(error);
     });
-}, []);
+}, [markLoaded]);
 
 const addAction = useCallback((userId, actionData, token, successCallback, errorCallback) => {
+  const change = optimisticCreate(setActions, actionData);
   addActionAPICall(userId, actionData, token,
-    (response) => {
-      setActions(prevActions => [...prevActions, response]);
-      successCallback(response);
-    },
-    (error) => {
-      errorCallback(error);
-    }
-  );
-}, []);
+    (response) => { change.commit(response); successCallback(response); },
+    (error) => { change.rollback(); errorCallback(error); });
+}, [optimisticCreate]);
 
 const updateAction = useCallback((userId, actionId, actionData, token, successCallback, errorCallback) => {
+  const change = optimisticUpdate(setActions, actionId, actionData);
   updateActionAPICall(userId, actionId, token, actionData,
-    (response) => {
-      setActions(prevActions => prevActions.map(item => {
-        if (item._id === actionId) {
-          return response;
-        }
-        return item;
-      }));
-      successCallback(response);
-    },
-    (error) => {
-      errorCallback(error);
-    }
-  );
-}, []);
+    (response) => { change.commit(response); successCallback(response); },
+    (error) => { change.rollback(); errorCallback(error); });
+}, [optimisticUpdate]);
 
 const deleteAction = useCallback((userId, actionId, token, successCallback, errorCallback) => {
+  const change = optimisticRemove(setActions, (item) => item._id !== actionId);
   archiveActionAPICall(userId, actionId, token,
-    (response) => {
-      setActions(prevActions => prevActions.filter(item => item._id !== actionId));
-      successCallback(response, undoWith(restoreActionAPICall, userId, actionId, token));
-    },
-    (error) => errorCallback(error));
-}, [undoWith]);
+    (response) => successCallback(response, undoWith(restoreActionAPICall, userId, actionId, token)),
+    (error) => { change.rollback(); errorCallback(error); });
+}, [undoWith, optimisticRemove]);
 
   // I-04.10: optimistic; a failure (e.g. STALE_ORDER from another tab) puts the old order back.
   const reorderValues = useCallback((userId, ids, token, successCallback, errorCallback) => {
@@ -208,12 +208,12 @@ const deleteAction = useCallback((userId, actionId, token, successCallback, erro
 
   // Memoize the context value to prevent unnecessary re-renders
   const contextValue = useMemo(() => ({
-    values, goals, actions,
+    values, goals, actions, loaded,
     getValues, addValue, updateValue, deleteValue, reorderValues,
     getGoals, addGoal, updateGoal, deleteGoal,
     getActions, addAction, updateAction, deleteAction
   }), [
-    values, goals, actions,
+    values, goals, actions, loaded,
     getValues, addValue, updateValue, deleteValue, reorderValues,
     getGoals, addGoal, updateGoal, deleteGoal,
     getActions, addAction, updateAction, deleteAction
