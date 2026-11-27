@@ -307,6 +307,7 @@
 .toolbar {
   display: flex;
   justify-content: flex-end;
+  gap: var(--cs-space-1);
 }
 
 /* Print / Save as PDF (I-02.15): one column, no buttons, cards never split across pages; colours are light
@@ -361,4 +362,104 @@
   gap: var(--cs-space-2);
   margin-top: var(--cs-space-2);
   max-width: 40rem;
+}
+
+/* Report history chart (I-02.18): one 0–100 axis, 2px lines, recessive grid, legend + end labels. */
+.plot {
+  position: relative;
+}
+
+.lineChart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--cs-border);
+  stroke-width: 1;
+}
+
+.axis,
+.endLabel {
+  fill: var(--cs-text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.endLabel {
+  fill: var(--cs-text);
+}
+
+.crosshair {
+  stroke: var(--cs-text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.series1Line { stroke: var(--cs-chart-1); }
+.series2Line { stroke: var(--cs-chart-2); stroke-dasharray: 6 3; }
+.series1Dot { fill: var(--cs-chart-1); stroke: var(--cs-surface); stroke-width: 2; }
+.series2Dot { fill: var(--cs-chart-2); stroke: var(--cs-surface); stroke-width: 2; }
+.markerAchieved { fill: var(--cs-chart-3); }
+.markerAdded { fill: var(--cs-chart-4); }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-1) var(--cs-space-3);
+  margin: 0 0 var(--cs-space-1);
+  padding: 0;
+  list-style: none;
+  font-size: var(--cs-text-sm);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cs-space-1);
+}
+
+.swatch {
+  display: inline-block;
+  width: 1.25rem;
+  height: 0;
+  border-top: 2px solid;
+}
+
+.series1 { border-color: var(--cs-chart-1); }
+.series2 { border-color: var(--cs-chart-2); border-top-style: dashed; }
+
+.markerKey {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+}
+
+.markerKey.markerAchieved { background: var(--cs-chart-3); }
+.markerKey.markerAdded { background: var(--cs-chart-4); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+.tooltip {
+  position: absolute;
+  top: 0;
+  display: grid;
+  gap: 2px;
+  padding: var(--cs-space-1) var(--cs-space-2);
+  transform: translateX(-50%);
+  border: 1px solid var(--cs-border-strong);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface);
+  box-shadow: var(--cs-shadow-md);
+  font-size: var(--cs-text-sm);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  white-space: nowrap;
 }

@@ -124,11 +124,18 @@ def reproduce(snapshot):
 
 
 def summary(doc):
+    """List entry: headline metrics, per-value shares (history chart toggle) and the counts its markers
+    ("goal achieved", "value added") compare between snapshots (I-02.18)."""
     m = doc["metrics"]
+    inputs = doc.get("inputs") or {}
     return {"id": doc["_id"], "created_at": doc["created_at"], "trigger": doc["trigger"],
             "algorithm_version": doc["algorithm_version"], "period": doc["period"],
             "alignment": m.get("alignment"), "follow_through": m.get("follow_through"),
-            "insights": len(doc["insights"]["problems"])}
+            "insights": len(doc["insights"]["problems"]),
+            "by_value": {vid: {"importance": v.get("importance"), "effort": v.get("effort")}
+                         for vid, v in (m.get("by_value") or {}).items()},
+            "values": [v["_id"] for v in inputs.get("values", [])],
+            "goals_achieved": [g["_id"] for g in inputs.get("goals", []) if g.get("achieved")]}
 
 
 def list_snapshots(db, user_id, limit=LIST_LIMIT, before=None):
@@ -136,7 +143,9 @@ def list_snapshots(db, user_id, limit=LIST_LIMIT, before=None):
     if before is not None:
         query["created_at"] = {"$lt": before}
     limit = max(1, min(int(limit), MAX_LIST_LIMIT))
-    return [summary(d) for d in db[COLLECTION].find(query, {"inputs": 0}).sort("created_at", -1).limit(limit)]
+    # values and goals stay for the markers; actions and logs are the bulky part
+    projection = {"inputs.actions": 0, "inputs.logs": 0}
+    return [summary(d) for d in db[COLLECTION].find(query, projection).sort("created_at", -1).limit(limit)]
 
 
 def get_snapshot(db, user_id, report_id):

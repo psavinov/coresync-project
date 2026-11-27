@@ -46,8 +46,11 @@ def test_api_create_list_get_and_limits(client, db, headers, other_user):
             assert resp.status_code == 201
             created.append(body(resp))
     assert set(created[0]) == {"id", "created_at", "trigger", "algorithm_version", "period", "alignment",
-                               "follow_through", "insights"}
+                               "follow_through", "insights", "by_value", "values", "goals_achieved"}
+    assert sorted(created[0]["values"]) == ["v0", "v1"] and created[0]["goals_achieved"] == []
+    assert set(created[0]["by_value"]["v0"]) == {"importance", "effort"}
     listed = body(client.get("/users/u1/reports?limit=2", headers=headers))
+    assert sorted(listed[0]["values"]) == ["v0", "v1"]                 # the list keeps values/goals for markers
     assert [r["id"] for r in listed] == [created[4]["id"], created[3]["id"]]
     older = body(client.get(f"/users/u1/reports?before={listed[-1]['created_at']}", headers=headers))
     assert [r["id"] for r in older] == [c["id"] for c in reversed(created[:3])]

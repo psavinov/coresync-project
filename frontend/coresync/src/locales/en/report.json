@@ -193,5 +193,26 @@
     "goals_removed_other": "{{count}} goals removed",
     "goals_achieved_one": "{{count}} goal achieved",
     "goals_achieved_other": "{{count}} goals achieved"
+  },
+  "history": {
+    "title": "History",
+    "back": "Back to the report",
+    "link": "History",
+    "show": "Show",
+    "overall": "Overall",
+    "importance": "Importance share",
+    "effort": "Effort share",
+    "marker_achieved": "Goal achieved",
+    "marker_added": "Value added",
+    "chart_label": "Line chart of {{first}} and {{second}} over {{count}} saved reports; the numbers are in the table below.",
+    "caption": "Alignment score (0–100) and follow-through (%) for each saved report.",
+    "caption_value": "{{title}}: share of importance vs. share of effort (%) for each saved report.",
+    "empty": "Your history appears after two saved reports. A weekly report is saved every Sunday.",
+    "date": "Date",
+    "events": "Events",
+    "achieved_one": "{{count}} goal achieved",
+    "achieved_other": "{{count}} goals achieved",
+    "added_one": "{{count}} value added",
+    "added_other": "{{count}} values added"
   }
 }

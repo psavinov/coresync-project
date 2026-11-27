@@ -74,6 +74,7 @@ export function AppShell() {
               <Route path="/app/values/:valueId" element={app(canvas)} />
               <Route path="/app/goals/:goalId" element={app(canvas)} />
               <Route path="/app/report" element={app(canvas)} />
+              <Route path="/app/report/history" element={app(canvas)} />
               <Route path="/settings/*" element={app(<CanvasRoute settings />)} />
               <Route path="*" element={<NotFound />} />
             </Routes>

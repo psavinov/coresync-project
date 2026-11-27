@@ -218,6 +218,9 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
   return (
     <div className={styles.page} ref={pageRef}>
       <div className={`${styles.toolbar} ${styles.wide}`}>
+        <Link className="btn btn-outline-secondary btn-sm" to="/app/report/history">
+          <Icon name="report" className="me-1" />{t('history.link')}
+        </Link>
         <button type="button" className="btn btn-outline-secondary btn-sm" onClick={print}>
           <Icon name="file-pdf" className="me-1" />{t('pdf.save')}
         </button>

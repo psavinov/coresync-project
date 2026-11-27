@@ -8,6 +8,7 @@ import TodayView from "./TodayView";
 import ValueEditor from "./ValueEditor";
 import GoalEditor from "./GoalEditor";
 import ReportPage from "../report/ReportPage";
+import ReportHistory from "../report/ReportHistory";
 import Alert from 'react-bootstrap/Alert';
 import Icon from '../components/common/Icon';
 import Reveal from '../components/common/Reveal';
@@ -31,7 +32,7 @@ export function catalogueEntryFor(value, catalogue) {
  * the floating "+" asks for (`addRequest`: a value, a goal of the open value, or a sub-goal of the open goal).
  */
 const MyCoreSync = memo(function MyCoreSync({
-  routeValueId, routeGoalId, reportOpen, addRequest, grid = false, tree = false, today = false, onAdd,
+  routeValueId, routeGoalId, reportOpen, reportHistory = false, addRequest, grid = false, tree = false, today = false, onAdd,
 }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
@@ -123,6 +124,7 @@ const MyCoreSync = memo(function MyCoreSync({
         )}
 
         {reportOpen && <ReportPage values={values} goals={goals} updateGoal={updateGoal} />}
+        {reportHistory && <ReportHistory values={values} />}
       </Reveal>
     </section>
   )
