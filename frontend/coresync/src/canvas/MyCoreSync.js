@@ -12,7 +12,6 @@ import ReportHistory from "../report/ReportHistory";
 import ReviewPage from "../report/ReviewPage";
 import Alert from 'react-bootstrap/Alert';
 import Icon from '../components/common/Icon';
-import Reveal from '../components/common/Reveal';
 import Skeleton from '../components/common/Skeleton';
 import { useTranslation } from 'react-i18next';
 import styles from './canvas.module.css';
@@ -87,7 +86,7 @@ const MyCoreSync = memo(function MyCoreSync({
 
   return (
     <section id="canvas" className={styles.canvas}>
-      <Reveal className={styles.canvasContainer} effect="zoom-in" delay={100}>
+      <div className={styles.canvasContainer}>   {/* visible at once: it is the page (I-04.26) */}
         {loadError && (
           <Alert variant="danger" className="m-3" onClose={() => setLoadError("")} dismissible>
             <Icon name="frown" className="me-2" />{loadError}
@@ -135,7 +134,7 @@ const MyCoreSync = memo(function MyCoreSync({
         {reportOpen && <ReportPage values={values} goals={goals} updateGoal={updateGoal} />}
         {reportHistory && <ReportHistory values={values} />}
         {review && <ReviewPage goals={goals} values={values} updateGoal={updateGoal} />}
-      </Reveal>
+      </div>
     </section>
   )
 });

@@ -27,3 +27,4 @@ CLAUDE.md
 
 # Database backups (scripts/backup.sh, I-12.14): never commit
 backups/
+.lighthouseci/

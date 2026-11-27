@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Signup from './Signup';
 import Login from './Login';
-import Reveal from './common/Reveal';
 import styles from '../landing/landing.module.css';
 
 function Main ({ setOpenCanvas }) {
@@ -14,13 +13,14 @@ function Main ({ setOpenCanvas }) {
 
   return (
     <section id="main" className={styles.main}>
-      <Reveal className={styles.mainContainer} effect="zoom-in" delay={100}>
+      {/* I-04.26: above the fold, so no scroll-in reveal (an invisible hero delays the largest paint) */}
+      <div className={styles.mainContainer}>
         <h1>{t('hero.title')}</h1>
         <h2>{t('hero.subtitle')}</h2>
         <button type="button" className={`lnk btn ${styles.btnGetStarted}`} disabled={initializing} onClick={profile ? () => setOpenCanvas(true) : () => setOpenSignup(true)}>
           <span>{profile ? t('hero.cta_signed_in') : t('hero.cta')}</span>
         </button>
-      </Reveal>
+      </div>
 
       {(!profile && openSignup) && (
         <Signup setOpenSignup={(isSignup, isLogin) => {

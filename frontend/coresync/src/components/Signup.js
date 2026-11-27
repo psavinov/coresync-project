@@ -10,6 +10,7 @@ import Form from 'react-bootstrap/Form';
 import BotCheck, { Honeypot } from './common/BotCheck';
 import { useAuth } from '../context/AuthContext';
 import { GoogleLogin } from '@react-oauth/google';
+import WithGoogle from './common/WithGoogle';
 import DialogShell from './common/DialogShell';
 import PasswordStrengthMeter from './common/PasswordStrengthMeter';
 import { clickable } from '../util/a11y';
@@ -156,13 +157,15 @@ function Signup ({ setOpenSignup, signup }) {
             ) : (
               <>
                 <div className="d-flex justify-content-center social-login my-2">
-                  <GoogleLogin
-                    key={googleTheme}
-                    theme={googleTheme}
-                    text="signup_with"
-                    onSuccess={(response) => { setErrorMessage(''); setGoogleCredential(response.credential); }}
-                    onError={() => setErrorMessage(t('signup.google_failed'))}
-                  />
+                  <WithGoogle>
+                    <GoogleLogin
+                      key={googleTheme}
+                      theme={googleTheme}
+                      text="signup_with"
+                      onSuccess={(response) => { setErrorMessage(''); setGoogleCredential(response.credential); }}
+                      onError={() => setErrorMessage(t('signup.google_failed'))}
+                    />
+                  </WithGoogle>
                 </div>
                 <p className="text-center text-muted small my-2">{t('signup.or_email')}</p>
                 <label htmlFor="name" className="form-label">{t('signup.name')}</label>

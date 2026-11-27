@@ -6,6 +6,7 @@ import Spinner from 'react-bootstrap/Spinner';
 import { useAuth } from '../context/AuthContext';
 import Alert from 'react-bootstrap/Alert';
 import { GoogleLogin } from "@react-oauth/google";
+import WithGoogle from "./common/WithGoogle";
 import { Row } from 'react-bootstrap';
 import DialogShell from './common/DialogShell';
 import { clickable } from '../util/a11y';
@@ -73,6 +74,7 @@ function Login ({setOpenLogin}) {
               <button type="submit" hidden aria-hidden="true" tabIndex={-1} />
 
               <Row className="mt-4 d-flex social-login">
+                <WithGoogle>
                 <GoogleLogin
                   key={googleTheme}
                   theme={googleTheme}
@@ -93,6 +95,7 @@ function Login ({setOpenLogin}) {
                     setErrorMessage(t('login.google_failed'))
                   }
                 />
+                </WithGoogle>
               </Row>
             </form>
           )}

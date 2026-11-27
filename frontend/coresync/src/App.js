@@ -2,7 +2,6 @@ import { lazy, Suspense, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import './i18n';   // translation layer first (I-01.03)
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { GoogleOAuthProvider } from '@react-oauth/google';
 import Header from './components/Header';
 import { ScrollProvider } from './context/ScrollContext';
 import { AuthProvider } from './context/AuthContext';
@@ -100,7 +99,6 @@ function LoadingScreen() {
 function App() {
   return (
     <div className="App">
-      <GoogleOAuthProvider clientId={import.meta.env.REACT_APP_GOOGLE_CLIENT_ID}>
         <AuthProvider>
           <NotificationsProvider>
             <ThemeProvider>
@@ -115,7 +113,6 @@ function App() {
             </ThemeProvider>
           </NotificationsProvider>
         </AuthProvider>
-      </GoogleOAuthProvider>
     </div>
   );
 }

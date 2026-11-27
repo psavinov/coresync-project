@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
-import { BUDGET, check, measure } from '../../../scripts/check-budget.mjs';
+import { BUDGET, check, initialJs, measure } from '../../../scripts/check-budget.mjs';
 
 let dir;
 const asset = (name, content) => writeFileSync(join(dir, 'assets', name), content);
@@ -36,5 +36,21 @@ describe('CSS / font budget gate (I-09.24)', () => {
     const problems = check(measure(dir)).join('\n');
     expect(problems).toMatch(/fonts per page/);
     expect(problems).toMatch(/unexpected font files .*bootstrap-icons\.woff2/);
+  });
+
+  test('initial JS counts the entry and its static imports, not lazy chunks (I-04.26)', () => {
+    writeFileSync(join(dir, 'index.html'), '<script type="module" crossorigin src="/assets/index-a.js"></script>'
+      + '<link rel="modulepreload" href="/assets/vendor-b.js">');
+    asset('index-a.js', 'import{x}from"./shared-c.js";import"./side-d.js";const r=()=>import("./route-e.js");');
+    asset('vendor-b.js', 'export const v=1;');
+    asset('shared-c.js', 'export{y}from"./deep-f.js";');
+    asset('side-d.js', 'console.log(1)');
+    asset('deep-f.js', 'export const y=2;');
+    asset('route-e.js', randomBytes(300 * 1024).toString('hex'));              // lazy: never counted
+    expect(initialJs(dir).files.sort()).toEqual(['assets/deep-f.js', 'assets/index-a.js', 'assets/shared-c.js',
+      'assets/side-d.js', 'assets/vendor-b.js']);
+    expect(check(measure(dir))).toEqual([]);
+    asset('side-d.js', randomBytes(260 * 1024).toString('hex'));
+    expect(check(measure(dir)).join()).toMatch(/initial JS .* gzip > 250.0 KB/);
   });
 });

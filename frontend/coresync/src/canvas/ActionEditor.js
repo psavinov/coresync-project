@@ -6,6 +6,7 @@ import Alert from 'react-bootstrap/Alert';
 import Spinner from 'react-bootstrap/Spinner';
 import { useAuth } from "../context/AuthContext";
 import { useGoogleLogin } from '@react-oauth/google';
+import WithGoogle from '../components/common/WithGoogle';
 import { Row, Col } from "react-bootstrap";
 import { TIMEZONE } from "../util/dateUtil";
 import DateField from "../components/common/DateField";
@@ -396,4 +397,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
   );
 }
 
-export default ActionEditor;
+/** The editor needs Google's client only for its calendar option (I-04.26). */
+export default function ActionEditorWithGoogle(props) {
+  return <WithGoogle><ActionEditor {...props} /></WithGoogle>;
+}
