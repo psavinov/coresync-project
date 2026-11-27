@@ -1,4 +1,4 @@
-/* Canvas container, report and value catalogue styles (I-09.07: was legacy/index.css + style.css). */
+/* Canvas container and value catalogue styles (I-09.07: was legacy/index.css + style.css). */
 
 .canvas {
   width: 100%;
@@ -36,35 +36,6 @@
 .canvas-container {
   border-top: 1px solid var(--cs-white);
   padding: 2vh;
-}
-
-.target-label {
-  background-color: var(--cs-surface);
-  border: 0.15rem solid;
-  font-size: 0.75rem;
-  margin-top: 5px;
-}
-
-.report-section {
-  text-align: justify;
-}
-
-.report-section-description {
-  font-size: 0.9rem;
-}
-
-.report-section .target-label {
-  font-size: 0.5rem;
-  vertical-align: middle;
-}
-
-.report h4 {
-  color: var(--cs-text);
-}
-
-/* Value colours (I-09.17): `--value-color` is the per-theme accent (>= 3:1 on the surface). Set by valueColorVars(). */
-.value-accent {
-  color: var(--value-color);
 }
 
 /* Value catalogue grid (I-03.11). */

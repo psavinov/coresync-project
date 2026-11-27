@@ -74,7 +74,8 @@ describe('EN catalogue files (I-01.02)', () => {
 });
 
 // plans/01 §1.2 "Typos, grammar and clarity fixes": row → [namespace, key, proposed text (or matcher)]. Rows 16 and 30
-// (missing-target labels, the "Add ▾" menu) went with the legacy goal cards and toolbar (I-04.27).
+// (missing-target labels, the "Add ▾" menu) went with the legacy goal cards and toolbar (I-04.27); rows 24 and 25
+// (old insight titles, "Values overview") with the legacy report (I-02.25), replaced by `code.*` and `values.title`.
 const FIXES = {
   1: [['landing', 'contact.intro', 'Questions, ideas or feedback? Get in touch!']],
   2: [['auth', 'signup.have_account', 'Already have an account?']],
@@ -100,9 +101,6 @@ const FIXES = {
   21: [['report', 'overview.explain.under', "This value matters a lot to you, but your goals don't reflect it yet. Consider adding a goal or an action."]],
   22: [['report', 'overview.explain.over', "You're investing more here than this value's importance suggests. Is that intentional?"]],
   23: [['report', 'overview.explain.none', "No goals yet. Add one, or lower this value's importance."]],
-  24: [['report', 'insight.values_without_goals.title', 'Values without goals'], ['report', 'insight.overdue_goals.title', 'Overdue goals'],
-    ['report', 'insight.goals_without_targets.title', 'Goals without clear targets']],
-  25: [['report', 'overview.title', 'Values overview']],
   27: [['settings', 'general.news', 'Send me CoreSync news'], ['settings', 'general.news_help', 'Only important updates, never spam.']],
   28: [['settings', 'social.location_not_found', "We couldn't find your address."]],
   29: [['settings', 'social.gender_help', 'Private. Only used to personalise your report.']],
@@ -121,7 +119,7 @@ describe('§1.2 wording fixes have keys with the proposed text (I-01.02)', () =>
 
   test('row #26: every report insight body is one or two plain sentences', () => {
     const bodies = Object.entries(ENTRIES.report).filter(([k]) => k.endsWith('.body'));
-    expect(bodies.length).toBe(7);
+    expect(bodies.length).toBe(4);
     bodies.forEach(([, text]) => expect(text.split(/(?<=[.!?])\s+/).length).toBeLessThanOrEqual(2));
   });
 
@@ -131,8 +129,8 @@ describe('§1.2 wording fixes have keys with the proposed text (I-01.02)', () =>
     ['p1', 'p2', 'p3'].forEach((p) => expect(about[p].length).toBeLessThan(140));
   });
 
-  test('row #34 (quotes) is covered by quotes.json above, 16 and 30 are retired (I-04.27); every row 1–35 is accounted for', () => {
-    const covered = new Set([...Object.keys(FIXES).map(Number), 16, 26, 30, 33, 34]);
+  test('row #34 (quotes) is covered by quotes.json above, 16, 24, 25 and 30 are retired (I-04.27, I-02.25); every row 1–35 is accounted for', () => {
+    const covered = new Set([...Object.keys(FIXES).map(Number), 16, 24, 25, 26, 30, 33, 34]);
     for (let row = 1; row <= 35; row += 1) expect(covered.has(row)).toBe(true);
   });
 });

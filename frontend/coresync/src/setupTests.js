@@ -33,14 +33,6 @@ vi.mock('./components/common/BotCheck', async (importOriginal) => {
   };
 });
 
-vi.mock('html2pdf.js', () => {
-  const chain = { save: vi.fn() };
-  chain.from = (element) => { chain.element = element; return chain; };
-  const html2pdf = () => chain;
-  html2pdf.chain = chain;
-  return { default: html2pdf };
-});
-
 Element.prototype.scrollIntoView = vi.fn();
 
 beforeEach(() => {

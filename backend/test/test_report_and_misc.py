@@ -12,8 +12,13 @@ from helpers import body, goal_doc, value_doc
 
 # ---------------------------------------------------------------------- report
 
+def _codes(report):
+    return {i["code"]: i for i in report["insights"]["problems"]}
+
+
 @freeze_time("2024-05-10")
 def test_report_full(client, db, headers):
+    """The old ?v=1 scenarios, asserted on the v2 payload (the legacy branch went in I-02.25)."""
     db.values.insert_many([
         value_doc(_id="v1", weight=5),
         value_doc(_id="v2", weight=1, title="Lonely"),
@@ -22,32 +27,27 @@ def test_report_full(client, db, headers):
         goal_doc(_id="g1", value_id="v1", weight=5, deadline=datetime.datetime(2024, 1, 1)),
         goal_doc(_id="g2", value_id="v1", weight=3, min="", mid="", max=""),
     ])
-    resp = client.get("/users/u1/report?v=1", headers=headers)
+    resp = client.get("/users/u1/report", headers=headers)
     assert resp.status_code == 200
-    r = body(resp)
-    assert r["values_without_goals"] == ["v2"]
-    assert r["expired_goals"] == ["g1"]
-    assert r["goals_without_min"] == ["g2"] and r["goals_without_mid"] == ["g2"] and r["goals_without_max"] == ["g2"]
-    assert r["values_coefficients"] == {"v1": 1.0}
-    assert r["many_high_priority_goals"] is False      # 1 of 2 is not "more than half"
-    assert r["many_low_priority_values"] is False      # 1 of 2 < 70%
-    assert r["many_low_priority_goals"] is False
-    assert r["values_with_too_many_goals"] == []
-    assert {v["_id"] for v in r["values"]} == {"v1", "v2"}
+    found = _codes(body(resp))
+    assert found["VALUES_WITHOUT_GOALS"]["entity_ids"] == ["v2"]
+    assert found["GOALS_OVERDUE"]["entity_ids"] == ["g1"]
+    assert found["GOALS_WITHOUT_TARGETS"]["params"]["missing"] == {"g2": ["min", "mid", "max"]}
+    assert "FOCUS" not in found                        # 1 of 2 high is not "more than half"; 1 of 2 low < 70 %
+    assert set(body(resp)["metrics"]["by_value"]) == {"v1", "v2"}
 
 
-def test_report_empty_user(client, headers):
+def test_report_legacy_param_is_ignored(client, db, headers):
+    db.values.insert_one(value_doc())
     r = body(client.get("/users/u1/report?v=1", headers=headers))
-    assert r["values"] == [] and r["values_coefficients"] == {}
-    assert r["many_high_priority_goals"] is False
+    assert "algorithm_version" in r and "values_coefficients" not in r
 
 
 def test_report_priority_flags(client, db, headers):
     db.values.insert_many([value_doc(_id=f"v{i}", weight=1) for i in range(4)])
     db.goals.insert_many([goal_doc(_id=f"g{i}", value_id="v0", weight=5) for i in range(3)])
-    r = body(client.get("/users/u1/report?v=1", headers=headers))
-    assert r["many_high_priority_goals"] is True
-    assert r["many_low_priority_values"] is True
+    reasons = _codes(body(client.get("/users/u1/report", headers=headers)))["FOCUS"]["params"]["reasons"]
+    assert "many_high_priority_goals" in reasons and "many_low_priority_values" in reasons
 
 
 def test_report_with_goal_missing_targets(client, db, headers):
@@ -56,20 +56,24 @@ def test_report_with_goal_missing_targets(client, db, headers):
     for key in ("min", "mid", "max"):
         goal.pop(key)
     db.goals.insert_one(goal)
-    assert client.get("/users/u1/report?v=1", headers=headers).status_code == 200
+    resp = client.get("/users/u1/report", headers=headers)
+    assert resp.status_code == 200
+    assert _codes(body(resp))["GOALS_WITHOUT_TARGETS"]["entity_ids"] == [goal["_id"]]
 
 
 @freeze_time("2024-05-10")
 def test_report_too_many_lifetime_goals_ignores_deadlined(client, db, headers):
     db.values.insert_one(value_doc())
     db.goals.insert_many([goal_doc(_id=f"g{i}", deadline=datetime.datetime(2030, 1, 1)) for i in range(6)])
-    assert body(client.get("/users/u1/report?v=1", headers=headers))["values_with_too_many_goals"] == []
+    focus = _codes(body(client.get("/users/u1/report", headers=headers))).get("FOCUS")
+    assert not focus or "too_many_ongoing_goals" not in focus["params"]["reasons"]
 
 
 def test_report_too_many_lifetime_goals(client, db, headers):
     db.values.insert_one(value_doc())
     db.goals.insert_many([goal_doc(_id=f"g{i}") for i in range(6)])
-    assert body(client.get("/users/u1/report?v=1", headers=headers))["values_with_too_many_goals"] == ["v1"]
+    focus = _codes(body(client.get("/users/u1/report", headers=headers)))["FOCUS"]
+    assert "too_many_ongoing_goals" in focus["params"]["reasons"] and focus["entity_ids"] == ["v1"]
 
 
 # -------------------------------------------------------------- default values

@@ -9,7 +9,6 @@ import { useAuth } from '../../context/AuthContext';
 import * as inboxApi from '../../util/api/inbox.api';
 import { clickable } from '../../util/a11y';
 import { getContrastColor, normalizeHex, rgbToHex } from '../../util/colorUtil';
-import { scoreClass } from '../../canvas/ReportDisplay';
 import { normalizeRepeatRule, RECURRENCE_RULES } from '../../canvas/ActionEditor';
 import { placeFromAddress, EDITABLE_FIELDS } from '../../components/Settings';
 import { PROFILE } from '../../test-utils';
@@ -115,11 +114,6 @@ describe('small helpers', () => {
     expect(rgbToHex('#fff')).toBe('#ffffff');
     expect(rgbToHex(null)).toBe('#000000');
   });
-
-  test.each([[undefined, 'bg-info'], [0, 'bg-success text-white'], [1.5, 'bg-warning text-black'], [3, 'bg-danger text-white']])(
-    'scoreClass(%s)', (coefficient, expected) => {
-      expect(scoreClass(coefficient)).toBe(expected);
-    });
 
   test('recurrence rules use the backend names, legacy spellings are mapped', () => {
     expect(Object.keys(RECURRENCE_RULES)).toEqual(['daily', 'weekly', 'bi-weekly', 'monthly', 'yearly']);

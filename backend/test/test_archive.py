@@ -126,10 +126,10 @@ def test_archived_actions_do_not_notify(client, db, headers):
 
 def test_archived_items_are_not_report_inputs(client, db, headers):
     seed(db)
-    before = body(client.get("/users/u1/report?v=1", headers=headers))
+    before = body(client.get("/users/u1/report", headers=headers))
     client.post("/users/u1/values/v2/archive", headers=headers)
-    after = body(client.get("/users/u1/report?v=1", headers=headers))
-    assert "Health" in str(before) and "Health" not in str(after)
+    after = body(client.get("/users/u1/report", headers=headers))
+    assert "v2" in before["metrics"]["by_value"] and "v2" not in after["metrics"]["by_value"]
 
 
 def test_purge_deletes_only_items_archived_over_30_days_ago(client, db, headers):

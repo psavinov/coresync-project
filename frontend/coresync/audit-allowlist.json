@@ -1,8 +1,6 @@
 {
   "_comment": "Known production-dependency advisories that need a breaking change, each with the task that removes it. scripts/audit.mjs fails on anything not listed here, and on entries past their review date.",
   "packages": {
-    "html2pdf.js": { "reason": "Legacy report PDF export; replaced by a print stylesheet", "task": "I-02.15", "review_by": "2027-01-31" },
-    "jspdf": { "reason": "Pulled in by html2pdf.js only", "task": "I-02.15", "review_by": "2027-01-31" },
     "react-router": { "reason": "Fix needs react-router 7 (breaking); app uses no SSR hydration and only internal links", "task": "chore: upgrade to react-router 7", "review_by": "2027-01-31" },
     "react-router-dom": { "reason": "Depends on react-router (above)", "task": "chore: upgrade to react-router 7", "review_by": "2027-01-31" }
   }

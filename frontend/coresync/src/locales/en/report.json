@@ -1,20 +1,10 @@
 {
-  "title": "Report for {{name}}",
-  "title_short": "My report",
   "loading": "Loading your report…",
   "load_failed": "We couldn't load the report. Please try again later.",
   "pdf": {
-    "download": "Download PDF",
-    "download_label": "Download the report as PDF",
-    "save": "Save as PDF",
-    "failed": "We couldn't create the PDF. Please try again."
+    "save": "Save as PDF"
   },
   "overview": {
-    "title": "Values overview",
-    "value": "Value",
-    "score": "Score",
-    "explanation": "Explanation",
-    "not_available": "N/A",
     "status": {
       "aligned": "Aligned",
       "under": "Needs attention",
@@ -29,10 +19,6 @@
     }
   },
   "insight": {
-    "values_without_goals": {
-      "title": "Values without goals",
-      "body": "A goal for each value helps you act on what matters. Or maybe a value isn't that important after all?"
-    },
     "too_many_ongoing": {
       "title": "Too many ongoing goals",
       "body": "Many goals without a deadline spread your energy thin. Pick a few to focus on, or give them deadlines."
@@ -40,14 +26,6 @@
     "many_low_priority_values": {
       "title": "Most of your values have low importance",
       "body": "When most values feel unimportant, it's hard to know where to focus. Review them and keep the ones that matter."
-    },
-    "overdue_goals": {
-      "title": "Overdue goals",
-      "body": "Deadlines keep you moving. If plans changed, move the deadline so it still helps you."
-    },
-    "goals_without_targets": {
-      "title": "Goals without clear targets",
-      "body": "Clear targets make progress easy to see. Add a minimum, a target and a stretch."
     },
     "many_high_priority_goals": {
       "title": "More than half of your goals are high priority",
