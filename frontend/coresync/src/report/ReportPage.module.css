@@ -106,7 +106,7 @@
 .stepButtons {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: var(--cs-space-1);
+  gap: var(--cs-space-2);
 }
 
 /* Value cards (I-02.10): importance vs. effort bars, status chip (icon + text + colour), weekly sparkline. */
@@ -307,7 +307,7 @@
 .toolbar {
   display: flex;
   justify-content: flex-end;
-  gap: var(--cs-space-1);
+  gap: var(--cs-space-2);
 }
 
 /* Print / Save as PDF (I-02.15): one column, no buttons, cards never split across pages; colours are light

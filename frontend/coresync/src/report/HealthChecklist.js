@@ -55,7 +55,7 @@ const HealthChecklist = memo(function HealthChecklist({ problems = [], goals = [
                   <Icon name="warning" className="me-1 text-muted" />
                   <Link to={`/app/goals/${row.goal._id}`}>{row.goal.title}</Link>: {text}
                 </span>
-                <span className={styles.stepButtons}>
+                <span className={`${styles.stepButtons} cs-gap`}>
                   <Link className="btn btn-primary btn-sm" to={`/app/goals/${row.goal._id}${fix.search}`}
                     aria-label={`${t(fix.labelKey)}: ${row.goal.title}`}>{t(fix.labelKey)}</Link>
                   {row.code === 'GOALS_OVERDUE' && (

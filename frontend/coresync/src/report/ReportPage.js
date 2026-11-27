@@ -112,7 +112,7 @@ function NextSteps({ insights, onHide }) {
             return (
               <li key={insight.code} className={styles.step}>
                 <span className={styles.stepText}>{text}</span>
-                <span className={styles.stepButtons}>
+                <span className={`${styles.stepButtons} cs-gap`}>
                   <Link className="btn btn-primary btn-sm" to={cta.to}>{t(cta.labelKey)}</Link>
                   <button type="button" className="btn btn-link btn-sm" aria-label={t('page.hide_named', { text })}
                     onClick={() => onHide(insight)}>{t('page.hide')}</button>
@@ -217,7 +217,7 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
   }
   return (
     <div className={styles.page} ref={pageRef}>
-      <div className={`${styles.toolbar} ${styles.wide}`}>
+      <div className={`${styles.toolbar} ${styles.wide} cs-gap`}>
         <Link className="btn btn-outline-secondary btn-sm" to="/app/review">
           <Icon name="calendar-check" className="me-1" />{t('review.link')}
         </Link>

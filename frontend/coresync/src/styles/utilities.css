@@ -56,3 +56,14 @@ span.lnk:hover {
   overflow-wrap: anywhere;
   hyphens: auto;
 }
+
+/* B-003: buttons side by side are always 8 px apart. Containers that space their children themselves (Bootstrap
+   gap-* utilities, button and input groups, modal footers, flex rows with `gap`) are left alone. Wrapped rows: the
+   container's row-gap (or margin-bottom on the buttons) handles vertical spacing. */
+:where(.btn) + :where(.btn) {
+  margin-inline-start: var(--cs-space-2);
+}
+
+:where([class*="gap-"], .btn-group, .btn-group-vertical, .input-group, .modal-footer, .cs-gap) > .btn + .btn {
+  margin-inline-start: 0;
+}

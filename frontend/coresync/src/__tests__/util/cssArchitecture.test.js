@@ -39,4 +39,11 @@ describe('CSS architecture (I-09.07)', () => {
     expect(css).not.toMatch(/\.canvas:before/);
     expect(css).toMatch(/\.canvas \{[^}]*background: var\(--cs-bg\);[^}]*color: var\(--cs-text\);/);
   });
+
+  test('[B-003] adjacent buttons are 8 px apart, except where the container already spaces them', () => {
+    const css = read('src/styles/utilities.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css).toMatch(/:where\(\.btn\) \+ :where\(\.btn\) \{\s*margin-inline-start: var\(--cs-space-2\);/);
+    expect(css).toMatch(/:where\(\[class\*="gap-"\], \.btn-group[^)]*\.modal-footer, \.cs-gap\) > \.btn \+ \.btn \{\s*margin-inline-start: 0;/);
+    expect(read('src/styles/tokens.css')).toMatch(/--cs-space-2: 0\.5rem;/);    // 8 px
+  });
 });

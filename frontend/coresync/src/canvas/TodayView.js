@@ -63,7 +63,7 @@ function DueAction({ action, goalTitle, onCheckIn, readOnly = false }) {
         {action.summary}
         {goalTitle && <small className="d-block text-muted">{goalTitle}</small>}
       </span>
-      <span className={styles.buttons}>
+      <span className={`${styles.buttons} cs-gap`}>
         <Button variant="success" aria-label={t('today.done_named', { summary: action.summary })} disabled={readOnly}
           onClick={() => onCheckIn(action, 'done')}><Icon name="checkmark" className="me-1" />{t('today.done')}</Button>
         <Button variant="outline-secondary" aria-label={t('today.skip_named', { summary: action.summary })} disabled={readOnly}

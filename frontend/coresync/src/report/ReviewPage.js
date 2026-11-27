@@ -143,7 +143,7 @@ const ReviewPage = memo(function ReviewPage({ goals = [], values = [], updateGoa
                 <span className={styles.stepText}>
                   <Link to={`/app/goals/${goal._id}`}>{goal.title}</Link>: {t('review.overdue.since', { date: formatDisplayDate(goal.deadline) })}
                 </span>
-                <span className={styles.stepButtons}>
+                <span className={`${styles.stepButtons} cs-gap`}>
                   <button type="button" className="btn btn-primary btn-sm" onClick={() => achieve(goal)}
                     aria-label={`${t('checklist.achieve')}: ${goal.title}`}>{t('checklist.achieve')}</button>
                   <Link className="btn btn-outline-secondary btn-sm" to={`/app/goals/${goal._id}?edit=deadline`}
@@ -162,7 +162,7 @@ const ReviewPage = memo(function ReviewPage({ goals = [], values = [], updateGoa
               {missed.map((item) => (
                 <li key={`${item.action_id}-${item.date}`} className={styles.step}>
                   <span className={styles.stepText}>{t('review.missed.item', { summary: item.summary, date: formatDisplayDate(item.date) })}</span>
-                  <span className={styles.stepButtons}>
+                  <span className={`${styles.stepButtons} cs-gap`}>
                     <button type="button" className="btn btn-success btn-sm" onClick={() => checkIn([item], 'done')}
                       aria-label={t('review.missed.done_named', { summary: item.summary, date: formatDisplayDate(item.date) })}>{t('review.missed.done')}</button>
                     <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => checkIn([item], 'skipped')}
