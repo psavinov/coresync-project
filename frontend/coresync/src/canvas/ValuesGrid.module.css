@@ -99,3 +99,9 @@
   padding: var(--cs-space-5) var(--cs-space-3);
   text-align: center;
 }
+
+/* Drag-and-drop reorder (I-04.10): where the dragged card will land. */
+.dropTarget {
+  outline: 2px dashed var(--cs-primary);
+  outline-offset: 2px;
+}

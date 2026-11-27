@@ -1,12 +1,14 @@
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
-import { addValueAPICall, archiveValueAPICall, getValuesAPICall, restoreValueAPICall, updateValueAPICall } from '../util/api/value.api';
+import { addValueAPICall, archiveValueAPICall, getValuesAPICall, reorderValuesAPICall, restoreValueAPICall, updateValueAPICall } from '../util/api/value.api';
 import { addGoalAPICall, archiveGoalAPICall, getGoalsAPICall, restoreGoalAPICall, updateGoalAPICall } from '../util/api/goal.api';
 import { addActionAPICall, archiveActionAPICall, getActionsAPICall, restoreActionAPICall, updateActionAPICall } from '../util/api/action.api';
 
 const CanvasContext = createContext();
 
-// Values are always shown most important first (FE-14).
-const sortByWeight = (values) => [...values].sort((a, b) => b.weight - a.weight);
+// The user's own order (I-04.10, `position`); values without one (not migrated yet) follow, most important first
+// (FE-14). The API sorts the same way.
+export const sortValues = (values) => [...values].sort((a, b) => (a.position ?? Infinity) - (b.position ?? Infinity)
+  || b.weight - a.weight || String(a.title).localeCompare(String(b.title)));
 
 /** Goal ids under `rootId` (inclusive), following parent_goal_id. */
 const subtreeIds = (goals, rootId) => {
@@ -35,7 +37,7 @@ export const CanvasProvider = ({ children }) => {
   const getValues = useCallback((userId, token, successCallback, errorCallback) => {
     getValuesAPICall(userId, token,
       (response) => {
-        setValues(sortByWeight(response));
+        setValues(sortValues(response));
         successCallback(response);
       },
       (error) => {
@@ -46,7 +48,7 @@ export const CanvasProvider = ({ children }) => {
   const addValue = useCallback((userId, valueData, token, successCallback, errorCallback) => {
     addValueAPICall(userId, valueData, token,
       (response) => {
-        setValues(prevValues => sortByWeight([...prevValues, response]));
+        setValues(prevValues => sortValues([...prevValues, response]));
         successCallback(response);
       },
       (error) => {
@@ -58,7 +60,7 @@ export const CanvasProvider = ({ children }) => {
   const updateValue = useCallback((userId, valueId, valueData, token, successCallback, errorCallback) => {
     updateValueAPICall(userId, valueId, token, valueData,
       (response) => {
-        setValues(prevValues => sortByWeight(prevValues.map(item => (item._id === valueId ? response : item))));
+        setValues(prevValues => sortValues(prevValues.map(item => (item._id === valueId ? response : item))));
         successCallback(response);
       },
       (error) => {
@@ -72,7 +74,7 @@ export const CanvasProvider = ({ children }) => {
   const reload = useCallback((userId, token, done = () => {}, fail = () => {}) => {
     let pending = 3;
     const settle = () => { pending -= 1; if (!pending) done(); };
-    getValuesAPICall(userId, token, (r) => { setValues(sortByWeight(r)); settle(); }, fail);
+    getValuesAPICall(userId, token, (r) => { setValues(sortValues(r)); settle(); }, fail);
     getGoalsAPICall(userId, token, (r) => { setGoals(r); settle(); }, fail);
     getActionsAPICall(userId, token, (r) => { setActions(r); settle(); }, fail);
   }, []);
@@ -194,15 +196,25 @@ const deleteAction = useCallback((userId, actionId, token, successCallback, erro
     (error) => errorCallback(error));
 }, [undoWith]);
 
+  // I-04.10: optimistic; a failure (e.g. STALE_ORDER from another tab) puts the old order back.
+  const reorderValues = useCallback((userId, ids, token, successCallback, errorCallback) => {
+    const before = values;
+    const byId = new Map(before.map((v) => [v._id, v]));
+    setValues(ids.map((id, position) => ({ ...byId.get(id), position })).filter((v) => v._id));
+    reorderValuesAPICall(userId, ids, token,
+      (response) => { setValues(sortValues(response)); successCallback(response); },
+      (error) => { setValues(before); errorCallback(error); });
+  }, [values]);
+
   // Memoize the context value to prevent unnecessary re-renders
   const contextValue = useMemo(() => ({
     values, goals, actions,
-    getValues, addValue, updateValue, deleteValue,
+    getValues, addValue, updateValue, deleteValue, reorderValues,
     getGoals, addGoal, updateGoal, deleteGoal,
     getActions, addAction, updateAction, deleteAction
   }), [
     values, goals, actions,
-    getValues, addValue, updateValue, deleteValue,
+    getValues, addValue, updateValue, deleteValue, reorderValues,
     getGoals, addGoal, updateGoal, deleteGoal,
     getActions, addAction, updateAction, deleteAction
   ]);

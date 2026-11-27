@@ -1,7 +1,8 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import ValuesGrid from '../../canvas/ValuesGrid';
+import ValuesGrid, { moveId } from '../../canvas/ValuesGrid';
+import { sortValues } from '../../context/CanvasContext';
 import { useAuth } from '../../context/AuthContext';
 import FeedbackProvider from '../../components/feedback/FeedbackProvider';
 import { GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
@@ -13,7 +14,7 @@ const HEALTH = { ...VALUE, _id: 'v2', title: 'Health and a very long title that 
 
 function renderGrid(props = {}) {
   const all = { values: [VALUE, HEALTH], goals: [GOAL, { ...GOAL, _id: 'g2' }], updateValue: vi.fn(), deleteValue: vi.fn(),
-    onAddValue: vi.fn(), ...props };
+    reorderValues: vi.fn(), onAddValue: vi.fn(), ...props };
   const utils = render(<MemoryRouter><FeedbackProvider><ValuesGrid {...all} /></FeedbackProvider></MemoryRouter>);
   return { ...utils, props: all };
 }
@@ -69,5 +70,35 @@ describe('ValuesGrid (I-04.07)', () => {
     const { container } = renderGrid();
     await waitFor(() => expect(fetch).toHaveBeenCalled());
     expect(await axeViolations(container)).toEqual([]);
+  });
+
+  test('Move up / down reorders through the menu and announces the new position (I-04.10)', async () => {
+    const { props: { reorderValues } } = renderGrid();
+    reorderValues.mockImplementation((u, ids, tk, ok) => ok([]));
+    const family = within(screen.getAllByRole('listitem')[0]);
+    userEvent.click(family.getByRole('button', { name: 'Actions for Family' }));
+    expect(family.queryByRole('button', { name: 'Move up' })).toBeNull();          // already first
+    userEvent.click(await family.findByRole('button', { name: 'Move down' }));
+    expect(reorderValues).toHaveBeenCalledWith('u1', ['v2', 'v1'], PROFILE.token, expect.any(Function), expect.any(Function));
+    expect(screen.getByRole('status')).toHaveTextContent('Moved Family to position 2 of 2.');
+  });
+
+  test('drag and drop moves a card; a failed save shows an error', async () => {
+    const { props: { reorderValues } } = renderGrid();
+    reorderValues.mockImplementation((u, ids, tk, ok, err) => err({}));
+    const [first, second] = screen.getAllByRole('listitem').filter((li) => li.draggable);
+    const dataTransfer = { setData: vi.fn(), effectAllowed: '' };
+    fireEvent.dragStart(second, { dataTransfer });
+    fireEvent.dragOver(first, { dataTransfer });
+    fireEvent.drop(first, { dataTransfer });
+    expect(reorderValues.mock.calls[0][1]).toEqual(['v2', 'v1']);
+    await waitFor(() => expect(screen.getByText("We couldn't save the new order. Please try again.")).toBeInTheDocument());
+  });
+
+  test('order helpers: position first, then importance', () => {
+    expect(moveId(['a', 'b', 'c'], 0, 2)).toEqual(['b', 'c', 'a']);
+    expect(moveId(['a', 'b', 'c'], 2, -5)).toEqual(['c', 'a', 'b']);
+    expect(sortValues([{ _id: 'x', weight: 5, title: 'X' }, { _id: 'y', weight: 1, position: 0, title: 'Y' },
+      { _id: 'z', weight: 1, position: 1, title: 'Z' }]).map((v) => v._id)).toEqual(['y', 'z', 'x']);
   });
 });

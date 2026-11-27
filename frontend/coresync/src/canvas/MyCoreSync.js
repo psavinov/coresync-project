@@ -40,7 +40,7 @@ const MyCoreSync = memo(function MyCoreSync({
 
   const {
     values, goals, actions,
-    getValues, addValue, updateValue, deleteValue,
+    getValues, addValue, updateValue, deleteValue, reorderValues,
     getGoals, addGoal, updateGoal, deleteGoal,
     getActions, addAction, updateAction, deleteAction
   } = useCanvas();
@@ -93,7 +93,7 @@ const MyCoreSync = memo(function MyCoreSync({
         )}
 
         {!routedValueId && grid && (
-          <ValuesGrid values={values} goals={goals} updateValue={updateValue} deleteValue={deleteValue}
+          <ValuesGrid values={values} goals={goals} updateValue={updateValue} deleteValue={deleteValue} reorderValues={reorderValues}
             onAddValue={() => onAdd && onAdd('value')} />
         )}
 

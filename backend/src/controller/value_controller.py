@@ -31,6 +31,36 @@ def title_taken(user_id, title, exclude_id=None):
     return get_db().values.count_documents(query) > 0
 
 
+ORDER = [("position", 1), ("weight", -1), ("title", 1)]
+MAX_REORDER = 200
+
+
+def next_position(user_id):
+    last = get_db().values.find_one({"user_id": user_id, "position": {"$ne": None}}, {"position": 1},
+                                    sort=[("position", -1)])
+    return (last["position"] + 1) if last else 0
+
+
+@bp.route("/users/<user_id>/values/order", methods=["PUT"])
+@returns_json
+@token_required
+def reorder_values(user_id):
+    """I-04.10: `{"ids": [value ids in the new order]}` → positions 0…n-1, identical on every device. The ids must be
+    exactly the user's active values (so a stale list from another tab is refused, not half-applied)."""
+    ids = json_body().get("ids")
+    if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids) or len(ids) > MAX_REORDER \
+            or len(set(ids)) != len(ids):
+        return error(400, "`ids` must list each value once.", code="VALIDATION_ERROR",
+                     fields=[{"field": "ids", "rule": "unique_list"}])
+    active = {v["_id"] for v in get_db().values.find({"user_id": user_id, **ACTIVE}, {"_id": 1})}
+    if set(ids) != active:
+        return error(409, "Your values changed; reload and try again.", code="STALE_ORDER")
+    for position, value_id in enumerate(ids):
+        get_db().values.update_one({"_id": value_id, "user_id": user_id}, {"$set": {"position": position}})
+    values = get_db().values.find({"user_id": user_id, **ACTIVE}).sort(ORDER)
+    return json.dumps(list(values), default=custom_json_util)
+
+
 @bp.route("/users/<user_id>/values", methods=["POST"])
 @returns_json
 @token_required
@@ -43,6 +73,8 @@ def create_value(user_id):
         return error(400, DUPLICATE_TITLE, code="DUPLICATE_TITLE")
     value_bson = value.to_bson()
     value_bson["_id"] = value.id
+    value_bson["position"] = next_position(user_id)                       # I-04.10: new values go last
+    value.position = value_bson["position"]
 
     get_db().values.insert_one(value_bson)
     track("value_created", {"value_id": value.id, "from_template": not value.custom}, user_id=user_id)
@@ -96,7 +128,7 @@ def delete_value(user_id, value_id):
 @returns_json
 @token_required
 def get_values(user_id):
-    values = get_db().values.find(list_query(user_id))  # archived ones only with ?archived=true
+    values = get_db().values.find(list_query(user_id)).sort(ORDER)  # archived ones only with ?archived=true; I-04.10
 
     return json.dumps(list(values), default=custom_json_util)
 

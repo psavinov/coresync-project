@@ -34,3 +34,8 @@ export function getValueCatalogueAPICall(lang, query, successCallback, errorCall
     successCallback, errorCallback,
   );
 }
+
+/** The user's own value order (I-04.10): every active value id, first to last. 409 STALE_ORDER if the set changed. */
+export function reorderValuesAPICall(userId, ids, token, successCallback, errorCallback) {
+  return withCallbacks(request('PUT', `/users/${userId}/values/order`, { token, body: { ids } }), successCallback, errorCallback);
+}

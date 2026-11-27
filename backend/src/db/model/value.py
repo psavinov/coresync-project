@@ -19,6 +19,7 @@ class Value(BaseMongoModel):
     last_modified_date: datetime = Field(default_factory=utcnow)
     archived_at: Optional[datetime] = None  # I-04.05: set while archived; purged 30 days later
     template_key: Optional[TemplateKey] = None  # I-03.05: the suggestion template it came from (null = own wording)
+    position: Optional[int] = Field(default=None, ge=0)   # I-04.10: the user's own order (0 first); set by the API
 
     class Config:
         populate_by_name = True

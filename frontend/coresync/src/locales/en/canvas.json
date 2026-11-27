@@ -163,7 +163,11 @@
     "follow_through": "This week: {{done}} of {{expected}} done ({{percent}})",
     "follow_through_none": "Nothing planned this week",
     "menu": "Actions for {{title}}",
-    "open": "Open"
+    "open": "Open",
+    "move_up": "Move up",
+    "move_down": "Move down",
+    "moved": "Moved {{title}} to position {{position}} of {{count}}.",
+    "move_failed": "We couldn't save the new order. Please try again."
   },
   "tree": {
     "title": "Goals for {{title}}",

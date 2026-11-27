@@ -33,11 +33,23 @@ function followThroughText(counts, t) {
     percent: formatPercent(counts.done / counts.expected) });
 }
 
-const ValueGridCard = memo(function ValueGridCard({ value, goalsCount, followThrough, onEdit, onDelete }) {
+/** `ids` with the item at `from` moved to `to` (both clamped). */
+export function moveId(ids, from, to) {
+  const next = [...ids];
+  const [item] = next.splice(from, 1);
+  next.splice(Math.max(0, Math.min(to, next.length)), 0, item);
+  return next;
+}
+
+const ValueGridCard = memo(function ValueGridCard({ value, index, count, goalsCount, followThrough, onEdit, onDelete, onMove, drag }) {
   const { t } = useTranslation('canvas');
   const { resolved: theme } = useTheme();
   return (
-    <li className={styles.card} style={valueColorVars(value.color, theme)}>
+    // Dragging is a mouse-only extra; Move up / down in the menu is the keyboard and touch path (WCAG 2.5.7).
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
+    <li className={`${styles.card} ${drag.over === index ? styles.dropTarget : ''}`} style={valueColorVars(value.color, theme)}
+      draggable={count > 1} onDragStart={(event) => drag.start(event, index)} onDragOver={(event) => drag.over_(event, index)}
+      onDragLeave={() => drag.leave(index)} onDrop={(event) => drag.drop(event, index)} onDragEnd={drag.end}>
       <div className={styles.header}>
         <h2 className={styles.title} title={value.title}>
           <Link className={styles.titleLink} to={`/app/values/${value._id}`}>{value.title}</Link>
@@ -50,6 +62,8 @@ const ValueGridCard = memo(function ValueGridCard({ value, goalsCount, followThr
           <Dropdown.Menu>
             <Dropdown.Item as={Link} to={`/app/values/${value._id}`}>{t('grid.open')}</Dropdown.Item>
             <Dropdown.Item as="button" onClick={() => onEdit(value)}>{t('value.card.edit')}</Dropdown.Item>
+            {index > 0 && <Dropdown.Item as="button" onClick={() => onMove(index, index - 1)}>{t('grid.move_up')}</Dropdown.Item>}
+            {index < count - 1 && <Dropdown.Item as="button" onClick={() => onMove(index, index + 1)}>{t('grid.move_down')}</Dropdown.Item>}
             <Dropdown.Item as="button" className="text-danger" onClick={() => onDelete(value)}>{t('value.card.delete')}</Dropdown.Item>
           </Dropdown.Menu>
         </Dropdown>
@@ -62,16 +76,20 @@ const ValueGridCard = memo(function ValueGridCard({ value, goalsCount, followThr
 });
 
 /**
- * /app/values (I-04.07): every value as a card in a responsive grid (one column on phones), sorted by importance.
+ * /app/values (I-04.07): every value as a card in a responsive grid (one column on phones), in the user's own order
+ * (I-04.10; most important first until they reorder).
  * Cards show importance, goal count and this week's follow-through; the ⋯ menu is always visible (no hover-only
  * controls). Opening a card goes to the value's page.
  */
-const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, deleteValue, onAddValue }) {
+const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, deleteValue, reorderValues, onAddValue }) {
   const { t } = useTranslation('canvas');
   const { profile } = useAuth();
   const toast = useToast();
   const [editing, setEditing] = useState(null);
   const [followThrough, setFollowThrough] = useState({});
+  const [announcement, setAnnouncement] = useState('');
+  const [dragFrom, setDragFrom] = useState(null);
+  const [dragOver, setDragOver] = useState(null);
   const userId = profile?._id;
   const token = profile?.token;
   const valuesKey = values.map((v) => v._id).join(',');
@@ -86,6 +104,25 @@ const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, delete
     deleteValue(userId, value._id, token, (response, undo) => toast.undoable(t('value.deleted', { title: value.title }), undo),
       (error) => toast.error(error, t('value.delete_failed')));
   }, [deleteValue, userId, token, toast, t]);
+
+  // I-04.10: Move up / down in each card's menu (WCAG 2.5.7: no dragging needed) and drag-and-drop on desktop; the
+  // new position is announced. The order is saved for the account, so every device shows the same.
+  const move = (from, to) => {
+    if (!reorderValues || from === to || to < 0 || to >= values.length) return;
+    const ids = moveId(values.map((v) => v._id), from, to);
+    const moved = values[from];
+    reorderValues(userId, ids, token,
+      () => setAnnouncement(t('grid.moved', { title: moved.title, position: to + 1, count: values.length })),
+      (error) => toast.error(error, t('grid.move_failed')));
+  };
+  const drag = {
+    over: dragOver,
+    start: (event, index) => { setDragFrom(index); event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', String(index)); },
+    over_: (event, index) => { if (dragFrom === null) return; event.preventDefault(); if (dragOver !== index) setDragOver(index); },
+    leave: (index) => { if (dragOver === index) setDragOver(null); },
+    drop: (event, index) => { event.preventDefault(); if (dragFrom !== null) move(dragFrom, index); setDragFrom(null); setDragOver(null); },
+    end: () => { setDragFrom(null); setDragOver(null); },
+  };
 
   if (!values.length) {
     return (
@@ -102,12 +139,14 @@ const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, delete
         <Button variant="primary" size="sm" onClick={onAddValue}><Icon name="plus" className="me-1" />{t('value.empty_cta')}</Button>
       </div>
       <ul className={styles.grid} aria-label={t('value.count', { count: values.length })}>
-        {values.map((value) => (
-          <ValueGridCard key={value._id} value={value} onEdit={setEditing} onDelete={handleDelete}
+        {values.map((value, index) => (
+          <ValueGridCard key={value._id} value={value} index={index} count={values.length} onMove={move} drag={drag}
+            onEdit={setEditing} onDelete={handleDelete}
             goalsCount={goals.filter((goal) => goal.value_id === value._id).length}
             followThrough={followThrough[value._id]} />
         ))}
       </ul>
+      <p className="visually-hidden" aria-live="polite" role="status">{announcement}</p>
       {editing && (
         <ValueEditor setOpen={() => setEditing(null)} selectedValue={editing} updateValue={updateValue}
           currentValues={[]} setSelectedValue={() => {}} />
