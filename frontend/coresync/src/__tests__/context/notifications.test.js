@@ -50,6 +50,18 @@ describe('SSE parser and client (I-08.13)', () => {
     expect(events).toEqual([{ event: 'unread.count', data: { unread: 2 } }]);
   });
 
+  test('uses REACT_APP_EVENTS_SERVER for the stream when set (B-012)', async () => {
+    vi.stubEnv('REACT_APP_EVENTS_SERVER', 'http://events.test');
+    try {
+      const { response } = streamResponse([]);
+      fetch.mockReturnValueOnce(response);
+      await openEventStream({ token: 't', onEvent: () => {} });
+      expect(fetch.mock.calls[0][0]).toBe('http://events.test/events/stream');
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   test('backoff grows from 1 s to 30 s with jitter', () => {
     expect(backoffDelay(0, () => 1)).toBe(1000);
     expect(backoffDelay(0, () => 0)).toBe(500);

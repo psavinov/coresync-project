@@ -10,10 +10,13 @@ COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
 ARG REACT_APP_CORESYNC_SERVER=""
+# Optional: address of the events service for /events/* (B-012); empty = same as the API.
+ARG REACT_APP_EVENTS_SERVER=""
 ARG REACT_APP_GOOGLE_CLIENT_ID=""
 # Release id sent with client error reports (I-12.12), e.g. the git sha.
 ARG VITE_RELEASE=""
 ENV REACT_APP_CORESYNC_SERVER=$REACT_APP_CORESYNC_SERVER \
+    REACT_APP_EVENTS_SERVER=$REACT_APP_EVENTS_SERVER \
     REACT_APP_GOOGLE_CLIENT_ID=$REACT_APP_GOOGLE_CLIENT_ID \
     VITE_RELEASE=$VITE_RELEASE
 RUN npm run build

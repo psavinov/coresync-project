@@ -35,6 +35,16 @@ export class SSEParser {
   }
 }
 
+/**
+ * Where `/events/*` lives. Production serves it behind the same reverse proxy as the API (I-08.19), so this
+ * defaults to the API address. Local builds against docker compose set REACT_APP_EVENTS_SERVER to the events
+ * service (:8001): the compose API runs a small gunicorn thread pool, and long-lived streams would use it up (B-012).
+ */
+export function eventsUrl(path) {
+  const base = import.meta.env.REACT_APP_EVENTS_SERVER;
+  return base ? `${base}${path}` : apiUrl(path);
+}
+
 export class StreamError extends Error {
   constructor(message, status = 0) { super(message); this.status = status; }
 }
@@ -46,7 +56,7 @@ export class StreamError extends Error {
 export async function openEventStream({ path = '/events/stream', token, lastEventId, signal, onEvent }) {
   const headers = { Accept: 'text/event-stream', Authorization: `Bearer ${token}` };
   if (lastEventId) headers['Last-Event-ID'] = lastEventId;
-  const response = await fetch(apiUrl(path), { headers, signal, credentials: 'include', cache: 'no-store' });
+  const response = await fetch(eventsUrl(path), { headers, signal, credentials: 'include', cache: 'no-store' });
   if (!response.ok) throw new StreamError(`stream failed (HTTP ${response.status})`, response.status);
   if (!response.body || typeof response.body.getReader !== 'function') {
     const error = new StreamError('streaming not supported');
