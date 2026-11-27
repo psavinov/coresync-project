@@ -4,15 +4,18 @@ import { useTranslation } from 'react-i18next';
 import Icon from './common/Icon';
 import styles from './ProfileBar.module.css';
 
-// react-bootstrap positions the menu itself; `fixed` keeps it visible under the fixed header (FE-14).
-const POPPER_CONFIG = { strategy: 'fixed' };
+// B-007: default (absolute) positioning, so the first open is placed like every later one — the old
+// `strategy: 'fixed'` measured the still-hidden menu and put it near the top-left corner on the first click. The header
+// is fixed itself, so the menu stays under it when the page scrolls. No flip: in the short mobile nav panel Popper
+// would otherwise open the menu upwards, over the nav links.
+export const POPPER_CONFIG = { modifiers: [{ name: 'flip', enabled: false }] };
 
 function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings }) {
   const { profile, logout } = useAuth();
   const { t } = useTranslation('auth');
 
   return (
-    <Dropdown className="mobile-personal-menu personal-menu">
+    <Dropdown className="mobile-personal-menu personal-menu" align="end">
       <Dropdown.Toggle variant="" id="dropdown-basic" className={`ms-4 ${styles.profileBar} border-0`}>
         <Icon name="user" className="d-inline" />
         <div className="d-inline ms-1">{profile.name}</div>
