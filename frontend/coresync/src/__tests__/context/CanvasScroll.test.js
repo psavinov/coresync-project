@@ -156,7 +156,7 @@ describe('ScrollContext', () => {
     document.body.appendChild(el);
     const { result } = setupScroll();
     act(() => result.current.scrollToElement('about'));
-    expect(el.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'end' });
+    expect(el.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });   // B-002: the section's top
     expect(result.current.scrollRef).toBe(el);
     el.remove();
   });

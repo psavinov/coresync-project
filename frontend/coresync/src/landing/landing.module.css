@@ -24,12 +24,6 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .main {
-    background-attachment: fixed;
-  }
-}
-
 .main:before {
   content: "";
   background: var(--cs-overlay);
@@ -115,6 +109,13 @@
   text-align: center;
   padding-bottom: 40px;
   color: var(--cs-text-muted);
+}
+
+/* B-002: section tops land below the fixed header (70 px when scrolled) when navigated to. */
+.main,
+.about,
+.contact {
+  scroll-margin-top: 70px;
 }
 
 .about {

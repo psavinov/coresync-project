@@ -48,7 +48,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   const openSettings = !onOpenSettings && localOpenSettings;
 
   const [mobileNavBar, setMobileNavBar] = useState(false);
-  const [activeSection, setActiveSection] = useState(window.location.hash || sectionToOpen || 'main');
+  const [activeSection, setActiveSection] = useState(window.location.hash.replace(/^#/, '') || sectionToOpen || 'main');
   const [openLogin, setOpenLogin] = useState(false);
   const [openSignup, setOpenSignup] = useState(false);
   // I-08.15: the bell is the notification inbox; the count is live over SSE (NotificationsProvider).
@@ -108,34 +108,33 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
     }
   }), [live]);
 
-  // Effect to scroll to active section
+  // B-002: a link with #about / #contact opens at that section, once.
   useEffect(() => {
-    if (activeSection) {
-      scrollToElement(activeSection);
-    }
-  }, [activeSection, scrollToElement]);
+    const hash = window.location.hash.replace(/^#/, '');
+    if (hash) scrollToElement(hash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  // Effect to update active section based on scroll position
+  // The section in view (from ScrollHandler) only moves the highlight; it never scrolls the page (B-002: that loop
+  // fought the user's own scrolling).
   useEffect(() => {
-    if (scrollRef) {
-      const newSection = scrollRef.getAttribute("id") || "main";
-      if (newSection !== activeSection) {
-        setActiveSection(newSection);
-      }
+    if (scrollRef) setActiveSection(scrollRef.getAttribute('id') || 'main');
+  }, [scrollRef]);
 
-      // Clear target ref after a delay
-      const timeoutId = setTimeout(() => setTargetRef(null), 1000);
-      return () => clearTimeout(timeoutId);
-    }
-  }, [scrollRef, setTargetRef, activeSection]);
-
+  // Explicit navigation: highlight and scroll there. While the smooth scroll runs, ScrollHandler doesn't
+  // re-highlight the sections passed on the way (targetRef).
+  const scrollTimer = useRef(null);
   const scrollToRef = useCallback((section) => {
     if (openCanvas) {
       setOpenCanvas(false);
     }
     setTargetRef(section);
     setActiveSection(section);
-  }, [openCanvas, setOpenCanvas, setTargetRef]);
+    scrollToElement(section);
+    clearTimeout(scrollTimer.current);
+    scrollTimer.current = setTimeout(() => setTargetRef(null), 1000);
+  }, [openCanvas, setOpenCanvas, setTargetRef, scrollToElement]);
+  useEffect(() => () => clearTimeout(scrollTimer.current), []);
 
   const handleMenuClick = useCallback((clickHandler, closeNavBar) => {
     clickHandler();

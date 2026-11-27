@@ -7,12 +7,21 @@ export const ScrollProvider = ({ children }) => {
   const [scrollRef, setScrollRef] = useState(null);
   const [targetRef, setTargetRef] = useState(null);
 
-  const scrollToElement = useCallback((id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: scrollBehavior(), block: 'end' });
-      setScrollRef(element);
+  /**
+   * Scroll a section's top into view (below the fixed header: sections set `scroll-margin-top`). Called only for
+   * an explicit navigation (header link, initial #hash); the scroll position itself only moves the highlight (B-002).
+   * If the section isn't rendered yet (coming from /app to the landing page), retry for a few frames.
+   */
+  const scrollToElement = useCallback((id, attempts = 30) => {
+    const element = id ? document.getElementById(String(id).replace(/^#/, '')) : null;
+    if (!element) {
+      if (attempts > 0 && typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(() => scrollToElement(id, attempts - 1));
+      }
+      return;
     }
+    element.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+    setScrollRef(element);
   }, []);
 
   // Memoize the context value to prevent unnecessary re-renders
