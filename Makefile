@@ -10,13 +10,13 @@ PY := backend/.venv/bin/python
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse
+.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock
 
 check: lockfiles backend frontend security budget
 	@echo "✔ make check passed"
 
 install:
-	cd backend && python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+	cd backend && python3 -m venv .venv && .venv/bin/pip install --require-hashes -r requirements-dev.lock
 	cd $(FE) && npm ci
 
 lockfiles:
@@ -25,6 +25,7 @@ lockfiles:
 	  if (x:=l.split("#")[0].strip()) and not x.startswith("-r ") and not re.fullmatch(r"[A-Za-z0-9_.\[\],-]+==\S+",x)]; \
 	  print("\n".join(bad)) or sys.exit(1) if bad else None' backend/requirements.txt backend/requirements-dev.txt \
 	  || { echo "✘ every Python requirement must be pinned with =="; exit 1; }
+	@$(PY) backend/scripts/check_locks.py backend   # hashed .lock files match the pins (I-12.16)
 
 backend:
 	cd backend && .venv/bin/ruff check src test
@@ -38,7 +39,7 @@ frontend:
 	cd $(FE) && npm run -s check:contrast
 
 security: gitleaks
-	cd backend && .venv/bin/pip-audit -r requirements.txt
+	cd backend && .venv/bin/pip-audit -r requirements.lock --require-hashes --disable-pip   # full transitive set (I-12.16)
 	cd backend && .venv/bin/bandit -q -r src -x src/frontend -lll
 	cd $(FE) && npm run -s audit
 
@@ -53,6 +54,11 @@ endif
 
 budget:
 	cd $(FE) && npm run -s build     # postbuild: CSS / font / initial-JS budgets (I-04.26) + no pseudo-locale
+
+# I-12.16: regenerate the hashed Python lockfiles after changing backend/requirements*.txt (needs PyPI).
+lock:
+	cd backend && .venv/bin/pip-compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements.lock requirements.txt
+	cd backend && .venv/bin/pip-compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements-dev.lock requirements-dev.txt
 
 # I-04.26: Lighthouse on the production preview (needs local Chrome; not part of `make check`).
 lighthouse:

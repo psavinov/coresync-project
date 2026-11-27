@@ -7,9 +7,10 @@
 FROM python:3.12-slim AS build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /build
-COPY requirements.txt .
+# I-12.16: the exact, hashed dependency set (requirements.lock is generated from requirements.txt by `make lock`).
+COPY requirements.lock .
 RUN python -m venv /opt/venv \
- && /opt/venv/bin/pip install -r requirements.txt
+ && /opt/venv/bin/pip install --require-hashes -r requirements.lock
 
 FROM python:3.12-slim AS runtime
 # tzdata: zoneinfo needs the system database for user timezones.
