@@ -227,7 +227,10 @@
     "back": "Back to {{title}}",
     "sub_goals": "Sub-goals",
     "no_sub_goals": "No sub-goals yet.",
-    "action_menu": "Options for \"{{summary}}\""
+    "action_menu": "Options for \"{{summary}}\"",
+    "move_to": "Move to {{level}}",
+    "moved": "Moved \"{{summary}}\" to {{level}}.",
+    "move_failed": "We couldn't move the action. Please try again."
   },
   "reminder": {
     "pause": "Skip today's reminder",

@@ -178,3 +178,19 @@ def test_notifications_one_off_earlier_today_still_listed(client, db, headers):
     db.actions.insert_one(action_doc(_id="morning", start_date=datetime.datetime(2024, 5, 10, 8),
                                      end_date=datetime.datetime(2024, 5, 10, 9)))
     assert [a["_id"] for a in body(client.get("/users/u1/notifications", headers=headers))] == ["morning"]
+
+
+def test_moving_an_action_to_another_target_level_keeps_its_check_ins(client, db, headers):
+    """I-04.13: `type` can change (min | mid | max); logs are keyed by action, so history stays."""
+    from helpers import action_doc
+    db.actions.insert_one(action_doc(_id="mv1", type="min"))
+    db.action_logs.insert_one({"_id": "lmv", "user_id": "u1", "action_id": "mv1", "goal_id": "g1", "value_id": "v1",
+                               "occurrence_date": "2024-05-10", "status": "done"})
+    resp = client.patch("/users/u1/actions/mv1", headers=headers, json={"type": "max"})
+    assert resp.status_code == 200 and resp.get_json()["type"] == "max"
+    assert db.actions.find_one({"_id": "mv1"})["type"] == "max"
+    assert db.action_logs.count_documents({"action_id": "mv1"}) == 1
+    change = db.entity_changes.find_one({"entity_id": "mv1", "field": "type"})
+    assert change["old"] == "min" and change["new"] == "max"
+    assert client.patch("/users/u1/actions/mv1", headers=headers, json={"type": "huge"}).status_code == 400
+    assert client.patch("/users/u1/actions/mv1", headers=headers, json={"type": None}).status_code == 400

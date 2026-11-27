@@ -178,6 +178,19 @@ describe('GoalDetail (I-04.09)', () => {
     await waitFor(() => expect(notificationApi.setNotificationModeAPICall).toHaveBeenLastCalledWith('u1', 'a1', 2, PROFILE.token, expect.any(Function), expect.any(Function)));
   });
 
+  test('an action moves to another target level from its menu (I-04.13)', async () => {
+    const { updateAction } = renderDetail();
+    updateAction.mockImplementation((u, id, data, tk, ok) => ok({}));
+    const menu = openMenu('Call mom');
+    expect(menu.queryByRole('button', { name: 'Move to Minimum' })).toBeNull();       // it's already there
+    userEvent.click(await menu.findByRole('button', { name: 'Move to Stretch' }));
+    expect(updateAction).toHaveBeenCalledWith('u1', 'a1', { type: 'max' }, PROFILE.token, expect.any(Function), expect.any(Function));
+    expect(await screen.findByText('Moved "Call mom" to Stretch.')).toBeInTheDocument();
+    updateAction.mockImplementation((u, id, data, tk, ok, err) => err({}));
+    userEvent.click(await openMenu('Visit').findByRole('button', { name: 'Move to Target' }));
+    expect(await screen.findByText("We couldn't move the action. Please try again.")).toBeInTheDocument();
+  });
+
   test('deep links from the report open the right editor (I-02.11)', async () => {
     const { unmount } = renderDetail(GOAL, vi.fn(), {}, '?edit=targets');
     expect(await screen.findByPlaceholderText("The least you'd be happy with…")).toBeVisible();

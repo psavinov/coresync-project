@@ -67,7 +67,7 @@ function Schedule({ action }) {
 }
 
 /** Per-action menu: edit, delete (with Undo), and the reminder controls that left the bell in I-08.15. */
-function ActionMenu({ action, onEdit, onDelete, onPause, onStop }) {
+function ActionMenu({ action, onEdit, onDelete, onPause, onStop, onMove }) {
   const { t } = useTranslation('canvas');
   const { t: tc } = useTranslation();
   return (
@@ -77,6 +77,11 @@ function ActionMenu({ action, onEdit, onDelete, onPause, onStop }) {
       </Dropdown.Toggle>
       <Dropdown.Menu>
         <Dropdown.Item as="button" onClick={() => onEdit(action)}>{tc('action.edit')}</Dropdown.Item>
+        {LEVELS.filter((level) => level !== action.type).map((level) => (
+          <Dropdown.Item key={level} as="button" onClick={() => onMove(action, level)}>
+            {t('detail.move_to', { level: t(`target.${level}`) })}
+          </Dropdown.Item>
+        ))}
         {action.notify && (
           <>
             <Dropdown.Item as="button" onClick={() => onPause(action)}>{t('reminder.pause')}</Dropdown.Item>
@@ -164,6 +169,13 @@ const GoalDetail = memo(function GoalDetail({
       (error) => toast.error(error, t('action.delete_failed')));
   };
 
+  // I-04.13: same action, another target level; its check-ins stay (they're keyed by the action).
+  const moveAction = (action, level) => {
+    updateAction(userId, action._id, { type: level }, token,
+      () => toast.success(t('detail.moved', { summary: action.summary, level: t(`target.${level}`) })),
+      (error) => toast.error(error, t('detail.move_failed')));
+  };
+
   const pauseReminder = (action) => {
     setNotificationModeAPICall(userId, action._id, 1, token,
       () => toast.success(t('reminder.paused', { summary: action.summary })),
@@ -236,7 +248,7 @@ const GoalDetail = memo(function GoalDetail({
                       <li key={action._id} className="mb-2">
                         <span className="d-flex align-items-start gap-1">
                           <span className={styles.stepText}>{action.summary}</span>
-                          <ActionMenu action={action} onDelete={removeAction} onPause={pauseReminder} onStop={stopReminder}
+                          <ActionMenu action={action} onDelete={removeAction} onPause={pauseReminder} onStop={stopReminder} onMove={moveAction}
                             onEdit={(item) => setEditor({ kind: 'action', type: level, action: item })} />
                         </span>
                         <small className="text-muted d-block"><Schedule action={action} /></small>

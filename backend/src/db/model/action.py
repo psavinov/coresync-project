@@ -45,11 +45,12 @@ class Action(BaseMongoModel):
 
 
 class ActionUpdate(BaseMongoModel):
-    NON_NULLABLE = frozenset({"summary", "repeat", "notify"})
+    NON_NULLABLE = frozenset({"summary", "repeat", "notify", "type"})
 
     summary: Optional[LongText] = Field(default=None, min_length=1)
     repeat: Optional[bool] = None
     notify: Optional[bool] = None
+    type: Optional[ActionType] = None   # I-04.13: move the action to another target level (min | mid | max)
     start_date: Optional[datetime] = None
     end_date: Optional[datetime] = None
     repeat_rule: Optional[RepeatRule] = None
