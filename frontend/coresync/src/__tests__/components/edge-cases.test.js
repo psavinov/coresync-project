@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event';
 import Main from '../../components/Main';
 import Signup from '../../components/Signup';
 import Settings from '../../components/Settings';
-import CanvasToolbar from '../../canvas/CanvasToolbar';
 import { useAuth } from '../../context/AuthContext';
 import * as valueApi from '../../util/api/value.api';
 import { GOAL, PROFILE, VALUE } from '../../test-utils';
@@ -85,39 +84,5 @@ describe('Settings edge cases', () => {
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     userEvent.click(document.querySelector('.alert .btn-close'));
     expect(screen.queryByText('Profile updated.')).toBeNull();
-  });
-});
-
-describe('CanvasToolbar edge cases', () => {
-  const props = (overrides = {}) => ({
-    selectedValue: VALUE, selectedGoal: null, setOpenGoals: vi.fn(), openGoals: true,
-    setSelectedValue: vi.fn(), setSelectedGoal: vi.fn(), values: [], addValue: vi.fn(),
-    goals: [GOAL], addGoal: vi.fn(), updateGoal: vi.fn(), ...overrides,
-  });
-
-  beforeEach(() => { auth.profile = PROFILE; });
-
-  test('"Add goal" creates a root goal for the selected value', () => {
-    const p = props();
-    render(<CanvasToolbar {...p} />);
-    userEvent.click(screen.getByText('Add ▾'));
-    userEvent.click(screen.getByText('Add goal'));
-    userEvent.type(screen.getByPlaceholderText('Describe your goal…'), 'Root');
-    userEvent.click(screen.getByRole('button', { name: 'Save' }));
-    expect(p.addGoal.mock.calls[0][1]).toEqual(expect.objectContaining({ title: 'Root', value_id: 'v1' }));
-    expect(p.addGoal.mock.calls[0][1]).not.toHaveProperty('parent_goal_id');
-  });
-
-  test('a newly created value becomes selected and goals close', () => {
-    const p = props({ openGoals: false });
-    p.addValue.mockImplementation((u, d, t, ok) => ok({ ...VALUE, _id: 'new' }));
-    render(<CanvasToolbar {...p} />);
-    userEvent.click(screen.getByText('Add ▾'));
-    userEvent.click(screen.getByText('Add value'));
-    userEvent.click(screen.getByText('Add your own'));
-    userEvent.type(screen.getByPlaceholderText('Name your value…'), 'New one');
-    userEvent.click(screen.getByRole('button', { name: 'Save' }));
-    expect(p.setSelectedValue).toHaveBeenCalledWith(expect.objectContaining({ _id: 'new' }));
-    expect(p.setOpenGoals).toHaveBeenCalledWith(false);
   });
 });

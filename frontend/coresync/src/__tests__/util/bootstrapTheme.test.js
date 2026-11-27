@@ -23,10 +23,10 @@ describe('Bootstrap from npm (I-09.05)', () => {
 
   test('Bootstrap is imported selectively (no full bootstrap.scss)', () => {
     expect(SCSS).not.toMatch(/@import\s+"bootstrap\/scss\/bootstrap"/);
-    for (const part of ['reboot', 'buttons', 'forms', 'modal', 'alert', 'accordion', 'tooltip', 'popover', 'spinners']) {
+    for (const part of ['reboot', 'buttons', 'forms', 'modal', 'alert', 'tooltip', 'popover', 'spinners']) {
       expect(SCSS).toContain(`bootstrap/scss/${part}"`);
     }
-    for (const part of ['carousel', 'offcanvas', 'placeholders', 'pagination']) {
+    for (const part of ['carousel', 'offcanvas', 'placeholders', 'pagination', 'accordion', 'breadcrumb', 'card', 'badge']) {
       expect(SCSS).not.toContain(`bootstrap/scss/${part}"`);
     }
   });

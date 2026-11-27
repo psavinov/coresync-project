@@ -73,7 +73,8 @@ describe('EN catalogue files (I-01.02)', () => {
   });
 });
 
-// plans/01 §1.2 "Typos, grammar and clarity fixes": row → [namespace, key, proposed text (or matcher)].
+// plans/01 §1.2 "Typos, grammar and clarity fixes": row → [namespace, key, proposed text (or matcher)]. Rows 16 and 30
+// (missing-target labels, the "Add ▾" menu) went with the legacy goal cards and toolbar (I-04.27).
 const FIXES = {
   1: [['landing', 'contact.intro', 'Questions, ideas or feedback? Get in touch!']],
   2: [['auth', 'signup.have_account', 'Already have an account?']],
@@ -92,9 +93,7 @@ const FIXES = {
   14: [['canvas', 'target.min_help', "The least you'd be happy with."], ['canvas', 'target.mid_help', 'What success looks like.'],
     ['canvas', 'target.max_help', 'Your best-case result.']],
   15: [['canvas', 'goal.editor.help', 'Describe your goal in a few words.']],
-  16: [['canvas', 'goal.card.target_missing.min', 'No minimum yet'], ['canvas', 'goal.card.target_missing.mid', 'No target yet'],
-    ['canvas', 'goal.card.target_missing.max', 'No stretch yet'], ['canvas', 'goal.card.target_add', 'Add']],
-  17: [['canvas', 'goal.card.add_action', 'Add action'], ['canvas', 'goal.card.show_actions_other', 'Show actions ({{count}})']],
+  17: [['canvas', 'goal.card.add_action', 'Add action']],
   18: [['canvas', 'goal.empty', 'No goals here yet. Create your first one!']],
   19: [['canvas', 'value.empty', 'You have no values yet. Adding one is a great start!']],
   20: [['report', 'insight.many_high_priority_goals.title', 'More than half of your goals are high priority']],
@@ -107,7 +106,6 @@ const FIXES = {
   27: [['settings', 'general.news', 'Send me CoreSync news'], ['settings', 'general.news_help', 'Only important updates, never spam.']],
   28: [['settings', 'social.location_not_found', "We couldn't find your address."]],
   29: [['settings', 'social.gender_help', 'Private. Only used to personalise your report.']],
-  30: [['canvas', 'toolbar.add_menu', 'Add ▾']],
   31: [['canvas', 'today.due', 'Due today']],          // the due list moved from the bell to Today (I-04.15 / I-08.15)
   32: [['landing', 'hero.subtitle', 'Set goals that match what matters to you, and follow through.']],
   35: [['errors', 'CAPTCHA_FAILED', /^We couldn't verify you're human/], ['errors', 'SERVER_ERROR', /^Something went wrong on our side/]],
@@ -133,8 +131,8 @@ describe('§1.2 wording fixes have keys with the proposed text (I-01.02)', () =>
     ['p1', 'p2', 'p3'].forEach((p) => expect(about[p].length).toBeLessThan(140));
   });
 
-  test('row #34 (quotes) is covered by quotes.json above; every row 1–35 is accounted for', () => {
-    const covered = new Set([...Object.keys(FIXES).map(Number), 26, 33, 34]);
+  test('row #34 (quotes) is covered by quotes.json above, 16 and 30 are retired (I-04.27); every row 1–35 is accounted for', () => {
+    const covered = new Set([...Object.keys(FIXES).map(Number), 16, 26, 30, 33, 34]);
     for (let row = 1; row <= 35; row += 1) expect(covered.has(row)).toBe(true);
   });
 });

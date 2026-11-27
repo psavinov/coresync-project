@@ -44,7 +44,7 @@ export function AppShell() {
   useDocumentTitle(titledHere ? documentTitle(location.pathname, {}, t) : null);
 
   const app = (element) => <RequireAuth>{element}</RequireAuth>;
-  const canvas = <CanvasRoute setOpenCanvas={setOpenCanvas} />;
+  const canvas = <CanvasRoute />;
   const landing = <Landing setOpenCanvas={setOpenCanvas} />;
 
   return (
@@ -74,7 +74,7 @@ export function AppShell() {
               <Route path="/app/values/:valueId" element={app(canvas)} />
               <Route path="/app/goals/:goalId" element={app(canvas)} />
               <Route path="/app/report" element={app(canvas)} />
-              <Route path="/settings/*" element={app(<CanvasRoute setOpenCanvas={setOpenCanvas} settings />)} />
+              <Route path="/settings/*" element={app(<CanvasRoute settings />)} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

@@ -1,4 +1,4 @@
-/* Canvas (values → goals → actions) and report styles (I-09.07: was legacy/index.css + style.css). */
+/* Canvas container, report and value catalogue styles (I-09.07: was legacy/index.css + style.css). */
 
 .canvas {
   width: 100%;
@@ -35,131 +35,12 @@
   border-top: 1px solid var(--cs-white);
   padding: 2vh;
 }
-.canvas-goal-node:hover,
-.canvas-goal-node.selected-goal {
-  box-shadow: 0px 0px 10px 3px var(--cs-brand-azure);
-  cursor: pointer;
-}
-
-.canvas-node-title {
-  padding: 10px;
-  border-bottom: 1px solid;
-  /* I-01.19: long words in any language wrap instead of overflowing the card (hyphens follow <html lang>). */
-  overflow-wrap: anywhere;
-  hyphens: auto;
-}
-
-.canvas-toolbar {
-  position: relative;
-  padding-top: 5px;
-}
-
-.toolbar-button {
-  width: 120px;
-  text-align: left;
-}
-
-.toolbar-button-text {
-  width: 90%;
-}
-
-.canvas-node-body {
-  background-color: var(--value-fill);
-  margin-top: 20px;
-  text-align: center;
-}
-
-.canvas-node-weight {
-  width: 25px;
-  height: 25px;
-  background: var(--cs-text);
-  color: var(--cs-white);
-  border: 1px solid var(--cs-white);
-  border-radius: 8px;
-  bottom: 0px;
-  position: relative;
-  margin-top: 15px;
-  text-align: center;
-}
-.toolbar-breadcrumb ol {
-  margin-bottom: 0px;
-}
-
-.toolbar-breadcrumb :global(.breadcrumb-item)::before,
-:global(.breadcrumb-item.active) {
-  color: var(--cs-white);
-}
-
-.canvas-goal-node {
-  border-color: var(--value-color);
-  border-width: 4px;
-  border-style: solid;
-  border-radius: 5px;
-  padding: 0px;
-  max-width: 120px;
-}
-
-.goals-container {
-  box-sizing: border-box;
-  width: 100%;
-  height: 90%;
-  min-height: 90%;
-  border: .07rem solid var(--cs-border);
-  border-radius: .25rem;
-  box-shadow: var(--cs-shadow-md);
-  background-color: var(--cs-bg);
-  position: relative;
-  overflow: hidden;
-  overflow-y: scroll;
-  padding: 1rem;
-}
-
-.btn-expand {
-  width: 150px;
-}
-
-.goal-deadline {
-  font-size: 0.8rem;
-}
-
-.goals-container :global(.alert) {
-  margin-top: auto;
-  margin-bottom: auto;
-}
-
-.node-action-icon {
-  cursor: pointer;
-}
-
-.node-action-icon {
-  color: var(--action-color);
-}
-
-.node-action-icon:hover {
-  color: var(--action-hover-color);
-}
-
-.goal-min,
-.goal-mid,
-.goal-max {
-  border-radius: 5px;
-  padding: 5px;
-  width: 100%;
-}
-
-.target-label,
-.label-badge {
-  background-color: var(--cs-surface);
-  border: 0.15rem solid;
-}
 
 .target-label {
+  background-color: var(--cs-surface);
+  border: 0.15rem solid;
   font-size: 0.75rem;
   margin-top: 5px;
-}
-
-.node-actions-row {
-  font-size: 0.85rem;
 }
 
 .report-section {
@@ -179,41 +60,12 @@
   color: var(--cs-text);
 }
 
-.action-toolbar-button {
-  position: relative;
-  display: inline-block;
-  padding-top: 0px;
-  padding-bottom: 0px;
-  font-size: 1.3rem;
-  padding-left: 4px;
-  padding-right: 4px;
-}
-
-.action-count-label {
-  position: absolute;
-  top: 57%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 0.5em;
-  color: var(--cs-danger);
-  pointer-events: none;
-}
-
-.actions-column {
-  min-width: 90px;
-}
-
-/* Value colours (I-09.17): `--value-fill` is the stored colour (fills with contrast text), `--value-color` its
-   per-theme accent (>= 3:1 on the surface) for borders, stripes and icons. Set by valueColorVars(). */
-.canvas-node-footer {
-  background-color: var(--value-fill);
-}
-
+/* Value colours (I-09.17): `--value-color` is the per-theme accent (>= 3:1 on the surface). Set by valueColorVars(). */
 .value-accent {
   color: var(--value-color);
 }
 
-/* Value title: the keyboard way to select a card (I-04.21). *//* Value catalogue grid (I-03.11). */
+/* Value catalogue grid (I-03.11). */
 .catalogue-groups {
   max-height: 22rem;
   overflow-y: auto;

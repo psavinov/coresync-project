@@ -84,15 +84,15 @@ describe('axe: screens and dialogs (I-04.21)', () => {
     expect(await axeViolations()).toEqual([]);
   });
 
-  test('action editor and actions list drawers', async () => {
+  test('goal page, its action menu and the action editor drawer', async () => {
     await open('/app/goals/g1');
-    await screen.findByText('Hide achieved goals');
-    userEvent.click(screen.getAllByRole('button', { name: 'Add action for Minimum' })[0]);
-    await screen.findByRole('dialog', { name: 'New action' });
+    await screen.findByRole('heading', { name: 'Sub-goals' });
+    expect(await axeViolations()).toEqual([]);
+    userEvent.click(screen.getAllByRole('button', { name: /^Options for / })[0]);
     expect(await axeViolations()).toEqual([]);
     userEvent.keyboard('{Escape}');
-    userEvent.click(screen.getAllByRole('button', { name: /^Show actions for Minimum/ })[0]);
-    await screen.findByRole('dialog', { name: 'Actions' });
+    userEvent.click(screen.getByRole('button', { name: 'Add action for Minimum' }));
+    await screen.findByRole('dialog', { name: 'New action' });
     expect(await axeViolations()).toEqual([]);
   });
 

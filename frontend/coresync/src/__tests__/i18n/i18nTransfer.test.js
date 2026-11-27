@@ -25,7 +25,7 @@ describe('i18n export / import (I-01.14)', () => {
   test('the CSV has a header, a BOM for spreadsheets and a length hint', () => {
     const csv = exportCsv('ru', dir);
     expect(csv.startsWith('﻿namespace,key,en,translation,max_length\n')).toBe(true);
-    expect(csv).toContain('canvas,toolbar.add_value,Add value,,13');
+    expect(csv).toContain('canvas,detail.sub_goals,Sub-goals,,13');
     expect(maxLength('target.min_short', 'Min')).toBe(4);
     expect(maxLength('x', 'Twenty characters!!!')).toBe(28);
   });
@@ -33,9 +33,9 @@ describe('i18n export / import (I-01.14)', () => {
   test('rows with mismatched placeholders or unknown keys are rejected and reported; the rest is written', () => {
     const csv = ['namespace,key,en,translation,max_length',
       row('canvas', 'value.deleted', '"Удалено \'{{name}}\'."'),
-      row('canvas', 'toolbar.add_value', 'Добавить ценность'),
+      row('canvas', 'detail.sub_goals', 'Подцели'),
       row('canvas', 'no.such.key', 'x'),
-      row('canvas', 'goal.card.target_add', ''),
+      row('canvas', 'goal.card.add_action', ''),
       row('canvas', 'value.editor.low_contrast', '"Плохо читается. Попробуйте {{suggestion}}."'),
     ].join('\n');
     const result = importCsv('ru', csv, { dir });
@@ -44,7 +44,7 @@ describe('i18n export / import (I-01.14)', () => {
     expect(result.rejected[0].reason).toMatch(/placeholders \{name\} ≠ English \{title\}/);
     expect(result.rejected[2].reason).toMatch(/<0>/);   // <Trans> component tags count as placeholders
     const ru = JSON.parse(readFileSync(join(dir, 'ru', 'canvas.json'), 'utf8'));
-    expect(ru).toEqual({ toolbar: { add_value: 'Добавить ценность' } });
+    expect(ru).toEqual({ detail: { sub_goals: 'Подцели' } });
   });
 
   test('CSV parsing handles quotes, commas, newlines and CRLF', () => {

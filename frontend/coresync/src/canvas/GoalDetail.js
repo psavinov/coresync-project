@@ -1,12 +1,17 @@
 import { memo, useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import Button from 'react-bootstrap/Button';
+import Dropdown from 'react-bootstrap/Dropdown';
 import { differenceInCalendarDays, subDays } from 'date-fns';
 import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
-import { useToast } from '../components/feedback/FeedbackProvider';
+import { useConfirm, useToast } from '../components/feedback/FeedbackProvider';
 import { getActionLogsAPICall } from '../util/api/actionLog.api';
 import { formatDisplayDateTime, formatIsoDay, toDate } from '../util/dates';
-import { normalizeRepeatRule } from './ActionEditor';
+import { setNotificationModeAPICall } from '../util/api/notification.api';
+import ActionEditor, { normalizeRepeatRule } from './ActionEditor';
+import GoalEditor from './GoalEditor';
 import styles from './GoalDetail.module.css';
 
 export const LEVELS = ['min', 'mid', 'max'];
@@ -49,14 +54,48 @@ function Schedule({ action }) {
   return <>{t(`action.repeat.${normalizeRepeatRule(action.repeat_rule)}`)}</>;
 }
 
+/** Per-action menu: edit, delete (with Undo), and the reminder controls that left the bell in I-08.15. */
+function ActionMenu({ action, onEdit, onDelete, onPause, onStop }) {
+  const { t } = useTranslation('canvas');
+  const { t: tc } = useTranslation();
+  return (
+    <Dropdown align="end" className="d-inline-block ms-auto">
+      <Dropdown.Toggle variant="light" size="sm" aria-label={t('detail.action_menu', { summary: action.summary })}>
+        <Icon name="more" />
+      </Dropdown.Toggle>
+      <Dropdown.Menu>
+        <Dropdown.Item as="button" onClick={() => onEdit(action)}>{tc('action.edit')}</Dropdown.Item>
+        {action.notify && (
+          <>
+            <Dropdown.Item as="button" onClick={() => onPause(action)}>{t('reminder.pause')}</Dropdown.Item>
+            <Dropdown.Item as="button" onClick={() => onStop(action)}>{t('reminder.stop')}</Dropdown.Item>
+          </>
+        )}
+        <Dropdown.Item as="button" className="text-danger" onClick={() => onDelete(action)}>{tc('action.delete')}</Dropdown.Item>
+      </Dropdown.Menu>
+    </Dropdown>
+  );
+}
+
 /**
  * Top of /app/goals/:goalId (I-04.09): the targets ladder (Minimum → Target → Stretch, stored as `goal.reached`),
  * a deadline countdown, and each level's actions with their schedule and the last 4 weeks of check-ins.
+ * I-04.27 moved the legacy goal card's editing here: edit / achieve / delete the goal, add sub-goals, and add, edit,
+ * delete or pause the reminders of each level's actions. One editor surface at a time (I-04.11).
  */
-const GoalDetail = memo(function GoalDetail({ goal, actions, updateGoal }) {
+const GoalDetail = memo(function GoalDetail({
+  goal, value, goals = [], actions, updateGoal, addGoal, deleteGoal, addAction, updateAction, deleteAction,
+  reloadGoals = () => {},
+}) {
   const { t } = useTranslation('canvas');
+  const { t: tc } = useTranslation();
   const { profile } = useAuth();
   const toast = useToast();
+  const confirm = useConfirm();
+  const navigate = useNavigate();
+  // { kind: 'goal' | 'sub' } or { kind: 'action', type, action? }
+  const [editor, setEditor] = useState(null);
+  const subGoals = goals.filter((item) => item.parent_goal_id === goal._id);
   const [logs, setLogs] = useState([]);
   const [saving, setSaving] = useState(false);
   const userId = profile?._id;
@@ -80,9 +119,78 @@ const GoalDetail = memo(function GoalDetail({ goal, actions, updateGoal }) {
       (error) => { setSaving(false); toast.error(error, t('goal.update_failed')); });
   };
 
+  const toggleAchieved = async () => {
+    const state = goal.achieved ? t('goal.cascade.state_not_achieved') : t('goal.cascade.state_achieved');
+    // Not destructive: "Only this goal" (or closing the dialog) still updates this goal, just not its sub-goals.
+    const updateChildren = subGoals.length > 0 && await confirm({
+      title: t('goal.cascade.title', { state }),
+      message: t('goal.cascade.body', { title: goal.title, state }),
+      confirmLabel: t('goal.cascade.all'),
+      cancelLabel: t('goal.cascade.only_this'),
+    });
+    updateGoal(userId, goal._id, { achieved: !goal.achieved, update_children: updateChildren }, token,
+      () => { if (updateChildren) reloadGoals(); },
+      (error) => toast.error(error, t('goal.update_failed')));
+  };
+
+  // Soft delete with Undo (I-04.06): sub-goals and actions go with it and come back with Undo.
+  const removeGoal = () => {
+    deleteGoal(userId, goal._id, token, (response, undo) => {
+      navigate(`/app/values/${goal.value_id}`);
+      toast.undoable(t('goal.deleted', { title: goal.title }), undo);
+    }, (error) => toast.error(error, t('goal.delete_failed')));
+  };
+
+  const removeAction = (action) => {
+    deleteAction(userId, action._id, token,
+      (response, undo) => toast.undoable(t('action.deleted', { summary: action.summary }), undo),
+      (error) => toast.error(error, t('action.delete_failed')));
+  };
+
+  const pauseReminder = (action) => {
+    setNotificationModeAPICall(userId, action._id, 1, token,
+      () => toast.success(t('reminder.paused', { summary: action.summary })),
+      (error) => toast.error(error, t('reminder.failed')));
+  };
+
+  const stopReminder = async (action) => {
+    const ok = await confirm({
+      title: t('reminder.stop_confirm.title'),
+      message: t('reminder.stop_confirm.body', { summary: action.summary }),
+      confirmLabel: t('reminder.stop_confirm.confirm'),
+      cancelLabel: tc('action.cancel'),
+      danger: true,
+    });
+    if (!ok) return;
+    setNotificationModeAPICall(userId, action._id, 2, token,
+      () => toast.success(t('reminder.stopped', { summary: action.summary })),
+      (error) => toast.error(error, t('reminder.failed')));
+  };
+
+  const closeEditor = (open) => { if (!open) setEditor(null); };
+
   return (
     <section aria-labelledby="goal-detail-title" className="p-3">
-      <h2 id="goal-detail-title" className="h5">{goal.title}</h2>
+      {value && (
+        <Link to={`/app/values/${value._id}`} className="d-inline-block mb-2">
+          <Icon name="chevron-left" className="me-1" />{t('detail.back', { title: value.title })}
+        </Link>
+      )}
+      <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <h2 id="goal-detail-title" className="h5 m-0 me-auto">
+          {goal.achieved && <Icon name="check" className="me-1 text-success" />}{goal.title}
+        </h2>
+        <Button size="sm" variant="outline-secondary" onClick={() => setEditor({ kind: 'goal' })}>
+          <Icon name="edit" className="me-1" />{t('goal.card.edit')}
+        </Button>
+        <Button size="sm" variant="outline-secondary" aria-pressed={!!goal.achieved} onClick={toggleAchieved}>
+          <Icon name={goal.achieved ? 'uncheck' : 'check'} className="me-1" />
+          {goal.achieved ? t('goal.card.unachieve') : t('goal.card.achieve')}
+        </Button>
+        <Button size="sm" variant="outline-danger" onClick={removeGoal}>
+          <Icon name="trash" className="me-1" />{t('goal.card.delete')}
+        </Button>
+      </div>
       <p className={deadline.key === 'overdue' && !goal.achieved ? 'text-danger' : 'text-muted'}>
         <Icon name="calendar" className="me-1" />
         {t(`ladder.deadline.${deadline.key}`, { count: deadline.days })}
@@ -109,7 +217,11 @@ const GoalDetail = memo(function GoalDetail({ goal, actions, updateGoal }) {
                     const weeks = weeklyDone(logs, action._id);
                     return (
                       <li key={action._id} className="mb-2">
-                        <span className="d-block">{action.summary}</span>
+                        <span className="d-flex align-items-start gap-1">
+                          <span className={styles.stepText}>{action.summary}</span>
+                          <ActionMenu action={action} onDelete={removeAction} onPause={pauseReminder} onStop={stopReminder}
+                            onEdit={(item) => setEditor({ kind: 'action', type: level, action: item })} />
+                        </span>
                         <small className="text-muted d-block"><Schedule action={action} /></small>
                         <span className={styles.weeks} role="img"
                           aria-label={t('ladder.weeks', { counts: weeks.join(', ') })}>
@@ -120,10 +232,42 @@ const GoalDetail = memo(function GoalDetail({ goal, actions, updateGoal }) {
                   })}
                 </ul>
               ) : <small className="text-muted">{t('ladder.no_actions')}</small>}
+              <Button size="sm" variant="link" className="align-self-start p-0"
+                aria-label={t('goal.card.add_action_for', { target: t(`target.${level}`) })}
+                onClick={() => setEditor({ kind: 'action', type: level })}>
+                <Icon name="calendar-plus" className="me-1" />{t('goal.card.add_action')}
+              </Button>
             </li>
           );
         })}
       </ol>
+
+      <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <h3 className="h6 m-0 me-auto">{t('detail.sub_goals')}</h3>
+        <Button size="sm" variant="outline-secondary" onClick={() => setEditor({ kind: 'sub' })}>
+          <Icon name="sub-goal" className="me-1" />{t('goal.card.add_sub_goal')}
+        </Button>
+      </div>
+      {subGoals.length ? (
+        <ul className="list-unstyled">
+          {subGoals.map((child) => (
+            <li key={child._id}>
+              {child.achieved && <Icon name="check" className="me-1 text-success" />}
+              <Link to={`/app/goals/${child._id}`}>{child.title}</Link>
+            </li>
+          ))}
+        </ul>
+      ) : <p className="text-muted">{t('detail.no_sub_goals')}</p>}
+
+      {editor && editor.kind !== 'action' && value && (
+        <GoalEditor value={value} setOpen={closeEditor} currentGoals={goals} addGoal={addGoal} updateGoal={updateGoal}
+          selectedGoal={editor.kind === 'goal' ? goal : null} parentGoalId={editor.kind === 'sub' ? goal._id : null}
+          setSelectedGoal={() => {}} />
+      )}
+      {editor?.kind === 'action' && value && (
+        <ActionEditor value={value} goal={goal} type={editor.type} action={editor.action || null} setOpen={closeEditor}
+          addAction={addAction} updateAction={updateAction} />
+      )}
     </section>
   );
 });

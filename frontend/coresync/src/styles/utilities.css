@@ -52,8 +52,6 @@ span.lnk:hover {
 
 /* I-01.19: translated titles can be 30–40 % longer; let them wrap (hyphenated per <html lang>) rather than overflow. */
 .modal-title,
-.breadcrumb-item,
-.card-title,
 .alert {
   overflow-wrap: anywhere;
   hyphens: auto;

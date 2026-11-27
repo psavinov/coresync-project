@@ -5,7 +5,6 @@ import { GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
 
 const API = 'http://api.test';
 // Value titles also appear in the shell's values sidebar (I-04.02): match the canvas card only.
-const CARD = { selector: '.canvas-node-title' };
 const VALUES = [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }];
 
 beforeEach(() => {

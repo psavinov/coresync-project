@@ -2,7 +2,7 @@
  * Integration tests: real providers (Auth, Canvas, Scroll) with fetch() mocked
  * at the network boundary.
  */
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../../App';
 import { ACTION, GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
@@ -81,12 +81,12 @@ test('values are ordered by weight', async () => {
 
 test('drilling into a value shows its goals', async () => {
   login();
-  const { container } = render(<App />);
+  render(<App />);
   await openGrid();
   userEvent.click(screen.getByText('Family', CARD));
   expect(await screen.findByText('Weekly dinner')).toBeInTheDocument();
   expect(screen.getByText('Hide achieved goals')).toBeInTheDocument();
-  userEvent.click(within(container.querySelector('.toolbar-breadcrumb')).getByText('Values'));
+  userEvent.click(screen.getAllByRole('link', { name: 'Values' })[0]);
   expect(await screen.findByText('Health', CARD)).toBeInTheDocument();
 });
 

@@ -1,17 +1,5 @@
 {
   "load_failed": "We couldn't load your CoreSync data. Please try again later.",
-  "toolbar": {
-    "add_menu": "Add ▾",
-    "add_value": "Add value",
-    "add_goal": "Add goal",
-    "add_sub_goal": "Add sub-goal",
-    "show_goals": "Show goals",
-    "report": "My report"
-  },
-  "breadcrumb": {
-    "values": "Values",
-    "goals": "Goals"
-  },
   "importance": {
     "label": "Importance: {{value}}",
     "help": "How important is this to you? 1 = a little, 5 = a lot."
@@ -71,32 +59,15 @@
     "count_one": "{{count}} goal",
     "count_other": "{{count}} goals",
     "empty": "No goals here yet. Create your first one!",
-    "empty_cta": "Create a goal",
     "hide_achieved": "Hide achieved goals",
-    "ongoing": "Ongoing goal",
     "card": {
       "achieve": "Mark as achieved",
       "unachieve": "Mark as not achieved",
       "edit": "Edit goal",
-      "edit_named": "Edit goal {{title}}",
       "delete": "Delete goal",
-      "delete_named": "Delete goal {{title}}",
       "add_sub_goal": "Add sub-goal",
-      "add_sub_goal_named": "Add sub-goal to {{title}}",
-      "show_sub_goals": "Show sub-goals",
-      "hide_sub_goals": "Hide sub-goals",
-      "target_missing": {
-        "min": "No minimum yet",
-        "mid": "No target yet",
-        "max": "No stretch yet"
-      },
-      "target_add": "Add",
       "add_action": "Add action",
-      "add_action_for": "Add action for {{target}}",
-      "show_actions_for_one": "Show actions for {{target}} ({{count}})",
-      "show_actions_for_other": "Show actions for {{target}} ({{count}})",
-      "show_actions_one": "Show actions ({{count}})",
-      "show_actions_other": "Show actions ({{count}})"
+      "add_action_for": "Add action for {{target}}"
     },
     "cascade": {
       "title": "Mark sub-goals as {{state}} too?",
@@ -140,20 +111,6 @@
     "max_help": "Your best-case result."
   },
   "action": {
-    "list": {
-      "title": "Actions",
-      "empty": "No actions for '{{goal}}' yet.",
-      "empty_cta": "Create one and start moving!",
-      "value": "Value:",
-      "goal": "Goal:",
-      "add": "Add action",
-      "summary": "Summary",
-      "date": "Date",
-      "controls": "Edit or delete",
-      "repeat": "(repeats {{rule}})",
-      "edit_named": "Edit \"{{summary}}\"",
-      "delete_named": "Delete \"{{summary}}\""
-    },
     "editor": {
       "title_new": "New action",
       "date": "Date",
@@ -265,5 +222,23 @@
     "swipe_hint": "Swipe right for Done, left for Skip",
     "dismiss_insight": "Hide for 30 days",
     "insight_dismissed": "Hidden for 30 days."
+  },
+  "detail": {
+    "back": "Back to {{title}}",
+    "sub_goals": "Sub-goals",
+    "no_sub_goals": "No sub-goals yet.",
+    "action_menu": "Options for \"{{summary}}\""
+  },
+  "reminder": {
+    "pause": "Skip today's reminder",
+    "paused": "No more reminders for \"{{summary}}\" today.",
+    "stop": "Stop reminders",
+    "stopped": "Reminders for \"{{summary}}\" are off.",
+    "failed": "We couldn't change the reminder. Please try again.",
+    "stop_confirm": {
+      "title": "Stop these reminders?",
+      "body": "You won't get any more reminders for \"{{summary}}\".",
+      "confirm": "Stop reminders"
+    }
   }
 }

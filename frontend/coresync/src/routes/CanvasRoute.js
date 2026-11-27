@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 /**
  * The canvas behind real URLs (I-04.01): /app, /app/values, /app/values/:valueId, /app/goals/:goalId,
  * /app/report. The URL decides which value's goals are open and whether the report is shown, so back/forward
- * and shared links work. /settings renders the settings dialog over the canvas.
+ * and shared links work.  /settings renders the settings dialog over the canvas.
  * The app shell (I-04.02) wraps it: values sidebar on desktop, bottom tab bar and floating "+" on mobile.
  */
 export default function CanvasRoute(props) {
@@ -26,7 +26,7 @@ export default function CanvasRoute(props) {
   );
 }
 
-function CanvasShell({ setOpenCanvas, settings = false }) {
+function CanvasShell({ settings = false }) {
   const { valueId, goalId } = useParams();
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -36,7 +36,6 @@ function CanvasShell({ setOpenCanvas, settings = false }) {
   const [addRequest, setAddRequest] = useState(null);
   const reportOpen = pathname === '/app/report';
 
-  const onOpenGoals = useCallback((id) => navigate(id ? `/app/values/${id}` : '/app/values'), [navigate]);
   const onReportOpenChange = useCallback((open) => navigate(open ? '/app/report' : '/app'), [navigate]);
   const closeSettings = useCallback(() => navigate('/app'), [navigate]);
   const toggleSidebar = useCallback((open) => { setSidebarOpen(open); storeSidebarOpen(open); }, []);
@@ -57,10 +56,8 @@ function CanvasShell({ setOpenCanvas, settings = false }) {
       <ValuesSidebar values={values} activeValueId={activeValueId} open={sidebarOpen} onToggle={toggleSidebar} />
       <EmailBanner />
       <MyCoreSync
-        setOpenCanvas={setOpenCanvas}
         routeValueId={valueId}
         routeGoalId={goalId}
-        onOpenGoals={onOpenGoals}
         reportOpen={reportOpen}
         onReportOpenChange={onReportOpenChange}
         addRequest={addRequest}

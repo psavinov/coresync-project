@@ -5,7 +5,6 @@ import userEvent from '@testing-library/user-event';
 import Modal from 'react-bootstrap/Modal';
 import EditorSurface, { openEditorSurfaces } from '../../components/common/EditorSurface';
 import FieldHelp from '../../components/common/FieldHelp';
-import ActionsDisplay from '../../canvas/ActionsDisplay';
 import { useAuth } from '../../context/AuthContext';
 import { ACTION, GOAL, PROFILE, VALUE } from '../../test-utils';
 import { FEEDBACK } from '../../test-utils/feedback';
@@ -76,21 +75,5 @@ describe('FieldHelp (I-04.11)', () => {
     userEvent.click(toggle);
     expect(help).toBeVisible();
     expect(screen.getByRole('button', { name: 'Hide help' })).toHaveAttribute('aria-expanded', 'true');
-  });
-});
-
-describe('only one editor surface at a time (I-04.11)', () => {
-  test('the action editor replaces the actions list instead of stacking on it', async () => {
-    const props = { goal: GOAL, value: VALUE, actions: [ACTION], setOpen: vi.fn(), type: 'min',
-      deleteAction: vi.fn(), updateAction: vi.fn(), addAction: vi.fn() };
-    render(<ActionsDisplay {...props} />, FEEDBACK);
-    expect(surfaces()).toHaveLength(1);
-    userEvent.click(document.querySelector('.cs-icon-edit').closest('button'));
-    expect(surfaces()).toHaveLength(1);
-    expect(screen.getByRole('dialog', { name: ACTION.summary })).toBeInTheDocument();
-    expect(screen.queryByRole('dialog', { name: 'Actions' })).toBeNull();
-    userEvent.keyboard('{Escape}');
-    await waitFor(() => expect(screen.getByRole('dialog', { name: 'Actions' })).toBeInTheDocument());
-    expect(surfaces()).toHaveLength(1);
   });
 });

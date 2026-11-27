@@ -7,7 +7,6 @@ import { GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
 
 const API = 'http://api.test';
 const VALUES = [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }];
-const CARD = { selector: '.canvas-node-title' };
 
 // The axe rules this task owns (WCAG 2.4.1, 2.4.2, 1.3.1): landmarks, headings, bypass, title.
 const RULES = [

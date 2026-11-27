@@ -1,8 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ValueEditor from '../../canvas/ValueEditor';
-import ToolbarBreadcrumb from '../../canvas/ToolbarBreadcrumb';
-import CanvasToolbar from '../../canvas/CanvasToolbar';
 import { useAuth } from '../../context/AuthContext';
 import * as valueApi from '../../util/api/value.api';
 import * as reportApi from '../../util/api/report.api';
@@ -133,70 +131,5 @@ describe('ValueEditor', () => {
     userEvent.type(screen.getByPlaceholderText('Name your value…'), 'X');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(screen.getByText('Value already exists')).toBeInTheDocument();
-  });
-});
-
-describe('ToolbarBreadcrumb', () => {
-  const setters = () => ({ setSelectedValue: vi.fn(), setSelectedGoal: vi.fn(), setOpenGoals: vi.fn(), setOpenActions: vi.fn() });
-
-  test('root level shows only Values', () => {
-    render(<ToolbarBreadcrumb {...setters()} />);
-    expect(screen.getByText('Values')).toBeInTheDocument();
-    expect(screen.queryByText('Goals')).toBeNull();
-  });
-
-  test('value + goals level', () => {
-    render(<ToolbarBreadcrumb {...setters()} selectedValue={VALUE} openGoals />);
-    expect(screen.getByText('Family')).toBeInTheDocument();
-    expect(screen.getByText('Goals')).toBeInTheDocument();
-  });
-
-  test('goal level and navigation', () => {
-    const s = setters();
-    render(<ToolbarBreadcrumb {...s} selectedValue={VALUE} selectedGoal={GOAL} openGoals />);
-    expect(screen.getByText('Weekly dinner')).toBeInTheDocument();
-    userEvent.click(screen.getByText('Goals'));
-    expect(s.setSelectedGoal).toHaveBeenCalledWith(null);
-    userEvent.click(screen.getByText('Family'));
-    expect(s.setOpenGoals).toHaveBeenCalledWith(false);
-    userEvent.click(screen.getByText('Values'));
-    expect(s.setSelectedValue).toHaveBeenCalledWith(null);
-  });
-});
-
-describe('CanvasToolbar', () => {
-  const props = (overrides = {}) => ({
-    selectedValue: null, selectedGoal: null, setOpenGoals: vi.fn(), openGoals: false,
-    setSelectedValue: vi.fn(), setSelectedGoal: vi.fn(), values: [], addValue: vi.fn(),
-    goals: [], addGoal: vi.fn(), updateGoal: vi.fn(), ...overrides,
-  });
-
-  test('"Add value" opens the value editor', () => {
-    render(<CanvasToolbar {...props()} />);
-    userEvent.click(screen.getByText('Add ▾'));
-    userEvent.click(screen.getByText('Add value'));
-    expect(screen.getByText('New value')).toBeInTheDocument();
-  });
-
-  test('"Show goals" is offered once a value is selected', () => {
-    const p = props({ selectedValue: VALUE });
-    render(<CanvasToolbar {...p} />);
-    userEvent.click(screen.getByText('Add ▾'));
-    userEvent.click(screen.getByText('Show goals'));
-    expect(p.setOpenGoals).toHaveBeenCalledWith(true);
-  });
-
-  test('"Add goal" and "Add child goal" open the goal editor', () => {
-    render(<CanvasToolbar {...props({ selectedValue: VALUE, openGoals: true, selectedGoal: GOAL })} />);
-    userEvent.click(screen.getByText('Add ▾'));
-    userEvent.click(screen.getByText('Add sub-goal'));
-    expect(screen.getByText('New goal')).toBeInTheDocument();
-  });
-
-  test('report button opens the report', async () => {
-    reportApi.generateReportAPICall.mockImplementation(() => {});
-    render(<CanvasToolbar {...props()} />);
-    userEvent.click(screen.getByText('My report'));
-    await waitFor(() => expect(screen.getByText(`Report for ${PROFILE.name}`)).toBeInTheDocument());
   });
 });

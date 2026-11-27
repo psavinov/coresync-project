@@ -29,8 +29,7 @@ describe('CSS architecture (I-09.07)', () => {
   });
 
   test('modules only reach library classes through :global()', () => {
-    const css = read('src/canvas/canvas.module.css');
-    expect(css).toContain(':global(.breadcrumb-item');
-    expect(css).toContain(':global(.alert)');
+    expect(read('src/components/common/EditorSurface.module.css')).toContain(':global(.modal-footer .btn)');
+    expect(read('src/canvas/canvas.module.css')).not.toMatch(/(^|[\s,{}])\.(alert|modal|btn|breadcrumb)[\w-]*/m);
   });
 });

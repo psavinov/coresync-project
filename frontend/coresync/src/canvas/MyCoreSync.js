@@ -1,12 +1,13 @@
 import { useCanvas } from "../context/CanvasContext";
-import GoalsDisplay from "./GoalsDisplay";
-import CanvasToolbar from "./CanvasToolbar";
-import { useEffect, useState, useMemo, useCallback, useRef, memo } from 'react';
+import { useEffect, useState, useMemo, useCallback, memo } from 'react';
 import { useAuth } from "../context/AuthContext";
 import ValuesGrid from "./ValuesGrid";
 import GoalTree from "./GoalTree";
 import GoalDetail from "./GoalDetail";
 import TodayView from "./TodayView";
+import ValueEditor from "./ValueEditor";
+import GoalEditor from "./GoalEditor";
+import ReportDisplay from "./ReportDisplay";
 import Alert from 'react-bootstrap/Alert';
 import Icon from '../components/common/Icon';
 import Reveal from '../components/common/Reveal';
@@ -14,11 +15,6 @@ import { useTranslation } from 'react-i18next';
 import styles from './canvas.module.css';
 
 
-/**
- * The canvas. Standalone it keeps "goals open" and "report open" in local state; under the router (CanvasRoute,
- * I-04.01) they are controlled by the URL through `routeValueId`/`routeGoalId`/`onOpenGoals` and
- * `reportOpen`/`onReportOpenChange`.
- */
 /**
  * The catalogue entry a value came from (I-03.07): by `template_key`, so a renamed value keeps its description;
  * values created before the key existed fall back to matching the title. Custom values have none.
@@ -29,8 +25,13 @@ export function catalogueEntryFor(value, catalogue) {
   return catalogue.find((entry) => entry.title === value.title) || '';
 }
 
+/**
+ * The app's pages under CanvasRoute (I-04.01): Today, the values grid, a value's goal tree, a goal's detail page and
+ * the report dialog, chosen by the route. It loads values, goals and actions once per user and opens the editor
+ * the floating "+" asks for (`addRequest`: a value, a goal of the open value, or a sub-goal of the open goal).
+ */
 const MyCoreSync = memo(function MyCoreSync({
-  setOpenCanvas, routeValueId, routeGoalId, onOpenGoals, reportOpen, onReportOpenChange, addRequest, grid = false, tree = false, today = false, onAdd,
+  routeValueId, routeGoalId, reportOpen, onReportOpenChange, addRequest, grid = false, tree = false, today = false, onAdd,
 }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
@@ -42,16 +43,12 @@ const MyCoreSync = memo(function MyCoreSync({
     getActions, addAction, updateAction, deleteAction
   } = useCanvas();
 
-  const [selectedValue, setSelectedValue] = useState(null);
-  const [selectedGoal, setSelectedGoal] = useState(null);
-  const [localOpenGoals, setLocalOpenGoals] = useState(false);
-  const routed = typeof onOpenGoals === 'function';
   const routeGoal = routeGoalId ? goals.find((goal) => goal._id === routeGoalId) : null;
   const routedValueId = routeValueId || routeGoal?.value_id || null;
-  const openGoals = routed ? !!routedValueId : localOpenGoals;
-  const selectedValueRef = useRef(null);
-
+  const selectedValue = routedValueId ? values.find((value) => value._id === routedValueId) || null : null;
   const [loadError, setLoadError] = useState("");
+  // { kind: 'value' | 'goal' | 'child' } from the floating "+".
+  const [adding, setAdding] = useState(null);
 
   // Load once per user; token refreshes don't need a reload (FE-07: failures are shown).
   const userId = profile?._id;
@@ -65,99 +62,67 @@ const MyCoreSync = memo(function MyCoreSync({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [getValues, getGoals, getActions, userId]);
 
-  // Memoize callback functions
-  const handleSetSelectedValue = useCallback((value) => {
-    selectedValueRef.current = value;
-    setSelectedValue(value);
-  }, []);
-
-  const handleSetSelectedGoal = useCallback((goal) => {
-    setSelectedGoal(goal);
-  }, []);
-
-  const handleSetOpenGoals = useCallback((isOpen) => {
-    if (routed) onOpenGoals(isOpen ? selectedValueRef.current?._id || null : null);
-    else setLocalOpenGoals(isOpen);
-  }, [routed, onOpenGoals]);
-
-  // URL → selection: a deep link (/app/values/:id, /app/goals/:id) or back/forward selects the value (and goal).
+  // Only a new request opens an editor; without an open value it falls back to adding a value.
   useEffect(() => {
-    if (!routed || !routedValueId) return;
-    const value = values.find((item) => item._id === routedValueId);
-    if (value && selectedValueRef.current?._id !== value._id) handleSetSelectedValue(value);
-    if (routeGoal) setSelectedGoal(routeGoal);
-  }, [routed, routedValueId, routeGoal, values, handleSetSelectedValue]);
+    if (!addRequest) return;
+    const kind = addRequest.kind === 'child' && !routeGoal ? 'goal' : addRequest.kind;
+    setAdding({ kind: selectedValue ? kind : 'value' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [addRequest]);
 
-  // Memoize filtered goals and actions
+  const reloadGoals = useCallback(() => getGoals(userId, token, () => {}, () => {}), [getGoals, userId, token]);
+  const closeAdding = useCallback((open) => { if (!open) setAdding(null); }, []);
+
   const filteredGoals = useMemo(() => {
-    return selectedValue ? goals.filter((goal) => goal.value_id === selectedValue?._id) : [];
+    return selectedValue ? goals.filter((goal) => goal.value_id === selectedValue._id) : [];
   }, [goals, selectedValue]);
 
   const filteredActions = useMemo(() => {
-    return selectedValue ? actions.filter((action) => action.value_id === selectedValue?._id) : [];
+    return selectedValue ? actions.filter((action) => action.value_id === selectedValue._id) : [];
   }, [actions, selectedValue]);
 
   return (
     <section id="canvas" className={styles.canvas}>
       <Reveal className={styles.canvasContainer} effect="zoom-in" delay={100}>
-        <CanvasToolbar
-          selectedValue={selectedValue}
-          setOpenGoals={handleSetOpenGoals}
-          openGoals={openGoals}
-          setSelectedValue={handleSetSelectedValue}
-          setSelectedGoal={handleSetSelectedGoal}
-          selectedGoal={selectedGoal}
-          values={values}
-          addValue={addValue}
-          goals={goals}
-          addGoal={addGoal}
-          updateGoal={updateGoal}
-          reportOpen={reportOpen}
-          onReportOpenChange={onReportOpenChange}
-          addRequest={addRequest}
-        />
-
         {loadError && (
           <Alert variant="danger" className="m-3" onClose={() => setLoadError("")} dismissible>
             <Icon name="frown" className="me-2" />{loadError}
           </Alert>
         )}
 
-        {!openGoals && grid && (
+        {!routedValueId && grid && (
           <ValuesGrid values={values} goals={goals} updateValue={updateValue} deleteValue={deleteValue}
             onAddValue={() => onAdd && onAdd('value')} />
         )}
 
-        {!openGoals && today && (
+        {!routedValueId && today && (
           <TodayView values={values} goals={goals} onAddValue={() => onAdd && onAdd('value')} />
         )}
 
-
-        {selectedValue && openGoals && tree && (
+        {selectedValue && tree && (
           <GoalTree key={selectedValue._id} value={selectedValue} goals={filteredGoals} actions={filteredActions}
             onAddGoal={() => onAdd && onAdd('goal')} />
         )}
 
-        {routeGoal && openGoals && !tree && (
-          <GoalDetail key={routeGoal._id} goal={routeGoal} updateGoal={updateGoal}
-            actions={actions.filter((action) => action.goal_id === routeGoal._id)} />
+        {routeGoal && !tree && (
+          <GoalDetail key={routeGoal._id} goal={routeGoal} value={selectedValue} goals={filteredGoals}
+            actions={actions.filter((action) => action.goal_id === routeGoal._id)}
+            updateGoal={updateGoal} addGoal={addGoal} deleteGoal={deleteGoal} reloadGoals={reloadGoals}
+            addAction={addAction} updateAction={updateAction} deleteAction={deleteAction} />
         )}
 
-        {selectedValue && openGoals && !tree && (
-          <GoalsDisplay
-            goals={filteredGoals}
-            actions={filteredActions}
-            value={selectedValue}
-            addGoal={addGoal}
-            updateGoal={updateGoal}
-            deleteGoal={deleteGoal}
-            setSelectedGoal={handleSetSelectedGoal}
-            selectedGoal={selectedGoal}
-            addAction={addAction}
-            updateAction={updateAction}
-            deleteAction={deleteAction}
-          />
+        {adding?.kind === 'value' && (
+          <ValueEditor setOpen={closeAdding} currentValues={values} addValue={addValue}
+            setSelectedValue={() => {}} />
         )}
+
+        {adding && adding.kind !== 'value' && selectedValue && (
+          <GoalEditor value={selectedValue} setOpen={closeAdding} currentGoals={goals} addGoal={addGoal}
+            updateGoal={updateGoal} selectedGoal={null} setSelectedGoal={() => {}}
+            parentGoalId={adding.kind === 'child' ? routeGoal?._id : null} />
+        )}
+
+        {reportOpen && <ReportDisplay setOpen={(open) => onReportOpenChange && onReportOpenChange(open)} />}
       </Reveal>
     </section>
   )

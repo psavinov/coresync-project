@@ -1,26 +1,51 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import GoalDetail, { deadlineState, nextReached, weeklyDone } from '../../canvas/GoalDetail';
 import { useAuth } from '../../context/AuthContext';
 import FeedbackProvider from '../../components/feedback/FeedbackProvider';
-import { ACTION, GOAL, jsonResponse, PROFILE } from '../../test-utils';
+import { ACTION, GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
 import { axeViolations } from '../../test-utils/axe';
 import { formatIsoDay } from '../../util/dates';
 import { subDays } from 'date-fns';
+import * as notificationApi from '../../util/api/notification.api';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+vi.mock('../../util/api/notification.api', () => ({ setNotificationModeAPICall: vi.fn() }));
 
 const TODAY = new Date();
 const day = (ago) => formatIsoDay(subDays(TODAY, ago));
 const ACTIONS = [
   { ...ACTION, _id: 'a1', type: 'min', summary: 'Call mom', repeat: true, repeat_rule: 'weekly' },
-  { ...ACTION, _id: 'a2', type: 'max', summary: 'Visit', repeat: false },
+  { ...ACTION, _id: 'a2', type: 'max', summary: 'Visit', repeat: false, notify: false },
 ];
 
-function renderDetail(goal = GOAL, updateGoal = vi.fn()) {
-  const utils = render(<FeedbackProvider><GoalDetail goal={goal} actions={ACTIONS} updateGoal={updateGoal} /></FeedbackProvider>);
-  return { ...utils, updateGoal };
+function renderDetail(goal = GOAL, updateGoal = vi.fn(), extra = {}) {
+  const props = {
+    goal, value: VALUE, goals: [goal, { ...GOAL, _id: 'g2', title: 'Sunday lunch', parent_goal_id: goal._id }],
+    actions: ACTIONS, updateGoal, addGoal: vi.fn(), deleteGoal: vi.fn(), reloadGoals: vi.fn(),
+    addAction: vi.fn(), updateAction: vi.fn(), deleteAction: vi.fn(), ...extra,
+  };
+  const utils = render(
+    <MemoryRouter initialEntries={[`/app/goals/${goal._id}`]}>
+      <FeedbackProvider>
+        <Routes>
+          <Route path="/app/goals/:goalId" element={<GoalDetail {...props} />} />
+          <Route path="/app/values/:valueId" element={<p>value page</p>} />
+        </Routes>
+      </FeedbackProvider>
+    </MemoryRouter>,
+  );
+  return { ...utils, ...props };
 }
+
+const surfaces = () => document.querySelectorAll('[data-editor-surface]');
+// Opens an action's menu and returns a query scoped to it (closed menus stay in the DOM).
+const openMenu = (summary) => {
+  const toggle = screen.getByRole('button', { name: `Options for "${summary}"` });
+  userEvent.click(toggle);
+  return within(toggle.closest('.dropdown'));
+};
 
 beforeEach(() => {
   useAuth.mockReturnValue({ profile: PROFILE });
@@ -73,6 +98,84 @@ describe('GoalDetail (I-04.09)', () => {
     expect(nextReached('min', 'min')).toBeNull();
     expect(weeklyDone([{ action_id: 'x', occurrence_date: day(1), status: 'done' }], 'a1')).toEqual([0, 0, 0, 0]);
     expect(weeklyDone([{ action_id: 'a1', occurrence_date: day(40), status: 'done' }], 'a1')).toEqual([0, 0, 0, 0]);
+  });
+
+  test('links back to the value and lists sub-goals', () => {
+    renderDetail();
+    expect(screen.getByRole('link', { name: 'Back to Family' })).toHaveAttribute('href', '/app/values/v1');
+    expect(screen.getByRole('link', { name: 'Sunday lunch' })).toHaveAttribute('href', '/app/goals/g2');
+  });
+
+  test('edit goal and add sub-goal open the goal editor, one surface at a time (I-04.11)', async () => {
+    const { addGoal } = renderDetail();
+    userEvent.click(screen.getByRole('button', { name: 'Edit goal' }));
+    expect(screen.getByDisplayValue('Weekly dinner')).toBeInTheDocument();
+    expect(surfaces()).toHaveLength(1);
+    userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(surfaces()).toHaveLength(0));
+    userEvent.click(screen.getByRole('button', { name: 'Add sub-goal' }));
+    userEvent.type(screen.getByPlaceholderText('Describe your goal…'), 'Child');
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(addGoal.mock.calls[0][1]).toEqual(expect.objectContaining({ title: 'Child', value_id: 'v1', parent_goal_id: 'g1' }));
+  });
+
+  test('marking achieved asks whether to cascade to sub-goals', async () => {
+    const { updateGoal, reloadGoals } = renderDetail();
+    userEvent.click(screen.getByRole('button', { name: 'Mark as achieved' }));
+    userEvent.click(await screen.findByRole('button', { name: 'Yes, all of them' }));
+    await waitFor(() => expect(updateGoal).toHaveBeenCalledWith('u1', 'g1', { achieved: true, update_children: true },
+      PROFILE.token, expect.any(Function), expect.any(Function)));
+    act(() => updateGoal.mock.calls[0][4]({}));
+    expect(reloadGoals).toHaveBeenCalled();
+  });
+
+  test('deleting the goal goes back to the value with Undo', async () => {
+    const undo = vi.fn();
+    const { deleteGoal } = renderDetail();
+    deleteGoal.mockImplementation((u, id, tk, ok) => ok({}, undo));
+    userEvent.click(screen.getByRole('button', { name: 'Delete goal' }));
+    expect(deleteGoal).toHaveBeenCalledWith('u1', 'g1', PROFILE.token, expect.any(Function), expect.any(Function));
+    expect(await screen.findByText('value page')).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(undo).toHaveBeenCalled();
+  });
+
+  test('adds an action for a level and edits or deletes one from its menu', async () => {
+    const undo = vi.fn();
+    const { addAction, deleteAction } = renderDetail();
+    addAction.mockImplementation((u, data, tk, ok) => ok({ _id: 'new', ...data }));
+    deleteAction.mockImplementation((u, id, tk, ok) => ok({}, undo));
+    userEvent.click(screen.getByRole('button', { name: 'Add action for Target' }));
+    expect(screen.getByDisplayValue('twice a month')).toBeInTheDocument();     // summary defaults to the target
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(addAction.mock.calls[0][1]).toEqual(expect.objectContaining({ type: 'mid', goal_id: 'g1' }));
+    await waitFor(() => expect(surfaces()).toHaveLength(0));
+    userEvent.click(await openMenu('Call mom').findByRole('button', { name: 'Edit' }));
+    expect(screen.getByDisplayValue('Call mom')).toBeInTheDocument();
+    userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(surfaces()).toHaveLength(0));
+    userEvent.click(await openMenu('Visit').findByRole('button', { name: 'Delete' }));
+    expect(deleteAction).toHaveBeenCalledWith('u1', 'a2', PROFILE.token, expect.any(Function), expect.any(Function));
+    userEvent.click(await screen.findByRole('button', { name: 'Undo' }));
+    expect(undo).toHaveBeenCalled();
+  });
+
+  test('reminders can be skipped for today or stopped after confirmation; only for actions that remind', async () => {
+    notificationApi.setNotificationModeAPICall.mockImplementation((u, id, mode, tk, ok) => ok({}));
+    renderDetail();
+    expect(openMenu('Visit').queryByRole('button', { name: "Skip today's reminder" })).toBeNull();
+    userEvent.keyboard('{Escape}');
+    userEvent.click(await openMenu('Call mom').findByRole('button', { name: "Skip today's reminder" }));
+    expect(notificationApi.setNotificationModeAPICall).toHaveBeenLastCalledWith('u1', 'a1', 1, PROFILE.token, expect.any(Function), expect.any(Function));
+    expect(await screen.findByText('No more reminders for "Call mom" today.')).toBeInTheDocument();
+    userEvent.click(await openMenu('Call mom').findByRole('button', { name: 'Stop reminders' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Stop these reminders?' });
+    userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Stop these reminders?' })).toBeNull());
+    expect(notificationApi.setNotificationModeAPICall).toHaveBeenCalledTimes(1);
+    userEvent.click(await openMenu('Call mom').findByRole('button', { name: 'Stop reminders' }));
+    userEvent.click(within(await screen.findByRole('dialog', { name: 'Stop these reminders?' })).getByRole('button', { name: 'Stop reminders' }));
+    await waitFor(() => expect(notificationApi.setNotificationModeAPICall).toHaveBeenLastCalledWith('u1', 'a1', 2, PROFILE.token, expect.any(Function), expect.any(Function)));
   });
 
   test('no axe violations', async () => {

@@ -9,7 +9,6 @@ import { GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
 
 const API = 'http://api.test';
 const VALUES = [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }];
-const CARD = { selector: '.canvas-node-title' };
 
 beforeEach(() => {
   const routes = {
@@ -111,8 +110,8 @@ describe('app shell (I-04.02)', () => {
     expect(await screen.findByText('New goal')).toBeInTheDocument();
     unmount();
     await openApp('/app/goals/g1');
-    await screen.findByText('Hide achieved goals'); // the goals view is open (the h1 names the goal earlier)
-    userEvent.click(screen.getByRole('button', { name: 'Add sub-goal' }));
+    await screen.findByRole('heading', { name: 'Sub-goals' });                // the goal page is open
+    userEvent.click(screen.getByTitle('Add sub-goal'));                       // the floating "+", not the page button
     expect(await screen.findByText('New goal')).toBeInTheDocument();
   });
 });

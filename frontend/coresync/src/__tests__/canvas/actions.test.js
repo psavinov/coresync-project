@@ -1,7 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ActionEditor from '../../canvas/ActionEditor';
-import ActionsDisplay from '../../canvas/ActionsDisplay';
 import { useAuth } from '../../context/AuthContext';
 import { ACTION, GOAL, PROFILE, VALUE } from '../../test-utils';
 import { FEEDBACK } from '../../test-utils/feedback';
@@ -207,61 +206,5 @@ describe('ActionEditor', () => {
   test('[FE-02] editing shows the stored repeat rule (select is uncontrolled)', () => {
     renderEditor({ action: { ...ACTION, repeat: true, repeat_rule: 'monthly', end_date: '2024-06-01T10:00:00' } });
     expect(screen.getByLabelText('Repeat')).toHaveValue('monthly');
-  });
-});
-
-describe('ActionsDisplay', () => {
-  const renderDisplay = (overrides = {}) => {
-    const props = { goal: GOAL, value: VALUE, actions: [], setOpen: vi.fn(), type: 'min', deleteAction: vi.fn(), updateAction: vi.fn(), addAction: vi.fn(), ...overrides };
-    render(<ActionsDisplay {...props} />, FEEDBACK);
-    return props;
-  };
-
-  test('empty state offers to create an action', () => {
-    renderDisplay();
-    expect(screen.getByText(/No actions for 'Weekly dinner' yet/)).toBeInTheDocument();
-    userEvent.click(screen.getByText('Create one and start moving!'));
-    expect(screen.getByText('New action')).toBeInTheDocument();
-  });
-
-  test('lists actions with dates and repeat info', () => {
-    renderDisplay({ actions: [ACTION, { ...ACTION, _id: 'a2', summary: 'Gym', repeat: true, repeat_rule: 'weekly', end_date: '2024-06-01T10:00:00' }] });
-    expect(screen.getByText('Call mom')).toBeInTheDocument();
-    expect(screen.getByText('05/10/2024 09:00')).toBeInTheDocument();
-    expect(screen.getByText(/\(repeats weekly\)/)).toBeInTheDocument();
-    expect(screen.getByText(/Family/)).toBeInTheDocument();
-  });
-
-  test('edit opens the editor for that action', () => {
-    renderDisplay({ actions: [ACTION] });
-    userEvent.click(document.querySelector('.cs-icon-edit').closest('button'));
-    expect(screen.getByDisplayValue('Call mom')).toBeInTheDocument();
-  });
-
-  test('add button opens a blank editor', () => {
-    renderDisplay({ actions: [ACTION] });
-    userEvent.click(document.querySelector('.cs-icon-calendar-plus').closest('button'));
-    expect(screen.getByText('New action')).toBeInTheDocument();
-  });
-
-  test('delete is soft with Undo; errors are shown (I-04.06)', async () => {
-    const props = renderDisplay({ actions: [ACTION] });
-    const undo = vi.fn();
-    props.deleteAction.mockImplementationOnce((u, id, t, ok) => ok({}, undo))
-      .mockImplementationOnce((u, id, t, ok, err) => err({ message: 'gone' }));
-    const btn = document.querySelector('.cs-icon-trash').closest('button');
-    userEvent.click(btn);
-    expect(props.deleteAction).toHaveBeenCalledWith('u1', 'a1', 'jwt-token', expect.any(Function), expect.any(Function));
-    expect(screen.getByText('Deleted "Call mom".')).toBeInTheDocument();
-    userEvent.click(screen.getByRole('button', { name: 'Undo' }));
-    expect(undo).toHaveBeenCalled();
-    userEvent.click(btn);
-    expect(await screen.findByText('gone')).toBeInTheDocument();
-  });
-
-  test('close', () => {
-    const props = renderDisplay();
-    userEvent.click(screen.getByText('Close'));
-    expect(props.setOpen).toHaveBeenCalledWith(false);
   });
 });
