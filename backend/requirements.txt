@@ -17,3 +17,5 @@ altcha==2.5.0
 PyYAML==6.0.3
 gevent==26.9.0          # events process only (I-08.08): gunicorn -k gevent events_app:app
 packaging==26.4        # gunicorn imports it for the gevent worker but does not declare it
+prometheus-client==0.26.0      # metrics (I-12.13): API, events service, worker (dramatiq Prometheus middleware)
+prometheus-flask-exporter==0.23.2

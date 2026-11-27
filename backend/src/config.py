@@ -64,9 +64,11 @@ ENV_VARS = {
     "app_version": "APP_VERSION",
     "analytics_salt_rotation_days": "ANALYTICS_SALT_ROTATION_DAYS",
     "consent_versions": "CONSENT_VERSIONS",
+    "metrics_enabled": "METRICS_ENABLED",     # I-12.13: GET /metrics (Prometheus)
+    "metrics_token": "METRICS_TOKEN",         # bearer token for /metrics; required outside dev mode
 }
 BOOL_KEYS = {"dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure", "bounce_imap_ssl",
-             "events_in_api"}
+             "events_in_api", "metrics_enabled"}
 SAMESITE_VALUES = {"Lax", "Strict", "None"}
 MIN_SECRET_KEY_LENGTH = 32
 # Values that were committed to the repository and must never be accepted again.
@@ -152,6 +154,9 @@ def _validate(config):
         if not dev:
             raise ConfigError(f"SECRET_KEY must be at least {MIN_SECRET_KEY_LENGTH} characters.")
         log.warning("SECRET_KEY is shorter than %s characters.", MIN_SECRET_KEY_LENGTH)
+
+    if config["metrics_enabled"] and not dev and len(config.get("metrics_token") or "") < 16:
+        raise ConfigError("METRICS_ENABLED outside dev mode requires METRICS_TOKEN (>= 16 characters).")
 
     if config["debug"] and not dev:
         raise ConfigError("FLASK_DEBUG may only be enabled together with DEV_MODE.")

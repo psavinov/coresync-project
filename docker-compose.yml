@@ -8,8 +8,8 @@
 #        API http://localhost:8000 · Mailpit UI http://localhost:8025 (SMTP :1025)
 #        MongoDB localhost:27017 · Redis localhost:6379 · SPA (profile web) http://localhost:8080
 # Day-to-day frontend work still uses `npm start` on :3000 against this API. Full guide: docs/local-development.md.
-# Profiles: web (SPA image), mail (GreenMail bounce mailbox). Still to come: minio (I-05.11), proxy (I-08.19),
-# monitoring (I-12.13).
+# Profiles: web (SPA image), mail (GreenMail bounce mailbox), monitoring (Prometheus :9090 + Grafana :3001, I-12.13).
+# Still to come: minio (I-05.11), proxy (I-08.19).
 
 x-api-env: &api-env
   DEV_MODE: "true"
@@ -32,6 +32,8 @@ x-api-env: &api-env
   APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
   API_BASE_URL: ${API_BASE_URL:-http://localhost:8000}
   RATELIMIT_ENABLED: ${RATELIMIT_ENABLED:-true}
+  # GET /metrics on api/events, :9191 on the worker (I-12.13); scraped by the `monitoring` profile.
+  METRICS_ENABLED: ${METRICS_ENABLED:-true}
 
 services:
   mongo:
@@ -84,7 +86,9 @@ services:
   api:
     build: ./backend
     image: coresync-api
-    environment: *api-env
+    environment:
+      <<: *api-env
+      PROMETHEUS_MULTIPROC_DIR: /tmp/prometheus   # 2 gunicorn workers share their samples (gunicorn.conf.py)
     ports: ["${API_PORT:-8000}:8000"]
     volumes: ["./frontend/coresync/build:/srv/sourcemaps:ro"]
     depends_on:
@@ -143,6 +147,38 @@ services:
     ports: ["8080:8080"]
     depends_on: [api, events]
 
+  # Metrics (I-12.13, `--profile monitoring`): Prometheus http://localhost:9090, Grafana http://localhost:3001
+  # (dashboard "CoreSync overview", anonymous read access; admin / ${GRAFANA_ADMIN_PASSWORD:-admin} to edit).
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [monitoring]
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=7d"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports: ["${PROMETHEUS_PORT:-9090}:9090"]
+    depends_on: [api, events, worker]
+
+  grafana:
+    image: grafana/grafana-oss:12.1.0
+    profiles: [monitoring]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/coresync-overview.json
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["${GRAFANA_PORT:-3001}:3000"]
+    depends_on: [prometheus]
+
 volumes:
   mongo-data:
   redis-data:
+  prometheus-data:
+  grafana-data:

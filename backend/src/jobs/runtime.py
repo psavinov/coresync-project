@@ -84,10 +84,19 @@ class ErrorTrackingMiddleware(Middleware):
             "job": message.actor_name, "request_id": message.options.get("correlation_id")})
 
 
-def build_broker(redis_url=None):
+def metrics_enabled(environ=os.environ):
+    return str(environ.get("METRICS_ENABLED", "")).strip().lower() in ("1", "true", "yes", "on")
+
+
+def build_broker(redis_url=None, metrics=False):
     if redis_url:
         from dramatiq.brokers.redis import RedisBroker
         broker = RedisBroker(url=redis_url, namespace="coresync")
+        if metrics:
+            # I-12.13: dramatiq_messages_total, dramatiq_message_errors_total, dramatiq_message_duration_milliseconds,
+            # dramatiq_messages_inprogress … served by the worker on :9191 (dramatiq_prom_port); internal only.
+            from dramatiq.middleware.prometheus import Prometheus
+            broker.add_middleware(Prometheus())
     else:
         broker = StubBroker()
         broker.emit_after("process_boot")
@@ -98,5 +107,5 @@ def build_broker(redis_url=None):
 
 
 load_env_file(os.environ.get("CORESYNC_ENV_FILE", DEFAULT_ENV_FILE))
-broker = build_broker(os.environ.get("REDIS_URL") or None)
+broker = build_broker(os.environ.get("REDIS_URL") or None, metrics=metrics_enabled())
 dramatiq.set_broker(broker)

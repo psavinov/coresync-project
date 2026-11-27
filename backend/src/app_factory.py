@@ -18,6 +18,7 @@ from util.http import error, validation_fields
 from util.logging_setup import configure_logging, init_request_logging
 from util.security_headers import init_security_headers
 from util.rate_limit import init_rate_limiter
+from util.metrics import init_metrics
 
 log = logging.getLogger(__name__)
 
@@ -67,6 +68,7 @@ def create_app(config_overrides=None, service="api"):
     init_security_headers(app)
     init_rate_limiter(app)
     register_error_handlers(app)
+    init_metrics(app, service)
 
     @app.route("/ping")
     def ping():
