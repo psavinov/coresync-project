@@ -1,0 +1,58 @@
+/* Map view (I-04.25): plain SVG, desktop only. */
+.page {
+  width: 100%;
+  padding: var(--cs-space-3);
+  text-align: start;
+}
+
+.frame {
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-lg);
+  background: var(--cs-surface);
+  overflow: hidden;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 70vh;
+  cursor: grab;
+  touch-action: none;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--cs-border-strong);
+  stroke-width: 2;
+}
+
+.valueRect {
+  fill: var(--value-fill);
+  stroke: var(--value-color);
+  stroke-width: 2;
+}
+
+.goalRect {
+  fill: var(--cs-surface);
+  stroke: var(--value-color);
+  stroke-width: 2;
+}
+
+.label {
+  fill: var(--cs-text);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.node:focus-visible .goalRect,
+.node:focus-visible .valueRect {
+  stroke: var(--cs-primary);
+  stroke-width: 4;
+}
+
+.hint {
+  margin: 0;
+  padding: var(--cs-space-1) var(--cs-space-2);
+  font-size: var(--cs-text-sm);
+  color: var(--cs-text-muted);
+}

@@ -1,0 +1,84 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import MapView, { layoutMap, NODE_W } from '../../canvas/MapView';
+import { GOAL, VALUE } from '../../test-utils';
+import { axeViolations } from '../../test-utils/axe';
+
+// jsdom has no PointerEvent; pointer events behave like mouse events here.
+beforeAll(() => { if (!window.PointerEvent) window.PointerEvent = window.MouseEvent; });
+
+const VALUES = [VALUE, { ...VALUE, _id: 'v2', title: 'Health', color: '#00aa00' }];
+const GOALS = [
+  { ...GOAL, _id: 'g1', value_id: 'v1', title: 'Weekly dinner' },
+  { ...GOAL, _id: 'g2', value_id: 'v1', title: 'Sunday lunch', parent_goal_id: 'g1', achieved: true },
+  { ...GOAL, _id: 'g3', value_id: 'v1', title: 'Call parents' },
+  { ...GOAL, _id: 'g4', value_id: 'v2', title: 'Run 5k' },
+];
+
+function renderMap(values = VALUES, goals = GOALS) {
+  return render(
+    <MemoryRouter initialEntries={['/app/map']}>
+      <Routes>
+        <Route path="/app/map" element={<MapView values={values} goals={goals} />} />
+        <Route path="/app/goals/:id" element={<p>goal page</p>} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
+
+describe('MapView (I-04.25)', () => {
+  test('layout: values in the first column, goals and sub-goals to the right, parents centred on children', () => {
+    const { nodes, edges } = layoutMap(VALUES, GOALS);
+    const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+    expect(byId.v1.x).toBe(0);
+    expect(byId.g1.x).toBeGreaterThan(byId.v1.x + NODE_W);
+    expect(byId.g2.x).toBeGreaterThan(byId.g1.x);
+    expect(byId.g1.y).toBe(byId.g2.y);                                     // single child: same row
+    expect(byId.v1.y).toBe((byId.g1.y + byId.g3.y) / 2);
+    expect(edges.map((e) => `${e.from.id}>${e.to.id}`).sort()).toEqual(['g1>g2', 'v1>g1', 'v1>g3', 'v2>g4']);
+  });
+
+  test('every node is a link to its page; clicking navigates', () => {
+    renderMap();
+    expect(screen.getByRole('group', { name: 'Map of your values and goals, 6 items' })).toBeInTheDocument();
+    const link = screen.getByRole('link', { name: 'Goal: Run 5k' });
+    expect(link).toHaveAttribute('href', '/app/goals/g4');
+    expect(screen.getByRole('link', { name: 'Value: Health' })).toHaveAttribute('href', '/app/values/v2');
+    fireEvent.click(link);
+    expect(screen.getByText('goal page')).toBeInTheDocument();
+  });
+
+  test('zoom buttons and Ctrl + wheel scale the map; dragging pans it', () => {
+    renderMap();
+    const svg = screen.getByRole('group', { name: /^Map of your values/ });
+    const g = () => svg.querySelector(':scope > g').getAttribute('transform');
+    fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
+    expect(g()).toBe('translate(24 24) scale(1.25)');
+    fireEvent.wheel(svg, { deltaY: 100, ctrlKey: true });
+    expect(g()).toMatch(/scale\(1\.136/);
+    fireEvent.pointerDown(svg, { clientX: 10, clientY: 10 });
+    fireEvent.pointerMove(svg, { clientX: 60, clientY: 30 });
+    fireEvent.pointerUp(svg);
+    expect(g()).toMatch(/^translate\(74 44\)/);
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(g()).toBe('translate(24 24) scale(1)');
+  });
+
+  test('200 nodes lay out and render quickly', () => {
+    const values = Array.from({ length: 10 }, (_, i) => ({ ...VALUE, _id: `v${i}`, title: `Value ${i}` }));
+    const goals = Array.from({ length: 190 }, (_, i) => ({ ...GOAL, _id: `g${i}`, value_id: `v${i % 10}`, title: `Goal ${i}`,
+      parent_goal_id: i >= 20 ? `g${i - 20}` : null }));
+    const start = performance.now();
+    const { container } = renderMap(values, goals);
+    expect(container.querySelectorAll('svg a').length).toBe(200);
+    expect(performance.now() - start).toBeLessThan(1500);
+  });
+
+  test('empty state and no axe violations', async () => {
+    const { unmount } = renderMap([], []);
+    expect(screen.getByText(/Nothing to map yet/)).toBeInTheDocument();
+    unmount();
+    const { container } = renderMap();
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});

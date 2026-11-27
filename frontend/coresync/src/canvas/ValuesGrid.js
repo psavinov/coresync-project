@@ -135,7 +135,8 @@ const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, delete
 
   return (
     <>
-      <div className="d-flex justify-content-end px-3 pt-3">
+      <div className="d-flex justify-content-end gap-2 px-3 pt-3">
+        <Link className="btn btn-outline-secondary btn-sm d-none d-lg-inline-block" to="/app/map">{t('map.link')}</Link>
         <Button variant="primary" size="sm" onClick={onAddValue}><Icon name="plus" className="me-1" />{t('value.empty_cta')}</Button>
       </div>
       <ul className={styles.grid} aria-label={t('value.count', { count: values.length })}>

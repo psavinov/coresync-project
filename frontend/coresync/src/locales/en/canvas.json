@@ -247,5 +247,20 @@
       "body": "You won't get any more reminders for \"{{summary}}\".",
       "confirm": "Stop reminders"
     }
+  },
+  "map": {
+    "title": "Map",
+    "zoom": "Zoom",
+    "zoom_in": "Zoom in",
+    "zoom_out": "Zoom out",
+    "reset": "Reset",
+    "label": "Map of your values and goals, {{count}} items",
+    "value_node": "Value: {{title}}",
+    "goal_node": "Goal: {{title}}",
+    "hint": "Drag to move · Ctrl or ⌘ + wheel to zoom · Tab moves between items",
+    "small_screen": "The map needs a wider screen.",
+    "open_values": "Open your values",
+    "empty": "Nothing to map yet.",
+    "link": "Map"
   }
 }

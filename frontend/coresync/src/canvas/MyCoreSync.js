@@ -10,6 +10,7 @@ import GoalEditor from "./GoalEditor";
 import ReportPage from "../report/ReportPage";
 import ReportHistory from "../report/ReportHistory";
 import ReviewPage from "../report/ReviewPage";
+import MapView from "./MapView";
 import Alert from 'react-bootstrap/Alert';
 import Icon from '../components/common/Icon';
 import Skeleton from '../components/common/Skeleton';
@@ -33,7 +34,7 @@ export function catalogueEntryFor(value, catalogue) {
  * the floating "+" asks for (`addRequest`: a value, a goal of the open value, or a sub-goal of the open goal).
  */
 const MyCoreSync = memo(function MyCoreSync({
-  routeValueId, routeGoalId, reportOpen, reportHistory = false, review = false, addRequest, grid = false, tree = false, today = false, onAdd,
+  routeValueId, routeGoalId, reportOpen, reportHistory = false, review = false, map = false, addRequest, grid = false, tree = false, today = false, onAdd,
 }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
@@ -133,6 +134,7 @@ const MyCoreSync = memo(function MyCoreSync({
 
         {reportOpen && <ReportPage values={values} goals={goals} updateGoal={updateGoal} />}
         {reportHistory && <ReportHistory values={values} />}
+        {map && (loaded.values && loaded.goals ? <MapView values={values} goals={goals} /> : <Skeleton kind="detail" label={tc('app.loading')} />)}
         {review && <ReviewPage goals={goals} values={values} updateGoal={updateGoal} />}
       </div>
     </section>

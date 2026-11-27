@@ -32,7 +32,8 @@
     "menu_open": "Open menu",
     "menu_close": "Close menu",
     "breadcrumb": "Breadcrumb",
-    "review": "Weekly review"
+    "review": "Weekly review",
+    "map": "Map"
   },
   "page_title": {
     "pattern": "{{page}} – CoreSync",
