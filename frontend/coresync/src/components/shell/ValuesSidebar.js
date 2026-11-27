@@ -26,7 +26,7 @@ export default function ValuesSidebar({ values, activeValueId, open, onToggle })
   const { t } = useTranslation();
   const toggleLabel = open ? t('sidebar.collapse') : t('sidebar.expand');
   return (
-    <nav id="values-sidebar" className={`${styles.sidebar} ${open ? styles.sidebarOpen : ''} d-none d-lg-flex`} aria-label={t('sidebar.label')}>
+    <nav id="values-sidebar" className={`${styles.sidebar} ${open ? styles.sidebarOpen : ''} d-none d-lg-flex d-print-none`} aria-label={t('sidebar.label')}>
       <button type="button" className={styles.sidebarToggle} onClick={() => onToggle(!open)}
         aria-expanded={open} aria-controls="values-sidebar-list" aria-label={toggleLabel} title={toggleLabel}>
         <Icon name={open ? 'sidebar-close' : 'sidebar-open'} />

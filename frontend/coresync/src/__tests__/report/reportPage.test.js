@@ -257,6 +257,20 @@ describe('ReportPage (I-02.09)', () => {
     expect(effortWhy(t, 'goals', {}, 1)).toBe('how.effort_goals|100%');
   });
 
+  test('Save as PDF opens every collapsed section and prints (I-02.15)', () => {
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {});
+    renderPage();
+    const details = [...document.querySelectorAll('details')];
+    expect(details.length).toBeGreaterThan(1);
+    userEvent.click(screen.getByRole('button', { name: 'Save as PDF' }));
+    expect(print).toHaveBeenCalled();
+    details.forEach((item) => expect(item.open).toBe(true));
+    details.forEach((item) => { item.open = false; });
+    act(() => { window.dispatchEvent(new Event('beforeprint')); });   // Ctrl+P too
+    details.forEach((item) => expect(item.open).toBe(true));
+    print.mockRestore();
+  });
+
   test('checklist helpers', () => {
     expect(checklistRows(PROBLEMS, GOALS).map((r) => r.code)).toEqual(['GOALS_OVERDUE', 'GOALS_DUE_SOON', 'GOALS_WITHOUT_TARGETS', 'GOALS_NO_ACTIONS', 'GOALS_STALE']);
     expect(withoutEntity(PROBLEMS, null, 'g3').map((i) => i.code)).not.toContain('GOALS_STALE');

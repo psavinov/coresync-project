@@ -9,7 +9,7 @@ export default function BottomTabBar() {
   const { pathname } = useLocation();
   const { t } = useTranslation();
   return (
-    <nav className={`${styles.tabBar} d-lg-none`} aria-label={t('nav.app_sections')}>
+    <nav className={`${styles.tabBar} d-lg-none d-print-none`} aria-label={t('nav.app_sections')}>
       <ul className={styles.tabList}>
         {APP_NAV.map((item) => {
           const active = item.match(pathname);

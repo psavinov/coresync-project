@@ -12,7 +12,7 @@ export default function AddFab({ onAdd }) {
   if (!target) return null;
   const label = t(target.labelKey);
   return (
-    <button type="button" className={`${styles.fab} d-lg-none`} aria-label={label} title={label}
+    <button type="button" className={`${styles.fab} d-lg-none d-print-none`} aria-label={label} title={label}
       onClick={() => onAdd(target.kind)}>
       <Icon name="plus" />
     </button>

@@ -115,3 +115,23 @@
   margin: var(--cs-space-2) 0 0;
   color: var(--cs-text-muted);
 }
+
+/* Print (I-02.15): the scrolling canvas becomes normal flow so every page prints, without the photo overlay. */
+@media print {
+  .canvas {
+    height: auto;
+    background: none;
+  }
+
+  .canvas:before {
+    display: none;
+  }
+
+  .canvas .canvas-container {
+    position: static;
+    display: block;
+    overflow: visible;
+    border-top: 0;
+    padding: 0;
+  }
+}

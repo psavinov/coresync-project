@@ -13,7 +13,7 @@ export default function EmailBanner() {
   const status = profile?.email_status;
   if (status !== 'undeliverable' && status !== 'unverified_fix') return null;
   return (
-    <div className="alert alert-warning d-flex flex-wrap align-items-center gap-2 m-2" role="status">
+    <div className="alert alert-warning d-flex flex-wrap align-items-center gap-2 m-2 d-print-none" role="status">
       <Icon name="email" />
       <span className="flex-grow-1">
         {status === 'undeliverable'

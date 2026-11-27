@@ -172,6 +172,18 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
     }, (err) => { putBack(); toast.error(err, t('page.hide_failed')); });
   };
 
+  // Printing (I-02.15) opens the collapsed sections first, so "How is this calculated?" and the chart's numbers print.
+  const pageRef = useRef(null);
+  useEffect(() => {
+    const openAll = () => pageRef.current?.querySelectorAll('details').forEach((item) => { item.open = true; });
+    window.addEventListener('beforeprint', openAll);
+    return () => window.removeEventListener('beforeprint', openAll);
+  }, []);
+  const print = () => {
+    pageRef.current?.querySelectorAll('details').forEach((item) => { item.open = true; });
+    window.print();
+  };
+
   const setProblems = (update) => setReport((prev) => ({ ...prev, insights: { ...prev.insights, problems: update(prev.insights.problems || []) } }));
 
   // I-02.16 per entity: hide one goal from one insight for 30 days; Undo brings the row back.
@@ -202,7 +214,12 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
     );
   }
   return (
-    <div className={styles.page}>
+    <div className={styles.page} ref={pageRef}>
+      <div className={`${styles.toolbar} ${styles.wide}`}>
+        <button type="button" className="btn btn-outline-secondary btn-sm" onClick={print}>
+          <Icon name="file-pdf" className="me-1" />{t('pdf.save')}
+        </button>
+      </div>
       <div className={styles.main}>
         <SummaryCard report={report} previous={previous} />
         <NextSteps insights={report.insights?.top || []} onHide={hide} />

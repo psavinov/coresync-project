@@ -303,3 +303,49 @@
 .howList {
   padding-inline-start: var(--cs-space-4);
 }
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Print / Save as PDF (I-02.15): one column, no buttons, cards never split across pages; colours are light
+   because the dark tokens only apply on screen (tokens.css). */
+@media print {
+  .page {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .main,
+  .side {
+    display: block;
+  }
+
+  .card {
+    margin-bottom: var(--cs-space-3);
+    box-shadow: none;
+  }
+
+  .card,
+  .valueCard,
+  .step,
+  .chart {
+    break-inside: avoid;
+  }
+
+  .toolbar,
+  .stepButtons,
+  .valueFoot :global(.btn),
+  .detailsSummary {
+    display: none;
+  }
+
+  .bar,
+  .histBar,
+  .sparkOn {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

@@ -181,7 +181,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   );
 
   return (
-    <header id="header" className={`${styles.header} fixed-top d-flex align-items-center ${styles.headerTransparent} ${(!openCanvas && activeSection !== "main") ? styles.headerScrolled : ""}`}>
+    <header id="header" className={`${styles.header} fixed-top d-flex d-print-none align-items-center ${styles.headerTransparent} ${(!openCanvas && activeSection !== "main") ? styles.headerScrolled : ""}`}>
       <div className="container d-flex justify-content-between align-items-center">
 
         <div id="logo" className={styles.logo}>

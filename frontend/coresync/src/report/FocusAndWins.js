@@ -49,7 +49,7 @@ export const FocusSection = memo(function FocusSection({ values, goals, focus })
           <strong>{t(`insight.${ADVICE[reason]}.title`)}.</strong> {t(`insight.${ADVICE[reason]}.body`)}
         </p>
       )}
-      <figure className="m-0">
+      <figure className={`m-0 ${styles.chart}`}>
         <div className={styles.histogram} aria-hidden="true">
           {IMPORTANCE_LEVELS.map((level) => (
             <div key={level} className={styles.histColumn}>
@@ -61,7 +61,7 @@ export const FocusSection = memo(function FocusSection({ values, goals, focus })
         </div>
         <figcaption className={styles.help}>{t('focus.caption')}</figcaption>
         <details className={styles.details}>
-          <summary>{t('focus.show_numbers')}</summary>
+          <summary className={styles.detailsSummary}>{t('focus.show_numbers')}</summary>
           <table className="table table-sm w-auto mb-0">
             <thead><tr><th scope="col">{t('focus.importance')}</th><th scope="col">{t('focus.goals')}</th></tr></thead>
             <tbody>
