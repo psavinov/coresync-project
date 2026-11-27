@@ -40,6 +40,14 @@ describe('CSS architecture (I-09.07)', () => {
     expect(css).toMatch(/\.canvas \{[^}]*background: var\(--cs-bg\);[^}]*color: var\(--cs-text\);/);
   });
 
+  test('[B-011] value cards don\'t clip their "…" menu, and the open menu sits above the other cards', () => {
+    const css = read('src/canvas/ValuesGrid.module.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    const card = css.match(/\.card \{[^}]*\}/)[0];
+    expect(card).not.toMatch(/overflow/);
+    expect(css).toMatch(/\.card::before \{[^}]*border-radius:/);
+    expect(css).toMatch(/\.menuOpen \{\s*z-index: 10;/);
+  });
+
   test('[B-003] adjacent buttons are 8 px apart, except where the container already spaces them', () => {
     const css = read('src/styles/utilities.css').replace(/\/\*[\s\S]*?\*\//g, '');
     expect(css).toMatch(/:where\(\.btn\) \+ :where\(\.btn\) \{\s*margin-inline-start: var\(--cs-space-2\);/);

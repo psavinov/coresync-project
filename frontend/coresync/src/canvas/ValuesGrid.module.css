@@ -19,14 +19,15 @@
   border-radius: var(--cs-radius-lg);
   background: var(--cs-surface);
   color: var(--cs-text);
-  overflow: hidden;
+  /* No overflow: hidden (B-011): it clipped the "…" menu. The stripe rounds its own corners instead. */
 }
 
 .card::before {
   content: "";
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 6px;
+  inset: -1px auto -1px -1px;   /* over the border, so it meets the rounded edge */
+  width: 7px;
+  border-radius: var(--cs-radius-lg) 0 0 var(--cs-radius-lg);
   background: var(--value-color);
 }
 
@@ -70,7 +71,11 @@
 
 .menu {
   position: relative;
-  z-index: 1;
+  z-index: 1;          /* above the card-wide stretched title link */
+}
+
+.menuOpen {
+  z-index: 10;         /* the open menu covers the next cards, including their "…" buttons (B-011) */
 }
 
 .dots {

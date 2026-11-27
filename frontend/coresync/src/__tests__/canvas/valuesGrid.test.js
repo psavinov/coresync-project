@@ -102,3 +102,14 @@ describe('ValuesGrid (I-04.07)', () => {
       { _id: 'z', weight: 1, position: 1, title: 'Z' }]).map((v) => v._id)).toEqual(['y', 'z', 'x']);
   });
 });
+
+test('[B-011] the open card menu is lifted above the neighbouring cards', () => {
+  renderGrid();
+  const toggle = screen.getByRole('button', { name: 'Actions for Family' });
+  const wrapper = toggle.parentElement;
+  expect(wrapper.className).not.toMatch(/menuOpen/);
+  userEvent.click(toggle);
+  expect(wrapper.className).toMatch(/menuOpen/);
+  userEvent.click(toggle);
+  expect(wrapper.className).not.toMatch(/menuOpen/);
+});

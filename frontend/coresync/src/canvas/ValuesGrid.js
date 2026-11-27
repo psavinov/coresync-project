@@ -44,6 +44,7 @@ export function moveId(ids, from, to) {
 const ValueGridCard = memo(function ValueGridCard({ value, index, count, goalsCount, followThrough, onEdit, onDelete, onMove, drag }) {
   const { t } = useTranslation('canvas');
   const { resolved: theme } = useTheme();
+  const [menuOpen, setMenuOpen] = useState(false);   // B-011: lifts the open menu above the neighbouring cards
   return (
     // Dragging is a mouse-only extra; Move up / down in the menu is the keyboard and touch path (WCAG 2.5.7).
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
@@ -54,7 +55,7 @@ const ValueGridCard = memo(function ValueGridCard({ value, index, count, goalsCo
         <h2 className={styles.title} title={value.title}>
           <Link className={styles.titleLink} to={`/app/values/${value._id}`}>{value.title}</Link>
         </h2>
-        <Dropdown className={styles.menu} align="end">
+        <Dropdown className={`${styles.menu} ${menuOpen ? styles.menuOpen : ''}`} align="end" onToggle={setMenuOpen}>
           <Dropdown.Toggle variant="link" size="sm" className="p-1 text-reset" bsPrefix="btn"
             aria-label={t('grid.menu', { title: value.title })}>
             <Icon name="more" />
