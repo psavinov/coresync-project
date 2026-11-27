@@ -20,8 +20,11 @@ OWNED_BY_USER_ID = (
 OWNED_BY_ID = ("profiles", "notification_preferences")
 
 
-def erase_user_data(db, user_id, secret_key, previous_secret_key=None):
-    """Returns {collection: deleted count} (and `error_events` cleared)."""
+def erase_user_data(db, user_id, secret_key, previous_secret_key=None, reason="request"):
+    """Returns {collection: deleted count} (and `error_events` cleared). Records the erasure in the deletion ledger
+    (I-12.14) first, so a restored backup can't bring the account back."""
+    from util import deletion_ledger
+    deletion_ledger.record(db, user_id, reason)
     counts = {name: db[name].delete_many({"user_id": user_id}).deleted_count for name in OWNED_BY_USER_ID}
     for name in OWNED_BY_ID:
         counts[name] = db[name].delete_many({"_id": user_id}).deleted_count

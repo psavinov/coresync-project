@@ -45,7 +45,7 @@ def run(db, now=None, dry_run=False):
             if not dry_run:
                 db.users.delete_one({"_id": user["_id"]})
                 erase_user_data(db, user["_id"], current_app.config["secret_key"],
-                                current_app.config.get("secret_key_previous"))
+                                current_app.config.get("secret_key_previous"), reason="retention")
         elif not warned:
             report["warned"].append(user["_id"])
             if not dry_run:
