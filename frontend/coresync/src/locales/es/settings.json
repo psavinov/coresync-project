@@ -44,6 +44,8 @@
     "save_failed": "No se pudo guardar. Inténtalo de nuevo."
   },
   "security": {
+    "password": "Contraseña",
+    "password_info": "Usa una contraseña que no uses en ningún otro sitio. Al cambiarla, se cerrará tu sesión en tus otros dispositivos.",
     "change_password": "Cambiar contraseña",
     "current_password": "Contraseña actual",
     "new_password": "Contraseña nueva",

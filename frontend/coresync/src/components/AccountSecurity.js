@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
@@ -12,13 +13,19 @@ import { toUserMessage } from '../util/api/errorMessages';
 import { formatDisplayDate } from '../util/dates';
 
 /** Settings › Security: change password (I-05.07) and active sessions (I-05.08). */
-export function ChangePasswordForm() {
+
+/** The change-password form, in its own dialog (B-009) so the Settings dialog keeps its size. */
+export function ChangePasswordDialog({ onClose }) {
   const { t } = useTranslation('settings');
+  const { t: tc } = useTranslation();
   const { profile, setProfile } = useAuth();
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
   const [confirm, setConfirm] = useState('');
   const [state, setState] = useState({ status: 'idle', message: '' });
+  const saving = state.status === 'saving';
+  const done = state.status === 'done';
+  const close = () => { if (!saving) onClose(); };
 
   const submit = (event) => {
     event?.preventDefault();
@@ -33,27 +40,64 @@ export function ChangePasswordForm() {
       (error) => setState({ status: 'error', message: error?.message || t('security.failed') }));
   };
 
+  // Portal: outside the Settings tab area, which scrolls (and would clip it); `cs-dialog` shows it over Settings.
+  return createPortal(
+    <DialogShell className="cs-dialog" onClose={close} labelledBy="change-password-title">
+      <Modal.Dialog centered={true} fullscreen="sm-down">
+        <form onSubmit={submit} noValidate>
+          <Modal.Header closeButton closeLabel={tc('action.close')} onHide={close}>
+            <Modal.Title as="h2" id="change-password-title" className="h4">{t('security.change_password')}</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            {done && <Alert variant="success" role="status" className="mb-0">{state.message}</Alert>}
+            {state.status === 'error' && <Alert variant="danger" role="alert">{state.message}</Alert>}
+            {!done && (
+              <>
+                <label htmlFor="current-password" className="form-label">{t('security.current_password')}</label>
+                <input id="current-password" data-autofocus type="password" autoComplete="current-password" className="form-control my-1"
+                  value={current} onChange={(e) => setCurrent(e.target.value)} />
+                <label htmlFor="change-new-password" className="form-label mt-2">{t('security.new_password')}</label>
+                <input id="change-new-password" type="password" autoComplete="new-password" className="form-control my-1"
+                  aria-describedby="password-strength" value={next} onChange={(e) => setNext(e.target.value)} />
+                <PasswordStrengthMeter password={next} userInputs={[profile?.name, profile?.email]} />
+                <label htmlFor="change-confirm-password" className="form-label">{t('security.confirm_password')}</label>
+                <input id="change-confirm-password" type="password" autoComplete="new-password" className="form-control my-1"
+                  value={confirm} onChange={(e) => setConfirm(e.target.value)} />
+              </>
+            )}
+          </Modal.Body>
+          <Modal.Footer>
+            {done ? (
+              <Button variant="primary" onClick={onClose}>{tc('action.close')}</Button>
+            ) : (
+              <>
+                <Button variant="secondary" onClick={close} disabled={saving}>{tc('action.cancel')}</Button>
+                <Button type="submit" disabled={saving || !current || !next}>
+                  {saving ? t('security.saving') : t('security.change_password')}
+                </Button>
+              </>
+            )}
+          </Modal.Footer>
+        </form>
+      </Modal.Dialog>
+    </DialogShell>,
+    document.body,
+  );
+}
+
+/** Settings › Security › Password: a short section with a button that opens ChangePasswordDialog. */
+export function PasswordSection() {
+  const { t } = useTranslation('settings');
+  const [open, setOpen] = useState(false);
   return (
-    <form onSubmit={submit} noValidate aria-labelledby="change-password-title">
-      <h3 id="change-password-title" className="h6 mt-2">{t('security.change_password')}</h3>
-      {state.status === 'done' && <Alert variant="success" role="status">{state.message}</Alert>}
-      {state.status === 'error' && <Alert variant="danger" role="alert">{state.message}</Alert>}
-      <label htmlFor="current-password" className="form-label">{t('security.current_password')}</label>
-      <input id="current-password" type="password" autoComplete="current-password" className="form-control my-1"
-        value={current} onChange={(e) => setCurrent(e.target.value)} />
-      <label htmlFor="change-new-password" className="form-label mt-2">{t('security.new_password')}</label>
-      <input id="change-new-password" type="password" autoComplete="new-password" className="form-control my-1"
-        aria-describedby="password-strength" value={next} onChange={(e) => setNext(e.target.value)} />
-      <PasswordStrengthMeter password={next} userInputs={[profile?.name, profile?.email]} />
-      <label htmlFor="change-confirm-password" className="form-label">{t('security.confirm_password')}</label>
-      <input id="change-confirm-password" type="password" autoComplete="new-password" className="form-control my-1"
-        value={confirm} onChange={(e) => setConfirm(e.target.value)} />
-      <div className="d-flex justify-content-end mt-2">
-        <Button type="submit" size="sm" disabled={state.status === 'saving' || !current || !next}>
-          {state.status === 'saving' ? t('security.saving') : t('security.change_password')}
-        </Button>
+    <section aria-labelledby="password-section-title" className="cs-setting-row mt-2">
+      <div>
+        <h3 id="password-section-title" className="h6 mb-1">{t('security.password')}</h3>
+        <p className="mb-0 small text-muted">{t('security.password_info')}</p>
       </div>
-    </form>
+      <Button size="sm" variant="outline-primary" className="flex-shrink-0" onClick={() => setOpen(true)}>{t('security.change_password')}</Button>
+      {open && <ChangePasswordDialog onClose={() => setOpen(false)} />}
+    </section>
   );
 }
 
@@ -94,12 +138,12 @@ export function SessionsList() {
       {error && <Alert variant="danger" role="alert">{error}</Alert>}
       {sessions === null && !error && <p>{tc('app.loading')}</p>}
       {sessions && (
-        <ListGroup>
+        <ListGroup className="cs-sessions-list">
           {sessions.map((s) => (
             <ListGroup.Item key={s.id} className="d-flex justify-content-between align-items-center">
               <span>
                 <strong>{describeAgent(s.user_agent, t)}</strong>
-                {s.current && <span className="badge bg-success ms-2">{t('security.this_device')}</span>}
+                {s.current && <span className="badge text-bg-success ms-2">{t('security.this_device')}</span>}
                 <br />
                 <small className="text-muted">{t('security.last_active', { date: formatDisplayDate(s.last_used_at) })}</small>
               </span>
@@ -135,12 +179,14 @@ export function DeleteAccount() {
   };
 
   return (
-    <section aria-labelledby="delete-account-title" className="mt-4">
-      <h3 id="delete-account-title" className="h6">{t('security.delete_account')}</h3>
-      <p className="mb-2">{t('security.delete_account_info')}</p>
-      <Button size="sm" variant="outline-danger" onClick={() => setOpen(true)}>{t('security.delete_account')}</Button>
-      {open && (
-        <DialogShell onClose={close} labelledBy="delete-account-dialog-title">
+    <section aria-labelledby="delete-account-title" className="cs-setting-row mt-4">
+      <div>
+        <h3 id="delete-account-title" className="h6 mb-1">{t('security.delete_account')}</h3>
+        <p className="mb-0 small text-muted">{t('security.delete_account_info')}</p>
+      </div>
+      <Button size="sm" variant="outline-danger" className="flex-shrink-0" onClick={() => setOpen(true)}>{t('security.delete_account')}</Button>
+      {open && createPortal(
+        <DialogShell className="cs-dialog" onClose={close} labelledBy="delete-account-dialog-title">
           <Modal.Dialog centered={true} fullscreen="sm-down">
             <form onSubmit={submit} noValidate>
               <Modal.Header closeButton closeLabel={tc('action.close')} onHide={close}>
@@ -164,7 +210,8 @@ export function DeleteAccount() {
               </Modal.Footer>
             </form>
           </Modal.Dialog>
-        </DialogShell>
+        </DialogShell>,
+        document.body,
       )}
     </section>
   );
@@ -173,7 +220,7 @@ export function DeleteAccount() {
 export default function AccountSecurity() {
   return (
     <div>
-      <ChangePasswordForm />
+      <PasswordSection />
       <SessionsList />
       <DeleteAccount />
     </div>

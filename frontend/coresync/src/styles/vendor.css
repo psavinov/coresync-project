@@ -9,8 +9,14 @@
 
 .report-modal,
 .settings-modal,
-.login-modal {
+.login-modal,
+.cs-dialog {
   display: block;
+}
+
+/* A dialog opened from another dialog (change password, delete account): portalled to <body>, dims what's behind. */
+.cs-dialog {
+  background: var(--cs-overlay);
 }
 
 .modal-content {
@@ -32,8 +38,46 @@
   border: 2px solid var(--cs-navy);
 }
 
+/* B-009: one fixed height for every tab; long tab content scrolls inside the tab area, never resizes the dialog. */
 .settings-modal .modal-content {
-  min-height: 45rem;
+  height: min(45rem, calc(100vh - 3.5rem));
+}
+
+@media (max-width: 575.98px) {   /* fullscreen there (fullscreen="sm-down") */
+  .settings-modal .modal-content {
+    height: 100%;
+  }
+}
+
+.settings-modal .modal-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.settings-modal .tab-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-inline: 2px;   /* keeps focus rings visible inside the scroll area */
+}
+
+/* Settings › Security: title + one-line description on the left, the action button on the right. */
+.cs-setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cs-space-2) var(--cs-space-3);
+}
+
+.cs-setting-row > div {
+  flex: 1 1 14rem;
+}
+
+.cs-sessions-list {
+  max-height: 10rem;
+  overflow-y: auto;
 }
 
 .btn-link,

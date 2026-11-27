@@ -44,6 +44,8 @@
     "save_failed": "Could not save. Please try again."
   },
   "security": {
+    "password": "Password",
+    "password_info": "Use a password you don't use anywhere else. Changing it logs you out on your other devices.",
     "change_password": "Change password",
     "current_password": "Current password",
     "new_password": "New password",
