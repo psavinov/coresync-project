@@ -105,7 +105,7 @@ def test_cli_dry_run(capsys, monkeypatch, db, app):
     assert "Import refused" in capsys.readouterr().err
 
 
-def test_migration_seeds_templates_and_default_values_serves_them(db, client, monkeypatch):
+def test_migration_seeds_templates(db, monkeypatch):
     import importlib
     migration = importlib.import_module("migrations.versions.0011_suggestion_templates")
     monkeypatch.setenv("SUGGESTIONS_SEED", "1")
@@ -114,18 +114,6 @@ def test_migration_seeds_templates_and_default_values_serves_them(db, client, mo
     migration.up(db)                                                    # idempotent
     assert db.value_templates.find_one({"_id": "family"})["version"] == 1
 
-    resp = client.get("/default_values")
-    assert resp.status_code == 200 and resp.headers["Deprecation"] == "true"
-    assert "successor-version" in resp.headers["Link"]
-    family = next(v for v in resp.get_json() if v["_id"] == "family")
-    assert family["title"] == "Family" and family["description"] and "keywords" in family and family["template_key"] == "family"
-    db.value_templates.update_one({"_id": "family"}, {"$set": {"active": False}})
-    assert "family" not in {v["_id"] for v in client.get("/default_values").get_json()}
-
-
-def test_default_values_falls_back_to_the_legacy_collection_before_migration(db, client):
-    db.default_values.insert_one({"_id": "d1", "title": "Family", "description": "x"})
-    assert client.get("/default_values").get_json() == [{"_id": "d1", "title": "Family", "description": "x"}]
 
 
 def test_an_empty_content_tree_is_refused_so_nothing_is_deactivated(db, tmp_path):
@@ -184,3 +172,12 @@ def test_template_key_backfill_matches_any_language_and_is_idempotent(db):
     v3 = db.values.find_one({"_id": "v3"})
     assert v3.get("template_key") is None and v3["custom"] is True
     assert migration.up(db) == {"matched": 0, "unmatched": 1}
+
+
+def test_migration_0024_drops_default_values(db):
+    import importlib
+    db.default_values.insert_one({"_id": "d1", "title": "Family"})
+    migration = importlib.import_module("migrations.versions.0024_drop_default_values")
+    migration.up(db)
+    assert "default_values" not in db.list_collection_names()
+    migration.down(db)                                                  # no-op, must not fail

@@ -25,7 +25,6 @@ function routeFetch(overrides = {}) {
     [`${API}/users/u1/goals`]: [GOAL],
     [`${API}/users/u1/actions`]: [ACTION],
     [`${API}/users/u1/actions/due-today`]: [],
-    [`${API}/default_values`]: [{ _id: 'd1', title: 'Family', description: 'Family bond' }],
     [`${API}/auth/refresh`]: PROFILE,
     [`${API}/auth/logout`]: { message: 'Logged out.' },
     ...overrides,

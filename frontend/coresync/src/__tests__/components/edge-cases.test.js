@@ -4,7 +4,6 @@ import Main from '../../components/Main';
 import Signup from '../../components/Signup';
 import Settings from '../../components/Settings';
 import { useAuth } from '../../context/AuthContext';
-import * as valueApi from '../../util/api/value.api';
 import { GOAL, PROFILE, VALUE } from '../../test-utils';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
@@ -14,7 +13,6 @@ let auth;
 beforeEach(() => {
   auth = { profile: null, login: vi.fn(), signup: vi.fn(), loginWithGoogle: vi.fn(), setProfile: vi.fn(), updateProfile: vi.fn() };
   useAuth.mockImplementation(() => auth);
-  valueApi.getDefaultValuesAPICall.mockImplementation((ok) => ok([]));
 });
 
 test('Main: login modal can switch back to signup and close', () => {

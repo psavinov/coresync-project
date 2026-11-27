@@ -54,7 +54,6 @@ test('RU smoke: goals view, value / goal / action editors have no hard-coded Eng
     'http://api.test/users/u1/goals': [GOAL],
     'http://api.test/users/u1/actions': [ACTION],
     'http://api.test/users/u1/actions/due-today': [],
-    'http://api.test/default_values': [],
     'http://api.test/auth/refresh': PROFILE,
   };
   fetch.mockImplementation((url) => (url in routes ? jsonResponse(routes[url]) : jsonResponse({}, { ok: false, status: 404 })));

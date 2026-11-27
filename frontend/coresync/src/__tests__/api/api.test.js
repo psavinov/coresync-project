@@ -27,7 +27,6 @@ const CASES = [
   ['updateValueAPICall', valueApi.updateValueAPICall, ['u1', 'v1', T, { v: 2 }], `${API}/users/u1/values/v1`, 'PATCH', true, { v: 2 }],
   ['deleteValueAPICall', valueApi.deleteValueAPICall, ['u1', 'v1', T], `${API}/users/u1/values/v1`, 'DELETE', true, undefined],
   ['getValuesAPICall', valueApi.getValuesAPICall, ['u1', T], `${API}/users/u1/values`, 'GET', true, undefined],
-  ['getDefaultValuesAPICall', valueApi.getDefaultValuesAPICall, [], `${API}/default_values`, 'GET', false, undefined],
   ['getNotificationsAPICall', notificationApi.getNotificationsAPICall, ['u1', T], `${API}/users/u1/actions/due-today`, 'GET', true, undefined],
   ['setNotificationModeAPICall', notificationApi.setNotificationModeAPICall, ['u1', 'a1', 2, T], `${API}/users/u1/actions/a1/notifications`, 'PATCH', true, { mode: 2 }],
   ['getReportV2APICall', reportApi.getReportV2APICall, ['u1', T], `${API}/users/u1/report`, 'GET', true, undefined],

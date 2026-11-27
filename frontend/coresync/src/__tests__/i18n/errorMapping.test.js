@@ -5,7 +5,6 @@ import { fieldErrors, fieldMessage, toUserMessage } from '../../util/api/errorMe
 import { request } from '../../util/api/client';
 import ValueEditor from '../../canvas/ValueEditor';
 import { useAuth } from '../../context/AuthContext';
-import * as valueApi from '../../util/api/value.api';
 import { PROFILE } from '../../test-utils';
 import { FEEDBACK } from '../../test-utils/feedback';
 
@@ -57,7 +56,6 @@ describe('API error → user message (I-01.11)', () => {
 
 test('server field errors show next to the input in the value editor (I-01.11)', async () => {
   useAuth.mockReturnValue({ profile: PROFILE });
-  valueApi.getDefaultValuesAPICall.mockImplementation((ok) => ok([]));
   const addValue = vi.fn((u, data, t, ok, err) => err({ message: 'Importance must be between 1 and 5.', code: 'VALIDATION_ERROR',
     fields: { weight: 'Importance must be between 1 and 5.' } }));
   render(<ValueEditor setOpen={vi.fn()} addValue={addValue} updateValue={vi.fn()} currentValues={[]} setSelectedValue={vi.fn()} />, FEEDBACK);

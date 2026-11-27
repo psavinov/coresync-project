@@ -22,8 +22,8 @@ cd backend/src
 ```
 
 The import never deletes: removed ids are deactivated. In Docker the `migrate` service mounts `./content` and sets
-`SUGGESTIONS_CONTENT_DIR`; set `SUGGESTIONS_SEED=0` to skip the seed. `GET /default_values` now serves the active
-templates (EN) with a `Deprecation` header until the suggestions API (I-03.06) replaces it.
+`SUGGESTIONS_CONTENT_DIR`; set `SUGGESTIONS_SEED=0` to skip the seed. The old `default_values` collection and its
+`GET /default_values` alias were dropped in I-03.19 (migration 0024); the suggestions API (I-03.06) serves the catalogue.
 
 ## Writing a migration
 

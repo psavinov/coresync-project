@@ -1,6 +1,6 @@
 # CoreSync local stack (plans/11 I-12.03).
 #
-#   docker compose up -d                 # api, worker, scheduler, mongo, redis, mailpit (+ seed, migrations)
+#   docker compose up -d                 # api, worker, scheduler, mongo, redis, mailpit (+ migrations)
 #   docker compose --profile web up -d   # also the production-like SPA image on :8080
 #   docker compose down                  # stop (data stays in named volumes); add -v to wipe
 #
@@ -63,17 +63,6 @@ services:
       GREENMAIL_OPTS: -Dgreenmail.setup.test.smtp -Dgreenmail.setup.test.imap -Dgreenmail.hostname=0.0.0.0 -Dgreenmail.users=bounces:bounces -Dgreenmail.users.login=local_part
     ports: ["3025:3025", "3143:3143"]
 
-  # One-off: loads the value catalogue (idempotent upsert by _id).
-  seed:
-    image: mongo:7
-    depends_on:
-      mongo: {condition: service_healthy}
-    volumes: [./default_values.json:/seed/default_values.json:ro]
-    command: >
-      mongoimport --uri mongodb://mongo:27017 --db ${DATABASE_NAME:-noname_1}
-      --collection default_values --jsonArray --mode upsert --file /seed/default_values.json
-    restart: "no"
-
   # One-off: applies pending DB migrations before the API starts (I-12.06).
   migrate:
     image: coresync-api
@@ -97,7 +86,6 @@ services:
     depends_on:
       mongo: {condition: service_healthy}
       redis: {condition: service_healthy}
-      seed: {condition: service_completed_successfully}
       migrate: {condition: service_completed_successfully}
 
   # Live notifications (I-08.08): same image, only /events/*, gevent worker for many long-lived SSE streams.

@@ -12,10 +12,6 @@ export function deleteValueAPICall(userId, valueId, token, successCallback, erro
   return withCallbacks(request('DELETE', `/users/${userId}/values/${valueId}`, { token }), successCallback, errorCallback);
 }
 
-export function getDefaultValuesAPICall(successCallback, errorCallback) {
-  return withCallbacks(request('GET', '/default_values'), successCallback, errorCallback);
-}
-
 export function getValuesAPICall(userId, token, successCallback, errorCallback) {
   return withCallbacks(request('GET', `/users/${userId}/values`, { token }), successCallback, errorCallback);
 }

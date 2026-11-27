@@ -21,7 +21,6 @@ beforeEach(() => {
     [`${API}/users/u1/goals`]: [GOAL],
     [`${API}/users/u1/actions`]: [],
     [`${API}/users/u1/actions/due-today`]: [],
-    [`${API}/default_values`]: [],
     [`${API}/auth/refresh`]: PROFILE,
     [`${API}/users/u1/report`]: { metrics: { alignment: 70, follow_through: null }, insights: { problems: [], top: [], wins: [] } },
     [`${API}/users/u1/reports?limit=1`]: [],

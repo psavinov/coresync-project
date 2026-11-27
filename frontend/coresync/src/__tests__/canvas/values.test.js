@@ -11,10 +11,6 @@ vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../../util/api/value.api');
 vi.mock('../../util/api/report.api');
 
-const DEFAULTS = [
-  { _id: 'd1', title: 'Family', description: 'The fundamental bond of love' },
-  { _id: 'd2', title: 'Health', description: 'Physical and mental wellbeing' },
-];
 const CATALOGUE = [
   { key: 'family', template_key: 'family', category: 'relationships', title: 'Family', description: 'The fundamental bond of love' },
   { key: 'health', template_key: 'health', category: 'health', title: 'Health', description: 'Physical and mental wellbeing' },
@@ -22,7 +18,6 @@ const CATALOGUE = [
 
 beforeEach(() => {
   useAuth.mockReturnValue({ profile: PROFILE });
-  valueApi.getDefaultValuesAPICall.mockImplementation((ok) => ok(DEFAULTS));
   // I-03.11: the editor's catalogue grid (search on title and description, like the API).
   valueApi.getValueCatalogueAPICall.mockImplementation((lang, q, ok) => ok(CATALOGUE.filter((e) => !q
     || `${e.title} ${e.description}`.toLowerCase().includes(q.toLowerCase()))));

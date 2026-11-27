@@ -76,19 +76,6 @@ def test_report_too_many_lifetime_goals(client, db, headers):
     assert "too_many_ongoing_goals" in focus["params"]["reasons"] and focus["entity_ids"] == ["v1"]
 
 
-# -------------------------------------------------------------- default values
-
-def test_default_values_public(client, db):
-    db.default_values.insert_many([{"_id": "d1", "title": "Family", "description": "x"}])
-    resp = client.get("/default_values")
-    assert resp.status_code == 200
-    assert body(resp) == [{"_id": "d1", "title": "Family", "description": "x"}]
-
-
-def test_default_values_empty(client, db):
-    assert body(client.get("/default_values")) == []
-
-
 # ------------------------------------------------------------------ app & infra
 
 def test_ping(client):
@@ -109,9 +96,10 @@ def test_all_routes_registered():
         ("/users/<user_id>/actions/<action_id>", "PATCH"), ("/users/<user_id>/actions/<action_id>", "DELETE"),
         ("/users/<user_id>/actions/<action_id>/notifications", "PATCH"),
         ("/users/<user_id>/notifications", "GET"), ("/users/<user_id>/report", "GET"),
-        ("/default_values", "GET"), ("/ping", "GET"),
+        ("/ping", "GET"),
     }
     assert expected <= rules
+    assert not any(rule == "/default_values" for rule, _ in rules)       # dropped in I-03.19
 
 
 def test_running_main_as_script_serves_all_routes(monkeypatch):
