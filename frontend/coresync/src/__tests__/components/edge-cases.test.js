@@ -58,8 +58,7 @@ describe('Settings edge cases', () => {
     render(<Settings setOpenSettings={vi.fn()} />);
     userEvent.clear(screen.getByLabelText('Email'));
     userEvent.type(screen.getByLabelText('Email'), 'new@example.com');
-    userEvent.click(screen.getByLabelText('Date of birth'));
-    fireEvent.click(screen.getAllByText('20').pop());
+    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '1990-01-20' } });
     userEvent.click(screen.getByText('Social'));
     userEvent.type(screen.getByLabelText('Location'), 'Lisbon');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));

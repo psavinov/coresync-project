@@ -2,7 +2,6 @@ import { act, render, screen } from '@testing-library/react';
 import i18n from '../../i18n';
 import { dateLocale, formatDisplayDate, formatDisplayDateTime, weekStartsOn } from '../../util/dates';
 import { formatNumber, formatPercent } from '../../util/numbers';
-import DatePickerPopover from '../../util/DatePickerPopover';
 
 const switchTo = (lang) => act(async () => { await i18n.changeLanguage(lang); });
 
@@ -23,12 +22,6 @@ describe('dates per locale (I-01.12, plans/01 §1.3)', () => {
     expect(dateLocale('de').code).toBe('en-US');
   });
 
-  test('the calendar shows month and weekday names in the active language and starts on Monday in RU', async () => {
-    await switchTo('ru');
-    render(DatePickerPopover({ show: true, selectedDate: new Date(2024, 4, 10), selectedCallback: vi.fn() }));
-    expect(screen.getAllByRole('columnheader')[0]).toHaveAttribute('aria-label', expect.stringMatching(/^понедельник$/i));
-    expect(document.body.textContent).toMatch(/май/i);
-  });
 });
 
 describe('numbers per locale (I-01.12)', () => {

@@ -8,9 +8,9 @@ import Alert from 'react-bootstrap/Alert';
 import Spinner from 'react-bootstrap/Spinner';
 import { useState } from 'react';
 import clone from 'lodash/clone';
-import { formatIsoDay, toApiDate, toDate } from '../util/dates';
+import { toApiDate, toDate } from '../util/dates';
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
-import DatePickerPopover from '../util/DatePickerPopover';
+import DateField from './common/DateField';
 import Form from 'react-bootstrap/Form';
 import Tabs from 'react-bootstrap/Tabs';
 import Tab from 'react-bootstrap/Tab';
@@ -35,7 +35,6 @@ function Settings ({setOpenSettings}) {
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [updatedProfile, setUpdatedProfile] = useState(clone(profile));
-  const [openDatePicker, setOpenDatePicker] = useState(false);
   const [section, setSection] = useState("general");
 
   const getAddressFromCoordinates = async (latitude, longitude) => {
@@ -89,17 +88,6 @@ function Settings ({setOpenSettings}) {
     }
   )};
 
-  const dobPopover = DatePickerPopover({
-    show: openDatePicker,
-    selectedDate: toDate(updatedProfile.date_of_birth) || undefined,
-    selectedCallback: (date) => {
-      setUpdatedProfile({
-        ...updatedProfile,
-        date_of_birth: toApiDate(date)
-      });
-      setOpenDatePicker(false);
-    }
-  });
 
   return (
     <DialogShell className="settings-modal" onClose={loading ? undefined : () => setOpenSettings(false)} labelledBy="settings-title">
@@ -161,9 +149,8 @@ function Settings ({setOpenSettings}) {
 
                       <div className="mb-3">
                         <label htmlFor="dob" className="form-label">{t('general.dob')}</label>
-                        <OverlayTrigger trigger="click" placement="bottom" overlay={dobPopover} show={openDatePicker}>
-                          <input id="dob" type="text" className="form-control" placeholder={t('general.dob')} value={formatIsoDay(updatedProfile.date_of_birth)} onClick={() => setOpenDatePicker(true)} readOnly={true}/>
-                        </OverlayTrigger>
+                        <DateField id="dob" aria-describedby="dobHelpBlock" value={toDate(updatedProfile.date_of_birth)} max={new Date()}
+                          onChange={(date) => setUpdatedProfile({ ...updatedProfile, date_of_birth: date ? toApiDate(date) : null })} />
                         <Form.Text className="fw-light helper-text" id="dobHelpBlock" muted>
                           {t('general.dob_help')}
                         </Form.Text>

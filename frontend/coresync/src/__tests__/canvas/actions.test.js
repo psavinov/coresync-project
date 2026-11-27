@@ -27,8 +27,8 @@ const renderEditor = (overrides = {}) => {
   return { props, ...utils };
 };
 
-// Popovers stay mounted while fading out, so the newest picker is the last match.
-const pickDay = (day) => fireEvent.click(screen.getAllByText(day).pop());
+// Native date fields (I-04.19): type a day in May 2024 (the frozen "today" is 2024-05-10).
+const setDay = (id, day) => fireEvent.change(document.getElementById(id), { target: { value: `2024-05-${day}` } });
 
 const save = () => userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
@@ -44,8 +44,7 @@ describe('ActionEditor', () => {
     props.addAction.mockImplementation((u, d, t, ok) => ok({ _id: 'new', ...d }));
     userEvent.click(screen.getByLabelText('Repeat this action'));
     userEvent.selectOptions(screen.getByLabelText('Repeat'), 'weekly');
-    userEvent.click(document.getElementById('endDate'));
-    pickDay('20');
+    setDay('endDate', '20');
     userEvent.click(screen.getByLabelText('Notify me'));
     save();
     expect(props.addAction).toHaveBeenCalledWith('u1', {
@@ -58,11 +57,9 @@ describe('ActionEditor', () => {
 
   test('choosing a start date updates the payload', () => {
     const { props } = renderEditor();
-    userEvent.click(document.getElementById('startDate'));
-    pickDay('15');
+    setDay('startDate', '15');
     userEvent.click(screen.getByLabelText('Repeat this action'));
-    userEvent.click(document.getElementById('endDate'));
-    pickDay('25');
+    setDay('endDate', '25');
     save();
     expect(props.addAction.mock.calls[0][1].start_date).toBe('2024-05-15T08:00:00');
     expect(props.addAction.mock.calls[0][1].repeat_rule).toBe('daily');
@@ -149,8 +146,7 @@ describe('ActionEditor', () => {
     props.addAction.mockImplementation((u, d, t, ok) => ok(d));
     userEvent.click(screen.getByLabelText('Repeat this action'));
     userEvent.selectOptions(screen.getByLabelText('Repeat'), 'weekly');
-    userEvent.click(document.getElementById('endDate'));
-    pickDay('20');
+    setDay('endDate', '20');
     fireEvent.change(screen.getByLabelText('End time'), { target: { value: '09:30' } });
     userEvent.click(screen.getByLabelText('Add to my Google Calendar'));
     await act(async () => { trigger.options.onSuccess({ access_token: 'gat' }); await flushMicrotasks(); });
@@ -197,8 +193,7 @@ describe('ActionEditor', () => {
     const { props } = renderEditor();
     userEvent.click(screen.getByLabelText('Repeat this action'));
     userEvent.selectOptions(screen.getByLabelText('Repeat'), 'bi-weekly');
-    userEvent.click(document.getElementById('endDate'));
-    pickDay('20');
+    setDay('endDate', '20');
     save();
     expect(props.addAction.mock.calls[0][1].repeat_rule).toBe('bi-weekly');
   });

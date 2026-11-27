@@ -6,7 +6,7 @@ import { CORESYNC_URL } from '../../util/constants/common';
 import { getRandomValueQuote } from '../../util/constants/popularValueQuotes';
 import { getRandomGoalQuote } from '../../util/constants/popularGoalQuotes';
 import { getRandomActionQuote } from '../../util/constants/popularActionQuotes';
-import DatePickerPopover from '../../util/DatePickerPopover';
+import DateField, { parseIsoDay } from '../../components/common/DateField';
 
 describe('colorUtil', () => {
   test.each([
@@ -84,17 +84,24 @@ describe('dateUtil & constants', () => {
   });
 });
 
-describe('DatePickerPopover', () => {
-  test('calls back with the clicked day', () => {
-    const cb = vi.fn();
-    render(DatePickerPopover({ show: true, selectedDate: new Date(2024, 4, 10), selectedCallback: cb }));
-    fireEvent.click(screen.getByText('15'));
-    expect(cb).toHaveBeenCalledWith(expect.any(Date));
-    expect(cb.mock.calls[0][0].getDate()).toBe(15);
+describe('DateField (I-04.19)', () => {
+  test('a native, typeable date input that calls back with a local Date (or null when cleared)', () => {
+    const onChange = vi.fn();
+    render(<DateField id="d" aria-label="Day" value={new Date(2024, 4, 10)} min={new Date(2024, 4, 1)} max={new Date(2024, 11, 31)} onChange={onChange} />);
+    const input = screen.getByLabelText('Day');
+    expect(input).toHaveAttribute('type', 'date');
+    expect(input).toHaveValue('2024-05-10');
+    expect(input).toHaveAttribute('min', '2024-05-01');
+    expect(input).toHaveAttribute('max', '2024-12-31');
+    fireEvent.change(input, { target: { value: '2024-05-15' } });
+    expect(onChange.mock.calls[0][0].getDate()).toBe(15);
+    fireEvent.change(input, { target: { value: '' } });
+    expect(onChange).toHaveBeenLastCalledWith(null);
   });
 
-  test('[FE-14] highlights the currently selected date (uses `today` instead of `selected`)', () => {
-    render(DatePickerPopover({ show: true, selectedDate: new Date(2024, 4, 10), selectedCallback: vi.fn() }));
-    expect(screen.getByText('10').closest('button')).toHaveAttribute('aria-selected', 'true');
+  test('parseIsoDay', () => {
+    expect(parseIsoDay('2024-02-29')).toEqual(new Date(2024, 1, 29));
+    expect(parseIsoDay('29.02.2024')).toBeNull();
+    expect(parseIsoDay(undefined)).toBeNull();
   });
 });

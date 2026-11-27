@@ -8,9 +8,8 @@ import Tabs from 'react-bootstrap/Tabs';
 import Button from 'react-bootstrap/Button';
 import Alert from 'react-bootstrap/Alert';
 import Spinner from 'react-bootstrap/Spinner';
-import { formatDisplayDate, toApiDate, toDate, tomorrow } from "../util/dates";
-import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
-import DatePickerPopover from '../util/DatePickerPopover';
+import { toApiDate, toDate, tomorrow } from "../util/dates";
+import DateField from '../components/common/DateField';
 import { useAuth } from "../context/AuthContext";
 import EditorSurface from "../components/common/EditorSurface";
 import FieldHelp from "../components/common/FieldHelp";
@@ -119,19 +118,8 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
   if (serverErrors.weight) problems.push({ field: 'goal-weight', immediate: true, message: serverErrors.weight });
   const validation = useFieldErrors(problems);
 
-  const [openDatePicker, setOpenDatePicker] = useState(false);
 
 
-  const deadlinePopover = DatePickerPopover({
-    show: openDatePicker,
-    selectedDate: deadline || tomorrow(),
-    selectedCallback: (date) => {
-      setDeadline(date);
-      setOpenDatePicker(false);
-    },
-    fromDate: tomorrow(),
-    toYear: new Date().getFullYear() + 100
-  });
 
   return (
     <EditorSurface className="goal-modal" onClose={loading ? undefined : () => setOpen(false)} labelledBy="goal-editor-title">
@@ -200,19 +188,10 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                     />
                     <FieldHelp id="dealinetHelpBlock">{t('goal.editor.deadline_help')}</FieldHelp>
 
-                    <OverlayTrigger className="" trigger="click" placement="top" overlay={deadlinePopover} show={openDatePicker}>
-                      <input
-                        id="dob"
-                        aria-label={t('goal.editor.deadline')}
-                        type="text"
-                        className="form-control mt-2"
-                        placeholder={t('goal.editor.deadline')}
-                        value={formatDisplayDate(deadline || tomorrow())}
-                        onClick={() => setOpenDatePicker(true)}
-                        readOnly={true}
-                        style={{visibility: hasDeadline ? "visible" : "hidden"}}
-                      />
-                    </OverlayTrigger>
+                    {hasDeadline && (
+                      <DateField id="goal-deadline" className="form-control mt-2" aria-label={t('goal.editor.deadline')}
+                        value={deadline || tomorrow()} min={tomorrow()} onChange={(date) => setDeadline(date)} />
+                    )}
                   </Col>
                 </Row>
               </Tab>

@@ -8,10 +8,9 @@ import { useAuth } from "../context/AuthContext";
 import { useGoogleLogin } from '@react-oauth/google';
 import { Row, Col } from "react-bootstrap";
 import { TIMEZONE } from "../util/dateUtil";
-import DatePickerPopover from "../util/DatePickerPopover";
+import DateField from "../components/common/DateField";
 import { isAfter } from "date-fns";
-import { atTime, formatDisplayDate, plusHours, timeOf, toApiDateTime, toDate, toOffsetIso, toUtcBasic, tomorrow } from "../util/dates";
-import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
+import { atTime, plusHours, timeOf, toApiDateTime, toDate, toOffsetIso, toUtcBasic } from "../util/dates";
 import { CORESYNC_URL } from "../util/constants/common";
 import EditorSurface from "../components/common/EditorSurface";
 import FieldHelp from "../components/common/FieldHelp";
@@ -94,9 +93,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
   const [repeat, setRepeat] = useState(action ? action.repeat : false);
   const [repeatRule, setRepeatRule] = useState(action?.repeat_rule ? normalizeRepeatRule(action.repeat_rule) : 'daily');
   const [startDate, setStartDate] = useState(action ? toDate(action.start_date) : new Date());
-  const [startDatePicker, setStartDatePicker] = useState(false);
   const [endDate, setEndDate] = useState(action ? toDate(action.end_date) : null);
-  const [endDatePicker, setEndDatePicker] = useState(false);
   const [summary, setSummary] = useState(action ? action.summary : goal[type]);
   const [startTime, setStartTime] = useState(timeOf(startDate));
   const [endTime, setEndTime] = useState(timeOf(endDate));
@@ -111,28 +108,6 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
     !(summary || '').trim() && { field: 'summary', message: t('action.editor.summary_required') },
   ].filter(Boolean);
   const validation = useFieldErrors(problems);
-
-  const startDatePopover = DatePickerPopover({
-    show: startDatePicker,
-    selectedDate: startDate || new Date(),
-    fromDate: new Date(),
-    toYear: new Date().getFullYear() + 100,
-    selectedCallback: (date) => {
-      setStartDate(date);
-      setStartDatePicker(false);
-    }
-  });
-
-  const endDatePopover = DatePickerPopover({
-    show: endDatePicker,
-    selectedDate: endDate || new Date(),
-    fromDate: tomorrow(),
-    toYear: new Date().getFullYear() + 100,
-    selectedCallback: (date) => {
-      setEndDate(date);
-      setEndDatePicker(false);
-    }
-  });
 
   const handleSave = () => {
     if (!validation.validate()) return;
@@ -289,9 +264,8 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
               <Col className="text-justify mt-3 row pe-0">
                 <label htmlFor="startDate" className="form-label">{repeat ? t('action.editor.start_date') : t('action.editor.date')}</label>
                 <Col className="w-md-70 w-sm-50">
-                  <OverlayTrigger trigger="click" placement="bottom" overlay={startDatePopover} show={startDatePicker}>
-                    <input id="startDate" type="text" className="form-control" {...validation.fieldProps('startDate')} value={formatDisplayDate(startDate || new Date())} onClick={() => setStartDatePicker(true)} readOnly={true}/>
-                  </OverlayTrigger>
+                  <DateField id="startDate" {...validation.fieldProps('startDate')} value={startDate} min={action ? undefined : new Date()}
+                    onChange={(date) => setStartDate(date)} />
                   <FieldError id={validation.errorId('startDate')}>{validation.messageFor('startDate')}</FieldError>
                 </Col>
                 <Col className="w-md-30 w-sm-50 px-0">
@@ -330,9 +304,8 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                     <Row className="pe-0">
                       <label htmlFor="endDate" className="form-label mt-2">{t('action.editor.end_date')}</label>
                       <Col className="w-md-70 w-sm-50">
-                        <OverlayTrigger trigger="click" placement="bottom" overlay={endDatePopover} show={endDatePicker}>
-                          <input id="endDate" type="text" className="form-control mb-3" {...validation.fieldProps('endDate')} value={formatDisplayDate(endDate || new Date())} onClick={() => setEndDatePicker(true)} readOnly={true}/>
-                        </OverlayTrigger>
+                        <DateField id="endDate" className="form-control mb-3" {...validation.fieldProps('endDate')} value={endDate}
+                          min={startDate || undefined} onChange={(date) => setEndDate(date)} />
                         <FieldError id={validation.errorId('endDate')}>{validation.messageFor('endDate')}</FieldError>
                       </Col>
                       <Col className="ps-0 w-md-30 w-sm-50">
