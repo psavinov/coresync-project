@@ -1,20 +1,13 @@
 /* Canvas container and value catalogue styles (I-09.07: was legacy/index.css + style.css). */
 
+/* B-001: app pages sit on the theme's page background. The old photo scrim (--cs-overlay over the whole canvas)
+   made the light theme dark grey; --cs-overlay is only for text on a photo (landing hero) and dialog backdrops. */
 .canvas {
   width: 100%;
   height: 100vh;
-  background-size: cover;
   position: relative;
-}
-
-.canvas:before {
-  content: "";
-  background: var(--cs-overlay);
-  position: absolute;
-  bottom: 0;
-  top: 0;
-  left: 0;
-  right: 0;
+  background: var(--cs-bg);
+  color: var(--cs-text);
 }
 
 .canvas .canvas-container {
@@ -34,7 +27,7 @@
 }
 
 .canvas-container {
-  border-top: 1px solid var(--cs-white);
+  border-top: 1px solid var(--cs-border);
   padding: 2vh;
 }
 
@@ -92,10 +85,6 @@
   .canvas {
     height: auto;
     background: none;
-  }
-
-  .canvas:before {
-    display: none;
   }
 
   .canvas .canvas-container {

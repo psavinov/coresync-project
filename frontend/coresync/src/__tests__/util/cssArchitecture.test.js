@@ -32,4 +32,11 @@ describe('CSS architecture (I-09.07)', () => {
     expect(read('src/components/common/EditorSurface.module.css')).toContain(':global(.modal-footer .btn)');
     expect(read('src/canvas/canvas.module.css')).not.toMatch(/(^|[\s,{}])\.(alert|modal|btn|breadcrumb)[\w-]*/m);
   });
+
+  test('[B-001] app pages sit on the page background, never under the photo scrim', () => {
+    const css = read('src/canvas/canvas.module.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css).not.toMatch(/--cs-overlay/);
+    expect(css).not.toMatch(/\.canvas:before/);
+    expect(css).toMatch(/\.canvas \{[^}]*background: var\(--cs-bg\);[^}]*color: var\(--cs-text\);/);
+  });
 });
