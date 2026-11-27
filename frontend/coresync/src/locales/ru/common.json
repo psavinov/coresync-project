@@ -65,7 +65,17 @@
     "heading": "Ценности",
     "collapse": "Свернуть панель ценностей",
     "expand": "Развернуть панель ценностей",
-    "empty": "Ценностей пока нет"
+    "empty": "Ценностей пока нет",
+    "goals_count_one": "{{count}} цель",
+    "goals_count_few": "{{count}} цели",
+    "goals_count_many": "{{count}} целей",
+    "goals_count_other": "{{count}} цели",
+    "show_goals": "Показать цели «{{title}}»",
+    "hide_goals": "Скрыть цели «{{title}}»",
+    "rail_title_one": "{{title}}: {{count}} цель",
+    "rail_title_few": "{{title}}: {{count}} цели",
+    "rail_title_many": "{{title}}: {{count}} целей",
+    "rail_title_other": "{{title}}: {{count}} цели"
   },
   "notifications": {
     "bell": "Уведомления",

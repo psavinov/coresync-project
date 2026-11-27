@@ -65,7 +65,13 @@
     "heading": "Values",
     "collapse": "Collapse values sidebar",
     "expand": "Expand values sidebar",
-    "empty": "No values yet"
+    "empty": "No values yet",
+    "goals_count_one": "{{count}} goal",
+    "goals_count_other": "{{count}} goals",
+    "show_goals": "Show goals of {{title}}",
+    "hide_goals": "Hide goals of {{title}}",
+    "rail_title_one": "{{title}}: {{count}} goal",
+    "rail_title_other": "{{title}}: {{count}} goals"
   },
   "notifications": {
     "bell": "Notifications",

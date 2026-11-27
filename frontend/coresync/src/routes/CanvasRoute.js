@@ -54,7 +54,7 @@ function CanvasShell({ settings = false }) {
   return (
     <div className={`${shellStyles.shell} ${sidebarOpen ? shellStyles.shellSidebarOpen : ''}`}>
       <h1 className="visually-hidden">{heading}</h1>
-      <ValuesSidebar values={values} activeValueId={activeValueId} open={sidebarOpen} onToggle={toggleSidebar} />
+      <ValuesSidebar values={values} goals={goals} activeValueId={activeValueId} activeGoalId={goalId} open={sidebarOpen} onToggle={toggleSidebar} />
       <EmailBanner />
       <OfflineBanner />
       <InstallPrompt />

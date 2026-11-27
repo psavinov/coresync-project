@@ -63,10 +63,10 @@ describe('app shell (I-04.02)', () => {
   test('sidebar lists values with colour dots and switches value', async () => {
     await openApp('/app/values/v1');
     await sidebar().findByRole('link', { name: 'Health' });
-    const links = sidebar().getAllByRole('link');
+    const links = sidebar().getAllByRole('link').filter((link) => link.getAttribute('href').startsWith('/app/values/'));
     expect(links.map((link) => link.textContent)).toEqual([VALUE.title, 'Health']); // most important first, like the canvas
     expect(links[1].querySelector('.dot')).not.toBeNull();
-    expect(links[1].style.getPropertyValue('--value-fill').toLowerCase()).toBe('#00ff00');
+    expect(links[1].closest('li').style.getPropertyValue('--value-fill').toLowerCase()).toBe('#00ff00');
     expect(sidebar().getByRole('link', { name: VALUE.title })).toHaveAttribute('aria-current', 'page');
     userEvent.click(sidebar().getByRole('link', { name: 'Health' }));
     await waitFor(() => expect(window.location.pathname).toBe('/app/values/v2'));
@@ -88,7 +88,23 @@ describe('app shell (I-04.02)', () => {
 
   test('a goal screen marks the goal\'s value in the sidebar', async () => {
     await openApp('/app/goals/g1');
-    await waitFor(() => expect(sidebar().getByRole('link', { name: VALUE.title })).toHaveAttribute('aria-current', 'page'));
+    await waitFor(() => expect(sidebar().getByRole('link', { name: VALUE.title })).toHaveAttribute('aria-current', 'true'));
+    expect(await sidebar().findByRole('link', { name: GOAL.title })).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('[B-005] values show their goal count and expand to their goals, sub-goals indented', async () => {
+    await openApp('/app/values/v2');
+    await sidebar().findByRole('link', { name: 'Health' });
+    const family = sidebar().getByRole('link', { name: VALUE.title }).closest('li');
+    expect(within(family).getByText('1 goal')).toBeInTheDocument();
+    const toggle = within(family).getByRole('button', { name: `Show goals of ${VALUE.title}` });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    userEvent.click(toggle);
+    expect(within(family).getByRole('button', { name: `Hide goals of ${VALUE.title}` })).toHaveAttribute('aria-expanded', 'true');
+    const goal = within(family).getByRole('link', { name: GOAL.title });
+    expect(goal).toHaveAttribute('href', `/app/goals/${GOAL._id}`);
+    userEvent.click(goal);
+    await waitFor(() => expect(window.location.pathname).toBe(`/app/goals/${GOAL._id}`));
   });
 
   test('floating "+" is not on Today; adds a value on the grid', async () => {

@@ -65,7 +65,15 @@
     "heading": "Valores",
     "collapse": "Contraer la barra de valores",
     "expand": "Expandir la barra de valores",
-    "empty": "Aún no hay valores"
+    "empty": "Aún no hay valores",
+    "goals_count_one": "{{count}} meta",
+    "goals_count_many": "{{count}} metas",
+    "goals_count_other": "{{count}} metas",
+    "show_goals": "Ver las metas de {{title}}",
+    "hide_goals": "Ocultar las metas de {{title}}",
+    "rail_title_one": "{{title}}: {{count}} meta",
+    "rail_title_many": "{{title}}: {{count}} metas",
+    "rail_title_other": "{{title}}: {{count}} metas"
   },
   "notifications": {
     "bell": "Notificaciones",
