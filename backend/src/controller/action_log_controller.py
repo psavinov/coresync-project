@@ -3,6 +3,7 @@
     POST   /users/<id>/actions/<action_id>/logs          {date: "YYYY-MM-DD", status: done|skipped, note?}
     DELETE /users/<id>/actions/<action_id>/logs/<date>   undo
     GET    /users/<id>/action-logs?from=&to=[&action_id=]
+    GET    /users/<id>/missed-occurrences?days=7          due days without a check-in (weekly review, I-02.22)
 Dates are the user's local calendar days. Only expected occurrences (the days the reminder shows) up to today
 can be logged; archived and other users' actions are 404.
 """
@@ -96,6 +97,37 @@ def get_action_logs(user_id):
             bounds[field] = day.isoformat()
     logs = list_logs(get_db(), user_id, bounds.get("from"), bounds.get("to"), request.args.get("action_id"))
     return json.dumps(logs, default=custom_json_util)
+
+
+MISSED_MAX_DAYS = 14
+
+
+@bp.route("/users/<user_id>/missed-occurrences", methods=["GET"])
+@returns_json
+@token_required
+def get_missed_occurrences(user_id):
+    """Occurrences due in the last `days` (1–14) local days before today with no check-in, oldest first
+    (I-02.22 weekly review: check them in or skip them in bulk). Archived actions don't count."""
+    from report.occurrences import occurrences
+    try:
+        days = int(request.args.get("days", 7))
+    except ValueError:
+        days = 0
+    if not 1 <= days <= MISSED_MAX_DAYS:
+        return error(400, f"`days` must be 1–{MISSED_MAX_DAYS}.", code="VALIDATION_ERROR",
+                     fields=[{"field": "days", "rule": "range", "params": {"min": 1, "max": MISSED_MAX_DAYS}}])
+    today = local_now(resolve_timezone(g.current_user)).date()
+    start, end = today - dt.timedelta(days=days), today - dt.timedelta(days=1)
+    actions = list(get_db().actions.find({"user_id": user_id, **ACTIVE},
+                                         {"goal_id": 1, "value_id": 1, "summary": 1, "repeat": 1, "repeat_rule": 1,
+                                          "start_date": 1, "end_date": 1}))
+    logged = {(log["action_id"], log["occurrence_date"]) for log in list_logs(get_db(), user_id, start.isoformat(),
+                                                                               end.isoformat())}
+    missed = [{"action_id": a["_id"], "goal_id": a.get("goal_id"), "value_id": a.get("value_id"),
+               "summary": a.get("summary"), "date": day.isoformat()}
+              for a in actions for day in occurrences(a, start, end) if (a["_id"], day.isoformat()) not in logged]
+    missed.sort(key=lambda m: (m["date"], m["summary"] or ""))
+    return json.dumps(missed)
 
 
 FOLLOW_THROUGH_DAYS = (7, 28)

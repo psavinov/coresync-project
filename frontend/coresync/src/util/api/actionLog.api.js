@@ -20,3 +20,8 @@ export function getFollowThroughAPICall(userId, days, token, successCallback, er
 export function getActionLogsAPICall(userId, from, to, token, successCallback, errorCallback) {
   return withCallbacks(request('GET', `/users/${userId}/action-logs?from=${from}&to=${to}`, { token }), successCallback, errorCallback);
 }
+
+/** Due days in the last `days` (1–14) before today with no check-in, oldest first (weekly review, I-02.22). */
+export function getMissedOccurrencesAPICall(userId, days, token, successCallback, errorCallback) {
+  return withCallbacks(request('GET', `/users/${userId}/missed-occurrences?days=${days}`, { token }), successCallback, errorCallback);
+}

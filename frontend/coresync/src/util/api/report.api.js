@@ -32,3 +32,8 @@ export function explainScoreAPICall(userId, a, b, token, successCallback, errorC
   const query = a && b ? `?${new URLSearchParams({ a, b }).toString()}` : '';
   return withCallbacks(request('GET', `/users/${userId}/reports/why${query}`, { token }), successCallback, errorCallback);
 }
+
+/** Save a snapshot now; `{trigger: 'review', focus_goal_ids}` when the weekly review is finished (I-02.22). */
+export function createReportSnapshotAPICall(userId, body, token, successCallback, errorCallback) {
+  return withCallbacks(request('POST', `/users/${userId}/reports`, { token, body }), successCallback, errorCallback);
+}

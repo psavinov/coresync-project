@@ -214,5 +214,44 @@
     "achieved_other": "{{count}} goals achieved",
     "added_one": "{{count}} value added",
     "added_other": "{{count}} values added"
+  },
+  "review": {
+    "link": "Weekly review",
+    "steps": "Review steps",
+    "step_n": "Step {{n}} of {{total}}",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish review",
+    "overdue": {
+      "title": "Overdue goals",
+      "intro": "Decide what happens to goals past their deadline. Nothing to do here? Just go on.",
+      "since": "due {{date}}",
+      "keep": "Keep for now",
+      "none": "No overdue goals. Great!"
+    },
+    "missed": {
+      "title": "Missed actions",
+      "intro": "Actions from the last {{days}} days without a check-in. Mark what you did; skip the rest.",
+      "done": "Done",
+      "skip": "Skip",
+      "done_named": "Mark \"{{summary}}\" on {{date}} as done",
+      "skip_named": "Skip \"{{summary}}\" on {{date}}",
+      "skip_all_one": "Skip {{count}} action",
+      "skip_all_other": "Skip all {{count}}",
+      "none": "Nothing missed. Well done!",
+      "item": "{{summary}} · {{date}}"
+    },
+    "focus": {
+      "title": "Next week's focus",
+      "intro": "Pick up to {{max}} goals to focus on next week.",
+      "legend": "Focus goals ({{count}} of {{max}})",
+      "none": "No open goals to pick yet."
+    },
+    "check_in_failed": "We couldn't save that check-in. Please try again.",
+    "finish_failed": "We couldn't save your review. Please try again.",
+    "done_title": "Review done",
+    "done_body": "Your review is saved as a report, so you can compare weeks.",
+    "open_report": "Open the report",
+    "again": "Start again"
   }
 }

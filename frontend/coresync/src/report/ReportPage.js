@@ -218,6 +218,9 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
   return (
     <div className={styles.page} ref={pageRef}>
       <div className={`${styles.toolbar} ${styles.wide}`}>
+        <Link className="btn btn-outline-secondary btn-sm" to="/app/review">
+          <Icon name="calendar-check" className="me-1" />{t('review.link')}
+        </Link>
         <Link className="btn btn-outline-secondary btn-sm" to="/app/report/history">
           <Icon name="report" className="me-1" />{t('history.link')}
         </Link>

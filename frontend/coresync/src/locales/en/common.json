@@ -31,7 +31,8 @@
     "app_sections": "App sections",
     "menu_open": "Open menu",
     "menu_close": "Close menu",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "review": "Weekly review"
   },
   "page_title": {
     "pattern": "{{page}} – CoreSync",

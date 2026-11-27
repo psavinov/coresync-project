@@ -12,6 +12,7 @@ export const ROUTE_TITLES = {
   today: 'nav.today',
   values: 'nav.values',
   report: 'nav.report',
+  review: 'nav.review',
   settings: 'nav.settings',
   notFound: 'page_title.not_found',
 };
@@ -24,6 +25,7 @@ export function routeKey(pathname) {
   if (/^\/app\/values\/[^/]+\/?$/.test(pathname)) return 'value';
   if (/^\/app\/goals\/[^/]+\/?$/.test(pathname)) return 'goal';
   if (/^\/app\/report(\/|$)/.test(pathname)) return 'report';
+  if (/^\/app\/review\/?$/.test(pathname)) return 'review';
   if (/^\/settings(\/|$)/.test(pathname)) return 'settings';
   if (/^\/(verify-email|reset-password|forgot-password)?\/?$/.test(pathname)) return 'landing';
   return 'notFound';

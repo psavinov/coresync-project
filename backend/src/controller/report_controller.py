@@ -14,6 +14,7 @@ from util.rate_limit import rate_limit
 from util import insight_dismissals
 from util.http import error
 from util.time_util import utcnow
+from util.archive import ACTIVE
 
 from util.time_util import local_now, resolve_timezone
 
@@ -83,6 +84,7 @@ def restore_insight(user_id, code, entity_id):
 # --- snapshots (I-02.17) ------------------------------------------------------------------------------------------
 
 SNAPSHOTS_PER_DAY = 5
+REVIEW_FOCUS_MAX = 3
 DAY_SECONDS = 86400
 
 @bp.route("/users/<user_id>/reports", methods=["POST"])
@@ -90,8 +92,27 @@ DAY_SECONDS = 86400
 @returns_json
 @token_required
 def create_report_snapshot(user_id):
+    """A manual snapshot, or `{"trigger": "review", "focus_goal_ids": [...]}` when the weekly review is finished
+    (I-02.22): up to 3 of the user's own open goals picked as next week's focus are stored with it."""
+    payload = request.get_json(silent=True) or {}
+    trigger = payload.get("trigger", "manual")
+    if trigger not in ("manual", "review"):
+        return error(400, "`trigger` must be manual or review.", code="VALIDATION_ERROR",
+                     fields=[{"field": "trigger", "rule": "one_of", "params": {"values": ["manual", "review"]}}])
+    extra = None
+    if trigger == "review":
+        focus = payload.get("focus_goal_ids") or []
+        if not isinstance(focus, list) or len(focus) > REVIEW_FOCUS_MAX or not all(isinstance(i, str) for i in focus):
+            return error(400, f"Pick at most {REVIEW_FOCUS_MAX} goals.", code="VALIDATION_ERROR",
+                         fields=[{"field": "focus_goal_ids", "rule": "max_items", "params": {"max": REVIEW_FOCUS_MAX}}])
+        owned = {d["_id"] for d in get_db().goals.find({"_id": {"$in": focus}, "user_id": user_id, **ACTIVE}, {"_id": 1})}
+        if set(focus) - owned:
+            return error(404, "Goal not found.", code="NOT_FOUND")
+        extra = {"review": {"focus_goal_ids": list(dict.fromkeys(focus))}}
     today = local_now(resolve_timezone(g.current_user)).date()
-    doc = report_store.create_snapshot(get_db(), user_id, today, "manual")
+    doc = report_store.create_snapshot(get_db(), user_id, today, trigger, extra=extra)
+    if trigger == "review":
+        track("report_generated", {"trigger": "review", "insights": len(doc["insights"]["problems"])}, user_id=user_id)
     return json.dumps(report_store.summary(doc), default=custom_json_util), 201
 
 

@@ -59,6 +59,7 @@ function CanvasShell({ settings = false }) {
         routeGoalId={goalId}
         reportOpen={reportOpen}
         reportHistory={pathname === '/app/report/history'}
+        review={pathname === '/app/review'}
         addRequest={addRequest}
         grid={routeKey(pathname) === 'values'}
         tree={routeKey(pathname) === 'value'}
