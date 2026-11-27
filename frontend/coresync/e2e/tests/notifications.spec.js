@@ -26,10 +26,11 @@ test('bell: new-login alert, live update, mark all read', async ({ page }) => {
   await waitForEmail(user.email, { subject: /login/i });   // the alert is emailed too
 
   await bell.click();
-  // The inbox is a react-bootstrap Popover (role "tooltip").
-  const inbox = page.getByRole('tooltip');
+  const inbox = page.getByRole('dialog', { name: 'Notifications' });
   await expect(inbox.getByRole('link', { name: /New login from/ })).toHaveCount(2);
   await expect(inbox.getByRole('link', { name: /New login from Firefox on Linux/ })).toBeVisible();
+  // B-013: a fresh alert reads "now" / "N seconds ago", not the UTC offset ("1 hour ago" in Madrid).
+  await expect(inbox.getByRole('link', { name: /New login from Firefox on Linux/ })).toHaveAccessibleName(/(now|second)/);
   await inbox.getByRole('button', { name: 'Mark all read' }).click();
   await expect(bell).toHaveAccessibleName('Notifications');
 });

@@ -74,9 +74,11 @@ const InboxPopover = forwardRef(function InboxPopover({ items, loading, unread, 
   const { t } = useTranslation();
   const groups = groupByDay(items || []);
   return (
-    <Popover id="popover-notifications" className={styles.popoverNotifications} ref={ref} {...popoverProps}>
-      <Popover.Header as="h2" className="d-flex align-items-center justify-content-between gap-2">
-        <span>{t('inbox.title')}</span>
+    // A non-modal dialog, not react-bootstrap's default role "tooltip": it holds links and a button (B-014).
+    <Popover id="popover-notifications" className={styles.popoverNotifications} ref={ref} {...popoverProps}
+      role="dialog" aria-labelledby="inbox-title">
+      <Popover.Header as="div" className="d-flex align-items-center justify-content-between gap-2">
+        <h2 id="inbox-title" className="h6 m-0">{t('inbox.title')}</h2>
         {unread > 0 && (
           <button type="button" className="btn btn-link btn-sm p-0" onClick={onMarkAll}>{t('inbox.mark_all')}</button>
         )}

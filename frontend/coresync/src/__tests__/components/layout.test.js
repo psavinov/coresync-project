@@ -11,6 +11,7 @@ import { useAuth } from '../../context/AuthContext';
 import * as inboxApi from '../../util/api/inbox.api';
 import { PROFILE } from '../../test-utils';
 import { FEEDBACK } from '../../test-utils/feedback';
+import { axeViolations } from '../../test-utils/axe';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../../util/api/inbox.api');
@@ -214,6 +215,18 @@ describe('Header', () => {
       userEvent.click(await screen.findByRole('button', { name: 'Mark all read' }));
       expect(inboxApi.markAllReadAPICall).toHaveBeenCalledWith('u1', 'jwt-token', expect.any(Function), expect.any(Function));
       await waitFor(() => expect(screen.getByRole('button', { name: 'Notifications' })).toBeInTheDocument());
+    });
+
+    test('the inbox is a dialog named "Notifications", not a tooltip (B-014)', async () => {
+      withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+      const bell = screen.getByRole('button', { name: 'Notifications (1)' });
+      expect(bell).toHaveAttribute('aria-haspopup', 'dialog');
+      userEvent.click(bell);
+      const inbox = await screen.findByRole('dialog', { name: 'Notifications' });
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+      const heading = screen.getByRole('heading', { level: 2, name: 'Notifications' });
+      expect(heading).not.toContainElement(screen.getByRole('button', { name: 'Mark all read' }));
+      expect(await axeViolations(inbox)).toEqual([]);
     });
 
     test('empty state', async () => {

@@ -239,6 +239,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
               <button
                 type="button"
                 className={`btn btn-link p-0 mx-2 ${styles.notificationsIcon} position-relative ${mobileNavBar ? "d-none" : "d-inline"}`}
+                aria-haspopup="dialog"
                 aria-label={unread ? t('notifications.bell_count', { count: unread }) : t('notifications.bell')}
               >
                 <Icon name="bell" />
