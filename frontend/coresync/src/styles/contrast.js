@@ -83,3 +83,13 @@ export function checkPairs(tokens, pairs = PAIRS) {
     return { ...pair, ratio: Math.round(ratio * 100) / 100, ok: ratio >= pair.min };
   });
 }
+
+/**
+ * Worst case for white text on a photo under a scrim (I-04.20): the scrim `rgba(r, g, b, a)` composited over a pure
+ * white patch of the image. Returns the contrast of white text on the result.
+ */
+export function scrimWorstCase(rgba) {
+  const [r, g, b, a] = rgba.match(/rgba\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*\)/).slice(1).map(Number);
+  const hex = `#${[r, g, b].map((c) => Math.round(c * a + 255 * (1 - a)).toString(16).padStart(2, '0')).join('')}`;
+  return contrastRatio('#ffffff', hex);
+}

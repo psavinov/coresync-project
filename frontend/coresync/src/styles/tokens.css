@@ -44,7 +44,7 @@
   --cs-border: #CBD5E1;             /* decorative dividers only (1.48:1) */
   --cs-border-strong: #64748B;      /* form-control and component boundaries (>= 3:1) */
   --cs-white: #FFFFFF;
-  --cs-overlay: rgba(15, 23, 42, 0.6);         /* photo / modal scrims */
+  --cs-overlay: rgba(15, 23, 42, 0.7);         /* photo / modal scrims; white text >= 4.5:1 even over a white photo (I-04.20) */
   --cs-overlay-strong: rgba(15, 23, 42, 0.9);
 
   /* Chart series (plans/02 charts): colour-blind-friendly order, each >= 3:1 on the surface */

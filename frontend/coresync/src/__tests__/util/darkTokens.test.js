@@ -1,12 +1,22 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { PAIRS, checkPairs, parseThemes } from '../../styles/contrast';
+import { PAIRS, checkPairs, parseThemes, scrimWorstCase } from '../../styles/contrast';
 
 const ROOT = resolve(__dirname, '../../..');
 const read = (path) => readFileSync(resolve(ROOT, path), 'utf8');
 const CSS = read('src/styles/tokens.css');
 const { light, dark } = parseThemes(CSS);
 const darkBlock = CSS.slice(CSS.indexOf('[data-bs-theme="dark"]'));
+
+describe('photo scrims (I-04.20)', () => {
+  test('white header and hero text stay >= 4.5:1 over the scrim even on a white part of the photo, in both themes', () => {
+    const lightScrim = CSS.slice(0, CSS.indexOf('[data-bs-theme="dark"] {')).match(/--cs-overlay:\s*(rgba\([^)]*\))/)[1];
+    const darkScrim = CSS.slice(CSS.indexOf('[data-bs-theme="dark"] {')).match(/--cs-overlay:\s*(rgba\([^)]*\))/)[1];
+    expect(scrimWorstCase(lightScrim)).toBeGreaterThanOrEqual(4.5);
+    expect(scrimWorstCase(darkScrim)).toBeGreaterThanOrEqual(4.5);
+    expect(scrimWorstCase('rgba(15, 23, 42, 0.5)')).toBeLessThan(4.5);        // the check can fail
+  });
+});
 
 describe('dark tokens: CoreSync Night (I-09.16)', () => {
   test('every token pair passes in the dark theme (text AA on bg, surface and surface-2)', () => {

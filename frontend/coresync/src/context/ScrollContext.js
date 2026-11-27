@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useState, useMemo } from 'react';
+import { scrollBehavior } from '../util/motion';
 
 const ScrollContext = createContext();
 
@@ -9,7 +10,7 @@ export const ScrollProvider = ({ children }) => {
   const scrollToElement = useCallback((id) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      element.scrollIntoView({ behavior: scrollBehavior(), block: 'end' });
       setScrollRef(element);
     }
   }, []);
