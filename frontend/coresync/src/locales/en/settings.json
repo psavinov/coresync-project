@@ -34,7 +34,8 @@
     "location_not_found": "We couldn't find your address.",
     "location_unsupported": "Your browser can't share your location.",
     "age_range": "Age range",
-    "age_range_placeholder": "Select an age range"
+    "age_range_placeholder": "Select an age range",
+    "age_range_from_dob": "Set from your date of birth."
   },
   "privacy": {
     "analytics": "Use my activity to improve CoreSync",

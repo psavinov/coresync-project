@@ -27,3 +27,15 @@ def may_use_social(user, today):
     """Social features need a date of birth on file showing 18+."""
     dob = _day((user or {}).get("date_of_birth"))
     return dob is not None and age_on(dob, today) >= MIN_SOCIAL_AGE
+
+
+def age_range_for(date_of_birth, today):
+    """The `users.age_range` bucket (db.model.types.AGE_RANGES) for a date of birth, or None without one (B-008)."""
+    dob = _day(date_of_birth)
+    if dob is None:
+        return None
+    age = age_on(dob, today)
+    for high, label in ((17, "0-17"), (24, "18-24"), (34, "25-34"), (44, "35-44"), (54, "45-54"), (64, "55-64")):
+        if age <= high:
+            return label
+    return "65+"

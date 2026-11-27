@@ -1,7 +1,7 @@
 from analytics import track
 from util import reminder_schedule
 from util.profiles import ensure_profile
-from util.age import MIN_APP_AGE, may_use_app
+from util.age import MIN_APP_AGE, age_range_for, may_use_app
 from datetime import datetime
 from pydantic import TypeAdapter
 from util.time_util import utcnow
@@ -84,6 +84,7 @@ def create_user():
         return error(400, "Please enter your date of birth.", code="DOB_REQUIRED")
     if not may_use_app(dob, utcnow().date()):
         return error(400, AGE_RESTRICTED, code="AGE_RESTRICTED", params={"min_age": MIN_APP_AGE})
+    user_json["age_range"] = age_range_for(dob, utcnow().date())   # B-008: follows from the date of birth
 
     # The source is decided by how the user authenticates, never by the client (BE-15).
     if google_user is None:
@@ -132,6 +133,9 @@ def update_user(user_id):
             # I-11.10/12: a new address starts deliverable; after a bounce the banner stays until it's verified
             fixing = current.get("email_status") in ("undeliverable", "unverified_fix")
             update.update(email_status="unverified_fix" if fixing else None, soft_bounces=0)
+
+    if update.get("date_of_birth"):
+        update["age_range"] = age_range_for(update["date_of_birth"], utcnow().date())   # B-008
 
     try:
         updated_user = get_db().users.find_one_and_update(

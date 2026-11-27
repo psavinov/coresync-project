@@ -34,7 +34,8 @@
     "location_not_found": "No pudimos encontrar tu dirección.",
     "location_unsupported": "Tu navegador no puede compartir tu ubicación.",
     "age_range": "Rango de edad",
-    "age_range_placeholder": "Selecciona un rango de edad"
+    "age_range_placeholder": "Selecciona un rango de edad",
+    "age_range_from_dob": "Se calcula a partir de tu fecha de nacimiento."
   },
   "privacy": {
     "analytics": "Usar mi actividad para mejorar CoreSync",

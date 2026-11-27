@@ -16,6 +16,7 @@ from auth.tokens import AuthError, authenticate, issue_token
 from db.connection import get_db
 from db.model.user import User
 from decorator.returns_json import returns_json
+from util.age import age_range_for
 from util.bot_protection import new_challenge
 from util.http import error, json_body
 from util.rate_limit import rate_limit
@@ -52,6 +53,8 @@ def user_json_with_flags(user, user_doc):
     from auth.consents import outdated_consents
     data = json.loads(user.to_json())
     data["consent_required"] = outdated_consents(user_doc)
+    if user_doc.get("date_of_birth"):   # B-008: derived from the date of birth, so it moves with birthdays
+        data["age_range"] = age_range_for(user_doc["date_of_birth"], datetime.date.today())
     data["has_password"] = bool(user_doc.get("password"))   # I-05.09: how to re-authenticate
     # I-11.12: "undeliverable" (bounced) or "unverified_fix" (changed, not confirmed yet) shows the email banner
     data["email_status"] = user_doc.get("email_status") if user_doc.get("email_status") in (

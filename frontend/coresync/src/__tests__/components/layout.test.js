@@ -250,7 +250,7 @@ describe('Settings', () => {
 
   test('saves edits and keeps the token', () => {
     auth.updateProfile.mockImplementation((id, token, update, ok) => ok({ ...update, token: undefined }));
-    renderSettings();
+    renderSettings({ ...PROFILE, date_of_birth: null });   // with a date of birth the age range is derived (B-008)
     userEvent.clear(screen.getByLabelText('Name'));
     userEvent.type(screen.getByLabelText('Name'), 'Ada K.');
     userEvent.click(screen.getByLabelText('Send me CoreSync news'));

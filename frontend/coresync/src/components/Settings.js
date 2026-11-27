@@ -8,7 +8,7 @@ import Alert from 'react-bootstrap/Alert';
 import Spinner from 'react-bootstrap/Spinner';
 import { useState } from 'react';
 import clone from 'lodash/clone';
-import { toApiDate, toDate } from '../util/dates';
+import { ageRangeFor, toApiDate, toDate } from '../util/dates';
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import DateField from './common/DateField';
 import Form from 'react-bootstrap/Form';
@@ -150,7 +150,12 @@ function Settings ({setOpenSettings}) {
                       <div className="mb-3">
                         <label htmlFor="dob" className="form-label">{t('general.dob')}</label>
                         <DateField id="dob" aria-describedby="dobHelpBlock" value={toDate(updatedProfile.date_of_birth)} max={new Date()}
-                          onChange={(date) => setUpdatedProfile({ ...updatedProfile, date_of_birth: date ? toApiDate(date) : null })} />
+                          onChange={(date) => setUpdatedProfile({
+                            ...updatedProfile,
+                            date_of_birth: date ? toApiDate(date) : null,
+                            // B-008: the age range follows from the date (kept as chosen when the date is cleared)
+                            ...(date ? { age_range: ageRangeFor(date) } : {}),
+                          })} />
                         <Form.Text className="fw-light helper-text" id="dobHelpBlock" muted>
                           {t('general.dob_help')}
                         </Form.Text>
@@ -214,7 +219,8 @@ function Settings ({setOpenSettings}) {
                     </InputGroup>
                       <Form.Group controlId="ageRangeSelect">
                         <Form.Label>{t('social.age_range')}</Form.Label>
-                        <Form.Select value={updatedProfile.age_range || ""} onChange={(event) => setUpdatedProfile({
+                        <Form.Select value={updatedProfile.age_range || ""} disabled={Boolean(updatedProfile.date_of_birth)}
+                          aria-describedby={updatedProfile.date_of_birth ? "ageRangeHelpBlock" : undefined} onChange={(event) => setUpdatedProfile({
                             ...updatedProfile,
                             age_range: event.target.value
                           })}>
@@ -227,6 +233,9 @@ function Settings ({setOpenSettings}) {
                           <option value="55-64">55-64</option>
                           <option value="65+">65+</option>
                         </Form.Select>
+                        {updatedProfile.date_of_birth && (
+                          <Form.Text className="fw-light helper-text" id="ageRangeHelpBlock" muted>{t('social.age_range_from_dob')}</Form.Text>
+                        )}
                       </Form.Group>
                   </Tab>
                   <Tab eventKey="privacy" title={t('tabs.privacy')} mountOnEnter>

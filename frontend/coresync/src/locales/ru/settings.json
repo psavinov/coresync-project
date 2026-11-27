@@ -34,7 +34,8 @@
     "location_not_found": "Не удалось найти ваш адрес.",
     "location_unsupported": "Ваш браузер не может передать местоположение.",
     "age_range": "Возрастная группа",
-    "age_range_placeholder": "Выберите возрастную группу"
+    "age_range_placeholder": "Выберите возрастную группу",
+    "age_range_from_dob": "Определяется по дате рождения."
   },
   "privacy": {
     "analytics": "Использовать мою активность, чтобы улучшать CoreSync",

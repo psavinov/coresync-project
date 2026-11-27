@@ -75,3 +75,14 @@ export const toOffsetIso = (value) => formatISO(toDate(value));
 export function toUtcBasic(value) {
   return toDate(value).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 }
+
+/** `age_range` bucket for a date of birth (mirrors backend `util.age.age_range_for`, B-008); null without one. */
+export function ageRangeFor(dateOfBirth, today = new Date()) {
+  const dob = toDate(dateOfBirth);
+  if (!dob) return null;
+  const age = today.getFullYear() - dob.getFullYear()
+    - ((today.getMonth() < dob.getMonth() || (today.getMonth() === dob.getMonth() && today.getDate() < dob.getDate())) ? 1 : 0);
+  const buckets = [[17, '0-17'], [24, '18-24'], [34, '25-34'], [44, '35-44'], [54, '45-54'], [64, '55-64']];
+  const hit = buckets.find(([high]) => age <= high);
+  return hit ? hit[1] : '65+';
+}
