@@ -33,6 +33,34 @@ const setDay = (id, day) => fireEvent.change(document.getElementById(id), { targ
 const save = () => userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
 describe('ActionEditor', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  test('[B-004] without a Google client id: no calendar option, Google never initialises, saving works', () => {
+    vi.stubEnv('REACT_APP_GOOGLE_CLIENT_ID', '');
+    const trigger = googleOAuth.__googleLoginTrigger;
+    trigger.mockClear();
+    trigger.options = undefined;
+    const { props } = renderEditor();
+    props.addAction.mockImplementation((u, d, t, ok) => ok({ _id: 'new', ...d }));
+    expect(screen.queryByLabelText('Add to my Google Calendar')).toBeNull();
+    save();
+    expect(props.addAction).toHaveBeenCalled();
+    expect(props.setOpen).toHaveBeenCalledWith(false);
+    expect(trigger.options).toBeUndefined();                          // the hook never ran
+    expect(trigger).not.toHaveBeenCalled();
+  });
+
+  test('[B-004] Google only initialises once the calendar option is ticked', () => {
+    const trigger = googleOAuth.__googleLoginTrigger;
+    trigger.mockClear();
+    trigger.options = undefined;
+    renderEditor();
+    expect(trigger.options).toBeUndefined();
+    userEvent.click(screen.getByLabelText('Add to my Google Calendar'));
+    expect(trigger.options.scope).toMatch(/calendar/);
+    expect(trigger).toHaveBeenCalledTimes(1);
+  });
+
   test('defaults the summary to the goal target text', () => {
     renderEditor();
     expect(screen.getByDisplayValue('once a month')).toBeInTheDocument();

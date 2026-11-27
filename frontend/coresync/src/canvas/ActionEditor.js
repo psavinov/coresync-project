@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Modal from 'react-bootstrap/Modal';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
@@ -6,7 +6,7 @@ import Alert from 'react-bootstrap/Alert';
 import Spinner from 'react-bootstrap/Spinner';
 import { useAuth } from "../context/AuthContext";
 import { useGoogleLogin } from '@react-oauth/google';
-import WithGoogle from '../components/common/WithGoogle';
+import WithGoogle, { googleClientId } from '../components/common/WithGoogle';
 import { Row, Col } from "react-bootstrap";
 import { TIMEZONE } from "../util/dateUtil";
 import DateField from "../components/common/DateField";
@@ -77,6 +77,28 @@ const RULE_ALIASES = { biweekly: 'bi-weekly', biWeekly: 'bi-weekly', bi_weekly: 
 export function normalizeRepeatRule(rule) {
   const canonical = RULE_ALIASES[rule] || rule;
   return RECURRENCE_RULES[canonical] ? canonical : 'daily';
+}
+
+const CALENDAR_SCOPE = 'https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/calendar.events';
+
+/**
+ * Asks Google for a calendar token once, when mounted. Rendered only when a client id is configured and the user
+ * ticked "Add to my Google Calendar", so Google's library never initialises without one (B-004).
+ */
+function GoogleTokenRequest({ onToken, onError }) {
+  const login = useGoogleLogin({
+    flow: 'implicit',
+    scope: CALENDAR_SCOPE,
+    onSuccess: (tokenResponse) => onToken(tokenResponse.access_token),
+    onError,
+  });
+  const asked = useRef(false);
+  useEffect(() => {
+    if (asked.current) return;
+    asked.current = true;
+    login();
+  }, [login]);
+  return null;
 }
 
 function ActionEditor({value, goal, setOpen, type, addAction, updateAction, action }) {
@@ -209,36 +231,25 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
     }
   };
 
-  const googleLogin = useGoogleLogin({
-    flow: 'implicit',
-    scope: 'https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/calendar.events',
-    onSuccess: (tokenResponse) => {
+  const googleEnabled = !!googleClientId();
+  const onGoogleToken = (token) => {
       setLoading(true);
-      setAccessToken(tokenResponse.access_token);
-      getGoogleCalendars(tokenResponse.access_token, (calendars) => {
+      setAccessToken(token);
+      getGoogleCalendars(token, (calendars) => {
         setGoogleCalendars(calendars);
         setLoading(false);
       }, () => {
         setLoading(false);
         setErrorMessage(t('action.editor.google_list_failed'));
       });
-    },
-    onError: () => {
-      setErrorMessage(t('action.editor.google_list_failed'));
-    }
-  });
+  };
+  const onGoogleError = () => setErrorMessage(t('action.editor.google_list_failed'));
 
   useEffect(() => {
     if (!repeat) {
       setEndDate(null);
     }
   }, [repeat]);
-
-  useEffect(() => {
-    if (!action && addToGoogleCalendar && !accessToken) {
-      googleLogin();
-    }
-  }, [action, addToGoogleCalendar, accessToken, googleLogin]);
 
   return (
     <EditorSurface className="action-editor" onClose={loading ? undefined : () => setOpen(false)} labelledBy="action-editor-title">
@@ -345,6 +356,10 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                   <FieldHelp id="summaryHelpBlock">{t('action.editor.summary_help')}</FieldHelp>
                 </Col>
             </Row>
+            {googleEnabled && !action && addToGoogleCalendar && !accessToken && (
+              <WithGoogle><GoogleTokenRequest onToken={onGoogleToken} onError={onGoogleError} /></WithGoogle>
+            )}
+            {googleEnabled && (
             <Row className="text-justify mt-2 mb-2">
               <Col>
                 <Form.Check // prettier-ignore
@@ -358,6 +373,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                 />
               </Col>
             </Row>
+            )}
 
 
             {addToGoogleCalendar && accessToken && googleCalendars.length > 0 && (
@@ -397,7 +413,4 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
   );
 }
 
-/** The editor needs Google's client only for its calendar option (I-04.26). */
-export default function ActionEditorWithGoogle(props) {
-  return <WithGoogle><ActionEditor {...props} /></WithGoogle>;
-}
+export default ActionEditor;

@@ -10,7 +10,7 @@ import Form from 'react-bootstrap/Form';
 import BotCheck, { Honeypot } from './common/BotCheck';
 import { useAuth } from '../context/AuthContext';
 import { GoogleLogin } from '@react-oauth/google';
-import WithGoogle from './common/WithGoogle';
+import WithGoogle, { googleClientId } from './common/WithGoogle';
 import DialogShell from './common/DialogShell';
 import PasswordStrengthMeter from './common/PasswordStrengthMeter';
 import { clickable } from '../util/a11y';
@@ -156,6 +156,7 @@ function Signup ({ setOpenSignup, signup }) {
               </div>
             ) : (
               <>
+                {googleClientId() && (
                 <div className="d-flex justify-content-center social-login my-2">
                   <WithGoogle>
                     <GoogleLogin
@@ -167,7 +168,8 @@ function Signup ({ setOpenSignup, signup }) {
                     />
                   </WithGoogle>
                 </div>
-                <p className="text-center text-muted small my-2">{t('signup.or_email')}</p>
+                )}
+                {googleClientId() && <p className="text-center text-muted small my-2">{t('signup.or_email')}</p>}
                 <label htmlFor="name" className="form-label">{t('signup.name')}</label>
                 <input id="name" type="text" className="form-control my-2 login-control" placeholder={t('signup.name')} value={name} onChange={(event) => setName(event.target.value)} data-autofocus />
                 <label htmlFor="email" className="form-label">{t('signup.email')}</label>
