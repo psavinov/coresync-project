@@ -19,6 +19,7 @@ from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.http import error, json_body, not_found
 from util.passwords import password_problem, problem_code
+from util.email_domains import is_disposable
 from auth.verification import send_verification_email
 from auth.security_alerts import remember_device
 from auth.auth_controller import user_json_with_flags
@@ -36,6 +37,7 @@ bp = Blueprint("user", __name__)
 SIGNUP_FIELDS = ("name", "email", "password", "date_of_birth", "gender", "age_range",
                  "location", "agreed_with_terms", "subscribed_to_news", "language", "theme")
 EMAIL_TAKEN = "User with this email already exists, please login instead."
+DISPOSABLE_EMAIL = "Please use a permanent email address; throwaway addresses can't receive account emails."   # I-13.09
 DOB = TypeAdapter(datetime)
 AGE_RESTRICTED = ("Thanks for your interest! CoreSync is for people aged 16 and over, "
                   "so we can't create an account for you yet.")
@@ -62,6 +64,8 @@ def create_user():
         user_json.pop("password", None)
 
     user_json["email"] = normalize_email(user_json.get("email"))
+    if google_user is None and is_disposable(user_json["email"]):
+        return error(400, DISPOSABLE_EMAIL, code="DISPOSABLE_EMAIL", fields={"email": DISPOSABLE_EMAIL})
     if find_user_by_email(user_json["email"]):
         return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")
 
@@ -117,6 +121,8 @@ def update_user(user_id):
 
     if "email" in update:
         update["email"] = normalize_email(update["email"])
+        if is_disposable(update["email"]):
+            return error(400, DISPOSABLE_EMAIL, code="DISPOSABLE_EMAIL", fields={"email": DISPOSABLE_EMAIL})
         existing = find_user_by_email(update["email"])
         if existing and existing["_id"] != user_id:
             return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")
