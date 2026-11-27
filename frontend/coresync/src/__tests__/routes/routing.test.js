@@ -32,6 +32,22 @@ describe('routes (I-04.01)', () => {
     expect(await screen.findByText('Log in to CoreSync')).toBeInTheDocument();
   });
 
+  test('/?login=1 from an email opens the login dialog and drops the parameter (B-015)', async () => {
+    visit('/?login=1');
+    render(<App />);
+    expect(await screen.findByText('Log in to CoreSync')).toBeInTheDocument();
+    expect(window.location.pathname + window.location.search).toBe('/');
+  });
+
+  test('/?login=1 when already signed in goes to the app (B-015)', async () => {
+    signedIn();
+    visit('/?login=1');
+    render(<App />);
+    await waitFor(() => expect(window.location.pathname).toBe('/app'));
+    expect(window.location.search).toBe('');
+    expect(screen.queryByText('Log in to CoreSync')).not.toBeInTheDocument();
+  });
+
   test('/app restores the session first (spinner), then shows the canvas', async () => {
     signedIn();
     visit('/app');

@@ -13,6 +13,7 @@ import { FORGOT_PATH, PasswordResetLanding, RESET_PATH } from './components/Pass
 import ReConsent from './components/ReConsent';
 import { ThemeProvider } from './theme/ThemeContext';
 import RequireAuth from './routes/RequireAuth';
+import LoginLink from './routes/LoginLink';
 import Skeleton from './components/common/Skeleton';
 import Footer from './components/Footer';
 import FeedbackProvider from './components/feedback/FeedbackProvider';
@@ -53,6 +54,7 @@ export function AppShell() {
     <ScrollProvider>
       <ScrollHandler>
         <SkipLink />
+        <LoginLink />
         <Header setOpenCanvas={setOpenCanvas} openCanvas={openCanvas} onOpenSettings={openSettings}
           loginRequested={!!location.state?.login} />
         <PasswordResetLanding />
