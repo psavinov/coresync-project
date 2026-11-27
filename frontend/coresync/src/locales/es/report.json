@@ -1,0 +1,274 @@
+{
+  "loading": "Cargando tu informe…",
+  "load_failed": "No pudimos cargar el informe. Inténtalo más tarde.",
+  "pdf": {
+    "save": "Guardar como PDF"
+  },
+  "overview": {
+    "status": {
+      "aligned": "Equilibrado",
+      "under": "Requiere atención",
+      "over": "Exceso de esfuerzo",
+      "none": "Sin metas"
+    },
+    "explain": {
+      "aligned": "Tus metas están en línea con lo importante que es este valor para ti.",
+      "under": "Este valor te importa mucho, pero tus metas aún no lo reflejan. Plantéate añadir una meta o una acción.",
+      "over": "Estás invirtiendo aquí más de lo que sugiere la importancia de este valor. ¿Es intencionado?",
+      "none": "Aún no hay metas. Añade una o baja la importancia de este valor."
+    }
+  },
+  "insight": {
+    "too_many_ongoing": {
+      "title": "Demasiadas metas sin fecha límite",
+      "body": "Muchas metas sin fecha límite reparten demasiado tu energía. Elige unas pocas en las que centrarte o ponles fecha."
+    },
+    "many_low_priority_values": {
+      "title": "La mayoría de tus valores tiene poca importancia",
+      "body": "Cuando casi todo parece poco importante, cuesta saber en qué centrarse. Revísalos y quédate con los que importan."
+    },
+    "many_high_priority_goals": {
+      "title": "Más de la mitad de tus metas son prioritarias",
+      "body": "Cuando todo es prioridad, nada lo es. Elige las pocas que más importan ahora."
+    },
+    "many_low_priority_goals": {
+      "title": "La mayoría de tus metas tiene poca importancia",
+      "body": "Muchas metas poco importantes dispersan tu atención. Plantéate dejar algunas o subir la importancia de las que te importan."
+    }
+  },
+  "code": {
+    "values_without_goals": "Algunos valores aún no tienen metas.",
+    "goals_without_targets": "Algunas metas no tienen criterios claros.",
+    "goals_overdue": "Algunas metas han superado su fecha límite.",
+    "goals_due_soon": "Algunas metas vencen en las próximas dos semanas.",
+    "goals_no_actions": "Algunas metas no tienen acciones planificadas.",
+    "goals_stale": "Algunas metas llevan un mes sin registros.",
+    "focus": "Tus prioridades merecen una mirada más de cerca.",
+    "wins": "Has logrado metas hace poco. ¡Bien hecho!"
+  },
+  "why": {
+    "score_changed": "Puntuación {{delta}} desde el {{since}}",
+    "targets_added_one": "Añadiste criterios a {{count}} meta.",
+    "targets_added_many": "Añadiste criterios a {{count}} metas.",
+    "targets_added_other": "Añadiste criterios a {{count}} metas.",
+    "check_ins_done_one": "Completaste {{count}} acción en los últimos {{days}} días.",
+    "check_ins_done_many": "Completaste {{count}} acciones en los últimos {{days}} días.",
+    "check_ins_done_other": "Completaste {{count}} acciones en los últimos {{days}} días.",
+    "goals_achieved_one": "Lograste {{count}} meta.",
+    "goals_achieved_many": "Lograste {{count}} metas.",
+    "goals_achieved_other": "Lograste {{count}} metas.",
+    "goals_added_one": "Añadiste {{count}} meta.",
+    "goals_added_many": "Añadiste {{count}} metas.",
+    "goals_added_other": "Añadiste {{count}} metas.",
+    "values_added_one": "Añadiste {{count}} valor.",
+    "values_added_many": "Añadiste {{count}} valores.",
+    "values_added_other": "Añadiste {{count}} valores.",
+    "importance_changed_one": "Cambiaste la importancia de {{count}} valor.",
+    "importance_changed_many": "Cambiaste la importancia de {{count}} valores.",
+    "importance_changed_other": "Cambiaste la importancia de {{count}} valores.",
+    "items_removed_one": "Quitaste {{count}} meta o valor.",
+    "items_removed_many": "Quitaste {{count}} metas o valores.",
+    "items_removed_other": "Quitaste {{count}} metas o valores.",
+    "value_status_changed": "{{title}}: {{from}} → {{to}}"
+  },
+  "page": {
+    "summary": "Resumen",
+    "score": "Equilibrio",
+    "score_value": "{{score}} de 100",
+    "score_help": "Hasta qué punto tu esfuerzo encaja con lo que te importa. 100 es un encaje perfecto.",
+    "score_none": "Añade un valor para obtener tu puntuación.",
+    "trend_up": "Sube {{delta}} desde el {{date}}",
+    "trend_down": "Baja {{delta}} desde el {{date}}",
+    "trend_same": "Sin cambios desde el {{date}}",
+    "trend_none": "Tu evolución aparecerá tras tu primer informe semanal.",
+    "follow_through": "Cumplimiento",
+    "follow_through_help": "Registros hechos frente a los previstos en los últimos {{days}} días.",
+    "follow_through_counts": "{{done}} de {{expected}} hechos",
+    "follow_through_none": "Aún no había registros previstos.",
+    "next_steps": "Próximos pasos",
+    "next_none": "No hay nada que corregir ahora mismo. ¡Buen trabajo!",
+    "hide": "Ocultar 30 días",
+    "hide_named": "Ocultar «{{text}}» durante 30 días",
+    "hidden": "Oculto durante 30 días.",
+    "hide_failed": "No pudimos ocultarlo. Inténtalo de nuevo."
+  },
+  "cta": {
+    "add_goal": "Añadir una meta",
+    "add_targets": "Añadir criterios",
+    "update_deadline": "Cambiar la fecha límite",
+    "open_goal": "Abrir la meta",
+    "plan_action": "Planificar una acción",
+    "check_in": "Registrar",
+    "review_importance": "Revisar la importancia"
+  },
+  "values": {
+    "title": "Tus valores",
+    "importance": "Importancia",
+    "effort": "Esfuerzo",
+    "spark_label": "Registros, 8 semanas",
+    "spark": "Registros hechos por semana, últimas 8 semanas (de la más antigua a la más reciente): {{counts}}",
+    "empty": "Añade un valor para ver cómo se compara tu esfuerzo."
+  },
+  "checklist": {
+    "title": "Estado de las metas",
+    "healthy": "Todas tus metas van bien.",
+    "goals_overdue": "ha superado su fecha límite",
+    "goals_due_soon": "vence en menos de {{days}} días",
+    "goals_no_actions": "sin acciones planificadas",
+    "goals_stale": "sin registros desde hace {{days}} días",
+    "targets": "falta: {{levels}}",
+    "level": {
+      "min": "mínimo",
+      "mid": "esperado",
+      "max": "máximo"
+    },
+    "achieve": "Marcar como lograda",
+    "achieved": "«{{title}}» está lograda. ¡Bien hecho!",
+    "achieve_failed": "No pudimos actualizar la meta. Inténtalo de nuevo."
+  },
+  "focus": {
+    "title": "Enfoque",
+    "caption": "Metas abiertas según su importancia, de 1 (un poco) a 5 (mucho).",
+    "show_numbers": "Ver las cifras",
+    "importance": "Importancia",
+    "goals": "Metas",
+    "ongoing": "Metas sin fecha límite por valor",
+    "ongoing_count_one": "{{count}} meta sin fecha límite",
+    "ongoing_count_many": "{{count}} metas sin fecha límite",
+    "ongoing_count_other": "{{count}} metas sin fecha límite",
+    "ongoing_none": "No hay metas sin fecha límite."
+  },
+  "wins": {
+    "title": "Logros",
+    "streak_one": "Racha de {{count}} día registrando. ¡Sigue así!",
+    "streak_many": "Racha de {{count}} días registrando. ¡Sigue así!",
+    "streak_other": "Racha de {{count}} días registrando. ¡Sigue así!",
+    "streak_none": "Registra algo hoy para empezar una racha.",
+    "achieved_one": "{{count}} meta lograda en los últimos {{days}} días:",
+    "achieved_many": "{{count}} metas logradas en los últimos {{days}} días:",
+    "achieved_other": "{{count}} metas logradas en los últimos {{days}} días:",
+    "none": "Ninguna meta lograda últimamente. Cada registro cuenta."
+  },
+  "how": {
+    "title": "¿Cómo se calcula?",
+    "score": "La parte de importancia de cada valor (su importancia sobre el total) se compara con su parte de esfuerzo. La puntuación es 100 menos la mitad de la diferencia total, en puntos: 100 significa que tu esfuerzo encaja con lo que te importa. Un valor a menos de {{band}} de su importancia cuenta como equilibrado.",
+    "score_yours": "Tu puntuación es {{score}} de 100.",
+    "effort_title": "Esfuerzo",
+    "basis": {
+      "blend": "El esfuerzo es mitad planificado (acciones previstas en los próximos {{planned_days}} días) y mitad hecho (registros de los últimos {{done_days}} días). Cada meta cuenta según su importancia dividida entre {{neutral}}.",
+      "planned": "Aún no tienes registros, así que el esfuerzo son las acciones previstas en los próximos {{planned_days}} días. Cada meta cuenta según su importancia dividida entre {{neutral}}.",
+      "done": "No hay acciones planificadas, así que el esfuerzo son los registros de los últimos {{done_days}} días. Cada meta cuenta según su importancia dividida entre {{neutral}}.",
+      "goals": "Aún no hay acciones ni registros, así que el esfuerzo es la parte de tus metas que tiene cada valor."
+    },
+    "importance": "importancia {{weight}} de {{total}} = {{share}};",
+    "effort_blend": "esfuerzo: planificado {{planned}} de {{planned_total}}, hecho {{done}} de {{done_total}} → {{share}}.",
+    "effort_planned": "esfuerzo: planificado {{planned}} de {{planned_total}} = {{share}}.",
+    "effort_done": "esfuerzo: hecho {{done}} de {{done_total}} = {{share}}.",
+    "effort_goals": "esfuerzo: {{goals}} de {{goals_total}} metas = {{share}}.",
+    "follow_through": "{{done}} registros hechos de {{expected}} previstos del {{from}} al {{to}} = {{share}}.",
+    "follow_through_none": "El cumplimiento son los registros hechos frente a los previstos en los últimos {{days}} días. Aún no había ninguno previsto.",
+    "rules_title": "Reglas",
+    "rule_top_one": "El resumen muestra el paso principal ({{count}}), ordenado por gravedad × importancia del valor.",
+    "rule_top_many": "El resumen muestra los {{count}} pasos principales, ordenados por gravedad × importancia del valor.",
+    "rule_top_other": "El resumen muestra los {{count}} pasos principales, ordenados por gravedad × importancia del valor.",
+    "rule_stale": "Una meta con acciones pero sin registros en {{days}} días se considera estancada.",
+    "rule_due_soon": "Las fechas límite de los próximos {{days}} días cuentan como próximas.",
+    "rule_ongoing": "Se avisa cuando un valor tiene más de {{count}} metas sin fecha límite.",
+    "rule_hide": "«Ocultar 30 días» oculta un elemento durante {{days}} días.",
+    "version": "Versión del cálculo {{version}}."
+  },
+  "why_title": "Por qué ha cambiado",
+  "compare": {
+    "title": "Comparar informes",
+    "need_two": "Necesitas al menos dos informes guardados para comparar. Cada domingo se guarda un informe semanal.",
+    "from": "Desde",
+    "to": "Hasta",
+    "choose": "Elige un informe",
+    "option": "{{date}} · {{trigger}} · puntuación {{score}}",
+    "trigger": {
+      "manual": "guardado",
+      "weekly": "semanal",
+      "review": "repaso semanal"
+    },
+    "same": "Elige dos informes distintos.",
+    "failed": "No pudimos comparar estos informes. Inténtalo de nuevo.",
+    "period": "Del {{from}} al {{to}}.",
+    "algorithm_changed": "El cálculo cambió entre medias, así que algunas diferencias pueden deberse a eso.",
+    "none": "–",
+    "delta": "{{label}}: {{from}} → {{to}}",
+    "values_added": "Valores añadidos: {{titles}}",
+    "values_removed": "Valores quitados: {{titles}}",
+    "goals_added_one": "{{count}} meta añadida",
+    "goals_added_many": "{{count}} metas añadidas",
+    "goals_added_other": "{{count}} metas añadidas",
+    "goals_removed_one": "{{count}} meta quitada",
+    "goals_removed_many": "{{count}} metas quitadas",
+    "goals_removed_other": "{{count}} metas quitadas",
+    "goals_achieved_one": "{{count}} meta lograda",
+    "goals_achieved_many": "{{count}} metas logradas",
+    "goals_achieved_other": "{{count}} metas logradas"
+  },
+  "history": {
+    "title": "Historial",
+    "back": "Volver al informe",
+    "link": "Historial",
+    "show": "Mostrar",
+    "overall": "General",
+    "importance": "Parte de importancia",
+    "effort": "Parte de esfuerzo",
+    "marker_achieved": "Meta lograda",
+    "marker_added": "Valor añadido",
+    "chart_label": "Gráfico de líneas de {{first}} y {{second}} en {{count}} informes guardados; las cifras están en la tabla de abajo.",
+    "caption": "Puntuación de equilibrio (0–100) y cumplimiento (%) de cada informe guardado.",
+    "caption_value": "{{title}}: parte de importancia frente a parte de esfuerzo (%) en cada informe guardado.",
+    "empty": "Tu historial aparecerá tras dos informes guardados. Cada domingo se guarda un informe semanal.",
+    "date": "Fecha",
+    "events": "Eventos",
+    "achieved_one": "{{count}} meta lograda",
+    "achieved_many": "{{count}} metas logradas",
+    "achieved_other": "{{count}} metas logradas",
+    "added_one": "{{count}} valor añadido",
+    "added_many": "{{count}} valores añadidos",
+    "added_other": "{{count}} valores añadidos"
+  },
+  "review": {
+    "link": "Repaso semanal",
+    "steps": "Pasos del repaso",
+    "step_n": "Paso {{n}} de {{total}}",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "finish": "Terminar el repaso",
+    "overdue": {
+      "title": "Metas vencidas",
+      "intro": "Decide qué hacer con las metas que superaron su fecha límite. ¿No hay nada aquí? Sigue adelante.",
+      "since": "vencía el {{date}}",
+      "keep": "Dejar por ahora",
+      "none": "No hay metas vencidas. ¡Genial!"
+    },
+    "missed": {
+      "title": "Acciones pendientes",
+      "intro": "Acciones de los últimos {{days}} días sin registrar. Marca lo que hiciste y salta el resto.",
+      "done": "Hecho",
+      "skip": "Saltar",
+      "done_named": "Marcar «{{summary}}» del {{date}} como hecho",
+      "skip_named": "Saltar «{{summary}}» del {{date}}",
+      "skip_all_one": "Saltar {{count}} acción",
+      "skip_all_many": "Saltar las {{count}}",
+      "skip_all_other": "Saltar las {{count}}",
+      "none": "No se te pasó nada. ¡Bien hecho!",
+      "item": "{{summary}} · {{date}}"
+    },
+    "focus": {
+      "title": "Enfoque de la próxima semana",
+      "intro": "Elige hasta {{max}} metas en las que centrarte la próxima semana.",
+      "legend": "Metas en foco ({{count}} de {{max}})",
+      "none": "Aún no hay metas abiertas para elegir."
+    },
+    "check_in_failed": "No pudimos guardar ese registro. Inténtalo de nuevo.",
+    "finish_failed": "No pudimos guardar tu repaso. Inténtalo de nuevo.",
+    "done_title": "Repaso terminado",
+    "done_body": "Tu repaso se ha guardado como informe, así puedes comparar semanas.",
+    "open_report": "Abrir el informe",
+    "again": "Empezar de nuevo"
+  }
+}

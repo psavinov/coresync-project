@@ -19,7 +19,7 @@ afterEach(() => vi.useRealTimers());
 
 const renderSelector = () => render(<FeedbackProvider><LanguageSelector /></FeedbackProvider>);
 const pick = async (name) => {
-  userEvent.click(screen.getByRole('button', { name: /^Language: / }));
+  userEvent.click(screen.getByRole('button', { name: /^(Language|Idioma|Язык): / }));
   await act(async () => { userEvent.click(screen.getByRole('menuitemradio', { name })); });
 };
 
@@ -29,7 +29,7 @@ describe('account language sync (I-01.06)', () => {
     localStorage.setItem(LANG_KEY, 'es');
     await act(async () => { await i18n.changeLanguage('es'); });
     renderSelector();
-    expect(screen.getByRole('button', { name: 'Language: Español' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Idioma: Español' })).toBeInTheDocument();
     await pick('Русский');
     act(() => vi.advanceTimersByTime(LANGUAGE_PATCH_DEBOUNCE_MS * 2));
     expect(auth.updateProfile).not.toHaveBeenCalled();
@@ -87,13 +87,13 @@ test('sign-up sends the visitor\'s current language (I-01.06)', async () => {
   await act(async () => { await i18n.changeLanguage('es'); });
   const signup = vi.fn();
   render(<Signup setOpenSignup={vi.fn()} signup={signup} />);
-  userEvent.type(screen.getByLabelText('Name'), 'Ana');
-  userEvent.type(screen.getByLabelText('Email'), 'ana@example.com');
-  userEvent.type(screen.getByLabelText('Password'), 'correct-Horse-9');
-  userEvent.type(screen.getByLabelText('Confirm password'), 'correct-Horse-9');
-  userEvent.click(screen.getByLabelText('I agree to the Terms and Conditions and the Privacy Policy'));
-  fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '1990-06-15' } });
+  userEvent.type(screen.getByLabelText('Nombre'), 'Ana');                 // the form is in Spanish now
+  userEvent.type(screen.getByLabelText('Correo electrónico'), 'ana@example.com');
+  userEvent.type(screen.getByLabelText('Contraseña'), 'correct-Horse-9');
+  userEvent.type(screen.getByLabelText('Confirma la contraseña'), 'correct-Horse-9');
+  userEvent.click(screen.getByLabelText('Acepto los Términos y condiciones y la Política de privacidad'));
+  fireEvent.change(screen.getByLabelText('Fecha de nacimiento'), { target: { value: '1990-06-15' } });
   userEvent.click(screen.getByText('I am not a robot'));
-  userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
+  userEvent.click(screen.getByRole('button', { name: 'Registrarse' }));
   expect(signup.mock.calls[0][0].language).toBe('es');
 });

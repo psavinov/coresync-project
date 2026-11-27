@@ -1,0 +1,73 @@
+{
+  "title": "Ajustes",
+  "tabs": {
+    "general": "General",
+    "social": "Comunidad",
+    "privacy": "Privacidad",
+    "security": "Seguridad"
+  },
+  "general": {
+    "name": "Nombre",
+    "name_help": "Este nombre aparece en tus informes.",
+    "email": "Correo electrónico",
+    "email_help": "Inicias sesión con este correo, salvo que uses Google.",
+    "dob": "Fecha de nacimiento",
+    "dob_help": "Nos ayuda a que tu informe sea más preciso.",
+    "news": "Quiero recibir novedades de CoreSync",
+    "news_help": "Solo novedades importantes, nunca spam."
+  },
+  "social": {
+    "gender": "Género",
+    "gender_placeholder": "Selecciona tu género",
+    "gender_options": {
+      "male": "Hombre",
+      "female": "Mujer",
+      "other": "Otro",
+      "prefer_not_to_say": "Prefiero no decirlo"
+    },
+    "gender_help": "Privado. Solo se usa para personalizar tu informe.",
+    "location": "Ubicación",
+    "location_placeholder": "Tu ubicación (ciudad, país)…",
+    "locate": "Ubicarme",
+    "locate_label": "Usar mi ubicación actual",
+    "location_help": "Te ayuda a encontrar personas afines cerca. «Ubicarme» pide tu posición al navegador y busca tu ciudad en OpenStreetMap.",
+    "location_not_found": "No pudimos encontrar tu dirección.",
+    "location_unsupported": "Tu navegador no puede compartir tu ubicación.",
+    "age_range": "Rango de edad",
+    "age_range_placeholder": "Selecciona un rango de edad"
+  },
+  "privacy": {
+    "analytics": "Usar mi actividad para mejorar CoreSync",
+    "analytics_help": "Desactivado: solo contamos el uso anónimo y agregado. Activado: tu uso se vincula a un ID aleatorio (nunca a tu nombre ni a tu correo) para ver qué funciones ayudan. Puedes cambiarlo cuando quieras.",
+    "saved": "Guardado.",
+    "save_failed": "No se pudo guardar. Inténtalo de nuevo."
+  },
+  "security": {
+    "change_password": "Cambiar contraseña",
+    "current_password": "Contraseña actual",
+    "new_password": "Contraseña nueva",
+    "confirm_password": "Confirma la contraseña nueva",
+    "password_mismatch": "Las contraseñas no coinciden.",
+    "password_changed": "Contraseña cambiada. Se cerró la sesión en tus otros dispositivos.",
+    "sessions": "Dónde has iniciado sesión",
+    "sessions_failed": "No se pudieron cargar las sesiones.",
+    "this_device": "Este dispositivo",
+    "unknown_device": "Dispositivo desconocido",
+    "last_active": "Última actividad: {{date}}",
+    "device_on": "{{browser}} en {{os}}",
+    "saving": "Guardando…",
+    "log_out": "Cerrar sesión",
+    "log_out_failed": "No se pudo cerrar esa sesión.",
+    "failed": "Inténtalo más tarde.",
+    "delete_account": "Eliminar cuenta",
+    "delete_account_info": "Elimina para siempre tu cuenta, valores, metas, acciones, registros y perfil.",
+    "delete_confirm_title": "¿Eliminar tu cuenta?",
+    "delete_confirm_body": "No se puede deshacer. Se borrará todo lo que has añadido y se cerrará la sesión en todos tus dispositivos.",
+    "delete_type_email": "Escribe tu correo ({{email}}) para confirmar",
+    "delete_forever": "Eliminar para siempre",
+    "deleting": "Eliminando…"
+  },
+  "saved": "Perfil actualizado.",
+  "saved_email_changed": "Perfil actualizado. Confirma tu nuevo correo electrónico.",
+  "save_failed": "No pudimos actualizar tu perfil. Inténtalo más tarde."
+}

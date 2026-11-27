@@ -23,7 +23,7 @@ describe('LanguageSelector (I-01.04)', () => {
     userEvent.click(screen.getByRole('button', { name: 'Language: English' }));
     await act(async () => { userEvent.click(screen.getByRole('menuitemradio', { name: 'Русский' })); });
     await waitFor(() => expect(document.documentElement.lang).toBe('ru'));
-    expect(screen.getByRole('button', { name: 'Language: Русский' })).toHaveTextContent('ru');
+    expect(screen.getByRole('button', { name: 'Язык: Русский' })).toHaveTextContent('ru');
     expect(localStorage.getItem(LANG_KEY)).toBe('ru');
     expect(onChange).toHaveBeenCalledWith('ru');
     // "Reload": a fresh detection with the browser saying English still picks the stored choice.

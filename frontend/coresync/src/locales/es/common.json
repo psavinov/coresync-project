@@ -1,0 +1,135 @@
+{
+  "app": {
+    "name": "CoreSync",
+    "description": "Fija metas que encajen con lo que te importa y cúmplelas.",
+    "skip_to_content": "Ir al contenido",
+    "loading": "Cargando…"
+  },
+  "action": {
+    "save": "Guardar",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "dismiss": "Descartar",
+    "undo": "Deshacer",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "add": "Añadir",
+    "back": "Atrás",
+    "ok": "Aceptar"
+  },
+  "nav": {
+    "label": "Principal",
+    "home": "Inicio",
+    "about": "Acerca de",
+    "contact": "Contacto",
+    "today": "Hoy",
+    "values": "Valores",
+    "report": "Informe",
+    "profile": "Perfil",
+    "settings": "Ajustes",
+    "my_coresync": "Mi CoreSync",
+    "app_sections": "Secciones de la app",
+    "menu_open": "Abrir menú",
+    "menu_close": "Cerrar menú",
+    "breadcrumb": "Ruta de navegación",
+    "review": "Repaso semanal",
+    "map": "Mapa"
+  },
+  "page_title": {
+    "pattern": "{{page}} – CoreSync",
+    "not_found": "Página no encontrada",
+    "accessibility": "Accesibilidad"
+  },
+  "not_found": {
+    "title": "Página no encontrada",
+    "body": "La página que buscas no existe o ha cambiado de dirección.",
+    "home_link": "Ir a la página de inicio"
+  },
+  "theme": {
+    "label": "Tema: {{name}}",
+    "label_system": "Tema: del sistema ({{resolved}})",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Del sistema",
+    "sync_failed": "No se pudo guardar en tu cuenta. Se aplica en este dispositivo."
+  },
+  "language": {
+    "label": "Idioma: {{name}}",
+    "save_failed": "No pudimos guardar tu idioma en tu cuenta. Se aplica en este dispositivo.",
+    "en": "English",
+    "ru": "Русский",
+    "es": "Español"
+  },
+  "sidebar": {
+    "label": "Tus valores",
+    "heading": "Valores",
+    "collapse": "Contraer la barra de valores",
+    "expand": "Expandir la barra de valores",
+    "empty": "Aún no hay valores"
+  },
+  "notifications": {
+    "bell": "Notificaciones",
+    "bell_count_one": "Notificaciones ({{count}})",
+    "bell_count_many": "Notificaciones ({{count}})",
+    "bell_count_other": "Notificaciones ({{count}})"
+  },
+  "toast": {
+    "region": "Mensajes",
+    "error_id": "ID del error:",
+    "restored": "Restaurado.",
+    "undo_failed": "No se pudo deshacer.",
+    "generic_error": "Algo salió mal. Inténtalo de nuevo."
+  },
+  "form": {
+    "help_show": "Más sobre este campo",
+    "help_hide": "Ocultar ayuda",
+    "errors_one": "Corrige este problema:",
+    "errors_many": "Corrige estos {{count}} problemas:",
+    "errors_other": "Corrige estos {{count}} problemas:",
+    "optional": "(opcional)"
+  },
+  "fab": {
+    "add_value": "Añadir valor",
+    "add_goal": "Añadir meta",
+    "add_sub_goal": "Añadir submeta"
+  },
+  "email_banner": {
+    "undeliverable": "Los correos a {{email}} no llegan. Actualiza tu correo electrónico para no perderte los avisos ni los enlaces para restablecer la contraseña.",
+    "unverified": "Revisa tu bandeja de entrada en {{email}} y confirma tu nueva dirección.",
+    "fix": "Actualizar correo"
+  },
+  "inbox": {
+    "title": "Notificaciones",
+    "empty": "Estás al día.",
+    "mark_all": "Marcar todo como leído",
+    "today": "Hoy",
+    "earlier": "Antes",
+    "unread": "(sin leer)",
+    "generic": "Nueva notificación",
+    "codes": {
+      "reminder_due": "Recordatorio: {{summary}}",
+      "report_ready": "Tu informe semanal está listo",
+      "role_changed": "Tu plan ha cambiado a {{new}}",
+      "new_login": "Nuevo inicio de sesión desde {{device}}",
+      "password_changed": "Tu contraseña ha cambiado",
+      "morning_summary_one": "Hoy tienes {{count}} acción",
+      "morning_summary_many": "Hoy tienes {{count}} acciones",
+      "morning_summary_other": "Hoy tienes {{count}} acciones"
+    }
+  },
+  "footer": {
+    "label": "Pie de página",
+    "accessibility": "Accesibilidad",
+    "security": "Seguridad",
+    "copyright": "© {{year}} CoreSync"
+  },
+  "offline": {
+    "banner": "Estás sin conexión. Ves tus últimos datos guardados; para registrar acciones o hacer cambios necesitas conexión."
+  },
+  "install": {
+    "label": "Instalar CoreSync",
+    "body": "Añade CoreSync a tu pantalla de inicio para abrir Hoy con un toque, incluso sin conexión.",
+    "install": "Instalar",
+    "later": "Ahora no"
+  }
+}

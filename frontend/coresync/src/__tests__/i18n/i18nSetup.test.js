@@ -53,8 +53,10 @@ describe('switching language (I-01.03)', () => {
   });
 
   test('a string missing in a language falls back to English', async () => {
+    i18n.addResource('en', 'common', 'test_only_key', 'Only in English');
     await act(async () => { await i18n.changeLanguage('es'); });
-    expect(i18n.t('nav.values')).toBe('Values');
+    expect(i18n.t('nav.values')).toBe('Valores');                    // translated
+    expect(i18n.t('test_only_key')).toBe('Only in English');         // missing in es → English
   });
 });
 
@@ -64,6 +66,7 @@ describe('lazy namespaces (I-01.03)', () => {
       const bundle = await loadNamespace('en', ns);
       expect(Object.keys(bundle).length).toBeGreaterThan(0);
     }
-    expect(await loadNamespace('ru', 'canvas')).toEqual({});
+    expect(Object.keys(await loadNamespace('ru', 'canvas')).length).toBeGreaterThan(0);
+    expect(await loadNamespace('de', 'canvas')).toEqual({});          // no such translation file
   });
 });

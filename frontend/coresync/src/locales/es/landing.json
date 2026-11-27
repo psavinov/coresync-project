@@ -1,0 +1,48 @@
+{
+  "hero": {
+    "title": "Bienvenido a CoreSync",
+    "subtitle": "Fija metas que encajen con lo que te importa y cúmplelas.",
+    "cta_signed_in": "Sigue mejorando",
+    "cta": "Empezar"
+  },
+  "about": {
+    "title": "De qué se trata",
+    "p1": "La vida va rápido y es fácil perder de vista lo que de verdad te importa.",
+    "p2": "CoreSync te ayuda a poner nombre a tus valores, fijar metas que los sirvan y planificar pequeñas acciones que te hagan avanzar.",
+    "p3": "Ves con claridad a qué dedicas tu tiempo y recibes un informe que te muestra qué cambiar."
+  },
+  "contact": {
+    "title": "Contacto",
+    "intro": "¿Preguntas, ideas o comentarios? ¡Escríbenos!",
+    "map": "Ubicación de CoreSync",
+    "twitter": "CoreSync en X (Twitter)",
+    "facebook": "CoreSync en Facebook",
+    "instagram": "CoreSync en Instagram",
+    "linkedin": "CoreSync en LinkedIn"
+  },
+  "accessibility": {
+    "title": "Declaración de accesibilidad",
+    "updated": "Última revisión: {{date}}",
+    "commitment_title": "Nuestro compromiso",
+    "commitment": "Queremos que todas las personas puedan usar CoreSync, también quienes usan el teclado, un lector de pantalla, el zoom u otras tecnologías de apoyo. Buscamos cumplir las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 en el nivel AA.",
+    "done_title": "Qué hacemos",
+    "done": {
+      "keyboard": "Todo funciona con el teclado, con un indicador de foco visible y un enlace «Ir al contenido».",
+      "screen_readers": "Cada página tiene un único encabezado principal, regiones con nombre y controles etiquetados; los cambios como guardar o reordenar se anuncian.",
+      "colour": "El texto tiene un contraste de al menos 4,5:1 en los temas claro y oscuro, y el estado nunca se indica solo con color.",
+      "motion": "Las animaciones se detienen si tu dispositivo pide reducir el movimiento.",
+      "zoom": "Las páginas funcionan con zoom al 400 % y en pantallas de 320 píxeles de ancho.",
+      "forms": "Los errores de los formularios se muestran junto al campo y en un resumen, con lenguaje sencillo."
+    },
+    "limits_title": "Limitaciones conocidas",
+    "limits": {
+      "audit": "CoreSync aún no ha sido auditado por un experto independiente en accesibilidad. Antes de cada versión hacemos pruebas automáticas y revisiones manuales.",
+      "dates": "Los campos de fecha usan el selector de tu navegador, así que su idioma y formato siguen al navegador y no al idioma de CoreSync.",
+      "translations": "La traducción al español es un borrador y puede contener errores; algunos textos aparecen en inglés."
+    },
+    "feedback_title": "Cuéntanos un problema",
+    "feedback": "Si algo es difícil o imposible de usar, dinos qué intentaste hacer y en qué dispositivo. Respondemos en un plazo de 5 días laborables.",
+    "feedback_email": "Escribir a {{email}}",
+    "enforcement": "Si nuestra respuesta no te ayuda, puedes contactar con la autoridad de accesibilidad de tu país."
+  }
+}
