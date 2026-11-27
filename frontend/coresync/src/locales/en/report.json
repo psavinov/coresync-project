@@ -160,5 +160,32 @@
     "achieved_one": "{{count}} goal achieved in the last {{days}} days:",
     "achieved_other": "{{count}} goals achieved in the last {{days}} days:",
     "none": "No goals achieved recently. Every check-in counts."
+  },
+  "how": {
+    "title": "How is this calculated?",
+    "score": "Each value's importance share (its importance out of the total) is compared with its effort share. The score is 100 minus half the total gap, in points: 100 means your effort matches what matters to you. A value within {{band}} of its importance counts as aligned.",
+    "score_yours": "Your score is {{score}} out of 100.",
+    "effort_title": "Effort",
+    "basis": {
+      "blend": "Effort is half planned (actions expected in the next {{planned_days}} days) and half done (check-ins in the last {{done_days}} days). Each goal counts by its importance divided by {{neutral}}.",
+      "planned": "You have no check-ins yet, so effort is the actions expected in the next {{planned_days}} days. Each goal counts by its importance divided by {{neutral}}.",
+      "done": "No actions are planned ahead, so effort is the check-ins done in the last {{done_days}} days. Each goal counts by its importance divided by {{neutral}}.",
+      "goals": "There are no actions or check-ins yet, so effort is each value's share of your goals."
+    },
+    "importance": "importance {{weight}} of {{total}} = {{share}};",
+    "effort_blend": "effort: planned {{planned}} of {{planned_total}}, done {{done}} of {{done_total}} → {{share}}.",
+    "effort_planned": "effort: planned {{planned}} of {{planned_total}} = {{share}}.",
+    "effort_done": "effort: done {{done}} of {{done_total}} = {{share}}.",
+    "effort_goals": "effort: {{goals}} of {{goals_total}} goals = {{share}}.",
+    "follow_through": "{{done}} check-ins done of {{expected}} expected from {{from}} to {{to}} = {{share}}.",
+    "follow_through_none": "Follow-through is done check-ins out of those expected in the last {{days}} days. None were expected yet.",
+    "rules_title": "Rules",
+    "rule_top_one": "The summary shows the top {{count}} next step, ranked by severity × the value's importance.",
+    "rule_top_other": "The summary shows the top {{count}} next steps, ranked by severity × the value's importance.",
+    "rule_stale": "A goal with actions but no check-ins for {{days}} days counts as stale.",
+    "rule_due_soon": "Deadlines in the next {{days}} days count as due soon.",
+    "rule_ongoing": "More than {{count}} ongoing goals (no deadline) on one value is flagged.",
+    "rule_hide": "\"Hide for 30 days\" hides an item for {{days}} days.",
+    "version": "Calculation version {{version}}."
   }
 }

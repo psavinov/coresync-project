@@ -278,3 +278,28 @@
   padding: 0;
   list-style: none;
 }
+
+/* "How is this calculated?" (I-02.13): collapsed by default, full width. */
+.wide {
+  grid-column: 1 / -1;
+}
+
+.howSummary {
+  font-size: var(--cs-text-lg);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.how .metricName {
+  margin-top: var(--cs-space-3);
+}
+
+.howText,
+.howList {
+  max-width: 70ch;
+  margin: var(--cs-space-1) 0 0;
+}
+
+.howList {
+  padding-inline-start: var(--cs-space-4);
+}

@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import ReportPage, { insightCta, trendOf, withoutEntity } from '../../report/ReportPage';
 import { checklistRows } from '../../report/HealthChecklist';
 import { importanceDistribution, ongoingPerValue } from '../../report/FocusAndWins';
+import { effortWhy } from '../../report/HowCalculated';
 import { weeklyDoneByValue } from '../../report/ValueCards';
 import * as logApi from '../../util/api/actionLog.api';
 import { formatIsoDay } from '../../util/dates';
@@ -45,14 +46,15 @@ const PROBLEMS = [
 const REPORT = {
   algorithm_version: 1,
   metrics: {
-    alignment: 72, follow_through: 0.75,
+    alignment: 72, follow_through: 0.75, effort_basis: 'blend',
     by_value: {
       v1: { importance: 0.4, effort: 0.6, status: 'over_invested' },
-      v2: { importance: 0.5, effort: 0.2, status: 'needs_attention' },
+      v2: { importance: 0.5, effort: 0.2, status: 'needs_attention',
+        inputs: { weight: 5, total_weight: 10, planned: 2, planned_total: 10, done: 1, done_total: 5, goals: 1, goals_total: 4 } },
       v3: { importance: 0.1, effort: 0.1, status: 'none' },
     },
   },
-  inputs_summary: { follow_through: { done: 9, expected: 12 } },
+  inputs_summary: { follow_through: { done: 9, expected: 12, from: '2026-10-31', to: '2026-11-27' }, rules: { STALE_AFTER_DAYS: 21 } },
   insights: {
     problems: PROBLEMS,
     top: [insight('GOALS_OVERDUE', ['g1'], 15), insight('VALUES_WITHOUT_GOALS', ['v2'], 8), insight('FOCUS', [], 4)],
@@ -231,6 +233,28 @@ describe('ReportPage (I-02.09)', () => {
     expect(screen.getByText('No goals achieved recently. Every check-in counts.')).toBeInTheDocument();
     expect(importanceDistribution([{ weight: 9 }, { weight: 2 }, { weight: 2, achieved: true }])).toEqual({ 1: 0, 2: 1, 3: 0, 4: 0, 5: 0 });
     expect(ongoingPerValue(VALUES, [])).toEqual([]);
+  });
+
+  test('"How is this calculated?" (I-02.13): collapsed, with the user\'s own numbers and the rules', () => {
+    renderPage();
+    const how = screen.getByText('How is this calculated?').closest('details');
+    expect(how).not.toHaveAttribute('open');
+    userEvent.click(screen.getByText('How is this calculated?'));
+    expect(how).toHaveAttribute('open');
+    const text = how.textContent;
+    expect(text).toContain('Your score is 72 out of 100.');
+    expect(text).toContain('Effort is half planned');
+    expect(text).toContain('Health: importance 5 of 10 = 50%; effort: planned 2 of 10, done 1 of 5 → 20%.');
+    expect(text).toContain('9 check-ins done of 12 expected from');
+    expect(text).toContain('no check-ins for 21 days');                 // rules from the report win over defaults
+    expect(text).toContain('top 3 next steps');
+  });
+
+  test('effort explanation follows the engine basis', () => {
+    const t = (key, p) => `${key}|${p.share}`;
+    expect(effortWhy(t, 'planned', {}, 0.5)).toBe('how.effort_planned|50%');
+    expect(effortWhy(t, 'done', {}, 0.25)).toBe('how.effort_done|25%');
+    expect(effortWhy(t, 'goals', {}, 1)).toBe('how.effort_goals|100%');
   });
 
   test('checklist helpers', () => {

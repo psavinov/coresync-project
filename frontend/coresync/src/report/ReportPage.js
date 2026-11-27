@@ -16,6 +16,7 @@ import ValueCards, { SPARK_WEEKS, weeklyDoneByValue } from './ValueCards';
 import HealthChecklist from './HealthChecklist';
 import { FocusSection, WinsSection } from './FocusAndWins';
 import { streakDays } from '../canvas/TodayView';
+import HowCalculated from './HowCalculated';
 import { formatPercent } from '../util/numbers';
 import styles from './ReportPage.module.css';
 
@@ -128,7 +129,7 @@ function NextSteps({ insights, onHide }) {
  * The summary card leads: alignment 0–100 with the trend against the latest snapshot, follow-through over 4 weeks,
  * and the top 3 next steps, each with a button to fix it and "Hide for 30 days" (I-02.16, Undo restores).
  * Then the goal health checklist (I-02.11); the second column holds the value cards (I-02.10), Focus and Wins
- * (I-02.12).
+ * (I-02.12); "How is this calculated?" spans both columns at the end (I-02.13).
  * Two columns from 992 px, one below.
  */
 const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoal }) {
@@ -213,6 +214,7 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
           focus={(report.insights?.problems || []).find((item) => item.code === 'FOCUS')} />
         <WinsSection wins={report.insights?.wins || []} goals={goals} streak={streak} />
       </div>
+      <HowCalculated report={report} values={values} />
     </div>
   );
 });
