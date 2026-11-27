@@ -13,10 +13,20 @@ value:
       - craft
       - detail
       - standards
-translations_pending:
-  ru:
-    title: Качество
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Качество
+      description: Стремиться делать всё хорошо.
+      keywords:
+      - совершенство
+      - ремесло
+      - детали
+      - стандарты
+    es:
+      title: Calidad
+      description: Preocuparte por hacer bien las cosas.
+      keywords:
+      - excelencia
+      - oficio
+      - detalle
+      - estándares
 goals: []

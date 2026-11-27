@@ -13,10 +13,20 @@ value:
       - nature
       - climate
       - recycling
-translations_pending:
-  ru:
-    title: Устойчивое развитие
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Забота о планете
+      description: Жить так, чтобы сохранить планету для будущего.
+      keywords:
+      - экология
+      - природа
+      - климат
+      - переработка
+    es:
+      title: Sostenibilidad
+      description: Vivir de forma que se proteja el planeta para el futuro.
+      keywords:
+      - medio ambiente
+      - naturaleza
+      - clima
+      - reciclaje
 goals: []

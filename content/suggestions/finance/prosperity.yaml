@@ -13,9 +13,20 @@ value:
       - income
       - growth
       - generosity
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Процветание
+      description: Быть в финансовом достатке и делиться им.
+      keywords:
+      - изобилие
+      - доход
+      - рост
+      - щедрость
+    es:
+      title: Prosperidad
+      description: Que te vaya bien económicamente y compartirlo.
+      keywords:
+      - abundancia
+      - ingresos
+      - crecimiento
+      - generosidad
 goals: []

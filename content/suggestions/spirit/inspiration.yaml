@@ -13,10 +13,20 @@ value:
       - creativity
       - ideas
       - role models
-translations_pending:
-  ru:
-    title: Вдохновение
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Вдохновение
+      description: Находить и делиться идеями, которые окрыляют.
+      keywords:
+      - мотивация
+      - творчество
+      - идеи
+      - пример
+    es:
+      title: Inspiración
+      description: Encontrar y compartir ideas que te elevan.
+      keywords:
+      - motivación
+      - creatividad
+      - ideas
+      - referentes
 goals: []

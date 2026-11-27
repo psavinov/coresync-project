@@ -13,10 +13,20 @@ value:
       - environment
       - hiking
       - garden
-translations_pending:
-  ru:
-    title: Природа
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Природа
+      description: Проводить время на природе и заботиться о ней.
+      keywords:
+      - на воздухе
+      - экология
+      - походы
+      - сад
+    es:
+      title: Naturaleza
+      description: Pasar tiempo al aire libre y cuidar del mundo natural.
+      keywords:
+      - aire libre
+      - medio ambiente
+      - senderismo
+      - jardín
 goals: []

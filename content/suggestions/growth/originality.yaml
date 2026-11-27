@@ -13,10 +13,20 @@ value:
       - ideas
       - style
       - imagination
-translations_pending:
-  ru:
-    title: Оригинальность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Оригинальность
+      description: Находить свой взгляд на вещи и свой подход.
+      keywords:
+      - уникальность
+      - идеи
+      - стиль
+      - воображение
+    es:
+      title: Originalidad
+      description: Encontrar tu propia manera de ver y hacer las cosas.
+      keywords:
+      - singularidad
+      - ideas
+      - estilo
+      - imaginación
 goals: []

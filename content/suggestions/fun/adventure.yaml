@@ -14,10 +14,20 @@ value:
       - risk
       - thrill
       - journey
-translations_pending:
-  ru:
-    title: Приключения
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Приключения
+      description: Яркие впечатления, открытия и новые испытания.
+      keywords:
+      - впечатления
+      - открытия
+      - риск
+      - путешествия
+    es:
+      title: Aventura
+      description: Emoción, exploración y apertura a nuevas experiencias y retos.
+      keywords:
+      - emoción
+      - exploración
+      - riesgo
+      - viaje
 goals: []

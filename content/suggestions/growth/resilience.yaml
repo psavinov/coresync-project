@@ -14,9 +14,20 @@ value:
       - fortitude
       - recovery
       - bounce-back
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Стойкость
+      description: Восстанавливаться после неудач и становиться сильнее.
+      keywords:
+      - адаптивность
+      - сила
+      - восстановление
+      - выносливость
+    es:
+      title: Resiliencia
+      description: Recuperarte de los golpes y salir más fuerte.
+      keywords:
+      - adaptación
+      - fortaleza
+      - recuperación
+      - aguante
 goals: []

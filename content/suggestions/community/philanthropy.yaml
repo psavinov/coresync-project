@@ -13,10 +13,20 @@ value:
       - donation
       - volunteering
       - causes
-translations_pending:
-  ru:
-    title: Филантропия
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Благотворительность
+      description: Отдавать деньги или время на добрые дела.
+      keywords:
+      - пожертвования
+      - волонтёрство
+      - помощь
+      - добрые дела
+    es:
+      title: Filantropía
+      description: Dedicar dinero o tiempo a buenas causas.
+      keywords:
+      - caridad
+      - donaciones
+      - voluntariado
+      - causas
 goals: []

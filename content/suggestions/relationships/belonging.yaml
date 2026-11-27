@@ -13,10 +13,20 @@ value:
       - home
       - group
       - inclusion
-translations_pending:
-  ru:
-    title: Принадлежность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Принадлежность
+      description: Чувствовать, что вас принимают, и быть своим в группе или месте.
+      keywords:
+      - принятие
+      - дом
+      - группа
+      - своё место
+    es:
+      title: Pertenencia
+      description: Sentirte aceptado y como en casa en un grupo o un lugar.
+      keywords:
+      - aceptación
+      - hogar
+      - grupo
+      - inclusión
 goals: []

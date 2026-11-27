@@ -13,10 +13,20 @@ value:
       - journeys
       - cultures
       - discovery
-translations_pending:
-  ru:
-    title: Путешествия
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Путешествия
+      description: Видеть новые места и знакомиться с новыми людьми.
+      keywords:
+      - поездки
+      - страны
+      - культуры
+      - открытия
+    es:
+      title: Viajes
+      description: Conocer lugares y personas nuevas.
+      keywords:
+      - excursiones
+      - países
+      - culturas
+      - descubrir
 goals: []

@@ -13,10 +13,20 @@ value:
       - credit
       - reputation
       - feedback
-translations_pending:
-  ru:
-    title: Признание
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Признание
+      description: Когда ваш труд и усилия замечают и ценят.
+      keywords:
+      - оценка
+      - благодарность
+      - репутация
+      - отзывы
+    es:
+      title: Reconocimiento
+      description: Que se vea y se valore tu trabajo y tu esfuerzo.
+      keywords:
+      - aprecio
+      - mérito
+      - reputación
+      - valoración
 goals: []

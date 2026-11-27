@@ -13,10 +13,20 @@ value:
       - willpower
       - habits
       - restraint
-translations_pending:
-  ru:
-    title: Самоконтроль
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Самоконтроль
+      description: Выбирать, что делать, а не действовать импульсивно.
+      keywords:
+      - дисциплина
+      - сила воли
+      - привычки
+      - сдержанность
+    es:
+      title: Autocontrol
+      description: Elegir lo que haces en lugar de actuar por impulso.
+      keywords:
+      - disciplina
+      - fuerza de voluntad
+      - hábitos
+      - contención
 goals: []

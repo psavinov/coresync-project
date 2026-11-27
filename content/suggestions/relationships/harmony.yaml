@@ -14,9 +14,20 @@ value:
       - compatibility
       - balance
       - peace
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Гармония
+      description: Согласие и лад в отношениях и вокруг.
+      keywords:
+      - единство
+      - согласие
+      - равновесие
+      - мир
+    es:
+      title: Armonía
+      description: Unión y entendimiento en las relaciones y en tu entorno.
+      keywords:
+      - unidad
+      - entendimiento
+      - equilibrio
+      - paz
 goals: []

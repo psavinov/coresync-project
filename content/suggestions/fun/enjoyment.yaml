@@ -13,10 +13,20 @@ value:
       - savouring
       - hobbies
       - delight
-translations_pending:
-  ru:
-    title: Наслаждение
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Удовольствие
+      description: Радоваться простым повседневным вещам.
+      keywords:
+      - наслаждение
+      - хобби
+      - радость
+      - мелочи
+    es:
+      title: Disfrute
+      description: Disfrutar de las cosas de cada día.
+      keywords:
+      - placer
+      - saborear
+      - aficiones
+      - deleite
 goals: []

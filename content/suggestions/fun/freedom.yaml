@@ -14,10 +14,20 @@ value:
       - independence
       - emancipation
       - self-determination
-translations_pending:
-  ru:
-    title: Свобода
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Свобода
+      description: Действовать, думать и жить без принуждения.
+      keywords:
+      - независимость
+      - автономия
+      - выбор
+      - самостоятельность
+    es:
+      title: Libertad
+      description: Actuar, pensar y vivir sin ataduras.
+      keywords:
+      - autonomía
+      - independencia
+      - elección
+      - decisión propia
 goals: []

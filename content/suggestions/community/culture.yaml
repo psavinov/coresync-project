@@ -13,10 +13,20 @@ value:
       - heritage
       - traditions
       - music
-translations_pending:
-  ru:
-    title: Культура
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Культура
+      description: Наслаждаться искусством, историей и традициями и беречь их.
+      keywords:
+      - искусство
+      - наследие
+      - традиции
+      - музыка
+    es:
+      title: Cultura
+      description: Disfrutar del arte, la historia y las tradiciones, y mantenerlos vivos.
+      keywords:
+      - arte
+      - patrimonio
+      - tradiciones
+      - música
 goals: []

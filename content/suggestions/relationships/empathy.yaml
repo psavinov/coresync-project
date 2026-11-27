@@ -14,9 +14,20 @@ value:
       - understanding
       - sensitivity
       - concern
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Эмпатия
+      description: Понимать и разделять чувства и взгляды других.
+      keywords:
+      - сочувствие
+      - сострадание
+      - понимание
+      - чуткость
+    es:
+      title: Empatía
+      description: Entender y compartir los sentimientos y puntos de vista de otros.
+      keywords:
+      - comprensión
+      - compasión
+      - sensibilidad
+      - escucha
 goals: []

@@ -13,10 +13,20 @@ value:
       - energy
       - goals
       - enthusiasm
-translations_pending:
-  ru:
-    title: Мотивация
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Мотивация
+      description: Внутренний двигатель, который помогает начать и не останавливаться.
+      keywords:
+      - энергия
+      - стремление
+      - цели
+      - энтузиазм
+    es:
+      title: Motivación
+      description: El impulso interior que te pone en marcha y te mantiene en ella.
+      keywords:
+      - impulso
+      - energía
+      - metas
+      - entusiasmo
 goals: []

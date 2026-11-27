@@ -13,10 +13,20 @@ value:
       - love
       - hobbies
       - drive
-translations_pending:
-  ru:
-    title: Страсть
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Увлечённость
+      description: Заниматься любимым делом всей душой.
+      keywords:
+      - энтузиазм
+      - любовь
+      - хобби
+      - страсть
+    es:
+      title: Pasión
+      description: Hacer lo que amas con todo tu corazón.
+      keywords:
+      - entusiasmo
+      - amor
+      - aficiones
+      - impulso
 goals: []

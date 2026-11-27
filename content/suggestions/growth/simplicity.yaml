@@ -14,9 +14,20 @@ value:
       - ease
       - efficiency
       - uncomplicated
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Простота
+      description: Ясность, минимализм и внимание к главному.
+      keywords:
+      - ясность
+      - минимализм
+      - лёгкость
+      - главное
+    es:
+      title: Sencillez
+      description: Claridad, minimalismo y atención a lo esencial.
+      keywords:
+      - claridad
+      - minimalismo
+      - facilidad
+      - lo esencial
 goals: []

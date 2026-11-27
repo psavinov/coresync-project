@@ -14,10 +14,20 @@ value:
       - victory
       - triumph
       - attainment
-translations_pending:
-  ru:
-    title: Успех
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Успех
+      description: Достигать целей, воплощать мечты и раскрывать свой потенциал.
+      keywords:
+      - достижения
+      - победа
+      - результат
+      - мечты
+    es:
+      title: Éxito
+      description: Alcanzar metas, cumplir sueños y desarrollar tu potencial.
+      keywords:
+      - logro
+      - victoria
+      - resultados
+      - sueños
 goals: []

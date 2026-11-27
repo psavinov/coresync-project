@@ -13,10 +13,20 @@ value:
       - skill
       - knowledge
       - craft
-translations_pending:
-  ru:
-    title: Экспертность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Мастерство
+      description: Стать настоящим профессионалом в своём деле.
+      keywords:
+      - навыки
+      - знания
+      - опыт
+      - ремесло
+    es:
+      title: Maestría
+      description: Llegar a ser muy bueno en lo que haces.
+      keywords:
+      - habilidad
+      - conocimiento
+      - oficio
+      - experiencia
 goals: []

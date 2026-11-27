@@ -13,9 +13,20 @@ value:
       - creativity
       - skill
       - adaptability
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Находчивость
+      description: Находить умные решения с тем, что есть под рукой.
+      keywords:
+      - смекалка
+      - творчество
+      - навыки
+      - гибкость
+    es:
+      title: Ingenio
+      description: Encontrar soluciones inteligentes con lo que tienes.
+      keywords:
+      - recursos
+      - creatividad
+      - habilidad
+      - adaptación
 goals: []

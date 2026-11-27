@@ -13,10 +13,20 @@ value:
       - giving
       - help
       - difference
-translations_pending:
-  ru:
-    title: Вклад в общее дело
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Вклад
+      description: Привносить что-то хорошее в мир вокруг.
+      keywords:
+      - польза
+      - помощь
+      - отдача
+      - перемены
+    es:
+      title: Aportación
+      description: Sumar algo bueno al mundo que te rodea.
+      keywords:
+      - impacto
+      - ayuda
+      - dar
+      - diferencia
 goals: []

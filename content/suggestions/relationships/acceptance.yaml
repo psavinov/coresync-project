@@ -14,10 +14,20 @@ value:
       - understanding
       - embracing
       - adoption
-translations_pending:
-  ru:
-    title: Принятие
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Принятие
+      description: Принимать реальность, себя и других без осуждения.
+      keywords:
+      - признание
+      - терпимость
+      - понимание
+      - открытость
+    es:
+      title: Aceptación
+      description: Aceptar la realidad, a ti y a los demás sin juzgar.
+      keywords:
+      - reconocimiento
+      - tolerancia
+      - comprensión
+      - apertura
 goals: []

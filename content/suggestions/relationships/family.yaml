@@ -14,10 +14,20 @@ value:
       - relationship
       - home
       - unity
-translations_pending:
-  ru:
-    title: Семья
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Семья
+      description: Глубокая связь любви и поддержки между близкими.
+      keywords:
+      - родные
+      - близкие
+      - дом
+      - единство
+    es:
+      title: Familia
+      description: El vínculo de amor y apoyo entre los seres queridos.
+      keywords:
+      - parientes
+      - hogar
+      - vínculo
+      - unión
 goals: []

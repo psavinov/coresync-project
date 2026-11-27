@@ -14,9 +14,20 @@ value:
       - peacefulness
       - stillness
       - quietude
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Безмятежность
+      description: Внутренний покой среди жизненных бурь.
+      keywords:
+      - спокойствие
+      - умиротворение
+      - тишина
+      - покой
+    es:
+      title: Serenidad
+      description: Paz interior en medio de las turbulencias de la vida.
+      keywords:
+      - calma
+      - tranquilidad
+      - sosiego
+      - quietud
 goals: []

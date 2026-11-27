@@ -14,9 +14,20 @@ value:
       - link
       - tie
       - attachment
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Связь с людьми
+      description: Глубокие отношения и связь с другими людьми и миром.
+      keywords:
+      - отношения
+      - близость
+      - связь
+      - общение
+    es:
+      title: Conexión
+      description: Relaciones significativas y vínculos con los demás y con el mundo.
+      keywords:
+      - relaciones
+      - vínculo
+      - unión
+      - cercanía
 goals: []

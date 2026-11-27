@@ -13,10 +13,20 @@ value:
       - advice
       - support
       - leadership
-translations_pending:
-  ru:
-    title: Руководство
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Наставничество
+      description: Помогать другим найти свой путь.
+      keywords:
+      - наставник
+      - советы
+      - поддержка
+      - опыт
+    es:
+      title: Orientación
+      description: Ayudar a otros a encontrar su camino.
+      keywords:
+      - mentoría
+      - consejo
+      - apoyo
+      - guía
 goals: []

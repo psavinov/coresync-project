@@ -14,9 +14,20 @@ value:
       - regimen
       - orderliness
       - control
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Дисциплина
+      description: Самоконтроль, порядок и верность своим распорядкам.
+      keywords:
+      - самоконтроль
+      - структура
+      - режим
+      - порядок
+    es:
+      title: Disciplina
+      description: Autocontrol, orden y constancia con tus rutinas.
+      keywords:
+      - autocontrol
+      - estructura
+      - rutina
+      - orden
 goals: []

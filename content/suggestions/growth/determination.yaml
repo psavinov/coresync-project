@@ -14,10 +14,20 @@ value:
       - perseverance
       - willpower
       - resolve
-translations_pending:
-  ru:
-    title: Определение
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Решимость
+      description: Твёрдо идти к своим целям, несмотря ни на что.
+      keywords:
+      - целеустремлённость
+      - воля
+      - упорство
+      - настойчивость
+    es:
+      title: Determinación
+      description: Ir con firmeza hacia tus metas pase lo que pase.
+      keywords:
+      - resolución
+      - voluntad
+      - perseverancia
+      - firmeza
 goals: []

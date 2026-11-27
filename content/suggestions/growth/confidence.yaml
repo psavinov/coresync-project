@@ -13,10 +13,20 @@ value:
       - belief
       - courage
       - assurance
-translations_pending:
-  ru:
-    title: Уверенность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Уверенность в себе
+      description: Доверять себе и своим силам.
+      keywords:
+      - самооценка
+      - вера в себя
+      - смелость
+      - уверенность
+    es:
+      title: Autoconfianza
+      description: Confiar en ti y en tus capacidades.
+      keywords:
+      - autoestima
+      - seguridad
+      - coraje
+      - creer en ti
 goals: []

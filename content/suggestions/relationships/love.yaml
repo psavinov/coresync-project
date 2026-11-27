@@ -14,10 +14,20 @@ value:
       - intimacy
       - attachment
       - tenderness
-translations_pending:
-  ru:
-    title: Любовь
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Любовь
+      description: Глубокая привязанность, близость и забота друг о друге.
+      keywords:
+      - нежность
+      - преданность
+      - близость
+      - забота
+    es:
+      title: Amor
+      description: Un cariño profundo, cercanía y cuidado mutuo.
+      keywords:
+      - cariño
+      - entrega
+      - intimidad
+      - ternura
 goals: []

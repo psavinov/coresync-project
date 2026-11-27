@@ -13,10 +13,20 @@ value:
       - renewal
       - adaptation
       - new
-translations_pending:
-  ru:
-    title: Перемены
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Перемены
+      description: Встречать новые этапы жизни и учиться у них.
+      keywords:
+      - переход
+      - обновление
+      - адаптация
+      - новое
+    es:
+      title: Cambio
+      description: Recibir nuevas etapas y aprender de ellas.
+      keywords:
+      - transición
+      - renovación
+      - adaptación
+      - novedad
 goals: []

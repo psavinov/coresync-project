@@ -13,10 +13,20 @@ value:
       - responsibility
       - service
       - loyalty
-translations_pending:
-  ru:
-    title: Долг
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Долг
+      description: Выполнять то, что вы должны близким и обществу.
+      keywords:
+      - обязанность
+      - ответственность
+      - служение
+      - верность
+    es:
+      title: Deber
+      description: Cumplir con lo que debes a los demás y a tu comunidad.
+      keywords:
+      - obligación
+      - responsabilidad
+      - servicio
+      - lealtad
 goals: []

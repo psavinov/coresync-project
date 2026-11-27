@@ -14,9 +14,20 @@ value:
       - trust
       - devotion
       - loyalty
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Вера
+      description: Доверие и убеждённость в чём-то большем, чем вы сами.
+      keywords:
+      - убеждения
+      - доверие
+      - преданность
+      - религия
+    es:
+      title: Fe
+      description: Confianza y convicción en algo más grande que tú.
+      keywords:
+      - creencias
+      - convicción
+      - confianza
+      - devoción
 goals: []

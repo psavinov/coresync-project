@@ -13,10 +13,20 @@ value:
       - sharing
       - education
       - coaching
-translations_pending:
-  ru:
-    title: Обучение
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Делиться знаниями
+      description: Передавать другим то, что знаете сами.
+      keywords:
+      - наставничество
+      - образование
+      - обучение
+      - коучинг
+    es:
+      title: Enseñanza
+      description: Compartir con otros lo que sabes.
+      keywords:
+      - mentoría
+      - educación
+      - compartir
+      - formación
 goals: []

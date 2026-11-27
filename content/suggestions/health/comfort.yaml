@@ -13,10 +13,20 @@ value:
       - safety
       - home
       - coziness
-translations_pending:
-  ru:
-    title: Комфорт
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Комфорт
+      description: Чувствовать себя спокойно и уютно в своём теле и доме.
+      keywords:
+      - уют
+      - безопасность
+      - дом
+      - удобство
+    es:
+      title: Comodidad
+      description: Sentirte a gusto y seguro en tu cuerpo y en tu casa.
+      keywords:
+      - bienestar
+      - seguridad
+      - hogar
+      - confort
 goals: []

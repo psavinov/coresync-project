@@ -14,10 +14,20 @@ value:
       - admiration
       - deference
       - honor
-translations_pending:
-  ru:
-    title: Уважение
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Уважение
+      description: Признавать права, достоинство и ценность других.
+      keywords:
+      - почтение
+      - признание
+      - достоинство
+      - уважительность
+    es:
+      title: Respeto
+      description: Reconocer los derechos, la dignidad y el valor de los demás.
+      keywords:
+      - estima
+      - consideración
+      - dignidad
+      - admiración
 goals: []

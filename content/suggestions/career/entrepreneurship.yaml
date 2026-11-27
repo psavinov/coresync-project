@@ -13,10 +13,20 @@ value:
       - initiative
       - risk
       - projects
-translations_pending:
-  ru:
-    title: Предпринимательство
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Предпринимательство
+      description: Создавать свои проекты и своё дело.
+      keywords:
+      - бизнес
+      - инициатива
+      - риск
+      - проекты
+    es:
+      title: Emprendimiento
+      description: Crear tus propios proyectos y negocios.
+      keywords:
+      - negocio
+      - iniciativa
+      - riesgo
+      - proyectos
 goals: []

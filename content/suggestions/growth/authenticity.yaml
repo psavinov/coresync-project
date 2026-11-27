@@ -14,10 +14,20 @@ value:
       - realness
       - integrity
       - truthfulness
-translations_pending:
-  ru:
-    title: Подлинность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Подлинность
+      description: Быть собой и жить в согласии со своими ценностями.
+      keywords:
+      - искренность
+      - честность
+      - естественность
+      - цельность
+    es:
+      title: Autenticidad
+      description: Ser tú mismo y vivir de acuerdo con tus valores.
+      keywords:
+      - sinceridad
+      - honestidad
+      - naturalidad
+      - integridad
 goals: []

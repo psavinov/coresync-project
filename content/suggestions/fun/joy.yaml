@@ -14,10 +14,20 @@ value:
       - glee
       - elation
       - bliss
-translations_pending:
-  ru:
-    title: Радость
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Радость
+      description: Чувство восторга и внутреннего счастья.
+      keywords:
+      - счастье
+      - восторг
+      - веселье
+      - ликование
+    es:
+      title: Alegría
+      description: Una sensación de entusiasmo y felicidad interior.
+      keywords:
+      - felicidad
+      - gozo
+      - júbilo
+      - ilusión
 goals: []

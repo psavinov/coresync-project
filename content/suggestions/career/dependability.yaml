@@ -13,10 +13,20 @@ value:
       - trust
       - consistency
       - promises
-translations_pending:
-  ru:
-    title: Надежность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Надёжность
+      description: Быть человеком, на которого можно положиться.
+      keywords:
+      - доверие
+      - обязательность
+      - постоянство
+      - обещания
+    es:
+      title: Fiabilidad
+      description: Ser alguien con quien los demás pueden contar.
+      keywords:
+      - confianza
+      - constancia
+      - promesas
+      - responsabilidad
 goals: []

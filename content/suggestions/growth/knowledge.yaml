@@ -13,10 +13,20 @@ value:
       - study
       - curiosity
       - reading
-translations_pending:
-  ru:
-    title: Знание
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Знания
+      description: Узнавать и понимать, как устроен мир.
+      keywords:
+      - учёба
+      - изучение
+      - любопытство
+      - чтение
+    es:
+      title: Conocimiento
+      description: Aprender y entender cómo funciona el mundo.
+      keywords:
+      - aprender
+      - estudio
+      - curiosidad
+      - lectura
 goals: []

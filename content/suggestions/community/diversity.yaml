@@ -13,10 +13,20 @@ value:
       - difference
       - cultures
       - respect
-translations_pending:
-  ru:
-    title: Разнообразие
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Разнообразие
+      description: Ценить людей с разным опытом и взглядами.
+      keywords:
+      - инклюзивность
+      - различия
+      - культуры
+      - уважение
+    es:
+      title: Diversidad
+      description: Valorar a personas de todos los orígenes y opiniones.
+      keywords:
+      - inclusión
+      - diferencias
+      - culturas
+      - respeto
 goals: []

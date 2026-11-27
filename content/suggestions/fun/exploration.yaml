@@ -14,10 +14,20 @@ value:
       - adventure
       - investigation
       - journey
-translations_pending:
-  ru:
-    title: Исследование
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Исследование
+      description: Любопытство и поиск новых знаний и впечатлений.
+      keywords:
+      - любопытство
+      - открытия
+      - приключения
+      - поиск
+    es:
+      title: Exploración
+      description: Curiosidad y búsqueda de nuevos conocimientos y experiencias.
+      keywords:
+      - curiosidad
+      - descubrimiento
+      - aventura
+      - viaje
 goals: []

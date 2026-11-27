@@ -38,7 +38,7 @@
     "limits": {
       "audit": "CoreSync has not yet been audited by an independent accessibility expert. Our checks are automated tests and manual reviews before each release.",
       "dates": "Date fields use your browser's date picker, so their language and format follow your browser, not your CoreSync language.",
-      "translations": "Some screens are not yet translated into Russian and Spanish."
+      "translations": "The Russian and Spanish translations are drafts and may contain mistakes; a few texts still appear in English."
     },
     "feedback_title": "Tell us about a problem",
     "feedback": "If something is hard or impossible to use, please tell us what you tried and on which device. We answer within 5 working days.",

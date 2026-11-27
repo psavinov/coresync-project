@@ -13,10 +13,20 @@ value:
       - quality
       - conduct
       - work
-translations_pending:
-  ru:
-    title: Профессионализм
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Профессионализм
+      description: Хорошо делать свою работу и уважительно относиться к людям.
+      keywords:
+      - надёжность
+      - качество
+      - поведение
+      - работа
+    es:
+      title: Profesionalidad
+      description: Hacer bien tu trabajo y tratar a los demás con respeto.
+      keywords:
+      - fiabilidad
+      - calidad
+      - conducta
+      - trabajo
 goals: []

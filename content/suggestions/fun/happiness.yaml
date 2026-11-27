@@ -14,10 +14,20 @@ value:
       - fulfillment
       - pleasure
       - bliss
-translations_pending:
-  ru:
-    title: Счастье
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Счастье
+      description: Радость и удовлетворённость своей жизнью.
+      keywords:
+      - радость
+      - удовлетворённость
+      - довольство
+      - благополучие
+    es:
+      title: Felicidad
+      description: Sentir alegría y satisfacción con tu vida.
+      keywords:
+      - alegría
+      - satisfacción
+      - bienestar
+      - plenitud
 goals: []

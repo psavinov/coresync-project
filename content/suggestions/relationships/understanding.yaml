@@ -14,10 +14,20 @@ value:
       - insight
       - awareness
       - sympathy
-translations_pending:
-  ru:
-    title: Понимание
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Понимание
+      description: Вникать в сложные идеи и чужие точки зрения.
+      keywords:
+      - осмысление
+      - эмпатия
+      - проницательность
+      - осознание
+    es:
+      title: Comprensión
+      description: Entender ideas complejas y otros puntos de vista.
+      keywords:
+      - entendimiento
+      - empatía
+      - perspicacia
+      - conciencia
 goals: []

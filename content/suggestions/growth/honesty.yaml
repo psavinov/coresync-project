@@ -14,10 +14,20 @@ value:
       - candor
       - forthrightness
       - sincerity
-translations_pending:
-  ru:
-    title: Честность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Честность
+      description: Говорить правду и быть открытым в словах и поступках.
+      keywords:
+      - правда
+      - порядочность
+      - искренность
+      - открытость
+    es:
+      title: Honestidad
+      description: Decir la verdad y ser transparente en lo que dices y haces.
+      keywords:
+      - verdad
+      - integridad
+      - sinceridad
+      - transparencia
 goals: []

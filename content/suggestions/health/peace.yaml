@@ -14,10 +14,20 @@ value:
       - calm
       - harmony
       - stillness
-translations_pending:
-  ru:
-    title: Мир
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Душевный покой
+      description: Внутренняя тишина, гармония и отсутствие конфликтов.
+      keywords:
+      - умиротворение
+      - спокойствие
+      - гармония
+      - тишина
+    es:
+      title: Paz interior
+      description: Tranquilidad interior, armonía y ausencia de conflicto.
+      keywords:
+      - tranquilidad
+      - serenidad
+      - calma
+      - armonía
 goals: []

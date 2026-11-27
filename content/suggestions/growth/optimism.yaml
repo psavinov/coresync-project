@@ -14,10 +14,20 @@ value:
       - confidence
       - cheerfulness
       - belief
-translations_pending:
-  ru:
-    title: Оптимизм
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Оптимизм
+      description: Позитивный взгляд и вера в хороший исход.
+      keywords:
+      - надежда
+      - позитив
+      - уверенность
+      - вера
+    es:
+      title: Optimismo
+      description: Una mirada positiva y la expectativa de que todo saldrá bien.
+      keywords:
+      - esperanza
+      - positividad
+      - confianza
+      - ilusión
 goals: []

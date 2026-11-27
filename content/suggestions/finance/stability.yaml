@@ -13,10 +13,20 @@ value:
       - routine
       - security
       - income
-translations_pending:
-  ru:
-    title: Стабильность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Стабильность
+      description: Прочная опора в деньгах, работе и доме.
+      keywords:
+      - устойчивость
+      - распорядок
+      - безопасность
+      - доход
+    es:
+      title: Estabilidad
+      description: Una base firme en el dinero, el trabajo y el hogar.
+      keywords:
+      - constancia
+      - rutina
+      - seguridad
+      - ingresos
 goals: []

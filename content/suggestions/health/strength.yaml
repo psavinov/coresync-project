@@ -13,10 +13,20 @@ value:
       - power
       - endurance
       - resilience
-translations_pending:
-  ru:
-    title: Сила
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Сила
+      description: Сильные тело и дух, которые помогают пройти через трудности.
+      keywords:
+      - спорт
+      - мощь
+      - выносливость
+      - стойкость
+    es:
+      title: Fortaleza
+      description: Un cuerpo y una mente fuertes que te sostienen en los momentos difíciles.
+      keywords:
+      - forma física
+      - fuerza
+      - resistencia
+      - resiliencia
 goals: []

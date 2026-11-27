@@ -13,10 +13,20 @@ value:
       - insight
       - journaling
       - honesty
-translations_pending:
-  ru:
-    title: Самосознание
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Самопознание
+      description: Понимать свои чувства, сильные стороны и привычки.
+      keywords:
+      - рефлексия
+      - осознанность
+      - дневник
+      - честность
+    es:
+      title: Autoconocimiento
+      description: Conocer tus emociones, tus fortalezas y tus patrones.
+      keywords:
+      - reflexión
+      - introspección
+      - diario
+      - honestidad
 goals: []

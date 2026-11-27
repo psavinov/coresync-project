@@ -14,10 +14,20 @@ value:
       - perseverance
       - resilience
       - waiting
-translations_pending:
-  ru:
-    title: Терпение
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Терпение
+      description: Спокойно переносить трудности и ожидание.
+      keywords:
+      - выдержка
+      - терпимость
+      - упорство
+      - стойкость
+    es:
+      title: Paciencia
+      description: Afrontar con calma las dificultades y las esperas.
+      keywords:
+      - aguante
+      - tolerancia
+      - perseverancia
+      - calma
 goals: []

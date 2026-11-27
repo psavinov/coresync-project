@@ -13,9 +13,20 @@ value:
       - principles
       - fairness
       - honesty
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Этика
+      description: Поступать правильно, даже когда это трудно.
+      keywords:
+      - мораль
+      - принципы
+      - справедливость
+      - честность
+    es:
+      title: Ética
+      description: Hacer lo correcto, aunque cueste.
+      keywords:
+      - moral
+      - principios
+      - justicia
+      - honestidad
 goals: []

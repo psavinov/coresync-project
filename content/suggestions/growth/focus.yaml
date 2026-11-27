@@ -13,10 +13,20 @@ value:
       - priorities
       - attention
       - clarity
-translations_pending:
-  ru:
-    title: Фокус
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Сосредоточенность
+      description: Уделять внимание самому важному.
+      keywords:
+      - концентрация
+      - приоритеты
+      - внимание
+      - ясность
+    es:
+      title: Concentración
+      description: Poner tu atención en lo que más importa.
+      keywords:
+      - enfoque
+      - prioridades
+      - atención
+      - claridad
 goals: []

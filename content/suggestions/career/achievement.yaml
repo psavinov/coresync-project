@@ -13,10 +13,20 @@ value:
       - goals
       - results
       - progress
-translations_pending:
-  ru:
-    title: Достижение
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Достижения
+      description: Достигать поставленных целей и видеть свой прогресс.
+      keywords:
+      - успех
+      - цели
+      - результат
+      - прогресс
+    es:
+      title: Logro
+      description: Alcanzar las metas que te fijas y ver tu progreso.
+      keywords:
+      - éxito
+      - metas
+      - resultados
+      - progreso
 goals: []

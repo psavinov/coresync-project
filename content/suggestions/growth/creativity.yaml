@@ -14,10 +14,20 @@ value:
       - originality
       - artistry
       - inventiveness
-translations_pending:
-  ru:
-    title: Творчество
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Творчество
+      description: Выражать себя через воображение и новые идеи.
+      keywords:
+      - воображение
+      - оригинальность
+      - искусство
+      - изобретательность
+    es:
+      title: Creatividad
+      description: Expresarte con imaginación e ideas nuevas.
+      keywords:
+      - imaginación
+      - originalidad
+      - arte
+      - inventiva
 goals: []

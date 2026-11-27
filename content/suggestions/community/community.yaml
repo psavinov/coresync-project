@@ -13,10 +13,20 @@ value:
       - belonging
       - local
       - support
-translations_pending:
-  ru:
-    title: Сообщество
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Сообщество
+      description: Быть частью группы, где поддерживают друг друга.
+      keywords:
+      - соседи
+      - принадлежность
+      - местное
+      - поддержка
+    es:
+      title: Comunidad
+      description: Formar parte de un grupo que se apoya.
+      keywords:
+      - vecinos
+      - pertenencia
+      - barrio
+      - apoyo
 goals: []

@@ -14,9 +14,20 @@ value:
       - duty
       - obligation
       - commitment
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Ответственность
+      description: Отвечать за свои поступки и обязательства.
+      keywords:
+      - подотчётность
+      - надёжность
+      - долг
+      - обязательства
+    es:
+      title: Responsabilidad
+      description: Responder por tus actos y tus compromisos.
+      keywords:
+      - fiabilidad
+      - deber
+      - obligación
+      - compromiso
 goals: []

@@ -14,10 +14,20 @@ value:
       - empathy
       - sympathy
       - caring
-translations_pending:
-  ru:
-    title: Доброта
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Доброта
+      description: Добрые поступки, тепло и внимание к другим.
+      keywords:
+      - сострадание
+      - доброжелательность
+      - эмпатия
+      - забота
+    es:
+      title: Amabilidad
+      description: Gestos de buena voluntad, calidez y consideración hacia los demás.
+      keywords:
+      - bondad
+      - compasión
+      - empatía
+      - cuidado
 goals: []

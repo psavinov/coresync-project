@@ -14,10 +14,20 @@ value:
       - vitality
       - wholeness
       - soundness
-translations_pending:
-  ru:
-    title: Здоровье
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Здоровье
+      description: Физическое, психическое и эмоциональное благополучие.
+      keywords:
+      - самочувствие
+      - спорт
+      - бодрость
+      - благополучие
+    es:
+      title: Salud
+      description: Bienestar físico, mental y emocional.
+      keywords:
+      - bienestar
+      - deporte
+      - vitalidad
+      - forma física
 goals: []

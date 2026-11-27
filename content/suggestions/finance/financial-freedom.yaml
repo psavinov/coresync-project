@@ -13,9 +13,20 @@ value:
       - independence
       - investing
       - debt-free
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Финансовая свобода
+      description: Иметь достаточно денег, чтобы самому выбирать, как жить.
+      keywords:
+      - сбережения
+      - независимость
+      - инвестиции
+      - без долгов
+    es:
+      title: Libertad financiera
+      description: Tener suficiente dinero para elegir cómo vives.
+      keywords:
+      - ahorro
+      - independencia
+      - inversión
+      - sin deudas
 goals: []

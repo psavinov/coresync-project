@@ -14,9 +14,20 @@ value:
       - calling
       - direction
       - significance
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Предназначение
+      description: Ощущение направления и смысла в том, что вы делаете.
+      keywords:
+      - смысл
+      - миссия
+      - призвание
+      - направление
+    es:
+      title: Propósito
+      description: Tener rumbo y sentido en lo que haces.
+      keywords:
+      - sentido
+      - misión
+      - vocación
+      - rumbo
 goals: []

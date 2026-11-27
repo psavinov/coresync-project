@@ -14,9 +14,20 @@ value:
       - fellowship
       - loyalty
       - bonds
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Дружба
+      description: Искренняя близость, доверие и поддержка между друзьями.
+      keywords:
+      - друзья
+      - товарищество
+      - верность
+      - поддержка
+    es:
+      title: Amistad
+      description: Conexión sincera, confianza y apoyo mutuo entre amigos.
+      keywords:
+      - amigos
+      - compañerismo
+      - lealtad
+      - apoyo
 goals: []

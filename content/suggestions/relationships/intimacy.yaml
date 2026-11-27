@@ -13,10 +13,20 @@ value:
       - openness
       - partner
       - vulnerability
-translations_pending:
-  ru:
-    title: Близость
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Близость
+      description: Открытость и душевная близость с самыми доверенными людьми.
+      keywords:
+      - открытость
+      - партнёр
+      - доверие
+      - уязвимость
+    es:
+      title: Intimidad
+      description: Cercanía y apertura con las personas en quienes más confías.
+      keywords:
+      - cercanía
+      - apertura
+      - pareja
+      - vulnerabilidad
 goals: []

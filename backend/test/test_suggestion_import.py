@@ -96,13 +96,17 @@ def test_the_repository_content_imports_as_a_draft(db):
     assert result["summary"]["values"]["created"] >= 110
 
 
-def test_cli_dry_run(capsys, monkeypatch, db, app):
+def test_cli_dry_run(capsys, monkeypatch, db, app, tmp_path):
     from suggestions import importer
     monkeypatch.setattr("app_factory.create_app", lambda: app)
-    assert importer.main(["--dry-run", "--draft"]) == 0
+    assert importer.main(["--dry-run"]) == 0                          # the repo content has EN, RU and ES
     assert "dry run:" in capsys.readouterr().out
-    assert importer.main(["--dry-run"]) == 1                          # RU/ES missing: refused
+    (tmp_path / "health").mkdir()                                     # an EN-only draft is refused without --draft
+    (tmp_path / "health" / "sleep.yaml").write_text(
+        "value: {id: sleep, category: health, suggested_color: '#2a9d8f', i18n: {en: {title: Sleep, description: Rest well.}}}\ngoals: []\n")
+    assert importer.main(["--dry-run", "--content", str(tmp_path)]) == 1
     assert "Import refused" in capsys.readouterr().err
+    assert importer.main(["--dry-run", "--draft", "--content", str(tmp_path)]) == 0
 
 
 def test_migration_seeds_templates(db, monkeypatch):
@@ -181,3 +185,14 @@ def test_migration_0024_drops_default_values(db):
     migration.up(db)
     assert "default_values" not in db.list_collection_names()
     migration.down(db)                                                  # no-op, must not fail
+
+
+def test_the_catalogue_is_served_in_russian_and_spanish(db, client, monkeypatch):
+    import importlib
+    monkeypatch.setenv("SUGGESTIONS_SEED", "1")
+    importlib.import_module("migrations.versions.0011_suggestion_templates").up(db)
+    for lang, query, title in (("ru", "семья", "Семья"), ("es", "familia", "Familia"), ("es", "salud", "Salud")):
+        body = client.get(f"/api/v1/suggestions/values?lang={lang}&q={query}").get_json()
+        assert body["lang"] == lang and title in [item["title"] for item in body["items"]], (lang, body)
+    total = db.value_templates.count_documents({"active": True})
+    assert db.value_templates.count_documents({"i18n.ru.title": {"$exists": True}, "i18n.es.title": {"$exists": True}}) == total

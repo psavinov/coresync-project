@@ -13,10 +13,20 @@ value:
       - care
       - tenderness
       - hugs
-translations_pending:
-  ru:
-    title: Привязанность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Нежность
+      description: Проявлять тепло и заботу к тем, кого любите.
+      keywords:
+      - тепло
+      - забота
+      - ласка
+      - объятия
+    es:
+      title: Cariño
+      description: Mostrar calidez y cuidado a quienes quieres.
+      keywords:
+      - calidez
+      - cuidado
+      - ternura
+      - abrazos
 goals: []

@@ -14,9 +14,20 @@ value:
       - altruism
       - liberality
       - magnanimity
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Щедрость
+      description: Отдавать и делиться, не ожидая ничего взамен.
+      keywords:
+      - доброта
+      - благотворительность
+      - отдача
+      - бескорыстие
+    es:
+      title: Generosidad
+      description: Dar y compartir sin esperar nada a cambio.
+      keywords:
+      - bondad
+      - caridad
+      - altruismo
+      - compartir
 goals: []

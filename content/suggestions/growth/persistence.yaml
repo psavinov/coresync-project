@@ -14,9 +14,20 @@ value:
       - tenacity
       - perseverance
       - steadfastness
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Настойчивость
+      description: Упорно и стойко идти к своим целям.
+      keywords:
+      - упорство
+      - стойкость
+      - решимость
+      - целеустремлённость
+    es:
+      title: Perseverancia
+      description: Seguir hacia tus metas con tenacidad y constancia.
+      keywords:
+      - tenacidad
+      - constancia
+      - determinación
+      - firmeza
 goals: []

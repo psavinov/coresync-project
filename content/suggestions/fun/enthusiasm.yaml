@@ -13,10 +13,20 @@ value:
       - energy
       - eagerness
       - zest
-translations_pending:
-  ru:
-    title: Энтузиазм
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Энтузиазм
+      description: Вкладывать энергию и азарт в то, что делаете.
+      keywords:
+      - азарт
+      - энергия
+      - рвение
+      - задор
+    es:
+      title: Entusiasmo
+      description: Poner energía e ilusión en lo que haces.
+      keywords:
+      - emoción
+      - energía
+      - ganas
+      - pasión
 goals: []

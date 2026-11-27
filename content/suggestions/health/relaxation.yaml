@@ -13,10 +13,20 @@ value:
       - recovery
       - calm
       - leisure
-translations_pending:
-  ru:
-    title: Расслабление
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Отдых
+      description: Находить время замедлиться и восстановиться.
+      keywords:
+      - расслабление
+      - восстановление
+      - спокойствие
+      - досуг
+    es:
+      title: Descanso
+      description: Sacar tiempo para bajar el ritmo y recuperarte.
+      keywords:
+      - relajación
+      - recuperación
+      - calma
+      - ocio
 goals: []

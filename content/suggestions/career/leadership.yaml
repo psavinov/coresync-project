@@ -13,10 +13,20 @@ value:
       - vision
       - team
       - influence
-translations_pending:
-  ru:
-    title: Лидерство
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Лидерство
+      description: Вести и поддерживать других на пути к общей цели.
+      keywords:
+      - руководство
+      - видение
+      - команда
+      - влияние
+    es:
+      title: Liderazgo
+      description: Guiar y apoyar a otros hacia una meta común.
+      keywords:
+      - guía
+      - visión
+      - equipo
+      - influencia
 goals: []

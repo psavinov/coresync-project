@@ -13,10 +13,20 @@ value:
       - openness
       - agility
       - change
-translations_pending:
-  ru:
-    title: Гибкость
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Гибкость
+      description: Менять планы, когда меняется жизнь.
+      keywords:
+      - адаптивность
+      - открытость
+      - подвижность
+      - перемены
+    es:
+      title: Flexibilidad
+      description: Adaptar tus planes cuando la vida cambia.
+      keywords:
+      - adaptación
+      - apertura
+      - agilidad
+      - cambio
 goals: []

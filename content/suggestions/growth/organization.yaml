@@ -13,10 +13,20 @@ value:
       - order
       - structure
       - tidiness
-translations_pending:
-  ru:
-    title: Организация
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Организованность
+      description: Держать в порядке своё время, пространство и планы.
+      keywords:
+      - планирование
+      - порядок
+      - структура
+      - аккуратность
+    es:
+      title: Organización
+      description: Mantener en orden tu tiempo, tu espacio y tus planes.
+      keywords:
+      - planificación
+      - orden
+      - estructura
+      - limpieza
 goals: []

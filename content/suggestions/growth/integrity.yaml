@@ -14,10 +14,20 @@ value:
       - ethics
       - virtue
       - rectitude
-translations_pending:
-  ru:
-    title: Целостность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Порядочность
+      description: Следовать своим моральным принципам и быть последовательным.
+      keywords:
+      - честность
+      - принципы
+      - этика
+      - добродетель
+    es:
+      title: Integridad
+      description: Seguir tus principios morales y ser coherente con ellos.
+      keywords:
+      - honestidad
+      - rectitud
+      - ética
+      - coherencia
 goals: []

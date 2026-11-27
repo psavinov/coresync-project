@@ -14,10 +14,20 @@ value:
       - recognition
       - thanksgiving
       - acknowledgment
-translations_pending:
-  ru:
-    title: Признательность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Благодарность
+      description: Замечать и ценить хорошее в жизни.
+      keywords:
+      - признательность
+      - признание
+      - спасибо
+      - ценить
+    es:
+      title: Gratitud
+      description: Notar y agradecer lo bueno de la vida.
+      keywords:
+      - agradecimiento
+      - aprecio
+      - reconocimiento
+      - valorar
 goals: []

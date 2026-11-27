@@ -14,10 +14,20 @@ value:
       - insight
       - sagacity
       - discernment
-translations_pending:
-  ru:
-    title: Мудрость
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Мудрость
+      description: Здравое суждение, которое приходит с опытом и знаниями.
+      keywords:
+      - знания
+      - понимание
+      - проницательность
+      - опыт
+    es:
+      title: Sabiduría
+      description: Buen juicio que llega con la experiencia y el aprendizaje.
+      keywords:
+      - conocimiento
+      - comprensión
+      - criterio
+      - experiencia
 goals: []

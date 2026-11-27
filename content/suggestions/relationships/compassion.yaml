@@ -14,10 +14,20 @@ value:
       - kindness
       - charity
       - mercy
-translations_pending:
-  ru:
-    title: Сострадание
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Сострадание
+      description: Сочувствие, доброта и понимание к чужой боли.
+      keywords:
+      - эмпатия
+      - сочувствие
+      - доброта
+      - милосердие
+    es:
+      title: Compasión
+      description: Empatía, bondad y comprensión ante el sufrimiento de otros.
+      keywords:
+      - empatía
+      - bondad
+      - misericordia
+      - comprensión
 goals: []

@@ -13,9 +13,20 @@ value:
       - action
       - ownership
       - drive
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Инициативность
+      description: Действовать, не дожидаясь просьб, и добиваться результата.
+      keywords:
+      - проактивность
+      - действие
+      - ответственность
+      - энергия
+    es:
+      title: Iniciativa
+      description: Actuar antes de que te lo pidan y hacer que las cosas pasen.
+      keywords:
+      - proactividad
+      - acción
+      - responsabilidad
+      - impulso
 goals: []

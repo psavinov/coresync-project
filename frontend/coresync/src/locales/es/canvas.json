@@ -154,12 +154,12 @@
   "category": {
     "relationships": "Relaciones",
     "health": "Salud",
-    "growth": "Crecimiento",
+    "growth": "Desarrollo personal",
     "career": "Carrera",
     "finance": "Finanzas",
-    "community": "Comunidad",
-    "spirit": "Espiritualidad",
-    "fun": "Diversión"
+    "community": "Sociedad",
+    "spirit": "Vida interior",
+    "fun": "Ocio"
   },
   "grid": {
     "importance": "Importancia {{value}} de {{max}}",

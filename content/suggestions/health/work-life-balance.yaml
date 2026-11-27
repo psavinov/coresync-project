@@ -13,10 +13,20 @@ value:
       - boundaries
       - time
       - wellbeing
-translations_pending:
-  ru:
-    title: Баланс работы и жизни
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Баланс работы и жизни
+      description: Оставлять время на отдых, семью и хобби помимо работы.
+      keywords:
+      - отдых
+      - границы
+      - время
+      - благополучие
+    es:
+      title: Equilibrio vida-trabajo
+      description: Hacer hueco al descanso, la familia y las aficiones junto al trabajo.
+      keywords:
+      - descanso
+      - límites
+      - tiempo
+      - bienestar
 goals: []

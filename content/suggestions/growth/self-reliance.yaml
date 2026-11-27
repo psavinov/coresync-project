@@ -13,10 +13,20 @@ value:
       - self-sufficiency
       - skills
       - confidence
-translations_pending:
-  ru:
-    title: Самостоятельность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Опора на себя
+      description: Уметь твёрдо стоять на своих ногах.
+      keywords:
+      - независимость
+      - самостоятельность
+      - навыки
+      - уверенность
+    es:
+      title: Autosuficiencia
+      description: Saber valerte por ti mismo.
+      keywords:
+      - independencia
+      - autonomía
+      - habilidades
+      - confianza
 goals: []

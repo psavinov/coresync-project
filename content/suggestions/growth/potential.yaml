@@ -13,10 +13,20 @@ value:
       - growth
       - possibility
       - ability
-translations_pending:
-  ru:
-    title: Потенциал
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Раскрытие потенциала
+      description: Становиться лучшей версией себя.
+      keywords:
+      - талант
+      - рост
+      - возможности
+      - способности
+    es:
+      title: Potencial
+      description: Llegar a ser la mejor versión de ti.
+      keywords:
+      - talento
+      - crecimiento
+      - posibilidades
+      - capacidad
 goals: []

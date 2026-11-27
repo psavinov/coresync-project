@@ -13,9 +13,20 @@ value:
       - change
       - results
       - contribution
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Перемены к лучшему
+      description: Делать реальный, заметный вклад.
+      keywords:
+      - перемены
+      - результат
+      - польза
+      - влияние
+    es:
+      title: Impacto
+      description: Marcar una diferencia real y visible.
+      keywords:
+      - diferencia
+      - cambio
+      - resultados
+      - aportación
 goals: []

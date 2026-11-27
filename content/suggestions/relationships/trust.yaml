@@ -14,10 +14,20 @@ value:
       - faith
       - belief
       - dependence
-translations_pending:
-  ru:
-    title: Доверие
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Доверие
+      description: Полагаться на честность и надёжность других.
+      keywords:
+      - уверенность
+      - опора
+      - вера
+      - надёжность
+    es:
+      title: Confianza
+      description: Contar con la honestidad y la fiabilidad de los demás.
+      keywords:
+      - seguridad
+      - apoyo
+      - fe
+      - fiabilidad
 goals: []

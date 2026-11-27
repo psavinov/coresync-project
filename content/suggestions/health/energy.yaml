@@ -13,10 +13,20 @@ value:
       - stamina
       - drive
       - rest
-translations_pending:
-  ru:
-    title: Энергия
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Энергия
+      description: Иметь силы и задор каждый день делать то, что важно.
+      keywords:
+      - бодрость
+      - выносливость
+      - энтузиазм
+      - отдых
+    es:
+      title: Energía
+      description: Tener fuerza y ganas para hacer cada día lo que te importa.
+      keywords:
+      - vitalidad
+      - resistencia
+      - impulso
+      - descanso
 goals: []

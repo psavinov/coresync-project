@@ -13,9 +13,20 @@ value:
       - faith
       - future
       - trust
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Надежда
+      description: Верить, что хорошее возможно.
+      keywords:
+      - оптимизм
+      - вера
+      - будущее
+      - доверие
+    es:
+      title: Esperanza
+      description: Creer que lo bueno es posible.
+      keywords:
+      - optimismo
+      - fe
+      - futuro
+      - confianza
 goals: []

@@ -13,10 +13,20 @@ value:
       - steadiness
       - patience
       - stress
-translations_pending:
-  ru:
-    title: Умиротворение
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Спокойствие
+      description: Сохранять самообладание и ясную голову даже под давлением.
+      keywords:
+      - самообладание
+      - выдержка
+      - терпение
+      - стресс
+    es:
+      title: Calma
+      description: Mantener la serenidad y la cabeza clara incluso bajo presión.
+      keywords:
+      - serenidad
+      - templanza
+      - paciencia
+      - estrés
 goals: []

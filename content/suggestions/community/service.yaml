@@ -14,10 +14,20 @@ value:
       - help
       - contribution
       - support
-translations_pending:
-  ru:
-    title: Услужливость
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Служение
+      description: Помогать другим людям и обществу.
+      keywords:
+      - помощь
+      - поддержка
+      - вклад
+      - забота
+    es:
+      title: Servicio
+      description: Ayudar a los demás y a la comunidad.
+      keywords:
+      - ayuda
+      - apoyo
+      - aportación
+      - cuidado
 goals: []

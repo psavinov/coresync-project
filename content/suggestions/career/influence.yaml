@@ -13,10 +13,20 @@ value:
       - persuasion
       - voice
       - leadership
-translations_pending:
-  ru:
-    title: Влияние
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Влияние
+      description: Влиять на решения и помогать идеям воплощаться.
+      keywords:
+      - воздействие
+      - убеждение
+      - голос
+      - лидерство
+    es:
+      title: Influencia
+      description: Poder dar forma a las decisiones y ayudar a que las ideas salgan adelante.
+      keywords:
+      - impacto
+      - persuasión
+      - voz
+      - liderazgo
 goals: []

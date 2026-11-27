@@ -13,10 +13,20 @@ value:
       - laughter
       - games
       - humour
-translations_pending:
-  ru:
-    title: Веселье
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Веселье
+      description: Находить время, чтобы играть и смеяться.
+      keywords:
+      - игры
+      - смех
+      - юмор
+      - отдых
+    es:
+      title: Diversión
+      description: Sacar tiempo para jugar y reír.
+      keywords:
+      - juego
+      - risas
+      - humor
+      - pasarlo bien
 goals: []

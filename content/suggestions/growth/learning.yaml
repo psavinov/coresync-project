@@ -13,9 +13,20 @@ value:
       - study
       - courses
       - practice
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Обучение
+      description: Осваивать новые навыки и держать ум в тонусе.
+      keywords:
+      - навыки
+      - учёба
+      - курсы
+      - практика
+    es:
+      title: Aprendizaje
+      description: Adquirir nuevas habilidades y mantener la mente activa.
+      keywords:
+      - habilidades
+      - estudio
+      - cursos
+      - práctica
 goals: []

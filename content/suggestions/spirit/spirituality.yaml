@@ -13,10 +13,20 @@ value:
       - soul
       - meditation
       - meaning
-translations_pending:
-  ru:
-    title: Духовность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Духовность
+      description: Чувствовать связь с чем-то большим, чем вы сами.
+      keywords:
+      - вера
+      - душа
+      - медитация
+      - смысл
+    es:
+      title: Espiritualidad
+      description: Sentirte en conexión con algo más grande que tú.
+      keywords:
+      - fe
+      - alma
+      - meditación
+      - sentido
 goals: []

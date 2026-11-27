@@ -14,10 +14,20 @@ value:
       - progress
       - advancement
       - maturity
-translations_pending:
-  ru:
-    title: Рост
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Рост
+      description: Постоянно развиваться, учиться и становиться лучше.
+      keywords:
+      - развитие
+      - прогресс
+      - самосовершенствование
+      - зрелость
+    es:
+      title: Crecimiento
+      description: Desarrollarte, aprender y mejorar de forma continua.
+      keywords:
+      - desarrollo
+      - progreso
+      - superación
+      - madurez
 goals: []

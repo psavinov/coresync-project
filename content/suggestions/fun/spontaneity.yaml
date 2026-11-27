@@ -13,9 +13,20 @@ value:
       - impulse
       - fun
       - flexibility
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Спонтанность
+      description: Говорить «да» незапланированным моментам.
+      keywords:
+      - сюрприз
+      - порыв
+      - веселье
+      - гибкость
+    es:
+      title: Espontaneidad
+      description: Decir que sí a lo que no estaba planeado.
+      keywords:
+      - sorpresa
+      - impulso
+      - diversión
+      - flexibilidad
 goals: []

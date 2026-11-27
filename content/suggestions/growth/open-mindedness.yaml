@@ -14,9 +14,20 @@ value:
       - acceptance
       - broad-mindedness
       - receptiveness
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Открытость новому
+      description: Готовность рассматривать новые идеи и взгляды.
+      keywords:
+      - гибкость
+      - терпимость
+      - принятие
+      - широта взглядов
+    es:
+      title: Mente abierta
+      description: Disposición a considerar nuevas ideas y puntos de vista.
+      keywords:
+      - flexibilidad
+      - tolerancia
+      - aceptación
+      - apertura
 goals: []

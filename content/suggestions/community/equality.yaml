@@ -13,10 +13,20 @@ value:
       - rights
       - inclusion
       - equity
-translations_pending:
-  ru:
-    title: Равенство
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Равенство
+      description: Одинаковые права и возможности для всех.
+      keywords:
+      - справедливость
+      - права
+      - инклюзивность
+      - равноправие
+    es:
+      title: Igualdad
+      description: Los mismos derechos y oportunidades para todos.
+      keywords:
+      - justicia
+      - derechos
+      - inclusión
+      - equidad
 goals: []

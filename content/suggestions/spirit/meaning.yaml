@@ -13,10 +13,20 @@ value:
       - significance
       - values
       - direction
-translations_pending:
-  ru:
-    title: Значимость
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Смысл
+      description: Чувствовать, что ваша жизнь и работа имеют значение.
+      keywords:
+      - цель
+      - значимость
+      - ценности
+      - направление
+    es:
+      title: Sentido
+      description: Sentir que tu vida y tu trabajo importan.
+      keywords:
+      - propósito
+      - significado
+      - valores
+      - rumbo
 goals: []

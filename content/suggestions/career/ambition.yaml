@@ -13,10 +13,20 @@ value:
       - aspiration
       - goals
       - success
-translations_pending:
-  ru:
-    title: Амбициозность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Амбиции
+      description: Ставить высокие цели и идти к большим свершениям.
+      keywords:
+      - стремление
+      - цели
+      - успех
+      - рост
+    es:
+      title: Ambición
+      description: Apuntar alto y trabajar por grandes metas.
+      keywords:
+      - aspiración
+      - metas
+      - éxito
+      - impulso
 goals: []

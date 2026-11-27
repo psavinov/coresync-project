@@ -13,10 +13,20 @@ value:
       - effort
       - growth
       - test
-translations_pending:
-  ru:
-    title: Вызов
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Вызов
+      description: Ставить себе трудные, но выполнимые цели.
+      keywords:
+      - трудности
+      - усилия
+      - рост
+      - испытание
+    es:
+      title: Desafío
+      description: Ponerte metas difíciles pero posibles.
+      keywords:
+      - reto
+      - esfuerzo
+      - crecimiento
+      - prueba
 goals: []

@@ -14,9 +14,20 @@ value:
       - happiness
       - achievement
       - completion
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Удовлетворённость жизнью
+      description: Чувство полноты и довольства тем, чем вы занимаетесь.
+      keywords:
+      - удовлетворение
+      - довольство
+      - счастье
+      - достижения
+    es:
+      title: Plenitud
+      description: Sentirte satisfecho y completo con lo que haces en la vida.
+      keywords:
+      - satisfacción
+      - felicidad
+      - logro
+      - realización
 goals: []

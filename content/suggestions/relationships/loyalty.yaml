@@ -14,10 +14,20 @@ value:
       - allegiance
       - fidelity
       - commitment
-translations_pending:
-  ru:
-    title: Верность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Преданность
+      description: Верность своим обязательствам и отношениям.
+      keywords:
+      - верность
+      - надёжность
+      - обязательства
+      - постоянство
+    es:
+      title: Lealtad
+      description: Fidelidad a tus compromisos y a tus relaciones.
+      keywords:
+      - fidelidad
+      - entrega
+      - compromiso
+      - constancia
 goals: []

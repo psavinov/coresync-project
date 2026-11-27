@@ -13,10 +13,20 @@ value:
       - cooperation
       - team
       - support
-translations_pending:
-  ru:
-    title: Работа в команде
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Командная работа
+      description: Вместе добиваться большего, чем в одиночку.
+      keywords:
+      - сотрудничество
+      - команда
+      - поддержка
+      - взаимопомощь
+    es:
+      title: Trabajo en equipo
+      description: Lograr juntos más que en solitario.
+      keywords:
+      - colaboración
+      - cooperación
+      - equipo
+      - apoyo
 goals: []

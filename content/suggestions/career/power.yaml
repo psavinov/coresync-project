@@ -13,10 +13,20 @@ value:
       - control
       - strength
       - authority
-translations_pending:
-  ru:
-    title: Власть
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Власть
+      description: Иметь возможности, чтобы воплощать задуманное.
+      keywords:
+      - влияние
+      - контроль
+      - сила
+      - авторитет
+    es:
+      title: Poder
+      description: Tener los medios para hacer que las cosas pasen.
+      keywords:
+      - influencia
+      - control
+      - fuerza
+      - autoridad
 goals: []

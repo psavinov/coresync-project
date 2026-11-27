@@ -14,10 +14,20 @@ value:
       - stability
       - moderation
       - symmetry
-translations_pending:
-  ru:
-    title: Душевное равновесие
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Равновесие
+      description: Гармония между разными сторонами жизни.
+      keywords:
+      - гармония
+      - устойчивость
+      - умеренность
+      - стабильность
+    es:
+      title: Equilibrio
+      description: Armonía entre los distintos aspectos de la vida.
+      keywords:
+      - armonía
+      - estabilidad
+      - moderación
+      - balance
 goals: []

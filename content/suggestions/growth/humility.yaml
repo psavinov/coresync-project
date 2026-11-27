@@ -14,10 +14,20 @@ value:
       - humbleness
       - down-to-earth
       - unpretentious
-translations_pending:
-  ru:
-    title: Смирение
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Скромность
+      description: Знать себе цену без высокомерия и гордыни.
+      keywords:
+      - скромность
+      - самоосознание
+      - простота
+      - непритязательность
+    es:
+      title: Humildad
+      description: Conocer tu valía sin arrogancia ni orgullo.
+      keywords:
+      - modestia
+      - autoconocimiento
+      - sencillez
+      - naturalidad
 goals: []

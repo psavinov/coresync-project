@@ -14,9 +14,20 @@ value:
       - fortitude
       - fearlessness
       - boldness
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Смелость
+      description: Сила перед лицом страха и готовность идти на риск.
+      keywords:
+      - храбрость
+      - отвага
+      - решительность
+      - стойкость
+    es:
+      title: Coraje
+      description: Fuerza ante el miedo y disposición a asumir riesgos.
+      keywords:
+      - valentía
+      - audacia
+      - arrojo
+      - fortaleza
 goals: []

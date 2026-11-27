@@ -14,10 +14,20 @@ value:
       - assets
       - fortune
       - affluence
-translations_pending:
-  ru:
-    title: Богатство
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Богатство
+      description: Материальный достаток, который даёт возможности и комфорт.
+      keywords:
+      - достаток
+      - активы
+      - состояние
+      - капитал
+    es:
+      title: Riqueza
+      description: Abundancia material que da oportunidades y comodidad.
+      keywords:
+      - prosperidad
+      - bienes
+      - patrimonio
+      - fortuna
 goals: []

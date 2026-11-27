@@ -13,9 +13,20 @@ value:
       - invention
       - progress
       - creativity
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Инновации
+      description: Находить новые и лучшие способы делать дела.
+      keywords:
+      - идеи
+      - изобретения
+      - прогресс
+      - творчество
+    es:
+      title: Innovación
+      description: Encontrar formas nuevas y mejores de hacer las cosas.
+      keywords:
+      - ideas
+      - inventos
+      - progreso
+      - creatividad
 goals: []

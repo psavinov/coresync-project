@@ -13,9 +13,20 @@ value:
       - awareness
       - meditation
       - attention
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Осознанность
+      description: Полностью присутствовать в настоящем моменте.
+      keywords:
+      - присутствие
+      - внимание
+      - медитация
+      - осознание
+    es:
+      title: Atención plena
+      description: Prestar toda tu atención al momento presente.
+      keywords:
+      - presencia
+      - conciencia
+      - meditación
+      - atención
 goals: []

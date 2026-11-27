@@ -13,10 +13,20 @@ value:
       - savings
       - stability
       - protection
-translations_pending:
-  ru:
-    title: Безопасность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Безопасность
+      description: Чувствовать уверенность в деньгах, доме и будущем.
+      keywords:
+      - защищённость
+      - сбережения
+      - стабильность
+      - защита
+    es:
+      title: Seguridad
+      description: Sentirte tranquilo con el dinero, la casa y el futuro.
+      keywords:
+      - protección
+      - ahorro
+      - estabilidad
+      - tranquilidad
 goals: []

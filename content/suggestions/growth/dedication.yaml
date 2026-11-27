@@ -13,10 +13,20 @@ value:
       - devotion
       - persistence
       - focus
-translations_pending:
-  ru:
-    title: Преданность
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Самоотдача
+      description: Вкладывать постоянные усилия в то, что для вас важно.
+      keywords:
+      - усилия
+      - преданность
+      - упорство
+      - сосредоточенность
+    es:
+      title: Dedicación
+      description: Poner un esfuerzo constante en lo que te importa.
+      keywords:
+      - esfuerzo
+      - entrega
+      - constancia
+      - enfoque
 goals: []

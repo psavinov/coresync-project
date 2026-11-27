@@ -13,9 +13,20 @@ value:
       - thanks
       - valuing
       - attention
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Признательность
+      description: Замечать и ценить то, что делают для вас другие.
+      keywords:
+      - благодарность
+      - признание
+      - внимание
+      - ценить
+    es:
+      title: Aprecio
+      description: Notar y valorar lo que otros hacen por ti.
+      keywords:
+      - reconocimiento
+      - gracias
+      - valorar
+      - atención
 goals: []

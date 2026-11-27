@@ -13,10 +13,20 @@ value:
       - equality
       - couple
       - cooperation
-translations_pending:
-  ru:
-    title: Партнерство
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Партнёрство
+      description: Создавать что-то вместе на равных — дома или на работе.
+      keywords:
+      - командная работа
+      - равенство
+      - пара
+      - сотрудничество
+    es:
+      title: Alianza
+      description: Construir algo juntos de igual a igual, en casa o en el trabajo.
+      keywords:
+      - trabajo en equipo
+      - igualdad
+      - pareja
+      - cooperación
 goals: []

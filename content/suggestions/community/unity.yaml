@@ -13,10 +13,20 @@ value:
       - solidarity
       - team
       - harmony
-translations_pending:
-  ru:
-    title: Единство
-    status: draft title, needs description, keywords and review
-  es:
-    status: missing
+    ru:
+      title: Единство
+      description: Держаться вместе вокруг того, что объединяет.
+      keywords:
+      - сплочённость
+      - солидарность
+      - команда
+      - согласие
+    es:
+      title: Unidad
+      description: Mantenerse unidos en torno a lo que se comparte.
+      keywords:
+      - solidaridad
+      - juntos
+      - equipo
+      - armonía
 goals: []

@@ -14,9 +14,20 @@ value:
       - freedom
       - self-sufficiency
       - liberty
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Независимость
+      description: Самостоятельно решать и не зависеть от чужого контроля.
+      keywords:
+      - автономия
+      - самостоятельность
+      - свобода
+      - опора на себя
+    es:
+      title: Independencia
+      description: Decidir por ti y no depender del control de otros.
+      keywords:
+      - autonomía
+      - autosuficiencia
+      - libertad
+      - decisión
 goals: []

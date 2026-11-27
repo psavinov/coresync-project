@@ -13,9 +13,20 @@ value:
       - promises
       - loyalty
       - follow-through
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Верность слову
+      description: Выполнять обещания, данные себе и другим.
+      keywords:
+      - обязательства
+      - обещания
+      - преданность
+      - доводить до конца
+    es:
+      title: Compromiso
+      description: Cumplir las promesas que te haces a ti y a los demás.
+      keywords:
+      - dedicación
+      - promesas
+      - lealtad
+      - constancia
 goals: []

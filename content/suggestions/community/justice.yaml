@@ -14,9 +14,20 @@ value:
       - equity
       - righteousness
       - impartiality
-translations_pending:
-  ru:
-    status: missing
-  es:
-    status: missing
+    ru:
+      title: Справедливость
+      description: Честное и беспристрастное отношение и решения.
+      keywords:
+      - равенство
+      - беспристрастность
+      - право
+      - честность
+    es:
+      title: Justicia
+      description: Un trato y unas decisiones justas e imparciales.
+      keywords:
+      - equidad
+      - igualdad
+      - imparcialidad
+      - derechos
 goals: []
