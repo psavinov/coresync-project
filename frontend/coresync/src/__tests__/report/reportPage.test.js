@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import ReportPage, { insightCta, trendOf, withoutEntity } from '../../report/ReportPage';
 import { checklistRows } from '../../report/HealthChecklist';
+import { importanceDistribution, ongoingPerValue } from '../../report/FocusAndWins';
 import { weeklyDoneByValue } from '../../report/ValueCards';
 import * as logApi from '../../util/api/actionLog.api';
 import { formatIsoDay } from '../../util/dates';
@@ -30,6 +31,7 @@ const GOALS = [
   { ...GOAL, _id: 'g1', title: 'Weekly dinner' },
   { ...GOAL, _id: 'g2', title: 'Run 5k' },
   { ...GOAL, _id: 'g3', title: 'Read more' },
+  { ...GOAL, _id: 'g4', title: 'Learn guitar', weight: 5, value_id: 'v2', achieved: true, deadline: '2026-11-01T00:00:00' },
 ];
 const PROBLEMS = [
   insight('GOALS_WITHOUT_TARGETS', ['g2'], 10, { count: 1, missing: { g2: ['min', 'max'] } }),
@@ -38,6 +40,7 @@ const PROBLEMS = [
   insight('GOALS_STALE', ['g3'], 5, { count: 1, days: 30 }),
   insight('GOALS_DUE_SOON', ['g2'], 4, { count: 1, days: 14 }),
   insight('VALUES_WITHOUT_GOALS', ['v3'], 2, { count: 1 }),
+  insight('FOCUS', [], 3, { reasons: ['too_many_ongoing_goals'], goal_importance: { 3: 3 } }),
 ];
 const REPORT = {
   algorithm_version: 1,
@@ -53,7 +56,7 @@ const REPORT = {
   insights: {
     problems: PROBLEMS,
     top: [insight('GOALS_OVERDUE', ['g1'], 15), insight('VALUES_WITHOUT_GOALS', ['v2'], 8), insight('FOCUS', [], 4)],
-    wins: [],
+    wins: [insight('WINS', ['g4', 'gone'], 5, { count: 2, days: 30 })],
   },
 };
 
@@ -200,6 +203,34 @@ describe('ReportPage (I-02.09)', () => {
   test('healthy goals show the empty state', () => {
     renderPage({ report: { ...REPORT, insights: { ...REPORT.insights, problems: [] } } });
     expect(screen.getByText('All your goals look healthy.')).toBeInTheDocument();
+  });
+
+  test('Focus (I-02.12): one advice sentence, accessible importance chart, ongoing goals per value', () => {
+    renderPage();
+    const focus = within(screen.getByRole('region', { name: 'Focus' }));
+    expect(focus.getByText('Too many ongoing goals.')).toBeInTheDocument();
+    expect(focus.getByText(/Open goals by importance/).tagName).toBe('FIGCAPTION');
+    const table = focus.getByRole('table');
+    expect(within(table).getAllByRole('row').map((r) => r.textContent)).toEqual(['ImportanceGoals', '10', '20', '33', '40', '50']);
+    expect(focus.getByText(': 3 ongoing goals', { exact: false })).toBeInTheDocument();
+    expect(focus.getByRole('link', { name: 'Family' })).toHaveAttribute('href', '/app/values/v1');
+  });
+
+  test('Wins (I-02.12): streak and goals achieved recently', () => {
+    renderPage();
+    const wins = within(screen.getByRole('region', { name: 'Wins' }));
+    expect(wins.getByText('2-day check-in streak. Keep it going!')).toBeInTheDocument();
+    expect(wins.getByText('1 goal achieved in the last 30 days:')).toBeInTheDocument();
+    expect(wins.getByRole('link', { name: 'Learn guitar' })).toHaveAttribute('href', '/app/goals/g4');
+  });
+
+  test('without a FOCUS insight or wins there is no advice and a friendly empty state', () => {
+    renderPage({ report: { ...REPORT, insights: { problems: [], top: [], wins: [] } } });
+    expect(within(screen.getByRole('region', { name: 'Focus' })).queryByRole('strong')).toBeNull();
+    expect(screen.queryByText('Too many ongoing goals.')).toBeNull();
+    expect(screen.getByText('No goals achieved recently. Every check-in counts.')).toBeInTheDocument();
+    expect(importanceDistribution([{ weight: 9 }, { weight: 2 }, { weight: 2, achieved: true }])).toEqual({ 1: 0, 2: 1, 3: 0, 4: 0, 5: 0 });
+    expect(ongoingPerValue(VALUES, [])).toEqual([]);
   });
 
   test('checklist helpers', () => {

@@ -228,3 +228,53 @@
   padding: 0;
   list-style: none;
 }
+
+/* Focus and Wins (I-02.12). */
+.advice {
+  max-width: 70ch;
+  padding: var(--cs-space-2);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface-2);
+}
+
+.histogram {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--cs-space-2);
+  height: 6rem;
+  max-width: 18rem;
+}
+
+.histColumn {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  font-size: var(--cs-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.histBar {
+  width: 100%;
+  min-height: 2px;
+  border-radius: var(--cs-radius-sm) var(--cs-radius-sm) 0 0;
+  background: var(--cs-primary);
+}
+
+.histCount,
+.histLabel {
+  line-height: 1.4;
+}
+
+.details {
+  margin: var(--cs-space-1) 0 var(--cs-space-2);
+  font-size: var(--cs-text-sm);
+}
+
+.plainList {
+  margin: 0 0 var(--cs-space-1);
+  padding: 0;
+  list-style: none;
+}

@@ -14,6 +14,8 @@ import { formatDisplayDate, formatIsoDay } from '../util/dates';
 import { subDays } from 'date-fns';
 import ValueCards, { SPARK_WEEKS, weeklyDoneByValue } from './ValueCards';
 import HealthChecklist from './HealthChecklist';
+import { FocusSection, WinsSection } from './FocusAndWins';
+import { streakDays } from '../canvas/TodayView';
 import { formatPercent } from '../util/numbers';
 import styles from './ReportPage.module.css';
 
@@ -125,7 +127,8 @@ function NextSteps({ insights, onHide }) {
  * /app/report (I-02.09, plans/02 §2.5 + §2.8): a page, not a dialog, so the back button and deep links work.
  * The summary card leads: alignment 0–100 with the trend against the latest snapshot, follow-through over 4 weeks,
  * and the top 3 next steps, each with a button to fix it and "Hide for 30 days" (I-02.16, Undo restores).
- * Then the goal health checklist (I-02.11); the second column holds the value cards (I-02.10).
+ * Then the goal health checklist (I-02.11); the second column holds the value cards (I-02.10), Focus and Wins
+ * (I-02.12).
  * Two columns from 992 px, one below.
  */
 const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoal }) {
@@ -139,6 +142,7 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
   const [previous, setPrevious] = useState(null);
   const [error, setError] = useState('');
   const [weekly, setWeekly] = useState({});
+  const [streak, setStreak] = useState(0);
 
   useEffect(() => {
     if (!userId) return;
@@ -147,7 +151,11 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
       () => setPrevious(null));
     const today = new Date();
     getActionLogsAPICall(userId, formatIsoDay(subDays(today, SPARK_WEEKS * 7 - 1)), formatIsoDay(today), tokenRef.current,
-      (logs) => setWeekly(weeklyDoneByValue(Array.isArray(logs) ? logs : [], today)), () => setWeekly({}));
+      (data) => {
+        const logs = Array.isArray(data) ? data : [];
+        setWeekly(weeklyDoneByValue(logs, today));
+        setStreak(streakDays(logs, today));
+      }, () => setWeekly({}));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
@@ -201,6 +209,9 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
       </div>
       <div className={styles.side}>
         <ValueCards values={values} byValue={report.metrics?.by_value} weekly={weekly} />
+        <FocusSection values={values} goals={goals}
+          focus={(report.insights?.problems || []).find((item) => item.code === 'FOCUS')} />
+        <WinsSection wins={report.insights?.wins || []} goals={goals} streak={streak} />
       </div>
     </div>
   );

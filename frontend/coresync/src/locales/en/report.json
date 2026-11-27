@@ -140,5 +140,25 @@
     "achieve": "Mark achieved",
     "achieved": "'{{title}}' is achieved. Well done!",
     "achieve_failed": "We couldn't update the goal. Please try again."
+  },
+  "focus": {
+    "title": "Focus",
+    "caption": "Open goals by importance, from 1 (a little) to 5 (a lot).",
+    "show_numbers": "Show the numbers",
+    "importance": "Importance",
+    "goals": "Goals",
+    "ongoing": "Ongoing goals per value",
+    "ongoing_count_one": "{{count}} ongoing goal",
+    "ongoing_count_other": "{{count}} ongoing goals",
+    "ongoing_none": "No ongoing goals without a deadline."
+  },
+  "wins": {
+    "title": "Wins",
+    "streak_one": "{{count}}-day check-in streak. Keep it going!",
+    "streak_other": "{{count}}-day check-in streak. Keep it going!",
+    "streak_none": "Check in today to start a streak.",
+    "achieved_one": "{{count}} goal achieved in the last {{days}} days:",
+    "achieved_other": "{{count}} goals achieved in the last {{days}} days:",
+    "none": "No goals achieved recently. Every check-in counts."
   }
 }
