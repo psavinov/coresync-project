@@ -14,6 +14,7 @@ from db.connection import get_db
 from notifications import repository
 from notifications.model import InboxNotification
 from util.pubsub import get_pubsub
+from util.time_util import iso_utc
 
 log = logging.getLogger(__name__)
 
@@ -27,8 +28,8 @@ def channel(user_id):
 def public(doc):
     """What clients see of a notification (no user id, no dedupe key)."""
     return {"id": doc["_id"], "type": doc["type"], "i18n": doc["i18n"], "data": doc.get("data") or {},
-            "priority": doc.get("priority", "normal"), "created_at": doc["created_at"].isoformat(),
-            "read_at": doc["read_at"].isoformat() if doc.get("read_at") else None}
+            "priority": doc.get("priority", "normal"), "created_at": iso_utc(doc["created_at"]),
+            "read_at": iso_utc(doc.get("read_at"))}
 
 
 def _publish(user_id, message):

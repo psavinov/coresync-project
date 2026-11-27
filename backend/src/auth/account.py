@@ -12,6 +12,7 @@ from decorator.token_required import token_required
 from util.http import error, json_body
 from util.passwords import password_problem, problem_code
 from util.rate_limit import rate_limit
+from util.time_util import iso_utc
 
 bp = Blueprint("account", __name__)
 
@@ -55,8 +56,8 @@ def change_password(user_id):
 def _session_json(doc, current_id):
     return {
         "id": doc["_id"],
-        "created_at": doc["created_at"].isoformat(),
-        "last_used_at": (doc.get("last_used_at") or doc["created_at"]).isoformat(),
+        "created_at": iso_utc(doc["created_at"]),
+        "last_used_at": iso_utc(doc.get("last_used_at") or doc["created_at"]),
         "user_agent": doc.get("user_agent") or "",
         "current": doc["_id"] == current_id,
     }

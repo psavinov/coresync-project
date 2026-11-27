@@ -21,6 +21,19 @@ def utcnow():
     return datetime.datetime.now(UTC).replace(tzinfo=None)
 
 
+def iso_utc(value):
+    """A system timestamp (naive UTC, or aware) as ISO 8601 with `Z`, e.g. "2026-11-27T16:52:51.581000Z".
+
+    Use it for instants sent to clients; without the designator browsers read the time as local (B-013).
+    Schedule values (wall-clock in the user's timezone) keep their naive form.
+    """
+    if value is None:
+        return None
+    if value.tzinfo is not None:
+        value = value.astimezone(UTC).replace(tzinfo=None)
+    return value.isoformat() + "Z"
+
+
 def parse_timezone(name):
     if not isinstance(name, str) or not name:
         return None

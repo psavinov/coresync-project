@@ -49,3 +49,19 @@ def test_other_users_notifications_are_not_reachable(app, client, db, headers, o
     assert client.post(f"/users/u1/inbox/{theirs}/read", headers=headers).status_code == 404
     assert client.get("/users/u2/inbox", headers=headers).status_code == 403
     assert client.get("/users/u1/inbox").status_code == 401
+
+
+def test_timestamps_are_utc_with_designator(app, client, db, headers, bus):
+    """B-013: without `Z` browsers read the naive UTC time as local ("1 hour ago" in Madrid)."""
+    import datetime
+    from util.time_util import iso_utc
+    make(app, 1)
+    item = body(client.get("/users/u1/inbox", headers=headers))["items"][0]
+    assert item["created_at"].endswith("Z") and item["read_at"] is None
+    stamp = datetime.datetime.fromisoformat(item["created_at"].replace("Z", "+00:00"))
+    assert abs((datetime.datetime.now(datetime.timezone.utc) - stamp).total_seconds()) < 60
+    client.post(f"/users/u1/inbox/{item['id']}/read", headers=headers)
+    read = body(client.get("/users/u1/inbox", headers=headers))["items"][0]
+    assert read["read_at"].endswith("Z")
+    aware = datetime.datetime(2026, 11, 27, 17, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=1)))
+    assert iso_utc(aware) == "2026-11-27T16:00:00Z" and iso_utc(None) is None

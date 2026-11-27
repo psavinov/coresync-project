@@ -4,6 +4,7 @@
 (I-02.23) says happened in between. Both return codes + params; the frontend renders the sentences (plan 1).
 """
 from report import rules
+from util.time_util import iso_utc
 
 
 def _by_id(items):
@@ -59,7 +60,7 @@ def explain(older, newer, changes):
     reasons = []
     delta = d["alignment"]["delta"]
     if delta is not None:
-        reasons.append({"code": "SCORE_CHANGED", "params": {"delta": delta, "since": older["created_at"].isoformat()}})
+        reasons.append({"code": "SCORE_CHANGED", "params": {"delta": delta, "since": iso_utc(older["created_at"])}})
     if d["goals_with_new_targets"]:
         reasons.append({"code": "TARGETS_ADDED", "params": {"count": len(d["goals_with_new_targets"])}})
     done = d["check_ins_done"]["to"]

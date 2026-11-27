@@ -36,7 +36,7 @@ from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.http import error, json_body
 from util.rate_limit import rate_limit
-from util.time_util import utcnow
+from util.time_util import iso_utc, utcnow
 
 log = logging.getLogger(__name__)
 
@@ -161,7 +161,7 @@ def _public(doc):
     if doc is None:
         return None
     return {"kind": doc["kind"], "version": doc["version"], "granted": doc["granted"],
-            "at": doc["at"].isoformat(), "source": doc.get("source")}
+            "at": iso_utc(doc["at"]), "source": doc.get("source")}
 
 
 class ConsentChange(BaseModel):

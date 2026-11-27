@@ -28,7 +28,7 @@ def test_notify_stores_and_publishes_once_per_dedupe_key(app, db, bus):
     assert frame["data"]["data"] == {"id": doc["_id"], "type": "reminder.due",
                                      "i18n": {"code": "REMINDER_DUE", "params": {"summary": "Call mom"}},
                                      "data": {"action_id": "a1"}, "priority": "high",
-                                     "created_at": doc["created_at"].isoformat(), "read_at": None}
+                                     "created_at": doc["created_at"].isoformat() + "Z", "read_at": None}
     assert sub.get(timeout=0.05) is None                     # the duplicate published nothing
     assert db.notifications.count_documents({"user_id": "u1"}) == 1
 
@@ -67,4 +67,5 @@ def test_producers_never_import_sse_code():
     tree = ast.parse((Path(service.__file__)).read_text())
     imported = {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)} | {
         a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
-    assert imported <= {"logging", "db.connection", "notifications", "notifications.model", "util.pubsub"}
+    assert imported <= {"logging", "db.connection", "notifications", "notifications.model", "util.pubsub",
+                        "util.time_util"}
