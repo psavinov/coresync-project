@@ -1,4 +1,4 @@
-import { memo, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Icon from '../components/common/Icon';
@@ -71,10 +71,25 @@ const MapView = memo(function MapView({ values, goals }) {
     setView({ ...start, x: start.x + event.clientX - x, y: start.y + event.clientY - y });
   };
   const endDrag = () => { drag.current = null; };
+  // B-010: Close / Escape go back to where the map was opened from (an app page in this tab), else to the values.
+  const close = useCallback(() => {
+    if ((window.history.state?.idx ?? 0) > 0) navigate(-1); else navigate('/app/values');
+  }, [navigate]);
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key !== 'Escape' || event.defaultPrevented || document.querySelector('[aria-modal="true"]')) return;
+      close();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [close]);
   const href = (node) => (node.kind === 'value' ? `/app/values/${node.id}` : `/app/goals/${node.id}`);
 
   return (
     <section aria-labelledby="map-title" className={styles.page}>
+      <Link to="/app/values" className="d-inline-block mb-2">
+        <Icon name="chevron-left" className="me-1" />{t('map.back')}
+      </Link>
       <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
         <h2 id="map-title" className="h5 m-0 me-auto">{t('map.title')}</h2>
         <div className="d-none d-lg-flex gap-1" role="group" aria-label={t('map.zoom')}>
@@ -82,6 +97,9 @@ const MapView = memo(function MapView({ values, goals }) {
           <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => setView({ scale: 1, x: 24, y: 24 })}>{t('map.reset')}</button>
           <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => zoom(1.25)} aria-label={t('map.zoom_in')}><Icon name="plus" /></button>
         </div>
+        <button type="button" className="btn btn-outline-secondary btn-sm ms-2" onClick={close} title={t('map.close_hint')}>
+          <Icon name="close" className="me-1" />{t('map.close')}
+        </button>
       </div>
       <p className="d-lg-none">
         {t('map.small_screen')} <Link to="/app/values">{t('map.open_values')}</Link>

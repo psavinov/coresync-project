@@ -21,6 +21,7 @@ function renderMap(values = VALUES, goals = GOALS) {
       <Routes>
         <Route path="/app/map" element={<MapView values={values} goals={goals} />} />
         <Route path="/app/goals/:id" element={<p>goal page</p>} />
+        <Route path="/app/values" element={<p>values page</p>} />
       </Routes>
     </MemoryRouter>,
   );
@@ -80,5 +81,30 @@ describe('MapView (I-04.25)', () => {
     unmount();
     const { container } = renderMap();
     expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+describe('closing the map (B-010)', () => {
+  test('a back link to the values sits above the title', () => {
+    renderMap();
+    expect(screen.getByRole('link', { name: 'Back to values' })).toHaveAttribute('href', '/app/values');
+  });
+
+  test('Close map returns to the values page', () => {
+    renderMap();
+    fireEvent.click(screen.getByRole('button', { name: 'Close map' }));
+    expect(screen.getByText('values page')).toBeInTheDocument();
+  });
+
+  test('Escape closes the map, unless a dialog is open', () => {
+    renderMap();
+    const dialog = document.createElement('div');
+    dialog.setAttribute('aria-modal', 'true');
+    document.body.appendChild(dialog);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.getByRole('heading', { name: 'Map' })).toBeInTheDocument();
+    dialog.remove();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.getByText('values page')).toBeInTheDocument();
   });
 });

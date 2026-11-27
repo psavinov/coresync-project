@@ -261,6 +261,9 @@
     "small_screen": "The map needs a wider screen.",
     "open_values": "Open your values",
     "empty": "Nothing to map yet.",
-    "link": "Map"
+    "link": "Map",
+    "back": "Back to values",
+    "close": "Close map",
+    "close_hint": "Close the map (Esc)"
   }
 }
