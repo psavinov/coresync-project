@@ -3,7 +3,7 @@ import {
   Bell, BellOff, Ellipsis, Calendar, CalendarCheck, CalendarPlus, ChevronDown, ChevronLeft, ChevronUp, CircleAlert, CircleCheck,
   Check, CircleHelp, CirclePause, CircleUser, CircleX, FileDown, FileText, Flag, Frown, GitBranchPlus, Heart, Info, Mail, MapPin,
   Globe, LogOut, Menu, Monitor, Moon, Network, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Settings, Smartphone, Smile, Sparkles, SquareArrowOutUpRight, Sun, Trash2, TriangleAlert, X, createLucideIcon,
-  Activity, Briefcase, Coins, HeartHandshake, PartyPopper, Sprout, Tag, Users,
+  Activity, Briefcase, Coins, HeartHandshake, PartyPopper, Sprout, Tag, Users, Minus, TrendingDown, TrendingUp,
 } from 'lucide-react';
 import { CUSTOM_ICONS, CUSTOM_STROKE_WIDTH } from '../../icons';
 
@@ -71,6 +71,9 @@ export const ICONS = {
   sun: Sun,
   'sub-goal': GitBranchPlus,
   trash: Trash2,
+  'trend-down': TrendingDown,
+  'trend-flat': Minus,
+  'trend-up': TrendingUp,
   twitter: Twitter,
   uncheck: CircleX,
   user: CircleUser,

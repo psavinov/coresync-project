@@ -19,3 +19,8 @@ export function restoreInsightAPICall(userId, code, entityId, token, successCall
   return withCallbacks(request('DELETE', `/users/${userId}/insights/${code}/${entityId}/dismiss`, { token }),
     successCallback, errorCallback);
 }
+
+/** Saved report snapshots, newest first (I-02.17): `[{id, created_at, trigger, alignment, follow_through, …}]`. */
+export function listReportSnapshotsAPICall(userId, limit, token, successCallback, errorCallback) {
+  return withCallbacks(request('GET', `/users/${userId}/reports?limit=${limit}`, { token }), successCallback, errorCallback);
+}

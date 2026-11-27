@@ -1,0 +1,110 @@
+/* Report page (I-02.09, plans/02 §2.8): CSS grid, two columns from 992 px, one below; large tabular numbers. */
+.page {
+  display: grid;
+  gap: var(--cs-space-3);
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--cs-space-3);
+  text-align: start;
+}
+
+@media (min-width: 992px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.main,
+.side {
+  display: grid;
+  gap: var(--cs-space-3);
+  min-width: 0;
+}
+
+.card {
+  padding: var(--cs-space-3);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-lg);
+  background: var(--cs-surface);
+  box-shadow: var(--cs-shadow-sm);
+  break-inside: avoid;
+}
+
+.cardTitle {
+  margin: 0 0 var(--cs-space-2);
+  font-size: var(--cs-text-lg);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: var(--cs-space-3);
+}
+
+.metricName {
+  margin: 0;
+  font-size: var(--cs-text-base);
+  color: var(--cs-text-muted);
+}
+
+.number {
+  margin: 0;
+  font-size: var(--cs-text-3xl);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  font-size: var(--cs-text-md);
+  font-weight: 400;
+  color: var(--cs-text-muted);
+}
+
+.trend {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.up {
+  color: var(--cs-success);
+}
+
+.down {
+  color: var(--cs-danger);
+}
+
+.help {
+  max-width: 70ch;
+  margin: var(--cs-space-1) 0 0;
+  font-size: var(--cs-text-sm);
+  color: var(--cs-text-muted);
+}
+
+.steps {
+  display: grid;
+  gap: var(--cs-space-2);
+  margin: 0;
+  padding-inline-start: var(--cs-space-4);
+}
+
+.step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cs-space-1) var(--cs-space-2);
+}
+
+.stepText {
+  flex: 1 1 14rem;
+  max-width: 70ch;
+  overflow-wrap: anywhere;
+}
+
+.stepButtons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-1);
+}

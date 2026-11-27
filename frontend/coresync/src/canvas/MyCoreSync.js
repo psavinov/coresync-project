@@ -7,7 +7,7 @@ import GoalDetail from "./GoalDetail";
 import TodayView from "./TodayView";
 import ValueEditor from "./ValueEditor";
 import GoalEditor from "./GoalEditor";
-import ReportDisplay from "./ReportDisplay";
+import ReportPage from "../report/ReportPage";
 import Alert from 'react-bootstrap/Alert';
 import Icon from '../components/common/Icon';
 import Reveal from '../components/common/Reveal';
@@ -27,11 +27,11 @@ export function catalogueEntryFor(value, catalogue) {
 
 /**
  * The app's pages under CanvasRoute (I-04.01): Today, the values grid, a value's goal tree, a goal's detail page and
- * the report dialog, chosen by the route. It loads values, goals and actions once per user and opens the editor
+ * the report page (I-02.09), chosen by the route. It loads values, goals and actions once per user and opens the editor
  * the floating "+" asks for (`addRequest`: a value, a goal of the open value, or a sub-goal of the open goal).
  */
 const MyCoreSync = memo(function MyCoreSync({
-  routeValueId, routeGoalId, reportOpen, onReportOpenChange, addRequest, grid = false, tree = false, today = false, onAdd,
+  routeValueId, routeGoalId, reportOpen, addRequest, grid = false, tree = false, today = false, onAdd,
 }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
@@ -122,7 +122,7 @@ const MyCoreSync = memo(function MyCoreSync({
             parentGoalId={adding.kind === 'child' ? routeGoal?._id : null} />
         )}
 
-        {reportOpen && <ReportDisplay setOpen={(open) => onReportOpenChange && onReportOpenChange(open)} />}
+        {reportOpen && <ReportPage />}
       </Reveal>
     </section>
   )

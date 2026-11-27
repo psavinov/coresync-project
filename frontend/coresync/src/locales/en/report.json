@@ -85,5 +85,35 @@
     "items_removed_one": "You removed {{count}} goal or value.",
     "items_removed_other": "You removed {{count}} goals or values.",
     "value_status_changed": "{{title}}: {{from}} → {{to}}"
+  },
+  "page": {
+    "summary": "Summary",
+    "score": "Alignment",
+    "score_value": "{{score}} out of 100",
+    "score_help": "How well your effort matches what matters to you. 100 means a perfect match.",
+    "score_none": "Add a value to get your score.",
+    "trend_up": "Up {{delta}} since {{date}}",
+    "trend_down": "Down {{delta}} since {{date}}",
+    "trend_same": "No change since {{date}}",
+    "trend_none": "Your trend shows after your first weekly report.",
+    "follow_through": "Follow-through",
+    "follow_through_help": "Check-ins done out of those expected in the last {{days}} days.",
+    "follow_through_counts": "{{done}} of {{expected}} done",
+    "follow_through_none": "No check-ins were expected yet.",
+    "next_steps": "Next steps",
+    "next_none": "Nothing to fix right now. Nice work!",
+    "hide": "Hide for 30 days",
+    "hide_named": "Hide \"{{text}}\" for 30 days",
+    "hidden": "Hidden for 30 days.",
+    "hide_failed": "We couldn't hide that. Please try again."
+  },
+  "cta": {
+    "add_goal": "Add a goal",
+    "add_targets": "Add targets",
+    "update_deadline": "Update deadline",
+    "open_goal": "Open goal",
+    "plan_action": "Plan an action",
+    "check_in": "Check in",
+    "review_importance": "Review importance"
   }
 }

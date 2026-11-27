@@ -19,6 +19,11 @@ beforeEach(() => {
     [`${API}/users/u1/actions/due-today`]: [],
     [`${API}/default_values`]: [{ _id: 'd1', title: 'Family', description: 'Family bond' }],
     [`${API}/auth/refresh`]: PROFILE,
+    [`${API}/users/u1/report`]: {
+      metrics: { alignment: 64, follow_through: 0.5 }, inputs_summary: { follow_through: { done: 2, expected: 4 } },
+      insights: { problems: [], top: [{ code: 'GOALS_OVERDUE', severity: 3, entity_ids: ['g1'], params: { count: 1 }, priority: 12 }], wins: [] },
+    },
+    [`${API}/users/u1/reports?limit=1`]: [{ id: 'r1', created_at: '2026-11-20T08:00:00', alignment: 60 }],
   };
   fetch.mockImplementation((url) => (url in routes ? jsonResponse(routes[url]) : jsonResponse({}, { ok: false, status: 404 })));
 });
@@ -98,7 +103,7 @@ describe('axe: screens and dialogs (I-04.21)', () => {
 
   test('report and settings', async () => {
     const { unmount } = await open('/app/report');
-    await screen.findByText(/Report for/);
+    await screen.findByRole('heading', { name: 'Next steps' });
     expect(await axeViolations()).toEqual([]);
     unmount();
     await open('/settings');

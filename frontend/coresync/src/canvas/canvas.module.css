@@ -26,6 +26,8 @@
   right: 0;
   display: flex;
   justify-content: center;
+  justify-content: safe center;   /* long pages (report, goal detail) start at the top and scroll */
+  overflow-y: auto;
   align-items: center;
   flex-direction: column;
   text-align: center;

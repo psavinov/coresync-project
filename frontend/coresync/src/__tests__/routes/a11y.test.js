@@ -23,6 +23,8 @@ beforeEach(() => {
     [`${API}/users/u1/actions/due-today`]: [],
     [`${API}/default_values`]: [],
     [`${API}/auth/refresh`]: PROFILE,
+    [`${API}/users/u1/report`]: { metrics: { alignment: 70, follow_through: null }, insights: { problems: [], top: [], wins: [] } },
+    [`${API}/users/u1/reports?limit=1`]: [],
   };
   fetch.mockImplementation((url) => (url in routes ? jsonResponse(routes[url]) : jsonResponse({}, { ok: false, status: 404 })));
   document.title = 'CoreSync';
@@ -122,14 +124,18 @@ describe('landmarks, headings and skip link per route (I-04.03)', () => {
 
   test('every nav is labelled and dialogs title themselves with a real h2', async () => {
     visit('/app/report');
-    render(<App />);
-    await screen.findByText(/Report for/);
+    const { unmount } = render(<App />);
+    expect(await screen.findByRole('heading', { level: 2, name: 'Summary' })).toBeInTheDocument();   // a page now (I-02.09)
+    expect(screen.queryByRole('dialog')).toBeNull();
     const navs = [...document.querySelectorAll('nav')];
     expect(navs.length).toBeGreaterThan(0);
     navs.forEach((nav) => expect(nav).toHaveAttribute('aria-label'));
-    const dialogTitle = document.getElementById('report-title');
-    expect(dialogTitle.tagName).toBe('H2');
-    expect(screen.getByRole('dialog')).toHaveAttribute('aria-labelledby', 'report-title');
+    unmount();
+    visit('/settings');
+    render(<App />);
+    const dialog = await screen.findByRole('dialog');
+    expect(document.getElementById('settings-title').tagName).toBe('H2');
+    expect(dialog).toHaveAttribute('aria-labelledby', 'settings-title');
   });
 });
 

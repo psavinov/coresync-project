@@ -15,6 +15,8 @@ beforeEach(() => {
     [`${API}/users/u1/actions/due-today`]: [],
     [`${API}/default_values`]: [],
     [`${API}/auth/refresh`]: PROFILE,
+    [`${API}/users/u1/report`]: { metrics: { alignment: 80, follow_through: null }, insights: { problems: [], top: [], wins: [] } },
+    [`${API}/users/u1/reports?limit=1`]: [],
   };
   fetch.mockImplementation((url) => (url in routes ? jsonResponse(routes[url]) : jsonResponse({}, { ok: false, status: 404 })));
 });
@@ -65,11 +67,20 @@ describe('routes (I-04.01)', () => {
     await waitFor(() => expect(window.location.pathname).toMatch(/^\/app\/values\/v\d$/));
   });
 
-  test('/app/report shows the report', async () => {
+  test('/app/report deep-links to the report page; the back button leaves it (I-02.09)', async () => {
     signedIn();
     visit('/app/report');
+    const { unmount } = render(<App />);
+    expect(await screen.findByLabelText('80 out of 100')).toBeInTheDocument();
+    unmount();
+    visit('/app/values');
     render(<App />);
-    expect(await screen.findByText(/Report for/)).toBeInTheDocument();
+    userEvent.click((await screen.findAllByRole('link', { name: 'Report' }))[0]);
+    expect(await screen.findByRole('heading', { name: 'Summary' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/app/report');
+    act(() => window.history.back());
+    await waitFor(() => expect(window.location.pathname).toBe('/app/values'));
+    await waitFor(() => expect(screen.queryByRole('heading', { name: 'Summary' })).toBeNull());
   });
 
   test('/settings shows the settings dialog over the canvas', async () => {

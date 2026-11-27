@@ -1,0 +1,169 @@
+import { memo, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import Alert from 'react-bootstrap/Alert';
+import Spinner from 'react-bootstrap/Spinner';
+import Icon from '../components/common/Icon';
+import { useAuth } from '../context/AuthContext';
+import { useToast } from '../components/feedback/FeedbackProvider';
+import {
+  dismissInsightAPICall, getReportV2APICall, listReportSnapshotsAPICall, restoreInsightAPICall,
+} from '../util/api/report.api';
+import { formatDisplayDate } from '../util/dates';
+import { formatPercent } from '../util/numbers';
+import styles from './ReportPage.module.css';
+
+const WHOLE_INSIGHT = '_';
+const FOLLOW_THROUGH_DAYS = 28;
+
+/** Where an insight's button goes and what it says: the first entity it names, or the values page. */
+export function insightCta(insight) {
+  const first = insight.entity_ids?.[0];
+  const goal = (labelKey) => ({ labelKey, to: first ? `/app/goals/${first}` : '/app/values' });
+  switch (insight.code) {
+    case 'VALUES_WITHOUT_GOALS': return { labelKey: 'cta.add_goal', to: first ? `/app/values/${first}` : '/app/values' };
+    case 'GOALS_WITHOUT_TARGETS': return goal('cta.add_targets');
+    case 'GOALS_OVERDUE': return goal('cta.update_deadline');
+    case 'GOALS_DUE_SOON': return goal('cta.open_goal');
+    case 'GOALS_NO_ACTIONS': return goal('cta.plan_action');
+    case 'GOALS_STALE': return goal('cta.check_in');
+    default: return { labelKey: 'cta.review_importance', to: first ? `/app/values/${first}` : '/app/values' };
+  }
+}
+
+/** "up" / "down" / "same" against the previous snapshot, or null when there is nothing to compare. */
+export function trendOf(score, previous) {
+  if (typeof score !== 'number' || typeof previous?.alignment !== 'number') return null;
+  const delta = score - previous.alignment;
+  return { key: delta > 0 ? 'up' : delta < 0 ? 'down' : 'same', delta: Math.abs(delta), date: previous.created_at };
+}
+
+const TREND_ICON = { up: 'trend-up', down: 'trend-down', same: 'trend-flat' };
+
+function SummaryCard({ report, previous }) {
+  const { t } = useTranslation('report');
+  const score = report.metrics?.alignment;
+  const rate = report.metrics?.follow_through;
+  const counts = report.inputs_summary?.follow_through || {};
+  const trend = trendOf(score, previous);
+  return (
+    <section aria-labelledby="report-summary" className={styles.card}>
+      <h2 id="report-summary" className={styles.cardTitle}>{t('page.summary')}</h2>
+      <div className={styles.metrics}>
+        <div>
+          <h3 className={styles.metricName}>{t('page.score')}</h3>
+          {typeof score === 'number' ? (
+            <>
+              <p className={styles.number} aria-label={t('page.score_value', { score })}>
+                {score}<span className={styles.unit} aria-hidden="true">/100</span>
+              </p>
+              <p className={`${styles.trend} ${trend ? styles[trend.key] : ''}`}>
+                {trend ? (
+                  <><Icon name={TREND_ICON[trend.key]} className="me-1" />
+                    {t(`page.trend_${trend.key}`, { delta: trend.delta, date: formatDisplayDate(trend.date) })}</>
+                ) : t('page.trend_none')}
+              </p>
+            </>
+          ) : <p>{t('page.score_none')}</p>}
+          <p className={styles.help}>{t('page.score_help')}</p>
+        </div>
+        <div>
+          <h3 className={styles.metricName}>{t('page.follow_through')}</h3>
+          {typeof rate === 'number' ? (
+            <>
+              <p className={styles.number}>{formatPercent(rate)}</p>
+              <p className={styles.trend}>{t('page.follow_through_counts', { done: counts.done ?? 0, expected: counts.expected ?? 0 })}</p>
+            </>
+          ) : <p>{t('page.follow_through_none')}</p>}
+          <p className={styles.help}>{t('page.follow_through_help', { days: FOLLOW_THROUGH_DAYS })}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function NextSteps({ insights, onHide }) {
+  const { t } = useTranslation('report');
+  return (
+    <section aria-labelledby="report-next" className={styles.card}>
+      <h2 id="report-next" className={styles.cardTitle}>{t('page.next_steps')}</h2>
+      {insights.length ? (
+        <ol className={styles.steps}>
+          {insights.map((insight) => {
+            const text = t(`code.${insight.code.toLowerCase()}`, { defaultValue: insight.code });
+            const cta = insightCta(insight);
+            return (
+              <li key={insight.code} className={styles.step}>
+                <span className={styles.stepText}>{text}</span>
+                <span className={styles.stepButtons}>
+                  <Link className="btn btn-primary btn-sm" to={cta.to}>{t(cta.labelKey)}</Link>
+                  <button type="button" className="btn btn-link btn-sm" aria-label={t('page.hide_named', { text })}
+                    onClick={() => onHide(insight)}>{t('page.hide')}</button>
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      ) : <p className="m-0">{t('page.next_none')}</p>}
+    </section>
+  );
+}
+
+/**
+ * /app/report (I-02.09, plans/02 §2.5 + §2.8): a page, not a dialog, so the back button and deep links work.
+ * The summary card leads: alignment 0–100 with the trend against the latest snapshot, follow-through over 4 weeks,
+ * and the top 3 next steps, each with a button to fix it and "Hide for 30 days" (I-02.16, Undo restores).
+ * Two columns from 992 px, one below.
+ */
+const ReportPage = memo(function ReportPage() {
+  const { t } = useTranslation('report');
+  const { profile } = useAuth();
+  const toast = useToast();
+  const userId = profile?._id;
+  const tokenRef = useRef(profile?.token);
+  tokenRef.current = profile?.token;
+  const [report, setReport] = useState(null);
+  const [previous, setPrevious] = useState(null);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!userId) return;
+    getReportV2APICall(userId, tokenRef.current, setReport, (err) => setError(err?.message || t('load_failed')));
+    listReportSnapshotsAPICall(userId, 1, tokenRef.current, (list) => setPrevious(Array.isArray(list) ? list[0] || null : null),
+      () => setPrevious(null));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId]);
+
+  const setTop = (update) => setReport((prev) => ({ ...prev, insights: { ...prev.insights, top: update(prev.insights.top) } }));
+
+  const hide = (insight) => {
+    setTop((top) => top.filter((item) => item.code !== insight.code));
+    const putBack = () => setTop((top) => (top.some((i) => i.code === insight.code) ? top : [...top, insight]
+      .sort((a, b) => b.priority - a.priority)));
+    dismissInsightAPICall(userId, insight.code, WHOLE_INSIGHT, tokenRef.current, () => {
+      toast.undoable(t('page.hidden'), (done, fail) => restoreInsightAPICall(userId, insight.code, WHOLE_INSIGHT,
+        tokenRef.current, () => { putBack(); done(); }, fail));
+    }, (err) => { putBack(); toast.error(err, t('page.hide_failed')); });
+  };
+
+  if (error) {
+    return <Alert variant="danger" className="m-3"><Icon name="frown" className="me-2" />{error}</Alert>;
+  }
+  if (!report) {
+    return (
+      <div className="p-4" role="status">
+        <Spinner animation="border" size="sm" className="me-2" aria-hidden="true" />{t('loading')}
+      </div>
+    );
+  }
+  return (
+    <div className={styles.page}>
+      <div className={styles.main}>
+        <SummaryCard report={report} previous={previous} />
+        <NextSteps insights={report.insights?.top || []} onHide={hide} />
+      </div>
+    </div>
+  );
+});
+
+export default ReportPage;

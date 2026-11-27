@@ -36,7 +36,6 @@ function CanvasShell({ settings = false }) {
   const [addRequest, setAddRequest] = useState(null);
   const reportOpen = pathname === '/app/report';
 
-  const onReportOpenChange = useCallback((open) => navigate(open ? '/app/report' : '/app'), [navigate]);
   const closeSettings = useCallback(() => navigate('/app'), [navigate]);
   const toggleSidebar = useCallback((open) => { setSidebarOpen(open); storeSidebarOpen(open); }, []);
   // A fresh object each tap, so tapping "+" twice opens the editor twice.
@@ -59,7 +58,6 @@ function CanvasShell({ settings = false }) {
         routeValueId={valueId}
         routeGoalId={goalId}
         reportOpen={reportOpen}
-        onReportOpenChange={onReportOpenChange}
         addRequest={addRequest}
         grid={routeKey(pathname) === 'values'}
         tree={routeKey(pathname) === 'value'}
