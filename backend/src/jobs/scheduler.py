@@ -22,6 +22,8 @@ PERIODIC_JOBS = [
     (weekly_reports.sync_weekly_report_schedules, {"hour": 2, "minute": 15}),
     (digests.dispatch_digests, {"minute": "*/5"}),          # I-11.08: 08:00 daily / Sunday 18:00 weekly local
     (digests.sync_digest_schedules, {"hour": 2, "minute": 30}),
+    (digests.dispatch_morning_summaries, {"minute": "*"}),  # I-08.21: the user's own HH:MM
+    (digests.sync_morning_summary_schedules, {"hour": 2, "minute": 45}),
     (retention.apply_retention, {"hour": 4, "minute": 0}),       # I-13.12
 ]
 

@@ -27,13 +27,13 @@ KINDS = {"daily": "digest_daily", "weekly": "digest_weekly"}
 DAILY_HOUR, WEEKLY_DAY, WEEKLY_HOUR = 8, 6, 18
 MAX_LINES = 20
 LINES = {
-    "en": {"REMINDER_DUE": "Reminder: {summary}", "REPORT_READY": "Your weekly report is ready",
+    "en": {"REMINDER_DUE": "Reminder: {summary}", "MORNING_SUMMARY": "{summary}", "REPORT_READY": "Your weekly report is ready",
            "ROLE_CHANGED": "Your plan changed to {new}", "NEW_LOGIN": "New login from {device}",
            "PASSWORD_CHANGED": "Your password was changed", "_": "New notification", "_more": "…and {count} more"},
-    "ru": {"REMINDER_DUE": "Напоминание: {summary}", "REPORT_READY": "Ваш еженедельный отчёт готов",
+    "ru": {"REMINDER_DUE": "Напоминание: {summary}", "MORNING_SUMMARY": "{summary}", "REPORT_READY": "Ваш еженедельный отчёт готов",
            "ROLE_CHANGED": "Ваш тариф изменён на {new}", "NEW_LOGIN": "Новый вход: {device}",
            "PASSWORD_CHANGED": "Ваш пароль изменён", "_": "Новое уведомление", "_more": "…и ещё {count}"},
-    "es": {"REMINDER_DUE": "Recordatorio: {summary}", "REPORT_READY": "Tu informe semanal está listo",
+    "es": {"REMINDER_DUE": "Recordatorio: {summary}", "MORNING_SUMMARY": "{summary}", "REPORT_READY": "Tu informe semanal está listo",
            "ROLE_CHANGED": "Tu plan ha cambiado a {new}", "NEW_LOGIN": "Nuevo inicio de sesión desde {device}",
            "PASSWORD_CHANGED": "Tu contraseña ha cambiado", "_": "Nueva notificación", "_more": "…y {count} más"},
 }

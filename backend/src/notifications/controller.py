@@ -77,4 +77,7 @@ def get_notification_preferences(user_id):
 def update_notification_preferences(user_id):
     from notifications import preferences
     from util.http import json_body
-    return json.dumps(preferences.update(get_db(), user_id, json_body()))
+    result = preferences.update(get_db(), user_id, json_body())
+    from notifications import morning
+    morning.sync_user(get_db(), user_id)            # I-08.21: schedule (or drop) the morning summary
+    return json.dumps(result)

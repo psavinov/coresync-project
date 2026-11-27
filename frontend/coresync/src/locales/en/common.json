@@ -107,7 +107,9 @@
       "report_ready": "Your weekly report is ready",
       "role_changed": "Your plan changed to {{new}}",
       "new_login": "New login from {{device}}",
-      "password_changed": "Your password was changed"
+      "password_changed": "Your password was changed",
+      "morning_summary_one": "Today you have {{count}} action",
+      "morning_summary_other": "Today you have {{count}} actions"
     }
   }
 }

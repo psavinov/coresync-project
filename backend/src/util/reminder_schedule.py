@@ -95,9 +95,14 @@ def _skipped(db, action, day, now):
     return db.action_logs.find_one({"action_id": action["_id"], "occurrence_date": day.isoformat()}) is not None
 
 
+def _summarized(db, user_id):
+    from notifications.morning import summary_time
+    return bool(summary_time(db, user_id))
+
+
 def fire(db, row, worker_id, now=None):
     """Send the reminder for a leased row (unless skipped or already checked in) and move it to the next fire.
-    Returns "sent", "duplicate", "skipped", "late" or "removed"."""
+    Returns "sent", "duplicate", "skipped", "summarized", "late" or "removed"."""
     from notifications.service import notify
     now = now or utcnow()
     action = db.actions.find_one({"_id": row["_id"], **ACTIVE})
@@ -109,6 +114,8 @@ def fire(db, row, worker_id, now=None):
     outcome = "skipped"
     if now - row["next_fire_at"] > LATE_AFTER:
         outcome = "late"
+    elif _summarized(db, action["user_id"]):
+        outcome = "summarized"            # I-08.21: the morning summary replaces per-action reminders
     elif not _skipped(db, action, day, now):
         doc = notify(action["user_id"], "reminder.due", "REMINDER_DUE", {"summary": action.get("summary", "")},
                      data={"action_id": action["_id"], "goal_id": action.get("goal_id"),

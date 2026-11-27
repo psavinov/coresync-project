@@ -36,3 +36,29 @@ def dispatch_digests():
 def sync_digest_schedules():
     from notifications.digests import ensure_schedules
     ensure_schedules(_db())
+
+
+# --- morning summary (I-08.21): same per-user schedule pattern ---------------------------------------------------
+
+@job(queue="default", max_retries=3, time_limit_seconds=60)
+def send_morning_summary(user_id, run_at):
+    from notifications.morning import send
+    from util.time_util import utcnow
+    result = send(_db(), user_id, datetime.datetime.fromisoformat(run_at), now=utcnow())
+    return result if isinstance(result, str) else result["_id"]
+
+
+@job(queue="default", max_retries=1, time_limit_seconds=240)
+def dispatch_morning_summaries():
+    from jobs.schedules import dispatch_due, utcnow as now_utc
+    from notifications.morning import KIND, next_run
+    db = _db()
+    return dispatch_due(db, KIND, send_morning_summary,
+                        lambda row, now: next_run(db, row["user_id"], row.get("tz") or "UTC", now)
+                        or now_utc() + datetime.timedelta(days=3650))
+
+
+@job(queue="default", max_retries=1, time_limit_seconds=600)
+def sync_morning_summary_schedules():
+    from notifications.morning import ensure_schedules
+    return ensure_schedules(_db())
