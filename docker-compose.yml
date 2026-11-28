@@ -15,7 +15,7 @@ x-api-env: &api-env
   DEV_MODE: "true"
   SECRET_KEY: ${SECRET_KEY:-local-dev-secret-key-change-me-0123456789abcdef}
   MONGO_URI: mongodb://mongo:27017
-  DATABASE_NAME: ${DATABASE_NAME:-noname_1}
+  DATABASE_NAME: ${DATABASE_NAME:-coresync}
   REDIS_URL: redis://redis:6379/0
   SMTP_HOST: mailpit
   SMTP_PORT: "1025"
