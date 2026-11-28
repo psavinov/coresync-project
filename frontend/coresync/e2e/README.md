@@ -44,6 +44,7 @@ First run only: `npx playwright install chromium`.
 | `planning.spec.js` | catalogue value → goal with a minimum target → repeating action → Done on Today → report counts it |
 | `report.spec.js` | report sections, History and Weekly review for a seeded plan |
 | `notifications.spec.js` | new-login alert in the bell, a second login arrives live over SSE (and by email), Mark all read |
+| `live-today.spec.js` | an action added elsewhere with a reminder due in ~1 min appears on an open Today page (SSE, no reload; ≈ 1–2.5 min: it waits for the minute scheduler) |
 | `preferences.spec.js` | dark theme + Spanish apply at once and come back in a fresh browser after login |
 
 ## Writing tests
@@ -51,5 +52,5 @@ First run only: `npx playwright install chromium`.
 Select by role and accessible name (`getByRole`, `getByLabel`), as a screen-reader user would; editor dialogs
 are named after the text you type, so use `page.getByRole('dialog')` while one is open. Don't sleep: wait for
 the UI (`expect(...).toBeVisible()`) or for the request (`page.waitForResponse`), e.g. for the debounced
-language/theme PATCH. Next in line: Playwright + axe on every route (I-04.22), live Today (I-08.17), screenshots
-per locale (I-01.20).
+language/theme PATCH. Next in line: Playwright + axe on every route (I-04.22), screenshots per locale (I-01.20). Keep the
+Mac awake during a run (`caffeinate -i npm run e2e`): an idle sleep freezes the Docker VM and the scheduler.
