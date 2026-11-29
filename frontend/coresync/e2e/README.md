@@ -35,6 +35,7 @@ First run only: `npx playwright install chromium`.
 | `api(method, path, { token, body })` | any API call; throws on non-2xx |
 | `openApp(page, user)` / `logIn(page, user)` | log in through the header dialog (then open `/app`) |
 | `waitForEmail(to, { subject })`, `firstLink(text, '/verify-email')` | read emails from Mailpit |
+| `expectNoA11yViolations(page, testInfo, name)` (`axe.js`) | axe-core WCAG 2.2 A/AA + best-practice scan; serious/critical fail (soft, so one run lists every page); attaches an HTML table and the raw JSON to the report |
 
 ## Flows
 
@@ -45,6 +46,7 @@ First run only: `npx playwright install chromium`.
 | `report.spec.js` | report sections, History and Weekly review for a seeded plan |
 | `notifications.spec.js` | new-login alert in the bell, a second login arrives live over SSE (and by email), Mark all read |
 | `live-today.spec.js` | an action added elsewhere with a reminder due in ~1 min appears on an open Today page (SSE, no reload; ≈ 1–2.5 min: it waits for the minute scheduler) |
+| `a11y.spec.js` | axe on every route (I-04.22): anonymous pages + log-in/sign-up dialogs, then every app page, the inbox and each settings tab for a seeded user in light and dark |
 | `preferences.spec.js` | dark theme + Spanish apply at once and come back in a fresh browser after login |
 
 ## Writing tests
@@ -52,5 +54,5 @@ First run only: `npx playwright install chromium`.
 Select by role and accessible name (`getByRole`, `getByLabel`), as a screen-reader user would; editor dialogs
 are named after the text you type, so use `page.getByRole('dialog')` while one is open. Don't sleep: wait for
 the UI (`expect(...).toBeVisible()`) or for the request (`page.waitForResponse`), e.g. for the debounced
-language/theme PATCH. Next in line: Playwright + axe on every route (I-04.22), screenshots per locale (I-01.20). Keep the
+language/theme PATCH. New pages or dialogs: add them to `a11y.spec.js` (`npm run e2e:report` shows each scan under its test's attachments). Next in line: screenshots per locale (I-01.20). Keep the
 Mac awake during a run (`caffeinate -i npm run e2e`): an idle sleep freezes the Docker VM and the scheduler.

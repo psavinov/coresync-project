@@ -81,7 +81,7 @@
     "next_steps": "Next steps",
     "next_none": "Nothing to fix right now. Nice work!",
     "hide": "Hide for 30 days",
-    "hide_named": "Hide \"{{text}}\" for 30 days",
+    "hide_named": "Hide for 30 days: \"{{text}}\"",
     "hidden": "Hidden for 30 days.",
     "hide_failed": "We couldn't hide that. Please try again."
   },

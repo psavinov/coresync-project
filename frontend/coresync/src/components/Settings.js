@@ -123,7 +123,7 @@ function Settings ({setOpenSettings}) {
                 variant="pills"
                 justify
                 >
-                  <Tab className="text-black" eventKey="general" title={t('tabs.general')}>
+                  <Tab eventKey="general" title={t('tabs.general')}>
                     <div className="mb-3">
                         <label htmlFor="username" className="form-label">{t('general.name')}</label>
                         <input id="username" type="text" className="form-control" placeholder={t('general.name')} value={updatedProfile.name || ''} onChange={(event) => setUpdatedProfile({
@@ -178,7 +178,7 @@ function Settings ({setOpenSettings}) {
                         </Form.Text>
                     </div>
                   </Tab>
-                  <Tab className="text-black text-justify" eventKey="social" title={t('tabs.social')}>
+                  <Tab className="text-justify" eventKey="social" title={t('tabs.social')}>
                     <Form.Group className="mb-3" controlId="genderSelector">
                       <Form.Label>{t('social.gender')}</Form.Label>
                       <Form.Select value={updatedProfile.gender || ""} onChange={(event) => setUpdatedProfile({

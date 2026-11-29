@@ -21,7 +21,8 @@ export default function LanguageSelector({ className = '', variant = 'link', onC
   // `language`, not `resolvedLanguage`: the latter stays "en" while a translation is still missing.
   const base = String(i18n.language || '').split('-')[0];
   const current = i18n.language === PSEUDO_LANGUAGE ? PSEUDO_LANGUAGE : (LANGUAGES.includes(base) ? base : 'en');
-  const label = t('language.label', { name: LANGUAGE_NAMES[current] });
+  const code = current.toUpperCase();   // in the DOM, not CSS: the name must contain the visible text (WCAG 2.5.3)
+  const label = t('language.label', { name: LANGUAGE_NAMES[current], code });
 
   const choose = (lang) => {
     setLanguage(lang);
@@ -32,7 +33,7 @@ export default function LanguageSelector({ className = '', variant = 'link', onC
   return (
     <Dropdown className={className} align="end">
       <Dropdown.Toggle variant={variant} className="cs-language-toggle p-0 border-0" aria-label={label} title={label}>
-        <Icon name="globe" /><span className="ms-1 text-uppercase" aria-hidden="true">{current}</span>
+        <Icon name="globe" /><span className="ms-1" aria-hidden="true">{code}</span>
       </Dropdown.Toggle>
       <Dropdown.Menu>
         {SELECTABLE_LANGUAGES.map((lang) => (

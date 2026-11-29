@@ -128,6 +128,41 @@
 [data-bs-theme="dark"] .btn-danger { --bs-btn-bg: var(--cs-danger); --bs-btn-border-color: var(--cs-danger); }
 [data-bs-theme="dark"] .btn-info { --bs-btn-bg: var(--cs-info); --bs-btn-border-color: var(--cs-info); }
 
+/* Outline secondary/danger and link buttons inside alerts follow the tokens in both themes: Bootstrap's grey
+   #6C757D and its dark-mode reds miss 4.5:1 on our surfaces (I-04.22 axe color-contrast). */
+.btn-outline-secondary {
+  --bs-btn-color: var(--cs-text-muted);
+  --bs-btn-border-color: var(--cs-border-strong);
+  --bs-btn-hover-color: var(--cs-text);
+  --bs-btn-hover-bg: var(--cs-surface-2);
+  --bs-btn-hover-border-color: var(--cs-border-strong);
+  --bs-btn-active-color: var(--cs-text);
+  --bs-btn-active-bg: var(--cs-surface-2);
+  --bs-btn-active-border-color: var(--cs-text-muted);
+  --bs-btn-disabled-color: var(--cs-text-muted);
+  --bs-btn-disabled-border-color: var(--cs-border-strong);
+}
+
+[data-bs-theme="dark"] .btn-outline-danger {
+  --bs-btn-color: var(--cs-danger);
+  --bs-btn-border-color: var(--cs-danger);
+  --bs-btn-hover-color: var(--cs-on-primary);
+  --bs-btn-hover-bg: var(--cs-danger);
+  --bs-btn-hover-border-color: var(--cs-danger);
+  --bs-btn-active-color: var(--cs-on-primary);
+  --bs-btn-active-bg: var(--cs-danger);
+  --bs-btn-active-border-color: var(--cs-danger);
+  --bs-btn-disabled-color: var(--cs-danger);
+  --bs-btn-disabled-border-color: var(--cs-danger);
+}
+
+.alert .btn-link {
+  --bs-btn-color: var(--bs-alert-link-color);
+  --bs-btn-hover-color: var(--bs-alert-link-color);
+  --bs-btn-active-color: var(--bs-alert-link-color);
+  font-weight: 700;
+}
+
 [data-bs-theme="dark"] .text-bg-primary,
 [data-bs-theme="dark"] .bg-primary {
   color: var(--cs-on-primary) !important;

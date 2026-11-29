@@ -7,8 +7,8 @@ import App from '../../App';
 describe('LanguageSelector (I-01.04)', () => {
   test('announced as "Language: English" with the ISO code visible; options in their own language, no flags', () => {
     render(<LanguageSelector />);
-    const toggle = screen.getByRole('button', { name: 'Language: English' });
-    expect(toggle).toHaveTextContent('en');
+    const toggle = screen.getByRole('button', { name: 'Language: English, EN' });
+    expect(toggle).toHaveTextContent('EN');
     userEvent.click(toggle);
     const options = screen.getAllByRole('menuitemradio');
     expect(options.map((o) => o.textContent)).toEqual(['English', 'Русский', 'Español']);
@@ -20,10 +20,10 @@ describe('LanguageSelector (I-01.04)', () => {
   test('choosing a language switches without reload, sets <html lang> and survives a reload', async () => {
     const onChange = vi.fn();
     render(<LanguageSelector onChange={onChange} />);
-    userEvent.click(screen.getByRole('button', { name: 'Language: English' }));
+    userEvent.click(screen.getByRole('button', { name: 'Language: English, EN' }));
     await act(async () => { userEvent.click(screen.getByRole('menuitemradio', { name: 'Русский' })); });
     await waitFor(() => expect(document.documentElement.lang).toBe('ru'));
-    expect(screen.getByRole('button', { name: 'Язык: Русский' })).toHaveTextContent('ru');
+    expect(screen.getByRole('button', { name: 'Язык: Русский, RU' })).toHaveTextContent('RU');
     expect(localStorage.getItem(LANG_KEY)).toBe('ru');
     expect(onChange).toHaveBeenCalledWith('ru');
     // "Reload": a fresh detection with the browser saying English still picks the stored choice.
@@ -32,7 +32,7 @@ describe('LanguageSelector (I-01.04)', () => {
 
   test('keyboard: Enter opens the menu, arrows move, Enter picks', async () => {
     render(<LanguageSelector />);
-    const toggle = screen.getByRole('button', { name: 'Language: English' });
+    const toggle = screen.getByRole('button', { name: 'Language: English, EN' });
     toggle.focus();
     userEvent.keyboard('{Enter}');
     await screen.findAllByRole('menuitemradio');
@@ -46,6 +46,6 @@ describe('LanguageSelector (I-01.04)', () => {
 
   test('the header shows it on the landing page and in the app', async () => {
     render(<App />);
-    expect(await screen.findByRole('button', { name: 'Language: English' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Language: English, EN' })).toBeInTheDocument();
   });
 });

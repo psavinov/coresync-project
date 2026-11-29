@@ -29,7 +29,7 @@ describe('account language sync (I-01.06)', () => {
     localStorage.setItem(LANG_KEY, 'es');
     await act(async () => { await i18n.changeLanguage('es'); });
     renderSelector();
-    expect(screen.getByRole('button', { name: 'Idioma: Español' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Idioma: Español, ES' })).toBeInTheDocument();
     await pick('Русский');
     act(() => vi.advanceTimersByTime(LANGUAGE_PATCH_DEBOUNCE_MS * 2));
     expect(auth.updateProfile).not.toHaveBeenCalled();

@@ -54,7 +54,7 @@
     "sync_failed": "Couldn't save to your account. It applies on this device."
   },
   "language": {
-    "label": "Language: {{name}}",
+    "label": "Language: {{name}}, {{code}}",
     "save_failed": "We couldn't save your language to your account. It applies on this device.",
     "en": "English",
     "ru": "Русский",

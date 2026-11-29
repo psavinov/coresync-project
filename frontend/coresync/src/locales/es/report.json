@@ -88,7 +88,7 @@
     "next_steps": "Próximos pasos",
     "next_none": "No hay nada que corregir ahora mismo. ¡Buen trabajo!",
     "hide": "Ocultar 30 días",
-    "hide_named": "Ocultar «{{text}}» durante 30 días",
+    "hide_named": "Ocultar 30 días: «{{text}}»",
     "hidden": "Oculto durante 30 días.",
     "hide_failed": "No pudimos ocultarlo. Inténtalo de nuevo."
   },

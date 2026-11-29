@@ -110,7 +110,7 @@ describe('ReportPage (I-02.09)', () => {
     reportApi.dismissInsightAPICall.mockImplementation((u, code, id, tk, ok) => ok({}));
     reportApi.restoreInsightAPICall.mockImplementation((u, code, id, tk, ok) => ok({}));
     renderPage();
-    userEvent.click(screen.getByRole('button', { name: 'Hide "Some goals are past their deadline." for 30 days' }));
+    userEvent.click(screen.getByRole('button', { name: 'Hide for 30 days: "Some goals are past their deadline."' }));
     expect(reportApi.dismissInsightAPICall).toHaveBeenCalledWith('u1', 'GOALS_OVERDUE', '_', PROFILE.token, expect.any(Function), expect.any(Function));
     expect(screen.queryByText('Some goals are past their deadline.')).toBeNull();
     userEvent.click(await screen.findByRole('button', { name: 'Undo' }));
@@ -120,7 +120,7 @@ describe('ReportPage (I-02.09)', () => {
   test('a failed hide puts the insight back and shows an error', async () => {
     reportApi.dismissInsightAPICall.mockImplementation((u, code, id, tk, ok, err) => err({}));
     renderPage();
-    userEvent.click(screen.getByRole('button', { name: /^Hide "Some values/ }));
+    userEvent.click(screen.getByRole('button', { name: /^Hide for 30 days: "Some values/ }));
     expect(await screen.findByText("We couldn't hide that. Please try again.")).toBeInTheDocument();
     expect(screen.getByText('Some values have no goals yet.')).toBeInTheDocument();
   });
@@ -196,7 +196,7 @@ describe('ReportPage (I-02.09)', () => {
     reportApi.restoreInsightAPICall.mockImplementation((u, code, id, tk, ok) => ok({}));
     renderPage();
     const region = () => within(screen.getByRole('region', { name: 'Goal health' }));
-    userEvent.click(region().getByRole('button', { name: 'Hide "Read more: no actions planned" for 30 days' }));
+    userEvent.click(region().getByRole('button', { name: 'Hide for 30 days: "Read more: no actions planned"' }));
     expect(reportApi.dismissInsightAPICall).toHaveBeenCalledWith('u1', 'GOALS_NO_ACTIONS', 'g3', PROFILE.token, expect.any(Function), expect.any(Function));
     expect(region().queryByText(/no actions planned/)).toBeNull();
     userEvent.click(await screen.findByRole('button', { name: 'Undo' }));
