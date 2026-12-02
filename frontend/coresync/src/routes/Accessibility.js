@@ -3,7 +3,7 @@ import { formatDisplayDate } from '../util/dates';
 import styles from './Accessibility.module.css';
 
 export const A11Y_EMAIL = 'accessibility@coresync.me';
-const REVIEWED = '2026-11-27';
+const REVIEWED = '2026-12-02';
 const DONE = ['keyboard', 'screen_readers', 'colour', 'motion', 'zoom', 'forms'];
 const LIMITS = ['audit', 'dates'];
 
