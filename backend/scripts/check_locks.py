@@ -4,7 +4,9 @@ import re
 import sys
 from pathlib import Path
 
-PAIRS = (("requirements.txt", "requirements.lock"), ("requirements-dev.txt", "requirements-dev.lock"))
+PAIRS = (("requirements.txt", "requirements.lock"), ("requirements-dev.txt", "requirements-dev.lock"),
+         ("requirements-embeddings.txt", "requirements-embeddings.lock"))   # worker image, I-03.18
+OPTIONAL = {"requirements-embeddings.txt"}   # only checked where it exists
 PIN = re.compile(r"^([A-Za-z0-9_.\-]+)(?:\[[^\]]*\])?==(\S+)")
 
 
@@ -24,6 +26,8 @@ def pins(path):
 def problems(root):
     found = []
     for req, lock in PAIRS:
+        if req in OPTIONAL and not (root / req).exists():
+            continue
         lock_path = root / lock
         if not lock_path.exists():
             found.append(f"{lock} is missing")

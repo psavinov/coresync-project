@@ -20,7 +20,8 @@ from suggestions.models import LANGUAGES, validate_catalogue
 from util.time_util import utcnow
 
 COLLECTIONS = {"values": "value_templates", "goals": "goal_templates", "actions": "action_templates"}
-MANAGED = {"_id", "version", "updated_at", "popularity", "acceptance", "active"}   # popularity job: I-03.10
+MANAGED = {"_id", "version", "updated_at", "popularity", "acceptance", "active",   # popularity job: I-03.10
+           "embedding"}                                                          # embeddings job: I-03.18
 
 
 def _content(template):

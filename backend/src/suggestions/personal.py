@@ -2,7 +2,8 @@
 
 * Goals for a value: the value's `template_key`, or, for a custom value, the value templates whose words overlap
   the value's title in any language (titles, keywords, descriptions and their goal titles; a light stemmer
-  folds "running" onto "run"). Embeddings may replace the mapping later (I-03.18).
+  folds "running" onto "run"). With embeddings on (I-03.18) the worker stores the nearest templates by meaning
+  on the value (`embedding_map`); a fresh map is used first and keywords stay the fallback.
 * Goals the user already has are left out: same `template_id`, or a title that is nearly the same.
 * Actions for a goal: the goal's `template_id`, else the goal templates of the goal's value; the requested
   target level first. Actions the user already has under that goal are left out the same way.
@@ -10,7 +11,7 @@
 import difflib
 import re
 
-from suggestions import repository
+from suggestions import embeddings, repository
 from suggestions.events import dismissed_by
 from suggestions.ranking import rank
 from util.archive import ACTIVE
@@ -127,6 +128,9 @@ def value_keys_for(db, value):
     """(keys, how): the template keys a user value stands for and whether they were linked or mapped."""
     if value.get("template_key"):
         return [value["template_key"]], "template"
+    mapped = embeddings.mapped_keys(value)
+    if mapped:
+        return mapped, "embeddings"
     _, value_templates = repository.active_templates(db, "value_templates")
     _, goal_templates = repository.active_templates(db, "goal_templates")
     return map_custom_value(value.get("title"), value_templates, goal_templates), "keywords"

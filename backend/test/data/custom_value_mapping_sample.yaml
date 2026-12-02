@@ -1,0 +1,104 @@
+# Labelled sample for custom-value mapping (I-03.18): titles people might type for their own value, and the value
+# templates that count as a right answer. A mapping is a hit when any of its top-3 keys is in `expect`; "top-1"
+# counts only the first key. Written to include wording with no keyword overlap with the catalogue (synonyms,
+# phrases, other languages), which is what embeddings are for. Run:
+#   python backend/scripts/eval_custom_value_mapping.py   (needs the worker's embeddings packages and model)
+- {lang: en, title: Being fit, expect: [health, strength, energy]}
+- {lang: en, title: Staying in shape, expect: [health, strength, energy]}
+- {lang: en, title: Inner peace, expect: [peace, serenity, calm, mindfulness]}
+- {lang: en, title: Quality time with my kids, expect: [family, love, connection]}
+- {lang: en, title: Being a good parent, expect: [family, responsibility, love]}
+- {lang: en, title: My marriage, expect: [love, partnership, intimacy, family]}
+- {lang: en, title: Saving money, expect: [security, financial-freedom, stability, prosperity]}
+- {lang: en, title: Getting out of debt, expect: [financial-freedom, security, stability]}
+- {lang: en, title: Early retirement, expect: [financial-freedom, wealth, security]}
+- {lang: en, title: Seeing the world, expect: [travel, adventure, exploration]}
+- {lang: en, title: Wanderlust, expect: [travel, adventure, exploration]}
+- {lang: en, title: Making art, expect: [creativity, originality, passion]}
+- {lang: en, title: Writing my novel, expect: [creativity, originality, achievement]}
+- {lang: en, title: Lifelong curiosity, expect: [learning, knowledge, exploration, open-mindedness]}
+- {lang: en, title: Reading more books, expect: [learning, knowledge, wisdom]}
+- {lang: en, title: Helping others, expect: [service, kindness, generosity, contribution, compassion]}
+- {lang: en, title: Volunteering, expect: [service, contribution, community, generosity]}
+- {lang: en, title: Giving back, expect: [contribution, generosity, philanthropy, service]}
+- {lang: en, title: Protecting the planet, expect: [sustainability, nature]}
+- {lang: en, title: Being outdoors, expect: [nature, adventure, exploration]}
+- {lang: en, title: Telling the truth, expect: [honesty, integrity, authenticity]}
+- {lang: en, title: Keeping my word, expect: [integrity, dependability, commitment, trust, honesty]}
+- {lang: en, title: Being myself, expect: [authenticity, independence, self-awareness]}
+- {lang: en, title: Getting promoted, expect: [success, achievement, ambition, recognition]}
+- {lang: en, title: Building my own business, expect: [entrepreneurship, independence, ambition]}
+- {lang: en, title: Mastering my craft, expect: [expertise, quality, dedication, learning]}
+- {lang: en, title: Leading my team, expect: [leadership, teamwork, influence]}
+- {lang: en, title: Not giving up, expect: [persistence, resilience, determination]}
+- {lang: en, title: Bouncing back, expect: [resilience, persistence, hope]}
+- {lang: en, title: Sleep well, expect: [health, energy, relaxation, balance]}
+- {lang: en, title: Less stress, expect: [calm, relaxation, peace, balance, serenity]}
+- {lang: en, title: Thankfulness, expect: [gratitude, appreciation]}
+- {lang: en, title: My church, expect: [faith, spirituality, community]}
+- {lang: en, title: Prayer, expect: [faith, spirituality]}
+- {lang: en, title: Laughing a lot, expect: [fun, joy, happiness, enjoyment]}
+- {lang: en, title: Having close friends, expect: [friendship, connection, belonging, loyalty]}
+- {lang: en, title: Fairness for everyone, expect: [justice, equality, ethics]}
+- {lang: en, title: Mentoring young people, expect: [guidance, teaching, contribution, leadership]}
+- {lang: en, title: Living with less, expect: [simplicity, balance, sustainability]}
+- {lang: en, title: Being on time, expect: [dependability, professionalism, discipline, organization, respect]}
+- {lang: ru, title: Здоровый образ жизни, expect: [health, energy, discipline, balance]}
+- {lang: ru, title: Спорт, expect: [health, strength, energy, discipline]}
+- {lang: ru, title: Душевное спокойствие, expect: [peace, serenity, calm, mindfulness]}
+- {lang: ru, title: Время с детьми, expect: [family, love, connection]}
+- {lang: ru, title: Моя семья, expect: [family, love]}
+- {lang: ru, title: Брак, expect: [love, partnership, intimacy, family]}
+- {lang: ru, title: Накопления, expect: [security, financial-freedom, stability, prosperity]}
+- {lang: ru, title: Жизнь без долгов, expect: [financial-freedom, security, stability]}
+- {lang: ru, title: Путешествия по миру, expect: [travel, adventure, exploration]}
+- {lang: ru, title: Рисование, expect: [creativity, originality, passion]}
+- {lang: ru, title: Чтение книг, expect: [learning, knowledge, wisdom]}
+- {lang: ru, title: Помогать людям, expect: [service, kindness, generosity, contribution, compassion]}
+- {lang: ru, title: Волонтёрство, expect: [service, contribution, community, generosity]}
+- {lang: ru, title: Забота о природе, expect: [sustainability, nature]}
+- {lang: ru, title: Правдивость, expect: [honesty, integrity, authenticity]}
+- {lang: ru, title: Держать слово, expect: [integrity, dependability, commitment, trust, honesty]}
+- {lang: ru, title: Быть собой, expect: [authenticity, independence, self-awareness]}
+- {lang: ru, title: Карьерный рост, expect: [success, achievement, ambition, growth]}
+- {lang: ru, title: Своё дело, expect: [entrepreneurship, independence, ambition]}
+- {lang: ru, title: Мастерство в профессии, expect: [expertise, quality, professionalism, dedication]}
+- {lang: ru, title: Не сдаваться, expect: [persistence, resilience, determination]}
+- {lang: ru, title: Меньше стресса, expect: [calm, relaxation, peace, balance, serenity]}
+- {lang: ru, title: Благодарность, expect: [gratitude, appreciation]}
+- {lang: ru, title: Вера в Бога, expect: [faith, spirituality]}
+- {lang: ru, title: Веселье и смех, expect: [fun, joy, happiness, enjoyment]}
+- {lang: ru, title: Настоящие друзья, expect: [friendship, connection, loyalty, trust]}
+- {lang: ru, title: Справедливость, expect: [justice, equality, ethics]}
+- {lang: ru, title: Наставничество, expect: [guidance, teaching, leadership, contribution]}
+- {lang: ru, title: Простая жизнь, expect: [simplicity, balance]}
+- {lang: ru, title: Пунктуальность, expect: [dependability, professionalism, discipline, organization]}
+- {lang: es, title: Estar en forma, expect: [health, strength, energy]}
+- {lang: es, title: Hacer ejercicio, expect: [health, strength, energy, discipline]}
+- {lang: es, title: Paz interior, expect: [peace, serenity, calm, mindfulness]}
+- {lang: es, title: Tiempo con mis hijos, expect: [family, love, connection]}
+- {lang: es, title: Ser buen padre, expect: [family, responsibility, love]}
+- {lang: es, title: Mi pareja, expect: [love, partnership, intimacy]}
+- {lang: es, title: Ahorrar dinero, expect: [security, financial-freedom, stability, prosperity]}
+- {lang: es, title: Salir de deudas, expect: [financial-freedom, security, stability]}
+- {lang: es, title: Conocer el mundo, expect: [travel, adventure, exploration]}
+- {lang: es, title: Pintar, expect: [creativity, originality, passion]}
+- {lang: es, title: Leer más, expect: [learning, knowledge, wisdom]}
+- {lang: es, title: Ayudar a los demás, expect: [service, kindness, generosity, contribution, compassion]}
+- {lang: es, title: Voluntariado, expect: [service, contribution, community, generosity]}
+- {lang: es, title: Cuidar el planeta, expect: [sustainability, nature]}
+- {lang: es, title: Decir la verdad, expect: [honesty, integrity, authenticity]}
+- {lang: es, title: Cumplir mi palabra, expect: [integrity, dependability, commitment, trust, honesty]}
+- {lang: es, title: Ser yo mismo, expect: [authenticity, independence, self-awareness]}
+- {lang: es, title: Ascender en el trabajo, expect: [success, achievement, ambition, recognition]}
+- {lang: es, title: Tener mi propio negocio, expect: [entrepreneurship, independence, ambition]}
+- {lang: es, title: No rendirme, expect: [persistence, resilience, determination]}
+- {lang: es, title: Menos estrés, expect: [calm, relaxation, peace, balance, serenity]}
+- {lang: es, title: Dar las gracias, expect: [gratitude, appreciation]}
+- {lang: es, title: Mi fe, expect: [faith, spirituality]}
+- {lang: es, title: Reír mucho, expect: [fun, joy, happiness, enjoyment]}
+- {lang: es, title: Amigos de verdad, expect: [friendship, connection, loyalty, trust]}
+- {lang: es, title: Un mundo justo, expect: [justice, equality, ethics]}
+- {lang: es, title: Enseñar a otros, expect: [teaching, guidance, contribution]}
+- {lang: es, title: Vivir con sencillez, expect: [simplicity, balance]}
+- {lang: es, title: Ser puntual, expect: [dependability, professionalism, discipline, organization, respect]}

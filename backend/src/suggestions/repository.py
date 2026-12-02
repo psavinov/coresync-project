@@ -26,7 +26,8 @@ def active_templates(db, collection="value_templates"):
         cached = _cache.get((id(db), collection))
         if cached and cached[0] == version:
             return version, cached[1]
-    docs = list(db[collection].find({"active": True}).sort("_id", 1))
+    # Template vectors (I-03.18) are for the worker only: keep them out of the API's cache.
+    docs = list(db[collection].find({"active": True}, {"embedding": 0}).sort("_id", 1))
     with _lock:
         _cache[(id(db), collection)] = (version, docs)
     return version, docs

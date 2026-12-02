@@ -1,0 +1,8 @@
+# Worker-only extras for local embeddings (I-03.18): installed into the `worker` image target on top of
+# requirements.txt, never into the API image or the test venv. CPU-only torch from PyTorch's own index (the PyPI
+# wheel pulls in several GB of CUDA libraries). Lock: `make lock-embeddings` (compiled in a linux
+# container, constrained to requirements.lock so the shared packages keep their versions) → requirements-embeddings.lock.
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+transformers==5.25.1

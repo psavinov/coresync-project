@@ -12,7 +12,7 @@ PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock e2e image-scan zap
+.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap
 
 check: lockfiles backend frontend security budget
 	@echo "✔ make check passed"
@@ -61,6 +61,11 @@ budget:
 lock:
 	cd backend && .venv/bin/python -m piptools compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements.lock requirements.txt
 	cd backend && .venv/bin/python -m piptools compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements-dev.lock requirements-dev.txt
+
+# I-03.18: the worker image's lock (requirements.txt + CPU torch + transformers). Linux wheels, so it is compiled in
+# a python:3.12-slim container (backend/scripts/lock_embeddings.sh).
+lock-embeddings:
+	docker run --rm -v "$(CURDIR)/backend:/w" -w /w python:3.12-slim sh scripts/lock_embeddings.sh
 
 # I-04.26: Lighthouse on the production preview (needs local Chrome; not part of `make check`).
 lighthouse:

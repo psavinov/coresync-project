@@ -27,6 +27,7 @@ PERIODIC_JOBS = [
     (digests.sync_morning_summary_schedules, {"hour": 2, "minute": 45}),
     (retention.apply_retention, {"hour": 4, "minute": 0}),       # I-13.12
     (suggestions.update_suggestion_popularity, {"hour": 3, "minute": 45}),   # I-03.10
+    (suggestions.refresh_suggestion_embeddings, {"minute": 20}),   # I-03.18: hourly; no-op unless embeddings are on
 ]
 
 

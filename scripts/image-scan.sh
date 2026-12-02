@@ -2,7 +2,7 @@
 # Image scan + SBOM for the release images (plans/11 I-12.17, plans/12 §12.2 Build). Needs Docker only:
 # Trivy and syft run from their pinned images against the local Docker daemon.
 #
-#   scripts/image-scan.sh            build coresync-api + coresync-web, then scan them
+#   scripts/image-scan.sh            build coresync-api, coresync-worker, coresync-web, then scan them
 #   SKIP_BUILD=1 scripts/image-scan.sh               scan the images as they are
 #   IMAGES="coresync-api" scripts/image-scan.sh       scan a subset
 #
@@ -16,12 +16,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 TRIVY_IMAGE=${TRIVY_IMAGE:-aquasec/trivy:0.77.0}
 SYFT_IMAGE=${SYFT_IMAGE:-anchore/syft:v1.57.2}
-IMAGES=${IMAGES:-coresync-api:${IMAGE_TAG:-latest} coresync-web:${IMAGE_TAG:-latest}}
+IMAGES=${IMAGES:-coresync-api:${IMAGE_TAG:-latest} coresync-worker:${IMAGE_TAG:-latest} coresync-web:${IMAGE_TAG:-latest}}
 OUT=build/security
 mkdir -p "$OUT"
 
 if [ "${SKIP_BUILD:-0}" != 1 ]; then
-  docker compose --profile web build api web
+  docker compose --profile web build api worker web
 fi
 
 SOCK=/var/run/docker.sock

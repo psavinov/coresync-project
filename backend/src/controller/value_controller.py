@@ -13,6 +13,7 @@ from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.archive import ACTIVE, archive_value, list_query, restore_group
 from util.change_log import record_changes, record_lifecycle
+from jobs.suggestions import request_value_mapping
 from suggestions.links import template_problem
 from util.http import create_body, error, json_body, not_found
 from util.json_util import custom_json_util
@@ -78,6 +79,8 @@ def create_value(user_id):
 
     get_db().values.insert_one(value_bson)
     track("value_created", {"value_id": value.id, "from_template": not value.custom}, user_id=user_id)
+    if not value.template_key:
+        request_value_mapping(user_id, value.id)                          # I-03.18: embeddings, worker side
 
     return value.to_json()
 
@@ -98,6 +101,8 @@ def update_value(user_id, value_id):
         return not_found("Value")
     record_changes(get_db(), user_id, "value", value_id, before, update)   # I-02.23
     updated_value = {**before, **update}
+    if "title" in update and not updated_value.get("template_key"):
+        request_value_mapping(user_id, value_id)                          # I-03.18
 
     return Value(**updated_value).to_json()
 

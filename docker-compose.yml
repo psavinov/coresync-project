@@ -8,7 +8,7 @@
 #        API http://localhost:8000 · Mailpit UI http://localhost:8025 (SMTP :1025)
 #        MongoDB localhost:27017 · Redis localhost:6379 · SPA (profile web) http://localhost:8080
 # Day-to-day frontend work still uses `npm start` on :3000 against this API. Full guide: docs/local-development.md.
-# Images are coresync-api / coresync-web tagged ${IMAGE_TAG:-latest}: deploy or roll back by tag (docs/runbooks/deploy-rollback.md).
+# Images are coresync-api / coresync-worker / coresync-web tagged ${IMAGE_TAG:-latest}: deploy or roll back by tag (docs/runbooks/deploy-rollback.md).
 # Profiles: web (SPA image), mail (GreenMail bounce mailbox), monitoring (Prometheus :9090 + Grafana :3001, I-12.13),
 #           proxy (HTTPS + HTTP/2 reverse proxy on :8443, I-08.19), postfix (Postfix + OpenDKIM on :2525, I-11.14).
 # Still to come: minio (I-05.11).
@@ -42,6 +42,8 @@ x-api-env: &api-env
   RATELIMIT_ENABLED: ${RATELIMIT_ENABLED:-true}
   # GET /metrics on api/events, :9191 on the worker (I-12.13); scraped by the `monitoring` profile.
   METRICS_ENABLED: ${METRICS_ENABLED:-true}
+  # I-03.18: the API asks the worker to map custom values by meaning; only the worker image has the model.
+  SUGGESTIONS_EMBEDDINGS: ${SUGGESTIONS_EMBEDDINGS:-on}
 
 services:
   mongo:
@@ -145,9 +147,10 @@ services:
       api: {condition: service_started}
 
   # Background jobs (I-12.08): queued jobs + periodic scheduler.
+  # Own image (I-03.18): the API image plus CPU torch, transformers and the embeddings model (~1.5 GB, offline).
   worker:
-    image: coresync-api:${IMAGE_TAG:-latest}
-    build: ./backend
+    image: coresync-worker:${IMAGE_TAG:-latest}
+    build: {context: ./backend, target: worker}
     environment: *api-env
     command: ["dramatiq", "jobs.registry", "--processes", "1", "--threads", "4"]
     healthcheck: &queue-health        # the image probes HTTP /health/live, but workers serve no HTTP: check Redis instead
