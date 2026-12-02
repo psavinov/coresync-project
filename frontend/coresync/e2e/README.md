@@ -66,7 +66,9 @@ Mac awake during a run (`caffeinate -i npm run e2e`): an idle sleep freezes the 
 
 - `npm run test:layout`: 375 px walk in en-XA, ru, es; fails on any element or text past the right edge.
   Screenshots of every screen: `e2e/.results-visual/<test>/<screen>.png`.
-- `npm run test:visual`: compares landing, values, value, goal editor, report and settings (en, ru, es × 375, 1280)
-  with `e2e/visual/__screenshots__/`. Email inputs, iframes and `<time>` are masked.
+- `npm run test:visual`: compares landing, values, value, goal editor, report and settings (en, ru, es × 375, 1280
+  × light, dark; dark projects are `<lang>-<width>-dark`) with `e2e/visual/__screenshots__/`, and runs axe
+  `color-contrast` on each screen (0 violations of any impact; I-09.23). Email inputs, iframes and `<time>` are masked.
 - `npm run test:visual:update`: accept intentional changes, then review the PNG diff in git before committing.
+  It only rewrites shots that fail the 1% tolerance; use `--update-snapshots=all` after a small, intentional colour change.
   Baselines are rendered on macOS Chrome; other OSes render fonts slightly differently, so regenerate there.

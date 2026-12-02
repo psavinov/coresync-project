@@ -48,8 +48,8 @@ async function check(page, testInfo, name) {
 }
 
 test.beforeEach(({}, testInfo) => {
-  const { lang, width } = testInfo.project.metadata;
-  test.skip(width !== 375 || lang === 'en', 'layout walk: 375 px, long languages only');
+  const { lang, width, theme } = testInfo.project.metadata;
+  test.skip(width !== 375 || lang === 'en' || theme !== 'light', 'layout walk: 375 px, long languages, light theme only');
 });
 
 test('anonymous pages', async ({ page }, testInfo) => {

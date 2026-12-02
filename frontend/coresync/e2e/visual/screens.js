@@ -26,10 +26,10 @@ export async function logInAnyWidth(page, user) {
   await expect(dialog).toBeHidden();
 }
 
-/** A user with one value, goal and done check-in, logged in, with the UI in `lang`. */
-export async function signedInAs(page, lang, tag, { verified = false } = {}) {
+/** A user with one value, goal and done check-in, logged in, with the UI in `lang` (and the account `theme`). */
+export async function signedInAs(page, lang, tag, { verified = false, theme } = {}) {
   const accountLang = lang === 'en-XA' ? 'en' : lang;
-  const user = await createUser({ tag, language: accountLang, name: 'Alex Morgan' });
+  const user = await createUser({ tag, language: accountLang, name: 'Alex Morgan', theme });
   if (verified) {   // no "confirm your email" banner (it shows the unique address)
     const mail = await waitForEmail(user.email);
     const token = new URL(firstLink(mail.text, '/verify-email')).searchParams.get('token');

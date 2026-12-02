@@ -1,13 +1,15 @@
 // Layout + visual suite per locale (I-01.19, I-01.20). Same isolated compose stack as `npm run e2e`, but the SPA is
-// built with VITE_PSEUDO=1 so the pseudo-locale en-XA can be chosen. One project per language × viewport.
-//   npm run test:layout          overflow check at 375 px (en-XA, ru, es)
-//   npm run test:visual          screenshot comparison (en, ru, es × 375, 1280)
+// built with VITE_PSEUDO=1 so the pseudo-locale en-XA can be chosen. One project per language × viewport × theme
+// (I-09.23): light projects keep the plain `<lang>-<width>` name, dark ones get a `-dark` suffix.
+//   npm run test:layout          overflow check at 375 px (en-XA, ru, es; light only)
+//   npm run test:visual          screenshots + axe colour contrast (en, ru, es × 375, 1280 × light, dark)
 //   npm run test:visual:update   accept intentional changes (rewrites e2e/visual/__screenshots__)
 import { defineConfig, devices } from '@playwright/test';
 import { E2E } from './e2e/config.js';
 
 const LANGS = ['en', 'ru', 'es', 'en-XA'];
 const WIDTHS = { 375: { width: 375, height: 812 }, 1280: { width: 1280, height: 900 } };
+const THEMES = ['light', 'dark'];
 
 export default defineConfig({
   testDir: './e2e/visual',
@@ -28,11 +30,11 @@ export default defineConfig({
     reducedMotion: 'reduce',
     trace: 'retain-on-failure',
   },
-  projects: LANGS.flatMap((lang) => Object.entries(WIDTHS).map(([w, viewport]) => ({
-    name: `${lang}-${w}`,
-    metadata: { lang, width: Number(w) },
-    use: { ...devices['Desktop Chrome'], viewport, isMobile: false, hasTouch: Number(w) < 768 },
-  }))),
+  projects: LANGS.flatMap((lang) => Object.entries(WIDTHS).flatMap(([w, viewport]) => THEMES.map((theme) => ({
+    name: theme === 'light' ? `${lang}-${w}` : `${lang}-${w}-${theme}`,
+    metadata: { lang, width: Number(w), theme },
+    use: { ...devices['Desktop Chrome'], viewport, isMobile: false, hasTouch: Number(w) < 768, colorScheme: theme },
+  })))),
   webServer: {
     command: `npx vite build --outDir e2e/.build-visual --emptyOutDir --logLevel warn && npx vite preview --outDir e2e/.build-visual --port ${E2E.appPort} --strictPort`,
     url: E2E.app,

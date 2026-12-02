@@ -64,6 +64,7 @@ export const PAIRS = [
   { fg: 'cs-on-accent', bg: 'cs-accent', min: TEXT },
   { fg: 'cs-text-inverse', bg: 'cs-surface-inverse', min: TEXT },
   { fg: 'cs-text-inverse-muted', bg: 'cs-surface-inverse', min: TEXT },
+  { fg: 'cs-link-inverse', bg: 'cs-surface-inverse', min: TEXT },
   { fg: 'cs-border-strong', bg: 'cs-surface', min: UI },
   { fg: 'cs-border-strong', bg: 'cs-bg', min: UI },
   { fg: 'cs-brand-azure', bg: 'cs-surface', min: UI },     // focus glow

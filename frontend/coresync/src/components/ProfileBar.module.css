@@ -1,11 +1,11 @@
 .profile-bar {
-  color: var(--cs-primary);
+  color: var(--cs-link-inverse);   /* the header is dark in both themes (I-09.23) */
   min-height: 44px;
   min-width: 44px;
 }
 
 .profile-bar:hover {
-  color: var(--cs-white);
+  color: var(--cs-text-inverse);
   cursor: pointer;
 }
 
