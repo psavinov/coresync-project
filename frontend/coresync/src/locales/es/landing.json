@@ -37,8 +37,7 @@
     "limits_title": "Limitaciones conocidas",
     "limits": {
       "audit": "CoreSync aún no ha sido auditado por un experto independiente en accesibilidad. Antes de cada versión hacemos pruebas automáticas y revisiones manuales.",
-      "dates": "Los campos de fecha usan el selector de tu navegador, así que su idioma y formato siguen al navegador y no al idioma de CoreSync.",
-      "translations": "La traducción al español es un borrador y puede contener errores; algunos textos aparecen en inglés."
+      "dates": "Los campos de fecha usan el selector de tu navegador, así que su idioma y formato siguen al navegador y no al idioma de CoreSync."
     },
     "feedback_title": "Cuéntanos un problema",
     "feedback": "Si algo es difícil o imposible de usar, dinos qué intentaste hacer y en qué dispositivo. Respondemos en un plazo de 5 días laborables.",

@@ -5,7 +5,7 @@ import styles from './Accessibility.module.css';
 export const A11Y_EMAIL = 'accessibility@coresync.me';
 const REVIEWED = '2026-11-27';
 const DONE = ['keyboard', 'screen_readers', 'colour', 'motion', 'zoom', 'forms'];
-const LIMITS = ['audit', 'dates', 'translations'];
+const LIMITS = ['audit', 'dates'];
 
 /** /accessibility (I-04.23, European Accessibility Act): the commitment, what's done, known gaps and how to report. */
 export default function Accessibility() {
