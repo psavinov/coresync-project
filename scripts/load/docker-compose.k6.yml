@@ -1,0 +1,18 @@
+# k6 API baseline (I-12.18): overlay for the repo docker-compose.yml, used by scripts/load/run_k6.sh on the isolated
+# E2E stack. `seed` inserts the throwaway users (coresync-api image); `k6` drives the API inside the network.
+services:
+  seed:
+    image: coresync-api
+    profiles: [load]
+    working_dir: /app/src
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      DATABASE_NAME: ${DATABASE_NAME:-coresync}
+    volumes: ["./scripts/load:/load:ro"]
+    depends_on: [mongo]
+
+  k6:
+    image: grafana/k6:1.8.3
+    profiles: [load]
+    volumes: ["./scripts/load:/load"]
+    depends_on: [api]
