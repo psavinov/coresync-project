@@ -4,7 +4,7 @@
 #   docker compose --profile web up -d   # also the production-like SPA image on :8080
 #   docker compose down                  # stop (data stays in named volumes); add -v to wipe
 #
-# Ports (override with MONGO_PORT, REDIS_PORT, API_PORT, EVENTS_PORT, MAILPIT_PORT, MAILPIT_SMTP_PORT if taken):
+# Ports (override with MONGO_PORT, REDIS_PORT, API_PORT, EVENTS_PORT, MAILPIT_PORT, MAILPIT_SMTP_PORT, WEB_PORT if taken):
 #        API http://localhost:8000 · Mailpit UI http://localhost:8025 (SMTP :1025)
 #        MongoDB localhost:27017 · Redis localhost:6379 · SPA (profile web) http://localhost:8080
 # Day-to-day frontend work still uses `npm start` on :3000 against this API. Full guide: docs/local-development.md.
@@ -164,7 +164,7 @@ services:
         REACT_APP_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
         VITE_RELEASE: ${VITE_RELEASE:-local}
     image: coresync-web:${IMAGE_TAG:-latest}
-    ports: ["8080:8080"]
+    ports: ["${WEB_PORT:-8080}:8080"]
     depends_on: [api, events]
 
   # Production-like edge (I-08.19, `--profile proxy`): https://localhost:8443 (self-signed, kept in `proxy-certs`),

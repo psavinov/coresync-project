@@ -1,0 +1,8 @@
+# ZAP rule overrides for scripts/zap-scan.sh (I-13.16): <plugin id> TAB <IGNORE|INFO|WARN|FAIL> TAB <name: reason>.
+# Only add a line after triage, with the reason; docs/security/zap-triage.md has the findings.
+# 90022 on /api/v1/admin/*: the generic JSON 403 text "is not allowed to access" matches an error-disclosure pattern.
+10096	IGNORE	Timestamp Disclosure: ALTCHA challenge expiry and report timestamps are public by design
+90004	INFO	Cross-Origin-Embedder/Opener-Policy: COOP same-origin-allow-popups is needed for the Google sign-in popup; require-corp COEP would block the GSI and Maps frames; the API serves JSON only
+10055	INFO	CSP notices: report-uri is kept next to report-to on purpose (Firefox and older Safari only support report-uri)
+10024	INFO	Sensitive Information in URL: one-click unsubscribe links carry a signed, single-purpose token (RFC 8058)
+90022	OUTOFSCOPE	http://api:8000/api/v1/admin/.*

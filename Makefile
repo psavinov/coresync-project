@@ -12,7 +12,7 @@ PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock e2e image-scan
+.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock e2e image-scan zap
 
 check: lockfiles backend frontend security budget
 	@echo "✔ make check passed"
@@ -74,3 +74,8 @@ e2e:
 # to build/security/. Needs Docker; not part of `make check`. SKIP_BUILD=1 scans the existing images.
 image-scan:
 	scripts/image-scan.sh
+
+# I-13.16: OWASP ZAP baseline (SPA) + authenticated active API scan on the E2E stack; fails on High alerts.
+# Needs Docker; not part of `make check`. Reports in build/security/zap/.
+zap:
+	scripts/zap-scan.sh

@@ -64,6 +64,9 @@ def test_junk_is_ignored_or_rejected(client, db):
     assert post(client, {"hello": "world"}).status_code == 204
     assert post(client, {"csp-report": {"document-uri": "https://a.b/"}}).status_code == 204    # no directive
     assert post(client, "x" * (65 * 1024)).status_code == 413
+    # Only real directive names are kept (they're logged): found by the ZAP scan (I-13.16).
+    for junk in ("img-src\nFAKE LOG LINE", "<script>", "@", "img-src\n"):
+        assert post(client, {"csp-report": {"effective-directive": junk, "blocked-uri": "https://x/"}}).status_code == 204
     assert db.csp_reports.count_documents({}) == 0
 
 
@@ -81,6 +84,7 @@ def test_anonymous_and_rate_limited(db):
     ("eval", "eval"),
     ("/relative?x=1", "/relative"),
     ("", ""),
+    ("/x\nFAKE LOG LINE", ""),
 ])
 def test_clean_url(raw, expected):
     assert clean_url(raw) == expected
@@ -101,7 +105,8 @@ def test_admin_listing(client, db, app):
     app.config["admin_emails"] = "admin@example.com"
     try:
         assert client.get("/api/v1/admin/csp-reports").status_code == 401
-        assert client.get("/api/v1/admin/csp-reports", headers=auth("someone")).status_code == 403
+        denied = client.get("/api/v1/admin/csp-reports", headers=auth("someone"))
+        assert denied.status_code == 403 and denied.mimetype == "application/json"     # I-13.16
         listing = body(client.get("/api/v1/admin/csp-reports?sort=count", headers=auth("admin")))
         assert listing["total"] == 2
         assert listing["items"][0]["directive"] == "style-src-elem" and listing["items"][0]["count"] == 2

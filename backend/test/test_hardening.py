@@ -475,3 +475,39 @@ def test_app_uses_redis_limiter_when_configured(db, monkeypatch):
     client = app.test_client()
     statuses = [client.post("/auth/login").status_code for _ in range(11)]
     assert statuses[10] == 429
+
+
+# ------------------------------------------------ found by the ZAP scan (I-13.16)
+
+@pytest.mark.parametrize("email", [5, ["a@b.c"], {"$ne": None}, "a@b.c\u0000", None, ""])
+def test_forgot_password_with_a_malformed_email_is_not_a_500(client, db, outbox, email):
+    resp = client.post("/auth/forgot", json={"email": email})
+    assert resp.status_code == 200 and body(resp)["sent"] is True
+    assert outbox == []
+
+
+@pytest.mark.parametrize("email", ["a\u0000@b.c", "a@b\u0007.c", "a@b.c\u007f"])
+def test_control_characters_are_not_valid_in_an_email(client, db, headers, email):
+    assert client.patch("/users/u1", headers=headers, json={"email": email}).status_code == 400
+
+
+def test_admin_denials_are_json(client, db, headers):
+    for path in ("/api/v1/admin/errors", "/api/v1/admin/errors/x", "/api/v1/admin/csp-reports"):
+        resp = client.get(path, headers=headers)
+        assert resp.status_code == 403 and resp.mimetype == "application/json", path
+
+
+@pytest.mark.parametrize("title", ["\u0000", "a\u0000b", "tab\there", "bell\u0007"])
+def test_control_characters_in_titles_are_400_not_500(client, db, headers, title):
+    """A NUL byte broke the case-insensitive title lookup (Mongo $regex) with a 500 (ZAP, I-13.16)."""
+    db.values.insert_one(value_doc())
+    assert client.post("/users/u1/values", headers=headers, json={"title": title, "weight": 1}).status_code == 400
+    assert client.patch("/users/u1/values/v1", headers=headers, json={"title": title}).status_code == 400
+
+
+def test_multiline_text_keeps_newlines_but_not_nul():
+    from pydantic import TypeAdapter, ValidationError
+    from db.model.types import LongText
+    assert TypeAdapter(LongText).validate_python("line 1\nline 2\ttab") == "line 1\nline 2\ttab"
+    with pytest.raises(ValidationError):
+        TypeAdapter(LongText).validate_python("a\u0000b")

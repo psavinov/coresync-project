@@ -56,8 +56,8 @@ def _summary(doc):
 
 
 @bp.route("/api/v1/admin/errors", methods=["GET"])
-@staff_required
 @returns_json
+@staff_required
 def list_errors():
     query = {}
     source = request.args.get("source")
@@ -76,8 +76,8 @@ def list_errors():
 
 
 @bp.route("/api/v1/admin/errors/<fingerprint>", methods=["GET"])
-@staff_required
 @returns_json
+@staff_required
 def get_error(fingerprint):
     doc = get_db()[COLLECTION].find_one({"_id": fingerprint})
     if doc is None:

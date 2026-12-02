@@ -49,8 +49,8 @@ def receive_csp_report():
 
 
 @bp.route("/api/v1/admin/csp-reports", methods=["GET"])
-@staff_required
 @returns_json
+@staff_required
 def list_csp_reports():
     query = {}
     directive = request.args.get("directive")

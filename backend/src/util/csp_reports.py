@@ -13,12 +13,15 @@ verification tokens), and nothing identifies the user: the endpoint is anonymous
 """
 import datetime
 import hashlib
+import re
 from urllib.parse import urlsplit
 
 COLLECTION = "csp_reports"
 RETENTION = datetime.timedelta(days=30)
 MAX_REPORTS_PER_REQUEST = 20
 MAX_FIELD = 500
+DIRECTIVE = re.compile(r"^[a-z-]{1,60}$")    # real directive names only (the value is logged and grouped on)
+CONTROL = re.compile(r"[\x00-\x1f\x7f]")
 # Keywords browsers put in blocked-uri instead of a URL.
 BLOCKED_KEYWORDS = {"inline", "eval", "self", "data", "blob", "wasm-eval", "trusted-types-policy", "trusted-types-sink"}
 
@@ -46,7 +49,7 @@ def _now():
 def clean_url(value):
     """Origin + path of a URL (no query string, fragment or credentials); keywords like `inline` pass through."""
     text = str(value or "").strip()[:2000]
-    if not text:
+    if not text or CONTROL.search(text):     # nothing that could forge a log line
         return ""
     if text in BLOCKED_KEYWORDS:
         return text
@@ -75,10 +78,10 @@ def normalize(raw):
         return None
     data = {(_LEGACY_FIELDS.get(k) or k): v for k, v in raw.items()}
     directive = str(data.get("effectiveDirective") or data.get("violatedDirective") or "").split(" ", 1)[0]
-    if not directive:
+    if not DIRECTIVE.fullmatch(directive):
         return None
     return {
-        "directive": directive[:100],
+        "directive": directive,
         "blocked": clean_url(data.get("blockedURL")) or "(none)",
         "document": clean_url(data.get("documentURL")),
         "source_file": clean_url(data.get("sourceFile")),

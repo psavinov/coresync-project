@@ -23,6 +23,20 @@ def _blank_to_none(value):
     return None if isinstance(value, str) and not value.strip() else value
 
 
+def _no_control_chars(value):
+    """Single-line text: no control characters (a NUL byte also breaks Mongo regex lookups; found by ZAP, I-13.16)."""
+    if isinstance(value, str) and any(ord(c) < 32 or ord(c) == 127 for c in value):
+        raise ValueError("must not contain control characters")
+    return value
+
+
+def _no_nul(value):
+    """Multi-line text keeps newlines and tabs, but never a NUL byte."""
+    if isinstance(value, str) and "\x00" in value:
+        raise ValueError("must not contain NUL characters")
+    return value
+
+
 def _valid_timezone(value):
     if value is not None and parse_timezone(value) is None:
         raise ValueError("unknown timezone")
@@ -33,12 +47,14 @@ Weight = Annotated[int, Field(ge=1, le=5)]
 HexColor = Annotated[str, StringConstraints(pattern=r"^#(?:[0-9a-fA-F]{3}){1,2}$")]
 # I-03.05: links to suggestion templates (`family`, `family.weekly-dinner`, `family.weekly-dinner.plan-menu`).
 TemplateKey = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*){0,2}$", max_length=150)]
-Title = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
-Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
-ShortText = Annotated[str, StringConstraints(max_length=200)]
-LongText = Annotated[str, StringConstraints(max_length=2000)]
+Title = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200),
+                  AfterValidator(_no_control_chars)]
+Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100),
+                 AfterValidator(_no_control_chars)]
+ShortText = Annotated[str, StringConstraints(max_length=200), AfterValidator(_no_control_chars)]
+LongText = Annotated[str, StringConstraints(max_length=2000), AfterValidator(_no_nul)]
 Email = Annotated[str, StringConstraints(strip_whitespace=True, to_lower=True, max_length=254,
-                                         pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")]
+                                         pattern=r"^[^@\s\x00-\x1f\x7f]+@[^@\s\x00-\x1f\x7f]+\.[^@\s\x00-\x1f\x7f]+$")]
 ActionType = Literal["min", "mid", "max"]
 RepeatRule = Annotated[Literal[REPEAT_RULES], BeforeValidator(normalize_repeat_rule)]
 Gender = Annotated[Optional[Literal[GENDERS]], BeforeValidator(_blank_to_none)]
