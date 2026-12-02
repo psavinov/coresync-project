@@ -10,3 +10,4 @@ from jobs import delivery  # noqa: F401
 from jobs import weekly_reports  # noqa: F401
 from jobs import digests  # noqa: F401
 from jobs import retention  # noqa: F401
+from jobs import suggestions  # noqa: F401

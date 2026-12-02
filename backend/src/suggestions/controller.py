@@ -1,5 +1,5 @@
 """Suggestions API: the public values catalogue (I-03.06, localized, cache-friendly) and per-user goal ideas
-(I-03.08) and action ideas (I-03.09)."""
+(I-03.08), action ideas (I-03.09) and the events that rank them (I-03.10)."""
 import json
 
 from flask import Blueprint, request
@@ -7,10 +7,11 @@ from flask import Blueprint, request
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from db.connection import get_db
-from suggestions import personal, repository
+from suggestions import events as suggestion_events, personal, repository
 from suggestions.models import CATEGORIES
 from util.archive import ACTIVE
-from util.http import error, not_found
+from util.http import error, json_body, not_found
+from util.rate_limit import rate_limit
 
 bp = Blueprint("suggestions", __name__)
 CACHE = {"Cache-Control": "public, max-age=3600", "Vary": "Accept-Language"}
@@ -68,15 +69,18 @@ def _limit(default, maximum=50):
 @returns_json
 @token_required
 def goal_suggestions(user_id):
-    """Ready-made goal ideas for one of the user's values (I-03.08) and action ideas (I-03.09)."""
+    """Ready-made goal ideas for one of the user's values (I-03.08), action ideas (I-03.09) and the events that rank them (I-03.10)."""
     value_id = request.args.get("value_id")
     if not value_id:
         return error(400, "value_id is required.", code="BAD_REQUEST")
     value = get_db().values.find_one({"_id": value_id, "user_id": user_id, **ACTIVE})
     if value is None:
         return not_found("Value")
+    horizon = request.args.get("horizon") or None
+    if horizon not in (None, "ongoing", "1y", "3m"):
+        return error(400, "horizon must be one of: ongoing, 1y, 3m.", code="BAD_REQUEST")
     lang = _lang()
-    result = personal.goal_suggestions(get_db(), user_id, value, lang, _limit(10))
+    result = personal.goal_suggestions(get_db(), user_id, value, lang, _limit(10), horizon=horizon)
     return json.dumps({"lang": lang, **result}, ensure_ascii=False)
 
 
@@ -98,3 +102,18 @@ def action_suggestions(user_id):
     lang = _lang()
     result = personal.action_suggestions(get_db(), user_id, goal, level, lang, _limit(5))
     return json.dumps({"lang": lang, **result}, ensure_ascii=False)
+
+
+@bp.route("/users/<user_id>/suggestions/events", methods=["POST"])
+@bp.route("/api/v1/users/<user_id>/suggestions/events", methods=["POST"])
+@rate_limit(60, 60, "suggestion_events")
+@returns_json
+@token_required
+def record_suggestion_events(user_id):
+    """Batch of shown / accepted / dismissed events (I-03.10). Unknown template ids are skipped, not errors."""
+    try:
+        batch = suggestion_events.parse_batch(json_body())
+    except suggestion_events.EventError as exc:
+        return error(400, str(exc), code="BAD_REQUEST")
+    recorded, ignored = suggestion_events.record(get_db(), user_id, batch)
+    return json.dumps({"recorded": recorded, "ignored": ignored})

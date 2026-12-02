@@ -151,12 +151,19 @@ CSP_REPORT_INDEXES = [
     ("csp_reports", [("last_seen", DESCENDING)], {"name": "last_seen"}),
 ]
 
+# 0029: suggestion events (I-03.10): shown / accepted / dismissed, kept 180 days, for ranking
+SUGGESTION_EVENT_INDEXES = [
+    ("suggestion_events", [("at", ASCENDING)], {"expireAfterSeconds": 180 * 24 * 3600, "name": "ttl_suggestion_events"}),
+    ("suggestion_events", [("user_id", ASCENDING), ("kind", ASCENDING), ("event", ASCENDING)], {"name": "user_kind_event"}),
+]
+
 EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notifications"] + REMINDER_SKIP_INDEXES
                     + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
                     + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES + ACTION_LOG_INDEXES + CHANGE_LOG_INDEXES
                     + REMINDER_SCHEDULE_INDEXES + DELIVERY_INDEXES
-                    + INSIGHT_DISMISSAL_INDEXES + REPORT_INDEXES + INBOX_INDEXES + CSP_REPORT_INDEXES)
+                    + INSIGHT_DISMISSAL_INDEXES + REPORT_INDEXES + INBOX_INDEXES + CSP_REPORT_INDEXES
+                    + SUGGESTION_EVENT_INDEXES)
 
 
 def create_indexes(db, specs):

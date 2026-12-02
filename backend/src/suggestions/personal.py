@@ -11,6 +11,7 @@ import difflib
 import re
 
 from suggestions import repository
+from suggestions.events import dismissed_by
 from suggestions.ranking import rank
 from util.archive import ACTIVE
 
@@ -131,7 +132,7 @@ def value_keys_for(db, value):
     return map_custom_value(value.get("title"), value_templates, goal_templates), "keywords"
 
 
-def goal_suggestions(db, user_id, value, lang, limit):
+def goal_suggestions(db, user_id, value, lang, limit, horizon=None):
     keys, how = value_keys_for(db, value)
     _, goal_templates = repository.active_templates(db, "goal_templates")
     priority = {key: i for i, key in enumerate(keys)}
@@ -142,8 +143,9 @@ def goal_suggestions(db, user_id, value, lang, limit):
     for doc in goal_templates:
         matched = [priority[k] for k in doc.get("value_keys") or [] if k in priority]
         if matched and not _already_have(doc, "title", used, titles):
-            candidates.append((min(matched), doc))
-    ranked = rank(candidates)
+            horizon_rank = 0 if not horizon or doc.get("horizon", "ongoing") == horizon else 1
+            candidates.append(((horizon_rank, min(matched)), doc))
+    ranked = rank(candidates, dismissed_by(db, user_id, "goal"))
     return {"value_id": value["_id"], "value_keys": keys, "matched_by": how,
             "items": [localize_goal(doc, lang) for doc in ranked[:limit]]}
 
@@ -170,6 +172,6 @@ def action_suggestions(db, user_id, goal, level, lang, limit):
             # The requested level outranks which source goal it came from (I-03.09: level-matching first).
             level_rank = 0 if not level or doc.get("target_level") == level else 1
             candidates.append(((level_rank, min(matched)), doc))
-    ranked = rank(candidates)
+    ranked = rank(candidates, dismissed_by(db, user_id, "action"))
     return {"goal_id": goal["_id"], "level": level, "matched_by": how,
             "items": [localize_action(doc, lang) for doc in ranked[:limit]]}

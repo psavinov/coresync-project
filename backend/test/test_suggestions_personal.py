@@ -81,13 +81,13 @@ def test_linked_value_gets_its_templates_localized(client, catalogue, user):
     add_value(catalogue, "v1", "Familia", template_key="family")
     resp = suggest(client, "v1", lang="es")
     body = resp.get_json()
-    assert ids(resp) == ["family.call-parents", "family.weekly-dinner"]
+    assert ids(resp) == ["family.weekly-dinner", "family.call-parents"]   # editorial order
     assert body["matched_by"] == "template" and body["value_keys"] == ["family"] and body["lang"] == "es"
-    dinner = body["items"][1]
+    dinner = body["items"][0]
     assert dinner == {"id": "family.weekly-dinner", "value_keys": ["family"], "title": "Cenar en familia cada semana",
                       "min": "Una vez al mes", "mid": "Cada dos semanas", "max": "Cada semana, sin móviles",
                       "horizon": "ongoing", "default_weight": 3, "tags": [], "lang": "es"}
-    assert body["items"][0]["lang"] == "en"   # no Spanish yet: English fallback
+    assert body["items"][1]["lang"] == "en"   # no Spanish yet: English fallback
 
 
 def test_custom_value_running_maps_to_health_templates(client, catalogue, user):
@@ -153,10 +153,10 @@ def test_actions_by_goal_template_with_the_requested_level_first(client, catalog
     add_goal(catalogue, "g1", "My race", "v1", template_id="health.run-10k")
     resp = suggest_actions(client, "g1", level="mid", lang="ru")
     body = resp.get_json()
-    assert ids(resp) == ["health.run-10k.long-run", "health.run-10k.run-twice-a-week",
+    assert ids(resp) == ["health.run-10k.run-twice-a-week", "health.run-10k.long-run",
                          "health.run-10k.buy-shoes", "health.run-10k.sign-up-race"]
     assert body["matched_by"] == "template" and body["level"] == "mid" and body["lang"] == "ru"
-    assert body["items"][1] == {"id": "health.run-10k.run-twice-a-week", "goal_template_ids": ["health.run-10k"],
+    assert body["items"][0] == {"id": "health.run-10k.run-twice-a-week", "goal_template_ids": ["health.run-10k"],
                                 "summary": "Run twice a week", "target_level": "mid", "repeat_rule": "weekly",
                                 "duration_minutes": 40, "lang": "en"}
     assert body["items"][2]["summary"] == "Купить кроссовки" and body["items"][2]["lang"] == "ru"

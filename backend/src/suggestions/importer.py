@@ -20,7 +20,7 @@ from suggestions.models import LANGUAGES, validate_catalogue
 from util.time_util import utcnow
 
 COLLECTIONS = {"values": "value_templates", "goals": "goal_templates", "actions": "action_templates"}
-MANAGED = {"_id", "version", "updated_at", "popularity", "active"}
+MANAGED = {"_id", "version", "updated_at", "popularity", "acceptance", "active"}   # popularity job: I-03.10
 
 
 def _content(template):
@@ -36,8 +36,9 @@ def plan_changes(db, catalogue):
         existing = {d["_id"]: d for d in db[collection].find()}
         entry = {"create": [], "update": [], "deactivate": [], "unchanged": 0}
         wanted = set()
-        for template in getattr(catalogue, kind):
+        for order, template in enumerate(getattr(catalogue, kind)):
             doc = _content(template)
+            doc["order"] = order   # editorial order: position in the content tree, the last ranking tie-break
             wanted.add(doc["_id"])
             current = existing.get(doc["_id"])
             if current is None:
