@@ -1,5 +1,5 @@
 # Value template: Success (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: success
   category: career
@@ -30,4 +30,786 @@ value:
       - victoria
       - resultados
       - sueños
-goals: []
+goals:
+- id: success.define-success
+  value_keys:
+  - success
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Define what success means to me
+      min: Write my own definition
+      mid: Set goals that match it
+      max: Review my life against it yearly
+    ru:
+      title: Определить, что такое успех для меня
+      min: Написать своё определение
+      mid: Поставить соответствующие цели
+      max: Ежегодно сверять с ним свою жизнь
+    es:
+      title: Definir qué significa el éxito para mí
+      min: Escribir mi propia definición
+      mid: Fijar objetivos acordes
+      max: Revisar mi vida según ella cada año
+  actions:
+  - id: success.define-success.write
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write what success means to me
+      ru:
+        summary: Записать, что значит успех для меня
+      es:
+        summary: Escribir qué significa el éxito para mí
+  - id: success.define-success.not-mine
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List definitions of success that aren't mine
+      ru:
+        summary: Записать чужие представления об успехе
+      es:
+        summary: Hacer una lista de ideas de éxito que no son mías
+  - id: success.define-success.goals
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Set three goals that match my definition
+      ru:
+        summary: Поставить три цели по своему определению
+      es:
+        summary: Fijar tres objetivos acordes con mi definición
+  - id: success.define-success.check
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check if my month matched my definition
+      ru:
+        summary: Проверить, соответствовал ли месяц моему определению
+      es:
+        summary: Comprobar si mi mes encajó con mi definición
+  - id: success.define-success.yearly
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Review my year against my definition
+      ru:
+        summary: Оценить год по своему определению успеха
+      es:
+        summary: Revisar mi año según mi definición de éxito
+- id: success.career-plan
+  value_keys:
+  - success
+  horizon: 1y
+  default_weight: 5
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Plan my career path
+      min: Write where I want to be in 3 years
+      mid: Identify the skills and steps needed
+      max: Act on the plan each quarter
+    ru:
+      title: Спланировать карьерный путь
+      min: Записать, где хочу быть через 3 года
+      mid: Определить нужные навыки и шаги
+      max: Действовать по плану каждый квартал
+    es:
+      title: Planificar mi trayectoria profesional
+      min: Escribir dónde quiero estar en 3 años
+      mid: Identificar las habilidades y pasos necesarios
+      max: Actuar según el plan cada trimestre
+  actions:
+  - id: success.career-plan.vision
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write where I want to be in three years
+      ru:
+        summary: Записать, где хочу быть через три года
+      es:
+        summary: Escribir dónde quiero estar dentro de tres años
+  - id: success.career-plan.gap
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List skills I need to get there
+      ru:
+        summary: Записать навыки, которые нужны для этого
+      es:
+        summary: Hacer una lista de habilidades que necesito
+  - id: success.career-plan.talk
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Discuss my plan with my manager or a mentor
+      ru:
+        summary: Обсудить план с руководителем или наставником
+      es:
+        summary: Hablar de mi plan con mi responsable o un mentor
+  - id: success.career-plan.quarterly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take one career step this quarter
+      ru:
+        summary: Сделать один карьерный шаг в этом квартале
+      es:
+        summary: Dar un paso profesional este trimestre
+  - id: success.career-plan.review
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Review and update my career plan
+      ru:
+        summary: Пересмотреть и обновить карьерный план
+      es:
+        summary: Revisar y actualizar mi plan profesional
+- id: success.network
+  value_keys:
+  - success
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Grow my professional network
+      min: Reconnect with two old colleagues
+      mid: Meet someone new in my field monthly
+      max: Attend or speak at an industry event
+    ru:
+      title: Расширить профессиональные связи
+      min: Возобновить связь с двумя бывшими коллегами
+      mid: Каждый месяц знакомиться с кем-то из своей сферы
+      max: Посетить отраслевое мероприятие или выступить на нём
+    es:
+      title: Ampliar mi red profesional
+      min: Retomar el contacto con dos antiguos compañeros
+      mid: Conocer cada mes a alguien de mi sector
+      max: Asistir o hablar en un evento del sector
+  actions:
+  - id: success.network.reconnect
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Message an old colleague
+      ru:
+        summary: Написать бывшему коллеге
+      es:
+        summary: Escribir a un antiguo compañero
+  - id: success.network.profile
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Update my professional profile
+      ru:
+        summary: Обновить профессиональный профиль
+      es:
+        summary: Actualizar mi perfil profesional
+  - id: success.network.coffee
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Have coffee with someone in my field
+      ru:
+        summary: Встретиться за кофе с кем-то из своей сферы
+      es:
+        summary: Tomar un café con alguien de mi sector
+  - id: success.network.help
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Help someone in my network
+      ru:
+        summary: Помочь кому-то из своих контактов
+      es:
+        summary: Ayudar a alguien de mi red
+  - id: success.network.event
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Attend an industry event
+      ru:
+        summary: Посетить отраслевое мероприятие
+      es:
+        summary: Asistir a un evento del sector
+- id: success.promotion
+  value_keys:
+  - success
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Work toward a promotion
+      min: Learn what the next level requires
+      mid: Show those skills in my work
+      max: Make the case and ask
+    ru:
+      title: Двигаться к повышению
+      min: Узнать требования следующего уровня
+      mid: Проявлять эти навыки в работе
+      max: Подготовить аргументы и попросить
+    es:
+      title: Trabajar para conseguir un ascenso
+      min: Saber qué exige el siguiente nivel
+      mid: Demostrar esas habilidades en mi trabajo
+      max: Preparar mis argumentos y pedirlo
+  actions:
+  - id: success.promotion.criteria
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find out what the next level requires
+      ru:
+        summary: Узнать, что требуется на следующем уровне
+      es:
+        summary: Averiguar qué exige el siguiente nivel
+  - id: success.promotion.talk
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Tell my manager I'm aiming for promotion
+      ru:
+        summary: Сказать руководителю, что стремлюсь к повышению
+      es:
+        summary: Decir a mi responsable que aspiro a un ascenso
+  - id: success.promotion.evidence
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Record examples of next-level work
+      ru:
+        summary: Записывать примеры работы следующего уровня
+      es:
+        summary: Anotar ejemplos de trabajo del siguiente nivel
+  - id: success.promotion.visible
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Take on a visible project
+      ru:
+        summary: Взять на себя заметный проект
+      es:
+        summary: Asumir un proyecto con visibilidad
+  - id: success.promotion.ask
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask for the promotion
+      ru:
+        summary: Попросить о повышении
+      es:
+        summary: Pedir el ascenso
+- id: success.habits-of-success
+  value_keys:
+  - success
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Build habits that lead to success
+      min: Plan each day
+      mid: Review each week
+      max: Daily plan, weekly review, monthly goals
+    ru:
+      title: Выработать привычки, ведущие к успеху
+      min: Планировать каждый день
+      mid: Подводить итоги каждой недели
+      max: План на день, обзор недели, цели на месяц
+    es:
+      title: Crear hábitos que llevan al éxito
+      min: Planificar cada día
+      mid: Revisar cada semana
+      max: Plan diario, revisión semanal, objetivos mensuales
+  actions:
+  - id: success.habits-of-success.plan
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Plan today
+      ru:
+        summary: Спланировать день
+      es:
+        summary: Planificar el día
+  - id: success.habits-of-success.shutdown
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Close the day by noting what's done
+      ru:
+        summary: Завершить день, отметив сделанное
+      es:
+        summary: Cerrar el día anotando lo hecho
+  - id: success.habits-of-success.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Do my weekly review
+      ru:
+        summary: Провести обзор недели
+      es:
+        summary: Hacer mi revisión semanal
+  - id: success.habits-of-success.learn
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Spend 15 minutes learning
+      ru:
+        summary: 15 минут учиться
+      es:
+        summary: Dedicar 15 minutos a aprender
+  - id: success.habits-of-success.monthly
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Set next month's goals
+      ru:
+        summary: Поставить цели на следующий месяц
+      es:
+        summary: Fijar los objetivos del mes que viene
+- id: success.personal-brand
+  value_keys:
+  - success
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Be known for what I do well
+      min: Name my strengths
+      mid: Share my work publicly once a month
+      max: Be invited to speak or write
+    ru:
+      title: Быть известным тем, что я делаю хорошо
+      min: Назвать свои сильные стороны
+      mid: Раз в месяц публично делиться работой
+      max: Получить приглашение выступить или написать
+    es:
+      title: Ser conocido por lo que hago bien
+      min: Nombrar mis puntos fuertes
+      mid: Compartir mi trabajo en público una vez al mes
+      max: Recibir invitaciones para hablar o escribir
+  actions:
+  - id: success.personal-brand.strengths
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write the three things I do best
+      ru:
+        summary: Записать три вещи, которые я делаю лучше всего
+      es:
+        summary: Escribir las tres cosas que mejor hago
+  - id: success.personal-brand.ask
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask colleagues what they'd come to me for
+      ru:
+        summary: Спросить коллег, с чем бы они пришли ко мне
+      es:
+        summary: Preguntar a mis compañeros para qué acudirían a mí
+  - id: success.personal-brand.share
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Share something I made or learned
+      ru:
+        summary: Поделиться тем, что создал или узнал
+      es:
+        summary: Compartir algo que he hecho o aprendido
+  - id: success.personal-brand.article
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Write an article about my work
+      ru:
+        summary: Написать статью о своей работе
+      es:
+        summary: Escribir un artículo sobre mi trabajo
+  - id: success.personal-brand.speak
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Offer to speak at a meetup
+      ru:
+        summary: Предложить выступить на встрече
+      es:
+        summary: Ofrecerme para hablar en un encuentro
+- id: success.success-health
+  value_keys:
+  - success
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - health
+  i18n:
+    en:
+      title: Succeed without sacrificing my health
+      min: Notice when work hurts my health
+      mid: Keep sleep and exercise during busy weeks
+      max: Plan recovery after every big push
+    ru:
+      title: Добиваться успеха, не жертвуя здоровьем
+      min: Замечать, когда работа вредит здоровью
+      mid: Сохранять сон и спорт в загруженные недели
+      max: Планировать восстановление после каждого рывка
+    es:
+      title: Tener éxito sin sacrificar mi salud
+      min: Notar cuándo el trabajo daña mi salud
+      mid: Mantener sueño y ejercicio en semanas intensas
+      max: Planificar la recuperación tras cada gran esfuerzo
+  actions:
+  - id: success.success-health.notice
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check how work affected my health this week
+      ru:
+        summary: Проверить, как работа повлияла на здоровье
+      es:
+        summary: Revisar cómo afectó el trabajo a mi salud esta semana
+  - id: success.success-health.sleep
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep my bedtime during busy weeks
+      ru:
+        summary: Соблюдать время сна в загруженные недели
+      es:
+        summary: Mantener mi hora de dormir en semanas intensas
+  - id: success.success-health.move
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Move for 20 minutes, even when busy
+      ru:
+        summary: Двигаться 20 минут даже при загрузке
+      es:
+        summary: Moverme 20 minutos aunque esté ocupado
+  - id: success.success-health.recovery
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Plan a recovery day after a big push
+      ru:
+        summary: Запланировать день восстановления после рывка
+      es:
+        summary: Planificar un día de recuperación tras un gran esfuerzo
+  - id: success.success-health.boundaries
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Say no to extra work when I'm at my limit
+      ru:
+        summary: Отказаться от лишней работы, когда на пределе
+      es:
+        summary: Decir no a más trabajo cuando estoy al límite
+- id: success.role-models
+  value_keys:
+  - success
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn from people I admire
+      min: Name three role models
+      mid: Study how one of them works
+      max: Talk with someone I admire
+    ru:
+      title: Учиться у тех, кем восхищаюсь
+      min: Назвать три образца для подражания
+      mid: Изучить, как работает один из них
+      max: Поговорить с тем, кем восхищаюсь
+    es:
+      title: Aprender de las personas que admiro
+      min: Nombrar tres referentes
+      mid: Estudiar cómo trabaja uno de ellos
+      max: Hablar con alguien a quien admiro
+  actions:
+  - id: success.role-models.name
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down three people I admire
+      ru:
+        summary: Записать трёх людей, которыми восхищаюсь
+      es:
+        summary: Escribir tres personas a las que admiro
+  - id: success.role-models.why
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note what I admire in each
+      ru:
+        summary: Записать, чем восхищаюсь в каждом
+      es:
+        summary: Anotar qué admiro de cada una
+  - id: success.role-models.study
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read or watch an interview with one of them
+      ru:
+        summary: Прочитать или посмотреть интервью с одним из них
+      es:
+        summary: Leer o ver una entrevista con una de ellas
+  - id: success.role-models.copy
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Try one of their habits for a week
+      ru:
+        summary: Неделю пробовать одну из их привычек
+      es:
+        summary: Probar uno de sus hábitos durante una semana
+  - id: success.role-models.meet
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Reach out to someone I admire
+      ru:
+        summary: Связаться с тем, кем восхищаюсь
+      es:
+        summary: Contactar con alguien a quien admiro
+- id: success.give-back-success
+  value_keys:
+  - success
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Share my success with others
+      min: Help one person with advice
+      mid: Mentor someone regularly
+      max: Create an opportunity for others
+    ru:
+      title: Делиться своим успехом с другими
+      min: Помочь советом одному человеку
+      mid: Регулярно наставлять кого-то
+      max: Создать возможность для других
+    es:
+      title: Compartir mi éxito con otros
+      min: Ayudar a una persona con un consejo
+      mid: Ser mentor de alguien con regularidad
+      max: Crear una oportunidad para otros
+  actions:
+  - id: success.give-back-success.advice
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Give advice to someone starting out
+      ru:
+        summary: Дать совет тому, кто только начинает
+      es:
+        summary: Aconsejar a alguien que está empezando
+  - id: success.give-back-success.introduce
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Introduce two people who can help each other
+      ru:
+        summary: Познакомить двух людей, которые могут помочь друг другу
+      es:
+        summary: Presentar a dos personas que pueden ayudarse
+  - id: success.give-back-success.mentor
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Mentor someone
+      ru:
+        summary: Позаниматься с подопечным
+      es:
+        summary: Hacer de mentor de alguien
+  - id: success.give-back-success.recommend
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write a recommendation for someone
+      ru:
+        summary: Написать рекомендацию для кого-то
+      es:
+        summary: Escribir una recomendación para alguien
+  - id: success.give-back-success.opportunity
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Create an opportunity for someone else
+      ru:
+        summary: Создать возможность для кого-то
+      es:
+        summary: Crear una oportunidad para otra persona
+- id: success.vision-board
+  value_keys:
+  - success
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Keep my vision in sight
+      min: Write my vision for the next year
+      mid: Make a vision board
+      max: Review it weekly and act on it
+    ru:
+      title: Держать перед глазами своё видение
+      min: Записать видение на следующий год
+      mid: Сделать доску визуализации
+      max: Пересматривать её еженедельно и действовать
+    es:
+      title: Tener presente mi visión
+      min: Escribir mi visión del próximo año
+      mid: Hacer un tablero de visión
+      max: Revisarlo cada semana y actuar
+  actions:
+  - id: success.vision-board.write
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write what I want my next year to look like
+      ru:
+        summary: Описать, каким хочу видеть следующий год
+      es:
+        summary: Escribir cómo quiero que sea mi próximo año
+  - id: success.vision-board.images
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Collect images that match my vision
+      ru:
+        summary: Собрать картинки, отражающие моё видение
+      es:
+        summary: Reunir imágenes que encajen con mi visión
+  - id: success.vision-board.board
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make my vision board
+      ru:
+        summary: Сделать доску визуализации
+      es:
+        summary: Hacer mi tablero de visión
+  - id: success.vision-board.place
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Put it where I'll see it daily
+      ru:
+        summary: Повесить её там, где увижу каждый день
+      es:
+        summary: Ponerlo donde lo vea cada día
+  - id: success.vision-board.review
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Look at my vision and pick one action
+      ru:
+        summary: Посмотреть на доску и выбрать одно действие
+      es:
+        summary: Mirar mi visión y elegir una acción

@@ -1,5 +1,5 @@
 # Value template: Expertise (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: expertise
   category: career
@@ -29,4 +29,788 @@ value:
       - conocimiento
       - oficio
       - experiencia
-goals: []
+goals:
+- id: expertise.deliberate-practice
+  value_keys:
+  - expertise
+  horizon: ongoing
+  default_weight: 5
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Practise my craft deliberately
+      min: 30 minutes a week on a weak spot
+      mid: 30 minutes, three times a week
+      max: Daily practice with feedback
+    ru:
+      title: Осознанно оттачивать мастерство
+      min: 30 минут в неделю на слабое место
+      mid: 30 минут три раза в неделю
+      max: Ежедневная практика с обратной связью
+    es:
+      title: Practicar mi oficio de forma deliberada
+      min: 30 minutos a la semana en un punto débil
+      mid: 30 minutos tres veces por semana
+      max: Práctica diaria con feedback
+  actions:
+  - id: expertise.deliberate-practice.weak-spot
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Identify one weak spot in my skills
+      ru:
+        summary: Определить одно слабое место в навыках
+      es:
+        summary: Identificar un punto débil en mis habilidades
+  - id: expertise.deliberate-practice.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Practise my weak spot for 30 minutes
+      ru:
+        summary: 30 минут отрабатывать слабое место
+      es:
+        summary: Practicar mi punto débil 30 minutos
+  - id: expertise.deliberate-practice.three
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Deliberate practice session
+      ru:
+        summary: Занятие осознанной практикой
+      es:
+        summary: Sesión de práctica deliberada
+  - id: expertise.deliberate-practice.feedback
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Get feedback on my practice
+      ru:
+        summary: Получить обратную связь по практике
+      es:
+        summary: Recibir feedback sobre mi práctica
+  - id: expertise.deliberate-practice.daily
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Practise for 30 minutes
+      ru:
+        summary: Практиковаться 30 минут
+      es:
+        summary: Practicar 30 minutos
+- id: expertise.stay-current
+  value_keys:
+  - expertise
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Stay current in my field
+      min: Read one industry article a week
+      mid: Follow key sources weekly
+      max: Attend a conference each year
+    ru:
+      title: Быть в курсе событий в своей сфере
+      min: Читать одну отраслевую статью в неделю
+      mid: Еженедельно следить за ключевыми источниками
+      max: Посещать конференцию раз в год
+    es:
+      title: Estar al día en mi campo
+      min: Leer un artículo del sector a la semana
+      mid: Seguir las fuentes clave cada semana
+      max: Asistir a un congreso cada año
+  actions:
+  - id: expertise.stay-current.sources
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Pick three trusted sources in my field
+      ru:
+        summary: Выбрать три надёжных источника в своей сфере
+      es:
+        summary: Elegir tres fuentes fiables de mi campo
+  - id: expertise.stay-current.article
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read an industry article
+      ru:
+        summary: Прочитать отраслевую статью
+      es:
+        summary: Leer un artículo del sector
+  - id: expertise.stay-current.newsletter
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read my industry newsletters
+      ru:
+        summary: Прочитать отраслевые рассылки
+      es:
+        summary: Leer los boletines de mi sector
+  - id: expertise.stay-current.try-new
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Try a new tool or technique
+      ru:
+        summary: Попробовать новый инструмент или метод
+      es:
+        summary: Probar una herramienta o técnica nueva
+  - id: expertise.stay-current.conference
+    target_level: max
+    repeat_rule: yearly
+    i18n:
+      en:
+        summary: Attend a conference
+      ru:
+        summary: Посетить конференцию
+      es:
+        summary: Asistir a un congreso
+- id: expertise.share-knowledge
+  value_keys:
+  - expertise
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Share my expertise
+      min: Answer colleagues' questions
+      mid: Write internal guides
+      max: Give a talk or publish an article
+    ru:
+      title: Делиться экспертизой
+      min: Отвечать на вопросы коллег
+      mid: Писать внутренние руководства
+      max: Выступить с докладом или опубликовать статью
+    es:
+      title: Compartir mi experiencia
+      min: Responder a las preguntas de mis compañeros
+      mid: Escribir guías internas
+      max: Dar una charla o publicar un artículo
+  actions:
+  - id: expertise.share-knowledge.answer
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Answer a colleague's question in depth
+      ru:
+        summary: Подробно ответить на вопрос коллеги
+      es:
+        summary: Responder a fondo la pregunta de un compañero
+  - id: expertise.share-knowledge.tip
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share a useful tip with my team
+      ru:
+        summary: Поделиться полезным советом с командой
+      es:
+        summary: Compartir un consejo útil con mi equipo
+  - id: expertise.share-knowledge.guide
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Write an internal guide
+      ru:
+        summary: Написать внутреннее руководство
+      es:
+        summary: Escribir una guía interna
+  - id: expertise.share-knowledge.lunch-learn
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Run a lunch-and-learn session
+      ru:
+        summary: Провести обучающую встречу за обедом
+      es:
+        summary: Dar una sesión formativa a la hora de comer
+  - id: expertise.share-knowledge.publish
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Publish an article or give a talk
+      ru:
+        summary: Опубликовать статью или выступить с докладом
+      es:
+        summary: Publicar un artículo o dar una charla
+- id: expertise.specialise
+  value_keys:
+  - expertise
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Become a specialist in one area
+      min: Choose my specialism
+      mid: Study it every week
+      max: Be the go-to person for it
+    ru:
+      title: Стать специалистом в одной области
+      min: Выбрать специализацию
+      mid: Изучать её каждую неделю
+      max: Стать главным экспертом в этом вопросе
+    es:
+      title: Especializarme en un área
+      min: Elegir mi especialidad
+      mid: Estudiarla cada semana
+      max: Ser la persona de referencia en ella
+  actions:
+  - id: expertise.specialise.choose
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Choose the area I want to specialise in
+      ru:
+        summary: Выбрать область для специализации
+      es:
+        summary: Elegir el área en la que quiero especializarme
+  - id: expertise.specialise.map
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Map what an expert in it knows
+      ru:
+        summary: Описать, что знает эксперт в этой области
+      es:
+        summary: Trazar lo que sabe un experto en ella
+  - id: expertise.specialise.study
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Study my specialism
+      ru:
+        summary: Изучать свою специализацию
+      es:
+        summary: Estudiar mi especialidad
+  - id: expertise.specialise.volunteer
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Volunteer for work in my specialism
+      ru:
+        summary: Вызваться на работу по своей специализации
+      es:
+        summary: Ofrecerme para trabajos de mi especialidad
+  - id: expertise.specialise.go-to
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Tell my team I'm the contact for it
+      ru:
+        summary: Сообщить команде, что я отвечаю за эту тему
+      es:
+        summary: Decir a mi equipo que soy el contacto para ello
+- id: expertise.master-tools
+  value_keys:
+  - expertise
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Master the tools I use daily
+      min: Learn five shortcuts
+      mid: Learn advanced features of my main tool
+      max: Automate a repetitive task
+    ru:
+      title: Освоить инструменты, которыми пользуюсь каждый день
+      min: Выучить пять сочетаний клавиш
+      mid: Изучить продвинутые функции основного инструмента
+      max: Автоматизировать повторяющуюся задачу
+    es:
+      title: Dominar las herramientas que uso a diario
+      min: Aprender cinco atajos
+      mid: Aprender funciones avanzadas de mi herramienta principal
+      max: Automatizar una tarea repetitiva
+  actions:
+  - id: expertise.master-tools.shortcuts
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Learn five keyboard shortcuts
+      ru:
+        summary: Выучить пять сочетаний клавиш
+      es:
+        summary: Aprender cinco atajos de teclado
+  - id: expertise.master-tools.use-shortcuts
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Use my new shortcuts
+      ru:
+        summary: Пользоваться новыми сочетаниями клавиш
+      es:
+        summary: Usar mis nuevos atajos
+  - id: expertise.master-tools.advanced
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn an advanced feature of my main tool
+      ru:
+        summary: Изучить продвинутую функцию основного инструмента
+      es:
+        summary: Aprender una función avanzada de mi herramienta principal
+  - id: expertise.master-tools.templates
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Create templates for common work
+      ru:
+        summary: Создать шаблоны для частых задач
+      es:
+        summary: Crear plantillas para trabajos habituales
+  - id: expertise.master-tools.automate
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Automate a repetitive task
+      ru:
+        summary: Автоматизировать повторяющуюся задачу
+      es:
+        summary: Automatizar una tarea repetitiva
+- id: expertise.quality-work
+  value_keys:
+  - expertise
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Raise the quality of my work
+      min: Review my own work before sharing
+      mid: Use a checklist for key tasks
+      max: Ask for expert review on important work
+    ru:
+      title: Повысить качество своей работы
+      min: Проверять свою работу перед отправкой
+      mid: Пользоваться чек-листом для ключевых задач
+      max: Просить экспертную проверку важной работы
+    es:
+      title: Mejorar la calidad de mi trabajo
+      min: Revisar mi trabajo antes de compartirlo
+      mid: Usar una lista de verificación para tareas clave
+      max: Pedir revisión experta en trabajos importantes
+  actions:
+  - id: expertise.quality-work.self-review
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review my work once before sharing it
+      ru:
+        summary: Проверить работу перед отправкой
+      es:
+        summary: Revisar mi trabajo una vez antes de compartirlo
+  - id: expertise.quality-work.checklist
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write a checklist for a key task
+      ru:
+        summary: Составить чек-лист для ключевой задачи
+      es:
+        summary: Escribir una lista de verificación para una tarea clave
+  - id: expertise.quality-work.use-checklist
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Use my checklist
+      ru:
+        summary: Воспользоваться чек-листом
+      es:
+        summary: Usar mi lista de verificación
+  - id: expertise.quality-work.expert
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask an expert to review important work
+      ru:
+        summary: Попросить эксперта проверить важную работу
+      es:
+        summary: Pedir a un experto que revise un trabajo importante
+  - id: expertise.quality-work.retro
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review what caused my recent errors
+      ru:
+        summary: Разобрать причины недавних ошибок
+      es:
+        summary: Revisar qué causó mis errores recientes
+- id: expertise.technical-reading
+  value_keys:
+  - expertise
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Read deeply in my field
+      min: One chapter a week
+      mid: A professional book each month
+      max: Notes and a summary for each book
+    ru:
+      title: Глубоко читать по специальности
+      min: Одна глава в неделю
+      mid: Профессиональная книга каждый месяц
+      max: Заметки и конспект по каждой книге
+    es:
+      title: Leer a fondo sobre mi campo
+      min: Un capítulo a la semana
+      mid: Un libro profesional al mes
+      max: Notas y resumen de cada libro
+  actions:
+  - id: expertise.technical-reading.pick
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose a professional book
+      ru:
+        summary: Выбрать профессиональную книгу
+      es:
+        summary: Elegir un libro profesional
+  - id: expertise.technical-reading.chapter
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read a chapter
+      ru:
+        summary: Прочитать главу
+      es:
+        summary: Leer un capítulo
+  - id: expertise.technical-reading.monthly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read my professional book
+      ru:
+        summary: Читать профессиональную книгу
+      es:
+        summary: Leer mi libro profesional
+  - id: expertise.technical-reading.apply
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Apply one idea from the book at work
+      ru:
+        summary: Применить одну идею из книги на работе
+      es:
+        summary: Aplicar en el trabajo una idea del libro
+  - id: expertise.technical-reading.summary
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a summary of the book
+      ru:
+        summary: Написать конспект книги
+      es:
+        summary: Escribir un resumen del libro
+- id: expertise.expert-network
+  value_keys:
+  - expertise
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Learn from other experts
+      min: Follow five experts
+      mid: Join a professional community
+      max: Exchange ideas with an expert regularly
+    ru:
+      title: Учиться у других экспертов
+      min: Следить за пятью экспертами
+      mid: Вступить в профессиональное сообщество
+      max: Регулярно обмениваться идеями с экспертом
+    es:
+      title: Aprender de otros expertos
+      min: Seguir a cinco expertos
+      mid: Unirme a una comunidad profesional
+      max: Intercambiar ideas con un experto con regularidad
+  actions:
+  - id: expertise.expert-network.follow
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Follow five experts in my field
+      ru:
+        summary: Подписаться на пятерых экспертов в своей сфере
+      es:
+        summary: Seguir a cinco expertos de mi campo
+  - id: expertise.expert-network.community
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Join a professional community
+      ru:
+        summary: Вступить в профессиональное сообщество
+      es:
+        summary: Unirme a una comunidad profesional
+  - id: expertise.expert-network.contribute
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Contribute to a professional discussion
+      ru:
+        summary: Принять участие в профессиональном обсуждении
+      es:
+        summary: Participar en un debate profesional
+  - id: expertise.expert-network.meetup
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Attend a professional meetup
+      ru:
+        summary: Сходить на профессиональную встречу
+      es:
+        summary: Ir a un encuentro profesional
+  - id: expertise.expert-network.exchange
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Exchange ideas with an expert
+      ru:
+        summary: Обменяться идеями с экспертом
+      es:
+        summary: Intercambiar ideas con un experto
+- id: expertise.teach-expertise
+  value_keys:
+  - expertise
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Teach what I know
+      min: Explain a concept to a junior
+      mid: Mentor a junior colleague
+      max: Create a course or workshop
+    ru:
+      title: Обучать тому, что знаю
+      min: Объяснить концепцию младшему коллеге
+      mid: Наставлять младшего коллегу
+      max: Создать курс или мастер-класс
+    es:
+      title: Enseñar lo que sé
+      min: Explicar un concepto a alguien junior
+      mid: Ser mentor de un compañero junior
+      max: Crear un curso o taller
+  actions:
+  - id: expertise.teach-expertise.explain
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Explain a concept to a junior colleague
+      ru:
+        summary: Объяснить концепцию младшему коллеге
+      es:
+        summary: Explicar un concepto a un compañero junior
+  - id: expertise.teach-expertise.pair
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Pair with a junior on a task
+      ru:
+        summary: Поработать над задачей вместе с младшим коллегой
+      es:
+        summary: Trabajar en pareja con alguien junior en una tarea
+  - id: expertise.teach-expertise.mentor
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Mentor a junior colleague
+      ru:
+        summary: Позаниматься с младшим коллегой
+      es:
+        summary: Hacer de mentor de un compañero junior
+  - id: expertise.teach-expertise.outline
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Outline a workshop on my topic
+      ru:
+        summary: Набросать план мастер-класса по своей теме
+      es:
+        summary: Esbozar un taller sobre mi tema
+  - id: expertise.teach-expertise.course
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Run a course or workshop
+      ru:
+        summary: Провести курс или мастер-класс
+      es:
+        summary: Impartir un curso o taller
+- id: expertise.cross-skill
+  value_keys:
+  - expertise
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn a neighbouring skill
+      min: Pick a skill next to mine
+      mid: Practise it monthly
+      max: Use it in a real project
+    ru:
+      title: Освоить смежный навык
+      min: Выбрать навык, близкий к моему
+      mid: Практиковать его ежемесячно
+      max: Применить его в реальном проекте
+    es:
+      title: Aprender una habilidad cercana
+      min: Elegir una habilidad próxima a la mía
+      mid: Practicarla cada mes
+      max: Usarla en un proyecto real
+  actions:
+  - id: expertise.cross-skill.pick
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose a skill that complements mine
+      ru:
+        summary: Выбрать навык, который дополняет мой
+      es:
+        summary: Elegir una habilidad que complemente la mía
+  - id: expertise.cross-skill.intro
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Take an intro course in it
+      ru:
+        summary: Пройти вводный курс
+      es:
+        summary: Hacer un curso de introducción
+  - id: expertise.cross-skill.practise
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Practise the new skill
+      ru:
+        summary: Практиковать новый навык
+      es:
+        summary: Practicar la nueva habilidad
+  - id: expertise.cross-skill.shadow
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Shadow someone who does it well
+      ru:
+        summary: Понаблюдать за тем, кто хорошо это умеет
+      es:
+        summary: Acompañar a alguien que lo hace bien
+  - id: expertise.cross-skill.project
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Use it in a real project
+      ru:
+        summary: Применить его в реальном проекте
+      es:
+        summary: Usarla en un proyecto real

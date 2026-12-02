@@ -1,5 +1,5 @@
 # Value template: Teamwork (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: teamwork
   category: career
@@ -29,4 +29,774 @@ value:
       - cooperación
       - equipo
       - apoyo
-goals: []
+goals:
+- id: teamwork.help-teammates
+  value_keys:
+  - teamwork
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Help my teammates
+      min: Offer help once a week
+      mid: Unblock someone every week
+      max: Be the first to help when the team is stuck
+    ru:
+      title: Помогать коллегам по команде
+      min: Предлагать помощь раз в неделю
+      mid: Каждую неделю помогать кому-то сдвинуться с места
+      max: Первым приходить на помощь, когда команда застряла
+    es:
+      title: Ayudar a mis compañeros de equipo
+      min: Ofrecer ayuda una vez a la semana
+      mid: Desbloquear a alguien cada semana
+      max: Ser el primero en ayudar cuando el equipo se atasca
+  actions:
+  - id: teamwork.help-teammates.offer
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask a teammate if they need a hand
+      ru:
+        summary: Спросить коллегу, нужна ли помощь
+      es:
+        summary: Preguntar a un compañero si necesita ayuda
+  - id: teamwork.help-teammates.notice
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Notice who seems stuck
+      ru:
+        summary: Заметить, кто застрял
+      es:
+        summary: Notar quién parece atascado
+  - id: teamwork.help-teammates.unblock
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help a teammate get unblocked
+      ru:
+        summary: Помочь коллеге сдвинуться с места
+      es:
+        summary: Ayudar a un compañero a desatascarse
+  - id: teamwork.help-teammates.review
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Review a teammate's work promptly
+      ru:
+        summary: Быстро проверить работу коллеги
+      es:
+        summary: Revisar pronto el trabajo de un compañero
+  - id: teamwork.help-teammates.step-in
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Step in when the team is under pressure
+      ru:
+        summary: Подключиться, когда команда под давлением
+      es:
+        summary: Echar una mano cuando el equipo está bajo presión
+- id: teamwork.clear-communication
+  value_keys:
+  - teamwork
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Communicate clearly with my team
+      min: Clear, short messages
+      mid: Confirm understanding of key tasks
+      max: Written summaries after every decision
+    ru:
+      title: Ясно общаться с командой
+      min: Чёткие короткие сообщения
+      mid: Подтверждать понимание ключевых задач
+      max: Письменное резюме после каждого решения
+    es:
+      title: Comunicarme con claridad con mi equipo
+      min: Mensajes claros y breves
+      mid: Confirmar que se entienden las tareas clave
+      max: Resúmenes escritos tras cada decisión
+  actions:
+  - id: teamwork.clear-communication.short
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Put the key point in the first line
+      ru:
+        summary: Писать главное в первой строке
+      es:
+        summary: Poner lo esencial en la primera línea
+  - id: teamwork.clear-communication.reread
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Reread a message before sending
+      ru:
+        summary: Перечитать сообщение перед отправкой
+      es:
+        summary: Releer un mensaje antes de enviarlo
+  - id: teamwork.clear-communication.confirm
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask "what's your understanding?" on key tasks
+      ru:
+        summary: Спросить «как ты это понял?» о ключевых задачах
+      es:
+        summary: Preguntar «¿cómo lo has entendido?» en tareas clave
+  - id: teamwork.clear-communication.summary
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Send a summary after a decision
+      ru:
+        summary: Отправить резюме после решения
+      es:
+        summary: Enviar un resumen tras una decisión
+  - id: teamwork.clear-communication.channel
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Agree with the team which channel is for what
+      ru:
+        summary: Договориться с командой, какой канал для чего
+      es:
+        summary: Acordar con el equipo para qué sirve cada canal
+- id: teamwork.team-rituals
+  value_keys:
+  - teamwork
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Build team rituals
+      min: A weekly check-in
+      mid: A monthly retro
+      max: Celebrate milestones together
+    ru:
+      title: Создать командные ритуалы
+      min: Еженедельная встреча
+      mid: Ежемесячная ретроспектива
+      max: Вместе отмечать достижения
+    es:
+      title: Crear rituales de equipo
+      min: Una reunión semanal
+      mid: Una retrospectiva mensual
+      max: Celebrar juntos los hitos
+  actions:
+  - id: teamwork.team-rituals.checkin
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Hold a weekly team check-in
+      ru:
+        summary: Провести еженедельную встречу команды
+      es:
+        summary: Hacer la reunión semanal del equipo
+  - id: teamwork.team-rituals.wins
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Share one team win
+      ru:
+        summary: Отметить одну победу команды
+      es:
+        summary: Compartir un logro del equipo
+  - id: teamwork.team-rituals.retro
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Run a team retrospective
+      ru:
+        summary: Провести ретроспективу команды
+      es:
+        summary: Hacer una retrospectiva del equipo
+  - id: teamwork.team-rituals.actions
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Follow up on retro actions
+      ru:
+        summary: Проверить выполнение решений ретроспективы
+      es:
+        summary: Hacer seguimiento de las acciones de la retrospectiva
+  - id: teamwork.team-rituals.celebrate
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Celebrate a milestone together
+      ru:
+        summary: Вместе отметить достижение
+      es:
+        summary: Celebrar juntos un hito
+- id: teamwork.constructive-conflict
+  value_keys:
+  - teamwork
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Handle team conflict well
+      min: Raise disagreements early
+      mid: Discuss issues, not people
+      max: Resolve a long-standing team tension
+    ru:
+      title: Конструктивно решать конфликты в команде
+      min: Говорить о разногласиях сразу
+      mid: Обсуждать проблемы, а не людей
+      max: Разрешить давнее напряжение в команде
+    es:
+      title: Gestionar bien los conflictos del equipo
+      min: Plantear los desacuerdos pronto
+      mid: Hablar de los problemas, no de las personas
+      max: Resolver una tensión antigua del equipo
+  actions:
+  - id: teamwork.constructive-conflict.early
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Raise a disagreement the day it comes up
+      ru:
+        summary: Сказать о несогласии в тот же день
+      es:
+        summary: Plantear un desacuerdo el mismo día
+  - id: teamwork.constructive-conflict.private
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Talk to the person directly, not about them
+      ru:
+        summary: Говорить с человеком напрямую, а не за его спиной
+      es:
+        summary: Hablar directamente con la persona, no de ella
+  - id: teamwork.constructive-conflict.issues
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Focus on the problem, not the person
+      ru:
+        summary: Сосредоточиться на проблеме, а не на человеке
+      es:
+        summary: Centrarme en el problema, no en la persona
+  - id: teamwork.constructive-conflict.common
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Find the shared goal before debating
+      ru:
+        summary: Найти общую цель, прежде чем спорить
+      es:
+        summary: Encontrar el objetivo común antes de debatir
+  - id: teamwork.constructive-conflict.resolve
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Address a long-standing tension
+      ru:
+        summary: Решить давнее напряжение
+      es:
+        summary: Abordar una tensión antigua
+- id: teamwork.reliable-teammate
+  value_keys:
+  - teamwork
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Be a reliable teammate
+      min: Meet my commitments
+      mid: Update the team without being asked
+      max: Be someone the team counts on
+    ru:
+      title: Быть надёжным членом команды
+      min: Выполнять обязательства
+      mid: Сообщать команде о статусе без напоминаний
+      max: Стать тем, на кого команда рассчитывает
+    es:
+      title: Ser un compañero fiable
+      min: Cumplir mis compromisos
+      mid: Informar al equipo sin que me lo pidan
+      max: Ser alguien con quien el equipo cuenta
+  actions:
+  - id: teamwork.reliable-teammate.commit
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do what I committed to
+      ru:
+        summary: Выполнить то, что обещал
+      es:
+        summary: Hacer lo que me comprometí a hacer
+  - id: teamwork.reliable-teammate.estimate
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Give honest time estimates
+      ru:
+        summary: Давать честные оценки сроков
+      es:
+        summary: Dar estimaciones de tiempo sinceras
+  - id: teamwork.reliable-teammate.update
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Post a short update on my work
+      ru:
+        summary: Написать короткий статус по работе
+      es:
+        summary: Publicar una breve actualización de mi trabajo
+  - id: teamwork.reliable-teammate.early-warning
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Warn the team early about delays
+      ru:
+        summary: Заранее предупредить команду о задержке
+      es:
+        summary: Avisar al equipo pronto de los retrasos
+  - id: teamwork.reliable-teammate.handover
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Leave a clear handover before time off
+      ru:
+        summary: Оставить понятную передачу дел перед отпуском
+      es:
+        summary: Dejar un traspaso claro antes de ausentarme
+- id: teamwork.get-to-know-team
+  value_keys:
+  - teamwork
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Get to know my teammates
+      min: Learn something personal about each
+      mid: A one-to-one coffee with each
+      max: A team outing every quarter
+    ru:
+      title: Лучше узнать коллег по команде
+      min: Узнать что-то личное о каждом
+      mid: Выпить кофе с каждым один на один
+      max: Командная встреча вне офиса раз в квартал
+    es:
+      title: Conocer a mis compañeros de equipo
+      min: Saber algo personal de cada uno
+      mid: Un café a solas con cada uno
+      max: Una salida en equipo cada trimestre
+  actions:
+  - id: teamwork.get-to-know-team.ask
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask a teammate about their weekend
+      ru:
+        summary: Спросить коллегу о выходных
+      es:
+        summary: Preguntar a un compañero por su fin de semana
+  - id: teamwork.get-to-know-team.remember
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Note teammates' interests and important dates
+      ru:
+        summary: Записать интересы коллег и важные даты
+      es:
+        summary: Apuntar los intereses y fechas importantes de mis compañeros
+  - id: teamwork.get-to-know-team.coffee
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Have coffee with a teammate
+      ru:
+        summary: Выпить кофе с коллегой
+      es:
+        summary: Tomar un café con un compañero
+  - id: teamwork.get-to-know-team.lunch
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Have a team lunch
+      ru:
+        summary: Пообедать всей командой
+      es:
+        summary: Comer con todo el equipo
+  - id: teamwork.get-to-know-team.outing
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Organise a team outing
+      ru:
+        summary: Организовать командную встречу вне офиса
+      es:
+        summary: Organizar una salida en equipo
+- id: teamwork.share-credit
+  value_keys:
+  - teamwork
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Share credit generously
+      min: Say "we" for team wins
+      mid: Name contributors in updates
+      max: Put others forward for recognition
+    ru:
+      title: Щедро делиться заслугами
+      min: Говорить «мы» об общих успехах
+      mid: Называть участников в отчётах
+      max: Выдвигать других для признания
+    es:
+      title: Compartir el mérito con generosidad
+      min: Decir «nosotros» en los logros del equipo
+      mid: Nombrar a quienes contribuyeron en las actualizaciones
+      max: Proponer a otros para un reconocimiento
+  actions:
+  - id: teamwork.share-credit.we
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Say "we" when talking about team results
+      ru:
+        summary: Говорить «мы» о результатах команды
+      es:
+        summary: Decir «nosotros» al hablar de resultados del equipo
+  - id: teamwork.share-credit.name
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Name who helped in my update
+      ru:
+        summary: Назвать в отчёте тех, кто помог
+      es:
+        summary: Nombrar en mi actualización a quien ayudó
+  - id: teamwork.share-credit.thank-public
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Thank a teammate publicly
+      ru:
+        summary: Публично поблагодарить коллегу
+      es:
+        summary: Agradecer en público a un compañero
+  - id: teamwork.share-credit.nominate
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Nominate a teammate for recognition
+      ru:
+        summary: Выдвинуть коллегу на поощрение
+      es:
+        summary: Proponer a un compañero para un reconocimiento
+  - id: teamwork.share-credit.spotlight
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Let a teammate present our shared work
+      ru:
+        summary: Дать коллеге представить нашу общую работу
+      es:
+        summary: Dejar que un compañero presente nuestro trabajo conjunto
+- id: teamwork.collaboration-tools
+  value_keys:
+  - teamwork
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Collaborate better with tools
+      min: Keep shared docs up to date
+      mid: Use a shared task board
+      max: Document how our team works
+    ru:
+      title: Эффективнее работать вместе с помощью инструментов
+      min: Поддерживать общие документы в актуальном состоянии
+      mid: Пользоваться общей доской задач
+      max: Описать, как работает наша команда
+    es:
+      title: Colaborar mejor con herramientas
+      min: Mantener actualizados los documentos compartidos
+      mid: Usar un tablero de tareas compartido
+      max: Documentar cómo trabaja nuestro equipo
+  actions:
+  - id: teamwork.collaboration-tools.update-docs
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Update a shared document
+      ru:
+        summary: Обновить общий документ
+      es:
+        summary: Actualizar un documento compartido
+  - id: teamwork.collaboration-tools.board
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep my tasks on the board current
+      ru:
+        summary: Поддерживать свои задачи на доске в актуальном состоянии
+      es:
+        summary: Mantener al día mis tareas en el tablero
+  - id: teamwork.collaboration-tools.async
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Move one meeting to an async update
+      ru:
+        summary: Заменить одну встречу письменным статусом
+      es:
+        summary: Cambiar una reunión por una actualización por escrito
+  - id: teamwork.collaboration-tools.template
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Create a template the team can reuse
+      ru:
+        summary: Создать шаблон для команды
+      es:
+        summary: Crear una plantilla que el equipo pueda reutilizar
+  - id: teamwork.collaboration-tools.team-guide
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Write a "how we work" guide
+      ru:
+        summary: Написать руководство «как мы работаем»
+      es:
+        summary: Escribir una guía de «cómo trabajamos»
+- id: teamwork.cross-team
+  value_keys:
+  - teamwork
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Work well with other teams
+      min: Meet a contact in another team
+      mid: Hold regular syncs with a partner team
+      max: Lead a cross-team project
+    ru:
+      title: Хорошо работать с другими командами
+      min: Познакомиться с коллегой из другой команды
+      mid: Регулярно синхронизироваться с командой-партнёром
+      max: Руководить межкомандным проектом
+    es:
+      title: Trabajar bien con otros equipos
+      min: Conocer a un contacto de otro equipo
+      mid: Tener reuniones periódicas con un equipo asociado
+      max: Liderar un proyecto entre equipos
+  actions:
+  - id: teamwork.cross-team.meet
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Meet someone from another team
+      ru:
+        summary: Познакомиться с кем-то из другой команды
+      es:
+        summary: Conocer a alguien de otro equipo
+  - id: teamwork.cross-team.learn
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn what another team is working on
+      ru:
+        summary: Узнать, над чем работает другая команда
+      es:
+        summary: Informarme de en qué trabaja otro equipo
+  - id: teamwork.cross-team.sync
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Hold a sync with a partner team
+      ru:
+        summary: Провести синхронизацию с командой-партнёром
+      es:
+        summary: Hacer una reunión con un equipo asociado
+  - id: teamwork.cross-team.help
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Help another team with something
+      ru:
+        summary: Помочь другой команде
+      es:
+        summary: Ayudar a otro equipo con algo
+  - id: teamwork.cross-team.lead
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Volunteer to lead a cross-team project
+      ru:
+        summary: Вызваться руководить межкомандным проектом
+      es:
+        summary: Ofrecerme para liderar un proyecto entre equipos
+- id: teamwork.onboard
+  value_keys:
+  - teamwork
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Welcome new teammates
+      min: Say hello on their first day
+      mid: Be a buddy for a new person
+      max: Improve our onboarding guide
+    ru:
+      title: Встречать новых коллег
+      min: Поздороваться в их первый день
+      mid: Стать наставником-«бадди» для новичка
+      max: Улучшить руководство для новичков
+    es:
+      title: Dar la bienvenida a los nuevos compañeros
+      min: Saludar el primer día
+      mid: Ser el compañero de referencia de alguien nuevo
+      max: Mejorar nuestra guía de incorporación
+  actions:
+  - id: teamwork.onboard.hello
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Welcome a new teammate on day one
+      ru:
+        summary: Поприветствовать нового коллегу в первый день
+      es:
+        summary: Dar la bienvenida a un compañero nuevo el primer día
+  - id: teamwork.onboard.lunch
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Invite a new teammate to lunch
+      ru:
+        summary: Пригласить нового коллегу на обед
+      es:
+        summary: Invitar a comer a un compañero nuevo
+  - id: teamwork.onboard.buddy
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Check in with the person I'm buddying
+      ru:
+        summary: Узнать, как дела у новичка, которого я сопровождаю
+      es:
+        summary: Ver qué tal está la persona a la que acompaño
+  - id: teamwork.onboard.intro
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Introduce them to three key people
+      ru:
+        summary: Познакомить его с тремя ключевыми людьми
+      es:
+        summary: Presentarle a tres personas clave
+  - id: teamwork.onboard.guide
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Improve our onboarding guide
+      ru:
+        summary: Улучшить руководство для новичков
+      es:
+        summary: Mejorar nuestra guía de incorporación

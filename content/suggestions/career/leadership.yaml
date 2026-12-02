@@ -1,5 +1,5 @@
 # Value template: Leadership (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: leadership
   category: career
@@ -29,4 +29,776 @@ value:
       - visión
       - equipo
       - influencia
-goals: []
+goals:
+- id: leadership.one-on-ones
+  value_keys:
+  - leadership
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Hold regular one-on-ones
+      min: Monthly with each person
+      mid: Every two weeks
+      max: Weekly, with notes and follow-ups
+    ru:
+      title: Регулярно проводить встречи один на один
+      min: Раз в месяц с каждым
+      mid: Раз в две недели
+      max: Каждую неделю, с заметками и выполнением договорённостей
+    es:
+      title: Hacer reuniones individuales periódicas
+      min: Una al mes con cada persona
+      mid: Cada dos semanas
+      max: Cada semana, con notas y seguimiento
+  actions:
+  - id: leadership.one-on-ones.schedule
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Schedule recurring one-on-ones
+      ru:
+        summary: Назначить регулярные встречи один на один
+      es:
+        summary: Programar reuniones individuales periódicas
+  - id: leadership.one-on-ones.monthly
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Hold a one-on-one
+      ru:
+        summary: Провести встречу один на один
+      es:
+        summary: Hacer una reunión individual
+  - id: leadership.one-on-ones.agenda
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Let them set the agenda
+      ru:
+        summary: Дать сотруднику самому составить повестку
+      es:
+        summary: Dejar que la otra persona marque la agenda
+  - id: leadership.one-on-ones.notes
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write notes and follow-ups
+      ru:
+        summary: Записать заметки и договорённости
+      es:
+        summary: Escribir notas y acciones de seguimiento
+  - id: leadership.one-on-ones.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Hold weekly one-on-ones
+      ru:
+        summary: Провести еженедельные встречи один на один
+      es:
+        summary: Hacer reuniones individuales semanales
+- id: leadership.delegate
+  value_keys:
+  - leadership
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Delegate effectively
+      min: Delegate one task a week
+      mid: Delegate outcomes, not just tasks
+      max: Free up a day a week for strategic work
+    ru:
+      title: Эффективно делегировать
+      min: Делегировать одну задачу в неделю
+      mid: Делегировать результат, а не только задачи
+      max: Освободить день в неделю для стратегической работы
+    es:
+      title: Delegar con eficacia
+      min: Delegar una tarea a la semana
+      mid: Delegar resultados, no solo tareas
+      max: Liberar un día a la semana para trabajo estratégico
+  actions:
+  - id: leadership.delegate.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List tasks only I can do
+      ru:
+        summary: Записать задачи, которые могу сделать только я
+      es:
+        summary: Hacer una lista de lo que solo yo puedo hacer
+  - id: leadership.delegate.one
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Delegate one task
+      ru:
+        summary: Делегировать одну задачу
+      es:
+        summary: Delegar una tarea
+  - id: leadership.delegate.outcome
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Hand over an outcome with clear success criteria
+      ru:
+        summary: Передать результат с чёткими критериями успеха
+      es:
+        summary: Delegar un resultado con criterios de éxito claros
+  - id: leadership.delegate.no-micromanage
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Check in on results, not methods
+      ru:
+        summary: Проверять результат, а не метод
+      es:
+        summary: Revisar resultados, no métodos
+  - id: leadership.delegate.strategic
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Spend half a day on strategic work
+      ru:
+        summary: Полдня работать над стратегией
+      es:
+        summary: Dedicar media jornada al trabajo estratégico
+- id: leadership.recognise
+  value_keys:
+  - leadership
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Recognise my team's work
+      min: Thank someone specifically each week
+      mid: Recognise someone publicly each month
+      max: Build recognition into team rituals
+    ru:
+      title: Признавать работу команды
+      min: Еженедельно конкретно благодарить кого-то
+      mid: Ежемесячно публично отмечать кого-то
+      max: Встроить признание в ритуалы команды
+    es:
+      title: Reconocer el trabajo de mi equipo
+      min: Agradecer algo concreto a alguien cada semana
+      mid: Reconocer a alguien en público cada mes
+      max: Incluir el reconocimiento en los rituales del equipo
+  actions:
+  - id: leadership.recognise.thank
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Thank a teammate for something specific
+      ru:
+        summary: Поблагодарить коллегу за что-то конкретное
+      es:
+        summary: Agradecer a un compañero algo concreto
+  - id: leadership.recognise.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Notice good work as it happens
+      ru:
+        summary: Замечать хорошую работу сразу
+      es:
+        summary: Notar el buen trabajo en el momento
+  - id: leadership.recognise.public
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Recognise someone in a team meeting
+      ru:
+        summary: Отметить кого-то на встрече команды
+      es:
+        summary: Reconocer a alguien en una reunión de equipo
+  - id: leadership.recognise.upward
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tell their manager about great work
+      ru:
+        summary: Рассказать руководителю о чьей-то отличной работе
+      es:
+        summary: Contar a su responsable un trabajo excelente
+  - id: leadership.recognise.ritual
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Add a "shout-outs" slot to team meetings
+      ru:
+        summary: Добавить во встречи команды время для благодарностей
+      es:
+        summary: Añadir un momento de reconocimientos a las reuniones de equipo
+- id: leadership.vision-team
+  value_keys:
+  - leadership
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Give my team a clear direction
+      min: Write our purpose in one sentence
+      mid: Set quarterly goals together
+      max: Link every project to our goals
+    ru:
+      title: Задать команде ясное направление
+      min: Сформулировать нашу цель одним предложением
+      mid: Ставить квартальные цели вместе
+      max: Связать каждый проект с целями
+    es:
+      title: Dar a mi equipo una dirección clara
+      min: Escribir nuestro propósito en una frase
+      mid: Fijar juntos los objetivos trimestrales
+      max: Vincular cada proyecto con nuestros objetivos
+  actions:
+  - id: leadership.vision-team.purpose
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write the team's purpose in one sentence
+      ru:
+        summary: Сформулировать цель команды одним предложением
+      es:
+        summary: Escribir el propósito del equipo en una frase
+  - id: leadership.vision-team.share
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share it and ask for input
+      ru:
+        summary: Поделиться ею и попросить мнения
+      es:
+        summary: Compartirlo y pedir opiniones
+  - id: leadership.vision-team.goals
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Set quarterly goals with the team
+      ru:
+        summary: Поставить квартальные цели вместе с командой
+      es:
+        summary: Fijar los objetivos trimestrales con el equipo
+  - id: leadership.vision-team.repeat
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Remind the team of our goals
+      ru:
+        summary: Напомнить команде о наших целях
+      es:
+        summary: Recordar al equipo nuestros objetivos
+  - id: leadership.vision-team.link
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Map each project to a team goal
+      ru:
+        summary: Связать каждый проект с целью команды
+      es:
+        summary: Vincular cada proyecto con un objetivo del equipo
+- id: leadership.develop-people
+  value_keys:
+  - leadership
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Help my team members grow
+      min: Ask each person about their goals
+      mid: A growth plan for each person
+      max: Help someone reach their next role
+    ru:
+      title: Помогать членам команды расти
+      min: Спросить каждого о его целях
+      mid: План развития для каждого
+      max: Помочь кому-то перейти на следующую ступень
+    es:
+      title: Ayudar a crecer a los miembros de mi equipo
+      min: Preguntar a cada persona por sus metas
+      mid: Un plan de desarrollo para cada uno
+      max: Ayudar a alguien a llegar a su siguiente puesto
+  actions:
+  - id: leadership.develop-people.ask
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask a team member about their career goals
+      ru:
+        summary: Спросить сотрудника о карьерных целях
+      es:
+        summary: Preguntar a un miembro del equipo por sus metas profesionales
+  - id: leadership.develop-people.stretch
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Give someone a task that stretches them
+      ru:
+        summary: Дать кому-то задачу на вырост
+      es:
+        summary: Dar a alguien una tarea que le haga crecer
+  - id: leadership.develop-people.plan
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a growth plan together
+      ru:
+        summary: Вместе составить план развития
+      es:
+        summary: Escribir juntos un plan de desarrollo
+  - id: leadership.develop-people.feedback
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Give growth-focused feedback
+      ru:
+        summary: Дать обратную связь, направленную на развитие
+      es:
+        summary: Dar feedback orientado al crecimiento
+  - id: leadership.develop-people.sponsor
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Advocate for someone's promotion
+      ru:
+        summary: Выступить в поддержку чьего-то повышения
+      es:
+        summary: Defender el ascenso de alguien
+- id: leadership.lead-by-example
+  value_keys:
+  - leadership
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Lead by example
+      min: Do what I ask of others
+      mid: Admit my mistakes openly
+      max: Model the culture I want to see
+    ru:
+      title: Вести за собой личным примером
+      min: Делать то, чего прошу от других
+      mid: Открыто признавать ошибки
+      max: Своим поведением задавать нужную культуру
+    es:
+      title: Liderar con el ejemplo
+      min: Hacer lo que pido a los demás
+      mid: Admitir mis errores abiertamente
+      max: Ser modelo de la cultura que quiero ver
+  actions:
+  - id: leadership.lead-by-example.walk-talk
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do what I ask of others
+      ru:
+        summary: Делать то, чего прошу от других
+      es:
+        summary: Hacer lo que pido a los demás
+  - id: leadership.lead-by-example.on-time
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Start and end meetings on time
+      ru:
+        summary: Начинать и заканчивать встречи вовремя
+      es:
+        summary: Empezar y terminar las reuniones a tiempo
+  - id: leadership.lead-by-example.admit
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Admit a mistake in front of the team
+      ru:
+        summary: Признать ошибку перед командой
+      es:
+        summary: Admitir un error delante del equipo
+  - id: leadership.lead-by-example.rest
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Take my holidays to show it's okay
+      ru:
+        summary: Брать отпуск, показывая, что это нормально
+      es:
+        summary: Tomarme mis vacaciones para demostrar que está bien
+  - id: leadership.lead-by-example.culture
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check if my behaviour matches our values
+      ru:
+        summary: Проверить, соответствует ли моё поведение нашим ценностям
+      es:
+        summary: Comprobar si mi conducta encaja con nuestros valores
+- id: leadership.better-meetings
+  value_keys:
+  - leadership
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Run better meetings
+      min: An agenda for every meeting
+      mid: End with clear actions
+      max: Cut meeting time by a quarter
+    ru:
+      title: Проводить более эффективные встречи
+      min: Повестка для каждой встречи
+      mid: Заканчивать чёткими действиями
+      max: Сократить время встреч на четверть
+    es:
+      title: Dirigir mejores reuniones
+      min: Una agenda para cada reunión
+      mid: Terminar con acciones claras
+      max: Reducir en un cuarto el tiempo de reuniones
+  actions:
+  - id: leadership.better-meetings.agenda
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Send an agenda before a meeting
+      ru:
+        summary: Разослать повестку перед встречей
+      es:
+        summary: Enviar la agenda antes de una reunión
+  - id: leadership.better-meetings.purpose
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Cancel a meeting with no clear purpose
+      ru:
+        summary: Отменить встречу без ясной цели
+      es:
+        summary: Cancelar una reunión sin un objetivo claro
+  - id: leadership.better-meetings.actions
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: End meetings with owners and next steps
+      ru:
+        summary: Завершать встречи ответственными и следующими шагами
+      es:
+        summary: Terminar las reuniones con responsables y próximos pasos
+  - id: leadership.better-meetings.shorter
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Make default meetings 25 or 50 minutes
+      ru:
+        summary: Сделать встречи по умолчанию 25 или 50 минут
+      es:
+        summary: Hacer que las reuniones duren 25 o 50 minutos por defecto
+  - id: leadership.better-meetings.audit
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review my recurring meetings
+      ru:
+        summary: Пересмотреть регулярные встречи
+      es:
+        summary: Revisar mis reuniones periódicas
+- id: leadership.listen-lead
+  value_keys:
+  - leadership
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Listen more than I speak
+      min: Ask before giving my view
+      mid: Let others speak first in meetings
+      max: Run a listening tour with my team
+    ru:
+      title: Больше слушать, чем говорить
+      min: Спрашивать, прежде чем высказываться
+      mid: Давать другим говорить первыми на встречах
+      max: Провести серию встреч, чтобы выслушать команду
+    es:
+      title: Escuchar más de lo que hablo
+      min: Preguntar antes de dar mi opinión
+      mid: Dejar hablar primero a los demás en las reuniones
+      max: Hacer una ronda de escucha con mi equipo
+  actions:
+  - id: leadership.listen-lead.ask-first
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Ask a question before giving my view
+      ru:
+        summary: Задать вопрос, прежде чем высказаться
+      es:
+        summary: Hacer una pregunta antes de dar mi opinión
+  - id: leadership.listen-lead.speak-last
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Speak last in a meeting
+      ru:
+        summary: Выступить последним на встрече
+      es:
+        summary: Hablar el último en una reunión
+  - id: leadership.listen-lead.summarise
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Summarise what I heard before responding
+      ru:
+        summary: Пересказать услышанное, прежде чем ответить
+      es:
+        summary: Resumir lo que he oído antes de responder
+  - id: leadership.listen-lead.survey
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Run an anonymous team survey
+      ru:
+        summary: Провести анонимный опрос команды
+      es:
+        summary: Hacer una encuesta anónima al equipo
+  - id: leadership.listen-lead.tour
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask each team member what they'd change
+      ru:
+        summary: Спросить каждого в команде, что бы он изменил
+      es:
+        summary: Preguntar a cada miembro qué cambiaría
+- id: leadership.decisive
+  value_keys:
+  - leadership
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make timely decisions
+      min: Set deadlines for decisions
+      mid: Decide with 70% of the information
+      max: Explain decisions clearly to the team
+    ru:
+      title: Принимать решения вовремя
+      min: Ставить сроки для решений
+      mid: Решать, имея 70% информации
+      max: Ясно объяснять решения команде
+    es:
+      title: Tomar decisiones a tiempo
+      min: Poner plazo a las decisiones
+      mid: Decidir con el 70 % de la información
+      max: Explicar las decisiones con claridad al equipo
+  actions:
+  - id: leadership.decisive.deadline
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Set a deadline for a pending decision
+      ru:
+        summary: Назначить срок для отложенного решения
+      es:
+        summary: Poner fecha a una decisión pendiente
+  - id: leadership.decisive.list
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List decisions I'm sitting on
+      ru:
+        summary: Записать решения, которые я откладываю
+      es:
+        summary: Hacer una lista de las decisiones que tengo paradas
+  - id: leadership.decisive.seventy
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Decide once I have enough, not everything
+      ru:
+        summary: Принять решение, когда информации достаточно, а не исчерпывающе
+      es:
+        summary: Decidir cuando tenga suficiente, no todo
+  - id: leadership.decisive.explain
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Explain the reasoning behind a decision
+      ru:
+        summary: Объяснить причины решения
+      es:
+        summary: Explicar el porqué de una decisión
+  - id: leadership.decisive.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review last month's decisions and outcomes
+      ru:
+        summary: Разобрать решения и результаты прошлого месяца
+      es:
+        summary: Revisar las decisiones y resultados del mes pasado
+- id: leadership.psychological-safety
+  value_keys:
+  - leadership
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Build a team where people feel safe
+      min: Thank people for raising problems
+      mid: Run blameless reviews
+      max: Measure and improve team safety
+    ru:
+      title: Создать команду, где людям безопасно
+      min: Благодарить за сообщения о проблемах
+      mid: Разбирать ошибки без поиска виноватых
+      max: Измерять и улучшать психологическую безопасность
+    es:
+      title: Crear un equipo en el que la gente se sienta segura
+      min: Agradecer que planteen problemas
+      mid: Hacer revisiones sin culpables
+      max: Medir y mejorar la seguridad del equipo
+  actions:
+  - id: leadership.psychological-safety.thank
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Thank someone for raising a problem
+      ru:
+        summary: Поблагодарить за сообщение о проблеме
+      es:
+        summary: Agradecer a alguien que plantee un problema
+  - id: leadership.psychological-safety.curious
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Respond to mistakes with questions, not blame
+      ru:
+        summary: Реагировать на ошибки вопросами, а не обвинениями
+      es:
+        summary: Responder a los errores con preguntas, no con culpas
+  - id: leadership.psychological-safety.blameless
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Run a blameless review of an incident
+      ru:
+        summary: Провести разбор инцидента без поиска виноватых
+      es:
+        summary: Hacer una revisión sin culpables de un incidente
+  - id: leadership.psychological-safety.invite
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask the team "what am I missing?"
+      ru:
+        summary: 'Спросить команду: «что я упускаю?»'
+      es:
+        summary: Preguntar al equipo «¿qué se me escapa?»
+  - id: leadership.psychological-safety.survey
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Run a team safety survey
+      ru:
+        summary: Провести опрос о безопасности в команде
+      es:
+        summary: Hacer una encuesta sobre seguridad en el equipo

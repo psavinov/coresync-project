@@ -1,5 +1,5 @@
 # Value template: Achievement (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: achievement
   category: career
@@ -29,4 +29,787 @@ value:
       - metas
       - resultados
       - progreso
-goals: []
+goals:
+- id: achievement.big-goal
+  value_keys:
+  - achievement
+  horizon: 1y
+  default_weight: 5
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Achieve one big goal this year
+      min: Define the goal and why it matters
+      mid: Break it into monthly milestones
+      max: Reach the goal and celebrate
+    ru:
+      title: Достичь одной большой цели в этом году
+      min: Сформулировать цель и почему она важна
+      mid: Разбить её на ежемесячные этапы
+      max: Достичь цели и отпраздновать
+    es:
+      title: Lograr un gran objetivo este año
+      min: Definir el objetivo y por qué importa
+      mid: Dividirlo en hitos mensuales
+      max: Alcanzarlo y celebrarlo
+  actions:
+  - id: achievement.big-goal.define
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write my big goal in one sentence
+      ru:
+        summary: Сформулировать большую цель одним предложением
+      es:
+        summary: Escribir mi gran objetivo en una frase
+  - id: achievement.big-goal.why
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write why it matters to me
+      ru:
+        summary: Записать, почему это важно для меня
+      es:
+        summary: Escribir por qué me importa
+  - id: achievement.big-goal.milestones
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Break the goal into monthly milestones
+      ru:
+        summary: Разбить цель на ежемесячные этапы
+      es:
+        summary: Dividir el objetivo en hitos mensuales
+  - id: achievement.big-goal.weekly-step
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Work on this month's milestone
+      ru:
+        summary: Поработать над этапом месяца
+      es:
+        summary: Trabajar en el hito de este mes
+  - id: achievement.big-goal.celebrate
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Celebrate reaching my goal
+      ru:
+        summary: Отпраздновать достижение цели
+      es:
+        summary: Celebrar que he alcanzado mi objetivo
+- id: achievement.track-progress
+  value_keys:
+  - achievement
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Track progress on my goals
+      min: Check my goals weekly
+      mid: Track key numbers weekly
+      max: A monthly progress report to myself
+    ru:
+      title: Отслеживать прогресс по целям
+      min: Проверять цели раз в неделю
+      mid: Отслеживать ключевые показатели каждую неделю
+      max: Ежемесячный отчёт о прогрессе для себя
+    es:
+      title: Seguir el progreso de mis objetivos
+      min: Revisar mis objetivos cada semana
+      mid: Registrar las cifras clave cada semana
+      max: Un informe mensual de progreso para mí
+  actions:
+  - id: achievement.track-progress.check
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check progress on my goals
+      ru:
+        summary: Проверить прогресс по целям
+      es:
+        summary: Revisar el progreso de mis objetivos
+  - id: achievement.track-progress.measure
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose one number to track per goal
+      ru:
+        summary: Выбрать по одному показателю для каждой цели
+      es:
+        summary: Elegir una cifra que medir por objetivo
+  - id: achievement.track-progress.log
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Log this week's numbers
+      ru:
+        summary: Записать показатели недели
+      es:
+        summary: Anotar las cifras de la semana
+  - id: achievement.track-progress.adjust
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Adjust my plan if I'm off track
+      ru:
+        summary: Скорректировать план, если отстаю
+      es:
+        summary: Ajustar mi plan si me estoy desviando
+  - id: achievement.track-progress.report
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a monthly progress report
+      ru:
+        summary: Написать ежемесячный отчёт о прогрессе
+      es:
+        summary: Escribir un informe mensual de progreso
+- id: achievement.certification
+  value_keys:
+  - achievement
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - learning
+  - milestone
+  i18n:
+    en:
+      title: Earn a qualification
+      min: Choose a qualification
+      mid: Study for it every week
+      max: Pass the exam
+    ru:
+      title: Получить квалификацию
+      min: Выбрать квалификацию
+      mid: Готовиться каждую неделю
+      max: Сдать экзамен
+    es:
+      title: Obtener una titulación
+      min: Elegir una titulación
+      mid: Estudiar para ella cada semana
+      max: Aprobar el examen
+  actions:
+  - id: achievement.certification.research
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Research qualifications in my field
+      ru:
+        summary: Изучить квалификации в моей области
+      es:
+        summary: Investigar titulaciones de mi campo
+  - id: achievement.certification.register
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Register for the course or exam
+      ru:
+        summary: Записаться на курс или экзамен
+      es:
+        summary: Inscribirme en el curso o el examen
+  - id: achievement.certification.study
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Study for my qualification
+      ru:
+        summary: Заниматься для получения квалификации
+      es:
+        summary: Estudiar para mi titulación
+  - id: achievement.certification.mock
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Take a practice test
+      ru:
+        summary: Пройти пробный тест
+      es:
+        summary: Hacer un examen de prueba
+  - id: achievement.certification.exam
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Sit the exam
+      ru:
+        summary: Сдать экзамен
+      es:
+        summary: Presentarme al examen
+- id: achievement.deep-work
+  value_keys:
+  - achievement
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Do focused, high-quality work
+      min: One deep-work hour a day
+      mid: Two hours a day
+      max: A half-day of deep work each week
+    ru:
+      title: Выполнять сосредоточенную качественную работу
+      min: Час глубокой работы в день
+      mid: Два часа в день
+      max: Полдня глубокой работы каждую неделю
+    es:
+      title: Hacer un trabajo concentrado y de calidad
+      min: Una hora de trabajo profundo al día
+      mid: Dos horas al día
+      max: Media jornada de trabajo profundo a la semana
+  actions:
+  - id: achievement.deep-work.hour
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do an hour of deep work
+      ru:
+        summary: Час глубокой работы
+      es:
+        summary: Hacer una hora de trabajo profundo
+  - id: achievement.deep-work.prepare
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Decide what my deep-work hour is for
+      ru:
+        summary: Решить, чему посвятить час глубокой работы
+      es:
+        summary: Decidir a qué dedicaré mi hora de trabajo profundo
+  - id: achievement.deep-work.two-hours
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do a second deep-work hour
+      ru:
+        summary: Второй час глубокой работы
+      es:
+        summary: Hacer una segunda hora de trabajo profundo
+  - id: achievement.deep-work.protect
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Block deep-work time in my calendar
+      ru:
+        summary: Забронировать время для глубокой работы
+      es:
+        summary: Bloquear tiempo de trabajo profundo en el calendario
+  - id: achievement.deep-work.half-day
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Do a half-day of deep work
+      ru:
+        summary: Полдня глубокой работы
+      es:
+        summary: Hacer media jornada de trabajo profundo
+- id: achievement.side-project
+  value_keys:
+  - achievement
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Build a side project
+      min: Pick an idea and scope it small
+      mid: Work on it weekly
+      max: Launch it
+    ru:
+      title: Создать собственный проект
+      min: Выбрать идею и ограничить объём
+      mid: Работать над ним каждую неделю
+      max: Запустить его
+    es:
+      title: Crear un proyecto paralelo
+      min: Elegir una idea y acotarla
+      mid: Trabajar en él cada semana
+      max: Lanzarlo
+  actions:
+  - id: achievement.side-project.idea
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose one side-project idea
+      ru:
+        summary: Выбрать одну идею для проекта
+      es:
+        summary: Elegir una idea de proyecto
+  - id: achievement.side-project.scope
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write the smallest version worth launching
+      ru:
+        summary: Описать минимальную версию, которую стоит запустить
+      es:
+        summary: Escribir la versión más pequeña que valga la pena lanzar
+  - id: achievement.side-project.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Work on my side project
+      ru:
+        summary: Поработать над своим проектом
+      es:
+        summary: Trabajar en mi proyecto
+  - id: achievement.side-project.feedback
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Show it to someone and get feedback
+      ru:
+        summary: Показать кому-то и получить отзыв
+      es:
+        summary: Enseñarlo a alguien y pedir su opinión
+  - id: achievement.side-project.launch
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Launch my side project
+      ru:
+        summary: Запустить свой проект
+      es:
+        summary: Lanzar mi proyecto
+- id: achievement.celebrate-wins
+  value_keys:
+  - achievement
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Celebrate my achievements
+      min: Note each finished goal
+      mid: Reward myself for milestones
+      max: Share wins with people I love
+    ru:
+      title: Отмечать свои достижения
+      min: Записывать каждую завершённую цель
+      mid: Награждать себя за этапы
+      max: Делиться успехами с близкими
+    es:
+      title: Celebrar mis logros
+      min: Anotar cada objetivo cumplido
+      mid: Premiarme por los hitos
+      max: Compartir mis logros con mis seres queridos
+  actions:
+  - id: achievement.celebrate-wins.note
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down a goal I finished
+      ru:
+        summary: Записать выполненную цель
+      es:
+        summary: Escribir un objetivo que he cumplido
+  - id: achievement.celebrate-wins.pause
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Pause to feel proud before moving on
+      ru:
+        summary: Остановиться и почувствовать гордость, прежде чем двигаться дальше
+      es:
+        summary: Pararme a sentir orgullo antes de seguir
+  - id: achievement.celebrate-wins.reward
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Give myself a small reward for a milestone
+      ru:
+        summary: Подарить себе небольшую награду за этап
+      es:
+        summary: Darme un pequeño premio por un hito
+  - id: achievement.celebrate-wins.list
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review this month's achievements
+      ru:
+        summary: Перечислить достижения месяца
+      es:
+        summary: Repasar los logros de este mes
+  - id: achievement.celebrate-wins.share
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Share a win with someone I love
+      ru:
+        summary: Поделиться успехом с близким
+      es:
+        summary: Compartir un logro con alguien a quien quiero
+- id: achievement.productive-mornings
+  value_keys:
+  - achievement
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make the most of my mornings
+      min: Start with my most important task
+      mid: No email for the first hour
+      max: Two focused hours before 11 am
+    ru:
+      title: Использовать утро с максимальной пользой
+      min: Начинать с самой важной задачи
+      mid: Без почты в первый час
+      max: Два часа сосредоточенной работы до 11:00
+    es:
+      title: Aprovechar al máximo mis mañanas
+      min: Empezar por la tarea más importante
+      mid: Sin correo la primera hora
+      max: Dos horas de concentración antes de las 11
+  actions:
+  - id: achievement.productive-mornings.mit
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Start with my most important task
+      ru:
+        summary: Начать с самой важной задачи
+      es:
+        summary: Empezar por la tarea más importante
+  - id: achievement.productive-mornings.night-before
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Choose tomorrow's most important task
+      ru:
+        summary: Выбрать самую важную задачу на завтра
+      es:
+        summary: Elegir la tarea más importante de mañana
+  - id: achievement.productive-mornings.no-email
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep email closed for the first hour
+      ru:
+        summary: Не открывать почту первый час
+      es:
+        summary: No abrir el correo la primera hora
+  - id: achievement.productive-mornings.two-hours
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Do two focused hours before 11 am
+      ru:
+        summary: Два часа сосредоточенной работы до 11:00
+      es:
+        summary: Hacer dos horas de concentración antes de las 11
+  - id: achievement.productive-mornings.review
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review what my mornings achieved
+      ru:
+        summary: Оценить, что дали мне утренние часы
+      es:
+        summary: Revisar lo que lograron mis mañanas
+- id: achievement.stretch-goal
+  value_keys:
+  - achievement
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Set a stretch goal
+      min: Pick something just beyond my reach
+      mid: Weekly steps toward it
+      max: Hit the goal or get close and learn
+    ru:
+      title: Поставить амбициозную цель
+      min: Выбрать то, что чуть выше моих сил
+      mid: Еженедельно двигаться к ней
+      max: Достичь цели или приблизиться и сделать выводы
+    es:
+      title: Fijar un objetivo ambicioso
+      min: Elegir algo que esté un poco fuera de mi alcance
+      mid: Avanzar hacia él cada semana
+      max: Alcanzarlo o acercarme y aprender
+  actions:
+  - id: achievement.stretch-goal.pick
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose a goal just beyond my comfort
+      ru:
+        summary: Выбрать цель чуть за пределами зоны комфорта
+      es:
+        summary: Elegir un objetivo justo fuera de mi zona de confort
+  - id: achievement.stretch-goal.plan
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Plan the first three steps
+      ru:
+        summary: Спланировать первые три шага
+      es:
+        summary: Planificar los tres primeros pasos
+  - id: achievement.stretch-goal.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Take a step toward my stretch goal
+      ru:
+        summary: Сделать шаг к амбициозной цели
+      es:
+        summary: Dar un paso hacia mi objetivo ambicioso
+  - id: achievement.stretch-goal.accountability
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Tell someone about my stretch goal
+      ru:
+        summary: Рассказать кому-то о своей цели
+      es:
+        summary: Contar a alguien mi objetivo ambicioso
+  - id: achievement.stretch-goal.reflect
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Reflect on what I learned, hit or miss
+      ru:
+        summary: Подвести итоги, получилось или нет
+      es:
+        summary: Reflexionar sobre lo aprendido, lo consiga o no
+- id: achievement.portfolio
+  value_keys:
+  - achievement
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Document what I've achieved
+      min: List my key achievements
+      mid: Keep a running achievements file
+      max: Build a portfolio or case studies
+    ru:
+      title: Фиксировать свои достижения
+      min: Составить список ключевых достижений
+      mid: Постоянно вести файл достижений
+      max: Собрать портфолио или кейсы
+    es:
+      title: Documentar lo que he logrado
+      min: Hacer una lista de mis logros clave
+      mid: Mantener un archivo de logros actualizado
+      max: Crear un portfolio o casos de estudio
+  actions:
+  - id: achievement.portfolio.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List my key achievements so far
+      ru:
+        summary: Записать ключевые достижения
+      es:
+        summary: Hacer una lista de mis logros clave
+  - id: achievement.portfolio.numbers
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Add numbers or results to each one
+      ru:
+        summary: Добавить цифры или результаты к каждому
+      es:
+        summary: Añadir cifras o resultados a cada uno
+  - id: achievement.portfolio.running
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Add this month's achievements to my file
+      ru:
+        summary: Добавить достижения месяца в файл
+      es:
+        summary: Añadir los logros del mes a mi archivo
+  - id: achievement.portfolio.case-study
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Write up one project as a case study
+      ru:
+        summary: Описать один проект как кейс
+      es:
+        summary: Redactar un proyecto como caso de estudio
+  - id: achievement.portfolio.portfolio
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Put together a portfolio
+      ru:
+        summary: Собрать портфолио
+      es:
+        summary: Montar un portfolio
+- id: achievement.physical-milestone
+  value_keys:
+  - achievement
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  - milestone
+  i18n:
+    en:
+      title: Reach a physical milestone
+      min: Choose an event or target
+      mid: Train for it every week
+      max: Complete the event
+    ru:
+      title: Достичь спортивной цели
+      min: Выбрать событие или цель
+      mid: Тренироваться к нему каждую неделю
+      max: Пройти соревнование до конца
+    es:
+      title: Alcanzar un hito físico
+      min: Elegir un evento o una meta
+      mid: Entrenar para ello cada semana
+      max: Completar el evento
+  actions:
+  - id: achievement.physical-milestone.choose
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose a race, hike or other target
+      ru:
+        summary: Выбрать забег, поход или другую цель
+      es:
+        summary: Elegir una carrera, una ruta u otra meta
+  - id: achievement.physical-milestone.sign-up
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Sign up for the event
+      ru:
+        summary: Зарегистрироваться на мероприятие
+      es:
+        summary: Inscribirme en el evento
+  - id: achievement.physical-milestone.plan
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a training plan for my level
+      ru:
+        summary: Найти план тренировок для своего уровня
+      es:
+        summary: Buscar un plan de entrenamiento para mi nivel
+  - id: achievement.physical-milestone.train
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do a training session
+      ru:
+        summary: Провести тренировку
+      es:
+        summary: Hacer un entrenamiento
+  - id: achievement.physical-milestone.event
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Complete the event
+      ru:
+        summary: Пройти мероприятие до конца
+      es:
+        summary: Completar el evento
