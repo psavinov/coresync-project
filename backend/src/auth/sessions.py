@@ -1,9 +1,15 @@
 """Refresh sessions in an httpOnly cookie (plans/03-cookie-session-plan.md).
 
-The browser holds `cs_refresh=<session_id>.<secret>` (HttpOnly, Secure,
+The browser holds `__Secure-cs_refresh=<session_id>.<secret>` (HttpOnly, Secure,
 SameSite, Path=/auth). Only sha256(secret) is stored. Every refresh rotates
 the secret. Presenting an already-rotated secret outside a short grace period
 means the cookie was stolen and replayed, so the whole session is revoked.
+
+Cookie name (B-024, ASVS V3.3.1): `__Secure-` stops a sibling subdomain or a plain-HTTP response from planting a
+cookie of the same name. Not `__Host-`, which would need `Path=/` (the cookie is scoped to /auth). Dev mode over plain
+HTTP (`cookie_secure` off) keeps the unprefixed `cs_refresh`, since browsers refuse a `__Secure-` cookie without
+`Secure`. Cookies set before B-024 are still read until LEGACY_COOKIE_UNTIL (one 168 h session past the release) and
+are replaced by the prefixed one on their next refresh.
 """
 import datetime
 import hashlib
@@ -20,7 +26,9 @@ from util.time_util import utcnow
 
 log = logging.getLogger(__name__)
 
-COOKIE_NAME = "cs_refresh"
+COOKIE_NAME = "__Secure-cs_refresh"
+PLAIN_COOKIE_NAME = "cs_refresh"
+LEGACY_COOKIE_UNTIL = datetime.datetime(2027, 1, 7)       # naive UTC, like utcnow()
 COOKIE_PATH = "/auth"
 CSRF_HEADER = "X-CoreSync-Client"
 # Two tabs may refresh at the same moment with the same cookie; accept the
@@ -30,6 +38,10 @@ ROTATION_GRACE = datetime.timedelta(seconds=30)
 
 def _hash(secret):
     return hashlib.sha256(secret.encode("utf-8")).hexdigest()
+
+
+def cookie_name():
+    return COOKIE_NAME if current_app.config.get("cookie_secure", True) else PLAIN_COOKIE_NAME
 
 
 def _max_age():
@@ -45,11 +57,14 @@ def _schedule_cookie(value, expires_at):
         common = dict(path=COOKIE_PATH, domain=config.get("cookie_domain") or None,
                       secure=config.get("cookie_secure", True), httponly=True,
                       samesite=config.get("cookie_samesite", "Lax"))
+        name = cookie_name()
         if value is None:
-            response.delete_cookie(COOKIE_NAME, **common)
+            response.delete_cookie(name, **common)
         else:
             max_age = max(int((expires_at - utcnow()).total_seconds()), 0)
-            response.set_cookie(COOKIE_NAME, value, max_age=max_age, **common)
+            response.set_cookie(name, value, max_age=max_age, **common)
+        if name != PLAIN_COOKIE_NAME and PLAIN_COOKIE_NAME in request.cookies:
+            response.delete_cookie(PLAIN_COOKIE_NAME, **common)    # pre-B-024 cookie, now replaced
         return response
 
 
@@ -80,7 +95,10 @@ def create_session(user_doc):
 
 
 def _parse_cookie():
-    raw = request.cookies.get(COOKIE_NAME, "")
+    name = cookie_name()
+    raw = request.cookies.get(name, "")
+    if not raw and name != PLAIN_COOKIE_NAME and utcnow() < LEGACY_COOKIE_UNTIL:
+        raw = request.cookies.get(PLAIN_COOKIE_NAME, "")
     session_id, _, secret = raw.partition(".")
     if not session_id or not secret:
         return None, None

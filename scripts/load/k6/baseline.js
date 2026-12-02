@@ -123,21 +123,31 @@ export function report(data) {
 
 // Each VU keeps its own session: one login the first time, then it refreshes. The refresh cookie is `Secure`, which
 // k6's cookie jar won't send over plain http, so it's carried by hand (path /auth, like the browser).
+// Name: `__Secure-cs_refresh` when the API runs with COOKIE_SECURE, `cs_refresh` in dev mode (B-024).
 let refreshCookie = null;
+let refreshCookieName = 'cs_refresh';
+
+function takeRefreshCookie(res) {
+  for (const name of ['__Secure-cs_refresh', 'cs_refresh']) {
+    const value = res.cookies[name]?.[0]?.value;
+    if (value) { refreshCookieName = name; return value; }
+  }
+  return null;
+}
 
 export function refresh(data) {
   if (!refreshCookie) {
     const u = pick(data);
     const res = http.post(`${API}/auth/login`, null, { headers: basic(u.email), tags: { name: 'refresh-login' } });
     ok(res, 'refresh-login');
-    refreshCookie = res.cookies.cs_refresh?.[0]?.value || null;
+    refreshCookie = takeRefreshCookie(res);
     return;
   }
   const res = http.post(`${API}/auth/refresh`, null, {
-    headers: { ...HEADERS, Cookie: `cs_refresh=${refreshCookie}` }, tags: { name: 'refresh' },
+    headers: { ...HEADERS, Cookie: `${refreshCookieName}=${refreshCookie}` }, tags: { name: 'refresh' },
   });
   ok(res, 'refresh');
-  refreshCookie = res.cookies.cs_refresh?.[0]?.value || null;
+  refreshCookie = takeRefreshCookie(res);
 }
 
 export function login(data) {

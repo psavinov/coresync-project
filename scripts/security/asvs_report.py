@@ -56,9 +56,9 @@ REQ = {
  "V2.4.1": (PART, "Per-IP limits on auth, refresh, challenge, client errors, events, export; ALTCHA on sign-up. No general per-user limit on CRUD endpoints → add with I-07.06 usage counters."),
  "V3.2.1": (OK, "API: `Content-Security-Policy: default-src 'none'`, `nosniff`, JSON content type (`util/security_headers.py`)."),
  "V3.2.2": (OK, "React renders text as text nodes; no `innerHTML` in `src/`."),
- "V3.3.1": (PART, "`cs_refresh` is `Secure` (forced outside dev mode) but has no `__Secure-` prefix → **B-024**."),
+ "V3.3.1": (OK, "Refresh cookie `__Secure-cs_refresh`: `Secure`, `HttpOnly`, prefixed (B-024, 2026-12-02); dev mode over plain HTTP keeps `cs_refresh`."),
  "V3.3.2": (OK, "`SameSite=Lax` on the refresh cookie plus custom header + Origin check on its endpoints (`require_same_origin_client`)."),
- "V3.3.3": (PART, "Not `__Host-`: the cookie is scoped `Path=/auth` (a `__Host-` cookie must use `Path=/`). Decide together with B-024."),
+ "V3.3.3": (PART, "`__Secure-`, not `__Host-`: kept `Path=/auth` so the refresh secret never travels with other requests (decided with B-024); host-only unless `COOKIE_DOMAIN` is set."),
  "V3.3.4": (OK, "Refresh cookie is `HttpOnly`; access token is kept in memory only."),
  "V3.4.1": (PART, "HSTS 1 year + `includeSubDomains` from the SPA nginx (`src/security/headers.js`) and on API responses over HTTPS; the API part depends on `TRUST_PROXY` in production. The local reverse proxy adds none itself."),
  "V3.4.2": (OK, "CORS allowlist from `CORS_ORIGINS`; `*` refused outside dev mode when credentials are used (`config.py`)."),
@@ -251,7 +251,7 @@ item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 | Logins / denied access not logged as security events | V16.3.1, V16.3.2 | **B-021** ✅ fixed 2026-12-02 (same commit) |
 | Access JWT without `aud` / type claim | V9.2.2–4 | **B-022** ✅ fixed 2026-12-02 |
 | Passwords capped at 72 bytes (~36 Cyrillic characters) | V6.2.8, V6.2.9 | **B-023** ✅ fixed 2026-12-02 |
-| Refresh cookie without `__Secure-` / `__Host-` prefix | V3.3.1, V3.3.3 | **B-024** |
+| Refresh cookie without `__Secure-` / `__Host-` prefix | V3.3.1, V3.3.3 | **B-024** ✅ fixed 2026-12-02 (`__Secure-`; `__Host-` declined to keep `Path=/auth`) |
 | No session inactivity timeout | V7.1.1, V7.3.1 | **B-025** closed: accepted by owner decision 2026-12-02 (threat model A23) |
 | No product-specific password word list | V6.1.2, V6.2.11 | **B-026** |
 | JSON-body ids reach Mongo filters before a type check | V1.2.4, V15.3.5 | **B-027** |

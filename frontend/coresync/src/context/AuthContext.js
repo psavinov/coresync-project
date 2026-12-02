@@ -11,7 +11,7 @@ import { setAnalyticsUser } from '../analytics/client';
  * Session handling (plans/03-cookie-session-plan.md).
  *
  * The access token lives in React state only; nothing secret touches web
- * storage. The long-lived credential is the httpOnly `cs_refresh` cookie, which
+ * storage. The long-lived credential is the httpOnly `__Secure-cs_refresh` cookie, which
  * JS can't read: on load (and before the access token expires) we call
  * /auth/refresh and the browser sends the cookie.
  *
