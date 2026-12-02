@@ -1,4 +1,10 @@
-"""Build docs/security/asvs-l2.md from the ASVS 5.0.0 flat JSON + the assessment below."""
+"""Build docs/security/asvs-l2.md from the ASVS 5.0.0 flat JSON + the assessment below (I-13.15).
+
+    backend/.venv/bin/python scripts/security/asvs_report.py scripts/security/asvs-5.0.0-en.flat.json docs/security/asvs-l2.md
+
+The JSON is OWASP's official file (github.com/OWASP/ASVS, 5.0/docs_en, CC BY-SA 4.0). Edit REQ/SECTION below when a
+control changes and re-run; the script refuses to write if any L1/L2 requirement has no status.
+"""
 import json, sys
 SRC, OUT = sys.argv[1], sys.argv[2]
 OK, PART, GAP, NA = "✅", "🟨", "❌", "N/A"
@@ -20,7 +26,7 @@ REQ = {
  "V1.1.1": (OK, "JSON bodies parsed once by Flask (`util/http.json_body`); no manual URL/HTML decoding before validation."),
  "V1.1.2": (OK, "Escaping happens at the sink: React text rendering, Jinja/MJML autoescape for email, PyMongo BSON."),
  "V1.2.1": (OK, "API returns JSON only; SPA renders through React (no `dangerouslySetInnerHTML` in `src/`); email templates autoescape."),
- "V1.2.2": (OK, "FE builds URLs with ids from the API and `encodeURIComponent` for query values (`util/api/*.api.js`); BE links built with `url_for`/fixed templates."),
+ "V1.2.2": (OK, "FE URLs contain only server-issued ULIDs, numbers and ISO dates (no free text in paths or queries, `util/api/*.api.js`); BE email links are fixed templates with url-safe tokens."),
  "V1.2.3": (OK, "JSON produced by `json.dumps`/`jsonify`; no inline scripts (CSP without `unsafe-inline`)."),
  "V1.2.4": (PART, "PyMongo with dict filters, no `$where`/string queries. Ids from JSON bodies (e.g. `value_id`, `goal_id`) reach filters before a type check; always scoped by `user_id`, so impact is limited to own data → **B-027**."),
  "V1.2.5": (OK, "No shell or subprocess calls in the app (`backend/src`)."),
@@ -54,22 +60,22 @@ REQ = {
  "V3.3.2": (OK, "`SameSite=Lax` on the refresh cookie plus custom header + Origin check on its endpoints (`require_same_origin_client`)."),
  "V3.3.3": (PART, "Not `__Host-`: the cookie is scoped `Path=/auth` (a `__Host-` cookie must use `Path=/`). Decide together with B-024."),
  "V3.3.4": (OK, "Refresh cookie is `HttpOnly`; access token is kept in memory only."),
- "V3.4.1": (PART, "HSTS 1 year + `includeSubDomains` on API responses over HTTPS and on the proxy; depends on `TRUST_PROXY` being set in production (runbook)."),
+ "V3.4.1": (PART, "HSTS 1 year + `includeSubDomains` from the SPA nginx (`src/security/headers.js`) and on API responses over HTTPS; the API part depends on `TRUST_PROXY` in production. The local reverse proxy adds none itself."),
  "V3.4.2": (OK, "CORS allowlist from `CORS_ORIGINS`; `*` refused outside dev mode when credentials are used (`config.py`)."),
- "V3.4.3": (OK, "SPA: enforced CSP without `unsafe-inline`/`unsafe-eval`, nonce-free hashed policy (`src/security/headers.js`, I-13.02) + reports (I-13.03); API: `default-src 'none'`."),
+ "V3.4.3": (OK, "SPA: enforced CSP without `unsafe-inline`/`unsafe-eval`; the one inline theme script is allowed by hash (`src/security/headers.js`, I-13.02) + reports (I-13.03); API: `default-src 'none'`."),
  "V3.4.4": (OK, "`X-Content-Type-Options: nosniff` on API and nginx."), "V3.4.5": (OK, "`Referrer-Policy: strict-origin-when-cross-origin` (API, SPA); `no-referrer` on unsubscribe pages."),
  "V3.4.6": (OK, "`frame-ancestors 'none'` (+ `X-Frame-Options: DENY`) on API and SPA."),
  "V3.5.1": (OK, "Bearer tokens (not cookies) on all data endpoints; cookie endpoints need `X-CoreSync-Client` + allowed Origin."),
  "V3.5.2": (OK, "Cookie endpoints require a custom header, which forces a preflight; CORS allowlist rejects other origins."),
  "V3.5.3": (OK, "State changes use POST/PUT/PATCH/DELETE. Exception: `GET /email/unsubscribe` only shows a confirmation page; the change is the RFC 8058 POST."),
  "V3.5.4": (OK, "SPA, API and events service are separate origins/ports in compose and production; admin is API-only."),
- "V3.5.5": (OK, "No `postMessage` listeners of our own (Google GSI handles its own messages)."),
+ "V3.5.5": (OK, "No `window` message listeners of our own; the only channel is a same-origin `BroadcastChannel` between tabs (`NotificationsContext.js`); Google GSI handles its own messages."),
  "V3.7.1": (OK, "Current React/Vite toolchain; no Flash/Silverlight/ActiveX."),
  "V3.7.2": (OK, "No redirects to user-supplied destinations; in-app navigation uses fixed routes."),
  "V4.1.1": (OK, "Flask `jsonify`/`returns_json` set `application/json`; HTML pages set `text/html; charset=utf-8`."),
  "V4.1.2": (PART, "The local proxy listens on HTTPS only; the production proxy config (HTTP→HTTPS redirect for the SPA only, none for the API) is written at first deploy."),
  "V4.1.3": (OK, "`ProxyFix(x_for=1, x_proto=1)` only when `TRUST_PROXY` is set; `X-Request-ID` accepted only if it matches a strict pattern."),
- "V4.2.1": (OK, "nginx in front of gunicorn; nginx normalises framing and rejects ambiguous Content-Length/Transfer-Encoding."),
+ "V4.2.1": (OK, "The nginx reverse proxy (I-08.19) sits in front of gunicorn and rejects ambiguous Content-Length/Transfer-Encoding framing."),
  "V6.1.1": (OK, "Threat model A1–A3, A20 (`docs/security/threat-model.md`) documents rate limits, per-account throttle, ALTCHA."),
  "V6.1.2": (PART, "zxcvbn gets the user's name and email as context words; no documented product-specific list (coresync, values…) → **B-026**."),
  "V6.1.3": (OK, "Password, Google and (optional) Facebook sign-in are documented in the threat model with their controls."),
@@ -95,14 +101,14 @@ REQ = {
  "V6.8.1": (OK, "Google/Facebook link by verified email only; a verified Google login revokes the password of an unverified account (A5)."),
  "V6.8.2": (OK, "Google ID tokens verified with `google.oauth2.id_token.verify_oauth2_token` (signature, issuer, audience, expiry)."),
  "V6.8.3": (NA, "No SAML."), "V6.8.4": (NA, "No authentication-strength requirements from the IdP."),
- "V7.1.1": (PART, "Access token 15 min and absolute session 168 h are documented in code and the threat model; no inactivity timeout and no written rationale → **B-025** (owner decision)."),
+ "V7.1.1": (OK, "Documented in the threat model (A23): access token 15 min, absolute session 168 h, no separate inactivity timeout by owner decision with rationale (B-025)."),
  "V7.1.2": (PART, "Unlimited concurrent sessions, listed and revocable in Settings › Security; not written down as a policy."),
  "V7.1.3": (OK, "Google is used only to sign in; our own session starts after verification; documented in the threat model."),
  "V7.2.1": (OK, "Tokens verified only by the API/events service (`auth/tokens.authenticate`)."),
  "V7.2.2": (OK, "Short-lived JWT + rotating reference refresh token."),
  "V7.2.3": (OK, "Refresh secret `secrets.token_urlsafe(32)`; only sha256 stored."),
  "V7.2.4": (OK, "Every login creates a new session and token; logout revokes it."),
- "V7.3.1": (GAP, "Refresh works for the whole 168 h even after days of inactivity → **B-025**."),
+ "V7.3.1": (OK, "Documented decision (B-025, threat model A23): the 7-day session is not shortened by inactivity; re-authentication after 168 h."),
  "V7.3.2": (OK, "`session_max_age_hours` (168) caps the session from the original `auth_time`; refresh can't extend it."),
  "V7.4.1": (OK, "Logout revokes the session; access tokens carry `sid` and are rejected at once."),
  "V7.4.2": (OK, "Account deletion removes sessions and bumps nothing left to use (I-05.09 cascade)."),
@@ -114,8 +120,8 @@ REQ = {
  "V7.6.1": (OK, "Our session is independent of Google's; documented."), "V7.6.2": (OK, "Google sign-in needs a click; no auto sign-in / One Tap auto-select."),
  "V8.1.1": (PART, "Rule = owner-only access via `token_required` (path `user_id` = token `sub`) + staff gate; written in the threat model (A11/A14) but no authorization matrix yet → RBAC docs with I-07.02/I-07.09."),
  "V8.1.2": (PART, "Field-level rules exist as allowlist models (`UserUpdate`, serializers) but aren't documented separately."),
- "V8.2.1": (OK, "`token_required` on every user route; `staff_required` on admin routes (test lists all routes)."),
- "V8.2.2": (OK, "Path `user_id` must equal `sub`; queries filter by `user_id`."),
+ "V8.2.1": (OK, "`token_required` on every user route, `staff_required` on admin routes; enforced by `test_every_user_and_admin_route_requires_a_token` (all `/users/<user_id>` and `/admin/` routes answer 401 without a token)."),
+ "V8.2.2": (OK, "Path `user_id` must equal `sub` (403, tested on every user route by `test_another_users_resources_are_refused`); queries filter by `user_id`."),
  "V8.2.3": (OK, "Serializers return allowlisted fields; update models allowlist writable fields (A10)."),
  "V8.3.1": (OK, "All checks server-side; FE hiding is cosmetic."), "V8.4.1": (OK, "Single-user tenancy enforced by `user_id` scoping; no shared tenants yet."),
  "V9.1.1": (OK, "PyJWT verifies the HMAC before reading claims."), "V9.1.2": (OK, "`algorithms=[\"HS256\"]` only."),
@@ -164,9 +170,9 @@ REQ = {
  "V13.4.5": (OK, "`/dev/emails` only registered in dev mode; `/metrics` off unless `METRICS_ENABLED` and kept off the public proxy (`util/metrics.py`); no public API docs endpoint."),
  "V14.1.1": (PART, "Assets and personal data listed in the threat model and the privacy docs (`docs/privacy/`); no formal classification levels."),
  "V14.1.2": (PART, "Retention (I-13.12), redaction (A18) and export exist per data type, but there are no written protection levels."),
- "V14.2.1": (PART, "Credentials and tokens in headers/body. Email links carry one-time tokens in the URL (unavoidable; single use, short TTL, `Referrer-Policy: no-referrer` on those pages)."),
+ "V14.2.1": (PART, "Credentials and tokens in headers/body. Email links carry one-time tokens in the URL (unavoidable: single use, short TTL; the SPA's `strict-origin-when-cross-origin` keeps the query out of cross-origin referrers; unsubscribe pages send `no-referrer`)."),
  "V14.2.2": (OK, "API answers `Cache-Control: no-store` by default (B-021, 2026-12-02)."),
- "V14.2.3": (OK, "No third-party trackers; analytics are first-party and consent-gated (I-14.x); B-016 (Google Maps on landing) is the known exception, consent fix pending."),
+ "V14.2.3": (OK, "No third-party trackers; analytics are first-party and consent-gated. Exceptions: the Google Maps embed on the landing page (B-016, consent fix pending) and \"Locate me\" sending coordinates to OpenStreetMap Nominatim when the user clicks it (removed by I-05.19)."),
  "V14.2.4": (PART, "Controls exist (retention jobs, deletion ledger, log redaction) but are not tied to written protection levels (V14.1.2)."),
  "V14.3.1": (PART, "Logout clears memory, offline profile and PWA caches (`clearOfflineData`); no `Clear-Site-Data` header → **B-029**."),
  "V14.3.2": (OK, "`Cache-Control: no-store` on API responses (B-021)."),
@@ -187,7 +193,7 @@ REQ = {
  "V16.1.1": (PART, "Logging described in `util/logging_setup.py` and `docs/runbooks/`; no single log inventory."),
  "V16.2.1": (OK, "JSON logs with UTC timestamp, request id, route, method, status, pseudonymous user hash."),
  "V16.2.2": (OK, "UTC ISO-8601 timestamps; container hosts use NTP."),
- "V16.2.3": (OK, "stdout only, collected by Docker (and Loki/Grafana with the monitoring profile)."),
+ "V16.2.3": (OK, "stdout only, collected by Docker."),
  "V16.2.4": (OK, "One JSON line per event."), "V16.2.5": (OK, "Redaction filter removes emails, tokens, passwords (A18)."),
  "V16.3.1": (OK, "`coresync.security` events `login_succeeded/failed/throttled` with method (B-022 fix, 2026-12-02); refresh-token replay logged."),
  "V16.3.2": (OK, "`authz_denied` logged by `token_required`; admin gate 403s in the access log."),
@@ -195,7 +201,7 @@ REQ = {
  "V16.3.4": (OK, "Unhandled exceptions logged and stored in `error_events` (I-12.x); SMTP failures logged per delivery."),
  "V16.4.1": (OK, "JSON encoder escapes control characters, so user input can't forge log lines."),
  "V16.4.2": (PART, "Logs live on the host/Docker; access limited to server admins; no tamper protection."),
- "V16.4.3": (PART, "Loki/Grafana optional profile on the same host → ship to a separate system at production hosting."),
+ "V16.4.3": (PART, "Logs stay with Docker on the same host (the monitoring profile has metrics only) → ship to a separate system at production hosting."),
  "V16.5.1": (OK, "Generic 500 body with an error id; no stack traces (I-12.x)."),
  "V16.5.2": (OK, "Rate limiter fails open (documented), SMTP failures retried by the worker, Google verification errors → 401."),
  "V16.5.3": (OK, "Errors abort the request; nothing is committed after a failure in auth flows."),
@@ -227,7 +233,7 @@ if missing:
 total = sum(counts.values())
 head = f"""# OWASP ASVS 5.0 Level 2 self-assessment
 
-I-13.15, plans/13 §13.4. **Assessed:** 2026-12-02 against ASVS **5.0.0** (official `…_en.flat.json` from
+I-13.15, plans/13 §13.4. **Assessed:** 2026-12-02; **reviewed** 2026-12-02 (every cited control re-checked against the code; owner delegated the review) against ASVS **5.0.0** (official `…_en.flat.json` from
 github.com/OWASP/ASVS), every Level 1 and Level 2 requirement ({total}). Input: the threat model
 (`docs/security/threat-model.md`) and the code. Re-run with every major feature (social, billing, public API)
 and at least yearly; requirement texts are shortened, the ASVS document is authoritative.
@@ -246,7 +252,7 @@ item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 | Access JWT without `aud` / type claim | V9.2.2–4 | **B-022** |
 | Passwords capped at 72 bytes (~36 Cyrillic characters) | V6.2.8, V6.2.9 | **B-023** |
 | Refresh cookie without `__Secure-` / `__Host-` prefix | V3.3.1, V3.3.3 | **B-024** |
-| No session inactivity timeout (owner decision) | V7.1.1, V7.3.1 | **B-025** |
+| No session inactivity timeout | V7.1.1, V7.3.1 | **B-025** closed: accepted by owner decision 2026-12-02 (threat model A23) |
 | No product-specific password word list | V6.1.2, V6.2.11 | **B-026** |
 | JSON-body ids reach Mongo filters before a type check | V1.2.4, V15.3.5 | **B-027** |
 | Mongo/Redis without auth or TLS on the internal network | V12.3.x, V13.2.x | **B-028** |
