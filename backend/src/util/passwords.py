@@ -16,6 +16,7 @@ import functools
 import hashlib
 import hmac
 import os
+import re
 
 import bcrypt
 
@@ -34,6 +35,22 @@ TOO_SHORT = f"Password must be at least {MIN_LENGTH} characters."
 TOO_LONG = "Password is too long."
 BREACHED = "This password has appeared in data breaches. Please choose a different one."
 TOO_WEAK = "This password is too easy to guess. Try a longer phrase or mix in more words."
+
+# Context-specific words (B-026, ASVS V6.1.2 / V6.2.11): the product's name and vocabulary in every UI language.
+# zxcvbn gets them with the user's name and email for every check, and a password made only of these words plus
+# digits/symbols (e.g. `Coresync2026!`, `c0reSync`, `values+goals`) is refused as too weak. Extend when the product
+# gains a new name or core concept; keep entries lowercase, letters only.
+CONTEXT_WORDS = (
+    "coresync", "core", "sync", "vgf",
+    "value", "values", "goal", "goals", "action", "actions", "habit", "habits", "target", "targets",
+    "checkin", "balance", "focus", "today", "report", "review", "password", "login",
+    "ценность", "ценности", "цель", "цели", "действие", "действия", "привычка", "привычки", "баланс", "отчет",
+    "отчёт", "пароль",
+    "valor", "valores", "meta", "metas", "objetivo", "objetivos", "accion", "acción", "acciones", "habito", "hábito",
+    "habitos", "hábitos", "equilibrio", "informe", "contraseña",
+)
+_LEET = str.maketrans({"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s", "!": "i"})
+_NON_LETTERS = re.compile(r"[\W\d_]+")
 
 # Stable codes for the frontend (I-01.10).
 PROBLEM_CODES = {TOO_SHORT: "PASSWORD_TOO_SHORT", TOO_LONG: "PASSWORD_TOO_LONG", BREACHED: "PASSWORD_BREACHED",
@@ -67,6 +84,24 @@ def _min_score():
     return DEFAULT_MIN_SCORE
 
 
+def _segments_into(text, words):
+    """True if `text` is a concatenation of one or more `words`."""
+    reachable = [True] + [False] * len(text)
+    for end in range(1, len(text) + 1):
+        reachable[end] = any(reachable[end - len(w)] and text.endswith(w, 0, end) for w in words if len(w) <= end)
+    return reachable[-1]
+
+
+def only_context_words(password, extra_words=()):
+    """`Coresync2026!`-style passwords: nothing but context words once digits, symbols and l33t are stripped."""
+    words = {w for w in CONTEXT_WORDS if w} | {w.lower() for w in extra_words if len(w) >= 3}
+    lowered = password.lower()
+    for candidate in (_NON_LETTERS.sub("", lowered), _NON_LETTERS.sub("", lowered.translate(_LEET))):
+        if len(candidate) >= 4 and _segments_into(candidate, words):
+            return True
+    return False
+
+
 def password_problem(password, user_inputs=()):
     """None if acceptable, else a user-facing message. `user_inputs`: name, email… (penalised)."""
     if len(password) < MIN_LENGTH:
@@ -78,7 +113,9 @@ def password_problem(password, user_inputs=()):
     from zxcvbn import zxcvbn
     inputs = [str(v) for v in user_inputs if v]
     inputs += [part for v in inputs for part in str(v).replace("@", " ").replace(".", " ").split()]
-    if zxcvbn(password[:ZXCVBN_MAX], user_inputs=inputs)["score"] < _min_score():
+    if only_context_words(password, inputs):
+        return TOO_WEAK
+    if zxcvbn(password[:ZXCVBN_MAX], user_inputs=inputs + list(CONTEXT_WORDS))["score"] < _min_score():
         return TOO_WEAK
     return None
 

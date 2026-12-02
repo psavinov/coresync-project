@@ -57,3 +57,46 @@ def test_blocklist_builder(tmp_path, monkeypatch):
     hashes = set(out.read_text().split())
     assert passwords.sha1_hex("my-very-unique-leak-2026") in hashes
     assert len(hashes) > 30000
+
+
+# ------------------------------------------------------------ context words (B-026)
+
+@pytest.mark.parametrize("password", [
+    "Coresync2026!", "coresync123", "c0reSync#99", "values+goals", "CoreSync-goals", "ЦелиЦенности2026",
+    "Valores&Metas99",
+])
+def test_product_words_with_digits_and_symbols_are_refused(password):
+    assert password_problem(password) == TOO_WEAK
+
+
+@pytest.mark.parametrize("password", ["MisMetas2026!", "core values guide my week", "correct horse battery staple"])
+def test_product_words_inside_a_real_phrase_are_fine(password):
+    assert password_problem(password) is None
+
+
+def test_context_words_are_documented_and_lowercase_letters():
+    assert {"coresync", "values", "goals", "ценности", "valores"} <= set(passwords.CONTEXT_WORDS)
+    assert all(w == w.lower() and w.isalpha() for w in passwords.CONTEXT_WORDS)
+
+
+def test_context_words_reach_zxcvbn(monkeypatch):
+    seen = {}
+
+    def fake_zxcvbn(password, user_inputs=()):
+        seen["inputs"] = list(user_inputs)
+        return {"score": 4}
+
+    import zxcvbn
+    monkeypatch.setattr(zxcvbn, "zxcvbn", fake_zxcvbn)
+    assert password_problem("an unrelated phrase", ("Ann Lee",)) is None
+    assert "Ann Lee" in seen["inputs"] and set(passwords.CONTEXT_WORDS) <= set(seen["inputs"])
+
+
+def test_frontend_meter_uses_the_same_words():
+    import os
+    import re
+    path = os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "coresync", "src", "util", "passwordStrength.js")
+    if not os.path.isfile(path):
+        pytest.skip("frontend sources not present (backend-only checkout)")
+    block = re.search(r"CONTEXT_WORDS = \[(.*?)\];", open(path, encoding="utf-8").read(), re.S).group(1)
+    assert tuple(re.findall(r"'([^']+)'", block)) == passwords.CONTEXT_WORDS

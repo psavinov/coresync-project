@@ -77,7 +77,7 @@ REQ = {
  "V4.1.3": (OK, "`ProxyFix(x_for=1, x_proto=1)` only when `TRUST_PROXY` is set; `X-Request-ID` accepted only if it matches a strict pattern."),
  "V4.2.1": (OK, "The nginx reverse proxy (I-08.19) sits in front of gunicorn and rejects ambiguous Content-Length/Transfer-Encoding framing."),
  "V6.1.1": (OK, "Threat model A1–A3, A20 (`docs/security/threat-model.md`) documents rate limits, per-account throttle, ALTCHA."),
- "V6.1.2": (PART, "zxcvbn gets the user's name and email as context words; no documented product-specific list (coresync, values…) → **B-026**."),
+ "V6.1.2": (OK, "`util/passwords.CONTEXT_WORDS`: product name and vocabulary in EN/RU/ES, documented in code with the user's name/email added per check (B-026, 2026-12-02)."),
  "V6.1.3": (OK, "Password, Google and (optional) Facebook sign-in are documented in the threat model with their controls."),
  "V5.4.1": (OK, "Only download: data export ZIP with a server-generated filename (`util/data_export.build_zip`), `Content-Disposition: attachment`."),
  "V5.4.2": (OK, "Export filename built from a fixed prefix and the date (ASCII only)."),
@@ -88,7 +88,7 @@ REQ = {
  "V6.2.7": (OK, "Paste allowed; `autocomplete=current-password` / `new-password` (`Login.js`, `AccountSecurity.js`)."),
  "V6.2.8": (OK, "Verified exactly as typed: no case changes, trimming or truncation; every character counts (salt-keyed HMAC-SHA-256 pre-hash, B-023)."),
  "V6.2.9": (OK, "Up to 256 characters in any script: `util/passwords.hash_password` = bcrypt(base64(HMAC-SHA-256(salt, password))) (B-023, 2026-12-02)."),
- "V6.2.10": (OK, "No forced rotation."), "V6.2.11": (PART, "Name/email used as context words; product list missing (B-026)."),
+ "V6.2.10": (OK, "No forced rotation."), "V6.2.11": (OK, "Context words go to zxcvbn on every check, and passwords made only of them plus digits/symbols (`Coresync2026!`) are refused (B-026)."),
  "V6.2.12": (OK, "SHA-1 breached-password blocklist (`util/passwords.is_breached`)."),
  "V6.3.1": (OK, "Per-IP 10/min, per-account 20 failures / 15 min (B-019), uniform errors and timing."),
  "V6.3.2": (OK, "No default accounts; staff = verified address in `ADMIN_EMAILS` (empty by default)."),
@@ -253,7 +253,7 @@ item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 | Passwords capped at 72 bytes (~36 Cyrillic characters) | V6.2.8, V6.2.9 | **B-023** ✅ fixed 2026-12-02 |
 | Refresh cookie without `__Secure-` / `__Host-` prefix | V3.3.1, V3.3.3 | **B-024** ✅ fixed 2026-12-02 (`__Secure-`; `__Host-` declined to keep `Path=/auth`) |
 | No session inactivity timeout | V7.1.1, V7.3.1 | **B-025** closed: accepted by owner decision 2026-12-02 (threat model A23) |
-| No product-specific password word list | V6.1.2, V6.2.11 | **B-026** |
+| No product-specific password word list | V6.1.2, V6.2.11 | **B-026** ✅ fixed 2026-12-02 |
 | JSON-body ids reach Mongo filters before a type check | V1.2.4, V15.3.5 | **B-027** |
 | Mongo/Redis without auth or TLS on the internal network | V12.3.x, V13.2.x | **B-028** |
 | No `Clear-Site-Data` on logout | V14.3.1 | **B-029** |
