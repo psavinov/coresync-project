@@ -292,7 +292,9 @@
       "added_many_one": "Se añadió {{count}} acción.",
       "added_many_other": "Se añadieron {{count}} acciones.",
       "undone": "Eliminado de nuevo.",
-      "add_failed": "No pudimos añadir la acción. Inténtalo de nuevo."
+      "add_failed": "No pudimos añadir la acción. Inténtalo de nuevo.",
+      "combobox_help_one": "Hay {{count}} sugerencia: escribe o pulsa la flecha abajo.",
+      "combobox_help_other": "Hay {{count}} sugerencias: escribe o pulsa la flecha abajo."
     }
   }
 }

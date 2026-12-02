@@ -136,5 +136,12 @@
     "body": "Add CoreSync to your home screen to open Today in one tap, even offline.",
     "install": "Install",
     "later": "Not now"
+  },
+  "combobox": {
+    "count_one": "{{count}} suggestion. Use the up and down arrows to choose.",
+    "count_other": "{{count}} suggestions. Use the up and down arrows to choose.",
+    "none": "No suggestions.",
+    "toggle": "Show suggestions",
+    "list": "Suggestions"
   }
 }

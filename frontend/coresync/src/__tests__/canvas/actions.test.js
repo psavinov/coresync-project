@@ -7,6 +7,11 @@ import { FEEDBACK } from '../../test-utils/feedback';
 import * as googleOAuth from '@react-oauth/google'; // mocked in setupTests.js
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+// The summary's action ideas (I-04.18) are tested in actionEditorIdeas.test.js; here fetch is for Google only.
+vi.mock('../../util/api/suggestions.api', async (importOriginal) => ({
+  ...(await importOriginal()),
+  getActionSuggestionsAPICall: (u, g, o, t, ok) => ok([]),
+}));
 
 const flushMicrotasks = async () => {
   for (let i = 0; i < 10; i += 1) {

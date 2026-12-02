@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import Modal from 'react-bootstrap/Modal';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
@@ -10,7 +10,7 @@ import WithGoogle, { googleClientId } from '../components/common/WithGoogle';
 import { Row, Col } from "react-bootstrap";
 import { TIMEZONE } from "../util/dateUtil";
 import DateField from "../components/common/DateField";
-import { isAfter } from "date-fns";
+import { addWeeks, isAfter } from "date-fns";
 import { atTime, plusHours, timeOf, toApiDateTime, toDate, toOffsetIso, toUtcBasic } from "../util/dates";
 import { CORESYNC_URL } from "../util/constants/common";
 import EditorSurface from "../components/common/EditorSurface";
@@ -19,6 +19,10 @@ import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/F
 import { useTranslation } from "react-i18next";
 import Icon from '../components/common/Icon';
 import { useToast } from '../components/feedback/FeedbackProvider';
+import Combobox from '../components/common/Combobox';
+import { activeLanguage } from '../i18n';
+import { sendSuggestionEvents, suggestionEvents } from '../util/api/suggestions.api';
+import { groupByLevel, REPEAT_WEEKS, useActionSuggestions } from './ActionSuggestions';
 
 const addGoogleCalendarEvent = (accessToken, calendarId, event, sendNotification, successCallback, errorCallback) => {
   fetch(`https://www.googleapis.com/calendar/v3/calendars/${calendarId}/events?sendUpdates=${sendNotification ? "all" : "none"}`, {
@@ -122,6 +126,34 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
   const [endTime, setEndTime] = useState(timeOf(endDate));
   const [addToGoogleCalendar, setAddToGoogleCalendar] = useState(action ? action.google : false);
 
+  // I-03.13 / I-04.18: a new action's summary suggests ideas for this level (the others when it has none).
+  const [ideas] = useActionSuggestions(action ? null : goal._id);
+  const [templateId, setTemplateId] = useState(null);
+  const options = useMemo(() => {
+    const byLevel = groupByLevel(ideas || []);
+    const list = byLevel[type]?.length ? byLevel[type] : [...byLevel.min, ...byLevel.mid, ...byLevel.max].slice(0, 5);
+    return list.map((idea) => ({
+      id: idea.id, label: idea.summary, idea,
+      hint: idea.repeat_rule ? t(`action.repeat.${normalizeRepeatRule(idea.repeat_rule)}`) : t('suggest.action.once'),
+    }));
+  }, [ideas, type, t]);
+  const reportedIdeas = useRef(new Set());
+  const reportShown = useCallback((shown) => {
+    const fresh = shown.filter((option) => !reportedIdeas.current.has(option.id));
+    fresh.forEach((option) => reportedIdeas.current.add(option.id));
+    if (fresh.length) sendSuggestionEvents(profile?._id, profile?.token, suggestionEvents('action', 'shown', fresh, activeLanguage()));
+  }, [profile]);
+  const applyIdea = ({ idea }) => {
+    setSummary(idea.summary);
+    setTemplateId(idea.id);
+    setRepeat(!!idea.repeat_rule);
+    if (idea.repeat_rule) {
+      setRepeatRule(normalizeRepeatRule(idea.repeat_rule));
+      if (!endDate) setEndDate(addWeeks(startDate || new Date(), REPEAT_WEEKS));
+      if (!endTime) setEndTime(startTime);
+    }
+  };
+
   // I-04.12: inline validation (was: Save disabled with no reason given).
   const problems = [
     !startDate && { field: 'startDate', message: t('action.editor.date_required') },
@@ -157,8 +189,15 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
     if (repeat) {
       actionData.repeat_rule = repeatRule;
     }
+    if (templateId && !action) {
+      actionData.template_id = templateId;
+    }
 
     const successCallback = () => {
+      if (templateId && !action) {
+        sendSuggestionEvents(profile._id, profile.token,
+          [{ kind: 'action', event: 'accepted', template_id: templateId, lang: activeLanguage() }]);
+      }
       if (addToGoogleCalendar && !action) {
         // Each occurrence runs from the start time to the end time (or one hour).
         let occurrenceEnd = atTime(currentStartDate, endTime);
@@ -341,19 +380,21 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
             <Row>
                 <Col className="text-justify">
                   <label htmlFor="summary" className="form-label">{t('action.editor.summary')}</label>
-                  <Form.Control
-                    as="textarea"
-                    rows={2}
+                  <Combobox
                     id="summary"
-                    isInvalid={validation.invalid('summary')}
-                    {...validation.fieldProps('summary', 'summaryHelpBlock')}
+                    className={`form-control ${validation.invalid('summary') ? 'is-invalid' : ''}`}
+                    inputProps={validation.fieldProps('summary', 'summaryHelpBlock')}
                     placeholder={t('action.editor.summary_placeholder')}
                     value={summary}
-                    onChange={(event) => setSummary(event.target.value)}
-                    style={{resize: "none"}}
+                    onChange={setSummary}
+                    options={options}
+                    onSelect={applyIdea}
+                    onOpen={reportShown}
                   />
                   <FieldError id={validation.errorId('summary')}>{validation.messageFor('summary')}</FieldError>
-                  <FieldHelp id="summaryHelpBlock">{t('action.editor.summary_help')}</FieldHelp>
+                  <FieldHelp id="summaryHelpBlock">
+                    {t('action.editor.summary_help')}{options.length > 0 && ` ${t('suggest.action.combobox_help', { count: options.length })}`}
+                  </FieldHelp>
                 </Col>
             </Row>
             {googleEnabled && !action && addToGoogleCalendar && !accessToken && (

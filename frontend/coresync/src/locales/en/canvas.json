@@ -285,7 +285,9 @@
       "added_many_one": "Added {{count}} action.",
       "added_many_other": "Added {{count}} actions.",
       "undone": "Removed again.",
-      "add_failed": "We couldn't add the action. Please try again."
+      "add_failed": "We couldn't add the action. Please try again.",
+      "combobox_help_one": "There is {{count}} suggestion: type, or press the down arrow.",
+      "combobox_help_other": "There are {{count}} suggestions: type, or press the down arrow."
     }
   }
 }

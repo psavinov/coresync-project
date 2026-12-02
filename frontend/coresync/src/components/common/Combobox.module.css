@@ -1,0 +1,29 @@
+/* APG combobox popup (I-04.18). */
+.combobox {
+  position: relative;
+}
+
+.listbox {
+  position: absolute;
+  z-index: 5;
+  inset-inline: 0;
+  max-height: 14rem;
+  margin: 2px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--cs-border-strong);
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-surface);
+}
+
+.option {
+  padding: var(--cs-space-2);
+  cursor: pointer;
+}
+
+.option:hover,
+.option[aria-selected="true"] {
+  background: var(--cs-surface-2);
+  outline: 2px solid var(--cs-primary);
+  outline-offset: -2px;
+}

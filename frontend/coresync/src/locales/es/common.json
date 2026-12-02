@@ -141,5 +141,12 @@
     "body": "Añade CoreSync a tu pantalla de inicio para abrir Hoy con un toque, incluso sin conexión.",
     "install": "Instalar",
     "later": "Ahora no"
+  },
+  "combobox": {
+    "count_one": "{{count}} sugerencia. Usa las flechas arriba y abajo para elegir.",
+    "count_other": "{{count}} sugerencias. Usa las flechas arriba y abajo para elegir.",
+    "none": "No hay sugerencias.",
+    "toggle": "Mostrar sugerencias",
+    "list": "Sugerencias"
   }
 }
