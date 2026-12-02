@@ -1,5 +1,5 @@
 # Value template: Purpose (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: purpose
   category: spirit
@@ -30,4 +30,786 @@ value:
       - misión
       - vocación
       - rumbo
-goals: []
+goals:
+- id: purpose.define-purpose
+  value_keys:
+  - purpose
+  horizon: 1y
+  default_weight: 5
+  tags:
+  - learning
+  - milestone
+  i18n:
+    en:
+      title: Find my sense of purpose
+      min: Write what matters most to me
+      mid: Draft a personal mission statement
+      max: Shape my goals around it
+    ru:
+      title: Найти своё предназначение
+      min: Записать, что для меня важнее всего
+      mid: Набросать личную миссию
+      max: Выстроить цели вокруг неё
+    es:
+      title: Encontrar mi propósito
+      min: Escribir lo que más me importa
+      mid: Redactar mi misión personal
+      max: Orientar mis objetivos en torno a ella
+  actions:
+  - id: purpose.define-purpose.matters
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write what matters most to me
+      ru:
+        summary: Записать, что для меня важнее всего
+      es:
+        summary: Escribir lo que más me importa
+  - id: purpose.define-purpose.alive
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List moments I felt most alive
+      ru:
+        summary: Записать моменты, когда я чувствовал себя по-настоящему живым
+      es:
+        summary: Hacer una lista de momentos en que me sentí más vivo
+  - id: purpose.define-purpose.mission
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Draft a personal mission statement
+      ru:
+        summary: Набросать личную миссию
+      es:
+        summary: Redactar mi misión personal
+  - id: purpose.define-purpose.feedback
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask a close friend what they see me living for
+      ru:
+        summary: Спросить близкого друга, ради чего, по его мнению, я живу
+      es:
+        summary: Preguntar a un amigo cercano para qué cree que vivo
+  - id: purpose.define-purpose.align
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Shape my goals around my mission
+      ru:
+        summary: Выстроить цели вокруг своей миссии
+      es:
+        summary: Orientar mis objetivos en torno a mi misión
+- id: purpose.meaningful-work
+  value_keys:
+  - purpose
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Make my work more meaningful
+      min: Notice which tasks feel meaningful
+      mid: Do more of them each week
+      max: Shape my role around what matters
+    ru:
+      title: Сделать работу более осмысленной
+      min: Замечать, какие задачи кажутся значимыми
+      mid: Каждую неделю делать их больше
+      max: Выстроить свою роль вокруг важного
+    es:
+      title: Dar más sentido a mi trabajo
+      min: Notar qué tareas tienen sentido para mí
+      mid: Hacer más de ellas cada semana
+      max: Dar forma a mi puesto en torno a lo que importa
+  actions:
+  - id: purpose.meaningful-work.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note the most meaningful task of my day
+      ru:
+        summary: Отметить самую значимую задачу дня
+      es:
+        summary: Anotar la tarea con más sentido del día
+  - id: purpose.meaningful-work.impact
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write who benefits from my work
+      ru:
+        summary: Записать, кому приносит пользу моя работа
+      es:
+        summary: Escribir a quién beneficia mi trabajo
+  - id: purpose.meaningful-work.more
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Spend more time on meaningful tasks
+      ru:
+        summary: Уделить больше времени значимым задачам
+      es:
+        summary: Dedicar más tiempo a las tareas con sentido
+  - id: purpose.meaningful-work.talk
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk to my manager about meaningful work
+      ru:
+        summary: Поговорить с руководителем о значимой работе
+      es:
+        summary: Hablar con mi responsable sobre un trabajo con sentido
+  - id: purpose.meaningful-work.craft
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Take on a project aligned with my purpose
+      ru:
+        summary: Взяться за проект, связанный с моим предназначением
+      es:
+        summary: Asumir un proyecto alineado con mi propósito
+- id: purpose.values-living
+  value_keys:
+  - purpose
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Live by my values
+      min: Name my top five values
+      mid: Check one decision a day against them
+      max: A monthly values review
+    ru:
+      title: Жить по своим ценностям
+      min: Назвать пять главных ценностей
+      mid: Сверять одно решение в день с ними
+      max: Ежемесячный пересмотр ценностей
+    es:
+      title: Vivir según mis valores
+      min: Nombrar mis cinco valores principales
+      mid: Contrastar una decisión al día con ellos
+      max: Una revisión mensual de mis valores
+  actions:
+  - id: purpose.values-living.name
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write my top five values
+      ru:
+        summary: Записать пять главных ценностей
+      es:
+        summary: Escribir mis cinco valores principales
+  - id: purpose.values-living.visible
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Put my values where I'll see them
+      ru:
+        summary: Разместить ценности на видном месте
+      es:
+        summary: Poner mis valores donde los vea
+  - id: purpose.values-living.decision
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Check a decision against my values
+      ru:
+        summary: Сверить решение со своими ценностями
+      es:
+        summary: Contrastar una decisión con mis valores
+  - id: purpose.values-living.act
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do one thing that expresses a value
+      ru:
+        summary: Сделать одно дело, выражающее мою ценность
+      es:
+        summary: Hacer algo que exprese uno de mis valores
+  - id: purpose.values-living.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review how well I lived my values
+      ru:
+        summary: Оценить, насколько я жил по своим ценностям
+      es:
+        summary: Revisar hasta qué punto viví según mis valores
+- id: purpose.legacy
+  value_keys:
+  - purpose
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Think about the legacy I want
+      min: Write how I'd like to be remembered
+      mid: Take one step a month toward it
+      max: Start a project that outlasts me
+    ru:
+      title: Подумать о том, что я хочу оставить после себя
+      min: Записать, какой памяти о себе хочу
+      mid: Делать шаг к этому каждый месяц
+      max: Начать проект, который переживёт меня
+    es:
+      title: Pensar en el legado que quiero dejar
+      min: Escribir cómo me gustaría ser recordado
+      mid: Dar un paso al mes hacia ello
+      max: Empezar un proyecto que me sobreviva
+  actions:
+  - id: purpose.legacy.remembered
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write how I'd like to be remembered
+      ru:
+        summary: Записать, какой памяти о себе хочу
+      es:
+        summary: Escribir cómo me gustaría ser recordado
+  - id: purpose.legacy.gap
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Note how my life today compares
+      ru:
+        summary: Сравнить с этим свою нынешнюю жизнь
+      es:
+        summary: Comparar mi vida actual con ello
+  - id: purpose.legacy.step
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Take one step toward my legacy
+      ru:
+        summary: Сделать шаг к тому, что хочу оставить
+      es:
+        summary: Dar un paso hacia mi legado
+  - id: purpose.legacy.share
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Pass on a skill or story to someone younger
+      ru:
+        summary: Передать навык или историю кому-то младше
+      es:
+        summary: Transmitir una habilidad o una historia a alguien más joven
+  - id: purpose.legacy.project
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Start a project meant to outlast me
+      ru:
+        summary: Начать проект, который переживёт меня
+      es:
+        summary: Empezar un proyecto pensado para sobrevivirme
+- id: purpose.serve-others
+  value_keys:
+  - purpose
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Find purpose in serving others
+      min: Help someone each week
+      mid: Volunteer monthly
+      max: Take on an ongoing service role
+    ru:
+      title: Находить смысл в служении другим
+      min: Помогать кому-то каждую неделю
+      mid: Волонтёрить раз в месяц
+      max: Взять на себя постоянную роль помощника
+    es:
+      title: Encontrar sentido sirviendo a otros
+      min: Ayudar a alguien cada semana
+      mid: Hacer voluntariado cada mes
+      max: Asumir un papel de servicio continuo
+  actions:
+  - id: purpose.serve-others.help
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Help someone without being asked
+      ru:
+        summary: Помочь кому-то без просьбы
+      es:
+        summary: Ayudar a alguien sin que me lo pida
+  - id: purpose.serve-others.causes
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List causes I care about
+      ru:
+        summary: Составить список важных для меня дел
+      es:
+        summary: Hacer una lista de causas que me importan
+  - id: purpose.serve-others.volunteer
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer for a cause I care about
+      ru:
+        summary: Поволонтёрить для важного дела
+      es:
+        summary: Hacer voluntariado por una causa que me importa
+  - id: purpose.serve-others.skills
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Offer my professional skills to a non-profit
+      ru:
+        summary: Предложить свои профессиональные навыки некоммерческой организации
+      es:
+        summary: Ofrecer mis habilidades profesionales a una ONG
+  - id: purpose.serve-others.role
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Serve in my ongoing volunteer role
+      ru:
+        summary: Выполнять свою постоянную волонтёрскую роль
+      es:
+        summary: Ejercer mi papel de voluntario habitual
+- id: purpose.reflection-purpose
+  value_keys:
+  - purpose
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Reflect on what gives life meaning
+      min: A weekly reflection question
+      mid: Journal on meaning weekly
+      max: A yearly personal retreat
+    ru:
+      title: Размышлять о том, что придаёт жизни смысл
+      min: Еженедельный вопрос для размышления
+      mid: Писать о смысле каждую неделю
+      max: Ежегодное личное уединение
+    es:
+      title: Reflexionar sobre lo que da sentido a la vida
+      min: Una pregunta de reflexión semanal
+      mid: Escribir sobre el sentido cada semana
+      max: Un retiro personal cada año
+  actions:
+  - id: purpose.reflection-purpose.question
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Answer "what felt meaningful this week?"
+      ru:
+        summary: Ответить на вопрос «что на этой неделе было значимым?»
+      es:
+        summary: Responder a «¿qué tuvo sentido esta semana?»
+  - id: purpose.reflection-purpose.read
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read something about meaning or philosophy
+      ru:
+        summary: Почитать о смысле жизни или философии
+      es:
+        summary: Leer algo sobre el sentido o la filosofía
+  - id: purpose.reflection-purpose.journal
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Journal about what gives my life meaning
+      ru:
+        summary: Написать о том, что придаёт жизни смысл
+      es:
+        summary: Escribir sobre lo que da sentido a mi vida
+  - id: purpose.reflection-purpose.talk
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Talk about meaning with a friend
+      ru:
+        summary: Поговорить о смысле с другом
+      es:
+        summary: Hablar sobre el sentido con un amigo
+  - id: purpose.reflection-purpose.retreat
+    target_level: max
+    repeat_rule: yearly
+    i18n:
+      en:
+        summary: Take a day or weekend for reflection
+      ru:
+        summary: Выделить день или выходные на размышления
+      es:
+        summary: Dedicar un día o un fin de semana a reflexionar
+- id: purpose.purposeful-days
+  value_keys:
+  - purpose
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Start each day with intention
+      min: Set one intention each morning
+      mid: Link it to my bigger purpose
+      max: Review it each evening
+    ru:
+      title: Начинать каждый день с намерения
+      min: Каждое утро ставить одно намерение
+      mid: Связывать его с более глубокой целью
+      max: Подводить итоги каждый вечер
+    es:
+      title: Empezar cada día con intención
+      min: Fijar una intención cada mañana
+      mid: Vincularla a mi propósito mayor
+      max: Revisarla cada noche
+  actions:
+  - id: purpose.purposeful-days.intention
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Set one intention for today
+      ru:
+        summary: Поставить одно намерение на день
+      es:
+        summary: Fijar una intención para hoy
+  - id: purpose.purposeful-days.why
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Remind myself why today matters
+      ru:
+        summary: Напомнить себе, почему этот день важен
+      es:
+        summary: Recordarme por qué importa el día de hoy
+  - id: purpose.purposeful-days.link
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Connect today's intention to my purpose
+      ru:
+        summary: Связать намерение дня со своим предназначением
+      es:
+        summary: Conectar la intención de hoy con mi propósito
+  - id: purpose.purposeful-days.evening
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check how I lived my intention
+      ru:
+        summary: Проверить, как я следовал намерению
+      es:
+        summary: Comprobar cómo viví mi intención
+  - id: purpose.purposeful-days.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review a week of intentions
+      ru:
+        summary: Пересмотреть намерения за неделю
+      es:
+        summary: Repasar una semana de intenciones
+- id: purpose.strengths-purpose
+  value_keys:
+  - purpose
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Use my strengths for a purpose
+      min: Identify my top strengths
+      mid: Use one each day
+      max: Use them for a cause I care about
+    ru:
+      title: Использовать свои сильные стороны ради цели
+      min: Определить главные сильные стороны
+      mid: Использовать одну каждый день
+      max: Использовать их ради важного дела
+    es:
+      title: Usar mis fortalezas con un propósito
+      min: Identificar mis principales fortalezas
+      mid: Usar una cada día
+      max: Ponerlas al servicio de una causa que me importa
+  actions:
+  - id: purpose.strengths-purpose.identify
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a free strengths questionnaire
+      ru:
+        summary: Пройти бесплатный опросник по сильным сторонам
+      es:
+        summary: Hacer un cuestionario gratuito de fortalezas
+  - id: purpose.strengths-purpose.ask
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask three people what I'm best at
+      ru:
+        summary: Спросить трёх человек, что у меня получается лучше всего
+      es:
+        summary: Preguntar a tres personas en qué soy mejor
+  - id: purpose.strengths-purpose.daily
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Use one strength on purpose today
+      ru:
+        summary: Сознательно использовать одну сильную сторону сегодня
+      es:
+        summary: Usar hoy una fortaleza de forma consciente
+  - id: purpose.strengths-purpose.new-way
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Use a strength in a new way
+      ru:
+        summary: Применить сильную сторону по-новому
+      es:
+        summary: Usar una fortaleza de una forma nueva
+  - id: purpose.strengths-purpose.cause
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Use my strengths for a cause
+      ru:
+        summary: Применить сильные стороны ради важного дела
+      es:
+        summary: Poner mis fortalezas al servicio de una causa
+- id: purpose.spiritual-practice
+  value_keys:
+  - purpose
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep a spiritual or contemplative practice
+      min: A few quiet minutes each week
+      mid: A daily practice
+      max: Daily practice + a community gathering
+    ru:
+      title: Поддерживать духовную или созерцательную практику
+      min: Несколько тихих минут в неделю
+      mid: Ежедневная практика
+      max: Ежедневная практика + встречи с единомышленниками
+    es:
+      title: Mantener una práctica espiritual o contemplativa
+      min: Unos minutos de silencio cada semana
+      mid: Una práctica diaria
+      max: Práctica diaria + encuentros en comunidad
+  actions:
+  - id: purpose.spiritual-practice.choose
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose a practice that suits me
+      ru:
+        summary: Выбрать подходящую мне практику
+      es:
+        summary: Elegir una práctica que encaje conmigo
+  - id: purpose.spiritual-practice.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Spend quiet time in contemplation
+      ru:
+        summary: Провести время в тишине и созерцании
+      es:
+        summary: Pasar un rato en silencio y contemplación
+  - id: purpose.spiritual-practice.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do my daily practice
+      ru:
+        summary: Выполнить ежедневную практику
+      es:
+        summary: Hacer mi práctica diaria
+  - id: purpose.spiritual-practice.read
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read an inspiring text
+      ru:
+        summary: Прочитать вдохновляющий текст
+      es:
+        summary: Leer un texto inspirador
+  - id: purpose.spiritual-practice.community
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join a gathering of like-minded people
+      ru:
+        summary: Посетить встречу единомышленников
+      es:
+        summary: Ir a un encuentro con personas afines
+- id: purpose.purpose-family
+  value_keys:
+  - purpose
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Share a sense of purpose with my family
+      min: Talk about what matters to each of us
+      mid: Write our family values
+      max: Do a family project for others
+    ru:
+      title: Разделять с семьёй чувство общей цели
+      min: Поговорить о том, что важно каждому
+      mid: Записать семейные ценности
+      max: Сделать семейный проект для других
+    es:
+      title: Compartir un propósito con mi familia
+      min: Hablar de lo que importa a cada uno
+      mid: Escribir nuestros valores familiares
+      max: Hacer un proyecto familiar para otros
+  actions:
+  - id: purpose.purpose-family.talk
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask each family member what matters to them
+      ru:
+        summary: Спросить каждого в семье, что для него важно
+      es:
+        summary: Preguntar a cada miembro de la familia qué le importa
+  - id: purpose.purpose-family.stories
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share our family's stories with the kids
+      ru:
+        summary: Рассказать детям семейные истории
+      es:
+        summary: Contar a los niños historias de nuestra familia
+  - id: purpose.purpose-family.values
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write our family values together
+      ru:
+        summary: Вместе записать семейные ценности
+      es:
+        summary: Escribir juntos nuestros valores familiares
+  - id: purpose.purpose-family.display
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Display our values at home
+      ru:
+        summary: Разместить ценности дома на видном месте
+      es:
+        summary: Poner nuestros valores a la vista en casa
+  - id: purpose.purpose-family.project
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Do a family project that helps others
+      ru:
+        summary: Сделать семейный проект в помощь другим
+      es:
+        summary: Hacer un proyecto familiar que ayude a otros

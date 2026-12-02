@@ -1,5 +1,5 @@
 # Value template: Community (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: community
   category: community
@@ -29,4 +29,782 @@ value:
       - pertenencia
       - barrio
       - apoyo
-goals: []
+goals:
+- id: community.know-neighbours
+  value_keys:
+  - community
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Get to know my neighbours
+      min: Learn three neighbours' names
+      mid: Chat with a neighbour weekly
+      max: Host a small neighbourhood get-together
+    ru:
+      title: Познакомиться с соседями
+      min: Узнать имена трёх соседей
+      mid: Каждую неделю болтать с соседом
+      max: Устроить небольшую встречу соседей
+    es:
+      title: Conocer a mis vecinos
+      min: Aprender el nombre de tres vecinos
+      mid: Charlar con un vecino cada semana
+      max: Organizar una pequeña reunión vecinal
+  actions:
+  - id: community.know-neighbours.hello
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Say hello to a neighbour
+      ru:
+        summary: Поздороваться с соседом
+      es:
+        summary: Saludar a un vecino
+  - id: community.know-neighbours.names
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Introduce myself and learn a neighbour's name
+      ru:
+        summary: Представиться соседу и узнать его имя
+      es:
+        summary: Presentarme y aprender el nombre de un vecino
+  - id: community.know-neighbours.chat
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Have a chat with a neighbour
+      ru:
+        summary: Поболтать с соседом
+      es:
+        summary: Charlar con un vecino
+  - id: community.know-neighbours.help
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Offer a neighbour a hand with something
+      ru:
+        summary: Предложить соседу помощь
+      es:
+        summary: Ofrecer ayuda a un vecino
+  - id: community.know-neighbours.gathering
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Host a small get-together for neighbours
+      ru:
+        summary: Устроить небольшую встречу для соседей
+      es:
+        summary: Organizar una pequeña reunión para los vecinos
+- id: community.volunteer-local
+  value_keys:
+  - community
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Volunteer in my community
+      min: Volunteer once
+      mid: Volunteer monthly
+      max: Take on a regular weekly role
+    ru:
+      title: Волонтёрить в своём районе
+      min: Поволонтёрить один раз
+      mid: Волонтёрить каждый месяц
+      max: Взять на себя постоянную роль каждую неделю
+    es:
+      title: Hacer voluntariado en mi comunidad
+      min: Hacer voluntariado una vez
+      mid: Hacer voluntariado cada mes
+      max: Asumir un papel fijo cada semana
+  actions:
+  - id: community.volunteer-local.find
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find local volunteering opportunities
+      ru:
+        summary: Найти местные возможности для волонтёрства
+      es:
+        summary: Buscar oportunidades de voluntariado cerca
+  - id: community.volunteer-local.once
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer for a local cause
+      ru:
+        summary: Поволонтёрить для местного дела
+      es:
+        summary: Hacer voluntariado por una causa local
+  - id: community.volunteer-local.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer in my community
+      ru:
+        summary: Поволонтёрить в своём районе
+      es:
+        summary: Hacer voluntariado en mi comunidad
+  - id: community.volunteer-local.friend
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Bring a friend to volunteer with me
+      ru:
+        summary: Позвать друга волонтёрить вместе
+      es:
+        summary: Llevar a un amigo a hacer voluntariado conmigo
+  - id: community.volunteer-local.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Do my weekly volunteer shift
+      ru:
+        summary: Выйти на еженедельную волонтёрскую смену
+      es:
+        summary: Hacer mi turno semanal de voluntariado
+- id: community.local-events
+  value_keys:
+  - community
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Take part in local life
+      min: Attend one local event a quarter
+      mid: One a month
+      max: Help organise a local event
+    ru:
+      title: Участвовать в жизни района
+      min: Посещать местное мероприятие раз в квартал
+      mid: Раз в месяц
+      max: Помочь организовать местное мероприятие
+    es:
+      title: Participar en la vida local
+      min: Ir a un evento local cada trimestre
+      mid: Uno al mes
+      max: Ayudar a organizar un evento local
+  actions:
+  - id: community.local-events.calendar
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Find my area's events calendar
+      ru:
+        summary: Найти календарь мероприятий своего района
+      es:
+        summary: Buscar el calendario de eventos de mi zona
+  - id: community.local-events.attend
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Attend a local event
+      ru:
+        summary: Сходить на местное мероприятие
+      es:
+        summary: Ir a un evento local
+  - id: community.local-events.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go to a community event
+      ru:
+        summary: Посетить мероприятие для жителей
+      es:
+        summary: Ir a un evento de la comunidad
+  - id: community.local-events.market
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Shop at a local market
+      ru:
+        summary: Сходить на местный рынок
+      es:
+        summary: Comprar en un mercado local
+  - id: community.local-events.organise
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Help organise a local event
+      ru:
+        summary: Помочь организовать местное мероприятие
+      es:
+        summary: Ayudar a organizar un evento local
+- id: community.join-group
+  value_keys:
+  - community
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Belong to a community group
+      min: Find a group that fits me
+      mid: Attend regularly
+      max: Take on a role in the group
+    ru:
+      title: Стать частью сообщества
+      min: Найти подходящую группу
+      mid: Регулярно ходить
+      max: Взять на себя роль в группе
+    es:
+      title: Pertenecer a un grupo de la comunidad
+      min: Encontrar un grupo que encaje conmigo
+      mid: Ir con regularidad
+      max: Asumir un papel en el grupo
+  actions:
+  - id: community.join-group.search
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Look for groups that match my interests
+      ru:
+        summary: Поискать группы по интересам
+      es:
+        summary: Buscar grupos acordes con mis intereses
+  - id: community.join-group.visit
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Try a group meeting
+      ru:
+        summary: Сходить на встречу группы
+      es:
+        summary: Probar una reunión del grupo
+  - id: community.join-group.regular
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Attend my group
+      ru:
+        summary: Сходить в свою группу
+      es:
+        summary: Ir a mi grupo
+  - id: community.join-group.contribute
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Bring something to share with the group
+      ru:
+        summary: Принести что-то для группы
+      es:
+        summary: Llevar algo para compartir con el grupo
+  - id: community.join-group.role
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Take on a role in the group
+      ru:
+        summary: Взять на себя роль в группе
+      es:
+        summary: Asumir un papel en el grupo
+- id: community.support-local
+  value_keys:
+  - community
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Support local businesses
+      min: Buy local once a week
+      mid: Choose local first for regular shopping
+      max: Recommend and review local businesses
+    ru:
+      title: Поддерживать местный бизнес
+      min: Покупать у местных раз в неделю
+      mid: В первую очередь выбирать местных при обычных покупках
+      max: Рекомендовать местный бизнес и оставлять отзывы
+    es:
+      title: Apoyar el comercio local
+      min: Comprar en el barrio una vez a la semana
+      mid: Elegir primero lo local en las compras habituales
+      max: Recomendar y reseñar negocios locales
+  actions:
+  - id: community.support-local.weekly
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Buy something from a local shop
+      ru:
+        summary: Купить что-то в местном магазине
+      es:
+        summary: Comprar algo en una tienda del barrio
+  - id: community.support-local.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List local shops for things I buy often
+      ru:
+        summary: Составить список местных магазинов для частых покупок
+      es:
+        summary: Hacer una lista de tiendas locales para lo que compro a menudo
+  - id: community.support-local.local-first
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Check local options before buying online
+      ru:
+        summary: Проверить местные варианты перед покупкой онлайн
+      es:
+        summary: Mirar opciones locales antes de comprar en internet
+  - id: community.support-local.review
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write a review for a local business
+      ru:
+        summary: Написать отзыв о местном бизнесе
+      es:
+        summary: Escribir una reseña de un negocio local
+  - id: community.support-local.recommend
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Recommend a local business to a friend
+      ru:
+        summary: Порекомендовать местный бизнес другу
+      es:
+        summary: Recomendar un negocio local a un amigo
+- id: community.civic
+  value_keys:
+  - community
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Be an engaged citizen
+      min: Learn who represents my area
+      mid: Attend a local meeting
+      max: Help with a local issue I care about
+    ru:
+      title: Быть активным гражданином
+      min: Узнать, кто представляет мой район
+      mid: Посетить собрание жителей
+      max: Помочь решить важный для меня местный вопрос
+    es:
+      title: Ser un ciudadano comprometido
+      min: Saber quién representa a mi zona
+      mid: Asistir a una reunión vecinal
+      max: Ayudar con un asunto local que me importa
+  actions:
+  - id: community.civic.learn
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find out who represents my area
+      ru:
+        summary: Узнать, кто представляет мой район
+      es:
+        summary: Averiguar quién representa a mi zona
+  - id: community.civic.news
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Read local news
+      ru:
+        summary: Почитать местные новости
+      es:
+        summary: Leer las noticias locales
+  - id: community.civic.meeting
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Attend a local community meeting
+      ru:
+        summary: Посетить собрание жителей
+      es:
+        summary: Asistir a una reunión vecinal
+  - id: community.civic.feedback
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Respond to a local consultation
+      ru:
+        summary: Принять участие в местном опросе или обсуждении
+      es:
+        summary: Responder a una consulta local
+  - id: community.civic.issue
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Help with a local issue I care about
+      ru:
+        summary: Помочь решить важный для меня местный вопрос
+      es:
+        summary: Ayudar con un asunto local que me importa
+- id: community.share-skills
+  value_keys:
+  - community
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Share my skills with the community
+      min: Offer help with one skill
+      mid: Run a free session
+      max: Teach a regular class
+    ru:
+      title: Делиться навыками с сообществом
+      min: Предложить помощь в одном деле
+      mid: Провести бесплатное занятие
+      max: Вести регулярные занятия
+    es:
+      title: Compartir mis habilidades con la comunidad
+      min: Ofrecer ayuda con una habilidad
+      mid: Dar una sesión gratuita
+      max: Impartir una clase regular
+  actions:
+  - id: community.share-skills.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List skills I could share
+      ru:
+        summary: Записать навыки, которыми могу поделиться
+      es:
+        summary: Hacer una lista de habilidades que podría compartir
+  - id: community.share-skills.offer
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Offer a skill on a local noticeboard
+      ru:
+        summary: Предложить свой навык на местной доске объявлений
+      es:
+        summary: Ofrecer una habilidad en un tablón local
+  - id: community.share-skills.session
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Run a free session for neighbours
+      ru:
+        summary: Провести бесплатное занятие для соседей
+      es:
+        summary: Dar una sesión gratuita para los vecinos
+  - id: community.share-skills.repair
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Help at a repair café or skill swap
+      ru:
+        summary: Помочь в ремонтной мастерской или на обмене навыками
+      es:
+        summary: Ayudar en un café de reparaciones o un intercambio de habilidades
+  - id: community.share-skills.class
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Teach my regular community class
+      ru:
+        summary: Провести регулярное занятие для жителей
+      es:
+        summary: Dar mi clase regular a la comunidad
+- id: community.welcome-newcomers
+  value_keys:
+  - community
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Welcome newcomers
+      min: Greet a new neighbour
+      mid: Show them around the area
+      max: Help newcomers settle in regularly
+    ru:
+      title: Встречать новичков
+      min: Поприветствовать нового соседа
+      mid: Показать ему район
+      max: Регулярно помогать новичкам обжиться
+    es:
+      title: Dar la bienvenida a los recién llegados
+      min: Saludar a un vecino nuevo
+      mid: Enseñarle la zona
+      max: Ayudar con regularidad a los recién llegados a instalarse
+  actions:
+  - id: community.welcome-newcomers.greet
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Greet a new neighbour
+      ru:
+        summary: Поприветствовать нового соседа
+      es:
+        summary: Saludar a un vecino nuevo
+  - id: community.welcome-newcomers.note
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Leave a welcome note with my number
+      ru:
+        summary: Оставить приветственную записку со своим номером
+      es:
+        summary: Dejar una nota de bienvenida con mi número
+  - id: community.welcome-newcomers.tips
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share my favourite local spots
+      ru:
+        summary: Рассказать о любимых местах в районе
+      es:
+        summary: Compartir mis sitios favoritos del barrio
+  - id: community.welcome-newcomers.tour
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Show a newcomer around the area
+      ru:
+        summary: Показать новичку район
+      es:
+        summary: Enseñar la zona a un recién llegado
+  - id: community.welcome-newcomers.program
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Help newcomers through a local group
+      ru:
+        summary: Помогать новичкам через местную группу
+      es:
+        summary: Ayudar a recién llegados a través de un grupo local
+- id: community.community-garden
+  value_keys:
+  - community
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Help green my community
+      min: Visit a community garden
+      mid: Help there monthly
+      max: Start or lead a green project
+    ru:
+      title: Помочь озеленить район
+      min: Посетить общественный сад
+      mid: Помогать там каждый месяц
+      max: Начать или возглавить проект по озеленению
+    es:
+      title: Ayudar a hacer más verde mi comunidad
+      min: Visitar un huerto comunitario
+      mid: Ayudar allí cada mes
+      max: Empezar o liderar un proyecto verde
+  actions:
+  - id: community.community-garden.find
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Find a community garden nearby
+      ru:
+        summary: Найти общественный сад поблизости
+      es:
+        summary: Buscar un huerto comunitario cerca
+  - id: community.community-garden.visit
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Visit the community garden
+      ru:
+        summary: Посетить общественный сад
+      es:
+        summary: Visitar el huerto comunitario
+  - id: community.community-garden.help
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Help at the community garden
+      ru:
+        summary: Помочь в общественном саду
+      es:
+        summary: Ayudar en el huerto comunitario
+  - id: community.community-garden.street
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Plant flowers in a shared space
+      ru:
+        summary: Посадить цветы в общем пространстве
+      es:
+        summary: Plantar flores en un espacio común
+  - id: community.community-garden.lead
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Start or lead a green project
+      ru:
+        summary: Начать или возглавить проект по озеленению
+      es:
+        summary: Empezar o liderar un proyecto verde
+- id: community.community-online
+  value_keys:
+  - community
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Contribute to an online community
+      min: Join a community in my interest
+      mid: Answer a question weekly
+      max: Create a helpful resource for the community
+    ru:
+      title: Вносить вклад в онлайн-сообщество
+      min: Вступить в сообщество по интересам
+      mid: Отвечать на вопрос каждую неделю
+      max: Создать полезный материал для сообщества
+    es:
+      title: Contribuir a una comunidad online
+      min: Unirme a una comunidad de mi interés
+      mid: Responder una pregunta cada semana
+      max: Crear un recurso útil para la comunidad
+  actions:
+  - id: community.community-online.join
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Join an online community for my interest
+      ru:
+        summary: Вступить в онлайн-сообщество по интересам
+      es:
+        summary: Unirme a una comunidad online de mi interés
+  - id: community.community-online.intro
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Introduce myself in the community
+      ru:
+        summary: Представиться в сообществе
+      es:
+        summary: Presentarme en la comunidad
+  - id: community.community-online.answer
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Answer someone's question
+      ru:
+        summary: Ответить на чей-то вопрос
+      es:
+        summary: Responder a la pregunta de alguien
+  - id: community.community-online.kind
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Leave an encouraging comment
+      ru:
+        summary: Оставить ободряющий комментарий
+      es:
+        summary: Dejar un comentario de ánimo
+  - id: community.community-online.resource
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Create a helpful guide for the community
+      ru:
+        summary: Создать полезное руководство для сообщества
+      es:
+        summary: Crear una guía útil para la comunidad

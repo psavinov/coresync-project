@@ -1,5 +1,5 @@
 # Value template: Nature (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: nature
   category: spirit
@@ -29,4 +29,788 @@ value:
       - medio ambiente
       - senderismo
       - jardín
-goals: []
+goals:
+- id: nature.time-outdoors
+  value_keys:
+  - nature
+  horizon: ongoing
+  default_weight: 5
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Spend more time outdoors
+      min: 20 minutes outdoors a day
+      mid: An hour outdoors a day
+      max: Two hours in nature every week
+    ru:
+      title: Больше времени проводить на воздухе
+      min: 20 минут на улице в день
+      mid: Час на улице в день
+      max: Два часа на природе каждую неделю
+    es:
+      title: Pasar más tiempo al aire libre
+      min: 20 minutos fuera al día
+      mid: Una hora fuera al día
+      max: Dos horas en la naturaleza cada semana
+  actions:
+  - id: nature.time-outdoors.twenty
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Spend 20 minutes outdoors
+      ru:
+        summary: Провести 20 минут на улице
+      es:
+        summary: Pasar 20 minutos al aire libre
+  - id: nature.time-outdoors.coffee
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Have my coffee or tea outside
+      ru:
+        summary: Выпить кофе или чай на улице
+      es:
+        summary: Tomarme el café o el té fuera
+  - id: nature.time-outdoors.hour
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour outdoors
+      ru:
+        summary: Провести час на улице
+      es:
+        summary: Pasar una hora al aire libre
+  - id: nature.time-outdoors.weather
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Go out even when the weather isn't perfect
+      ru:
+        summary: Выходить, даже когда погода не идеальна
+      es:
+        summary: Salir aunque el tiempo no sea perfecto
+  - id: nature.time-outdoors.two-hours
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Spend two hours in nature
+      ru:
+        summary: Провести два часа на природе
+      es:
+        summary: Pasar dos horas en la naturaleza
+- id: nature.grow-plants
+  value_keys:
+  - nature
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Grow something
+      min: Keep one houseplant alive
+      mid: Grow herbs on a windowsill
+      max: Grow vegetables in a garden or pots
+    ru:
+      title: Вырастить что-нибудь
+      min: Ухаживать за одним комнатным растением
+      mid: Вырастить зелень на подоконнике
+      max: Вырастить овощи в саду или горшках
+    es:
+      title: Cultivar algo
+      min: Mantener viva una planta de interior
+      mid: Cultivar hierbas en la ventana
+      max: Cultivar verduras en un huerto o macetas
+  actions:
+  - id: nature.grow-plants.houseplant
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Get an easy houseplant
+      ru:
+        summary: Завести неприхотливое комнатное растение
+      es:
+        summary: Conseguir una planta de interior fácil
+  - id: nature.grow-plants.water
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Water and check my plants
+      ru:
+        summary: Полить и осмотреть растения
+      es:
+        summary: Regar y revisar mis plantas
+  - id: nature.grow-plants.herbs
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plant herbs on a windowsill
+      ru:
+        summary: Посадить зелень на подоконнике
+      es:
+        summary: Plantar hierbas en la ventana
+  - id: nature.grow-plants.learn
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn what grows well where I live
+      ru:
+        summary: Узнать, что хорошо растёт в моём климате
+      es:
+        summary: Aprender qué crece bien donde vivo
+  - id: nature.grow-plants.vegetables
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Tend my vegetable patch or pots
+      ru:
+        summary: Ухаживать за грядкой или горшками с овощами
+      es:
+        summary: Cuidar mi huerto o mis macetas de verduras
+- id: nature.learn-nature
+  value_keys:
+  - nature
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn about the nature around me
+      min: Identify five local trees or birds
+      mid: Learn ten more
+      max: Join a nature walk or survey
+    ru:
+      title: Узнавать природу вокруг себя
+      min: Узнавать пять местных деревьев или птиц
+      mid: Выучить ещё десять
+      max: Принять участие в экскурсии или наблюдении за природой
+    es:
+      title: Conocer la naturaleza que me rodea
+      min: Identificar cinco árboles o aves locales
+      mid: Aprender diez más
+      max: Unirme a un paseo o censo de naturaleza
+  actions:
+  - id: nature.learn-nature.app
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Get a plant or bird identification app
+      ru:
+        summary: Установить приложение для определения растений или птиц
+      es:
+        summary: Instalar una app para identificar plantas o aves
+  - id: nature.learn-nature.five
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Identify five local trees or birds
+      ru:
+        summary: Определить пять местных деревьев или птиц
+      es:
+        summary: Identificar cinco árboles o aves locales
+  - id: nature.learn-nature.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Identify one new species
+      ru:
+        summary: Определить один новый вид
+      es:
+        summary: Identificar una especie nueva
+  - id: nature.learn-nature.book
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read about local wildlife
+      ru:
+        summary: Почитать о местной природе
+      es:
+        summary: Leer sobre la fauna local
+  - id: nature.learn-nature.survey
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Join a guided nature walk or wildlife count
+      ru:
+        summary: Присоединиться к экскурсии или подсчёту птиц
+      es:
+        summary: Unirme a un paseo guiado o un censo de fauna
+- id: nature.reduce-waste
+  value_keys:
+  - nature
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Reduce my waste
+      min: Use reusable bags and bottles
+      mid: Cut single-use plastic weekly
+      max: Cut my household waste in half
+    ru:
+      title: Сократить количество отходов
+      min: Пользоваться многоразовыми сумками и бутылками
+      mid: Еженедельно сокращать одноразовый пластик
+      max: Вдвое сократить бытовые отходы
+    es:
+      title: Reducir mis residuos
+      min: Usar bolsas y botellas reutilizables
+      mid: Reducir el plástico de un solo uso cada semana
+      max: Reducir a la mitad los residuos de casa
+  actions:
+  - id: nature.reduce-waste.bags
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Carry a reusable bag and bottle
+      ru:
+        summary: Носить с собой многоразовую сумку и бутылку
+      es:
+        summary: Llevar una bolsa y una botella reutilizables
+  - id: nature.reduce-waste.sort
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Set up recycling bins at home
+      ru:
+        summary: Организовать дома раздельный сбор отходов
+      es:
+        summary: Montar en casa los cubos de reciclaje
+  - id: nature.reduce-waste.swap
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Swap one single-use item for a reusable one
+      ru:
+        summary: Заменить одну одноразовую вещь многоразовой
+      es:
+        summary: Cambiar un producto de un solo uso por uno reutilizable
+  - id: nature.reduce-waste.food-waste
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Plan meals to avoid food waste
+      ru:
+        summary: Планировать еду, чтобы не выбрасывать продукты
+      es:
+        summary: Planificar comidas para no desperdiciar comida
+  - id: nature.reduce-waste.compost
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Start composting
+      ru:
+        summary: Начать компостировать
+      es:
+        summary: Empezar a hacer compost
+- id: nature.protect-nature
+  value_keys:
+  - nature
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Help protect nature
+      min: Join one local clean-up
+      mid: Volunteer for nature monthly
+      max: Support a conservation project
+    ru:
+      title: Помогать защищать природу
+      min: Принять участие в одной уборке
+      mid: Ежемесячно волонтёрить ради природы
+      max: Поддерживать природоохранный проект
+    es:
+      title: Ayudar a proteger la naturaleza
+      min: Participar en una limpieza local
+      mid: Hacer voluntariado ambiental cada mes
+      max: Apoyar un proyecto de conservación
+  actions:
+  - id: nature.protect-nature.find
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Find a local nature group
+      ru:
+        summary: Найти местную природоохранную группу
+      es:
+        summary: Buscar un grupo local de naturaleza
+  - id: nature.protect-nature.clean-up
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Join a local clean-up
+      ru:
+        summary: Принять участие в уборке территории
+      es:
+        summary: Participar en una limpieza local
+  - id: nature.protect-nature.plant-tree
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Help plant trees
+      ru:
+        summary: Помочь сажать деревья
+      es:
+        summary: Ayudar a plantar árboles
+  - id: nature.protect-nature.volunteer
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer for a nature project
+      ru:
+        summary: Поволонтёрить в природоохранном проекте
+      es:
+        summary: Hacer voluntariado en un proyecto de naturaleza
+  - id: nature.protect-nature.support
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Support a conservation project
+      ru:
+        summary: Поддержать природоохранный проект
+      es:
+        summary: Apoyar un proyecto de conservación
+- id: nature.wildlife-garden
+  value_keys:
+  - nature
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Welcome wildlife where I live
+      min: Put out a bird feeder
+      mid: Plant flowers for bees
+      max: Create a small wildlife corner
+    ru:
+      title: Создать уголок для животных рядом с домом
+      min: Повесить кормушку для птиц
+      mid: Посадить цветы для пчёл
+      max: Обустроить небольшой уголок дикой природы
+    es:
+      title: Acoger la fauna donde vivo
+      min: Poner un comedero para pájaros
+      mid: Plantar flores para las abejas
+      max: Crear un pequeño rincón para la fauna
+  actions:
+  - id: nature.wildlife-garden.feeder
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Put out a bird feeder
+      ru:
+        summary: Повесить кормушку для птиц
+      es:
+        summary: Poner un comedero para pájaros
+  - id: nature.wildlife-garden.refill
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Refill the bird feeder
+      ru:
+        summary: Пополнить кормушку
+      es:
+        summary: Rellenar el comedero
+  - id: nature.wildlife-garden.bee-flowers
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Plant flowers that bees love
+      ru:
+        summary: Посадить цветы, которые любят пчёлы
+      es:
+        summary: Plantar flores que gusten a las abejas
+  - id: nature.wildlife-garden.water
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep a shallow dish of water out
+      ru:
+        summary: Поставить неглубокую миску с водой
+      es:
+        summary: Dejar fuera un plato llano con agua
+  - id: nature.wildlife-garden.corner
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Create a wild corner in a garden or balcony
+      ru:
+        summary: Обустроить дикий уголок в саду или на балконе
+      es:
+        summary: Crear un rincón silvestre en el jardín o el balcón
+- id: nature.seasons
+  value_keys:
+  - nature
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Notice the seasons change
+      min: Notice one seasonal change a week
+      mid: A seasonal outing each season
+      max: A yearly calendar of nature events
+    ru:
+      title: Замечать смену времён года
+      min: Замечать одно сезонное изменение в неделю
+      mid: Сезонная вылазка каждый сезон
+      max: Годовой календарь природных событий
+    es:
+      title: Notar el cambio de las estaciones
+      min: Notar un cambio estacional a la semana
+      mid: Una salida en cada estación
+      max: Un calendario anual de eventos de la naturaleza
+  actions:
+  - id: nature.seasons.notice
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Notice one sign of the season
+      ru:
+        summary: Заметить одну примету сезона
+      es:
+        summary: Notar una señal de la estación
+  - id: nature.seasons.photo
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Photograph the same tree each week
+      ru:
+        summary: Фотографировать одно и то же дерево каждую неделю
+      es:
+        summary: Fotografiar el mismo árbol cada semana
+  - id: nature.seasons.seasonal-food
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Eat something in season
+      ru:
+        summary: Съесть что-то сезонное
+      es:
+        summary: Comer algo de temporada
+  - id: nature.seasons.outing
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go on a seasonal outing
+      ru:
+        summary: Отправиться на сезонную вылазку
+      es:
+        summary: Hacer una salida de temporada
+  - id: nature.seasons.calendar
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Make a calendar of local nature events
+      ru:
+        summary: Составить календарь местных природных событий
+      es:
+        summary: Hacer un calendario de eventos naturales locales
+- id: nature.stargazing
+  value_keys:
+  - nature
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Look up at the night sky
+      min: Stargaze once a month
+      mid: Learn five constellations
+      max: A trip to a dark-sky spot
+    ru:
+      title: Смотреть на ночное небо
+      min: Наблюдать за звёздами раз в месяц
+      mid: Выучить пять созвездий
+      max: Поездка в место с тёмным небом
+    es:
+      title: Mirar el cielo nocturno
+      min: Observar las estrellas una vez al mes
+      mid: Aprender cinco constelaciones
+      max: Un viaje a un lugar de cielo oscuro
+  actions:
+  - id: nature.stargazing.monthly
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Spend 30 minutes stargazing
+      ru:
+        summary: 30 минут смотреть на звёзды
+      es:
+        summary: Pasar 30 minutos mirando las estrellas
+  - id: nature.stargazing.app
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Get a star map app
+      ru:
+        summary: Установить приложение с картой звёздного неба
+      es:
+        summary: Instalar una app de mapa estelar
+  - id: nature.stargazing.constellations
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn a constellation
+      ru:
+        summary: Выучить созвездие
+      es:
+        summary: Aprender una constelación
+  - id: nature.stargazing.moon
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Watch the full moon rise
+      ru:
+        summary: Посмотреть восход полной луны
+      es:
+        summary: Ver salir la luna llena
+  - id: nature.stargazing.dark-sky
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Visit a dark-sky spot
+      ru:
+        summary: Съездить в место с тёмным небом
+      es:
+        summary: Visitar un lugar de cielo oscuro
+- id: nature.green-commute
+  value_keys:
+  - nature
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Travel in a greener way
+      min: Walk or cycle one trip a week
+      mid: Three trips a week
+      max: Most short trips without a car
+    ru:
+      title: Передвигаться экологичнее
+      min: Одна поездка в неделю пешком или на велосипеде
+      mid: Три в неделю
+      max: Большинство коротких поездок без машины
+    es:
+      title: Desplazarme de forma más ecológica
+      min: Ir a pie o en bici una vez por semana
+      mid: Tres veces por semana
+      max: La mayoría de trayectos cortos sin coche
+  actions:
+  - id: nature.green-commute.one
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Walk or cycle instead of driving
+      ru:
+        summary: Пройти пешком или проехать на велосипеде вместо машины
+      es:
+        summary: Ir a pie o en bici en vez de en coche
+  - id: nature.green-commute.route
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Plan a safe walking or cycling route
+      ru:
+        summary: Продумать безопасный пеший или велосипедный маршрут
+      es:
+        summary: Planificar una ruta segura a pie o en bici
+  - id: nature.green-commute.three
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Make another trip on foot or by bike
+      ru:
+        summary: Ещё одна поездка пешком или на велосипеде
+      es:
+        summary: Hacer otro trayecto a pie o en bici
+  - id: nature.green-commute.transit
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Take public transport instead of driving
+      ru:
+        summary: Поехать на общественном транспорте вместо машины
+      es:
+        summary: Usar el transporte público en vez del coche
+  - id: nature.green-commute.short-trips
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do short trips without the car
+      ru:
+        summary: Короткие поездки без машины
+      es:
+        summary: Hacer los trayectos cortos sin coche
+- id: nature.nature-mindfulness
+  value_keys:
+  - nature
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Be present in nature
+      min: Five mindful minutes outdoors a week
+      mid: A mindful nature walk weekly
+      max: A half-day of quiet time in nature monthly
+    ru:
+      title: Быть здесь и сейчас на природе
+      min: Пять осознанных минут на улице в неделю
+      mid: Осознанная прогулка на природе каждую неделю
+      max: Полдня тишины на природе раз в месяц
+    es:
+      title: Estar presente en la naturaleza
+      min: Cinco minutos de atención plena fuera a la semana
+      mid: Un paseo consciente por la naturaleza cada semana
+      max: Media jornada de silencio en la naturaleza cada mes
+  actions:
+  - id: nature.nature-mindfulness.five
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Sit outside for five mindful minutes
+      ru:
+        summary: Посидеть на улице пять осознанных минут
+      es:
+        summary: Sentarme fuera cinco minutos con atención plena
+  - id: nature.nature-mindfulness.listen
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Close my eyes and listen to nature
+      ru:
+        summary: Закрыть глаза и послушать природу
+      es:
+        summary: Cerrar los ojos y escuchar la naturaleza
+  - id: nature.nature-mindfulness.walk
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a mindful walk in nature
+      ru:
+        summary: Осознанно прогуляться на природе
+      es:
+        summary: Dar un paseo consciente por la naturaleza
+  - id: nature.nature-mindfulness.barefoot
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Walk barefoot on grass or sand
+      ru:
+        summary: Пройтись босиком по траве или песку
+      es:
+        summary: Caminar descalzo sobre hierba o arena
+  - id: nature.nature-mindfulness.half-day
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Spend half a day quietly in nature
+      ru:
+        summary: Провести полдня в тишине на природе
+      es:
+        summary: Pasar media jornada en silencio en la naturaleza

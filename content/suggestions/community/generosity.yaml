@@ -1,5 +1,5 @@
 # Value template: Generosity (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: generosity
   category: community
@@ -30,4 +30,772 @@ value:
       - caridad
       - altruismo
       - compartir
-goals: []
+goals:
+- id: generosity.give-time
+  value_keys:
+  - generosity
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Give my time generously
+      min: An hour a month for someone else
+      mid: An hour a week
+      max: A regular commitment to help others
+    ru:
+      title: Щедро дарить своё время
+      min: Час в месяц для другого
+      mid: Час в неделю
+      max: Постоянное обязательство помогать другим
+    es:
+      title: Dar mi tiempo con generosidad
+      min: Una hora al mes para otra persona
+      mid: Una hora a la semana
+      max: Un compromiso regular para ayudar a otros
+  actions:
+  - id: generosity.give-time.monthly
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Give an hour to help someone
+      ru:
+        summary: Посвятить час помощи кому-то
+      es:
+        summary: Dedicar una hora a ayudar a alguien
+  - id: generosity.give-time.ask
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask someone what would help them most
+      ru:
+        summary: Спросить кого-то, что помогло бы ему больше всего
+      es:
+        summary: Preguntar a alguien qué le ayudaría más
+  - id: generosity.give-time.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour helping someone
+      ru:
+        summary: Час помогать кому-то
+      es:
+        summary: Pasar una hora ayudando a alguien
+  - id: generosity.give-time.listen
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Give someone my full attention for a talk
+      ru:
+        summary: Уделить кому-то полное внимание в разговоре
+      es:
+        summary: Prestar a alguien toda mi atención en una charla
+  - id: generosity.give-time.commit
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Keep my regular helping commitment
+      ru:
+        summary: Выполнить регулярное обязательство помогать
+      es:
+        summary: Cumplir mi compromiso regular de ayuda
+- id: generosity.give-money
+  value_keys:
+  - generosity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Give to causes I care about
+      min: Choose one cause
+      mid: Give a small amount monthly
+      max: Set a yearly giving plan
+    ru:
+      title: Жертвовать на важные для меня дела
+      min: Выбрать одно дело
+      mid: Ежемесячно жертвовать небольшую сумму
+      max: Составить годовой план пожертвований
+    es:
+      title: Donar a causas que me importan
+      min: Elegir una causa
+      mid: Donar una pequeña cantidad cada mes
+      max: Hacer un plan anual de donaciones
+  actions:
+  - id: generosity.give-money.choose
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Choose a cause I care about
+      ru:
+        summary: Выбрать важное для меня дело
+      es:
+        summary: Elegir una causa que me importe
+  - id: generosity.give-money.check
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Check that the charity is registered and transparent
+      ru:
+        summary: Проверить, что фонд зарегистрирован и прозрачен
+      es:
+        summary: Comprobar que la organización está registrada y es transparente
+  - id: generosity.give-money.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Make my monthly donation
+      ru:
+        summary: Сделать ежемесячное пожертвование
+      es:
+        summary: Hacer mi donación mensual
+  - id: generosity.give-money.budget
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Add giving to my budget
+      ru:
+        summary: Добавить пожертвования в бюджет
+      es:
+        summary: Incluir las donaciones en mi presupuesto
+  - id: generosity.give-money.plan
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a yearly giving plan
+      ru:
+        summary: Составить годовой план пожертвований
+      es:
+        summary: Escribir un plan anual de donaciones
+- id: generosity.give-things
+  value_keys:
+  - generosity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Give away what I don't need
+      min: Donate one bag of things
+      mid: Donate something every month
+      max: Organise a swap or giveaway
+    ru:
+      title: Отдавать то, что мне не нужно
+      min: Отдать один пакет вещей
+      mid: Отдавать что-то каждый месяц
+      max: Организовать обмен или раздачу вещей
+    es:
+      title: Regalar lo que no necesito
+      min: Donar una bolsa de cosas
+      mid: Donar algo cada mes
+      max: Organizar un intercambio o un mercadillo gratuito
+  actions:
+  - id: generosity.give-things.bag
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Fill a bag with things to donate
+      ru:
+        summary: Собрать пакет вещей на отдачу
+      es:
+        summary: Llenar una bolsa con cosas para donar
+  - id: generosity.give-things.drop-off
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Drop off my donations
+      ru:
+        summary: Отвезти вещи на пожертвование
+      es:
+        summary: Llevar mis donaciones
+  - id: generosity.give-things.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Donate something I no longer use
+      ru:
+        summary: Отдать вещь, которой больше не пользуюсь
+      es:
+        summary: Donar algo que ya no uso
+  - id: generosity.give-things.offer
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Offer an item to neighbours for free
+      ru:
+        summary: Бесплатно предложить вещь соседям
+      es:
+        summary: Ofrecer gratis algo a los vecinos
+  - id: generosity.give-things.swap
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Organise a swap or giveaway
+      ru:
+        summary: Организовать обмен или раздачу вещей
+      es:
+        summary: Organizar un intercambio o un mercadillo gratuito
+- id: generosity.random-generosity
+  value_keys:
+  - generosity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Do spontaneous generous acts
+      min: One small generous act a week
+      mid: Two a week
+      max: A day of generosity each month
+    ru:
+      title: Совершать спонтанные щедрые поступки
+      min: Один маленький щедрый поступок в неделю
+      mid: Два в неделю
+      max: День щедрости каждый месяц
+    es:
+      title: Tener gestos generosos espontáneos
+      min: Un pequeño gesto generoso a la semana
+      mid: Dos a la semana
+      max: Un día de generosidad cada mes
+  actions:
+  - id: generosity.random-generosity.coffee
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Buy a coffee for a colleague or friend
+      ru:
+        summary: Угостить кофе коллегу или друга
+      es:
+        summary: Invitar a un café a un compañero o amigo
+  - id: generosity.random-generosity.share-food
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Bake or cook something to share
+      ru:
+        summary: Испечь или приготовить что-то для угощения
+      es:
+        summary: Hornear o cocinar algo para compartir
+  - id: generosity.random-generosity.two
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Do a second generous act this week
+      ru:
+        summary: Совершить второй щедрый поступок за неделю
+      es:
+        summary: Tener un segundo gesto generoso esta semana
+  - id: generosity.random-generosity.anonymous
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Do something generous anonymously
+      ru:
+        summary: Сделать что-то щедрое анонимно
+      es:
+        summary: Hacer algo generoso de forma anónima
+  - id: generosity.random-generosity.day
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Have a day of generosity
+      ru:
+        summary: Провести день щедрости
+      es:
+        summary: Pasar un día de generosidad
+- id: generosity.generous-praise
+  value_keys:
+  - generosity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Be generous with praise
+      min: Give one genuine compliment a day
+      mid: Praise effort, not just results
+      max: Praise people to others behind their backs
+    ru:
+      title: Быть щедрым на похвалу
+      min: Делать один искренний комплимент в день
+      mid: Хвалить за усилия, а не только за результат
+      max: Хвалить людей за глаза перед другими
+    es:
+      title: Ser generoso con los elogios
+      min: Hacer un elogio sincero al día
+      mid: Elogiar el esfuerzo, no solo el resultado
+      max: Hablar bien de la gente cuando no está
+  actions:
+  - id: generosity.generous-praise.compliment
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Give a genuine compliment
+      ru:
+        summary: Сделать искренний комплимент
+      es:
+        summary: Hacer un elogio sincero
+  - id: generosity.generous-praise.specific
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Make my praise specific
+      ru:
+        summary: Хвалить конкретно
+      es:
+        summary: Hacer elogios concretos
+  - id: generosity.generous-praise.effort
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Praise someone's effort
+      ru:
+        summary: Похвалить кого-то за усилия
+      es:
+        summary: Elogiar el esfuerzo de alguien
+  - id: generosity.generous-praise.message
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Send a message praising someone's work
+      ru:
+        summary: Отправить сообщение с похвалой чьей-то работы
+      es:
+        summary: Enviar un mensaje elogiando el trabajo de alguien
+  - id: generosity.generous-praise.behind-back
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Praise someone to others when they're absent
+      ru:
+        summary: Похвалить кого-то в его отсутствие
+      es:
+        summary: Elogiar a alguien ante otros cuando no está
+- id: generosity.hospitality
+  value_keys:
+  - generosity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Open my home to others
+      min: Invite someone over
+      mid: Host a meal monthly
+      max: Host someone who needs company or a place
+    ru:
+      title: Открыть свой дом для других
+      min: Пригласить кого-то в гости
+      mid: Устраивать ужин раз в месяц
+      max: Принять у себя того, кому нужна компания или ночлег
+    es:
+      title: Abrir mi casa a los demás
+      min: Invitar a alguien a casa
+      mid: Organizar una comida al mes
+      max: Acoger a alguien que necesite compañía o un lugar
+  actions:
+  - id: generosity.hospitality.invite
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Invite someone over for tea
+      ru:
+        summary: Пригласить кого-то на чай
+      es:
+        summary: Invitar a alguien a tomar algo en casa
+  - id: generosity.hospitality.simple
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Keep hosting simple and relaxed
+      ru:
+        summary: Принимать гостей просто и непринуждённо
+      es:
+        summary: Recibir de forma sencilla y relajada
+  - id: generosity.hospitality.meal
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Host a meal
+      ru:
+        summary: Устроить ужин
+      es:
+        summary: Organizar una comida
+  - id: generosity.hospitality.lonely
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Invite someone who may be lonely
+      ru:
+        summary: Пригласить того, кому может быть одиноко
+      es:
+        summary: Invitar a alguien que pueda sentirse solo
+  - id: generosity.hospitality.holiday
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Host someone for a holiday or celebration
+      ru:
+        summary: Пригласить кого-то на праздник
+      es:
+        summary: Acoger a alguien en una fiesta o celebración
+- id: generosity.generous-listening
+  value_keys:
+  - generosity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Give the gift of attention
+      min: Listen without phone or interruptions
+      mid: Ask follow-up questions
+      max: Make time for someone who needs to talk
+    ru:
+      title: Дарить внимание
+      min: Слушать без телефона и не перебивая
+      mid: Задавать уточняющие вопросы
+      max: Находить время для того, кому нужно выговориться
+    es:
+      title: Regalar mi atención
+      min: Escuchar sin móvil ni interrupciones
+      mid: Hacer preguntas de seguimiento
+      max: Sacar tiempo para quien necesita hablar
+  actions:
+  - id: generosity.generous-listening.phone
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Put my phone away during conversations
+      ru:
+        summary: Убрать телефон во время разговора
+      es:
+        summary: Guardar el móvil durante las conversaciones
+  - id: generosity.generous-listening.no-interrupt
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Let someone finish before I speak
+      ru:
+        summary: Дать человеку договорить, прежде чем говорить
+      es:
+        summary: Dejar que alguien termine antes de hablar
+  - id: generosity.generous-listening.follow-up
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Ask a follow-up question
+      ru:
+        summary: Задать уточняющий вопрос
+      es:
+        summary: Hacer una pregunta de seguimiento
+  - id: generosity.generous-listening.remember
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask about something they told me last time
+      ru:
+        summary: Спросить о том, что мне рассказали в прошлый раз
+      es:
+        summary: Preguntar por algo que me contaron la última vez
+  - id: generosity.generous-listening.time
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Make time for someone who needs to talk
+      ru:
+        summary: Найти время для того, кому нужно выговориться
+      es:
+        summary: Sacar tiempo para alguien que necesita hablar
+- id: generosity.give-knowledge
+  value_keys:
+  - generosity
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Share what I know freely
+      min: Answer questions generously
+      mid: Write down useful tips for others
+      max: Publish a free guide or resource
+    ru:
+      title: Свободно делиться знаниями
+      min: Щедро отвечать на вопросы
+      mid: Записывать полезные советы для других
+      max: Опубликовать бесплатное руководство
+    es:
+      title: Compartir libremente lo que sé
+      min: Responder preguntas con generosidad
+      mid: Escribir consejos útiles para otros
+      max: Publicar una guía o recurso gratuito
+  actions:
+  - id: generosity.give-knowledge.answer
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Answer a question in full
+      ru:
+        summary: Подробно ответить на вопрос
+      es:
+        summary: Responder a fondo una pregunta
+  - id: generosity.give-knowledge.recommend
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Recommend a useful resource to someone
+      ru:
+        summary: Порекомендовать кому-то полезный материал
+      es:
+        summary: Recomendar un recurso útil a alguien
+  - id: generosity.give-knowledge.tips
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write down tips others could use
+      ru:
+        summary: Записать советы, полезные другим
+      es:
+        summary: Escribir consejos que otros puedan usar
+  - id: generosity.give-knowledge.teach
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Teach someone a skill for free
+      ru:
+        summary: Бесплатно научить кого-то навыку
+      es:
+        summary: Enseñar gratis una habilidad a alguien
+  - id: generosity.give-knowledge.publish
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Publish a free guide
+      ru:
+        summary: Опубликовать бесплатное руководство
+      es:
+        summary: Publicar una guía gratuita
+- id: generosity.generous-family
+  value_keys:
+  - generosity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Teach generosity at home
+      min: Give together once a month
+      mid: Let the kids choose a cause
+      max: A family giving tradition
+    ru:
+      title: Учить щедрости дома
+      min: Раз в месяц делать доброе дело вместе
+      mid: Дать детям выбрать, кому помочь
+      max: Семейная традиция благотворительности
+    es:
+      title: Enseñar generosidad en casa
+      min: Dar juntos una vez al mes
+      mid: Dejar que los niños elijan una causa
+      max: Una tradición familiar de dar
+  actions:
+  - id: generosity.generous-family.together
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do a generous act as a family
+      ru:
+        summary: Сделать доброе дело всей семьёй
+      es:
+        summary: Tener un gesto generoso en familia
+  - id: generosity.generous-family.toys
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Donate toys together with the kids
+      ru:
+        summary: Вместе с детьми отдать игрушки
+      es:
+        summary: Donar juguetes junto con los niños
+  - id: generosity.generous-family.choose
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Let the kids choose a cause to support
+      ru:
+        summary: Дать детям выбрать, кому помочь
+      es:
+        summary: Dejar que los niños elijan una causa
+  - id: generosity.generous-family.talk
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Talk about why we give
+      ru:
+        summary: Поговорить о том, зачем мы помогаем
+      es:
+        summary: Hablar de por qué damos
+  - id: generosity.generous-family.tradition
+    target_level: max
+    repeat_rule: yearly
+    i18n:
+      en:
+        summary: Keep our family giving tradition
+      ru:
+        summary: Соблюсти семейную традицию благотворительности
+      es:
+        summary: Mantener nuestra tradición familiar de dar
+- id: generosity.generous-spirit
+  value_keys:
+  - generosity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Be generous in spirit
+      min: Assume good intentions
+      mid: Let small things go
+      max: Celebrate others' success openly
+    ru:
+      title: Быть великодушным
+      min: Предполагать добрые намерения
+      mid: Не придавать значения мелочам
+      max: Открыто радоваться чужим успехам
+    es:
+      title: Ser generoso de espíritu
+      min: Suponer buenas intenciones
+      mid: Dejar pasar las pequeñas cosas
+      max: Celebrar abiertamente el éxito ajeno
+  actions:
+  - id: generosity.generous-spirit.assume
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Assume good intentions in one situation
+      ru:
+        summary: В одной ситуации предположить добрые намерения
+      es:
+        summary: Suponer buenas intenciones en una situación
+  - id: generosity.generous-spirit.let-go
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Let a small annoyance go
+      ru:
+        summary: Отпустить мелкое раздражение
+      es:
+        summary: Dejar pasar una pequeña molestia
+  - id: generosity.generous-spirit.benefit
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Give someone the benefit of the doubt
+      ru:
+        summary: Дать кому-то кредит доверия
+      es:
+        summary: Conceder a alguien el beneficio de la duda
+  - id: generosity.generous-spirit.celebrate
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Congratulate someone on their success
+      ru:
+        summary: Поздравить кого-то с успехом
+      es:
+        summary: Felicitar a alguien por su éxito
+  - id: generosity.generous-spirit.share-spotlight
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Share the spotlight with someone
+      ru:
+        summary: Разделить внимание с кем-то
+      es:
+        summary: Compartir el protagonismo con alguien

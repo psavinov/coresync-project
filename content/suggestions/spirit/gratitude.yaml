@@ -1,5 +1,5 @@
 # Value template: Gratitude (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: gratitude
   category: spirit
@@ -30,4 +30,789 @@ value:
       - aprecio
       - reconocimiento
       - valorar
-goals: []
+goals:
+- id: gratitude.gratitude-journal
+  value_keys:
+  - gratitude
+  horizon: ongoing
+  default_weight: 5
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep a gratitude journal
+      min: Three things, three times a week
+      mid: Three things every day
+      max: Daily journal + a monthly read-back
+    ru:
+      title: Вести дневник благодарности
+      min: Три пункта три раза в неделю
+      mid: Три пункта каждый день
+      max: Ежедневный дневник + перечитывать раз в месяц
+    es:
+      title: Llevar un diario de gratitud
+      min: Tres cosas, tres veces por semana
+      mid: Tres cosas cada día
+      max: Diario cada día + releerlo cada mes
+  actions:
+  - id: gratitude.gratitude-journal.notebook
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose a notebook for gratitude
+      ru:
+        summary: Выбрать тетрадь для благодарностей
+      es:
+        summary: Elegir un cuaderno para la gratitud
+  - id: gratitude.gratitude-journal.three-weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write three things I'm grateful for
+      ru:
+        summary: Записать три вещи, за которые благодарен
+      es:
+        summary: Escribir tres cosas por las que estoy agradecido
+  - id: gratitude.gratitude-journal.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write today's three gratitudes
+      ru:
+        summary: Записать три благодарности за сегодня
+      es:
+        summary: Escribir los tres agradecimientos de hoy
+  - id: gratitude.gratitude-journal.specific
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Make one gratitude very specific
+      ru:
+        summary: Сделать одну благодарность очень конкретной
+      es:
+        summary: Hacer muy concreto uno de los agradecimientos
+  - id: gratitude.gratitude-journal.read-back
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Read back the month's gratitudes
+      ru:
+        summary: Перечитать благодарности за месяц
+      es:
+        summary: Releer los agradecimientos del mes
+- id: gratitude.thank-people
+  value_keys:
+  - gratitude
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Thank people more often
+      min: Thank one person a day
+      mid: Explain why I'm thankful
+      max: Write a gratitude letter each month
+    ru:
+      title: Чаще благодарить людей
+      min: Благодарить одного человека в день
+      mid: Объяснять, за что благодарю
+      max: Писать благодарственное письмо каждый месяц
+    es:
+      title: Dar las gracias más a menudo
+      min: Agradecer algo a una persona cada día
+      mid: Explicar por qué estoy agradecido
+      max: Escribir una carta de gratitud cada mes
+  actions:
+  - id: gratitude.thank-people.one
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Thank someone today
+      ru:
+        summary: Поблагодарить кого-то сегодня
+      es:
+        summary: Dar las gracias a alguien hoy
+  - id: gratitude.thank-people.everyday
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Thank someone who serves me, by name
+      ru:
+        summary: Поблагодарить по имени того, кто меня обслуживает
+      es:
+        summary: Agradecer por su nombre a quien me atiende
+  - id: gratitude.thank-people.why
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Tell someone exactly why I'm thankful
+      ru:
+        summary: Сказать кому-то, за что именно я благодарен
+      es:
+        summary: Decirle a alguien exactamente por qué le agradezco
+  - id: gratitude.thank-people.message
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Send a thank-you message
+      ru:
+        summary: Отправить сообщение с благодарностью
+      es:
+        summary: Enviar un mensaje de agradecimiento
+  - id: gratitude.thank-people.letter
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a gratitude letter
+      ru:
+        summary: Написать благодарственное письмо
+      es:
+        summary: Escribir una carta de gratitud
+- id: gratitude.gratitude-family
+  value_keys:
+  - gratitude
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Share gratitude at home
+      min: Share one good thing at dinner
+      mid: A family gratitude ritual
+      max: A gratitude jar we read together
+    ru:
+      title: Делиться благодарностью дома
+      min: Рассказывать за ужином об одном хорошем
+      mid: Семейный ритуал благодарности
+      max: Банка благодарностей, которую читаем вместе
+    es:
+      title: Compartir la gratitud en casa
+      min: Contar una cosa buena en la cena
+      mid: Un ritual familiar de gratitud
+      max: Un bote de gratitud que leemos juntos
+  actions:
+  - id: gratitude.gratitude-family.dinner
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Each share one good thing at dinner
+      ru:
+        summary: За ужином каждый рассказывает об одном хорошем
+      es:
+        summary: Que cada uno cuente algo bueno en la cena
+  - id: gratitude.gratitude-family.bedtime
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Share gratitudes with my child at bedtime
+      ru:
+        summary: Перед сном делиться с ребёнком благодарностями
+      es:
+        summary: Compartir agradecimientos con mi hijo antes de dormir
+  - id: gratitude.gratitude-family.ritual
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Hold our weekly gratitude ritual
+      ru:
+        summary: Провести еженедельный ритуал благодарности
+      es:
+        summary: Hacer nuestro ritual semanal de gratitud
+  - id: gratitude.gratitude-family.jar
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Start a family gratitude jar
+      ru:
+        summary: Завести семейную банку благодарностей
+      es:
+        summary: Empezar un bote de gratitud familiar
+  - id: gratitude.gratitude-family.read-jar
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read the gratitude jar together
+      ru:
+        summary: Вместе прочитать банку благодарностей
+      es:
+        summary: Leer juntos el bote de gratitud
+- id: gratitude.gratitude-walk
+  value_keys:
+  - gratitude
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Take gratitude walks
+      min: One walk a week noticing good things
+      mid: Three a week
+      max: A daily gratitude walk
+    ru:
+      title: Гулять с благодарностью
+      min: Одна прогулка в неделю с вниманием к хорошему
+      mid: Три в неделю
+      max: Ежедневная прогулка благодарности
+    es:
+      title: Dar paseos de gratitud
+      min: Un paseo a la semana fijándome en lo bueno
+      mid: Tres a la semana
+      max: Un paseo de gratitud diario
+  actions:
+  - id: gratitude.gratitude-walk.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Take a walk noticing things I'm grateful for
+      ru:
+        summary: Прогуляться, замечая то, за что благодарен
+      es:
+        summary: Dar un paseo fijándome en lo que agradezco
+  - id: gratitude.gratitude-walk.five
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Name five things I'm grateful for on the way
+      ru:
+        summary: По дороге назвать пять вещей, за которые благодарен
+      es:
+        summary: Nombrar por el camino cinco cosas que agradezco
+  - id: gratitude.gratitude-walk.three
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Take a gratitude walk
+      ru:
+        summary: Прогулка благодарности
+      es:
+        summary: Dar un paseo de gratitud
+  - id: gratitude.gratitude-walk.photo
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Photograph one thing I'm grateful for
+      ru:
+        summary: Сфотографировать то, за что благодарен
+      es:
+        summary: Fotografiar algo que agradezco
+  - id: gratitude.gratitude-walk.daily
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Take my daily gratitude walk
+      ru:
+        summary: Ежедневная прогулка благодарности
+      es:
+        summary: Dar mi paseo diario de gratitud
+- id: gratitude.reframe-gratitude
+  value_keys:
+  - gratitude
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Find gratitude in hard moments
+      min: Name one upside in a bad day
+      mid: Write what a challenge taught me
+      max: Thank someone who helped me grow through difficulty
+    ru:
+      title: Находить благодарность в трудные моменты
+      min: Назвать один плюс в плохом дне
+      mid: Записать, чему меня научила трудность
+      max: Поблагодарить того, кто помог мне вырасти через трудности
+    es:
+      title: Encontrar gratitud en los momentos difíciles
+      min: Nombrar algo positivo de un mal día
+      mid: Escribir qué me enseñó un reto
+      max: Agradecer a quien me ayudó a crecer en la dificultad
+  actions:
+  - id: gratitude.reframe-gratitude.upside
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Name one upside on a bad day
+      ru:
+        summary: Назвать один плюс в плохой день
+      es:
+        summary: Nombrar algo positivo en un mal día
+  - id: gratitude.reframe-gratitude.could-be-worse
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Notice what went right despite the problem
+      ru:
+        summary: Заметить, что пошло хорошо, несмотря на проблему
+      es:
+        summary: Notar qué salió bien a pesar del problema
+  - id: gratitude.reframe-gratitude.lesson
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write what a challenge taught me
+      ru:
+        summary: Записать, чему меня научила трудность
+      es:
+        summary: Escribir qué me enseñó un reto
+  - id: gratitude.reframe-gratitude.growth
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Note how a past difficulty helped me grow
+      ru:
+        summary: Отметить, как прошлая трудность помогла вырасти
+      es:
+        summary: Anotar cómo me ayudó a crecer una dificultad pasada
+  - id: gratitude.reframe-gratitude.thank
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Thank someone who helped me through difficulty
+      ru:
+        summary: Поблагодарить того, кто помог в трудное время
+      es:
+        summary: Agradecer a quien me ayudó en un momento difícil
+- id: gratitude.gratitude-at-work
+  value_keys:
+  - gratitude
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Show gratitude at work
+      min: Thank a colleague each week
+      mid: Write specific thank-you notes
+      max: Start a team gratitude habit
+    ru:
+      title: Выражать благодарность на работе
+      min: Благодарить коллегу каждую неделю
+      mid: Писать конкретные благодарственные записки
+      max: Завести в команде привычку благодарить
+    es:
+      title: Mostrar gratitud en el trabajo
+      min: Agradecer algo a un compañero cada semana
+      mid: Escribir notas de agradecimiento concretas
+      max: Crear un hábito de gratitud en el equipo
+  actions:
+  - id: gratitude.gratitude-at-work.colleague
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Thank a colleague for their help
+      ru:
+        summary: Поблагодарить коллегу за помощь
+      es:
+        summary: Agradecer a un compañero su ayuda
+  - id: gratitude.gratitude-at-work.support-staff
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Thank someone whose work often goes unseen
+      ru:
+        summary: Поблагодарить того, чья работа обычно незаметна
+      es:
+        summary: Agradecer a alguien cuyo trabajo suele pasar desapercibido
+  - id: gratitude.gratitude-at-work.note
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write a specific thank-you note
+      ru:
+        summary: Написать конкретную благодарственную записку
+      es:
+        summary: Escribir una nota de agradecimiento concreta
+  - id: gratitude.gratitude-at-work.manager
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tell someone's manager how they helped me
+      ru:
+        summary: Рассказать руководителю коллеги, как он мне помог
+      es:
+        summary: Contar a su responsable cómo me ayudó alguien
+  - id: gratitude.gratitude-at-work.team
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Open a team meeting with thanks
+      ru:
+        summary: Начать встречу команды с благодарностей
+      es:
+        summary: Empezar una reunión de equipo con agradecimientos
+- id: gratitude.appreciate-body
+  value_keys:
+  - gratitude
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - health
+  i18n:
+    en:
+      title: Appreciate my body
+      min: Thank my body for one thing daily
+      mid: Notice what my body lets me do
+      max: Care for it as a thank-you
+    ru:
+      title: Ценить своё тело
+      min: Каждый день благодарить тело за что-то одно
+      mid: Замечать, что тело позволяет мне делать
+      max: Заботиться о нём в знак благодарности
+    es:
+      title: Valorar mi cuerpo
+      min: Agradecer a mi cuerpo una cosa cada día
+      mid: Notar lo que mi cuerpo me permite hacer
+      max: Cuidarlo como forma de agradecimiento
+  actions:
+  - id: gratitude.appreciate-body.thank
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Thank my body for one thing
+      ru:
+        summary: Поблагодарить тело за что-то одно
+      es:
+        summary: Agradecer a mi cuerpo una cosa
+  - id: gratitude.appreciate-body.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice something my body did well today
+      ru:
+        summary: Заметить, что тело сегодня сделало хорошо
+      es:
+        summary: Notar algo que mi cuerpo hizo bien hoy
+  - id: gratitude.appreciate-body.care
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do one caring thing for my body
+      ru:
+        summary: Сделать что-то заботливое для тела
+      es:
+        summary: Hacer algo para cuidar mi cuerpo
+  - id: gratitude.appreciate-body.move-joy
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Move in a way that feels good
+      ru:
+        summary: Подвигаться так, как приятно
+      es:
+        summary: Moverme de una forma que me siente bien
+  - id: gratitude.appreciate-body.rest
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Rest when my body asks for it
+      ru:
+        summary: Отдохнуть, когда тело просит
+      es:
+        summary: Descansar cuando mi cuerpo lo pida
+- id: gratitude.simple-pleasures
+  value_keys:
+  - gratitude
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Appreciate simple pleasures
+      min: Notice one simple pleasure a day
+      mid: Savour a daily ritual
+      max: Plan a day of simple pleasures
+    ru:
+      title: Ценить простые радости
+      min: Замечать одну простую радость в день
+      mid: Смаковать ежедневный ритуал
+      max: Спланировать день простых радостей
+    es:
+      title: Valorar los placeres sencillos
+      min: Notar un placer sencillo al día
+      mid: Saborear un ritual diario
+      max: Planear un día de placeres sencillos
+  actions:
+  - id: gratitude.simple-pleasures.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice one simple pleasure
+      ru:
+        summary: Заметить одну простую радость
+      es:
+        summary: Notar un placer sencillo
+  - id: gratitude.simple-pleasures.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List ten simple pleasures I love
+      ru:
+        summary: Записать десять простых радостей
+      es:
+        summary: Hacer una lista de diez placeres sencillos que me encantan
+  - id: gratitude.simple-pleasures.ritual
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Savour my morning coffee or tea
+      ru:
+        summary: Насладиться утренним кофе или чаем
+      es:
+        summary: Saborear mi café o té de la mañana
+  - id: gratitude.simple-pleasures.senses
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Pause on a pleasant smell, sound or taste
+      ru:
+        summary: Задержать внимание на приятном запахе, звуке или вкусе
+      es:
+        summary: Detenerme en un olor, sonido o sabor agradable
+  - id: gratitude.simple-pleasures.day
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Spend a day enjoying simple pleasures
+      ru:
+        summary: Провести день, наслаждаясь простыми радостями
+      es:
+        summary: Pasar un día disfrutando de placeres sencillos
+- id: gratitude.gratitude-meditation
+  value_keys:
+  - gratitude
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Practise gratitude meditation
+      min: 3 minutes a few times a week
+      mid: 5 minutes daily
+      max: 10 minutes daily
+    ru:
+      title: Практиковать медитацию благодарности
+      min: 3 минуты несколько раз в неделю
+      mid: 5 минут каждый день
+      max: 10 минут каждый день
+    es:
+      title: Practicar la meditación de gratitud
+      min: 3 minutos varias veces por semana
+      mid: 5 minutos al día
+      max: 10 minutos al día
+  actions:
+  - id: gratitude.gratitude-meditation.find
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Find a guided gratitude meditation
+      ru:
+        summary: Найти медитацию благодарности с ведущим
+      es:
+        summary: Buscar una meditación guiada de gratitud
+  - id: gratitude.gratitude-meditation.three
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 3
+    i18n:
+      en:
+        summary: Do a 3-minute gratitude meditation
+      ru:
+        summary: 3 минуты медитации благодарности
+      es:
+        summary: Hacer 3 minutos de meditación de gratitud
+  - id: gratitude.gratitude-meditation.five
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Do a 5-minute gratitude meditation
+      ru:
+        summary: 5 минут медитации благодарности
+      es:
+        summary: Hacer 5 minutos de meditación de gratitud
+  - id: gratitude.gratitude-meditation.person
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Picture someone I'm grateful for
+      ru:
+        summary: Представить того, кому я благодарен
+      es:
+        summary: Imaginar a alguien a quien estoy agradecido
+  - id: gratitude.gratitude-meditation.ten
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do a 10-minute gratitude meditation
+      ru:
+        summary: 10 минут медитации благодарности
+      es:
+        summary: Hacer 10 minutos de meditación de gratitud
+- id: gratitude.gratitude-visit
+  value_keys:
+  - gratitude
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  - milestone
+  i18n:
+    en:
+      title: Thank someone who shaped my life
+      min: Name the person
+      mid: Write them a letter
+      max: Read it to them in person
+    ru:
+      title: Поблагодарить того, кто повлиял на мою жизнь
+      min: Назвать этого человека
+      mid: Написать ему письмо
+      max: Прочитать его лично
+    es:
+      title: Agradecer a alguien que marcó mi vida
+      min: Nombrar a esa persona
+      mid: Escribirle una carta
+      max: Leérsela en persona
+  actions:
+  - id: gratitude.gratitude-visit.name
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Name someone who shaped my life
+      ru:
+        summary: Назвать человека, повлиявшего на мою жизнь
+      es:
+        summary: Nombrar a alguien que marcó mi vida
+  - id: gratitude.gratitude-visit.memories
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write down what they did for me
+      ru:
+        summary: Записать, что он для меня сделал
+      es:
+        summary: Escribir lo que hizo por mí
+  - id: gratitude.gratitude-visit.letter
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write them a gratitude letter
+      ru:
+        summary: Написать ему благодарственное письмо
+      es:
+        summary: Escribirle una carta de gratitud
+  - id: gratitude.gratitude-visit.arrange
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Arrange to meet them
+      ru:
+        summary: Договориться о встрече
+      es:
+        summary: Quedar con esa persona
+  - id: gratitude.gratitude-visit.visit
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Read the letter to them in person
+      ru:
+        summary: Прочитать письмо ему лично
+      es:
+        summary: Leerle la carta en persona
