@@ -194,7 +194,7 @@ def test_failed_job_is_recorded(db):
 
 @pytest.fixture
 def staff(db, app):
-    insert_user(db, user_id="admin", email="Admin@Example.com")
+    insert_user(db, user_id="admin", email="Admin@Example.com", email_verified=True)
     app.config["admin_emails"] = "admin@example.com, other-admin@example.com"
     yield auth("admin")
     app.config.pop("admin_emails", None)
@@ -221,5 +221,17 @@ def test_admin_requires_staff(client, user, headers, app):
     app.config["admin_emails"] = "someone-else@example.com"
     try:
         assert client.get("/api/v1/admin/errors", headers=headers).status_code == 403
+    finally:
+        app.config.pop("admin_emails", None)
+
+
+def test_admin_email_must_be_verified(client, db, app):
+    """B-017: someone who signs up first with a listed admin address (unverified) must not become staff."""
+    insert_user(db, user_id="squatter", email="admin@example.com")          # never verified
+    app.config["admin_emails"] = "admin@example.com"
+    try:
+        assert client.get("/api/v1/admin/errors", headers=auth("squatter")).status_code == 403
+        db.users.update_one({"_id": "squatter"}, {"$set": {"email_verified": True}})
+        assert client.get("/api/v1/admin/errors", headers=auth("squatter")).status_code == 200
     finally:
         app.config.pop("admin_emails", None)
