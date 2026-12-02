@@ -1,5 +1,5 @@
 # Value template: Learning (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: learning
   category: growth
@@ -29,4 +29,792 @@ value:
       - estudio
       - cursos
       - práctica
-goals: []
+goals:
+- id: learning.online-course
+  value_keys:
+  - learning
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  - milestone
+  i18n:
+    en:
+      title: Complete an online course
+      min: Choose a course
+      mid: One lesson a week
+      max: Finish the course and apply it
+    ru:
+      title: Пройти онлайн-курс
+      min: Выбрать курс
+      mid: Одно занятие в неделю
+      max: Пройти курс и применить знания
+    es:
+      title: Completar un curso online
+      min: Elegir un curso
+      mid: Una lección a la semana
+      max: Terminar el curso y aplicarlo
+  actions:
+  - id: learning.online-course.choose
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Choose an online course
+      ru:
+        summary: Выбрать онлайн-курс
+      es:
+        summary: Elegir un curso online
+  - id: learning.online-course.schedule
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Block weekly study time in my calendar
+      ru:
+        summary: Забронировать время для учёбы в календаре
+      es:
+        summary: Reservar tiempo semanal de estudio en el calendario
+  - id: learning.online-course.lesson
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Complete one lesson
+      ru:
+        summary: Пройти одно занятие
+      es:
+        summary: Completar una lección
+  - id: learning.online-course.notes
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Summarise the lesson in my own words
+      ru:
+        summary: Пересказать занятие своими словами
+      es:
+        summary: Resumir la lección con mis palabras
+  - id: learning.online-course.apply
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Use what I learned in a real task
+      ru:
+        summary: Применить знания в реальной задаче
+      es:
+        summary: Usar lo aprendido en una tarea real
+- id: learning.language
+  value_keys:
+  - learning
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Learn a new language
+      min: 10 minutes a day
+      mid: 20 minutes a day + weekly speaking
+      max: Hold a 10-minute conversation
+    ru:
+      title: Выучить новый язык
+      min: 10 минут в день
+      mid: 20 минут в день + разговорная практика раз в неделю
+      max: Поддержать 10-минутный разговор
+    es:
+      title: Aprender un idioma nuevo
+      min: 10 minutos al día
+      mid: 20 minutos al día + práctica oral semanal
+      max: Mantener una conversación de 10 minutos
+  actions:
+  - id: learning.language.ten
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Study the language for 10 minutes
+      ru:
+        summary: 10 минут заниматься языком
+      es:
+        summary: Estudiar el idioma 10 minutos
+  - id: learning.language.words
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Learn five new words
+      ru:
+        summary: Выучить пять новых слов
+      es:
+        summary: Aprender cinco palabras nuevas
+  - id: learning.language.twenty
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Study the language for 20 minutes
+      ru:
+        summary: 20 минут заниматься языком
+      es:
+        summary: Estudiar el idioma 20 minutos
+  - id: learning.language.speak
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Practise speaking with someone
+      ru:
+        summary: Попрактиковать разговор с кем-то
+      es:
+        summary: Practicar la conversación con alguien
+  - id: learning.language.media
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Watch or listen to something in the language
+      ru:
+        summary: Посмотреть или послушать что-то на этом языке
+      es:
+        summary: Ver o escuchar algo en ese idioma
+- id: learning.curiosity
+  value_keys:
+  - learning
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Stay curious every day
+      min: Look up one thing I wonder about
+      mid: Explore a new topic each week
+      max: Go deep on one topic a month
+    ru:
+      title: Оставаться любопытным каждый день
+      min: Узнавать одну интересную вещь
+      mid: Изучать новую тему каждую неделю
+      max: Погружаться в одну тему каждый месяц
+    es:
+      title: Mantener la curiosidad cada día
+      min: Buscar algo que me pregunto
+      mid: Explorar un tema nuevo cada semana
+      max: Profundizar en un tema al mes
+  actions:
+  - id: learning.curiosity.look-up
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Look up something I wondered about
+      ru:
+        summary: Узнать ответ на вопрос, который меня заинтересовал
+      es:
+        summary: Buscar algo que me he preguntado
+  - id: learning.curiosity.questions
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Write down a question that pops up
+      ru:
+        summary: Записать возникший вопрос
+      es:
+        summary: Apuntar una pregunta que me surja
+  - id: learning.curiosity.explore
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Explore a new topic for 30 minutes
+      ru:
+        summary: 30 минут изучать новую тему
+      es:
+        summary: Explorar un tema nuevo 30 minutos
+  - id: learning.curiosity.documentary
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Watch a documentary
+      ru:
+        summary: Посмотреть документальный фильм
+      es:
+        summary: Ver un documental
+  - id: learning.curiosity.deep-dive
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Go deep on one topic
+      ru:
+        summary: Погрузиться в одну тему
+      es:
+        summary: Profundizar en un tema
+- id: learning.study-routine
+  value_keys:
+  - learning
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Keep a regular study routine
+      min: Study twice a week
+      mid: Study 30 minutes every weekday
+      max: A daily routine with spaced review
+    ru:
+      title: Регулярно учиться
+      min: Заниматься дважды в неделю
+      mid: По 30 минут каждый будний день
+      max: Ежедневные занятия с интервальным повторением
+    es:
+      title: Mantener una rutina de estudio
+      min: Estudiar dos veces por semana
+      mid: Estudiar 30 minutos cada día laborable
+      max: Una rutina diaria con repaso espaciado
+  actions:
+  - id: learning.study-routine.spot
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Set up a quiet study spot
+      ru:
+        summary: Обустроить тихое место для учёбы
+      es:
+        summary: Preparar un lugar tranquilo para estudiar
+  - id: learning.study-routine.twice
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Study for 30 minutes
+      ru:
+        summary: Позаниматься 30 минут
+      es:
+        summary: Estudiar 30 minutos
+  - id: learning.study-routine.weekday
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Study for 30 minutes today
+      ru:
+        summary: Позаниматься 30 минут сегодня
+      es:
+        summary: Estudiar 30 minutos hoy
+  - id: learning.study-routine.flashcards
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review flashcards
+      ru:
+        summary: Повторить карточки
+      es:
+        summary: Repasar tarjetas
+  - id: learning.study-routine.spaced
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review last week's material
+      ru:
+        summary: Повторить материал прошлой недели
+      es:
+        summary: Repasar el material de la semana pasada
+- id: learning.teach
+  value_keys:
+  - learning
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn by teaching others
+      min: Explain one idea to a friend
+      mid: Write a short post on what I learned
+      max: Run a workshop or lesson
+    ru:
+      title: Учиться, обучая других
+      min: Объяснить одну идею другу
+      mid: Написать короткий пост о том, что узнал
+      max: Провести мастер-класс или урок
+    es:
+      title: Aprender enseñando a otros
+      min: Explicar una idea a un amigo
+      mid: Escribir un post breve sobre lo aprendido
+      max: Dar un taller o una clase
+  actions:
+  - id: learning.teach.explain
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Explain something I learned to a friend
+      ru:
+        summary: Объяснить другу то, что узнал
+      es:
+        summary: Explicar a un amigo algo que he aprendido
+  - id: learning.teach.simple
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Explain a topic in five simple sentences
+      ru:
+        summary: Объяснить тему пятью простыми предложениями
+      es:
+        summary: Explicar un tema en cinco frases sencillas
+  - id: learning.teach.post
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Write a short post on what I learned
+      ru:
+        summary: Написать короткий пост о том, что узнал
+      es:
+        summary: Escribir un post breve sobre lo aprendido
+  - id: learning.teach.answer
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Answer someone's question in my area
+      ru:
+        summary: Ответить на чей-то вопрос по моей теме
+      es:
+        summary: Responder la pregunta de alguien sobre mi tema
+  - id: learning.teach.workshop
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Run a workshop or lesson
+      ru:
+        summary: Провести мастер-класс или урок
+      es:
+        summary: Dar un taller o una clase
+- id: learning.podcasts
+  value_keys:
+  - learning
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Learn from podcasts and audiobooks
+      min: One episode a week
+      mid: Learn on every commute
+      max: Keep notes from what I listen to
+    ru:
+      title: Учиться по подкастам и аудиокнигам
+      min: Один выпуск в неделю
+      mid: Учиться в каждой поездке
+      max: Записывать идеи из прослушанного
+    es:
+      title: Aprender con pódcasts y audiolibros
+      min: Un episodio a la semana
+      mid: Aprender en cada trayecto
+      max: Tomar notas de lo que escucho
+  actions:
+  - id: learning.podcasts.find
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Find two educational podcasts
+      ru:
+        summary: Найти два познавательных подкаста
+      es:
+        summary: Buscar dos pódcasts educativos
+  - id: learning.podcasts.episode
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Listen to an educational episode
+      ru:
+        summary: Послушать познавательный выпуск
+      es:
+        summary: Escuchar un episodio educativo
+  - id: learning.podcasts.commute
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Listen and learn on my commute
+      ru:
+        summary: Слушать и учиться в дороге
+      es:
+        summary: Escuchar y aprender en el trayecto
+  - id: learning.podcasts.audiobook
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Finish an audiobook
+      ru:
+        summary: Дослушать аудиокнигу
+      es:
+        summary: Terminar un audiolibro
+  - id: learning.podcasts.notes
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down one idea from what I heard
+      ru:
+        summary: Записать одну идею из прослушанного
+      es:
+        summary: Apuntar una idea de lo que escuché
+- id: learning.learn-at-work
+  value_keys:
+  - learning
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Grow my skills at work
+      min: Learn one new tool
+      mid: Shadow a colleague
+      max: Take on a stretch project
+    ru:
+      title: Развивать навыки на работе
+      min: Освоить один новый инструмент
+      mid: Понаблюдать за работой коллеги
+      max: Взяться за проект на вырост
+    es:
+      title: Ampliar mis habilidades en el trabajo
+      min: Aprender una herramienta nueva
+      mid: Acompañar a un compañero en su trabajo
+      max: Asumir un proyecto que me exija crecer
+  actions:
+  - id: learning.learn-at-work.tool
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Learn a new feature of a tool I use
+      ru:
+        summary: Освоить новую функцию рабочего инструмента
+      es:
+        summary: Aprender una función nueva de una herramienta que uso
+  - id: learning.learn-at-work.ask
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask a colleague how they do something
+      ru:
+        summary: Спросить коллегу, как он что-то делает
+      es:
+        summary: Preguntar a un compañero cómo hace algo
+  - id: learning.learn-at-work.shadow
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Shadow a colleague for an hour
+      ru:
+        summary: Час понаблюдать за работой коллеги
+      es:
+        summary: Acompañar a un compañero durante una hora
+  - id: learning.learn-at-work.training
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask my manager about training options
+      ru:
+        summary: Спросить руководителя о возможностях обучения
+      es:
+        summary: Preguntar a mi responsable por opciones de formación
+  - id: learning.learn-at-work.stretch
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Volunteer for a stretch project
+      ru:
+        summary: Вызваться на проект на вырост
+      es:
+        summary: Ofrecerme para un proyecto que me haga crecer
+- id: learning.note-taking
+  value_keys:
+  - learning
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Keep a personal knowledge system
+      min: Save useful ideas in one place
+      mid: Review notes weekly
+      max: Link and reuse notes in my work
+    ru:
+      title: Вести личную базу знаний
+      min: Хранить полезные идеи в одном месте
+      mid: Еженедельно перечитывать заметки
+      max: Связывать заметки и использовать их в работе
+    es:
+      title: Mantener un sistema personal de conocimiento
+      min: Guardar las ideas útiles en un solo lugar
+      mid: Repasar las notas cada semana
+      max: Enlazar y reutilizar las notas en mi trabajo
+  actions:
+  - id: learning.note-taking.choose-tool
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose one place for all my notes
+      ru:
+        summary: Выбрать одно место для всех заметок
+      es:
+        summary: Elegir un solo lugar para todas mis notas
+  - id: learning.note-taking.capture
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Save one useful idea
+      ru:
+        summary: Сохранить одну полезную идею
+      es:
+        summary: Guardar una idea útil
+  - id: learning.note-taking.review
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review this week's notes
+      ru:
+        summary: Перечитать заметки недели
+      es:
+        summary: Repasar las notas de la semana
+  - id: learning.note-taking.tidy
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Organise my notes into topics
+      ru:
+        summary: Разложить заметки по темам
+      es:
+        summary: Ordenar mis notas por temas
+  - id: learning.note-taking.reuse
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Use an old note in current work
+      ru:
+        summary: Использовать старую заметку в текущей работе
+      es:
+        summary: Usar una nota antigua en mi trabajo actual
+- id: learning.museum-culture
+  value_keys:
+  - learning
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn through culture
+      min: A museum or exhibition each quarter
+      mid: One each month
+      max: A guided tour or talk each month
+    ru:
+      title: Учиться через культуру
+      min: Музей или выставка раз в квартал
+      mid: Раз в месяц
+      max: Экскурсия или лекция каждый месяц
+    es:
+      title: Aprender a través de la cultura
+      min: Un museo o exposición cada trimestre
+      mid: Uno al mes
+      max: Una visita guiada o charla cada mes
+  actions:
+  - id: learning.museum-culture.find
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Find an exhibition I'd like to see
+      ru:
+        summary: Найти выставку, которую хочу посмотреть
+      es:
+        summary: Buscar una exposición que me apetezca ver
+  - id: learning.museum-culture.visit
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Visit a museum or exhibition
+      ru:
+        summary: Сходить в музей или на выставку
+      es:
+        summary: Visitar un museo o una exposición
+  - id: learning.museum-culture.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go to a museum or exhibition
+      ru:
+        summary: Посетить музей или выставку
+      es:
+        summary: Ir a un museo o a una exposición
+  - id: learning.museum-culture.talk
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Attend a public talk or lecture
+      ru:
+        summary: Сходить на открытую лекцию
+      es:
+        summary: Asistir a una charla o conferencia
+  - id: learning.museum-culture.guided
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a guided tour
+      ru:
+        summary: Пойти на экскурсию с гидом
+      es:
+        summary: Hacer una visita guiada
+- id: learning.learning-goals
+  value_keys:
+  - learning
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Plan what I want to learn this year
+      min: List three things to learn
+      mid: A plan with resources for each
+      max: A quarterly check of progress
+    ru:
+      title: Спланировать, чему научиться за год
+      min: Составить список из трёх тем
+      mid: План с материалами по каждой
+      max: Ежеквартальная проверка прогресса
+    es:
+      title: Planificar lo que quiero aprender este año
+      min: Hacer una lista de tres cosas
+      mid: Un plan con recursos para cada una
+      max: Revisar el progreso cada trimestre
+  actions:
+  - id: learning.learning-goals.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List three things I want to learn
+      ru:
+        summary: Составить список из трёх тем для изучения
+      es:
+        summary: Hacer una lista de tres cosas que quiero aprender
+  - id: learning.learning-goals.why
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write why each one matters to me
+      ru:
+        summary: Записать, почему каждая тема важна
+      es:
+        summary: Escribir por qué me importa cada una
+  - id: learning.learning-goals.resources
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a resource for each topic
+      ru:
+        summary: Найти материал по каждой теме
+      es:
+        summary: Buscar un recurso para cada tema
+  - id: learning.learning-goals.schedule
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Schedule when I'll start each one
+      ru:
+        summary: Запланировать начало каждой темы
+      es:
+        summary: Programar cuándo empezaré cada una
+  - id: learning.learning-goals.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review my learning progress
+      ru:
+        summary: Оценить прогресс в учёбе
+      es:
+        summary: Revisar mi progreso de aprendizaje

@@ -1,5 +1,5 @@
 # Value template: Discipline (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: discipline
   category: growth
@@ -30,4 +30,778 @@ value:
       - estructura
       - rutina
       - orden
-goals: []
+goals:
+- id: discipline.wake-early
+  value_keys:
+  - discipline
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Wake up at a set time
+      min: Same time on weekdays
+      mid: Same time every day, no snooze
+      max: Up early with a morning routine every day
+    ru:
+      title: Вставать в одно и то же время
+      min: В одно время по будням
+      mid: Каждый день в одно время, без откладывания будильника
+      max: Ранний подъём и утренний ритуал каждый день
+    es:
+      title: Despertarme a una hora fija
+      min: A la misma hora entre semana
+      mid: Cada día a la misma hora, sin posponer
+      max: Madrugar con una rutina de mañana cada día
+  actions:
+  - id: discipline.wake-early.choose
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Choose my wake-up time
+      ru:
+        summary: Выбрать время подъёма
+      es:
+        summary: Elegir mi hora de despertar
+  - id: discipline.wake-early.alarm-away
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Put my alarm across the room
+      ru:
+        summary: Поставить будильник в другом конце комнаты
+      es:
+        summary: Dejar el despertador al otro lado de la habitación
+  - id: discipline.wake-early.no-snooze
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Get up at the first alarm
+      ru:
+        summary: Встать по первому будильнику
+      es:
+        summary: Levantarme con la primera alarma
+  - id: discipline.wake-early.bedtime
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Go to bed early enough for my wake time
+      ru:
+        summary: Ложиться вовремя для раннего подъёма
+      es:
+        summary: Acostarme a tiempo para mi hora de despertar
+  - id: discipline.wake-early.routine
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Do my morning routine after waking
+      ru:
+        summary: Выполнить утренний ритуал после подъёма
+      es:
+        summary: Hacer mi rutina de mañana al levantarme
+- id: discipline.procrastination
+  value_keys:
+  - discipline
+  horizon: 3m
+  default_weight: 5
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Stop putting things off
+      min: Do the hardest task first, once a week
+      mid: Every day
+      max: Clear my list of long-postponed tasks
+    ru:
+      title: Перестать откладывать дела
+      min: Раз в неделю начинать с самой трудной задачи
+      mid: Каждый день
+      max: Разобрать список давно отложенных дел
+    es:
+      title: Dejar de posponer las cosas
+      min: Hacer primero la tarea más difícil una vez por semana
+      mid: Cada día
+      max: Vaciar mi lista de tareas aplazadas
+  actions:
+  - id: discipline.procrastination.two-minute
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Do any task under two minutes right away
+      ru:
+        summary: Сразу делать задачи меньше двух минут
+      es:
+        summary: Hacer al momento cualquier tarea de menos de dos minutos
+  - id: discipline.procrastination.five-minute
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Start a task I'm avoiding for just 5 minutes
+      ru:
+        summary: Начать избегаемую задачу всего на 5 минут
+      es:
+        summary: Empezar 5 minutos una tarea que evito
+  - id: discipline.procrastination.frog
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do my hardest task first
+      ru:
+        summary: Начать с самой трудной задачи
+      es:
+        summary: Hacer primero mi tarea más difícil
+  - id: discipline.procrastination.list
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List everything I've been putting off
+      ru:
+        summary: Записать всё, что откладываю
+      es:
+        summary: Hacer una lista de todo lo que pospongo
+  - id: discipline.procrastination.clear
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Clear one long-postponed task
+      ru:
+        summary: Закрыть одну давно отложенную задачу
+      es:
+        summary: Terminar una tarea que llevo tiempo aplazando
+- id: discipline.daily-plan
+  value_keys:
+  - discipline
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Plan each day
+      min: Write my top 3 each morning
+      mid: Plan tomorrow each evening
+      max: Daily plan + weekly planning session
+    ru:
+      title: Планировать каждый день
+      min: Записывать три главных дела утром
+      mid: Планировать завтра каждый вечер
+      max: Ежедневный план + планирование недели
+    es:
+      title: Planificar cada día
+      min: Escribir mis 3 prioridades cada mañana
+      mid: Planificar el día siguiente cada noche
+      max: Plan diario + una sesión semanal de planificación
+  actions:
+  - id: discipline.daily-plan.top3
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write my top 3 tasks
+      ru:
+        summary: Записать три главные задачи
+      es:
+        summary: Escribir mis 3 tareas principales
+  - id: discipline.daily-plan.review
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tick off what I finished today
+      ru:
+        summary: Отметить, что сделал сегодня
+      es:
+        summary: Marcar lo que he terminado hoy
+  - id: discipline.daily-plan.evening
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Plan tomorrow in the evening
+      ru:
+        summary: Спланировать завтра вечером
+      es:
+        summary: Planificar mañana por la noche
+  - id: discipline.daily-plan.time-block
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Give my top task a time slot
+      ru:
+        summary: Выделить время для главной задачи
+      es:
+        summary: Asignar una franja horaria a mi tarea principal
+  - id: discipline.daily-plan.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan the week ahead
+      ru:
+        summary: Спланировать предстоящую неделю
+      es:
+        summary: Planificar la semana
+- id: discipline.consistency-streak
+  value_keys:
+  - discipline
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  - milestone
+  i18n:
+    en:
+      title: Stick with something for 30 days
+      min: Pick one daily commitment
+      mid: Keep it for 30 days
+      max: Keep it for 90 days
+    ru:
+      title: Продержаться в деле 30 дней
+      min: Выбрать одно ежедневное обязательство
+      mid: Выполнять его 30 дней
+      max: Выполнять его 90 дней
+    es:
+      title: Mantener algo durante 30 días
+      min: Elegir un compromiso diario
+      mid: Cumplirlo 30 días
+      max: Cumplirlo 90 días
+  actions:
+  - id: discipline.consistency-streak.choose
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose one small daily commitment
+      ru:
+        summary: Выбрать одно небольшое ежедневное обязательство
+      es:
+        summary: Elegir un pequeño compromiso diario
+  - id: discipline.consistency-streak.do
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do my daily commitment
+      ru:
+        summary: Выполнить ежедневное обязательство
+      es:
+        summary: Cumplir mi compromiso diario
+  - id: discipline.consistency-streak.track
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Mark today on my streak calendar
+      ru:
+        summary: Отметить день в календаре серии
+      es:
+        summary: Marcar el día en mi calendario de racha
+  - id: discipline.consistency-streak.never-twice
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Never miss two days in a row
+      ru:
+        summary: Никогда не пропускать два дня подряд
+      es:
+        summary: No fallar nunca dos días seguidos
+  - id: discipline.consistency-streak.reward
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Celebrate each 30-day milestone
+      ru:
+        summary: Отмечать каждые 30 дней
+      es:
+        summary: Celebrar cada hito de 30 días
+- id: discipline.distractions
+  value_keys:
+  - discipline
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Control distractions
+      min: Notifications off while working
+      mid: Phone in another room during focus time
+      max: Website blockers + a distraction-free workspace
+    ru:
+      title: Справляться с отвлечениями
+      min: Отключать уведомления во время работы
+      mid: Убирать телефон в другую комнату при сосредоточенной работе
+      max: Блокировщики сайтов + рабочее место без отвлечений
+    es:
+      title: Controlar las distracciones
+      min: Sin notificaciones mientras trabajo
+      mid: El móvil en otra habitación al concentrarme
+      max: Bloqueadores web + un espacio sin distracciones
+  actions:
+  - id: discipline.distractions.notifications
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Turn on do-not-disturb while working
+      ru:
+        summary: Включить «не беспокоить» во время работы
+      es:
+        summary: Activar «no molestar» mientras trabajo
+  - id: discipline.distractions.tabs
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Close tabs I don't need
+      ru:
+        summary: Закрыть ненужные вкладки
+      es:
+        summary: Cerrar las pestañas que no necesito
+  - id: discipline.distractions.phone
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Leave my phone in another room while focusing
+      ru:
+        summary: Оставить телефон в другой комнате на время работы
+      es:
+        summary: Dejar el móvil en otra habitación al concentrarme
+  - id: discipline.distractions.blocker
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Install a website blocker
+      ru:
+        summary: Установить блокировщик сайтов
+      es:
+        summary: Instalar un bloqueador de webs
+  - id: discipline.distractions.workspace
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Clear my workspace of distractions
+      ru:
+        summary: Убрать отвлекающее с рабочего места
+      es:
+        summary: Quitar las distracciones de mi espacio de trabajo
+- id: discipline.exercise-commitment
+  value_keys:
+  - discipline
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Keep my exercise commitments
+      min: Schedule workouts like meetings
+      mid: Never skip two in a row
+      max: Train in all weather and moods
+    ru:
+      title: Не срывать тренировки
+      min: Планировать тренировки как встречи
+      mid: Никогда не пропускать две подряд
+      max: Тренироваться при любой погоде и настроении
+    es:
+      title: Cumplir mis compromisos de ejercicio
+      min: Programar los entrenamientos como reuniones
+      mid: No saltarme nunca dos seguidos
+      max: Entrenar con cualquier tiempo y estado de ánimo
+  actions:
+  - id: discipline.exercise-commitment.schedule
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Put this week's workouts in my calendar
+      ru:
+        summary: Внести тренировки недели в календарь
+      es:
+        summary: Poner los entrenamientos de la semana en el calendario
+  - id: discipline.exercise-commitment.clothes
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Lay out workout clothes the night before
+      ru:
+        summary: С вечера приготовить спортивную одежду
+      es:
+        summary: Dejar preparada la ropa de deporte la noche anterior
+  - id: discipline.exercise-commitment.show-up
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Do the workout I scheduled
+      ru:
+        summary: Выполнить запланированную тренировку
+      es:
+        summary: Hacer el entrenamiento que programé
+  - id: discipline.exercise-commitment.minimum
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: On low days, do a 10-minute version
+      ru:
+        summary: В трудные дни делать 10-минутную версию
+      es:
+        summary: Los días flojos, hacer una versión de 10 minutos
+  - id: discipline.exercise-commitment.indoor-plan
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Make a backup indoor workout
+      ru:
+        summary: Подготовить запасную домашнюю тренировку
+      es:
+        summary: Preparar un entrenamiento de reserva en casa
+- id: discipline.spending-discipline
+  value_keys:
+  - discipline
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - finance-safety
+  - habit
+  i18n:
+    en:
+      title: Stop impulse buying
+      min: Wait 24 hours before non-essential buys
+      mid: Wait a week for anything over a set amount
+      max: A no-spend week each month
+    ru:
+      title: Перестать покупать импульсивно
+      min: Ждать сутки перед необязательной покупкой
+      mid: Ждать неделю перед крупной покупкой
+      max: Неделя без трат каждый месяц
+    es:
+      title: Dejar de comprar por impulso
+      min: Esperar 24 horas antes de compras no esenciales
+      mid: Esperar una semana para lo que pase de cierta cantidad
+      max: Una semana sin gastos cada mes
+  actions:
+  - id: discipline.spending-discipline.wait
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Wait 24 hours before a non-essential purchase
+      ru:
+        summary: Подождать сутки перед необязательной покупкой
+      es:
+        summary: Esperar 24 horas antes de una compra no esencial
+  - id: discipline.spending-discipline.unsubscribe
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Unsubscribe from shop newsletters
+      ru:
+        summary: Отписаться от рассылок магазинов
+      es:
+        summary: Darme de baja de los boletines de tiendas
+  - id: discipline.spending-discipline.wishlist
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Put wants on a wishlist instead of buying
+      ru:
+        summary: Вносить желания в список вместо покупки
+      es:
+        summary: Apuntar los caprichos en una lista en vez de comprarlos
+  - id: discipline.spending-discipline.limit
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Set an amount that needs a week's wait
+      ru:
+        summary: Установить сумму, для которой нужна неделя ожидания
+      es:
+        summary: Fijar una cantidad que requiera esperar una semana
+  - id: discipline.spending-discipline.no-spend
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Have a no-spend week
+      ru:
+        summary: Провести неделю без трат
+      es:
+        summary: Pasar una semana sin gastos
+- id: discipline.finish-what-i-start
+  value_keys:
+  - discipline
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Finish what I start
+      min: List unfinished projects
+      mid: Finish one before starting another
+      max: Clear my unfinished list
+    ru:
+      title: Доводить начатое до конца
+      min: Составить список незаконченных проектов
+      mid: Закончить один, прежде чем начинать новый
+      max: Закрыть весь список незаконченного
+    es:
+      title: Terminar lo que empiezo
+      min: Hacer una lista de proyectos sin terminar
+      mid: Acabar uno antes de empezar otro
+      max: Vaciar mi lista de proyectos pendientes
+  actions:
+  - id: discipline.finish-what-i-start.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List my unfinished projects
+      ru:
+        summary: Записать незаконченные проекты
+      es:
+        summary: Hacer una lista de mis proyectos sin terminar
+  - id: discipline.finish-what-i-start.drop
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Consciously drop one I no longer care about
+      ru:
+        summary: Сознательно отказаться от того, что уже неважно
+      es:
+        summary: Abandonar a conciencia uno que ya no me importa
+  - id: discipline.finish-what-i-start.one-at-a-time
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Start nothing new until one is done
+      ru:
+        summary: Не начинать новое, пока не закончу одно
+      es:
+        summary: No empezar nada nuevo hasta terminar uno
+  - id: discipline.finish-what-i-start.work
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour finishing a project
+      ru:
+        summary: Час доделывать проект
+      es:
+        summary: Dedicar una hora a terminar un proyecto
+  - id: discipline.finish-what-i-start.clear
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Finish one project from my list
+      ru:
+        summary: Закончить один проект из списка
+      es:
+        summary: Terminar un proyecto de mi lista
+- id: discipline.screen-limits
+  value_keys:
+  - discipline
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep screen time in check
+      min: Set daily limits for my top apps
+      mid: Stick to my limits every day
+      max: Halve my leisure screen time
+    ru:
+      title: Контролировать экранное время
+      min: Установить лимиты для главных приложений
+      mid: Каждый день соблюдать лимиты
+      max: Сократить экранное время для развлечений вдвое
+    es:
+      title: Controlar el tiempo de pantalla
+      min: Poner límites diarios a mis apps principales
+      mid: Respetar mis límites cada día
+      max: Reducir a la mitad mi tiempo de pantalla de ocio
+  actions:
+  - id: discipline.screen-limits.check
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check which apps take most of my time
+      ru:
+        summary: Посмотреть, какие приложения отнимают больше времени
+      es:
+        summary: Ver qué apps me quitan más tiempo
+  - id: discipline.screen-limits.set
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Set daily limits on my top apps
+      ru:
+        summary: Установить дневные лимиты
+      es:
+        summary: Poner límites diarios a mis apps principales
+  - id: discipline.screen-limits.stick
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Stop when an app limit is reached
+      ru:
+        summary: Останавливаться, когда лимит исчерпан
+      es:
+        summary: Parar cuando llegue al límite de una app
+  - id: discipline.screen-limits.grayscale
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Switch my phone to grayscale
+      ru:
+        summary: Включить чёрно-белый режим экрана
+      es:
+        summary: Poner el móvil en escala de grises
+  - id: discipline.screen-limits.halve
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Compare this week's screen time with last
+      ru:
+        summary: Сравнить экранное время с прошлой неделей
+      es:
+        summary: Comparar el tiempo de pantalla con la semana pasada
+- id: discipline.evening-routine
+  value_keys:
+  - discipline
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep a steady evening routine
+      min: Tidy up 10 minutes each evening
+      mid: A fixed evening routine on weekdays
+      max: The same routine every evening
+    ru:
+      title: Соблюдать вечерний распорядок
+      min: 10 минут уборки каждый вечер
+      mid: Постоянный вечерний распорядок по будням
+      max: Один и тот же распорядок каждый вечер
+    es:
+      title: Mantener una rutina nocturna estable
+      min: Ordenar 10 minutos cada noche
+      mid: Una rutina fija entre semana
+      max: La misma rutina cada noche
+  actions:
+  - id: discipline.evening-routine.tidy
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tidy up for 10 minutes
+      ru:
+        summary: 10 минут навести порядок
+      es:
+        summary: Ordenar durante 10 minutos
+  - id: discipline.evening-routine.design
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write my ideal evening routine
+      ru:
+        summary: Описать свой идеальный вечерний распорядок
+      es:
+        summary: Escribir mi rutina nocturna ideal
+  - id: discipline.evening-routine.follow
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Follow my evening routine
+      ru:
+        summary: Выполнить вечерний распорядок
+      es:
+        summary: Seguir mi rutina nocturna
+  - id: discipline.evening-routine.prep
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Prepare for tomorrow
+      ru:
+        summary: Подготовиться к завтрашнему дню
+      es:
+        summary: Prepararme para mañana
+  - id: discipline.evening-routine.every
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do my routine, weekends included
+      ru:
+        summary: Выполнить распорядок, включая выходные
+      es:
+        summary: Hacer mi rutina, también el fin de semana

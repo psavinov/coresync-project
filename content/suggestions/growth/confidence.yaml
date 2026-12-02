@@ -1,5 +1,5 @@
 # Value template: Confidence (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: confidence
   category: growth
@@ -29,4 +29,781 @@ value:
       - seguridad
       - coraje
       - creer en ti
-goals: []
+goals:
+- id: confidence.wins-journal
+  value_keys:
+  - confidence
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep a record of my wins
+      min: Note one win a week
+      mid: One win a day
+      max: Daily wins + a monthly read-through
+    ru:
+      title: Вести дневник успехов
+      min: Одна победа в неделю
+      mid: Одна победа в день
+      max: Победы каждый день + перечитывать раз в месяц
+    es:
+      title: Llevar un registro de mis logros
+      min: Anotar un logro a la semana
+      mid: Un logro al día
+      max: Logros diarios + releerlos cada mes
+  actions:
+  - id: confidence.wins-journal.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down a win from this week
+      ru:
+        summary: Записать победу этой недели
+      es:
+        summary: Escribir un logro de esta semana
+  - id: confidence.wins-journal.small-wins
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Count a small win as a win
+      ru:
+        summary: Засчитать маленькую победу
+      es:
+        summary: Contar un logro pequeño como logro
+  - id: confidence.wins-journal.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Write down today's win
+      ru:
+        summary: Записать сегодняшнюю победу
+      es:
+        summary: Escribir el logro de hoy
+  - id: confidence.wins-journal.feedback
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Save kind feedback I receive
+      ru:
+        summary: Сохранять добрые отзывы, которые получаю
+      es:
+        summary: Guardar los comentarios positivos que recibo
+  - id: confidence.wins-journal.read
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Read through my wins
+      ru:
+        summary: Перечитать свои победы
+      es:
+        summary: Releer mis logros
+- id: confidence.self-talk
+  value_keys:
+  - confidence
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Talk to myself more kindly
+      min: Notice harsh self-talk
+      mid: Replace one harsh thought a day
+      max: Speak to myself like a good friend
+    ru:
+      title: Говорить с собой добрее
+      min: Замечать резкий внутренний голос
+      mid: Заменять одну резкую мысль в день
+      max: Говорить с собой как с хорошим другом
+    es:
+      title: Hablarme con más amabilidad
+      min: Notar cuando me hablo con dureza
+      mid: Cambiar un pensamiento duro al día
+      max: Hablarme como a un buen amigo
+  actions:
+  - id: confidence.self-talk.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Catch one harsh thought about myself
+      ru:
+        summary: Поймать одну резкую мысль о себе
+      es:
+        summary: Pillar un pensamiento duro sobre mí
+  - id: confidence.self-talk.friend
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Ask "would I say this to a friend?"
+      ru:
+        summary: 'Спросить себя: «сказал бы я это другу?»'
+      es:
+        summary: Preguntarme «¿le diría esto a un amigo?»
+  - id: confidence.self-talk.replace
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Rewrite a harsh thought more fairly
+      ru:
+        summary: Переформулировать резкую мысль справедливее
+      es:
+        summary: Reformular un pensamiento duro de forma más justa
+  - id: confidence.self-talk.strengths
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List ten strengths I have
+      ru:
+        summary: Составить список из десяти своих сильных сторон
+      es:
+        summary: Hacer una lista de diez puntos fuertes míos
+  - id: confidence.self-talk.mantra
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Repeat a phrase that steadies me
+      ru:
+        summary: Повторить фразу, которая придаёт уверенность
+      es:
+        summary: Repetir una frase que me dé seguridad
+- id: confidence.body-language
+  value_keys:
+  - confidence
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Carry myself with confidence
+      min: Stand tall and make eye contact
+      mid: A firm voice in meetings
+      max: Confident body language in every conversation
+    ru:
+      title: Держаться уверенно
+      min: Стоять прямо и смотреть в глаза
+      mid: Говорить твёрдо на встречах
+      max: Уверенный язык тела в каждом разговоре
+    es:
+      title: Mostrar seguridad con el cuerpo
+      min: Erguirme y mirar a los ojos
+      mid: Una voz firme en las reuniones
+      max: Lenguaje corporal seguro en cada conversación
+  actions:
+  - id: confidence.body-language.posture
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Stand tall when I walk into a room
+      ru:
+        summary: Входить в комнату с прямой спиной
+      es:
+        summary: Entrar erguido en una habitación
+  - id: confidence.body-language.eye-contact
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Hold eye contact when speaking
+      ru:
+        summary: Смотреть в глаза, когда говорю
+      es:
+        summary: Mantener la mirada al hablar
+  - id: confidence.body-language.voice
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Speak slowly and clearly in meetings
+      ru:
+        summary: Говорить медленно и чётко на встречах
+      es:
+        summary: Hablar despacio y con claridad en las reuniones
+  - id: confidence.body-language.practice
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Practise a talk in front of a mirror
+      ru:
+        summary: Отрепетировать выступление перед зеркалом
+      es:
+        summary: Ensayar una charla delante del espejo
+  - id: confidence.body-language.video
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Record myself presenting and review it
+      ru:
+        summary: Записать себя на видео во время выступления и пересмотреть
+      es:
+        summary: Grabarme presentando y revisarlo
+- id: confidence.competence
+  value_keys:
+  - confidence
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - learning
+  - milestone
+  i18n:
+    en:
+      title: Build confidence through skill
+      min: Pick an area to master
+      mid: Practise it weekly
+      max: Get a certificate or share my work
+    ru:
+      title: Укрепить уверенность через мастерство
+      min: Выбрать область для освоения
+      mid: Практиковаться каждую неделю
+      max: Получить сертификат или показать свою работу
+    es:
+      title: Ganar confianza a través de la habilidad
+      min: Elegir un área que dominar
+      mid: Practicarla cada semana
+      max: Obtener un certificado o enseñar mi trabajo
+  actions:
+  - id: confidence.competence.pick
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose one skill to get really good at
+      ru:
+        summary: Выбрать навык, в котором хочу стать мастером
+      es:
+        summary: Elegir una habilidad en la que ser muy bueno
+  - id: confidence.competence.baseline
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Note where I am now in that skill
+      ru:
+        summary: Записать свой текущий уровень
+      es:
+        summary: Anotar mi nivel actual en esa habilidad
+  - id: confidence.competence.practise
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Practise my chosen skill
+      ru:
+        summary: Практиковать выбранный навык
+      es:
+        summary: Practicar la habilidad elegida
+  - id: confidence.competence.progress
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note how I've improved
+      ru:
+        summary: Отметить, как я вырос
+      es:
+        summary: Anotar cuánto he mejorado
+  - id: confidence.competence.show
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Get certified or show my work
+      ru:
+        summary: Получить сертификат или показать работу
+      es:
+        summary: Certificarme o enseñar mi trabajo
+- id: confidence.social-confidence
+  value_keys:
+  - confidence
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Feel confident with new people
+      min: Say hello first
+      mid: Start a conversation at an event
+      max: Go to an event alone and meet three people
+    ru:
+      title: Чувствовать себя уверенно с новыми людьми
+      min: Здороваться первым
+      mid: Начинать разговор на мероприятии
+      max: Пойти на мероприятие одному и познакомиться с тремя людьми
+    es:
+      title: Sentirme seguro con gente nueva
+      min: Saludar primero
+      mid: Iniciar una conversación en un evento
+      max: Ir solo a un evento y conocer a tres personas
+  actions:
+  - id: confidence.social-confidence.hello
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Say hello first
+      ru:
+        summary: Поздороваться первым
+      es:
+        summary: Saludar primero
+  - id: confidence.social-confidence.questions
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Prepare three easy conversation starters
+      ru:
+        summary: Подготовить три простые темы для начала разговора
+      es:
+        summary: Preparar tres formas fáciles de iniciar una conversación
+  - id: confidence.social-confidence.start
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Start a conversation with someone new
+      ru:
+        summary: Начать разговор с новым человеком
+      es:
+        summary: Iniciar una conversación con alguien nuevo
+  - id: confidence.social-confidence.event
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go to a social event
+      ru:
+        summary: Сходить на мероприятие
+      es:
+        summary: Ir a un evento social
+  - id: confidence.social-confidence.alone
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go to an event alone and meet three people
+      ru:
+        summary: Пойти на мероприятие одному и познакомиться с тремя людьми
+      es:
+        summary: Ir solo a un evento y conocer a tres personas
+- id: confidence.stop-comparing
+  value_keys:
+  - confidence
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Stop comparing myself to others
+      min: Notice when I compare
+      mid: Mute accounts that make me feel worse
+      max: Compare only with my past self
+    ru:
+      title: Перестать сравнивать себя с другими
+      min: Замечать, когда сравниваю
+      mid: Скрыть аккаунты, после которых мне хуже
+      max: Сравнивать себя только с собой в прошлом
+    es:
+      title: Dejar de compararme con los demás
+      min: Notar cuándo me comparo
+      mid: Silenciar las cuentas que me hacen sentir peor
+      max: Compararme solo con mi yo del pasado
+  actions:
+  - id: confidence.stop-comparing.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice a moment I compared myself
+      ru:
+        summary: Заметить момент сравнения
+      es:
+        summary: Notar un momento en que me comparé
+  - id: confidence.stop-comparing.mute
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Mute accounts that make me feel worse
+      ru:
+        summary: Скрыть аккаунты, после которых мне хуже
+      es:
+        summary: Silenciar las cuentas que me hacen sentir peor
+  - id: confidence.stop-comparing.past-self
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Compare myself with where I was a year ago
+      ru:
+        summary: Сравнить себя с собой год назад
+      es:
+        summary: Compararme con cómo estaba hace un año
+  - id: confidence.stop-comparing.celebrate-others
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Congratulate someone without comparing
+      ru:
+        summary: Поздравить кого-то, не сравнивая
+      es:
+        summary: Felicitar a alguien sin compararme
+  - id: confidence.stop-comparing.gratitude
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Write one thing I like about my life
+      ru:
+        summary: Записать одно, что мне нравится в моей жизни
+      es:
+        summary: Escribir una cosa que me gusta de mi vida
+- id: confidence.decisions
+  value_keys:
+  - confidence
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Make decisions with confidence
+      min: Decide small things in a minute
+      mid: Set a deadline for bigger decisions
+      max: Make a big decision and stand by it
+    ru:
+      title: Уверенно принимать решения
+      min: Решать мелочи за минуту
+      mid: Ставить срок для крупных решений
+      max: Принять важное решение и придерживаться его
+    es:
+      title: Tomar decisiones con seguridad
+      min: Decidir las cosas pequeñas en un minuto
+      mid: Fijar un plazo para las decisiones grandes
+      max: Tomar una decisión importante y mantenerla
+  actions:
+  - id: confidence.decisions.quick
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Decide a small thing in under a minute
+      ru:
+        summary: Принять мелкое решение меньше чем за минуту
+      es:
+        summary: Decidir algo pequeño en menos de un minuto
+  - id: confidence.decisions.pros-cons
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write pros and cons for a decision
+      ru:
+        summary: Записать плюсы и минусы решения
+      es:
+        summary: Escribir pros y contras de una decisión
+  - id: confidence.decisions.deadline
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Set a deadline for a pending decision
+      ru:
+        summary: Назначить срок для отложенного решения
+      es:
+        summary: Poner fecha a una decisión pendiente
+  - id: confidence.decisions.values
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check a decision against my values
+      ru:
+        summary: Сверить решение со своими ценностями
+      es:
+        summary: Contrastar una decisión con mis valores
+  - id: confidence.decisions.stand-by
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Stand by a decision without second-guessing
+      ru:
+        summary: Придерживаться решения, не сомневаясь снова и снова
+      es:
+        summary: Mantener una decisión sin darle más vueltas
+- id: confidence.accept-compliments
+  value_keys:
+  - confidence
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Accept compliments graciously
+      min: Say "thank you" without deflecting
+      mid: Do it every time
+      max: Compliment myself once a day
+    ru:
+      title: Принимать комплименты с благодарностью
+      min: Говорить «спасибо», не отмахиваясь
+      mid: Делать так каждый раз
+      max: Хвалить себя раз в день
+    es:
+      title: Aceptar los elogios con gratitud
+      min: Decir «gracias» sin quitarle importancia
+      mid: Hacerlo siempre
+      max: Elogiarme una vez al día
+  actions:
+  - id: confidence.accept-compliments.thank-you
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Answer a compliment with just "thank you"
+      ru:
+        summary: Ответить на комплимент простым «спасибо»
+      es:
+        summary: Responder a un elogio solo con «gracias»
+  - id: confidence.accept-compliments.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice when I brush off praise
+      ru:
+        summary: Заметить, когда отмахиваюсь от похвалы
+      es:
+        summary: Notar cuándo quito importancia a un elogio
+  - id: confidence.accept-compliments.save
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Save a compliment I received
+      ru:
+        summary: Сохранить полученный комплимент
+      es:
+        summary: Guardar un elogio que recibí
+  - id: confidence.accept-compliments.every-time
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Accept every compliment today
+      ru:
+        summary: Принять сегодня каждый комплимент
+      es:
+        summary: Aceptar hoy cada elogio
+  - id: confidence.accept-compliments.self
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Give myself one honest compliment
+      ru:
+        summary: Сделать себе один искренний комплимент
+      es:
+        summary: Hacerme un elogio sincero
+- id: confidence.style
+  value_keys:
+  - confidence
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Feel good in how I look
+      min: Wear something I like once a week
+      mid: Clear out clothes I don't feel good in
+      max: A wardrobe where everything fits and feels like me
+    ru:
+      title: Нравиться себе внешне
+      min: Раз в неделю надевать то, что нравится
+      mid: Убрать одежду, в которой неуютно
+      max: Гардероб, где всё сидит и отражает меня
+    es:
+      title: Sentirme bien con mi aspecto
+      min: Ponerme algo que me guste una vez por semana
+      mid: Deshacerme de la ropa con la que no me siento bien
+      max: Un armario en el que todo me quede bien y me represente
+  actions:
+  - id: confidence.style.favourite
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Wear something I feel great in
+      ru:
+        summary: Надеть то, в чём я отлично себя чувствую
+      es:
+        summary: Ponerme algo con lo que me siento genial
+  - id: confidence.style.grooming
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Take 10 minutes to look after myself
+      ru:
+        summary: Уделить 10 минут уходу за собой
+      es:
+        summary: Dedicar 10 minutos a cuidarme
+  - id: confidence.style.clear-out
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Clear out clothes I don't feel good in
+      ru:
+        summary: Разобрать одежду, в которой неуютно
+      es:
+        summary: Sacar la ropa con la que no me siento bien
+  - id: confidence.style.one-item
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Replace one item with something that fits well
+      ru:
+        summary: Заменить одну вещь на хорошо сидящую
+      es:
+        summary: Cambiar una prenda por otra que me quede bien
+  - id: confidence.style.wardrobe
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Plan a simple wardrobe that feels like me
+      ru:
+        summary: Продумать простой гардероб, отражающий меня
+      es:
+        summary: Planear un armario sencillo que me represente
+- id: confidence.speak-up-work
+  value_keys:
+  - confidence
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Show confidence at work
+      min: Share an idea once a week
+      mid: Present my own work
+      max: Ask for a raise or new responsibility
+    ru:
+      title: Проявлять уверенность на работе
+      min: Предлагать идею раз в неделю
+      mid: Презентовать свою работу
+      max: Попросить повышения или новых обязанностей
+    es:
+      title: Mostrar seguridad en el trabajo
+      min: Compartir una idea a la semana
+      mid: Presentar mi propio trabajo
+      max: Pedir un aumento o nuevas responsabilidades
+  actions:
+  - id: confidence.speak-up-work.idea
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Share one idea at work
+      ru:
+        summary: Поделиться идеей на работе
+      es:
+        summary: Compartir una idea en el trabajo
+  - id: confidence.speak-up-work.accomplishments
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write down what I achieved this month
+      ru:
+        summary: Записать достижения месяца
+      es:
+        summary: Escribir lo que he logrado este mes
+  - id: confidence.speak-up-work.present
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Present my work to the team
+      ru:
+        summary: Представить свою работу команде
+      es:
+        summary: Presentar mi trabajo al equipo
+  - id: confidence.speak-up-work.prepare-case
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Prepare my case with examples
+      ru:
+        summary: Подготовить аргументы с примерами
+      es:
+        summary: Preparar mis argumentos con ejemplos
+  - id: confidence.speak-up-work.ask
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask for a raise or new responsibility
+      ru:
+        summary: Попросить повышения или новых обязанностей
+      es:
+        summary: Pedir un aumento o nuevas responsabilidades

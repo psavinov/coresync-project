@@ -1,5 +1,5 @@
 # Value template: Growth (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: growth
   category: growth
@@ -30,4 +30,787 @@ value:
       - progreso
       - superación
       - madurez
-goals: []
+goals:
+- id: growth.read-books
+  value_keys:
+  - growth
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Read more books
+      min: 10 pages a day
+      mid: A book a month
+      max: Two books a month + notes on each
+    ru:
+      title: Читать больше книг
+      min: 10 страниц в день
+      mid: Книга в месяц
+      max: Две книги в месяц + заметки по каждой
+    es:
+      title: Leer más libros
+      min: 10 páginas al día
+      mid: Un libro al mes
+      max: Dos libros al mes + notas de cada uno
+  actions:
+  - id: growth.read-books.pick
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose my next book
+      ru:
+        summary: Выбрать следующую книгу
+      es:
+        summary: Elegir mi próximo libro
+  - id: growth.read-books.ten-pages
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Read 10 pages
+      ru:
+        summary: Прочитать 10 страниц
+      es:
+        summary: Leer 10 páginas
+  - id: growth.read-books.commute
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read instead of scrolling on the commute
+      ru:
+        summary: Читать в дороге вместо ленты
+      es:
+        summary: Leer en el trayecto en vez de hacer scroll
+  - id: growth.read-books.notes
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write down three ideas from my reading
+      ru:
+        summary: Записать три мысли из прочитанного
+      es:
+        summary: Apuntar tres ideas de lo que he leído
+  - id: growth.read-books.summary
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a short summary of a finished book
+      ru:
+        summary: Написать краткий конспект прочитанной книги
+      es:
+        summary: Escribir un resumen breve de un libro terminado
+- id: growth.feedback
+  value_keys:
+  - growth
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Ask for feedback to grow
+      min: Ask one person for feedback
+      mid: Ask for feedback every month
+      max: Act on feedback and check back
+    ru:
+      title: Просить обратную связь, чтобы расти
+      min: Попросить отзыв у одного человека
+      mid: Просить отзыв каждый месяц
+      max: Действовать по отзывам и возвращаться с итогами
+    es:
+      title: Pedir feedback para crecer
+      min: Pedir feedback a una persona
+      mid: Pedir feedback cada mes
+      max: Actuar según el feedback y volver a consultar
+  actions:
+  - id: growth.feedback.question
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Prepare one specific feedback question
+      ru:
+        summary: Подготовить один конкретный вопрос для отзыва
+      es:
+        summary: Preparar una pregunta concreta para pedir feedback
+  - id: growth.feedback.ask
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask someone what I could do better
+      ru:
+        summary: Спросить, что я мог бы делать лучше
+      es:
+        summary: Preguntar a alguien qué podría hacer mejor
+  - id: growth.feedback.thank
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Thank them without defending myself
+      ru:
+        summary: Поблагодарить, не оправдываясь
+      es:
+        summary: Dar las gracias sin justificarme
+  - id: growth.feedback.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask for feedback
+      ru:
+        summary: Попросить обратную связь
+      es:
+        summary: Pedir feedback
+  - id: growth.feedback.follow-up
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Tell them what I changed
+      ru:
+        summary: Рассказать, что я изменил
+      es:
+        summary: Contarles lo que he cambiado
+- id: growth.yearly-goals
+  value_keys:
+  - growth
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Set and review yearly goals
+      min: Write three goals for the year
+      mid: Review them every quarter
+      max: Review monthly and adjust
+    ru:
+      title: Ставить и пересматривать цели на год
+      min: Записать три цели на год
+      mid: Пересматривать их раз в квартал
+      max: Пересматривать ежемесячно и корректировать
+    es:
+      title: Fijar y revisar objetivos anuales
+      min: Escribir tres objetivos para el año
+      mid: Revisarlos cada trimestre
+      max: Revisarlos cada mes y ajustarlos
+  actions:
+  - id: growth.yearly-goals.write
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write three goals for this year
+      ru:
+        summary: Записать три цели на этот год
+      es:
+        summary: Escribir tres objetivos para este año
+  - id: growth.yearly-goals.why
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write why each goal matters
+      ru:
+        summary: Записать, почему каждая цель важна
+      es:
+        summary: Escribir por qué importa cada objetivo
+  - id: growth.yearly-goals.quarterly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Review my goals for the quarter
+      ru:
+        summary: Пересмотреть цели за квартал
+      es:
+        summary: Revisar mis objetivos del trimestre
+  - id: growth.yearly-goals.next-step
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Choose one next step for a goal
+      ru:
+        summary: Выбрать следующий шаг по цели
+      es:
+        summary: Elegir el siguiente paso de un objetivo
+  - id: growth.yearly-goals.monthly
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Adjust my goals based on progress
+      ru:
+        summary: Скорректировать цели по прогрессу
+      es:
+        summary: Ajustar mis objetivos según el progreso
+- id: growth.comfort-zone
+  value_keys:
+  - growth
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Step out of my comfort zone
+      min: One small new thing a week
+      mid: One bigger challenge a month
+      max: A challenge I've avoided for years
+    ru:
+      title: Выходить из зоны комфорта
+      min: Одно небольшое новое дело в неделю
+      mid: Один серьёзный вызов в месяц
+      max: Вызов, которого я избегал годами
+    es:
+      title: Salir de mi zona de confort
+      min: Una cosa nueva y pequeña a la semana
+      mid: Un reto mayor al mes
+      max: Un reto que llevo años evitando
+  actions:
+  - id: growth.comfort-zone.new-thing
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Try something small I've never done
+      ru:
+        summary: Попробовать что-то небольшое и новое
+      es:
+        summary: Probar algo pequeño que nunca he hecho
+  - id: growth.comfort-zone.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List challenges I keep avoiding
+      ru:
+        summary: Составить список вызовов, которых избегаю
+      es:
+        summary: Hacer una lista de retos que sigo evitando
+  - id: growth.comfort-zone.bigger
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Take on a bigger challenge
+      ru:
+        summary: Взяться за более серьёзный вызов
+      es:
+        summary: Asumir un reto mayor
+  - id: growth.comfort-zone.reflect
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write what I learned from the discomfort
+      ru:
+        summary: Записать, чему меня научил дискомфорт
+      es:
+        summary: Escribir qué aprendí de la incomodidad
+  - id: growth.comfort-zone.avoided
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Do the thing I've avoided for years
+      ru:
+        summary: Сделать то, чего избегал годами
+      es:
+        summary: Hacer eso que llevo años evitando
+- id: growth.mentor
+  value_keys:
+  - growth
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Learn from a mentor
+      min: Identify a possible mentor
+      mid: Meet a mentor every quarter
+      max: Meet monthly and mentor someone else
+    ru:
+      title: Учиться у наставника
+      min: Найти возможного наставника
+      mid: Встречаться с наставником раз в квартал
+      max: Встречаться ежемесячно и самому стать наставником
+    es:
+      title: Aprender de un mentor
+      min: Identificar un posible mentor
+      mid: Reunirme con un mentor cada trimestre
+      max: Reunirme cada mes y ser mentor de alguien
+  actions:
+  - id: growth.mentor.identify
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List people I'd like to learn from
+      ru:
+        summary: Составить список людей, у которых хочу учиться
+      es:
+        summary: Hacer una lista de personas de las que quiero aprender
+  - id: growth.mentor.ask
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask someone to meet for advice
+      ru:
+        summary: Попросить кого-то о встрече за советом
+      es:
+        summary: Pedir a alguien una reunión para pedirle consejo
+  - id: growth.mentor.prepare
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Prepare questions for my mentor
+      ru:
+        summary: Подготовить вопросы наставнику
+      es:
+        summary: Preparar preguntas para mi mentor
+  - id: growth.mentor.meet
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Meet my mentor
+      ru:
+        summary: Встретиться с наставником
+      es:
+        summary: Reunirme con mi mentor
+  - id: growth.mentor.mentor-others
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Mentor someone earlier in their path
+      ru:
+        summary: Помочь советом тому, кто в начале пути
+      es:
+        summary: Ser mentor de alguien que está empezando
+- id: growth.reflection
+  value_keys:
+  - growth
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Reflect on what I learn
+      min: A weekly 10-minute reflection
+      mid: Weekly reflection + a monthly review
+      max: A yearly review of lessons learned
+    ru:
+      title: Осмысливать то, чему учусь
+      min: 10-минутное размышление раз в неделю
+      mid: Еженедельное размышление + ежемесячный обзор
+      max: Годовой обзор полученных уроков
+    es:
+      title: Reflexionar sobre lo que aprendo
+      min: Una reflexión semanal de 10 minutos
+      mid: Reflexión semanal + repaso mensual
+      max: Un repaso anual de lo aprendido
+  actions:
+  - id: growth.reflection.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write what went well and what I'd change
+      ru:
+        summary: Записать, что получилось и что изменить
+      es:
+        summary: Escribir qué salió bien y qué cambiaría
+  - id: growth.reflection.lesson
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note one lesson from today
+      ru:
+        summary: Записать один урок дня
+      es:
+        summary: Anotar una lección de hoy
+  - id: growth.reflection.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Review my month's notes
+      ru:
+        summary: Перечитать заметки за месяц
+      es:
+        summary: Repasar las notas del mes
+  - id: growth.reflection.share
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share a lesson with a friend
+      ru:
+        summary: Поделиться уроком с другом
+      es:
+        summary: Compartir una lección con un amigo
+  - id: growth.reflection.yearly
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Write my year's lessons learned
+      ru:
+        summary: Записать уроки года
+      es:
+        summary: Escribir las lecciones del año
+- id: growth.new-skill
+  value_keys:
+  - growth
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  - milestone
+  i18n:
+    en:
+      title: Learn a new practical skill
+      min: Choose a skill and a resource
+      mid: Practise three times a week
+      max: Complete a project using the skill
+    ru:
+      title: Освоить новый практический навык
+      min: Выбрать навык и материал
+      mid: Практиковаться три раза в неделю
+      max: Завершить проект с этим навыком
+    es:
+      title: Aprender una habilidad práctica nueva
+      min: Elegir una habilidad y un recurso
+      mid: Practicar tres veces por semana
+      max: Completar un proyecto con esa habilidad
+  actions:
+  - id: growth.new-skill.choose
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose a skill to learn
+      ru:
+        summary: Выбрать навык для изучения
+      es:
+        summary: Elegir una habilidad que aprender
+  - id: growth.new-skill.resource
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a course, book or video series
+      ru:
+        summary: Найти курс, книгу или серию видео
+      es:
+        summary: Buscar un curso, un libro o una serie de vídeos
+  - id: growth.new-skill.practise
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Practise the skill for 30 minutes
+      ru:
+        summary: 30 минут практиковать навык
+      es:
+        summary: Practicar la habilidad 30 minutos
+  - id: growth.new-skill.milestone
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note one thing I can do now that I couldn't before
+      ru:
+        summary: Отметить, что я теперь умею
+      es:
+        summary: Anotar algo que ahora sé hacer y antes no
+  - id: growth.new-skill.project
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Finish a small project using the skill
+      ru:
+        summary: Завершить небольшой проект с этим навыком
+      es:
+        summary: Terminar un pequeño proyecto con esa habilidad
+- id: growth.habits-tracking
+  value_keys:
+  - growth
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Build one good habit at a time
+      min: Pick one habit to build
+      mid: Track it daily for a month
+      max: Keep it going three months, then add another
+    ru:
+      title: Формировать по одной полезной привычке
+      min: Выбрать одну привычку
+      mid: Месяц отмечать её каждый день
+      max: Удержать три месяца и добавить следующую
+    es:
+      title: Crear un buen hábito cada vez
+      min: Elegir un hábito que crear
+      mid: Registrarlo a diario durante un mes
+      max: Mantenerlo tres meses y añadir otro
+  actions:
+  - id: growth.habits-tracking.pick
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pick one habit and a tiny first step
+      ru:
+        summary: Выбрать привычку и крошечный первый шаг
+      es:
+        summary: Elegir un hábito y un primer paso diminuto
+  - id: growth.habits-tracking.anchor
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Link it to something I already do daily
+      ru:
+        summary: Привязать её к тому, что я уже делаю каждый день
+      es:
+        summary: Vincularlo a algo que ya hago cada día
+  - id: growth.habits-tracking.track
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Tick off my habit for today
+      ru:
+        summary: Отметить привычку за сегодня
+      es:
+        summary: Marcar mi hábito de hoy
+  - id: growth.habits-tracking.restart
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Restart the next day after missing one
+      ru:
+        summary: Вернуться на следующий день после пропуска
+      es:
+        summary: Retomarlo al día siguiente si fallo uno
+  - id: growth.habits-tracking.add
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Add my next habit
+      ru:
+        summary: Добавить следующую привычку
+      es:
+        summary: Añadir mi siguiente hábito
+- id: growth.mistakes
+  value_keys:
+  - growth
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn from my mistakes
+      min: Note one mistake a week without judging
+      mid: Write the lesson from each one
+      max: Share a mistake and its lesson openly
+    ru:
+      title: Учиться на своих ошибках
+      min: Отмечать одну ошибку в неделю без осуждения
+      mid: Записывать урок из каждой
+      max: Открыто делиться ошибкой и уроком
+    es:
+      title: Aprender de mis errores
+      min: Anotar un error a la semana sin juzgarme
+      mid: Escribir la lección de cada uno
+      max: Compartir abiertamente un error y su lección
+  actions:
+  - id: growth.mistakes.note
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down a mistake without judging myself
+      ru:
+        summary: Записать ошибку, не осуждая себя
+      es:
+        summary: Escribir un error sin juzgarme
+  - id: growth.mistakes.reframe
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Replace "I failed" with "I learned"
+      ru:
+        summary: Заменить «я провалился» на «я научился»
+      es:
+        summary: Cambiar «he fallado» por «he aprendido»
+  - id: growth.mistakes.lesson
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write the lesson from a mistake
+      ru:
+        summary: Записать урок из ошибки
+      es:
+        summary: Escribir la lección de un error
+  - id: growth.mistakes.change
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Change one thing to avoid repeating it
+      ru:
+        summary: Изменить что-то, чтобы не повторить ошибку
+      es:
+        summary: Cambiar algo para no repetirlo
+  - id: growth.mistakes.share
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share a mistake and its lesson with others
+      ru:
+        summary: Поделиться ошибкой и уроком с другими
+      es:
+        summary: Compartir con otros un error y su lección
+- id: growth.growth-mindset
+  value_keys:
+  - growth
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Grow a growth mindset
+      min: Add "yet" to "I can't"
+      mid: Choose the harder option once a week
+      max: Help someone else see their progress
+    ru:
+      title: Развивать мышление роста
+      min: Добавлять «пока» к «я не умею»
+      mid: Раз в неделю выбирать более трудный вариант
+      max: Помогать другим видеть их прогресс
+    es:
+      title: Desarrollar una mentalidad de crecimiento
+      min: Añadir «todavía» a «no sé»
+      mid: Elegir la opción difícil una vez por semana
+      max: Ayudar a otros a ver su progreso
+  actions:
+  - id: growth.growth-mindset.yet
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Say "I can't do it yet" instead of "I can't"
+      ru:
+        summary: Говорить «пока не умею» вместо «не умею»
+      es:
+        summary: Decir «todavía no sé» en vez de «no sé»
+  - id: growth.growth-mindset.effort
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Praise my effort, not just results
+      ru:
+        summary: Хвалить себя за усилия, а не только за результат
+      es:
+        summary: Valorar mi esfuerzo, no solo el resultado
+  - id: growth.growth-mindset.harder
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Choose the harder, more useful option
+      ru:
+        summary: Выбрать более трудный и полезный вариант
+      es:
+        summary: Elegir la opción más difícil y útil
+  - id: growth.growth-mindset.progress
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Compare my skills with a year ago
+      ru:
+        summary: Сравнить свои навыки с прошлым годом
+      es:
+        summary: Comparar mis habilidades con las de hace un año
+  - id: growth.growth-mindset.encourage
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Point out someone's progress to them
+      ru:
+        summary: Отметить чей-то прогресс
+      es:
+        summary: Señalarle a alguien su progreso

@@ -1,5 +1,5 @@
 # Value template: Resilience (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: resilience
   category: growth
@@ -30,4 +30,778 @@ value:
       - fortaleza
       - recuperación
       - aguante
-goals: []
+goals:
+- id: resilience.bounce-back
+  value_keys:
+  - resilience
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Bounce back from setbacks
+      min: Name the setback and how I feel
+      mid: Find one lesson in it
+      max: Make a plan and take the first step
+    ru:
+      title: Восстанавливаться после неудач
+      min: Назвать неудачу и свои чувства
+      mid: Найти в ней урок
+      max: Составить план и сделать первый шаг
+    es:
+      title: Recuperarme de los reveses
+      min: Nombrar el revés y cómo me siento
+      mid: Encontrar una lección en él
+      max: Hacer un plan y dar el primer paso
+  actions:
+  - id: resilience.bounce-back.name
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write what happened and how I feel
+      ru:
+        summary: Записать, что произошло и что я чувствую
+      es:
+        summary: Escribir qué pasó y cómo me siento
+  - id: resilience.bounce-back.rest
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Give myself a day to feel it
+      ru:
+        summary: Дать себе день, чтобы прожить это
+      es:
+        summary: Darme un día para sentirlo
+  - id: resilience.bounce-back.lesson
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write one lesson from the setback
+      ru:
+        summary: Записать один урок из неудачи
+      es:
+        summary: Escribir una lección del revés
+  - id: resilience.bounce-back.plan
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Make a plan for what's next
+      ru:
+        summary: Составить план дальнейших действий
+      es:
+        summary: Hacer un plan para lo siguiente
+  - id: resilience.bounce-back.first-step
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Take the first step of my plan
+      ru:
+        summary: Сделать первый шаг плана
+      es:
+        summary: Dar el primer paso de mi plan
+- id: resilience.support-network
+  value_keys:
+  - resilience
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Build my support network
+      min: Name three people I can call
+      mid: Keep in touch with them monthly
+      max: Be part of a supportive group
+    ru:
+      title: Создать круг поддержки
+      min: Назвать трёх людей, которым могу позвонить
+      mid: Поддерживать с ними связь ежемесячно
+      max: Быть частью поддерживающей группы
+    es:
+      title: Crear mi red de apoyo
+      min: Nombrar tres personas a las que puedo llamar
+      mid: Mantener el contacto con ellas cada mes
+      max: Formar parte de un grupo de apoyo
+  actions:
+  - id: resilience.support-network.name
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down three people I can call
+      ru:
+        summary: Записать трёх людей, которым могу позвонить
+      es:
+        summary: Escribir tres personas a las que puedo llamar
+  - id: resilience.support-network.tell
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Tell one of them they're on my list
+      ru:
+        summary: Сказать одному из них, что он в моём списке
+      es:
+        summary: Decirle a una de ellas que está en mi lista
+  - id: resilience.support-network.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Catch up with someone in my network
+      ru:
+        summary: Пообщаться с кем-то из своего круга
+      es:
+        summary: Ponerme al día con alguien de mi red
+  - id: resilience.support-network.reciprocate
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Offer support to someone in my network
+      ru:
+        summary: Предложить поддержку кому-то из своего круга
+      es:
+        summary: Ofrecer apoyo a alguien de mi red
+  - id: resilience.support-network.group
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a group where people support each other
+      ru:
+        summary: Присоединиться к группе взаимной поддержки
+      es:
+        summary: Unirme a un grupo de apoyo mutuo
+- id: resilience.stress-tools
+  value_keys:
+  - resilience
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - health
+  i18n:
+    en:
+      title: Build my toolkit for hard days
+      min: List three things that help
+      mid: Use one each hard day
+      max: A written plan for tough weeks
+    ru:
+      title: Собрать набор средств для трудных дней
+      min: Записать три вещи, которые помогают
+      mid: Использовать одну в каждый трудный день
+      max: Письменный план на тяжёлые недели
+    es:
+      title: Crear mi kit para los días difíciles
+      min: Anotar tres cosas que me ayudan
+      mid: Usar una cada día difícil
+      max: Un plan escrito para semanas duras
+  actions:
+  - id: resilience.stress-tools.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List three things that help on hard days
+      ru:
+        summary: Записать три вещи, которые помогают в трудные дни
+      es:
+        summary: Escribir tres cosas que me ayudan en días difíciles
+  - id: resilience.stress-tools.use
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Use one tool from my list on a hard day
+      ru:
+        summary: Использовать одно средство из списка в трудный день
+      es:
+        summary: Usar una herramienta de mi lista en un día difícil
+  - id: resilience.stress-tools.breathe
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 3
+    i18n:
+      en:
+        summary: Do 3 minutes of slow breathing
+      ru:
+        summary: 3 минуты медленного дыхания
+      es:
+        summary: Hacer 3 minutos de respiración lenta
+  - id: resilience.stress-tools.plan
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a plan for tough weeks
+      ru:
+        summary: Написать план на тяжёлые недели
+      es:
+        summary: Escribir un plan para semanas duras
+  - id: resilience.stress-tools.professional
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Note who I'd contact for professional help
+      ru:
+        summary: Записать, к кому обращусь за профессиональной помощью
+      es:
+        summary: Anotar a quién contactaría para pedir ayuda profesional
+- id: resilience.reframe
+  value_keys:
+  - resilience
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: See challenges differently
+      min: Notice catastrophic thinking
+      mid: Find one other way to see a problem
+      max: Look for the opportunity in every setback
+    ru:
+      title: Смотреть на трудности иначе
+      min: Замечать катастрофическое мышление
+      mid: Находить другой взгляд на проблему
+      max: Искать возможность в каждой неудаче
+    es:
+      title: Ver los retos de otra forma
+      min: Notar los pensamientos catastrofistas
+      mid: Encontrar otra forma de ver un problema
+      max: Buscar la oportunidad en cada revés
+  actions:
+  - id: resilience.reframe.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Catch a "worst case" thought
+      ru:
+        summary: Поймать мысль о «худшем сценарии»
+      es:
+        summary: Pillar un pensamiento de «lo peor que puede pasar»
+  - id: resilience.reframe.evidence
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write the facts for and against the thought
+      ru:
+        summary: Записать факты за и против этой мысли
+      es:
+        summary: Escribir los hechos a favor y en contra de ese pensamiento
+  - id: resilience.reframe.other-view
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write another way to see today's problem
+      ru:
+        summary: Записать другой взгляд на сегодняшнюю проблему
+      es:
+        summary: Escribir otra forma de ver el problema de hoy
+  - id: resilience.reframe.five-years
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask "will this matter in five years?"
+      ru:
+        summary: 'Спросить себя: «будет ли это важно через пять лет?»'
+      es:
+        summary: Preguntarme «¿importará esto dentro de cinco años?»
+  - id: resilience.reframe.opportunity
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Find one opportunity in a recent setback
+      ru:
+        summary: Найти возможность в недавней неудаче
+      es:
+        summary: Encontrar una oportunidad en un revés reciente
+- id: resilience.basics-under-stress
+  value_keys:
+  - resilience
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Keep the basics when life is hard
+      min: Sleep, eat and move on hard days
+      mid: A minimum routine for tough weeks
+      max: Protect my routine through any crisis
+    ru:
+      title: Сохранять основы, когда трудно
+      min: Спать, есть и двигаться в трудные дни
+      mid: Минимальный распорядок на тяжёлые недели
+      max: Сохранять распорядок в любой кризис
+    es:
+      title: Mantener lo básico cuando la vida se complica
+      min: Dormir, comer y moverme en los días difíciles
+      mid: Una rutina mínima para semanas duras
+      max: Proteger mi rutina en cualquier crisis
+  actions:
+  - id: resilience.basics-under-stress.sleep
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Go to bed on time, even on hard days
+      ru:
+        summary: Ложиться вовремя даже в трудные дни
+      es:
+        summary: Acostarme a mi hora incluso en días difíciles
+  - id: resilience.basics-under-stress.meal
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Eat at least one proper meal
+      ru:
+        summary: Хотя бы раз нормально поесть
+      es:
+        summary: Hacer al menos una comida en condiciones
+  - id: resilience.basics-under-stress.walk
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Take a 10-minute walk
+      ru:
+        summary: Прогуляться 10 минут
+      es:
+        summary: Dar un paseo de 10 minutos
+  - id: resilience.basics-under-stress.minimum
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write my minimum routine for hard weeks
+      ru:
+        summary: Записать минимальный распорядок на тяжёлые недели
+      es:
+        summary: Escribir mi rutina mínima para semanas duras
+  - id: resilience.basics-under-stress.protect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check that I kept my basics this week
+      ru:
+        summary: Проверить, сохранил ли я основы на этой неделе
+      es:
+        summary: Comprobar si mantuve lo básico esta semana
+- id: resilience.change-adapt
+  value_keys:
+  - resilience
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Adapt to change more easily
+      min: Change one small routine on purpose
+      mid: Try a new approach to an old task
+      max: Embrace a big change with a plan
+    ru:
+      title: Легче приспосабливаться к переменам
+      min: Намеренно изменить одну мелкую привычку
+      mid: Попробовать новый подход к старой задаче
+      max: Встретить большую перемену с планом
+    es:
+      title: Adaptarme mejor a los cambios
+      min: Cambiar a propósito una pequeña rutina
+      mid: Probar un enfoque nuevo en una tarea de siempre
+      max: Afrontar un gran cambio con un plan
+  actions:
+  - id: resilience.change-adapt.small
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Change a small routine on purpose
+      ru:
+        summary: Намеренно изменить мелкую привычку
+      es:
+        summary: Cambiar a propósito una pequeña rutina
+  - id: resilience.change-adapt.route
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Take a different route somewhere
+      ru:
+        summary: Пройти куда-то другим путём
+      es:
+        summary: Ir a algún sitio por otro camino
+  - id: resilience.change-adapt.new-approach
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Try a new approach to an old task
+      ru:
+        summary: Попробовать новый подход к старой задаче
+      es:
+        summary: Probar un enfoque nuevo en una tarea de siempre
+  - id: resilience.change-adapt.control
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List what I can control in a change
+      ru:
+        summary: Записать, что в переменах я могу контролировать
+      es:
+        summary: Escribir qué puedo controlar en un cambio
+  - id: resilience.change-adapt.plan
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Make a plan for a change I'm facing
+      ru:
+        summary: Составить план для предстоящей перемены
+      es:
+        summary: Hacer un plan para un cambio que estoy viviendo
+- id: resilience.gratitude-hard-times
+  value_keys:
+  - resilience
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Find what's still good on hard days
+      min: One good thing on a hard day
+      mid: Three good things daily
+      max: Thank someone who helped me through
+    ru:
+      title: Видеть хорошее в трудные дни
+      min: Одна хорошая вещь в трудный день
+      mid: Три хорошие вещи каждый день
+      max: Поблагодарить того, кто помог пройти через трудное
+    es:
+      title: Encontrar lo bueno en los días difíciles
+      min: Una cosa buena en un día difícil
+      mid: Tres cosas buenas cada día
+      max: Agradecer a quien me ayudó a superarlo
+  actions:
+  - id: resilience.gratitude-hard-times.one-good
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Name one good thing about today
+      ru:
+        summary: Назвать одну хорошую вещь за сегодня
+      es:
+        summary: Nombrar una cosa buena de hoy
+  - id: resilience.gratitude-hard-times.three-good
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write three good things from today
+      ru:
+        summary: Записать три хорошие вещи за сегодня
+      es:
+        summary: Escribir tres cosas buenas de hoy
+  - id: resilience.gratitude-hard-times.strengths
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note a strength that helped me this week
+      ru:
+        summary: Отметить силу, которая помогла на этой неделе
+      es:
+        summary: Anotar una fortaleza que me ayudó esta semana
+  - id: resilience.gratitude-hard-times.look-back
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Remember a hard time I got through
+      ru:
+        summary: Вспомнить трудное время, которое я пережил
+      es:
+        summary: Recordar un momento difícil que superé
+  - id: resilience.gratitude-hard-times.thank
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Thank someone who helped me through
+      ru:
+        summary: Поблагодарить того, кто помог пройти через трудное
+      es:
+        summary: Agradecer a quien me ayudó a superarlo
+- id: resilience.patience
+  value_keys:
+  - resilience
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Be patient with slow progress
+      min: Notice impatience
+      mid: Track progress weekly, not daily
+      max: Stick with a goal through a plateau
+    ru:
+      title: Терпеливо относиться к медленному прогрессу
+      min: Замечать нетерпение
+      mid: Оценивать прогресс раз в неделю, а не каждый день
+      max: Не бросать цель на плато
+    es:
+      title: Tener paciencia con el progreso lento
+      min: Notar mi impaciencia
+      mid: Medir el progreso cada semana, no cada día
+      max: Mantener un objetivo durante un estancamiento
+  actions:
+  - id: resilience.patience.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice when I feel impatient
+      ru:
+        summary: Заметить, когда я нетерпелив
+      es:
+        summary: Notar cuándo me siento impaciente
+  - id: resilience.patience.breathe
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Take a breath when progress feels slow
+      ru:
+        summary: Сделать вдох, когда прогресс кажется медленным
+      es:
+        summary: Respirar hondo cuando el progreso parezca lento
+  - id: resilience.patience.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review progress for the week
+      ru:
+        summary: Оценить прогресс за неделю
+      es:
+        summary: Revisar el progreso de la semana
+  - id: resilience.patience.long-view
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Compare progress over three months
+      ru:
+        summary: Сравнить прогресс за три месяца
+      es:
+        summary: Comparar el progreso de tres meses
+  - id: resilience.patience.plateau
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Keep going through a plateau
+      ru:
+        summary: Продолжать, несмотря на плато
+      es:
+        summary: Seguir adelante durante un estancamiento
+- id: resilience.rejection
+  value_keys:
+  - resilience
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Handle rejection better
+      min: Ask for one thing that might get a no
+      mid: Collect ten no's
+      max: Keep trying after each no
+    ru:
+      title: Легче переносить отказы
+      min: Попросить о чём-то, где могут отказать
+      mid: Собрать десять отказов
+      max: Продолжать пробовать после каждого отказа
+    es:
+      title: Llevar mejor el rechazo
+      min: Pedir algo que podría recibir un no
+      mid: Reunir diez noes
+      max: Seguir intentándolo tras cada no
+  actions:
+  - id: resilience.rejection.ask
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask for something that might get a no
+      ru:
+        summary: Попросить о том, в чём могут отказать
+      es:
+        summary: Pedir algo que podría recibir un no
+  - id: resilience.rejection.count
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Count each no as a step forward
+      ru:
+        summary: Засчитать каждый отказ как шаг вперёд
+      es:
+        summary: Contar cada no como un paso adelante
+  - id: resilience.rejection.feel
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write how a no made me feel, then let it go
+      ru:
+        summary: Записать, что я почувствовал после отказа, и отпустить
+      es:
+        summary: Escribir cómo me sentí con un no y soltarlo
+  - id: resilience.rejection.learn
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask for feedback after a no
+      ru:
+        summary: Попросить обратную связь после отказа
+      es:
+        summary: Pedir feedback después de un no
+  - id: resilience.rejection.retry
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Try again after a rejection
+      ru:
+        summary: Попробовать снова после отказа
+      es:
+        summary: Volver a intentarlo tras un rechazo
+- id: resilience.self-care-crisis
+  value_keys:
+  - resilience
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Look after myself under pressure
+      min: One kind thing for myself daily
+      mid: Ask for help early
+      max: Take a recovery day after a hard period
+    ru:
+      title: Заботиться о себе под давлением
+      min: Каждый день делать для себя что-то доброе
+      mid: Рано просить о помощи
+      max: Взять день на восстановление после трудного периода
+    es:
+      title: Cuidarme bajo presión
+      min: Hacer algo amable por mí cada día
+      mid: Pedir ayuda pronto
+      max: Tomar un día de recuperación tras una etapa difícil
+  actions:
+  - id: resilience.self-care-crisis.kind
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do one kind thing for myself
+      ru:
+        summary: Сделать что-то доброе для себя
+      es:
+        summary: Hacer algo amable por mí
+  - id: resilience.self-care-crisis.check-in
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Ask myself what I need right now
+      ru:
+        summary: Спросить себя, что мне сейчас нужно
+      es:
+        summary: Preguntarme qué necesito ahora
+  - id: resilience.self-care-crisis.ask-help
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask for help before I'm overwhelmed
+      ru:
+        summary: Попросить помощи до того, как станет слишком тяжело
+      es:
+        summary: Pedir ayuda antes de sentirme desbordado
+  - id: resilience.self-care-crisis.lighten
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Drop or delay one task this week
+      ru:
+        summary: Отменить или отложить одну задачу на неделе
+      es:
+        summary: Quitar o aplazar una tarea esta semana
+  - id: resilience.self-care-crisis.recovery
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Take a recovery day after a hard stretch
+      ru:
+        summary: Взять день на восстановление после трудного периода
+      es:
+        summary: Tomar un día de recuperación tras una racha difícil

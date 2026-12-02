@@ -1,5 +1,5 @@
 # Value template: Honesty (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: honesty
   category: growth
@@ -30,4 +30,770 @@ value:
       - integridad
       - sinceridad
       - transparencia
-goals: []
+goals:
+- id: honesty.honest-self
+  value_keys:
+  - honesty
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Be honest with myself
+      min: Admit one thing I've been avoiding
+      mid: Write an honest self-review monthly
+      max: Act on what the honest view tells me
+    ru:
+      title: Быть честным с собой
+      min: Признать то, чего избегаю
+      mid: Ежемесячно писать честную самооценку
+      max: Действовать в соответствии с честным взглядом
+    es:
+      title: Ser sincero conmigo mismo
+      min: Admitir algo que he estado evitando
+      mid: Escribir una autoevaluación sincera cada mes
+      max: Actuar según lo que me diga esa mirada sincera
+  actions:
+  - id: honesty.honest-self.admit
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down something I've been avoiding
+      ru:
+        summary: Записать то, чего избегаю
+      es:
+        summary: Escribir algo que he estado evitando
+  - id: honesty.honest-self.excuses
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Notice one excuse I make
+      ru:
+        summary: Заметить одно своё оправдание
+      es:
+        summary: Notar una excusa que me pongo
+  - id: honesty.honest-self.review
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write an honest review of my month
+      ru:
+        summary: Честно оценить свой месяц
+      es:
+        summary: Escribir una valoración sincera de mi mes
+  - id: honesty.honest-self.ask-friend
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask a friend what I might not see in myself
+      ru:
+        summary: Спросить друга, чего я могу в себе не замечать
+      es:
+        summary: Preguntar a un amigo qué no veo de mí mismo
+  - id: honesty.honest-self.act
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Take one step on what I've been avoiding
+      ru:
+        summary: Сделать шаг в том, чего избегал
+      es:
+        summary: Dar un paso en aquello que he evitado
+- id: honesty.no-white-lies
+  value_keys:
+  - honesty
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Stop telling white lies
+      min: Notice my white lies
+      mid: A week without white lies
+      max: A month of kind honesty
+    ru:
+      title: Перестать врать по мелочам
+      min: Замечать свою «невинную» ложь
+      mid: Неделя без «невинной» лжи
+      max: Месяц доброжелательной честности
+    es:
+      title: Dejar las mentiras piadosas
+      min: Notar mis mentiras piadosas
+      mid: Una semana sin mentiras piadosas
+      max: Un mes de sinceridad amable
+  actions:
+  - id: honesty.no-white-lies.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note each white lie I tell
+      ru:
+        summary: Отмечать каждую «невинную» ложь
+      es:
+        summary: Anotar cada mentira piadosa que digo
+  - id: honesty.no-white-lies.pause
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Pause before answering to find an honest reply
+      ru:
+        summary: Сделать паузу, чтобы найти честный ответ
+      es:
+        summary: Hacer una pausa para encontrar una respuesta sincera
+  - id: honesty.no-white-lies.kind-truth
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Say a kind truth instead of a white lie
+      ru:
+        summary: Сказать мягкую правду вместо «невинной» лжи
+      es:
+        summary: Decir una verdad amable en vez de una mentira piadosa
+  - id: honesty.no-white-lies.correct
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Correct a small lie I told
+      ru:
+        summary: Исправить сказанную неправду
+      es:
+        summary: Corregir una pequeña mentira que dije
+  - id: honesty.no-white-lies.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect on my honesty this week
+      ru:
+        summary: Подумать о своей честности за неделю
+      es:
+        summary: Reflexionar sobre mi sinceridad esta semana
+- id: honesty.admit-mistakes
+  value_keys:
+  - honesty
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Own my mistakes
+      min: Admit small mistakes right away
+      mid: Apologise without excuses
+      max: Share my mistakes openly at work
+    ru:
+      title: Признавать свои ошибки
+      min: Сразу признавать мелкие ошибки
+      mid: Извиняться без оправданий
+      max: Открыто говорить о своих ошибках на работе
+    es:
+      title: Asumir mis errores
+      min: Admitir los errores pequeños enseguida
+      mid: Pedir perdón sin excusas
+      max: Compartir mis errores abiertamente en el trabajo
+  actions:
+  - id: honesty.admit-mistakes.small
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Admit a small mistake straight away
+      ru:
+        summary: Сразу признать мелкую ошибку
+      es:
+        summary: Admitir enseguida un error pequeño
+  - id: honesty.admit-mistakes.no-excuses
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Apologise without "but"
+      ru:
+        summary: Извиниться без «но»
+      es:
+        summary: Pedir perdón sin «pero»
+  - id: honesty.admit-mistakes.fix
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Offer to fix what I got wrong
+      ru:
+        summary: Предложить исправить свою ошибку
+      es:
+        summary: Ofrecerme a arreglar mi error
+  - id: honesty.admit-mistakes.work
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Share a mistake and what I learned at work
+      ru:
+        summary: Рассказать на работе об ошибке и выводах
+      es:
+        summary: Contar en el trabajo un error y lo que aprendí
+  - id: honesty.admit-mistakes.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note a mistake I owned this week
+      ru:
+        summary: Отметить ошибку, которую я признал на этой неделе
+      es:
+        summary: Anotar un error que asumí esta semana
+- id: honesty.honest-feedback
+  value_keys:
+  - honesty
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Give honest, kind feedback
+      min: Give one piece of honest praise a week
+      mid: Give constructive feedback once a month
+      max: Make honest feedback a habit with my team
+    ru:
+      title: Давать честную и бережную обратную связь
+      min: Искренне похвалить кого-то раз в неделю
+      mid: Давать конструктивную критику раз в месяц
+      max: Сделать честную обратную связь привычкой в команде
+    es:
+      title: Dar feedback sincero y amable
+      min: Hacer un elogio sincero a la semana
+      mid: Dar feedback constructivo una vez al mes
+      max: Convertir el feedback sincero en hábito en mi equipo
+  actions:
+  - id: honesty.honest-feedback.praise
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Give specific, honest praise
+      ru:
+        summary: Конкретно и искренне похвалить
+      es:
+        summary: Hacer un elogio concreto y sincero
+  - id: honesty.honest-feedback.prepare
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write feedback with a concrete example
+      ru:
+        summary: Подготовить отзыв с конкретным примером
+      es:
+        summary: Escribir un feedback con un ejemplo concreto
+  - id: honesty.honest-feedback.constructive
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Give constructive feedback privately
+      ru:
+        summary: Дать конструктивный отзыв наедине
+      es:
+        summary: Dar feedback constructivo en privado
+  - id: honesty.honest-feedback.ask
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask whether my feedback was useful
+      ru:
+        summary: Спросить, была ли обратная связь полезной
+      es:
+        summary: Preguntar si mi feedback fue útil
+  - id: honesty.honest-feedback.team
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Hold a feedback session with my team
+      ru:
+        summary: Провести с командой сессию обратной связи
+      es:
+        summary: Hacer una sesión de feedback con mi equipo
+- id: honesty.authentic
+  value_keys:
+  - honesty
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Be my authentic self
+      min: Notice when I pretend
+      mid: Share my real opinions and tastes
+      max: Make a choice that fits me, not others' expectations
+    ru:
+      title: Быть собой
+      min: Замечать, когда притворяюсь
+      mid: Делиться настоящими мнениями и вкусами
+      max: Сделать выбор, который подходит мне, а не ожиданиям других
+    es:
+      title: Ser auténtico
+      min: Notar cuando finjo
+      mid: Compartir mis opiniones y gustos reales
+      max: Tomar una decisión que encaje conmigo y no con lo que esperan otros
+  actions:
+  - id: honesty.authentic.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note a moment I pretended to be someone else
+      ru:
+        summary: Отметить момент, когда я притворялся
+      es:
+        summary: Anotar un momento en que fingí ser otro
+  - id: honesty.authentic.values
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write down what I truly value
+      ru:
+        summary: Записать, что для меня действительно ценно
+      es:
+        summary: Escribir lo que de verdad valoro
+  - id: honesty.authentic.share
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Share a real opinion or taste
+      ru:
+        summary: Поделиться настоящим мнением или вкусом
+      es:
+        summary: Compartir una opinión o un gusto real
+  - id: honesty.authentic.expectations
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List expectations I follow that aren't mine
+      ru:
+        summary: Записать чужие ожидания, которым я следую
+      es:
+        summary: Hacer una lista de expectativas ajenas que sigo
+  - id: honesty.authentic.choice
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Make one choice true to me
+      ru:
+        summary: Сделать один выбор, верный себе
+      es:
+        summary: Tomar una decisión fiel a mí mismo
+- id: honesty.transparent-work
+  value_keys:
+  - honesty
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Be transparent at work
+      min: Give honest status updates
+      mid: Flag problems early
+      max: Share the reasoning behind my decisions
+    ru:
+      title: Быть открытым на работе
+      min: Давать честные отчёты о статусе
+      mid: Заранее сообщать о проблемах
+      max: Объяснять причины своих решений
+    es:
+      title: Ser transparente en el trabajo
+      min: Dar actualizaciones de estado sinceras
+      mid: Avisar pronto de los problemas
+      max: Compartir el porqué de mis decisiones
+  actions:
+  - id: honesty.transparent-work.status
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Give an honest status update
+      ru:
+        summary: Дать честный отчёт о статусе
+      es:
+        summary: Dar una actualización de estado sincera
+  - id: honesty.transparent-work.no-spin
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Report bad news without spin
+      ru:
+        summary: Сообщать плохие новости без приукрашивания
+      es:
+        summary: Dar las malas noticias sin adornos
+  - id: honesty.transparent-work.flag
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Flag a problem as soon as I see it
+      ru:
+        summary: Сообщить о проблеме, как только заметил
+      es:
+        summary: Avisar de un problema en cuanto lo vea
+  - id: honesty.transparent-work.reasoning
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Explain the why behind a decision
+      ru:
+        summary: Объяснить причины решения
+      es:
+        summary: Explicar el porqué de una decisión
+  - id: honesty.transparent-work.estimate
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Give realistic estimates, not hopeful ones
+      ru:
+        summary: Давать реалистичные, а не оптимистичные оценки
+      es:
+        summary: Dar estimaciones realistas, no optimistas
+- id: honesty.honest-money
+  value_keys:
+  - honesty
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Be honest about my finances
+      min: Look at my real balance
+      mid: Track every expense for a month
+      max: Share the full picture with my partner or adviser
+    ru:
+      title: Честно смотреть на свои финансы
+      min: Посмотреть на реальный баланс
+      mid: Месяц записывать все расходы
+      max: Показать полную картину партнёру или консультанту
+    es:
+      title: Ser sincero con mis finanzas
+      min: Mirar mi saldo real
+      mid: Anotar todos los gastos durante un mes
+      max: Compartir la imagen completa con mi pareja o un asesor
+  actions:
+  - id: honesty.honest-money.balance
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check all my account balances
+      ru:
+        summary: Проверить остатки на всех счетах
+      es:
+        summary: Consultar el saldo de todas mis cuentas
+  - id: honesty.honest-money.debts
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List all my debts honestly
+      ru:
+        summary: Честно записать все долги
+      es:
+        summary: Hacer una lista sincera de todas mis deudas
+  - id: honesty.honest-money.track
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Record today's expenses
+      ru:
+        summary: Записать сегодняшние расходы
+      es:
+        summary: Anotar los gastos de hoy
+  - id: honesty.honest-money.review
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Review where my money went
+      ru:
+        summary: Посмотреть, куда ушли деньги
+      es:
+        summary: Revisar en qué se fue mi dinero
+  - id: honesty.honest-money.share
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Share my full financial picture with someone I trust
+      ru:
+        summary: Показать полную финансовую картину тому, кому доверяю
+      es:
+        summary: Compartir mi situación financiera completa con alguien de confianza
+- id: honesty.keep-word
+  value_keys:
+  - honesty
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Mean what I say
+      min: Only agree when I mean it
+      mid: Say no instead of a vague maybe
+      max: Be known for keeping my word
+    ru:
+      title: Отвечать за свои слова
+      min: Соглашаться, только когда действительно согласен
+      mid: Говорить «нет» вместо расплывчатого «может быть»
+      max: Стать человеком, который держит слово
+    es:
+      title: Decir lo que pienso y cumplirlo
+      min: Aceptar solo cuando lo digo en serio
+      mid: Decir no en lugar de un vago «quizás»
+      max: Ser conocido por cumplir mi palabra
+  actions:
+  - id: honesty.keep-word.pause
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Pause before agreeing to something
+      ru:
+        summary: Сделать паузу, прежде чем согласиться
+      es:
+        summary: Hacer una pausa antes de aceptar algo
+  - id: honesty.keep-word.no-maybe
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Give a clear yes or no
+      ru:
+        summary: Дать чёткий ответ «да» или «нет»
+      es:
+        summary: Dar un sí o un no claro
+  - id: honesty.keep-word.follow-through
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do what I said I'd do
+      ru:
+        summary: Сделать то, что сказал
+      es:
+        summary: Hacer lo que dije que haría
+  - id: honesty.keep-word.update
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell people early if plans change
+      ru:
+        summary: Заранее сообщить, если планы меняются
+      es:
+        summary: Avisar pronto si cambian los planes
+  - id: honesty.keep-word.review
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check which promises I kept this week
+      ru:
+        summary: Проверить, какие обещания выполнил за неделю
+      es:
+        summary: Revisar qué promesas cumplí esta semana
+- id: honesty.honest-emotions
+  value_keys:
+  - honesty
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Be honest about how I feel
+      min: Name my feelings to myself
+      mid: Tell one person how I really feel
+      max: Answer "how are you?" honestly
+    ru:
+      title: Честно говорить о своих чувствах
+      min: Называть себе свои чувства
+      mid: Рассказать одному человеку, что я на самом деле чувствую
+      max: Честно отвечать на «как дела?»
+    es:
+      title: Ser sincero con lo que siento
+      min: Poner nombre a mis emociones
+      mid: Contar a alguien cómo me siento de verdad
+      max: Responder con sinceridad a «¿cómo estás?»
+  actions:
+  - id: honesty.honest-emotions.name
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Name what I'm feeling right now
+      ru:
+        summary: Назвать, что я чувствую сейчас
+      es:
+        summary: Nombrar lo que siento ahora mismo
+  - id: honesty.honest-emotions.journal
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write about one feeling today
+      ru:
+        summary: Написать об одном чувстве сегодня
+      es:
+        summary: Escribir sobre una emoción de hoy
+  - id: honesty.honest-emotions.tell
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Tell someone how I really feel
+      ru:
+        summary: Рассказать кому-то, что я на самом деле чувствую
+      es:
+        summary: Contar a alguien cómo me siento de verdad
+  - id: honesty.honest-emotions.answer
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Answer "how are you?" honestly
+      ru:
+        summary: Честно ответить на «как дела?»
+      es:
+        summary: Responder con sinceridad a «¿cómo estás?»
+  - id: honesty.honest-emotions.hard-feeling
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Share a difficult feeling with someone close
+      ru:
+        summary: Поделиться трудным чувством с близким
+      es:
+        summary: Compartir una emoción difícil con alguien cercano
+- id: honesty.honest-kids
+  value_keys:
+  - honesty
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Model honesty for my children
+      min: Answer their questions truthfully
+      mid: Admit my mistakes in front of them
+      max: Talk with them about honesty
+    ru:
+      title: Быть примером честности для детей
+      min: Правдиво отвечать на их вопросы
+      mid: Признавать при них свои ошибки
+      max: Поговорить с ними о честности
+    es:
+      title: Dar ejemplo de sinceridad a mis hijos
+      min: Responder a sus preguntas con la verdad
+      mid: Admitir mis errores delante de ellos
+      max: Hablar con ellos sobre la sinceridad
+  actions:
+  - id: honesty.honest-kids.truthful
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Answer my child's question truthfully
+      ru:
+        summary: Правдиво ответить на вопрос ребёнка
+      es:
+        summary: Responder con la verdad a la pregunta de mi hijo
+  - id: honesty.honest-kids.no-empty-threats
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Only say what I'll actually do
+      ru:
+        summary: Говорить только то, что действительно сделаю
+      es:
+        summary: Decir solo lo que de verdad voy a hacer
+  - id: honesty.honest-kids.admit
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Admit a mistake in front of my child
+      ru:
+        summary: Признать ошибку при ребёнке
+      es:
+        summary: Admitir un error delante de mi hijo
+  - id: honesty.honest-kids.praise
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Praise my child for telling the truth
+      ru:
+        summary: Похвалить ребёнка за правду
+      es:
+        summary: Elogiar a mi hijo por decir la verdad
+  - id: honesty.honest-kids.talk
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Talk with my child about honesty
+      ru:
+        summary: Поговорить с ребёнком о честности
+      es:
+        summary: Hablar con mi hijo sobre la sinceridad

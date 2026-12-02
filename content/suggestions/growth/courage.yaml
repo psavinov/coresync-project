@@ -1,5 +1,5 @@
 # Value template: Courage (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: courage
   category: growth
@@ -30,4 +30,772 @@ value:
       - audacia
       - arrojo
       - fortaleza
-goals: []
+goals:
+- id: courage.face-fear
+  value_keys:
+  - courage
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Face a fear step by step
+      min: Name a fear I want to face
+      mid: Take one small step each week
+      max: Do the thing I fear
+    ru:
+      title: Шаг за шагом встретиться со страхом
+      min: Назвать страх, с которым хочу справиться
+      mid: Делать один маленький шаг в неделю
+      max: Сделать то, чего боюсь
+    es:
+      title: Enfrentar un miedo paso a paso
+      min: Nombrar un miedo que quiero enfrentar
+      mid: Dar un paso pequeño cada semana
+      max: Hacer aquello que temo
+  actions:
+  - id: courage.face-fear.name
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down a fear I want to face
+      ru:
+        summary: Записать страх, с которым хочу справиться
+      es:
+        summary: Escribir un miedo que quiero enfrentar
+  - id: courage.face-fear.ladder
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List steps from least to most scary
+      ru:
+        summary: Составить список шагов от лёгкого к самому страшному
+      es:
+        summary: Hacer una lista de pasos de menos a más miedo
+  - id: courage.face-fear.step
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Take the next step on my fear ladder
+      ru:
+        summary: Сделать следующий шаг по лестнице страха
+      es:
+        summary: Dar el siguiente paso en mi escalera del miedo
+  - id: courage.face-fear.celebrate
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note a step I took despite fear
+      ru:
+        summary: Отметить шаг, сделанный вопреки страху
+      es:
+        summary: Anotar un paso que di a pesar del miedo
+  - id: courage.face-fear.do-it
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Do the thing I've been afraid of
+      ru:
+        summary: Сделать то, чего боялся
+      es:
+        summary: Hacer lo que me daba miedo
+- id: courage.public-speaking
+  value_keys:
+  - courage
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  - learning
+  i18n:
+    en:
+      title: Get comfortable speaking in public
+      min: Speak up in a group
+      mid: Give a short talk
+      max: Present to a large audience
+    ru:
+      title: Свободно выступать на публике
+      min: Высказаться в группе
+      mid: Выступить с коротким докладом
+      max: Выступить перед большой аудиторией
+    es:
+      title: Sentirme cómodo hablando en público
+      min: Hablar en un grupo
+      mid: Dar una charla corta
+      max: Presentar ante un público grande
+  actions:
+  - id: courage.public-speaking.speak-up
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Say something in a group meeting
+      ru:
+        summary: Высказаться на групповой встрече
+      es:
+        summary: Decir algo en una reunión de grupo
+  - id: courage.public-speaking.record
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Record myself talking for two minutes
+      ru:
+        summary: Записать себя на две минуты речи
+      es:
+        summary: Grabarme hablando dos minutos
+  - id: courage.public-speaking.club
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Practise at a speaking club
+      ru:
+        summary: Потренироваться в клубе ораторов
+      es:
+        summary: Practicar en un club de oratoria
+  - id: courage.public-speaking.short-talk
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Give a five-minute talk
+      ru:
+        summary: Выступить с пятиминутным докладом
+      es:
+        summary: Dar una charla de cinco minutos
+  - id: courage.public-speaking.big
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Present to a large audience
+      ru:
+        summary: Выступить перед большой аудиторией
+      es:
+        summary: Presentar ante un público grande
+- id: courage.hard-conversations
+  value_keys:
+  - courage
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Have the hard conversations
+      min: List conversations I'm avoiding
+      mid: Have one this month
+      max: Have them as they come up
+    ru:
+      title: Не избегать трудных разговоров
+      min: Записать разговоры, которых избегаю
+      mid: Провести один в этом месяце
+      max: Проводить их по мере необходимости
+    es:
+      title: Tener las conversaciones difíciles
+      min: Hacer una lista de las que evito
+      mid: Tener una este mes
+      max: Tenerlas cuando surjan
+  actions:
+  - id: courage.hard-conversations.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List conversations I'm avoiding
+      ru:
+        summary: Записать разговоры, которых избегаю
+      es:
+        summary: Hacer una lista de conversaciones que evito
+  - id: courage.hard-conversations.prepare
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write my main point in one sentence
+      ru:
+        summary: Сформулировать главное в одном предложении
+      es:
+        summary: Escribir mi idea principal en una frase
+  - id: courage.hard-conversations.have-one
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Have one hard conversation
+      ru:
+        summary: Провести один трудный разговор
+      es:
+        summary: Tener una conversación difícil
+  - id: courage.hard-conversations.feelings
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Use "I feel" instead of blame
+      ru:
+        summary: Говорить «я чувствую» вместо обвинений
+      es:
+        summary: Decir «me siento» en lugar de culpar
+  - id: courage.hard-conversations.promptly
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Raise an issue within a day of noticing it
+      ru:
+        summary: Поднять вопрос в течение дня после того, как заметил
+      es:
+        summary: Plantear un problema en el día en que lo noto
+- id: courage.try-new
+  value_keys:
+  - courage
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Try new things
+      min: One new thing a month
+      mid: One a week
+      max: Try an activity I thought "isn't for me"
+    ru:
+      title: Пробовать новое
+      min: Одно новое дело в месяц
+      mid: Одно в неделю
+      max: Попробовать занятие, которое считал «не для себя»
+    es:
+      title: Probar cosas nuevas
+      min: Una cosa nueva al mes
+      mid: Una a la semana
+      max: Probar una actividad que creía «no es para mí»
+  actions:
+  - id: courage.try-new.monthly
+    target_level: min
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Try something new
+      ru:
+        summary: Попробовать что-то новое
+      es:
+        summary: Probar algo nuevo
+  - id: courage.try-new.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List ten things I've never tried
+      ru:
+        summary: Составить список из десяти вещей, которых я не пробовал
+      es:
+        summary: Hacer una lista de diez cosas que nunca he probado
+  - id: courage.try-new.weekly
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Try one new thing this week
+      ru:
+        summary: Попробовать что-то новое на этой неделе
+      es:
+        summary: Probar algo nuevo esta semana
+  - id: courage.try-new.say-yes
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Say yes to an unusual invitation
+      ru:
+        summary: Принять необычное приглашение
+      es:
+        summary: Aceptar una invitación poco habitual
+  - id: courage.try-new.not-for-me
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Try something I thought wasn't for me
+      ru:
+        summary: Попробовать то, что считал «не для себя»
+      es:
+        summary: Probar algo que creía que no era para mí
+- id: courage.ask-for-what-i-want
+  value_keys:
+  - courage
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Ask for what I want
+      min: Make one small request a week
+      mid: Ask for help when I need it
+      max: Ask for something big
+    ru:
+      title: Просить о том, чего хочу
+      min: Одна небольшая просьба в неделю
+      mid: Просить о помощи, когда нужно
+      max: Попросить о чём-то большом
+    es:
+      title: Pedir lo que quiero
+      min: Una petición pequeña a la semana
+      mid: Pedir ayuda cuando la necesito
+      max: Pedir algo importante
+  actions:
+  - id: courage.ask-for-what-i-want.small
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Make one small request
+      ru:
+        summary: Сделать одну небольшую просьбу
+      es:
+        summary: Hacer una pequeña petición
+  - id: courage.ask-for-what-i-want.practice
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Practise asking for a discount or upgrade
+      ru:
+        summary: Попробовать попросить скидку или улучшение
+      es:
+        summary: Practicar pidiendo un descuento o una mejora
+  - id: courage.ask-for-what-i-want.help
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask for help instead of struggling alone
+      ru:
+        summary: Попросить помощи, а не мучиться в одиночку
+      es:
+        summary: Pedir ayuda en vez de luchar solo
+  - id: courage.ask-for-what-i-want.prepare-big
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Prepare my case for a big request
+      ru:
+        summary: Подготовить аргументы для важной просьбы
+      es:
+        summary: Preparar mis argumentos para una petición importante
+  - id: courage.ask-for-what-i-want.big
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask for something big
+      ru:
+        summary: Попросить о чём-то большом
+      es:
+        summary: Pedir algo importante
+- id: courage.stand-up
+  value_keys:
+  - courage
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Stand up for what's right
+      min: Notice unfairness around me
+      mid: Speak up once when I see it
+      max: Support a cause I care about
+    ru:
+      title: Отстаивать справедливость
+      min: Замечать несправедливость вокруг
+      mid: Хотя бы раз высказаться, когда вижу её
+      max: Поддерживать важное для меня дело
+    es:
+      title: Defender lo que es justo
+      min: Notar la injusticia a mi alrededor
+      mid: Hablar una vez cuando la vea
+      max: Apoyar una causa que me importa
+  actions:
+  - id: courage.stand-up.notice
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note a moment I saw something unfair
+      ru:
+        summary: Отметить случай несправедливости
+      es:
+        summary: Anotar un momento en que vi algo injusto
+  - id: courage.stand-up.support
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Back up someone who speaks up
+      ru:
+        summary: Поддержать того, кто высказался
+      es:
+        summary: Apoyar a alguien que alza la voz
+  - id: courage.stand-up.speak-up
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Speak up calmly when I see unfairness
+      ru:
+        summary: Спокойно высказаться, когда вижу несправедливость
+      es:
+        summary: Hablar con calma cuando vea una injusticia
+  - id: courage.stand-up.learn
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn about a cause I care about
+      ru:
+        summary: Узнать больше о важном для меня деле
+      es:
+        summary: Informarme sobre una causa que me importa
+  - id: courage.stand-up.cause
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Give time to a cause I care about
+      ru:
+        summary: Уделить время важному для меня делу
+      es:
+        summary: Dedicar tiempo a una causa que me importa
+- id: courage.career-leap
+  value_keys:
+  - courage
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Take a bold career step
+      min: Explore one new option
+      mid: Talk to people in that field
+      max: Apply or pitch for it
+    ru:
+      title: Сделать смелый шаг в карьере
+      min: Изучить один новый вариант
+      mid: Поговорить с людьми из этой сферы
+      max: Подать заявку или предложить себя
+    es:
+      title: Dar un paso valiente en mi carrera
+      min: Explorar una opción nueva
+      mid: Hablar con gente de ese campo
+      max: Presentar mi candidatura o propuesta
+  actions:
+  - id: courage.career-leap.dream
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write the career step I secretly want
+      ru:
+        summary: Записать карьерный шаг, о котором втайне мечтаю
+      es:
+        summary: Escribir el paso profesional que deseo en secreto
+  - id: courage.career-leap.research
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Research what that step requires
+      ru:
+        summary: Узнать, что нужно для этого шага
+      es:
+        summary: Investigar qué requiere ese paso
+  - id: courage.career-leap.talk
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk to someone who's done it
+      ru:
+        summary: Поговорить с тем, кто уже сделал это
+      es:
+        summary: Hablar con alguien que ya lo ha hecho
+  - id: courage.career-leap.update-cv
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Update my CV or portfolio
+      ru:
+        summary: Обновить резюме или портфолио
+      es:
+        summary: Actualizar mi CV o portfolio
+  - id: courage.career-leap.apply
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Apply or pitch for it
+      ru:
+        summary: Подать заявку или предложить себя
+      es:
+        summary: Presentar mi candidatura o propuesta
+- id: courage.vulnerability
+  value_keys:
+  - courage
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Have the courage to be vulnerable
+      min: Admit when I don't know
+      mid: Share a feeling I usually hide
+      max: Ask for support during a hard time
+    ru:
+      title: Иметь смелость быть уязвимым
+      min: Признавать, когда я не знаю
+      mid: Поделиться чувством, которое обычно скрываю
+      max: Попросить поддержки в трудное время
+    es:
+      title: Tener el valor de mostrarme vulnerable
+      min: Admitir cuando no sé algo
+      mid: Compartir un sentimiento que suelo esconder
+      max: Pedir apoyo en un momento difícil
+  actions:
+  - id: courage.vulnerability.dont-know
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Say "I don't know" when I don't
+      ru:
+        summary: Говорить «не знаю», когда не знаю
+      es:
+        summary: Decir «no lo sé» cuando no lo sé
+  - id: courage.vulnerability.ask-question
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask the question I'm afraid sounds silly
+      ru:
+        summary: Задать вопрос, который кажется глупым
+      es:
+        summary: Hacer la pregunta que temo que suene tonta
+  - id: courage.vulnerability.share-feeling
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Share a feeling I usually hide
+      ru:
+        summary: Поделиться чувством, которое обычно скрываю
+      es:
+        summary: Compartir un sentimiento que suelo esconder
+  - id: courage.vulnerability.imperfect
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Show unfinished work and ask for input
+      ru:
+        summary: Показать незаконченную работу и попросить мнения
+      es:
+        summary: Enseñar un trabajo sin terminar y pedir opinión
+  - id: courage.vulnerability.support
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask for support when I'm struggling
+      ru:
+        summary: Попросить поддержки, когда трудно
+      es:
+        summary: Pedir apoyo cuando lo paso mal
+- id: courage.solo-adventure
+  value_keys:
+  - courage
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Do something brave on my own
+      min: Eat out alone
+      mid: Take a day trip alone
+      max: Travel solo for a few days
+    ru:
+      title: Сделать что-то смелое в одиночку
+      min: Сходить в кафе одному
+      mid: Съездить одному на день
+      max: Несколько дней путешествовать одному
+    es:
+      title: Hacer algo valiente por mi cuenta
+      min: Comer fuera solo
+      mid: Hacer una excursión de un día solo
+      max: Viajar solo unos días
+  actions:
+  - id: courage.solo-adventure.cafe
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Go to a café or restaurant alone
+      ru:
+        summary: Сходить в кафе или ресторан одному
+      es:
+        summary: Ir solo a una cafetería o un restaurante
+  - id: courage.solo-adventure.cinema
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go to the cinema alone
+      ru:
+        summary: Сходить в кино одному
+      es:
+        summary: Ir solo al cine
+  - id: courage.solo-adventure.day-trip
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Take a day trip alone
+      ru:
+        summary: Съездить одному на день
+      es:
+        summary: Hacer una excursión de un día solo
+  - id: courage.solo-adventure.plan-trip
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Plan a short solo trip
+      ru:
+        summary: Спланировать короткую поездку в одиночку
+      es:
+        summary: Planear un viaje corto en solitario
+  - id: courage.solo-adventure.solo-trip
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Travel solo for a few days
+      ru:
+        summary: Несколько дней путешествовать одному
+      es:
+        summary: Viajar solo unos días
+- id: courage.say-truth
+  value_keys:
+  - courage
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Say what I really think
+      min: Share an honest opinion once a week
+      mid: Disagree openly when I do
+      max: Give honest feedback to someone senior
+    ru:
+      title: Говорить то, что думаю на самом деле
+      min: Честно высказываться раз в неделю
+      mid: Открыто не соглашаться, когда не согласен
+      max: Дать честный отзыв старшему по должности
+    es:
+      title: Decir lo que pienso de verdad
+      min: Dar una opinión sincera a la semana
+      mid: Discrepar abiertamente cuando no estoy de acuerdo
+      max: Dar feedback sincero a alguien de más rango
+  actions:
+  - id: courage.say-truth.opinion
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Share my honest opinion
+      ru:
+        summary: Высказать честное мнение
+      es:
+        summary: Dar mi opinión sincera
+  - id: courage.say-truth.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice when I hold back my view
+      ru:
+        summary: Заметить, когда сдерживаю своё мнение
+      es:
+        summary: Notar cuando me guardo mi opinión
+  - id: courage.say-truth.disagree
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Say "I see it differently"
+      ru:
+        summary: Сказать «я вижу это иначе»
+      es:
+        summary: Decir «yo lo veo de otra forma»
+  - id: courage.say-truth.prepare
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Prepare honest feedback with examples
+      ru:
+        summary: Подготовить честный отзыв с примерами
+      es:
+        summary: Preparar feedback sincero con ejemplos
+  - id: courage.say-truth.senior
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Give honest feedback to someone senior
+      ru:
+        summary: Дать честный отзыв руководителю
+      es:
+        summary: Dar feedback sincero a alguien de más rango

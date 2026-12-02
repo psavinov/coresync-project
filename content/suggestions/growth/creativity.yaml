@@ -1,5 +1,5 @@
 # Value template: Creativity (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: creativity
   category: growth
@@ -30,4 +30,786 @@ value:
       - originalidad
       - arte
       - inventiva
-goals: []
+goals:
+- id: creativity.daily-creative
+  value_keys:
+  - creativity
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Create something every day
+      min: 10 creative minutes a day
+      mid: 30 minutes a day
+      max: 30 minutes daily + share work monthly
+    ru:
+      title: Творить каждый день
+      min: 10 творческих минут в день
+      mid: 30 минут в день
+      max: 30 минут в день + делиться работами раз в месяц
+    es:
+      title: Crear algo cada día
+      min: 10 minutos creativos al día
+      mid: 30 minutos al día
+      max: 30 minutos al día + compartir lo que hago cada mes
+  actions:
+  - id: creativity.daily-creative.ten
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Spend 10 minutes creating something
+      ru:
+        summary: 10 минут создавать что-то
+      es:
+        summary: Dedicar 10 minutos a crear algo
+  - id: creativity.daily-creative.kit
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Keep my creative tools within reach
+      ru:
+        summary: Держать творческие материалы под рукой
+      es:
+        summary: Tener a mano mis materiales creativos
+  - id: creativity.daily-creative.thirty
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Spend 30 minutes creating
+      ru:
+        summary: 30 минут творчества
+      es:
+        summary: Dedicar 30 minutos a crear
+  - id: creativity.daily-creative.no-judge
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Create without judging the result
+      ru:
+        summary: Творить, не оценивая результат
+      es:
+        summary: Crear sin juzgar el resultado
+  - id: creativity.daily-creative.share
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share something I made
+      ru:
+        summary: Поделиться тем, что создал
+      es:
+        summary: Compartir algo que he hecho
+- id: creativity.sketching
+  value_keys:
+  - creativity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Learn to draw
+      min: One quick sketch a day
+      mid: A drawing exercise three times a week
+      max: Fill a sketchbook
+    ru:
+      title: Научиться рисовать
+      min: Один быстрый набросок в день
+      mid: Упражнение по рисованию три раза в неделю
+      max: Заполнить скетчбук
+    es:
+      title: Aprender a dibujar
+      min: Un boceto rápido al día
+      mid: Un ejercicio de dibujo tres veces por semana
+      max: Llenar un cuaderno de bocetos
+  actions:
+  - id: creativity.sketching.sketchbook
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Get a sketchbook and pencil
+      ru:
+        summary: Купить скетчбук и карандаш
+      es:
+        summary: Conseguir un cuaderno de bocetos y un lápiz
+  - id: creativity.sketching.sketch
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Do a 5-minute sketch
+      ru:
+        summary: Сделать набросок за 5 минут
+      es:
+        summary: Hacer un boceto de 5 minutos
+  - id: creativity.sketching.exercise
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do a drawing exercise
+      ru:
+        summary: Выполнить упражнение по рисованию
+      es:
+        summary: Hacer un ejercicio de dibujo
+  - id: creativity.sketching.outside
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Sketch something outdoors
+      ru:
+        summary: Нарисовать что-то на улице
+      es:
+        summary: Dibujar algo al aire libre
+  - id: creativity.sketching.fill
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Finish my sketchbook
+      ru:
+        summary: Заполнить скетчбук до конца
+      es:
+        summary: Terminar mi cuaderno de bocetos
+- id: creativity.writing
+  value_keys:
+  - creativity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Write creatively
+      min: 100 words a day
+      mid: 300 words a day
+      max: Finish a short story
+    ru:
+      title: Заниматься творческим письмом
+      min: 100 слов в день
+      mid: 300 слов в день
+      max: Закончить рассказ
+    es:
+      title: Escribir de forma creativa
+      min: 100 palabras al día
+      mid: 300 palabras al día
+      max: Terminar un relato corto
+  actions:
+  - id: creativity.writing.hundred
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write 100 words
+      ru:
+        summary: Написать 100 слов
+      es:
+        summary: Escribir 100 palabras
+  - id: creativity.writing.prompts
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Collect writing prompts
+      ru:
+        summary: Собрать темы для письма
+      es:
+        summary: Reunir ideas para escribir
+  - id: creativity.writing.three-hundred
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 25
+    i18n:
+      en:
+        summary: Write 300 words
+      ru:
+        summary: Написать 300 слов
+      es:
+        summary: Escribir 300 palabras
+  - id: creativity.writing.edit
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Edit something I wrote
+      ru:
+        summary: Отредактировать написанное
+      es:
+        summary: Editar algo que he escrito
+  - id: creativity.writing.story
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Finish a short story
+      ru:
+        summary: Закончить рассказ
+      es:
+        summary: Terminar un relato corto
+- id: creativity.music
+  value_keys:
+  - creativity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Play or make music
+      min: 10 minutes of practice a day
+      mid: Learn a full song
+      max: Play for friends
+    ru:
+      title: Играть или сочинять музыку
+      min: 10 минут практики в день
+      mid: Выучить целую песню
+      max: Сыграть для друзей
+    es:
+      title: Tocar o hacer música
+      min: 10 minutos de práctica al día
+      mid: Aprender una canción entera
+      max: Tocar para mis amigos
+  actions:
+  - id: creativity.music.instrument
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Choose an instrument and a beginner resource
+      ru:
+        summary: Выбрать инструмент и материал для начинающих
+      es:
+        summary: Elegir un instrumento y un recurso para principiantes
+  - id: creativity.music.practice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Practise for 10 minutes
+      ru:
+        summary: Позаниматься 10 минут
+      es:
+        summary: Practicar 10 minutos
+  - id: creativity.music.song
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Practise my song
+      ru:
+        summary: Разучивать свою песню
+      es:
+        summary: Practicar mi canción
+  - id: creativity.music.record
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Record myself to hear progress
+      ru:
+        summary: Записать себя, чтобы услышать прогресс
+      es:
+        summary: Grabarme para oír mi progreso
+  - id: creativity.music.friends
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Play a song for friends
+      ru:
+        summary: Сыграть песню друзьям
+      es:
+        summary: Tocar una canción para mis amigos
+- id: creativity.idea-journal
+  value_keys:
+  - creativity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Capture my ideas
+      min: Write down every idea
+      mid: Review ideas weekly
+      max: Turn one idea into a project each month
+    ru:
+      title: Записывать свои идеи
+      min: Записывать каждую идею
+      mid: Пересматривать идеи раз в неделю
+      max: Каждый месяц превращать одну идею в проект
+    es:
+      title: Recoger mis ideas
+      min: Apuntar cada idea
+      mid: Revisar las ideas cada semana
+      max: Convertir una idea en proyecto cada mes
+  actions:
+  - id: creativity.idea-journal.capture
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Write down an idea as soon as it comes
+      ru:
+        summary: Записать идею, как только она пришла
+      es:
+        summary: Apuntar una idea en cuanto surja
+  - id: creativity.idea-journal.place
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Pick one place to collect ideas
+      ru:
+        summary: Выбрать одно место для идей
+      es:
+        summary: Elegir un lugar para reunir ideas
+  - id: creativity.idea-journal.review
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review my ideas
+      ru:
+        summary: Пересмотреть свои идеи
+      es:
+        summary: Revisar mis ideas
+  - id: creativity.idea-journal.combine
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Combine two ideas into a new one
+      ru:
+        summary: Соединить две идеи в новую
+      es:
+        summary: Combinar dos ideas en una nueva
+  - id: creativity.idea-journal.project
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Start a project from one idea
+      ru:
+        summary: Начать проект по одной идее
+      es:
+        summary: Empezar un proyecto a partir de una idea
+- id: creativity.photography
+  value_keys:
+  - creativity
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Take better photos
+      min: One intentional photo a day
+      mid: A weekly photo walk
+      max: Make a small photo album or exhibition
+    ru:
+      title: Делать более удачные фото
+      min: Одно продуманное фото в день
+      mid: Фотопрогулка раз в неделю
+      max: Собрать небольшой фотоальбом или выставку
+    es:
+      title: Hacer mejores fotos
+      min: Una foto pensada al día
+      mid: Un paseo fotográfico semanal
+      max: Hacer un pequeño álbum o exposición
+  actions:
+  - id: creativity.photography.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Take one intentional photo
+      ru:
+        summary: Сделать одно продуманное фото
+      es:
+        summary: Hacer una foto pensada
+  - id: creativity.photography.basics
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn the basics of composition
+      ru:
+        summary: Изучить основы композиции
+      es:
+        summary: Aprender lo básico de la composición
+  - id: creativity.photography.walk
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Go on a photo walk
+      ru:
+        summary: Сходить на фотопрогулку
+      es:
+        summary: Hacer un paseo fotográfico
+  - id: creativity.photography.edit
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Edit my best photos of the week
+      ru:
+        summary: Обработать лучшие фото недели
+      es:
+        summary: Editar mis mejores fotos de la semana
+  - id: creativity.photography.album
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Make a photo album of my best shots
+      ru:
+        summary: Собрать альбом из лучших снимков
+      es:
+        summary: Hacer un álbum con mis mejores fotos
+- id: creativity.cook-creatively
+  value_keys:
+  - creativity
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Be creative in the kitchen
+      min: Try a new recipe each month
+      mid: Each week
+      max: Invent my own recipe
+    ru:
+      title: Творить на кухне
+      min: Новый рецепт каждый месяц
+      mid: Каждую неделю
+      max: Придумать свой рецепт
+    es:
+      title: Ser creativo en la cocina
+      min: Probar una receta nueva al mes
+      mid: Cada semana
+      max: Inventar mi propia receta
+  actions:
+  - id: creativity.cook-creatively.monthly
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Cook a new recipe
+      ru:
+        summary: Приготовить новый рецепт
+      es:
+        summary: Cocinar una receta nueva
+  - id: creativity.cook-creatively.spice
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Buy a spice or ingredient I've never used
+      ru:
+        summary: Купить незнакомую специю или продукт
+      es:
+        summary: Comprar una especia o ingrediente que nunca he usado
+  - id: creativity.cook-creatively.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Try a new recipe this week
+      ru:
+        summary: Попробовать новый рецепт на этой неделе
+      es:
+        summary: Probar una receta nueva esta semana
+  - id: creativity.cook-creatively.fridge
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Cook something from what's in the fridge
+      ru:
+        summary: Приготовить что-то из того, что есть в холодильнике
+      es:
+        summary: Cocinar algo con lo que hay en la nevera
+  - id: creativity.cook-creatively.invent
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Invent and write down my own recipe
+      ru:
+        summary: Придумать и записать свой рецепт
+      es:
+        summary: Inventar y apuntar mi propia receta
+- id: creativity.creative-project
+  value_keys:
+  - creativity
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Finish a creative project
+      min: Pick a project and define "done"
+      mid: Work on it every week
+      max: Finish it and share it
+    ru:
+      title: Завершить творческий проект
+      min: Выбрать проект и определить, что значит «готово»
+      mid: Работать над ним каждую неделю
+      max: Закончить и показать другим
+    es:
+      title: Terminar un proyecto creativo
+      min: Elegir un proyecto y definir cuándo estará «hecho»
+      mid: Trabajar en él cada semana
+      max: Terminarlo y compartirlo
+  actions:
+  - id: creativity.creative-project.pick
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose one creative project
+      ru:
+        summary: Выбрать один творческий проект
+      es:
+        summary: Elegir un proyecto creativo
+  - id: creativity.creative-project.define
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write what "finished" looks like
+      ru:
+        summary: Записать, как выглядит готовый результат
+      es:
+        summary: Escribir cómo será el resultado terminado
+  - id: creativity.creative-project.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Work on my creative project
+      ru:
+        summary: Поработать над творческим проектом
+      es:
+        summary: Trabajar en mi proyecto creativo
+  - id: creativity.creative-project.milestones
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Break the project into small steps
+      ru:
+        summary: Разбить проект на маленькие шаги
+      es:
+        summary: Dividir el proyecto en pasos pequeños
+  - id: creativity.creative-project.share
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Finish and share my project
+      ru:
+        summary: Завершить проект и показать его
+      es:
+        summary: Terminar y compartir mi proyecto
+- id: creativity.creative-thinking
+  value_keys:
+  - creativity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Think more creatively at work
+      min: Suggest one new idea a week
+      mid: Brainstorm before solving problems
+      max: Lead a creative session with my team
+    ru:
+      title: Мыслить более творчески на работе
+      min: Предлагать одну новую идею в неделю
+      mid: Проводить мозговой штурм перед решением задач
+      max: Провести творческую сессию с командой
+    es:
+      title: Pensar de forma más creativa en el trabajo
+      min: Proponer una idea nueva a la semana
+      mid: Hacer lluvia de ideas antes de resolver problemas
+      max: Dirigir una sesión creativa con mi equipo
+  actions:
+  - id: creativity.creative-thinking.suggest
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Suggest one new idea at work
+      ru:
+        summary: Предложить одну новую идею на работе
+      es:
+        summary: Proponer una idea nueva en el trabajo
+  - id: creativity.creative-thinking.ten-ideas
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write ten ideas for one problem
+      ru:
+        summary: Записать десять идей для одной задачи
+      es:
+        summary: Escribir diez ideas para un problema
+  - id: creativity.creative-thinking.brainstorm
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Brainstorm options before choosing
+      ru:
+        summary: Перебрать варианты, прежде чем выбрать
+      es:
+        summary: Hacer una lluvia de ideas antes de elegir
+  - id: creativity.creative-thinking.different
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Solve a routine task a new way
+      ru:
+        summary: Решить привычную задачу по-новому
+      es:
+        summary: Resolver una tarea rutinaria de otra forma
+  - id: creativity.creative-thinking.session
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Lead a creative session with my team
+      ru:
+        summary: Провести творческую сессию с командой
+      es:
+        summary: Dirigir una sesión creativa con mi equipo
+- id: creativity.inspiration
+  value_keys:
+  - creativity
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Feed my inspiration
+      min: Save one inspiring thing a day
+      mid: A weekly "artist date" alone
+      max: Attend a creative event each month
+    ru:
+      title: Подпитывать вдохновение
+      min: Сохранять одну вдохновляющую вещь в день
+      mid: Еженедельное «свидание с художником» наедине с собой
+      max: Посещать творческое событие раз в месяц
+    es:
+      title: Alimentar mi inspiración
+      min: Guardar algo inspirador cada día
+      mid: Una «cita con el artista» semanal a solas
+      max: Ir a un evento creativo cada mes
+  actions:
+  - id: creativity.inspiration.save
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Save something that inspires me
+      ru:
+        summary: Сохранить то, что вдохновляет
+      es:
+        summary: Guardar algo que me inspire
+  - id: creativity.inspiration.board
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Make an inspiration board
+      ru:
+        summary: Сделать доску вдохновения
+      es:
+        summary: Hacer un tablero de inspiración
+  - id: creativity.inspiration.artist-date
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour alone doing something inspiring
+      ru:
+        summary: Провести час наедине с собой за вдохновляющим занятием
+      es:
+        summary: Pasar una hora a solas haciendo algo inspirador
+  - id: creativity.inspiration.new-route
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Take a new route and notice details
+      ru:
+        summary: Пройти новым маршрутом и замечать детали
+      es:
+        summary: Ir por un camino nuevo fijándome en los detalles
+  - id: creativity.inspiration.event
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go to a concert, show or exhibition
+      ru:
+        summary: Сходить на концерт, спектакль или выставку
+      es:
+        summary: Ir a un concierto, espectáculo o exposición
