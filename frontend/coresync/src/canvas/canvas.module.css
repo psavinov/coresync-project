@@ -79,6 +79,34 @@
   color: var(--cs-text-muted);
 }
 
+/* Suggestions (I-03.12, I-03.13): goal ideas in the goal editor, action ideas on the targets ladder. */
+.idea-list {
+  max-height: 18rem;
+  overflow-y: auto;
+}
+
+.idea {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cs-space-1);
+  border-top: 1px solid var(--cs-border);
+}
+
+.idea-pick {
+  flex: 1;
+  min-height: 44px;
+  padding: var(--cs-space-1) var(--cs-space-2);
+  border: 0;
+  background: none;
+  color: var(--cs-text);
+  text-align: start;
+}
+
+.idea-pick:hover,
+.idea-pick[aria-pressed="true"] {
+  background: var(--cs-surface-2);
+}
+
 /* Print (I-02.15): the scrolling canvas becomes normal flow so every page prints, without the photo overlay. */
 @media print {
   .canvas {

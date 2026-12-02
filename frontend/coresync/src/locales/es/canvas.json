@@ -272,5 +272,14 @@
     "back": "Volver a los valores",
     "close": "Cerrar mapa",
     "close_hint": "Cerrar el mapa (Esc)"
+  },
+  "suggest": {
+    "goal": {
+      "toggle": "¿Necesitas inspiración?",
+      "intro": "Elige una idea para rellenar el formulario. Puedes cambiar lo que quieras antes de guardar.",
+      "range": "De «{{min}}» a «{{max}}»"
+    },
+    "not_relevant_for": "No me sirve: {{title}}",
+    "show_more": "Mostrar más"
   }
 }

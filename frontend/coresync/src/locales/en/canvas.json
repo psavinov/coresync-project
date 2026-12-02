@@ -265,5 +265,14 @@
     "back": "Back to values",
     "close": "Close map",
     "close_hint": "Close the map (Esc)"
+  },
+  "suggest": {
+    "goal": {
+      "toggle": "Need inspiration?",
+      "intro": "Pick an idea to fill in the form. You can change anything before saving.",
+      "range": "From “{{min}}” to “{{max}}”"
+    },
+    "not_relevant_for": "Not relevant: {{title}}",
+    "show_more": "Show more"
   }
 }

@@ -16,6 +16,9 @@ import FieldHelp from "../components/common/FieldHelp";
 import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/FormErrors";
 import { useTranslation } from "react-i18next";
 import Icon from '../components/common/Icon';
+import GoalInspiration, { goalDraftFrom } from './GoalInspiration';
+import { activeLanguage } from '../i18n';
+import { sendSuggestionEvents } from '../util/api/suggestions.api';
 
 function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSelectedGoal, updateGoal, parentGoalId, initialSection = 'details'}) {
   const { profile } = useAuth();
@@ -39,6 +42,20 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
   const [min, setMin] = useState(selectedGoal?.min || "");
   const [max, setMax] = useState(selectedGoal?.max || "");
   const [mid, setMid] = useState(selectedGoal?.mid || "");
+  // I-03.12: the suggestion the user started from; kept even if they reword it (plans/03 §3.6).
+  const [templateId, setTemplateId] = useState(null);
+
+  const applySuggestion = (suggestion) => {
+    const draft = goalDraftFrom(suggestion);
+    setTemplateId(draft.template_id);
+    setTitle(draft.title);
+    setMin(draft.min);
+    setMid(draft.mid);
+    setMax(draft.max);
+    setWeight(draft.weight);
+    setHasDeadline(!!draft.deadline);
+    if (draft.deadline) setDeadline(draft.deadline);
+  };
 
   const handleSave = () => {
     if (!validation.validate()) {
@@ -65,6 +82,9 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
     if (parentGoalId) {
       goalObject.parent_goal_id = parentGoalId;
     }
+    if (templateId && !selectedGoal) {
+      goalObject.template_id = templateId;
+    }
 
     if (selectedGoal) {
       updateGoal(
@@ -85,6 +105,10 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
     addGoal(
       profile._id, goalObject, profile.token,
       (response) => {
+        if (templateId) {
+          sendSuggestionEvents(profile._id, profile.token,
+            [{ kind: 'goal', event: 'accepted', template_id: templateId, lang: activeLanguage() }]);
+        }
         setSelectedGoal(response);
         setLoading(false);
         setOpen(false);
@@ -151,6 +175,9 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
               variant="pills"
             >
               <Tab eventKey="details" title={t('goal.editor.tab_details')}>
+               {!selectedGoal && value?._id && (
+                 <GoalInspiration valueId={value._id} pickedId={templateId} onPick={applySuggestion} />
+               )}
                <Row className="my-2">
                 <Col className="text-justify">
                     <Form.Label htmlFor="customTitle">{t('goal.editor.field')}</Form.Label>
