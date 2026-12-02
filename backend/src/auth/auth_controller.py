@@ -19,6 +19,7 @@ from decorator.returns_json import returns_json
 from util.age import age_range_for
 from util.bot_protection import new_challenge
 from util.http import error, json_body
+from util.logging_setup import security_event
 from util.rate_limit import FailureThrottle, rate_limit
 from util.users import find_user_by_email, normalize_email
 
@@ -96,6 +97,7 @@ def login():
     account = normalize_email(credentials.username)
     retry_after = LOGIN_ACCOUNT_THROTTLE.check(account)
     if retry_after:   # same body as the per-IP limit
+        security_event("login_throttled", level=logging.WARNING, method="password")
         body, status = error(429, "Too many requests, please try again later.", code="RATE_LIMITED")
         return body, status, {"Retry-After": str(retry_after)}
 
@@ -104,9 +106,12 @@ def login():
     password_ok = bcrypt.checkpw(credentials.password.encode("utf-8"), (hashed or _DUMMY_HASH).encode("utf-8"))
     if user is None or not hashed or not password_ok:
         LOGIN_ACCOUNT_THROTTLE.failed(account)
+        security_event("login_failed", (user or {}).get("_id"), level=logging.WARNING, method="password",
+                       reason="unknown_user" if user is None else ("no_password" if not hashed else "wrong_password"))
         return error(401, "Invalid credentials.", code="INVALID_CREDENTIALS")
 
     LOGIN_ACCOUNT_THROTTLE.succeeded(account)
+    security_event("login_succeeded", user["_id"], method="password")
 
     track("user_logged_in", {"method": "password"}, user_id=user["_id"], locale=user.get("language"))
     return session_response(user)
@@ -167,6 +172,7 @@ def google():
     try:
         google_user = id_token.verify_oauth2_token(credential, google_requests.Request(), current_app.config["google_client_id"])
     except ValueError:
+        security_event("login_failed", level=logging.WARNING, method="google", reason="invalid_credential")
         return error(401, "Invalid Google credential.", code="INVALID_GOOGLE_CREDENTIAL")
 
     if not google_user.get("email_verified"):
@@ -188,6 +194,7 @@ def google():
 
     get_db().users.update_one({"_id": user["_id"]}, update)
     track("user_logged_in", {"method": "google"}, user_id=user["_id"], locale=user.get("language"))
+    security_event("login_succeeded", user["_id"], method="google")
     return session_response(get_db().users.find_one({"_id": user["_id"]}))
 
 

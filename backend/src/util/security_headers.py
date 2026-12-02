@@ -24,6 +24,9 @@ def init_security_headers(app):
     def add_security_headers(response):
         for name, value in STATIC_HEADERS.items():
             response.headers.setdefault(name, value)
+        # B-021/ASVS V14.3.2: API data is personal; browsers and proxies must not store it unless a route says
+        # otherwise (suggestions: public catalogue; SSE: no-cache; static files: Flask's own caching headers).
+        response.headers.setdefault("Cache-Control", "no-store")
         if request.is_secure and not app.config.get("dev_mode"):
             response.headers.setdefault("Strict-Transport-Security", HSTS_VALUE)
         return response
