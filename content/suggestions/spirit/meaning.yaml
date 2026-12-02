@@ -1,5 +1,5 @@
 # Value template: Meaning (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: meaning
   category: spirit
@@ -29,4 +29,761 @@ value:
       - significado
       - valores
       - rumbo
-goals: []
+goals:
+- id: meaning.why-statement
+  value_keys:
+  - meaning
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Put into words what gives my life meaning
+      min: Answer three questions
+      mid: Write one paragraph
+      max: Share it with someone close
+    ru:
+      title: Сформулировать, что придаёт смысл моей жизни
+      min: Ответить на три вопроса
+      mid: Написать один абзац
+      max: Поделиться с близким
+    es:
+      title: Poner en palabras lo que da sentido a mi vida
+      min: Responder tres preguntas
+      mid: Escribir un párrafo
+      max: Compartirlo con alguien cercano
+  actions:
+  - id: meaning.why-statement.three-questions
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: 'Answer: what moves me, what I''m good at, who I want to help'
+      ru:
+        summary: 'Ответить: что меня трогает, в чём я силён, кому хочу помогать'
+      es:
+        summary: 'Responder: qué me conmueve, en qué soy bueno, a quién quiero ayudar'
+  - id: meaning.why-statement.best-moments
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List your five most meaningful moments
+      ru:
+        summary: Перечислить пять самых значимых моментов
+      es:
+        summary: Anotar tus cinco momentos más significativos
+  - id: meaning.why-statement.paragraph
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write one paragraph on what gives you meaning
+      ru:
+        summary: Написать абзац о том, что даёт смысл
+      es:
+        summary: Escribir un párrafo sobre lo que te da sentido
+  - id: meaning.why-statement.revisit
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Reread and refine it
+      ru:
+        summary: Перечитать и уточнить
+      es:
+        summary: Releerlo y mejorarlo
+  - id: meaning.why-statement.share
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share it with someone you trust
+      ru:
+        summary: Поделиться с человеком, которому доверяете
+      es:
+        summary: Compartirlo con alguien de confianza
+- id: meaning.legacy
+  value_keys:
+  - meaning
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  - relationship
+  i18n:
+    en:
+      title: Think about the legacy I want to leave
+      min: Write what I want to be remembered for
+      mid: One action towards it each month
+      max: A project that will outlast me
+    ru:
+      title: Подумать о том, что хочу оставить после себя
+      min: Записать, каким хочу запомниться
+      mid: Одно действие в этом направлении ежемесячно
+      max: Проект, который переживёт меня
+    es:
+      title: Pensar en el legado que quiero dejar
+      min: Escribir por qué quiero ser recordado
+      mid: Un paso hacia ello cada mes
+      max: Un proyecto que me sobreviva
+  actions:
+  - id: meaning.legacy.eulogy
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a short description of the life you hope to have lived
+      ru:
+        summary: Кратко описать жизнь, которую хотите прожить
+      es:
+        summary: Escribir una breve descripción de la vida que esperas haber vivido
+  - id: meaning.legacy.values-list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Name three values you want to pass on
+      ru:
+        summary: Назвать три ценности, которые хотите передать
+      es:
+        summary: Nombrar tres valores que quieres transmitir
+  - id: meaning.legacy.monthly-step
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Take one action that builds that legacy
+      ru:
+        summary: Сделать одно действие, которое строит наследие
+      es:
+        summary: Dar un paso que construya ese legado
+  - id: meaning.legacy.letter
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write a letter to someone younger in your family
+      ru:
+        summary: Написать письмо младшему члену семьи
+      es:
+        summary: Escribir una carta a alguien más joven de tu familia
+  - id: meaning.legacy.lasting-project
+    target_level: max
+    i18n:
+      en:
+        summary: Start a project that will benefit others for years
+      ru:
+        summary: Начать проект, который будет годами полезен людям
+      es:
+        summary: Empezar un proyecto que beneficie a otros durante años
+- id: meaning.family-history
+  value_keys:
+  - meaning
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Record my family's story
+      min: Talk to one older relative
+      mid: Record their stories
+      max: A family history to share
+    ru:
+      title: Записать историю своей семьи
+      min: Поговорить с одним старшим родственником
+      mid: Записать их рассказы
+      max: История семьи, которой можно поделиться
+    es:
+      title: Recoger la historia de mi familia
+      min: Hablar con un familiar mayor
+      mid: Grabar sus historias
+      max: Una historia familiar para compartir
+  actions:
+  - id: meaning.family-history.list-questions
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write questions to ask older relatives
+      ru:
+        summary: Составить вопросы для старших родственников
+      es:
+        summary: Escribir preguntas para tus familiares mayores
+  - id: meaning.family-history.call-relative
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Call a relative and ask about the past
+      ru:
+        summary: Позвонить родственнику и расспросить о прошлом
+      es:
+        summary: Llamar a un familiar y preguntar por el pasado
+  - id: meaning.family-history.record
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Record a conversation with permission
+      ru:
+        summary: Записать разговор с разрешения
+      es:
+        summary: Grabar una conversación con permiso
+  - id: meaning.family-history.photos
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Scan and label old family photos
+      ru:
+        summary: Отсканировать и подписать старые фото
+      es:
+        summary: Escanear y etiquetar fotos familiares antiguas
+  - id: meaning.family-history.compile
+    target_level: max
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Put the stories together and share them with family
+      ru:
+        summary: Собрать истории и поделиться с семьёй
+      es:
+        summary: Reunir las historias y compartirlas con la familia
+- id: meaning.meaningful-moments
+  value_keys:
+  - meaning
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Notice meaningful moments every day
+      min: Once a week
+      mid: Most days
+      max: Every day
+    ru:
+      title: Замечать значимые моменты каждый день
+      min: Раз в неделю
+      mid: Почти каждый день
+      max: Каждый день
+    es:
+      title: Notar los momentos significativos cada día
+      min: Una vez por semana
+      mid: Casi todos los días
+      max: Cada día
+  actions:
+  - id: meaning.meaningful-moments.weekly-moment
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write about one meaningful moment
+      ru:
+        summary: Описать один значимый момент
+      es:
+        summary: Escribir sobre un momento significativo
+  - id: meaning.meaningful-moments.ask-family
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: 'Ask at dinner: what mattered most today?'
+      ru:
+        summary: 'Спросить за ужином: что сегодня было важнее всего?'
+      es:
+        summary: 'Preguntar en la cena: ¿qué fue lo más importante hoy?'
+  - id: meaning.meaningful-moments.phone-photo
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Take one photo of a moment that mattered
+      ru:
+        summary: Сделать фото важного момента
+      es:
+        summary: Hacer una foto de un momento importante
+  - id: meaning.meaningful-moments.daily-note
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write one line about meaning each day
+      ru:
+        summary: Каждый день записывать строку о смысле
+      es:
+        summary: Escribir cada día una línea sobre lo que tuvo sentido
+  - id: meaning.meaningful-moments.monthly-reread
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Reread your notes at month's end
+      ru:
+        summary: Перечитывать записи в конце месяца
+      es:
+        summary: Releer tus notas a fin de mes
+- id: meaning.volunteer-cause
+  value_keys:
+  - meaning
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Give time to a cause I care about
+      min: Once a quarter
+      mid: Once a month
+      max: Every week
+    ru:
+      title: Отдавать время важному для меня делу
+      min: Раз в квартал
+      mid: Раз в месяц
+      max: Каждую неделю
+    es:
+      title: Dedicar tiempo a una causa que me importa
+      min: Una vez por trimestre
+      mid: Una vez al mes
+      max: Cada semana
+  actions:
+  - id: meaning.volunteer-cause.choose-cause
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose a cause close to your heart
+      ru:
+        summary: Выбрать дело, близкое сердцу
+      es:
+        summary: Elegir una causa cercana a tu corazón
+  - id: meaning.volunteer-cause.find-org
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a local group working on it
+      ru:
+        summary: Найти местную организацию, которая этим занимается
+      es:
+        summary: Buscar un grupo local que trabaje en ella
+  - id: meaning.volunteer-cause.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer once a month
+      ru:
+        summary: Помогать раз в месяц
+      es:
+        summary: Hacer voluntariado una vez al mes
+  - id: meaning.volunteer-cause.bring-friend
+    target_level: mid
+    i18n:
+      en:
+        summary: Bring a friend along
+      ru:
+        summary: Взять с собой друга
+      es:
+        summary: Llevar a un amigo
+  - id: meaning.volunteer-cause.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer every week
+      ru:
+        summary: Помогать каждую неделю
+      es:
+        summary: Hacer voluntariado cada semana
+- id: meaning.hard-times-meaning
+  value_keys:
+  - meaning
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Find meaning in difficult experiences
+      min: Write about one hard time
+      mid: Name what it taught me
+      max: Use it to help others
+    ru:
+      title: Находить смысл в трудном опыте
+      min: Написать об одном трудном периоде
+      mid: Назвать, чему он научил
+      max: Использовать это, чтобы помогать другим
+    es:
+      title: Encontrar sentido en las experiencias difíciles
+      min: Escribir sobre una época difícil
+      mid: Nombrar lo que me enseñó
+      max: Usarlo para ayudar a otros
+  actions:
+  - id: meaning.hard-times-meaning.write-it
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write about a hard time you came through
+      ru:
+        summary: Написать о трудном периоде, который вы пережили
+      es:
+        summary: Escribir sobre una época difícil que superaste
+  - id: meaning.hard-times-meaning.lessons
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List what it taught you
+      ru:
+        summary: Перечислить, чему он вас научил
+      es:
+        summary: Anotar lo que te enseñó
+  - id: meaning.hard-times-meaning.strengths-found
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Name a strength you found in yourself
+      ru:
+        summary: Назвать силу, которую вы в себе открыли
+      es:
+        summary: Nombrar una fortaleza que descubriste en ti
+  - id: meaning.hard-times-meaning.help-someone
+    target_level: max
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Support someone going through something similar
+      ru:
+        summary: Поддержать человека в похожей ситуации
+      es:
+        summary: Apoyar a alguien que pasa por algo parecido
+  - id: meaning.hard-times-meaning.get-support
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: If a loss still weighs heavily, talk to a counsellor
+      ru:
+        summary: Если утрата всё ещё тяжела, обратиться к психологу
+      es:
+        summary: Si una pérdida aún pesa mucho, hablar con un psicólogo
+- id: meaning.philosophy-reading
+  value_keys:
+  - meaning
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Read the great thinkers on a good life
+      min: One short book
+      mid: Three books this year
+      max: Discuss them in a group
+    ru:
+      title: Читать великих мыслителей о хорошей жизни
+      min: Одна небольшая книга
+      mid: Три книги за год
+      max: Обсуждать их в группе
+    es:
+      title: Leer a los grandes pensadores sobre la buena vida
+      min: Un libro breve
+      mid: Tres libros este año
+      max: Comentarlos en grupo
+  actions:
+  - id: meaning.philosophy-reading.pick-thinker
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: 'Choose a thinker: Seneca, Frankl, Aurelius or another'
+      ru:
+        summary: 'Выбрать мыслителя: Сенека, Франкл, Марк Аврелий или другой'
+      es:
+        summary: 'Elegir un pensador: Séneca, Frankl, Marco Aurelio u otro'
+  - id: meaning.philosophy-reading.weekly-read
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read for 30 minutes
+      ru:
+        summary: Читать 30 минут
+      es:
+        summary: Leer 30 minutos
+  - id: meaning.philosophy-reading.note-ideas
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down one idea to live by
+      ru:
+        summary: Записать одну идею для жизни
+      es:
+        summary: Anotar una idea para vivir
+  - id: meaning.philosophy-reading.three-books
+    target_level: mid
+    i18n:
+      en:
+        summary: Finish three books this year
+      ru:
+        summary: Прочитать три книги за год
+      es:
+        summary: Terminar tres libros este año
+  - id: meaning.philosophy-reading.discussion
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join or start a discussion group
+      ru:
+        summary: Присоединиться к дискуссионной группе или создать её
+      es:
+        summary: Unirte a un grupo de debate o crear uno
+- id: meaning.align-time
+  value_keys:
+  - meaning
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Spend my time on what matters
+      min: Track my time for a week
+      mid: Cut one low-value activity
+      max: Most hours match my values
+    ru:
+      title: Тратить время на важное
+      min: Неделю отслеживать своё время
+      mid: Убрать одно малоценное занятие
+      max: Большая часть времени соответствует ценностям
+    es:
+      title: Dedicar mi tiempo a lo que importa
+      min: Registrar mi tiempo una semana
+      mid: Eliminar una actividad de poco valor
+      max: La mayoría de mis horas coinciden con mis valores
+  actions:
+  - id: meaning.align-time.track-week
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Log how you spend your time each day
+      ru:
+        summary: Записывать, на что уходит время
+      es:
+        summary: Anotar cada día en qué empleas el tiempo
+  - id: meaning.align-time.compare
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Compare the log with what matters to you
+      ru:
+        summary: Сравнить записи с тем, что для вас важно
+      es:
+        summary: Comparar el registro con lo que te importa
+  - id: meaning.align-time.cut-one
+    target_level: mid
+    i18n:
+      en:
+        summary: Drop one activity that doesn't fit
+      ru:
+        summary: Отказаться от одного неподходящего занятия
+      es:
+        summary: Dejar una actividad que no encaja
+  - id: meaning.align-time.add-one
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Add an hour for something meaningful
+      ru:
+        summary: Добавить час на что-то значимое
+      es:
+        summary: Añadir una hora a algo significativo
+  - id: meaning.align-time.monthly-check
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Repeat the time check each month
+      ru:
+        summary: Повторять проверку каждый месяц
+      es:
+        summary: Repetir la revisión cada mes
+- id: meaning.mentor-young
+  value_keys:
+  - meaning
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Mentor a young person
+      min: Find a programme
+      mid: Meet monthly
+      max: A year of mentoring
+    ru:
+      title: Стать наставником для молодого человека
+      min: Найти программу
+      mid: Встречаться ежемесячно
+      max: Год наставничества
+    es:
+      title: Ser mentor de una persona joven
+      min: Encontrar un programa
+      mid: Reunirnos cada mes
+      max: Un año de mentoría
+  actions:
+  - id: meaning.mentor-young.find-programme
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a mentoring programme near you
+      ru:
+        summary: Найти программу наставничества рядом
+      es:
+        summary: Buscar un programa de mentoría cerca de ti
+  - id: meaning.mentor-young.apply
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Apply and complete any checks
+      ru:
+        summary: Подать заявку и пройти проверки
+      es:
+        summary: Inscribirte y completar los trámites
+  - id: meaning.mentor-young.monthly-meet
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Meet your mentee each month
+      ru:
+        summary: Встречаться с подопечным каждый месяц
+      es:
+        summary: Reunirte con tu mentorado cada mes
+  - id: meaning.mentor-young.listen-more
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask questions more than you give advice
+      ru:
+        summary: Больше спрашивать, чем советовать
+      es:
+        summary: Preguntar más que aconsejar
+  - id: meaning.mentor-young.year-review
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Look back together on the year
+      ru:
+        summary: Вместе подвести итоги года
+      es:
+        summary: Repasar juntos el año
+- id: meaning.write-letters
+  value_keys:
+  - meaning
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Write letters to people who shaped me
+      min: One letter this year
+      mid: One every quarter
+      max: One every month
+    ru:
+      title: Писать письма людям, которые на меня повлияли
+      min: Одно письмо в этом году
+      mid: Одно в квартал
+      max: Одно в месяц
+    es:
+      title: Escribir cartas a quienes me marcaron
+      min: Una carta este año
+      mid: Una cada trimestre
+      max: Una cada mes
+  actions:
+  - id: meaning.write-letters.list-people
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List people who shaped your life
+      ru:
+        summary: Перечислить людей, повлиявших на вашу жизнь
+      es:
+        summary: Anotar personas que marcaron tu vida
+  - id: meaning.write-letters.first-letter
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write a letter of thanks to one of them
+      ru:
+        summary: Написать благодарственное письмо одному из них
+      es:
+        summary: Escribir una carta de agradecimiento a una de ellas
+  - id: meaning.write-letters.quarterly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write another letter
+      ru:
+        summary: Написать ещё одно письмо
+      es:
+        summary: Escribir otra carta
+  - id: meaning.write-letters.deliver
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read it aloud to them if you can
+      ru:
+        summary: Прочитать письмо вслух адресату, если возможно
+      es:
+        summary: Leérsela en voz alta si puedes
+  - id: meaning.write-letters.monthly
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write one letter every month
+      ru:
+        summary: Писать по письму каждый месяц
+      es:
+        summary: Escribir una carta cada mes

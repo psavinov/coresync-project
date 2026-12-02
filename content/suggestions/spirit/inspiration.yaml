@@ -1,5 +1,5 @@
 # Value template: Inspiration (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: inspiration
   category: spirit
@@ -29,4 +29,775 @@ value:
       - creatividad
       - ideas
       - referentes
-goals: []
+goals:
+- id: inspiration.inspiring-reading
+  value_keys:
+  - inspiration
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - learning
+  - habit
+  i18n:
+    en:
+      title: Read things that inspire me
+      min: One inspiring piece a week
+      mid: A biography each quarter
+      max: An inspiring book each month
+    ru:
+      title: Читать вдохновляющее
+      min: Один вдохновляющий текст в неделю
+      mid: Биография раз в квартал
+      max: Вдохновляющая книга каждый месяц
+    es:
+      title: Leer cosas que me inspiran
+      min: Un texto inspirador por semana
+      mid: Una biografía cada trimestre
+      max: Un libro inspirador cada mes
+  actions:
+  - id: inspiration.inspiring-reading.weekly-article
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Read an inspiring story or article
+      ru:
+        summary: Прочитать вдохновляющую историю или статью
+      es:
+        summary: Leer una historia o artículo inspirador
+  - id: inspiration.inspiring-reading.quote-board
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Collect quotes that move you
+      ru:
+        summary: Собирать цитаты, которые трогают
+      es:
+        summary: Coleccionar frases que te emocionan
+  - id: inspiration.inspiring-reading.biography
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read part of a biography of someone you admire
+      ru:
+        summary: Читать биографию человека, которым восхищаетесь
+      es:
+        summary: Leer parte de la biografía de alguien que admiras
+  - id: inspiration.inspiring-reading.note-lesson
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write one lesson from what you read
+      ru:
+        summary: Записать один урок из прочитанного
+      es:
+        summary: Anotar una lección de lo que leíste
+  - id: inspiration.inspiring-reading.monthly-book
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Finish one inspiring book a month
+      ru:
+        summary: Дочитывать одну вдохновляющую книгу в месяц
+      es:
+        summary: Terminar un libro inspirador al mes
+- id: inspiration.creative-input
+  value_keys:
+  - inspiration
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Feed my creativity with new experiences
+      min: One new experience a month
+      mid: Two a month
+      max: One every week
+    ru:
+      title: Подпитывать творчество новыми впечатлениями
+      min: Одно новое впечатление в месяц
+      mid: Два в месяц
+      max: Одно каждую неделю
+    es:
+      title: Alimentar mi creatividad con experiencias nuevas
+      min: Una experiencia nueva al mes
+      mid: Dos al mes
+      max: Una cada semana
+  actions:
+  - id: inspiration.creative-input.museum
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Visit a museum or gallery
+      ru:
+        summary: Сходить в музей или галерею
+      es:
+        summary: Visitar un museo o una galería
+  - id: inspiration.creative-input.new-route
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a new route through your city
+      ru:
+        summary: Пройти новым маршрутом по городу
+      es:
+        summary: Recorrer tu ciudad por una ruta nueva
+  - id: inspiration.creative-input.performance
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: See a play, dance or concert
+      ru:
+        summary: Сходить на спектакль, танцы или концерт
+      es:
+        summary: Ver una obra, un espectáculo de danza o un concierto
+  - id: inspiration.creative-input.new-cuisine
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Try food from a culture new to you
+      ru:
+        summary: Попробовать кухню новой для вас культуры
+      es:
+        summary: Probar la comida de una cultura nueva para ti
+  - id: inspiration.creative-input.weekly-new
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do something new every week
+      ru:
+        summary: Каждую неделю делать что-то новое
+      es:
+        summary: Hacer algo nuevo cada semana
+- id: inspiration.idea-notebook
+  value_keys:
+  - inspiration
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep a notebook of ideas
+      min: Capture one idea a week
+      mid: Capture ideas daily
+      max: Act on one idea a month
+    ru:
+      title: Вести блокнот идей
+      min: Записывать одну идею в неделю
+      mid: Записывать идеи каждый день
+      max: Реализовывать одну идею в месяц
+    es:
+      title: Llevar un cuaderno de ideas
+      min: Apuntar una idea a la semana
+      mid: Apuntar ideas cada día
+      max: Llevar a cabo una idea al mes
+  actions:
+  - id: inspiration.idea-notebook.carry-notebook
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep a notebook or notes app handy
+      ru:
+        summary: Держать под рукой блокнот или заметки
+      es:
+        summary: Tener a mano un cuaderno o una app de notas
+  - id: inspiration.idea-notebook.weekly-idea
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down at least one idea
+      ru:
+        summary: Записать хотя бы одну идею
+      es:
+        summary: Apuntar al menos una idea
+  - id: inspiration.idea-notebook.daily-ideas
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note ideas as they come
+      ru:
+        summary: Записывать идеи по мере появления
+      es:
+        summary: Apuntar las ideas en cuanto surjan
+  - id: inspiration.idea-notebook.review-ideas
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review your ideas each week
+      ru:
+        summary: Просматривать идеи каждую неделю
+      es:
+        summary: Repasar tus ideas cada semana
+  - id: inspiration.idea-notebook.act-on-one
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Turn one idea into a small project
+      ru:
+        summary: Превратить одну идею в небольшой проект
+      es:
+        summary: Convertir una idea en un pequeño proyecto
+- id: inspiration.role-models
+  value_keys:
+  - inspiration
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn from people who inspire me
+      min: Name three role models
+      mid: Study what they did
+      max: Adopt one of their habits
+    ru:
+      title: Учиться у людей, которые вдохновляют
+      min: Назвать три примера для подражания
+      mid: Изучить, что они делали
+      max: Перенять одну их привычку
+    es:
+      title: Aprender de personas que me inspiran
+      min: Nombrar tres modelos a seguir
+      mid: Estudiar lo que hicieron
+      max: Adoptar uno de sus hábitos
+  actions:
+  - id: inspiration.role-models.list-models
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List three people who inspire you and why
+      ru:
+        summary: Перечислить трёх вдохновляющих людей и почему
+      es:
+        summary: Anotar tres personas que te inspiran y por qué
+  - id: inspiration.role-models.read-about
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read or watch an interview with one of them
+      ru:
+        summary: Прочитать или посмотреть интервью одного из них
+      es:
+        summary: Leer o ver una entrevista de una de ellas
+  - id: inspiration.role-models.local-model
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Have coffee with someone you admire nearby
+      ru:
+        summary: Выпить кофе с человеком, которым восхищаетесь
+      es:
+        summary: Tomar un café con alguien cercano a quien admiras
+  - id: inspiration.role-models.adopt-habit
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pick one of their habits to try for a month
+      ru:
+        summary: Выбрать одну их привычку и попробовать месяц
+      es:
+        summary: Elegir uno de sus hábitos para probarlo un mes
+  - id: inspiration.role-models.reflect
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Note how the habit is changing you
+      ru:
+        summary: Записать, как привычка меняет вас
+      es:
+        summary: Anotar cómo te está cambiando ese hábito
+- id: inspiration.vision-board
+  value_keys:
+  - inspiration
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Create a vision board for the year
+      min: Gather images and words
+      mid: Finish the board
+      max: Review it every month
+    ru:
+      title: Создать доску желаний на год
+      min: Собрать картинки и слова
+      mid: Закончить доску
+      max: Пересматривать каждый месяц
+    es:
+      title: Crear un tablero de visión para el año
+      min: Reunir imágenes y palabras
+      mid: Terminar el tablero
+      max: Revisarlo cada mes
+  actions:
+  - id: inspiration.vision-board.collect
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Collect pictures and words that capture your hopes
+      ru:
+        summary: Собрать картинки и слова, отражающие мечты
+      es:
+        summary: Reunir imágenes y palabras que reflejen tus deseos
+  - id: inspiration.vision-board.pick-themes
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose three themes for your year
+      ru:
+        summary: Выбрать три темы на год
+      es:
+        summary: Elegir tres temas para tu año
+  - id: inspiration.vision-board.make-board
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Arrange them on a board or screen
+      ru:
+        summary: Разместить их на доске или экране
+      es:
+        summary: Colocarlas en un tablero o pantalla
+  - id: inspiration.vision-board.display
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Hang it where you see it every day
+      ru:
+        summary: Повесить там, где видите каждый день
+      es:
+        summary: Colgarlo donde lo veas a diario
+  - id: inspiration.vision-board.monthly-look
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Look at it and pick one step
+      ru:
+        summary: Посмотреть и выбрать один шаг
+      es:
+        summary: Mirarlo y elegir un paso
+- id: inspiration.inspire-others
+  value_keys:
+  - inspiration
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Share what inspires me with others
+      min: Share one thing a month
+      mid: Share weekly
+      max: Host an inspiring evening
+    ru:
+      title: Делиться вдохновением с другими
+      min: Делиться одним раз в месяц
+      mid: Делиться каждую неделю
+      max: Провести вдохновляющий вечер
+    es:
+      title: Compartir con otros lo que me inspira
+      min: Compartir una cosa al mes
+      mid: Compartir cada semana
+      max: Organizar una velada inspiradora
+  actions:
+  - id: inspiration.inspire-others.send-article
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Send someone a story that moved you
+      ru:
+        summary: Отправить кому-то трогательную историю
+      es:
+        summary: Enviar a alguien una historia que te emocionó
+  - id: inspiration.inspire-others.encourage
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Encourage someone working towards a goal
+      ru:
+        summary: Поддержать человека, который идёт к цели
+      es:
+        summary: Animar a alguien que persigue una meta
+  - id: inspiration.inspire-others.share-story
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Tell your own story of overcoming something
+      ru:
+        summary: Рассказать свою историю преодоления
+      es:
+        summary: Contar tu propia historia de superación
+  - id: inspiration.inspire-others.book-swap
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Host a book or film evening with friends
+      ru:
+        summary: Устроить с друзьями вечер книг или кино
+      es:
+        summary: Organizar una tarde de libros o películas con amigos
+  - id: inspiration.inspire-others.thank-inspirer
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Thank someone who inspired you
+      ru:
+        summary: Поблагодарить человека, который вас вдохновил
+      es:
+        summary: Agradecer a alguien que te inspiró
+- id: inspiration.morning-inspiration
+  value_keys:
+  - inspiration
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Start the day with something uplifting
+      min: A few mornings a week
+      mid: Most mornings
+      max: Every morning
+    ru:
+      title: Начинать день с чего-то вдохновляющего
+      min: Несколько утр в неделю
+      mid: Почти каждое утро
+      max: Каждое утро
+    es:
+      title: Empezar el día con algo que me anime
+      min: Algunas mañanas por semana
+      mid: Casi todas las mañanas
+      max: Cada mañana
+  actions:
+  - id: inspiration.morning-inspiration.pick-source
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: 'Pick a source: a book, music or a podcast'
+      ru:
+        summary: 'Выбрать источник: книгу, музыку или подкаст'
+      es:
+        summary: 'Elegir una fuente: un libro, música o un pódcast'
+  - id: inspiration.morning-inspiration.three-mornings
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Begin three mornings with it
+      ru:
+        summary: Начать с этого три утра
+      es:
+        summary: Empezar tres mañanas con ello
+  - id: inspiration.morning-inspiration.before-phone
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Read or listen before checking your phone
+      ru:
+        summary: Читать или слушать до того, как взять телефон
+      es:
+        summary: Leer o escuchar antes de mirar el móvil
+  - id: inspiration.morning-inspiration.morning-music
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Play an uplifting song while getting ready
+      ru:
+        summary: Включать бодрую песню во время сборов
+      es:
+        summary: Poner una canción alegre mientras te preparas
+  - id: inspiration.morning-inspiration.daily-habit
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Make it part of every morning
+      ru:
+        summary: Сделать это частью каждого утра
+      es:
+        summary: Hacerlo parte de cada mañana
+- id: inspiration.nature-wonder
+  value_keys:
+  - inspiration
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Find wonder in nature
+      min: Notice something beautiful weekly
+      mid: A weekly nature outing
+      max: See a natural wonder this year
+    ru:
+      title: Находить чудо в природе
+      min: Замечать что-то красивое каждую неделю
+      mid: Еженедельная вылазка на природу
+      max: Увидеть чудо природы в этом году
+    es:
+      title: Encontrar asombro en la naturaleza
+      min: Fijarme en algo bello cada semana
+      mid: Una salida a la naturaleza cada semana
+      max: Ver una maravilla natural este año
+  actions:
+  - id: inspiration.nature-wonder.notice-beauty
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Stop and look closely at a plant, bird or sky
+      ru:
+        summary: Остановиться и рассмотреть растение, птицу или небо
+      es:
+        summary: Pararte a mirar de cerca una planta, un pájaro o el cielo
+  - id: inspiration.nature-wonder.photo-walk
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Take a walk and photograph what amazes you
+      ru:
+        summary: Погулять и сфотографировать то, что удивляет
+      es:
+        summary: Pasear y fotografiar lo que te asombra
+  - id: inspiration.nature-wonder.stargaze
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Go stargazing away from city lights
+      ru:
+        summary: Посмотреть на звёзды вдали от городских огней
+      es:
+        summary: Mirar las estrellas lejos de las luces de la ciudad
+  - id: inspiration.nature-wonder.plan-trip
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Plan a trip to a natural wonder
+      ru:
+        summary: Спланировать поездку к чуду природы
+      es:
+        summary: Planear un viaje a una maravilla natural
+  - id: inspiration.nature-wonder.go
+    target_level: max
+    i18n:
+      en:
+        summary: Go and see it
+      ru:
+        summary: Поехать и увидеть
+      es:
+        summary: Ir a verla
+- id: inspiration.creative-project
+  value_keys:
+  - inspiration
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Start a project that excites me
+      min: Choose the project
+      mid: Work on it weekly
+      max: Finish and share it
+    ru:
+      title: Начать проект, который меня вдохновляет
+      min: Выбрать проект
+      mid: Работать над ним каждую неделю
+      max: Закончить и показать
+    es:
+      title: Empezar un proyecto que me ilusione
+      min: Elegir el proyecto
+      mid: Trabajar en él cada semana
+      max: Terminarlo y compartirlo
+  actions:
+  - id: inspiration.creative-project.choose
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Choose one project you'd love to make
+      ru:
+        summary: Выбрать проект, который очень хочется сделать
+      es:
+        summary: Elegir un proyecto que te encantaría hacer
+  - id: inspiration.creative-project.first-step
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take the smallest possible first step
+      ru:
+        summary: Сделать самый маленький первый шаг
+      es:
+        summary: Dar el primer paso más pequeño posible
+  - id: inspiration.creative-project.weekly-session
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Work on it in a set weekly slot
+      ru:
+        summary: Работать в выделенное время каждую неделю
+      es:
+        summary: Trabajar en él en un rato fijo semanal
+  - id: inspiration.creative-project.show-progress
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Show your progress to a friend
+      ru:
+        summary: Показать прогресс другу
+      es:
+        summary: Enseñar tus avances a un amigo
+  - id: inspiration.creative-project.share
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Finish it and share it with others
+      ru:
+        summary: Закончить и поделиться с другими
+      es:
+        summary: Terminarlo y compartirlo con otros
+- id: inspiration.talks-podcasts
+  value_keys:
+  - inspiration
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  - habit
+  i18n:
+    en:
+      title: Listen to inspiring talks
+      min: One talk a week
+      mid: Three a week
+      max: Discuss them with others
+    ru:
+      title: Слушать вдохновляющие выступления
+      min: Одна лекция в неделю
+      mid: Три в неделю
+      max: Обсуждать их с другими
+    es:
+      title: Escuchar charlas inspiradoras
+      min: Una charla por semana
+      mid: Tres por semana
+      max: Comentarlas con otros
+  actions:
+  - id: inspiration.talks-podcasts.subscribe
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Subscribe to a talk series or podcast
+      ru:
+        summary: Подписаться на цикл лекций или подкаст
+      es:
+        summary: Suscribirte a una serie de charlas o un pódcast
+  - id: inspiration.talks-podcasts.weekly-talk
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Listen to one talk
+      ru:
+        summary: Послушать одну лекцию
+      es:
+        summary: Escuchar una charla
+  - id: inspiration.talks-podcasts.commute-listen
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Listen during your commute
+      ru:
+        summary: Слушать по дороге
+      es:
+        summary: Escuchar durante tus trayectos
+  - id: inspiration.talks-podcasts.note-idea
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down one idea worth trying
+      ru:
+        summary: Записать одну идею, которую стоит попробовать
+      es:
+        summary: Anotar una idea que valga la pena probar
+  - id: inspiration.talks-podcasts.discuss
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Discuss a talk with a friend
+      ru:
+        summary: Обсудить лекцию с другом
+      es:
+        summary: Comentar una charla con un amigo

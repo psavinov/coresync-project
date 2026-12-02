@@ -1,5 +1,5 @@
 # Value template: Spirituality (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: spirituality
   category: spirit
@@ -29,4 +29,772 @@ value:
       - alma
       - meditación
       - sentido
-goals: []
+goals:
+- id: spirituality.mindful-presence
+  value_keys:
+  - spirituality
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Practise being fully present
+      min: One mindful minute a day
+      mid: Ten minutes a day
+      max: Mindful moments throughout the day
+    ru:
+      title: Практиковать полное присутствие
+      min: Одна осознанная минута в день
+      mid: Десять минут в день
+      max: Осознанные моменты в течение дня
+    es:
+      title: Practicar estar plenamente presente
+      min: Un minuto consciente al día
+      mid: Diez minutos al día
+      max: Momentos conscientes a lo largo del día
+  actions:
+  - id: spirituality.mindful-presence.one-minute
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Pause for one mindful minute
+      ru:
+        summary: Остановиться на одну осознанную минуту
+      es:
+        summary: Pararte un minuto consciente
+  - id: spirituality.mindful-presence.mindful-meal
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Eat one meal in full attention
+      ru:
+        summary: Съесть одно блюдо с полным вниманием
+      es:
+        summary: Comer una comida con plena atención
+  - id: spirituality.mindful-presence.ten-minutes
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Meditate for ten minutes
+      ru:
+        summary: Медитировать десять минут
+      es:
+        summary: Meditar diez minutos
+  - id: spirituality.mindful-presence.walking-meditation
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Try a walking meditation
+      ru:
+        summary: Попробовать медитацию при ходьбе
+      es:
+        summary: Probar la meditación caminando
+  - id: spirituality.mindful-presence.bells
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Use a cue, like a door, for a mindful breath
+      ru:
+        summary: Использовать сигнал, например дверь, для осознанного вдоха
+      es:
+        summary: Usar una señal, como una puerta, para respirar con atención
+- id: spirituality.explore-traditions
+  value_keys:
+  - spirituality
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Explore spiritual traditions
+      min: Read about one tradition
+      mid: Learn about three traditions
+      max: Visit a place of practice
+    ru:
+      title: Изучать духовные традиции
+      min: Прочитать об одной традиции
+      mid: Узнать о трёх традициях
+      max: Посетить место практики
+    es:
+      title: Explorar tradiciones espirituales
+      min: Leer sobre una tradición
+      mid: Conocer tres tradiciones
+      max: Visitar un lugar de práctica
+  actions:
+  - id: spirituality.explore-traditions.choose-tradition
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose a tradition you know little about
+      ru:
+        summary: Выбрать традицию, о которой мало знаете
+      es:
+        summary: Elegir una tradición que conoces poco
+  - id: spirituality.explore-traditions.read-intro
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read an introduction to it
+      ru:
+        summary: Прочитать вводную книгу или статью
+      es:
+        summary: Leer una introducción
+  - id: spirituality.explore-traditions.three-traditions
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Learn about a new tradition each month
+      ru:
+        summary: Каждый месяц знакомиться с новой традицией
+      es:
+        summary: Conocer una tradición nueva cada mes
+  - id: spirituality.explore-traditions.talk-practitioner
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Talk respectfully with someone who practises it
+      ru:
+        summary: Уважительно поговорить с практикующим
+      es:
+        summary: Hablar con respeto con alguien que la practica
+  - id: spirituality.explore-traditions.visit
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Visit a place of worship or retreat centre as a respectful guest
+      ru:
+        summary: Посетить храм или центр как уважительный гость
+      es:
+        summary: Visitar un templo o centro de retiro como invitado respetuoso
+- id: spirituality.inner-stillness
+  value_keys:
+  - spirituality
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Build a daily practice of stillness
+      min: Five minutes a few times a week
+      mid: Fifteen minutes daily
+      max: Morning and evening stillness
+    ru:
+      title: Выработать ежедневную практику тишины
+      min: Пять минут несколько раз в неделю
+      mid: Пятнадцать минут в день
+      max: Тишина утром и вечером
+    es:
+      title: Crear una práctica diaria de quietud
+      min: Cinco minutos varias veces por semana
+      mid: Quince minutos al día
+      max: Quietud por la mañana y por la noche
+  actions:
+  - id: spirituality.inner-stillness.five-minutes
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Sit in stillness for five minutes
+      ru:
+        summary: Посидеть в тишине пять минут
+      es:
+        summary: Sentarte en quietud cinco minutos
+  - id: spirituality.inner-stillness.choose-method
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'Choose a method: breath, prayer, mantra or silence'
+      ru:
+        summary: 'Выбрать способ: дыхание, молитва, мантра или тишина'
+      es:
+        summary: 'Elegir un método: respiración, oración, mantra o silencio'
+  - id: spirituality.inner-stillness.daily-fifteen
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Practise for fifteen minutes
+      ru:
+        summary: Практиковать пятнадцать минут
+      es:
+        summary: Practicar quince minutos
+  - id: spirituality.inner-stillness.retreat-day
+    target_level: mid
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Spend half a day in quiet practice
+      ru:
+        summary: Провести полдня в тихой практике
+      es:
+        summary: Pasar media jornada en práctica silenciosa
+  - id: spirituality.inner-stillness.twice-daily
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Add an evening session
+      ru:
+        summary: Добавить вечернюю практику
+      es:
+        summary: Añadir una sesión por la noche
+- id: spirituality.spiritual-community
+  value_keys:
+  - spirituality
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Find people to share my spiritual path with
+      min: Attend one group
+      mid: Join regularly
+      max: Help host a gathering
+    ru:
+      title: Найти людей, с которыми можно разделить духовный путь
+      min: Посетить одну группу
+      mid: Участвовать регулярно
+      max: Помогать организовывать встречи
+    es:
+      title: Encontrar con quién compartir mi camino espiritual
+      min: Asistir a un grupo
+      mid: Participar con regularidad
+      max: Ayudar a organizar encuentros
+  actions:
+  - id: spirituality.spiritual-community.search-groups
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Look for a meditation or spiritual group nearby
+      ru:
+        summary: Найти рядом группу медитации или духовную группу
+      es:
+        summary: Buscar un grupo de meditación o espiritual cerca
+  - id: spirituality.spiritual-community.try-group
+    target_level: min
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Attend one meeting
+      ru:
+        summary: Сходить на одну встречу
+      es:
+        summary: Asistir a una reunión
+  - id: spirituality.spiritual-community.regular
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Attend regularly
+      ru:
+        summary: Посещать регулярно
+      es:
+        summary: Asistir con regularidad
+  - id: spirituality.spiritual-community.share
+    target_level: mid
+    i18n:
+      en:
+        summary: Share something from your practice with the group
+      ru:
+        summary: Поделиться с группой чем-то из своей практики
+      es:
+        summary: Compartir algo de tu práctica con el grupo
+  - id: spirituality.spiritual-community.host
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Help host a gathering
+      ru:
+        summary: Помочь организовать встречу
+      es:
+        summary: Ayudar a organizar un encuentro
+- id: spirituality.awe-walks
+  value_keys:
+  - spirituality
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Take walks that inspire awe
+      min: One a month
+      mid: One a week
+      max: Several a week
+    ru:
+      title: Гулять, чтобы испытывать благоговение
+      min: Одна в месяц
+      mid: Одна в неделю
+      max: Несколько в неделю
+    es:
+      title: Dar paseos que despierten asombro
+      min: Uno al mes
+      mid: Uno a la semana
+      max: Varios a la semana
+  actions:
+  - id: spirituality.awe-walks.plan-route
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Find a place with a wide view or old trees
+      ru:
+        summary: Найти место с широким видом или старыми деревьями
+      es:
+        summary: Buscar un lugar con vistas amplias o árboles antiguos
+  - id: spirituality.awe-walks.monthly-walk
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Walk there slowly, noticing what amazes you
+      ru:
+        summary: Медленно пройтись, замечая удивительное
+      es:
+        summary: Pasear allí despacio, notando lo que te asombra
+  - id: spirituality.awe-walks.weekly-walk
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a weekly awe walk
+      ru:
+        summary: Еженедельно гулять ради благоговения
+      es:
+        summary: Dar un paseo de asombro cada semana
+  - id: spirituality.awe-walks.no-phone
+    target_level: mid
+    i18n:
+      en:
+        summary: Leave the phone in your pocket
+      ru:
+        summary: Не доставать телефон
+      es:
+        summary: Dejar el móvil en el bolsillo
+  - id: spirituality.awe-walks.several
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Add more walks to your week
+      ru:
+        summary: Добавить больше прогулок в неделю
+      es:
+        summary: Añadir más paseos a tu semana
+- id: spirituality.compassion-practice
+  value_keys:
+  - spirituality
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Practise loving-kindness
+      min: Once a week
+      mid: Daily
+      max: Extend it to people I find difficult
+    ru:
+      title: Практиковать доброжелательность
+      min: Раз в неделю
+      mid: Каждый день
+      max: Распространять на трудных для меня людей
+    es:
+      title: Practicar la bondad amorosa
+      min: Una vez por semana
+      mid: Cada día
+      max: Extenderla a personas que me resultan difíciles
+  actions:
+  - id: spirituality.compassion-practice.guided
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Try a guided loving-kindness meditation
+      ru:
+        summary: Попробовать медитацию доброжелательности с ведущим
+      es:
+        summary: Probar una meditación guiada de bondad amorosa
+  - id: spirituality.compassion-practice.wish-well
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 3
+    i18n:
+      en:
+        summary: Silently wish someone well each day
+      ru:
+        summary: Каждый день мысленно желать кому-то добра
+      es:
+        summary: Desear en silencio el bien a alguien cada día
+  - id: spirituality.compassion-practice.self-kindness
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 3
+    i18n:
+      en:
+        summary: Say a kind word to yourself
+      ru:
+        summary: Сказать себе доброе слово
+      es:
+        summary: Decirte una palabra amable
+  - id: spirituality.compassion-practice.difficult-person
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Include someone difficult in your practice
+      ru:
+        summary: Включить в практику трудного для вас человека
+      es:
+        summary: Incluir en tu práctica a alguien difícil
+  - id: spirituality.compassion-practice.kind-act
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Turn the wish into a kind act
+      ru:
+        summary: Превратить пожелание в доброе дело
+      es:
+        summary: Convertir el deseo en un acto amable
+- id: spirituality.spiritual-reading
+  value_keys:
+  - spirituality
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - learning
+  - habit
+  i18n:
+    en:
+      title: Read spiritual books
+      min: One chapter a week
+      mid: A few pages daily
+      max: A book a month
+    ru:
+      title: Читать духовную литературу
+      min: Одна глава в неделю
+      mid: Несколько страниц в день
+      max: Книга в месяц
+    es:
+      title: Leer libros espirituales
+      min: Un capítulo por semana
+      mid: Unas páginas al día
+      max: Un libro al mes
+  actions:
+  - id: spirituality.spiritual-reading.pick-book
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose a spiritual book that calls to you
+      ru:
+        summary: Выбрать духовную книгу, которая откликается
+      es:
+        summary: Elegir un libro espiritual que te atraiga
+  - id: spirituality.spiritual-reading.weekly-chapter
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read one chapter
+      ru:
+        summary: Прочитать одну главу
+      es:
+        summary: Leer un capítulo
+  - id: spirituality.spiritual-reading.daily-pages
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Read a few pages each day
+      ru:
+        summary: Читать несколько страниц каждый день
+      es:
+        summary: Leer unas páginas cada día
+  - id: spirituality.spiritual-reading.reflect
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write a reflection on what you read
+      ru:
+        summary: Записать размышление о прочитанном
+      es:
+        summary: Escribir una reflexión sobre lo leído
+  - id: spirituality.spiritual-reading.monthly-book
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Finish a book each month
+      ru:
+        summary: Дочитывать книгу каждый месяц
+      es:
+        summary: Terminar un libro cada mes
+- id: spirituality.sacred-ritual
+  value_keys:
+  - spirituality
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Create a personal ritual
+      min: Design a simple ritual
+      mid: Practise it weekly
+      max: Make it part of every day
+    ru:
+      title: Создать личный ритуал
+      min: Придумать простой ритуал
+      mid: Совершать каждую неделю
+      max: Сделать частью каждого дня
+    es:
+      title: Crear un ritual personal
+      min: Diseñar un ritual sencillo
+      mid: Practicarlo cada semana
+      max: Hacerlo parte de cada día
+  actions:
+  - id: spirituality.sacred-ritual.design
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: 'Design a small ritual: a candle, a reading, a silence'
+      ru:
+        summary: 'Придумать ритуал: свеча, чтение, тишина'
+      es:
+        summary: 'Diseñar un pequeño ritual: una vela, una lectura, un silencio'
+  - id: spirituality.sacred-ritual.space
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Prepare a spot for it
+      ru:
+        summary: Подготовить для него место
+      es:
+        summary: Preparar un lugar para él
+  - id: spirituality.sacred-ritual.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Practise it once a week
+      ru:
+        summary: Совершать раз в неделю
+      es:
+        summary: Practicarlo una vez por semana
+  - id: spirituality.sacred-ritual.seasons
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Mark the change of seasons with it
+      ru:
+        summary: Отмечать им смену времён года
+      es:
+        summary: Marcar con él el cambio de estación
+  - id: spirituality.sacred-ritual.daily
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Practise it daily
+      ru:
+        summary: Совершать ежедневно
+      es:
+        summary: Practicarlo cada día
+- id: spirituality.spiritual-journal
+  value_keys:
+  - spirituality
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep a spiritual journal
+      min: Once a week
+      mid: Three times a week
+      max: Every day
+    ru:
+      title: Вести духовный дневник
+      min: Раз в неделю
+      mid: Три раза в неделю
+      max: Каждый день
+    es:
+      title: Llevar un diario espiritual
+      min: Una vez por semana
+      mid: Tres veces por semana
+      max: Cada día
+  actions:
+  - id: spirituality.spiritual-journal.notebook
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose a journal for this
+      ru:
+        summary: Выбрать для этого дневник
+      es:
+        summary: Elegir un diario para esto
+  - id: spirituality.spiritual-journal.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write about where you felt connected this week
+      ru:
+        summary: Написать, где вы чувствовали связь с чем-то большим
+      es:
+        summary: Escribir dónde te sentiste conectado esta semana
+  - id: spirituality.spiritual-journal.prompts
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Make a list of reflection prompts
+      ru:
+        summary: Составить список вопросов для размышления
+      es:
+        summary: Hacer una lista de preguntas para reflexionar
+  - id: spirituality.spiritual-journal.three-times
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write three times a week
+      ru:
+        summary: Писать три раза в неделю
+      es:
+        summary: Escribir tres veces por semana
+  - id: spirituality.spiritual-journal.daily
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write every day
+      ru:
+        summary: Писать каждый день
+      es:
+        summary: Escribir cada día
+- id: spirituality.simple-living
+  value_keys:
+  - spirituality
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Live more simply
+      min: Declutter one area
+      mid: Buy less for a month
+      max: A simpler home and schedule
+    ru:
+      title: Жить проще
+      min: Разобрать одну зону
+      mid: Месяц покупать меньше
+      max: Более простые дом и расписание
+    es:
+      title: Vivir con más sencillez
+      min: Despejar una zona
+      mid: Comprar menos durante un mes
+      max: Una casa y una agenda más sencillas
+  actions:
+  - id: spirituality.simple-living.declutter
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Declutter one drawer or shelf
+      ru:
+        summary: Разобрать один ящик или полку
+      es:
+        summary: Ordenar un cajón o un estante
+  - id: spirituality.simple-living.give-away
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Give away what you don't need
+      ru:
+        summary: Отдать то, что не нужно
+      es:
+        summary: Regalar lo que no necesitas
+  - id: spirituality.simple-living.buy-less
+    target_level: mid
+    i18n:
+      en:
+        summary: Buy only essentials for a month
+      ru:
+        summary: Месяц покупать только необходимое
+      es:
+        summary: Comprar solo lo esencial durante un mes
+  - id: spirituality.simple-living.free-time
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Keep one evening with nothing planned
+      ru:
+        summary: Оставлять вечер без планов
+      es:
+        summary: Dejar una tarde sin nada planeado
+  - id: spirituality.simple-living.reflect
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Reflect on what simplicity has given you
+      ru:
+        summary: Подумать, что вам дала простота
+      es:
+        summary: Reflexionar sobre lo que te ha dado la sencillez

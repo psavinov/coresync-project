@@ -1,5 +1,5 @@
 # Value template: Fulfillment (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: fulfillment
   category: spirit
@@ -30,4 +30,763 @@ value:
       - felicidad
       - logro
       - realización
-goals: []
+goals:
+- id: fulfillment.meaningful-work
+  value_keys:
+  - fulfillment
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Find more meaning in my work
+      min: Know what I enjoy at work
+      mid: More of my week on it
+      max: Work that feels worthwhile
+    ru:
+      title: Найти больше смысла в работе
+      min: Понимать, что мне нравится в работе
+      mid: Больше времени на это
+      max: Работа, которая кажется стоящей
+    es:
+      title: Encontrar más sentido en mi trabajo
+      min: Saber qué disfruto de mi trabajo
+      mid: Dedicarle más parte de la semana
+      max: Un trabajo que siento que vale la pena
+  actions:
+  - id: fulfillment.meaningful-work.energy-log
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note which tasks gave or drained energy
+      ru:
+        summary: Отмечать, какие задачи давали силы, а какие забирали
+      es:
+        summary: Anotar qué tareas te dieron o quitaron energía
+  - id: fulfillment.meaningful-work.spot-patterns
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find patterns after two weeks
+      ru:
+        summary: Найти закономерности через две недели
+      es:
+        summary: Buscar patrones al cabo de dos semanas
+  - id: fulfillment.meaningful-work.talk-manager
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask your manager for more of the work you enjoy
+      ru:
+        summary: Попросить руководителя о большем количестве любимых задач
+      es:
+        summary: Pedir a tu responsable más tareas que disfrutas
+  - id: fulfillment.meaningful-work.craft-job
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Reshape one task to fit your strengths
+      ru:
+        summary: Переделать одну задачу под свои сильные стороны
+      es:
+        summary: Adaptar una tarea a tus puntos fuertes
+  - id: fulfillment.meaningful-work.impact-note
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down who your work helped this month
+      ru:
+        summary: Записать, кому помогла ваша работа за месяц
+      es:
+        summary: Anotar a quién ayudó tu trabajo este mes
+- id: fulfillment.life-wheel
+  value_keys:
+  - fulfillment
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Review all areas of my life
+      min: Score each area once
+      mid: Improve the lowest area
+      max: Review every quarter
+    ru:
+      title: Оценить все сферы жизни
+      min: Один раз оценить каждую сферу
+      mid: Улучшить самую слабую сферу
+      max: Пересматривать каждый квартал
+    es:
+      title: Revisar todas las áreas de mi vida
+      min: Puntuar cada área una vez
+      mid: Mejorar el área más baja
+      max: Revisarlas cada trimestre
+  actions:
+  - id: fulfillment.life-wheel.score-areas
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Score health, work, relationships, fun and growth from 1 to 10
+      ru:
+        summary: Оценить здоровье, работу, отношения, отдых и развитие от 1 до 10
+      es:
+        summary: Puntuar del 1 al 10 salud, trabajo, relaciones, ocio y crecimiento
+  - id: fulfillment.life-wheel.pick-area
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pick the area that needs most care
+      ru:
+        summary: Выбрать сферу, которой нужно больше внимания
+      es:
+        summary: Elegir el área que más cuidado necesita
+  - id: fulfillment.life-wheel.one-step
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take one step in that area each week
+      ru:
+        summary: Делать один шаг в этой сфере каждую неделю
+      es:
+        summary: Dar un paso en esa área cada semana
+  - id: fulfillment.life-wheel.share-partner
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Share your scores with someone close
+      ru:
+        summary: Поделиться оценками с близким
+      es:
+        summary: Compartir tus puntuaciones con alguien cercano
+  - id: fulfillment.life-wheel.quarter-review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Rescore all areas
+      ru:
+        summary: Заново оценить все сферы
+      es:
+        summary: Volver a puntuar todas las áreas
+- id: fulfillment.bucket-list
+  value_keys:
+  - fulfillment
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Do one thing from my life list each year
+      min: Write the list
+      mid: Plan one item
+      max: Do it this year
+    ru:
+      title: Каждый год выполнять один пункт из списка мечт
+      min: Составить список
+      mid: Спланировать один пункт
+      max: Сделать его в этом году
+    es:
+      title: Cumplir cada año algo de mi lista de sueños
+      min: Escribir la lista
+      mid: Planear un punto
+      max: Hacerlo este año
+  actions:
+  - id: fulfillment.bucket-list.write-list
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write down 20 things you want to do in life
+      ru:
+        summary: Записать 20 вещей, которые хотите сделать в жизни
+      es:
+        summary: Escribir 20 cosas que quieres hacer en la vida
+  - id: fulfillment.bucket-list.pick-one
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pick one for this year
+      ru:
+        summary: Выбрать одну на этот год
+      es:
+        summary: Elegir una para este año
+  - id: fulfillment.bucket-list.plan-steps
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Break it into steps with dates
+      ru:
+        summary: Разбить на шаги с датами
+      es:
+        summary: Dividirla en pasos con fechas
+  - id: fulfillment.bucket-list.save-for-it
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Set aside money or time for it
+      ru:
+        summary: Откладывать на это деньги или время
+      es:
+        summary: Apartar dinero o tiempo para ello
+  - id: fulfillment.bucket-list.do-it
+    target_level: max
+    i18n:
+      en:
+        summary: Do it and write about how it felt
+      ru:
+        summary: Сделать и записать свои ощущения
+      es:
+        summary: Hacerla y escribir cómo te sentiste
+- id: fulfillment.use-strengths
+  value_keys:
+  - fulfillment
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - learning
+  - habit
+  i18n:
+    en:
+      title: Use my strengths every day
+      min: Know my top strengths
+      mid: Use one daily
+      max: Build my week around them
+    ru:
+      title: Каждый день использовать свои сильные стороны
+      min: Знать свои главные сильные стороны
+      mid: Использовать одну ежедневно
+      max: Строить неделю вокруг них
+    es:
+      title: Usar mis puntos fuertes cada día
+      min: Conocer mis principales puntos fuertes
+      mid: Usar uno cada día
+      max: Organizar mi semana en torno a ellos
+  actions:
+  - id: fulfillment.use-strengths.strengths-test
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a free strengths questionnaire
+      ru:
+        summary: Пройти бесплатный тест на сильные стороны
+      es:
+        summary: Hacer un cuestionario gratuito de fortalezas
+  - id: fulfillment.use-strengths.ask-friends
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask three people what you do best
+      ru:
+        summary: Спросить трёх людей, что у вас получается лучше всего
+      es:
+        summary: Preguntar a tres personas qué haces mejor
+  - id: fulfillment.use-strengths.daily-use
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Use one strength in a new way
+      ru:
+        summary: Использовать одну сильную сторону по-новому
+      es:
+        summary: Usar un punto fuerte de una forma nueva
+  - id: fulfillment.use-strengths.reflect
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note when you felt at your best
+      ru:
+        summary: Записать, когда вы были в лучшей форме
+      es:
+        summary: Anotar cuándo te sentiste en tu mejor momento
+  - id: fulfillment.use-strengths.plan-week
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Plan tasks that use your strengths
+      ru:
+        summary: Планировать задачи под свои сильные стороны
+      es:
+        summary: Planear tareas que usen tus puntos fuertes
+- id: fulfillment.flow-activities
+  value_keys:
+  - fulfillment
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Spend time in activities that absorb me
+      min: One hour a week
+      mid: Three hours a week
+      max: A daily flow session
+    ru:
+      title: Проводить время за увлекающими делами
+      min: Час в неделю
+      mid: Три часа в неделю
+      max: Ежедневное погружение
+    es:
+      title: Dedicar tiempo a actividades que me absorben
+      min: Una hora a la semana
+      mid: Tres horas a la semana
+      max: Una sesión de concentración plena al día
+  actions:
+  - id: fulfillment.flow-activities.list-flow
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List activities where you lose track of time
+      ru:
+        summary: Перечислить занятия, за которыми теряешь счёт времени
+      es:
+        summary: Anotar actividades en las que pierdes la noción del tiempo
+  - id: fulfillment.flow-activities.weekly-hour
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour on one of them
+      ru:
+        summary: Уделить час одному из них
+      es:
+        summary: Dedicar una hora a una de ellas
+  - id: fulfillment.flow-activities.remove-distractions
+    target_level: mid
+    i18n:
+      en:
+        summary: Silence your phone during these sessions
+      ru:
+        summary: Выключать звук телефона во время занятий
+      es:
+        summary: Silenciar el móvil durante estas sesiones
+  - id: fulfillment.flow-activities.three-hours
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Spend three hours a week on them
+      ru:
+        summary: Уделять им три часа в неделю
+      es:
+        summary: Dedicarles tres horas a la semana
+  - id: fulfillment.flow-activities.daily-session
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Have a daily flow session
+      ru:
+        summary: Каждый день погружаться в такое занятие
+      es:
+        summary: Tener una sesión diaria de concentración plena
+- id: fulfillment.celebrate-progress
+  value_keys:
+  - fulfillment
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Celebrate my progress
+      min: Note one win a week
+      mid: Celebrate monthly
+      max: Share wins with others
+    ru:
+      title: Отмечать свой прогресс
+      min: Отмечать одну победу в неделю
+      mid: Праздновать каждый месяц
+      max: Делиться успехами с другими
+    es:
+      title: Celebrar mis avances
+      min: Anotar un logro a la semana
+      mid: Celebrarlo cada mes
+      max: Compartir los logros con otros
+  actions:
+  - id: fulfillment.celebrate-progress.wins-list
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down one win from your week
+      ru:
+        summary: Записать одну победу недели
+      es:
+        summary: Escribir un logro de la semana
+  - id: fulfillment.celebrate-progress.small-reward
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Give yourself a small reward
+      ru:
+        summary: Сделать себе небольшой подарок
+      es:
+        summary: Darte una pequeña recompensa
+  - id: fulfillment.celebrate-progress.look-back
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Reread your wins list
+      ru:
+        summary: Перечитать список побед
+      es:
+        summary: Releer tu lista de logros
+  - id: fulfillment.celebrate-progress.share-win
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tell someone about a recent win
+      ru:
+        summary: Рассказать кому-то о недавнем успехе
+      es:
+        summary: Contar a alguien un logro reciente
+  - id: fulfillment.celebrate-progress.year-review
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Write a year-in-review of your progress
+      ru:
+        summary: Написать итоги года
+      es:
+        summary: Escribir un resumen de tus avances del año
+- id: fulfillment.contribute-others
+  value_keys:
+  - fulfillment
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Make a difference to someone each week
+      min: One helpful act a week
+      mid: Regular volunteering
+      max: A role where I mentor others
+    ru:
+      title: Каждую неделю что-то менять к лучшему для кого-то
+      min: Одно полезное дело в неделю
+      mid: Регулярное волонтёрство
+      max: Роль наставника
+    es:
+      title: Marcar la diferencia para alguien cada semana
+      min: Un gesto útil a la semana
+      mid: Voluntariado habitual
+      max: Un papel de mentor
+  actions:
+  - id: fulfillment.contribute-others.helpful-act
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Do one helpful thing for someone
+      ru:
+        summary: Сделать что-то полезное для другого
+      es:
+        summary: Hacer algo útil por alguien
+  - id: fulfillment.contribute-others.ask-help
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask a friend what would help them right now
+      ru:
+        summary: Спросить друга, что сейчас ему помогло бы
+      es:
+        summary: Preguntar a un amigo qué le ayudaría ahora
+  - id: fulfillment.contribute-others.volunteer
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer for a local cause
+      ru:
+        summary: Помочь местному доброму делу
+      es:
+        summary: Hacer voluntariado en una causa local
+  - id: fulfillment.contribute-others.share-skill
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Teach someone a skill you have
+      ru:
+        summary: Научить кого-то своему навыку
+      es:
+        summary: Enseñar a alguien una habilidad que tienes
+  - id: fulfillment.contribute-others.mentor
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Become a mentor to someone
+      ru:
+        summary: Стать наставником для кого-то
+      es:
+        summary: Convertirte en mentor de alguien
+- id: fulfillment.personal-mission
+  value_keys:
+  - fulfillment
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Write my personal mission statement
+      min: A first draft
+      mid: A version I believe in
+      max: Use it for big decisions
+    ru:
+      title: Сформулировать свою личную миссию
+      min: Первый черновик
+      mid: Версия, в которую я верю
+      max: Опираться на неё в важных решениях
+    es:
+      title: Escribir mi misión personal
+      min: Un primer borrador
+      mid: Una versión en la que creo
+      max: Usarla en las decisiones importantes
+  actions:
+  - id: fulfillment.personal-mission.reflect-questions
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: 'Answer: what do I want to be remembered for?'
+      ru:
+        summary: 'Ответить: каким меня должны запомнить?'
+      es:
+        summary: 'Responder: ¿por qué quiero ser recordado?'
+  - id: fulfillment.personal-mission.first-draft
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a two-sentence draft
+      ru:
+        summary: Написать черновик из двух предложений
+      es:
+        summary: Escribir un borrador de dos frases
+  - id: fulfillment.personal-mission.revise
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Revise it once a week for a month
+      ru:
+        summary: Править раз в неделю в течение месяца
+      es:
+        summary: Revisarlo una vez por semana durante un mes
+  - id: fulfillment.personal-mission.display
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Keep it where you'll see it
+      ru:
+        summary: Повесить на видное место
+      es:
+        summary: Ponerlo donde lo veas
+  - id: fulfillment.personal-mission.decide-by-it
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check big decisions against it
+      ru:
+        summary: Сверять с ней важные решения
+      es:
+        summary: Contrastar con ella las decisiones importantes
+- id: fulfillment.deep-relationships
+  value_keys:
+  - fulfillment
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Invest in relationships that matter
+      min: One deep conversation a month
+      mid: Weekly time with close people
+      max: Regular rituals with each
+    ru:
+      title: Вкладываться в важные отношения
+      min: Один глубокий разговор в месяц
+      mid: Еженедельное время с близкими
+      max: Регулярные ритуалы с каждым
+    es:
+      title: Invertir en las relaciones que importan
+      min: Una conversación profunda al mes
+      mid: Tiempo semanal con mis personas cercanas
+      max: Rituales regulares con cada una
+  actions:
+  - id: fulfillment.deep-relationships.list-people
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List the five people who matter most
+      ru:
+        summary: Перечислить пять самых важных людей
+      es:
+        summary: Anotar las cinco personas que más importan
+  - id: fulfillment.deep-relationships.deep-talk
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Have one long, honest conversation
+      ru:
+        summary: Провести один долгий честный разговор
+      es:
+        summary: Tener una conversación larga y sincera
+  - id: fulfillment.deep-relationships.weekly-time
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend time with someone close each week
+      ru:
+        summary: Каждую неделю проводить время с близким
+      es:
+        summary: Pasar tiempo con alguien cercano cada semana
+  - id: fulfillment.deep-relationships.tell-them
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tell someone what they mean to you
+      ru:
+        summary: Сказать человеку, что он для вас значит
+      es:
+        summary: Decirle a alguien lo que significa para ti
+  - id: fulfillment.deep-relationships.ritual
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Start a regular ritual with a loved one
+      ru:
+        summary: Завести регулярный ритуал с близким
+      es:
+        summary: Empezar un ritual habitual con un ser querido
+- id: fulfillment.learn-for-joy
+  value_keys:
+  - fulfillment
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn something just for the joy of it
+      min: Try one new topic
+      mid: Weekly learning time
+      max: Finish a course for fun
+    ru:
+      title: Учиться чему-то просто для удовольствия
+      min: Попробовать одну новую тему
+      mid: Еженедельное время на учёбу
+      max: Пройти курс для удовольствия
+    es:
+      title: Aprender algo solo por el placer de hacerlo
+      min: Probar un tema nuevo
+      mid: Tiempo de aprendizaje cada semana
+      max: Terminar un curso por diversión
+  actions:
+  - id: fulfillment.learn-for-joy.pick-topic
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pick a topic you've always been curious about
+      ru:
+        summary: Выбрать тему, которая давно интересует
+      es:
+        summary: Elegir un tema que siempre te ha dado curiosidad
+  - id: fulfillment.learn-for-joy.watch-talk
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Watch a talk or read an article on it
+      ru:
+        summary: Посмотреть лекцию или прочитать статью
+      es:
+        summary: Ver una charla o leer un artículo sobre él
+  - id: fulfillment.learn-for-joy.weekly-time
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Spend 45 minutes learning it
+      ru:
+        summary: Изучать 45 минут
+      es:
+        summary: Dedicarle 45 minutos
+  - id: fulfillment.learn-for-joy.teach-back
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Explain what you learned to a friend
+      ru:
+        summary: Объяснить выученное другу
+      es:
+        summary: Explicar a un amigo lo aprendido
+  - id: fulfillment.learn-for-joy.course
+    target_level: max
+    i18n:
+      en:
+        summary: Finish a short course on it
+      ru:
+        summary: Пройти короткий курс
+      es:
+        summary: Terminar un curso corto
