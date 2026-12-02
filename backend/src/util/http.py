@@ -45,6 +45,23 @@ def json_body():
     return body
 
 
+MAX_ID_LENGTH = 64
+
+
+def body_id(body, key, required=True):
+    """B-027: `(id, None)` when `body[key]` is a plain string id (or absent and not required), else `(None, 400)`.
+
+    Run before an id from a JSON body reaches a Mongo filter, so an object such as `{"$ne": null}` can never act
+    as a query operator (ASVS V1.2.4)."""
+    value = body.get(key)
+    if value is None and not required:
+        return None, None
+    if not isinstance(value, str) or not 0 < len(value) <= MAX_ID_LENGTH or value.startswith("$"):
+        return None, error(400, f"`{key}` must be an id.", code="VALIDATION_ERROR",
+                           fields=[{"field": key, "rule": "required" if value is None else "format", "params": {}}])
+    return value, None
+
+
 def create_body(user_id):
     """JSON body for a create endpoint, with server-controlled fields replaced."""
     body = {k: v for k, v in json_body().items() if k not in PROTECTED_CREATE_FIELDS}

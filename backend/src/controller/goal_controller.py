@@ -14,7 +14,7 @@ from util.archive import ACTIVE, archive_goal, list_query, restore_group
 from util.time_util import utcnow
 from util.change_log import record_changes, record_lifecycle
 from suggestions.links import template_problem
-from util.http import create_body, error, json_body, not_found
+from util.http import body_id, create_body, error, json_body, not_found
 from util.json_util import custom_json_util
 
 bp = Blueprint("goal", __name__)
@@ -28,9 +28,13 @@ def create_goal(user_id):
 
     # BE-14: referenced value / parent goal must belong to this user.
     # I-04.05: nothing new goes under an archived value or goal.
-    if not get_db().values.find_one({"_id": goal_json.get("value_id"), "user_id": user_id, **ACTIVE}):
+    value_id, problem = body_id(goal_json, "value_id")   # B-027: ids are plain strings before any query
+    if not problem:
+        parent_id, problem = body_id(goal_json, "parent_goal_id", required=False)
+    if problem:
+        return problem
+    if not get_db().values.find_one({"_id": value_id, "user_id": user_id, **ACTIVE}):
         return not_found("Value")
-    parent_id = goal_json.get("parent_goal_id")
     if parent_id:
         parent = get_db().goals.find_one({"_id": parent_id, "user_id": user_id, **ACTIVE})
         if not parent:

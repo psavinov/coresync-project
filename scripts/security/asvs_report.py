@@ -28,7 +28,7 @@ REQ = {
  "V1.2.1": (OK, "API returns JSON only; SPA renders through React (no `dangerouslySetInnerHTML` in `src/`); email templates autoescape."),
  "V1.2.2": (OK, "FE URLs contain only server-issued ULIDs, numbers and ISO dates (no free text in paths or queries, `util/api/*.api.js`); BE email links are fixed templates with url-safe tokens."),
  "V1.2.3": (OK, "JSON produced by `json.dumps`/`jsonify`; no inline scripts (CSP without `unsafe-inline`)."),
- "V1.2.4": (PART, "PyMongo with dict filters, no `$where`/string queries. Ids from JSON bodies (e.g. `value_id`, `goal_id`) reach filters before a type check; always scoped by `user_id`, so impact is limited to own data → **B-027**."),
+ "V1.2.4": (OK, "PyMongo with dict filters, no `$where`/string queries. Ids from JSON bodies pass `util/http.body_id` (plain string, no `$` prefix) before any filter, and every query is scoped by `user_id` (B-027, 2026-12-02)."),
  "V1.2.5": (OK, "No shell or subprocess calls in the app (`backend/src`)."),
  "V1.2.6": (NA, "No LDAP."), "V1.2.7": (NA, "No XPath."), "V1.2.8": (NA, "No LaTeX."),
  "V1.2.9": (OK, "No regexes built from user input (search uses exact fields)."),
@@ -187,7 +187,7 @@ REQ = {
  "V15.3.2": (PART, "`requests` follows redirects by default on the two Facebook/Google calls (fixed hosts). Set `allow_redirects=False`."),
  "V15.3.3": (OK, "`PROTECTED_CREATE_FIELDS` + Pydantic update models (A10)."),
  "V15.3.4": (OK, "`ProxyFix` with one trusted hop only when `TRUST_PROXY`; rate limits use `remote_addr` after it."),
- "V15.3.5": (PART, "Pydantic types bodies; some ids are used before validation (B-027)."),
+ "V15.3.5": (OK, "Pydantic types bodies; ids used before the model is built are type-checked first (`body_id`, B-027, 2026-12-02); reorder/focus lists check `isinstance(str)`."),
  "V15.3.6": (OK, "No merging of untrusted objects into prototypes; JSON from the API is read, not deep-merged."),
  "V15.3.7": (OK, "Values read from one source (JSON body or query) per field; Flask `args.get` takes the first value."),
  "V16.1.1": (PART, "Logging described in `util/logging_setup.py` and `docs/runbooks/`; no single log inventory."),
@@ -254,7 +254,7 @@ item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 | Refresh cookie without `__Secure-` / `__Host-` prefix | V3.3.1, V3.3.3 | **B-024** ✅ fixed 2026-12-02 (`__Secure-`; `__Host-` declined to keep `Path=/auth`) |
 | No session inactivity timeout | V7.1.1, V7.3.1 | **B-025** closed: accepted by owner decision 2026-12-02 (threat model A23) |
 | No product-specific password word list | V6.1.2, V6.2.11 | **B-026** ✅ fixed 2026-12-02 |
-| JSON-body ids reach Mongo filters before a type check | V1.2.4, V15.3.5 | **B-027** |
+| JSON-body ids reach Mongo filters before a type check | V1.2.4, V15.3.5 | **B-027** ✅ fixed 2026-12-02 |
 | Mongo/Redis without auth or TLS on the internal network | V12.3.x, V13.2.x | **B-028** |
 | No `Clear-Site-Data` on logout | V14.3.1 | **B-029** |
 | No MFA (users, then required for staff) | V6.3.3, V6.4.4, V6.5 | I-13.04, I-13.05 |

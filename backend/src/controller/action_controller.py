@@ -16,7 +16,7 @@ from decorator.token_required import token_required
 from util.archive import ACTIVE, list_query, restore_group
 from util.change_log import record_changes, record_lifecycle
 from suggestions.links import template_problem
-from util.http import PROTECTED_CREATE_FIELDS, create_body, error, json_body, not_found
+from util.http import PROTECTED_CREATE_FIELDS, body_id, create_body, error, json_body, not_found
 from util.json_util import custom_json_util
 from util.time_util import end_of_day, local_now, local_to_utc, resolve_timezone, utcnow
 
@@ -31,7 +31,12 @@ MAX_BATCH = 10   # I-03.13: "Add all 3 minimum actions"; a few more for later bu
 def _prepare_action(user_id, action_json):
     """(Action, None) for a valid create body of this user's, else (None, error response)."""
     # BE-14: the goal must be this user's; the value is always the goal's value.
-    goal = get_db().goals.find_one({"_id": action_json.get("goal_id"), "user_id": user_id, **ACTIVE})  # I-04.05
+    goal_id, problem = body_id(action_json, "goal_id")   # B-027
+    if not problem:
+        _, problem = body_id(action_json, "value_id", required=False)
+    if problem:
+        return None, problem
+    goal = get_db().goals.find_one({"_id": goal_id, "user_id": user_id, **ACTIVE})  # I-04.05
     if not goal:
         return None, not_found("Goal")
     if action_json.get("value_id") not in (None, goal["value_id"]):
