@@ -1,5 +1,5 @@
 # Value template: Wealth (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: wealth
   category: finance
@@ -30,4 +30,765 @@ value:
       - bienes
       - patrimonio
       - fortuna
-goals: []
+goals:
+- id: wealth.net-worth
+  value_keys:
+  - wealth
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - finance-safety
+  - habit
+  i18n:
+    en:
+      title: Know my net worth
+      min: Calculate it once
+      mid: Update it every quarter
+      max: Update it monthly and see the trend
+    ru:
+      title: Знать свой чистый капитал
+      min: Посчитать один раз
+      mid: Обновлять раз в квартал
+      max: Обновлять ежемесячно и видеть динамику
+    es:
+      title: Conocer mi patrimonio neto
+      min: Calcularlo una vez
+      mid: Actualizarlo cada trimestre
+      max: Actualizarlo cada mes y ver la tendencia
+  actions:
+  - id: wealth.net-worth.list-assets
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List what you own and its rough value
+      ru:
+        summary: Перечислить имущество и его примерную стоимость
+      es:
+        summary: Anotar lo que tienes y su valor aproximado
+  - id: wealth.net-worth.list-debts
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List every debt with its balance
+      ru:
+        summary: Перечислить все долги с остатками
+      es:
+        summary: Anotar todas las deudas con su saldo
+  - id: wealth.net-worth.spreadsheet
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Put both lists in one simple sheet
+      ru:
+        summary: Свести оба списка в одну простую таблицу
+      es:
+        summary: Juntar ambas listas en una hoja sencilla
+  - id: wealth.net-worth.quarterly-update
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Update the numbers
+      ru:
+        summary: Обновить цифры
+      es:
+        summary: Actualizar las cifras
+  - id: wealth.net-worth.trend-note
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write one line on what changed and why
+      ru:
+        summary: Записать одной строкой, что изменилось и почему
+      es:
+        summary: Escribir en una línea qué cambió y por qué
+- id: wealth.pay-off-debt
+  value_keys:
+  - wealth
+  horizon: 1y
+  default_weight: 5
+  tags:
+  - finance-safety
+  - milestone
+  i18n:
+    en:
+      title: Pay off my high-interest debt
+      min: A plan for every debt
+      mid: The most expensive debt paid off
+      max: All high-interest debt paid off
+    ru:
+      title: Погасить дорогие долги
+      min: План по каждому долгу
+      mid: Самый дорогой долг погашен
+      max: Все дорогие долги погашены
+    es:
+      title: Liquidar mis deudas con intereses altos
+      min: Un plan para cada deuda
+      mid: La deuda más cara pagada
+      max: Todas las deudas caras pagadas
+  actions:
+  - id: wealth.pay-off-debt.order-debts
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Order debts by interest rate
+      ru:
+        summary: Расположить долги по ставке
+      es:
+        summary: Ordenar las deudas por tipo de interés
+  - id: wealth.pay-off-debt.minimums
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pay at least the minimum on every debt
+      ru:
+        summary: Вносить минимальный платёж по каждому долгу
+      es:
+        summary: Pagar al menos el mínimo de cada deuda
+  - id: wealth.pay-off-debt.extra-payment
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Put any extra money on the most expensive debt
+      ru:
+        summary: Направлять лишние деньги на самый дорогой долг
+      es:
+        summary: Destinar el dinero extra a la deuda más cara
+  - id: wealth.pay-off-debt.no-new-debt
+    target_level: mid
+    i18n:
+      en:
+        summary: Pause new credit card spending
+      ru:
+        summary: Перестать тратить по кредитке
+      es:
+        summary: Dejar de gastar con la tarjeta de crédito
+  - id: wealth.pay-off-debt.free-debt-help
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Talk to a free debt advice service if it feels too much
+      ru:
+        summary: Обратиться в бесплатную службу помощи с долгами, если тяжело
+      es:
+        summary: Hablar con un servicio gratuito de ayuda con deudas si te supera
+- id: wealth.savings-rate
+  value_keys:
+  - wealth
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - finance-safety
+  - habit
+  i18n:
+    en:
+      title: Save a fixed share of every pay
+      min: Five percent of income
+      mid: Ten percent of income
+      max: Twenty percent of income
+    ru:
+      title: Откладывать фиксированную долю каждой зарплаты
+      min: Пять процентов дохода
+      mid: Десять процентов дохода
+      max: Двадцать процентов дохода
+    es:
+      title: Ahorrar una parte fija de cada sueldo
+      min: El cinco por ciento de los ingresos
+      mid: El diez por ciento de los ingresos
+      max: El veinte por ciento de los ingresos
+  actions:
+  - id: wealth.savings-rate.pick-share
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose a share you can keep up
+      ru:
+        summary: Выбрать долю, которую реально выдержать
+      es:
+        summary: Elegir una parte que puedas mantener
+  - id: wealth.savings-rate.pay-yourself-first
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Move savings on payday, before spending
+      ru:
+        summary: Откладывать в день зарплаты, до трат
+      es:
+        summary: Ahorrar el día de cobro, antes de gastar
+  - id: wealth.savings-rate.raise-share
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Raise the share by one point after a raise
+      ru:
+        summary: Повышать долю на один пункт после прибавки
+      es:
+        summary: Subir un punto la parte tras un aumento
+  - id: wealth.savings-rate.track-rate
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note this month's savings rate
+      ru:
+        summary: Записать долю сбережений за месяц
+      es:
+        summary: Anotar tu tasa de ahorro del mes
+  - id: wealth.savings-rate.annual-review
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Review the year's savings and set next year's target
+      ru:
+        summary: Подвести итоги года и задать цель на следующий
+      es:
+        summary: Revisar el ahorro del año y fijar el objetivo siguiente
+- id: wealth.retirement-basics
+  value_keys:
+  - wealth
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - finance-safety
+  - learning
+  i18n:
+    en:
+      title: Understand my retirement savings
+      min: Find out what I have now
+      mid: Know what I'll need
+      max: A written plan checked by an adviser
+    ru:
+      title: Разобраться в своих пенсионных накоплениях
+      min: Узнать, что есть сейчас
+      mid: Понимать, сколько понадобится
+      max: Письменный план, проверенный консультантом
+    es:
+      title: Entender mis ahorros para la jubilación
+      min: Saber lo que tengo ahora
+      mid: Saber cuánto necesitaré
+      max: Un plan escrito revisado por un asesor
+  actions:
+  - id: wealth.retirement-basics.check-pension
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Look up your state or workplace pension statement
+      ru:
+        summary: Посмотреть выписку по государственной или рабочей пенсии
+      es:
+        summary: Consultar tu informe de pensión pública o de empresa
+  - id: wealth.retirement-basics.list-accounts
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List every retirement account you have
+      ru:
+        summary: Перечислить все пенсионные счета
+      es:
+        summary: Anotar todas tus cuentas de jubilación
+  - id: wealth.retirement-basics.estimate-needs
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Estimate yearly costs in retirement
+      ru:
+        summary: Оценить годовые расходы на пенсии
+      es:
+        summary: Calcular los gastos anuales en la jubilación
+  - id: wealth.retirement-basics.learn-fees
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find out what fees your accounts charge
+      ru:
+        summary: Узнать, какие комиссии берут ваши счета
+      es:
+        summary: Averiguar qué comisiones cobran tus cuentas
+  - id: wealth.retirement-basics.adviser-review
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Ask a licensed adviser to review your plan
+      ru:
+        summary: Попросить лицензированного консультанта проверить план
+      es:
+        summary: Pedir a un asesor autorizado que revise tu plan
+- id: wealth.avoid-lifestyle-creep
+  value_keys:
+  - wealth
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - finance-safety
+  i18n:
+    en:
+      title: Keep spending steady as income grows
+      min: Notice new regular costs
+      mid: Save half of every raise
+      max: Spending flat for a year
+    ru:
+      title: Не раздувать расходы при росте дохода
+      min: Замечать новые регулярные траты
+      mid: Откладывать половину каждой прибавки
+      max: Расходы не растут целый год
+    es:
+      title: Mantener los gastos estables aunque suban los ingresos
+      min: Fijarme en los nuevos gastos fijos
+      mid: Ahorrar la mitad de cada aumento
+      max: Gastos estables durante un año
+  actions:
+  - id: wealth.avoid-lifestyle-creep.review-new-costs
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check which regular costs are new this month
+      ru:
+        summary: Проверить, какие регулярные траты появились за месяц
+      es:
+        summary: Ver qué gastos fijos son nuevos este mes
+  - id: wealth.avoid-lifestyle-creep.pause-upgrade
+    target_level: min
+    i18n:
+      en:
+        summary: Wait a month before any upgrade
+      ru:
+        summary: Подождать месяц перед любым «апгрейдом»
+      es:
+        summary: Esperar un mes antes de cualquier mejora
+  - id: wealth.avoid-lifestyle-creep.split-raise
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Send half of a raise straight to savings
+      ru:
+        summary: Сразу отправлять половину прибавки в сбережения
+      es:
+        summary: Enviar la mitad de un aumento directamente al ahorro
+  - id: wealth.avoid-lifestyle-creep.compare-year
+    target_level: mid
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Compare this year's spending with last year's
+      ru:
+        summary: Сравнить расходы с прошлым годом
+      es:
+        summary: Comparar los gastos con los del año pasado
+  - id: wealth.avoid-lifestyle-creep.values-check
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask whether a new cost matches your values
+      ru:
+        summary: Спросить себя, соответствует ли новая трата вашим ценностям
+      es:
+        summary: Preguntarte si un gasto nuevo encaja con tus valores
+- id: wealth.second-income
+  value_keys:
+  - wealth
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  - learning
+  i18n:
+    en:
+      title: Start a small second income
+      min: An idea tested with one customer
+      mid: A steady small monthly amount
+      max: A side income that covers one bill
+    ru:
+      title: Создать небольшой дополнительный доход
+      min: Идея проверена на одном клиенте
+      mid: Небольшая стабильная сумма в месяц
+      max: Дополнительный доход покрывает один счёт
+    es:
+      title: Crear un pequeño ingreso extra
+      min: Una idea probada con un cliente
+      mid: Una pequeña cantidad estable al mes
+      max: Un ingreso extra que paga una factura
+  actions:
+  - id: wealth.second-income.list-ideas
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List three things people would pay you for
+      ru:
+        summary: Перечислить три вещи, за которые вам готовы платить
+      es:
+        summary: Anotar tres cosas por las que te pagarían
+  - id: wealth.second-income.first-customer
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Offer one of them to someone you know
+      ru:
+        summary: Предложить одну из них знакомому
+      es:
+        summary: Ofrecer una de ellas a alguien que conozcas
+  - id: wealth.second-income.weekly-hours
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Spend a few set hours on it
+      ru:
+        summary: Уделять этому несколько часов в неделю
+      es:
+        summary: Dedicarle unas horas fijas
+  - id: wealth.second-income.check-rules
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Check tax and contract rules for side income
+      ru:
+        summary: Узнать налоговые и договорные правила для подработки
+      es:
+        summary: Consultar las normas fiscales y de contrato del ingreso extra
+  - id: wealth.second-income.set-aside-tax
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Set aside part of side income for taxes
+      ru:
+        summary: Откладывать часть дохода на налоги
+      es:
+        summary: Apartar parte del ingreso extra para impuestos
+- id: wealth.long-term-saving
+  value_keys:
+  - wealth
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - finance-safety
+  - learning
+  i18n:
+    en:
+      title: Learn the basics of long-term saving
+      min: Understand risk and time
+      mid: Know the main low-cost options
+      max: Decide with independent advice
+    ru:
+      title: Изучить основы долгосрочных сбережений
+      min: Понимать риск и срок
+      mid: Знать основные недорогие варианты
+      max: Решать с независимым консультантом
+    es:
+      title: Aprender lo básico del ahorro a largo plazo
+      min: Entender el riesgo y el plazo
+      mid: Conocer las principales opciones de bajo coste
+      max: Decidir con asesoría independiente
+  actions:
+  - id: wealth.long-term-saving.read-basics
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Read a public regulator's guide to saving
+      ru:
+        summary: Прочитать руководство финансового регулятора о сбережениях
+      es:
+        summary: Leer la guía de ahorro del regulador financiero
+  - id: wealth.long-term-saving.risk-quiz
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write down how much ups and downs you could bear
+      ru:
+        summary: Записать, какие колебания вы готовы выдержать
+      es:
+        summary: Escribir cuántos altibajos podrías soportar
+  - id: wealth.long-term-saving.compare-fees
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Compare the fees of the options you hear about
+      ru:
+        summary: Сравнить комиссии вариантов, о которых слышали
+      es:
+        summary: Comparar las comisiones de las opciones que conoces
+  - id: wealth.long-term-saving.spot-scams
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Learn the warning signs of investment scams
+      ru:
+        summary: Узнать признаки инвестиционного мошенничества
+      es:
+        summary: Aprender las señales de las estafas de inversión
+  - id: wealth.long-term-saving.adviser-meeting
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Discuss your options with a licensed adviser
+      ru:
+        summary: Обсудить варианты с лицензированным консультантом
+      es:
+        summary: Hablar de tus opciones con un asesor autorizado
+- id: wealth.will-and-papers
+  value_keys:
+  - wealth
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  - milestone
+  i18n:
+    en:
+      title: Put my financial papers in order
+      min: One folder for key documents
+      mid: A list of accounts for my family
+      max: A will made with a professional
+    ru:
+      title: Привести в порядок финансовые документы
+      min: Одна папка для важных документов
+      mid: Список счетов для семьи
+      max: Завещание, составленное со специалистом
+    es:
+      title: Poner en orden mis papeles financieros
+      min: Una carpeta para los documentos clave
+      mid: Una lista de cuentas para mi familia
+      max: Un testamento hecho con un profesional
+  actions:
+  - id: wealth.will-and-papers.gather-docs
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Gather IDs, contracts and policies in one place
+      ru:
+        summary: Собрать документы, договоры и полисы в одном месте
+      es:
+        summary: Reunir documentos, contratos y pólizas en un lugar
+  - id: wealth.will-and-papers.digital-backup
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Scan key papers to a safe backup
+      ru:
+        summary: Отсканировать важные бумаги в надёжную копию
+      es:
+        summary: Escanear los papeles clave en una copia segura
+  - id: wealth.will-and-papers.account-list
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write a list of accounts and who to contact
+      ru:
+        summary: Составить список счетов и контактов
+      es:
+        summary: Escribir una lista de cuentas y a quién contactar
+  - id: wealth.will-and-papers.tell-family
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Tell a trusted person where the folder is
+      ru:
+        summary: Сказать доверенному человеку, где лежит папка
+      es:
+        summary: Decir a alguien de confianza dónde está la carpeta
+  - id: wealth.will-and-papers.book-notary
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Book a meeting with a lawyer or notary about a will
+      ru:
+        summary: Записаться к юристу или нотариусу по поводу завещания
+      es:
+        summary: Pedir cita con un abogado o notario para el testamento
+- id: wealth.frugal-habits
+  value_keys:
+  - wealth
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Spend on what matters, cut the rest
+      min: One saving habit
+      mid: Three saving habits
+      max: Saving habits that feel natural
+    ru:
+      title: Тратить на важное, остальное сокращать
+      min: Одна привычка экономии
+      mid: Три привычки экономии
+      max: Экономия стала естественной
+    es:
+      title: Gastar en lo que importa y recortar el resto
+      min: Un hábito de ahorro
+      mid: Tres hábitos de ahorro
+      max: Hábitos de ahorro que salen solos
+  actions:
+  - id: wealth.frugal-habits.shopping-list
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Shop with a list
+      ru:
+        summary: Ходить в магазин со списком
+      es:
+        summary: Comprar con una lista
+  - id: wealth.frugal-habits.cook-home
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Cook at home instead of ordering in
+      ru:
+        summary: Готовить дома вместо доставки
+      es:
+        summary: Cocinar en casa en vez de pedir comida
+  - id: wealth.frugal-habits.repair-first
+    target_level: mid
+    i18n:
+      en:
+        summary: Try to repair before replacing
+      ru:
+        summary: Сначала пробовать починить, а не заменить
+      es:
+        summary: Intentar reparar antes de sustituir
+  - id: wealth.frugal-habits.wait-24h
+    target_level: mid
+    i18n:
+      en:
+        summary: Wait 24 hours before any unplanned purchase
+      ru:
+        summary: Ждать сутки перед незапланированной покупкой
+      es:
+        summary: Esperar 24 horas antes de una compra no planeada
+  - id: wealth.frugal-habits.joy-spending
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Spend freely on one thing you truly value
+      ru:
+        summary: Свободно тратить на то, что действительно цените
+      es:
+        summary: Gastar sin culpa en algo que valoras de verdad
+- id: wealth.teach-money
+  value_keys:
+  - wealth
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Pass good money habits to the next generation
+      min: One money conversation with a child
+      mid: Pocket money with a plan
+      max: A young person who saves on their own
+    ru:
+      title: Передать полезные финансовые привычки следующему поколению
+      min: Один разговор о деньгах с ребёнком
+      mid: Карманные деньги с планом
+      max: Подросток сам откладывает деньги
+    es:
+      title: Enseñar buenos hábitos de dinero a los más jóvenes
+      min: Una charla de dinero con un niño
+      mid: Paga con un plan
+      max: Un joven que ahorra por su cuenta
+  actions:
+  - id: wealth.teach-money.explain-saving
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Explain why we save, with a real example
+      ru:
+        summary: Объяснить на примере, зачем откладывать деньги
+      es:
+        summary: Explicar con un ejemplo real por qué ahorramos
+  - id: wealth.teach-money.three-jars
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Set up spend, save and give jars
+      ru:
+        summary: 'Завести три копилки: тратить, копить, дарить'
+      es:
+        summary: 'Preparar tres huchas: gastar, ahorrar y dar'
+  - id: wealth.teach-money.shop-together
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Compare prices together while shopping
+      ru:
+        summary: Вместе сравнивать цены в магазине
+      es:
+        summary: Comparar precios juntos al hacer la compra
+  - id: wealth.teach-money.goal-saving
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Help them save for something they want
+      ru:
+        summary: Помочь накопить на желанную вещь
+      es:
+        summary: Ayudarles a ahorrar para algo que quieren
+  - id: wealth.teach-money.first-account
+    target_level: max
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Open a youth savings account together
+      ru:
+        summary: Вместе открыть детский сберегательный счёт
+      es:
+        summary: Abrir juntos una cuenta de ahorro juvenil

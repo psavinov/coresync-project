@@ -1,5 +1,5 @@
 # Value template: Prosperity (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: prosperity
   category: finance
@@ -29,4 +29,772 @@ value:
       - ingresos
       - crecimiento
       - generosidad
-goals: []
+goals:
+- id: prosperity.monthly-budget
+  value_keys:
+  - prosperity
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - finance-safety
+  i18n:
+    en:
+      title: Live on a monthly budget
+      min: Track spending for one month
+      mid: A simple budget most months
+      max: A budget every month, reviewed weekly
+    ru:
+      title: Жить по месячному бюджету
+      min: Записывать расходы один месяц
+      mid: Простой бюджет почти каждый месяц
+      max: Бюджет каждый месяц с еженедельной проверкой
+    es:
+      title: Vivir con un presupuesto mensual
+      min: Anotar los gastos durante un mes
+      mid: Un presupuesto sencillo casi todos los meses
+      max: Un presupuesto cada mes, revisado cada semana
+  actions:
+  - id: prosperity.monthly-budget.log-spending
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down what you spent today
+      ru:
+        summary: Записать, сколько потрачено сегодня
+      es:
+        summary: Anotar lo que has gastado hoy
+  - id: prosperity.monthly-budget.sort-categories
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Sort last month's spending into categories
+      ru:
+        summary: Разложить расходы за месяц по категориям
+      es:
+        summary: Clasificar los gastos del mes por categorías
+  - id: prosperity.monthly-budget.set-limits
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Set a spending limit for each category
+      ru:
+        summary: Задать лимит расходов на каждую категорию
+      es:
+        summary: Fijar un límite de gasto para cada categoría
+  - id: prosperity.monthly-budget.weekly-check
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Compare this week's spending with the plan
+      ru:
+        summary: Сверить расходы недели с планом
+      es:
+        summary: Comparar los gastos de la semana con el plan
+  - id: prosperity.monthly-budget.monthly-review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Review the month and adjust next month's budget
+      ru:
+        summary: Подвести итоги месяца и поправить бюджет
+      es:
+        summary: Revisar el mes y ajustar el presupuesto siguiente
+- id: prosperity.grow-income
+  value_keys:
+  - prosperity
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  - learning
+  i18n:
+    en:
+      title: Grow my income through new skills
+      min: Identify one skill that pays more
+      mid: Finish a course in that skill
+      max: Earn more using the new skill
+    ru:
+      title: Увеличить доход за счёт новых навыков
+      min: Найти один навык, который ценится выше
+      mid: Пройти курс по этому навыку
+      max: Зарабатывать больше благодаря навыку
+    es:
+      title: Aumentar mis ingresos con nuevas habilidades
+      min: Identificar una habilidad mejor pagada
+      mid: Terminar un curso de esa habilidad
+      max: Ganar más gracias a la nueva habilidad
+  actions:
+  - id: prosperity.grow-income.research-skills
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Look up which skills are in demand in your field
+      ru:
+        summary: Узнать, какие навыки востребованы в вашей сфере
+      es:
+        summary: Investigar qué habilidades se piden en tu sector
+  - id: prosperity.grow-income.choose-course
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Choose an affordable course or book
+      ru:
+        summary: Выбрать доступный курс или книгу
+      es:
+        summary: Elegir un curso o libro asequible
+  - id: prosperity.grow-income.study-sessions
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Study the new skill for an hour
+      ru:
+        summary: Заниматься новым навыком час
+      es:
+        summary: Estudiar la nueva habilidad una hora
+  - id: prosperity.grow-income.practice-project
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Use the skill on a small real project
+      ru:
+        summary: Применить навык в небольшом реальном проекте
+      es:
+        summary: Aplicar la habilidad en un pequeño proyecto real
+  - id: prosperity.grow-income.ask-raise
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask for a raise or new tasks based on the skill
+      ru:
+        summary: Попросить повышения или новых задач под этот навык
+      es:
+        summary: Pedir un aumento o nuevas tareas por esa habilidad
+- id: prosperity.abundance-mindset
+  value_keys:
+  - prosperity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Notice what I already have
+      min: Once a week
+      mid: A few times a week
+      max: Every day
+    ru:
+      title: Замечать то, что у меня уже есть
+      min: Раз в неделю
+      mid: Несколько раз в неделю
+      max: Каждый день
+    es:
+      title: Darme cuenta de lo que ya tengo
+      min: Una vez por semana
+      mid: Varias veces por semana
+      max: Cada día
+  actions:
+  - id: prosperity.abundance-mindset.list-resources
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List three things you own that serve you well
+      ru:
+        summary: Перечислить три вещи, которые хорошо вам служат
+      es:
+        summary: Anotar tres cosas que tienes y te sirven bien
+  - id: prosperity.abundance-mindset.no-buy-day
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Have one day without buying anything
+      ru:
+        summary: Провести день без покупок
+      es:
+        summary: Pasar un día sin comprar nada
+  - id: prosperity.abundance-mindset.use-what-you-have
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Cook or make something from what you already have
+      ru:
+        summary: Приготовить или сделать что-то из того, что есть
+      es:
+        summary: Cocinar o hacer algo con lo que ya tienes
+  - id: prosperity.abundance-mindset.gratitude-money
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write one thing money made possible today
+      ru:
+        summary: Записать, что сегодня стало возможным благодаря деньгам
+      es:
+        summary: Anotar algo que el dinero hizo posible hoy
+  - id: prosperity.abundance-mindset.declutter-sell
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Sell or give away things you no longer use
+      ru:
+        summary: Продать или отдать ненужные вещи
+      es:
+        summary: Vender o regalar lo que ya no usas
+- id: prosperity.cut-fixed-costs
+  value_keys:
+  - prosperity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Lower my regular bills
+      min: Review all subscriptions
+      mid: Cancel or switch two bills
+      max: Cut fixed costs by a tenth
+    ru:
+      title: Снизить регулярные платежи
+      min: Проверить все подписки
+      mid: Отменить или сменить два платежа
+      max: Сократить постоянные расходы на десятую часть
+    es:
+      title: Reducir mis facturas fijas
+      min: Revisar todas las suscripciones
+      mid: Cancelar o cambiar dos facturas
+      max: Reducir los gastos fijos una décima parte
+  actions:
+  - id: prosperity.cut-fixed-costs.list-bills
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List every regular bill and subscription
+      ru:
+        summary: Составить список всех регулярных платежей и подписок
+      es:
+        summary: Hacer una lista de facturas y suscripciones
+  - id: prosperity.cut-fixed-costs.cancel-unused
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Cancel one subscription you don't use
+      ru:
+        summary: Отменить одну неиспользуемую подписку
+      es:
+        summary: Cancelar una suscripción que no usas
+  - id: prosperity.cut-fixed-costs.compare-providers
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Compare prices for phone, internet or insurance
+      ru:
+        summary: Сравнить цены на связь, интернет или страховку
+      es:
+        summary: Comparar precios de móvil, internet o seguro
+  - id: prosperity.cut-fixed-costs.call-provider
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Call a provider and ask for a better rate
+      ru:
+        summary: Позвонить поставщику и попросить тариф дешевле
+      es:
+        summary: Llamar a un proveedor y pedir una tarifa mejor
+  - id: prosperity.cut-fixed-costs.yearly-review
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Review all fixed costs once a year
+      ru:
+        summary: Раз в год пересматривать постоянные расходы
+      es:
+        summary: Revisar todos los gastos fijos una vez al año
+- id: prosperity.financial-literacy
+  value_keys:
+  - prosperity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn how money works
+      min: Read one book on personal finance
+      mid: Understand interest, inflation and taxes
+      max: Explain my own finances clearly
+    ru:
+      title: Разобраться, как устроены деньги
+      min: Прочитать одну книгу о личных финансах
+      mid: Понимать проценты, инфляцию и налоги
+      max: Ясно объяснить свои финансы
+    es:
+      title: Aprender cómo funciona el dinero
+      min: Leer un libro de finanzas personales
+      mid: Entender intereses, inflación e impuestos
+      max: Explicar mis finanzas con claridad
+  actions:
+  - id: prosperity.financial-literacy.pick-book
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose a well-reviewed personal finance book
+      ru:
+        summary: Выбрать хорошую книгу о личных финансах
+      es:
+        summary: Elegir un libro de finanzas personales bien valorado
+  - id: prosperity.financial-literacy.read-chapter
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read one chapter and note one idea
+      ru:
+        summary: Прочитать главу и записать одну мысль
+      es:
+        summary: Leer un capítulo y anotar una idea
+  - id: prosperity.financial-literacy.learn-term
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Look up one money term you don't understand
+      ru:
+        summary: Разобраться в одном непонятном финансовом термине
+      es:
+        summary: Buscar un término financiero que no entiendas
+  - id: prosperity.financial-literacy.free-course
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Take a free course from a public or non-profit source
+      ru:
+        summary: Пройти бесплатный курс от государственной или некоммерческой организации
+      es:
+        summary: Hacer un curso gratuito de una entidad pública o sin ánimo de lucro
+  - id: prosperity.financial-literacy.own-overview
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Write a one-page overview of your finances
+      ru:
+        summary: Описать свои финансы на одной странице
+      es:
+        summary: Escribir un resumen de tus finanzas en una página
+- id: prosperity.emergency-cushion
+  value_keys:
+  - prosperity
+  horizon: 1y
+  default_weight: 5
+  tags:
+  - finance-safety
+  - milestone
+  i18n:
+    en:
+      title: Build a cushion for hard times
+      min: One month of essential costs
+      mid: Three months of essential costs
+      max: Six months of essential costs
+    ru:
+      title: Создать запас на трудные времена
+      min: Один месяц основных расходов
+      mid: Три месяца основных расходов
+      max: Шесть месяцев основных расходов
+    es:
+      title: Crear un colchón para tiempos difíciles
+      min: Un mes de gastos básicos
+      mid: Tres meses de gastos básicos
+      max: Seis meses de gastos básicos
+  actions:
+  - id: prosperity.emergency-cushion.count-essentials
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Add up one month of essential costs
+      ru:
+        summary: Посчитать основные расходы за месяц
+      es:
+        summary: Sumar los gastos básicos de un mes
+  - id: prosperity.emergency-cushion.open-account
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Open a separate savings account for the cushion
+      ru:
+        summary: Открыть отдельный сберегательный счёт для запаса
+      es:
+        summary: Abrir una cuenta de ahorro aparte para el colchón
+  - id: prosperity.emergency-cushion.auto-transfer
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Move a fixed amount on payday
+      ru:
+        summary: Переводить фиксированную сумму в день зарплаты
+      es:
+        summary: Transferir una cantidad fija el día de cobro
+  - id: prosperity.emergency-cushion.windfalls
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Put part of any bonus or gift into the cushion
+      ru:
+        summary: Откладывать часть премий и подарков в запас
+      es:
+        summary: Guardar parte de cada extra o regalo en el colchón
+  - id: prosperity.emergency-cushion.refill
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Refill the cushion after you use it
+      ru:
+        summary: Пополнять запас после того, как им воспользовались
+      es:
+        summary: Reponer el colchón después de usarlo
+- id: prosperity.give-generously
+  value_keys:
+  - prosperity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Share my prosperity with others
+      min: A small gift each quarter
+      mid: A set amount every month
+      max: A planned share of income
+    ru:
+      title: Делиться своим достатком с другими
+      min: Небольшой подарок раз в квартал
+      mid: Определённая сумма каждый месяц
+      max: Запланированная доля дохода
+    es:
+      title: Compartir mi prosperidad con otros
+      min: Un pequeño donativo cada trimestre
+      mid: Una cantidad fija cada mes
+      max: Una parte planificada de los ingresos
+  actions:
+  - id: prosperity.give-generously.choose-cause
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Choose one cause that matters to you
+      ru:
+        summary: Выбрать одно важное для вас дело
+      es:
+        summary: Elegir una causa que te importe
+  - id: prosperity.give-generously.check-charity
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Check that the charity is registered and transparent
+      ru:
+        summary: Проверить, что фонд зарегистрирован и прозрачен
+      es:
+        summary: Comprobar que la entidad está registrada y es transparente
+  - id: prosperity.give-generously.monthly-gift
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Give your set amount
+      ru:
+        summary: Перечислить запланированную сумму
+      es:
+        summary: Donar la cantidad fijada
+  - id: prosperity.give-generously.help-someone
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Treat or help someone close to you
+      ru:
+        summary: Порадовать или поддержать близкого человека
+      es:
+        summary: Invitar o ayudar a alguien cercano
+  - id: prosperity.give-generously.giving-plan
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Decide your giving share for the year
+      ru:
+        summary: Определить долю дохода на помощь на год
+      es:
+        summary: Decidir qué parte darás este año
+- id: prosperity.plan-big-purchase
+  value_keys:
+  - prosperity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  - milestone
+  i18n:
+    en:
+      title: Save up for a big purchase instead of borrowing
+      min: A clear goal and price
+      mid: Half the amount saved
+      max: Paid in full from savings
+    ru:
+      title: Накопить на крупную покупку без кредита
+      min: Ясная цель и цена
+      mid: Накоплена половина суммы
+      max: Оплачено полностью из накоплений
+    es:
+      title: Ahorrar para una compra grande sin pedir préstamos
+      min: Un objetivo y un precio claros
+      mid: La mitad ahorrada
+      max: Pagado entero con ahorros
+  actions:
+  - id: prosperity.plan-big-purchase.define-purchase
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write down what you want and why
+      ru:
+        summary: Записать, что хотите купить и зачем
+      es:
+        summary: Escribir qué quieres comprar y por qué
+  - id: prosperity.plan-big-purchase.price-research
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Compare prices and pick a target amount
+      ru:
+        summary: Сравнить цены и определить сумму
+      es:
+        summary: Comparar precios y fijar una cantidad
+  - id: prosperity.plan-big-purchase.savings-jar
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Move money into a dedicated savings pot
+      ru:
+        summary: Переводить деньги в отдельную копилку
+      es:
+        summary: Pasar dinero a un apartado de ahorro
+  - id: prosperity.plan-big-purchase.wait-30-days
+    target_level: mid
+    i18n:
+      en:
+        summary: Wait 30 days before buying to be sure
+      ru:
+        summary: Подождать 30 дней перед покупкой, чтобы убедиться
+      es:
+        summary: Esperar 30 días antes de comprar para estar seguro
+  - id: prosperity.plan-big-purchase.buy-cash
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Buy it with the money you saved
+      ru:
+        summary: Купить на накопленные деньги
+      es:
+        summary: Comprarlo con el dinero ahorrado
+- id: prosperity.money-talk
+  value_keys:
+  - prosperity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - finance-safety
+  i18n:
+    en:
+      title: Talk openly about money at home
+      min: One money talk a quarter
+      mid: A monthly money check-in
+      max: Shared goals we review together
+    ru:
+      title: Открыто говорить о деньгах дома
+      min: Разговор о деньгах раз в квартал
+      mid: Ежемесячный разговор о деньгах
+      max: Общие цели, которые мы вместе пересматриваем
+    es:
+      title: Hablar de dinero con naturalidad en casa
+      min: Una charla de dinero cada trimestre
+      mid: Una charla de dinero cada mes
+      max: Metas compartidas que revisamos juntos
+  actions:
+  - id: prosperity.money-talk.agree-time
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Agree on a calm time to talk about money
+      ru:
+        summary: Договориться о спокойном времени для разговора о деньгах
+      es:
+        summary: Acordar un momento tranquilo para hablar de dinero
+  - id: prosperity.money-talk.share-goals
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Each name one money goal for this year
+      ru:
+        summary: Каждому назвать одну финансовую цель на год
+      es:
+        summary: Que cada uno diga una meta de dinero para este año
+  - id: prosperity.money-talk.monthly-checkin
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Go through the month's spending together
+      ru:
+        summary: Вместе разобрать расходы за месяц
+      es:
+        summary: Repasar juntos los gastos del mes
+  - id: prosperity.money-talk.teach-kids
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Explain one money idea to a child at home
+      ru:
+        summary: Объяснить ребёнку одну идею о деньгах
+      es:
+        summary: Explicar una idea sobre el dinero a un niño de casa
+  - id: prosperity.money-talk.shared-plan
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Write a shared money plan for the year
+      ru:
+        summary: Составить общий финансовый план на год
+      es:
+        summary: Escribir un plan de dinero compartido para el año
+- id: prosperity.seek-advice
+  value_keys:
+  - prosperity
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - finance-safety
+  - learning
+  i18n:
+    en:
+      title: Get independent advice on a big money decision
+      min: Write down the decision and questions
+      mid: Talk to a free advice service
+      max: Decide with a licensed adviser
+    ru:
+      title: Получить независимый совет по важному финансовому решению
+      min: Записать решение и вопросы
+      mid: Обратиться в бесплатную консультацию
+      max: Принять решение с лицензированным консультантом
+    es:
+      title: Pedir consejo independiente para una decisión importante
+      min: Escribir la decisión y las preguntas
+      mid: Hablar con un servicio de asesoría gratuito
+      max: Decidir con un asesor autorizado
+  actions:
+  - id: prosperity.seek-advice.write-questions
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List what you need to know before deciding
+      ru:
+        summary: Перечислить, что нужно узнать до решения
+      es:
+        summary: Anotar lo que necesitas saber antes de decidir
+  - id: prosperity.seek-advice.gather-papers
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Gather the documents the decision depends on
+      ru:
+        summary: Собрать документы, от которых зависит решение
+      es:
+        summary: Reunir los documentos de los que depende la decisión
+  - id: prosperity.seek-advice.free-service
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Book a session with a free public advice service
+      ru:
+        summary: Записаться на бесплатную государственную консультацию
+      es:
+        summary: Pedir cita en un servicio público de asesoría gratuito
+  - id: prosperity.seek-advice.check-license
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Check an adviser's licence in the official register
+      ru:
+        summary: Проверить лицензию консультанта в официальном реестре
+      es:
+        summary: Comprobar la licencia del asesor en el registro oficial
+  - id: prosperity.seek-advice.decide-sleep
+    target_level: max
+    i18n:
+      en:
+        summary: Sleep on it before signing anything
+      ru:
+        summary: Не подписывать ничего, не отложив решение на ночь
+      es:
+        summary: Consultarlo con la almohada antes de firmar
