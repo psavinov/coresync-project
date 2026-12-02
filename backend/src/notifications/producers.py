@@ -4,6 +4,7 @@
     role_changed(user_id, old, new)        role assignment changed (called by plan 7 billing / admin)
     new_login(user_id, device)             login from a new device (auth/security_alerts.py)
     password_changed(user_id)              password changed or reset (auth/password_reset.py)
+    email_changed(user_id)                 email change confirmed (auth/email_change.py, B-018)
 
 Social producers (invites, messages) come with plan 6. A producer never breaks its caller: errors are logged.
 """
@@ -49,3 +50,8 @@ def new_login(user_id, device, db=None):
 @_safe
 def password_changed(user_id, db=None):
     return notify(user_id, "security.alert", "PASSWORD_CHANGED", priority="high", db=db)
+
+
+@_safe
+def email_changed(user_id, db=None):
+    return notify(user_id, "security.alert", "EMAIL_CHANGED", priority="high", db=db)

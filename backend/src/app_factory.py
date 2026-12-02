@@ -88,6 +88,7 @@ def create_app(config_overrides=None, service="api"):
     from controller.error_controller import bp as error_bp
     from controller.goal_controller import bp as goal_bp
     from auth.account import bp as account_bp
+    from auth.email_change import bp as email_change_bp
     from auth.consents import bp as consents_bp
     from auth.password_reset import bp as password_reset_bp
     from auth.verification import bp as verification_bp
@@ -105,7 +106,7 @@ def create_app(config_overrides=None, service="api"):
                       action_bp, goal_bp, health_bp, verification_bp,
                       password_reset_bp, account_bp, error_bp, consents_bp,
                       analytics_bp, suggestions_bp, action_log_bp, unsubscribe_bp, profile_bp, inbox_bp,
-                      csp_report_bp):
+                      csp_report_bp, email_change_bp):
         app.register_blueprint(blueprint)
 
     if app.config.get("dev_mode"):

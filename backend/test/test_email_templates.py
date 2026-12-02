@@ -84,6 +84,7 @@ def test_every_template_has_all_languages_and_no_fallback():
 def test_templates_render_their_link_and_language(template):
     for lang in ("en", "ru", "es"):
         msg = render(template, "ada@example.com", lang, SAMPLE_PARAMS[template])
-        link = SAMPLE_PARAMS[template].get("link") or SAMPLE_PARAMS[template]["sessions_link"]
+        params = SAMPLE_PARAMS[template]
+        link = next(params[k] for k in ("link", "sessions_link", "support_email") if k in params)
         assert link in msg.text and link in msg.html
         assert f'lang="{lang}"' in msg.html

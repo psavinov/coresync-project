@@ -23,6 +23,13 @@ describe('EmailBanner (I-11.12)', () => {
     expect(screen.getByRole('status')).toHaveTextContent('confirm your new address');
   });
 
+  test('pending change (B-018): points to the new address, no "Update email" link', () => {
+    useAuth.mockReturnValue({ profile: { ...PROFILE, email_status: 'undeliverable', pending_email: 'new@example.com' } });
+    render(<MemoryRouter><EmailBanner /></MemoryRouter>);
+    expect(screen.getByRole('status')).toHaveTextContent('we sent a link to new@example.com');
+    expect(screen.queryByRole('link', { name: 'Update email' })).toBeNull();
+  });
+
   test('hidden once the address is fine', () => {
     const { container } = show(null);
     expect(container).toBeEmptyDOMElement();

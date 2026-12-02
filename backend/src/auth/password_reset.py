@@ -38,6 +38,8 @@ def set_password(user, new_password, keep_session_id=None):
     else:
         revoke_all_sessions(user["_id"])
     revoke_tokens(user["_id"], "reset_password")
+    from auth.email_change import clear_pending_email
+    clear_pending_email(user["_id"])          # B-018: securing the account stops a pending email change
     send_email_later("password_changed", user["email"], user.get("language") or "en",
                      {"name": user.get("name") or "", "time": _now_text(),
                       "link": app_link("/forgot-password")}, category="security")

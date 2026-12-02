@@ -31,7 +31,7 @@ export function routeKey(pathname) {
   if (/^\/app\/map\/?$/.test(pathname)) return 'map';
   if (/^\/settings(\/|$)/.test(pathname)) return 'settings';
   if (/^\/accessibility\/?$/.test(pathname)) return 'accessibility';
-  if (/^\/(verify-email|reset-password|forgot-password)?\/?$/.test(pathname)) return 'landing';
+  if (/^\/(verify-email|confirm-email|cancel-email-change|reset-password|forgot-password)?\/?$/.test(pathname)) return 'landing';
   return 'notFound';
 }
 

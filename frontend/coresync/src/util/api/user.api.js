@@ -42,6 +42,21 @@ export function verifyEmailAPICall(emailToken, successCallback, errorCallback) {
   return withCallbacks(request('POST', '/auth/verify-email', { body: { token: emailToken } }), successCallback, errorCallback);
 }
 
+/** B-018: switches the account to the new address with the token from the emailed link (public). */
+export function confirmEmailChangeAPICall(emailToken, successCallback, errorCallback) {
+  return withCallbacks(request('POST', '/auth/email-change/confirm', { body: { token: emailToken } }), successCallback, errorCallback);
+}
+
+/** B-018: cancels a pending email change with the link sent to the current address (public). */
+export function cancelEmailChangeByLinkAPICall(emailToken, successCallback, errorCallback) {
+  return withCallbacks(request('POST', '/auth/email-change/cancel', { body: { token: emailToken } }), successCallback, errorCallback);
+}
+
+/** B-018: cancels the signed-in user's pending email change (Settings). */
+export function cancelPendingEmailAPICall(id, token, successCallback, errorCallback) {
+  return withCallbacks(request('DELETE', `/users/${id}/pending-email`, { token }), successCallback, errorCallback);
+}
+
 /** Sends a new verification link to the logged-in user's address. */
 export function resendVerificationAPICall(token, successCallback, errorCallback) {
   return withCallbacks(request('POST', '/auth/verify-email/resend', { token }), successCallback, errorCallback);

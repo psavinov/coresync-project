@@ -1,0 +1,20 @@
+<mjml lang="en">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Hi {{ name }},</mj-text>
+        <mj-text>On {{ time }} someone asked to change the email of your CoreSync account to {{ new_email }}.</mj-text>
+        <mj-text>Your account keeps {{ old_email }} until the new address is confirmed. If that was you, there's nothing to do.</mj-text>
+        <mj-text>If it wasn't you, cancel the change now, then reset your password: someone may have access to your account.</mj-text>
+        <mj-button href="{{ link }}">Cancel the change</mj-button>
+        <mj-text align="center"><a href="{{ reset_link }}">Reset password</a></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

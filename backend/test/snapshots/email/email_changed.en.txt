@@ -1,0 +1,13 @@
+lang: en
+subject: Your CoreSync email was changed
+
+Hi Ada,
+
+On 25 Nov 2026, 18:04 UTC the email of your CoreSync account was changed to ada.new@example.com. We won't send account emails to this address any more.
+
+If you didn't do this, write to security@coresync.me from this address right away and we'll help you get your account back.
+
+--
+You received this email because you have a CoreSync account.
+
+--- html bytes: 9831 ---

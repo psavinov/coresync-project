@@ -20,6 +20,7 @@ from decorator.token_required import token_required
 from util.http import error, json_body, not_found
 from util.passwords import password_problem, problem_code
 from util.email_domains import is_disposable
+from auth.email_change import request_email_change
 from auth.verification import send_verification_email
 from auth.security_alerts import remember_device
 from auth.auth_controller import user_json_with_flags
@@ -120,32 +121,30 @@ def update_user(user_id):
     update = UserUpdate(**json_body()).to_update_bson()
     previous_news = (g.current_user or {}).get("subscribed_to_news")
 
+    new_email = None
     if "email" in update:
-        update["email"] = normalize_email(update["email"])
-        if is_disposable(update["email"]):
-            return error(400, DISPOSABLE_EMAIL, code="DISPOSABLE_EMAIL", fields={"email": DISPOSABLE_EMAIL})
-        existing = find_user_by_email(update["email"])
-        if existing and existing["_id"] != user_id:
-            return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")
+        email = normalize_email(update.pop("email"))
         current = get_db().users.find_one({"_id": user_id}) or {}
-        if normalize_email(current.get("email")) != update["email"]:
-            update["email_verified"] = False
-            # I-11.10/12: a new address starts deliverable; after a bounce the banner stays until it's verified
-            fixing = current.get("email_status") in ("undeliverable", "unverified_fix")
-            update.update(email_status="unverified_fix" if fixing else None, soft_bounces=0)
+        # B-018: a new address doesn't switch here; it's confirmed by a link, and the current address is told.
+        if email != normalize_email(current.get("email")):
+            if is_disposable(email):
+                return error(400, DISPOSABLE_EMAIL, code="DISPOSABLE_EMAIL", fields={"email": DISPOSABLE_EMAIL})
+            existing = find_user_by_email(email)
+            if existing and existing["_id"] != user_id:
+                return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")
+            new_email = email
 
     if update.get("date_of_birth"):
         update["age_range"] = age_range_for(update["date_of_birth"], utcnow().date())   # B-008
 
-    try:
-        updated_user = get_db().users.find_one_and_update(
-            {"_id": user_id}, {"$set": update}, return_document=ReturnDocument.AFTER)
-    except DuplicateKeyError:
-        return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")
+    updated_user = get_db().users.find_one_and_update(
+        {"_id": user_id}, {"$set": update},
+        return_document=ReturnDocument.AFTER)
     if updated_user is None:
         return not_found("User")
-    if update.get("email_verified") is False:
-        send_verification_email(updated_user)       # confirm the new address
+    if new_email:
+        request_email_change(updated_user, new_email)
+        updated_user = get_db().users.find_one({"_id": user_id})
     if "timezone" in update and update["timezone"] != (g.current_user or {}).get("timezone"):
         reminder_schedule.resync_user(get_db(), user_id, reminder_schedule.user_timezone(updated_user))   # I-08.11
     if "subscribed_to_news" in update and update["subscribed_to_news"] != previous_news:

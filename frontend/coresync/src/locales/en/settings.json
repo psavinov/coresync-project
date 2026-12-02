@@ -11,6 +11,9 @@
     "name_help": "This name appears in your reports.",
     "email": "Email",
     "email_help": "You log in with this email, unless you use Google.",
+    "email_pending": "Waiting for you to confirm {{email}}.",
+    "cancel_email_change": "Cancel change",
+    "email_change_cancelled": "Email change cancelled.",
     "dob": "Date of birth",
     "dob_help": "Used to make your report more accurate.",
     "news": "Send me CoreSync news",
@@ -71,6 +74,6 @@
     "deleting": "Deleting…"
   },
   "saved": "Profile updated.",
-  "saved_email_changed": "Profile updated. Please confirm your new email address.",
+  "saved_email_pending": "Check {{email}} for a confirmation link. Your email stays {{current}} until you confirm.",
   "save_failed": "We couldn't update your profile. Please try again later."
 }

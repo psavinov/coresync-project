@@ -1,4 +1,5 @@
-"""Single-use tokens for email links (plans/11 I-11.03): verification, password reset, email change.
+"""Single-use tokens for email links (plans/11 I-11.03): verification, password reset, email change
+(confirm + cancel, B-018).
 
 Only a SHA-256 hash of the token is stored (`email_tokens._id`), so a database
 leak doesn't expose usable links. A token is consumed atomically (deleted on
@@ -15,6 +16,7 @@ COLLECTION = "email_tokens"
 TTL = {
     "verify_email": datetime.timedelta(hours=24),
     "change_email": datetime.timedelta(hours=24),
+    "cancel_email_change": datetime.timedelta(hours=24),   # B-018: link in the notice to the current address
     "reset_password": datetime.timedelta(hours=1),
 }
 

@@ -100,6 +100,7 @@
   "email_banner": {
     "undeliverable": "Emails to {{email}} are bouncing. Update your email so you don't miss password resets and reminders.",
     "unverified": "Check your inbox at {{email}} and confirm your new address.",
+    "pending": "Confirm your new email: we sent a link to {{email}}. Until then your current email stays in use.",
     "fix": "Update email"
   },
   "inbox": {
@@ -116,6 +117,7 @@
       "role_changed": "Your plan changed to {{new}}",
       "new_login": "New login from {{device}}",
       "password_changed": "Your password was changed",
+      "email_changed": "Your email address was changed",
       "morning_summary_one": "Today you have {{count}} action",
       "morning_summary_other": "Today you have {{count}} actions"
     }

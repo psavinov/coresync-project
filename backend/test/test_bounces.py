@@ -97,12 +97,17 @@ def test_soft_bounces_add_up_and_unknown_users(app, db, ann):
         assert bounces.process_message(db, dsn("x@y.z", action="delivered", status="2.0.0")) == ["ignored"]
 
 
-def test_changing_the_email_makes_it_deliverable_again(client, db, ann, headers):
+def test_changing_the_email_makes_it_deliverable_again(client, db, ann, headers, outbox):
+    """B-018: the new address takes over (deliverable, banner off) once its confirmation link is used."""
+    from test_email_change import link_token
     db.users.update_one({"_id": "u1"}, {"$set": {"email_status": "undeliverable", "soft_bounces": 3}})
     resp = client.patch("/users/u1", headers=headers, json={"email": "ann.new@example.com"})
     assert resp.status_code == 200, body(resp)
+    assert body(resp)["pending_email"] == "ann.new@example.com" and body(resp)["email_status"] == "undeliverable"
+    token = link_token(outbox, "ann.new@example.com", "confirm-email")
+    assert client.post("/auth/email-change/confirm", json={"token": token}).status_code == 200
     user = db.users.find_one({"_id": "u1"})
-    assert user["email_status"] == "unverified_fix" and user["soft_bounces"] == 0    # sendable; banner until verified
+    assert user["email"] == "ann.new@example.com" and user["soft_bounces"] == 0 and "email_status" not in user
     assert not bounces.is_undeliverable(user)
 
 
@@ -147,13 +152,14 @@ def test_job_is_a_no_op_without_a_mailbox(app):
 
 
 def test_banner_flag_stays_until_the_new_address_is_verified(client, db, ann, headers, outbox):
-    """I-11.12: user JSON carries `email_status`; a change after a bounce keeps it until verified."""
-    from test_email_verification import token_from
+    """I-11.12: user JSON carries `email_status`; a change after a bounce keeps it until confirmed (B-018)."""
+    from test_email_change import link_token
     db.users.update_one({"_id": "u1"}, {"$set": {"email_status": "undeliverable"}})
     resp = body(client.patch("/users/u1", headers=headers, json={"name": "Ann"}))
     assert resp["email_status"] == "undeliverable"
     resp = body(client.patch("/users/u1", headers=headers, json={"email": "ann.fixed@example.com"}))
-    assert resp["email_status"] == "unverified_fix"
-    assert client.post("/auth/verify-email", json={"token": token_from(outbox[-1])}).status_code == 200
+    assert resp["email_status"] == "undeliverable" and resp["pending_email"] == "ann.fixed@example.com"
+    token = link_token(outbox, "ann.fixed@example.com", "confirm-email")
+    assert client.post("/auth/email-change/confirm", json={"token": token}).status_code == 200
     assert "email_status" not in db.users.find_one({"_id": "u1"})
     assert body(client.patch("/users/u1", headers=headers, json={"name": "Ann B"}))["email_status"] is None

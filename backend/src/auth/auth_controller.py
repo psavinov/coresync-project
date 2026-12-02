@@ -59,6 +59,7 @@ def user_json_with_flags(user, user_doc):
     # I-11.12: "undeliverable" (bounced) or "unverified_fix" (changed, not confirmed yet) shows the email banner
     data["email_status"] = user_doc.get("email_status") if user_doc.get("email_status") in (
         "undeliverable", "unverified_fix") else None
+    data["pending_email"] = user_doc.get("pending_email")   # B-018: waiting for the confirmation link
     return json.dumps(data)
 
 

@@ -1,0 +1,14 @@
+Subject: Están cambiando tu correo de CoreSync
+Hola, {{ name }}:
+
+El {{ time }} alguien pidió cambiar el correo de tu cuenta de CoreSync a {{ new_email }}.
+
+Tu cuenta mantiene {{ old_email }} hasta que se confirme la nueva dirección. Si fuiste tú, no tienes que hacer nada.
+
+Si no fuiste tú, cancela el cambio y restablece tu contraseña: alguien podría tener acceso a tu cuenta.
+
+Cancelar el cambio: {{ link }}
+Restablecer contraseña: {{ reset_link }}
+
+--
+{{ footer_note }}

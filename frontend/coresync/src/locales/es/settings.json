@@ -11,6 +11,9 @@
     "name_help": "Este nombre aparece en tus informes.",
     "email": "Correo electrónico",
     "email_help": "Inicias sesión con este correo, salvo que uses Google.",
+    "email_pending": "Esperando a que confirmes {{email}}.",
+    "cancel_email_change": "Cancelar el cambio",
+    "email_change_cancelled": "Cambio de correo cancelado.",
     "dob": "Fecha de nacimiento",
     "dob_help": "Nos ayuda a que tu informe sea más preciso.",
     "news": "Quiero recibir novedades de CoreSync",
@@ -71,6 +74,6 @@
     "deleting": "Eliminando…"
   },
   "saved": "Perfil actualizado.",
-  "saved_email_changed": "Perfil actualizado. Confirma tu nuevo correo electrónico.",
+  "saved_email_pending": "Revisa {{email}}: te enviamos un enlace de confirmación. Tu correo sigue siendo {{current}} hasta que lo confirmes.",
   "save_failed": "No pudimos actualizar tu perfil. Inténtalo más tarde."
 }

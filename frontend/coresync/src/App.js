@@ -8,7 +8,9 @@ import { AuthProvider } from './context/AuthContext';
 import { NotificationsProvider } from './context/NotificationsContext';
 import NotificationToasts from './components/NotificationToasts';
 import ScrollHandler from './util/ScrollHandler';
-import { EmailVerificationBanner, NoticeArea, VerifyEmailLanding, VERIFY_PATH } from './components/EmailVerification';
+import {
+  CANCEL_EMAIL_CHANGE_PATH, CONFIRM_EMAIL_PATH, EmailVerificationBanner, NoticeArea, VerifyEmailLanding, VERIFY_PATH,
+} from './components/EmailVerification';
 import { FORGOT_PATH, PasswordResetLanding, RESET_PATH } from './components/PasswordReset';
 import ReConsent from './components/ReConsent';
 import { ThemeProvider } from './theme/ThemeContext';
@@ -71,6 +73,8 @@ export function AppShell() {
               <Route path="/" element={landing} />
               {/* Links from emails land on these paths; the landing components above handle them. */}
               <Route path={VERIFY_PATH} element={landing} />
+              <Route path={CONFIRM_EMAIL_PATH} element={landing} />
+              <Route path={CANCEL_EMAIL_CHANGE_PATH} element={landing} />
               <Route path={RESET_PATH} element={landing} />
               <Route path={FORGOT_PATH} element={landing} />
               <Route path="/app" element={app(canvas)} />

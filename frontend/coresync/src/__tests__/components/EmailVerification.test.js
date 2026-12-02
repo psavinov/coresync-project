@@ -40,6 +40,34 @@ describe('VerifyEmailLanding (I-05.05)', () => {
   });
 });
 
+describe('email change links (B-018)', () => {
+  afterEach(() => window.history.replaceState(null, '', '/'));
+
+  test('the confirm link switches a signed-in profile to the new address', async () => {
+    const setProfile = vi.fn();
+    useAuth.mockReturnValue({ profile: { ...PROFILE, pending_email: 'new@example.com' }, setProfile });
+    window.history.replaceState(null, '', '/confirm-email?token=tok123');
+    fetch.mockReturnValue(jsonResponse({ email: 'new@example.com', email_verified: true }));
+    render(<VerifyEmailLanding />);
+    expect(window.location.pathname).toBe('/');
+    expect(await screen.findByText('Your new email address is confirmed and now in use.')).toBeInTheDocument();
+    const [url, init] = fetch.mock.calls[0];
+    expect(url).toBe('http://api.test/auth/email-change/confirm');
+    expect(JSON.parse(init.body)).toEqual({ token: 'tok123' });
+    await waitFor(() => expect(setProfile).toHaveBeenCalledWith(
+      expect.objectContaining({ email: 'new@example.com', pending_email: null, email_verified: true })));
+  });
+
+  test('the cancel link works without being signed in', async () => {
+    useAuth.mockReturnValue({ profile: null, setProfile: vi.fn() });
+    window.history.replaceState(null, '', '/cancel-email-change?token=tok456');
+    fetch.mockReturnValue(jsonResponse({ cancelled: true }));
+    render(<VerifyEmailLanding />);
+    expect(await screen.findByText(/The email change was cancelled/)).toBeInTheDocument();
+    expect(fetch.mock.calls[0][0]).toBe('http://api.test/auth/email-change/cancel');
+  });
+});
+
 describe('EmailVerificationBanner (I-05.05)', () => {
   test('hidden for verified, unknown or logged-out users', () => {
     for (const profile of [null, PROFILE, { ...PROFILE, email_verified: true }]) {

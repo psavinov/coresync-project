@@ -29,13 +29,16 @@ MAX_LINES = 20
 LINES = {
     "en": {"REMINDER_DUE": "Reminder: {summary}", "MORNING_SUMMARY": "{summary}", "REPORT_READY": "Your weekly report is ready",
            "ROLE_CHANGED": "Your plan changed to {new}", "NEW_LOGIN": "New login from {device}",
-           "PASSWORD_CHANGED": "Your password was changed", "_": "New notification", "_more": "…and {count} more"},
+           "PASSWORD_CHANGED": "Your password was changed", "EMAIL_CHANGED": "Your email address was changed",
+           "_": "New notification", "_more": "…and {count} more"},
     "ru": {"REMINDER_DUE": "Напоминание: {summary}", "MORNING_SUMMARY": "{summary}", "REPORT_READY": "Ваш еженедельный отчёт готов",
            "ROLE_CHANGED": "Ваш тариф изменён на {new}", "NEW_LOGIN": "Новый вход: {device}",
-           "PASSWORD_CHANGED": "Ваш пароль изменён", "_": "Новое уведомление", "_more": "…и ещё {count}"},
+           "PASSWORD_CHANGED": "Ваш пароль изменён", "EMAIL_CHANGED": "Ваш адрес почты изменён",
+           "_": "Новое уведомление", "_more": "…и ещё {count}"},
     "es": {"REMINDER_DUE": "Recordatorio: {summary}", "MORNING_SUMMARY": "{summary}", "REPORT_READY": "Tu informe semanal está listo",
            "ROLE_CHANGED": "Tu plan ha cambiado a {new}", "NEW_LOGIN": "Nuevo inicio de sesión desde {device}",
-           "PASSWORD_CHANGED": "Tu contraseña ha cambiado", "_": "Nueva notificación", "_more": "…y {count} más"},
+           "PASSWORD_CHANGED": "Tu contraseña ha cambiado", "EMAIL_CHANGED": "Tu correo electrónico ha cambiado",
+           "_": "Nueva notificación", "_more": "…y {count} más"},
 }
 PERIOD = {"en": {"daily": "today", "weekly": "this week"}, "ru": {"daily": "за сегодня", "weekly": "за неделю"},
           "es": {"daily": "hoy", "weekly": "esta semana"}}

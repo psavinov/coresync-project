@@ -48,13 +48,11 @@ def test_invalid_tokens(client, db, payload):
 
 
 def test_email_change_sends_link_to_new_address(client, db, human, outbox, headers):
+    """B-018: the change is confirmed with a change_email link (test_email_change.py has the details)."""
     db.users.update_one({"_id": "u1"}, {"$set": {"email_verified": True}})
     resp = client.patch("/users/u1", headers=headers, json={"email": "new@example.com"})
-    assert body(resp)["email_verified"] is False
-    assert outbox[-1]["To"] == "new@example.com"
-    token = token_from(outbox[-1])
-    assert client.post("/auth/verify-email", json={"token": token}).status_code == 200
-    assert db.users.find_one({"_id": "u1"})["email_verified"] is True
+    assert body(resp)["email_verified"] is True and body(resp)["pending_email"] == "new@example.com"
+    assert "new@example.com" in [m["To"] for m in outbox]
 
 
 def test_link_for_previous_address_does_not_verify_new_one(client, db, human, outbox):

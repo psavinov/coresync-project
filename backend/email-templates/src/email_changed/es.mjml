@@ -1,0 +1,17 @@
+<mjml lang="es">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Hola, {{ name }}:</mj-text>
+        <mj-text>El {{ time }} el correo de tu cuenta de CoreSync cambió a {{ new_email }}. Ya no enviaremos correos de la cuenta a esta dirección.</mj-text>
+        <mj-text>Si no fuiste tú, escribe enseguida a {{ support_email }} desde esta dirección y te ayudaremos a recuperar tu cuenta.</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

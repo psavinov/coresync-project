@@ -104,6 +104,7 @@
   "email_banner": {
     "undeliverable": "Los correos a {{email}} no llegan. Actualiza tu correo electrónico para no perderte los avisos ni los enlaces para restablecer la contraseña.",
     "unverified": "Revisa tu bandeja de entrada en {{email}} y confirma tu nueva dirección.",
+    "pending": "Confirma tu nuevo correo: te enviamos un enlace a {{email}}. Mientras tanto se usa tu correo actual.",
     "fix": "Actualizar correo"
   },
   "inbox": {
@@ -120,6 +121,7 @@
       "role_changed": "Tu plan ha cambiado a {{new}}",
       "new_login": "Nuevo inicio de sesión desde {{device}}",
       "password_changed": "Tu contraseña ha cambiado",
+      "email_changed": "Tu correo electrónico ha cambiado",
       "morning_summary_one": "Hoy tienes {{count}} acción",
       "morning_summary_many": "Hoy tienes {{count}} acciones",
       "morning_summary_other": "Hoy tienes {{count}} acciones"

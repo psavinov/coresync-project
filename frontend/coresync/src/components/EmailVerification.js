@@ -3,9 +3,21 @@ import { Trans, useTranslation } from 'react-i18next';
 import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
 import { useAuth } from '../context/AuthContext';
-import { resendVerificationAPICall, verifyEmailAPICall } from '../util/api/user.api';
+import {
+  cancelEmailChangeByLinkAPICall, confirmEmailChangeAPICall, resendVerificationAPICall, verifyEmailAPICall,
+} from '../util/api/user.api';
 
 export const VERIFY_PATH = '/verify-email';
+export const CONFIRM_EMAIL_PATH = '/confirm-email';               // B-018: link sent to the new address
+export const CANCEL_EMAIL_CHANGE_PATH = '/cancel-email-change';   // B-018: link sent to the current address
+
+// Path -> [API call, success message key, profile change for a signed-in user]
+const LINKS = {
+  [VERIFY_PATH]: [verifyEmailAPICall, 'verify.confirmed', () => ({ email_verified: true })],
+  [CONFIRM_EMAIL_PATH]: [confirmEmailChangeAPICall, 'verify.change_confirmed',
+    (profile, data) => ({ email: data?.email || profile.pending_email, email_verified: true, pending_email: null, email_status: null })],
+  [CANCEL_EMAIL_CHANGE_PATH]: [cancelEmailChangeByLinkAPICall, 'verify.change_cancelled', () => ({ pending_email: null })],
+};
 
 // Sticky, not fixed: pinned below the header, but it takes its own space, so pages (which start at the top) are
 // pushed down instead of hidden under it.
@@ -21,9 +33,8 @@ export function NoticeArea({ children }) {
 }
 
 /**
- * Handles the link from the verification email (`/verify-email?token=…`), then
- * returns the address bar to `/` (plans/11 I-05.05). Until the router exists (I-04.01)
- * it's a path check on load.
+ * Handles the links from account emails, then returns the address bar to `/`: verification (`/verify-email?token=…`,
+ * plans/11 I-05.05) and an email change's confirm / cancel links (B-018). A path check on load.
  */
 export function VerifyEmailLanding() {
   const { t } = useTranslation('auth');
@@ -32,25 +43,28 @@ export function VerifyEmailLanding() {
   const handled = useRef(false);
 
   useEffect(() => {
-    if (handled.current || window.location.pathname !== VERIFY_PATH) return;
+    const path = window.location.pathname;
+    if (handled.current || !LINKS[path]) return;
     handled.current = true;
     const emailToken = new URLSearchParams(window.location.search).get('token') || '';
     window.history.replaceState(null, '', '/');
-    verifyEmailAPICall(emailToken,
-      () => setResult({ ok: true }),
+    LINKS[path][0](emailToken,
+      (data) => setResult({ ok: true, path, data }),
       (error) => setResult({ ok: false, message: error?.message }));
   }, []);
 
+  const applied = useRef(false);
   useEffect(() => {
-    if (result?.ok && profile && profile.email_verified === false) {
-      setProfile({ ...profile, email_verified: true });
-    }
+    if (!result?.ok || !profile || applied.current) return;
+    applied.current = true;
+    const change = LINKS[result.path][2](profile, result.data);
+    if (Object.entries(change).some(([key, value]) => (profile[key] ?? null) !== value)) setProfile({ ...profile, ...change });
   }, [result, profile, setProfile]);
 
   if (!result) return null;
   return (
     <Alert variant={result.ok ? 'success' : 'danger'} dismissible onClose={() => setResult(null)} className="mt-2 mb-0" style={NOTICE_STYLE} role="status">
-      {result.ok ? t('verify.confirmed') : (result.message || t('verify.invalid'))}
+      {result.ok ? t(LINKS[result.path][1]) : (result.message || t('verify.invalid'))}
     </Alert>
   );
 }

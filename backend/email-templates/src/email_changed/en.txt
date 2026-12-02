@@ -1,0 +1,9 @@
+Subject: Your CoreSync email was changed
+Hi {{ name }},
+
+On {{ time }} the email of your CoreSync account was changed to {{ new_email }}. We won't send account emails to this address any more.
+
+If you didn't do this, write to {{ support_email }} from this address right away and we'll help you get your account back.
+
+--
+{{ footer_note }}

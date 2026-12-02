@@ -1,0 +1,18 @@
+lang: en
+subject: Your CoreSync email is being changed
+
+Hi Ada,
+
+On 25 Nov 2026, 18:04 UTC someone asked to change the email of your CoreSync account to ada.new@example.com.
+
+Your account keeps ada@example.com until the new address is confirmed. If that was you, there's nothing to do.
+
+If it wasn't you, cancel the change now, then reset your password: someone may have access to your account.
+
+Cancel the change: http://localhost:3000/cancel-email-change?token=sample
+Reset password: http://localhost:3000/forgot-password
+
+--
+You received this email because you have a CoreSync account.
+
+--- html bytes: 11932 ---

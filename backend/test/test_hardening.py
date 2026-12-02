@@ -228,11 +228,13 @@ def test_signup_duplicate_key_race_is_400(client, db, captcha_ok):
 
 # --------------------------------------------------------------- user update
 
-def test_changing_email_resets_verification(client, db, headers):
+def test_changing_email_waits_for_confirmation(client, db, headers):
+    """B-018: the address doesn't switch (or lose its verification) until the new one is confirmed."""
     db.users.update_one({"_id": "u1"}, {"$set": {"email_verified": True}})
     client.patch("/users/u1", headers=headers, json={"email": "Fresh@Example.com"})
     stored = db.users.find_one({"_id": "u1"})
-    assert stored["email"] == "fresh@example.com" and stored["email_verified"] is False
+    assert stored["email"] == "user@example.com" and stored["email_verified"] is True
+    assert stored["pending_email"] == "fresh@example.com"
 
 
 def test_resending_same_email_keeps_verification(client, db, headers):
@@ -241,9 +243,13 @@ def test_resending_same_email_keeps_verification(client, db, headers):
     assert db.users.find_one({"_id": "u1"})["email_verified"] is True
 
 
-def test_update_user_duplicate_key_race_is_400(client, db, headers):
-    with mock.patch.object(type(db.users), "find_one_and_update", side_effect=DuplicateKeyError("dup")):
-        assert client.patch("/users/u1", headers=headers, json={"name": "x"}).status_code == 400
+def test_email_change_duplicate_key_race_is_400(client, db, headers, outbox):
+    """The unique email index can still fire when the change is confirmed (B-018: that's where the switch is)."""
+    from test_email_change import link_token
+    client.patch("/users/u1", headers=headers, json={"email": "race@example.com"})
+    token = link_token(outbox, "race@example.com", "confirm-email")
+    with mock.patch.object(type(db.users), "update_one", side_effect=DuplicateKeyError("dup")):
+        assert client.post("/auth/email-change/confirm", json={"token": token}).status_code == 400
 
 
 # ------------------------------------------------------ goals: integrity/cascade

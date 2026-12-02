@@ -17,6 +17,7 @@ import Tab from 'react-bootstrap/Tab';
 import InputGroup from 'react-bootstrap/InputGroup';
 import Tooltip from 'react-bootstrap/Tooltip';
 import DialogShell from './common/DialogShell';
+import { cancelPendingEmailAPICall } from '../util/api/user.api';
 import Icon from './common/Icon';
 
 // Only these fields are sent on save (FE-11); token, _id, source, dates are server-owned.
@@ -28,7 +29,7 @@ export function placeFromAddress(address = {}) {
 }
 
 function Settings ({setOpenSettings}) {
-  const { profile, updateProfile } = useAuth();
+  const { profile, updateProfile, setProfile } = useAuth();
   const { t } = useTranslation('settings');
   const { t: tc } = useTranslation();
   const [loading, setLoading] = useState(false);
@@ -77,16 +78,26 @@ function Settings ({setOpenSettings}) {
   const handleSave = () => {
     setLoading(true);
     const update = Object.fromEntries(EDITABLE_FIELDS.map((field) => [field, updatedProfile[field] ?? null]));
-    updateProfile(profile._id, profile.token, update, () => {
-      setSuccessMessage(update.email !== profile.email
-        ? t('saved_email_changed')
+    updateProfile(profile._id, profile.token, update, (saved) => {
+      // B-018: a new address waits for its confirmation link; the account keeps the current one meanwhile.
+      setSuccessMessage(saved.pending_email && update.email !== profile.email
+        ? t('saved_email_pending', { email: saved.pending_email, current: saved.email })
         : t('saved'));
+      setUpdatedProfile((current) => ({ ...current, email: saved.email, pending_email: saved.pending_email }));
       setLoading(false);
     }, (error) => {
       setLoading(false);
       setErrorMessage(error?.message || t('save_failed'))
     }
   )};
+
+  const cancelEmailChange = () => {
+    cancelPendingEmailAPICall(profile._id, profile.token, () => {
+      setProfile({ ...profile, pending_email: null });
+      setUpdatedProfile((current) => ({ ...current, pending_email: null }));
+      setSuccessMessage(t('general.email_change_cancelled'));
+    }, (error) => setErrorMessage(error?.message || t('save_failed')));
+  };
 
 
   return (
@@ -145,6 +156,12 @@ function Settings ({setOpenSettings}) {
                         <Form.Text className="fw-light helper-text" id="emailHelpBlock" muted>
                           {t('general.email_help')}
                         </Form.Text>
+                        {profile.pending_email && (
+                          <div className="d-flex flex-wrap align-items-center gap-2 mt-1" role="status">
+                            <span>{t('general.email_pending', { email: profile.pending_email })}</span>
+                            <Button size="sm" variant="outline-secondary" onClick={cancelEmailChange}>{t('general.cancel_email_change')}</Button>
+                          </div>
+                        )}
                       </div>
 
                       <div className="mb-3">
