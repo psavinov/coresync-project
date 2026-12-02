@@ -1,4 +1,4 @@
-"""Seed throwaway password users for the k6 baseline (I-12.18). Runs in the `loadtest` container (coresync-api image)
+"""Seed throwaway password users for the k6 baseline (I-12.18). Runs in the `seed` container (coresync-api image)
 of scripts/load/run_k6.sh and prints {"password": …, "users": [{"id", "email"}]} as JSON on stdout.
 Their values, goals, actions and check-ins are created through the API by the k6 script's setup()."""
 import argparse

@@ -2,7 +2,7 @@
 # E2E stack. `seed` inserts the throwaway users (coresync-api image); `k6` drives the API inside the network.
 services:
   seed:
-    image: coresync-api
+    image: coresync-api:${IMAGE_TAG:-latest}
     profiles: [load]
     working_dir: /app/src
     environment:

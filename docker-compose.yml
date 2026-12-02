@@ -8,6 +8,7 @@
 #        API http://localhost:8000 · Mailpit UI http://localhost:8025 (SMTP :1025)
 #        MongoDB localhost:27017 · Redis localhost:6379 · SPA (profile web) http://localhost:8080
 # Day-to-day frontend work still uses `npm start` on :3000 against this API. Full guide: docs/local-development.md.
+# Images are coresync-api / coresync-web tagged ${IMAGE_TAG:-latest}: deploy or roll back by tag (docs/runbooks/deploy-rollback.md).
 # Profiles: web (SPA image), mail (GreenMail bounce mailbox), monitoring (Prometheus :9090 + Grafana :3001, I-12.13).
 # Still to come: minio (I-05.11), proxy (I-08.19).
 
@@ -71,7 +72,7 @@ services:
 
   # One-off: applies pending DB migrations before the API starts (I-12.06).
   migrate:
-    image: coresync-api
+    image: coresync-api:${IMAGE_TAG:-latest}
     build: ./backend
     environment:
       <<: *api-env
@@ -85,7 +86,7 @@ services:
 
   api:
     build: ./backend
-    image: coresync-api
+    image: coresync-api:${IMAGE_TAG:-latest}
     environment:
       <<: *api-env
       PROMETHEUS_MULTIPROC_DIR: /tmp/prometheus   # 2 gunicorn workers share their samples (gunicorn.conf.py)
@@ -99,7 +100,7 @@ services:
   # Live notifications (I-08.08): same image, only /events/*, gevent worker for many long-lived SSE streams.
   # The reverse proxy (I-08.19) routes /events/* here; locally it's also reachable directly on :8001.
   events:
-    image: coresync-api
+    image: coresync-api:${IMAGE_TAG:-latest}
     environment:
       <<: *api-env
       PORT: "8001"                      # the image healthcheck probes /health/live on $PORT
@@ -111,7 +112,7 @@ services:
 
   # Background jobs (I-12.08): queued jobs + periodic scheduler.
   worker:
-    image: coresync-api
+    image: coresync-api:${IMAGE_TAG:-latest}
     build: ./backend
     environment: *api-env
     command: ["dramatiq", "jobs.registry", "--processes", "1", "--threads", "4"]
@@ -125,7 +126,7 @@ services:
       migrate: {condition: service_completed_successfully}
 
   scheduler:
-    image: coresync-api
+    image: coresync-api:${IMAGE_TAG:-latest}
     build: ./backend
     environment: *api-env
     command: ["python", "-m", "jobs.scheduler"]
@@ -143,7 +144,7 @@ services:
         REACT_APP_EVENTS_SERVER: http://localhost:${EVENTS_PORT:-8001}
         REACT_APP_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
         VITE_RELEASE: ${VITE_RELEASE:-local}
-    image: coresync-web
+    image: coresync-web:${IMAGE_TAG:-latest}
     ports: ["8080:8080"]
     depends_on: [api, events]
 

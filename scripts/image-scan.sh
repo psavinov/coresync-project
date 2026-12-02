@@ -16,7 +16,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 TRIVY_IMAGE=${TRIVY_IMAGE:-aquasec/trivy:0.77.0}
 SYFT_IMAGE=${SYFT_IMAGE:-anchore/syft:v1.57.2}
-IMAGES=${IMAGES:-coresync-api coresync-web}
+IMAGES=${IMAGES:-coresync-api:${IMAGE_TAG:-latest} coresync-web:${IMAGE_TAG:-latest}}
 OUT=build/security
 mkdir -p "$OUT"
 

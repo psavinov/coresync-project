@@ -10,7 +10,7 @@ services:
       nofile: {soft: 65536, hard: 65536}
 
   loadtest:
-    image: coresync-api
+    image: coresync-api:${IMAGE_TAG:-latest}
     profiles: [load]
     working_dir: /app/src
     environment:
