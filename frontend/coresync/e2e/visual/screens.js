@@ -1,6 +1,6 @@
 // Shared by the layout and visual specs: a seeded user and the screens to visit, in a given language.
 import { expect } from '@playwright/test';
-import { api, createUser, seedValueGoalAction } from '../helpers.js';
+import { api, createUser, firstLink, seedValueGoalAction, waitForEmail } from '../helpers.js';
 
 export const LANG_KEY = 'coresync.lang';
 
@@ -27,9 +27,14 @@ export async function logInAnyWidth(page, user) {
 }
 
 /** A user with one value, goal and done check-in, logged in, with the UI in `lang`. */
-export async function signedInAs(page, lang, tag) {
+export async function signedInAs(page, lang, tag, { verified = false } = {}) {
   const accountLang = lang === 'en-XA' ? 'en' : lang;
   const user = await createUser({ tag, language: accountLang, name: 'Alex Morgan' });
+  if (verified) {   // no "confirm your email" banner (it shows the unique address)
+    const mail = await waitForEmail(user.email);
+    const token = new URL(firstLink(mail.text, '/verify-email')).searchParams.get('token');
+    await api('POST', '/auth/verify-email', { body: { token } });
+  }
   const seeded = await seedValueGoalAction(user, { value: 'Health', goal: 'Run 5k', action: 'Morning run' });
   await api('POST', `/users/${user.id}/actions/${seeded.action._id}/logs`, {
     token: user.token, body: { date: new Date().toISOString().slice(0, 10), status: 'done' },

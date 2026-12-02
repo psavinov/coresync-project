@@ -57,3 +57,16 @@ are named after the text you type, so use `page.getByRole('dialog')` while one i
 the UI (`expect(...).toBeVisible()`) or for the request (`page.waitForResponse`), e.g. for the debounced
 language/theme PATCH. New pages or dialogs: add them to `a11y.spec.js` (`npm run e2e:report` shows each scan under its test's attachments). Next in line: screenshots per locale (I-01.20). Keep the
 Mac awake during a run (`caffeinate -i npm run e2e`): an idle sleep freezes the Docker VM and the scheduler.
+
+## Layout and visual suites per locale (I-01.19, I-01.20)
+
+`playwright.visual.config.js` uses the same stack (`npm run e2e:up`) but builds the SPA with `VITE_PSEUDO=1` into
+`e2e/.build-visual` (port 3100, so don't run it at the same time as `npm run e2e:test`). Projects are
+`<lang>-<width>` for en, ru, es, en-XA × 375, 1280.
+
+- `npm run test:layout`: 375 px walk in en-XA, ru, es; fails on any element or text past the right edge.
+  Screenshots of every screen: `e2e/.results-visual/<test>/<screen>.png`.
+- `npm run test:visual`: compares landing, values, value, goal editor, report and settings (en, ru, es × 375, 1280)
+  with `e2e/visual/__screenshots__/`. Email inputs, iframes and `<time>` are masked.
+- `npm run test:visual:update`: accept intentional changes, then review the PNG diff in git before committing.
+  Baselines are rendered on macOS Chrome; other OSes render fonts slightly differently, so regenerate there.
