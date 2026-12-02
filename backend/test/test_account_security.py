@@ -12,7 +12,7 @@ NEW = "brand-New-passphrase-7"
 
 @pytest.fixture
 def two_sessions(db, user):
-    now = datetime.datetime(2026, 11, 25, 12)
+    now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None, microsecond=0)   # expiry is checked against now
     db.sessions.insert_many([
         {"_id": "s-here", "user_id": "u1", "created_at": now, "last_used_at": now,
          "expires_at": now + datetime.timedelta(days=7), "user_agent": "Firefox on macOS"},
