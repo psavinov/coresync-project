@@ -1,0 +1,26 @@
+# Postfix for CoreSync's outgoing mail (I-11.14). ${...} placeholders are filled in by entrypoint.sh from the env.
+compatibility_level = 3.10
+myhostname = ${MAIL_HOSTNAME}
+mydomain = ${MAIL_DOMAIN}
+myorigin = $mydomain
+mydestination =
+inet_interfaces = all
+inet_protocols = ipv4
+# Only the app's containers may send through it (no open relay): the compose network ranges + loopback.
+mynetworks = ${MAIL_MYNETWORKS}
+smtpd_relay_restrictions = permit_mynetworks, reject
+smtpd_recipient_restrictions = permit_mynetworks, reject
+relayhost = ${RELAYHOST}
+smtp_tls_security_level = ${SMTP_TLS_LEVEL}
+smtp_tls_CAfile = /etc/ssl/certs/ca-certificates.crt
+smtpd_banner = $myhostname ESMTP
+# Date and Message-ID for mail that comes without them (signed afterwards, so they're covered).
+always_add_missing_headers = yes
+disable_vrfy_command = yes
+message_size_limit = 10240000
+maillog_file = /dev/stdout
+# Every message is DKIM-signed by OpenDKIM; if the milter is down, mail waits (tempfail) instead of going out unsigned.
+smtpd_milters = inet:127.0.0.1:8891
+non_smtpd_milters = $smtpd_milters
+milter_default_action = tempfail
+milter_protocol = 6

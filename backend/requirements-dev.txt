@@ -8,3 +8,4 @@ fakeredis==2.41.0
 pip-audit==2.10.1
 bandit==1.9.4
 pip-tools==7.4.1
+dkimpy==1.1.8     # I-11.14: verifies DKIM signatures from the Postfix/OpenDKIM container in tests

@@ -10,7 +10,7 @@
 # Day-to-day frontend work still uses `npm start` on :3000 against this API. Full guide: docs/local-development.md.
 # Images are coresync-api / coresync-web tagged ${IMAGE_TAG:-latest}: deploy or roll back by tag (docs/runbooks/deploy-rollback.md).
 # Profiles: web (SPA image), mail (GreenMail bounce mailbox), monitoring (Prometheus :9090 + Grafana :3001, I-12.13),
-#           proxy (HTTPS + HTTP/2 reverse proxy on :8443, I-08.19).
+#           proxy (HTTPS + HTTP/2 reverse proxy on :8443, I-08.19), postfix (Postfix + OpenDKIM on :2525, I-11.14).
 # Still to come: minio (I-05.11).
 
 x-api-env: &api-env
@@ -19,8 +19,9 @@ x-api-env: &api-env
   MONGO_URI: mongodb://mongo:27017
   DATABASE_NAME: ${DATABASE_NAME:-coresync}
   REDIS_URL: redis://redis:6379/0
-  SMTP_HOST: mailpit
-  SMTP_PORT: "1025"
+  # Mailpit by default; APP_SMTP_HOST=postfix APP_SMTP_PORT=25 sends through our own signing server (I-11.14).
+  SMTP_HOST: ${APP_SMTP_HOST:-mailpit}
+  SMTP_PORT: ${APP_SMTP_PORT:-1025}
   SMTP_SECURITY: none
   CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:8080}
   GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
@@ -70,6 +71,22 @@ services:
     environment:
       GREENMAIL_OPTS: -Dgreenmail.setup.test.smtp -Dgreenmail.setup.test.imap -Dgreenmail.hostname=0.0.0.0 -Dgreenmail.users=bounces:bounces -Dgreenmail.users.login=local_part
     ports: ["3025:3025", "3143:3143"]
+
+  # Our own mail server (I-11.14, `--profile postfix`): Postfix + OpenDKIM, signs with a test key made on first start
+  # (kept in `dkim-keys`; public record: `docker compose exec postfix cat /etc/opendkim/keys/local.txt`) and relays to
+  # Mailpit. SMTP on localhost:${POSTFIX_PORT:-2525}. Check: scripts/check_dkim.sh.
+  postfix:
+    build: ./mail
+    image: coresync-postfix:${IMAGE_TAG:-latest}
+    profiles: [postfix]
+    environment:
+      MAIL_DOMAIN: ${MAIL_DOMAIN:-coresync.me}
+      DKIM_SELECTOR: ${DKIM_SELECTOR:-local}
+      RELAYHOST: "[mailpit]:1025"
+      SMTP_TLS_LEVEL: none
+    ports: ["${POSTFIX_PORT:-2525}:25"]
+    volumes: [dkim-keys:/etc/opendkim/keys]
+    depends_on: [mailpit]
 
   # One-off: applies pending DB migrations before the API starts (I-12.06).
   migrate:
@@ -192,6 +209,7 @@ services:
 
 volumes:
   proxy-certs:
+  dkim-keys:
   mongo-data:
   redis-data:
   prometheus-data:
