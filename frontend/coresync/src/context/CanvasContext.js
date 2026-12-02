@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { addValueAPICall, archiveValueAPICall, getValuesAPICall, reorderValuesAPICall, restoreValueAPICall, updateValueAPICall } from '../util/api/value.api';
 import { addGoalAPICall, archiveGoalAPICall, getGoalsAPICall, restoreGoalAPICall, updateGoalAPICall } from '../util/api/goal.api';
-import { addActionAPICall, archiveActionAPICall, getActionsAPICall, restoreActionAPICall, updateActionAPICall } from '../util/api/action.api';
+import { addActionAPICall, addActionsBatchAPICall, archiveActionAPICall, deleteActionAPICall, getActionsAPICall, restoreActionAPICall, updateActionAPICall } from '../util/api/action.api';
 
 const CanvasContext = createContext();
 
@@ -182,6 +182,25 @@ const addAction = useCallback((userId, actionData, token, successCallback, error
     (error) => { change.rollback(); errorCallback(error); });
 }, [optimisticCreate]);
 
+/**
+ * Several new actions in one request (I-03.13). `successCallback(created, undo)`: one `undo(onDone, onError)` removes
+ * all of them again (they're brand new, so they're deleted rather than archived).
+ */
+const addActions = useCallback((userId, list, token, successCallback, errorCallback) => {
+  addActionsBatchAPICall(userId, list, token,
+    (created) => {
+      setActions((current) => [...current, ...created]);
+      const ids = new Set(created.map((a) => a._id));
+      const undo = (onDone = () => {}, onError = () => {}) => {
+        setActions((current) => current.filter((a) => !ids.has(a._id)));
+        Promise.all(created.map((a) => deleteActionAPICall(userId, a._id, token)))
+          .then(() => onDone(), (error) => reload(userId, token, () => onError(error), onError));
+      };
+      successCallback(created, undo);
+    },
+    errorCallback);
+}, [reload]);
+
 const updateAction = useCallback((userId, actionId, actionData, token, successCallback, errorCallback) => {
   const change = optimisticUpdate(setActions, actionId, actionData);
   updateActionAPICall(userId, actionId, token, actionData,
@@ -211,12 +230,12 @@ const deleteAction = useCallback((userId, actionId, token, successCallback, erro
     values, goals, actions, loaded,
     getValues, addValue, updateValue, deleteValue, reorderValues,
     getGoals, addGoal, updateGoal, deleteGoal,
-    getActions, addAction, updateAction, deleteAction
+    getActions, addAction, addActions, updateAction, deleteAction
   }), [
     values, goals, actions, loaded,
     getValues, addValue, updateValue, deleteValue, reorderValues,
     getGoals, addGoal, updateGoal, deleteGoal,
-    getActions, addAction, updateAction, deleteAction
+    getActions, addAction, addActions, updateAction, deleteAction
   ]);
 
   return (

@@ -273,6 +273,19 @@
       "range": "From “{{min}}” to “{{max}}”"
     },
     "not_relevant_for": "Not relevant: {{title}}",
-    "show_more": "Show more"
+    "show_more": "Show more",
+    "action": {
+      "toggle_one": "Suggested actions ({{count}})",
+      "toggle_other": "Suggested actions ({{count}})",
+      "once": "Once",
+      "add_item": "Add: {{summary}}",
+      "add_all_min_one": "Add {{count}} minimum action",
+      "add_all_min_other": "Add all {{count}} minimum actions",
+      "added": "Added '{{summary}}'.",
+      "added_many_one": "Added {{count}} action.",
+      "added_many_other": "Added {{count}} actions.",
+      "undone": "Removed again.",
+      "add_failed": "We couldn't add the action. Please try again."
+    }
   }
 }

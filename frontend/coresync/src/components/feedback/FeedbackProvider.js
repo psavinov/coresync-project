@@ -118,14 +118,15 @@ export default function FeedbackProvider({ children }) {
     warning: (message, options) => show({ ...options, message, variant: 'warning' }),
     error: (error, fallback, options) => show({ ...options, ...errorDetails(error, fallback), variant: 'danger' }),
     // "Deleted" with Undo for 10 s (I-04.06). `undo(onDone, onError)` restores; without one, a plain message.
-    undoable: (message, undo) => show({
+    // `doneMessage`: what the toast says after Undo worked ("Restored." fits deletes; I-03.13 undoes an add).
+    undoable: (message, undo, doneMessage = t('toast.restored')) => show({
       message,
       variant: 'info',
       duration: UNDO_DURATION,
       action: undo ? {
         label: t('action.undo'),
         onClick: () => undo(
-          () => show({ message: t('toast.restored'), variant: 'success' }),
+          () => show({ message: doneMessage, variant: 'success' }),
           (error) => show({ ...errorDetails(error, t('toast.undo_failed')), variant: 'danger' }),
         ),
       } : undefined,

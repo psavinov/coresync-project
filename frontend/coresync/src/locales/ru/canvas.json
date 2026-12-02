@@ -287,6 +287,25 @@
       "range": "От «{{min}}» до «{{max}}»"
     },
     "not_relevant_for": "Не подходит: {{title}}",
-    "show_more": "Показать ещё"
+    "show_more": "Показать ещё",
+    "action": {
+      "toggle_one": "Предложенные действия ({{count}})",
+      "toggle_few": "Предложенные действия ({{count}})",
+      "toggle_many": "Предложенные действия ({{count}})",
+      "toggle_other": "Предложенные действия ({{count}})",
+      "once": "Один раз",
+      "add_item": "Добавить: {{summary}}",
+      "add_all_min_one": "Добавить {{count}} минимальное действие",
+      "add_all_min_few": "Добавить все {{count}} минимальных действия",
+      "add_all_min_many": "Добавить все {{count}} минимальных действий",
+      "add_all_min_other": "Добавить все {{count}} минимальных действия",
+      "added": "Добавлено: «{{summary}}».",
+      "added_many_one": "Добавлено {{count}} действие.",
+      "added_many_few": "Добавлено {{count}} действия.",
+      "added_many_many": "Добавлено {{count}} действий.",
+      "added_many_other": "Добавлено {{count}} действия.",
+      "undone": "Снова удалено.",
+      "add_failed": "Не удалось добавить действие. Попробуйте ещё раз."
+    }
   }
 }

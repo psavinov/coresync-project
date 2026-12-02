@@ -16,7 +16,7 @@ from decorator.token_required import token_required
 from util.archive import ACTIVE, list_query, restore_group
 from util.change_log import record_changes, record_lifecycle
 from suggestions.links import template_problem
-from util.http import create_body, error, json_body, not_found
+from util.http import PROTECTED_CREATE_FIELDS, create_body, error, json_body, not_found
 from util.json_util import custom_json_util
 from util.time_util import end_of_day, local_now, local_to_utc, resolve_timezone, utcnow
 
@@ -25,34 +25,72 @@ bp = Blueprint("action", __name__)
 END_OF_TIME = datetime.datetime(9999, 12, 31)
 
 
-@bp.route("/users/<user_id>/actions", methods=["POST"])
-@returns_json
-@token_required
-def create_action(user_id):
-    action_json = create_body(user_id)
+MAX_BATCH = 10   # I-03.13: "Add all 3 minimum actions"; a few more for later bulk flows (onboarding)
 
+
+def _prepare_action(user_id, action_json):
+    """(Action, None) for a valid create body of this user's, else (None, error response)."""
     # BE-14: the goal must be this user's; the value is always the goal's value.
     goal = get_db().goals.find_one({"_id": action_json.get("goal_id"), "user_id": user_id, **ACTIVE})  # I-04.05
     if not goal:
-        return not_found("Goal")
+        return None, not_found("Goal")
     if action_json.get("value_id") not in (None, goal["value_id"]):
-        return error(400, "value_id does not match the goal's value.", code="VALUE_MISMATCH")
+        return None, error(400, "value_id does not match the goal's value.", code="VALUE_MISMATCH")
     action_json["value_id"] = goal["value_id"]
 
     action = Action(**action_json)
     problem = template_problem(get_db(), "action", action.template_id)   # I-03.05
+    return (None, problem) if problem else (action, None)
+
+
+def _insert_actions(user_id, actions):
+    docs = []
+    for action in actions:
+        action_bson = action.to_bson()
+        action_bson["_id"] = action.id
+        docs.append(action_bson)
+    if docs:
+        get_db().actions.insert_many(docs)
+    tz = reminder_schedule.user_timezone(g.current_user)
+    for action, action_bson in zip(actions, docs):
+        reminder_schedule.sync_action(get_db(), action_bson, tz)   # I-08.11
+        repeat = (action.repeat_rule or "none").replace("-", "") if action.repeat else "none"
+        track("action_created", {"action_id": action.id, "goal_id": action.goal_id, "level": action.type,
+                                 "repeat": repeat}, user_id=user_id)
+
+
+@bp.route("/users/<user_id>/actions", methods=["POST"])
+@returns_json
+@token_required
+def create_action(user_id):
+    action, problem = _prepare_action(user_id, create_body(user_id))
     if problem:
         return problem
-    action_bson = action.to_bson()
-    action_bson["_id"] = action.id
-
-    get_db().actions.insert_one(action_bson)
-    reminder_schedule.sync_action(get_db(), action_bson, reminder_schedule.user_timezone(g.current_user))   # I-08.11
-    repeat = (action.repeat_rule or "none").replace("-", "") if action.repeat else "none"
-    track("action_created", {"action_id": action.id, "goal_id": action.goal_id, "level": action.type,
-                             "repeat": repeat}, user_id=user_id)
-
+    _insert_actions(user_id, [action])
     return action.to_json()
+
+
+@bp.route("/users/<user_id>/actions/batch", methods=["POST"])
+@returns_json
+@token_required
+def create_actions(user_id):
+    """Several actions in one request (I-03.13 bulk add): all are checked first, then all are created, or none."""
+    items = json_body().get("actions")
+    if not isinstance(items, list) or not items:
+        return error(400, "actions must be a non-empty list.", code="BAD_REQUEST")
+    if len(items) > MAX_BATCH:
+        return error(400, f"At most {MAX_BATCH} actions per request.", code="BAD_REQUEST")
+    actions = []
+    for item in items:
+        if not isinstance(item, dict):
+            return error(400, "Each action must be an object.", code="BAD_REQUEST")
+        body = {k: v for k, v in item.items() if k not in PROTECTED_CREATE_FIELDS}
+        action, problem = _prepare_action(user_id, {**body, "user_id": user_id})
+        if problem:
+            return problem
+        actions.append(action)
+    _insert_actions(user_id, actions)
+    return "[" + ",".join(action.to_json() for action in actions) + "]"
 
 
 @bp.route("/users/<user_id>/actions/<action_id>/notifications", methods=["PATCH"])

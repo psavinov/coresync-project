@@ -12,6 +12,7 @@ import { formatDisplayDateTime, formatIsoDay, toDate } from '../util/dates';
 import { setNotificationModeAPICall } from '../util/api/notification.api';
 import ActionEditor, { normalizeRepeatRule } from './ActionEditor';
 import GoalEditor from './GoalEditor';
+import { LevelSuggestions, groupByLevel, useActionSuggestions } from './ActionSuggestions';
 import styles from './GoalDetail.module.css';
 
 export const LEVELS = ['min', 'mid', 'max'];
@@ -102,7 +103,7 @@ function ActionMenu({ action, onEdit, onDelete, onPause, onStop, onMove }) {
  */
 const GoalDetail = memo(function GoalDetail({
   goal, value, goals = [], actions, updateGoal, addGoal, deleteGoal, addAction, updateAction, deleteAction,
-  reloadGoals = () => {},
+  reloadGoals = () => {}, addActions = null,
 }) {
   const { t } = useTranslation('canvas');
   const { t: tc } = useTranslation();
@@ -125,6 +126,13 @@ const GoalDetail = memo(function GoalDetail({
   const reachedIndex = LEVELS.indexOf(goal.reached || '');
   const deadline = deadlineState(goal.deadline);
   const actionIds = useMemo(() => actions.map((a) => a._id).join(','), [actions]);
+  // I-03.13: action ideas for this goal, grouped by rung.
+  const [ideas, setIdeas] = useActionSuggestions(addActions ? goal._id : null);
+  const ideasByLevel = useMemo(() => groupByLevel(ideas || []), [ideas]);
+  const removeIdeas = (gone) => {
+    const ids = new Set(gone.map((item) => item.id));
+    setIdeas((list) => (list || []).filter((item) => !ids.has(item.id)));
+  };
 
   useEffect(() => {
     if (!userId || !actionIds) return;
@@ -266,6 +274,10 @@ const GoalDetail = memo(function GoalDetail({
                 onClick={() => setEditor({ kind: 'action', type: level })}>
                 <Icon name="calendar-plus" className="me-1" />{t('goal.card.add_action')}
               </Button>
+              {addActions && (
+                <LevelSuggestions level={level} goal={goal} items={ideasByLevel[level]} onRemove={removeIdeas}
+                  addActions={addActions} />
+              )}
             </li>
           );
         })}

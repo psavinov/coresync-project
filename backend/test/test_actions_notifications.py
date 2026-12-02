@@ -194,3 +194,46 @@ def test_moving_an_action_to_another_target_level_keeps_its_check_ins(client, db
     assert change["old"] == "min" and change["new"] == "max"
     assert client.patch("/users/u1/actions/mv1", headers=headers, json={"type": "huge"}).status_code == 400
     assert client.patch("/users/u1/actions/mv1", headers=headers, json={"type": None}).status_code == 400
+
+
+# ------------------------------------------------- POST /actions/batch (I-03.13)
+
+def test_batch_creates_every_action_in_one_request(client, db, headers):
+    from helpers import goal_doc
+    db.goals.insert_one(goal_doc())
+    items = [{**NEW_ACTION, "summary": f"Step {i}"} for i in range(3)]
+    data = body(client.post("/users/u1/actions/batch", headers=headers, json={"actions": items}))
+    assert [a["summary"] for a in data] == ["Step 0", "Step 1", "Step 2"]
+    assert db.actions.count_documents({"user_id": "u1", "goal_id": "g1"}) == 3
+    assert all(a["value_id"] == "v1" for a in data)
+
+
+def test_batch_is_all_or_nothing(client, db, headers):
+    from helpers import goal_doc
+    db.goals.insert_one(goal_doc())
+    items = [dict(NEW_ACTION), {**NEW_ACTION, "goal_id": "someone-elses"}]
+    assert client.post("/users/u1/actions/batch", headers=headers, json={"actions": items}).status_code == 404
+    items = [dict(NEW_ACTION), {**NEW_ACTION, "repeat_rule": "fortnightly"}]
+    assert client.post("/users/u1/actions/batch", headers=headers, json={"actions": items}).status_code == 400
+    items = [dict(NEW_ACTION), {**NEW_ACTION, "template_id": "no.such.template"}]
+    resp = client.post("/users/u1/actions/batch", headers=headers, json={"actions": items})
+    assert resp.status_code == 400 and resp.get_json()["code"] == "UNKNOWN_TEMPLATE"
+    assert db.actions.count_documents({}) == 0
+
+
+def test_batch_rejects_bad_shapes_and_ignores_server_fields(client, db, headers):
+    from helpers import goal_doc
+    db.goals.insert_one(goal_doc())
+    for payload in ({}, {"actions": []}, {"actions": "x"}, {"actions": [1]},
+                    {"actions": [dict(NEW_ACTION)] * 11}):
+        assert client.post("/users/u1/actions/batch", headers=headers, json=payload).status_code == 400
+    data = body(client.post("/users/u1/actions/batch", headers=headers,
+                            json={"actions": [{**NEW_ACTION, "user_id": "u2", "_id": "mine"}]}))
+    assert data[0]["user_id"] == "u1" and data[0]["_id"] != "mine"
+
+
+def test_batch_needs_the_owner(client, db, headers, other_user):
+    from helpers import goal_doc
+    db.goals.insert_one(goal_doc())
+    assert client.post("/users/u2/actions/batch", headers=headers, json={"actions": [dict(NEW_ACTION)]}).status_code in (401, 403)
+    assert db.actions.count_documents({}) == 0

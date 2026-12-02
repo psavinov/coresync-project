@@ -24,3 +24,8 @@ export function archiveActionAPICall(userId, actionId, token, successCallback, e
 export function restoreActionAPICall(userId, actionId, token, successCallback, errorCallback) {
   return withCallbacks(request('POST', `/users/${userId}/actions/${actionId}/restore`, { token }), successCallback, errorCallback);
 }
+
+/** Several actions in one request (I-03.13 bulk add): all are created or none. Resolves to the created actions. */
+export function addActionsBatchAPICall(userId, actions, token, successCallback, errorCallback) {
+  return withCallbacks(request('POST', `/users/${userId}/actions/batch`, { token, body: { actions } }), successCallback, errorCallback);
+}
