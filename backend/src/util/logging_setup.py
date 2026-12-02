@@ -119,7 +119,7 @@ security_log = logging.getLogger("coresync.security")
 
 
 def security_event(event, user_id=None, level=logging.INFO, **details):
-    """One structured security log line (ASVS V16.3, B-022): `event` (e.g. `login_failed`), the pseudonymous
+    """One structured security log line (ASVS V16.3, B-021): `event` (e.g. `login_failed`), the pseudonymous
     user hash when known and small non-sensitive `details` (method, reason). Never pass emails or secrets."""
     from flask import current_app
     user = user_hash(user_id, current_app.config["secret_key"]) if user_id and has_request_context() else None
