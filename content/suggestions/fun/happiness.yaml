@@ -1,5 +1,5 @@
 # Value template: Happiness (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: happiness
   category: fun
@@ -30,4 +30,785 @@ value:
       - satisfacción
       - bienestar
       - plenitud
-goals: []
+goals:
+- id: happiness.three-good-things
+  value_keys:
+  - happiness
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Notice what makes me happy
+      min: Write one good thing a day
+      mid: Three good things a day
+      max: Three good things + why they happened
+    ru:
+      title: Замечать то, что делает меня счастливым
+      min: Записывать одну хорошую вещь в день
+      mid: Три хорошие вещи в день
+      max: Три хорошие вещи + почему они случились
+    es:
+      title: Notar lo que me hace feliz
+      min: Escribir una cosa buena al día
+      mid: Tres cosas buenas al día
+      max: Tres cosas buenas + por qué ocurrieron
+  actions:
+  - id: happiness.three-good-things.one
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Write one good thing from today
+      ru:
+        summary: Записать одну хорошую вещь за день
+      es:
+        summary: Escribir una cosa buena de hoy
+  - id: happiness.three-good-things.notebook
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep a notebook by my bed
+      ru:
+        summary: Держать блокнот у кровати
+      es:
+        summary: Tener un cuaderno junto a la cama
+  - id: happiness.three-good-things.three
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write three good things from today
+      ru:
+        summary: Записать три хорошие вещи за день
+      es:
+        summary: Escribir tres cosas buenas de hoy
+  - id: happiness.three-good-things.why
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Add why each good thing happened
+      ru:
+        summary: Добавить, почему каждая из них случилась
+      es:
+        summary: Añadir por qué ocurrió cada cosa buena
+  - id: happiness.three-good-things.read
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Read back my good things from the month
+      ru:
+        summary: Перечитать хорошие вещи за месяц
+      es:
+        summary: Releer las cosas buenas del mes
+- id: happiness.joy-list
+  value_keys:
+  - happiness
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Do more of what brings me joy
+      min: List what brings me joy
+      mid: One joyful thing a day
+      max: Plan my week around joy
+    ru:
+      title: Чаще делать то, что приносит радость
+      min: Составить список радостей
+      mid: Одна радость в день
+      max: Планировать неделю вокруг радостей
+    es:
+      title: Hacer más lo que me da alegría
+      min: Hacer una lista de lo que me alegra
+      mid: Una cosa alegre al día
+      max: Planificar mi semana en torno a la alegría
+  actions:
+  - id: happiness.joy-list.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List 20 small things that make me happy
+      ru:
+        summary: Записать 20 мелочей, которые меня радуют
+      es:
+        summary: Hacer una lista de 20 pequeñas cosas que me hacen feliz
+  - id: happiness.joy-list.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Do one thing from my joy list
+      ru:
+        summary: Сделать что-то из списка радостей
+      es:
+        summary: Hacer algo de mi lista de alegrías
+  - id: happiness.joy-list.schedule
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Put joyful things in my calendar
+      ru:
+        summary: Внести радости в календарь
+      es:
+        summary: Poner cosas alegres en el calendario
+  - id: happiness.joy-list.share
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Share something joyful with someone
+      ru:
+        summary: Поделиться радостью с кем-то
+      es:
+        summary: Compartir algo alegre con alguien
+  - id: happiness.joy-list.plan
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Plan next week around joy
+      ru:
+        summary: Спланировать неделю вокруг радостей
+      es:
+        summary: Planificar la próxima semana en torno a la alegría
+- id: happiness.laugh
+  value_keys:
+  - happiness
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Laugh more
+      min: Watch or read something funny weekly
+      mid: Laugh with friends every week
+      max: Try a comedy show or improv class
+    ru:
+      title: Больше смеяться
+      min: Смотреть или читать что-то смешное каждую неделю
+      mid: Смеяться с друзьями каждую неделю
+      max: Сходить на комедийное шоу или занятие по импровизации
+    es:
+      title: Reírme más
+      min: Ver o leer algo divertido cada semana
+      mid: Reírme con amigos cada semana
+      max: Ir a un espectáculo de comedia o una clase de improvisación
+  actions:
+  - id: happiness.laugh.funny
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Watch or read something funny
+      ru:
+        summary: Посмотреть или почитать что-то смешное
+      es:
+        summary: Ver o leer algo divertido
+  - id: happiness.laugh.share
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Send a friend something that made me laugh
+      ru:
+        summary: Отправить другу то, что меня рассмешило
+      es:
+        summary: Enviar a un amigo algo que me hizo reír
+  - id: happiness.laugh.friends
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend time laughing with friends
+      ru:
+        summary: Посмеяться с друзьями
+      es:
+        summary: Pasar un rato riéndome con amigos
+  - id: happiness.laugh.silly
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Do something silly just for fun
+      ru:
+        summary: Сделать что-то глупое просто для веселья
+      es:
+        summary: Hacer una tontería solo por diversión
+  - id: happiness.laugh.comedy
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go to a comedy show or improv class
+      ru:
+        summary: Сходить на комедийное шоу или занятие по импровизации
+      es:
+        summary: Ir a un espectáculo de comedia o una clase de improvisación
+- id: happiness.savour
+  value_keys:
+  - happiness
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Savour good moments
+      min: Pause to enjoy one moment a day
+      mid: Share good news with others
+      max: Plan things to look forward to
+    ru:
+      title: Смаковать хорошие моменты
+      min: Остановиться и насладиться одним моментом в день
+      mid: Делиться хорошими новостями
+      max: Планировать то, чего можно ждать с радостью
+    es:
+      title: Saborear los buenos momentos
+      min: Pararme a disfrutar un momento al día
+      mid: Compartir las buenas noticias
+      max: Planear cosas que me hagan ilusión
+  actions:
+  - id: happiness.savour.pause
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Pause for 20 seconds to enjoy a moment
+      ru:
+        summary: Остановиться на 20 секунд, чтобы насладиться моментом
+      es:
+        summary: Pararme 20 segundos a disfrutar un momento
+  - id: happiness.savour.senses
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Fully taste my first sip of coffee or tea
+      ru:
+        summary: Полностью прочувствовать первый глоток кофе или чая
+      es:
+        summary: Saborear de verdad el primer sorbo de café o té
+  - id: happiness.savour.share-news
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Share good news with someone
+      ru:
+        summary: Поделиться хорошей новостью
+      es:
+        summary: Compartir una buena noticia con alguien
+  - id: happiness.savour.photo
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Look at photos of happy memories
+      ru:
+        summary: Посмотреть фото счастливых моментов
+      es:
+        summary: Mirar fotos de recuerdos felices
+  - id: happiness.savour.look-forward
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Plan something to look forward to
+      ru:
+        summary: Запланировать что-то, чего буду ждать
+      es:
+        summary: Planear algo que me haga ilusión
+- id: happiness.kindness-happiness
+  value_keys:
+  - happiness
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Find happiness in helping others
+      min: One kind act a week
+      mid: Five kind acts in one day each week
+      max: Regular volunteering
+    ru:
+      title: Находить счастье в помощи другим
+      min: Одно доброе дело в неделю
+      mid: Пять добрых дел за один день каждую неделю
+      max: Регулярное волонтёрство
+    es:
+      title: Encontrar la felicidad ayudando a otros
+      min: Un acto amable a la semana
+      mid: Cinco actos amables en un día cada semana
+      max: Voluntariado regular
+  actions:
+  - id: happiness.kindness-happiness.kind-act
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Do one kind act
+      ru:
+        summary: Сделать одно доброе дело
+      es:
+        summary: Hacer un acto amable
+  - id: happiness.kindness-happiness.note
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note how kindness made me feel
+      ru:
+        summary: Отметить, что я почувствовал после доброго дела
+      es:
+        summary: Anotar cómo me hizo sentir la amabilidad
+  - id: happiness.kindness-happiness.five
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Do five kind acts in one day
+      ru:
+        summary: Сделать пять добрых дел за день
+      es:
+        summary: Hacer cinco actos amables en un día
+  - id: happiness.kindness-happiness.surprise
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Surprise someone with a small gift
+      ru:
+        summary: Удивить кого-то маленьким подарком
+      es:
+        summary: Sorprender a alguien con un pequeño regalo
+  - id: happiness.kindness-happiness.volunteer
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer
+      ru:
+        summary: Поволонтёрить
+      es:
+        summary: Hacer voluntariado
+- id: happiness.happy-body
+  value_keys:
+  - happiness
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Look after the body that carries my mood
+      min: Daylight every morning
+      mid: Daily movement + regular sleep
+      max: Movement, sleep, food and sunlight in balance
+    ru:
+      title: Заботиться о теле, от которого зависит настроение
+      min: Дневной свет каждое утро
+      mid: Ежедневное движение + режим сна
+      max: Баланс движения, сна, питания и солнца
+    es:
+      title: Cuidar el cuerpo del que depende mi ánimo
+      min: Luz natural cada mañana
+      mid: Movimiento diario + sueño regular
+      max: Movimiento, sueño, comida y sol en equilibrio
+  actions:
+  - id: happiness.happy-body.daylight
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Get 10 minutes of daylight
+      ru:
+        summary: Провести 10 минут на дневном свету
+      es:
+        summary: Tomar 10 minutos de luz natural
+  - id: happiness.happy-body.dance
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Dance to a favourite song
+      ru:
+        summary: Потанцевать под любимую песню
+      es:
+        summary: Bailar mi canción favorita
+  - id: happiness.happy-body.move
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Move for 30 minutes
+      ru:
+        summary: Подвигаться 30 минут
+      es:
+        summary: Moverme 30 minutos
+  - id: happiness.happy-body.sleep
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Go to bed at my usual time
+      ru:
+        summary: Лечь в обычное время
+      es:
+        summary: Acostarme a mi hora habitual
+  - id: happiness.happy-body.check
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note how my habits affected my mood
+      ru:
+        summary: Отметить, как привычки повлияли на настроение
+      es:
+        summary: Anotar cómo afectaron mis hábitos a mi ánimo
+- id: happiness.less-scrolling
+  value_keys:
+  - happiness
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Trade scrolling for happier time
+      min: Notice how scrolling makes me feel
+      mid: Halve my social media time
+      max: Replace it with something I love
+    ru:
+      title: Променять ленту на более радостное время
+      min: Замечать, что чувствую после ленты
+      mid: Сократить время в соцсетях вдвое
+      max: Заменить его любимым делом
+    es:
+      title: Cambiar el scroll por un tiempo más feliz
+      min: Notar cómo me siento tras hacer scroll
+      mid: Reducir a la mitad el tiempo en redes
+      max: Sustituirlo por algo que me encanta
+  actions:
+  - id: happiness.less-scrolling.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Rate my mood after scrolling
+      ru:
+        summary: Оценить настроение после ленты
+      es:
+        summary: Puntuar mi ánimo después de hacer scroll
+  - id: happiness.less-scrolling.unfollow
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Unfollow accounts that make me feel worse
+      ru:
+        summary: Отписаться от аккаунтов, после которых мне хуже
+      es:
+        summary: Dejar de seguir cuentas que me hacen sentir peor
+  - id: happiness.less-scrolling.limit
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Set a daily limit on social apps
+      ru:
+        summary: Установить лимит на соцсети
+      es:
+        summary: Poner un límite diario a las redes sociales
+  - id: happiness.less-scrolling.replace
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do something I love instead of scrolling
+      ru:
+        summary: Заняться любимым делом вместо ленты
+      es:
+        summary: Hacer algo que me encanta en vez de hacer scroll
+  - id: happiness.less-scrolling.check
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Compare this week's screen time and mood
+      ru:
+        summary: Сравнить экранное время и настроение за неделю
+      es:
+        summary: Comparar el tiempo de pantalla y el ánimo de la semana
+- id: happiness.happy-home
+  value_keys:
+  - happiness
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Make my home a happier place
+      min: Add one thing I love seeing
+      mid: Bring in plants, light and colour
+      max: A home that lifts my mood
+    ru:
+      title: Сделать дом более радостным местом
+      min: Добавить одну вещь, на которую приятно смотреть
+      mid: Добавить растения, свет и цвет
+      max: Дом, который поднимает настроение
+    es:
+      title: Hacer de mi casa un lugar más alegre
+      min: Añadir algo que me guste ver
+      mid: Llenarla de plantas, luz y color
+      max: Un hogar que me levante el ánimo
+  actions:
+  - id: happiness.happy-home.favourite
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Put a favourite photo where I'll see it
+      ru:
+        summary: Поставить любимое фото на видное место
+      es:
+        summary: Poner una foto favorita donde la vea
+  - id: happiness.happy-home.flowers
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Bring fresh flowers home
+      ru:
+        summary: Принести домой свежие цветы
+      es:
+        summary: Llevar flores frescas a casa
+  - id: happiness.happy-home.plants
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Add a few plants
+      ru:
+        summary: Поставить несколько растений
+      es:
+        summary: Poner unas cuantas plantas
+  - id: happiness.happy-home.light
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Add warm lighting to one room
+      ru:
+        summary: Добавить тёплый свет в одну комнату
+      es:
+        summary: Poner luz cálida en una habitación
+  - id: happiness.happy-home.refresh
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Refresh one room with colour
+      ru:
+        summary: Освежить одну комнату цветом
+      es:
+        summary: Renovar una habitación con color
+- id: happiness.happy-relationships
+  value_keys:
+  - happiness
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Spend time with people who lift me up
+      min: One happy meet-up a week
+      mid: Two a week
+      max: A regular group gathering
+    ru:
+      title: Проводить время с теми, кто поднимает настроение
+      min: Одна радостная встреча в неделю
+      mid: Две в неделю
+      max: Регулярные дружеские сборы
+    es:
+      title: Pasar tiempo con quien me alegra
+      min: Un encuentro alegre a la semana
+      mid: Dos a la semana
+      max: Una reunión de grupo habitual
+  actions:
+  - id: happiness.happy-relationships.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List the people who lift my mood
+      ru:
+        summary: Записать людей, которые поднимают настроение
+      es:
+        summary: Hacer una lista de las personas que me alegran
+  - id: happiness.happy-relationships.meet
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Meet someone who lifts me up
+      ru:
+        summary: Встретиться с тем, кто поднимает настроение
+      es:
+        summary: Quedar con alguien que me alegra
+  - id: happiness.happy-relationships.two
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Have a second happy meet-up this week
+      ru:
+        summary: Вторая радостная встреча за неделю
+      es:
+        summary: Tener un segundo encuentro alegre esta semana
+  - id: happiness.happy-relationships.less-draining
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Spend less time with people who drain me
+      ru:
+        summary: Меньше времени проводить с теми, кто истощает
+      es:
+        summary: Pasar menos tiempo con quien me agota
+  - id: happiness.happy-relationships.gathering
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Host or join a regular gathering
+      ru:
+        summary: Устроить или посетить регулярную встречу
+      es:
+        summary: Organizar o ir a una reunión habitual
+- id: happiness.meaningful-happiness
+  value_keys:
+  - happiness
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Find deeper, lasting happiness
+      min: Write what a happy life means to me
+      mid: Spend time on meaningful things weekly
+      max: Align my life with what truly matters
+    ru:
+      title: Найти более глубокое и прочное счастье
+      min: Записать, что для меня значит счастливая жизнь
+      mid: Еженедельно уделять время значимым делам
+      max: Привести жизнь в согласие с тем, что действительно важно
+    es:
+      title: Encontrar una felicidad más profunda y duradera
+      min: Escribir qué significa para mí una vida feliz
+      mid: Dedicar tiempo a lo significativo cada semana
+      max: Alinear mi vida con lo que de verdad importa
+  actions:
+  - id: happiness.meaningful-happiness.define
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write what a happy life means to me
+      ru:
+        summary: Записать, что для меня значит счастливая жизнь
+      es:
+        summary: Escribir qué significa para mí una vida feliz
+  - id: happiness.meaningful-happiness.moments
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List moments I felt deeply happy
+      ru:
+        summary: Записать моменты глубокого счастья
+      es:
+        summary: Hacer una lista de momentos de felicidad profunda
+  - id: happiness.meaningful-happiness.meaningful
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour on something meaningful
+      ru:
+        summary: Час посвятить чему-то значимому
+      es:
+        summary: Dedicar una hora a algo significativo
+  - id: happiness.meaningful-happiness.gap
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Note where my life doesn't match my values
+      ru:
+        summary: Отметить, где жизнь расходится с моими ценностями
+      es:
+        summary: Anotar dónde mi vida no encaja con mis valores
+  - id: happiness.meaningful-happiness.change
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Make one change toward what matters
+      ru:
+        summary: Сделать одно изменение в сторону важного
+      es:
+        summary: Hacer un cambio hacia lo que importa

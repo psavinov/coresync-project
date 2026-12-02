@@ -1,5 +1,5 @@
 # Value template: Adventure (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: adventure
   category: fun
@@ -30,4 +30,782 @@ value:
       - exploración
       - riesgo
       - viaje
-goals: []
+goals:
+- id: adventure.micro-adventures
+  value_keys:
+  - adventure
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Have regular micro-adventures
+      min: One a month
+      mid: Two a month
+      max: One every week
+    ru:
+      title: Регулярно устраивать мини-приключения
+      min: Одно в месяц
+      mid: Два в месяц
+      max: Каждую неделю
+    es:
+      title: Vivir microaventuras con regularidad
+      min: Una al mes
+      mid: Dos al mes
+      max: Una cada semana
+  actions:
+  - id: adventure.micro-adventures.ideas
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List ten micro-adventures near me
+      ru:
+        summary: Составить список из десяти мини-приключений рядом
+      es:
+        summary: Hacer una lista de diez microaventuras cerca de mí
+  - id: adventure.micro-adventures.monthly
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Go on a micro-adventure
+      ru:
+        summary: Отправиться в мини-приключение
+      es:
+        summary: Vivir una microaventura
+  - id: adventure.micro-adventures.sunrise
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Watch the sunrise somewhere new
+      ru:
+        summary: Встретить рассвет в новом месте
+      es:
+        summary: Ver el amanecer en un sitio nuevo
+  - id: adventure.micro-adventures.random
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Take a train to a random nearby town
+      ru:
+        summary: Поехать на поезде в случайный город поблизости
+      es:
+        summary: Coger un tren a un pueblo cercano al azar
+  - id: adventure.micro-adventures.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Have this week's adventure
+      ru:
+        summary: Устроить приключение этой недели
+      es:
+        summary: Vivir la aventura de esta semana
+- id: adventure.hike
+  value_keys:
+  - adventure
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  - milestone
+  i18n:
+    en:
+      title: Go hiking
+      min: A 5 km walk in nature
+      mid: A half-day hike every month
+      max: A full-day mountain hike
+    ru:
+      title: Ходить в походы
+      min: 5 км пешком на природе
+      mid: Поход на полдня каждый месяц
+      max: Однодневный поход в горы
+    es:
+      title: Hacer senderismo
+      min: Una caminata de 5 km por la naturaleza
+      mid: Una ruta de media jornada cada mes
+      max: Una ruta de montaña de un día
+  actions:
+  - id: adventure.hike.route
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find a 5 km trail near me
+      ru:
+        summary: Найти тропу на 5 км поблизости
+      es:
+        summary: Buscar una ruta de 5 km cerca de mí
+  - id: adventure.hike.five-km
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Walk 5 km in nature
+      ru:
+        summary: Пройти 5 км на природе
+      es:
+        summary: Caminar 5 km por la naturaleza
+  - id: adventure.hike.gear
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Get comfortable shoes and a small backpack
+      ru:
+        summary: Купить удобную обувь и небольшой рюкзак
+      es:
+        summary: Conseguir calzado cómodo y una mochila pequeña
+  - id: adventure.hike.half-day
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Go on a half-day hike
+      ru:
+        summary: Сходить в поход на полдня
+      es:
+        summary: Hacer una ruta de media jornada
+  - id: adventure.hike.mountain
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Do a full-day mountain hike
+      ru:
+        summary: Сходить в однодневный поход в горы
+      es:
+        summary: Hacer una ruta de montaña de un día
+- id: adventure.new-sport
+  value_keys:
+  - adventure
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  - learning
+  i18n:
+    en:
+      title: Try an adventurous sport
+      min: Choose a sport to try
+      mid: Take a beginner lesson
+      max: Take a full course
+    ru:
+      title: Попробовать экстремальный вид спорта
+      min: Выбрать вид спорта
+      mid: Взять урок для начинающих
+      max: Пройти полный курс
+    es:
+      title: Probar un deporte de aventura
+      min: Elegir un deporte que probar
+      mid: Tomar una clase de iniciación
+      max: Hacer un curso completo
+  actions:
+  - id: adventure.new-sport.choose
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose a sport like climbing or kayaking
+      ru:
+        summary: Выбрать, например, скалолазание или каякинг
+      es:
+        summary: Elegir un deporte como escalada o kayak
+  - id: adventure.new-sport.find
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find a beginner class nearby
+      ru:
+        summary: Найти занятие для начинающих рядом
+      es:
+        summary: Buscar una clase de iniciación cerca
+  - id: adventure.new-sport.lesson
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Take a beginner lesson
+      ru:
+        summary: Взять урок для начинающих
+      es:
+        summary: Tomar una clase de iniciación
+  - id: adventure.new-sport.friend
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Invite a friend to try it with me
+      ru:
+        summary: Позвать друга попробовать вместе
+      es:
+        summary: Invitar a un amigo a probarlo conmigo
+  - id: adventure.new-sport.course
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Attend my course session
+      ru:
+        summary: Сходить на занятие курса
+      es:
+        summary: Ir a la sesión del curso
+- id: adventure.bucket-list
+  value_keys:
+  - adventure
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Tick off my bucket list
+      min: Write my list
+      mid: Do one item this year
+      max: Do three items this year
+    ru:
+      title: Выполнять пункты из списка мечт
+      min: Составить список
+      mid: Выполнить один пункт в этом году
+      max: Выполнить три пункта в этом году
+    es:
+      title: Cumplir mi lista de deseos
+      min: Escribir mi lista
+      mid: Cumplir un deseo este año
+      max: Cumplir tres este año
+  actions:
+  - id: adventure.bucket-list.write
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write my bucket list
+      ru:
+        summary: Составить список мечт
+      es:
+        summary: Escribir mi lista de deseos
+  - id: adventure.bucket-list.pick
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pick one item for this year
+      ru:
+        summary: Выбрать один пункт на этот год
+      es:
+        summary: Elegir un deseo para este año
+  - id: adventure.bucket-list.plan
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Plan the steps to make it happen
+      ru:
+        summary: Спланировать шаги к нему
+      es:
+        summary: Planificar los pasos para lograrlo
+  - id: adventure.bucket-list.save
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Save toward my bucket-list item
+      ru:
+        summary: Откладывать на пункт из списка
+      es:
+        summary: Ahorrar para mi deseo
+  - id: adventure.bucket-list.do
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Do a bucket-list item
+      ru:
+        summary: Выполнить пункт из списка мечт
+      es:
+        summary: Cumplir un deseo de mi lista
+- id: adventure.explore-city
+  value_keys:
+  - adventure
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Explore my own city
+      min: Visit a new place monthly
+      mid: Each week
+      max: Discover a hidden gem and share it
+    ru:
+      title: Исследовать свой город
+      min: Новое место раз в месяц
+      mid: Каждую неделю
+      max: Найти скрытую жемчужину и поделиться ею
+    es:
+      title: Explorar mi propia ciudad
+      min: Visitar un sitio nuevo cada mes
+      mid: Cada semana
+      max: Descubrir un rincón escondido y compartirlo
+  actions:
+  - id: adventure.explore-city.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List places in my city I've never been
+      ru:
+        summary: Составить список мест в городе, где я не был
+      es:
+        summary: Hacer una lista de sitios de mi ciudad que no conozco
+  - id: adventure.explore-city.monthly
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Visit a new place in my city
+      ru:
+        summary: Посетить новое место в городе
+      es:
+        summary: Visitar un sitio nuevo de mi ciudad
+  - id: adventure.explore-city.neighbourhood
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Walk around a neighbourhood I don't know
+      ru:
+        summary: Прогуляться по незнакомому району
+      es:
+        summary: Pasear por un barrio que no conozco
+  - id: adventure.explore-city.food
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Try a new local café or market
+      ru:
+        summary: Попробовать новое кафе или рынок
+      es:
+        summary: Probar una cafetería o un mercado nuevo
+  - id: adventure.explore-city.share
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share a hidden gem with friends
+      ru:
+        summary: Рассказать друзьям о найденной жемчужине
+      es:
+        summary: Compartir un rincón escondido con amigos
+- id: adventure.camping
+  value_keys:
+  - adventure
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Sleep under the stars
+      min: Camp in a garden or campsite
+      mid: A weekend camping trip
+      max: A multi-day camping trip
+    ru:
+      title: Ночевать под открытым небом
+      min: Переночевать в палатке во дворе или кемпинге
+      mid: Поход с палаткой на выходные
+      max: Многодневный поход с палатками
+    es:
+      title: Dormir bajo las estrellas
+      min: Acampar en un jardín o camping
+      mid: Una escapada de camping de fin de semana
+      max: Un viaje de camping de varios días
+  actions:
+  - id: adventure.camping.gear
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Borrow or rent basic camping gear
+      ru:
+        summary: Одолжить или арендовать базовое снаряжение
+      es:
+        summary: Pedir prestado o alquilar el equipo básico
+  - id: adventure.camping.one-night
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Camp for one night
+      ru:
+        summary: Переночевать в палатке
+      es:
+        summary: Acampar una noche
+  - id: adventure.camping.weekend
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Go on a weekend camping trip
+      ru:
+        summary: Отправиться в поход на выходные
+      es:
+        summary: Hacer una escapada de camping de fin de semana
+  - id: adventure.camping.skills
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Learn to pitch a tent and cook outdoors
+      ru:
+        summary: Научиться ставить палатку и готовить на природе
+      es:
+        summary: Aprender a montar una tienda y cocinar fuera
+  - id: adventure.camping.multi-day
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Go on a multi-day camping trip
+      ru:
+        summary: Отправиться в многодневный поход
+      es:
+        summary: Hacer un viaje de camping de varios días
+- id: adventure.spontaneous
+  value_keys:
+  - adventure
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Be more spontaneous
+      min: Say yes to one unplanned thing a month
+      mid: Keep one evening a week unplanned
+      max: Take a spontaneous trip
+    ru:
+      title: Быть более спонтанным
+      min: Раз в месяц соглашаться на что-то незапланированное
+      mid: Оставлять один вечер в неделю без планов
+      max: Отправиться в спонтанную поездку
+    es:
+      title: Ser más espontáneo
+      min: Decir que sí a algo improvisado una vez al mes
+      mid: Dejar una tarde a la semana sin planes
+      max: Hacer un viaje improvisado
+  actions:
+  - id: adventure.spontaneous.yes
+    target_level: min
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Say yes to a last-minute invitation
+      ru:
+        summary: Принять приглашение в последний момент
+      es:
+        summary: Aceptar una invitación de última hora
+  - id: adventure.spontaneous.coin
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Let a coin flip decide a weekend plan
+      ru:
+        summary: Доверить монетке выбор плана на выходные
+      es:
+        summary: Dejar que una moneda decida un plan del fin de semana
+  - id: adventure.spontaneous.free-evening
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Leave one evening unplanned
+      ru:
+        summary: Оставить один вечер без планов
+      es:
+        summary: Dejar una tarde sin planes
+  - id: adventure.spontaneous.new-path
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Take a turn I've never taken
+      ru:
+        summary: Свернуть туда, куда никогда не сворачивал
+      es:
+        summary: Girar por una calle por la que nunca he ido
+  - id: adventure.spontaneous.trip
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Take a spontaneous day trip
+      ru:
+        summary: Отправиться в спонтанную однодневную поездку
+      es:
+        summary: Hacer una excursión improvisada
+- id: adventure.water
+  value_keys:
+  - adventure
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - health
+  i18n:
+    en:
+      title: Have adventures on the water
+      min: Go for a swim outdoors
+      mid: Try paddleboarding or kayaking
+      max: A day trip on the water
+    ru:
+      title: Устраивать приключения на воде
+      min: Искупаться в открытом водоёме
+      mid: Попробовать сапборд или каяк
+      max: Однодневная поездка по воде
+    es:
+      title: Vivir aventuras en el agua
+      min: Nadar al aire libre
+      mid: Probar el pádel surf o el kayak
+      max: Una excursión de un día por el agua
+  actions:
+  - id: adventure.water.swim
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Swim at a safe, lifeguarded spot outdoors
+      ru:
+        summary: Искупаться на безопасном пляже со спасателями
+      es:
+        summary: Nadar al aire libre en una zona vigilada
+  - id: adventure.water.lessons
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Brush up my swimming with a lesson
+      ru:
+        summary: Подтянуть навыки плавания на занятии
+      es:
+        summary: Mejorar mi natación con una clase
+  - id: adventure.water.paddle
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Try paddleboarding or kayaking
+      ru:
+        summary: Попробовать сапборд или каяк
+      es:
+        summary: Probar el pádel surf o el kayak
+  - id: adventure.water.boat
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Take a boat trip
+      ru:
+        summary: Совершить прогулку на лодке
+      es:
+        summary: Hacer una excursión en barco
+  - id: adventure.water.day-trip
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Spend a full day on the water
+      ru:
+        summary: Провести целый день на воде
+      es:
+        summary: Pasar un día entero en el agua
+- id: adventure.adventure-with-kids
+  value_keys:
+  - adventure
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Share adventures with my family
+      min: A family outing every month
+      mid: A new place together every month
+      max: A family adventure trip each year
+    ru:
+      title: Делить приключения с семьёй
+      min: Семейная вылазка каждый месяц
+      mid: Новое место вместе каждый месяц
+      max: Семейное путешествие-приключение раз в год
+    es:
+      title: Compartir aventuras con mi familia
+      min: Una salida familiar al mes
+      mid: Un sitio nuevo juntos cada mes
+      max: Un viaje de aventura en familia cada año
+  actions:
+  - id: adventure.adventure-with-kids.ideas
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask the family for adventure ideas
+      ru:
+        summary: Спросить семью об идеях для приключений
+      es:
+        summary: Pedir a la familia ideas de aventuras
+  - id: adventure.adventure-with-kids.outing
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Go on a family outing
+      ru:
+        summary: Отправиться на семейную вылазку
+      es:
+        summary: Hacer una salida en familia
+  - id: adventure.adventure-with-kids.new-place
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Explore a new place together
+      ru:
+        summary: Вместе исследовать новое место
+      es:
+        summary: Explorar juntos un sitio nuevo
+  - id: adventure.adventure-with-kids.treasure-hunt
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Organise a treasure hunt
+      ru:
+        summary: Устроить поиск сокровищ
+      es:
+        summary: Organizar una búsqueda del tesoro
+  - id: adventure.adventure-with-kids.trip
+    target_level: max
+    repeat_rule: yearly
+    i18n:
+      en:
+        summary: Take a family adventure trip
+      ru:
+        summary: Отправиться в семейное путешествие-приключение
+      es:
+        summary: Hacer un viaje de aventura en familia
+- id: adventure.adventure-skills
+  value_keys:
+  - adventure
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn outdoor skills
+      min: Learn to read a map
+      mid: Learn basic navigation and first aid
+      max: Lead a group outing
+    ru:
+      title: Освоить навыки выживания на природе
+      min: Научиться читать карту
+      mid: Освоить основы навигации и первой помощи
+      max: Провести групповую вылазку
+    es:
+      title: Aprender habilidades para la naturaleza
+      min: Aprender a leer un mapa
+      mid: Aprender orientación básica y primeros auxilios
+      max: Guiar una salida en grupo
+  actions:
+  - id: adventure.adventure-skills.map
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn to read a trail map
+      ru:
+        summary: Научиться читать карту маршрута
+      es:
+        summary: Aprender a leer un mapa de rutas
+  - id: adventure.adventure-skills.knots
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Learn three useful knots
+      ru:
+        summary: Выучить три полезных узла
+      es:
+        summary: Aprender tres nudos útiles
+  - id: adventure.adventure-skills.navigation
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Practise navigating with a map and compass
+      ru:
+        summary: Потренироваться в ориентировании по карте и компасу
+      es:
+        summary: Practicar la orientación con mapa y brújula
+  - id: adventure.adventure-skills.first-aid
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 480
+    i18n:
+      en:
+        summary: Take an outdoor first-aid course
+      ru:
+        summary: Пройти курс первой помощи на природе
+      es:
+        summary: Hacer un curso de primeros auxilios en la naturaleza
+  - id: adventure.adventure-skills.lead
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Lead a group outing
+      ru:
+        summary: Провести групповую вылазку
+      es:
+        summary: Guiar una salida en grupo

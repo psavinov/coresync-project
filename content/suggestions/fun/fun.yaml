@@ -1,5 +1,5 @@
 # Value template: Fun (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: fun
   category: fun
@@ -29,4 +29,790 @@ value:
       - risas
       - humor
       - pasarlo bien
-goals: []
+goals:
+- id: fun.play
+  value_keys:
+  - fun
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make time to play
+      min: An hour of play a week
+      mid: Two hours a week
+      max: A regular game night
+    ru:
+      title: Находить время для игр
+      min: Час игр в неделю
+      mid: Два часа в неделю
+      max: Регулярный вечер игр
+    es:
+      title: Sacar tiempo para jugar
+      min: Una hora de juego a la semana
+      mid: Dos horas a la semana
+      max: Una noche de juegos habitual
+  actions:
+  - id: fun.play.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List games and play I enjoy
+      ru:
+        summary: Составить список игр, которые мне нравятся
+      es:
+        summary: Hacer una lista de juegos que disfruto
+  - id: fun.play.hour
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Play for an hour
+      ru:
+        summary: Поиграть час
+      es:
+        summary: Jugar una hora
+  - id: fun.play.board-game
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Play a board or card game
+      ru:
+        summary: Сыграть в настольную или карточную игру
+      es:
+        summary: Jugar a un juego de mesa o de cartas
+  - id: fun.play.outdoor
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Play an outdoor game
+      ru:
+        summary: Поиграть в игру на улице
+      es:
+        summary: Jugar a algo al aire libre
+  - id: fun.play.game-night
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Host a game night
+      ru:
+        summary: Устроить вечер игр
+      es:
+        summary: Organizar una noche de juegos
+- id: fun.weekend-fun
+  value_keys:
+  - fun
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Plan fun weekends
+      min: One fun thing every weekend
+      mid: A fun plan made in advance
+      max: A special weekend each month
+    ru:
+      title: Планировать весёлые выходные
+      min: Одно весёлое дело каждые выходные
+      mid: План развлечений, составленный заранее
+      max: Особые выходные каждый месяц
+    es:
+      title: Planear fines de semana divertidos
+      min: Algo divertido cada fin de semana
+      mid: Un plan divertido hecho con antelación
+      max: Un fin de semana especial cada mes
+  actions:
+  - id: fun.weekend-fun.one-thing
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Do one fun thing this weekend
+      ru:
+        summary: Сделать что-то весёлое в эти выходные
+      es:
+        summary: Hacer algo divertido este fin de semana
+  - id: fun.weekend-fun.ideas
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Keep a list of weekend ideas
+      ru:
+        summary: Вести список идей на выходные
+      es:
+        summary: Tener una lista de ideas para el fin de semana
+  - id: fun.weekend-fun.plan
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Plan the weekend's fun on Wednesday
+      ru:
+        summary: В среду спланировать развлечения на выходные
+      es:
+        summary: Planear el miércoles la diversión del fin de semana
+  - id: fun.weekend-fun.tickets
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Book tickets for an event
+      ru:
+        summary: Купить билеты на мероприятие
+      es:
+        summary: Reservar entradas para un evento
+  - id: fun.weekend-fun.special
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Have a special weekend
+      ru:
+        summary: Устроить особые выходные
+      es:
+        summary: Pasar un fin de semana especial
+- id: fun.dance
+  value_keys:
+  - fun
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Dance more
+      min: Dance at home weekly
+      mid: Take a dance class
+      max: Go out dancing every month
+    ru:
+      title: Больше танцевать
+      min: Танцевать дома каждую неделю
+      mid: Ходить на занятия по танцам
+      max: Ходить на танцы каждый месяц
+    es:
+      title: Bailar más
+      min: Bailar en casa cada semana
+      mid: Ir a clases de baile
+      max: Salir a bailar cada mes
+  actions:
+  - id: fun.dance.home
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Dance at home to my favourite songs
+      ru:
+        summary: Потанцевать дома под любимые песни
+      es:
+        summary: Bailar en casa mis canciones favoritas
+  - id: fun.dance.playlist
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Make a dance playlist
+      ru:
+        summary: Составить плейлист для танцев
+      es:
+        summary: Hacer una lista de canciones para bailar
+  - id: fun.dance.class
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Go to a dance class
+      ru:
+        summary: Сходить на занятие по танцам
+      es:
+        summary: Ir a clase de baile
+  - id: fun.dance.practice
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Practise steps from class
+      ru:
+        summary: Отработать движения с занятия
+      es:
+        summary: Practicar los pasos de la clase
+  - id: fun.dance.out
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Go out dancing
+      ru:
+        summary: Сходить на танцы
+      es:
+        summary: Salir a bailar
+- id: fun.hobby-fun
+  value_keys:
+  - fun
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Pick up a fun new hobby
+      min: Try three hobbies
+      mid: Choose one and practise weekly
+      max: Join a club for it
+    ru:
+      title: Найти новое весёлое хобби
+      min: Попробовать три хобби
+      mid: Выбрать одно и практиковать каждую неделю
+      max: Вступить в клуб
+    es:
+      title: Empezar un hobby nuevo y divertido
+      min: Probar tres hobbies
+      mid: Elegir uno y practicarlo cada semana
+      max: Unirme a un club
+  actions:
+  - id: fun.hobby-fun.ideas
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List hobbies I've always wanted to try
+      ru:
+        summary: Составить список хобби, которые давно хотел попробовать
+      es:
+        summary: Hacer una lista de hobbies que siempre quise probar
+  - id: fun.hobby-fun.try
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Try a new hobby
+      ru:
+        summary: Попробовать новое хобби
+      es:
+        summary: Probar un hobby nuevo
+  - id: fun.hobby-fun.choose
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose my favourite hobby
+      ru:
+        summary: Выбрать любимое хобби
+      es:
+        summary: Elegir mi hobby favorito
+  - id: fun.hobby-fun.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour on my hobby
+      ru:
+        summary: Час заниматься хобби
+      es:
+        summary: Dedicar una hora a mi hobby
+  - id: fun.hobby-fun.club
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go to a club meeting for my hobby
+      ru:
+        summary: Сходить на встречу клуба по хобби
+      es:
+        summary: Ir a una reunión del club de mi hobby
+- id: fun.fun-with-friends
+  value_keys:
+  - fun
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Have fun with friends
+      min: A fun plan with friends monthly
+      mid: Every two weeks
+      max: A weekly fun tradition
+    ru:
+      title: Веселиться с друзьями
+      min: Весёлые планы с друзьями раз в месяц
+      mid: Раз в две недели
+      max: Еженедельная весёлая традиция
+    es:
+      title: Divertirme con amigos
+      min: Un plan divertido con amigos al mes
+      mid: Cada dos semanas
+      max: Una tradición divertida semanal
+  actions:
+  - id: fun.fun-with-friends.plan
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Suggest a fun plan to friends
+      ru:
+        summary: Предложить друзьям весёлый план
+      es:
+        summary: Proponer un plan divertido a los amigos
+  - id: fun.fun-with-friends.monthly
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Do something fun with friends
+      ru:
+        summary: Повеселиться с друзьями
+      es:
+        summary: Hacer algo divertido con amigos
+  - id: fun.fun-with-friends.new-activity
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Try a new activity with friends
+      ru:
+        summary: Попробовать новое занятие с друзьями
+      es:
+        summary: Probar una actividad nueva con amigos
+  - id: fun.fun-with-friends.biweekly
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Meet friends for fun
+      ru:
+        summary: Встретиться с друзьями повеселиться
+      es:
+        summary: Quedar con amigos para divertirnos
+  - id: fun.fun-with-friends.tradition
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Keep our weekly fun tradition
+      ru:
+        summary: Соблюсти нашу еженедельную традицию
+      es:
+        summary: Mantener nuestra tradición semanal
+- id: fun.fun-at-work
+  value_keys:
+  - fun
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Bring fun to work
+      min: Share something fun with colleagues
+      mid: Start a fun team tradition
+      max: Organise a team fun day
+    ru:
+      title: Добавить веселья на работе
+      min: Делиться чем-то весёлым с коллегами
+      mid: Завести весёлую командную традицию
+      max: Организовать день развлечений для команды
+    es:
+      title: Llevar diversión al trabajo
+      min: Compartir algo divertido con los compañeros
+      mid: Empezar una tradición divertida en el equipo
+      max: Organizar un día de diversión con el equipo
+  actions:
+  - id: fun.fun-at-work.share
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Share something fun with colleagues
+      ru:
+        summary: Поделиться чем-то весёлым с коллегами
+      es:
+        summary: Compartir algo divertido con los compañeros
+  - id: fun.fun-at-work.celebrate
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Celebrate a colleague's birthday
+      ru:
+        summary: Отметить день рождения коллеги
+      es:
+        summary: Celebrar el cumpleaños de un compañero
+  - id: fun.fun-at-work.tradition
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Start a fun team tradition
+      ru:
+        summary: Завести весёлую командную традицию
+      es:
+        summary: Empezar una tradición divertida en el equipo
+  - id: fun.fun-at-work.quiz
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Run a short team quiz
+      ru:
+        summary: Провести короткую викторину для команды
+      es:
+        summary: Organizar un breve concurso en el equipo
+  - id: fun.fun-at-work.day
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Organise a team fun day
+      ru:
+        summary: Организовать день развлечений для команды
+      es:
+        summary: Organizar un día de diversión con el equipo
+- id: fun.events
+  value_keys:
+  - fun
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Go to more live events
+      min: One event a quarter
+      mid: One a month
+      max: Two a month, including something new
+    ru:
+      title: Чаще бывать на живых мероприятиях
+      min: Одно мероприятие в квартал
+      mid: Одно в месяц
+      max: Два в месяц, включая что-то новое
+    es:
+      title: Ir a más eventos en directo
+      min: Un evento cada trimestre
+      mid: Uno al mes
+      max: Dos al mes, incluido algo nuevo
+  actions:
+  - id: fun.events.find
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Look up events happening near me
+      ru:
+        summary: Посмотреть мероприятия поблизости
+      es:
+        summary: Buscar eventos cerca de mí
+  - id: fun.events.go
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Go to a concert, show or game
+      ru:
+        summary: Сходить на концерт, спектакль или матч
+      es:
+        summary: Ir a un concierto, espectáculo o partido
+  - id: fun.events.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Attend a live event
+      ru:
+        summary: Посетить живое мероприятие
+      es:
+        summary: Asistir a un evento en directo
+  - id: fun.events.new-genre
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Try a type of event I've never been to
+      ru:
+        summary: Сходить на мероприятие нового для меня формата
+      es:
+        summary: Probar un tipo de evento al que nunca he ido
+  - id: fun.events.free
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Find a free local event
+      ru:
+        summary: Найти бесплатное местное мероприятие
+      es:
+        summary: Buscar un evento local gratuito
+- id: fun.childlike
+  value_keys:
+  - fun
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Reconnect with my playful side
+      min: Do one childhood activity
+      mid: Play with kids or a pet weekly
+      max: A whole day of play
+    ru:
+      title: Вернуть себе игривость
+      min: Заняться чем-то из детства
+      mid: Каждую неделю играть с детьми или питомцем
+      max: Целый день игр
+    es:
+      title: Reconectar con mi lado juguetón
+      min: Hacer una actividad de la infancia
+      mid: Jugar con niños o una mascota cada semana
+      max: Un día entero de juego
+  actions:
+  - id: fun.childlike.childhood
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do something I loved as a child
+      ru:
+        summary: Заняться тем, что любил в детстве
+      es:
+        summary: Hacer algo que me encantaba de niño
+  - id: fun.childlike.swings
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ride a swing or a slide
+      ru:
+        summary: Покачаться на качелях или скатиться с горки
+      es:
+        summary: Subirme a un columpio o un tobogán
+  - id: fun.childlike.kids
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Play with kids or a pet
+      ru:
+        summary: Поиграть с детьми или питомцем
+      es:
+        summary: Jugar con niños o con una mascota
+  - id: fun.childlike.craft
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make something with my hands
+      ru:
+        summary: Сделать что-то своими руками
+      es:
+        summary: Hacer algo con mis manos
+  - id: fun.childlike.play-day
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Spend a whole day playing
+      ru:
+        summary: Провести целый день в играх
+      es:
+        summary: Pasar un día entero jugando
+- id: fun.fun-fitness
+  value_keys:
+  - fun
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Make exercise fun
+      min: Try a fun activity instead of the gym
+      mid: Weekly fun sport with others
+      max: Join a recreational team
+    ru:
+      title: Сделать спорт весёлым
+      min: Попробовать весёлую активность вместо спортзала
+      mid: Еженедельные весёлые игры с другими
+      max: Вступить в любительскую команду
+    es:
+      title: Hacer que el ejercicio sea divertido
+      min: Probar una actividad divertida en vez del gimnasio
+      mid: Un deporte divertido con otros cada semana
+      max: Unirme a un equipo recreativo
+  actions:
+  - id: fun.fun-fitness.try
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Try trampolining, climbing or skating
+      ru:
+        summary: Попробовать батут, скалолазание или коньки
+      es:
+        summary: Probar el trampolín, la escalada o el patinaje
+  - id: fun.fun-fitness.music
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Work out to music I love
+      ru:
+        summary: Потренироваться под любимую музыку
+      es:
+        summary: Entrenar con música que me encanta
+  - id: fun.fun-fitness.sport
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Play a fun sport with others
+      ru:
+        summary: Поиграть в весёлую игру с другими
+      es:
+        summary: Jugar a un deporte divertido con otros
+  - id: fun.fun-fitness.challenge
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Set a playful fitness challenge with a friend
+      ru:
+        summary: Устроить с другом шуточное спортивное соревнование
+      es:
+        summary: Hacer un reto deportivo divertido con un amigo
+  - id: fun.fun-fitness.team
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Play with my recreational team
+      ru:
+        summary: Сыграть в любительской команде
+      es:
+        summary: Jugar con mi equipo recreativo
+- id: fun.celebrate
+  value_keys:
+  - fun
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Celebrate more
+      min: Celebrate small wins
+      mid: Celebrate friends' milestones
+      max: Host a celebration
+    ru:
+      title: Праздновать чаще
+      min: Отмечать маленькие победы
+      mid: Праздновать важные события друзей
+      max: Устроить праздник
+    es:
+      title: Celebrar más
+      min: Celebrar los pequeños logros
+      mid: Celebrar los hitos de mis amigos
+      max: Organizar una celebración
+  actions:
+  - id: fun.celebrate.small-win
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Celebrate a small win
+      ru:
+        summary: Отметить маленькую победу
+      es:
+        summary: Celebrar un pequeño logro
+  - id: fun.celebrate.dates
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Put friends' birthdays in my calendar
+      ru:
+        summary: Внести дни рождения друзей в календарь
+      es:
+        summary: Poner los cumpleaños de mis amigos en el calendario
+  - id: fun.celebrate.friend
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Celebrate a friend's milestone
+      ru:
+        summary: Отпраздновать важное событие друга
+      es:
+        summary: Celebrar un hito de un amigo
+  - id: fun.celebrate.random
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Celebrate an ordinary day for no reason
+      ru:
+        summary: Отпраздновать обычный день без повода
+      es:
+        summary: Celebrar un día normal sin motivo
+  - id: fun.celebrate.host
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Host a celebration
+      ru:
+        summary: Устроить праздник
+      es:
+        summary: Organizar una celebración

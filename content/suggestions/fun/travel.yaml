@@ -1,5 +1,5 @@
 # Value template: Travel (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: travel
   category: fun
@@ -29,4 +29,780 @@ value:
       - países
       - culturas
       - descubrir
-goals: []
+goals:
+- id: travel.trip-a-year
+  value_keys:
+  - travel
+  horizon: 1y
+  default_weight: 5
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Take a meaningful trip each year
+      min: Choose a destination
+      mid: Plan and save for it
+      max: Take the trip
+    ru:
+      title: Совершать значимое путешествие каждый год
+      min: Выбрать место
+      mid: Спланировать и накопить
+      max: Отправиться в путешествие
+    es:
+      title: Hacer un viaje especial cada año
+      min: Elegir un destino
+      mid: Planificarlo y ahorrar para él
+      max: Hacer el viaje
+  actions:
+  - id: travel.trip-a-year.dream
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List places I'd love to visit
+      ru:
+        summary: Составить список мест, которые хочу посетить
+      es:
+        summary: Hacer una lista de sitios que me encantaría visitar
+  - id: travel.trip-a-year.choose
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose this year's destination
+      ru:
+        summary: Выбрать направление на этот год
+      es:
+        summary: Elegir el destino de este año
+  - id: travel.trip-a-year.save
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Put money aside for the trip
+      ru:
+        summary: Отложить деньги на поездку
+      es:
+        summary: Apartar dinero para el viaje
+  - id: travel.trip-a-year.plan
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Plan the route and book the basics
+      ru:
+        summary: Спланировать маршрут и забронировать основное
+      es:
+        summary: Planificar la ruta y reservar lo básico
+  - id: travel.trip-a-year.go
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Take the trip
+      ru:
+        summary: Отправиться в путешествие
+      es:
+        summary: Hacer el viaje
+- id: travel.weekend-getaways
+  value_keys:
+  - travel
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Take short getaways
+      min: One weekend away a year
+      mid: One each season
+      max: One every month
+    ru:
+      title: Выбираться в короткие поездки
+      min: Одни выходные вне дома в год
+      mid: Раз в сезон
+      max: Каждый месяц
+    es:
+      title: Hacer escapadas cortas
+      min: Un fin de semana fuera al año
+      mid: Uno por estación
+      max: Uno cada mes
+  actions:
+  - id: travel.weekend-getaways.ideas
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List places within three hours of home
+      ru:
+        summary: Составить список мест в трёх часах от дома
+      es:
+        summary: Hacer una lista de sitios a menos de tres horas de casa
+  - id: travel.weekend-getaways.book
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Book a weekend away
+      ru:
+        summary: Забронировать поездку на выходные
+      es:
+        summary: Reservar un fin de semana fuera
+  - id: travel.weekend-getaways.seasonal
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Plan this season's getaway
+      ru:
+        summary: Спланировать поездку этого сезона
+      es:
+        summary: Planear la escapada de esta estación
+  - id: travel.weekend-getaways.pack-light
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Make a quick-pack list for getaways
+      ru:
+        summary: Составить список вещей для быстрых сборов
+      es:
+        summary: Hacer una lista para preparar la maleta rápido
+  - id: travel.weekend-getaways.monthly
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Take a weekend getaway
+      ru:
+        summary: Съездить куда-нибудь на выходные
+      es:
+        summary: Hacer una escapada de fin de semana
+- id: travel.travel-language
+  value_keys:
+  - travel
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn the language before I travel
+      min: Learn 20 key phrases
+      mid: 10 minutes a day before the trip
+      max: Hold a simple conversation there
+    ru:
+      title: Выучить язык перед поездкой
+      min: Выучить 20 ключевых фраз
+      mid: 10 минут в день до поездки
+      max: Поддержать простой разговор на месте
+    es:
+      title: Aprender el idioma antes de viajar
+      min: Aprender 20 frases clave
+      mid: 10 minutos al día antes del viaje
+      max: Mantener una conversación sencilla allí
+  actions:
+  - id: travel.travel-language.phrases
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn 20 key phrases
+      ru:
+        summary: Выучить 20 ключевых фраз
+      es:
+        summary: Aprender 20 frases clave
+  - id: travel.travel-language.numbers
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Learn numbers and polite words
+      ru:
+        summary: Выучить числа и слова вежливости
+      es:
+        summary: Aprender los números y las palabras de cortesía
+  - id: travel.travel-language.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Practise the language for 10 minutes
+      ru:
+        summary: 10 минут заниматься языком
+      es:
+        summary: Practicar el idioma 10 minutos
+  - id: travel.travel-language.listen
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Listen to the language spoken
+      ru:
+        summary: Послушать живую речь на этом языке
+      es:
+        summary: Escuchar el idioma hablado
+  - id: travel.travel-language.order
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Order a meal in the local language
+      ru:
+        summary: Заказать еду на местном языке
+      es:
+        summary: Pedir una comida en el idioma local
+- id: travel.travel-fund
+  value_keys:
+  - travel
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - finance-safety
+  - habit
+  i18n:
+    en:
+      title: Save for travel
+      min: Set a travel savings goal
+      mid: Save toward it monthly
+      max: Pay for a trip fully from savings
+    ru:
+      title: Копить на путешествия
+      min: Поставить цель накоплений на поездки
+      mid: Откладывать каждый месяц
+      max: Полностью оплатить поездку из накоплений
+    es:
+      title: Ahorrar para viajar
+      min: Fijar una meta de ahorro para viajes
+      mid: Ahorrar para ello cada mes
+      max: Pagar un viaje entero con mis ahorros
+  actions:
+  - id: travel.travel-fund.goal
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Estimate the cost of my next trip
+      ru:
+        summary: Оценить стоимость следующей поездки
+      es:
+        summary: Calcular el coste de mi próximo viaje
+  - id: travel.travel-fund.pot
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Open a separate travel savings pot
+      ru:
+        summary: Открыть отдельную копилку на путешествия
+      es:
+        summary: Abrir un apartado de ahorro para viajes
+  - id: travel.travel-fund.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Add money to my travel fund
+      ru:
+        summary: Пополнить фонд путешествий
+      es:
+        summary: Añadir dinero a mi fondo de viajes
+  - id: travel.travel-fund.deals
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Set alerts for travel deals
+      ru:
+        summary: Настроить оповещения о выгодных предложениях
+      es:
+        summary: Activar alertas de ofertas de viaje
+  - id: travel.travel-fund.pay-cash
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Pay for a trip from savings, not credit
+      ru:
+        summary: Оплатить поездку из накоплений, а не в кредит
+      es:
+        summary: Pagar un viaje con ahorros, no a crédito
+- id: travel.slow-travel
+  value_keys:
+  - travel
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Travel slowly and deeply
+      min: Spend a full day in one neighbourhood
+      mid: Stay a week in one place
+      max: Live like a local for a month
+    ru:
+      title: Путешествовать медленно и вдумчиво
+      min: Провести целый день в одном районе
+      mid: Прожить неделю в одном месте
+      max: Месяц пожить как местный
+    es:
+      title: Viajar despacio y a fondo
+      min: Pasar un día entero en un barrio
+      mid: Quedarme una semana en un mismo sitio
+      max: Vivir como un local durante un mes
+  actions:
+  - id: travel.slow-travel.neighbourhood
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Spend a full day in one neighbourhood
+      ru:
+        summary: Провести целый день в одном районе
+      es:
+        summary: Pasar un día entero en un barrio
+  - id: travel.slow-travel.market
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Shop at a local market
+      ru:
+        summary: Сходить за покупками на местный рынок
+      es:
+        summary: Comprar en un mercado local
+  - id: travel.slow-travel.week
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Stay a week in one place
+      ru:
+        summary: Прожить неделю в одном месте
+      es:
+        summary: Quedarme una semana en un mismo sitio
+  - id: travel.slow-travel.local
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Ask a local for their favourite spots
+      ru:
+        summary: Спросить местного жителя о любимых местах
+      es:
+        summary: Preguntar a alguien local por sus sitios favoritos
+  - id: travel.slow-travel.month
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Plan a month living somewhere new
+      ru:
+        summary: Спланировать месяц жизни в новом месте
+      es:
+        summary: Planear un mes viviendo en un lugar nuevo
+- id: travel.travel-journal
+  value_keys:
+  - travel
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep a travel journal
+      min: A few notes on each trip
+      mid: A page a day while travelling
+      max: A photo book of each trip
+    ru:
+      title: Вести дневник путешествий
+      min: Несколько заметок о каждой поездке
+      mid: Страница в день во время поездки
+      max: Фотокнига о каждой поездке
+    es:
+      title: Llevar un diario de viaje
+      min: Unas notas de cada viaje
+      mid: Una página al día durante el viaje
+      max: Un álbum de fotos de cada viaje
+  actions:
+  - id: travel.travel-journal.notebook
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Bring a small notebook on my trip
+      ru:
+        summary: Взять в поездку маленький блокнот
+      es:
+        summary: Llevar un cuaderno pequeño de viaje
+  - id: travel.travel-journal.notes
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write a few notes about the trip
+      ru:
+        summary: Записать несколько заметок о поездке
+      es:
+        summary: Escribir unas notas sobre el viaje
+  - id: travel.travel-journal.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write a page about today's travels
+      ru:
+        summary: Написать страницу о сегодняшнем дне в поездке
+      es:
+        summary: Escribir una página sobre el viaje de hoy
+  - id: travel.travel-journal.tickets
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Keep tickets and maps as souvenirs
+      ru:
+        summary: Сохранить билеты и карты на память
+      es:
+        summary: Guardar billetes y mapas de recuerdo
+  - id: travel.travel-journal.photo-book
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Make a photo book of the trip
+      ru:
+        summary: Сделать фотокнигу о поездке
+      es:
+        summary: Hacer un álbum de fotos del viaje
+- id: travel.family-travel
+  value_keys:
+  - travel
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Travel with the people I love
+      min: A day trip together
+      mid: A weekend away together
+      max: A family holiday each year
+    ru:
+      title: Путешествовать с близкими
+      min: Однодневная поездка вместе
+      mid: Выходные вместе вне дома
+      max: Семейный отпуск каждый год
+    es:
+      title: Viajar con mis seres queridos
+      min: Una excursión de un día juntos
+      mid: Un fin de semana fuera juntos
+      max: Unas vacaciones en familia cada año
+  actions:
+  - id: travel.family-travel.ideas
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask everyone where they'd like to go
+      ru:
+        summary: Спросить всех, куда бы они хотели поехать
+      es:
+        summary: Preguntar a todos adónde les gustaría ir
+  - id: travel.family-travel.day-trip
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Take a day trip together
+      ru:
+        summary: Съездить куда-нибудь вместе на день
+      es:
+        summary: Hacer una excursión de un día juntos
+  - id: travel.family-travel.weekend
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Spend a weekend away together
+      ru:
+        summary: Провести выходные вместе вне дома
+      es:
+        summary: Pasar un fin de semana fuera juntos
+  - id: travel.family-travel.roles
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Give everyone a role in planning
+      ru:
+        summary: Дать каждому роль в планировании
+      es:
+        summary: Dar a cada uno un papel en la planificación
+  - id: travel.family-travel.holiday
+    target_level: max
+    repeat_rule: yearly
+    i18n:
+      en:
+        summary: Take a family holiday
+      ru:
+        summary: Отправиться в семейный отпуск
+      es:
+        summary: Irnos de vacaciones en familia
+- id: travel.new-country
+  value_keys:
+  - travel
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Visit a country I've never been to
+      min: Choose the country
+      mid: Learn about its culture and history
+      max: Visit and try local traditions
+    ru:
+      title: Посетить страну, где я не был
+      min: Выбрать страну
+      mid: Изучить её культуру и историю
+      max: Съездить и попробовать местные традиции
+    es:
+      title: Visitar un país en el que nunca he estado
+      min: Elegir el país
+      mid: Aprender sobre su cultura e historia
+      max: Visitarlo y probar sus tradiciones
+  actions:
+  - id: travel.new-country.choose
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose a country I've never visited
+      ru:
+        summary: Выбрать страну, где я не был
+      es:
+        summary: Elegir un país que nunca he visitado
+  - id: travel.new-country.documents
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Check passport and entry requirements
+      ru:
+        summary: Проверить паспорт и правила въезда
+      es:
+        summary: Comprobar el pasaporte y los requisitos de entrada
+  - id: travel.new-country.culture
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn about its culture and history
+      ru:
+        summary: Изучать её культуру и историю
+      es:
+        summary: Aprender sobre su cultura e historia
+  - id: travel.new-country.food
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Try its cuisine at home before going
+      ru:
+        summary: Попробовать её кухню дома перед поездкой
+      es:
+        summary: Probar su cocina en casa antes de ir
+  - id: travel.new-country.visit
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Visit the country
+      ru:
+        summary: Съездить в эту страну
+      es:
+        summary: Visitar el país
+- id: travel.sustainable-travel
+  value_keys:
+  - travel
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Travel more responsibly
+      min: Pack reusable essentials
+      mid: Choose trains for shorter trips
+      max: Support local businesses wherever I go
+    ru:
+      title: Путешествовать более ответственно
+      min: Брать многоразовые вещи
+      mid: Выбирать поезд для коротких поездок
+      max: Поддерживать местный бизнес везде, где бываю
+    es:
+      title: Viajar de forma más responsable
+      min: Llevar básicos reutilizables
+      mid: Elegir el tren para trayectos cortos
+      max: Apoyar los negocios locales allá donde vaya
+  actions:
+  - id: travel.sustainable-travel.reusables
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pack a bottle, cup and bag
+      ru:
+        summary: Взять бутылку, кружку и сумку
+      es:
+        summary: Llevar botella, taza y bolsa
+  - id: travel.sustainable-travel.light
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pack only carry-on luggage
+      ru:
+        summary: Обойтись ручной кладью
+      es:
+        summary: Viajar solo con equipaje de mano
+  - id: travel.sustainable-travel.train
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Compare train options before flying
+      ru:
+        summary: Сравнить варианты на поезде, прежде чем лететь
+      es:
+        summary: Comparar opciones en tren antes de volar
+  - id: travel.sustainable-travel.local
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Eat and shop at local businesses
+      ru:
+        summary: Есть и покупать у местных
+      es:
+        summary: Comer y comprar en negocios locales
+  - id: travel.sustainable-travel.respect
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read about local customs before arriving
+      ru:
+        summary: Почитать о местных обычаях до приезда
+      es:
+        summary: Leer sobre las costumbres locales antes de llegar
+- id: travel.travel-skills
+  value_keys:
+  - travel
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Become a confident traveller
+      min: Make a packing checklist
+      mid: Plan a trip end to end myself
+      max: Travel somewhere unfamiliar with ease
+    ru:
+      title: Стать уверенным путешественником
+      min: Составить чек-лист для сборов
+      mid: Самостоятельно спланировать поездку от начала до конца
+      max: Легко путешествовать по незнакомым местам
+    es:
+      title: Ser un viajero seguro
+      min: Hacer una lista para preparar la maleta
+      mid: Planificar un viaje de principio a fin yo solo
+      max: Viajar con soltura a un lugar desconocido
+  actions:
+  - id: travel.travel-skills.checklist
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write a packing checklist
+      ru:
+        summary: Составить чек-лист для сборов
+      es:
+        summary: Escribir una lista para la maleta
+  - id: travel.travel-skills.copies
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Save copies of travel documents securely
+      ru:
+        summary: Сохранить копии документов в надёжном месте
+      es:
+        summary: Guardar copias seguras de los documentos de viaje
+  - id: travel.travel-skills.plan-trip
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Plan a trip end to end myself
+      ru:
+        summary: Самостоятельно спланировать поездку целиком
+      es:
+        summary: Planificar un viaje entero yo solo
+  - id: travel.travel-skills.offline-maps
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Download offline maps before going
+      ru:
+        summary: Скачать офлайн-карты перед поездкой
+      es:
+        summary: Descargar mapas sin conexión antes de ir
+  - id: travel.travel-skills.unfamiliar
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Travel somewhere unfamiliar
+      ru:
+        summary: Съездить в незнакомое место
+      es:
+        summary: Viajar a un lugar desconocido
