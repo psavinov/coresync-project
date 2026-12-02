@@ -58,7 +58,7 @@ const REPORT = {
   inputs_summary: { follow_through: { done: 9, expected: 12, from: '2026-10-31', to: '2026-11-27' }, rules: { STALE_AFTER_DAYS: 21 } },
   insights: {
     problems: PROBLEMS,
-    top: [insight('GOALS_OVERDUE', ['g1'], 15), insight('VALUES_WITHOUT_GOALS', ['v2'], 8), insight('FOCUS', [], 4)],
+    top: [insight('GOALS_OVERDUE', ['g1', 'g2'], 15, { count: 2 }), insight('VALUES_WITHOUT_GOALS', ['v2'], 8, { count: 1 }), insight('FOCUS', [], 4)],
     wins: [insight('WINS', ['g4', 'gone'], 5, { count: 2, days: 30 })],
   },
 };
@@ -100,7 +100,7 @@ describe('ReportPage (I-02.09)', () => {
     renderPage();
     const steps = within(screen.getByRole('region', { name: 'Next steps' })).getAllByRole('listitem');
     expect(steps).toHaveLength(3);
-    expect(within(steps[0]).getByText('Some goals are past their deadline.')).toBeInTheDocument();
+    expect(within(steps[0]).getByText('2 goals are past their deadline.')).toBeInTheDocument();
     expect(within(steps[0]).getByRole('link', { name: 'Update deadline' })).toHaveAttribute('href', '/app/goals/g1');
     expect(within(steps[1]).getByRole('link', { name: 'Add a goal' })).toHaveAttribute('href', '/app/values/v2');
     expect(within(steps[2]).getByRole('link', { name: 'Review importance' })).toHaveAttribute('href', '/app/values');
@@ -110,19 +110,19 @@ describe('ReportPage (I-02.09)', () => {
     reportApi.dismissInsightAPICall.mockImplementation((u, code, id, tk, ok) => ok({}));
     reportApi.restoreInsightAPICall.mockImplementation((u, code, id, tk, ok) => ok({}));
     renderPage();
-    userEvent.click(screen.getByRole('button', { name: 'Hide for 30 days: "Some goals are past their deadline."' }));
+    userEvent.click(screen.getByRole('button', { name: 'Hide for 30 days: "2 goals are past their deadline."' }));
     expect(reportApi.dismissInsightAPICall).toHaveBeenCalledWith('u1', 'GOALS_OVERDUE', '_', PROFILE.token, expect.any(Function), expect.any(Function));
-    expect(screen.queryByText('Some goals are past their deadline.')).toBeNull();
+    expect(screen.queryByText('2 goals are past their deadline.')).toBeNull();
     userEvent.click(await screen.findByRole('button', { name: 'Undo' }));
-    await waitFor(() => expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('Some goals are past their deadline.'));
+    await waitFor(() => expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('2 goals are past their deadline.'));
   });
 
   test('a failed hide puts the insight back and shows an error', async () => {
     reportApi.dismissInsightAPICall.mockImplementation((u, code, id, tk, ok, err) => err({}));
     renderPage();
-    userEvent.click(screen.getByRole('button', { name: /^Hide for 30 days: "Some values/ }));
+    userEvent.click(screen.getByRole('button', { name: /^Hide for 30 days: "1 value/ }));
     expect(await screen.findByText("We couldn't hide that. Please try again.")).toBeInTheDocument();
-    expect(screen.getByText('Some values have no goals yet.')).toBeInTheDocument();
+    expect(screen.getByText('1 value has no goals yet.')).toBeInTheDocument();
   });
 
   test('nothing to fix', () => {

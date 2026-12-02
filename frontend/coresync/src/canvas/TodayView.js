@@ -14,6 +14,7 @@ import useOnline from '../util/useOnline';
 import { getNotificationsAPICall } from '../util/api/notification.api';
 import { dismissInsightAPICall, getReportV2APICall, restoreInsightAPICall } from '../util/api/report.api';
 import { formatDisplayDate, formatIsoDay, toDate } from '../util/dates';
+import { insightText } from '../report/insightText';
 import styles from './TodayView.module.css';
 
 const STREAK_LOOKBACK_DAYS = 60;
@@ -164,7 +165,7 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
       {insight && (
         <aside className="alert alert-info d-flex flex-wrap align-items-center gap-2" aria-label={t('today.focus')}>
           <Icon name="sparkles" />
-          <span className="flex-grow-1">{tr(`code.${insight.code.toLowerCase()}`, { defaultValue: insight.code })}</span>
+          <span className="flex-grow-1">{insightText(tr, insight)}</span>
           <Link to="/app/report" className="alert-link">{t('today.open_report')}</Link>
           <Button variant="link" size="sm" className="p-0" onClick={dismissInsight}>{t('today.dismiss_insight')}</Button>
         </aside>

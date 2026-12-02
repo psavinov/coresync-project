@@ -19,6 +19,7 @@ import { streakDays } from '../canvas/TodayView';
 import HowCalculated from './HowCalculated';
 import { CompareSection, WhyChanged } from './Compare';
 import { formatPercent } from '../util/numbers';
+import { insightText } from './insightText';
 import styles from './ReportPage.module.css';
 
 const WHOLE_INSIGHT = '_';
@@ -107,7 +108,7 @@ function NextSteps({ insights, onHide }) {
       {insights.length ? (
         <ol className={styles.steps}>
           {insights.map((insight) => {
-            const text = t(`code.${insight.code.toLowerCase()}`, { defaultValue: insight.code });
+            const text = insightText(t, insight);
             const cta = insightCta(insight);
             return (
               <li key={insight.code} className={styles.step}>

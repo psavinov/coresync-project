@@ -24,7 +24,7 @@ const DUE = [ACTION, { ...ACTION, _id: 'a2', summary: 'Run 5k', value_id: 'v2', 
 function routes(overrides = {}) {
   const table = {
     [`${API}/users/u1/actions/due-today`]: DUE,
-    [`${API}/users/u1/report`]: { insights: { top: [{ code: 'GOALS_OVERDUE' }] } },
+    [`${API}/users/u1/report`]: { insights: { top: [{ code: 'GOALS_OVERDUE', entity_ids: ['g1'], params: { count: 1 } }] } },
     ...overrides,
   };
   fetch.mockImplementation((url, init) => {
@@ -52,7 +52,7 @@ describe('TodayView (I-04.15)', () => {
     expect(screen.getByText('Weekly dinner')).toBeInTheDocument();          // the action's goal
     expect(await screen.findByText('2-day streak')).toBeInTheDocument();
     expect(screen.getByText('0 of 2 done today')).toBeInTheDocument();
-    expect(await screen.findByText('Some goals are past their deadline.')).toBeInTheDocument();
+    expect(await screen.findByText('1 goal is past its deadline.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Open report' })).toHaveAttribute('href', '/app/report');
   });
 
@@ -132,11 +132,11 @@ test('the top insight can be hidden for 30 days and restored (I-02.16)', async (
   });
   renderToday();
   userEvent.click(await screen.findByRole('button', { name: 'Hide for 30 days' }));
-  expect(screen.queryByText('Some goals are past their deadline.')).toBeNull();
+  expect(screen.queryByText('1 goal is past its deadline.')).toBeNull();
   const put = fetch.mock.calls.find(([url]) => url.endsWith('/insights/GOALS_OVERDUE/_/dismiss'));
   expect(put[1].method).toBe('PUT');
   userEvent.click(await screen.findByRole('button', { name: 'Undo' }));
-  expect(await screen.findByText('Some goals are past their deadline.')).toBeInTheDocument();
+  expect(await screen.findByText('1 goal is past its deadline.')).toBeInTheDocument();
   expect(fetch.mock.calls.some(([url, init]) => url.endsWith('/dismiss') && init.method === 'DELETE')).toBe(true);
 });
 

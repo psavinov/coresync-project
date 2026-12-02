@@ -37,14 +37,21 @@
     }
   },
   "code": {
-    "values_without_goals": "Some values have no goals yet.",
-    "goals_without_targets": "Some goals have no clear targets.",
-    "goals_overdue": "Some goals are past their deadline.",
-    "goals_due_soon": "Some goals are due in the next two weeks.",
-    "goals_no_actions": "Some goals have no actions planned.",
-    "goals_stale": "Some goals had no check-ins for a month.",
+    "values_without_goals_one": "{{count}} value has no goals yet.",
+    "values_without_goals_other": "{{count}} values have no goals yet.",
+    "goals_without_targets_one": "{{count}} goal has no clear targets.",
+    "goals_without_targets_other": "{{count}} goals have no clear targets.",
+    "goals_overdue_one": "{{count}} goal is past its deadline.",
+    "goals_overdue_other": "{{count}} goals are past their deadline.",
+    "goals_due_soon_one": "{{count}} goal is due in the next {{days}} days.",
+    "goals_due_soon_other": "{{count}} goals are due in the next {{days}} days.",
+    "goals_no_actions_one": "{{count}} goal has no actions planned.",
+    "goals_no_actions_other": "{{count}} goals have no actions planned.",
+    "goals_stale_one": "{{count}} goal had no check-ins for {{days}} days.",
+    "goals_stale_other": "{{count}} goals had no check-ins for {{days}} days.",
     "focus": "Your priorities could use a closer look.",
-    "wins": "You achieved goals recently. Well done!"
+    "wins_one": "You achieved {{count}} goal in the last {{days}} days. Well done!",
+    "wins_other": "You achieved {{count}} goals in the last {{days}} days. Well done!"
   },
   "why": {
     "score_changed": "Score {{delta}} since {{since}}",
