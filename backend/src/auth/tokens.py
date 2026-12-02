@@ -8,6 +8,12 @@ Tokens carry `ver` = the user's `token_version`; bumping it revokes every
 outstanding token for that user (verified Google takeover, logout).
 `auth_time` is the original login time and survives refreshes, so a session
 can't be extended past `session_max_age_hours` (BE-16).
+
+Audience (B-022, ASVS V9.2.2–4): access tokens carry `aud` = AUDIENCE and `token_use` = "access", and the verifier
+(API and events service, both through `authenticate`) requires them, so no other JWT signed with SECRET_KEY (a future
+mobile refresh or link token) can be replayed as an access token. Tokens issued before B-022 have neither claim; they
+are accepted until LEGACY_ACCESS_TOKENS_UNTIL (far more than one 15-minute token lifetime after the release), then
+refused. Delete the legacy branch once that date has passed.
 """
 import datetime
 import hashlib
@@ -18,6 +24,9 @@ from flask import current_app, request
 from db.connection import get_db
 
 ISSUER = "VGF"
+AUDIENCE = "coresync-api"
+TOKEN_USE = "access"
+LEGACY_ACCESS_TOKENS_UNTIL = datetime.datetime(2026, 12, 31, tzinfo=datetime.timezone.utc)
 DEFAULT_ACCESS_TOKEN_MINUTES = 15
 ALGORITHM = "HS256"
 
@@ -56,6 +65,8 @@ def issue_token(user_doc, auth_time=None, session_id=None):
     now = datetime.datetime.now(datetime.timezone.utc)
     payload = {
         "iss": ISSUER,
+        "aud": AUDIENCE,
+        "token_use": TOKEN_USE,
         "sub": user_doc["_id"],
         "iat": now,
         "exp": now + access_token_ttl(),
@@ -75,6 +86,22 @@ def bearer_token():
     return token.strip()
 
 
+def _decode(token, secret):
+    """Verify signature, expiry, issuer and audience; a pre-B-022 token without `aud` passes only before the cutoff."""
+    claims = jwt.decode(token, secret, algorithms=[ALGORITHM], issuer=ISSUER,
+                        options={"require": ["exp", "sub", "iss"], "verify_aud": False})
+    if "aud" not in claims and "token_use" not in claims:
+        if datetime.datetime.now(datetime.timezone.utc) >= LEGACY_ACCESS_TOKENS_UNTIL:
+            raise jwt.MissingRequiredClaimError("aud")
+        return claims
+    aud = claims.get("aud")
+    if not (aud == AUDIENCE or (isinstance(aud, list) and AUDIENCE in aud)):
+        raise jwt.InvalidAudienceError("wrong audience")
+    if claims.get("token_use") != TOKEN_USE:
+        raise jwt.InvalidTokenError("not an access token")
+    return claims
+
+
 def authenticate(with_claims=False):
     """Return the user document (and claims) for the request's bearer token or raise AuthError."""
     token = bearer_token()
@@ -84,8 +111,7 @@ def authenticate(with_claims=False):
     try:
         for secret in _verification_keys(token):
             try:
-                claims = jwt.decode(token, secret, algorithms=[ALGORITHM],
-                                    issuer=ISSUER, options={"require": ["exp", "sub", "iss"]})
+                claims = _decode(token, secret)
                 break
             except jwt.InvalidSignatureError:
                 continue

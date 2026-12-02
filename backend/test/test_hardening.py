@@ -132,7 +132,7 @@ def test_issued_tokens_have_iat_version_and_session(client, db, user):
     from conftest import SECRET
     basic = {"Authorization": "Basic " + base64.b64encode(b"user@example.com:secret123").decode()}
     token = body(client.post("/auth/login", headers=basic))["token"]
-    claims = jwt.decode(token, SECRET, algorithms=["HS256"])
+    claims = jwt.decode(token, SECRET, algorithms=["HS256"], audience="coresync-api")
     assert {"iat", "exp", "sub", "ver", "iss", "sid", "auth_time"} <= set(claims)
 
 

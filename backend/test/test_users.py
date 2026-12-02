@@ -30,7 +30,7 @@ def test_signup_creates_user(client, db, captcha_ok):
     assert stored["_id"] == data["_id"]
     assert bcrypt.checkpw(b"s3cure-Pa55word", stored["password"].encode())
     assert "altcha" not in stored and "website" not in stored
-    assert jwt.decode(data["token"], SECRET, algorithms=["HS256"])["sub"] == data["_id"]
+    assert jwt.decode(data["token"], SECRET, algorithms=["HS256"], audience="coresync-api")["sub"] == data["_id"]
     assert captcha_ok.call_args.args[0]["altcha"] == "payload"
 
 

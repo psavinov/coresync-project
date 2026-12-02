@@ -127,9 +127,9 @@ REQ = {
  "V9.1.1": (OK, "PyJWT verifies the HMAC before reading claims."), "V9.1.2": (OK, "`algorithms=[\"HS256\"]` only."),
  "V9.1.3": (OK, "Keys only from config (`SECRET_KEY`, `SECRET_KEY_PREVIOUS`); `kid` only selects among them."),
  "V9.2.1": (OK, "`exp` required and checked."),
- "V9.2.2": (PART, "Only one JWT type exists today, but tokens carry no `typ`/purpose claim → **B-022**."),
- "V9.2.3": (GAP, "No `aud` claim; API and events service accept the same token → **B-022** (add `aud` before mobile tokens in I-15.09)."),
- "V9.2.4": (PART, "Same as V9.2.3 (one key, no audience) → **B-022**."),
+ "V9.2.2": (OK, "Access tokens carry `token_use: access` and `authenticate()` refuses any other type (B-022, 2026-12-02)."),
+ "V9.2.3": (OK, "Access tokens carry `aud: coresync-api`, required by `auth/tokens.authenticate` for API and events service; pre-B-022 tokens refused after 2026-12-31 (B-022, 2026-12-02)."),
+ "V9.2.4": (OK, "One HMAC key, but every access token is audience-restricted (`aud`) and typed (`token_use`); new token kinds must use their own `aud` (B-022)."),
  "V10.1.1": (OK, "Google ID token goes only from the SPA to our API; our access token only to our API/events service."),
  "V10.1.2": (OK, "ID token verified (audience = our client id) before use."),
  "V10.5.1": (PART, "No `nonce` sent with the GSI request; short ID-token lifetime and audience check limit replay. Add a nonce."),
@@ -195,7 +195,7 @@ REQ = {
  "V16.2.2": (OK, "UTC ISO-8601 timestamps; container hosts use NTP."),
  "V16.2.3": (OK, "stdout only, collected by Docker."),
  "V16.2.4": (OK, "One JSON line per event."), "V16.2.5": (OK, "Redaction filter removes emails, tokens, passwords (A18)."),
- "V16.3.1": (OK, "`coresync.security` events `login_succeeded/failed/throttled` with method (B-022 fix, 2026-12-02); refresh-token replay logged."),
+ "V16.3.1": (OK, "`coresync.security` events `login_succeeded/failed/throttled` with method (B-021 fix, 2026-12-02); refresh-token replay logged."),
  "V16.3.2": (OK, "`authz_denied` logged by `token_required`; admin gate 403s in the access log."),
  "V16.3.3": (PART, "Validation failures are visible as 400s in the access log; no dedicated events for CSP/ALTCHA failures beyond CSP reports (I-13.03)."),
  "V16.3.4": (OK, "Unhandled exceptions logged and stored in `error_events` (I-12.x); SMTP failures logged per delivery."),
@@ -249,7 +249,7 @@ item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 |-----|------|------------|
 | API responses cacheable by browsers/proxies | V14.2.2, V14.3.2 | **B-021** ✅ fixed 2026-12-02 |
 | Logins / denied access not logged as security events | V16.3.1, V16.3.2 | **B-021** ✅ fixed 2026-12-02 (same commit) |
-| Access JWT without `aud` / type claim | V9.2.2–4 | **B-022** |
+| Access JWT without `aud` / type claim | V9.2.2–4 | **B-022** ✅ fixed 2026-12-02 |
 | Passwords capped at 72 bytes (~36 Cyrillic characters) | V6.2.8, V6.2.9 | **B-023** |
 | Refresh cookie without `__Secure-` / `__Host-` prefix | V3.3.1, V3.3.3 | **B-024** |
 | No session inactivity timeout | V7.1.1, V7.3.1 | **B-025** closed: accepted by owner decision 2026-12-02 (threat model A23) |

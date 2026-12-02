@@ -22,7 +22,7 @@ def test_login_success_returns_user_and_valid_token(client, user):
     data = body(resp)
     assert data["_id"] == "u1"
     assert "password" not in data
-    claims = jwt.decode(data["token"], SECRET, algorithms=["HS256"])
+    claims = jwt.decode(data["token"], SECRET, algorithms=["HS256"], audience="coresync-api")
     assert claims["sub"] == "u1" and claims["iss"] == "VGF"
 
 

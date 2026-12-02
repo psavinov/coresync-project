@@ -77,6 +77,8 @@ def client(app, db):
 def make_token(user_id, minutes=45, secret=SECRET, **extra):
     payload = {
         "iss": "VGF",
+        "aud": "coresync-api",
+        "token_use": "access",
         "sub": user_id,
         "exp": datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=minutes),
     }

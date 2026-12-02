@@ -63,7 +63,7 @@ def test_login_stores_only_a_hash_of_the_secret(client, db, user):
 
 def test_access_token_is_short_lived_and_bound_to_the_session(client, db, user):
     token = body(login(client))["token"]
-    claims = jwt.decode(token, SECRET, algorithms=["HS256"])
+    claims = jwt.decode(token, SECRET, algorithms=["HS256"], audience="coresync-api")
     assert claims["exp"] - claims["iat"] == 15 * 60
     assert claims["sid"] == refresh_cookie(client).split(".")[0]
 
@@ -106,7 +106,7 @@ def test_refresh_rotates_the_cookie_and_keeps_auth_time(client, db, user):
     assert resp.headers["Access-Control-Allow-Credentials"] == "true"
     second_cookie = refresh_cookie(client)
     assert second_cookie != first_cookie and second_cookie.split(".")[0] == first_cookie.split(".")[0]
-    first, second = (jwt.decode(t, SECRET, algorithms=["HS256"]) for t in (first_token, body(resp)["token"]))
+    first, second = (jwt.decode(t, SECRET, algorithms=["HS256"], audience="coresync-api") for t in (first_token, body(resp)["token"]))
     assert second["auth_time"] == first["auth_time"] and second["sid"] == first["sid"]
 
 
