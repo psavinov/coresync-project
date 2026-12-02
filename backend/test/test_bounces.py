@@ -92,9 +92,9 @@ def test_soft_bounces_add_up_and_unknown_users(app, db, ann):
         assert db.users.find_one({"_id": "u1"}).get("email_status") is None
         bounces.process_message(db, soft)
         assert db.users.find_one({"_id": "u1"})["email_status"] == "undeliverable"
-        # Without VERP the recipient address is used; unknown addresses are ignored.
-        assert bounces.process_message(db, dsn("bounces@coresync.me", recipient="nobody@example.com")) == ["unknown_user"]
-        assert bounces.process_message(db, dsn("x@y.z", action="delivered", status="2.0.0")) == ["ignored"]
+        # A valid signature for a user that no longer exists changes nothing.
+        assert bounces.process_message(db, dsn(bounces.verp_address("gone"))) == ["unknown_user"]
+        assert bounces.process_message(db, dsn(verp, action="delivered", status="2.0.0")) == ["ignored"]
 
 
 def test_changing_the_email_makes_it_deliverable_again(client, db, ann, headers, outbox):
@@ -163,3 +163,22 @@ def test_banner_flag_stays_until_the_new_address_is_verified(client, db, ann, he
     assert client.post("/auth/email-change/confirm", json={"token": token}).status_code == 200
     assert "email_status" not in db.users.find_one({"_id": "u1"})
     assert body(client.patch("/users/u1", headers=headers, json={"name": "Ann B"}))["email_status"] is None
+
+
+def _tampered(address):
+    local, domain = address.split("@")
+    return local[:-1] + ("0" if local[-1] != "0" else "1") + "@" + domain
+
+
+def test_unsigned_or_tampered_bounces_never_flag_a_user(app, db, ann):
+    """B-020: a hand-written DSN naming a user's address must not stop their email."""
+    with app.app_context():
+        forged = [dsn("bounces@coresync.me"),                                  # no VERP at all
+                  dsn(_tampered(bounces.verp_address("u1"))),                     # tampered signature
+                  dsn(bounces.verp_address("u1").replace("u1", "u2", 1))]        # signature for another id
+        for raw in forged:
+            assert bounces.process_message(db, raw) == ["unsigned"]
+        for _ in range(bounces.SOFT_BOUNCE_LIMIT + 1):
+            bounces.process_message(db, dsn("bounces@coresync.me", action="delayed", status="4.2.2"))
+        user = db.users.find_one({"_id": "u1"})
+        assert user.get("email_status") is None and not user.get("soft_bounces") and "last_bounce" not in user

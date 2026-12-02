@@ -5,6 +5,10 @@ a bounce report (DSN, RFC 3464) arriving in the bounce mailbox says which user i
 server rewrites the recipient. A hard bounce (Action: failed, Status 5.x.x) marks the user's address
 `undeliverable`: sending stops (outbox) and the app asks them to fix it (I-11.12). Soft bounces (4.x.x, delayed)
 are counted; SOFT_BOUNCE_LIMIT in a row also mark it undeliverable. Changing the email clears the status.
+
+Only reports carrying a valid VERP signature change anything (B-020): the bounce mailbox takes mail from anyone,
+so a hand-written DSN naming a victim's address in `Final-Recipient` must not stop their email. Genuine reports
+for our mail always carry the signature; unsigned ones are logged and counted as "unsigned".
 """
 import email
 import email.policy
@@ -86,10 +90,13 @@ def parse_dsn(raw):
 
 
 def apply_bounce(db, bounce, now=None):
-    """Update the user the bounce is about. Returns "hard", "soft", "ignored" or "unknown_user"."""
+    """Update the user the bounce is about. Returns "hard", "soft", "ignored", "unsigned" or "unknown_user"."""
     now = now or utcnow()
-    query = {"_id": bounce["user_id"]} if bounce.get("user_id") else {"email": bounce.get("recipient")}
-    user = db.users.find_one(query, {"email": 1, "soft_bounces": 1}) if (bounce.get("user_id") or bounce.get("recipient")) else None
+    if not bounce.get("user_id"):   # B-020: never trust the recipient address alone
+        log.info("ignoring bounce without a valid VERP signature (action=%s status=%s)",
+                 bounce.get("action"), bounce.get("status"))
+        return "unsigned"
+    user = db.users.find_one({"_id": bounce["user_id"]}, {"email": 1, "soft_bounces": 1})
     if user is None:
         return "unknown_user"
     if bounce["action"] not in ("failed", "delayed"):

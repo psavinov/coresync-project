@@ -3,15 +3,19 @@ loops. A complaint unsubscribes the user from every non-transactional category (
 every `email_preferences.<category> = false`, marketing consent withdrawn); account and security mail still goes.
 
 The user is found from the original message: our VERP return path (Original-Mail-From or the attached
-Return-Path), else the original recipient address. Point the FBL / abuse@ address at the bounce mailbox: the
+Return-Path). Reports without a valid VERP signature are ignored ("unsigned", B-020): anyone can mail the
+bounce mailbox, and the recipient address alone would let them unsubscribe any user. Point the FBL / abuse@ address at the bounce mailbox: the
 bounce job (jobs/bounces.py) processes both kinds of report.
 """
 import email
 import email.policy
+import logging
 
 from email_delivery.bounces import user_from_verp
 from email_delivery.unsubscribe import UNSUBSCRIBABLE
 from util.time_util import utcnow
+
+log = logging.getLogger(__name__)
 
 
 def _addr(value):
@@ -45,11 +49,13 @@ def parse_arf(raw):
 
 
 def apply_complaint(db, complaint, now=None):
-    """Returns "complained", "ignored" (not an abuse report) or "unknown_user"."""
+    """Returns "complained", "ignored" (not an abuse report), "unsigned" (no valid VERP) or "unknown_user"."""
     if complaint["feedback_type"] not in ("abuse", "fraud", "virus", "other"):
         return "ignored"
-    query = {"_id": complaint["user_id"]} if complaint.get("user_id") else {"email": complaint.get("recipient")}
-    user = db.users.find_one(query, {"_id": 1}) if (complaint.get("user_id") or complaint.get("recipient")) else None
+    if not complaint.get("user_id"):   # B-020: never trust the recipient address alone
+        log.info("ignoring complaint without a valid VERP signature (feedback_type=%s)", complaint["feedback_type"])
+        return "unsigned"
+    user = db.users.find_one({"_id": complaint["user_id"]}, {"_id": 1})
     if user is None:
         return "unknown_user"
     now = now or utcnow()

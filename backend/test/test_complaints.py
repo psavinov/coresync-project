@@ -4,7 +4,7 @@ import pytest
 from email_delivery import bounces, complaints, unsubscribe
 from email_delivery.outbox import send_email_later
 from jobs import bounces as bounce_job
-from test_bounces import FakeImap
+from test_bounces import FakeImap, _tampered
 
 
 def arf(mail_from="bounces@coresync.me", rcpt="ann@example.com", feedback="abuse", return_path=None):
@@ -65,8 +65,8 @@ def test_user_found_by_return_path_or_recipient(app, db, ann):
     with app.app_context():
         found = complaints.parse_arf(arf(return_path=bounces.verp_address("u1")))
         assert found == [{"user_id": "u1", "recipient": "ann@example.com", "feedback_type": "abuse"}]
-        assert complaints.process_message(db, arf()) == ["complained"]                  # by recipient
-        assert complaints.process_message(db, arf(rcpt="nobody@example.com")) == ["unknown_user"]
+        assert complaints.process_message(db, arf(return_path=bounces.verp_address("u1"))) == ["complained"]
+        assert complaints.process_message(db, arf(mail_from=bounces.verp_address("gone"))) == ["unknown_user"]
         assert complaints.process_message(db, arf(feedback="not-spam")) == ["ignored"]
         assert complaints.parse_arf(b"From: a@b.c\n\nhello") == []
 
@@ -77,3 +77,14 @@ def test_the_bounce_mailbox_job_handles_complaints_too(app, db, ann, monkeypatch
         monkeypatch.setattr(bounce_job, "connect", lambda config: imap)
         assert bounce_job.read_bounce_mailbox.fn() == ["complained"]
         assert imap.deleted == {1}
+
+
+def test_unsigned_complaints_never_unsubscribe_a_user(app, db, ann):
+    """B-020: an ARF report without our VERP signature is ignored, whatever recipient it names."""
+    with app.app_context():
+        assert complaints.process_message(db, arf()) == ["unsigned"]
+        tampered = _tampered(bounces.verp_address("u1"))
+        assert complaints.process_message(db, arf(mail_from=tampered)) == ["unsigned"]
+        user = db.users.find_one({"_id": "u1"})
+        assert user["subscribed_to_news"] is True and "email_complained_at" not in user
+        assert not user.get("email_preferences")
