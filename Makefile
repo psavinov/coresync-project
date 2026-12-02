@@ -12,7 +12,7 @@ PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock e2e
+.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock e2e image-scan
 
 check: lockfiles backend frontend security budget
 	@echo "✔ make check passed"
@@ -70,3 +70,7 @@ lighthouse:
 e2e:
 	cd $(FE) && npm run -s e2e
 
+# I-12.17: build the api + web images, scan them with Trivy (fails on fixable CRITICAL CVEs) and write SBOMs (syft)
+# to build/security/. Needs Docker; not part of `make check`. SKIP_BUILD=1 scans the existing images.
+image-scan:
+	scripts/image-scan.sh

@@ -28,3 +28,6 @@ CLAUDE.md
 # Database backups (scripts/backup.sh, I-12.14): never commit
 backups/
 .lighthouseci/
+
+# Image scan reports and SBOMs (scripts/image-scan.sh, I-12.17)
+/build/

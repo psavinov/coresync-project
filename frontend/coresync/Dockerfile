@@ -24,7 +24,12 @@ ENV REACT_APP_CORESYNC_SERVER=$REACT_APP_CORESYNC_SERVER \
     CSP_ENFORCE=$CSP_ENFORCE
 RUN npm run build && node scripts/write-nginx-headers.mjs /app/security-headers.inc
 
-FROM nginxinc/nginx-unprivileged:stable-alpine AS runtime
+# Mainline nginx, pinned to a minor release, plus Alpine security updates at build time: the image scan
+# (scripts/image-scan.sh, I-12.17) fails on fixable CRITICAL CVEs, and stable 1.30.6 had several (2026-12-02).
+FROM nginxinc/nginx-unprivileged:1.31-alpine AS runtime
+USER root
+RUN apk upgrade --no-cache
+USER 101
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/security-headers.inc /etc/nginx/snippets/security-headers.inc
 COPY --from=build /app/build /usr/share/nginx/html

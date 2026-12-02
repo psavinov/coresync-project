@@ -13,8 +13,10 @@ RUN python -m venv /opt/venv \
  && /opt/venv/bin/pip install --require-hashes -r requirements.lock
 
 FROM python:3.12-slim AS runtime
-# tzdata: zoneinfo needs the system database for user timezones.
+# tzdata: zoneinfo needs the system database for user timezones. `upgrade` picks up Debian security fixes released
+# after the base image (the image scan, I-12.17, gates on fixable CRITICALs).
 RUN apt-get update \
+ && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends tzdata \
  && rm -rf /var/lib/apt/lists/* \
  && groupadd --system --gid 10001 coresync \
@@ -27,6 +29,9 @@ ENV PATH="/opt/venv/bin:$PATH" \
     GUNICORN_WORKERS=2 \
     GUNICORN_THREADS=4
 COPY --from=build /opt/venv /opt/venv
+# Nothing installs packages at runtime: drop pip from the venv and the base Python (I-12.17, fewer scanner findings).
+RUN /usr/local/bin/python -m pip uninstall -y -q pip \
+ && rm -rf /opt/venv/bin/pip* /opt/venv/lib/python3.12/site-packages/pip /opt/venv/lib/python3.12/site-packages/pip-*.dist-info
 WORKDIR /app/src
 COPY --chown=coresync:coresync src/ /app/src/
 USER coresync

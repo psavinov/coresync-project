@@ -1,0 +1,2 @@
+# Accepted Trivy findings for scripts/image-scan.sh (I-12.17). One CVE id per line, each with a comment:
+# why it doesn't affect us, who accepted it and when to review it again. Keep this list empty when possible.
