@@ -30,7 +30,7 @@ lockfiles:
 	@$(PY) backend/scripts/check_locks.py backend   # hashed .lock files match the pins (I-12.16)
 
 backend:
-	cd backend && .venv/bin/ruff check src test
+	cd backend && .venv/bin/python -m ruff check src test
 	cd backend && .venv/bin/python -m pytest -q --cov=src --cov-report=term --cov-fail-under=$(COVERAGE_MIN)
 	cd backend/email-templates && npm run -s check
 
@@ -41,8 +41,8 @@ frontend:
 	cd $(FE) && npm run -s check:contrast
 
 security: gitleaks
-	cd backend && .venv/bin/pip-audit -r requirements.lock --require-hashes --disable-pip   # full transitive set (I-12.16)
-	cd backend && .venv/bin/bandit -q -r src -x src/frontend -lll
+	cd backend && .venv/bin/python -m pip_audit -r requirements.lock --require-hashes --disable-pip   # full transitive set (I-12.16)
+	cd backend && .venv/bin/python -m bandit -q -r src -x src/frontend -lll
 	cd $(FE) && npm run -s audit
 
 gitleaks:
@@ -59,8 +59,8 @@ budget:
 
 # I-12.16: regenerate the hashed Python lockfiles after changing backend/requirements*.txt (needs PyPI).
 lock:
-	cd backend && .venv/bin/pip-compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements.lock requirements.txt
-	cd backend && .venv/bin/pip-compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements-dev.lock requirements-dev.txt
+	cd backend && .venv/bin/python -m piptools compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements.lock requirements.txt
+	cd backend && .venv/bin/python -m piptools compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements-dev.lock requirements-dev.txt
 
 # I-04.26: Lighthouse on the production preview (needs local Chrome; not part of `make check`).
 lighthouse:
@@ -69,3 +69,4 @@ lighthouse:
 # I-12.15: Playwright E2E against the isolated compose stack `coresync-e2e` (needs Docker; not part of `make check`).
 e2e:
 	cd $(FE) && npm run -s e2e
+
