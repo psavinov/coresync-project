@@ -1,27 +1,20 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { startOfWeek } from 'date-fns';
 import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../components/feedback/FeedbackProvider';
 import { checkInAPICall, getMissedOccurrencesAPICall } from '../util/api/actionLog.api';
 import { createReportSnapshotAPICall } from '../util/api/report.api';
-import { formatDisplayDate, formatIsoDay, toDate } from '../util/dates';
+import { formatDisplayDate, toDate } from '../util/dates';
+import { loadReview as load, reviewKey } from './reviewState';
 import styles from './ReportPage.module.css';
+
+export { reviewKey };
 
 export const STEPS = ['overdue', 'missed', 'focus'];
 export const FOCUS_MAX = 3;
 const MISSED_DAYS = 7;
-
-/** localStorage key: one review per user per week, so leaving and coming back resumes it. */
-export function reviewKey(userId, today = new Date()) {
-  return `coresync.review.${userId}.${formatIsoDay(startOfWeek(today, { weekStartsOn: 1 }))}`;
-}
-
-function load(key) {
-  try { return JSON.parse(localStorage.getItem(key)) || null; } catch { return null; }
-}
 
 /** Open goals whose deadline is before today. */
 export function overdueGoals(goals, today = new Date()) {

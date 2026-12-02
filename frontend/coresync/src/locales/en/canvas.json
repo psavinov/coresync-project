@@ -225,7 +225,10 @@
     "open_report": "Open report",
     "swipe_hint": "Swipe right for Done, left for Skip",
     "dismiss_insight": "Hide for 30 days",
-    "insight_dismissed": "Hidden for 30 days."
+    "insight_dismissed": "Hidden for 30 days.",
+    "review_label": "Weekly review",
+    "review_prompt": "It's Sunday: take five minutes to look back on your week and pick next week's focus.",
+    "review_start": "Start the weekly review"
   },
   "detail": {
     "back": "Back to {{title}}",

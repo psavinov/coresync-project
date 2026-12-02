@@ -232,7 +232,10 @@
     "open_report": "Abrir informe",
     "swipe_hint": "Desliza a la derecha para Hecho, a la izquierda para Saltar",
     "dismiss_insight": "Ocultar 30 días",
-    "insight_dismissed": "Oculto durante 30 días."
+    "insight_dismissed": "Oculto durante 30 días.",
+    "review_label": "Revisión semanal",
+    "review_prompt": "Es domingo: dedica cinco minutos a repasar tu semana y elegir el foco de la próxima.",
+    "review_start": "Empezar la revisión semanal"
   },
   "detail": {
     "back": "Volver a {{title}}",

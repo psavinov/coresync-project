@@ -15,6 +15,7 @@ import { getNotificationsAPICall } from '../util/api/notification.api';
 import { dismissInsightAPICall, getReportV2APICall, restoreInsightAPICall } from '../util/api/report.api';
 import { formatDisplayDate, formatIsoDay, toDate } from '../util/dates';
 import { insightText } from '../report/insightText';
+import { shouldPromptReview } from '../report/reviewState';
 import styles from './TodayView.module.css';
 
 const STREAK_LOOKBACK_DAYS = 60;
@@ -161,6 +162,14 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
           {streak ? t('today.streak', { count: streak }) : t('today.streak_none')}
         </span>
       </div>
+
+      {shouldPromptReview(userId) && (
+        <aside className="alert alert-secondary d-flex flex-wrap align-items-center gap-2" aria-label={t('today.review_label')}>
+          <Icon name="calendar" />
+          <span className="flex-grow-1">{t('today.review_prompt')}</span>
+          <Link to="/app/review" className="alert-link">{t('today.review_start')}</Link>
+        </aside>
+      )}
 
       {insight && (
         <aside className="alert alert-info d-flex flex-wrap align-items-center gap-2" aria-label={t('today.focus')}>
