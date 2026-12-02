@@ -266,3 +266,23 @@ def test_cors_allows_the_csrf_header(client):
 
 def test_app_config_has_short_access_tokens():
     assert APP.config["access_token_minutes"] == 15
+
+
+# ----------------------------------------------------------------- Clear-Site-Data (B-029)
+
+def test_logout_asks_the_browser_to_clear_the_api_origin(client, db, user):
+    login(client)
+    resp = client.post("/auth/logout", headers=CSRF)
+    assert resp.headers["Clear-Site-Data"] == '"cache", "storage"'
+    assert set_cookie_headers(resp)                      # the refresh cookie is still cleared by name
+
+
+def test_logout_all_asks_the_browser_to_clear_the_api_origin(client, db, user):
+    token = body(login(client))["token"]
+    resp = client.post("/auth/logout-all", headers={**CSRF, **bearer(token)})
+    assert resp.headers["Clear-Site-Data"] == '"cache", "storage"'
+
+
+def test_refused_logout_clears_nothing(client, db, user):
+    assert "Clear-Site-Data" not in client.post("/auth/logout").headers               # no CSRF header → 403
+    assert "Clear-Site-Data" not in client.post("/auth/logout-all", headers=CSRF).headers   # no token → 401

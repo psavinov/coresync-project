@@ -135,6 +135,12 @@ def refresh():
     return session_response(user, session)
 
 
+# B-029 (ASVS V14.3.1): a logout response tells the browser to drop the API origin's HTTP cache and storage. The
+# API has its own origin (api.coresync.me), so this never touches the SPA's settings; the SPA clears its own
+# origin in JS (`clearOfflineData`). Cookies are left to `clear_cookie()` so other cookies on the host survive.
+LOGOUT_HEADERS = {"Clear-Site-Data": '"cache", "storage"'}
+
+
 @bp.route("/auth/logout", methods=["POST"])
 @returns_json
 def logout():
@@ -144,7 +150,7 @@ def logout():
     except AuthError as exc:
         return error(403, str(exc))
     revoke_current_session()
-    return json.dumps({"message": "Logged out."})
+    return json.dumps({"message": "Logged out."}), 200, LOGOUT_HEADERS
 
 
 @bp.route("/auth/logout-all", methods=["POST"])
@@ -159,7 +165,7 @@ def logout_all():
     get_db().users.update_one({"_id": user["_id"]}, {"$inc": {"token_version": 1}})
     revoke_all_sessions(user["_id"])
     revoke_current_session()
-    return json.dumps({"message": "Logged out everywhere."})
+    return json.dumps({"message": "Logged out everywhere."}), 200, LOGOUT_HEADERS
 
 
 # Authenticate using Google OAuth and return corresponding JWT

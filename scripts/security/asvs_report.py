@@ -174,7 +174,7 @@ REQ = {
  "V14.2.2": (OK, "API answers `Cache-Control: no-store` by default (B-021, 2026-12-02)."),
  "V14.2.3": (OK, "No third-party trackers; analytics are first-party and consent-gated. Exceptions: the Google Maps embed on the landing page (B-016, consent fix pending) and \"Locate me\" sending coordinates to OpenStreetMap Nominatim when the user clicks it (removed by I-05.19)."),
  "V14.2.4": (PART, "Controls exist (retention jobs, deletion ledger, log redaction) but are not tied to written protection levels (V14.1.2)."),
- "V14.3.1": (PART, "Logout clears memory, offline profile and PWA caches (`clearOfflineData`); no `Clear-Site-Data` header → **B-029**."),
+ "V14.3.1": (OK, "Logout clears memory, offline profile and PWA caches (`clearOfflineData`) for the SPA origin; `/auth/logout` and `/auth/logout-all` send `Clear-Site-Data: \"cache\", \"storage\"` for the API origin (B-029, 2026-12-02)."),
  "V14.3.2": (OK, "`Cache-Control: no-store` on API responses (B-021)."),
  "V14.3.3": (PART, "localStorage holds a session hint, theme, sidebar state, the weekly review draft and a minimal offline profile (`_id`, name) for PWA. No tokens. Offline profile is personal data → accepted, cleared on logout (A19)."),
  "V15.1.1": (PART, "`make audit`/`pip-audit`/`npm audit` + Trivy in `make image-scan`; no written remediation time frames → add to the security runbook."),
@@ -256,7 +256,7 @@ item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 | No product-specific password word list | V6.1.2, V6.2.11 | **B-026** ✅ fixed 2026-12-02 |
 | JSON-body ids reach Mongo filters before a type check | V1.2.4, V15.3.5 | **B-027** ✅ fixed 2026-12-02 |
 | Mongo/Redis without auth or TLS on the internal network | V12.3.x, V13.2.x | **B-028** |
-| No `Clear-Site-Data` on logout | V14.3.1 | **B-029** |
+| No `Clear-Site-Data` on logout | V14.3.1 | **B-029** ✅ fixed 2026-12-02 |
 | No MFA (users, then required for staff) | V6.3.3, V6.4.4, V6.5 | I-13.04, I-13.05 |
 | No re-authentication for email change / ending sessions | V7.5.1, V7.5.2 | I-13.06 (+ I-07.08) |
 | Admins can't end a user's sessions; no admin audit log | V7.4.5 | I-07.10 |
