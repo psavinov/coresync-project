@@ -1,7 +1,6 @@
 """Account security endpoints: change password, active sessions (plans/11 I-05.07, I-05.08)."""
 import json
 
-import bcrypt
 from flask import Blueprint, g
 
 from auth.password_reset import set_password
@@ -10,7 +9,7 @@ from db.connection import get_db
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.http import error, json_body
-from util.passwords import password_problem, problem_code
+from util.passwords import password_problem, problem_code, verify_password
 from util.rate_limit import rate_limit
 from util.time_util import iso_utc
 
@@ -34,7 +33,7 @@ def change_password(user_id):
     user = g.current_user
     if not user.get("password"):
         return error(400, NO_PASSWORD, code="NO_PASSWORD")
-    if not isinstance(current, str) or not bcrypt.checkpw(current.encode("utf-8")[:72], user["password"].encode()):
+    if not verify_password(current, user["password"]):
         return error(400, "Your current password is incorrect.", code="WRONG_PASSWORD")
     if not isinstance(new, str) or not new:
         return error(400, "New password is required.", code="PASSWORD_REQUIRED")

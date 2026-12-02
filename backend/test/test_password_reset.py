@@ -1,11 +1,11 @@
 """Forgotten-password reset (plans/11 I-05.06)."""
 import re
 
-import bcrypt
 import pytest
 
 from conftest import auth
 from helpers import body
+from util.passwords import verify_password
 
 
 def link_token(mail):
@@ -31,7 +31,7 @@ def test_reset_changes_password_revokes_sessions_and_notifies(client, db, user, 
     resp = client.post("/auth/reset", json={"token": token, "password": "brand-New-passphrase-7"})
     assert resp.status_code == 200 and body(resp) == {"reset": True}
     stored = db.users.find_one({"_id": "u1"})
-    assert bcrypt.checkpw(b"brand-New-passphrase-7", stored["password"].encode())
+    assert verify_password("brand-New-passphrase-7", stored["password"])
     assert stored["token_version"] == 1 and stored["email_verified"] is True
     assert db.sessions.count_documents({"user_id": "u1"}) == 0
     assert outbox[-1]["Subject"] == "Your CoreSync password was changed"

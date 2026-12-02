@@ -86,8 +86,8 @@ REQ = {
  "V6.2.3": (OK, "Current password required (`auth/account.py`)."), "V6.2.4": (OK, "Local leaked-password blocklist + zxcvbn ≥ 2 at sign-up, reset and change."),
  "V6.2.5": (OK, "No composition rules."), "V6.2.6": (OK, "Password fields use `type=password`."),
  "V6.2.7": (OK, "Paste allowed; `autocomplete=current-password` / `new-password` (`Login.js`, `AccountSecurity.js`)."),
- "V6.2.8": (PART, "No case changes or trimming; passwords over 72 bytes are rejected rather than truncated (bcrypt limit) → see V6.2.9."),
- "V6.2.9": (GAP, "72-byte bcrypt cap: 72 ASCII characters but only ~36 Cyrillic ones → **B-023** (pre-hash with HMAC-SHA-256 or move to Argon2id)."),
+ "V6.2.8": (OK, "Verified exactly as typed: no case changes, trimming or truncation; every character counts (salt-keyed HMAC-SHA-256 pre-hash, B-023)."),
+ "V6.2.9": (OK, "Up to 256 characters in any script: `util/passwords.hash_password` = bcrypt(base64(HMAC-SHA-256(salt, password))) (B-023, 2026-12-02)."),
  "V6.2.10": (OK, "No forced rotation."), "V6.2.11": (PART, "Name/email used as context words; product list missing (B-026)."),
  "V6.2.12": (OK, "SHA-1 breached-password blocklist (`util/passwords.is_breached`)."),
  "V6.3.1": (OK, "Per-IP 10/min, per-account 20 failures / 15 min (B-019), uniform errors and timing."),
@@ -139,7 +139,7 @@ REQ = {
  "V11.1.1": (PART, "Rotation runbook for `SECRET_KEY` and others (`docs/runbooks/secret-rotation.md`, I-13.18); no formal key-lifecycle policy."),
  "V11.1.2": (PART, "Inventory is implicit (threat model assets list, runbook); write a crypto inventory table."),
  "V11.2.1": (OK, "bcrypt, PyJWT, hashlib/hmac/secrets, OpenSSL via nginx."),
- "V11.2.2": (PART, "JWT `kid` rotation and HMAC dual keys give key agility; algorithm agility for passwords would need a re-hash path (see B-023)."),
+ "V11.2.2": (OK, "JWT `kid` rotation and HMAC dual keys give key agility; password hashes carry a format prefix and are re-hashed on login (`needs_rehash`, B-023)."),
  "V11.2.3": (OK, "HMAC-SHA-256 with ≥ 256-bit keys (32+ chars enforced), sha256, bcrypt cost 12."),
  "V11.3.1": (NA, "No application-level encryption yet (chat field encryption I-13.19)."),
  "V11.3.2": (NA, "No application-level encryption yet."), "V11.3.3": (NA, "No application-level encryption yet."),
@@ -250,7 +250,7 @@ item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 | API responses cacheable by browsers/proxies | V14.2.2, V14.3.2 | **B-021** ✅ fixed 2026-12-02 |
 | Logins / denied access not logged as security events | V16.3.1, V16.3.2 | **B-021** ✅ fixed 2026-12-02 (same commit) |
 | Access JWT without `aud` / type claim | V9.2.2–4 | **B-022** ✅ fixed 2026-12-02 |
-| Passwords capped at 72 bytes (~36 Cyrillic characters) | V6.2.8, V6.2.9 | **B-023** |
+| Passwords capped at 72 bytes (~36 Cyrillic characters) | V6.2.8, V6.2.9 | **B-023** ✅ fixed 2026-12-02 |
 | Refresh cookie without `__Secure-` / `__Host-` prefix | V3.3.1, V3.3.3 | **B-024** |
 | No session inactivity timeout | V7.1.1, V7.3.1 | **B-025** closed: accepted by owner decision 2026-12-02 (threat model A23) |
 | No product-specific password word list | V6.1.2, V6.2.11 | **B-026** |

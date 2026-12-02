@@ -2,7 +2,6 @@
 import datetime
 import json
 
-import bcrypt
 from flask import Blueprint
 
 from auth.email_tokens import consume_token, create_token, peek_token, revoke_tokens
@@ -12,7 +11,7 @@ from db.connection import get_db
 from decorator.returns_json import returns_json
 from email_delivery.outbox import send_email_later
 from util.http import error, json_body
-from util.passwords import password_problem, problem_code
+from util.passwords import hash_password, password_problem, problem_code
 from util.rate_limit import rate_limit
 from util.users import find_user_by_email, normalize_email
 
@@ -30,7 +29,7 @@ def set_password(user, new_password, keep_session_id=None):
     """Store a new password, end every session (except `keep_session_id`) and notify the user.
 
     Bumping token_version invalidates every access token; a kept session needs a new one."""
-    hashed = bcrypt.hashpw(new_password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+    hashed = hash_password(new_password)
     get_db().users.update_one({"_id": user["_id"]},
                               {"$set": {"password": hashed}, "$inc": {"token_version": 1}})
     if keep_session_id:

@@ -4,7 +4,6 @@ import datetime
 import json
 import logging
 
-import bcrypt
 import requests as http_requests
 from flask import Blueprint, current_app, request
 from google.auth.transport import requests as google_requests
@@ -20,6 +19,7 @@ from util.age import age_range_for
 from util.bot_protection import new_challenge
 from util.http import error, json_body
 from util.logging_setup import security_event
+from util.passwords import MAX_LENGTH, hash_password, needs_rehash, verify_password
 from util.rate_limit import FailureThrottle, rate_limit
 from util.users import find_user_by_email, normalize_email
 
@@ -30,7 +30,7 @@ bp = Blueprint("auth", __name__)
 GRAPH_API = "https://graph.facebook.com"
 HTTP_TIMEOUT = 5
 # Compared against when the email is unknown so response timing doesn't reveal which emails exist.
-_DUMMY_HASH = bcrypt.hashpw(b"timing-equaliser", bcrypt.gensalt()).decode()
+_DUMMY_HASH = hash_password("timing-equaliser")
 # B-019: failed logins per account across all IPs (the per-IP limit is on the route). Known and
 # unknown emails are counted alike, so a 429 reveals nothing about which accounts exist.
 LOGIN_ACCOUNT_THROTTLE = FailureThrottle("login_account", limit=20, per_seconds=15 * 60)
@@ -91,7 +91,7 @@ def login():
     credentials = request.authorization
     if not credentials or not credentials.username or credentials.password is None:
         return error(401, "Invalid credentials.", code="INVALID_CREDENTIALS")
-    if len(credentials.password.encode("utf-8")) > 72:  # bcrypt refuses longer input
+    if len(credentials.password) > MAX_LENGTH:   # bounds the work per request (B-023)
         return error(401, "Invalid credentials.", code="INVALID_CREDENTIALS")
 
     account = normalize_email(credentials.username)
@@ -103,7 +103,7 @@ def login():
 
     user = find_user_by_email(credentials.username)
     hashed = (user or {}).get("password")
-    password_ok = bcrypt.checkpw(credentials.password.encode("utf-8"), (hashed or _DUMMY_HASH).encode("utf-8"))
+    password_ok = verify_password(credentials.password, hashed or _DUMMY_HASH)
     if user is None or not hashed or not password_ok:
         LOGIN_ACCOUNT_THROTTLE.failed(account)
         security_event("login_failed", (user or {}).get("_id"), level=logging.WARNING, method="password",
@@ -111,6 +111,8 @@ def login():
         return error(401, "Invalid credentials.", code="INVALID_CREDENTIALS")
 
     LOGIN_ACCOUNT_THROTTLE.succeeded(account)
+    if needs_rehash(hashed):   # B-023: move pre-2026-12-02 hashes to the length-safe format
+        get_db().users.update_one({"_id": user["_id"], "password": hashed}, {"$set": {"password": hash_password(credentials.password)}})
     security_event("login_succeeded", user["_id"], method="password")
 
     track("user_logged_in", {"method": "password"}, user_id=user["_id"], locale=user.get("language"))

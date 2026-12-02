@@ -8,7 +8,6 @@ from pydantic import TypeAdapter
 from util.time_util import utcnow
 from util.account_deletion import erase_user_data
 from util import data_export
-import bcrypt
 from flask import Blueprint, Response, g, request
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
@@ -20,7 +19,7 @@ from db.model.user import User, UserUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.http import error, json_body, not_found
-from util.passwords import password_problem, problem_code
+from util.passwords import hash_password, password_problem, problem_code, verify_password
 from util.email_domains import is_disposable
 from auth.email_change import request_email_change
 from auth.verification import send_verification_email
@@ -91,7 +90,7 @@ def create_user():
 
     # The source is decided by how the user authenticates, never by the client (BE-15).
     if google_user is None:
-        user_json["password"] = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+        user_json["password"] = hash_password(password)
         user_json.update(source="CORESYNC", email_verified=False, token_version=0)
     else:
         user_json.update(source="google", email_verified=True, token_version=0)
@@ -165,7 +164,7 @@ def delete_user(user_id):
     user = g.current_user or {}
     if user.get("password"):
         password = body.get("password")
-        if not isinstance(password, str) or not bcrypt.checkpw(password.encode("utf-8")[:72], user["password"].encode()):
+        if not verify_password(password, user["password"]):
             return error(400, "Your current password is incorrect.", code="WRONG_PASSWORD")
     elif not isinstance(body.get("confirm_email"), str) or not user.get("email") \
             or normalize_email(body["confirm_email"]) != normalize_email(user["email"]):

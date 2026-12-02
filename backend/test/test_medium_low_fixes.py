@@ -230,7 +230,7 @@ def captcha_ok():
 
 @pytest.mark.parametrize("override, message", [
     ({"password": "short"}, "at least 8"),
-    ({"password": "é" * 40}, "too long"),
+    ({"password": "é" * 257}, "too long"),   # B-023: 256 characters, any script
 ])
 def test_password_policy(client, db, captcha_ok, override, message):
     resp = client.post("/users", json={**SIGNUP, **override})

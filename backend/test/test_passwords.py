@@ -8,7 +8,7 @@ from util.passwords import BREACHED, TOO_LONG, TOO_SHORT, TOO_WEAK, is_breached,
 
 @pytest.mark.parametrize("password, problem", [
     ("short", TOO_SHORT),
-    ("é" * 40, TOO_LONG),
+    ("é" * 257, TOO_LONG),                 # B-023: 256 characters in any script
     ("password123", BREACHED),
     ("PASSWORD123", BREACHED),            # case-insensitive match
     ("qwertyuiop", BREACHED),

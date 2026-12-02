@@ -1,12 +1,12 @@
 from unittest import mock
 
-import bcrypt
 import jwt
 import pytest
 
 import controller.user_controller as user_controller
 from conftest import SECRET
 from helpers import body, goal_doc, value_doc, action_doc
+from util.passwords import verify_password
 
 SIGNUP = {
     "name": "New", "email": "new@example.com", "password": "s3cure-Pa55word", "source": "CORESYNC",
@@ -28,7 +28,7 @@ def test_signup_creates_user(client, db, captcha_ok):
     assert "password" not in data
     stored = db.users.find_one({"email": "new@example.com"})
     assert stored["_id"] == data["_id"]
-    assert bcrypt.checkpw(b"s3cure-Pa55word", stored["password"].encode())
+    assert verify_password("s3cure-Pa55word", stored["password"])
     assert "altcha" not in stored and "website" not in stored
     assert jwt.decode(data["token"], SECRET, algorithms=["HS256"], audience="coresync-api")["sub"] == data["_id"]
     assert captcha_ok.call_args.args[0]["altcha"] == "payload"

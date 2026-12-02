@@ -4,15 +4,28 @@ No external service is called. Strength comes from zxcvbn (open source, its own
 dictionaries of common passwords, names and words). On top of that, a local
 blocklist of SHA-1 hashes (`data/common_passwords.sha1`) rejects known leaked
 passwords; rebuild or extend it with `scripts/build_password_blocklist.py`.
+
+Hashing (B-023): bcrypt reads only 72 bytes (36 Cyrillic letters), so new hashes are
+`sha256$` + bcrypt(base64(HMAC-SHA-256(key=bcrypt salt, password))): any length in any script, and the salt-keyed
+HMAC means a plain SHA-256 of the password leaked elsewhere can't be "shucked" against our hashes. Hashes from before
+B-023 (plain `$2b$…`) still verify and are replaced on the next successful login (`needs_rehash`). Length is capped
+at MAX_LENGTH characters only to bound the work per request.
 """
+import base64
 import functools
 import hashlib
+import hmac
 import os
+
+import bcrypt
 
 from flask import current_app, has_app_context
 
 MIN_LENGTH = 8
-MAX_BYTES = 72          # bcrypt's input limit
+MAX_LENGTH = 256        # characters, any script (B-023); bcrypt's 72-byte limit no longer applies
+LEGACY_MAX_BYTES = 72   # what pre-B-023 bcrypt hashes could have seen
+ZXCVBN_MAX = 100        # zxcvbn is slow on long inputs; a long tail adds no guessing advantage
+HASH_PREFIX = "sha256$"
 DEFAULT_MIN_SCORE = 2   # zxcvbn 0..4
 BLOCKLIST_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                               "data", "common_passwords.sha1")
@@ -58,13 +71,41 @@ def password_problem(password, user_inputs=()):
     """None if acceptable, else a user-facing message. `user_inputs`: name, email… (penalised)."""
     if len(password) < MIN_LENGTH:
         return TOO_SHORT
-    if len(password.encode("utf-8")) > MAX_BYTES:
+    if len(password) > MAX_LENGTH:
         return TOO_LONG
     if is_breached(password):
         return BREACHED
     from zxcvbn import zxcvbn
     inputs = [str(v) for v in user_inputs if v]
     inputs += [part for v in inputs for part in str(v).replace("@", " ").replace(".", " ").split()]
-    if zxcvbn(password[:MAX_BYTES], user_inputs=inputs)["score"] < _min_score():
+    if zxcvbn(password[:ZXCVBN_MAX], user_inputs=inputs)["score"] < _min_score():
         return TOO_WEAK
     return None
+
+
+def _prehash(password, salt):
+    digest = hmac.new(salt, password.encode("utf-8"), hashlib.sha256).digest()
+    return base64.b64encode(digest)            # 44 bytes, no NUL
+
+
+def hash_password(password, rounds=None):
+    """A storable hash for `password` (B-023 format)."""
+    salt = bcrypt.gensalt(rounds) if rounds else bcrypt.gensalt()
+    return HASH_PREFIX + bcrypt.hashpw(_prehash(password, salt), salt).decode("ascii")
+
+
+def verify_password(password, stored):
+    """True if `password` matches `stored` (current or pre-B-023 format). Never raises on bad input."""
+    if not isinstance(password, str) or not isinstance(stored, str) or not stored:
+        return False
+    try:
+        if stored.startswith(HASH_PREFIX):
+            inner = stored[len(HASH_PREFIX):].encode("ascii")
+            return bcrypt.checkpw(_prehash(password, inner[:29]), inner)
+        return bcrypt.checkpw(password.encode("utf-8")[:LEGACY_MAX_BYTES], stored.encode("ascii"))
+    except (ValueError, UnicodeEncodeError):
+        return False
+
+
+def needs_rehash(stored):
+    return isinstance(stored, str) and bool(stored) and not stored.startswith(HASH_PREFIX)

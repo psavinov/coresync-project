@@ -1,11 +1,11 @@
 """Change password and active sessions (plans/11 I-05.07, I-05.08)."""
 import datetime
 
-import bcrypt
 import pytest
 
 from conftest import auth, insert_user
 from helpers import body
+from util.passwords import verify_password
 
 NEW = "brand-New-passphrase-7"
 
@@ -34,7 +34,7 @@ def test_change_password_keeps_this_session_only(client, db, two_sessions, outbo
     assert resp.status_code == 200
     new_token = body(resp)["token"]
     stored = db.users.find_one({"_id": "u1"})
-    assert bcrypt.checkpw(NEW.encode(), stored["password"].encode()) and stored["token_version"] == 1
+    assert verify_password(NEW, stored["password"]) and stored["token_version"] == 1
     assert {s["_id"] for s in db.sessions.find({"user_id": "u1"})} == {"s-here"}
     assert db.sessions.count_documents({"user_id": "u2"}) == 1
     assert client.get("/users/u1/values", headers=two_sessions).status_code == 401      # old token dead
