@@ -1,5 +1,5 @@
 # Value template: Compassion (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: compassion
   category: relationships
@@ -30,4 +30,783 @@ value:
       - bondad
       - misericordia
       - comprensión
-goals: []
+goals:
+- id: compassion.listen-deeply
+  value_keys:
+  - compassion
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Listen to others with compassion
+      min: Let people finish speaking
+      mid: Reflect back what I heard
+      max: Ask how I can support them
+    ru:
+      title: Слушать других с состраданием
+      min: Давать людям договорить
+      mid: Пересказывать, что я услышал
+      max: Спрашивать, чем могу поддержать
+    es:
+      title: Escuchar a los demás con compasión
+      min: Dejar que la gente termine de hablar
+      mid: Repetir lo que he entendido
+      max: Preguntar cómo puedo apoyar
+  actions:
+  - id: compassion.listen-deeply.no-interrupt
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Let someone finish without interrupting
+      ru:
+        summary: Дать человеку договорить, не перебивая
+      es:
+        summary: Dejar que alguien termine sin interrumpir
+  - id: compassion.listen-deeply.phone-down
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Put my phone down when someone talks to me
+      ru:
+        summary: Откладывать телефон, когда со мной говорят
+      es:
+        summary: Dejar el móvil cuando alguien me habla
+  - id: compassion.listen-deeply.reflect
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Repeat back what I heard in my own words
+      ru:
+        summary: Пересказать услышанное своими словами
+      es:
+        summary: Repetir con mis palabras lo que he oído
+  - id: compassion.listen-deeply.name-feeling
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Name the feeling I hear behind the words
+      ru:
+        summary: Назвать чувство, которое слышу за словами
+      es:
+        summary: Nombrar el sentimiento que oigo tras las palabras
+  - id: compassion.listen-deeply.ask-support
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask "how can I support you?"
+      ru:
+        summary: Спросить «чем я могу помочь?»
+      es:
+        summary: Preguntar «¿cómo puedo apoyarte?»
+- id: compassion.self-compassion
+  value_keys:
+  - compassion
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Practise self-compassion
+      min: Notice when I'm hard on myself
+      mid: A kind sentence to myself daily
+      max: A 10-minute self-compassion practice daily
+    ru:
+      title: Практиковать сострадание к себе
+      min: Замечать, когда я строг к себе
+      mid: Говорить себе доброе слово каждый день
+      max: 10 минут практики сострадания к себе в день
+    es:
+      title: Practicar la autocompasión
+      min: Notar cuando soy duro conmigo
+      mid: Decirme una frase amable cada día
+      max: 10 minutos de práctica de autocompasión al día
+  actions:
+  - id: compassion.self-compassion.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice one moment I'm hard on myself
+      ru:
+        summary: Заметить момент, когда я строг к себе
+      es:
+        summary: Notar un momento en que soy duro conmigo
+  - id: compassion.self-compassion.kind-phrase
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Say a kind sentence to myself
+      ru:
+        summary: Сказать себе доброе слово
+      es:
+        summary: Decirme una frase amable
+  - id: compassion.self-compassion.hand-heart
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Pause with a hand on my heart for three breaths
+      ru:
+        summary: Положить руку на сердце и сделать три вдоха
+      es:
+        summary: Hacer una pausa con la mano en el pecho durante tres respiraciones
+  - id: compassion.self-compassion.letter
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write myself a compassionate letter
+      ru:
+        summary: Написать себе письмо с сочувствием
+      es:
+        summary: Escribirme una carta compasiva
+  - id: compassion.self-compassion.practice
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do a 10-minute self-compassion practice
+      ru:
+        summary: 10 минут практики сострадания к себе
+      es:
+        summary: Hacer 10 minutos de práctica de autocompasión
+- id: compassion.support-someone
+  value_keys:
+  - compassion
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Support someone going through a hard time
+      min: Reach out once
+      mid: Check in every week
+      max: Offer regular practical help
+    ru:
+      title: Поддержать того, кому сейчас трудно
+      min: Написать один раз
+      mid: Узнавать, как дела, каждую неделю
+      max: Регулярно помогать делом
+    es:
+      title: Apoyar a alguien que lo está pasando mal
+      min: Contactar una vez
+      mid: Preguntar cómo está cada semana
+      max: Ofrecer ayuda práctica con regularidad
+  actions:
+  - id: compassion.support-someone.reach-out
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Send a message saying I'm thinking of them
+      ru:
+        summary: Написать, что я думаю о нём
+      es:
+        summary: Enviar un mensaje diciendo que pienso en él
+  - id: compassion.support-someone.weekly-check
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check in on how they are
+      ru:
+        summary: Узнать, как он
+      es:
+        summary: Preguntar cómo está
+  - id: compassion.support-someone.ask-need
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask what would help most right now
+      ru:
+        summary: Спросить, что сейчас помогло бы больше всего
+      es:
+        summary: Preguntar qué le ayudaría más ahora
+  - id: compassion.support-someone.errand
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do an errand or chore for them
+      ru:
+        summary: Выполнить для него поручение или дело
+      es:
+        summary: Hacerle un recado o una tarea
+  - id: compassion.support-someone.company
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend time with them in person
+      ru:
+        summary: Побыть с ним лично
+      es:
+        summary: Pasar tiempo con él en persona
+- id: compassion.understand-others
+  value_keys:
+  - compassion
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Understand people different from me
+      min: Read one story from another viewpoint
+      mid: Have one open conversation a month
+      max: Join a group outside my bubble
+    ru:
+      title: Понимать людей, непохожих на меня
+      min: Прочитать историю с другой точки зрения
+      mid: Раз в месяц открыто поговорить с кем-то
+      max: Присоединиться к сообществу вне моего круга
+    es:
+      title: Entender a personas distintas a mí
+      min: Leer una historia desde otro punto de vista
+      mid: Tener una conversación abierta al mes
+      max: Unirme a un grupo fuera de mi burbuja
+  actions:
+  - id: compassion.understand-others.read-story
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read a memoir by someone unlike me
+      ru:
+        summary: Прочитать мемуары человека, непохожего на меня
+      es:
+        summary: Leer las memorias de alguien distinto a mí
+  - id: compassion.understand-others.podcast
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Listen to a podcast from another perspective
+      ru:
+        summary: Послушать подкаст с другой точки зрения
+      es:
+        summary: Escuchar un pódcast desde otra perspectiva
+  - id: compassion.understand-others.curious-q
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask someone about their experience, without debating
+      ru:
+        summary: Расспросить человека о его опыте, не споря
+      es:
+        summary: Preguntar a alguien por su experiencia sin debatir
+  - id: compassion.understand-others.suspend-judgement
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Notice a snap judgement and question it
+      ru:
+        summary: Заметить поспешное суждение и усомниться в нём
+      es:
+        summary: Notar un juicio rápido y cuestionarlo
+  - id: compassion.understand-others.join-group
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Join a community group outside my bubble
+      ru:
+        summary: Вступить в сообщество вне моего привычного круга
+      es:
+        summary: Unirme a un grupo fuera de mi entorno habitual
+- id: compassion.care-for-animals
+  value_keys:
+  - compassion
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Show compassion to animals
+      min: Leave water for birds
+      mid: Help at an animal shelter once
+      max: Volunteer with animals monthly
+    ru:
+      title: Проявлять сострадание к животным
+      min: Оставлять воду для птиц
+      mid: Один раз помочь приюту для животных
+      max: Волонтёрить с животными каждый месяц
+    es:
+      title: Tener compasión por los animales
+      min: Dejar agua para los pájaros
+      mid: Ayudar una vez en un refugio de animales
+      max: Hacer voluntariado con animales cada mes
+  actions:
+  - id: compassion.care-for-animals.water
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Refill a water bowl for birds
+      ru:
+        summary: Наполнить поилку для птиц
+      es:
+        summary: Rellenar un bebedero para pájaros
+  - id: compassion.care-for-animals.shelter-research
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find a local animal shelter
+      ru:
+        summary: Найти местный приют для животных
+      es:
+        summary: Buscar un refugio de animales cercano
+  - id: compassion.care-for-animals.donate-supplies
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Donate food or blankets to a shelter
+      ru:
+        summary: Отдать приюту корм или пледы
+      es:
+        summary: Donar comida o mantas a un refugio
+  - id: compassion.care-for-animals.visit
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Help at the shelter for a day
+      ru:
+        summary: Помочь в приюте один день
+      es:
+        summary: Ayudar un día en el refugio
+  - id: compassion.care-for-animals.monthly
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer with animals
+      ru:
+        summary: Волонтёрить с животными
+      es:
+        summary: Hacer voluntariado con animales
+- id: compassion.forgive
+  value_keys:
+  - compassion
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Let go of an old grudge
+      min: Name the grudge I carry
+      mid: Write about it from their side
+      max: Forgive and tell them, if it's safe
+    ru:
+      title: Отпустить старую обиду
+      min: Назвать обиду, которую ношу
+      mid: Написать о ней с точки зрения другого
+      max: Простить и сказать об этом, если это безопасно
+    es:
+      title: Soltar un viejo rencor
+      min: Nombrar el rencor que llevo
+      mid: Escribir sobre ello desde su punto de vista
+      max: Perdonar y decírselo, si es seguro
+  actions:
+  - id: compassion.forgive.name-it
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write down a grudge I still carry
+      ru:
+        summary: Записать обиду, которую всё ещё ношу
+      es:
+        summary: Escribir un rencor que todavía llevo
+  - id: compassion.forgive.cost
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note what holding on costs me
+      ru:
+        summary: Записать, чего мне стоит держаться за неё
+      es:
+        summary: Anotar lo que me cuesta aferrarme a él
+  - id: compassion.forgive.their-side
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write the story from their point of view
+      ru:
+        summary: Описать историю с точки зрения другого
+      es:
+        summary: Escribir la historia desde su punto de vista
+  - id: compassion.forgive.unsent-letter
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a letter I won't send
+      ru:
+        summary: Написать письмо, которое не отправлю
+      es:
+        summary: Escribir una carta que no enviaré
+  - id: compassion.forgive.conversation
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Talk to them about letting it go
+      ru:
+        summary: Поговорить с ним о том, что я отпускаю обиду
+      es:
+        summary: Hablar con esa persona sobre dejarlo atrás
+- id: compassion.help-strangers
+  value_keys:
+  - compassion
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Help people I don't know
+      min: Notice who needs help
+      mid: Help someone each week
+      max: Take a first-aid course
+    ru:
+      title: Помогать незнакомым людям
+      min: Замечать, кому нужна помощь
+      mid: Помогать кому-то каждую неделю
+      max: Пройти курсы первой помощи
+    es:
+      title: Ayudar a personas que no conozco
+      min: Fijarme en quién necesita ayuda
+      mid: Ayudar a alguien cada semana
+      max: Hacer un curso de primeros auxilios
+  actions:
+  - id: compassion.help-strangers.notice
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Look up from my phone in public places
+      ru:
+        summary: Поднимать взгляд от телефона в общественных местах
+      es:
+        summary: Levantar la vista del móvil en lugares públicos
+  - id: compassion.help-strangers.offer
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Offer help to someone who seems stuck
+      ru:
+        summary: Предложить помощь тому, кто растерялся
+      es:
+        summary: Ofrecer ayuda a alguien que parece perdido
+  - id: compassion.help-strangers.seat
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Give up my seat to someone who needs it
+      ru:
+        summary: Уступить место тому, кому оно нужнее
+      es:
+        summary: Ceder mi asiento a quien lo necesite
+  - id: compassion.help-strangers.first-aid
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 480
+    i18n:
+      en:
+        summary: Complete a first-aid course
+      ru:
+        summary: Пройти курс первой помощи
+      es:
+        summary: Completar un curso de primeros auxilios
+  - id: compassion.help-strangers.blood
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Find out if I can donate blood, and book it
+      ru:
+        summary: Узнать, могу ли я сдать кровь, и записаться
+      es:
+        summary: Informarme de si puedo donar sangre y pedir cita
+- id: compassion.compassion-meditation
+  value_keys:
+  - compassion
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Practise loving-kindness meditation
+      min: 3 min a few times a week
+      mid: 10 min a day
+      max: 20 min a day + a monthly group session
+    ru:
+      title: Практиковать медитацию любящей доброты
+      min: 3 минуты несколько раз в неделю
+      mid: 10 минут в день
+      max: 20 минут в день + групповое занятие раз в месяц
+    es:
+      title: Practicar la meditación de bondad amorosa
+      min: 3 min varias veces por semana
+      mid: 10 min al día
+      max: 20 min al día + una sesión en grupo al mes
+  actions:
+  - id: compassion.compassion-meditation.guide
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Find a guided loving-kindness meditation
+      ru:
+        summary: Найти медитацию любящей доброты с ведущим
+      es:
+        summary: Buscar una meditación guiada de bondad amorosa
+  - id: compassion.compassion-meditation.short
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 3
+    i18n:
+      en:
+        summary: Do a 3-minute loving-kindness practice
+      ru:
+        summary: 3 минуты практики любящей доброты
+      es:
+        summary: Hacer 3 minutos de bondad amorosa
+  - id: compassion.compassion-meditation.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Meditate on loving-kindness for 10 minutes
+      ru:
+        summary: 10 минут медитации любящей доброты
+      es:
+        summary: Meditar 10 minutos en bondad amorosa
+  - id: compassion.compassion-meditation.difficult-person
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Send good wishes to someone difficult
+      ru:
+        summary: Мысленно пожелать добра трудному человеку
+      es:
+        summary: Desear el bien a alguien difícil
+  - id: compassion.compassion-meditation.group
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join a group meditation
+      ru:
+        summary: Сходить на групповую медитацию
+      es:
+        summary: Ir a una meditación en grupo
+- id: compassion.caregiving
+  value_keys:
+  - compassion
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Care for a loved one without burning out
+      min: Accept one offer of help
+      mid: Share care duties with others
+      max: A weekly break that's just mine
+    ru:
+      title: Заботиться о близком, не выгорая
+      min: Принять одно предложение помощи
+      mid: Разделить уход с другими
+      max: Еженедельный перерыв только для себя
+    es:
+      title: Cuidar de un ser querido sin quemarme
+      min: Aceptar una oferta de ayuda
+      mid: Repartir los cuidados con otros
+      max: Un descanso semanal solo para mí
+  actions:
+  - id: compassion.caregiving.accept-help
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Say yes when someone offers help
+      ru:
+        summary: Согласиться, когда предлагают помощь
+      es:
+        summary: Decir que sí cuando alguien ofrece ayuda
+  - id: compassion.caregiving.care-list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List care tasks others could take on
+      ru:
+        summary: Составить список задач, которые могут взять другие
+      es:
+        summary: Hacer una lista de cuidados que otros podrían asumir
+  - id: compassion.caregiving.share
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask family to share care duties
+      ru:
+        summary: Попросить родных разделить уход
+      es:
+        summary: Pedir a la familia que comparta los cuidados
+  - id: compassion.caregiving.support-group
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Go to a carers' support group
+      ru:
+        summary: Сходить в группу поддержки для ухаживающих
+      es:
+        summary: Ir a un grupo de apoyo para cuidadores
+  - id: compassion.caregiving.break
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Take my weekly break
+      ru:
+        summary: Взять свой еженедельный перерыв
+      es:
+        summary: Tomarme mi descanso semanal
+- id: compassion.compassion-at-work
+  value_keys:
+  - compassion
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Bring compassion to work
+      min: Ask colleagues how they really are
+      mid: Cover for a colleague in need
+      max: Champion wellbeing in my team
+    ru:
+      title: Проявлять сострадание на работе
+      min: Спрашивать коллег, как они на самом деле
+      mid: Подменить коллегу, которому трудно
+      max: Продвигать заботу о благополучии в команде
+    es:
+      title: Llevar la compasión al trabajo
+      min: Preguntar a los compañeros cómo están de verdad
+      mid: Cubrir a un compañero que lo necesita
+      max: Impulsar el bienestar en mi equipo
+  actions:
+  - id: compassion.compassion-at-work.ask-really
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask a colleague how they're really doing
+      ru:
+        summary: Спросить коллегу, как он на самом деле
+      es:
+        summary: Preguntar a un compañero cómo está de verdad
+  - id: compassion.compassion-at-work.notice-stress
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Notice a stressed colleague and offer a hand
+      ru:
+        summary: Заметить напряжённого коллегу и предложить помощь
+      es:
+        summary: Notar a un compañero estresado y ofrecer ayuda
+  - id: compassion.compassion-at-work.cover
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Cover a task for a colleague going through a hard time
+      ru:
+        summary: Взять задачу коллеги, которому сейчас тяжело
+      es:
+        summary: Cubrir una tarea de un compañero que lo pasa mal
+  - id: compassion.compassion-at-work.gentle-feedback
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Give feedback kindly and privately
+      ru:
+        summary: Давать обратную связь мягко и наедине
+      es:
+        summary: Dar feedback con amabilidad y en privado
+  - id: compassion.compassion-at-work.wellbeing
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Suggest one wellbeing idea to my team
+      ru:
+        summary: Предложить команде одну идею для благополучия
+      es:
+        summary: Proponer a mi equipo una idea de bienestar

@@ -1,5 +1,5 @@
 # Value template: Respect (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: respect
   category: relationships
@@ -30,4 +30,767 @@ value:
       - consideración
       - dignidad
       - admiración
-goals: []
+goals:
+- id: respect.respect-time
+  value_keys:
+  - respect
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Respect other people's time
+      min: Be on time most days
+      mid: Always on time or warn early
+      max: Never late for a month
+    ru:
+      title: Уважать чужое время
+      min: Почти всегда приходить вовремя
+      mid: Всегда вовремя или предупреждать заранее
+      max: Месяц без опозданий
+    es:
+      title: Respetar el tiempo de los demás
+      min: Ser puntual casi siempre
+      mid: Siempre puntual o avisar con antelación
+      max: Un mes sin llegar tarde
+  actions:
+  - id: respect.respect-time.buffer
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Leave 10 minutes earlier than needed
+      ru:
+        summary: Выходить на 10 минут раньше
+      es:
+        summary: Salir 10 minutos antes de lo necesario
+  - id: respect.respect-time.prep-night
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Prepare tomorrow's things the night before
+      ru:
+        summary: Собрать вещи на завтра с вечера
+      es:
+        summary: Preparar las cosas de mañana la noche anterior
+  - id: respect.respect-time.warn
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Message early if I'll be late
+      ru:
+        summary: Заранее написать, если опаздываю
+      es:
+        summary: Avisar con antelación si voy a llegar tarde
+  - id: respect.respect-time.short-meetings
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: End meetings on time
+      ru:
+        summary: Заканчивать встречи вовремя
+      es:
+        summary: Terminar las reuniones a tiempo
+  - id: respect.respect-time.streak
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Arrive on time to everything today
+      ru:
+        summary: Сегодня везде прийти вовремя
+      es:
+        summary: Llegar hoy a tiempo a todo
+- id: respect.respectful-disagreement
+  value_keys:
+  - respect
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Disagree respectfully
+      min: Let others finish
+      mid: Summarise their view before mine
+      max: Stay respectful in my hardest debates
+    ru:
+      title: Уважительно спорить
+      min: Давать собеседнику договорить
+      mid: Пересказывать его мнение, прежде чем высказать своё
+      max: Сохранять уважение в самых трудных спорах
+    es:
+      title: Discrepar con respeto
+      min: Dejar terminar a los demás
+      mid: Resumir su opinión antes de dar la mía
+      max: Mantener el respeto en mis debates más difíciles
+  actions:
+  - id: respect.respectful-disagreement.let-finish
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Let the other person finish their point
+      ru:
+        summary: Дать собеседнику закончить мысль
+      es:
+        summary: Dejar que la otra persona termine su idea
+  - id: respect.respectful-disagreement.summarise
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Summarise their view before giving mine
+      ru:
+        summary: Пересказать его мнение, прежде чем высказать своё
+      es:
+        summary: Resumir su opinión antes de dar la mía
+  - id: respect.respectful-disagreement.find-common
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Name one point I agree with
+      ru:
+        summary: Назвать пункт, с которым я согласен
+      es:
+        summary: Nombrar un punto en el que estoy de acuerdo
+  - id: respect.respectful-disagreement.no-labels
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Criticise ideas, never people
+      ru:
+        summary: Критиковать идеи, а не людей
+      es:
+        summary: Criticar ideas, nunca a las personas
+  - id: respect.respectful-disagreement.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect on a disagreement this week
+      ru:
+        summary: Обдумать спор этой недели
+      es:
+        summary: Reflexionar sobre un desacuerdo de la semana
+- id: respect.boundaries
+  value_keys:
+  - respect
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Set and respect boundaries
+      min: Name one boundary I need
+      mid: Say it clearly to one person
+      max: Ask others about their boundaries
+    ru:
+      title: Устанавливать и уважать границы
+      min: Назвать одну нужную мне границу
+      mid: Чётко сказать о ней одному человеку
+      max: Спрашивать других об их границах
+    es:
+      title: Poner y respetar límites
+      min: Nombrar un límite que necesito
+      mid: Decirlo con claridad a una persona
+      max: Preguntar a otros por sus límites
+  actions:
+  - id: respect.boundaries.name
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write down one boundary I need
+      ru:
+        summary: Записать одну нужную мне границу
+      es:
+        summary: Escribir un límite que necesito
+  - id: respect.boundaries.practice-script
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Practise how I'll say it
+      ru:
+        summary: Отрепетировать, как я это скажу
+      es:
+        summary: Practicar cómo lo diré
+  - id: respect.boundaries.say-it
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: State my boundary calmly
+      ru:
+        summary: Спокойно обозначить свою границу
+      es:
+        summary: Expresar mi límite con calma
+  - id: respect.boundaries.ask-others
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask someone close what they need from me
+      ru:
+        summary: Спросить близкого, что ему нужно от меня
+      es:
+        summary: Preguntar a alguien cercano qué necesita de mí
+  - id: respect.boundaries.honour
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Honour a "no" without pushing
+      ru:
+        summary: Принять отказ без давления
+      es:
+        summary: Aceptar un «no» sin insistir
+- id: respect.respect-self
+  value_keys:
+  - respect
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Respect myself
+      min: Keep one promise to myself daily
+      mid: Say no to what drains me
+      max: Live by my values every day
+    ru:
+      title: Уважать себя
+      min: Каждый день выполнять одно обещание себе
+      mid: Отказываться от того, что истощает
+      max: Каждый день жить по своим ценностям
+    es:
+      title: Respetarme
+      min: Cumplir una promesa a mí mismo cada día
+      mid: Decir no a lo que me agota
+      max: Vivir según mis valores cada día
+  actions:
+  - id: respect.respect-self.promise
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep one small promise to myself
+      ru:
+        summary: Выполнить одно маленькое обещание себе
+      es:
+        summary: Cumplir una pequeña promesa a mí mismo
+  - id: respect.respect-self.posture
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Stand tall and speak up once
+      ru:
+        summary: Выпрямиться и высказаться хотя бы раз
+      es:
+        summary: Erguirme y alzar la voz una vez
+  - id: respect.respect-self.say-no
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Say no to one thing that drains me
+      ru:
+        summary: Отказаться от одного дела, которое меня истощает
+      es:
+        summary: Decir no a algo que me agota
+  - id: respect.respect-self.values-check
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check one decision against my values
+      ru:
+        summary: Сверить одно решение со своими ценностями
+      es:
+        summary: Contrastar una decisión con mis valores
+  - id: respect.respect-self.celebrate
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note a moment I stood up for myself
+      ru:
+        summary: Отметить момент, когда я за себя постоял
+      es:
+        summary: Anotar un momento en que me defendí
+- id: respect.respect-elders
+  value_keys:
+  - respect
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Honour the older people in my life
+      min: Call an older relative monthly
+      mid: Visit monthly
+      max: Record their life stories
+    ru:
+      title: Уважать старших в моей жизни
+      min: Звонить пожилому родственнику раз в месяц
+      mid: Навещать раз в месяц
+      max: Записать истории их жизни
+    es:
+      title: Honrar a las personas mayores de mi vida
+      min: Llamar a un familiar mayor cada mes
+      mid: Visitarlo cada mes
+      max: Grabar las historias de su vida
+  actions:
+  - id: respect.respect-elders.call
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Call an older relative
+      ru:
+        summary: Позвонить пожилому родственнику
+      es:
+        summary: Llamar a un familiar mayor
+  - id: respect.respect-elders.ask-advice
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask an older person for their advice
+      ru:
+        summary: Попросить совета у старшего
+      es:
+        summary: Pedir consejo a una persona mayor
+  - id: respect.respect-elders.visit
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Visit an older relative
+      ru:
+        summary: Навестить пожилого родственника
+      es:
+        summary: Visitar a un familiar mayor
+  - id: respect.respect-elders.help-tech
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help an older relative with technology
+      ru:
+        summary: Помочь пожилому родственнику с техникой
+      es:
+        summary: Ayudar a un familiar mayor con la tecnología
+  - id: respect.respect-elders.record
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Record an older relative's life story
+      ru:
+        summary: Записать историю жизни пожилого родственника
+      es:
+        summary: Grabar la historia de vida de un familiar mayor
+- id: respect.respect-environment
+  value_keys:
+  - respect
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Respect shared spaces
+      min: Leave places as I found them
+      mid: Pick up litter weekly
+      max: Join a clean-up every month
+    ru:
+      title: Уважать общие пространства
+      min: Оставлять места такими, какими нашёл
+      mid: Собирать мусор раз в неделю
+      max: Участвовать в субботнике каждый месяц
+    es:
+      title: Respetar los espacios compartidos
+      min: Dejar los lugares como los encontré
+      mid: Recoger basura cada semana
+      max: Participar en una limpieza cada mes
+  actions:
+  - id: respect.respect-environment.clean-up
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Clean up after myself in shared spaces
+      ru:
+        summary: Убирать за собой в общих местах
+      es:
+        summary: Recoger lo mío en los espacios comunes
+  - id: respect.respect-environment.quiet
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep noise down in shared places
+      ru:
+        summary: Не шуметь в общих местах
+      es:
+        summary: No hacer ruido en lugares compartidos
+  - id: respect.respect-environment.litter
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pick up five pieces of litter
+      ru:
+        summary: Подобрать пять единиц мусора
+      es:
+        summary: Recoger cinco trozos de basura
+  - id: respect.respect-environment.report
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Report something broken in my area
+      ru:
+        summary: Сообщить о поломке в моём районе
+      es:
+        summary: Avisar de algo roto en mi barrio
+  - id: respect.respect-environment.cleanup-event
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Join a community clean-up
+      ru:
+        summary: Принять участие в субботнике
+      es:
+        summary: Participar en una limpieza vecinal
+- id: respect.inclusive-language
+  value_keys:
+  - respect
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Use respectful, inclusive language
+      min: Learn people's names and pronunciations
+      mid: Avoid labels and stereotypes
+      max: Speak up when others are disrespected
+    ru:
+      title: Говорить уважительно и бережно
+      min: Запоминать имена и их правильное произношение
+      mid: Избегать ярлыков и стереотипов
+      max: Вступаться, когда к другим проявляют неуважение
+    es:
+      title: Usar un lenguaje respetuoso e inclusivo
+      min: Aprender los nombres y su pronunciación
+      mid: Evitar etiquetas y estereotipos
+      max: Intervenir cuando se falta al respeto a otros
+  actions:
+  - id: respect.inclusive-language.names
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask how to say a name I'm unsure of
+      ru:
+        summary: Спросить, как правильно произносится имя
+      es:
+        summary: Preguntar cómo se pronuncia un nombre que no sé
+  - id: respect.inclusive-language.use-name
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Use people's names when I talk to them
+      ru:
+        summary: Обращаться к людям по имени
+      es:
+        summary: Llamar a la gente por su nombre
+  - id: respect.inclusive-language.labels
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Catch myself using a label and rephrase
+      ru:
+        summary: Поймать себя на ярлыке и переформулировать
+      es:
+        summary: Pillarme usando una etiqueta y reformular
+  - id: respect.inclusive-language.learn
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read about respectful language
+      ru:
+        summary: Почитать о бережном языке
+      es:
+        summary: Leer sobre lenguaje respetuoso
+  - id: respect.inclusive-language.speak-up
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Calmly speak up when someone is put down
+      ru:
+        summary: Спокойно вступиться, когда кого-то унижают
+      es:
+        summary: Intervenir con calma cuando menosprecian a alguien
+- id: respect.privacy-respect
+  value_keys:
+  - respect
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Respect other people's privacy
+      min: Ask before sharing photos of others
+      mid: Keep confidences
+      max: Never share others' stories without consent
+    ru:
+      title: Уважать чужую частную жизнь
+      min: Спрашивать, прежде чем публиковать фото других
+      mid: Хранить доверенные секреты
+      max: Никогда не рассказывать чужие истории без согласия
+    es:
+      title: Respetar la privacidad de los demás
+      min: Preguntar antes de compartir fotos de otros
+      mid: Guardar las confidencias
+      max: No contar nunca historias ajenas sin permiso
+  actions:
+  - id: respect.privacy-respect.ask-photo
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask before posting a photo with others in it
+      ru:
+        summary: Спросить, прежде чем публиковать фото с другими
+      es:
+        summary: Preguntar antes de publicar una foto con otras personas
+  - id: respect.privacy-respect.knock
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Knock and wait before entering a room
+      ru:
+        summary: Постучать и подождать, прежде чем войти
+      es:
+        summary: Llamar y esperar antes de entrar
+  - id: respect.privacy-respect.secrets
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Keep something told in confidence to myself
+      ru:
+        summary: Сохранить доверенное мне в тайне
+      es:
+        summary: Guardar para mí algo que me contaron en confianza
+  - id: respect.privacy-respect.review-posts
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review my old posts for others' private info
+      ru:
+        summary: Проверить старые публикации на чужие личные данные
+      es:
+        summary: Revisar mis publicaciones antiguas por si muestran datos privados de otros
+  - id: respect.privacy-respect.consent
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask before telling someone else's story
+      ru:
+        summary: Спросить разрешения, прежде чем рассказать чужую историю
+      es:
+        summary: Pedir permiso antes de contar la historia de otro
+- id: respect.respect-differences
+  value_keys:
+  - respect
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn about other cultures
+      min: Try one new cuisine
+      mid: Attend a cultural event each quarter
+      max: Learn basics of another language
+    ru:
+      title: Узнавать другие культуры
+      min: Попробовать новую кухню
+      mid: Посещать культурное событие раз в квартал
+      max: Выучить основы другого языка
+    es:
+      title: Conocer otras culturas
+      min: Probar una cocina nueva
+      mid: Ir a un evento cultural cada trimestre
+      max: Aprender lo básico de otro idioma
+  actions:
+  - id: respect.respect-differences.cuisine
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Try a cuisine I've never had
+      ru:
+        summary: Попробовать незнакомую кухню
+      es:
+        summary: Probar una cocina que nunca he probado
+  - id: respect.respect-differences.film
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Watch a film from another country
+      ru:
+        summary: Посмотреть фильм из другой страны
+      es:
+        summary: Ver una película de otro país
+  - id: respect.respect-differences.event
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go to a cultural event
+      ru:
+        summary: Сходить на культурное мероприятие
+      es:
+        summary: Ir a un evento cultural
+  - id: respect.respect-differences.ask-traditions
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask a colleague about their traditions
+      ru:
+        summary: Расспросить коллегу о его традициях
+      es:
+        summary: Preguntar a un compañero por sus tradiciones
+  - id: respect.respect-differences.language
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Practise another language for 15 minutes
+      ru:
+        summary: 15 минут заниматься другим языком
+      es:
+        summary: Practicar otro idioma 15 minutos
+- id: respect.respect-at-home
+  value_keys:
+  - respect
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Build a respectful home
+      min: Say please and thank you at home
+      mid: Ask before deciding for others
+      max: Hold monthly family check-ins
+    ru:
+      title: Создать дома атмосферу уважения
+      min: Говорить дома «пожалуйста» и «спасибо»
+      mid: Спрашивать, прежде чем решать за других
+      max: Раз в месяц устраивать семейный разговор
+    es:
+      title: Crear un hogar respetuoso
+      min: Decir por favor y gracias en casa
+      mid: Preguntar antes de decidir por otros
+      max: Hacer una charla familiar cada mes
+  actions:
+  - id: respect.respect-at-home.please
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Say please and thank you at home
+      ru:
+        summary: Говорить дома «пожалуйста» и «спасибо»
+      es:
+        summary: Decir por favor y gracias en casa
+  - id: respect.respect-at-home.calm-voice
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep a calm voice in tense moments
+      ru:
+        summary: Говорить спокойно в напряжённые моменты
+      es:
+        summary: Mantener un tono tranquilo en los momentos tensos
+  - id: respect.respect-at-home.ask-first
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask before making a decision that affects others
+      ru:
+        summary: Спросить, прежде чем принять решение за других
+      es:
+        summary: Preguntar antes de decidir algo que afecta a otros
+  - id: respect.respect-at-home.kids-voice
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Let the kids choose something for the family
+      ru:
+        summary: Дать детям выбрать что-то для семьи
+      es:
+        summary: Dejar que los niños elijan algo para la familia
+  - id: respect.respect-at-home.checkin
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Monthly family check-in
+      ru:
+        summary: Семейный разговор раз в месяц
+      es:
+        summary: Charla familiar mensual

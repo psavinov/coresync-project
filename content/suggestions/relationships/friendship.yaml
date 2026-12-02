@@ -1,5 +1,5 @@
 # Value template: Friendship (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: friendship
   category: relationships
@@ -30,4 +30,798 @@ value:
       - compañerismo
       - lealtad
       - apoyo
-goals: []
+goals:
+- id: friendship.keep-in-touch
+  value_keys:
+  - friendship
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Keep in touch with close friends
+      min: Message one friend a week
+      mid: Call one friend a week
+      max: Meet one friend a week
+    ru:
+      title: Поддерживать связь с близкими друзьями
+      min: Писать одному другу в неделю
+      mid: Звонить одному другу в неделю
+      max: Встречаться с одним другом в неделю
+    es:
+      title: Mantener el contacto con mis amigos cercanos
+      min: Escribir a un amigo por semana
+      mid: Llamar a un amigo por semana
+      max: Ver a un amigo por semana
+  actions:
+  - id: friendship.keep-in-touch.friend-list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List the friends I want to stay close to
+      ru:
+        summary: Составить список друзей, с которыми хочу быть ближе
+      es:
+        summary: Hacer la lista de amigos con los que quiero estar cerca
+  - id: friendship.keep-in-touch.weekly-message
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Message a friend
+      ru:
+        summary: Написать другу
+      es:
+        summary: Escribir a un amigo
+  - id: friendship.keep-in-touch.weekly-call
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Call a friend
+      ru:
+        summary: Позвонить другу
+      es:
+        summary: Llamar a un amigo
+  - id: friendship.keep-in-touch.voice-note
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Send a friend a voice note
+      ru:
+        summary: Отправить другу голосовое сообщение
+      es:
+        summary: Enviar una nota de voz a un amigo
+  - id: friendship.keep-in-touch.weekly-meet
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Meet a friend in person
+      ru:
+        summary: Встретиться с другом лично
+      es:
+        summary: Quedar en persona con un amigo
+- id: friendship.new-friends
+  value_keys:
+  - friendship
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  - relationship
+  i18n:
+    en:
+      title: Make new friends
+      min: Join one group or class
+      mid: Have coffee with two new people
+      max: Build one new close friendship
+    ru:
+      title: Завести новых друзей
+      min: Записаться в клуб или на занятия
+      mid: Выпить кофе с двумя новыми людьми
+      max: Обрести одного нового близкого друга
+    es:
+      title: Hacer nuevos amigos
+      min: Unirme a un grupo o clase
+      mid: Tomar un café con dos personas nuevas
+      max: Crear una amistad cercana nueva
+  actions:
+  - id: friendship.new-friends.find-group
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a local group that shares my interest
+      ru:
+        summary: Найти местное сообщество по интересам
+      es:
+        summary: Buscar un grupo local con mis intereses
+  - id: friendship.new-friends.attend
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Go to a group meetup
+      ru:
+        summary: Сходить на встречу группы
+      es:
+        summary: Ir a una quedada del grupo
+  - id: friendship.new-friends.invite-coffee
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Invite someone new for coffee
+      ru:
+        summary: Пригласить нового знакомого на кофе
+      es:
+        summary: Invitar a alguien nuevo a un café
+  - id: friendship.new-friends.follow-up
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Follow up with someone I met
+      ru:
+        summary: Написать человеку, с которым познакомился
+      es:
+        summary: Escribir a alguien que conocí
+  - id: friendship.new-friends.regular-plan
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Make a regular plan with a new friend
+      ru:
+        summary: Договориться о регулярных встречах с новым другом
+      es:
+        summary: Hacer un plan habitual con un amigo nuevo
+- id: friendship.friend-birthdays
+  value_keys:
+  - friendship
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Never miss a friend's birthday
+      min: Save all birthdays
+      mid: Message on the day
+      max: Send a card or small gift
+    ru:
+      title: Не пропускать дни рождения друзей
+      min: Сохранить все дни рождения
+      mid: Поздравлять в тот же день
+      max: Отправлять открытку или подарок
+    es:
+      title: No olvidar ningún cumpleaños de mis amigos
+      min: Guardar todos los cumpleaños
+      mid: Felicitar el mismo día
+      max: Enviar una tarjeta o un detalle
+  actions:
+  - id: friendship.friend-birthdays.save-dates
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Add friends' birthdays to my calendar
+      ru:
+        summary: Внести дни рождения друзей в календарь
+      es:
+        summary: Añadir los cumpleaños de mis amigos al calendario
+  - id: friendship.friend-birthdays.monthly-check
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check whose birthday is this month
+      ru:
+        summary: Посмотреть, у кого день рождения в этом месяце
+      es:
+        summary: Revisar quién cumple años este mes
+  - id: friendship.friend-birthdays.greet
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Send a personal birthday message
+      ru:
+        summary: Отправить личное поздравление
+      es:
+        summary: Enviar una felicitación personal
+  - id: friendship.friend-birthdays.card
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Send a handwritten card
+      ru:
+        summary: Отправить открытку, подписанную от руки
+      es:
+        summary: Enviar una tarjeta escrita a mano
+  - id: friendship.friend-birthdays.gift
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Choose a small thoughtful gift
+      ru:
+        summary: Выбрать небольшой подарок со смыслом
+      es:
+        summary: Elegir un pequeño regalo pensado
+- id: friendship.be-there
+  value_keys:
+  - friendship
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Be there when friends need me
+      min: Check in after hard news
+      mid: Offer specific help
+      max: Show up in person
+    ru:
+      title: Быть рядом, когда друзьям трудно
+      min: Узнавать, как дела, после плохих новостей
+      mid: Предлагать конкретную помощь
+      max: Приезжать лично
+    es:
+      title: Estar ahí cuando mis amigos me necesiten
+      min: Preguntar cómo están tras una mala noticia
+      mid: Ofrecer ayuda concreta
+      max: Ir en persona
+  actions:
+  - id: friendship.be-there.check-in
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask a friend how they are really doing
+      ru:
+        summary: Спросить друга, как он на самом деле
+      es:
+        summary: Preguntar a un amigo cómo está de verdad
+  - id: friendship.be-there.listen
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Listen without giving advice
+      ru:
+        summary: Выслушать, не давая советов
+      es:
+        summary: Escuchar sin dar consejos
+  - id: friendship.be-there.offer-help
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Offer one specific kind of help
+      ru:
+        summary: Предложить конкретную помощь
+      es:
+        summary: Ofrecer una ayuda concreta
+  - id: friendship.be-there.bring-food
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Bring a meal to a friend who struggles
+      ru:
+        summary: Привезти еду другу, которому тяжело
+      es:
+        summary: Llevar comida a un amigo que lo pasa mal
+  - id: friendship.be-there.visit
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Visit a friend who needs company
+      ru:
+        summary: Навестить друга, которому нужна компания
+      es:
+        summary: Visitar a un amigo que necesita compañía
+- id: friendship.group-gathering
+  value_keys:
+  - friendship
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - milestone
+  - relationship
+  i18n:
+    en:
+      title: Bring my friends together
+      min: Host one small get-together
+      mid: Host a gathering every quarter
+      max: Start a regular friends' meetup
+    ru:
+      title: Собирать друзей вместе
+      min: Устроить одну небольшую встречу
+      mid: Собираться раз в квартал
+      max: Завести регулярные встречи друзей
+    es:
+      title: Reunir a mis amigos
+      min: Organizar una pequeña quedada
+      mid: Organizar una reunión cada trimestre
+      max: Crear una quedada habitual de amigos
+  actions:
+  - id: friendship.group-gathering.pick-date
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Propose a date in the group chat
+      ru:
+        summary: Предложить дату в общем чате
+      es:
+        summary: Proponer una fecha en el chat del grupo
+  - id: friendship.group-gathering.host-small
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Host a small get-together
+      ru:
+        summary: Устроить небольшую встречу
+      es:
+        summary: Organizar una pequeña quedada
+  - id: friendship.group-gathering.potluck
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Organise a potluck dinner
+      ru:
+        summary: Устроить ужин, где каждый приносит блюдо
+      es:
+        summary: Organizar una cena a la que cada uno trae un plato
+  - id: friendship.group-gathering.quarterly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Plan the next gathering
+      ru:
+        summary: Спланировать следующую встречу
+      es:
+        summary: Planear la próxima reunión
+  - id: friendship.group-gathering.regular-meetup
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Run our regular friends' meetup
+      ru:
+        summary: Провести нашу регулярную встречу друзей
+      es:
+        summary: Celebrar nuestra quedada habitual de amigos
+- id: friendship.reconnect
+  value_keys:
+  - friendship
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Reconnect with old friends
+      min: Message one old friend
+      mid: Have three catch-up calls
+      max: Meet two old friends in person
+    ru:
+      title: Восстановить связь со старыми друзьями
+      min: Написать одному старому другу
+      mid: Созвониться с тремя
+      max: Встретиться лично с двумя
+    es:
+      title: Retomar el contacto con viejos amigos
+      min: Escribir a un viejo amigo
+      mid: Tener tres llamadas para ponernos al día
+      max: Ver en persona a dos viejos amigos
+  actions:
+  - id: friendship.reconnect.list-old
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List friends I've lost touch with
+      ru:
+        summary: Составить список друзей, с которыми потерял связь
+      es:
+        summary: Hacer la lista de amigos con los que perdí el contacto
+  - id: friendship.reconnect.first-message
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Send a "thinking of you" message
+      ru:
+        summary: Отправить сообщение «вспомнил о тебе»
+      es:
+        summary: Enviar un mensaje de «me acordé de ti»
+  - id: friendship.reconnect.catch-up-call
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Have a catch-up call
+      ru:
+        summary: Созвониться и обменяться новостями
+      es:
+        summary: Llamar para ponernos al día
+  - id: friendship.reconnect.shared-memory
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share an old photo we're both in
+      ru:
+        summary: Поделиться старым общим фото
+      es:
+        summary: Compartir una foto antigua en la que salimos los dos
+  - id: friendship.reconnect.meet-old
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Meet an old friend in person
+      ru:
+        summary: Встретиться со старым другом лично
+      es:
+        summary: Quedar en persona con un viejo amigo
+- id: friendship.better-listener
+  value_keys:
+  - friendship
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Be a better listener with friends
+      min: Ask one follow-up question
+      mid: Put my phone away when we talk
+      max: Remember and ask about their news
+    ru:
+      title: Лучше слушать друзей
+      min: Задавать уточняющий вопрос
+      mid: Убирать телефон во время разговора
+      max: Помнить их новости и спрашивать о них
+    es:
+      title: Escuchar mejor a mis amigos
+      min: Hacer una pregunta de seguimiento
+      mid: Guardar el móvil cuando hablamos
+      max: Recordar sus novedades y preguntar por ellas
+  actions:
+  - id: friendship.better-listener.follow-up-q
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Ask a follow-up question before sharing my view
+      ru:
+        summary: Задать уточняющий вопрос, прежде чем говорить о себе
+      es:
+        summary: Hacer una pregunta antes de dar mi opinión
+  - id: friendship.better-listener.phone-away
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Keep my phone out of sight when meeting friends
+      ru:
+        summary: Убирать телефон с глаз на встречах с друзьями
+      es:
+        summary: Guardar el móvil al quedar con amigos
+  - id: friendship.better-listener.notes
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note friends' upcoming events to ask about
+      ru:
+        summary: Записать предстоящие события друзей, чтобы спросить о них
+      es:
+        summary: Apuntar los próximos planes de mis amigos para preguntar
+  - id: friendship.better-listener.ask-later
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask how something they mentioned went
+      ru:
+        summary: Спросить, как прошло то, о чём рассказывали
+      es:
+        summary: Preguntar cómo fue algo que me contaron
+  - id: friendship.better-listener.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect on one conversation this week
+      ru:
+        summary: Подумать об одном разговоре за неделю
+      es:
+        summary: Reflexionar sobre una conversación de la semana
+- id: friendship.shared-activity
+  value_keys:
+  - friendship
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Share a hobby with a friend
+      min: Try one activity together
+      mid: Do it monthly
+      max: Do it every week
+    ru:
+      title: Разделить хобби с другом
+      min: Попробовать одно занятие вместе
+      mid: Заниматься раз в месяц
+      max: Заниматься каждую неделю
+    es:
+      title: Compartir un hobby con un amigo
+      min: Probar una actividad juntos
+      mid: Hacerla cada mes
+      max: Hacerla cada semana
+  actions:
+  - id: friendship.shared-activity.choose-activity
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pick an activity with a friend
+      ru:
+        summary: Выбрать занятие вместе с другом
+      es:
+        summary: Elegir una actividad con un amigo
+  - id: friendship.shared-activity.try-once
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Try the activity together
+      ru:
+        summary: Попробовать занятие вместе
+      es:
+        summary: Probar la actividad juntos
+  - id: friendship.shared-activity.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Monthly activity with my friend
+      ru:
+        summary: Совместное занятие раз в месяц
+      es:
+        summary: Actividad mensual con mi amigo
+  - id: friendship.shared-activity.book-ahead
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Book the next session in advance
+      ru:
+        summary: Заранее договориться о следующем разе
+      es:
+        summary: Reservar con antelación la próxima vez
+  - id: friendship.shared-activity.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Weekly activity with my friend
+      ru:
+        summary: Совместное занятие каждую неделю
+      es:
+        summary: Actividad semanal con mi amigo
+- id: friendship.gratitude-friends
+  value_keys:
+  - friendship
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Show friends I appreciate them
+      min: Thank one friend this month
+      mid: Thank a friend every week
+      max: Write a letter to my closest friend
+    ru:
+      title: Показывать друзьям, что я их ценю
+      min: Поблагодарить одного друга в этом месяце
+      mid: Благодарить друга каждую неделю
+      max: Написать письмо самому близкому другу
+    es:
+      title: Demostrar a mis amigos que los aprecio
+      min: Dar las gracias a un amigo este mes
+      mid: Dar las gracias a un amigo cada semana
+      max: Escribir una carta a mi mejor amigo
+  actions:
+  - id: friendship.gratitude-friends.thank-one
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell a friend what I value in them
+      ru:
+        summary: Сказать другу, что я в нём ценю
+      es:
+        summary: Decirle a un amigo lo que valoro de él
+  - id: friendship.gratitude-friends.thank-weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Send a thank-you message to a friend
+      ru:
+        summary: Отправить другу сообщение с благодарностью
+      es:
+        summary: Enviar un mensaje de agradecimiento a un amigo
+  - id: friendship.gratitude-friends.memory
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share a favourite memory with a friend
+      ru:
+        summary: Поделиться с другом любимым воспоминанием
+      es:
+        summary: Compartir un recuerdo favorito con un amigo
+  - id: friendship.gratitude-friends.letter
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write a letter to my closest friend
+      ru:
+        summary: Написать письмо самому близкому другу
+      es:
+        summary: Escribir una carta a mi mejor amigo
+  - id: friendship.gratitude-friends.small-surprise
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Surprise a friend with a small gesture
+      ru:
+        summary: Порадовать друга небольшим сюрпризом
+      es:
+        summary: Sorprender a un amigo con un pequeño detalle
+- id: friendship.boundaries-friends
+  value_keys:
+  - friendship
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Keep friendships healthy and balanced
+      min: Notice one draining pattern
+      mid: Talk honestly about it
+      max: Invest most time in mutual friendships
+    ru:
+      title: Сохранять дружбу здоровой и взаимной
+      min: Заметить одну изматывающую привычку
+      mid: Честно о ней поговорить
+      max: Больше времени уделять взаимной дружбе
+    es:
+      title: Mantener amistades sanas y equilibradas
+      min: Detectar un patrón que me agota
+      mid: Hablarlo con sinceridad
+      max: Dedicar más tiempo a las amistades recíprocas
+  actions:
+  - id: friendship.boundaries-friends.notice
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note how I feel after time with friends
+      ru:
+        summary: Записать, как я себя чувствую после встреч с друзьями
+      es:
+        summary: Anotar cómo me siento tras ver a mis amigos
+  - id: friendship.boundaries-friends.say-no
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Say no kindly to one plan I don't want
+      ru:
+        summary: Вежливо отказаться от одного ненужного плана
+      es:
+        summary: Decir que no con amabilidad a un plan que no quiero
+  - id: friendship.boundaries-friends.honest-talk
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Have an honest talk with a friend
+      ru:
+        summary: Честно поговорить с другом
+      es:
+        summary: Tener una conversación sincera con un amigo
+  - id: friendship.boundaries-friends.ask-need
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask a friend for what I need
+      ru:
+        summary: Попросить друга о том, что мне нужно
+      es:
+        summary: Pedir a un amigo lo que necesito
+  - id: friendship.boundaries-friends.review-circle
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review where my social time goes
+      ru:
+        summary: Посмотреть, на кого уходит моё время
+      es:
+        summary: Revisar a quién dedico mi tiempo social

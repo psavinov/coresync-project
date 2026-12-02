@@ -1,5 +1,5 @@
 # Value template: Kindness (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: kindness
   category: relationships
@@ -30,4 +30,778 @@ value:
       - compasión
       - empatía
       - cuidado
-goals: []
+goals:
+- id: kindness.daily-kindness
+  value_keys:
+  - kindness
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Do one kind act every day
+      min: 3 kind acts a week
+      mid: 1 a day
+      max: 1 a day + a monthly bigger gesture
+    ru:
+      title: Каждый день делать доброе дело
+      min: 3 добрых дела в неделю
+      mid: Одно в день
+      max: Одно в день + большее дело раз в месяц
+    es:
+      title: Hacer un acto amable cada día
+      min: 3 actos amables a la semana
+      mid: 1 al día
+      max: 1 al día + un gesto mayor cada mes
+  actions:
+  - id: kindness.daily-kindness.ideas
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write a list of easy kind acts
+      ru:
+        summary: Составить список простых добрых дел
+      es:
+        summary: Hacer una lista de gestos amables sencillos
+  - id: kindness.daily-kindness.three-week
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Do a kind act for someone
+      ru:
+        summary: Сделать доброе дело для кого-то
+      es:
+        summary: Hacer algo amable por alguien
+  - id: kindness.daily-kindness.daily
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do one kind act today
+      ru:
+        summary: Сделать сегодня одно доброе дело
+      es:
+        summary: Hacer hoy un acto amable
+  - id: kindness.daily-kindness.note
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Note the kind act I did
+      ru:
+        summary: Отметить, какое доброе дело я сделал
+      es:
+        summary: Anotar el gesto amable que hice
+  - id: kindness.daily-kindness.big-gesture
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do a bigger kind gesture
+      ru:
+        summary: Сделать что-то большее для другого
+      es:
+        summary: Hacer un gesto amable más grande
+- id: kindness.kind-words
+  value_keys:
+  - kindness
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Speak kindly to everyone
+      min: Thank people by name
+      mid: Give a sincere compliment daily
+      max: No gossip for a month
+    ru:
+      title: Говорить со всеми по-доброму
+      min: Благодарить людей по имени
+      mid: Делать искренний комплимент каждый день
+      max: Месяц без сплетен
+    es:
+      title: Hablar con amabilidad a todo el mundo
+      min: Dar las gracias por el nombre
+      mid: Hacer un cumplido sincero cada día
+      max: Un mes sin chismes
+  actions:
+  - id: kindness.kind-words.thank-name
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Thank someone using their name
+      ru:
+        summary: Поблагодарить человека, назвав его по имени
+      es:
+        summary: Dar las gracias a alguien por su nombre
+  - id: kindness.kind-words.compliment
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Give someone a sincere compliment
+      ru:
+        summary: Сделать кому-то искренний комплимент
+      es:
+        summary: Hacer a alguien un cumplido sincero
+  - id: kindness.kind-words.pause
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Pause before a sharp reply
+      ru:
+        summary: Сделать паузу перед резким ответом
+      es:
+        summary: Hacer una pausa antes de una respuesta brusca
+  - id: kindness.kind-words.no-gossip
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Change the topic when gossip starts
+      ru:
+        summary: Сменить тему, когда начинаются сплетни
+      es:
+        summary: Cambiar de tema cuando empiecen los chismes
+  - id: kindness.kind-words.praise-public
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Praise someone's work in front of others
+      ru:
+        summary: Похвалить чью-то работу при других
+      es:
+        summary: Elogiar el trabajo de alguien delante de otros
+- id: kindness.volunteer
+  value_keys:
+  - kindness
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Volunteer for a cause I care about
+      min: Volunteer once
+      mid: Volunteer every month
+      max: Volunteer every week
+    ru:
+      title: Волонтёрить ради важного дела
+      min: Поволонтёрить один раз
+      mid: Волонтёрить каждый месяц
+      max: Волонтёрить каждую неделю
+    es:
+      title: Hacer voluntariado por una causa que me importa
+      min: Hacer voluntariado una vez
+      mid: Hacer voluntariado cada mes
+      max: Hacer voluntariado cada semana
+  actions:
+  - id: kindness.volunteer.find-cause
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a local organisation that needs help
+      ru:
+        summary: Найти местную организацию, которой нужна помощь
+      es:
+        summary: Buscar una organización local que necesite ayuda
+  - id: kindness.volunteer.sign-up
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Sign up for one volunteer shift
+      ru:
+        summary: Записаться на одну волонтёрскую смену
+      es:
+        summary: Apuntarme a un turno de voluntariado
+  - id: kindness.volunteer.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Monthly volunteer shift
+      ru:
+        summary: Волонтёрская смена раз в месяц
+      es:
+        summary: Turno de voluntariado mensual
+  - id: kindness.volunteer.bring-friend
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Invite a friend to volunteer with me
+      ru:
+        summary: Пригласить друга волонтёрить вместе
+      es:
+        summary: Invitar a un amigo a hacer voluntariado conmigo
+  - id: kindness.volunteer.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Weekly volunteer shift
+      ru:
+        summary: Волонтёрская смена каждую неделю
+      es:
+        summary: Turno de voluntariado semanal
+- id: kindness.help-neighbours
+  value_keys:
+  - kindness
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Help my neighbours
+      min: Learn my neighbours' names
+      mid: Offer help once a month
+      max: Organise a neighbourhood get-together
+    ru:
+      title: Помогать соседям
+      min: Узнать имена соседей
+      mid: Предлагать помощь раз в месяц
+      max: Устроить встречу соседей
+    es:
+      title: Ayudar a mis vecinos
+      min: Aprenderme los nombres de mis vecinos
+      mid: Ofrecer ayuda una vez al mes
+      max: Organizar un encuentro de vecinos
+  actions:
+  - id: kindness.help-neighbours.names
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Introduce myself to a neighbour
+      ru:
+        summary: Познакомиться с соседом
+      es:
+        summary: Presentarme a un vecino
+  - id: kindness.help-neighbours.offer
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Offer a neighbour a hand
+      ru:
+        summary: Предложить соседу помощь
+      es:
+        summary: Ofrecer ayuda a un vecino
+  - id: kindness.help-neighbours.share
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share something I baked or grew
+      ru:
+        summary: Угостить соседей тем, что испёк или вырастил
+      es:
+        summary: Compartir algo que cociné o cultivé
+  - id: kindness.help-neighbours.check-elderly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check in on an older neighbour
+      ru:
+        summary: Проведать пожилого соседа
+      es:
+        summary: Ver cómo está un vecino mayor
+  - id: kindness.help-neighbours.gathering
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Organise a neighbourhood get-together
+      ru:
+        summary: Устроить встречу соседей
+      es:
+        summary: Organizar un encuentro de vecinos
+- id: kindness.kind-to-self
+  value_keys:
+  - kindness
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Be kind to myself
+      min: Notice self-criticism
+      mid: Speak to myself like a friend
+      max: A daily self-care moment
+    ru:
+      title: Быть добрым к себе
+      min: Замечать самокритику
+      mid: Говорить с собой как с другом
+      max: Ежедневная минута заботы о себе
+    es:
+      title: Ser amable conmigo
+      min: Notar mi autocrítica
+      mid: Hablarme como a un amigo
+      max: Un momento de autocuidado al día
+  actions:
+  - id: kindness.kind-to-self.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Catch one self-critical thought
+      ru:
+        summary: Поймать одну самокритичную мысль
+      es:
+        summary: Detectar un pensamiento autocrítico
+  - id: kindness.kind-to-self.friend-voice
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Say to myself what I'd say to a friend
+      ru:
+        summary: Сказать себе то, что сказал бы другу
+      es:
+        summary: Decirme lo que le diría a un amigo
+  - id: kindness.kind-to-self.care
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do one small thing that cares for me
+      ru:
+        summary: Сделать одну маленькую вещь для себя
+      es:
+        summary: Hacer algo pequeño para cuidarme
+  - id: kindness.kind-to-self.forgive
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Forgive myself for one mistake
+      ru:
+        summary: Простить себе одну ошибку
+      es:
+        summary: Perdonarme un error
+  - id: kindness.kind-to-self.rest
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Take a guilt-free rest hour
+      ru:
+        summary: Час отдыха без чувства вины
+      es:
+        summary: Una hora de descanso sin culpa
+- id: kindness.donate
+  value_keys:
+  - kindness
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Give to people in need
+      min: Donate items I don't use
+      mid: Give monthly to a cause
+      max: Organise a donation drive
+    ru:
+      title: Помогать нуждающимся
+      min: Отдать ненужные вещи
+      mid: Ежемесячно жертвовать на важное дело
+      max: Организовать сбор пожертвований
+    es:
+      title: Dar a quien lo necesita
+      min: Donar cosas que no uso
+      mid: Donar cada mes a una causa
+      max: Organizar una recogida de donaciones
+  actions:
+  - id: kindness.donate.declutter
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Collect clothes and items to donate
+      ru:
+        summary: Собрать одежду и вещи, чтобы отдать
+      es:
+        summary: Reunir ropa y objetos para donar
+  - id: kindness.donate.drop-off
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Drop the donations off
+      ru:
+        summary: Отвезти вещи в пункт приёма
+      es:
+        summary: Llevar las donaciones
+  - id: kindness.donate.choose-cause
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Choose a cause to support regularly
+      ru:
+        summary: Выбрать дело, которое буду поддерживать регулярно
+      es:
+        summary: Elegir una causa para apoyar con regularidad
+  - id: kindness.donate.monthly-gift
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Make my monthly donation
+      ru:
+        summary: Сделать ежемесячное пожертвование
+      es:
+        summary: Hacer mi donación mensual
+  - id: kindness.donate.drive
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Organise a donation drive
+      ru:
+        summary: Организовать сбор пожертвований
+      es:
+        summary: Organizar una recogida de donaciones
+- id: kindness.patience-with-others
+  value_keys:
+  - kindness
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Be patient with others
+      min: Notice my impatience
+      mid: Wait and listen fully
+      max: Stay calm in my most trying situation
+    ru:
+      title: Быть терпеливым с другими
+      min: Замечать своё нетерпение
+      mid: Дослушивать до конца
+      max: Сохранять спокойствие в самой трудной ситуации
+    es:
+      title: Tener paciencia con los demás
+      min: Notar mi impaciencia
+      mid: Esperar y escuchar hasta el final
+      max: Mantener la calma en mi situación más difícil
+  actions:
+  - id: kindness.patience-with-others.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice when I get impatient
+      ru:
+        summary: Заметить момент нетерпения
+      es:
+        summary: Notar cuándo me impaciento
+  - id: kindness.patience-with-others.breathe
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Take one breath before responding
+      ru:
+        summary: Сделать вдох перед ответом
+      es:
+        summary: Respirar antes de responder
+  - id: kindness.patience-with-others.listen
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Let someone finish without interrupting
+      ru:
+        summary: Дать человеку договорить, не перебивая
+      es:
+        summary: Dejar que alguien termine sin interrumpir
+  - id: kindness.patience-with-others.assume-good
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Assume good intent in one annoying moment
+      ru:
+        summary: Предположить добрые намерения в раздражающий момент
+      es:
+        summary: Suponer buena intención en un momento molesto
+  - id: kindness.patience-with-others.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect on my most patient moment this week
+      ru:
+        summary: Вспомнить самый терпеливый момент недели
+      es:
+        summary: Recordar mi momento más paciente de la semana
+- id: kindness.random-acts
+  value_keys:
+  - kindness
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Brighten strangers' days
+      min: Smile and greet people
+      mid: One kind act for a stranger a week
+      max: A secret good deed every week
+    ru:
+      title: Делать день незнакомцев светлее
+      min: Улыбаться и здороваться
+      mid: Одно доброе дело для незнакомца в неделю
+      max: Тайное доброе дело каждую неделю
+    es:
+      title: Alegrar el día a desconocidos
+      min: Sonreír y saludar
+      mid: Un gesto amable con un desconocido a la semana
+      max: Una buena acción secreta cada semana
+  actions:
+  - id: kindness.random-acts.greet
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Greet someone who serves me with a smile
+      ru:
+        summary: С улыбкой поприветствовать того, кто меня обслуживает
+      es:
+        summary: Saludar con una sonrisa a quien me atiende
+  - id: kindness.random-acts.hold-door
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Help a stranger with something small
+      ru:
+        summary: Помочь незнакомцу в мелочи
+      es:
+        summary: Ayudar a un desconocido con algo pequeño
+  - id: kindness.random-acts.weekly-act
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Do a kind act for a stranger
+      ru:
+        summary: Сделать доброе дело для незнакомца
+      es:
+        summary: Hacer algo amable por un desconocido
+  - id: kindness.random-acts.review
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Leave a kind review for a local business
+      ru:
+        summary: Оставить добрый отзыв местному бизнесу
+      es:
+        summary: Dejar una reseña amable a un negocio local
+  - id: kindness.random-acts.secret
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Do a good deed no one will know about
+      ru:
+        summary: Сделать доброе дело, о котором никто не узнает
+      es:
+        summary: Hacer una buena acción que nadie sabrá
+- id: kindness.kind-at-work
+  value_keys:
+  - kindness
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Make work a kinder place
+      min: Thank a colleague each week
+      mid: Help a colleague each week
+      max: Mentor someone
+    ru:
+      title: Делать работу добрее
+      min: Благодарить коллегу каждую неделю
+      mid: Помогать коллеге каждую неделю
+      max: Стать наставником
+    es:
+      title: Hacer del trabajo un lugar más amable
+      min: Dar las gracias a un compañero cada semana
+      mid: Ayudar a un compañero cada semana
+      max: Ser mentor de alguien
+  actions:
+  - id: kindness.kind-at-work.thank
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Thank a colleague for specific help
+      ru:
+        summary: Поблагодарить коллегу за конкретную помощь
+      es:
+        summary: Dar las gracias a un compañero por una ayuda concreta
+  - id: kindness.kind-at-work.welcome
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Welcome a new colleague
+      ru:
+        summary: Встретить нового коллегу
+      es:
+        summary: Dar la bienvenida a un compañero nuevo
+  - id: kindness.kind-at-work.help
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Offer help to a busy colleague
+      ru:
+        summary: Предложить помощь загруженному коллеге
+      es:
+        summary: Ofrecer ayuda a un compañero con mucho trabajo
+  - id: kindness.kind-at-work.credit
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Give credit to someone in a meeting
+      ru:
+        summary: Отметить чей-то вклад на встрече
+      es:
+        summary: Reconocer el mérito de alguien en una reunión
+  - id: kindness.kind-at-work.mentor
+    target_level: max
+    repeat_rule: bi-weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Meet my mentee
+      ru:
+        summary: Встретиться с подопечным
+      es:
+        summary: Reunirme con mi mentorizado
+- id: kindness.kind-online
+  value_keys:
+  - kindness
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Be kind online
+      min: Pause before replying in anger
+      mid: Leave one encouraging comment a week
+      max: No unkind comments for a month
+    ru:
+      title: Быть добрым в интернете
+      min: Делать паузу перед гневным ответом
+      mid: Оставлять ободряющий комментарий раз в неделю
+      max: Месяц без недобрых комментариев
+    es:
+      title: Ser amable en internet
+      min: Hacer una pausa antes de responder con enfado
+      mid: Dejar un comentario alentador a la semana
+      max: Un mes sin comentarios desagradables
+  actions:
+  - id: kindness.kind-online.pause
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Wait ten minutes before an angry reply
+      ru:
+        summary: Подождать десять минут перед гневным ответом
+      es:
+        summary: Esperar diez minutos antes de responder con enfado
+  - id: kindness.kind-online.mute
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Mute accounts that make me angry
+      ru:
+        summary: Скрыть аккаунты, которые меня злят
+      es:
+        summary: Silenciar las cuentas que me enfadan
+  - id: kindness.kind-online.encourage
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Leave an encouraging comment
+      ru:
+        summary: Оставить ободряющий комментарий
+      es:
+        summary: Dejar un comentario de ánimo
+  - id: kindness.kind-online.share-good
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Share someone's good work
+      ru:
+        summary: Поделиться чьей-то хорошей работой
+      es:
+        summary: Compartir el buen trabajo de alguien
+  - id: kindness.kind-online.kind-month
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Write only comments I'd say face to face
+      ru:
+        summary: Писать только то, что сказал бы в лицо
+      es:
+        summary: Escribir solo lo que diría en persona

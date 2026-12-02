@@ -1,5 +1,5 @@
 # Value template: Connection (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: connection
   category: relationships
@@ -30,4 +30,778 @@ value:
       - vínculo
       - unión
       - cercanía
-goals: []
+goals:
+- id: connection.phone-free-time
+  value_keys:
+  - connection
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Be present instead of on my phone
+      min: Phone-free meals
+      mid: A phone-free hour every evening
+      max: A phone-free day every week
+    ru:
+      title: Быть здесь и сейчас, а не в телефоне
+      min: Есть без телефона
+      mid: Час без телефона каждый вечер
+      max: День без телефона каждую неделю
+    es:
+      title: Estar presente en lugar de en el móvil
+      min: Comer sin móvil
+      mid: Una hora sin móvil cada tarde
+      max: Un día sin móvil cada semana
+  actions:
+  - id: connection.phone-free-time.meals
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Eat without my phone
+      ru:
+        summary: Есть без телефона
+      es:
+        summary: Comer sin el móvil
+  - id: connection.phone-free-time.notifications
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Turn off non-essential notifications
+      ru:
+        summary: Отключить ненужные уведомления
+      es:
+        summary: Desactivar las notificaciones no esenciales
+  - id: connection.phone-free-time.evening-hour
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour without my phone
+      ru:
+        summary: Провести час без телефона
+      es:
+        summary: Pasar una hora sin móvil
+  - id: connection.phone-free-time.bedroom
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Charge my phone outside the bedroom
+      ru:
+        summary: Заряжать телефон вне спальни
+      es:
+        summary: Cargar el móvil fuera del dormitorio
+  - id: connection.phone-free-time.day-off
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Have a phone-free day
+      ru:
+        summary: Провести день без телефона
+      es:
+        summary: Pasar un día sin móvil
+- id: connection.deep-conversations
+  value_keys:
+  - connection
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Have deeper conversations
+      min: Ask one meaningful question a week
+      mid: One deep talk a week
+      max: A monthly "big questions" evening
+    ru:
+      title: Вести более глубокие разговоры
+      min: Задавать один важный вопрос в неделю
+      mid: Один глубокий разговор в неделю
+      max: Вечер «больших вопросов» раз в месяц
+    es:
+      title: Tener conversaciones más profundas
+      min: Hacer una pregunta significativa a la semana
+      mid: Una charla profunda a la semana
+      max: Una noche de «grandes preguntas» al mes
+  actions:
+  - id: connection.deep-conversations.question-list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Collect questions that go beyond small talk
+      ru:
+        summary: Собрать вопросы глубже светской беседы
+      es:
+        summary: Reunir preguntas que vayan más allá de la charla trivial
+  - id: connection.deep-conversations.one-question
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask someone a meaningful question
+      ru:
+        summary: Задать кому-то важный вопрос
+      es:
+        summary: Hacer a alguien una pregunta significativa
+  - id: connection.deep-conversations.deep-talk
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Have a deep conversation
+      ru:
+        summary: Поговорить по душам
+      es:
+        summary: Tener una conversación profunda
+  - id: connection.deep-conversations.share-self
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Share something real about myself
+      ru:
+        summary: Рассказать о себе что-то настоящее
+      es:
+        summary: Compartir algo verdadero sobre mí
+  - id: connection.deep-conversations.big-questions
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Host a "big questions" evening
+      ru:
+        summary: Устроить вечер «больших вопросов»
+      es:
+        summary: Organizar una noche de «grandes preguntas»
+- id: connection.community-belonging
+  value_keys:
+  - connection
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Feel part of a community
+      min: Join one group
+      mid: Attend every week
+      max: Take on a role in the group
+    ru:
+      title: Почувствовать себя частью сообщества
+      min: Вступить в одну группу
+      mid: Ходить каждую неделю
+      max: Взять на себя роль в группе
+    es:
+      title: Sentirme parte de una comunidad
+      min: Unirme a un grupo
+      mid: Ir cada semana
+      max: Asumir un papel en el grupo
+  actions:
+  - id: connection.community-belonging.explore
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List groups near me that match my interests
+      ru:
+        summary: Составить список групп по интересам рядом
+      es:
+        summary: Hacer una lista de grupos cercanos con mis intereses
+  - id: connection.community-belonging.first-visit
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Attend a group for the first time
+      ru:
+        summary: Впервые прийти в группу
+      es:
+        summary: Ir por primera vez a un grupo
+  - id: connection.community-belonging.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Go to my group
+      ru:
+        summary: Сходить в свою группу
+      es:
+        summary: Ir a mi grupo
+  - id: connection.community-belonging.help-out
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Help with something at a group event
+      ru:
+        summary: Помочь с чем-то на встрече группы
+      es:
+        summary: Ayudar en algo en un evento del grupo
+  - id: connection.community-belonging.role
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Volunteer for a role in the group
+      ru:
+        summary: Взять на себя роль в группе
+      es:
+        summary: Ofrecerme para un papel en el grupo
+- id: connection.eye-contact-greetings
+  value_keys:
+  - connection
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Connect in everyday moments
+      min: Greet people I pass
+      mid: Chat briefly with someone new daily
+      max: Know my local shopkeepers by name
+    ru:
+      title: Общаться в повседневных моментах
+      min: Здороваться с встречными
+      mid: Каждый день коротко говорить с кем-то новым
+      max: Знать по именам продавцов в округе
+    es:
+      title: Conectar en los momentos cotidianos
+      min: Saludar a la gente con la que me cruzo
+      mid: Charlar brevemente con alguien nuevo cada día
+      max: Conocer por su nombre a los comerciantes del barrio
+  actions:
+  - id: connection.eye-contact-greetings.greet
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Greet someone with eye contact
+      ru:
+        summary: Поздороваться, глядя в глаза
+      es:
+        summary: Saludar a alguien mirándole a los ojos
+  - id: connection.eye-contact-greetings.small-talk
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Have a short chat with someone new
+      ru:
+        summary: Коротко поговорить с новым человеком
+      es:
+        summary: Charlar un momento con alguien nuevo
+  - id: connection.eye-contact-greetings.ask-name
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask a regular shopkeeper their name
+      ru:
+        summary: Спросить имя знакомого продавца
+      es:
+        summary: Preguntar su nombre a un comerciante habitual
+  - id: connection.eye-contact-greetings.local-shop
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Shop at a local shop instead of online
+      ru:
+        summary: Купить в местном магазине, а не онлайн
+      es:
+        summary: Comprar en una tienda del barrio en vez de en internet
+  - id: connection.eye-contact-greetings.remember
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Remember and ask about something they told me
+      ru:
+        summary: Вспомнить и спросить о том, что мне рассказали
+      es:
+        summary: Recordar y preguntar por algo que me contaron
+- id: connection.loneliness
+  value_keys:
+  - connection
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - health
+  - relationship
+  i18n:
+    en:
+      title: Feel less lonely
+      min: Reach out to one person a week
+      mid: Have two social plans a week
+      max: Build a weekly social routine
+    ru:
+      title: Меньше чувствовать одиночество
+      min: Связываться с одним человеком в неделю
+      mid: Два социальных плана в неделю
+      max: Выстроить еженедельный ритм общения
+    es:
+      title: Sentirme menos solo
+      min: Contactar con una persona a la semana
+      mid: Tener dos planes sociales a la semana
+      max: Crear una rutina social semanal
+  actions:
+  - id: connection.loneliness.reach-out
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reach out to one person
+      ru:
+        summary: Связаться с одним человеком
+      es:
+        summary: Contactar con una persona
+  - id: connection.loneliness.say-yes
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Say yes to an invitation
+      ru:
+        summary: Принять приглашение
+      es:
+        summary: Aceptar una invitación
+  - id: connection.loneliness.two-plans
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Make two social plans this week
+      ru:
+        summary: Запланировать две встречи на неделе
+      es:
+        summary: Hacer dos planes sociales esta semana
+  - id: connection.loneliness.class
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Go to a class or group
+      ru:
+        summary: Сходить на занятие или в группу
+      es:
+        summary: Ir a una clase o grupo
+  - id: connection.loneliness.talk-pro
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk to a counsellor if loneliness persists
+      ru:
+        summary: Обратиться к психологу, если одиночество не проходит
+      es:
+        summary: Hablar con un profesional si la soledad persiste
+- id: connection.video-calls
+  value_keys:
+  - connection
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Stay connected with people far away
+      min: A monthly video call
+      mid: A video call every other week
+      max: A weekly call + a visit each year
+    ru:
+      title: Поддерживать связь с теми, кто далеко
+      min: Видеозвонок раз в месяц
+      mid: Видеозвонок раз в две недели
+      max: Звонок каждую неделю + встреча раз в год
+    es:
+      title: Seguir en contacto con quien vive lejos
+      min: Una videollamada al mes
+      mid: Una videollamada cada dos semanas
+      max: Una llamada semanal + una visita al año
+  actions:
+  - id: connection.video-calls.schedule
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Schedule a video call
+      ru:
+        summary: Запланировать видеозвонок
+      es:
+        summary: Programar una videollamada
+  - id: connection.video-calls.monthly-call
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Video call someone far away
+      ru:
+        summary: Созвониться по видео с тем, кто далеко
+      es:
+        summary: Hacer una videollamada a alguien que vive lejos
+  - id: connection.video-calls.biweekly
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Video call every other week
+      ru:
+        summary: Видеозвонок раз в две недели
+      es:
+        summary: Videollamada cada dos semanas
+  - id: connection.video-calls.share-life
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Send a photo or update
+      ru:
+        summary: Отправить фото или новость
+      es:
+        summary: Enviar una foto o una novedad
+  - id: connection.video-calls.visit
+    target_level: max
+    repeat_rule: yearly
+    i18n:
+      en:
+        summary: Plan a visit in person
+      ru:
+        summary: Запланировать личную встречу
+      es:
+        summary: Planear una visita en persona
+- id: connection.shared-meals
+  value_keys:
+  - connection
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Share meals with others
+      min: One shared meal a week
+      mid: Three a week
+      max: Host a dinner every month
+    ru:
+      title: Есть вместе с другими
+      min: Одна совместная трапеза в неделю
+      mid: Три в неделю
+      max: Устраивать ужин раз в месяц
+    es:
+      title: Compartir comidas con otros
+      min: Una comida compartida a la semana
+      mid: Tres a la semana
+      max: Organizar una cena al mes
+  actions:
+  - id: connection.shared-meals.lunch
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Have lunch with a colleague or friend
+      ru:
+        summary: Пообедать с коллегой или другом
+      es:
+        summary: Comer con un compañero o un amigo
+  - id: connection.shared-meals.cook-for
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Cook for someone
+      ru:
+        summary: Приготовить для кого-то
+      es:
+        summary: Cocinar para alguien
+  - id: connection.shared-meals.three
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Share three meals with others this week
+      ru:
+        summary: Трижды на неделе поесть вместе с кем-то
+      es:
+        summary: Compartir tres comidas esta semana
+  - id: connection.shared-meals.no-desk
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Eat lunch away from my desk with others
+      ru:
+        summary: Обедать не за рабочим столом и с другими
+      es:
+        summary: Comer lejos del escritorio y con otros
+  - id: connection.shared-meals.host
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Host a dinner
+      ru:
+        summary: Устроить ужин
+      es:
+        summary: Organizar una cena
+- id: connection.open-up
+  value_keys:
+  - connection
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Let people get to know me
+      min: Share one personal story a week
+      mid: Talk about my feelings with a friend
+      max: Be open about a struggle
+    ru:
+      title: Позволить людям узнать меня
+      min: Рассказывать одну личную историю в неделю
+      mid: Говорить с другом о чувствах
+      max: Открыто рассказать о трудности
+    es:
+      title: Dejar que la gente me conozca
+      min: Contar una historia personal a la semana
+      mid: Hablar de mis sentimientos con un amigo
+      max: Hablar abiertamente de una dificultad
+  actions:
+  - id: connection.open-up.story
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Share a personal story
+      ru:
+        summary: Рассказать личную историю
+      es:
+        summary: Contar una historia personal
+  - id: connection.open-up.opinion
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Give my honest opinion when asked
+      ru:
+        summary: Честно высказать мнение, когда спрашивают
+      es:
+        summary: Dar mi opinión sincera cuando me la piden
+  - id: connection.open-up.feelings
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Tell a friend how I really feel
+      ru:
+        summary: Рассказать другу, что я на самом деле чувствую
+      es:
+        summary: Contar a un amigo cómo me siento de verdad
+  - id: connection.open-up.ask-back
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Answer "how are you?" honestly
+      ru:
+        summary: Честно ответить на «как дела?»
+      es:
+        summary: Responder con sinceridad a «¿cómo estás?»
+  - id: connection.open-up.struggle
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share a struggle with someone I trust
+      ru:
+        summary: Рассказать о трудности тому, кому доверяю
+      es:
+        summary: Contar una dificultad a alguien de confianza
+- id: connection.nature-together
+  value_keys:
+  - connection
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Connect with others outdoors
+      min: One outdoor walk with someone
+      mid: A weekly walk together
+      max: Join a walking or hiking group
+    ru:
+      title: Общаться с людьми на природе
+      min: Одна прогулка с кем-то
+      mid: Совместная прогулка каждую неделю
+      max: Присоединиться к клубу пеших прогулок
+    es:
+      title: Conectar con otros al aire libre
+      min: Un paseo con alguien
+      mid: Un paseo juntos cada semana
+      max: Unirme a un grupo de senderismo
+  actions:
+  - id: connection.nature-together.invite
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Invite someone for a walk
+      ru:
+        summary: Пригласить кого-то на прогулку
+      es:
+        summary: Invitar a alguien a dar un paseo
+  - id: connection.nature-together.walk
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Go for a walk with someone
+      ru:
+        summary: Прогуляться с кем-то
+      es:
+        summary: Dar un paseo con alguien
+  - id: connection.nature-together.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Weekly walk with a friend
+      ru:
+        summary: Еженедельная прогулка с другом
+      es:
+        summary: Paseo semanal con un amigo
+  - id: connection.nature-together.picnic
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Have a picnic with friends
+      ru:
+        summary: Устроить пикник с друзьями
+      es:
+        summary: Hacer un pícnic con amigos
+  - id: connection.nature-together.group
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Join a walking or hiking group
+      ru:
+        summary: Ходить с клубом пеших прогулок
+      es:
+        summary: Salir con un grupo de senderismo
+- id: connection.connect-at-work
+  value_keys:
+  - connection
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Build real relationships at work
+      min: Coffee with a colleague monthly
+      mid: Every week
+      max: Organise a team social each quarter
+    ru:
+      title: Строить настоящие отношения на работе
+      min: Кофе с коллегой раз в месяц
+      mid: Каждую неделю
+      max: Устраивать встречу команды раз в квартал
+    es:
+      title: Crear relaciones de verdad en el trabajo
+      min: Un café con un compañero al mes
+      mid: Cada semana
+      max: Organizar una quedada del equipo cada trimestre
+  actions:
+  - id: connection.connect-at-work.coffee
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Have coffee with a colleague
+      ru:
+        summary: Выпить кофе с коллегой
+      es:
+        summary: Tomar un café con un compañero
+  - id: connection.connect-at-work.new-person
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Get to know someone from another team
+      ru:
+        summary: Познакомиться с кем-то из другой команды
+      es:
+        summary: Conocer a alguien de otro equipo
+  - id: connection.connect-at-work.weekly-coffee
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Weekly coffee with a colleague
+      ru:
+        summary: Еженедельный кофе с коллегой
+      es:
+        summary: Café semanal con un compañero
+  - id: connection.connect-at-work.ask-personal
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask a colleague about life outside work
+      ru:
+        summary: Спросить коллегу о жизни вне работы
+      es:
+        summary: Preguntar a un compañero por su vida fuera del trabajo
+  - id: connection.connect-at-work.social
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Organise a team social
+      ru:
+        summary: Организовать встречу команды
+      es:
+        summary: Organizar una quedada del equipo

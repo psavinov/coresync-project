@@ -1,5 +1,5 @@
 # Value template: Family (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: family
   category: relationships
@@ -30,4 +30,790 @@ value:
       - hogar
       - vínculo
       - unión
-goals: []
+goals:
+- id: family.weekly-dinner
+  value_keys:
+  - family
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Have a weekly family dinner
+      min: Once a month
+      mid: Every other week
+      max: Every week, phones away
+    ru:
+      title: Ужинать всей семьёй каждую неделю
+      min: Раз в месяц
+      mid: Раз в две недели
+      max: Каждую неделю, без телефонов
+    es:
+      title: Cenar en familia cada semana
+      min: Una vez al mes
+      mid: Cada dos semanas
+      max: Cada semana, sin móviles
+  actions:
+  - id: family.weekly-dinner.pick-day
+    target_level: min
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Pick a regular dinner day with everyone
+      ru:
+        summary: Выбрать со всеми постоянный день для ужина
+      es:
+        summary: Elegir con todos un día fijo para cenar
+  - id: family.weekly-dinner.plan-menu
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Plan the menu together
+      ru:
+        summary: Вместе составить меню
+      es:
+        summary: Planificar el menú juntos
+  - id: family.weekly-dinner.cook-together
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Cook one dish together
+      ru:
+        summary: Приготовить одно блюдо вместе
+      es:
+        summary: Cocinar un plato juntos
+  - id: family.weekly-dinner.phone-basket
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Put all phones in a basket during dinner
+      ru:
+        summary: Убрать все телефоны в корзину на время ужина
+      es:
+        summary: Dejar los móviles en una cesta durante la cena
+  - id: family.weekly-dinner.table-question
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask everyone one question about their week
+      ru:
+        summary: Задать каждому вопрос о его неделе
+      es:
+        summary: Hacer a cada uno una pregunta sobre su semana
+- id: family.call-parents
+  value_keys:
+  - family
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Call my parents regularly
+      min: Once a month
+      mid: Every week
+      max: Every week + a visit each quarter
+    ru:
+      title: Регулярно звонить родителям
+      min: Раз в месяц
+      mid: Каждую неделю
+      max: Каждую неделю + визит раз в квартал
+    es:
+      title: Llamar a mis padres con regularidad
+      min: Una vez al mes
+      mid: Cada semana
+      max: Cada semana + una visita cada trimestre
+  actions:
+  - id: family.call-parents.monthly-call
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Call my parents
+      ru:
+        summary: Позвонить родителям
+      es:
+        summary: Llamar a mis padres
+  - id: family.call-parents.reminder
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Set a recurring call reminder
+      ru:
+        summary: Поставить повторяющееся напоминание о звонке
+      es:
+        summary: Poner un recordatorio periódico para llamar
+  - id: family.call-parents.weekly-call
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Weekly call with my parents
+      ru:
+        summary: Еженедельный звонок родителям
+      es:
+        summary: Llamada semanal a mis padres
+  - id: family.call-parents.share-photos
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Send them a photo from my week
+      ru:
+        summary: Отправить им фото с моей недели
+      es:
+        summary: Enviarles una foto de mi semana
+  - id: family.call-parents.plan-visit
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Book the next visit to my parents
+      ru:
+        summary: Запланировать следующую поездку к родителям
+      es:
+        summary: Reservar la próxima visita a mis padres
+- id: family.family-trip
+  value_keys:
+  - family
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  - relationship
+  i18n:
+    en:
+      title: Plan a family trip
+      min: A day trip this year
+      mid: A weekend away
+      max: A week-long holiday
+    ru:
+      title: Спланировать семейную поездку
+      min: Поездка на день в этом году
+      mid: Выходные за городом
+      max: Отпуск на неделю
+    es:
+      title: Planear un viaje en familia
+      min: Una excursión de un día este año
+      mid: Un fin de semana fuera
+      max: Unas vacaciones de una semana
+  actions:
+  - id: family.family-trip.wishlist
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Collect everyone's trip ideas
+      ru:
+        summary: Собрать идеи поездки от всех
+      es:
+        summary: Reunir las ideas de viaje de todos
+  - id: family.family-trip.day-trip
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Go on a family day trip
+      ru:
+        summary: Съездить всей семьёй на день
+      es:
+        summary: Hacer una excursión de un día en familia
+  - id: family.family-trip.set-budget
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Set a budget for the trip
+      ru:
+        summary: Определить бюджет поездки
+      es:
+        summary: Fijar un presupuesto para el viaje
+  - id: family.family-trip.book-weekend
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Book a weekend away
+      ru:
+        summary: Забронировать выходные за городом
+      es:
+        summary: Reservar un fin de semana fuera
+  - id: family.family-trip.book-week
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Book a week-long family holiday
+      ru:
+        summary: Забронировать семейный отпуск на неделю
+      es:
+        summary: Reservar unas vacaciones familiares de una semana
+- id: family.present-with-kids
+  value_keys:
+  - family
+  horizon: ongoing
+  default_weight: 5
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Be present with my kids
+      min: 15 min of focused play a day
+      mid: 30 min a day
+      max: 1 h a day + a weekly activity together
+    ru:
+      title: Быть рядом с детьми по-настоящему
+      min: 15 минут игры без отвлечений в день
+      mid: 30 минут в день
+      max: Час в день + совместное занятие раз в неделю
+    es:
+      title: Estar presente con mis hijos
+      min: 15 min de juego sin distracciones al día
+      mid: 30 min al día
+      max: 1 h al día + una actividad juntos cada semana
+  actions:
+  - id: family.present-with-kids.play-15
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Play with my kids, no screens
+      ru:
+        summary: Поиграть с детьми без экранов
+      es:
+        summary: Jugar con mis hijos sin pantallas
+  - id: family.present-with-kids.bedtime-story
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Read a bedtime story
+      ru:
+        summary: Прочитать сказку на ночь
+      es:
+        summary: Leer un cuento antes de dormir
+  - id: family.present-with-kids.play-30
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Spend 30 minutes doing what they choose
+      ru:
+        summary: Провести 30 минут за тем, что выберут дети
+      es:
+        summary: Pasar 30 minutos haciendo lo que ellos elijan
+  - id: family.present-with-kids.ask-day
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask about the best part of their day
+      ru:
+        summary: Спросить, что было лучшим за день
+      es:
+        summary: Preguntar qué fue lo mejor de su día
+  - id: family.present-with-kids.weekly-outing
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Do a weekly activity together
+      ru:
+        summary: Совместное занятие раз в неделю
+      es:
+        summary: Hacer una actividad juntos cada semana
+- id: family.traditions
+  value_keys:
+  - family
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Keep family traditions alive
+      min: Celebrate the main holidays
+      mid: Add one new tradition
+      max: Make a family photo book every year
+    ru:
+      title: Хранить семейные традиции
+      min: Отмечать главные праздники
+      mid: Завести одну новую традицию
+      max: Каждый год делать семейный фотоальбом
+    es:
+      title: Mantener vivas las tradiciones familiares
+      min: Celebrar las fiestas principales
+      mid: Añadir una tradición nueva
+      max: Hacer un álbum de fotos familiar cada año
+  actions:
+  - id: family.traditions.holiday-plan
+    target_level: min
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan how we celebrate the next holiday
+      ru:
+        summary: Спланировать, как отметим ближайший праздник
+      es:
+        summary: Planear cómo celebraremos la próxima fiesta
+  - id: family.traditions.recipe
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write down a family recipe
+      ru:
+        summary: Записать семейный рецепт
+      es:
+        summary: Escribir una receta familiar
+  - id: family.traditions.new-tradition
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Choose one new tradition together
+      ru:
+        summary: Выбрать вместе новую традицию
+      es:
+        summary: Elegir juntos una tradición nueva
+  - id: family.traditions.photos-monthly
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pick the month's best family photos
+      ru:
+        summary: Отобрать лучшие семейные фото месяца
+      es:
+        summary: Elegir las mejores fotos familiares del mes
+  - id: family.traditions.photo-book
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Make this year's family photo book
+      ru:
+        summary: Собрать семейный фотоальбом за год
+      es:
+        summary: Hacer el álbum de fotos familiar del año
+- id: family.family-history
+  value_keys:
+  - family
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Record our family history
+      min: Ask one relative about the past
+      mid: Draw a family tree
+      max: Record interviews with grandparents
+    ru:
+      title: Записать историю семьи
+      min: Расспросить одного родственника о прошлом
+      mid: Нарисовать семейное древо
+      max: Записать интервью с бабушками и дедушками
+    es:
+      title: Recoger la historia de la familia
+      min: Preguntar a un familiar por el pasado
+      mid: Dibujar el árbol genealógico
+      max: Grabar entrevistas con los abuelos
+  actions:
+  - id: family.family-history.ask-relative
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask a relative how they grew up
+      ru:
+        summary: Спросить родственника о его детстве
+      es:
+        summary: Preguntar a un familiar cómo fue su infancia
+  - id: family.family-history.old-photos
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Scan a box of old family photos
+      ru:
+        summary: Отсканировать коробку старых фотографий
+      es:
+        summary: Escanear una caja de fotos antiguas
+  - id: family.family-history.tree
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Draw our family tree
+      ru:
+        summary: Нарисовать наше семейное древо
+      es:
+        summary: Dibujar nuestro árbol genealógico
+  - id: family.family-history.questions
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Prepare ten questions for grandparents
+      ru:
+        summary: Подготовить десять вопросов бабушкам и дедушкам
+      es:
+        summary: Preparar diez preguntas para los abuelos
+  - id: family.family-history.interview
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Record a conversation with a grandparent
+      ru:
+        summary: Записать разговор с бабушкой или дедушкой
+      es:
+        summary: Grabar una conversación con un abuelo
+- id: family.sibling-time
+  value_keys:
+  - family
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Stay close to my siblings
+      min: Message once a month
+      mid: Call every other week
+      max: Meet up every month
+    ru:
+      title: Оставаться близким с братьями и сёстрами
+      min: Писать раз в месяц
+      mid: Созваниваться раз в две недели
+      max: Встречаться каждый месяц
+    es:
+      title: Mantener la cercanía con mis hermanos
+      min: Escribir una vez al mes
+      mid: Llamar cada dos semanas
+      max: Vernos cada mes
+  actions:
+  - id: family.sibling-time.message
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Send my sibling a message
+      ru:
+        summary: Написать брату или сестре
+      es:
+        summary: Enviar un mensaje a mi hermano o hermana
+  - id: family.sibling-time.birthdays
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Add siblings' key dates to my calendar
+      ru:
+        summary: Внести важные даты братьев и сестёр в календарь
+      es:
+        summary: Añadir al calendario las fechas importantes de mis hermanos
+  - id: family.sibling-time.call
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Call my sibling
+      ru:
+        summary: Позвонить брату или сестре
+      es:
+        summary: Llamar a mi hermano o hermana
+  - id: family.sibling-time.shared-chat
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Start a sibling group chat
+      ru:
+        summary: Создать общий чат с братьями и сёстрами
+      es:
+        summary: Crear un chat de grupo con mis hermanos
+  - id: family.sibling-time.meet
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Meet my sibling in person
+      ru:
+        summary: Встретиться с братом или сестрой
+      es:
+        summary: Quedar en persona con mi hermano o hermana
+- id: family.household-teamwork
+  value_keys:
+  - family
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Share household chores fairly
+      min: List all chores
+      mid: Agree who does what
+      max: Review the split every month
+    ru:
+      title: Честно делить домашние дела
+      min: Составить список всех дел
+      mid: Договориться, кто что делает
+      max: Пересматривать распределение каждый месяц
+    es:
+      title: Repartir las tareas de casa de forma justa
+      min: Hacer una lista de todas las tareas
+      mid: Acordar quién hace qué
+      max: Revisar el reparto cada mes
+  actions:
+  - id: family.household-teamwork.list-chores
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write down every household chore
+      ru:
+        summary: Записать все домашние дела
+      es:
+        summary: Apuntar todas las tareas de la casa
+  - id: family.household-teamwork.family-meeting
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Hold a family meeting about chores
+      ru:
+        summary: Провести семейный совет о домашних делах
+      es:
+        summary: Hacer una reunión familiar sobre las tareas
+  - id: family.household-teamwork.chore-chart
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Put up a shared chore chart
+      ru:
+        summary: Повесить общий график дел
+      es:
+        summary: Colgar un cuadro de tareas compartido
+  - id: family.household-teamwork.weekly-reset
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do a 30-minute home reset together
+      ru:
+        summary: Вместе навести порядок за 30 минут
+      es:
+        summary: Hacer juntos 30 minutos de orden en casa
+  - id: family.household-teamwork.monthly-review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review the chore split
+      ru:
+        summary: Пересмотреть распределение дел
+      es:
+        summary: Revisar el reparto de tareas
+- id: family.family-game-night
+  value_keys:
+  - family
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Have a regular family game night
+      min: Once a month
+      mid: Every other week
+      max: Every week
+    ru:
+      title: Устраивать семейные игровые вечера
+      min: Раз в месяц
+      mid: Раз в две недели
+      max: Каждую неделю
+    es:
+      title: Tener una noche de juegos en familia
+      min: Una vez al mes
+      mid: Cada dos semanas
+      max: Cada semana
+  actions:
+  - id: family.family-game-night.choose-game
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose a game everyone can play
+      ru:
+        summary: Выбрать игру, в которую могут играть все
+      es:
+        summary: Elegir un juego en el que puedan jugar todos
+  - id: family.family-game-night.monthly-night
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Monthly family game night
+      ru:
+        summary: Семейный игровой вечер раз в месяц
+      es:
+        summary: Noche de juegos familiar mensual
+  - id: family.family-game-night.biweekly-night
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Game night every other week
+      ru:
+        summary: Игровой вечер раз в две недели
+      es:
+        summary: Noche de juegos cada dos semanas
+  - id: family.family-game-night.rotate-host
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Take turns choosing the game
+      ru:
+        summary: Выбирать игру по очереди
+      es:
+        summary: Turnarse para elegir el juego
+  - id: family.family-game-night.weekly-night
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Weekly family game night
+      ru:
+        summary: Еженедельный семейный игровой вечер
+      es:
+        summary: Noche de juegos familiar semanal
+- id: family.one-on-one
+  value_keys:
+  - family
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Spend one-on-one time with each family member
+      min: Once a quarter each
+      mid: Once a month each
+      max: Every other week each
+    ru:
+      title: Проводить время наедине с каждым членом семьи
+      min: Раз в квартал с каждым
+      mid: Раз в месяц с каждым
+      max: Раз в две недели с каждым
+    es:
+      title: Pasar tiempo a solas con cada miembro de la familia
+      min: Una vez al trimestre con cada uno
+      mid: Una vez al mes con cada uno
+      max: Cada dos semanas con cada uno
+  actions:
+  - id: family.one-on-one.list-people
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List who I want one-on-one time with
+      ru:
+        summary: Составить список, с кем хочу проводить время наедине
+      es:
+        summary: Hacer la lista de con quién quiero pasar tiempo a solas
+  - id: family.one-on-one.quarterly
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Plan a one-on-one outing
+      ru:
+        summary: Запланировать встречу наедине
+      es:
+        summary: Planear una salida a solas
+  - id: family.one-on-one.monthly-date
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Monthly one-on-one time
+      ru:
+        summary: Время наедине раз в месяц
+      es:
+        summary: Tiempo a solas una vez al mes
+  - id: family.one-on-one.walk-talk
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a walk and talk with one person
+      ru:
+        summary: Прогуляться и поговорить с одним из близких
+      es:
+        summary: Dar un paseo y charlar con una persona
+  - id: family.one-on-one.biweekly
+    target_level: max
+    repeat_rule: bi-weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: One-on-one time every other week
+      ru:
+        summary: Время наедине раз в две недели
+      es:
+        summary: Tiempo a solas cada dos semanas

@@ -1,5 +1,5 @@
 # Value template: Trust (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: trust
   category: relationships
@@ -30,4 +30,773 @@ value:
       - apoyo
       - fe
       - fiabilidad
-goals: []
+goals:
+- id: trust.keep-promises
+  value_keys:
+  - trust
+  horizon: ongoing
+  default_weight: 5
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep my promises
+      min: Write down what I promise
+      mid: Keep every small promise
+      max: Never over-promise for a month
+    ru:
+      title: Выполнять обещания
+      min: Записывать, что обещаю
+      mid: Выполнять каждое мелкое обещание
+      max: Месяц не обещать лишнего
+    es:
+      title: Cumplir mis promesas
+      min: Apuntar lo que prometo
+      mid: Cumplir cada pequeña promesa
+      max: Un mes sin prometer de más
+  actions:
+  - id: trust.keep-promises.note
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Write down each promise I make
+      ru:
+        summary: Записывать каждое данное обещание
+      es:
+        summary: Apuntar cada promesa que hago
+  - id: trust.keep-promises.review
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check today's promises in the evening
+      ru:
+        summary: Вечером проверить сегодняшние обещания
+      es:
+        summary: Revisar por la noche las promesas del día
+  - id: trust.keep-promises.keep
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do what I said I would
+      ru:
+        summary: Сделать то, что обещал
+      es:
+        summary: Hacer lo que dije que haría
+  - id: trust.keep-promises.renegotiate
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell people early if I can't deliver
+      ru:
+        summary: Заранее предупредить, если не успеваю
+      es:
+        summary: Avisar pronto si no puedo cumplir
+  - id: trust.keep-promises.under-promise
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Promise only what I'm sure I can do
+      ru:
+        summary: Обещать только то, в чём уверен
+      es:
+        summary: Prometer solo lo que estoy seguro de poder hacer
+- id: trust.honest-communication
+  value_keys:
+  - trust
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Communicate honestly
+      min: No white lies for a week
+      mid: Share concerns early
+      max: Have one hard honest talk
+    ru:
+      title: Общаться честно
+      min: Неделя без «невинной» лжи
+      mid: Говорить о беспокойстве сразу
+      max: Провести один трудный честный разговор
+    es:
+      title: Comunicarme con sinceridad
+      min: Una semana sin mentiras piadosas
+      mid: Decir pronto lo que me preocupa
+      max: Tener una conversación sincera difícil
+  actions:
+  - id: trust.honest-communication.white-lies
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Notice a white lie and say the truth kindly
+      ru:
+        summary: Заметить «невинную» ложь и мягко сказать правду
+      es:
+        summary: Notar una mentira piadosa y decir la verdad con tacto
+  - id: trust.honest-communication.share-concern
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Raise a concern the day I notice it
+      ru:
+        summary: Сказать о беспокойстве в тот же день
+      es:
+        summary: Expresar una preocupación el mismo día que la noto
+  - id: trust.honest-communication.admit-mistake
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Admit a mistake openly
+      ru:
+        summary: Открыто признать ошибку
+      es:
+        summary: Admitir un error abiertamente
+  - id: trust.honest-communication.hard-talk
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Have an honest conversation I've been avoiding
+      ru:
+        summary: Провести честный разговор, которого избегал
+      es:
+        summary: Tener la conversación sincera que he evitado
+  - id: trust.honest-communication.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect on where I wasn't fully honest
+      ru:
+        summary: Подумать, где я был не вполне честен
+      es:
+        summary: Reflexionar sobre dónde no fui del todo sincero
+- id: trust.rebuild-trust
+  value_keys:
+  - trust
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - milestone
+  - relationship
+  i18n:
+    en:
+      title: Rebuild trust with someone
+      min: Apologise sincerely
+      mid: Make amends with actions
+      max: Keep consistent for three months
+    ru:
+      title: Восстановить доверие
+      min: Искренне извиниться
+      mid: Загладить вину делами
+      max: Быть последовательным три месяца
+    es:
+      title: Recuperar la confianza de alguien
+      min: Pedir perdón con sinceridad
+      mid: Reparar el daño con hechos
+      max: Ser constante durante tres meses
+  actions:
+  - id: trust.rebuild-trust.reflect
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write down what broke the trust
+      ru:
+        summary: Записать, что разрушило доверие
+      es:
+        summary: Escribir qué rompió la confianza
+  - id: trust.rebuild-trust.apologise
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Apologise without excuses
+      ru:
+        summary: Извиниться без оправданий
+      es:
+        summary: Pedir perdón sin excusas
+  - id: trust.rebuild-trust.ask-need
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask what would help rebuild trust
+      ru:
+        summary: Спросить, что поможет восстановить доверие
+      es:
+        summary: Preguntar qué ayudaría a recuperar la confianza
+  - id: trust.rebuild-trust.small-commitments
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Make and keep one small commitment to them
+      ru:
+        summary: Дать и выполнить одно небольшое обязательство
+      es:
+        summary: Hacer y cumplir un pequeño compromiso con esa persona
+  - id: trust.rebuild-trust.check-in
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Check in on how we're doing
+      ru:
+        summary: Обсудить, как у нас дела
+      es:
+        summary: Hablar de cómo vamos
+- id: trust.trust-others
+  value_keys:
+  - trust
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn to trust others more
+      min: Delegate one small task
+      mid: Share something personal with a friend
+      max: Let someone help with something important
+    ru:
+      title: Научиться больше доверять людям
+      min: Поручить кому-то небольшое дело
+      mid: Поделиться личным с другом
+      max: Позволить помочь с чем-то важным
+    es:
+      title: Aprender a confiar más en los demás
+      min: Delegar una tarea pequeña
+      mid: Contar algo personal a un amigo
+      max: Dejar que alguien me ayude con algo importante
+  actions:
+  - id: trust.trust-others.delegate
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Hand over one small task without checking it
+      ru:
+        summary: Передать одно небольшое дело без контроля
+      es:
+        summary: Delegar una tarea pequeña sin revisarla
+  - id: trust.trust-others.notice-fear
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note when I hold back from trusting
+      ru:
+        summary: Заметить, когда я сдерживаю доверие
+      es:
+        summary: Anotar cuándo me cuesta confiar
+  - id: trust.trust-others.share-personal
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Share something personal with a friend
+      ru:
+        summary: Поделиться личным с другом
+      es:
+        summary: Contar algo personal a un amigo
+  - id: trust.trust-others.ask-help
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask for help with something
+      ru:
+        summary: Попросить о помощи
+      es:
+        summary: Pedir ayuda con algo
+  - id: trust.trust-others.important-help
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Let someone help with something important
+      ru:
+        summary: Позволить помочь с чем-то важным
+      es:
+        summary: Dejar que alguien me ayude con algo importante
+- id: trust.reliable-at-work
+  value_keys:
+  - trust
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Be someone colleagues can rely on
+      min: Reply to messages within a day
+      mid: Meet every deadline I agree to
+      max: Flag risks before they become problems
+    ru:
+      title: Быть надёжным для коллег
+      min: Отвечать на сообщения в течение дня
+      mid: Соблюдать каждый согласованный срок
+      max: Сообщать о рисках заранее
+    es:
+      title: Ser alguien en quien mis compañeros puedan confiar
+      min: Responder los mensajes en un día
+      mid: Cumplir cada plazo que acepto
+      max: Avisar de los riesgos antes de que sean problemas
+  actions:
+  - id: trust.reliable-at-work.inbox
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Reply to every message within a day
+      ru:
+        summary: Отвечать на все сообщения в течение дня
+      es:
+        summary: Responder a todos los mensajes en un día
+  - id: trust.reliable-at-work.track
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep a list of what I've agreed to do
+      ru:
+        summary: Вести список согласованных дел
+      es:
+        summary: Llevar una lista de lo que he acordado hacer
+  - id: trust.reliable-at-work.deadlines
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Check my deadlines each morning
+      ru:
+        summary: Каждое утро проверять сроки
+      es:
+        summary: Revisar mis plazos cada mañana
+  - id: trust.reliable-at-work.update
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Send a short progress update
+      ru:
+        summary: Отправить короткий отчёт о прогрессе
+      es:
+        summary: Enviar una breve actualización del progreso
+  - id: trust.reliable-at-work.flag-risks
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Flag one risk early
+      ru:
+        summary: Заранее сообщить об одном риске
+      es:
+        summary: Avisar pronto de un riesgo
+- id: trust.trust-myself
+  value_keys:
+  - trust
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Trust my own judgement
+      min: Make small decisions quickly
+      mid: Act on my gut once a week
+      max: Make one big decision without asking everyone
+    ru:
+      title: Доверять собственному суждению
+      min: Быстро принимать мелкие решения
+      mid: Раз в неделю следовать интуиции
+      max: Принять важное решение, не спрашивая всех
+    es:
+      title: Confiar en mi propio criterio
+      min: Tomar decisiones pequeñas rápido
+      mid: Seguir mi intuición una vez por semana
+      max: Tomar una decisión importante sin preguntar a todos
+  actions:
+  - id: trust.trust-myself.quick-decide
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Make a small decision in under a minute
+      ru:
+        summary: Принять мелкое решение меньше чем за минуту
+      es:
+        summary: Tomar una decisión pequeña en menos de un minuto
+  - id: trust.trust-myself.wins
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note a decision that turned out well
+      ru:
+        summary: Записать решение, которое оказалось удачным
+      es:
+        summary: Anotar una decisión que salió bien
+  - id: trust.trust-myself.gut
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Act on my first instinct once
+      ru:
+        summary: Один раз последовать первому порыву
+      es:
+        summary: Seguir mi primer instinto una vez
+  - id: trust.trust-myself.fewer-opinions
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Decide something without asking for opinions
+      ru:
+        summary: Решить что-то, не спрашивая мнений
+      es:
+        summary: Decidir algo sin pedir opiniones
+  - id: trust.trust-myself.big-decision
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Make one important decision on my own
+      ru:
+        summary: Самостоятельно принять одно важное решение
+      es:
+        summary: Tomar por mi cuenta una decisión importante
+- id: trust.keep-secrets
+  value_keys:
+  - trust
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Be someone people can confide in
+      min: Keep what's shared with me private
+      mid: Ask before passing anything on
+      max: Be known as a safe person to talk to
+    ru:
+      title: Быть человеком, которому можно доверить тайну
+      min: Хранить то, что мне доверили
+      mid: Спрашивать, прежде чем что-то передать
+      max: Стать тем, с кем безопасно поговорить
+    es:
+      title: Ser alguien en quien se pueda confiar
+      min: Guardar lo que me cuentan
+      mid: Preguntar antes de contar nada
+      max: Ser conocido como alguien seguro con quien hablar
+  actions:
+  - id: trust.keep-secrets.keep
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep a confidence to myself
+      ru:
+        summary: Сохранить доверенное в тайне
+      es:
+        summary: Guardar una confidencia
+  - id: trust.keep-secrets.ask-before
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask "can I share this?" before passing news on
+      ru:
+        summary: Спросить «можно рассказать?», прежде чем передать новость
+      es:
+        summary: Preguntar «¿puedo contarlo?» antes de compartir una noticia
+  - id: trust.keep-secrets.no-gossip
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Step out of gossip
+      ru:
+        summary: Не участвовать в сплетнях
+      es:
+        summary: No participar en chismes
+  - id: trust.keep-secrets.listen
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Offer a friend time to talk
+      ru:
+        summary: Предложить другу время для разговора
+      es:
+        summary: Ofrecer a un amigo tiempo para hablar
+  - id: trust.keep-secrets.safe-space
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make time for a confidential talk
+      ru:
+        summary: Найти время для доверительного разговора
+      es:
+        summary: Sacar tiempo para una charla de confianza
+- id: trust.transparent-money
+  value_keys:
+  - trust
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - finance-safety
+  - relationship
+  i18n:
+    en:
+      title: Be open about money with my partner
+      min: Share our incomes and debts
+      mid: Set a shared budget
+      max: Hold a monthly money talk
+    ru:
+      title: Быть открытым в деньгах с партнёром
+      min: Рассказать друг другу о доходах и долгах
+      mid: Составить общий бюджет
+      max: Раз в месяц обсуждать финансы
+    es:
+      title: Ser transparente con el dinero con mi pareja
+      min: Compartir nuestros ingresos y deudas
+      mid: Hacer un presupuesto común
+      max: Tener una charla de dinero cada mes
+  actions:
+  - id: trust.transparent-money.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List my income, savings and debts
+      ru:
+        summary: Записать свои доходы, сбережения и долги
+      es:
+        summary: Hacer una lista de mis ingresos, ahorros y deudas
+  - id: trust.transparent-money.share
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Share the list with my partner
+      ru:
+        summary: Показать список партнёру
+      es:
+        summary: Compartir la lista con mi pareja
+  - id: trust.transparent-money.budget
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make a shared budget
+      ru:
+        summary: Составить общий бюджет
+      es:
+        summary: Hacer un presupuesto común
+  - id: trust.transparent-money.big-purchase
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Agree on a limit for purchases we discuss first
+      ru:
+        summary: Договориться о сумме, которую тратим только после обсуждения
+      es:
+        summary: Acordar un límite para compras que hablamos antes
+  - id: trust.transparent-money.monthly-talk
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Monthly money talk
+      ru:
+        summary: Обсуждение финансов раз в месяц
+      es:
+        summary: Charla mensual sobre dinero
+- id: trust.consistent
+  value_keys:
+  - trust
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Be consistent in what I say and do
+      min: Notice gaps between words and actions
+      mid: Fix one gap each week
+      max: Ask a friend for honest feedback
+    ru:
+      title: Быть последовательным в словах и делах
+      min: Замечать расхождения между словами и делами
+      mid: Устранять одно расхождение в неделю
+      max: Попросить друга о честном отзыве
+    es:
+      title: Ser coherente entre lo que digo y lo que hago
+      min: Notar diferencias entre palabras y actos
+      mid: Corregir una cada semana
+      max: Pedir a un amigo una opinión sincera
+  actions:
+  - id: trust.consistent.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note one gap between what I said and did
+      ru:
+        summary: Записать одно расхождение между словами и делами
+      es:
+        summary: Anotar una diferencia entre lo que dije y lo que hice
+  - id: trust.consistent.fix
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Close one gap between my words and actions
+      ru:
+        summary: Устранить одно расхождение между словами и делами
+      es:
+        summary: Corregir una diferencia entre mis palabras y mis actos
+  - id: trust.consistent.routine
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Follow my morning routine as planned
+      ru:
+        summary: Выполнить утренний ритуал по плану
+      es:
+        summary: Seguir mi rutina de mañana según lo previsto
+  - id: trust.consistent.feedback
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask a friend where I'm inconsistent
+      ru:
+        summary: Спросить друга, где я непоследователен
+      es:
+        summary: Preguntar a un amigo en qué soy incoherente
+  - id: trust.consistent.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review my month for consistency
+      ru:
+        summary: Оценить последовательность за месяц
+      es:
+        summary: Revisar la coherencia de mi mes
+- id: trust.team-trust
+  value_keys:
+  - trust
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Build trust in my team
+      min: Share credit openly
+      mid: Admit my mistakes in front of the team
+      max: Run a team retro every month
+    ru:
+      title: Укреплять доверие в команде
+      min: Открыто делиться заслугами
+      mid: Признавать свои ошибки перед командой
+      max: Проводить ретроспективу каждый месяц
+    es:
+      title: Crear confianza en mi equipo
+      min: Compartir el mérito abiertamente
+      mid: Admitir mis errores delante del equipo
+      max: Hacer una retrospectiva cada mes
+  actions:
+  - id: trust.team-trust.credit
+    target_level: min
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Credit a teammate's work publicly
+      ru:
+        summary: Публично отметить работу коллеги
+      es:
+        summary: Reconocer en público el trabajo de un compañero
+  - id: trust.team-trust.ask-opinion
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask the quietest teammate for their view
+      ru:
+        summary: Спросить мнение самого тихого коллеги
+      es:
+        summary: Pedir su opinión al compañero más callado
+  - id: trust.team-trust.admit
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Admit a mistake in a team meeting
+      ru:
+        summary: Признать ошибку на встрече команды
+      es:
+        summary: Admitir un error en una reunión de equipo
+  - id: trust.team-trust.one-on-ones
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Hold a one-on-one with a teammate
+      ru:
+        summary: Провести встречу один на один с коллегой
+      es:
+        summary: Tener una reunión a solas con un compañero
+  - id: trust.team-trust.retro
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Run a team retrospective
+      ru:
+        summary: Провести ретроспективу команды
+      es:
+        summary: Hacer una retrospectiva del equipo

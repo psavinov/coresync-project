@@ -1,5 +1,5 @@
 # Value template: Love (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: love
   category: relationships
@@ -30,4 +30,795 @@ value:
       - entrega
       - intimidad
       - ternura
-goals: []
+goals:
+- id: love.date-night
+  value_keys:
+  - love
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Have regular date nights
+      min: Once a month
+      mid: Every other week
+      max: Every week
+    ru:
+      title: Регулярно устраивать свидания
+      min: Раз в месяц
+      mid: Раз в две недели
+      max: Каждую неделю
+    es:
+      title: Tener citas en pareja con regularidad
+      min: Una vez al mes
+      mid: Cada dos semanas
+      max: Cada semana
+  actions:
+  - id: love.date-night.book-monthly
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Book the next date night
+      ru:
+        summary: Запланировать следующее свидание
+      es:
+        summary: Reservar la próxima cita
+  - id: love.date-night.idea-jar
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Make a jar of date ideas together
+      ru:
+        summary: Вместе собрать банку идей для свиданий
+      es:
+        summary: Hacer juntos un bote de ideas para citas
+  - id: love.date-night.biweekly
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Date night every other week
+      ru:
+        summary: Свидание раз в две недели
+      es:
+        summary: Cita cada dos semanas
+  - id: love.date-night.take-turns
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Take turns planning the date
+      ru:
+        summary: Планировать свидания по очереди
+      es:
+        summary: Turnarnos para planear la cita
+  - id: love.date-night.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Weekly date night
+      ru:
+        summary: Свидание каждую неделю
+      es:
+        summary: Cita semanal
+- id: love.daily-connection
+  value_keys:
+  - love
+  horizon: ongoing
+  default_weight: 5
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Connect with my partner every day
+      min: 10 min of real talk a day
+      mid: 20 min a day, no screens
+      max: 30 min a day + a weekly check-in
+    ru:
+      title: Каждый день быть на связи с партнёром
+      min: 10 минут настоящего разговора в день
+      mid: 20 минут в день без экранов
+      max: 30 минут в день + разговор раз в неделю
+    es:
+      title: Conectar con mi pareja cada día
+      min: 10 min de conversación de verdad al día
+      mid: 20 min al día sin pantallas
+      max: 30 min al día + una charla semanal
+  actions:
+  - id: love.daily-connection.talk-10
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Talk about our days for 10 minutes
+      ru:
+        summary: 10 минут поговорить о том, как прошёл день
+      es:
+        summary: Hablar 10 minutos sobre nuestro día
+  - id: love.daily-connection.hug
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Hug for 20 seconds
+      ru:
+        summary: Обниматься 20 секунд
+      es:
+        summary: Abrazarnos durante 20 segundos
+  - id: love.daily-connection.screen-free
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Spend 20 minutes together without screens
+      ru:
+        summary: Провести 20 минут вместе без экранов
+      es:
+        summary: Pasar 20 minutos juntos sin pantallas
+  - id: love.daily-connection.walk-together
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take an evening walk together
+      ru:
+        summary: Вместе прогуляться вечером
+      es:
+        summary: Dar un paseo juntos por la tarde
+  - id: love.daily-connection.weekly-checkin
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Weekly "how are we doing?" talk
+      ru:
+        summary: Еженедельный разговор «как мы?»
+      es:
+        summary: Charla semanal de «¿cómo estamos?»
+- id: love.appreciation
+  value_keys:
+  - love
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Show my partner appreciation
+      min: Say thank you every day
+      mid: Name one thing I love each week
+      max: Write a love note every month
+    ru:
+      title: Показывать партнёру благодарность
+      min: Говорить «спасибо» каждый день
+      mid: Раз в неделю называть то, что я люблю в нём
+      max: Писать любовную записку каждый месяц
+    es:
+      title: Demostrar aprecio a mi pareja
+      min: Dar las gracias cada día
+      mid: Decir algo que me encanta cada semana
+      max: Escribir una nota de amor cada mes
+  actions:
+  - id: love.appreciation.thank-daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Thank my partner for one thing
+      ru:
+        summary: Поблагодарить партнёра за что-то одно
+      es:
+        summary: Dar las gracias a mi pareja por algo
+  - id: love.appreciation.compliment
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Give my partner a sincere compliment
+      ru:
+        summary: Сделать партнёру искренний комплимент
+      es:
+        summary: Hacer un cumplido sincero a mi pareja
+  - id: love.appreciation.love-list
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell my partner one thing I love about them
+      ru:
+        summary: Сказать партнёру, что я в нём люблю
+      es:
+        summary: Decirle a mi pareja algo que me encanta de ella
+  - id: love.appreciation.note
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Leave a love note
+      ru:
+        summary: Оставить любовную записку
+      es:
+        summary: Dejar una nota de amor
+  - id: love.appreciation.favor
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Do something small to make their day easier
+      ru:
+        summary: Сделать что-то, чтобы облегчить ему день
+      es:
+        summary: Hacer algo pequeño para facilitarle el día
+- id: love.resolve-conflict
+  value_keys:
+  - love
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Handle disagreements calmly
+      min: Take a pause before reacting
+      mid: Use "I feel" statements
+      max: Repair within a day after every argument
+    ru:
+      title: Спокойно решать разногласия
+      min: Делать паузу перед реакцией
+      mid: Говорить «я чувствую» вместо упрёков
+      max: Мириться в течение дня после каждой ссоры
+    es:
+      title: Gestionar los desacuerdos con calma
+      min: Hacer una pausa antes de reaccionar
+      mid: Hablar en primera persona («yo siento»)
+      max: Reconciliarnos en un día tras cada discusión
+  actions:
+  - id: love.resolve-conflict.pause-word
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Agree on a pause word for heated moments
+      ru:
+        summary: Договориться о слове-паузе для горячих моментов
+      es:
+        summary: Acordar una palabra de pausa para los momentos tensos
+  - id: love.resolve-conflict.breathe
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Take five breaths before I reply
+      ru:
+        summary: Сделать пять вдохов перед ответом
+      es:
+        summary: Respirar cinco veces antes de responder
+  - id: love.resolve-conflict.i-feel
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Use an "I feel… when…" sentence
+      ru:
+        summary: Сказать «я чувствую… когда…»
+      es:
+        summary: Usar la frase «yo siento… cuando…»
+  - id: love.resolve-conflict.repair
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Say sorry for my part
+      ru:
+        summary: Извиниться за свою часть
+      es:
+        summary: Pedir perdón por mi parte
+  - id: love.resolve-conflict.weekly-talk
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk through open issues weekly
+      ru:
+        summary: Раз в неделю обсуждать нерешённые вопросы
+      es:
+        summary: Hablar cada semana de los temas pendientes
+- id: love.shared-future
+  value_keys:
+  - love
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  - relationship
+  i18n:
+    en:
+      title: Plan our future together
+      min: Share one dream each
+      mid: Write three shared goals
+      max: Review our plan every quarter
+    ru:
+      title: Вместе планировать будущее
+      min: Рассказать друг другу по мечте
+      mid: Записать три общие цели
+      max: Пересматривать план раз в квартал
+    es:
+      title: Planear nuestro futuro juntos
+      min: Compartir un sueño cada uno
+      mid: Escribir tres metas comunes
+      max: Revisar nuestro plan cada trimestre
+  actions:
+  - id: love.shared-future.dream-talk
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Talk about where we want to be in 5 years
+      ru:
+        summary: Поговорить, где мы хотим быть через 5 лет
+      es:
+        summary: Hablar de dónde queremos estar en 5 años
+  - id: love.shared-future.bucket-list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Start a shared bucket list
+      ru:
+        summary: Начать общий список желаний
+      es:
+        summary: Empezar una lista de deseos compartida
+  - id: love.shared-future.shared-goals
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write three shared goals
+      ru:
+        summary: Записать три общие цели
+      es:
+        summary: Escribir tres metas comunes
+  - id: love.shared-future.first-step
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Take the first step on one shared goal
+      ru:
+        summary: Сделать первый шаг к одной общей цели
+      es:
+        summary: Dar el primer paso hacia una meta común
+  - id: love.shared-future.quarterly-review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Review our shared plan
+      ru:
+        summary: Пересмотреть наш общий план
+      es:
+        summary: Revisar nuestro plan común
+- id: love.surprise
+  value_keys:
+  - love
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Keep romance alive with surprises
+      min: One surprise a quarter
+      mid: One surprise a month
+      max: A surprise weekend away each year
+    ru:
+      title: Поддерживать романтику сюрпризами
+      min: Один сюрприз в квартал
+      mid: Один сюрприз в месяц
+      max: Выходные-сюрприз раз в год
+    es:
+      title: Mantener el romance con sorpresas
+      min: Una sorpresa al trimestre
+      mid: Una sorpresa al mes
+      max: Un fin de semana sorpresa cada año
+  actions:
+  - id: love.surprise.ideas-list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Keep a list of things my partner loves
+      ru:
+        summary: Вести список того, что любит партнёр
+      es:
+        summary: Llevar una lista de lo que le encanta a mi pareja
+  - id: love.surprise.small-surprise
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan a small surprise
+      ru:
+        summary: Подготовить небольшой сюрприз
+      es:
+        summary: Preparar una pequeña sorpresa
+  - id: love.surprise.favourite-meal
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Cook my partner's favourite meal
+      ru:
+        summary: Приготовить любимое блюдо партнёра
+      es:
+        summary: Cocinar el plato favorito de mi pareja
+  - id: love.surprise.monthly-surprise
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Monthly surprise for my partner
+      ru:
+        summary: Ежемесячный сюрприз для партнёра
+      es:
+        summary: Sorpresa mensual para mi pareja
+  - id: love.surprise.weekend-away
+    target_level: max
+    repeat_rule: yearly
+    i18n:
+      en:
+        summary: Book a surprise weekend away
+      ru:
+        summary: Забронировать выходные-сюрприз
+      es:
+        summary: Reservar un fin de semana sorpresa
+- id: love.love-languages
+  value_keys:
+  - love
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Learn how my partner feels loved
+      min: Ask what makes them feel loved
+      mid: Do one thing in their way each week
+      max: Talk about it monthly
+    ru:
+      title: Узнать, как партнёр чувствует любовь
+      min: Спросить, что помогает ему чувствовать себя любимым
+      mid: Раз в неделю делать что-то на его языке любви
+      max: Обсуждать это раз в месяц
+    es:
+      title: Aprender cómo se siente querida mi pareja
+      min: Preguntarle qué le hace sentirse querida
+      mid: Hacer cada semana algo a su manera
+      max: Hablarlo cada mes
+  actions:
+  - id: love.love-languages.ask
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask my partner what makes them feel loved
+      ru:
+        summary: Спросить партнёра, что помогает ему чувствовать себя любимым
+      es:
+        summary: Preguntar a mi pareja qué le hace sentirse querida
+  - id: love.love-languages.share-mine
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Tell my partner what makes me feel loved
+      ru:
+        summary: Рассказать партнёру, что помогает мне чувствовать себя любимым
+      es:
+        summary: Contar a mi pareja qué me hace sentirme querido
+  - id: love.love-languages.weekly-act
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Show love the way my partner prefers
+      ru:
+        summary: Проявить любовь так, как удобно партнёру
+      es:
+        summary: Demostrar cariño como mi pareja prefiere
+  - id: love.love-languages.notice
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Notice how my partner shows love to me
+      ru:
+        summary: Заметить, как партнёр проявляет ко мне любовь
+      es:
+        summary: Fijarme en cómo mi pareja me demuestra cariño
+  - id: love.love-languages.monthly-talk
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Talk about what felt good this month
+      ru:
+        summary: Обсудить, что было приятно в этом месяце
+      es:
+        summary: Hablar de lo que nos hizo sentir bien este mes
+- id: love.self-love
+  value_keys:
+  - love
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Treat myself with kindness
+      min: Notice harsh self-talk
+      mid: Replace it with a kind sentence
+      max: A weekly hour just for me
+    ru:
+      title: Относиться к себе с добротой
+      min: Замечать резкие мысли о себе
+      mid: Заменять их добрыми словами
+      max: Час в неделю только для себя
+    es:
+      title: Tratarme con amabilidad
+      min: Notar cuando me hablo con dureza
+      mid: Cambiarlo por una frase amable
+      max: Una hora a la semana solo para mí
+  actions:
+  - id: love.self-love.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Notice one harsh thought about myself
+      ru:
+        summary: Заметить одну резкую мысль о себе
+      es:
+        summary: Notar un pensamiento duro sobre mí
+  - id: love.self-love.reframe
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Rewrite it as I'd say it to a friend
+      ru:
+        summary: Переформулировать её так, как сказал бы другу
+      es:
+        summary: Reescribirlo como se lo diría a un amigo
+  - id: love.self-love.three-good
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write three things I did well today
+      ru:
+        summary: Записать три вещи, которые сегодня получились
+      es:
+        summary: Escribir tres cosas que hice bien hoy
+  - id: love.self-love.me-time
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour doing something just for me
+      ru:
+        summary: Час заниматься чем-то только для себя
+      es:
+        summary: Dedicar una hora a algo solo para mí
+  - id: love.self-love.rest
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Rest without guilt for one evening
+      ru:
+        summary: Отдохнуть один вечер без чувства вины
+      es:
+        summary: Descansar una tarde sin culpa
+- id: love.shared-hobby
+  value_keys:
+  - love
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Share a hobby with my partner
+      min: Try one new activity together
+      mid: Do it every month
+      max: Do it every week
+    ru:
+      title: Завести общее хобби с партнёром
+      min: Попробовать вместе новое занятие
+      mid: Заниматься раз в месяц
+      max: Заниматься каждую неделю
+    es:
+      title: Compartir un hobby con mi pareja
+      min: Probar juntos una actividad nueva
+      mid: Hacerla cada mes
+      max: Hacerla cada semana
+  actions:
+  - id: love.shared-hobby.list-ideas
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List activities we'd both enjoy
+      ru:
+        summary: Составить список занятий, которые нравятся обоим
+      es:
+        summary: Hacer una lista de actividades que nos gusten a los dos
+  - id: love.shared-hobby.try
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Try a new activity together
+      ru:
+        summary: Попробовать вместе новое занятие
+      es:
+        summary: Probar juntos una actividad nueva
+  - id: love.shared-hobby.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Monthly hobby session together
+      ru:
+        summary: Совместное хобби раз в месяц
+      es:
+        summary: Sesión mensual de nuestro hobby
+  - id: love.shared-hobby.class
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Sign up for a class together
+      ru:
+        summary: Записаться вместе на занятия
+      es:
+        summary: Apuntarnos juntos a una clase
+  - id: love.shared-hobby.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Weekly hobby session together
+      ru:
+        summary: Совместное хобби каждую неделю
+      es:
+        summary: Sesión semanal de nuestro hobby
+- id: love.open-heart
+  value_keys:
+  - love
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Express my feelings openly
+      min: Name one feeling a day
+      mid: Share one feeling with a loved one each week
+      max: Have a deep talk every month
+    ru:
+      title: Открыто выражать чувства
+      min: Называть одно чувство в день
+      mid: Раз в неделю делиться чувством с близким
+      max: Раз в месяц говорить по душам
+    es:
+      title: Expresar mis sentimientos abiertamente
+      min: Nombrar un sentimiento al día
+      mid: Compartir un sentimiento con un ser querido cada semana
+      max: Tener una charla profunda cada mes
+  actions:
+  - id: love.open-heart.name-feeling
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Name what I'm feeling right now
+      ru:
+        summary: Назвать, что я сейчас чувствую
+      es:
+        summary: Ponerle nombre a lo que siento ahora
+  - id: love.open-heart.journal
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write one line about my feelings
+      ru:
+        summary: Записать строчку о своих чувствах
+      es:
+        summary: Escribir una línea sobre lo que siento
+  - id: love.open-heart.share-weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share a feeling with someone I love
+      ru:
+        summary: Поделиться чувством с близким человеком
+      es:
+        summary: Compartir un sentimiento con alguien a quien quiero
+  - id: love.open-heart.say-love
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Say "I love you" and mean it
+      ru:
+        summary: Сказать «я тебя люблю» от души
+      es:
+        summary: Decir «te quiero» de corazón
+  - id: love.open-heart.deep-talk
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Have a deep conversation
+      ru:
+        summary: Поговорить по душам
+      es:
+        summary: Tener una conversación profunda
