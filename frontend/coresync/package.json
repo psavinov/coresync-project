@@ -47,7 +47,10 @@
     "e2e:up": "node e2e/stack.mjs up",
     "e2e:down": "node e2e/stack.mjs down",
     "e2e:reset": "node e2e/stack.mjs reset",
-    "e2e:report": "playwright show-report e2e/.report"
+    "e2e:report": "playwright show-report e2e/.report",
+    "test:layout": "playwright test -c playwright.visual.config.js layout",
+    "test:visual": "playwright test -c playwright.visual.config.js screens",
+    "test:visual:update": "playwright test -c playwright.visual.config.js screens --update-snapshots"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

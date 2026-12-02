@@ -17,7 +17,8 @@ export const NAMESPACES = ['common', 'auth', 'canvas', 'report', 'settings', 'la
 export const LANG_KEY = 'coresync.lang';
 // I-01.18: the pseudo-locale exists only in `npm start` (never in tests or production builds).
 export const PSEUDO_LANGUAGE = 'en-XA';
-export const PSEUDO_ENABLED = import.meta.env.DEV && import.meta.env.MODE !== 'test';
+// Dev server, or a build made with VITE_PSEUDO=1 (the visual/layout suite, I-01.19/20); never in unit tests.
+export const PSEUDO_ENABLED = (import.meta.env.DEV || import.meta.env.VITE_PSEUDO === '1') && import.meta.env.MODE !== 'test';
 export const SELECTABLE_LANGUAGES = PSEUDO_ENABLED ? [...LANGUAGES, PSEUDO_LANGUAGE] : LANGUAGES;
 
 const supported = (lang) => {

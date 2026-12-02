@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from './feedback/FeedbackProvider';
-import { LANGUAGES, setLanguage } from '../i18n';
+import i18n, { LANGUAGES, PSEUDO_ENABLED, PSEUDO_LANGUAGE, setLanguage } from '../i18n';
 
 export const LANGUAGE_PATCH_DEBOUNCE_MS = 500;
 
@@ -22,6 +22,8 @@ export function useLanguageSync() {
   profileRef.current = profile;
 
   useEffect(() => {
+    // The pseudo-locale is a device-only dev choice: the account language doesn't override it.
+    if (PSEUDO_ENABLED && i18n.language === PSEUDO_LANGUAGE) return;
     if (accountLanguage && !pending.current) setLanguage(accountLanguage);
   }, [accountLanguage, profile?._id]);
 
@@ -29,7 +31,7 @@ export function useLanguageSync() {
 
   return useCallback((lang) => {
     const current = profileRef.current;
-    if (!current?.token || !updateProfile) return;
+    if (!current?.token || !updateProfile || lang === PSEUDO_LANGUAGE) return;
     pending.current = true;
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {

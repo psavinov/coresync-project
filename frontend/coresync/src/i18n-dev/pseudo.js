@@ -17,7 +17,8 @@ export function pseudoLocalize(text) {
   if (typeof text !== 'string' || !text) return text;
   const body = text.split(PROTECTED).map((part, i) => (i % 2 ? part : part.replace(/[A-Za-z]/g, (ch) => ACCENTS[ch] || ch))).join('');
   const visible = text.replace(new RegExp(PROTECTED.source, 'g'), '').length;
-  const pad = '~'.repeat(Math.max(1, Math.round(visible * 0.4)));
+  // +40 % as word-sized chunks: real translations get longer by more words, not by one unbreakable run.
+  const pad = '~'.repeat(Math.max(1, Math.round(visible * 0.4))).match(/~{1,8}/g).join(' ');
   return `[${body} ${pad}]`;
 }
 

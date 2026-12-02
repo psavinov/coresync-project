@@ -1,0 +1,44 @@
+// Layout + visual suite per locale (I-01.19, I-01.20). Same isolated compose stack as `npm run e2e`, but the SPA is
+// built with VITE_PSEUDO=1 so the pseudo-locale en-XA can be chosen. One project per language × viewport.
+//   npm run test:layout          overflow check at 375 px (en-XA, ru, es)
+//   npm run test:visual          screenshot comparison (en, ru, es × 375, 1280)
+//   npm run test:visual:update   accept intentional changes (rewrites e2e/visual/__screenshots__)
+import { defineConfig, devices } from '@playwright/test';
+import { E2E } from './e2e/config.js';
+
+const LANGS = ['en', 'ru', 'es', 'en-XA'];
+const WIDTHS = { 375: { width: 375, height: 812 }, 1280: { width: 1280, height: 900 } };
+
+export default defineConfig({
+  testDir: './e2e/visual',
+  outputDir: './e2e/.results-visual',
+  snapshotPathTemplate: '{testDir}/__screenshots__/{projectName}/{arg}{ext}',
+  globalSetup: './e2e/global-setup.js',
+  fullyParallel: true,
+  retries: 0,
+  workers: process.env.E2E_WORKERS ? Number(process.env.E2E_WORKERS) : 4,
+  timeout: 120_000,
+  expect: { timeout: 10_000, toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled', caret: 'hide' } },
+  reporter: [['list'], ['html', { outputFolder: './e2e/.report-visual', open: 'never' }]],
+  use: {
+    baseURL: E2E.app,
+    locale: 'en-GB',
+    timezoneId: 'Europe/Madrid',
+    serviceWorkers: 'block',
+    reducedMotion: 'reduce',
+    trace: 'retain-on-failure',
+  },
+  projects: LANGS.flatMap((lang) => Object.entries(WIDTHS).map(([w, viewport]) => ({
+    name: `${lang}-${w}`,
+    metadata: { lang, width: Number(w) },
+    use: { ...devices['Desktop Chrome'], viewport, isMobile: false, hasTouch: Number(w) < 768 },
+  }))),
+  webServer: {
+    command: `npx vite build --outDir e2e/.build-visual --emptyOutDir --logLevel warn && npx vite preview --outDir e2e/.build-visual --port ${E2E.appPort} --strictPort`,
+    url: E2E.app,
+    env: { REACT_APP_CORESYNC_SERVER: E2E.api, REACT_APP_EVENTS_SERVER: E2E.events, REACT_APP_GOOGLE_CLIENT_ID: '',
+      VITE_RELEASE: 'e2e', VITE_PSEUDO: '1' },
+    reuseExistingServer: false,
+    timeout: 120_000,
+  },
+});

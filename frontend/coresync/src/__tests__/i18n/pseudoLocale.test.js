@@ -40,3 +40,9 @@ describe('pseudo-locale en-XA (I-01.18)', () => {
     rmSync(dir, { recursive: true, force: true });
   });
 });
+
+test('long strings get breakable padding (I-01.19): no run of more than 8 tildes', () => {
+  const out = pseudoLocalize('word '.repeat(60).trim());
+  expect(out).not.toMatch(/~{9}/);
+  expect((out.match(/~/g) || []).length).toBe(Math.round(299 * 0.4));
+});
