@@ -13,8 +13,9 @@ export const SEARCH_DEBOUNCE_MS = 250;
  * Each category is a labelled group of toggle buttons (`aria-pressed`): Tab moves between chips, Space/Enter
  * picks one. Hovering or focusing a chip shows its description in a polite live region. Values the user already
  * has are marked and can't be picked twice. `onSelect(entry)` gets `{ template_key, title, description, … }`.
+ * `selectedKeys` marks several picks at once (the onboarding wizard, I-04.17).
  */
-export default function ValueCatalogue({ inputId, selectedKey, onSelect, ownedKeys = [], ownedTitles = [], inputProps = {} }) {
+export default function ValueCatalogue({ inputId, selectedKey, selectedKeys = [], onSelect, ownedKeys = [], ownedTitles = [], inputProps = {} }) {
   const { t, i18n } = useTranslation('canvas');
   const lang = activeLanguage();
   const [query, setQuery] = useState('');
@@ -60,7 +61,7 @@ export default function ValueCatalogue({ inputId, selectedKey, onSelect, ownedKe
             <div className={styles.catalogueChips}>
               {entries.map((entry) => {
                 const taken = isOwned(entry);
-                const selected = entry.template_key === selectedKey;
+                const selected = entry.template_key === selectedKey || selectedKeys.includes(entry.template_key);
                 return (
                   <button key={entry.template_key} type="button" className={styles.catalogueChip}
                     aria-pressed={selected} disabled={taken} title={entry.description}

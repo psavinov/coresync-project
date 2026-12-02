@@ -1,3 +1,4 @@
+import json
 from analytics import track
 from util import reminder_schedule
 from util.profiles import ensure_profile
@@ -24,7 +25,7 @@ from util.email_domains import is_disposable
 from auth.email_change import request_email_change
 from auth.verification import send_verification_email
 from auth.security_alerts import remember_device
-from auth.auth_controller import user_json_with_flags
+from auth.auth_controller import onboarding_json, user_json_with_flags
 from auth.consents import record_consent, record_signup_consents
 from util.rate_limit import rate_limit
 from util.bot_protection import FAILURE_MESSAGE, check_human
@@ -179,6 +180,40 @@ def delete_user(user_id):
     revoke_all_sessions(user_id)
 
     return User(**removed).to_json()
+
+
+ONBOARDING_STATUSES = ("in_progress", "done", "skipped")
+ONBOARDING_LAST_STEP = 5
+ONBOARDING_MAX_IDS = 10
+
+
+def _id_list(value):
+    return isinstance(value, list) and len(value) <= ONBOARDING_MAX_IDS and all(
+        isinstance(item, str) and 0 < len(item) <= 64 for item in value)
+
+
+@bp.route("/users/<user_id>/onboarding", methods=["PUT"])
+@bp.route("/api/v1/users/<user_id>/onboarding", methods=["PUT"])
+@returns_json
+@token_required
+def save_onboarding(user_id):
+    """I-04.17: where the first-login wizard is (`step`), so it resumes after a reload, and whether it was finished
+    or skipped. `value_ids` / `goal_ids` are the items the wizard created, for the later steps."""
+    body = json_body()
+    status, step = body.get("status"), body.get("step", 0)
+    if status not in ONBOARDING_STATUSES:
+        return error(400, f"status must be one of: {', '.join(ONBOARDING_STATUSES)}.", code="BAD_REQUEST")
+    if not isinstance(step, int) or isinstance(step, bool) or not 0 <= step <= ONBOARDING_LAST_STEP:
+        return error(400, f"step must be a whole number from 0 to {ONBOARDING_LAST_STEP}.", code="BAD_REQUEST")
+    ids = {key: body.get(key, []) for key in ("value_ids", "goal_ids")}
+    if not all(_id_list(v) for v in ids.values()):
+        return error(400, f"value_ids and goal_ids must be lists of at most {ONBOARDING_MAX_IDS} ids.", code="BAD_REQUEST")
+    now = utcnow()
+    state = {"status": status, "step": step, **ids, "updated_at": now}
+    if status != "in_progress":
+        state["finished_at"] = now
+    get_db().users.update_one({"_id": user_id}, {"$set": {"onboarding": state}})
+    return json.dumps({"onboarding": onboarding_json(state)})
 
 
 @bp.route("/users/<user_id>/export", methods=["GET"])

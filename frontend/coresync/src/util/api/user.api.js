@@ -99,3 +99,8 @@ export function consentAPICall(id, token, kind, granted, source, successCallback
 export function exportDataAPICall(id, token, successCallback, errorCallback) {
   return withCallbacks(request('GET', `/users/${id}/export`, { token, blob: true }), successCallback, errorCallback);
 }
+
+/** First-login wizard progress (I-04.17): `{ status: 'in_progress' | 'done' | 'skipped', step, value_ids, goal_ids }`. */
+export function saveOnboardingAPICall(id, token, state, successCallback, errorCallback) {
+  return withCallbacks(request('PUT', `/users/${id}/onboarding`, { token, body: state }), successCallback, errorCallback);
+}

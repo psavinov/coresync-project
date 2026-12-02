@@ -26,7 +26,10 @@ test('sign up, confirm the email from Mailpit, banner goes away', async ({ page 
   await page.goto(firstLink(mail.text, '/verify-email'));
   await expect(page.getByText('Thanks! Your email address is confirmed.')).toBeVisible();
 
+  // A brand-new account meets the setup wizard first (I-04.17); skipping it lands on Today.
   await page.goto('/app');
+  await expect(page).toHaveURL(/\/app\/welcome$/);
+  await page.getByRole('button', { name: 'Skip setup' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
   await expect(banner).toHaveCount(0);
 });

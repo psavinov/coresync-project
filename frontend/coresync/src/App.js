@@ -85,6 +85,7 @@ export function AppShell() {
               <Route path="/app/report/history" element={app(canvas)} />
               <Route path="/app/review" element={app(canvas)} />
               <Route path="/app/map" element={app(canvas)} />
+              <Route path="/app/welcome" element={app(canvas)} />
               <Route path="/settings/*" element={app(<CanvasRoute settings />)} />
               <Route path="/accessibility" element={<Accessibility />} />
               <Route path="*" element={<NotFound />} />

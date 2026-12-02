@@ -296,5 +296,54 @@
       "combobox_help_one": "Hay {{count}} sugerencia: escribe o pulsa la flecha abajo.",
       "combobox_help_other": "Hay {{count}} sugerencias: escribe o pulsa la flecha abajo."
     }
+  },
+  "onboarding": {
+    "progress": "Progreso de la configuración",
+    "step_of": "Paso {{n}} de {{total}}:",
+    "steps": {
+      "intro": "Bienvenida",
+      "values": "Valores",
+      "importance": "Importancia",
+      "goals": "Metas",
+      "actions": "Acciones"
+    },
+    "intro": {
+      "title": "Te damos la bienvenida a CoreSync",
+      "body": "En unos tres minutos elegirás lo que más te importa, una meta para cada valor y un primer paso. Podrás cambiarlo todo después."
+    },
+    "values": {
+      "title": "¿Qué es lo que más te importa?",
+      "body": "Elige de {{min}} a {{max}} valores. Puedes añadir más después.",
+      "count_one": "{{count}} elegido ({{min}}–{{max}})",
+      "count_other": "{{count}} elegidos ({{min}}–{{max}})",
+      "too_few": "Elige al menos {{min}} valores.",
+      "too_many": "Por ahora puedes elegir hasta {{max}} valores.",
+      "search": "Buscar valores"
+    },
+    "importance": {
+      "title": "¿Qué importancia tiene cada uno?",
+      "body": "1 es poca, 5 es mucha. Decide qué va primero.",
+      "label": "Importancia de {{value}}: {{weight}}"
+    },
+    "goals": {
+      "title": "Elige una meta para cada valor",
+      "body": "Empieza con una meta por valor. Puedes editarla o añadir más cuando quieras.",
+      "own": "Mi propia meta",
+      "own_label": "Tu meta para {{value}}",
+      "none": "Ahora no"
+    },
+    "actions": {
+      "title": "Elige tus primeros pasos",
+      "body": "Se convertirán en acciones en tu página Hoy.",
+      "none": "Aún no hay acciones preparadas para esta meta. Añade las tuyas desde la página de la meta.",
+      "no_goals": "Aún no hay metas: puedes añadirlas, y sus acciones, desde la página Valores."
+    },
+    "start": "Empezar",
+    "next": "Siguiente",
+    "finish": "Terminar",
+    "skip": "Saltar la configuración",
+    "loading": "Cargando…",
+    "failed": "Algo salió mal. Inténtalo de nuevo.",
+    "celebrate": "¡Todo listo! Esta es tu página Hoy."
   }
 }

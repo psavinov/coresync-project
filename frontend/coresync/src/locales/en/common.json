@@ -38,7 +38,8 @@
   "page_title": {
     "pattern": "{{page}} – CoreSync",
     "not_found": "Page not found",
-    "accessibility": "Accessibility"
+    "accessibility": "Accessibility",
+    "welcome": "Welcome"
   },
   "not_found": {
     "title": "Page not found",

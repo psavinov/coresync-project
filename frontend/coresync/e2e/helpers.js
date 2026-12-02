@@ -43,8 +43,11 @@ export async function solveAltcha() {
   return payload;
 }
 
-/** A signed-up (unverified) user: { id, token, email, password, name }. */
-export async function createUser({ name = 'E2E User', language = 'en', theme, tag } = {}) {
+/**
+ * A signed-up (unverified) user: { id, token, email, password, name }. The first-login wizard (I-04.17) is marked
+ * skipped so journeys start on Today; pass `onboarding: null` to meet it.
+ */
+export async function createUser({ name = 'E2E User', language = 'en', theme, tag, onboarding = 'skipped' } = {}) {
   const email = uniqueEmail(tag);
   const user = await api('POST', '/users', {
     body: {
@@ -52,6 +55,9 @@ export async function createUser({ name = 'E2E User', language = 'en', theme, ta
       date_of_birth: '1990-01-01T00:00:00', language, ...(theme ? { theme } : {}), altcha: await solveAltcha(),
     },
   });
+  if (onboarding) {
+    await api('PUT', `/users/${user._id}/onboarding`, { token: user.token, body: { status: onboarding, step: 0 } });
+  }
   return { id: user._id, token: user.token, email, password: PASSWORD, name };
 }
 

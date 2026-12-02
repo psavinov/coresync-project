@@ -49,6 +49,13 @@ def session_response(user_doc, session=None):
     return user_json_with_flags(user, user_doc)
 
 
+def onboarding_json(state):
+    """The first-login wizard state as the app sees it (dates as ISO strings), or None before it ever started."""
+    if not isinstance(state, dict):
+        return None
+    return {k: (v.isoformat() if hasattr(v, "isoformat") else v) for k, v in state.items()}
+
+
 def user_json_with_flags(user, user_doc):
     """User JSON plus `consent_required`: legal documents whose new version the user must
     accept (I-13.10). Every login, refresh, sign-up and profile update carries it, so a
@@ -63,6 +70,7 @@ def user_json_with_flags(user, user_doc):
     data["email_status"] = user_doc.get("email_status") if user_doc.get("email_status") in (
         "undeliverable", "unverified_fix") else None
     data["pending_email"] = user_doc.get("pending_email")   # B-018: waiting for the confirmation link
+    data["onboarding"] = onboarding_json(user_doc.get("onboarding"))   # I-04.17: first-login wizard
     return json.dumps(data)
 
 

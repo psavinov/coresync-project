@@ -289,5 +289,54 @@
       "combobox_help_one": "There is {{count}} suggestion: type, or press the down arrow.",
       "combobox_help_other": "There are {{count}} suggestions: type, or press the down arrow."
     }
+  },
+  "onboarding": {
+    "progress": "Setup progress",
+    "step_of": "Step {{n}} of {{total}}:",
+    "steps": {
+      "intro": "Welcome",
+      "values": "Values",
+      "importance": "Importance",
+      "goals": "Goals",
+      "actions": "Actions"
+    },
+    "intro": {
+      "title": "Welcome to CoreSync",
+      "body": "In about three minutes you'll pick what matters most to you, set a goal for each and choose a first step. You can change everything later."
+    },
+    "values": {
+      "title": "What matters most to you?",
+      "body": "Pick {{min}} to {{max}} values. You can add more later.",
+      "count_one": "{{count}} picked ({{min}}–{{max}})",
+      "count_other": "{{count}} picked ({{min}}–{{max}})",
+      "too_few": "Pick at least {{min}} values.",
+      "too_many": "You can pick up to {{max}} values for now.",
+      "search": "Search values"
+    },
+    "importance": {
+      "title": "How important is each one?",
+      "body": "1 means a little, 5 means a lot. It decides what comes first.",
+      "label": "Importance of {{value}}: {{weight}}"
+    },
+    "goals": {
+      "title": "Pick a goal for each value",
+      "body": "Start with one goal per value. You can edit it, or add more, any time.",
+      "own": "My own goal",
+      "own_label": "Your goal for {{value}}",
+      "none": "Not now"
+    },
+    "actions": {
+      "title": "Choose your first steps",
+      "body": "These become actions on your Today page.",
+      "none": "No ready-made actions for this goal yet. Add your own from the goal page.",
+      "no_goals": "No goals yet: you can add them, and their actions, from the Values page."
+    },
+    "start": "Let's start",
+    "next": "Next",
+    "finish": "Finish",
+    "skip": "Skip setup",
+    "loading": "Loading…",
+    "failed": "Something went wrong. Please try again.",
+    "celebrate": "You're all set! Here's your Today page."
   }
 }

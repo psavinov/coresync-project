@@ -65,6 +65,7 @@ function CanvasShell({ settings = false }) {
         reportHistory={pathname === '/app/report/history'}
         review={pathname === '/app/review'}
         map={pathname === '/app/map'}
+        welcome={routeKey(pathname) === 'welcome'}
         addRequest={addRequest}
         grid={routeKey(pathname) === 'values'}
         tree={routeKey(pathname) === 'value'}

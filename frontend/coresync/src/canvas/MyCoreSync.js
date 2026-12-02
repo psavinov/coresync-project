@@ -11,6 +11,8 @@ import ReportPage from "../report/ReportPage";
 import ReportHistory from "../report/ReportHistory";
 import ReviewPage from "../report/ReviewPage";
 import MapView from "./MapView";
+import OnboardingWizard, { needsOnboarding } from "./OnboardingWizard";
+import { useNavigate } from 'react-router-dom';
 import Alert from 'react-bootstrap/Alert';
 import Icon from '../components/common/Icon';
 import Skeleton from '../components/common/Skeleton';
@@ -35,6 +37,7 @@ export function catalogueEntryFor(value, catalogue) {
  */
 const MyCoreSync = memo(function MyCoreSync({
   routeValueId, routeGoalId, reportOpen, reportHistory = false, review = false, map = false, addRequest, grid = false, tree = false, today = false, onAdd,
+  welcome = false,
 }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
@@ -74,6 +77,11 @@ const MyCoreSync = memo(function MyCoreSync({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [addRequest]);
 
+  // I-04.17: a first login (no values, wizard never seen) or an unfinished wizard opens /app/welcome instead of Today.
+  const navigate = useNavigate();
+  const startWizard = today && needsOnboarding(profile, values, loaded.values);
+  useEffect(() => { if (startWizard) navigate('/app/welcome', { replace: true }); }, [startWizard, navigate]);
+
   const reloadGoals = useCallback(() => getGoals(userId, token, () => {}, () => {}), [getGoals, userId, token]);
   const closeAdding = useCallback((open) => { if (!open) setAdding(null); }, []);
 
@@ -105,7 +113,12 @@ const MyCoreSync = memo(function MyCoreSync({
             onAddValue={() => onAdd && onAdd('value')} />
         )}
 
-        {!routedValueId && today && loaded.values && loaded.goals && (
+        {welcome && (
+          <OnboardingWizard values={values} goals={goals} loaded={loaded.values && loaded.goals}
+            addValue={addValue} updateValue={updateValue} addGoal={addGoal} addActions={addActions} />
+        )}
+
+        {!routedValueId && today && !startWizard && loaded.values && loaded.goals && (
           <TodayView values={values} goals={goals} onAddValue={() => onAdd && onAdd('value')} />
         )}
 
