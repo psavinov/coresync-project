@@ -7,6 +7,7 @@ limiter is used (fine for a single process, e.g. `python main.py`).
 If Redis is unreachable the request is allowed (fail open) and a warning is
 logged, so a cache outage never locks everyone out.
 """
+import hashlib
 import logging
 import threading
 import time
@@ -45,6 +46,23 @@ class RateLimiter:
                     del self._hits[stale]
             return 0
 
+    def blocked(self, key, limit, window):
+        """Seconds until a slot frees up if `key` already has `limit` hits, else 0. Records nothing."""
+        now = self._clock()
+        with self._lock:
+            hits = self._hits.get(key)
+            if not hits:
+                return 0
+            while hits and hits[0] <= now - window:
+                hits.popleft()
+            if len(hits) >= limit:
+                return max(1, int(window - (now - hits[0])) + 1)
+            return 0
+
+    def reset(self, key):
+        with self._lock:
+            self._hits.pop(key, None)
+
 
 class RedisRateLimiter:
     """Same interface as RateLimiter; one sorted set per key, scored by hit time."""
@@ -55,9 +73,12 @@ class RedisRateLimiter:
         self._redis = redis_client
         self._clock = clock
 
+    def _name(self, key):
+        return self.PREFIX + ":".join(str(part) for part in key)
+
     def hit(self, key, limit, window):
         now = self._clock()
-        name = self.PREFIX + ":".join(str(part) for part in key)
+        name = self._name(key)
         member = f"{now:.6f}:{uuid.uuid4().hex[:8]}"
         try:
             pipe = self._redis.pipeline()
@@ -79,6 +100,29 @@ class RedisRateLimiter:
         oldest_score = oldest[0][1] if oldest else now
         return max(1, int(window - (now - oldest_score)) + 1)
 
+    def blocked(self, key, limit, window):
+        now = self._clock()
+        name = self._name(key)
+        try:
+            pipe = self._redis.pipeline()
+            pipe.zremrangebyscore(name, "-inf", now - window)
+            pipe.zcard(name)
+            pipe.zrange(name, 0, 0, withscores=True)
+            _, count, oldest = pipe.execute()
+        except Exception as exc:  # fail open on cache outages
+            log.warning("Rate limiter unavailable (%s); allowing request.", exc.__class__.__name__)
+            return 0
+        if count < limit:
+            return 0
+        oldest_score = oldest[0][1] if oldest else now
+        return max(1, int(window - (now - oldest_score)) + 1)
+
+    def reset(self, key):
+        try:
+            self._redis.delete(self._name(key))
+        except Exception as exc:
+            log.warning("Rate limiter unavailable (%s); not reset.", exc.__class__.__name__)
+
 
 def init_rate_limiter(app):
     from util.redis_client import get_redis
@@ -86,18 +130,56 @@ def init_rate_limiter(app):
     app.extensions[EXTENSION_KEY] = RedisRateLimiter(client) if client is not None else RateLimiter()
 
 
+def too_many_requests(retry_after):
+    body, status = error(429, "Too many requests, please try again later.", code="RATE_LIMITED")
+    return Response(body, status, content_type="application/json; charset=utf-8",
+                    headers={"Retry-After": str(retry_after)})
+
+
+def _active_limiter():
+    limiter = current_app.extensions.get(EXTENSION_KEY)
+    if limiter is not None and current_app.config.get("RATELIMIT_ENABLED", True):
+        return limiter
+    return None
+
+
+class FailureThrottle:
+    """Counts failures per subject (e.g. one account), whatever the client IP (B-019).
+
+    `check()` before doing the work, `failed()` when it fails, `succeeded()` to clear.
+    The subject is hashed so raw emails never end up in Redis keys."""
+
+    def __init__(self, scope, limit, per_seconds):
+        self.scope, self.limit, self.per_seconds = scope, limit, per_seconds
+
+    def _key(self, subject):
+        return (self.scope, hashlib.sha256(subject.encode("utf-8")).hexdigest())
+
+    def check(self, subject):
+        limiter = _active_limiter()
+        return limiter.blocked(self._key(subject), self.limit, self.per_seconds) if limiter else 0
+
+    def failed(self, subject):
+        limiter = _active_limiter()
+        if limiter:
+            limiter.hit(self._key(subject), self.limit, self.per_seconds)
+
+    def succeeded(self, subject):
+        limiter = _active_limiter()
+        if limiter:
+            limiter.reset(self._key(subject))
+
+
 def rate_limit(limit, per_seconds, scope):
     """Allow `limit` requests per `per_seconds` per client IP for this endpoint."""
     def decorator(f):
         @wraps(f)
         def wrapped(*args, **kwargs):
-            limiter = current_app.extensions.get(EXTENSION_KEY)
-            if limiter is not None and current_app.config.get("RATELIMIT_ENABLED", True):
+            limiter = _active_limiter()
+            if limiter is not None:
                 retry_after = limiter.hit((scope, request.remote_addr), limit, per_seconds)
                 if retry_after:
-                    body, status = error(429, "Too many requests, please try again later.", code="RATE_LIMITED")
-                    return Response(body, status, content_type="application/json; charset=utf-8",
-                                    headers={"Retry-After": str(retry_after)})
+                    return too_many_requests(retry_after)
             return f(*args, **kwargs)
         return wrapped
     return decorator

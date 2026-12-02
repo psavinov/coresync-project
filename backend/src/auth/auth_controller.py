@@ -19,8 +19,8 @@ from decorator.returns_json import returns_json
 from util.age import age_range_for
 from util.bot_protection import new_challenge
 from util.http import error, json_body
-from util.rate_limit import rate_limit
-from util.users import find_user_by_email
+from util.rate_limit import FailureThrottle, rate_limit
+from util.users import find_user_by_email, normalize_email
 
 log = logging.getLogger(__name__)
 
@@ -30,6 +30,9 @@ GRAPH_API = "https://graph.facebook.com"
 HTTP_TIMEOUT = 5
 # Compared against when the email is unknown so response timing doesn't reveal which emails exist.
 _DUMMY_HASH = bcrypt.hashpw(b"timing-equaliser", bcrypt.gensalt()).decode()
+# B-019: failed logins per account across all IPs (the per-IP limit is on the route). Known and
+# unknown emails are counted alike, so a 429 reveals nothing about which accounts exist.
+LOGIN_ACCOUNT_THROTTLE = FailureThrottle("login_account", limit=20, per_seconds=15 * 60)
 
 
 def session_response(user_doc, session=None):
@@ -82,11 +85,20 @@ def login():
     if len(credentials.password.encode("utf-8")) > 72:  # bcrypt refuses longer input
         return error(401, "Invalid credentials.", code="INVALID_CREDENTIALS")
 
+    account = normalize_email(credentials.username)
+    retry_after = LOGIN_ACCOUNT_THROTTLE.check(account)
+    if retry_after:   # same body as the per-IP limit
+        body, status = error(429, "Too many requests, please try again later.", code="RATE_LIMITED")
+        return body, status, {"Retry-After": str(retry_after)}
+
     user = find_user_by_email(credentials.username)
     hashed = (user or {}).get("password")
     password_ok = bcrypt.checkpw(credentials.password.encode("utf-8"), (hashed or _DUMMY_HASH).encode("utf-8"))
     if user is None or not hashed or not password_ok:
+        LOGIN_ACCOUNT_THROTTLE.failed(account)
         return error(401, "Invalid credentials.", code="INVALID_CREDENTIALS")
+
+    LOGIN_ACCOUNT_THROTTLE.succeeded(account)
 
     track("user_logged_in", {"method": "password"}, user_id=user["_id"], locale=user.get("language"))
     return session_response(user)

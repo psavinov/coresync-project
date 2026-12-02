@@ -511,3 +511,72 @@ def test_multiline_text_keeps_newlines_but_not_nul():
     assert TypeAdapter(LongText).validate_python("line 1\nline 2\ttab") == "line 1\nline 2\ttab"
     with pytest.raises(ValidationError):
         TypeAdapter(LongText).validate_python("a\u0000b")
+
+
+# ------------------------------------------------ B-019: per-account login throttle
+
+def _basic(email, password):
+    import base64
+    return {"Authorization": "Basic " + base64.b64encode(f"{email}:{password}".encode()).decode()}
+
+
+def _login_from(c, ip, email="user@example.com", password="wrong"):
+    return c.post("/auth/login", headers=_basic(email, password), environ_base={"REMOTE_ADDR": ip})
+
+
+@pytest.mark.parametrize("redis_backed", [False, True])
+def test_failed_logins_for_one_account_are_limited_across_ips(db, monkeypatch, redis_backed):
+    import auth.auth_controller as ac
+    from util.rate_limit import FailureThrottle
+    monkeypatch.setattr(ac, "LOGIN_ACCOUNT_THROTTLE", FailureThrottle("login_account", limit=3, per_seconds=900))
+    config = {"RATELIMIT_ENABLED": True, "TESTING": True}
+    if redis_backed:
+        import fakeredis
+        import redis
+        monkeypatch.setattr(redis.Redis, "from_url", staticmethod(lambda *a, **k: fakeredis.FakeRedis()))
+        config["redis_url"] = "redis://example:6379/0"
+    insert_user(db, password="Correct-horse-1")
+    c = create_app(config).test_client()
+
+    assert [_login_from(c, f"10.0.0.{i}").status_code for i in range(3)] == [401] * 3
+    blocked = _login_from(c, "10.0.0.99", email="  USER@example.com ")
+    assert blocked.status_code == 429 and body(blocked)["code"] == "RATE_LIMITED"
+    assert int(blocked.headers["Retry-After"]) >= 1
+    # Even the right password waits until the window passes (otherwise the brake is useless).
+    assert _login_from(c, "10.0.0.100", password="Correct-horse-1").status_code == 429
+    # Other accounts (and unknown emails) are unaffected.
+    assert _login_from(c, "10.0.0.101", email="other@example.com").status_code == 401
+
+
+def test_account_throttle_window_passes_and_success_resets(app, client, db, monkeypatch):
+    import auth.auth_controller as ac
+    from util.rate_limit import EXTENSION_KEY, FailureThrottle, RateLimiter
+    monkeypatch.setattr(ac, "LOGIN_ACCOUNT_THROTTLE", FailureThrottle("login_account", limit=2, per_seconds=900))
+    insert_user(db, password="Correct-horse-1")
+    now = [0.0]
+    monkeypatch.setitem(app.config, "RATELIMIT_ENABLED", True)
+    monkeypatch.setitem(app.extensions, EXTENSION_KEY, RateLimiter(clock=lambda: now[0]))
+    c = client
+
+    _login_from(c, "10.0.0.1")
+    assert _login_from(c, "10.0.0.2", password="Correct-horse-1").status_code == 200   # clears the count
+    _login_from(c, "10.0.0.3")
+    assert _login_from(c, "10.0.0.4").status_code == 401   # 1 failure since the success, not 2
+    assert _login_from(c, "10.0.0.5").status_code == 429
+    now[0] = 901.0
+    assert _login_from(c, "10.0.0.6", password="Correct-horse-1").status_code == 200
+
+
+def test_failure_throttle_is_off_when_rate_limiting_is_disabled(client, db):
+    insert_user(db)
+    assert all(_login_from(client, f"10.0.1.{i}").status_code == 401 for i in range(25))
+
+
+def test_rate_limiter_blocked_does_not_record():
+    limiter = RateLimiter(clock=lambda: 0.0)
+    assert limiter.blocked("k", 1, 60) == 0
+    assert limiter.blocked("k", 1, 60) == 0
+    limiter.hit("k", 1, 60)
+    assert limiter.blocked("k", 1, 60) == 61
+    limiter.reset("k")
+    assert limiter.blocked("k", 1, 60) == 0
