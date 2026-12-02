@@ -1,5 +1,5 @@
 # Value template: Enthusiasm (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: enthusiasm
   category: fun
@@ -29,4 +29,764 @@ value:
       - energía
       - ganas
       - pasión
-goals: []
+goals:
+- id: enthusiasm.morning-energy
+  value_keys:
+  - enthusiasm
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Start days with energy
+      min: Move for 5 minutes after waking
+      mid: A short morning routine
+      max: An energising routine every day
+    ru:
+      title: Начинать день с энергией
+      min: Двигаться 5 минут после пробуждения
+      mid: Короткий утренний ритуал
+      max: Бодрящий ритуал каждый день
+    es:
+      title: Empezar los días con energía
+      min: Moverme 5 minutos al despertar
+      mid: Una rutina corta por la mañana
+      max: Una rutina energizante cada día
+  actions:
+  - id: enthusiasm.morning-energy.stretch
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Stretch for five minutes after waking
+      ru:
+        summary: Потягиваться пять минут после пробуждения
+      es:
+        summary: Estirarte cinco minutos al despertar
+  - id: enthusiasm.morning-energy.water
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Drink a glass of water first thing
+      ru:
+        summary: Первым делом выпить стакан воды
+      es:
+        summary: Beber un vaso de agua nada más levantarte
+  - id: enthusiasm.morning-energy.daylight
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Get daylight within an hour of waking
+      ru:
+        summary: Побыть на дневном свете в первый час после пробуждения
+      es:
+        summary: Tomar luz natural en la primera hora tras despertar
+  - id: enthusiasm.morning-energy.upbeat-song
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Play a song that lifts you
+      ru:
+        summary: Включить песню, которая поднимает настроение
+      es:
+        summary: Poner una canción que te anime
+  - id: enthusiasm.morning-energy.full-routine
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Do a 20-minute energising routine
+      ru:
+        summary: Делать 20-минутный бодрящий ритуал
+      es:
+        summary: Hacer una rutina energizante de 20 minutos
+- id: enthusiasm.new-challenge
+  value_keys:
+  - enthusiasm
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Take on a challenge that excites me
+      min: Choose the challenge
+      mid: Train for it weekly
+      max: Complete it
+    ru:
+      title: Взяться за вдохновляющий вызов
+      min: Выбрать вызов
+      mid: Готовиться каждую неделю
+      max: Выполнить его
+    es:
+      title: Aceptar un reto que me ilusione
+      min: Elegir el reto
+      mid: Prepararme cada semana
+      max: Completarlo
+  actions:
+  - id: enthusiasm.new-challenge.brainstorm
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List challenges that make you excited
+      ru:
+        summary: Перечислить вызовы, от которых загораются глаза
+      es:
+        summary: Anotar retos que te emocionan
+  - id: enthusiasm.new-challenge.pick-date
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pick one and set a date
+      ru:
+        summary: Выбрать один и назначить дату
+      es:
+        summary: Elegir uno y fijar una fecha
+  - id: enthusiasm.new-challenge.weekly-prep
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Prepare for it every week
+      ru:
+        summary: Готовиться каждую неделю
+      es:
+        summary: Prepararte cada semana
+  - id: enthusiasm.new-challenge.tell-friends
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tell friends so they can cheer you on
+      ru:
+        summary: Рассказать друзьям, чтобы они поддержали
+      es:
+        summary: Contárselo a tus amigos para que te animen
+  - id: enthusiasm.new-challenge.complete
+    target_level: max
+    i18n:
+      en:
+        summary: Do it and celebrate
+      ru:
+        summary: Выполнить и отпраздновать
+      es:
+        summary: Hacerlo y celebrarlo
+- id: enthusiasm.energy-boosters
+  value_keys:
+  - enthusiasm
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Know what lifts my energy
+      min: Track energy for a week
+      mid: Do one booster daily
+      max: Plan my day around energy
+    ru:
+      title: Знать, что поднимает мне энергию
+      min: Неделю отслеживать энергию
+      mid: Каждый день делать одно «заряжающее» дело
+      max: Планировать день с учётом энергии
+    es:
+      title: Saber qué me da energía
+      min: Registrar mi energía una semana
+      mid: Hacer algo que me dé energía cada día
+      max: Organizar el día según mi energía
+  actions:
+  - id: enthusiasm.energy-boosters.energy-log
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 3
+    i18n:
+      en:
+        summary: Rate your energy morning, noon and evening
+      ru:
+        summary: Оценивать энергию утром, днём и вечером
+      es:
+        summary: Puntuar tu energía mañana, mediodía y noche
+  - id: enthusiasm.energy-boosters.list-boosters
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List what raised your energy
+      ru:
+        summary: Перечислить, что повышало энергию
+      es:
+        summary: Anotar lo que te subió la energía
+  - id: enthusiasm.energy-boosters.daily-booster
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Do one energy booster a day
+      ru:
+        summary: Делать одно «заряжающее» дело в день
+      es:
+        summary: Hacer cada día algo que te dé energía
+  - id: enthusiasm.energy-boosters.cut-drainer
+    target_level: mid
+    i18n:
+      en:
+        summary: Reduce one thing that drains you
+      ru:
+        summary: Уменьшить одну вещь, которая забирает силы
+      es:
+        summary: Reducir algo que te agote
+  - id: enthusiasm.energy-boosters.peak-tasks
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do hard tasks at your peak hours
+      ru:
+        summary: Делать сложное в часы пика энергии
+      es:
+        summary: Hacer las tareas difíciles en tus horas de más energía
+- id: enthusiasm.share-excitement
+  value_keys:
+  - enthusiasm
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Share my excitement with others
+      min: Tell one person about something I love
+      mid: Share weekly
+      max: Invite others to join in
+    ru:
+      title: Делиться своим воодушевлением с другими
+      min: Рассказать одному человеку о любимом деле
+      mid: Делиться каждую неделю
+      max: Приглашать других присоединиться
+    es:
+      title: Compartir mi entusiasmo con los demás
+      min: Contar a alguien algo que me encanta
+      mid: Compartirlo cada semana
+      max: Invitar a otros a unirse
+  actions:
+  - id: enthusiasm.share-excitement.tell-one
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tell a friend about something that excites you
+      ru:
+        summary: Рассказать другу о том, что вас вдохновляет
+      es:
+        summary: Contar a un amigo algo que te emociona
+  - id: enthusiasm.share-excitement.ask-them
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask a friend what excites them
+      ru:
+        summary: Спросить друга, что вдохновляет его
+      es:
+        summary: Preguntar a un amigo qué le emociona
+  - id: enthusiasm.share-excitement.weekly-share
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share one thing you're looking forward to
+      ru:
+        summary: Делиться тем, чего ждёте с нетерпением
+      es:
+        summary: Compartir algo que esperas con ganas
+  - id: enthusiasm.share-excitement.celebrate-others
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Cheer a friend's good news warmly
+      ru:
+        summary: Тепло радоваться хорошим новостям друга
+      es:
+        summary: Celebrar con ganas las buenas noticias de un amigo
+  - id: enthusiasm.share-excitement.invite-join
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Invite someone to try your passion with you
+      ru:
+        summary: Пригласить кого-то попробовать ваше увлечение
+      es:
+        summary: Invitar a alguien a probar tu pasión contigo
+- id: enthusiasm.learn-exciting
+  value_keys:
+  - enthusiasm
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn something that excites me
+      min: Pick the topic
+      mid: Weekly practice
+      max: Reach a level I'm proud of
+    ru:
+      title: Выучить то, что меня вдохновляет
+      min: Выбрать тему
+      mid: Еженедельная практика
+      max: Достичь уровня, которым горжусь
+    es:
+      title: Aprender algo que me apasione
+      min: Elegir el tema
+      mid: Práctica semanal
+      max: Llegar a un nivel del que esté orgulloso
+  actions:
+  - id: enthusiasm.learn-exciting.pick
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pick a skill you've always wanted
+      ru:
+        summary: Выбрать навык, о котором давно мечтали
+      es:
+        summary: Elegir una habilidad que siempre has querido
+  - id: enthusiasm.learn-exciting.first-lesson
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Take a first lesson or tutorial
+      ru:
+        summary: Пройти первый урок
+      es:
+        summary: Hacer una primera clase o tutorial
+  - id: enthusiasm.learn-exciting.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Practise every week
+      ru:
+        summary: Практиковаться каждую неделю
+      es:
+        summary: Practicar cada semana
+  - id: enthusiasm.learn-exciting.milestone
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Set a fun milestone to aim for
+      ru:
+        summary: Поставить интересную веху
+      es:
+        summary: Fijar un hito divertido como objetivo
+  - id: enthusiasm.learn-exciting.show
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Show what you've learned to others
+      ru:
+        summary: Показать другим, чему научились
+      es:
+        summary: Mostrar a otros lo que has aprendido
+- id: enthusiasm.positive-company
+  value_keys:
+  - enthusiasm
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Spend time with upbeat people
+      min: Notice who lifts me up
+      mid: See them more often
+      max: A weekly meet-up
+    ru:
+      title: Проводить время с жизнерадостными людьми
+      min: Замечать, кто поднимает настроение
+      mid: Видеться с ними чаще
+      max: Еженедельная встреча
+    es:
+      title: Pasar tiempo con gente animada
+      min: Notar quién me levanta el ánimo
+      mid: Verlos más a menudo
+      max: Un encuentro semanal
+  actions:
+  - id: enthusiasm.positive-company.list
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List people who leave you energised
+      ru:
+        summary: Перечислить людей, после встреч с которыми прилив сил
+      es:
+        summary: Anotar personas con las que sales con energía
+  - id: enthusiasm.positive-company.message
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Message one of them
+      ru:
+        summary: Написать одному из них
+      es:
+        summary: Escribir a una de ellas
+  - id: enthusiasm.positive-company.plan-meet
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Plan time together
+      ru:
+        summary: Запланировать встречу
+      es:
+        summary: Planear un rato juntos
+  - id: enthusiasm.positive-company.join-group
+    target_level: mid
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a group of people with shared interests
+      ru:
+        summary: Присоединиться к группе по интересам
+      es:
+        summary: Unirte a un grupo con intereses comunes
+  - id: enthusiasm.positive-company.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Meet up every week
+      ru:
+        summary: Встречаться каждую неделю
+      es:
+        summary: Quedar cada semana
+- id: enthusiasm.reignite-work
+  value_keys:
+  - enthusiasm
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Bring fresh energy to my work
+      min: One new idea at work
+      mid: A small project I care about
+      max: Share it with the team
+    ru:
+      title: Привнести свежую энергию в работу
+      min: Одна новая идея на работе
+      mid: Небольшой проект, который мне важен
+      max: Представить его команде
+    es:
+      title: Dar nueva energía a mi trabajo
+      min: Una idea nueva en el trabajo
+      mid: Un pequeño proyecto que me importa
+      max: Compartirlo con el equipo
+  actions:
+  - id: enthusiasm.reignite-work.what-excites
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write what first excited you about your work
+      ru:
+        summary: Записать, что когда-то вдохновило вас в работе
+      es:
+        summary: Escribir qué te ilusionó al principio de tu trabajo
+  - id: enthusiasm.reignite-work.suggest-idea
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Suggest one improvement
+      ru:
+        summary: Предложить одно улучшение
+      es:
+        summary: Proponer una mejora
+  - id: enthusiasm.reignite-work.side-project
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour a week on a project you care about
+      ru:
+        summary: Час в неделю на важный для вас проект
+      es:
+        summary: Dedicar una hora a la semana a un proyecto que te importa
+  - id: enthusiasm.reignite-work.learn-trend
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn one new thing in your field
+      ru:
+        summary: Узнать одну новинку в своей сфере
+      es:
+        summary: Aprender algo nuevo de tu sector
+  - id: enthusiasm.reignite-work.present
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Present your project to the team
+      ru:
+        summary: Представить проект команде
+      es:
+        summary: Presentar tu proyecto al equipo
+- id: enthusiasm.say-yes-more
+  value_keys:
+  - enthusiasm
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Say yes to new invitations
+      min: One new yes a month
+      mid: Two a month
+      max: One a week
+    ru:
+      title: Соглашаться на новые приглашения
+      min: Одно новое «да» в месяц
+      mid: Два в месяц
+      max: Одно в неделю
+    es:
+      title: Decir que sí a nuevas invitaciones
+      min: Un sí nuevo al mes
+      mid: Dos al mes
+      max: Uno a la semana
+  actions:
+  - id: enthusiasm.say-yes-more.notice-no
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Notice when you say no out of habit
+      ru:
+        summary: Замечать, когда отказываетесь по привычке
+      es:
+        summary: Notar cuándo dices que no por costumbre
+  - id: enthusiasm.say-yes-more.say-yes
+    target_level: min
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Accept an invitation you'd normally decline
+      ru:
+        summary: Принять приглашение, от которого обычно отказываетесь
+      es:
+        summary: Aceptar una invitación que normalmente rechazarías
+  - id: enthusiasm.say-yes-more.reflect
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write how it went
+      ru:
+        summary: Записать, как всё прошло
+      es:
+        summary: Escribir cómo fue
+  - id: enthusiasm.say-yes-more.two-yes
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Say yes to two new things this month
+      ru:
+        summary: Согласиться на две новые вещи в этом месяце
+      es:
+        summary: Decir que sí a dos cosas nuevas este mes
+  - id: enthusiasm.say-yes-more.weekly-yes
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Try something new every week
+      ru:
+        summary: Пробовать что-то новое каждую неделю
+      es:
+        summary: Probar algo nuevo cada semana
+- id: enthusiasm.gratitude-energy
+  value_keys:
+  - enthusiasm
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Look for what's going well
+      min: One good thing a day
+      mid: Three good things a day
+      max: Share them with others
+    ru:
+      title: Искать то, что идёт хорошо
+      min: Одна хорошая вещь в день
+      mid: Три хорошие вещи в день
+      max: Делиться ими с другими
+    es:
+      title: Buscar lo que va bien
+      min: Una cosa buena al día
+      mid: Tres cosas buenas al día
+      max: Compartirlas con otros
+  actions:
+  - id: enthusiasm.gratitude-energy.one-thing
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Write one good thing from today
+      ru:
+        summary: Записать одну хорошую вещь за день
+      es:
+        summary: Escribir una cosa buena de hoy
+  - id: enthusiasm.gratitude-energy.three-things
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write three good things
+      ru:
+        summary: Записать три хорошие вещи
+      es:
+        summary: Escribir tres cosas buenas
+  - id: enthusiasm.gratitude-energy.why
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 3
+    i18n:
+      en:
+        summary: Add why each one happened
+      ru:
+        summary: Добавить, почему каждая произошла
+      es:
+        summary: Añadir por qué ocurrió cada una
+  - id: enthusiasm.gratitude-energy.share-dinner
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Share good things at dinner
+      ru:
+        summary: Делиться хорошим за ужином
+      es:
+        summary: Compartir lo bueno en la cena
+  - id: enthusiasm.gratitude-energy.weekly-reread
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reread the week's list
+      ru:
+        summary: Перечитывать список за неделю
+      es:
+        summary: Releer la lista de la semana
+- id: enthusiasm.fitness-fun
+  value_keys:
+  - enthusiasm
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Find a sport I'm excited about
+      min: Try two sports
+      mid: Play one weekly
+      max: Join a team or club
+    ru:
+      title: Найти спорт, который зажигает
+      min: Попробовать два вида спорта
+      mid: Заниматься одним каждую неделю
+      max: Вступить в команду или клуб
+    es:
+      title: Encontrar un deporte que me entusiasme
+      min: Probar dos deportes
+      mid: Practicar uno cada semana
+      max: Unirme a un equipo o club
+  actions:
+  - id: enthusiasm.fitness-fun.list-sports
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List sports you'd like to try
+      ru:
+        summary: Перечислить виды спорта, которые хочется попробовать
+      es:
+        summary: Anotar deportes que te gustaría probar
+  - id: enthusiasm.fitness-fun.try-two
+    target_level: min
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Try two of them
+      ru:
+        summary: Попробовать два из них
+      es:
+        summary: Probar dos de ellos
+  - id: enthusiasm.fitness-fun.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Play your favourite every week
+      ru:
+        summary: Заниматься любимым каждую неделю
+      es:
+        summary: Practicar tu favorito cada semana
+  - id: enthusiasm.fitness-fun.buddy
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Find a buddy to play with
+      ru:
+        summary: Найти напарника
+      es:
+        summary: Buscar un compañero
+  - id: enthusiasm.fitness-fun.join-club
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join a team or club
+      ru:
+        summary: Вступить в команду или клуб
+      es:
+        summary: Unirte a un equipo o club

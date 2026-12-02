@@ -1,5 +1,5 @@
 # Value template: Enjoyment (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: enjoyment
   category: fun
@@ -29,4 +29,777 @@ value:
       - saborear
       - aficiones
       - deleite
-goals: []
+goals:
+- id: enjoyment.weekly-treat
+  value_keys:
+  - enjoyment
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Plan something enjoyable every week
+      min: One small treat a week
+      mid: Two enjoyable plans a week
+      max: Something to look forward to every day
+    ru:
+      title: Планировать что-то приятное каждую неделю
+      min: Одна маленькая радость в неделю
+      mid: Два приятных плана в неделю
+      max: Что-то приятное каждый день
+    es:
+      title: Planear algo agradable cada semana
+      min: Un pequeño capricho a la semana
+      mid: Dos planes agradables a la semana
+      max: Algo que esperar con ganas cada día
+  actions:
+  - id: enjoyment.weekly-treat.list-joys
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List 20 small things you enjoy
+      ru:
+        summary: Перечислить 20 мелочей, которые радуют
+      es:
+        summary: Anotar 20 pequeñas cosas que disfrutas
+  - id: enjoyment.weekly-treat.schedule-one
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Put one of them in your calendar
+      ru:
+        summary: Внести одну из них в календарь
+      es:
+        summary: Apuntar una de ellas en tu agenda
+  - id: enjoyment.weekly-treat.second-plan
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Add a second enjoyable plan
+      ru:
+        summary: Добавить второй приятный план
+      es:
+        summary: Añadir un segundo plan agradable
+  - id: enjoyment.weekly-treat.savour
+    target_level: mid
+    i18n:
+      en:
+        summary: Put the phone away and savour it fully
+      ru:
+        summary: Убрать телефон и насладиться полностью
+      es:
+        summary: Guardar el móvil y disfrutarlo plenamente
+  - id: enjoyment.weekly-treat.daily-joy
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Plan a small daily pleasure
+      ru:
+        summary: Планировать маленькое удовольствие на каждый день
+      es:
+        summary: Planear un pequeño placer cada día
+- id: enjoyment.hobby-time
+  value_keys:
+  - enjoyment
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make regular time for a hobby
+      min: One hour a week
+      mid: Two sessions a week
+      max: A hobby evening every week plus weekends
+    ru:
+      title: Выделять регулярное время на хобби
+      min: Час в неделю
+      mid: Два занятия в неделю
+      max: Вечер хобби каждую неделю и выходные
+    es:
+      title: Reservar tiempo habitual para un pasatiempo
+      min: Una hora a la semana
+      mid: Dos sesiones a la semana
+      max: Una tarde de pasatiempo cada semana y fines de semana
+  actions:
+  - id: enjoyment.hobby-time.choose-hobby
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose a hobby you've neglected or want to try
+      ru:
+        summary: Выбрать заброшенное или новое хобби
+      es:
+        summary: Elegir un pasatiempo olvidado o nuevo
+  - id: enjoyment.hobby-time.weekly-hour
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour on it
+      ru:
+        summary: Уделить ему час
+      es:
+        summary: Dedicarle una hora
+  - id: enjoyment.hobby-time.gear-ready
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Keep your hobby things ready to use
+      ru:
+        summary: Держать всё для хобби наготове
+      es:
+        summary: Tener tus cosas del pasatiempo listas para usar
+  - id: enjoyment.hobby-time.two-sessions
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do two sessions this week
+      ru:
+        summary: Позаниматься два раза на этой неделе
+      es:
+        summary: Hacer dos sesiones esta semana
+  - id: enjoyment.hobby-time.hobby-evening
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Keep one evening only for your hobby
+      ru:
+        summary: Оставить один вечер только для хобби
+      es:
+        summary: Reservar una tarde solo para tu pasatiempo
+- id: enjoyment.good-food
+  value_keys:
+  - enjoyment
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Enjoy good food with good company
+      min: A special meal each month
+      mid: Cook something new twice a month
+      max: A regular dinner with friends
+    ru:
+      title: Наслаждаться хорошей едой в хорошей компании
+      min: Особенный ужин каждый месяц
+      mid: Готовить новое дважды в месяц
+      max: Регулярный ужин с друзьями
+    es:
+      title: Disfrutar de buena comida en buena compañía
+      min: Una comida especial cada mes
+      mid: Cocinar algo nuevo dos veces al mes
+      max: Una cena habitual con amigos
+  actions:
+  - id: enjoyment.good-food.new-recipe
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Cook a recipe you've never tried
+      ru:
+        summary: Приготовить блюдо по новому рецепту
+      es:
+        summary: Cocinar una receta que nunca has probado
+  - id: enjoyment.good-food.eat-out
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Try a new place to eat
+      ru:
+        summary: Сходить в новое место
+      es:
+        summary: Probar un sitio nuevo para comer
+  - id: enjoyment.good-food.market-visit
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Shop at a local market for fresh food
+      ru:
+        summary: Сходить на местный рынок за свежими продуктами
+      es:
+        summary: Comprar en un mercado local productos frescos
+  - id: enjoyment.good-food.cook-together
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Cook with someone you like
+      ru:
+        summary: Готовить вместе с приятным человеком
+      es:
+        summary: Cocinar con alguien que te cae bien
+  - id: enjoyment.good-food.dinner-club
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Start a monthly dinner with friends
+      ru:
+        summary: Устроить ежемесячный ужин с друзьями
+      es:
+        summary: Empezar una cena mensual con amigos
+- id: enjoyment.play-games
+  value_keys:
+  - enjoyment
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Play games for fun
+      min: A game night each month
+      mid: Every other week
+      max: Every week
+    ru:
+      title: Играть в игры для удовольствия
+      min: Вечер игр раз в месяц
+      mid: Раз в две недели
+      max: Каждую неделю
+    es:
+      title: Jugar por diversión
+      min: Una noche de juegos al mes
+      mid: Cada dos semanas
+      max: Cada semana
+  actions:
+  - id: enjoyment.play-games.pick-game
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pick a board or card game to try
+      ru:
+        summary: Выбрать настольную или карточную игру
+      es:
+        summary: Elegir un juego de mesa o de cartas
+  - id: enjoyment.play-games.invite
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Invite friends or family for a game night
+      ru:
+        summary: Позвать друзей или семью на вечер игр
+      es:
+        summary: Invitar a amigos o familia a una noche de juegos
+  - id: enjoyment.play-games.learn-new
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn a new game
+      ru:
+        summary: Освоить новую игру
+      es:
+        summary: Aprender un juego nuevo
+  - id: enjoyment.play-games.bi-weekly
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Hold a game night every other week
+      ru:
+        summary: Проводить вечер игр раз в две недели
+      es:
+        summary: Hacer una noche de juegos cada dos semanas
+  - id: enjoyment.play-games.club
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Join a local games club
+      ru:
+        summary: Вступить в местный клуб настольных игр
+      es:
+        summary: Unirte a un club local de juegos
+- id: enjoyment.live-events
+  value_keys:
+  - enjoyment
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Go to events I enjoy
+      min: One event a quarter
+      mid: One a month
+      max: Two a month
+    ru:
+      title: Ходить на мероприятия, которые нравятся
+      min: Одно мероприятие в квартал
+      mid: Одно в месяц
+      max: Два в месяц
+    es:
+      title: Ir a eventos que disfruto
+      min: Un evento por trimestre
+      mid: Uno al mes
+      max: Dos al mes
+  actions:
+  - id: enjoyment.live-events.check-listings
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check local event listings
+      ru:
+        summary: Посмотреть афишу местных событий
+      es:
+        summary: Mirar la agenda de eventos local
+  - id: enjoyment.live-events.book-ticket
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Book a ticket for something you'll enjoy
+      ru:
+        summary: Купить билет на что-то приятное
+      es:
+        summary: Comprar una entrada para algo que disfrutarás
+  - id: enjoyment.live-events.monthly-event
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go to one event a month
+      ru:
+        summary: Ходить на одно мероприятие в месяц
+      es:
+        summary: Ir a un evento al mes
+  - id: enjoyment.live-events.invite-friend
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Invite a friend along
+      ru:
+        summary: Пригласить друга
+      es:
+        summary: Invitar a un amigo
+  - id: enjoyment.live-events.free-events
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: 'Find free events: festivals, open days, talks'
+      ru:
+        summary: 'Находить бесплатные события: фестивали, дни открытых дверей, лекции'
+      es:
+        summary: 'Buscar eventos gratuitos: festivales, puertas abiertas, charlas'
+- id: enjoyment.guilt-free-rest
+  value_keys:
+  - enjoyment
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Enjoy free time without guilt
+      min: Notice guilty thoughts
+      mid: A guilt-free hour each week
+      max: Rest as part of a good life
+    ru:
+      title: Наслаждаться свободным временем без чувства вины
+      min: Замечать мысли о вине
+      mid: Час без вины каждую неделю
+      max: Отдых как часть хорошей жизни
+    es:
+      title: Disfrutar del tiempo libre sin culpa
+      min: Notar los pensamientos de culpa
+      mid: Una hora sin culpa cada semana
+      max: El descanso como parte de una buena vida
+  actions:
+  - id: enjoyment.guilt-free-rest.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down the guilty thoughts you have when resting
+      ru:
+        summary: Записать мысли о вине во время отдыха
+      es:
+        summary: Escribir los pensamientos de culpa que tienes al descansar
+  - id: enjoyment.guilt-free-rest.reframe
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write why rest helps you do well
+      ru:
+        summary: Записать, почему отдых помогает жить лучше
+      es:
+        summary: Escribir por qué descansar te ayuda a rendir bien
+  - id: enjoyment.guilt-free-rest.guilt-free-hour
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Take a full hour just for fun
+      ru:
+        summary: Взять целый час просто для удовольствия
+      es:
+        summary: Tomarte una hora entera solo para disfrutar
+  - id: enjoyment.guilt-free-rest.no-productivity
+    target_level: mid
+    i18n:
+      en:
+        summary: Do something with no useful purpose
+      ru:
+        summary: Сделать что-то совершенно бесполезное
+      es:
+        summary: Hacer algo sin ningún fin útil
+  - id: enjoyment.guilt-free-rest.weekend-fun
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Keep part of every weekend for pure enjoyment
+      ru:
+        summary: Оставлять часть выходных для чистого удовольствия
+      es:
+        summary: Reservar parte de cada fin de semana para disfrutar sin más
+- id: enjoyment.music-dance
+  value_keys:
+  - enjoyment
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Enjoy music and dancing
+      min: Dance at home once a week
+      mid: A dance class
+      max: Dance out once a month
+    ru:
+      title: Наслаждаться музыкой и танцами
+      min: Танцевать дома раз в неделю
+      mid: Танцевальный класс
+      max: Танцевать вне дома раз в месяц
+    es:
+      title: Disfrutar de la música y el baile
+      min: Bailar en casa una vez por semana
+      mid: Una clase de baile
+      max: Salir a bailar una vez al mes
+  actions:
+  - id: enjoyment.music-dance.kitchen-dance
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Put on a song and dance in the kitchen
+      ru:
+        summary: Включить песню и потанцевать на кухне
+      es:
+        summary: Poner una canción y bailar en la cocina
+  - id: enjoyment.music-dance.playlist
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Make an upbeat playlist
+      ru:
+        summary: Собрать бодрый плейлист
+      es:
+        summary: Crear una lista de música alegre
+  - id: enjoyment.music-dance.trial-class
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Try a dance class
+      ru:
+        summary: Сходить на пробный урок танцев
+      es:
+        summary: Probar una clase de baile
+  - id: enjoyment.music-dance.weekly-class
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Go to a weekly dance class
+      ru:
+        summary: Ходить на танцы каждую неделю
+      es:
+        summary: Ir a clase de baile cada semana
+  - id: enjoyment.music-dance.dance-out
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Go out dancing
+      ru:
+        summary: Сходить потанцевать
+      es:
+        summary: Salir a bailar
+- id: enjoyment.cinema-series
+  value_keys:
+  - enjoyment
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Enjoy films and stories mindfully
+      min: One film a month on purpose
+      mid: A film night every week
+      max: Discuss films with friends
+    ru:
+      title: Осознанно наслаждаться фильмами и историями
+      min: Один осознанно выбранный фильм в месяц
+      mid: Киновечер каждую неделю
+      max: Обсуждать фильмы с друзьями
+    es:
+      title: Disfrutar de películas e historias con atención
+      min: Una película elegida a propósito al mes
+      mid: Una noche de cine cada semana
+      max: Comentar películas con amigos
+  actions:
+  - id: enjoyment.cinema-series.watchlist
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Make a list of films you really want to see
+      ru:
+        summary: Составить список фильмов, которые очень хочется посмотреть
+      es:
+        summary: Hacer una lista de películas que de verdad quieres ver
+  - id: enjoyment.cinema-series.monthly-film
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Watch one with full attention
+      ru:
+        summary: Посмотреть одну с полным вниманием
+      es:
+        summary: Ver una con toda tu atención
+  - id: enjoyment.cinema-series.cinema
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 150
+    i18n:
+      en:
+        summary: Go to the cinema
+      ru:
+        summary: Сходить в кино
+      es:
+        summary: Ir al cine
+  - id: enjoyment.cinema-series.film-night
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Have a weekly film night at home
+      ru:
+        summary: Устраивать еженедельный киновечер дома
+      es:
+        summary: Hacer una noche de cine semanal en casa
+  - id: enjoyment.cinema-series.film-club
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 150
+    i18n:
+      en:
+        summary: Watch and discuss a film with friends
+      ru:
+        summary: Посмотреть и обсудить фильм с друзьями
+      es:
+        summary: Ver y comentar una película con amigos
+- id: enjoyment.outdoor-fun
+  value_keys:
+  - enjoyment
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Have fun outdoors
+      min: Once a month
+      mid: Every other week
+      max: Every week
+    ru:
+      title: Веселиться на свежем воздухе
+      min: Раз в месяц
+      mid: Раз в две недели
+      max: Каждую неделю
+    es:
+      title: Divertirme al aire libre
+      min: Una vez al mes
+      mid: Cada dos semanas
+      max: Cada semana
+  actions:
+  - id: enjoyment.outdoor-fun.list-ideas
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List outdoor activities you'd enjoy
+      ru:
+        summary: Перечислить занятия на природе, которые понравятся
+      es:
+        summary: Anotar actividades al aire libre que disfrutarías
+  - id: enjoyment.outdoor-fun.monthly-outing
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Do one outdoor activity this month
+      ru:
+        summary: Сделать одно занятие на природе в этом месяце
+      es:
+        summary: Hacer una actividad al aire libre este mes
+  - id: enjoyment.outdoor-fun.picnic
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Have a picnic in a park
+      ru:
+        summary: Устроить пикник в парке
+      es:
+        summary: Hacer un pícnic en un parque
+  - id: enjoyment.outdoor-fun.bike-ride
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Go for a bike ride
+      ru:
+        summary: Покататься на велосипеде
+      es:
+        summary: Dar un paseo en bici
+  - id: enjoyment.outdoor-fun.weekly-outdoor
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Plan a weekly outdoor activity
+      ru:
+        summary: Планировать еженедельное занятие на природе
+      es:
+        summary: Planear una actividad al aire libre cada semana
+- id: enjoyment.pamper-day
+  value_keys:
+  - enjoyment
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Have a day just for me
+      min: Once a quarter
+      mid: Once a month
+      max: A half day every week
+    ru:
+      title: Устраивать день только для себя
+      min: Раз в квартал
+      mid: Раз в месяц
+      max: Полдня каждую неделю
+    es:
+      title: Tener un día solo para mí
+      min: Una vez por trimestre
+      mid: Una vez al mes
+      max: Media jornada cada semana
+  actions:
+  - id: enjoyment.pamper-day.plan-day
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Plan a day of things you love
+      ru:
+        summary: Спланировать день любимых дел
+      es:
+        summary: Planear un día de cosas que te encantan
+  - id: enjoyment.pamper-day.book-it
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Block the date and tell others
+      ru:
+        summary: Забронировать дату и предупредить близких
+      es:
+        summary: Reservar la fecha y avisar a los demás
+  - id: enjoyment.pamper-day.monthly-day
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 480
+    i18n:
+      en:
+        summary: Take your day each month
+      ru:
+        summary: Брать такой день каждый месяц
+      es:
+        summary: Tomarte tu día cada mes
+  - id: enjoyment.pamper-day.no-chores
+    target_level: mid
+    i18n:
+      en:
+        summary: Leave chores for another day
+      ru:
+        summary: Отложить дела на другой день
+      es:
+        summary: Dejar las tareas para otro día
+  - id: enjoyment.pamper-day.weekly-half
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Keep a half day each week for yourself
+      ru:
+        summary: Оставлять полдня в неделю для себя
+      es:
+        summary: Reservar media jornada a la semana para ti

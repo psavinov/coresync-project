@@ -1,5 +1,5 @@
 # Value template: Spontaneity (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: spontaneity
   category: fun
@@ -29,4 +29,742 @@ value:
       - impulso
       - diversión
       - flexibilidad
-goals: []
+goals:
+- id: spontaneity.unplanned-day
+  value_keys:
+  - spontaneity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Leave days open for spontaneity
+      min: One unplanned afternoon a month
+      mid: Every other week
+      max: One unplanned day a week
+    ru:
+      title: Оставлять дни открытыми для спонтанности
+      min: Один незапланированный полдень в месяц
+      mid: Раз в две недели
+      max: Один день без планов в неделю
+    es:
+      title: Dejar días abiertos a la espontaneidad
+      min: Una tarde sin planes al mes
+      mid: Cada dos semanas
+      max: Un día sin planes a la semana
+  actions:
+  - id: spontaneity.unplanned-day.block-nothing
+    target_level: min
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Block an afternoon with no plans
+      ru:
+        summary: Освободить полдня без планов
+      es:
+        summary: Reservar una tarde sin planes
+  - id: spontaneity.unplanned-day.follow-mood
+    target_level: min
+    i18n:
+      en:
+        summary: Decide what to do on the day
+      ru:
+        summary: Решать, чем заняться, в тот же день
+      es:
+        summary: Decidir qué hacer en el momento
+  - id: spontaneity.unplanned-day.bi-weekly
+    target_level: mid
+    repeat_rule: bi-weekly
+    i18n:
+      en:
+        summary: Keep an unplanned afternoon every other week
+      ru:
+        summary: Оставлять свободные полдня раз в две недели
+      es:
+        summary: Dejar una tarde sin planes cada dos semanas
+  - id: spontaneity.unplanned-day.coin-flip
+    target_level: mid
+    i18n:
+      en:
+        summary: Flip a coin between two options
+      ru:
+        summary: Подбросить монетку между двумя вариантами
+      es:
+        summary: Echar a suertes entre dos opciones
+  - id: spontaneity.unplanned-day.weekly-day
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Keep one unplanned day a week
+      ru:
+        summary: Оставлять один день в неделю без планов
+      es:
+        summary: Tener un día sin planes a la semana
+- id: spontaneity.random-adventure
+  value_keys:
+  - spontaneity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Go on small random adventures
+      min: Once a month
+      mid: Every other week
+      max: Every week
+    ru:
+      title: Устраивать маленькие случайные приключения
+      min: Раз в месяц
+      mid: Раз в две недели
+      max: Каждую неделю
+    es:
+      title: Vivir pequeñas aventuras al azar
+      min: Una vez al mes
+      mid: Cada dos semanas
+      max: Cada semana
+  actions:
+  - id: spontaneity.random-adventure.random-stop
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Get off at a random bus or train stop and explore
+      ru:
+        summary: Выйти на случайной остановке и осмотреться
+      es:
+        summary: Bajarte en una parada al azar y explorar
+  - id: spontaneity.random-adventure.jar
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Fill a jar with adventure ideas
+      ru:
+        summary: Наполнить банку идеями приключений
+      es:
+        summary: Llenar un tarro con ideas de aventuras
+  - id: spontaneity.random-adventure.pick-jar
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Pick one from the jar and do it
+      ru:
+        summary: Вытянуть идею из банки и выполнить
+      es:
+        summary: Sacar una del tarro y hacerla
+  - id: spontaneity.random-adventure.friend
+    target_level: mid
+    i18n:
+      en:
+        summary: Invite a friend at the last minute
+      ru:
+        summary: Позвать друга в последний момент
+      es:
+        summary: Invitar a un amigo en el último momento
+  - id: spontaneity.random-adventure.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Have a random adventure every week
+      ru:
+        summary: Каждую неделю устраивать случайное приключение
+      es:
+        summary: Vivir una aventura al azar cada semana
+- id: spontaneity.try-new-things
+  value_keys:
+  - spontaneity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Try something new without overthinking
+      min: One new thing a month
+      mid: One a week
+      max: Say yes on the spot
+    ru:
+      title: Пробовать новое, не раздумывая слишком долго
+      min: Одно новое в месяц
+      mid: Одно в неделю
+      max: Соглашаться сразу
+    es:
+      title: Probar cosas nuevas sin pensarlo demasiado
+      min: Una cosa nueva al mes
+      mid: Una a la semana
+      max: Decir que sí en el momento
+  actions:
+  - id: spontaneity.try-new-things.monthly
+    target_level: min
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Try one new thing this month
+      ru:
+        summary: Попробовать одну новую вещь в этом месяце
+      es:
+        summary: Probar algo nuevo este mes
+  - id: spontaneity.try-new-things.menu
+    target_level: min
+    i18n:
+      en:
+        summary: Order something new from the menu
+      ru:
+        summary: Заказать новое блюдо
+      es:
+        summary: Pedir algo nuevo de la carta
+  - id: spontaneity.try-new-things.weekly
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Try something new each week
+      ru:
+        summary: Пробовать новое каждую неделю
+      es:
+        summary: Probar algo nuevo cada semana
+  - id: spontaneity.try-new-things.five-second
+    target_level: mid
+    i18n:
+      en:
+        summary: Count to five and act when you hesitate
+      ru:
+        summary: Досчитать до пяти и действовать, когда сомневаетесь
+      es:
+        summary: Contar hasta cinco y actuar cuando dudes
+  - id: spontaneity.try-new-things.on-the-spot
+    target_level: max
+    i18n:
+      en:
+        summary: Say yes to a safe invitation on the spot
+      ru:
+        summary: Сразу соглашаться на безопасное приглашение
+      es:
+        summary: Aceptar en el momento una invitación segura
+- id: spontaneity.loosen-plans
+  value_keys:
+  - spontaneity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Hold my plans more loosely
+      min: Notice stress when plans change
+      mid: Leave gaps in my schedule
+      max: Enjoy changes of plan
+    ru:
+      title: Относиться к планам свободнее
+      min: Замечать стресс при изменении планов
+      mid: Оставлять паузы в расписании
+      max: Радоваться изменениям планов
+    es:
+      title: Llevar mis planes con más soltura
+      min: Notar el estrés cuando cambian los planes
+      mid: Dejar huecos en mi agenda
+      max: Disfrutar de los cambios de planes
+  actions:
+  - id: spontaneity.loosen-plans.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note how you react when plans change
+      ru:
+        summary: Записать свою реакцию на изменение планов
+      es:
+        summary: Anotar cómo reaccionas cuando cambian los planes
+  - id: spontaneity.loosen-plans.breathe
+    target_level: min
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Take a slow breath when plans change
+      ru:
+        summary: Делать медленный вдох при смене планов
+      es:
+        summary: Respirar despacio cuando cambian los planes
+  - id: spontaneity.loosen-plans.gaps
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Leave a gap between plans each day
+      ru:
+        summary: Оставлять паузу между делами каждый день
+      es:
+        summary: Dejar un hueco entre planes cada día
+  - id: spontaneity.loosen-plans.plan-less
+    target_level: mid
+    i18n:
+      en:
+        summary: Plan only the essentials for one weekend
+      ru:
+        summary: Спланировать на выходные только необходимое
+      es:
+        summary: Planear solo lo esencial un fin de semana
+  - id: spontaneity.loosen-plans.reframe
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write what good came from a change of plan
+      ru:
+        summary: Записать, что хорошего принесла смена планов
+      es:
+        summary: Escribir qué salió bien de un cambio de planes
+- id: spontaneity.spontaneous-kindness
+  value_keys:
+  - spontaneity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Do spontaneous acts of kindness
+      min: One a week
+      mid: A few a week
+      max: One every day
+    ru:
+      title: Совершать спонтанные добрые поступки
+      min: Один в неделю
+      mid: Несколько в неделю
+      max: Один каждый день
+    es:
+      title: Hacer actos de bondad espontáneos
+      min: Uno a la semana
+      mid: Varios a la semana
+      max: Uno cada día
+  actions:
+  - id: spontaneity.spontaneous-kindness.weekly
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Do one unplanned kind act
+      ru:
+        summary: Совершить один незапланированный добрый поступок
+      es:
+        summary: Hacer un acto amable no planeado
+  - id: spontaneity.spontaneous-kindness.coffee
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Buy a coffee for the person behind you
+      ru:
+        summary: Купить кофе следующему в очереди
+      es:
+        summary: Invitar a un café a la persona de detrás
+  - id: spontaneity.spontaneous-kindness.few
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Do kind acts a few times a week
+      ru:
+        summary: Делать добрые дела несколько раз в неделю
+      es:
+        summary: Hacer actos amables varias veces por semana
+  - id: spontaneity.spontaneous-kindness.note
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Leave a kind note for someone
+      ru:
+        summary: Оставить кому-то тёплую записку
+      es:
+        summary: Dejar una nota amable a alguien
+  - id: spontaneity.spontaneous-kindness.daily
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do one kind act every day
+      ru:
+        summary: Делать одно доброе дело в день
+      es:
+        summary: Hacer un acto amable cada día
+- id: spontaneity.creative-improv
+  value_keys:
+  - spontaneity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Try improvisation
+      min: Watch an improv show
+      mid: Take a beginner class
+      max: A full course
+    ru:
+      title: Попробовать импровизацию
+      min: Посмотреть импровизационное шоу
+      mid: Сходить на занятие для начинающих
+      max: Полный курс
+    es:
+      title: Probar la improvisación
+      min: Ver un espectáculo de improvisación
+      mid: Hacer una clase para principiantes
+      max: Un curso completo
+  actions:
+  - id: spontaneity.creative-improv.watch
+    target_level: min
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Watch an improv show
+      ru:
+        summary: Посмотреть шоу импровизации
+      es:
+        summary: Ver un espectáculo de improvisación
+  - id: spontaneity.creative-improv.games
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Play an improv game with friends
+      ru:
+        summary: Поиграть с друзьями в импровизационную игру
+      es:
+        summary: Jugar con amigos a un juego de improvisación
+  - id: spontaneity.creative-improv.class
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Take a beginner improv class
+      ru:
+        summary: Сходить на занятие по импровизации для начинающих
+      es:
+        summary: Hacer una clase de improvisación para principiantes
+  - id: spontaneity.creative-improv.yes-and
+    target_level: mid
+    i18n:
+      en:
+        summary: Practise 'yes, and' in a conversation
+      ru:
+        summary: Практиковать «да, и…» в разговоре
+      es:
+        summary: Practicar el «sí, y…» en una conversación
+  - id: spontaneity.creative-improv.course
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Join a full improv course
+      ru:
+        summary: Записаться на полный курс импровизации
+      es:
+        summary: Apuntarte a un curso completo de improvisación
+- id: spontaneity.spontaneous-trip
+  value_keys:
+  - spontaneity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Take a last-minute trip
+      min: A spontaneous day trip
+      mid: A last-minute weekend
+      max: Travel with only a rough plan
+    ru:
+      title: Съездить куда-нибудь в последний момент
+      min: Спонтанная поездка на день
+      mid: Выходные, решённые в последний момент
+      max: Поездка с примерным планом
+    es:
+      title: Hacer un viaje de última hora
+      min: Una excursión espontánea de un día
+      mid: Un fin de semana de última hora
+      max: Viajar con solo un plan aproximado
+  actions:
+  - id: spontaneity.spontaneous-trip.ready-bag
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Keep a small bag ready to go
+      ru:
+        summary: Держать небольшую сумку наготове
+      es:
+        summary: Tener una bolsa pequeña lista para salir
+  - id: spontaneity.spontaneous-trip.day-trip
+    target_level: min
+    duration_minutes: 480
+    i18n:
+      en:
+        summary: Take a day trip decided that morning
+      ru:
+        summary: Съездить на день по решению с утра
+      es:
+        summary: Hacer una excursión decidida esa misma mañana
+  - id: spontaneity.spontaneous-trip.fund
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Set aside a small trip fund
+      ru:
+        summary: Откладывать немного в фонд поездок
+      es:
+        summary: Apartar un pequeño fondo para viajes
+  - id: spontaneity.spontaneous-trip.weekend
+    target_level: mid
+    i18n:
+      en:
+        summary: Book a weekend away at short notice
+      ru:
+        summary: Забронировать выходные в последний момент
+      es:
+        summary: Reservar un fin de semana fuera con poca antelación
+  - id: spontaneity.spontaneous-trip.rough-plan
+    target_level: max
+    i18n:
+      en:
+        summary: Travel with only the first night booked
+      ru:
+        summary: Поехать, забронировав только первую ночь
+      es:
+        summary: Viajar con solo la primera noche reservada
+- id: spontaneity.playful-day
+  value_keys:
+  - spontaneity
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Add play to ordinary days
+      min: Once a week
+      mid: A few times a week
+      max: Every day
+    ru:
+      title: Добавлять игру в обычные дни
+      min: Раз в неделю
+      mid: Несколько раз в неделю
+      max: Каждый день
+    es:
+      title: Añadir juego a los días normales
+      min: Una vez por semana
+      mid: Varias veces por semana
+      max: Cada día
+  actions:
+  - id: spontaneity.playful-day.silly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Do something silly on purpose
+      ru:
+        summary: Специально сделать что-то нелепое
+      es:
+        summary: Hacer algo tonto a propósito
+  - id: spontaneity.playful-day.new-route
+    target_level: mid
+    i18n:
+      en:
+        summary: Take a different route home
+      ru:
+        summary: Пойти домой другой дорогой
+      es:
+        summary: Volver a casa por otro camino
+  - id: spontaneity.playful-day.dance
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Dance to a song when it comes on
+      ru:
+        summary: Потанцевать, когда заиграет песня
+      es:
+        summary: Bailar cuando suene una canción
+  - id: spontaneity.playful-day.game
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Turn a chore into a game
+      ru:
+        summary: Превратить домашнее дело в игру
+      es:
+        summary: Convertir una tarea en un juego
+  - id: spontaneity.playful-day.surprise-self
+    target_level: max
+    i18n:
+      en:
+        summary: Surprise yourself with a small treat
+      ru:
+        summary: Удивить себя маленьким подарком
+      es:
+        summary: Sorprenderte con un pequeño capricho
+- id: spontaneity.spontaneous-social
+  value_keys:
+  - spontaneity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Meet people on a whim
+      min: Message a friend to meet today
+      mid: Join a last-minute plan
+      max: Host an impromptu gathering
+    ru:
+      title: Встречаться с людьми спонтанно
+      min: Написать другу и встретиться сегодня
+      mid: Присоединиться к плану в последний момент
+      max: Устроить встречу экспромтом
+    es:
+      title: Quedar con gente sin planearlo
+      min: Escribir a un amigo para quedar hoy
+      mid: Unirme a un plan de última hora
+      max: Organizar una reunión improvisada
+  actions:
+  - id: spontaneity.spontaneous-social.same-day
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask a friend to meet the same day
+      ru:
+        summary: Предложить другу встретиться в тот же день
+      es:
+        summary: Proponer a un amigo quedar el mismo día
+  - id: spontaneity.spontaneous-social.say-yes
+    target_level: mid
+    i18n:
+      en:
+        summary: Say yes to a last-minute invite
+      ru:
+        summary: Принять приглашение в последний момент
+      es:
+        summary: Aceptar una invitación de última hora
+  - id: spontaneity.spontaneous-social.drop-by
+    target_level: mid
+    i18n:
+      en:
+        summary: Drop by a neighbour or friend (when welcome)
+      ru:
+        summary: Заглянуть к соседу или другу, если это уместно
+      es:
+        summary: Pasar a ver a un vecino o amigo, si es bienvenido
+  - id: spontaneity.spontaneous-social.impromptu
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Invite people over with an hour's notice
+      ru:
+        summary: Позвать гостей за час
+      es:
+        summary: Invitar a gente a casa con una hora de aviso
+  - id: spontaneity.spontaneous-social.potluck
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Host a last-minute potluck
+      ru:
+        summary: Устроить спонтанный ужин, где каждый что-то приносит
+      es:
+        summary: Organizar una comida improvisada en la que cada uno trae algo
+- id: spontaneity.open-mind-moment
+  value_keys:
+  - spontaneity
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Follow my curiosity in the moment
+      min: Notice one curious thing a day
+      mid: Stop and explore it
+      max: Let it change my plans sometimes
+    ru:
+      title: Следовать любопытству в моменте
+      min: Замечать одну любопытную вещь в день
+      mid: Остановиться и изучить
+      max: Иногда позволять ему менять планы
+    es:
+      title: Seguir mi curiosidad en el momento
+      min: Notar algo curioso al día
+      mid: Pararme a explorarlo
+      max: Dejar que a veces cambie mis planes
+  actions:
+  - id: spontaneity.open-mind-moment.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice one curious thing on your way
+      ru:
+        summary: Заметить по пути одну любопытную вещь
+      es:
+        summary: Notar algo curioso por el camino
+  - id: spontaneity.open-mind-moment.stop
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Stop to look closer
+      ru:
+        summary: Остановиться и рассмотреть
+      es:
+        summary: Pararte a mirar de cerca
+  - id: spontaneity.open-mind-moment.ask
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask a stranger a friendly question
+      ru:
+        summary: Задать незнакомцу дружелюбный вопрос
+      es:
+        summary: Hacer una pregunta amable a un desconocido
+  - id: spontaneity.open-mind-moment.detour
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a detour to follow it
+      ru:
+        summary: Сделать крюк, чтобы последовать за интересом
+      es:
+        summary: Desviarte para seguirlo
+  - id: spontaneity.open-mind-moment.journal
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note where curiosity led you
+      ru:
+        summary: Записывать, куда привело любопытство
+      es:
+        summary: Anotar adónde te llevó la curiosidad

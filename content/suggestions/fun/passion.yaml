@@ -1,5 +1,5 @@
 # Value template: Passion (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: passion
   category: fun
@@ -29,4 +29,756 @@ value:
       - amor
       - aficiones
       - impulso
-goals: []
+goals:
+- id: passion.find-passion
+  value_keys:
+  - passion
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Discover what I'm passionate about
+      min: Try three new activities
+      mid: Pick the one that excites me most
+      max: Commit to it for three months
+    ru:
+      title: Понять, что меня по-настоящему увлекает
+      min: Попробовать три новых занятия
+      mid: Выбрать самое увлекательное
+      max: Заниматься им три месяца
+    es:
+      title: Descubrir lo que me apasiona
+      min: Probar tres actividades nuevas
+      mid: Elegir la que más me emociona
+      max: Dedicarme a ella tres meses
+  actions:
+  - id: passion.find-passion.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List things you'd do even if unpaid
+      ru:
+        summary: Перечислить, чем бы занимались бесплатно
+      es:
+        summary: Anotar lo que harías aunque no te pagaran
+  - id: passion.find-passion.try-three
+    target_level: min
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Try three of them
+      ru:
+        summary: Попробовать три из них
+      es:
+        summary: Probar tres de ellas
+  - id: passion.find-passion.rate
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Rate how alive each made you feel
+      ru:
+        summary: Оценить, насколько живым вы себя чувствовали
+      es:
+        summary: Puntuar cuánto te hizo sentir vivo cada una
+  - id: passion.find-passion.pick
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pick one to go deeper
+      ru:
+        summary: Выбрать одно для углубления
+      es:
+        summary: Elegir una para profundizar
+  - id: passion.find-passion.commit
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Spend time on it every week
+      ru:
+        summary: Уделять ему время каждую неделю
+      es:
+        summary: Dedicarle tiempo cada semana
+- id: passion.deepen-craft
+  value_keys:
+  - passion
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - learning
+  - milestone
+  i18n:
+    en:
+      title: Get much better at my passion
+      min: Weekly practice
+      mid: Lessons or a mentor
+      max: A visible result I'm proud of
+    ru:
+      title: Значительно продвинуться в своём увлечении
+      min: Еженедельная практика
+      mid: Уроки или наставник
+      max: Видимый результат, которым горжусь
+    es:
+      title: Mejorar mucho en mi pasión
+      min: Práctica semanal
+      mid: Clases o un mentor
+      max: Un resultado visible del que esté orgulloso
+  actions:
+  - id: passion.deepen-craft.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Practise every week
+      ru:
+        summary: Практиковаться каждую неделю
+      es:
+        summary: Practicar cada semana
+  - id: passion.deepen-craft.goal
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Set a concrete skill goal
+      ru:
+        summary: Поставить конкретную цель по навыку
+      es:
+        summary: Fijar un objetivo concreto de habilidad
+  - id: passion.deepen-craft.lessons
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Take lessons or find a mentor
+      ru:
+        summary: Брать уроки или найти наставника
+      es:
+        summary: Tomar clases o buscar un mentor
+  - id: passion.deepen-craft.feedback
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask for feedback on your work
+      ru:
+        summary: Попросить отзыв о своей работе
+      es:
+        summary: Pedir opiniones sobre tu trabajo
+  - id: passion.deepen-craft.showcase
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Finish a piece and show it
+      ru:
+        summary: Закончить работу и показать её
+      es:
+        summary: Terminar una obra y mostrarla
+- id: passion.passion-community
+  value_keys:
+  - passion
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Connect with people who share my passion
+      min: Join an online group
+      mid: Attend a local meet-up
+      max: Help run a group
+    ru:
+      title: Общаться с единомышленниками
+      min: Вступить в онлайн-сообщество
+      mid: Сходить на местную встречу
+      max: Помогать вести сообщество
+    es:
+      title: Conectar con gente que comparte mi pasión
+      min: Unirme a un grupo en línea
+      mid: Ir a un encuentro local
+      max: Ayudar a dirigir un grupo
+  actions:
+  - id: passion.passion-community.online
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Join an online group for your passion
+      ru:
+        summary: Вступить в онлайн-группу по увлечению
+      es:
+        summary: Unirte a un grupo en línea de tu pasión
+  - id: passion.passion-community.post
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share something you made or learned
+      ru:
+        summary: Поделиться тем, что сделали или узнали
+      es:
+        summary: Compartir algo que hiciste o aprendiste
+  - id: passion.passion-community.meetup
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go to a local meet-up
+      ru:
+        summary: Сходить на местную встречу
+      es:
+        summary: Ir a un encuentro local
+  - id: passion.passion-community.friend
+    target_level: mid
+    i18n:
+      en:
+        summary: Make one friend through it
+      ru:
+        summary: Завести через это одного друга
+      es:
+        summary: Hacer un amigo gracias a ello
+  - id: passion.passion-community.organise
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Help organise a meet-up
+      ru:
+        summary: Помочь организовать встречу
+      es:
+        summary: Ayudar a organizar un encuentro
+- id: passion.passion-time
+  value_keys:
+  - passion
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make room for my passion every week
+      min: Two hours a week
+      mid: Four hours a week
+      max: A full day a week
+    ru:
+      title: Освобождать время для увлечения каждую неделю
+      min: Два часа в неделю
+      mid: Четыре часа в неделю
+      max: Целый день в неделю
+    es:
+      title: Hacer hueco a mi pasión cada semana
+      min: Dos horas a la semana
+      mid: Cuatro horas a la semana
+      max: Un día entero a la semana
+  actions:
+  - id: passion.passion-time.block
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Block two hours in your calendar
+      ru:
+        summary: Отметить два часа в календаре
+      es:
+        summary: Reservar dos horas en tu agenda
+  - id: passion.passion-time.trade
+    target_level: min
+    i18n:
+      en:
+        summary: Swap one hour of screen time for it
+      ru:
+        summary: Обменять час экранного времени на увлечение
+      es:
+        summary: Cambiar una hora de pantallas por ella
+  - id: passion.passion-time.four-hours
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Spend four hours a week on it
+      ru:
+        summary: Уделять ему четыре часа в неделю
+      es:
+        summary: Dedicarle cuatro horas a la semana
+  - id: passion.passion-time.space
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Set up a space ready for it
+      ru:
+        summary: Подготовить для него место
+      es:
+        summary: Preparar un espacio listo para ella
+  - id: passion.passion-time.full-day
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 480
+    i18n:
+      en:
+        summary: Give it a full day each week
+      ru:
+        summary: Посвящать ему целый день в неделю
+      es:
+        summary: Dedicarle un día entero cada semana
+- id: passion.passion-project
+  value_keys:
+  - passion
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Complete a big project in my passion
+      min: Define the project
+      mid: Halfway done
+      max: Finished and shared
+    ru:
+      title: Завершить большой проект в своём увлечении
+      min: Определить проект
+      mid: Сделан наполовину
+      max: Завершён и показан
+    es:
+      title: Completar un gran proyecto de mi pasión
+      min: Definir el proyecto
+      mid: A mitad de camino
+      max: Terminado y compartido
+  actions:
+  - id: passion.passion-project.define
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Describe the project and the finish line
+      ru:
+        summary: Описать проект и критерий завершения
+      es:
+        summary: Describir el proyecto y la meta final
+  - id: passion.passion-project.milestones
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Break it into monthly milestones
+      ru:
+        summary: Разбить на ежемесячные этапы
+      es:
+        summary: Dividirlo en hitos mensuales
+  - id: passion.passion-project.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Work on it every week
+      ru:
+        summary: Работать над ним каждую неделю
+      es:
+        summary: Trabajar en él cada semana
+  - id: passion.passion-project.check
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check progress against milestones
+      ru:
+        summary: Сверять прогресс с этапами
+      es:
+        summary: Revisar el avance frente a los hitos
+  - id: passion.passion-project.launch
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Finish and share it
+      ru:
+        summary: Завершить и поделиться
+      es:
+        summary: Terminarlo y compartirlo
+- id: passion.teach-passion
+  value_keys:
+  - passion
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Share my passion by teaching it
+      min: Show one person the basics
+      mid: A small workshop
+      max: Regular classes
+    ru:
+      title: Делиться увлечением, обучая других
+      min: Показать основы одному человеку
+      mid: Небольшой мастер-класс
+      max: Регулярные занятия
+    es:
+      title: Compartir mi pasión enseñándola
+      min: Enseñar lo básico a una persona
+      mid: Un pequeño taller
+      max: Clases regulares
+  actions:
+  - id: passion.teach-passion.show-one
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Teach a friend the basics
+      ru:
+        summary: Научить друга основам
+      es:
+        summary: Enseñar lo básico a un amigo
+  - id: passion.teach-passion.guide
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Write a simple beginner's guide
+      ru:
+        summary: Написать простое руководство для новичков
+      es:
+        summary: Escribir una guía sencilla para principiantes
+  - id: passion.teach-passion.workshop
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Run a small workshop
+      ru:
+        summary: Провести небольшой мастер-класс
+      es:
+        summary: Dar un pequeño taller
+  - id: passion.teach-passion.feedback
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask learners what helped
+      ru:
+        summary: Спросить учеников, что помогло
+      es:
+        summary: Preguntar a los alumnos qué les ayudó
+  - id: passion.teach-passion.classes
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Offer regular classes
+      ru:
+        summary: Проводить регулярные занятия
+      es:
+        summary: Ofrecer clases regulares
+- id: passion.passion-event
+  value_keys:
+  - passion
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Go to a major event in my passion
+      min: Find the event
+      mid: Book it
+      max: Attend and meet people
+    ru:
+      title: Побывать на крупном событии по увлечению
+      min: Найти событие
+      mid: Забронировать
+      max: Посетить и познакомиться с людьми
+    es:
+      title: Ir a un gran evento de mi pasión
+      min: Encontrar el evento
+      mid: Reservarlo
+      max: Asistir y conocer gente
+  actions:
+  - id: passion.passion-event.research
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a festival, fair or conference in your passion
+      ru:
+        summary: Найти фестиваль, выставку или конференцию
+      es:
+        summary: Buscar un festival, feria o congreso de tu pasión
+  - id: passion.passion-event.budget
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Budget for ticket and travel
+      ru:
+        summary: Рассчитать бюджет на билет и дорогу
+      es:
+        summary: Presupuestar entrada y viaje
+  - id: passion.passion-event.book
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Book your place
+      ru:
+        summary: Забронировать место
+      es:
+        summary: Reservar tu plaza
+  - id: passion.passion-event.plan
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan which sessions or stands to see
+      ru:
+        summary: Спланировать, что посмотреть
+      es:
+        summary: Planear qué sesiones o puestos ver
+  - id: passion.passion-event.attend
+    target_level: max
+    i18n:
+      en:
+        summary: Attend and talk to three new people
+      ru:
+        summary: Посетить и поговорить с тремя новыми людьми
+      es:
+        summary: Asistir y hablar con tres personas nuevas
+- id: passion.rekindle
+  value_keys:
+  - passion
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Rekindle an old passion
+      min: Remember what I loved
+      mid: Try it again
+      max: Make it regular again
+    ru:
+      title: Возродить старое увлечение
+      min: Вспомнить, что любил
+      mid: Попробовать снова
+      max: Снова заниматься регулярно
+    es:
+      title: Recuperar una antigua pasión
+      min: Recordar lo que me encantaba
+      mid: Volver a probarla
+      max: Volver a practicarla con regularidad
+  actions:
+  - id: passion.rekindle.remember
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List passions you've let go
+      ru:
+        summary: Перечислить заброшенные увлечения
+      es:
+        summary: Anotar pasiones que has dejado
+  - id: passion.rekindle.why-stopped
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write why you stopped
+      ru:
+        summary: Записать, почему бросили
+      es:
+        summary: Escribir por qué lo dejaste
+  - id: passion.rekindle.try-again
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do it once again
+      ru:
+        summary: Снова попробовать
+      es:
+        summary: Hacerlo una vez más
+  - id: passion.rekindle.remove-barrier
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Remove one obstacle that stopped you
+      ru:
+        summary: Убрать одно препятствие, которое мешало
+      es:
+        summary: Quitar un obstáculo que te frenó
+  - id: passion.rekindle.regular
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do it every week
+      ru:
+        summary: Заниматься каждую неделю
+      es:
+        summary: Hacerlo cada semana
+- id: passion.passion-career
+  value_keys:
+  - passion
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Bring my passion into my work
+      min: Spot overlaps
+      mid: A task that uses it
+      max: A role closer to it
+    ru:
+      title: Привнести увлечение в работу
+      min: Найти пересечения
+      mid: Задача, где оно пригодится
+      max: Роль ближе к увлечению
+    es:
+      title: Llevar mi pasión a mi trabajo
+      min: Encontrar puntos en común
+      mid: Una tarea que la aproveche
+      max: Un puesto más cercano a ella
+  actions:
+  - id: passion.passion-career.overlaps
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write where your passion could help at work
+      ru:
+        summary: Записать, где увлечение может помочь на работе
+      es:
+        summary: Escribir dónde podría ayudar tu pasión en el trabajo
+  - id: passion.passion-career.suggest
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Suggest a task that uses it
+      ru:
+        summary: Предложить задачу, где оно пригодится
+      es:
+        summary: Proponer una tarea que la aproveche
+  - id: passion.passion-career.talk
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk to someone in a role you'd love
+      ru:
+        summary: Поговорить с человеком на желанной должности
+      es:
+        summary: Hablar con alguien en un puesto que te encantaría
+  - id: passion.passion-career.course
+    target_level: max
+    i18n:
+      en:
+        summary: Take a course that bridges the two
+      ru:
+        summary: Пройти курс, который их соединит
+      es:
+        summary: Hacer un curso que una ambas cosas
+  - id: passion.passion-career.apply
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Apply for a role closer to your passion
+      ru:
+        summary: Подать заявку на роль ближе к увлечению
+      es:
+        summary: Solicitar un puesto más cercano a tu pasión
+- id: passion.passion-journal
+  value_keys:
+  - passion
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep a journal of my passion
+      min: Weekly notes
+      mid: Notes after each session
+      max: A yearly review
+    ru:
+      title: Вести дневник увлечения
+      min: Еженедельные записи
+      mid: Записи после каждого занятия
+      max: Годовой обзор
+    es:
+      title: Llevar un diario de mi pasión
+      min: Notas semanales
+      mid: Notas después de cada sesión
+      max: Un repaso anual
+  actions:
+  - id: passion.passion-journal.notebook
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Start a notebook for your passion
+      ru:
+        summary: Завести блокнот для увлечения
+      es:
+        summary: Empezar un cuaderno para tu pasión
+  - id: passion.passion-journal.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write what you did and learned
+      ru:
+        summary: Записать, что сделали и узнали
+      es:
+        summary: Escribir lo que hiciste y aprendiste
+  - id: passion.passion-journal.session
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note one insight after each session
+      ru:
+        summary: Записывать одно открытие после занятия
+      es:
+        summary: Anotar una idea después de cada sesión
+  - id: passion.passion-journal.photos
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Add photos of your progress
+      ru:
+        summary: Добавлять фото прогресса
+      es:
+        summary: Añadir fotos de tus avances
+  - id: passion.passion-journal.review
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Review a year of progress
+      ru:
+        summary: Подвести итоги года
+      es:
+        summary: Repasar un año de avances

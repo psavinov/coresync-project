@@ -1,5 +1,5 @@
 # Value template: Exploration (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: exploration
   category: fun
@@ -30,4 +30,762 @@ value:
       - descubrimiento
       - aventura
       - viaje
-goals: []
+goals:
+- id: exploration.explore-city
+  value_keys:
+  - exploration
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Explore my own city
+      min: One new place a month
+      mid: Two a month
+      max: A new neighbourhood every week
+    ru:
+      title: Исследовать свой город
+      min: Одно новое место в месяц
+      mid: Два в месяц
+      max: Новый район каждую неделю
+    es:
+      title: Explorar mi propia ciudad
+      min: Un lugar nuevo al mes
+      mid: Dos al mes
+      max: Un barrio nuevo cada semana
+  actions:
+  - id: exploration.explore-city.list-places
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List places in your city you've never been
+      ru:
+        summary: Составить список мест в городе, где вы не были
+      es:
+        summary: Anotar lugares de tu ciudad donde nunca has estado
+  - id: exploration.explore-city.visit-one
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Visit one of them
+      ru:
+        summary: Посетить одно из них
+      es:
+        summary: Visitar uno de ellos
+  - id: exploration.explore-city.walking-tour
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Join a walking tour
+      ru:
+        summary: Пойти на пешеходную экскурсию
+      es:
+        summary: Apuntarte a una visita guiada a pie
+  - id: exploration.explore-city.two-places
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Visit a second new place
+      ru:
+        summary: Посетить второе новое место
+      es:
+        summary: Visitar un segundo lugar nuevo
+  - id: exploration.explore-city.neighbourhood
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Explore a new neighbourhood each week
+      ru:
+        summary: Исследовать новый район каждую неделю
+      es:
+        summary: Explorar un barrio nuevo cada semana
+- id: exploration.day-trips
+  value_keys:
+  - exploration
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Take day trips to new places
+      min: One trip a quarter
+      mid: One a month
+      max: Twice a month
+    ru:
+      title: Ездить на однодневные поездки в новые места
+      min: Одна поездка в квартал
+      mid: Одна в месяц
+      max: Две в месяц
+    es:
+      title: Hacer excursiones de un día a sitios nuevos
+      min: Una excursión por trimestre
+      mid: Una al mes
+      max: Dos al mes
+  actions:
+  - id: exploration.day-trips.map
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Mark places within two hours on a map
+      ru:
+        summary: Отметить на карте места в пределах двух часов
+      es:
+        summary: Marcar en un mapa sitios a menos de dos horas
+  - id: exploration.day-trips.plan-trip
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan one trip
+      ru:
+        summary: Спланировать одну поездку
+      es:
+        summary: Planear una excursión
+  - id: exploration.day-trips.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 480
+    i18n:
+      en:
+        summary: Go on a day trip
+      ru:
+        summary: Съездить на день
+      es:
+        summary: Hacer una excursión de un día
+  - id: exploration.day-trips.local-guide
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read about local history before you go
+      ru:
+        summary: Почитать о местной истории перед поездкой
+      es:
+        summary: Leer sobre la historia local antes de ir
+  - id: exploration.day-trips.twice
+    target_level: max
+    repeat_rule: bi-weekly
+    duration_minutes: 480
+    i18n:
+      en:
+        summary: Go twice a month
+      ru:
+        summary: Ездить дважды в месяц
+      es:
+        summary: Ir dos veces al mes
+- id: exploration.new-cuisines
+  value_keys:
+  - exploration
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Explore food from around the world
+      min: One new cuisine a month
+      mid: Cook one at home
+      max: Twelve cuisines in a year
+    ru:
+      title: Пробовать кухни мира
+      min: Одна новая кухня в месяц
+      mid: Приготовить одну дома
+      max: Двенадцать кухонь за год
+    es:
+      title: Descubrir comida de todo el mundo
+      min: Una cocina nueva al mes
+      mid: Cocinar una en casa
+      max: Doce cocinas en un año
+  actions:
+  - id: exploration.new-cuisines.list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List cuisines you've never tried
+      ru:
+        summary: Перечислить кухни, которые ещё не пробовали
+      es:
+        summary: Anotar cocinas que nunca has probado
+  - id: exploration.new-cuisines.restaurant
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Eat at a restaurant serving one
+      ru:
+        summary: Сходить в ресторан такой кухни
+      es:
+        summary: Comer en un restaurante de una de ellas
+  - id: exploration.new-cuisines.cook
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Cook a dish from it at home
+      ru:
+        summary: Приготовить блюдо этой кухни дома
+      es:
+        summary: Cocinar un plato de ella en casa
+  - id: exploration.new-cuisines.shop
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Visit an international food shop
+      ru:
+        summary: Сходить в магазин продуктов разных стран
+      es:
+        summary: Visitar una tienda de alimentación internacional
+  - id: exploration.new-cuisines.twelve
+    target_level: max
+    i18n:
+      en:
+        summary: Try twelve new cuisines this year
+      ru:
+        summary: Попробовать двенадцать новых кухонь за год
+      es:
+        summary: Probar doce cocinas nuevas este año
+- id: exploration.learn-language
+  value_keys:
+  - exploration
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn the basics of a new language
+      min: 100 words
+      mid: A simple conversation
+      max: Use it on a trip
+    ru:
+      title: Освоить основы нового языка
+      min: 100 слов
+      mid: Простой разговор
+      max: Использовать в поездке
+    es:
+      title: Aprender lo básico de un idioma nuevo
+      min: 100 palabras
+      mid: Una conversación sencilla
+      max: Usarlo en un viaje
+  actions:
+  - id: exploration.learn-language.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose a language and a learning app or course
+      ru:
+        summary: Выбрать язык и приложение или курс
+      es:
+        summary: Elegir un idioma y una app o curso
+  - id: exploration.learn-language.daily-words
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Learn five words a day
+      ru:
+        summary: Учить пять слов в день
+      es:
+        summary: Aprender cinco palabras al día
+  - id: exploration.learn-language.tutor
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Practise with a tutor or language partner
+      ru:
+        summary: Заниматься с репетитором или партнёром по языку
+      es:
+        summary: Practicar con un profesor o compañero de idioma
+  - id: exploration.learn-language.media
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Watch a show or listen to music in it
+      ru:
+        summary: Смотреть передачу или слушать музыку на этом языке
+      es:
+        summary: Ver una serie o escuchar música en ese idioma
+  - id: exploration.learn-language.trip
+    target_level: max
+    i18n:
+      en:
+        summary: Use it on a trip or with a native speaker
+      ru:
+        summary: Использовать в поездке или с носителем
+      es:
+        summary: Usarlo en un viaje o con un nativo
+- id: exploration.hiking-trails
+  value_keys:
+  - exploration
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Explore hiking trails
+      min: One hike a month
+      mid: Every other week
+      max: A multi-day trek this year
+    ru:
+      title: Исследовать пешие маршруты
+      min: Один поход в месяц
+      mid: Раз в две недели
+      max: Многодневный поход в этом году
+    es:
+      title: Explorar rutas de senderismo
+      min: Una ruta al mes
+      mid: Cada dos semanas
+      max: Una travesía de varios días este año
+  actions:
+  - id: exploration.hiking-trails.find-trails
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find trails near you
+      ru:
+        summary: Найти маршруты рядом
+      es:
+        summary: Buscar rutas cerca de ti
+  - id: exploration.hiking-trails.gear
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Check you have good shoes and water
+      ru:
+        summary: Проверить обувь и запас воды
+      es:
+        summary: Comprobar que tienes buen calzado y agua
+  - id: exploration.hiking-trails.monthly-hike
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Go on a hike
+      ru:
+        summary: Сходить в поход
+      es:
+        summary: Hacer una ruta
+  - id: exploration.hiking-trails.safety
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tell someone your route before you go
+      ru:
+        summary: Сообщить кому-то маршрут перед выходом
+      es:
+        summary: Avisar a alguien de tu ruta antes de salir
+  - id: exploration.hiking-trails.trek
+    target_level: max
+    i18n:
+      en:
+        summary: Plan and do a multi-day trek
+      ru:
+        summary: Спланировать и пройти многодневный маршрут
+      es:
+        summary: Planear y hacer una travesía de varios días
+- id: exploration.curious-questions
+  value_keys:
+  - exploration
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  - habit
+  i18n:
+    en:
+      title: Follow my curiosity
+      min: Look up one question a week
+      mid: A daily curiosity moment
+      max: Go deep on one topic a month
+    ru:
+      title: Следовать своему любопытству
+      min: Искать ответ на один вопрос в неделю
+      mid: Ежедневный момент любопытства
+      max: Глубоко изучать одну тему в месяц
+    es:
+      title: Seguir mi curiosidad
+      min: Investigar una pregunta a la semana
+      mid: Un momento de curiosidad cada día
+      max: Profundizar en un tema al mes
+  actions:
+  - id: exploration.curious-questions.question-list
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep a list of things you wonder about
+      ru:
+        summary: Вести список того, что интересно
+      es:
+        summary: Llevar una lista de cosas que te preguntas
+  - id: exploration.curious-questions.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Look up one of them
+      ru:
+        summary: Разобраться в одном вопросе
+      es:
+        summary: Investigar una de ellas
+  - id: exploration.curious-questions.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Spend ten minutes on a curious question
+      ru:
+        summary: Уделять десять минут интересному вопросу
+      es:
+        summary: Dedicar diez minutos a una pregunta curiosa
+  - id: exploration.curious-questions.ask-expert
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask someone who knows
+      ru:
+        summary: Спросить знающего человека
+      es:
+        summary: Preguntar a alguien que sepa
+  - id: exploration.curious-questions.deep-dive
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Pick a topic for a monthly deep dive
+      ru:
+        summary: Выбрать тему для глубокого погружения в месяц
+      es:
+        summary: Elegir un tema para profundizar cada mes
+- id: exploration.museums
+  value_keys:
+  - exploration
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Visit museums and galleries
+      min: One a quarter
+      mid: One a month
+      max: A museum pass used often
+    ru:
+      title: Посещать музеи и галереи
+      min: Один в квартал
+      mid: Один в месяц
+      max: Часто пользоваться музейным абонементом
+    es:
+      title: Visitar museos y galerías
+      min: Uno por trimestre
+      mid: Uno al mes
+      max: Usar a menudo un pase de museos
+  actions:
+  - id: exploration.museums.list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List museums you'd like to see
+      ru:
+        summary: Составить список интересных музеев
+      es:
+        summary: Anotar museos que te gustaría ver
+  - id: exploration.museums.visit
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Visit one
+      ru:
+        summary: Сходить в один
+      es:
+        summary: Visitar uno
+  - id: exploration.museums.free-days
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Find free entry days
+      ru:
+        summary: Узнать дни бесплатного входа
+      es:
+        summary: Buscar los días de entrada gratuita
+  - id: exploration.museums.guided
+    target_level: mid
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a guided tour
+      ru:
+        summary: Пойти на экскурсию с гидом
+      es:
+        summary: Hacer una visita guiada
+  - id: exploration.museums.pass
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Get a museum pass and use it monthly
+      ru:
+        summary: Купить музейный абонемент и ходить ежемесячно
+      es:
+        summary: Sacar un pase de museos y usarlo cada mes
+- id: exploration.travel-new-country
+  value_keys:
+  - exploration
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Visit a country I've never been to
+      min: Choose and budget
+      mid: Book it
+      max: Go and explore
+    ru:
+      title: Побывать в новой для меня стране
+      min: Выбрать и посчитать бюджет
+      mid: Забронировать
+      max: Поехать и исследовать
+    es:
+      title: Visitar un país en el que nunca he estado
+      min: Elegirlo y presupuestarlo
+      mid: Reservarlo
+      max: Ir y explorarlo
+  actions:
+  - id: exploration.travel-new-country.choose
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Choose a country and why
+      ru:
+        summary: Выбрать страну и понять зачем
+      es:
+        summary: Elegir un país y por qué
+  - id: exploration.travel-new-country.budget
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Make a simple budget
+      ru:
+        summary: Составить простой бюджет
+      es:
+        summary: Hacer un presupuesto sencillo
+  - id: exploration.travel-new-country.save
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Save towards it monthly
+      ru:
+        summary: Откладывать на поездку ежемесячно
+      es:
+        summary: Ahorrar para el viaje cada mes
+  - id: exploration.travel-new-country.book
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Book travel and a place to stay
+      ru:
+        summary: Забронировать дорогу и жильё
+      es:
+        summary: Reservar el viaje y el alojamiento
+  - id: exploration.travel-new-country.go
+    target_level: max
+    i18n:
+      en:
+        summary: Go, and try one local experience each day
+      ru:
+        summary: Поехать и каждый день пробовать что-то местное
+      es:
+        summary: Ir y probar algo local cada día
+- id: exploration.different-perspectives
+  value_keys:
+  - exploration
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Explore views different from mine
+      min: One article from another view each week
+      mid: A conversation with someone different
+      max: Change my mind on something
+    ru:
+      title: Изучать взгляды, отличные от моих
+      min: Одна статья с другой точкой зрения в неделю
+      mid: Разговор с непохожим человеком
+      max: Изменить мнение о чём-то
+    es:
+      title: Explorar puntos de vista distintos al mío
+      min: Un artículo de otro punto de vista cada semana
+      mid: Una conversación con alguien distinto
+      max: Cambiar de opinión sobre algo
+  actions:
+  - id: exploration.different-perspectives.read-other
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Read an article from a viewpoint you don't share
+      ru:
+        summary: Прочитать статью с чуждой вам точки зрения
+      es:
+        summary: Leer un artículo de un punto de vista que no compartes
+  - id: exploration.different-perspectives.ask-why
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask someone to explain their view, and just listen
+      ru:
+        summary: Попросить человека объяснить свою позицию и просто слушать
+      es:
+        summary: Pedir a alguien que explique su postura y solo escuchar
+  - id: exploration.different-perspectives.book
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Read a book by someone from a different background
+      ru:
+        summary: Прочитать книгу автора другого происхождения
+      es:
+        summary: Leer un libro de alguien de otro origen
+  - id: exploration.different-perspectives.reflect
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write what you learned
+      ru:
+        summary: Записать, что узнали
+      es:
+        summary: Escribir lo que aprendiste
+  - id: exploration.different-perspectives.update-view
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note one view you've updated
+      ru:
+        summary: Отметить мнение, которое вы пересмотрели
+      es:
+        summary: Anotar una opinión que has cambiado
+- id: exploration.night-sky
+  value_keys:
+  - exploration
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Explore the night sky
+      min: Learn three constellations
+      mid: A monthly stargazing night
+      max: See a meteor shower or eclipse
+    ru:
+      title: Исследовать ночное небо
+      min: Выучить три созвездия
+      mid: Ежемесячная ночь наблюдений
+      max: Увидеть звездопад или затмение
+    es:
+      title: Explorar el cielo nocturno
+      min: Aprender tres constelaciones
+      mid: Una noche de estrellas al mes
+      max: Ver una lluvia de estrellas o un eclipse
+  actions:
+  - id: exploration.night-sky.app
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Get a star map app or chart
+      ru:
+        summary: Скачать приложение или карту звёздного неба
+      es:
+        summary: Descargar una app o carta del cielo
+  - id: exploration.night-sky.three
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find three constellations
+      ru:
+        summary: Найти три созвездия
+      es:
+        summary: Encontrar tres constelaciones
+  - id: exploration.night-sky.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Go stargazing once a month
+      ru:
+        summary: Наблюдать за звёздами раз в месяц
+      es:
+        summary: Mirar las estrellas una vez al mes
+  - id: exploration.night-sky.dark-site
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a dark spot outside the city
+      ru:
+        summary: Найти тёмное место за городом
+      es:
+        summary: Buscar un lugar oscuro fuera de la ciudad
+  - id: exploration.night-sky.event
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Watch a meteor shower or eclipse
+      ru:
+        summary: Посмотреть звездопад или затмение
+      es:
+        summary: Ver una lluvia de estrellas o un eclipse

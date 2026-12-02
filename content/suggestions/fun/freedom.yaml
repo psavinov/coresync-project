@@ -1,5 +1,5 @@
 # Value template: Freedom (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: freedom
   category: fun
@@ -30,4 +30,749 @@ value:
       - independencia
       - elección
       - decisión propia
-goals: []
+goals:
+- id: freedom.free-time
+  value_keys:
+  - freedom
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Protect time that is truly mine
+      min: One free hour a week
+      mid: One free evening a week
+      max: A free day each week
+    ru:
+      title: Беречь время, которое принадлежит только мне
+      min: Один свободный час в неделю
+      mid: Один свободный вечер в неделю
+      max: Свободный день каждую неделю
+    es:
+      title: Proteger el tiempo que es solo mío
+      min: Una hora libre a la semana
+      mid: Una tarde libre a la semana
+      max: Un día libre cada semana
+  actions:
+  - id: freedom.free-time.block
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Block an hour that belongs to you
+      ru:
+        summary: Выделить час, который принадлежит вам
+      es:
+        summary: Reservar una hora que sea tuya
+  - id: freedom.free-time.guard
+    target_level: min
+    i18n:
+      en:
+        summary: Say no to things that take it
+      ru:
+        summary: Отказываться от того, что его занимает
+      es:
+        summary: Decir que no a lo que la ocupe
+  - id: freedom.free-time.evening
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Keep one evening free
+      ru:
+        summary: Оставлять один вечер свободным
+      es:
+        summary: Dejar una tarde libre
+  - id: freedom.free-time.share-load
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Share chores so you have more free time
+      ru:
+        summary: Распределить домашние дела, чтобы освободить время
+      es:
+        summary: Repartir las tareas para tener más tiempo libre
+  - id: freedom.free-time.day
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Keep one day free of obligations
+      ru:
+        summary: Оставлять день без обязательств
+      es:
+        summary: Tener un día sin obligaciones
+- id: freedom.location-freedom
+  value_keys:
+  - freedom
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Gain more freedom over where I work
+      min: Ask about flexible options
+      mid: One remote day a week
+      max: Work from another place for a while
+    ru:
+      title: Получить больше свободы в выборе места работы
+      min: Узнать о гибких вариантах
+      mid: Один удалённый день в неделю
+      max: Поработать какое-то время из другого места
+    es:
+      title: Tener más libertad sobre dónde trabajo
+      min: Preguntar por opciones flexibles
+      mid: Un día en remoto a la semana
+      max: Trabajar desde otro lugar una temporada
+  actions:
+  - id: freedom.location-freedom.check-policy
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read your workplace's flexible work policy
+      ru:
+        summary: Прочитать правила гибкой работы в компании
+      es:
+        summary: Leer la política de trabajo flexible de tu empresa
+  - id: freedom.location-freedom.propose
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Propose a trial of remote days
+      ru:
+        summary: Предложить попробовать удалённые дни
+      es:
+        summary: Proponer una prueba de días en remoto
+  - id: freedom.location-freedom.home-office
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Set up a good spot to work from home
+      ru:
+        summary: Обустроить удобное место для работы из дома
+      es:
+        summary: Preparar un buen sitio para trabajar en casa
+  - id: freedom.location-freedom.remote-day
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Work remotely one day a week
+      ru:
+        summary: Работать удалённо один день в неделю
+      es:
+        summary: Trabajar en remoto un día a la semana
+  - id: freedom.location-freedom.work-away
+    target_level: max
+    i18n:
+      en:
+        summary: Work from another town for a week or more
+      ru:
+        summary: Поработать неделю или больше из другого города
+      es:
+        summary: Trabajar desde otra ciudad una semana o más
+- id: freedom.less-stuff
+  value_keys:
+  - freedom
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Own less so I feel freer
+      min: Clear one cupboard
+      mid: Clear one room
+      max: Everything fits with room to spare
+    ru:
+      title: Владеть меньшим, чтобы чувствовать себя свободнее
+      min: Разобрать один шкаф
+      mid: Разобрать одну комнату
+      max: Всё помещается и остаётся место
+    es:
+      title: Tener menos cosas para sentirme más libre
+      min: Vaciar un armario
+      mid: Despejar una habitación
+      max: Que todo quepa y sobre espacio
+  actions:
+  - id: freedom.less-stuff.one-cupboard
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Clear one cupboard
+      ru:
+        summary: Разобрать один шкаф
+      es:
+        summary: Vaciar un armario
+  - id: freedom.less-stuff.sell-donate
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Sell or donate what you cleared
+      ru:
+        summary: Продать или отдать разобранное
+      es:
+        summary: Vender o donar lo que has sacado
+  - id: freedom.less-stuff.one-room
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Work through one room, a bit each week
+      ru:
+        summary: Понемногу разбирать одну комнату каждую неделю
+      es:
+        summary: Ir despejando una habitación un poco cada semana
+  - id: freedom.less-stuff.one-in-one-out
+    target_level: mid
+    i18n:
+      en:
+        summary: For every new item, let one go
+      ru:
+        summary: За каждую новую вещь отдавать одну старую
+      es:
+        summary: Por cada cosa nueva, deshacerte de una
+  - id: freedom.less-stuff.whole-home
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Declutter one area every month
+      ru:
+        summary: Каждый месяц разбирать одну зону
+      es:
+        summary: Despejar una zona cada mes
+- id: freedom.debt-free-freedom
+  value_keys:
+  - freedom
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - finance-safety
+  - milestone
+  i18n:
+    en:
+      title: Free myself from consumer debt
+      min: A plan to repay
+      mid: Half repaid
+      max: Fully free of consumer debt
+    ru:
+      title: Освободиться от потребительских долгов
+      min: План погашения
+      mid: Погашена половина
+      max: Полностью без потребительских долгов
+    es:
+      title: Liberarme de las deudas de consumo
+      min: Un plan para devolverlas
+      mid: La mitad devuelta
+      max: Totalmente libre de deudas de consumo
+  actions:
+  - id: freedom.debt-free-freedom.list-debts
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List every debt and rate
+      ru:
+        summary: Перечислить все долги и ставки
+      es:
+        summary: Anotar todas las deudas y sus intereses
+  - id: freedom.debt-free-freedom.plan
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Choose which to repay first
+      ru:
+        summary: Выбрать, какой гасить первым
+      es:
+        summary: Elegir cuál devolver primero
+  - id: freedom.debt-free-freedom.extra
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pay extra on one debt every month
+      ru:
+        summary: Каждый месяц вносить больше по одному долгу
+      es:
+        summary: Pagar de más una deuda cada mes
+  - id: freedom.debt-free-freedom.cut-card
+    target_level: mid
+    i18n:
+      en:
+        summary: Stop using credit for everyday spending
+      ru:
+        summary: Перестать пользоваться кредиткой для повседневных трат
+      es:
+        summary: Dejar de usar crédito para los gastos diarios
+  - id: freedom.debt-free-freedom.help
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Talk to a free debt service if you feel stuck
+      ru:
+        summary: Обратиться в бесплатную службу по долгам, если тупик
+      es:
+        summary: Hablar con un servicio gratuito de deudas si te sientes atascado
+- id: freedom.own-choices
+  value_keys:
+  - freedom
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make choices that are truly mine
+      min: Notice shoulds
+      mid: Decide one thing for myself weekly
+      max: Live by my own values
+    ru:
+      title: Делать по-настоящему свои выборы
+      min: Замечать «я должен»
+      mid: Каждую неделю самостоятельно решать одну вещь
+      max: Жить по своим ценностям
+    es:
+      title: Tomar decisiones que sean de verdad mías
+      min: Notar los «debería»
+      mid: Decidir algo por mí mismo cada semana
+      max: Vivir según mis propios valores
+  actions:
+  - id: freedom.own-choices.shoulds
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write down your shoulds and whose voice they are
+      ru:
+        summary: Записать свои «должен» и чьи это голоса
+      es:
+        summary: Escribir tus «debería» y de quién es esa voz
+  - id: freedom.own-choices.one-choice
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Make one choice based on what you want
+      ru:
+        summary: Сделать один выбор по собственному желанию
+      es:
+        summary: Tomar una decisión según lo que quieres
+  - id: freedom.own-choices.values
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List your own values
+      ru:
+        summary: Перечислить собственные ценности
+      es:
+        summary: Anotar tus propios valores
+  - id: freedom.own-choices.boundary
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Set one boundary kindly
+      ru:
+        summary: Мягко обозначить одну границу
+      es:
+        summary: Poner un límite con amabilidad
+  - id: freedom.own-choices.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review choices you made for yourself
+      ru:
+        summary: Пересмотреть выборы, сделанные для себя
+      es:
+        summary: Revisar las decisiones que tomaste por ti
+- id: freedom.solo-adventure
+  value_keys:
+  - freedom
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Go on an adventure by myself
+      min: A solo day out
+      mid: A solo weekend
+      max: A solo trip
+    ru:
+      title: Отправиться в приключение в одиночку
+      min: День в одиночку вне дома
+      mid: Выходные в одиночку
+      max: Поездка в одиночку
+    es:
+      title: Vivir una aventura yo solo
+      min: Un día fuera a solas
+      mid: Un fin de semana a solas
+      max: Un viaje a solas
+  actions:
+  - id: freedom.solo-adventure.day-out
+    target_level: min
+    duration_minutes: 360
+    i18n:
+      en:
+        summary: Spend a day out alone doing what you like
+      ru:
+        summary: Провести день в одиночку, делая то, что нравится
+      es:
+        summary: Pasar un día fuera a solas haciendo lo que te gusta
+  - id: freedom.solo-adventure.eat-alone
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Eat at a café alone and enjoy it
+      ru:
+        summary: Поесть в кафе одному и получить удовольствие
+      es:
+        summary: Comer solo en un café y disfrutarlo
+  - id: freedom.solo-adventure.weekend
+    target_level: mid
+    i18n:
+      en:
+        summary: Plan a solo weekend away
+      ru:
+        summary: Спланировать выходные в одиночку
+      es:
+        summary: Planear un fin de semana fuera a solas
+  - id: freedom.solo-adventure.safety
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share your plans with someone at home
+      ru:
+        summary: Поделиться планами с кем-то дома
+      es:
+        summary: Compartir tus planes con alguien en casa
+  - id: freedom.solo-adventure.trip
+    target_level: max
+    i18n:
+      en:
+        summary: Take a solo trip
+      ru:
+        summary: Отправиться в поездку в одиночку
+      es:
+        summary: Hacer un viaje a solas
+- id: freedom.skills-independence
+  value_keys:
+  - freedom
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn skills that make me independent
+      min: One practical skill
+      mid: Three skills
+      max: Fix most small things myself
+    ru:
+      title: Освоить навыки, которые дают независимость
+      min: Один практический навык
+      mid: Три навыка
+      max: Самому справляться с большинством мелких поломок
+    es:
+      title: Aprender habilidades que me den independencia
+      min: Una habilidad práctica
+      mid: Tres habilidades
+      max: Arreglar yo mismo casi todo lo pequeño
+  actions:
+  - id: freedom.skills-independence.list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List skills you rely on others for
+      ru:
+        summary: Перечислить навыки, в которых зависите от других
+      es:
+        summary: Anotar habilidades para las que dependes de otros
+  - id: freedom.skills-independence.first
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: 'Learn one: cooking, a basic repair, or driving'
+      ru:
+        summary: 'Освоить один: готовку, простой ремонт или вождение'
+      es:
+        summary: 'Aprender una: cocinar, un arreglo básico o conducir'
+  - id: freedom.skills-independence.tutorial
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Follow one tutorial a week
+      ru:
+        summary: Проходить один урок в неделю
+      es:
+        summary: Seguir un tutorial a la semana
+  - id: freedom.skills-independence.toolkit
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Build a basic toolkit
+      ru:
+        summary: Собрать базовый набор инструментов
+      es:
+        summary: Montar una caja de herramientas básica
+  - id: freedom.skills-independence.fix-yourself
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Fix the next small problem yourself
+      ru:
+        summary: Починить следующую мелкую поломку самостоятельно
+      es:
+        summary: Arreglar tú mismo el próximo pequeño problema
+- id: freedom.freedom-speech
+  value_keys:
+  - freedom
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Speak my mind honestly and kindly
+      min: Share one honest opinion a week
+      mid: Speak up in meetings
+      max: Hard conversations with ease
+    ru:
+      title: Говорить, что думаю, честно и доброжелательно
+      min: Высказывать одно честное мнение в неделю
+      mid: Высказываться на встречах
+      max: Легко вести трудные разговоры
+    es:
+      title: Decir lo que pienso con sinceridad y amabilidad
+      min: Dar una opinión sincera a la semana
+      mid: Hablar en las reuniones
+      max: Tener conversaciones difíciles con soltura
+  actions:
+  - id: freedom.freedom-speech.one-opinion
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Share one honest opinion
+      ru:
+        summary: Высказать одно честное мнение
+      es:
+        summary: Dar una opinión sincera
+  - id: freedom.freedom-speech.prepare
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Prepare a point before a meeting
+      ru:
+        summary: Подготовить мысль перед встречей
+      es:
+        summary: Preparar una idea antes de una reunión
+  - id: freedom.freedom-speech.speak-up
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Speak up once in each meeting
+      ru:
+        summary: Высказываться хотя бы раз на каждой встрече
+      es:
+        summary: Intervenir una vez en cada reunión
+  - id: freedom.freedom-speech.hard-talk
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Have one conversation you've avoided
+      ru:
+        summary: Провести один разговор, которого избегали
+      es:
+        summary: Tener una conversación que has evitado
+  - id: freedom.freedom-speech.reflect
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note how it felt to speak up
+      ru:
+        summary: Записать, каково было высказаться
+      es:
+        summary: Anotar cómo te sentiste al hablar
+- id: freedom.flexible-schedule
+  value_keys:
+  - freedom
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Build more flexibility into my week
+      min: One unplanned block a week
+      mid: Fewer fixed commitments
+      max: A week I shape myself
+    ru:
+      title: Сделать неделю гибче
+      min: Один незапланированный блок в неделю
+      mid: Меньше фиксированных обязательств
+      max: Неделя, которую я выстраиваю сам
+    es:
+      title: Dar más flexibilidad a mi semana
+      min: Un bloque sin planes a la semana
+      mid: Menos compromisos fijos
+      max: Una semana que organizo yo
+  actions:
+  - id: freedom.flexible-schedule.empty-block
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Leave one block of time unplanned
+      ru:
+        summary: Оставить один блок времени без планов
+      es:
+        summary: Dejar un bloque de tiempo sin planes
+  - id: freedom.flexible-schedule.audit
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List fixed commitments and which you chose
+      ru:
+        summary: Перечислить обязательства и какие из них выбраны вами
+      es:
+        summary: Anotar tus compromisos fijos y cuáles elegiste
+  - id: freedom.flexible-schedule.drop-one
+    target_level: mid
+    i18n:
+      en:
+        summary: Let go of one commitment you didn't choose
+      ru:
+        summary: Отказаться от одного навязанного обязательства
+      es:
+        summary: Dejar un compromiso que no elegiste
+  - id: freedom.flexible-schedule.batch
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Group errands into one trip
+      ru:
+        summary: Объединять поручения в одну поездку
+      es:
+        summary: Agrupar los recados en una salida
+  - id: freedom.flexible-schedule.shape-week
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Plan your week around your priorities
+      ru:
+        summary: Строить неделю вокруг своих приоритетов
+      es:
+        summary: Organizar tu semana según tus prioridades
+- id: freedom.freedom-outdoors
+  value_keys:
+  - freedom
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Feel free in wide open spaces
+      min: Once a month
+      mid: Every other week
+      max: Every week
+    ru:
+      title: Чувствовать свободу на просторе
+      min: Раз в месяц
+      mid: Раз в две недели
+      max: Каждую неделю
+    es:
+      title: Sentirme libre en espacios abiertos
+      min: Una vez al mes
+      mid: Cada dos semanas
+      max: Cada semana
+  actions:
+  - id: freedom.freedom-outdoors.find-place
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: 'Find a wide open place near you: a beach, hill or field'
+      ru:
+        summary: 'Найти простор рядом: пляж, холм или поле'
+      es:
+        summary: 'Buscar un espacio abierto cerca: una playa, una colina o un campo'
+  - id: freedom.freedom-outdoors.visit
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Spend time there
+      ru:
+        summary: Провести там время
+      es:
+        summary: Pasar tiempo allí
+  - id: freedom.freedom-outdoors.swim-run
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Swim, run or cycle there
+      ru:
+        summary: Поплавать, побегать или покататься там
+      es:
+        summary: Nadar, correr o ir en bici allí
+  - id: freedom.freedom-outdoors.camping
+    target_level: mid
+    i18n:
+      en:
+        summary: Go camping for a night
+      ru:
+        summary: Сходить в поход с ночёвкой
+      es:
+        summary: Ir de acampada una noche
+  - id: freedom.freedom-outdoors.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go every week
+      ru:
+        summary: Бывать там каждую неделю
+      es:
+        summary: Ir cada semana

@@ -1,5 +1,5 @@
 # Value template: Joy (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: joy
   category: fun
@@ -30,4 +30,775 @@ value:
       - gozo
       - júbilo
       - ilusión
-goals: []
+goals:
+- id: joy.joy-list
+  value_keys:
+  - joy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Do one joyful thing every day
+      min: A few times a week
+      mid: Most days
+      max: Every day
+    ru:
+      title: Каждый день делать что-то радостное
+      min: Несколько раз в неделю
+      mid: Почти каждый день
+      max: Каждый день
+    es:
+      title: Hacer algo que me alegre cada día
+      min: Varias veces por semana
+      mid: Casi todos los días
+      max: Cada día
+  actions:
+  - id: joy.joy-list.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List 30 things that bring you joy
+      ru:
+        summary: Составить список 30 радостей
+      es:
+        summary: Anotar 30 cosas que te alegran
+  - id: joy.joy-list.few-times
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Do one of them a few times this week
+      ru:
+        summary: Сделать одну из них несколько раз за неделю
+      es:
+        summary: Hacer una de ellas varias veces esta semana
+  - id: joy.joy-list.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pick one for each day
+      ru:
+        summary: Выбирать одну на каждый день
+      es:
+        summary: Elegir una para cada día
+  - id: joy.joy-list.note
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note the joy you felt
+      ru:
+        summary: Отмечать испытанную радость
+      es:
+        summary: Anotar la alegría que sentiste
+  - id: joy.joy-list.every-day
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Make it a daily habit
+      ru:
+        summary: Сделать ежедневной привычкой
+      es:
+        summary: Convertirlo en un hábito diario
+- id: joy.laugh-more
+  value_keys:
+  - joy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Laugh more often
+      min: Something funny weekly
+      mid: A good laugh most days
+      max: Comedy night each month
+    ru:
+      title: Чаще смеяться
+      min: Что-то смешное каждую неделю
+      mid: Хороший смех почти каждый день
+      max: Вечер комедии каждый месяц
+    es:
+      title: Reírme más a menudo
+      min: Algo divertido cada semana
+      mid: Una buena risa casi todos los días
+      max: Una noche de comedia cada mes
+  actions:
+  - id: joy.laugh-more.funny-show
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Watch something that makes you laugh
+      ru:
+        summary: Посмотреть что-то смешное
+      es:
+        summary: Ver algo que te haga reír
+  - id: joy.laugh-more.funny-friend
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Spend time with a friend who makes you laugh
+      ru:
+        summary: Провести время с другом, который смешит
+      es:
+        summary: Pasar tiempo con un amigo que te hace reír
+  - id: joy.laugh-more.share-joke
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Share a funny moment with someone
+      ru:
+        summary: Поделиться смешным моментом
+      es:
+        summary: Compartir un momento divertido con alguien
+  - id: joy.laugh-more.comedy-night
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go to a comedy show
+      ru:
+        summary: Сходить на комедийное шоу
+      es:
+        summary: Ir a un espectáculo de comedia
+  - id: joy.laugh-more.laugh-yourself
+    target_level: max
+    i18n:
+      en:
+        summary: Laugh at your own small mistakes
+      ru:
+        summary: Смеяться над своими мелкими промахами
+      es:
+        summary: Reírte de tus pequeños errores
+- id: joy.play-like-child
+  value_keys:
+  - joy
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Play like a child again
+      min: Once a month
+      mid: Every other week
+      max: Weekly playtime
+    ru:
+      title: Снова играть, как в детстве
+      min: Раз в месяц
+      mid: Раз в две недели
+      max: Еженедельное время игры
+    es:
+      title: Volver a jugar como un niño
+      min: Una vez al mes
+      mid: Cada dos semanas
+      max: Un rato de juego cada semana
+  actions:
+  - id: joy.play-like-child.childhood-list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List what you loved doing as a child
+      ru:
+        summary: Перечислить, что любили делать в детстве
+      es:
+        summary: Anotar lo que te encantaba hacer de niño
+  - id: joy.play-like-child.try-one
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do one of those things again
+      ru:
+        summary: Снова сделать одно из этого
+      es:
+        summary: Volver a hacer una de esas cosas
+  - id: joy.play-like-child.playground
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Fly a kite, skip stones or swing
+      ru:
+        summary: Запустить змея, попускать «блинчики» или покачаться на качелях
+      es:
+        summary: Volar una cometa, hacer saltar piedras o columpiarte
+  - id: joy.play-like-child.play-kids
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Play with children in your life
+      ru:
+        summary: Поиграть с детьми из своего окружения
+      es:
+        summary: Jugar con los niños de tu entorno
+  - id: joy.play-like-child.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Keep a weekly playtime
+      ru:
+        summary: Выделять время для игры каждую неделю
+      es:
+        summary: Reservar un rato de juego cada semana
+- id: joy.share-joy
+  value_keys:
+  - joy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Bring joy to others
+      min: One kind surprise a month
+      mid: One a week
+      max: Host a joyful gathering
+    ru:
+      title: Дарить радость другим
+      min: Один приятный сюрприз в месяц
+      mid: Один в неделю
+      max: Устроить радостную встречу
+    es:
+      title: Llevar alegría a los demás
+      min: Una sorpresa amable al mes
+      mid: Una a la semana
+      max: Organizar un encuentro alegre
+  actions:
+  - id: joy.share-joy.surprise
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Surprise someone with a small gift or note
+      ru:
+        summary: Удивить кого-то маленьким подарком или запиской
+      es:
+        summary: Sorprender a alguien con un pequeño regalo o nota
+  - id: joy.share-joy.compliment
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Give one sincere compliment
+      ru:
+        summary: Сделать один искренний комплимент
+      es:
+        summary: Hacer un cumplido sincero
+  - id: joy.share-joy.weekly-surprise
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Do something nice for someone each week
+      ru:
+        summary: Каждую неделю делать кому-то приятное
+      es:
+        summary: Hacer algo bonito por alguien cada semana
+  - id: joy.share-joy.celebrate
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Celebrate a friend's small win
+      ru:
+        summary: Отпраздновать маленькую победу друга
+      es:
+        summary: Celebrar un pequeño logro de un amigo
+  - id: joy.share-joy.gathering
+    target_level: max
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Host a joyful get-together
+      ru:
+        summary: Устроить радостную встречу
+      es:
+        summary: Organizar una reunión alegre
+- id: joy.sing
+  value_keys:
+  - joy
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Sing for joy
+      min: Sing along at home
+      mid: Learn a favourite song
+      max: Sing with a choir or group
+    ru:
+      title: Петь для радости
+      min: Подпевать дома
+      mid: Выучить любимую песню
+      max: Петь в хоре или группе
+    es:
+      title: Cantar por alegría
+      min: Cantar en casa
+      mid: Aprender una canción favorita
+      max: Cantar en un coro o grupo
+  actions:
+  - id: joy.sing.sing-along
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Sing along to your favourite songs
+      ru:
+        summary: Подпевать любимым песням
+      es:
+        summary: Cantar tus canciones favoritas
+  - id: joy.sing.learn-song
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Learn every word of one song
+      ru:
+        summary: Выучить все слова одной песни
+      es:
+        summary: Aprenderte una canción entera
+  - id: joy.sing.karaoke
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go to karaoke with friends
+      ru:
+        summary: Сходить на караоке с друзьями
+      es:
+        summary: Ir al karaoke con amigos
+  - id: joy.sing.find-choir
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a choir that welcomes beginners
+      ru:
+        summary: Найти хор, где рады новичкам
+      es:
+        summary: Buscar un coro que acepte principiantes
+  - id: joy.sing.choir
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Sing with a choir every week
+      ru:
+        summary: Петь в хоре каждую неделю
+      es:
+        summary: Cantar en un coro cada semana
+- id: joy.joyful-movement
+  value_keys:
+  - joy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Move in ways that feel joyful
+      min: Once a week
+      mid: Three times a week
+      max: Daily joyful movement
+    ru:
+      title: Двигаться так, чтобы было радостно
+      min: Раз в неделю
+      mid: Три раза в неделю
+      max: Радостное движение каждый день
+    es:
+      title: Moverme de forma que me alegre
+      min: Una vez por semana
+      mid: Tres veces por semana
+      max: Movimiento alegre cada día
+  actions:
+  - id: joy.joyful-movement.list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List ways of moving you enjoy
+      ru:
+        summary: Перечислить приятные виды движения
+      es:
+        summary: Anotar formas de moverte que disfrutas
+  - id: joy.joyful-movement.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do one of them
+      ru:
+        summary: Сделать одно из них
+      es:
+        summary: Hacer una de ellas
+  - id: joy.joyful-movement.three
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do it three times this week
+      ru:
+        summary: Сделать трижды на этой неделе
+      es:
+        summary: Hacerlo tres veces esta semana
+  - id: joy.joyful-movement.with-friend
+    target_level: mid
+    i18n:
+      en:
+        summary: Invite a friend
+      ru:
+        summary: Пригласить друга
+      es:
+        summary: Invitar a un amigo
+  - id: joy.joyful-movement.daily
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Move joyfully every day
+      ru:
+        summary: Радостно двигаться каждый день
+      es:
+        summary: Moverte con alegría cada día
+- id: joy.savour-moments
+  value_keys:
+  - joy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Savour good moments
+      min: Pause on one good moment a day
+      mid: Share good moments
+      max: A joy jar full by year end
+    ru:
+      title: Смаковать хорошие моменты
+      min: Задерживаться на одном хорошем моменте в день
+      mid: Делиться хорошими моментами
+      max: Банка радостей заполнена к концу года
+    es:
+      title: Saborear los buenos momentos
+      min: Detenerme en un buen momento al día
+      mid: Compartir los buenos momentos
+      max: Un tarro de alegrías lleno a fin de año
+  actions:
+  - id: joy.savour-moments.pause
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Pause for 20 seconds on a good moment
+      ru:
+        summary: Задержаться на хорошем моменте 20 секунд
+      es:
+        summary: Detenerte 20 segundos en un buen momento
+  - id: joy.savour-moments.photo
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Take a photo of something that made you smile
+      ru:
+        summary: Сфотографировать то, что вызвало улыбку
+      es:
+        summary: Hacer una foto de algo que te hizo sonreír
+  - id: joy.savour-moments.share
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell someone about a joyful moment
+      ru:
+        summary: Рассказать кому-то о радостном моменте
+      es:
+        summary: Contar a alguien un momento alegre
+  - id: joy.savour-moments.joy-jar
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Drop a note into a joy jar
+      ru:
+        summary: Положить записку в банку радостей
+      es:
+        summary: Meter una nota en un tarro de alegrías
+  - id: joy.savour-moments.open-jar
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read the notes at year end
+      ru:
+        summary: Прочитать записки в конце года
+      es:
+        summary: Leer las notas a fin de año
+- id: joy.joyful-home
+  value_keys:
+  - joy
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Fill my home with joyful touches
+      min: One joyful item
+      mid: Flowers or colour weekly
+      max: A home that makes me smile
+    ru:
+      title: Наполнить дом радостными деталями
+      min: Одна радостная вещь
+      mid: Цветы или яркие детали каждую неделю
+      max: Дом, который вызывает улыбку
+    es:
+      title: Llenar mi casa de detalles alegres
+      min: Un objeto alegre
+      mid: Flores o color cada semana
+      max: Una casa que me hace sonreír
+  actions:
+  - id: joy.joyful-home.add-item
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Add one thing that makes you smile
+      ru:
+        summary: Добавить одну вещь, вызывающую улыбку
+      es:
+        summary: Añadir algo que te haga sonreír
+  - id: joy.joyful-home.photos
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Display happy photos
+      ru:
+        summary: Повесить радостные фотографии
+      es:
+        summary: Poner fotos alegres a la vista
+  - id: joy.joyful-home.flowers
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Bring home flowers or a plant
+      ru:
+        summary: Принести домой цветы или растение
+      es:
+        summary: Llevar a casa flores o una planta
+  - id: joy.joyful-home.music
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Play music you love at home
+      ru:
+        summary: Включать дома любимую музыку
+      es:
+        summary: Poner en casa la música que te gusta
+  - id: joy.joyful-home.colour
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Add colour to one room
+      ru:
+        summary: Добавить цвета в одну комнату
+      es:
+        summary: Dar color a una habitación
+- id: joy.joy-in-work
+  value_keys:
+  - joy
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Find joy in my everyday work
+      min: Notice one good moment a day
+      mid: Add one enjoyable ritual
+      max: Celebrate team wins
+    ru:
+      title: Находить радость в повседневной работе
+      min: Замечать один хороший момент в день
+      mid: Добавить один приятный ритуал
+      max: Отмечать победы команды
+    es:
+      title: Encontrar alegría en mi trabajo diario
+      min: Notar un buen momento al día
+      mid: Añadir un ritual agradable
+      max: Celebrar los logros del equipo
+  actions:
+  - id: joy.joy-in-work.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note one good moment at work
+      ru:
+        summary: Отмечать один хороший момент на работе
+      es:
+        summary: Anotar un buen momento en el trabajo
+  - id: joy.joy-in-work.ritual
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: 'Add a small ritual: good coffee, music, a walk'
+      ru:
+        summary: 'Добавить ритуал: хороший кофе, музыка, прогулка'
+      es:
+        summary: 'Añadir un pequeño ritual: buen café, música, un paseo'
+  - id: joy.joy-in-work.thank-colleague
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Thank a colleague
+      ru:
+        summary: Поблагодарить коллегу
+      es:
+        summary: Dar las gracias a un compañero
+  - id: joy.joy-in-work.celebrate
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Celebrate a team win together
+      ru:
+        summary: Вместе отметить успех команды
+      es:
+        summary: Celebrar juntos un logro del equipo
+  - id: joy.joy-in-work.favourite-task
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Start the week with a task you enjoy
+      ru:
+        summary: Начинать неделю с любимой задачи
+      es:
+        summary: Empezar la semana con una tarea que disfrutas
+- id: joy.joyful-traditions
+  value_keys:
+  - joy
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Create joyful traditions
+      min: One new tradition
+      mid: Seasonal traditions
+      max: Traditions others look forward to
+    ru:
+      title: Создавать радостные традиции
+      min: Одна новая традиция
+      mid: Сезонные традиции
+      max: Традиции, которых ждут другие
+    es:
+      title: Crear tradiciones alegres
+      min: Una tradición nueva
+      mid: Tradiciones de cada estación
+      max: Tradiciones que otros esperan con ganas
+  actions:
+  - id: joy.joyful-traditions.idea
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'Think of a small tradition: pancake Sundays, a yearly trip'
+      ru:
+        summary: 'Придумать традицию: блины по воскресеньям, ежегодная поездка'
+      es:
+        summary: 'Pensar en una pequeña tradición: tortitas los domingos, un viaje anual'
+  - id: joy.joyful-traditions.first
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do it the first time
+      ru:
+        summary: Провести её впервые
+      es:
+        summary: Hacerla por primera vez
+  - id: joy.joyful-traditions.seasonal
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Add a tradition for each season
+      ru:
+        summary: Добавить традицию на каждое время года
+      es:
+        summary: Añadir una tradición para cada estación
+  - id: joy.joyful-traditions.photo
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Take a photo each time
+      ru:
+        summary: Делать фото каждый раз
+      es:
+        summary: Hacer una foto cada vez
+  - id: joy.joyful-traditions.invite
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Invite others to join
+      ru:
+        summary: Приглашать других
+      es:
+        summary: Invitar a otros a unirse
