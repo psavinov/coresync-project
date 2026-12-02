@@ -1,13 +1,16 @@
-"""Public suggestions catalogue (I-03.06): localized values with search, cache-friendly."""
+"""Suggestions API: the public values catalogue (I-03.06, localized, cache-friendly) and per-user goal ideas
+(I-03.08)."""
 import json
 
 from flask import Blueprint, request
 
 from decorator.returns_json import returns_json
+from decorator.token_required import token_required
 from db.connection import get_db
-from suggestions import repository
+from suggestions import personal, repository
 from suggestions.models import CATEGORIES
-from util.http import error
+from util.archive import ACTIVE
+from util.http import error, not_found
 
 bp = Blueprint("suggestions", __name__)
 CACHE = {"Cache-Control": "public, max-age=3600", "Vary": "Accept-Language"}
@@ -51,3 +54,27 @@ def get_value(key):
     item = repository.localize_value(doc, lang)
     item.pop("popularity", None)
     return _cached(item, repository.etag(version, lang, key))
+
+
+def _limit(default, maximum=50):
+    try:
+        return max(1, min(int(request.args.get("limit", default)), maximum))
+    except (TypeError, ValueError):
+        return default
+
+
+@bp.route("/users/<user_id>/suggestions/goals", methods=["GET"])
+@bp.route("/api/v1/users/<user_id>/suggestions/goals", methods=["GET"])
+@returns_json
+@token_required
+def goal_suggestions(user_id):
+    """Ready-made goal ideas for one of the user's values (I-03.08)."""
+    value_id = request.args.get("value_id")
+    if not value_id:
+        return error(400, "value_id is required.", code="BAD_REQUEST")
+    value = get_db().values.find_one({"_id": value_id, "user_id": user_id, **ACTIVE})
+    if value is None:
+        return not_found("Value")
+    lang = _lang()
+    result = personal.goal_suggestions(get_db(), user_id, value, lang, _limit(10))
+    return json.dumps({"lang": lang, **result}, ensure_ascii=False)
