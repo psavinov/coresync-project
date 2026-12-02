@@ -1,5 +1,5 @@
 """Suggestions API: the public values catalogue (I-03.06, localized, cache-friendly) and per-user goal ideas
-(I-03.08)."""
+(I-03.08) and action ideas (I-03.09)."""
 import json
 
 from flask import Blueprint, request
@@ -68,7 +68,7 @@ def _limit(default, maximum=50):
 @returns_json
 @token_required
 def goal_suggestions(user_id):
-    """Ready-made goal ideas for one of the user's values (I-03.08)."""
+    """Ready-made goal ideas for one of the user's values (I-03.08) and action ideas (I-03.09)."""
     value_id = request.args.get("value_id")
     if not value_id:
         return error(400, "value_id is required.", code="BAD_REQUEST")
@@ -77,4 +77,24 @@ def goal_suggestions(user_id):
         return not_found("Value")
     lang = _lang()
     result = personal.goal_suggestions(get_db(), user_id, value, lang, _limit(10))
+    return json.dumps({"lang": lang, **result}, ensure_ascii=False)
+
+
+@bp.route("/users/<user_id>/suggestions/actions", methods=["GET"])
+@bp.route("/api/v1/users/<user_id>/suggestions/actions", methods=["GET"])
+@returns_json
+@token_required
+def action_suggestions(user_id):
+    """Concrete actions for one of the user's goals, the requested target level first (I-03.09)."""
+    goal_id = request.args.get("goal_id")
+    if not goal_id:
+        return error(400, "goal_id is required.", code="BAD_REQUEST")
+    level = request.args.get("level") or None
+    if level not in (None, "min", "mid", "max"):
+        return error(400, "level must be one of: min, mid, max.", code="BAD_REQUEST")
+    goal = get_db().goals.find_one({"_id": goal_id, "user_id": user_id, **ACTIVE})
+    if goal is None:
+        return not_found("Goal")
+    lang = _lang()
+    result = personal.action_suggestions(get_db(), user_id, goal, level, lang, _limit(5))
     return json.dumps({"lang": lang, **result}, ensure_ascii=False)

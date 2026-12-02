@@ -1,9 +1,11 @@
-"""Goal suggestions for a user's own values (I-03.08, plans/03 §3.5).
+"""Goal and action suggestions for a user's own items (I-03.08, I-03.09, plans/03 §3.5).
 
 * Goals for a value: the value's `template_key`, or, for a custom value, the value templates whose words overlap
   the value's title in any language (titles, keywords, descriptions and their goal titles; a light stemmer
   folds "running" onto "run"). Embeddings may replace the mapping later (I-03.18).
 * Goals the user already has are left out: same `template_id`, or a title that is nearly the same.
+* Actions for a goal: the goal's `template_id`, else the goal templates of the goal's value; the requested
+  target level first. Actions the user already has under that goal are left out the same way.
 """
 import difflib
 import re
@@ -106,6 +108,20 @@ def localize_goal(doc, lang):
     }
 
 
+def localize_action(doc, lang):
+    i18n = doc.get("i18n") or {}
+    own, en = i18n.get(lang) or {}, i18n.get(DEFAULT_LANG) or {}
+    return {
+        "id": doc["_id"],
+        "goal_template_ids": doc.get("goal_template_ids") or [],
+        "summary": own.get("summary") or en.get("summary"),
+        "target_level": doc.get("target_level"),
+        "repeat_rule": doc.get("repeat_rule"),
+        "duration_minutes": doc.get("duration_minutes"),
+        "lang": lang if own.get("summary") else DEFAULT_LANG,
+    }
+
+
 def value_keys_for(db, value):
     """(keys, how): the template keys a user value stands for and whether they were linked or mapped."""
     if value.get("template_key"):
@@ -130,3 +146,30 @@ def goal_suggestions(db, user_id, value, lang, limit):
     ranked = rank(candidates)
     return {"value_id": value["_id"], "value_keys": keys, "matched_by": how,
             "items": [localize_goal(doc, lang) for doc in ranked[:limit]]}
+
+
+def action_suggestions(db, user_id, goal, level, lang, limit):
+    _, goal_templates = repository.active_templates(db, "goal_templates")
+    if goal.get("template_id"):
+        source_goals, how = [goal["template_id"]], "template"
+    else:
+        value = db.values.find_one({"_id": goal["value_id"], "user_id": user_id}) or {"_id": goal["value_id"]}
+        keys, _ = value_keys_for(db, value)
+        source_goals = [g["_id"] for g in goal_templates if set(g.get("value_keys") or []) & set(keys)]
+        how = "value"
+    priority = {gid: i for i, gid in enumerate(source_goals)}
+    _, action_templates = repository.active_templates(db, "action_templates")
+    own = list(db.actions.find({"user_id": user_id, "goal_id": goal["_id"], **ACTIVE},
+                               {"template_id": 1, "summary": 1}))
+    used = {a.get("template_id") for a in own if a.get("template_id")}
+    summaries = [_fold(a.get("summary")) for a in own]
+    candidates = []
+    for doc in action_templates:
+        matched = [priority[g] for g in doc.get("goal_template_ids") or [] if g in priority]
+        if matched and not _already_have(doc, "summary", used, summaries):
+            # The requested level outranks which source goal it came from (I-03.09: level-matching first).
+            level_rank = 0 if not level or doc.get("target_level") == level else 1
+            candidates.append(((level_rank, min(matched)), doc))
+    ranked = rank(candidates)
+    return {"goal_id": goal["_id"], "level": level, "matched_by": how,
+            "items": [localize_action(doc, lang) for doc in ranked[:limit]]}
