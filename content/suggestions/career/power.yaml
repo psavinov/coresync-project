@@ -1,5 +1,5 @@
 # Value template: Power (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: power
   category: career
@@ -29,4 +29,745 @@ value:
       - control
       - fuerza
       - autoridad
-goals: []
+goals:
+- id: power.personal-power
+  value_keys:
+  - power
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Feel in control of my own life
+      min: Name what I can control
+      mid: Act on one thing each week
+      max: Proactive, not reactive
+    ru:
+      title: Ощущать контроль над своей жизнью
+      min: Назвать, что могу контролировать
+      mid: Действовать по одному пункту в неделю
+      max: Действовать на опережение, а не реагировать
+    es:
+      title: Sentir que controlo mi propia vida
+      min: Nombrar lo que puedo controlar
+      mid: Actuar en una cosa cada semana
+      max: Proactivo, no reactivo
+  actions:
+  - id: power.personal-power.circles
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Sort a worry into what you can and can't control
+      ru:
+        summary: Разделить тревогу на то, что можете и не можете контролировать
+      es:
+        summary: Separar una preocupación entre lo que controlas y lo que no
+  - id: power.personal-power.let-go
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Let go of one thing you can't control
+      ru:
+        summary: Отпустить одно, что не контролируете
+      es:
+        summary: Soltar algo que no controlas
+  - id: power.personal-power.act
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take one action on what you can control
+      ru:
+        summary: Сделать шаг в том, что контролируете
+      es:
+        summary: Dar un paso en lo que sí controlas
+  - id: power.personal-power.language
+    target_level: mid
+    i18n:
+      en:
+        summary: Swap 'I have to' for 'I choose to'
+      ru:
+        summary: Заменять «я должен» на «я выбираю»
+      es:
+        summary: Cambiar «tengo que» por «elijo»
+  - id: power.personal-power.review
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review where you were proactive this week
+      ru:
+        summary: Подвести итоги, где действовали на опережение
+      es:
+        summary: Revisar dónde fuiste proactivo esta semana
+- id: power.leadership-role
+  value_keys:
+  - power
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Step into a leadership role
+      min: Lead a small task
+      mid: Lead a project
+      max: Formal leadership position
+    ru:
+      title: Занять руководящую роль
+      min: Возглавить небольшую задачу
+      mid: Возглавить проект
+      max: Официальная руководящая должность
+    es:
+      title: Asumir un papel de liderazgo
+      min: Dirigir una tarea pequeña
+      mid: Dirigir un proyecto
+      max: Un puesto formal de liderazgo
+  actions:
+  - id: power.leadership-role.small
+    target_level: min
+    i18n:
+      en:
+        summary: Volunteer to lead a meeting or small task
+      ru:
+        summary: Вызваться вести встречу или небольшую задачу
+      es:
+        summary: Ofrecerte para dirigir una reunión o una tarea pequeña
+  - id: power.leadership-role.learn
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read a book on leadership
+      ru:
+        summary: Прочитать книгу о лидерстве
+      es:
+        summary: Leer un libro sobre liderazgo
+  - id: power.leadership-role.project
+    target_level: mid
+    i18n:
+      en:
+        summary: Lead a project end to end
+      ru:
+        summary: Провести проект от начала до конца
+      es:
+        summary: Dirigir un proyecto de principio a fin
+  - id: power.leadership-role.feedback
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask your team for feedback on your leadership
+      ru:
+        summary: Попросить у команды отзыв о вашем руководстве
+      es:
+        summary: Pedir a tu equipo opiniones sobre tu liderazgo
+  - id: power.leadership-role.apply
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Apply for a leadership position
+      ru:
+        summary: Подать заявку на руководящую должность
+      es:
+        summary: Presentarte a un puesto de liderazgo
+- id: power.use-power-well
+  value_keys:
+  - power
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Use the power I have responsibly
+      min: Notice where I hold power
+      mid: Ask for input before deciding
+      max: Others feel safe to disagree
+    ru:
+      title: Ответственно использовать свою власть
+      min: Замечать, где у меня есть власть
+      mid: Спрашивать мнение перед решением
+      max: Другие не боятся возражать
+    es:
+      title: Usar con responsabilidad el poder que tengo
+      min: Notar dónde tengo poder
+      mid: Pedir opiniones antes de decidir
+      max: Que otros se sientan seguros para discrepar
+  actions:
+  - id: power.use-power-well.notice
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List the areas where you have authority
+      ru:
+        summary: Перечислить области, где у вас есть полномочия
+      es:
+        summary: Anotar las áreas donde tienes autoridad
+  - id: power.use-power-well.impact
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Think about how your decisions affect others
+      ru:
+        summary: Подумать, как ваши решения влияют на других
+      es:
+        summary: Pensar en cómo afectan tus decisiones a otros
+  - id: power.use-power-well.input
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask for views before making decisions
+      ru:
+        summary: Спрашивать мнения перед принятием решений
+      es:
+        summary: Pedir opiniones antes de tomar decisiones
+  - id: power.use-power-well.explain
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Explain the reasons behind decisions
+      ru:
+        summary: Объяснять причины решений
+      es:
+        summary: Explicar los motivos de las decisiones
+  - id: power.use-power-well.disagree
+    target_level: max
+    i18n:
+      en:
+        summary: Thank people who disagree with you
+      ru:
+        summary: Благодарить тех, кто с вами не согласен
+      es:
+        summary: Agradecer a quienes discrepan contigo
+- id: power.financial-power
+  value_keys:
+  - power
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Build financial independence step by step
+      min: Know my net worth
+      mid: Emergency fund in place
+      max: Savings growing steadily
+    ru:
+      title: Шаг за шагом строить финансовую независимость
+      min: Знать свой чистый капитал
+      mid: Есть резервный фонд
+      max: Сбережения стабильно растут
+    es:
+      title: Construir mi independencia económica paso a paso
+      min: Conocer mi patrimonio neto
+      mid: Un fondo de emergencia
+      max: Ahorros que crecen de forma estable
+  actions:
+  - id: power.financial-power.net-worth
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: List what you own and owe
+      ru:
+        summary: Перечислить, чем владеете и что должны
+      es:
+        summary: Anotar lo que tienes y lo que debes
+  - id: power.financial-power.budget
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Track spending for a month
+      ru:
+        summary: Месяц отслеживать расходы
+      es:
+        summary: Registrar gastos durante un mes
+  - id: power.financial-power.emergency
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Save towards three months of expenses
+      ru:
+        summary: Копить на три месяца расходов
+      es:
+        summary: Ahorrar hasta cubrir tres meses de gastos
+  - id: power.financial-power.debt
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Make a plan to pay off costly debt
+      ru:
+        summary: Составить план погашения дорогих долгов
+      es:
+        summary: Hacer un plan para pagar las deudas caras
+  - id: power.financial-power.adviser
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Talk to a licensed adviser or free service about long-term saving
+      ru:
+        summary: Обсудить долгосрочные сбережения с лицензированным консультантом или бесплатной службой
+      es:
+        summary: Hablar del ahorro a largo plazo con un asesor autorizado o un servicio gratuito
+- id: power.strength-training
+  value_keys:
+  - power
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Build physical strength
+      min: Twice a week
+      mid: Three times a week
+      max: A clear strength goal reached
+    ru:
+      title: Развить физическую силу
+      min: Дважды в неделю
+      mid: Трижды в неделю
+      max: Достигнута конкретная силовая цель
+    es:
+      title: Ganar fuerza física
+      min: Dos veces por semana
+      mid: Tres veces por semana
+      max: Alcanzar un objetivo concreto de fuerza
+  actions:
+  - id: power.strength-training.doctor
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Check with a doctor before starting if unsure
+      ru:
+        summary: Проконсультироваться с врачом перед началом, если сомневаетесь
+      es:
+        summary: Consultar con un médico antes de empezar si tienes dudas
+  - id: power.strength-training.bodyweight
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do a bodyweight routine twice a week
+      ru:
+        summary: Делать комплекс с собственным весом дважды в неделю
+      es:
+        summary: Hacer una rutina con tu peso corporal dos veces por semana
+  - id: power.strength-training.coach
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Learn good form from a trainer
+      ru:
+        summary: Освоить правильную технику с тренером
+      es:
+        summary: Aprender buena técnica con un entrenador
+  - id: power.strength-training.three
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Train three times a week
+      ru:
+        summary: Тренироваться три раза в неделю
+      es:
+        summary: Entrenar tres veces por semana
+  - id: power.strength-training.goal
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Set and track a strength goal
+      ru:
+        summary: Поставить силовую цель и отслеживать
+      es:
+        summary: Fijar y seguir un objetivo de fuerza
+- id: power.assertiveness
+  value_keys:
+  - power
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Speak up with confidence
+      min: Say no once a week
+      mid: State my opinion in meetings
+      max: Stand firm under pressure
+    ru:
+      title: Уверенно высказываться
+      min: Отказывать раз в неделю
+      mid: Высказывать мнение на встречах
+      max: Стоять на своём под давлением
+    es:
+      title: Hablar con seguridad
+      min: Decir que no una vez a la semana
+      mid: Dar mi opinión en las reuniones
+      max: Mantenerme firme bajo presión
+  actions:
+  - id: power.assertiveness.no
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Say no to one request you don't want
+      ru:
+        summary: Отказаться от одной ненужной просьбы
+      es:
+        summary: Decir que no a una petición que no quieres
+  - id: power.assertiveness.posture
+    target_level: min
+    i18n:
+      en:
+        summary: Speak slowly and keep eye contact
+      ru:
+        summary: Говорить неторопливо и смотреть в глаза
+      es:
+        summary: Hablar despacio y mantener el contacto visual
+  - id: power.assertiveness.opinion
+    target_level: mid
+    i18n:
+      en:
+        summary: Give your opinion early in a meeting
+      ru:
+        summary: Высказываться в начале встречи
+      es:
+        summary: Dar tu opinión al principio de una reunión
+  - id: power.assertiveness.practice
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Rehearse a hard conversation
+      ru:
+        summary: Отрепетировать трудный разговор
+      es:
+        summary: Ensayar una conversación difícil
+  - id: power.assertiveness.firm
+    target_level: max
+    i18n:
+      en:
+        summary: Hold your position calmly when pushed
+      ru:
+        summary: Спокойно держать позицию под давлением
+      es:
+        summary: Mantener la calma y tu postura cuando te presionan
+- id: power.empower-others
+  value_keys:
+  - power
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Empower the people around me
+      min: Delegate one task
+      mid: Let others decide
+      max: Grow future leaders
+    ru:
+      title: Давать возможности людям вокруг
+      min: Делегировать одну задачу
+      mid: Давать другим принимать решения
+      max: Растить будущих лидеров
+    es:
+      title: Empoderar a las personas que me rodean
+      min: Delegar una tarea
+      mid: Dejar que otros decidan
+      max: Formar a futuros líderes
+  actions:
+  - id: power.empower-others.delegate
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Delegate a task with clear goals
+      ru:
+        summary: Делегировать задачу с ясными целями
+      es:
+        summary: Delegar una tarea con objetivos claros
+  - id: power.empower-others.trust
+    target_level: min
+    i18n:
+      en:
+        summary: Resist checking in too often
+      ru:
+        summary: Не проверять слишком часто
+      es:
+        summary: Resistir las ganas de controlar demasiado
+  - id: power.empower-others.decide
+    target_level: mid
+    i18n:
+      en:
+        summary: Let someone else make a decision you'd usually make
+      ru:
+        summary: Дать другому принять решение, которое обычно принимаете вы
+      es:
+        summary: Dejar que otro tome una decisión que sueles tomar tú
+  - id: power.empower-others.mentor
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Mentor someone with potential
+      ru:
+        summary: Наставлять перспективного человека
+      es:
+        summary: Ser mentor de alguien con potencial
+  - id: power.empower-others.spotlight
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Give others the chance to present their work
+      ru:
+        summary: Давать другим представлять свою работу
+      es:
+        summary: Dar a otros la oportunidad de presentar su trabajo
+- id: power.civic-power
+  value_keys:
+  - power
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Use my civic voice
+      min: Vote in every election
+      mid: Contact a representative
+      max: Join a civic group
+    ru:
+      title: Пользоваться своим гражданским голосом
+      min: Голосовать на всех выборах
+      mid: Обратиться к представителю
+      max: Вступить в гражданскую группу
+    es:
+      title: Usar mi voz como ciudadano
+      min: Votar en todas las elecciones
+      mid: Contactar con un representante
+      max: Unirme a un grupo cívico
+  actions:
+  - id: power.civic-power.register
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check you're registered to vote
+      ru:
+        summary: Проверить регистрацию избирателя
+      es:
+        summary: Comprobar que estás inscrito para votar
+  - id: power.civic-power.informed
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read about candidates from several sources
+      ru:
+        summary: Почитать о кандидатах из разных источников
+      es:
+        summary: Informarte sobre los candidatos en varias fuentes
+  - id: power.civic-power.contact
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write to a representative about an issue
+      ru:
+        summary: Написать представителю по вопросу
+      es:
+        summary: Escribir a un representante sobre un tema
+  - id: power.civic-power.meeting
+    target_level: mid
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Attend a public consultation or meeting
+      ru:
+        summary: Посетить общественные слушания или собрание
+      es:
+        summary: Asistir a una consulta pública o reunión
+  - id: power.civic-power.group
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a civic or community group
+      ru:
+        summary: Вступить в гражданскую или общественную группу
+      es:
+        summary: Unirte a un grupo cívico o vecinal
+- id: power.energy-management
+  value_keys:
+  - power
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Manage my energy, not just my time
+      min: Track energy for a week
+      mid: Hard tasks at peak times
+      max: Regular recovery built in
+    ru:
+      title: Управлять энергией, а не только временем
+      min: Неделю отслеживать энергию
+      mid: Трудные задачи на пике энергии
+      max: Регулярное восстановление в распорядке
+    es:
+      title: Gestionar mi energía, no solo mi tiempo
+      min: Registrar mi energía una semana
+      mid: Tareas difíciles en mis horas de más energía
+      max: Recuperación regular incorporada
+  actions:
+  - id: power.energy-management.track
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Rate your energy three times a day
+      ru:
+        summary: Оценивать энергию трижды в день
+      es:
+        summary: Puntuar tu energía tres veces al día
+  - id: power.energy-management.peaks
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Find your peak hours
+      ru:
+        summary: Найти свои пиковые часы
+      es:
+        summary: Encontrar tus horas de más energía
+  - id: power.energy-management.schedule
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Schedule hard work for peak hours
+      ru:
+        summary: Ставить трудную работу на пиковые часы
+      es:
+        summary: Programar el trabajo difícil en esas horas
+  - id: power.energy-management.breaks
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Take short breaks every 90 minutes
+      ru:
+        summary: Делать короткие перерывы каждые 90 минут
+      es:
+        summary: Hacer pausas cortas cada 90 minutos
+  - id: power.energy-management.sleep
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Protect seven to nine hours of sleep
+      ru:
+        summary: Беречь семь–девять часов сна
+      es:
+        summary: Proteger de siete a nueve horas de sueño
+- id: power.influence-decisions
+  value_keys:
+  - power
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Get a seat where decisions are made
+      min: Know who decides what
+      mid: Contribute to one decision
+      max: Join a decision-making group
+    ru:
+      title: Попасть туда, где принимаются решения
+      min: Знать, кто что решает
+      mid: Поучаствовать в одном решении
+      max: Войти в группу, принимающую решения
+    es:
+      title: Tener un sitio donde se toman decisiones
+      min: Saber quién decide qué
+      mid: Contribuir a una decisión
+      max: Entrar en un grupo que toma decisiones
+  actions:
+  - id: power.influence-decisions.map
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Map how decisions are made in your organisation
+      ru:
+        summary: Разобраться, как принимаются решения в организации
+      es:
+        summary: Entender cómo se toman las decisiones en tu organización
+  - id: power.influence-decisions.prepare
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Prepare a clear view on an upcoming decision
+      ru:
+        summary: Подготовить ясную позицию по предстоящему решению
+      es:
+        summary: Preparar una postura clara sobre una decisión próxima
+  - id: power.influence-decisions.contribute
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share your view with the decision-makers
+      ru:
+        summary: Поделиться мнением с теми, кто решает
+      es:
+        summary: Compartir tu opinión con quienes deciden
+  - id: power.influence-decisions.committee
+    target_level: mid
+    i18n:
+      en:
+        summary: Volunteer for a committee or working group
+      ru:
+        summary: Вызваться в комитет или рабочую группу
+      es:
+        summary: Ofrecerte para un comité o grupo de trabajo
+  - id: power.influence-decisions.board
+    target_level: max
+    i18n:
+      en:
+        summary: Join a board, council or steering group
+      ru:
+        summary: Войти в совет, правление или управляющую группу
+      es:
+        summary: Entrar en una junta, consejo o grupo directivo

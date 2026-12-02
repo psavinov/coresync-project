@@ -1,5 +1,5 @@
 # Value template: Innovation (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: innovation
   category: career
@@ -29,4 +29,755 @@ value:
       - inventos
       - progreso
       - creatividad
-goals: []
+goals:
+- id: innovation.idea-habit
+  value_keys:
+  - innovation
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Generate new ideas regularly
+      min: Capture ideas as they come
+      mid: Ten ideas a week
+      max: Test the best one monthly
+    ru:
+      title: Регулярно генерировать новые идеи
+      min: Записывать идеи, как только появляются
+      mid: Десять идей в неделю
+      max: Каждый месяц проверять лучшую
+    es:
+      title: Generar ideas nuevas con regularidad
+      min: Apuntar las ideas cuando surgen
+      mid: Diez ideas a la semana
+      max: Probar la mejor cada mes
+  actions:
+  - id: innovation.idea-habit.notebook
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep an idea notebook or note on your phone
+      ru:
+        summary: Завести блокнот или заметку для идей
+      es:
+        summary: Tener una libreta o nota de ideas en el móvil
+  - id: innovation.idea-habit.capture
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Write down every idea, however small
+      ru:
+        summary: Записывать каждую идею, даже мелкую
+      es:
+        summary: Apuntar cada idea, por pequeña que sea
+  - id: innovation.idea-habit.ten
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write ten ideas on one problem
+      ru:
+        summary: Записать десять идей по одной задаче
+      es:
+        summary: Escribir diez ideas sobre un problema
+  - id: innovation.idea-habit.review
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review your ideas and star the best
+      ru:
+        summary: Пересматривать идеи и отмечать лучшие
+      es:
+        summary: Revisar tus ideas y marcar las mejores
+  - id: innovation.idea-habit.test
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Test one idea in a small way
+      ru:
+        summary: Проверить одну идею в малом масштабе
+      es:
+        summary: Probar una idea a pequeña escala
+- id: innovation.experiments
+  value_keys:
+  - innovation
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Run small experiments at work
+      min: One experiment
+      mid: One a month
+      max: Share results with the team
+    ru:
+      title: Проводить небольшие эксперименты на работе
+      min: Один эксперимент
+      mid: Один в месяц
+      max: Делиться результатами с командой
+    es:
+      title: Hacer pequeños experimentos en el trabajo
+      min: Un experimento
+      mid: Uno al mes
+      max: Compartir resultados con el equipo
+  actions:
+  - id: innovation.experiments.question
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write one question you want to answer
+      ru:
+        summary: Записать вопрос, на который хотите ответить
+      es:
+        summary: Escribir una pregunta que quieras responder
+  - id: innovation.experiments.design
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Design a small, safe experiment
+      ru:
+        summary: Спланировать небольшой безопасный эксперимент
+      es:
+        summary: Diseñar un experimento pequeño y seguro
+  - id: innovation.experiments.run
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Run it and measure the result
+      ru:
+        summary: Провести и измерить результат
+      es:
+        summary: Hacerlo y medir el resultado
+  - id: innovation.experiments.learn
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write what you learned, even if it failed
+      ru:
+        summary: Записать выводы, даже если не получилось
+      es:
+        summary: Escribir lo aprendido, aunque fallara
+  - id: innovation.experiments.share
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share results with your team
+      ru:
+        summary: Поделиться результатами с командой
+      es:
+        summary: Compartir los resultados con tu equipo
+- id: innovation.creative-thinking
+  value_keys:
+  - innovation
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn creative thinking techniques
+      min: Try one technique
+      mid: Use three regularly
+      max: Teach one to others
+    ru:
+      title: Освоить техники творческого мышления
+      min: Попробовать одну технику
+      mid: Регулярно использовать три
+      max: Научить одной других
+    es:
+      title: Aprender técnicas de pensamiento creativo
+      min: Probar una técnica
+      mid: Usar tres con regularidad
+      max: Enseñar una a otros
+  actions:
+  - id: innovation.creative-thinking.read
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read about brainstorming methods
+      ru:
+        summary: Почитать о методах мозгового штурма
+      es:
+        summary: Leer sobre métodos de lluvia de ideas
+  - id: innovation.creative-thinking.try
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Try mind-mapping on a real problem
+      ru:
+        summary: Попробовать карту мыслей на реальной задаче
+      es:
+        summary: Probar un mapa mental con un problema real
+  - id: innovation.creative-thinking.combine
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Combine two unrelated ideas into one
+      ru:
+        summary: Соединить две несвязанные идеи в одну
+      es:
+        summary: Combinar dos ideas sin relación en una
+  - id: innovation.creative-thinking.regular
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Use a technique in weekly planning
+      ru:
+        summary: Использовать технику в еженедельном планировании
+      es:
+        summary: Usar una técnica en la planificación semanal
+  - id: innovation.creative-thinking.teach
+    target_level: max
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Run a short brainstorm for your team
+      ru:
+        summary: Провести короткий мозговой штурм для команды
+      es:
+        summary: Dirigir una breve lluvia de ideas con tu equipo
+- id: innovation.new-tools
+  value_keys:
+  - innovation
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Try new tools and technologies
+      min: One new tool a month
+      mid: Adopt one that saves time
+      max: Help others adopt it
+    ru:
+      title: Пробовать новые инструменты и технологии
+      min: Один новый инструмент в месяц
+      mid: Внедрить тот, что экономит время
+      max: Помочь другим его освоить
+    es:
+      title: Probar herramientas y tecnologías nuevas
+      min: Una herramienta nueva al mes
+      mid: Adoptar una que ahorre tiempo
+      max: Ayudar a otros a adoptarla
+  actions:
+  - id: innovation.new-tools.explore
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Try one new tool related to your work
+      ru:
+        summary: Попробовать новый рабочий инструмент
+      es:
+        summary: Probar una herramienta nueva para tu trabajo
+  - id: innovation.new-tools.notes
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note what it does well and badly
+      ru:
+        summary: Отметить сильные и слабые стороны
+      es:
+        summary: Anotar qué hace bien y qué mal
+  - id: innovation.new-tools.adopt
+    target_level: mid
+    i18n:
+      en:
+        summary: Use the best one for a full month
+      ru:
+        summary: Пользоваться лучшим целый месяц
+      es:
+        summary: Usar la mejor durante un mes entero
+  - id: innovation.new-tools.measure
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Measure the time it saves
+      ru:
+        summary: Измерить, сколько времени экономит
+      es:
+        summary: Medir cuánto tiempo ahorra
+  - id: innovation.new-tools.demo
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Show it to colleagues
+      ru:
+        summary: Показать коллегам
+      es:
+        summary: Enseñarla a tus compañeros
+- id: innovation.improve-process
+  value_keys:
+  - innovation
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Improve one process at work
+      min: Map the process
+      mid: Remove one step
+      max: Measurably faster or better
+    ru:
+      title: Улучшить один рабочий процесс
+      min: Описать процесс
+      mid: Убрать один шаг
+      max: Измеримо быстрее или лучше
+    es:
+      title: Mejorar un proceso en el trabajo
+      min: Describir el proceso
+      mid: Eliminar un paso
+      max: Mediblemente más rápido o mejor
+  actions:
+  - id: innovation.improve-process.map
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Draw the steps of a process you use often
+      ru:
+        summary: Нарисовать шаги часто используемого процесса
+      es:
+        summary: Dibujar los pasos de un proceso que usas a menudo
+  - id: innovation.improve-process.pain
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Mark where it's slow or frustrating
+      ru:
+        summary: Отметить, где медленно или неудобно
+      es:
+        summary: Marcar dónde es lento o frustrante
+  - id: innovation.improve-process.remove
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Propose removing or automating one step
+      ru:
+        summary: Предложить убрать или автоматизировать шаг
+      es:
+        summary: Proponer eliminar o automatizar un paso
+  - id: innovation.improve-process.trial
+    target_level: mid
+    i18n:
+      en:
+        summary: Try the new version for two weeks
+      ru:
+        summary: Опробовать новую версию две недели
+      es:
+        summary: Probar la nueva versión dos semanas
+  - id: innovation.improve-process.measure
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Compare before and after
+      ru:
+        summary: Сравнить до и после
+      es:
+        summary: Comparar el antes y el después
+- id: innovation.cross-pollinate
+  value_keys:
+  - innovation
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Borrow ideas from other fields
+      min: Read outside my field monthly
+      mid: Talk with people from other fields
+      max: Apply one borrowed idea
+    ru:
+      title: Заимствовать идеи из других областей
+      min: Читать вне своей сферы каждый месяц
+      mid: Общаться с людьми из других сфер
+      max: Применить одну заимствованную идею
+    es:
+      title: Tomar ideas de otros campos
+      min: Leer fuera de mi campo cada mes
+      mid: Hablar con gente de otros campos
+      max: Aplicar una idea prestada
+  actions:
+  - id: innovation.cross-pollinate.read
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Read an article from a different field
+      ru:
+        summary: Прочитать статью из другой области
+      es:
+        summary: Leer un artículo de otro campo
+  - id: innovation.cross-pollinate.podcast
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Listen to a podcast outside your area
+      ru:
+        summary: Слушать подкаст вне своей сферы
+      es:
+        summary: Escuchar un pódcast ajeno a tu área
+  - id: innovation.cross-pollinate.talk
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask someone from another field how they solve problems
+      ru:
+        summary: Спросить человека из другой сферы, как он решает задачи
+      es:
+        summary: Preguntar a alguien de otro campo cómo resuelve problemas
+  - id: innovation.cross-pollinate.event
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Attend an event outside your industry
+      ru:
+        summary: Сходить на мероприятие вне своей отрасли
+      es:
+        summary: Ir a un evento fuera de tu sector
+  - id: innovation.cross-pollinate.apply
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Apply one borrowed idea to your work
+      ru:
+        summary: Применить одну заимствованную идею в работе
+      es:
+        summary: Aplicar a tu trabajo una idea prestada
+- id: innovation.build-prototype
+  value_keys:
+  - innovation
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Build a prototype of an idea
+      min: A sketch
+      mid: A rough working version
+      max: Tested by real people
+    ru:
+      title: Создать прототип идеи
+      min: Эскиз
+      mid: Черновая рабочая версия
+      max: Протестирован реальными людьми
+    es:
+      title: Construir un prototipo de una idea
+      min: Un boceto
+      mid: Una versión básica que funcione
+      max: Probado por personas reales
+  actions:
+  - id: innovation.build-prototype.sketch
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Sketch your idea on paper
+      ru:
+        summary: Набросать идею на бумаге
+      es:
+        summary: Dibujar tu idea en papel
+  - id: innovation.build-prototype.materials
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List what you need to build it
+      ru:
+        summary: Перечислить, что нужно для создания
+      es:
+        summary: Anotar lo que necesitas para construirlo
+  - id: innovation.build-prototype.build
+    target_level: mid
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Build a rough version quickly
+      ru:
+        summary: Быстро собрать черновую версию
+      es:
+        summary: Construir rápido una versión básica
+  - id: innovation.build-prototype.iterate
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Improve it once
+      ru:
+        summary: Улучшить один раз
+      es:
+        summary: Mejorarla una vez
+  - id: innovation.build-prototype.test
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Let three people try it and watch
+      ru:
+        summary: Дать трём людям попробовать и понаблюдать
+      es:
+        summary: Dejar que tres personas lo prueben y observar
+- id: innovation.safe-to-fail
+  value_keys:
+  - innovation
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Get comfortable with failing
+      min: Notice fear of failure
+      mid: Celebrate a useful failure
+      max: Try bold things regularly
+    ru:
+      title: Спокойнее относиться к неудачам
+      min: Замечать страх неудачи
+      mid: Отмечать полезную неудачу
+      max: Регулярно пробовать смелое
+    es:
+      title: Sentirme cómodo con el fracaso
+      min: Notar el miedo a fallar
+      mid: Celebrar un fracaso útil
+      max: Probar cosas audaces con regularidad
+  actions:
+  - id: innovation.safe-to-fail.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write what you avoid because you might fail
+      ru:
+        summary: Записать, чего избегаете из-за страха неудачи
+      es:
+        summary: Escribir qué evitas por miedo a fallar
+  - id: innovation.safe-to-fail.small
+    target_level: min
+    i18n:
+      en:
+        summary: Try one small thing you might fail at
+      ru:
+        summary: Попробовать мелочь, в которой можете не преуспеть
+      es:
+        summary: Probar algo pequeño en lo que podrías fallar
+  - id: innovation.safe-to-fail.lesson
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write the lesson from a recent failure
+      ru:
+        summary: Записать урок недавней неудачи
+      es:
+        summary: Escribir la lección de un fracaso reciente
+  - id: innovation.safe-to-fail.share
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share a failure and lesson with others
+      ru:
+        summary: Рассказать другим о неудаче и уроке
+      es:
+        summary: Compartir con otros un fracaso y su lección
+  - id: innovation.safe-to-fail.bold
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Try one bold thing each month
+      ru:
+        summary: Пробовать одно смелое дело каждый месяц
+      es:
+        summary: Probar algo audaz cada mes
+- id: innovation.innovation-time
+  value_keys:
+  - innovation
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Protect time for exploring
+      min: One hour a week
+      mid: Half a day a fortnight
+      max: A regular innovation day
+    ru:
+      title: Беречь время для исследований
+      min: Час в неделю
+      mid: Полдня раз в две недели
+      max: Регулярный день инноваций
+    es:
+      title: Proteger tiempo para explorar
+      min: Una hora a la semana
+      mid: Media jornada cada dos semanas
+      max: Un día de innovación habitual
+  actions:
+  - id: innovation.innovation-time.hour
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Block an hour a week to explore ideas
+      ru:
+        summary: Выделять час в неделю на идеи
+      es:
+        summary: Reservar una hora a la semana para explorar ideas
+  - id: innovation.innovation-time.ask
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Agree exploration time with your manager
+      ru:
+        summary: Согласовать время на исследования с руководителем
+      es:
+        summary: Acordar tiempo de exploración con tu responsable
+  - id: innovation.innovation-time.half-day
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Take a half-day to work on an idea
+      ru:
+        summary: Взять полдня на работу над идеей
+      es:
+        summary: Tomarte media jornada para una idea
+  - id: innovation.innovation-time.log
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Log what you explored
+      ru:
+        summary: Записывать, что исследовали
+      es:
+        summary: Anotar lo que exploraste
+  - id: innovation.innovation-time.demo
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Show the results to your team
+      ru:
+        summary: Показывать результаты команде
+      es:
+        summary: Enseñar los resultados a tu equipo
+- id: innovation.user-insight
+  value_keys:
+  - innovation
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Understand users' real problems
+      min: Watch one person use the product
+      mid: Five user interviews
+      max: Insights shape a new feature
+    ru:
+      title: Понимать реальные проблемы пользователей
+      min: Понаблюдать, как человек пользуется продуктом
+      mid: Пять интервью с пользователями
+      max: Выводы ложатся в основу новой функции
+    es:
+      title: Entender los problemas reales de los usuarios
+      min: Observar a una persona usando el producto
+      mid: Cinco entrevistas con usuarios
+      max: Que lo aprendido dé forma a una función nueva
+  actions:
+  - id: innovation.user-insight.observe
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Watch someone use your product or service
+      ru:
+        summary: Понаблюдать за человеком, пользующимся продуктом
+      es:
+        summary: Observar a alguien usando tu producto o servicio
+  - id: innovation.user-insight.questions
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Prepare open questions
+      ru:
+        summary: Подготовить открытые вопросы
+      es:
+        summary: Preparar preguntas abiertas
+  - id: innovation.user-insight.interviews
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Interview five users
+      ru:
+        summary: Провести интервью с пятью пользователями
+      es:
+        summary: Entrevistar a cinco usuarios
+  - id: innovation.user-insight.patterns
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Look for patterns in their answers
+      ru:
+        summary: Искать закономерности в ответах
+      es:
+        summary: Buscar patrones en sus respuestas
+  - id: innovation.user-insight.propose
+    target_level: max
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Propose a change based on what you heard
+      ru:
+        summary: Предложить изменение по услышанному
+      es:
+        summary: Proponer un cambio basado en lo que escuchaste

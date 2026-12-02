@@ -1,5 +1,5 @@
 # Value template: Ambition (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: ambition
   category: career
@@ -29,4 +29,759 @@ value:
       - metas
       - éxito
       - impulso
-goals: []
+goals:
+- id: ambition.five-year-plan
+  value_keys:
+  - ambition
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Write a five-year plan for my career
+      min: A one-page vision
+      mid: Yearly milestones
+      max: Reviewed every quarter
+    ru:
+      title: Составить пятилетний план карьеры
+      min: Видение на одну страницу
+      mid: Ежегодные вехи
+      max: Пересматривается каждый квартал
+    es:
+      title: Escribir un plan profesional a cinco años
+      min: Una visión en una página
+      mid: Hitos anuales
+      max: Revisado cada trimestre
+  actions:
+  - id: ambition.five-year-plan.vision
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write where you want to be in five years
+      ru:
+        summary: Записать, где хотите быть через пять лет
+      es:
+        summary: Escribir dónde quieres estar dentro de cinco años
+  - id: ambition.five-year-plan.gaps
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List the skills and experience you'll need
+      ru:
+        summary: Перечислить нужные навыки и опыт
+      es:
+        summary: Anotar las habilidades y la experiencia que necesitarás
+  - id: ambition.five-year-plan.milestones
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Set one milestone for each year
+      ru:
+        summary: Поставить по одной вехе на каждый год
+      es:
+        summary: Fijar un hito para cada año
+  - id: ambition.five-year-plan.share
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share the plan with a mentor
+      ru:
+        summary: Показать план наставнику
+      es:
+        summary: Compartir el plan con un mentor
+  - id: ambition.five-year-plan.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review and update the plan
+      ru:
+        summary: Пересматривать и обновлять план
+      es:
+        summary: Revisar y actualizar el plan
+- id: ambition.stretch-goal
+  value_keys:
+  - ambition
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Go after one big stretch goal
+      min: Choose it
+      mid: Halfway there
+      max: Achieved
+    ru:
+      title: Взяться за одну большую амбициозную цель
+      min: Выбрать её
+      mid: На полпути
+      max: Достигнута
+    es:
+      title: Ir a por una gran meta ambiciosa
+      min: Elegirla
+      mid: A medio camino
+      max: Conseguida
+  actions:
+  - id: ambition.stretch-goal.choose
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Choose a goal that scares and excites you
+      ru:
+        summary: Выбрать цель, которая пугает и вдохновляет
+      es:
+        summary: Elegir una meta que te asuste y te ilusione
+  - id: ambition.stretch-goal.why
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write why it matters to you
+      ru:
+        summary: Записать, почему это важно
+      es:
+        summary: Escribir por qué te importa
+  - id: ambition.stretch-goal.plan
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Break it into monthly steps
+      ru:
+        summary: Разбить на ежемесячные шаги
+      es:
+        summary: Dividirla en pasos mensuales
+  - id: ambition.stretch-goal.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Work on it every week
+      ru:
+        summary: Работать над ней каждую неделю
+      es:
+        summary: Trabajar en ella cada semana
+  - id: ambition.stretch-goal.accountability
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Report progress to someone you trust
+      ru:
+        summary: Отчитываться о прогрессе доверенному человеку
+      es:
+        summary: Contar tus avances a alguien de confianza
+- id: ambition.next-role
+  value_keys:
+  - ambition
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  - learning
+  i18n:
+    en:
+      title: Prepare for my next role
+      min: Know what the role needs
+      mid: Close one skill gap
+      max: Apply or get promoted
+    ru:
+      title: Подготовиться к следующей должности
+      min: Понимать требования должности
+      mid: Закрыть один пробел в навыках
+      max: Подать заявку или получить повышение
+    es:
+      title: Prepararme para mi próximo puesto
+      min: Saber qué exige el puesto
+      mid: Cubrir una carencia de habilidades
+      max: Presentarme o conseguir el ascenso
+  actions:
+  - id: ambition.next-role.research
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Read job descriptions for the role you want
+      ru:
+        summary: Изучить описания желанной должности
+      es:
+        summary: Leer ofertas del puesto que quieres
+  - id: ambition.next-role.talk
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk to someone already in that role
+      ru:
+        summary: Поговорить с человеком на этой должности
+      es:
+        summary: Hablar con alguien que ya ocupa ese puesto
+  - id: ambition.next-role.skill
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Work on your biggest skill gap
+      ru:
+        summary: Работать над самым большим пробелом
+      es:
+        summary: Trabajar en tu mayor carencia
+  - id: ambition.next-role.manager
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Tell your manager about your ambition
+      ru:
+        summary: Рассказать руководителю о своих планах
+      es:
+        summary: Contar tu ambición a tu responsable
+  - id: ambition.next-role.apply
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Apply when you're ready
+      ru:
+        summary: Подать заявку, когда будете готовы
+      es:
+        summary: Presentarte cuando estés listo
+- id: ambition.daily-progress
+  value_keys:
+  - ambition
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make progress on what matters every day
+      min: One important task a day
+      mid: It comes first each morning
+      max: A streak of 30 days
+    ru:
+      title: Каждый день продвигаться в важном
+      min: Одна важная задача в день
+      mid: Она идёт первой каждое утро
+      max: Серия из 30 дней
+    es:
+      title: Avanzar cada día en lo importante
+      min: Una tarea importante al día
+      mid: Que vaya primero cada mañana
+      max: Una racha de 30 días
+  actions:
+  - id: ambition.daily-progress.pick
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Pick the one task that moves you forward
+      ru:
+        summary: Выбрать одну задачу, которая продвигает
+      es:
+        summary: Elegir la tarea que te hace avanzar
+  - id: ambition.daily-progress.first
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do it before email
+      ru:
+        summary: Сделать её до почты
+      es:
+        summary: Hacerla antes del correo
+  - id: ambition.daily-progress.block
+    target_level: mid
+    i18n:
+      en:
+        summary: Block your best hour for it
+      ru:
+        summary: Отвести для неё лучший час
+      es:
+        summary: Reservarle tu mejor hora
+  - id: ambition.daily-progress.track
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Mark each day you did it
+      ru:
+        summary: Отмечать каждый выполненный день
+      es:
+        summary: Marcar cada día que la hiciste
+  - id: ambition.daily-progress.review
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review the week's progress
+      ru:
+        summary: Подводить итоги недели
+      es:
+        summary: Revisar los avances de la semana
+- id: ambition.mentor-ambition
+  value_keys:
+  - ambition
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Find a mentor who has done what I want to do
+      min: Identify candidates
+      mid: First conversation
+      max: Regular meetings
+    ru:
+      title: Найти наставника, который достиг того, к чему я стремлюсь
+      min: Определить кандидатов
+      mid: Первый разговор
+      max: Регулярные встречи
+    es:
+      title: Encontrar un mentor que haya logrado lo que quiero
+      min: Identificar candidatos
+      mid: Primera conversación
+      max: Reuniones regulares
+  actions:
+  - id: ambition.mentor-ambition.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List people whose path you admire
+      ru:
+        summary: Перечислить людей, чьим путём восхищаетесь
+      es:
+        summary: Anotar personas cuyo camino admiras
+  - id: ambition.mentor-ambition.reach
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Send one a short, specific message
+      ru:
+        summary: Отправить одному короткое конкретное сообщение
+      es:
+        summary: Enviar a una un mensaje breve y concreto
+  - id: ambition.mentor-ambition.prepare
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Prepare three questions for your first chat
+      ru:
+        summary: Подготовить три вопроса к первой встрече
+      es:
+        summary: Preparar tres preguntas para la primera charla
+  - id: ambition.mentor-ambition.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Meet monthly
+      ru:
+        summary: Встречаться ежемесячно
+      es:
+        summary: Reuniros cada mes
+  - id: ambition.mentor-ambition.give-back
+    target_level: max
+    i18n:
+      en:
+        summary: 'Offer something back: help, feedback, a contact'
+      ru:
+        summary: 'Предложить что-то взамен: помощь, отзыв, контакт'
+      es:
+        summary: 'Ofrecer algo a cambio: ayuda, opinión, un contacto'
+- id: ambition.visibility
+  value_keys:
+  - ambition
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Make my work more visible
+      min: Share results with my manager
+      mid: Present in a team meeting
+      max: Speak at a wider event
+    ru:
+      title: Сделать свою работу заметнее
+      min: Делиться результатами с руководителем
+      mid: Выступить на встрече команды
+      max: Выступить на более широком мероприятии
+    es:
+      title: Hacer más visible mi trabajo
+      min: Compartir resultados con mi responsable
+      mid: Presentar en una reunión de equipo
+      max: Hablar en un evento más amplio
+  actions:
+  - id: ambition.visibility.weekly-update
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Send your manager a short weekly update
+      ru:
+        summary: Отправлять руководителю короткий еженедельный отчёт
+      es:
+        summary: Enviar a tu responsable un breve resumen semanal
+  - id: ambition.visibility.wins-log
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep a log of your wins
+      ru:
+        summary: Вести журнал своих достижений
+      es:
+        summary: Llevar un registro de tus logros
+  - id: ambition.visibility.present
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Present one piece of work to the team
+      ru:
+        summary: Представить одну работу команде
+      es:
+        summary: Presentar un trabajo al equipo
+  - id: ambition.visibility.write
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Write a short internal post about what you learned
+      ru:
+        summary: Написать короткий внутренний пост о выводах
+      es:
+        summary: Escribir una breve publicación interna sobre lo aprendido
+  - id: ambition.visibility.talk
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Give a talk at a meetup or conference
+      ru:
+        summary: Выступить на митапе или конференции
+      es:
+        summary: Dar una charla en un encuentro o congreso
+- id: ambition.income-goal
+  value_keys:
+  - ambition
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  - milestone
+  i18n:
+    en:
+      title: Reach a higher income
+      min: Know my market value
+      mid: Ask for a raise
+      max: Reach my target income
+    ru:
+      title: Выйти на более высокий доход
+      min: Знать свою рыночную стоимость
+      mid: Попросить повышения зарплаты
+      max: Достичь целевого дохода
+    es:
+      title: Alcanzar unos ingresos más altos
+      min: Conocer mi valor de mercado
+      mid: Pedir un aumento
+      max: Llegar a mis ingresos objetivo
+  actions:
+  - id: ambition.income-goal.research
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Research pay for your role and region
+      ru:
+        summary: Изучить зарплаты по должности и региону
+      es:
+        summary: Investigar sueldos de tu puesto y región
+  - id: ambition.income-goal.evidence
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Collect evidence of your impact
+      ru:
+        summary: Собрать доказательства своего вклада
+      es:
+        summary: Reunir pruebas de tu impacto
+  - id: ambition.income-goal.ask
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask for a raise with your evidence
+      ru:
+        summary: Попросить повышения с доказательствами
+      es:
+        summary: Pedir un aumento con tus pruebas
+  - id: ambition.income-goal.negotiate
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Practise the conversation with a friend
+      ru:
+        summary: Отрепетировать разговор с другом
+      es:
+        summary: Ensayar la conversación con un amigo
+  - id: ambition.income-goal.options
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Explore other roles if pay stays below market
+      ru:
+        summary: Рассмотреть другие варианты, если зарплата ниже рынка
+      es:
+        summary: Explorar otros puestos si el sueldo sigue por debajo del mercado
+- id: ambition.skills-mastery
+  value_keys:
+  - ambition
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Master a skill that sets me apart
+      min: Pick the skill
+      mid: Practise weekly
+      max: Recognised for it
+    ru:
+      title: Освоить навык, который выделит меня
+      min: Выбрать навык
+      mid: Практиковать еженедельно
+      max: Получить признание за него
+    es:
+      title: Dominar una habilidad que me distinga
+      min: Elegir la habilidad
+      mid: Practicarla cada semana
+      max: Que se me reconozca por ella
+  actions:
+  - id: ambition.skills-mastery.pick
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Pick a skill your field values highly
+      ru:
+        summary: Выбрать навык, высоко ценимый в вашей сфере
+      es:
+        summary: Elegir una habilidad muy valorada en tu sector
+  - id: ambition.skills-mastery.course
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Start a course or book on it
+      ru:
+        summary: Начать курс или книгу
+      es:
+        summary: Empezar un curso o libro sobre ella
+  - id: ambition.skills-mastery.practice
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Practise deliberately each week
+      ru:
+        summary: Целенаправленно практиковаться каждую неделю
+      es:
+        summary: Practicar de forma deliberada cada semana
+  - id: ambition.skills-mastery.project
+    target_level: mid
+    i18n:
+      en:
+        summary: Use it on a real project
+      ru:
+        summary: Применить в реальном проекте
+      es:
+        summary: Usarla en un proyecto real
+  - id: ambition.skills-mastery.share
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Teach it to others or share your work
+      ru:
+        summary: Научить других или показать работу
+      es:
+        summary: Enseñarla a otros o compartir tu trabajo
+- id: ambition.network
+  value_keys:
+  - ambition
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Grow my professional network
+      min: One new contact a month
+      mid: A coffee chat every two weeks
+      max: Helping others in my network
+    ru:
+      title: Расширить профессиональные связи
+      min: Один новый контакт в месяц
+      mid: Встреча за кофе раз в две недели
+      max: Помогать людям из своей сети
+    es:
+      title: Ampliar mi red profesional
+      min: Un contacto nuevo al mes
+      mid: Un café cada dos semanas
+      max: Ayudar a otros de mi red
+  actions:
+  - id: ambition.network.event
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Attend one industry event
+      ru:
+        summary: Сходить на одно отраслевое мероприятие
+      es:
+        summary: Ir a un evento del sector
+  - id: ambition.network.follow-up
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Follow up with people you met
+      ru:
+        summary: Написать тем, с кем познакомились
+      es:
+        summary: Escribir a la gente que conociste
+  - id: ambition.network.coffee
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Have a coffee chat with someone in your field
+      ru:
+        summary: Выпить кофе с коллегой по сфере
+      es:
+        summary: Tomar un café con alguien de tu sector
+  - id: ambition.network.introduce
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Introduce two people who could help each other
+      ru:
+        summary: Познакомить двух людей, которые могут помочь друг другу
+      es:
+        summary: Presentar a dos personas que podrían ayudarse
+  - id: ambition.network.help
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help someone in your network with a problem
+      ru:
+        summary: Помочь кому-то из своей сети с проблемой
+      es:
+        summary: Ayudar a alguien de tu red con un problema
+- id: ambition.healthy-ambition
+  value_keys:
+  - ambition
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Pursue ambition without burning out
+      min: Notice signs of overwork
+      mid: Rest days protected
+      max: Sustainable pace
+    ru:
+      title: Стремиться к целям, не выгорая
+      min: Замечать признаки переработки
+      mid: Защищённые дни отдыха
+      max: Устойчивый темп
+    es:
+      title: Perseguir mis metas sin quemarme
+      min: Notar las señales de exceso de trabajo
+      mid: Días de descanso protegidos
+      max: Un ritmo sostenible
+  actions:
+  - id: ambition.healthy-ambition.signs
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List your personal signs of burnout
+      ru:
+        summary: Перечислить свои признаки выгорания
+      es:
+        summary: Anotar tus señales personales de agotamiento
+  - id: ambition.healthy-ambition.check
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Rate your energy each week
+      ru:
+        summary: Оценивать энергию каждую неделю
+      es:
+        summary: Puntuar tu energía cada semana
+  - id: ambition.healthy-ambition.rest
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Keep one day a week free of work
+      ru:
+        summary: Оставлять день в неделю без работы
+      es:
+        summary: Dejar un día a la semana sin trabajo
+  - id: ambition.healthy-ambition.holiday
+    target_level: mid
+    i18n:
+      en:
+        summary: Book your holidays early in the year
+      ru:
+        summary: Планировать отпуск в начале года
+      es:
+        summary: Reservar las vacaciones a principios de año
+  - id: ambition.healthy-ambition.doctor
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: See a doctor if exhaustion lasts
+      ru:
+        summary: Обратиться к врачу при затяжном истощении
+      es:
+        summary: Ir al médico si el agotamiento persiste

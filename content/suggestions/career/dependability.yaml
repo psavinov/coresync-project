@@ -1,5 +1,5 @@
 # Value template: Dependability (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: dependability
   category: career
@@ -29,4 +29,741 @@ value:
       - constancia
       - promesas
       - responsabilidad
-goals: []
+goals:
+- id: dependability.on-time
+  value_keys:
+  - dependability
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Be on time, every time
+      min: Leave five minutes earlier
+      mid: On time for a month
+      max: Known for punctuality
+    ru:
+      title: Всегда приходить вовремя
+      min: Выходить на пять минут раньше
+      mid: Вовремя целый месяц
+      max: Славиться пунктуальностью
+    es:
+      title: Ser puntual siempre
+      min: Salir cinco minutos antes
+      mid: Puntual durante un mes
+      max: Ser conocido por mi puntualidad
+  actions:
+  - id: dependability.on-time.buffer
+    target_level: min
+    i18n:
+      en:
+        summary: Add a 10-minute buffer before every appointment
+      ru:
+        summary: Добавлять 10 минут запаса перед каждой встречей
+      es:
+        summary: Añadir 10 minutos de margen antes de cada cita
+  - id: dependability.on-time.prep
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Prepare what you need the evening before
+      ru:
+        summary: Готовить нужное с вечера
+      es:
+        summary: Preparar lo necesario la noche anterior
+  - id: dependability.on-time.alarms
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Set a leave-now reminder
+      ru:
+        summary: Ставить напоминание «пора выходить»
+      es:
+        summary: Poner un aviso de «hora de salir»
+  - id: dependability.on-time.track
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note when you were late and why
+      ru:
+        summary: Отмечать опоздания и их причины
+      es:
+        summary: Anotar cuándo llegaste tarde y por qué
+  - id: dependability.on-time.early
+    target_level: max
+    i18n:
+      en:
+        summary: Aim to arrive five minutes early
+      ru:
+        summary: Стараться приходить на пять минут раньше
+      es:
+        summary: Intentar llegar cinco minutos antes
+- id: dependability.deliver-deadlines
+  value_keys:
+  - dependability
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Deliver work by the deadline
+      min: Track all deadlines
+      mid: Plan backwards from them
+      max: Deliver early
+    ru:
+      title: Сдавать работу в срок
+      min: Отслеживать все сроки
+      mid: Планировать назад от сроков
+      max: Сдавать раньше срока
+    es:
+      title: Entregar el trabajo a tiempo
+      min: Controlar todos los plazos
+      mid: Planificar hacia atrás desde ellos
+      max: Entregar antes de tiempo
+  actions:
+  - id: dependability.deliver-deadlines.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Put every deadline in one place
+      ru:
+        summary: Собрать все сроки в одном месте
+      es:
+        summary: Reunir todos los plazos en un sitio
+  - id: dependability.deliver-deadlines.estimate
+    target_level: min
+    i18n:
+      en:
+        summary: Estimate how long tasks take, then add a third
+      ru:
+        summary: Оценить время задач и добавить треть
+      es:
+        summary: Estimar cuánto tardan las tareas y sumar un tercio
+  - id: dependability.deliver-deadlines.backwards
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Plan steps backwards from the deadline
+      ru:
+        summary: Расписать шаги назад от срока
+      es:
+        summary: Planificar los pasos hacia atrás desde el plazo
+  - id: dependability.deliver-deadlines.warn
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Warn early if a deadline is at risk
+      ru:
+        summary: Предупреждать заранее, если срок под угрозой
+      es:
+        summary: Avisar pronto si un plazo está en riesgo
+  - id: dependability.deliver-deadlines.early
+    target_level: max
+    i18n:
+      en:
+        summary: Aim to deliver a day early
+      ru:
+        summary: Стараться сдавать на день раньше
+      es:
+        summary: Intentar entregar un día antes
+- id: dependability.follow-through
+  value_keys:
+  - dependability
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Follow through on what I start
+      min: Finish one open task a week
+      mid: Fewer things in progress
+      max: Nothing left hanging
+    ru:
+      title: Доводить начатое до конца
+      min: Завершать одну начатую задачу в неделю
+      mid: Меньше дел в работе
+      max: Ничего не висит
+    es:
+      title: Terminar lo que empiezo
+      min: Terminar una tarea pendiente a la semana
+      mid: Menos cosas a medias
+      max: Nada pendiente
+  actions:
+  - id: dependability.follow-through.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List everything you've started but not finished
+      ru:
+        summary: Перечислить всё начатое и незавершённое
+      es:
+        summary: Anotar todo lo que empezaste y no terminaste
+  - id: dependability.follow-through.finish-one
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Finish or drop one item
+      ru:
+        summary: Завершить или закрыть один пункт
+      es:
+        summary: Terminar o descartar una cosa
+  - id: dependability.follow-through.limit
+    target_level: mid
+    i18n:
+      en:
+        summary: Limit yourself to three projects at once
+      ru:
+        summary: Ограничиться тремя проектами одновременно
+      es:
+        summary: Limitarte a tres proyectos a la vez
+  - id: dependability.follow-through.close
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: 'Close loops: reply, confirm, archive'
+      ru:
+        summary: 'Закрывать хвосты: ответить, подтвердить, убрать в архив'
+      es:
+        summary: 'Cerrar ciclos: responder, confirmar, archivar'
+  - id: dependability.follow-through.review
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review open items every week
+      ru:
+        summary: Пересматривать открытые дела каждую неделю
+      es:
+        summary: Revisar lo pendiente cada semana
+- id: dependability.reliable-replies
+  value_keys:
+  - dependability
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Reply to messages reliably
+      min: Reply within two days
+      mid: Reply within a day
+      max: Inbox handled daily
+    ru:
+      title: Надёжно отвечать на сообщения
+      min: Отвечать в течение двух дней
+      mid: Отвечать в течение дня
+      max: Почта разбирается ежедневно
+    es:
+      title: Responder a los mensajes con fiabilidad
+      min: Responder en dos días
+      mid: Responder en un día
+      max: Bandeja gestionada a diario
+  actions:
+  - id: dependability.reliable-replies.slots
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Set two times a day to handle messages
+      ru:
+        summary: Выделить два времени в день на сообщения
+      es:
+        summary: Fijar dos momentos al día para los mensajes
+  - id: dependability.reliable-replies.acknowledge
+    target_level: min
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Acknowledge messages you can't answer yet
+      ru:
+        summary: Подтверждать получение, если пока не можете ответить
+      es:
+        summary: Confirmar la recepción si aún no puedes responder
+  - id: dependability.reliable-replies.templates
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Save templates for common replies
+      ru:
+        summary: Сохранить шаблоны частых ответов
+      es:
+        summary: Guardar plantillas de respuestas frecuentes
+  - id: dependability.reliable-replies.flag
+    target_level: mid
+    i18n:
+      en:
+        summary: Flag messages that need action
+      ru:
+        summary: Помечать сообщения, требующие действий
+      es:
+        summary: Marcar los mensajes que requieren acción
+  - id: dependability.reliable-replies.zero
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Clear your inbox by the end of each day
+      ru:
+        summary: Разбирать почту к концу дня
+      es:
+        summary: Vaciar la bandeja al final de cada día
+- id: dependability.steady-habits
+  value_keys:
+  - dependability
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Build steady daily routines
+      min: One fixed routine
+      mid: Morning and evening routines
+      max: Routines that survive busy weeks
+    ru:
+      title: Выработать устойчивые ежедневные привычки
+      min: Одна постоянная привычка
+      mid: Утренний и вечерний ритуалы
+      max: Привычки, которые выдерживают загруженные недели
+    es:
+      title: Crear rutinas diarias estables
+      min: Una rutina fija
+      mid: Rutinas de mañana y noche
+      max: Rutinas que aguantan las semanas ajetreadas
+  actions:
+  - id: dependability.steady-habits.choose
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose one routine to make reliable
+      ru:
+        summary: Выбрать одну привычку, чтобы сделать её надёжной
+      es:
+        summary: Elegir una rutina para hacerla fiable
+  - id: dependability.steady-habits.anchor
+    target_level: min
+    i18n:
+      en:
+        summary: Attach it to something you already do daily
+      ru:
+        summary: Привязать к тому, что уже делаете ежедневно
+      es:
+        summary: Asociarla a algo que ya haces a diario
+  - id: dependability.steady-habits.two
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Keep a morning and an evening routine
+      ru:
+        summary: Соблюдать утренний и вечерний ритуалы
+      es:
+        summary: Mantener una rutina de mañana y otra de noche
+  - id: dependability.steady-habits.minimum
+    target_level: mid
+    i18n:
+      en:
+        summary: Define a minimum version for busy days
+      ru:
+        summary: Определить минимальную версию для загруженных дней
+      es:
+        summary: Definir una versión mínima para días ajetreados
+  - id: dependability.steady-habits.tracker
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Track your routines for a month
+      ru:
+        summary: Отслеживать привычки месяц
+      es:
+        summary: Registrar tus rutinas durante un mes
+- id: dependability.be-there
+  value_keys:
+  - dependability
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Be someone friends can rely on
+      min: Keep social plans
+      mid: Show up in hard times
+      max: The first call in a crisis
+    ru:
+      title: Быть человеком, на которого друзья могут положиться
+      min: Не отменять встречи
+      mid: Приходить в трудные времена
+      max: Первый, кому звонят в беде
+    es:
+      title: Ser alguien con quien los amigos pueden contar
+      min: Cumplir los planes sociales
+      mid: Estar ahí en los momentos difíciles
+      max: La primera llamada en una crisis
+  actions:
+  - id: dependability.be-there.keep
+    target_level: min
+    i18n:
+      en:
+        summary: Don't cancel plans at the last minute
+      ru:
+        summary: Не отменять встречи в последний момент
+      es:
+        summary: No cancelar planes en el último momento
+  - id: dependability.be-there.remember
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Remember what friends told you and ask about it
+      ru:
+        summary: Помнить, что рассказали друзья, и спрашивать об этом
+      es:
+        summary: Recordar lo que te contaron tus amigos y preguntar por ello
+  - id: dependability.be-there.help
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Offer help when a friend has a hard week
+      ru:
+        summary: Предложить помощь, когда у друга трудная неделя
+      es:
+        summary: Ofrecer ayuda cuando un amigo tiene una semana difícil
+  - id: dependability.be-there.available
+    target_level: mid
+    i18n:
+      en:
+        summary: Tell close friends they can call anytime
+      ru:
+        summary: Сказать близким друзьям, что можно звонить в любое время
+      es:
+        summary: Decir a tus amigos cercanos que pueden llamarte cuando sea
+  - id: dependability.be-there.follow
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check in again a week later
+      ru:
+        summary: Снова связаться через неделю
+      es:
+        summary: Volver a preguntar una semana después
+- id: dependability.consistent-quality
+  value_keys:
+  - dependability
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Deliver consistent quality
+      min: A checklist for key tasks
+      mid: Review before handing over
+      max: Few corrections needed
+    ru:
+      title: Обеспечивать стабильное качество
+      min: Чек-лист для ключевых задач
+      mid: Проверять перед сдачей
+      max: Почти без исправлений
+    es:
+      title: Ofrecer una calidad constante
+      min: Una lista de control para tareas clave
+      mid: Revisar antes de entregar
+      max: Pocas correcciones necesarias
+  actions:
+  - id: dependability.consistent-quality.checklist
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a checklist for a task you do often
+      ru:
+        summary: Составить чек-лист для частой задачи
+      es:
+        summary: Hacer una lista de control para una tarea frecuente
+  - id: dependability.consistent-quality.use
+    target_level: min
+    i18n:
+      en:
+        summary: Use it every time
+      ru:
+        summary: Пользоваться им каждый раз
+      es:
+        summary: Usarla cada vez
+  - id: dependability.consistent-quality.review
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review your work once before sending
+      ru:
+        summary: Проверять работу перед отправкой
+      es:
+        summary: Revisar tu trabajo una vez antes de enviarlo
+  - id: dependability.consistent-quality.feedback
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask for feedback on quality
+      ru:
+        summary: Просить отзывы о качестве
+      es:
+        summary: Pedir opiniones sobre la calidad
+  - id: dependability.consistent-quality.improve
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Update your checklist from mistakes
+      ru:
+        summary: Дополнять чек-лист по итогам ошибок
+      es:
+        summary: Actualizar tu lista con los errores
+- id: dependability.calendar-trust
+  value_keys:
+  - dependability
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep a calendar I can trust
+      min: Everything goes in one calendar
+      mid: Weekly calendar review
+      max: Never double-booked
+    ru:
+      title: Вести календарь, которому можно доверять
+      min: Всё в одном календаре
+      mid: Еженедельный просмотр календаря
+      max: Никаких накладок
+    es:
+      title: Llevar una agenda fiable
+      min: Todo en una sola agenda
+      mid: Revisión semanal de la agenda
+      max: Sin citas solapadas
+  actions:
+  - id: dependability.calendar-trust.one
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Move all appointments into one calendar
+      ru:
+        summary: Перенести все встречи в один календарь
+      es:
+        summary: Pasar todas las citas a una sola agenda
+  - id: dependability.calendar-trust.immediately
+    target_level: min
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Add commitments the moment you make them
+      ru:
+        summary: Вносить обязательства сразу
+      es:
+        summary: Apuntar los compromisos en el momento
+  - id: dependability.calendar-trust.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review next week's calendar each Sunday
+      ru:
+        summary: Просматривать календарь на неделю каждое воскресенье
+      es:
+        summary: Revisar la agenda de la semana cada domingo
+  - id: dependability.calendar-trust.share
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share your calendar with family or team
+      ru:
+        summary: Поделиться календарём с семьёй или командой
+      es:
+        summary: Compartir tu agenda con la familia o el equipo
+  - id: dependability.calendar-trust.buffer
+    target_level: max
+    i18n:
+      en:
+        summary: Leave gaps between commitments
+      ru:
+        summary: Оставлять промежутки между делами
+      es:
+        summary: Dejar huecos entre compromisos
+- id: dependability.own-mistakes
+  value_keys:
+  - dependability
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Own my mistakes quickly
+      min: Admit one mistake openly
+      mid: Fix and share the lesson
+      max: A team that admits mistakes freely
+    ru:
+      title: Быстро признавать свои ошибки
+      min: Открыто признать одну ошибку
+      mid: Исправить и поделиться выводом
+      max: Команда, где ошибки признают свободно
+    es:
+      title: Asumir mis errores rápido
+      min: Admitir un error abiertamente
+      mid: Corregirlo y compartir la lección
+      max: Un equipo que admite errores sin miedo
+  actions:
+  - id: dependability.own-mistakes.admit
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell the people affected as soon as you notice
+      ru:
+        summary: Сообщить затронутым людям сразу, как заметили
+      es:
+        summary: Decírselo a los afectados en cuanto lo notes
+  - id: dependability.own-mistakes.no-excuses
+    target_level: min
+    i18n:
+      en:
+        summary: 'Skip excuses: say what happened and what you''ll do'
+      ru:
+        summary: 'Без оправданий: что случилось и что сделаете'
+      es:
+        summary: 'Sin excusas: di qué pasó y qué harás'
+  - id: dependability.own-mistakes.fix
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Fix the problem and check it's solved
+      ru:
+        summary: Исправить и проверить результат
+      es:
+        summary: Corregir el problema y comprobar que está resuelto
+  - id: dependability.own-mistakes.lesson
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share what you'll do differently
+      ru:
+        summary: Рассказать, что сделаете иначе
+      es:
+        summary: Compartir qué harás distinto
+  - id: dependability.own-mistakes.model
+    target_level: max
+    i18n:
+      en:
+        summary: Thank others when they admit mistakes
+      ru:
+        summary: Благодарить других за признание ошибок
+      es:
+        summary: Agradecer a otros cuando admiten errores
+- id: dependability.emergency-ready
+  value_keys:
+  - dependability
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Be ready when others need me
+      min: First-aid basics
+      mid: A home emergency kit
+      max: A certified first-aid course
+    ru:
+      title: Быть готовым, когда нужен другим
+      min: Основы первой помощи
+      mid: Домашняя аптечка и запас
+      max: Сертифицированный курс первой помощи
+    es:
+      title: Estar preparado cuando otros me necesiten
+      min: Nociones de primeros auxilios
+      mid: Un kit de emergencia en casa
+      max: Un curso certificado de primeros auxilios
+  actions:
+  - id: dependability.emergency-ready.basics
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn basic first aid from an official guide
+      ru:
+        summary: Изучить основы первой помощи по официальному руководству
+      es:
+        summary: Aprender primeros auxilios básicos con una guía oficial
+  - id: dependability.emergency-ready.numbers
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Save emergency numbers in your phone
+      ru:
+        summary: Сохранить номера экстренных служб
+      es:
+        summary: Guardar los números de emergencia en el móvil
+  - id: dependability.emergency-ready.kit
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Put together a home emergency kit
+      ru:
+        summary: Собрать домашний аварийный набор
+      es:
+        summary: Preparar un kit de emergencia para casa
+  - id: dependability.emergency-ready.plan
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Agree a family emergency plan
+      ru:
+        summary: Договориться о семейном плане на случай ЧП
+      es:
+        summary: Acordar un plan de emergencia familiar
+  - id: dependability.emergency-ready.course
+    target_level: max
+    i18n:
+      en:
+        summary: Take a certified first-aid course
+      ru:
+        summary: Пройти сертифицированный курс первой помощи
+      es:
+        summary: Hacer un curso certificado de primeros auxilios

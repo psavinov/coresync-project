@@ -1,5 +1,5 @@
 # Value template: Recognition (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: recognition
   category: career
@@ -29,4 +29,745 @@ value:
       - mérito
       - reputación
       - valoración
-goals: []
+goals:
+- id: recognition.celebrate-wins
+  value_keys:
+  - recognition
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Recognise my own achievements
+      min: A weekly wins list
+      mid: Celebrate milestones
+      max: A yearly achievements review
+    ru:
+      title: Признавать свои достижения
+      min: Еженедельный список побед
+      mid: Отмечать вехи
+      max: Ежегодный обзор достижений
+    es:
+      title: Reconocer mis propios logros
+      min: Una lista semanal de logros
+      mid: Celebrar los hitos
+      max: Un repaso anual de mis logros
+  actions:
+  - id: recognition.celebrate-wins.list
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write three wins from the week
+      ru:
+        summary: Записать три победы за неделю
+      es:
+        summary: Escribir tres logros de la semana
+  - id: recognition.celebrate-wins.small
+    target_level: min
+    i18n:
+      en:
+        summary: Count small wins too
+      ru:
+        summary: Учитывать и маленькие победы
+      es:
+        summary: Contar también los pequeños logros
+  - id: recognition.celebrate-wins.celebrate
+    target_level: mid
+    i18n:
+      en:
+        summary: Mark each milestone with a small treat
+      ru:
+        summary: Отмечать каждую веху маленькой радостью
+      es:
+        summary: Celebrar cada hito con un pequeño capricho
+  - id: recognition.celebrate-wins.share
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Share a win with someone close
+      ru:
+        summary: Поделиться победой с близким
+      es:
+        summary: Compartir un logro con alguien cercano
+  - id: recognition.celebrate-wins.yearly
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Review your year's achievements
+      ru:
+        summary: Подвести итоги достижений за год
+      es:
+        summary: Repasar los logros del año
+- id: recognition.recognise-others
+  value_keys:
+  - recognition
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Recognise others' contributions
+      min: Thank one person a day
+      mid: Specific public praise weekly
+      max: Nominate someone for an award
+    ru:
+      title: Признавать вклад других
+      min: Благодарить одного человека в день
+      mid: Конкретная публичная похвала каждую неделю
+      max: Выдвинуть кого-то на награду
+    es:
+      title: Reconocer las aportaciones de los demás
+      min: Agradecer a una persona al día
+      mid: Elogio público y concreto cada semana
+      max: Proponer a alguien para un premio
+  actions:
+  - id: recognition.recognise-others.thank
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Thank someone for something specific
+      ru:
+        summary: Поблагодарить кого-то за конкретное
+      es:
+        summary: Agradecer a alguien algo concreto
+  - id: recognition.recognise-others.note
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write a short thank-you note
+      ru:
+        summary: Написать короткую благодарственную записку
+      es:
+        summary: Escribir una breve nota de agradecimiento
+  - id: recognition.recognise-others.public
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Praise a colleague's work publicly
+      ru:
+        summary: Публично похвалить работу коллеги
+      es:
+        summary: Elogiar en público el trabajo de un compañero
+  - id: recognition.recognise-others.manager
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell someone's manager about their good work
+      ru:
+        summary: Рассказать руководителю человека о его хорошей работе
+      es:
+        summary: Contar al responsable de alguien su buen trabajo
+  - id: recognition.recognise-others.nominate
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Nominate someone for an award or recognition
+      ru:
+        summary: Выдвинуть кого-то на награду или признание
+      es:
+        summary: Proponer a alguien para un premio o reconocimiento
+- id: recognition.portfolio
+  value_keys:
+  - recognition
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Build a portfolio of my work
+      min: Collect examples
+      mid: Organise them
+      max: Share it publicly
+    ru:
+      title: Собрать портфолио своих работ
+      min: Собрать примеры
+      mid: Упорядочить их
+      max: Опубликовать
+    es:
+      title: Crear un portafolio de mi trabajo
+      min: Reunir ejemplos
+      mid: Organizarlos
+      max: Compartirlo públicamente
+  actions:
+  - id: recognition.portfolio.collect
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Gather your best work samples
+      ru:
+        summary: Собрать лучшие образцы работ
+      es:
+        summary: Reunir tus mejores trabajos
+  - id: recognition.portfolio.permission
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check what you're allowed to share
+      ru:
+        summary: Проверить, чем разрешено делиться
+      es:
+        summary: Comprobar qué puedes compartir
+  - id: recognition.portfolio.describe
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: 'Write a short story for each: problem, action, result'
+      ru:
+        summary: 'Написать к каждой: задача, действия, результат'
+      es:
+        summary: 'Escribir para cada uno: problema, acción, resultado'
+  - id: recognition.portfolio.format
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Put them in a simple portfolio
+      ru:
+        summary: Оформить простое портфолио
+      es:
+        summary: Montarlos en un portafolio sencillo
+  - id: recognition.portfolio.share
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share it with your network
+      ru:
+        summary: Поделиться со своей сетью контактов
+      es:
+        summary: Compartirlo con tu red
+- id: recognition.award-goal
+  value_keys:
+  - recognition
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Earn a recognised qualification or award
+      min: Choose one
+      mid: Prepare or apply
+      max: Achieve it
+    ru:
+      title: Получить признанную квалификацию или награду
+      min: Выбрать одну
+      mid: Подготовиться или подать заявку
+      max: Получить
+    es:
+      title: Conseguir una titulación o premio reconocido
+      min: Elegir uno
+      mid: Prepararme o presentarme
+      max: Conseguirlo
+  actions:
+  - id: recognition.award-goal.research
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Research qualifications or awards in your field
+      ru:
+        summary: Изучить квалификации или награды в своей сфере
+      es:
+        summary: Investigar titulaciones o premios de tu campo
+  - id: recognition.award-goal.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose one that fits your goals
+      ru:
+        summary: Выбрать подходящую своим целям
+      es:
+        summary: Elegir uno que encaje con tus metas
+  - id: recognition.award-goal.plan
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan your preparation
+      ru:
+        summary: Спланировать подготовку
+      es:
+        summary: Planificar tu preparación
+  - id: recognition.award-goal.study
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Prepare each week
+      ru:
+        summary: Готовиться каждую неделю
+      es:
+        summary: Prepararte cada semana
+  - id: recognition.award-goal.apply
+    target_level: max
+    i18n:
+      en:
+        summary: Sit the exam or submit the application
+      ru:
+        summary: Сдать экзамен или подать заявку
+      es:
+        summary: Hacer el examen o enviar la solicitud
+- id: recognition.self-worth
+  value_keys:
+  - recognition
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Value myself beyond others' praise
+      min: Notice need for approval
+      mid: Set my own standards
+      max: Steady self-worth
+    ru:
+      title: Ценить себя независимо от похвалы других
+      min: Замечать потребность в одобрении
+      mid: Устанавливать собственные критерии
+      max: Устойчивая самооценка
+    es:
+      title: Valorarme más allá de los elogios ajenos
+      min: Notar mi necesidad de aprobación
+      mid: Fijar mis propios criterios
+      max: Una autoestima estable
+  actions:
+  - id: recognition.self-worth.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note when you seek approval
+      ru:
+        summary: Отмечать, когда ищете одобрения
+      es:
+        summary: Anotar cuándo buscas aprobación
+  - id: recognition.self-worth.strengths
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List your strengths in your own words
+      ru:
+        summary: Перечислить свои сильные стороны своими словами
+      es:
+        summary: Anotar tus fortalezas con tus propias palabras
+  - id: recognition.self-worth.standards
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Define what 'good work' means to you
+      ru:
+        summary: Определить, что для вас значит «хорошая работа»
+      es:
+        summary: Definir qué significa para ti «buen trabajo»
+  - id: recognition.self-worth.self-praise
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Acknowledge one thing you did well each day
+      ru:
+        summary: Каждый день отмечать одно, что получилось хорошо
+      es:
+        summary: Reconocer cada día algo que hiciste bien
+  - id: recognition.self-worth.counsellor
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Talk to a counsellor if self-worth feels fragile
+      ru:
+        summary: Поговорить с психологом, если самооценка хрупкая
+      es:
+        summary: Hablar con un psicólogo si tu autoestima es frágil
+- id: recognition.ask-recognition
+  value_keys:
+  - recognition
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Ask for the recognition I've earned
+      min: Keep a record of impact
+      mid: Share results with my manager
+      max: Ask for promotion or credit
+    ru:
+      title: Просить признания, которое заслужил
+      min: Вести учёт своего вклада
+      mid: Делиться результатами с руководителем
+      max: Попросить повышения или признания
+    es:
+      title: Pedir el reconocimiento que me he ganado
+      min: Llevar un registro de mi impacto
+      mid: Compartir resultados con mi responsable
+      max: Pedir un ascenso o reconocimiento
+  actions:
+  - id: recognition.ask-recognition.record
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note your results and their impact
+      ru:
+        summary: Записывать результаты и их влияние
+      es:
+        summary: Anotar tus resultados y su impacto
+  - id: recognition.ask-recognition.numbers
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Put numbers on your impact where you can
+      ru:
+        summary: По возможности выражать вклад в цифрах
+      es:
+        summary: Poner cifras a tu impacto cuando puedas
+  - id: recognition.ask-recognition.share
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Share a summary with your manager
+      ru:
+        summary: Отправлять сводку руководителю
+      es:
+        summary: Compartir un resumen con tu responsable
+  - id: recognition.ask-recognition.credit
+    target_level: mid
+    i18n:
+      en:
+        summary: Correct it politely when credit goes elsewhere
+      ru:
+        summary: Вежливо поправлять, если заслуги приписывают другим
+      es:
+        summary: Corregir con educación cuando el mérito va a otro
+  - id: recognition.ask-recognition.ask
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask for a promotion with evidence
+      ru:
+        summary: Попросить повышения с доказательствами
+      es:
+        summary: Pedir un ascenso con pruebas
+- id: recognition.team-celebrations
+  value_keys:
+  - recognition
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Celebrate team successes
+      min: Mark project ends
+      mid: A monthly shout-out
+      max: A culture of appreciation
+    ru:
+      title: Отмечать успехи команды
+      min: Отмечать завершение проектов
+      mid: Ежемесячное признание
+      max: Культура благодарности
+    es:
+      title: Celebrar los éxitos del equipo
+      min: Celebrar el final de los proyectos
+      mid: Un reconocimiento mensual
+      max: Una cultura de agradecimiento
+  actions:
+  - id: recognition.team-celebrations.end
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Celebrate when a project ends
+      ru:
+        summary: Отмечать завершение проекта
+      es:
+        summary: Celebrar cuando termina un proyecto
+  - id: recognition.team-celebrations.shout-out
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Start a monthly shout-out in team meetings
+      ru:
+        summary: Ввести ежемесячные благодарности на встречах команды
+      es:
+        summary: Empezar un reconocimiento mensual en las reuniones
+  - id: recognition.team-celebrations.board
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Create a space to post thanks
+      ru:
+        summary: Создать место для благодарностей
+      es:
+        summary: Crear un espacio para publicar agradecimientos
+  - id: recognition.team-celebrations.milestones
+    target_level: max
+    i18n:
+      en:
+        summary: Mark personal milestones like work anniversaries
+      ru:
+        summary: Отмечать личные вехи, например годовщины работы
+      es:
+        summary: Celebrar hitos personales como aniversarios laborales
+  - id: recognition.team-celebrations.invite
+    target_level: max
+    i18n:
+      en:
+        summary: Invite everyone to recognise each other
+      ru:
+        summary: Приглашать всех благодарить друг друга
+      es:
+        summary: Invitar a todos a reconocerse entre sí
+- id: recognition.creative-recognition
+  value_keys:
+  - recognition
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Get my creative work seen
+      min: Share with friends
+      mid: Share online or locally
+      max: Enter a competition or exhibit
+    ru:
+      title: Показать миру своё творчество
+      min: Поделиться с друзьями
+      mid: Показать онлайн или на местном уровне
+      max: Участвовать в конкурсе или выставке
+    es:
+      title: Que vean mi trabajo creativo
+      min: Compartirlo con amigos
+      mid: Compartirlo en línea o en mi zona
+      max: Presentarme a un concurso o exposición
+  actions:
+  - id: recognition.creative-recognition.friends
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Show a piece to friends
+      ru:
+        summary: Показать работу друзьям
+      es:
+        summary: Enseñar una obra a tus amigos
+  - id: recognition.creative-recognition.online
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share work online
+      ru:
+        summary: Опубликовать работу в интернете
+      es:
+        summary: Compartir tu trabajo en línea
+  - id: recognition.creative-recognition.local
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Show work at a local café, fair or group
+      ru:
+        summary: Показать работу в местном кафе, на ярмарке или в группе
+      es:
+        summary: Mostrar tu trabajo en un café, feria o grupo local
+  - id: recognition.creative-recognition.competition
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Enter a competition
+      ru:
+        summary: Подать заявку на конкурс
+      es:
+        summary: Presentarte a un concurso
+  - id: recognition.creative-recognition.exhibit
+    target_level: max
+    i18n:
+      en:
+        summary: Take part in an exhibition or show
+      ru:
+        summary: Участвовать в выставке или показе
+      es:
+        summary: Participar en una exposición o muestra
+- id: recognition.reference-letters
+  value_keys:
+  - recognition
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Build a set of strong references
+      min: Identify referees
+      mid: Ask for written recommendations
+      max: Recommend others in return
+    ru:
+      title: Собрать набор сильных рекомендаций
+      min: Определить, кто может рекомендовать
+      mid: Попросить письменные рекомендации
+      max: Рекомендовать других в ответ
+    es:
+      title: Reunir buenas referencias
+      min: Identificar a quién pedirlas
+      mid: Pedir recomendaciones por escrito
+      max: Recomendar a otros a cambio
+  actions:
+  - id: recognition.reference-letters.list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List people who know your work well
+      ru:
+        summary: Перечислить людей, хорошо знающих вашу работу
+      es:
+        summary: Anotar personas que conocen bien tu trabajo
+  - id: recognition.reference-letters.ask
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask two of them for a recommendation
+      ru:
+        summary: Попросить двоих о рекомендации
+      es:
+        summary: Pedir una recomendación a dos de ellas
+  - id: recognition.reference-letters.help
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Give them a short summary of what you did together
+      ru:
+        summary: Дать им краткое описание совместной работы
+      es:
+        summary: Darles un breve resumen de lo que hicisteis juntos
+  - id: recognition.reference-letters.thank
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Thank them and keep them updated
+      ru:
+        summary: Поблагодарить и держать в курсе
+      es:
+        summary: Agradecérselo y mantenerles informados
+  - id: recognition.reference-letters.return
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a recommendation for someone else
+      ru:
+        summary: Написать рекомендацию кому-то другому
+      es:
+        summary: Escribir una recomendación para otra persona
+- id: recognition.legacy-recognition
+  value_keys:
+  - recognition
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Focus on impact over applause
+      min: Define impact I want
+      mid: Track it
+      max: Quiet contribution
+    ru:
+      title: Ценить влияние больше аплодисментов
+      min: Определить желаемое влияние
+      mid: Отслеживать его
+      max: Тихий вклад
+    es:
+      title: Centrarme en el impacto más que en el aplauso
+      min: Definir el impacto que quiero
+      mid: Seguirlo
+      max: Contribuir sin buscar atención
+  actions:
+  - id: recognition.legacy-recognition.define
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write the impact you want to have
+      ru:
+        summary: Записать, какое влияние хотите оказать
+      es:
+        summary: Escribir el impacto que quieres tener
+  - id: recognition.legacy-recognition.anonymous
+    target_level: mid
+    i18n:
+      en:
+        summary: Do one good deed anonymously
+      ru:
+        summary: Сделать одно доброе дело анонимно
+      es:
+        summary: Hacer una buena acción de forma anónima
+  - id: recognition.legacy-recognition.track
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Track signs of your impact
+      ru:
+        summary: Отслеживать признаки своего влияния
+      es:
+        summary: Registrar señales de tu impacto
+  - id: recognition.legacy-recognition.share-credit
+    target_level: max
+    i18n:
+      en:
+        summary: Give credit to others even for shared work
+      ru:
+        summary: Отдавать заслуги другим даже за общую работу
+      es:
+        summary: Dar el mérito a otros incluso en el trabajo compartido
+  - id: recognition.legacy-recognition.reflect
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Reflect on what you'd like to be remembered for
+      ru:
+        summary: Подумать, чем хотели бы запомниться
+      es:
+        summary: Reflexionar sobre por qué te gustaría ser recordado

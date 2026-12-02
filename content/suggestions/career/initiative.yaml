@@ -1,5 +1,5 @@
 # Value template: Initiative (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: initiative
   category: career
@@ -29,4 +29,748 @@ value:
       - acción
       - responsabilidad
       - impulso
-goals: []
+goals:
+- id: initiative.spot-improve
+  value_keys:
+  - initiative
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Spot problems and fix them without being asked
+      min: Notice one problem a week
+      mid: Fix one a month
+      max: Known for taking initiative
+    ru:
+      title: Замечать проблемы и решать их без просьб
+      min: Замечать одну проблему в неделю
+      mid: Решать одну в месяц
+      max: Славиться инициативностью
+    es:
+      title: Detectar problemas y resolverlos sin que me lo pidan
+      min: Notar un problema a la semana
+      mid: Resolver uno al mes
+      max: Ser conocido por mi iniciativa
+  actions:
+  - id: initiative.spot-improve.notice
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down one thing that could work better
+      ru:
+        summary: Записать одну вещь, которая могла бы работать лучше
+      es:
+        summary: Anotar algo que podría funcionar mejor
+  - id: initiative.spot-improve.propose
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Propose a small fix
+      ru:
+        summary: Предложить небольшое исправление
+      es:
+        summary: Proponer una pequeña mejora
+  - id: initiative.spot-improve.fix
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Fix one small problem yourself
+      ru:
+        summary: Самостоятельно решить одну небольшую проблему
+      es:
+        summary: Resolver tú mismo un pequeño problema
+  - id: initiative.spot-improve.share
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tell others what you fixed and why
+      ru:
+        summary: Рассказать, что и зачем исправили
+      es:
+        summary: Contar a otros qué arreglaste y por qué
+  - id: initiative.spot-improve.bigger
+    target_level: max
+    i18n:
+      en:
+        summary: Take on a bigger improvement project
+      ru:
+        summary: Взяться за более крупный проект улучшения
+      es:
+        summary: Asumir un proyecto de mejora más grande
+- id: initiative.volunteer-tasks
+  value_keys:
+  - initiative
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Volunteer for new tasks
+      min: Once a month
+      mid: Every other week
+      max: Lead a new project
+    ru:
+      title: Вызываться на новые задачи
+      min: Раз в месяц
+      mid: Раз в две недели
+      max: Возглавить новый проект
+    es:
+      title: Ofrecerme para tareas nuevas
+      min: Una vez al mes
+      mid: Cada dos semanas
+      max: Dirigir un proyecto nuevo
+  actions:
+  - id: initiative.volunteer-tasks.raise-hand
+    target_level: min
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Volunteer for a task no one has taken
+      ru:
+        summary: Вызваться на задачу, которую никто не взял
+      es:
+        summary: Ofrecerte para una tarea que nadie ha cogido
+  - id: initiative.volunteer-tasks.ask
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask your manager what needs doing
+      ru:
+        summary: Спросить руководителя, что нужно сделать
+      es:
+        summary: Preguntar a tu responsable qué hace falta
+  - id: initiative.volunteer-tasks.stretch
+    target_level: mid
+    i18n:
+      en:
+        summary: Take a task slightly beyond your skills
+      ru:
+        summary: Взять задачу чуть сложнее своего уровня
+      es:
+        summary: Coger una tarea un poco por encima de tu nivel
+  - id: initiative.volunteer-tasks.deliver
+    target_level: mid
+    i18n:
+      en:
+        summary: Deliver it well and share results
+      ru:
+        summary: Хорошо выполнить и поделиться результатами
+      es:
+        summary: Hacerla bien y compartir los resultados
+  - id: initiative.volunteer-tasks.lead
+    target_level: max
+    i18n:
+      en:
+        summary: Offer to lead a new project
+      ru:
+        summary: Предложить возглавить новый проект
+      es:
+        summary: Ofrecerte para dirigir un proyecto nuevo
+- id: initiative.start-now
+  value_keys:
+  - initiative
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Start things instead of waiting
+      min: The two-minute rule
+      mid: Start the hardest task first
+      max: No more 'someday' list
+    ru:
+      title: Начинать, а не ждать
+      min: Правило двух минут
+      mid: Начинать с самой трудной задачи
+      max: Никакого списка «когда-нибудь»
+    es:
+      title: Empezar en lugar de esperar
+      min: La regla de los dos minutos
+      mid: Empezar por la tarea más difícil
+      max: Se acabó la lista de «algún día»
+  actions:
+  - id: initiative.start-now.two-minute
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do any task under two minutes immediately
+      ru:
+        summary: Сразу делать любые дела до двух минут
+      es:
+        summary: Hacer enseguida cualquier tarea de menos de dos minutos
+  - id: initiative.start-now.first-step
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write the very first step of a stalled task
+      ru:
+        summary: Записать самый первый шаг застрявшей задачи
+      es:
+        summary: Escribir el primer paso de una tarea parada
+  - id: initiative.start-now.hardest
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Start the day with the hardest task
+      ru:
+        summary: Начинать день с самой трудной задачи
+      es:
+        summary: Empezar el día con la tarea más difícil
+  - id: initiative.start-now.timer
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Work on a dreaded task for just ten minutes
+      ru:
+        summary: Поработать над неприятной задачей всего десять минут
+      es:
+        summary: Trabajar solo diez minutos en una tarea temida
+  - id: initiative.start-now.someday
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Turn one 'someday' item into a dated plan
+      ru:
+        summary: Превратить один пункт «когда-нибудь» в план с датой
+      es:
+        summary: Convertir un «algún día» en un plan con fecha
+- id: initiative.learn-proactively
+  value_keys:
+  - initiative
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn before I'm asked to
+      min: One article a week in my field
+      mid: A course each quarter
+      max: Share what I learn with my team
+    ru:
+      title: Учиться заранее, не дожидаясь просьб
+      min: Одна статья в неделю по своей сфере
+      mid: Курс каждый квартал
+      max: Делиться знаниями с командой
+    es:
+      title: Aprender antes de que me lo pidan
+      min: Un artículo a la semana de mi sector
+      mid: Un curso cada trimestre
+      max: Compartir lo que aprendo con mi equipo
+  actions:
+  - id: initiative.learn-proactively.read
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read one article about trends in your field
+      ru:
+        summary: Прочитать статью о тенденциях в своей сфере
+      es:
+        summary: Leer un artículo sobre tendencias de tu sector
+  - id: initiative.learn-proactively.note
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note one idea to try
+      ru:
+        summary: Записать одну идею для применения
+      es:
+        summary: Anotar una idea para probar
+  - id: initiative.learn-proactively.course
+    target_level: mid
+    i18n:
+      en:
+        summary: Take a short course each quarter
+      ru:
+        summary: Проходить короткий курс каждый квартал
+      es:
+        summary: Hacer un curso corto cada trimestre
+  - id: initiative.learn-proactively.apply
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Apply one new idea at work
+      ru:
+        summary: Применить одну новую идею на работе
+      es:
+        summary: Aplicar una idea nueva en el trabajo
+  - id: initiative.learn-proactively.share
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share what you learned with your team
+      ru:
+        summary: Делиться выученным с командой
+      es:
+        summary: Compartir lo aprendido con tu equipo
+- id: initiative.community-initiative
+  value_keys:
+  - initiative
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  - milestone
+  i18n:
+    en:
+      title: Start a small community initiative
+      min: Choose a need
+      mid: Recruit a few helpers
+      max: Run it regularly
+    ru:
+      title: Запустить небольшую общественную инициативу
+      min: Выбрать потребность
+      mid: Найти несколько помощников
+      max: Проводить регулярно
+    es:
+      title: Empezar una pequeña iniciativa en mi comunidad
+      min: Elegir una necesidad
+      mid: Reunir a algunos ayudantes
+      max: Llevarla a cabo con regularidad
+  actions:
+  - id: initiative.community-initiative.need
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: 'Spot a need in your area: a clean-up, a book swap'
+      ru:
+        summary: 'Найти потребность рядом: уборка, обмен книгами'
+      es:
+        summary: 'Detectar una necesidad en tu zona: una limpieza, un intercambio de libros'
+  - id: initiative.community-initiative.plan
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a simple plan
+      ru:
+        summary: Составить простой план
+      es:
+        summary: Escribir un plan sencillo
+  - id: initiative.community-initiative.helpers
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask a few neighbours to help
+      ru:
+        summary: Попросить нескольких соседей помочь
+      es:
+        summary: Pedir ayuda a algunos vecinos
+  - id: initiative.community-initiative.first
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Run the first event
+      ru:
+        summary: Провести первое мероприятие
+      es:
+        summary: Organizar el primer evento
+  - id: initiative.community-initiative.regular
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Make it a regular event
+      ru:
+        summary: Сделать его регулярным
+      es:
+        summary: Convertirlo en un evento habitual
+- id: initiative.ask-for-what-i-want
+  value_keys:
+  - initiative
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Ask for what I want
+      min: One clear request a week
+      mid: Ask for feedback or help
+      max: Ask for a big opportunity
+    ru:
+      title: Просить о том, чего хочу
+      min: Одна ясная просьба в неделю
+      mid: Просить отзыв или помощь
+      max: Попросить о большой возможности
+    es:
+      title: Pedir lo que quiero
+      min: Una petición clara a la semana
+      mid: Pedir opiniones o ayuda
+      max: Pedir una gran oportunidad
+  actions:
+  - id: initiative.ask-for-what-i-want.weekly
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Make one clear request
+      ru:
+        summary: Высказать одну ясную просьбу
+      es:
+        summary: Hacer una petición clara
+  - id: initiative.ask-for-what-i-want.script
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write what you'll ask and why
+      ru:
+        summary: Записать, о чём попросите и почему
+      es:
+        summary: Escribir qué pedirás y por qué
+  - id: initiative.ask-for-what-i-want.feedback
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask someone for honest feedback
+      ru:
+        summary: Попросить у кого-то честный отзыв
+      es:
+        summary: Pedir a alguien una opinión sincera
+  - id: initiative.ask-for-what-i-want.help
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask for help when stuck
+      ru:
+        summary: Просить помощи, когда застряли
+      es:
+        summary: Pedir ayuda cuando te atasques
+  - id: initiative.ask-for-what-i-want.big
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask for a project, role or opportunity you want
+      ru:
+        summary: Попросить желанный проект, роль или возможность
+      es:
+        summary: Pedir un proyecto, puesto u oportunidad que quieres
+- id: initiative.morning-planning
+  value_keys:
+  - initiative
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Plan my day before it plans me
+      min: Top three tasks
+      mid: Time-blocked day
+      max: Weekly planning ritual
+    ru:
+      title: Планировать день, пока он не спланировал меня
+      min: Три главные задачи
+      mid: День, расписанный по блокам
+      max: Еженедельный ритуал планирования
+    es:
+      title: Planificar mi día antes de que él me planifique a mí
+      min: Las tres tareas principales
+      mid: Un día organizado por bloques
+      max: Un ritual semanal de planificación
+  actions:
+  - id: initiative.morning-planning.top-three
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write your top three tasks
+      ru:
+        summary: Записать три главные задачи
+      es:
+        summary: Escribir tus tres tareas principales
+  - id: initiative.morning-planning.before-email
+    target_level: min
+    i18n:
+      en:
+        summary: Plan before opening email
+      ru:
+        summary: Планировать до открытия почты
+      es:
+        summary: Planificar antes de abrir el correo
+  - id: initiative.morning-planning.blocks
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Block time in your calendar for each task
+      ru:
+        summary: Отвести время в календаре на каждую задачу
+      es:
+        summary: Reservar tiempo en la agenda para cada tarea
+  - id: initiative.morning-planning.review
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Review the plan at day's end
+      ru:
+        summary: Сверять план в конце дня
+      es:
+        summary: Revisar el plan al final del día
+  - id: initiative.morning-planning.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan the week on Friday or Sunday
+      ru:
+        summary: Планировать неделю в пятницу или воскресенье
+      es:
+        summary: Planificar la semana el viernes o el domingo
+- id: initiative.home-projects
+  value_keys:
+  - initiative
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Finish a home project I keep putting off
+      min: Pick the project
+      mid: Get materials and a date
+      max: Done
+    ru:
+      title: Закончить домашний проект, который всё откладываю
+      min: Выбрать проект
+      mid: Купить материалы и назначить дату
+      max: Готово
+    es:
+      title: Terminar un proyecto de casa que siempre aplazo
+      min: Elegir el proyecto
+      mid: Conseguir materiales y una fecha
+      max: Terminado
+  actions:
+  - id: initiative.home-projects.pick
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pick one project you keep postponing
+      ru:
+        summary: Выбрать один постоянно откладываемый проект
+      es:
+        summary: Elegir un proyecto que siempre aplazas
+  - id: initiative.home-projects.steps
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List the steps
+      ru:
+        summary: Расписать шаги
+      es:
+        summary: Anotar los pasos
+  - id: initiative.home-projects.materials
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Buy what you need
+      ru:
+        summary: Купить нужное
+      es:
+        summary: Comprar lo necesario
+  - id: initiative.home-projects.date
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Book a date to do it
+      ru:
+        summary: Назначить дату
+      es:
+        summary: Fijar una fecha para hacerlo
+  - id: initiative.home-projects.done
+    target_level: max
+    i18n:
+      en:
+        summary: Do it and enjoy the result
+      ru:
+        summary: Сделать и порадоваться результату
+      es:
+        summary: Hacerlo y disfrutar del resultado
+- id: initiative.career-initiative
+  value_keys:
+  - initiative
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Take charge of my career growth
+      min: A development plan
+      mid: Regular talks with my manager
+      max: Achieve the plan's first goal
+    ru:
+      title: Взять развитие карьеры в свои руки
+      min: План развития
+      mid: Регулярные беседы с руководителем
+      max: Достичь первой цели плана
+    es:
+      title: Tomar las riendas de mi desarrollo profesional
+      min: Un plan de desarrollo
+      mid: Charlas regulares con mi responsable
+      max: Lograr el primer objetivo del plan
+  actions:
+  - id: initiative.career-initiative.plan
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write a one-page development plan
+      ru:
+        summary: Написать план развития на одну страницу
+      es:
+        summary: Escribir un plan de desarrollo de una página
+  - id: initiative.career-initiative.share
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share it with your manager
+      ru:
+        summary: Показать его руководителю
+      es:
+        summary: Compartirlo con tu responsable
+  - id: initiative.career-initiative.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Discuss progress monthly
+      ru:
+        summary: Обсуждать прогресс ежемесячно
+      es:
+        summary: Hablar de los avances cada mes
+  - id: initiative.career-initiative.opportunities
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask for projects that fit the plan
+      ru:
+        summary: Просить проекты, соответствующие плану
+      es:
+        summary: Pedir proyectos que encajen con el plan
+  - id: initiative.career-initiative.first-goal
+    target_level: max
+    i18n:
+      en:
+        summary: Reach the first goal and set the next
+      ru:
+        summary: Достичь первой цели и поставить следующую
+      es:
+        summary: Lograr el primer objetivo y fijar el siguiente
+- id: initiative.help-unasked
+  value_keys:
+  - initiative
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Help people before they ask
+      min: Notice when someone struggles
+      mid: Offer help weekly
+      max: It becomes second nature
+    ru:
+      title: Помогать людям до того, как попросят
+      min: Замечать, когда кому-то трудно
+      mid: Предлагать помощь каждую неделю
+      max: Это становится второй натурой
+    es:
+      title: Ayudar a la gente antes de que lo pida
+      min: Notar cuando a alguien le cuesta
+      mid: Ofrecer ayuda cada semana
+      max: Que se vuelva algo natural
+  actions:
+  - id: initiative.help-unasked.notice
+    target_level: min
+    i18n:
+      en:
+        summary: Look for someone who seems stuck
+      ru:
+        summary: Искать того, кто, похоже, застрял
+      es:
+        summary: Buscar a alguien que parezca atascado
+  - id: initiative.help-unasked.offer
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Offer specific help
+      ru:
+        summary: Предложить конкретную помощь
+      es:
+        summary: Ofrecer una ayuda concreta
+  - id: initiative.help-unasked.share
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share a useful resource without being asked
+      ru:
+        summary: Поделиться полезным ресурсом без просьбы
+      es:
+        summary: Compartir un recurso útil sin que te lo pidan
+  - id: initiative.help-unasked.neighbour
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help a neighbour with a task
+      ru:
+        summary: Помочь соседу с делом
+      es:
+        summary: Ayudar a un vecino con una tarea
+  - id: initiative.help-unasked.habit
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do one helpful thing each day
+      ru:
+        summary: Делать одно полезное дело каждый день
+      es:
+        summary: Hacer algo útil cada día

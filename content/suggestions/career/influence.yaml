@@ -1,5 +1,5 @@
 # Value template: Influence (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: influence
   category: career
@@ -29,4 +29,745 @@ value:
       - persuasión
       - voz
       - liderazgo
-goals: []
+goals:
+- id: influence.persuasive-writing
+  value_keys:
+  - influence
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Write more persuasively
+      min: Clear one-page proposals
+      mid: Get feedback on my writing
+      max: Proposals that get approved
+    ru:
+      title: Писать убедительнее
+      min: Ясные предложения на одну страницу
+      mid: Получать отзывы о текстах
+      max: Предложения, которые одобряют
+    es:
+      title: Escribir de forma más persuasiva
+      min: Propuestas claras de una página
+      mid: Recibir opiniones sobre mis textos
+      max: Propuestas que se aprueban
+  actions:
+  - id: influence.persuasive-writing.structure
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: 'Learn a simple structure: problem, proposal, benefit, ask'
+      ru:
+        summary: 'Освоить структуру: проблема, предложение, польза, просьба'
+      es:
+        summary: 'Aprender una estructura sencilla: problema, propuesta, beneficio, petición'
+  - id: influence.persuasive-writing.practice
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write one short proposal a week
+      ru:
+        summary: Писать одно короткое предложение в неделю
+      es:
+        summary: Escribir una propuesta breve a la semana
+  - id: influence.persuasive-writing.feedback
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask a colleague to review it
+      ru:
+        summary: Попросить коллегу проверить
+      es:
+        summary: Pedir a un compañero que la revise
+  - id: influence.persuasive-writing.edit
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Cut every proposal by a third
+      ru:
+        summary: Сокращать каждое предложение на треть
+      es:
+        summary: Recortar cada propuesta un tercio
+  - id: influence.persuasive-writing.submit
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Submit a real proposal at work
+      ru:
+        summary: Подать реальное предложение на работе
+      es:
+        summary: Presentar una propuesta real en el trabajo
+- id: influence.public-speaking
+  value_keys:
+  - influence
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - learning
+  - milestone
+  i18n:
+    en:
+      title: Become a confident speaker
+      min: Speak up in meetings
+      mid: Give a short talk
+      max: Speak to a large audience
+    ru:
+      title: Стать уверенным оратором
+      min: Высказываться на встречах
+      mid: Выступить с коротким докладом
+      max: Выступить перед большой аудиторией
+    es:
+      title: Convertirme en un orador seguro
+      min: Intervenir en las reuniones
+      mid: Dar una charla breve
+      max: Hablar ante un gran público
+  actions:
+  - id: influence.public-speaking.meeting
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Make one point in each meeting
+      ru:
+        summary: Высказать одну мысль на каждой встрече
+      es:
+        summary: Aportar una idea en cada reunión
+  - id: influence.public-speaking.record
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Record yourself speaking and watch it
+      ru:
+        summary: Записать себя на видео и посмотреть
+      es:
+        summary: Grabarte hablando y verlo
+  - id: influence.public-speaking.club
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a public speaking club
+      ru:
+        summary: Вступить в клуб ораторского мастерства
+      es:
+        summary: Unirte a un club de oratoria
+  - id: influence.public-speaking.talk
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Give a five-minute talk
+      ru:
+        summary: Выступить с пятиминутным докладом
+      es:
+        summary: Dar una charla de cinco minutos
+  - id: influence.public-speaking.large
+    target_level: max
+    i18n:
+      en:
+        summary: Speak at an event with a large audience
+      ru:
+        summary: Выступить на мероприятии с большой аудиторией
+      es:
+        summary: Hablar en un evento con mucho público
+- id: influence.build-trust
+  value_keys:
+  - influence
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Earn trust as the basis of influence
+      min: Keep every promise
+      mid: Give credit generously
+      max: People seek my opinion
+    ru:
+      title: Заслуживать доверие как основу влияния
+      min: Выполнять каждое обещание
+      mid: Щедро отдавать должное другим
+      max: Люди спрашивают моё мнение
+    es:
+      title: Ganarme la confianza como base de la influencia
+      min: Cumplir cada promesa
+      mid: Reconocer el mérito con generosidad
+      max: Que la gente pida mi opinión
+  actions:
+  - id: influence.build-trust.promise
+    target_level: min
+    i18n:
+      en:
+        summary: Make only promises you can keep
+      ru:
+        summary: Давать только выполнимые обещания
+      es:
+        summary: Hacer solo promesas que puedas cumplir
+  - id: influence.build-trust.listen
+    target_level: min
+    i18n:
+      en:
+        summary: Listen more than you speak in meetings
+      ru:
+        summary: Слушать на встречах больше, чем говорить
+      es:
+        summary: Escuchar más que hablar en las reuniones
+  - id: influence.build-trust.credit
+    target_level: mid
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Credit others publicly
+      ru:
+        summary: Публично отмечать заслуги других
+      es:
+        summary: Reconocer públicamente el mérito de otros
+  - id: influence.build-trust.help
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help someone without being asked
+      ru:
+        summary: Помочь кому-то без просьбы
+      es:
+        summary: Ayudar a alguien sin que te lo pida
+  - id: influence.build-trust.honest
+    target_level: max
+    i18n:
+      en:
+        summary: Give honest opinions, even unpopular ones
+      ru:
+        summary: Высказывать честное мнение, даже непопулярное
+      es:
+        summary: Dar opiniones sinceras, aunque sean impopulares
+- id: influence.stakeholders
+  value_keys:
+  - influence
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Build relationships with key people at work
+      min: Map who matters
+      mid: A one-to-one with each
+      max: Regular contact
+    ru:
+      title: Выстроить отношения с ключевыми людьми на работе
+      min: Определить ключевых людей
+      mid: Личная встреча с каждым
+      max: Регулярный контакт
+    es:
+      title: Crear relación con las personas clave del trabajo
+      min: Identificar a quién importa
+      mid: Una reunión individual con cada uno
+      max: Contacto regular
+  actions:
+  - id: influence.stakeholders.map
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List the people who affect your work and goals
+      ru:
+        summary: Перечислить людей, влияющих на вашу работу
+      es:
+        summary: Anotar a las personas que influyen en tu trabajo y metas
+  - id: influence.stakeholders.interests
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Note what each of them cares about
+      ru:
+        summary: Отметить, что важно для каждого
+      es:
+        summary: Anotar lo que le importa a cada una
+  - id: influence.stakeholders.meet
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Have a one-to-one with each
+      ru:
+        summary: Встретиться лично с каждым
+      es:
+        summary: Tener una reunión individual con cada una
+  - id: influence.stakeholders.help
+    target_level: mid
+    i18n:
+      en:
+        summary: Help them with something they care about
+      ru:
+        summary: Помочь им в том, что для них важно
+      es:
+        summary: Ayudarles con algo que les importe
+  - id: influence.stakeholders.regular
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Keep in touch monthly
+      ru:
+        summary: Поддерживать связь ежемесячно
+      es:
+        summary: Mantener el contacto cada mes
+- id: influence.change-advocate
+  value_keys:
+  - influence
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Champion one positive change at work
+      min: Identify the change
+      mid: Win support
+      max: See it adopted
+    ru:
+      title: Продвигать одно позитивное изменение на работе
+      min: Определить изменение
+      mid: Заручиться поддержкой
+      max: Добиться внедрения
+    es:
+      title: Impulsar un cambio positivo en el trabajo
+      min: Identificar el cambio
+      mid: Conseguir apoyos
+      max: Verlo implantado
+  actions:
+  - id: influence.change-advocate.identify
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Identify a change that would help many people
+      ru:
+        summary: Определить изменение, которое поможет многим
+      es:
+        summary: Identificar un cambio que ayudaría a muchos
+  - id: influence.change-advocate.data
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Gather evidence for it
+      ru:
+        summary: Собрать доказательства в его пользу
+      es:
+        summary: Reunir pruebas a favor
+  - id: influence.change-advocate.allies
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find two allies
+      ru:
+        summary: Найти двух союзников
+      es:
+        summary: Encontrar dos aliados
+  - id: influence.change-advocate.pilot
+    target_level: mid
+    i18n:
+      en:
+        summary: Propose a small pilot
+      ru:
+        summary: Предложить небольшой пилот
+      es:
+        summary: Proponer una pequeña prueba piloto
+  - id: influence.change-advocate.present
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Present results to decision-makers
+      ru:
+        summary: Представить результаты руководителям
+      es:
+        summary: Presentar los resultados a quienes deciden
+- id: influence.negotiation
+  value_keys:
+  - influence
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn to negotiate well
+      min: Read one book on negotiation
+      mid: Practise in low-stakes situations
+      max: Negotiate something important
+    ru:
+      title: Научиться хорошо вести переговоры
+      min: Прочитать одну книгу о переговорах
+      mid: Практиковаться в простых ситуациях
+      max: Провести важные переговоры
+    es:
+      title: Aprender a negociar bien
+      min: Leer un libro sobre negociación
+      mid: Practicar en situaciones de poco riesgo
+      max: Negociar algo importante
+  actions:
+  - id: influence.negotiation.book
+    target_level: min
+    i18n:
+      en:
+        summary: Read a well-known book on negotiation
+      ru:
+        summary: Прочитать известную книгу о переговорах
+      es:
+        summary: Leer un libro conocido sobre negociación
+  - id: influence.negotiation.prepare
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Before talks, write what both sides want
+      ru:
+        summary: Перед переговорами записать, чего хотят обе стороны
+      es:
+        summary: Antes de negociar, escribir qué quiere cada parte
+  - id: influence.negotiation.small
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'Negotiate something small: a bill, a deadline'
+      ru:
+        summary: 'Договориться о мелочи: счёт, срок'
+      es:
+        summary: 'Negociar algo pequeño: una factura, un plazo'
+  - id: influence.negotiation.walk-away
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Decide your walk-away point in advance
+      ru:
+        summary: Заранее определить точку, где уйдёте
+      es:
+        summary: Decidir de antemano tu punto de retirada
+  - id: influence.negotiation.big
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Negotiate a salary, contract or major purchase
+      ru:
+        summary: Провести переговоры о зарплате, контракте или крупной покупке
+      es:
+        summary: Negociar un sueldo, un contrato o una compra importante
+- id: influence.thought-leadership
+  value_keys:
+  - influence
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Share my expertise publicly
+      min: One article
+      mid: A monthly post
+      max: Invited to speak or write
+    ru:
+      title: Публично делиться экспертизой
+      min: Одна статья
+      mid: Публикация каждый месяц
+      max: Приглашают выступить или написать
+    es:
+      title: Compartir mi experiencia públicamente
+      min: Un artículo
+      mid: Una publicación al mes
+      max: Que me inviten a hablar o escribir
+  actions:
+  - id: influence.thought-leadership.topic
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Pick a topic you know well
+      ru:
+        summary: Выбрать тему, в которой разбираетесь
+      es:
+        summary: Elegir un tema que conozcas bien
+  - id: influence.thought-leadership.article
+    target_level: min
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Write and publish one article
+      ru:
+        summary: Написать и опубликовать одну статью
+      es:
+        summary: Escribir y publicar un artículo
+  - id: influence.thought-leadership.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Publish something every month
+      ru:
+        summary: Публиковать что-то каждый месяц
+      es:
+        summary: Publicar algo cada mes
+  - id: influence.thought-leadership.engage
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Reply to comments and join discussions
+      ru:
+        summary: Отвечать на комментарии и участвовать в обсуждениях
+      es:
+        summary: Responder comentarios y participar en debates
+  - id: influence.thought-leadership.pitch
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Offer to speak at an event or write for a publication
+      ru:
+        summary: Предложить выступить на мероприятии или написать для издания
+      es:
+        summary: Ofrecerte para hablar en un evento o escribir para una publicación
+- id: influence.positive-role-model
+  value_keys:
+  - influence
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Influence others by example
+      min: Notice what I model
+      mid: Model one habit daily
+      max: Others adopt it
+    ru:
+      title: Влиять на других личным примером
+      min: Замечать, какой пример подаю
+      mid: Ежедневно показывать одну привычку
+      max: Другие перенимают его
+    es:
+      title: Influir en los demás con el ejemplo
+      min: Notar qué ejemplo doy
+      mid: Mostrar un hábito cada día
+      max: Que otros lo adopten
+  actions:
+  - id: influence.positive-role-model.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write which of your habits others might copy
+      ru:
+        summary: Записать, какие ваши привычки могут перенять
+      es:
+        summary: Escribir qué hábitos tuyos podrían copiar otros
+  - id: influence.positive-role-model.choose
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: 'Choose one habit to model: punctuality, kindness, focus'
+      ru:
+        summary: 'Выбрать привычку для примера: пунктуальность, доброта, сосредоточенность'
+      es:
+        summary: 'Elegir un hábito que mostrar: puntualidad, amabilidad, concentración'
+  - id: influence.positive-role-model.daily
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Practise it visibly every day
+      ru:
+        summary: Каждый день заметно практиковать её
+      es:
+        summary: Practicarlo a la vista cada día
+  - id: influence.positive-role-model.invite
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Invite others to join you
+      ru:
+        summary: Пригласить других присоединиться
+      es:
+        summary: Invitar a otros a unirse
+  - id: influence.positive-role-model.reflect
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Notice who picked it up
+      ru:
+        summary: Заметить, кто перенял
+      es:
+        summary: Notar quién lo adoptó
+- id: influence.community-influence
+  value_keys:
+  - influence
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Use my voice in my local community
+      min: Attend one local meeting
+      mid: Speak up on one issue
+      max: Help lead a local initiative
+    ru:
+      title: Использовать свой голос в местном сообществе
+      min: Посетить одно местное собрание
+      mid: Высказаться по одному вопросу
+      max: Помогать вести местную инициативу
+    es:
+      title: Usar mi voz en mi comunidad local
+      min: Asistir a una reunión local
+      mid: Hablar sobre un tema
+      max: Ayudar a dirigir una iniciativa local
+  actions:
+  - id: influence.community-influence.meeting
+    target_level: min
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Attend a residents' or council meeting
+      ru:
+        summary: Сходить на собрание жильцов или муниципалитета
+      es:
+        summary: Asistir a una reunión vecinal o del ayuntamiento
+  - id: influence.community-influence.issue
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Pick one local issue you care about
+      ru:
+        summary: Выбрать местную проблему, которая вас волнует
+      es:
+        summary: Elegir un tema local que te importe
+  - id: influence.community-influence.speak
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Speak or write to local representatives
+      ru:
+        summary: Выступить или написать местным представителям
+      es:
+        summary: Hablar o escribir a tus representantes locales
+  - id: influence.community-influence.petition
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Gather neighbours' support
+      ru:
+        summary: Собрать поддержку соседей
+      es:
+        summary: Reunir el apoyo de los vecinos
+  - id: influence.community-influence.lead
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Help organise a local initiative
+      ru:
+        summary: Помогать организовать местную инициативу
+      es:
+        summary: Ayudar a organizar una iniciativa local
+- id: influence.listening-influence
+  value_keys:
+  - influence
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Influence by understanding first
+      min: Ask before proposing
+      mid: Restate others' views
+      max: Proposals shaped by what I heard
+    ru:
+      title: Влиять, сначала понимая
+      min: Спрашивать прежде, чем предлагать
+      mid: Пересказывать позиции других
+      max: Предложения, основанные на услышанном
+    es:
+      title: Influir entendiendo primero
+      min: Preguntar antes de proponer
+      mid: Reformular las opiniones de otros
+      max: Propuestas basadas en lo que escuché
+  actions:
+  - id: influence.listening-influence.ask
+    target_level: min
+    i18n:
+      en:
+        summary: Ask what the other person needs before pitching
+      ru:
+        summary: Спросить, что нужно собеседнику, прежде чем предлагать
+      es:
+        summary: Preguntar qué necesita la otra persona antes de proponer
+  - id: influence.listening-influence.restate
+    target_level: mid
+    i18n:
+      en:
+        summary: Restate their view before giving yours
+      ru:
+        summary: Пересказать их позицию перед своей
+      es:
+        summary: Reformular su postura antes de dar la tuya
+  - id: influence.listening-influence.notes
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Take notes on what matters to them
+      ru:
+        summary: Записывать, что для них важно
+      es:
+        summary: Tomar nota de lo que les importa
+  - id: influence.listening-influence.adapt
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Adapt your proposal to their concerns
+      ru:
+        summary: Адаптировать предложение под их опасения
+      es:
+        summary: Adaptar tu propuesta a sus preocupaciones
+  - id: influence.listening-influence.follow
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Follow up to show you acted on their input
+      ru:
+        summary: Сообщить, что учли их мнение
+      es:
+        summary: Hacer seguimiento para mostrar que tuviste en cuenta su opinión

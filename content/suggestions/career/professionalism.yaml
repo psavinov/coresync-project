@@ -1,5 +1,5 @@
 # Value template: Professionalism (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: professionalism
   category: career
@@ -29,4 +29,740 @@ value:
       - calidad
       - conducta
       - trabajo
-goals: []
+goals:
+- id: professionalism.meeting-etiquette
+  value_keys:
+  - professionalism
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Run and attend meetings well
+      min: Arrive prepared
+      mid: Clear agendas and notes
+      max: Meetings end with actions
+    ru:
+      title: Хорошо вести встречи и участвовать в них
+      min: Приходить подготовленным
+      mid: Ясная повестка и заметки
+      max: Встречи завершаются задачами
+    es:
+      title: Llevar y asistir a reuniones de forma profesional
+      min: Llegar preparado
+      mid: Agendas y notas claras
+      max: Reuniones que terminan con acciones
+  actions:
+  - id: professionalism.meeting-etiquette.read
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Read the agenda before each meeting
+      ru:
+        summary: Читать повестку перед каждой встречей
+      es:
+        summary: Leer la agenda antes de cada reunión
+  - id: professionalism.meeting-etiquette.on-time
+    target_level: min
+    i18n:
+      en:
+        summary: Join on time with camera and mic ready
+      ru:
+        summary: Подключаться вовремя с готовыми камерой и микрофоном
+      es:
+        summary: Conectarte puntual con cámara y micro listos
+  - id: professionalism.meeting-etiquette.agenda
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Send an agenda for meetings you run
+      ru:
+        summary: Рассылать повестку для своих встреч
+      es:
+        summary: Enviar una agenda de las reuniones que diriges
+  - id: professionalism.meeting-etiquette.notes
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share short notes after
+      ru:
+        summary: Рассылать краткие итоги
+      es:
+        summary: Compartir notas breves después
+  - id: professionalism.meeting-etiquette.actions
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: End every meeting with owners and dates
+      ru:
+        summary: Завершать каждую встречу с ответственными и сроками
+      es:
+        summary: Terminar cada reunión con responsables y fechas
+- id: professionalism.professional-writing
+  value_keys:
+  - professionalism
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Write clear professional emails
+      min: Clear subject lines
+      mid: Short, structured emails
+      max: Praised for clarity
+    ru:
+      title: Писать ясные деловые письма
+      min: Ясные темы писем
+      mid: Короткие структурированные письма
+      max: Хвалят за ясность
+    es:
+      title: Escribir correos profesionales claros
+      min: Asuntos claros
+      mid: Correos breves y estructurados
+      max: Elogiado por mi claridad
+  actions:
+  - id: professionalism.professional-writing.subject
+    target_level: min
+    i18n:
+      en:
+        summary: Write subject lines that say what you need
+      ru:
+        summary: Писать темы, отражающие суть просьбы
+      es:
+        summary: Escribir asuntos que digan qué necesitas
+  - id: professionalism.professional-writing.proofread
+    target_level: min
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Proofread before sending
+      ru:
+        summary: Вычитывать перед отправкой
+      es:
+        summary: Revisar antes de enviar
+  - id: professionalism.professional-writing.structure
+    target_level: mid
+    i18n:
+      en:
+        summary: Put the ask in the first two lines
+      ru:
+        summary: Формулировать просьбу в первых двух строках
+      es:
+        summary: Poner la petición en las dos primeras líneas
+  - id: professionalism.professional-writing.bullets
+    target_level: mid
+    i18n:
+      en:
+        summary: Use bullets for several points
+      ru:
+        summary: Использовать списки для нескольких пунктов
+      es:
+        summary: Usar viñetas para varios puntos
+  - id: professionalism.professional-writing.feedback
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask a colleague how your emails read
+      ru:
+        summary: Спросить коллегу, как читаются ваши письма
+      es:
+        summary: Preguntar a un compañero cómo se leen tus correos
+- id: professionalism.calm-under-pressure
+  value_keys:
+  - professionalism
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Stay calm and professional under pressure
+      min: Pause before replying
+      mid: A routine for stressful days
+      max: Steady in a crisis
+    ru:
+      title: Сохранять спокойствие и профессионализм под давлением
+      min: Делать паузу перед ответом
+      mid: Ритуал для напряжённых дней
+      max: Устойчив в кризис
+    es:
+      title: Mantener la calma y la profesionalidad bajo presión
+      min: Hacer una pausa antes de responder
+      mid: Una rutina para días estresantes
+      max: Sereno en una crisis
+  actions:
+  - id: professionalism.calm-under-pressure.pause
+    target_level: min
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Take three breaths before replying when stressed
+      ru:
+        summary: Сделать три вдоха перед ответом в стрессе
+      es:
+        summary: Respirar tres veces antes de responder bajo estrés
+  - id: professionalism.calm-under-pressure.sleep-on
+    target_level: min
+    i18n:
+      en:
+        summary: Wait before sending angry emails
+      ru:
+        summary: Не отправлять злые письма сразу
+      es:
+        summary: Esperar antes de enviar correos con enfado
+  - id: professionalism.calm-under-pressure.routine
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Build a short routine for hard days
+      ru:
+        summary: Создать короткий ритуал для трудных дней
+      es:
+        summary: Crear una breve rutina para días difíciles
+  - id: professionalism.calm-under-pressure.debrief
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Debrief after a stressful event
+      ru:
+        summary: Разбирать напряжённую ситуацию после
+      es:
+        summary: Analizar una situación estresante después
+  - id: professionalism.calm-under-pressure.support
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: See a counsellor if stress becomes constant
+      ru:
+        summary: Обратиться к психологу, если стресс постоянный
+      es:
+        summary: Ver a un psicólogo si el estrés es constante
+- id: professionalism.expertise
+  value_keys:
+  - professionalism
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Keep my professional skills current
+      min: Follow industry news
+      mid: A course or certification
+      max: Recognised as an expert
+    ru:
+      title: Поддерживать профессиональные навыки актуальными
+      min: Следить за отраслевыми новостями
+      mid: Курс или сертификация
+      max: Признан экспертом
+    es:
+      title: Mantener al día mis habilidades profesionales
+      min: Seguir las noticias del sector
+      mid: Un curso o certificación
+      max: Reconocido como experto
+  actions:
+  - id: professionalism.expertise.news
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read industry news each week
+      ru:
+        summary: Читать новости отрасли каждую неделю
+      es:
+        summary: Leer noticias del sector cada semana
+  - id: professionalism.expertise.gaps
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List skills you need to update
+      ru:
+        summary: Перечислить навыки, требующие обновления
+      es:
+        summary: Anotar las habilidades que debes actualizar
+  - id: professionalism.expertise.course
+    target_level: mid
+    i18n:
+      en:
+        summary: Complete a course or certification
+      ru:
+        summary: Пройти курс или сертификацию
+      es:
+        summary: Completar un curso o certificación
+  - id: professionalism.expertise.practice
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Practise new skills weekly
+      ru:
+        summary: Практиковать новые навыки еженедельно
+      es:
+        summary: Practicar habilidades nuevas cada semana
+  - id: professionalism.expertise.share
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Share your expertise in a talk or article
+      ru:
+        summary: Поделиться экспертизой в докладе или статье
+      es:
+        summary: Compartir tu experiencia en una charla o artículo
+- id: professionalism.respectful-conduct
+  value_keys:
+  - professionalism
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Treat everyone at work with respect
+      min: Learn names and use them
+      mid: Listen without interrupting
+      max: Speak up against disrespect
+    ru:
+      title: Уважительно относиться ко всем на работе
+      min: Запоминать имена и обращаться по ним
+      mid: Слушать не перебивая
+      max: Выступать против неуважения
+    es:
+      title: Tratar a todos en el trabajo con respeto
+      min: Aprender los nombres y usarlos
+      mid: Escuchar sin interrumpir
+      max: Alzar la voz ante la falta de respeto
+  actions:
+  - id: professionalism.respectful-conduct.names
+    target_level: min
+    i18n:
+      en:
+        summary: Learn and use colleagues' names
+      ru:
+        summary: Запомнить и использовать имена коллег
+      es:
+        summary: Aprender y usar los nombres de tus compañeros
+  - id: professionalism.respectful-conduct.thanks
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Say thank you for everyday help
+      ru:
+        summary: Благодарить за повседневную помощь
+      es:
+        summary: Dar las gracias por la ayuda diaria
+  - id: professionalism.respectful-conduct.listen
+    target_level: mid
+    i18n:
+      en:
+        summary: Let people finish before you speak
+      ru:
+        summary: Давать людям договорить
+      es:
+        summary: Dejar que la gente termine antes de hablar
+  - id: professionalism.respectful-conduct.inclusive
+    target_level: mid
+    i18n:
+      en:
+        summary: Invite quieter people into the discussion
+      ru:
+        summary: Вовлекать в обсуждение более тихих
+      es:
+        summary: Invitar a las personas más calladas a participar
+  - id: professionalism.respectful-conduct.speak-up
+    target_level: max
+    i18n:
+      en:
+        summary: Calmly challenge disrespectful comments
+      ru:
+        summary: Спокойно возражать на неуважительные высказывания
+      es:
+        summary: Rebatir con calma los comentarios irrespetuosos
+- id: professionalism.professional-boundaries
+  value_keys:
+  - professionalism
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Keep healthy professional boundaries
+      min: Clear working hours
+      mid: Say no to scope creep
+      max: Respected boundaries
+    ru:
+      title: Соблюдать здоровые рабочие границы
+      min: Чёткие рабочие часы
+      mid: Отказываться от разрастания задач
+      max: Мои границы уважают
+    es:
+      title: Mantener límites profesionales sanos
+      min: Horario de trabajo claro
+      mid: Decir que no a que crezcan las tareas
+      max: Límites respetados
+  actions:
+  - id: professionalism.professional-boundaries.hours
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Set and share your working hours
+      ru:
+        summary: Определить и сообщить свои рабочие часы
+      es:
+        summary: Fijar y comunicar tu horario de trabajo
+  - id: professionalism.professional-boundaries.status
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Use status messages for availability
+      ru:
+        summary: Указывать статус доступности
+      es:
+        summary: Usar mensajes de estado para tu disponibilidad
+  - id: professionalism.professional-boundaries.scope
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Confirm scope before taking on work
+      ru:
+        summary: Уточнять объём перед тем, как браться
+      es:
+        summary: Confirmar el alcance antes de aceptar un trabajo
+  - id: professionalism.professional-boundaries.trade-off
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask what to drop when new work arrives
+      ru:
+        summary: Спрашивать, что отложить при новой задаче
+      es:
+        summary: Preguntar qué dejar cuando llega trabajo nuevo
+  - id: professionalism.professional-boundaries.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check how well you kept your boundaries
+      ru:
+        summary: Проверять, насколько соблюдали границы
+      es:
+        summary: Comprobar si respetaste tus límites
+- id: professionalism.feedback-skills
+  value_keys:
+  - professionalism
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Give and receive feedback well
+      min: Ask for feedback monthly
+      mid: Give specific, kind feedback
+      max: Feedback is routine in my team
+    ru:
+      title: Хорошо давать и принимать обратную связь
+      min: Просить отзыв ежемесячно
+      mid: Давать конкретную и доброжелательную обратную связь
+      max: Обратная связь — норма в команде
+    es:
+      title: Dar y recibir opiniones de forma constructiva
+      min: Pedir opinión cada mes
+      mid: Dar opiniones concretas y amables
+      max: Que dar opiniones sea habitual en mi equipo
+  actions:
+  - id: professionalism.feedback-skills.ask
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask a colleague what you could do better
+      ru:
+        summary: Спросить коллегу, что можно улучшить
+      es:
+        summary: Preguntar a un compañero qué podrías mejorar
+  - id: professionalism.feedback-skills.thank
+    target_level: min
+    i18n:
+      en:
+        summary: Thank people for feedback, even if it stings
+      ru:
+        summary: Благодарить за отзыв, даже если он задевает
+      es:
+        summary: Agradecer las opiniones aunque duelan
+  - id: professionalism.feedback-skills.specific
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Give feedback on a specific behaviour and its effect
+      ru:
+        summary: Давать отзыв о конкретном поведении и его последствиях
+      es:
+        summary: Dar opiniones sobre una conducta concreta y su efecto
+  - id: professionalism.feedback-skills.praise
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Give specific praise weekly
+      ru:
+        summary: Хвалить конкретно каждую неделю
+      es:
+        summary: Elogiar de forma concreta cada semana
+  - id: professionalism.feedback-skills.routine
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Suggest regular feedback sessions in your team
+      ru:
+        summary: Предложить регулярные встречи обратной связи в команде
+      es:
+        summary: Proponer sesiones regulares de opiniones en tu equipo
+- id: professionalism.tidy-workspace
+  value_keys:
+  - professionalism
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep an organised workspace
+      min: Clear desk at day's end
+      mid: Organised digital files
+      max: Find anything in a minute
+    ru:
+      title: Поддерживать порядок на рабочем месте
+      min: Чистый стол в конце дня
+      mid: Упорядоченные цифровые файлы
+      max: Найти что угодно за минуту
+    es:
+      title: Mantener ordenado mi espacio de trabajo
+      min: Mesa despejada al final del día
+      mid: Archivos digitales organizados
+      max: Encontrar cualquier cosa en un minuto
+  actions:
+  - id: professionalism.tidy-workspace.desk
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Clear your desk before leaving
+      ru:
+        summary: Убирать стол перед уходом
+      es:
+        summary: Despejar tu mesa antes de irte
+  - id: professionalism.tidy-workspace.folders
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Set up a simple folder structure
+      ru:
+        summary: Создать простую структуру папок
+      es:
+        summary: Crear una estructura de carpetas sencilla
+  - id: professionalism.tidy-workspace.names
+    target_level: mid
+    i18n:
+      en:
+        summary: Name files consistently
+      ru:
+        summary: Называть файлы единообразно
+      es:
+        summary: Nombrar los archivos de forma coherente
+  - id: professionalism.tidy-workspace.downloads
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Clear your downloads and desktop weekly
+      ru:
+        summary: Еженедельно чистить загрузки и рабочий стол
+      es:
+        summary: Vaciar las descargas y el escritorio cada semana
+  - id: professionalism.tidy-workspace.archive
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Archive finished projects
+      ru:
+        summary: Архивировать завершённые проекты
+      es:
+        summary: Archivar los proyectos terminados
+- id: professionalism.confidentiality
+  value_keys:
+  - professionalism
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Handle information with care
+      min: Know what's confidential
+      mid: Lock screens and devices
+      max: Strong security habits
+    ru:
+      title: Бережно обращаться с информацией
+      min: Знать, что конфиденциально
+      mid: Блокировать экраны и устройства
+      max: Надёжные привычки безопасности
+    es:
+      title: Tratar la información con cuidado
+      min: Saber qué es confidencial
+      mid: Bloquear pantallas y dispositivos
+      max: Hábitos de seguridad sólidos
+  actions:
+  - id: professionalism.confidentiality.policy
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read your organisation's data policy
+      ru:
+        summary: Прочитать политику организации о данных
+      es:
+        summary: Leer la política de datos de tu organización
+  - id: professionalism.confidentiality.lock
+    target_level: min
+    i18n:
+      en:
+        summary: Lock your screen every time you step away
+      ru:
+        summary: Блокировать экран каждый раз, отходя
+      es:
+        summary: Bloquear la pantalla cada vez que te levantas
+  - id: professionalism.confidentiality.passwords
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Use a password manager
+      ru:
+        summary: Пользоваться менеджером паролей
+      es:
+        summary: Usar un gestor de contraseñas
+  - id: professionalism.confidentiality.mfa
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Turn on two-step sign-in for work accounts
+      ru:
+        summary: Включить двухэтапный вход в рабочих аккаунтах
+      es:
+        summary: Activar la verificación en dos pasos en las cuentas de trabajo
+  - id: professionalism.confidentiality.public
+    target_level: max
+    i18n:
+      en:
+        summary: Avoid discussing confidential matters in public
+      ru:
+        summary: Не обсуждать конфиденциальное в общественных местах
+      es:
+        summary: Evitar hablar de temas confidenciales en público
+- id: professionalism.professional-image
+  value_keys:
+  - professionalism
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Present myself professionally
+      min: An up-to-date profile
+      mid: A clear introduction
+      max: A consistent presence
+    ru:
+      title: Профессионально себя представлять
+      min: Актуальный профиль
+      mid: Ясная самопрезентация
+      max: Последовательный образ
+    es:
+      title: Presentarme de forma profesional
+      min: Un perfil actualizado
+      mid: Una presentación clara
+      max: Una presencia coherente
+  actions:
+  - id: professionalism.professional-image.profile
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Update your professional profile
+      ru:
+        summary: Обновить профессиональный профиль
+      es:
+        summary: Actualizar tu perfil profesional
+  - id: professionalism.professional-image.cv
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Refresh your CV
+      ru:
+        summary: Обновить резюме
+      es:
+        summary: Actualizar tu currículum
+  - id: professionalism.professional-image.intro
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Prepare a 30-second introduction
+      ru:
+        summary: Подготовить 30-секундную самопрезентацию
+      es:
+        summary: Preparar una presentación de 30 segundos
+  - id: professionalism.professional-image.photo
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Use a clear, current photo
+      ru:
+        summary: Использовать чёткое актуальное фото
+      es:
+        summary: Usar una foto clara y actual
+  - id: professionalism.professional-image.consistent
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Make your online profiles consistent
+      ru:
+        summary: Привести онлайн-профили к единому виду
+      es:
+        summary: Hacer coherentes tus perfiles en línea

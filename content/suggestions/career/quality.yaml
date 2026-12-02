@@ -1,5 +1,5 @@
 # Value template: Quality (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: quality
   category: career
@@ -29,4 +29,742 @@ value:
       - oficio
       - detalle
       - estándares
-goals: []
+goals:
+- id: quality.checklists
+  value_keys:
+  - quality
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Use checklists to avoid mistakes
+      min: One checklist
+      mid: Used every time
+      max: Mistakes drop noticeably
+    ru:
+      title: Использовать чек-листы, чтобы избегать ошибок
+      min: Один чек-лист
+      mid: Использовать каждый раз
+      max: Ошибок заметно меньше
+    es:
+      title: Usar listas de control para evitar errores
+      min: Una lista
+      mid: Usarla siempre
+      max: Los errores bajan claramente
+  actions:
+  - id: quality.checklists.pick
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pick a task where mistakes happen
+      ru:
+        summary: Выбрать задачу, где случаются ошибки
+      es:
+        summary: Elegir una tarea donde haya errores
+  - id: quality.checklists.write
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write a short checklist for it
+      ru:
+        summary: Составить для неё короткий чек-лист
+      es:
+        summary: Escribir una lista breve para ella
+  - id: quality.checklists.use
+    target_level: mid
+    i18n:
+      en:
+        summary: Use it every time
+      ru:
+        summary: Использовать каждый раз
+      es:
+        summary: Usarla cada vez
+  - id: quality.checklists.update
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Add an item after each new mistake
+      ru:
+        summary: Добавлять пункт после каждой новой ошибки
+      es:
+        summary: Añadir un punto tras cada error nuevo
+  - id: quality.checklists.count
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Count mistakes before and after
+      ru:
+        summary: Сравнить число ошибок до и после
+      es:
+        summary: Contar los errores antes y después
+- id: quality.craftsmanship
+  value_keys:
+  - quality
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Develop real craftsmanship in my work
+      min: Study great examples
+      mid: Deliberate practice
+      max: Work I'm proud to sign
+    ru:
+      title: Развить настоящее мастерство в своём деле
+      min: Изучать отличные образцы
+      mid: Целенаправленная практика
+      max: Работа, под которой не стыдно подписаться
+    es:
+      title: Desarrollar verdadera maestría en mi trabajo
+      min: Estudiar grandes ejemplos
+      mid: Práctica deliberada
+      max: Un trabajo que firmaría con orgullo
+  actions:
+  - id: quality.craftsmanship.examples
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Collect three examples of excellent work in your field
+      ru:
+        summary: Собрать три примера отличной работы в своей сфере
+      es:
+        summary: Reunir tres ejemplos de trabajo excelente en tu campo
+  - id: quality.craftsmanship.analyse
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Note what makes them excellent
+      ru:
+        summary: Записать, что делает их отличными
+      es:
+        summary: Anotar qué los hace excelentes
+  - id: quality.craftsmanship.practice
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Practise one weak area deliberately
+      ru:
+        summary: Целенаправленно отрабатывать слабое место
+      es:
+        summary: Practicar a conciencia un punto débil
+  - id: quality.craftsmanship.feedback
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask an expert to critique your work
+      ru:
+        summary: Попросить эксперта оценить вашу работу
+      es:
+        summary: Pedir a un experto que critique tu trabajo
+  - id: quality.craftsmanship.signature
+    target_level: max
+    i18n:
+      en:
+        summary: Finish one piece you're truly proud of
+      ru:
+        summary: Завершить одну работу, которой искренне гордитесь
+      es:
+        summary: Terminar una obra de la que estés realmente orgulloso
+- id: quality.fewer-better
+  value_keys:
+  - quality
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Do fewer things, better
+      min: List all commitments
+      mid: Drop one
+      max: Focus on what matters most
+    ru:
+      title: Делать меньше, но лучше
+      min: Перечислить все обязательства
+      mid: Отказаться от одного
+      max: Сосредоточиться на главном
+    es:
+      title: Hacer menos cosas, pero mejor
+      min: Hacer una lista de mis compromisos
+      mid: Dejar uno
+      max: Centrarme en lo más importante
+  actions:
+  - id: quality.fewer-better.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List everything you're working on
+      ru:
+        summary: Перечислить всё, над чем работаете
+      es:
+        summary: Anotar todo aquello en lo que trabajas
+  - id: quality.fewer-better.rank
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Rank by importance
+      ru:
+        summary: Расставить по важности
+      es:
+        summary: Ordenar por importancia
+  - id: quality.fewer-better.drop
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Drop or delegate the lowest item
+      ru:
+        summary: Отказаться от последнего пункта или делегировать его
+      es:
+        summary: Dejar o delegar el último punto
+  - id: quality.fewer-better.no
+    target_level: mid
+    i18n:
+      en:
+        summary: Say no to new low-value requests
+      ru:
+        summary: Отказываться от новых малоценных просьб
+      es:
+        summary: Decir que no a peticiones nuevas de poco valor
+  - id: quality.fewer-better.deep
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Spend 90 focused minutes on your top task
+      ru:
+        summary: Уделять 90 минут сосредоточенной работе над главной задачей
+      es:
+        summary: Dedicar 90 minutos concentrado a tu tarea principal
+- id: quality.review-work
+  value_keys:
+  - quality
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Review my work before sharing it
+      min: A quick self-review
+      mid: A fresh-eyes check
+      max: Peer review for key work
+    ru:
+      title: Проверять работу перед тем, как показывать
+      min: Быстрая самопроверка
+      mid: Проверка свежим взглядом
+      max: Взаимная проверка важной работы
+    es:
+      title: Revisar mi trabajo antes de compartirlo
+      min: Una revisión rápida propia
+      mid: Una revisión con ojos frescos
+      max: Revisión por pares del trabajo clave
+  actions:
+  - id: quality.review-work.self
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Read your work once before sending
+      ru:
+        summary: Перечитывать работу перед отправкой
+      es:
+        summary: Leer tu trabajo una vez antes de enviarlo
+  - id: quality.review-work.aloud
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Read important text aloud
+      ru:
+        summary: Читать важный текст вслух
+      es:
+        summary: Leer en voz alta los textos importantes
+  - id: quality.review-work.fresh
+    target_level: mid
+    i18n:
+      en:
+        summary: Wait an hour, then review again
+      ru:
+        summary: Подождать час и проверить снова
+      es:
+        summary: Esperar una hora y revisarlo otra vez
+  - id: quality.review-work.peer
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask a colleague to review key work
+      ru:
+        summary: Попросить коллегу проверить важную работу
+      es:
+        summary: Pedir a un compañero que revise el trabajo clave
+  - id: quality.review-work.return
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Offer to review a colleague's work in return
+      ru:
+        summary: Предложить проверить работу коллеги в ответ
+      es:
+        summary: Ofrecerte a revisar el trabajo de un compañero a cambio
+- id: quality.quality-home
+  value_keys:
+  - quality
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Buy fewer, better things
+      min: Wait before buying
+      mid: Research quality before buying
+      max: Repair before replacing
+    ru:
+      title: Покупать меньше, но качественнее
+      min: Подождать перед покупкой
+      mid: Изучать качество перед покупкой
+      max: Чинить, а не заменять
+    es:
+      title: Comprar menos cosas, pero mejores
+      min: Esperar antes de comprar
+      mid: Informarme sobre la calidad antes de comprar
+      max: Reparar antes de sustituir
+  actions:
+  - id: quality.quality-home.wait
+    target_level: min
+    i18n:
+      en:
+        summary: Wait a week before non-essential purchases
+      ru:
+        summary: Ждать неделю перед необязательными покупками
+      es:
+        summary: Esperar una semana antes de compras no esenciales
+  - id: quality.quality-home.research
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read reviews on durability
+      ru:
+        summary: Читать отзывы о долговечности
+      es:
+        summary: Leer opiniones sobre la durabilidad
+  - id: quality.quality-home.cost-per-use
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Compare cost per use, not just price
+      ru:
+        summary: Сравнивать стоимость одного использования, а не только цену
+      es:
+        summary: Comparar el coste por uso, no solo el precio
+  - id: quality.quality-home.repair
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Repair one item instead of replacing it
+      ru:
+        summary: Починить одну вещь вместо замены
+      es:
+        summary: Reparar un objeto en lugar de sustituirlo
+  - id: quality.quality-home.care
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn to care for things you own
+      ru:
+        summary: Научиться ухаживать за своими вещами
+      es:
+        summary: Aprender a cuidar lo que tienes
+- id: quality.quality-time
+  value_keys:
+  - quality
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Spend quality time with people I love
+      min: Phones away during time together
+      mid: A weekly one-to-one
+      max: Shared activities we both enjoy
+    ru:
+      title: Проводить качественное время с близкими
+      min: Телефоны убраны во время общения
+      mid: Еженедельная встреча один на один
+      max: Совместные занятия, которые нравятся обоим
+    es:
+      title: Pasar tiempo de calidad con mis seres queridos
+      min: Móviles fuera cuando estamos juntos
+      mid: Un rato a solas cada semana
+      max: Actividades que disfrutamos ambos
+  actions:
+  - id: quality.quality-time.phones
+    target_level: min
+    i18n:
+      en:
+        summary: Put phones away when together
+      ru:
+        summary: Убирать телефоны во время общения
+      es:
+        summary: Dejar los móviles al estar juntos
+  - id: quality.quality-time.listen
+    target_level: min
+    i18n:
+      en:
+        summary: Give full attention when someone talks
+      ru:
+        summary: Уделять полное внимание собеседнику
+      es:
+        summary: Prestar toda tu atención cuando alguien habla
+  - id: quality.quality-time.one-to-one
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend one-to-one time with each loved one
+      ru:
+        summary: Проводить время наедине с каждым близким
+      es:
+        summary: Pasar tiempo a solas con cada ser querido
+  - id: quality.quality-time.ask
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask what they'd love to do together
+      ru:
+        summary: Спросить, чем бы им хотелось заняться вместе
+      es:
+        summary: Preguntar qué les encantaría hacer juntos
+  - id: quality.quality-time.activity
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Do a shared activity you both enjoy
+      ru:
+        summary: Заниматься общим делом, которое нравится обоим
+      es:
+        summary: Hacer una actividad que disfrutéis ambos
+- id: quality.sleep-quality
+  value_keys:
+  - quality
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Improve my sleep quality
+      min: Regular bedtime
+      mid: A wind-down routine
+      max: Waking rested most days
+    ru:
+      title: Улучшить качество сна
+      min: Регулярное время отхода ко сну
+      mid: Ритуал перед сном
+      max: Просыпаться отдохнувшим большинство дней
+    es:
+      title: Mejorar la calidad de mi sueño
+      min: Una hora fija de acostarme
+      mid: Una rutina para relajarme antes de dormir
+      max: Despertar descansado casi todos los días
+  actions:
+  - id: quality.sleep-quality.bedtime
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Go to bed at the same time each night
+      ru:
+        summary: Ложиться в одно время каждый вечер
+      es:
+        summary: Acostarte a la misma hora cada noche
+  - id: quality.sleep-quality.caffeine
+    target_level: min
+    i18n:
+      en:
+        summary: Avoid caffeine after early afternoon
+      ru:
+        summary: Избегать кофеина после обеда
+      es:
+        summary: Evitar la cafeína a partir de media tarde
+  - id: quality.sleep-quality.wind-down
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Do a screen-free wind-down
+      ru:
+        summary: Расслабляться перед сном без экранов
+      es:
+        summary: Relajarte antes de dormir sin pantallas
+  - id: quality.sleep-quality.room
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Make your bedroom dark, cool and quiet
+      ru:
+        summary: Сделать спальню тёмной, прохладной и тихой
+      es:
+        summary: Hacer tu dormitorio oscuro, fresco y silencioso
+  - id: quality.sleep-quality.doctor
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: See a doctor if poor sleep lasts weeks
+      ru:
+        summary: Обратиться к врачу, если плохой сон длится неделями
+      es:
+        summary: Ir al médico si duermes mal durante semanas
+- id: quality.quality-food
+  value_keys:
+  - quality
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Eat better-quality food
+      min: One home-cooked meal a day
+      mid: More whole foods
+      max: Fewer ultra-processed foods
+    ru:
+      title: Есть более качественную еду
+      min: Одна домашняя еда в день
+      mid: Больше цельных продуктов
+      max: Меньше ультрапереработанных продуктов
+    es:
+      title: Comer alimentos de mejor calidad
+      min: Una comida casera al día
+      mid: Más alimentos integrales
+      max: Menos ultraprocesados
+  actions:
+  - id: quality.quality-food.cook
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Cook one meal at home each day
+      ru:
+        summary: Готовить одну еду дома каждый день
+      es:
+        summary: Cocinar una comida en casa cada día
+  - id: quality.quality-food.labels
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Read labels on foods you buy often
+      ru:
+        summary: Читать состав часто покупаемых продуктов
+      es:
+        summary: Leer las etiquetas de lo que compras a menudo
+  - id: quality.quality-food.veg
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Add vegetables to two meals
+      ru:
+        summary: Добавлять овощи в два приёма пищи
+      es:
+        summary: Añadir verduras a dos comidas
+  - id: quality.quality-food.swap
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Swap one processed snack for fruit or nuts
+      ru:
+        summary: Заменить один переработанный перекус фруктами или орехами
+      es:
+        summary: Cambiar un tentempié procesado por fruta o frutos secos
+  - id: quality.quality-food.plan
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan the week's meals
+      ru:
+        summary: Планировать питание на неделю
+      es:
+        summary: Planificar las comidas de la semana
+- id: quality.customer-quality
+  value_keys:
+  - quality
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Deliver quality service to the people I serve
+      min: Ask how we did
+      mid: Fix complaints quickly
+      max: Exceed expectations
+    ru:
+      title: Обеспечивать качественный сервис для тех, кому служу
+      min: Спрашивать, как мы справились
+      mid: Быстро решать жалобы
+      max: Превосходить ожидания
+    es:
+      title: Ofrecer un servicio de calidad a quienes atiendo
+      min: Preguntar qué tal lo hicimos
+      mid: Resolver rápido las quejas
+      max: Superar las expectativas
+  actions:
+  - id: quality.customer-quality.ask
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask for feedback after each job
+      ru:
+        summary: Просить отзыв после каждой работы
+      es:
+        summary: Pedir opinión después de cada trabajo
+  - id: quality.customer-quality.respond
+    target_level: mid
+    i18n:
+      en:
+        summary: Respond to complaints within a day
+      ru:
+        summary: Отвечать на жалобы в течение дня
+      es:
+        summary: Responder a las quejas en un día
+  - id: quality.customer-quality.root
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find the root cause of repeat issues
+      ru:
+        summary: Находить первопричину повторяющихся проблем
+      es:
+        summary: Encontrar la causa de los problemas repetidos
+  - id: quality.customer-quality.extra
+    target_level: max
+    i18n:
+      en:
+        summary: Add one small extra touch
+      ru:
+        summary: Добавлять маленький приятный штрих
+      es:
+        summary: Añadir un pequeño detalle extra
+  - id: quality.customer-quality.follow-up
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Follow up to check they're happy
+      ru:
+        summary: Связаться позже, чтобы убедиться, что всё хорошо
+      es:
+        summary: Hacer seguimiento para comprobar que están contentos
+- id: quality.quality-standards
+  value_keys:
+  - quality
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  - learning
+  i18n:
+    en:
+      title: Learn the quality standards in my field
+      min: Know the main standards
+      mid: Apply them in my work
+      max: Help my team meet them
+    ru:
+      title: Изучить стандарты качества в своей сфере
+      min: Знать основные стандарты
+      mid: Применять в работе
+      max: Помогать команде им соответствовать
+    es:
+      title: Conocer los estándares de calidad de mi campo
+      min: Conocer los principales estándares
+      mid: Aplicarlos en mi trabajo
+      max: Ayudar a mi equipo a cumplirlos
+  actions:
+  - id: quality.quality-standards.research
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Find the quality standards for your field
+      ru:
+        summary: Найти стандарты качества своей сферы
+      es:
+        summary: Buscar los estándares de calidad de tu campo
+  - id: quality.quality-standards.summary
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a one-page summary
+      ru:
+        summary: Написать краткое изложение на страницу
+      es:
+        summary: Escribir un resumen de una página
+  - id: quality.quality-standards.apply
+    target_level: mid
+    i18n:
+      en:
+        summary: Check your work against them
+      ru:
+        summary: Сверять работу со стандартами
+      es:
+        summary: Contrastar tu trabajo con ellos
+  - id: quality.quality-standards.training
+    target_level: mid
+    i18n:
+      en:
+        summary: Take a course on quality methods
+      ru:
+        summary: Пройти курс по методам обеспечения качества
+      es:
+        summary: Hacer un curso sobre métodos de calidad
+  - id: quality.quality-standards.team
+    target_level: max
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Share the standards with your team
+      ru:
+        summary: Поделиться стандартами с командой
+      es:
+        summary: Compartir los estándares con tu equipo

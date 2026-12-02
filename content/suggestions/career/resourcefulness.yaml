@@ -1,5 +1,5 @@
 # Value template: Resourcefulness (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: resourcefulness
   category: career
@@ -29,4 +29,742 @@ value:
       - creatividad
       - habilidad
       - adaptación
-goals: []
+goals:
+- id: resourcefulness.solve-yourself
+  value_keys:
+  - resourcefulness
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Try to solve problems myself first
+      min: Search before asking
+      mid: Bring options, not just problems
+      max: The go-to problem-solver
+    ru:
+      title: Сначала пытаться решить проблему самому
+      min: Искать, прежде чем спрашивать
+      mid: Приходить с вариантами, а не только с проблемами
+      max: Тот, к кому идут за решением
+    es:
+      title: Intentar resolver los problemas yo primero
+      min: Buscar antes de preguntar
+      mid: Traer opciones, no solo problemas
+      max: La persona a la que acuden para resolver problemas
+  actions:
+  - id: resourcefulness.solve-yourself.search
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Spend 15 minutes searching before asking
+      ru:
+        summary: Потратить 15 минут на поиск перед вопросом
+      es:
+        summary: Dedicar 15 minutos a buscar antes de preguntar
+  - id: resourcefulness.solve-yourself.docs
+    target_level: min
+    i18n:
+      en:
+        summary: Read the manual or documentation first
+      ru:
+        summary: Сначала читать инструкцию или документацию
+      es:
+        summary: Leer primero el manual o la documentación
+  - id: resourcefulness.solve-yourself.options
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Bring two options when you ask for help
+      ru:
+        summary: Приходить с двумя вариантами, когда просите помощи
+      es:
+        summary: Traer dos opciones al pedir ayuda
+  - id: resourcefulness.solve-yourself.notes
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note solutions for next time
+      ru:
+        summary: Записывать решения на будущее
+      es:
+        summary: Anotar las soluciones para la próxima vez
+  - id: resourcefulness.solve-yourself.share
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Share your solutions with others
+      ru:
+        summary: Делиться решениями с другими
+      es:
+        summary: Compartir tus soluciones con otros
+- id: resourcefulness.frugal
+  value_keys:
+  - resourcefulness
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Make the most of what I have
+      min: Use up before buying
+      mid: Borrow, swap or buy used
+      max: Spending cut without feeling poorer
+    ru:
+      title: Использовать по максимуму то, что есть
+      min: Использовать до конца перед покупкой
+      mid: Брать взаймы, меняться или покупать б/у
+      max: Расходы снижены без ощущения бедности
+    es:
+      title: Sacar el máximo partido a lo que tengo
+      min: Gastar lo que hay antes de comprar
+      mid: Pedir prestado, intercambiar o comprar usado
+      max: Gastar menos sin sentirme más pobre
+  actions:
+  - id: resourcefulness.frugal.inventory
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Check what you already have before shopping
+      ru:
+        summary: Проверить, что уже есть, перед покупками
+      es:
+        summary: Revisar lo que ya tienes antes de comprar
+  - id: resourcefulness.frugal.leftovers
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Cook a meal from leftovers
+      ru:
+        summary: Приготовить блюдо из остатков
+      es:
+        summary: Cocinar una comida con sobras
+  - id: resourcefulness.frugal.borrow
+    target_level: mid
+    i18n:
+      en:
+        summary: Borrow or swap instead of buying
+      ru:
+        summary: Взять взаймы или обменяться вместо покупки
+      es:
+        summary: Pedir prestado o intercambiar en vez de comprar
+  - id: resourcefulness.frugal.second-hand
+    target_level: mid
+    i18n:
+      en:
+        summary: Buy second-hand for one purchase
+      ru:
+        summary: Купить одну вещь б/у
+      es:
+        summary: Comprar de segunda mano una vez
+  - id: resourcefulness.frugal.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review savings from these habits
+      ru:
+        summary: Подсчитать экономию от этих привычек
+      es:
+        summary: Revisar lo ahorrado con estos hábitos
+- id: resourcefulness.fix-things
+  value_keys:
+  - resourcefulness
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn to fix things myself
+      min: One simple repair
+      mid: A basic toolkit
+      max: Fix most small problems
+    ru:
+      title: Научиться чинить вещи самому
+      min: Один простой ремонт
+      mid: Базовый набор инструментов
+      max: Чинить большинство мелких поломок
+    es:
+      title: Aprender a arreglar cosas yo mismo
+      min: Una reparación sencilla
+      mid: Una caja de herramientas básica
+      max: Arreglar la mayoría de problemas pequeños
+  actions:
+  - id: resourcefulness.fix-things.video
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Watch a repair guide for something broken
+      ru:
+        summary: Посмотреть руководство по ремонту сломанной вещи
+      es:
+        summary: Ver una guía para reparar algo roto
+  - id: resourcefulness.fix-things.repair
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do one simple repair
+      ru:
+        summary: Сделать один простой ремонт
+      es:
+        summary: Hacer una reparación sencilla
+  - id: resourcefulness.fix-things.toolkit
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Put together a basic toolkit
+      ru:
+        summary: Собрать базовый набор инструментов
+      es:
+        summary: Reunir una caja de herramientas básica
+  - id: resourcefulness.fix-things.cafe
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Visit a repair café or workshop
+      ru:
+        summary: Сходить в ремонтное кафе или мастерскую
+      es:
+        summary: Ir a un café de reparación o a un taller
+  - id: resourcefulness.fix-things.safety
+    target_level: max
+    i18n:
+      en:
+        summary: Call a professional for gas, mains electricity or structural work
+      ru:
+        summary: Вызывать специалиста для газа, электросети и несущих конструкций
+      es:
+        summary: Llamar a un profesional para gas, electricidad de red u obras estructurales
+- id: resourcefulness.learn-quickly
+  value_keys:
+  - resourcefulness
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Get better at learning new things fast
+      min: Learn how I learn best
+      mid: Use active recall
+      max: Learn a new skill in a month
+    ru:
+      title: Научиться быстрее осваивать новое
+      min: Понять, как мне лучше учиться
+      mid: Использовать активное припоминание
+      max: Освоить новый навык за месяц
+    es:
+      title: Aprender cosas nuevas más rápido
+      min: Saber cómo aprendo mejor
+      mid: Usar el recuerdo activo
+      max: Aprender una habilidad nueva en un mes
+  actions:
+  - id: resourcefulness.learn-quickly.reflect
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write when you learned something quickly and why
+      ru:
+        summary: Записать, когда быстро чему-то научились и почему
+      es:
+        summary: Escribir cuándo aprendiste algo rápido y por qué
+  - id: resourcefulness.learn-quickly.read
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read about evidence-based learning methods
+      ru:
+        summary: Почитать о научно обоснованных методах обучения
+      es:
+        summary: Leer sobre métodos de aprendizaje basados en evidencia
+  - id: resourcefulness.learn-quickly.recall
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Test yourself instead of rereading
+      ru:
+        summary: Проверять себя вместо перечитывания
+      es:
+        summary: Ponerte a prueba en lugar de releer
+  - id: resourcefulness.learn-quickly.spaced
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Use spaced repetition flashcards
+      ru:
+        summary: Использовать карточки с интервальным повторением
+      es:
+        summary: Usar tarjetas de repetición espaciada
+  - id: resourcefulness.learn-quickly.month
+    target_level: max
+    i18n:
+      en:
+        summary: Pick a skill and learn the basics in a month
+      ru:
+        summary: Выбрать навык и освоить основы за месяц
+      es:
+        summary: Elegir una habilidad y aprender lo básico en un mes
+- id: resourcefulness.network-resources
+  value_keys:
+  - resourcefulness
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Know who to ask for what
+      min: Map my contacts' skills
+      mid: Ask for help when needed
+      max: A two-way support network
+    ru:
+      title: Знать, к кому за чем обращаться
+      min: Описать навыки своих контактов
+      mid: Просить помощи, когда нужно
+      max: Сеть взаимной поддержки
+    es:
+      title: Saber a quién pedir qué
+      min: Anotar las habilidades de mis contactos
+      mid: Pedir ayuda cuando haga falta
+      max: Una red de apoyo mutuo
+  actions:
+  - id: resourcefulness.network-resources.map
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Note what friends and contacts are good at
+      ru:
+        summary: Записать, в чём хороши друзья и знакомые
+      es:
+        summary: Anotar en qué son buenos tus amigos y contactos
+  - id: resourcefulness.network-resources.local
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List useful local services and groups
+      ru:
+        summary: Перечислить полезные местные службы и группы
+      es:
+        summary: Anotar servicios y grupos locales útiles
+  - id: resourcefulness.network-resources.ask
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask a contact for advice
+      ru:
+        summary: Попросить совета у знакомого
+      es:
+        summary: Pedir consejo a un contacto
+  - id: resourcefulness.network-resources.offer
+    target_level: mid
+    i18n:
+      en:
+        summary: Offer your skills in return
+      ru:
+        summary: Предложить свои навыки взамен
+      es:
+        summary: Ofrecer tus habilidades a cambio
+  - id: resourcefulness.network-resources.swap
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join a skill-swap or community exchange
+      ru:
+        summary: Присоединиться к обмену навыками
+      es:
+        summary: Unirte a un intercambio de habilidades
+- id: resourcefulness.creative-constraints
+  value_keys:
+  - resourcefulness
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - learning
+  - habit
+  i18n:
+    en:
+      title: Get creative with limits
+      min: One no-spend challenge
+      mid: Cook from what's in the cupboard
+      max: Solve a problem with no budget
+    ru:
+      title: Проявлять изобретательность в рамках ограничений
+      min: Один челлендж без трат
+      mid: Готовить из того, что есть в шкафу
+      max: Решить задачу без бюджета
+    es:
+      title: Ser creativo con los límites
+      min: Un reto sin gastar
+      mid: Cocinar con lo que hay en la despensa
+      max: Resolver un problema sin presupuesto
+  actions:
+  - id: resourcefulness.creative-constraints.no-spend
+    target_level: min
+    i18n:
+      en:
+        summary: Try a no-spend weekend
+      ru:
+        summary: Попробовать выходные без трат
+      es:
+        summary: Probar un fin de semana sin gastar
+  - id: resourcefulness.creative-constraints.pantry
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Cook a meal using only what you have
+      ru:
+        summary: Приготовить блюдо только из имеющегося
+      es:
+        summary: Cocinar solo con lo que tienes
+  - id: resourcefulness.creative-constraints.upcycle
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Upcycle something you'd throw away
+      ru:
+        summary: Дать вторую жизнь вещи, которую выбросили бы
+      es:
+        summary: Darle una nueva vida a algo que tirarías
+  - id: resourcefulness.creative-constraints.zero-budget
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Solve a work or home problem with no budget
+      ru:
+        summary: Решить рабочую или домашнюю задачу без бюджета
+      es:
+        summary: Resolver un problema de trabajo o casa sin presupuesto
+  - id: resourcefulness.creative-constraints.share
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share the trick with others
+      ru:
+        summary: Поделиться находкой с другими
+      es:
+        summary: Compartir el truco con otros
+- id: resourcefulness.digital-skills
+  value_keys:
+  - resourcefulness
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Master the digital tools I use daily
+      min: Learn keyboard shortcuts
+      mid: Automate one routine task
+      max: Help others with tech
+    ru:
+      title: Освоить цифровые инструменты, которыми пользуюсь ежедневно
+      min: Выучить сочетания клавиш
+      mid: Автоматизировать одну рутинную задачу
+      max: Помогать другим с техникой
+    es:
+      title: Dominar las herramientas digitales que uso a diario
+      min: Aprender atajos de teclado
+      mid: Automatizar una tarea rutinaria
+      max: Ayudar a otros con la tecnología
+  actions:
+  - id: resourcefulness.digital-skills.shortcuts
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Learn five shortcuts for an app you use daily
+      ru:
+        summary: Выучить пять сочетаний клавиш для ежедневного приложения
+      es:
+        summary: Aprender cinco atajos de una aplicación diaria
+  - id: resourcefulness.digital-skills.search
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Learn advanced search tricks
+      ru:
+        summary: Освоить приёмы продвинутого поиска
+      es:
+        summary: Aprender trucos de búsqueda avanzada
+  - id: resourcefulness.digital-skills.automate
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Automate one repetitive task
+      ru:
+        summary: Автоматизировать одну повторяющуюся задачу
+      es:
+        summary: Automatizar una tarea repetitiva
+  - id: resourcefulness.digital-skills.course
+    target_level: mid
+    i18n:
+      en:
+        summary: Take a short course on a tool you use
+      ru:
+        summary: Пройти короткий курс по используемому инструменту
+      es:
+        summary: Hacer un curso corto sobre una herramienta que usas
+  - id: resourcefulness.digital-skills.help
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help a friend or relative with a tech problem
+      ru:
+        summary: Помочь другу или родственнику с технической проблемой
+      es:
+        summary: Ayudar a un amigo o familiar con un problema técnico
+- id: resourcefulness.emergency-skills
+  value_keys:
+  - resourcefulness
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  - learning
+  i18n:
+    en:
+      title: Be ready for everyday emergencies
+      min: Know where shut-offs are
+      mid: A home kit
+      max: First-aid trained
+    ru:
+      title: Быть готовым к бытовым ЧП
+      min: Знать, где перекрываются вода, газ и электричество
+      mid: Домашний набор на случай ЧП
+      max: Обучен первой помощи
+    es:
+      title: Estar preparado para emergencias cotidianas
+      min: Saber dónde están las llaves de paso
+      mid: Un kit para casa
+      max: Formado en primeros auxilios
+  actions:
+  - id: resourcefulness.emergency-skills.shut-offs
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find your water, gas and electricity shut-offs
+      ru:
+        summary: Найти краны воды и газа и электрощиток
+      es:
+        summary: Localizar las llaves de agua, gas y luz
+  - id: resourcefulness.emergency-skills.numbers
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Save emergency and utility numbers
+      ru:
+        summary: Сохранить номера экстренных и коммунальных служб
+      es:
+        summary: Guardar los números de emergencias y suministros
+  - id: resourcefulness.emergency-skills.kit
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Put together a home emergency kit
+      ru:
+        summary: Собрать домашний аварийный набор
+      es:
+        summary: Preparar un kit de emergencia para casa
+  - id: resourcefulness.emergency-skills.plan
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Make a household emergency plan
+      ru:
+        summary: Составить семейный план на случай ЧП
+      es:
+        summary: Hacer un plan de emergencia para el hogar
+  - id: resourcefulness.emergency-skills.first-aid
+    target_level: max
+    i18n:
+      en:
+        summary: Take a certified first-aid course
+      ru:
+        summary: Пройти сертифицированный курс первой помощи
+      es:
+        summary: Hacer un curso certificado de primeros auxilios
+- id: resourcefulness.adapt-plans
+  value_keys:
+  - resourcefulness
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Adapt quickly when plans fall through
+      min: Have a plan B for key things
+      mid: Stay calm when things change
+      max: Find opportunity in setbacks
+    ru:
+      title: Быстро перестраиваться, когда планы рушатся
+      min: Иметь план Б для важного
+      mid: Сохранять спокойствие при изменениях
+      max: Находить возможности в неудачах
+    es:
+      title: Adaptarme rápido cuando fallan los planes
+      min: Tener un plan B para lo importante
+      mid: Mantener la calma cuando las cosas cambian
+      max: Encontrar oportunidades en los contratiempos
+  actions:
+  - id: resourcefulness.adapt-plans.plan-b
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write a plan B for an important event
+      ru:
+        summary: Записать план Б для важного события
+      es:
+        summary: Escribir un plan B para un evento importante
+  - id: resourcefulness.adapt-plans.buffer
+    target_level: min
+    i18n:
+      en:
+        summary: Build buffer time into plans
+      ru:
+        summary: Закладывать запас времени в планы
+      es:
+        summary: Dejar margen de tiempo en los planes
+  - id: resourcefulness.adapt-plans.pause
+    target_level: mid
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Pause and list options when plans change
+      ru:
+        summary: Остановиться и перечислить варианты, когда планы меняются
+      es:
+        summary: Parar y anotar opciones cuando cambian los planes
+  - id: resourcefulness.adapt-plans.reframe
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask 'what's still possible here?'
+      ru:
+        summary: Спросить себя «что здесь ещё возможно?»
+      es:
+        summary: Preguntarte «¿qué sigue siendo posible?»
+  - id: resourcefulness.adapt-plans.lesson
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note one good thing that came from a setback
+      ru:
+        summary: Записать одно хорошее, что принесла неудача
+      es:
+        summary: Anotar algo bueno que salió de un contratiempo
+- id: resourcefulness.community-resources
+  value_keys:
+  - resourcefulness
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Use and share community resources
+      min: Get a library card
+      mid: Use a tool or item library
+      max: Contribute to a sharing scheme
+    ru:
+      title: Пользоваться общественными ресурсами и делиться ими
+      min: Получить читательский билет
+      mid: Пользоваться прокатом инструментов или вещей
+      max: Вносить вклад в схему обмена
+    es:
+      title: Usar y compartir los recursos de la comunidad
+      min: Sacar el carné de la biblioteca
+      mid: Usar una biblioteca de herramientas u objetos
+      max: Contribuir a un sistema de préstamo
+  actions:
+  - id: resourcefulness.community-resources.library
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Get a library card and explore what's offered
+      ru:
+        summary: Получить читательский билет и узнать, что предлагают
+      es:
+        summary: Sacar el carné de la biblioteca y ver qué ofrece
+  - id: resourcefulness.community-resources.free
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find free local classes or events
+      ru:
+        summary: Найти бесплатные местные занятия или мероприятия
+      es:
+        summary: Buscar clases o eventos locales gratuitos
+  - id: resourcefulness.community-resources.tool-library
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Borrow from a tool or item library
+      ru:
+        summary: Взять вещь в прокате инструментов или вещей
+      es:
+        summary: Pedir algo prestado en una biblioteca de objetos
+  - id: resourcefulness.community-resources.donate
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Donate items you no longer use
+      ru:
+        summary: Отдать вещи, которыми не пользуетесь
+      es:
+        summary: Donar objetos que ya no usas
+  - id: resourcefulness.community-resources.volunteer
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer with a sharing scheme
+      ru:
+        summary: Стать волонтёром в системе обмена
+      es:
+        summary: Hacer voluntariado en un sistema de préstamo
