@@ -1,5 +1,5 @@
 # Value template: Security (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: security
   category: finance
@@ -29,4 +29,790 @@ value:
       - ahorro
       - estabilidad
       - tranquilidad
-goals: []
+goals:
+- id: security.emergency-fund
+  value_keys:
+  - security
+  horizon: 1y
+  default_weight: 5
+  tags:
+  - milestone
+  - finance-safety
+  i18n:
+    en:
+      title: Build an emergency fund
+      min: One month of expenses
+      mid: Three months
+      max: Six months
+    ru:
+      title: Создать финансовую подушку
+      min: Расходы на один месяц
+      mid: На три месяца
+      max: На шесть месяцев
+    es:
+      title: Crear un fondo de emergencia
+      min: Un mes de gastos
+      mid: Tres meses
+      max: Seis meses
+  actions:
+  - id: security.emergency-fund.target
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Work out one month of essential costs
+      ru:
+        summary: Посчитать обязательные расходы за месяц
+      es:
+        summary: Calcular un mes de gastos esenciales
+  - id: security.emergency-fund.account
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Open a separate account for emergencies
+      ru:
+        summary: Открыть отдельный счёт для подушки
+      es:
+        summary: Abrir una cuenta aparte para emergencias
+  - id: security.emergency-fund.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Add to my emergency fund
+      ru:
+        summary: Пополнить финансовую подушку
+      es:
+        summary: Añadir dinero a mi fondo de emergencia
+  - id: security.emergency-fund.protect
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Use the fund only for real emergencies
+      ru:
+        summary: Тратить подушку только в настоящих чрезвычайных ситуациях
+      es:
+        summary: Usar el fondo solo para emergencias reales
+  - id: security.emergency-fund.refill
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Refill the fund after using it
+      ru:
+        summary: Восполнить подушку после использования
+      es:
+        summary: Reponer el fondo después de usarlo
+- id: security.insurance
+  value_keys:
+  - security
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Check I'm properly covered
+      min: List my current insurance
+      mid: Compare against my real risks
+      max: Close any important gaps
+    ru:
+      title: Убедиться, что я должным образом застрахован
+      min: Составить список текущих страховок
+      mid: Сравнить с реальными рисками
+      max: Закрыть важные пробелы
+    es:
+      title: Comprobar que estoy bien cubierto
+      min: Hacer una lista de mis seguros actuales
+      mid: Compararla con mis riesgos reales
+      max: Cubrir las carencias importantes
+  actions:
+  - id: security.insurance.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List my current insurance policies
+      ru:
+        summary: Составить список своих страховых полисов
+      es:
+        summary: Hacer una lista de mis pólizas de seguro
+  - id: security.insurance.risks
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List what would hurt most if it went wrong
+      ru:
+        summary: Записать, что ударит сильнее всего, если случится
+      es:
+        summary: Escribir qué me afectaría más si saliera mal
+  - id: security.insurance.compare
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Compare quotes for one policy
+      ru:
+        summary: Сравнить предложения по одному полису
+      es:
+        summary: Comparar presupuestos de una póliza
+  - id: security.insurance.gaps
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask a licensed adviser about gaps
+      ru:
+        summary: Спросить лицензированного консультанта о пробелах
+      es:
+        summary: Preguntar a un asesor autorizado por las carencias
+  - id: security.insurance.review
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Review my insurance each year
+      ru:
+        summary: Ежегодно пересматривать страховки
+      es:
+        summary: Revisar mis seguros cada año
+- id: security.home-safety
+  value_keys:
+  - security
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Make my home safer
+      min: Test smoke alarms
+      mid: Make a home emergency kit
+      max: A family emergency plan everyone knows
+    ru:
+      title: Сделать дом безопаснее
+      min: Проверить датчики дыма
+      mid: Собрать домашний аварийный набор
+      max: Семейный план на случай ЧП, который знают все
+    es:
+      title: Hacer mi casa más segura
+      min: Probar los detectores de humo
+      mid: Preparar un kit de emergencia en casa
+      max: Un plan familiar de emergencia que todos conozcan
+  actions:
+  - id: security.home-safety.alarms
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Test my smoke alarms
+      ru:
+        summary: Проверить датчики дыма
+      es:
+        summary: Probar los detectores de humo
+  - id: security.home-safety.locks
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check doors and windows lock properly
+      ru:
+        summary: Проверить, как запираются двери и окна
+      es:
+        summary: Comprobar que puertas y ventanas cierran bien
+  - id: security.home-safety.kit
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Pack a home emergency kit
+      ru:
+        summary: Собрать домашний аварийный набор
+      es:
+        summary: Preparar un kit de emergencia en casa
+  - id: security.home-safety.contacts
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write down emergency contacts
+      ru:
+        summary: Записать экстренные контакты
+      es:
+        summary: Apuntar los contactos de emergencia
+  - id: security.home-safety.plan
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Agree a family emergency plan
+      ru:
+        summary: Договориться о семейном плане на случай ЧП
+      es:
+        summary: Acordar un plan familiar de emergencia
+- id: security.digital-security
+  value_keys:
+  - security
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Protect my digital life
+      min: Turn on two-factor login for email
+      mid: Use a password manager
+      max: Secure all key accounts and back up my data
+    ru:
+      title: Защитить свою цифровую жизнь
+      min: Включить двухфакторный вход для почты
+      mid: Пользоваться менеджером паролей
+      max: Защитить все важные аккаунты и сделать резервные копии
+    es:
+      title: Proteger mi vida digital
+      min: Activar la verificación en dos pasos del correo
+      mid: Usar un gestor de contraseñas
+      max: Proteger todas las cuentas clave y hacer copias de seguridad
+  actions:
+  - id: security.digital-security.two-factor
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Turn on two-factor login for my email
+      ru:
+        summary: Включить двухфакторный вход для почты
+      es:
+        summary: Activar la verificación en dos pasos del correo
+  - id: security.digital-security.updates
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Install pending software updates
+      ru:
+        summary: Установить ожидающие обновления
+      es:
+        summary: Instalar las actualizaciones pendientes
+  - id: security.digital-security.manager
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Set up a password manager
+      ru:
+        summary: Настроить менеджер паролей
+      es:
+        summary: Configurar un gestor de contraseñas
+  - id: security.digital-security.unique
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Replace one reused password
+      ru:
+        summary: Заменить один повторяющийся пароль
+      es:
+        summary: Cambiar una contraseña repetida
+  - id: security.digital-security.backup
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Back up my important files
+      ru:
+        summary: Сделать резервную копию важных файлов
+      es:
+        summary: Hacer una copia de seguridad de mis archivos importantes
+- id: security.important-documents
+  value_keys:
+  - security
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Organise important documents
+      min: Gather key documents in one place
+      mid: Make secure digital copies
+      max: Write a "where things are" guide for family
+    ru:
+      title: Упорядочить важные документы
+      min: Собрать ключевые документы в одном месте
+      mid: Сделать защищённые цифровые копии
+      max: Написать для семьи памятку «где что лежит»
+    es:
+      title: Organizar los documentos importantes
+      min: Reunir los documentos clave en un sitio
+      mid: Hacer copias digitales seguras
+      max: Escribir para la familia una guía de «dónde está cada cosa»
+  actions:
+  - id: security.important-documents.gather
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Gather passports, contracts and certificates
+      ru:
+        summary: Собрать паспорта, договоры и свидетельства
+      es:
+        summary: Reunir pasaportes, contratos y certificados
+  - id: security.important-documents.folder
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Put them in one labelled folder
+      ru:
+        summary: Сложить их в одну подписанную папку
+      es:
+        summary: Ponerlos en una carpeta etiquetada
+  - id: security.important-documents.scan
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Make secure digital copies
+      ru:
+        summary: Сделать защищённые цифровые копии
+      es:
+        summary: Hacer copias digitales seguras
+  - id: security.important-documents.expiry
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note expiry dates in my calendar
+      ru:
+        summary: Внести сроки действия в календарь
+      es:
+        summary: Anotar las fechas de caducidad en el calendario
+  - id: security.important-documents.guide
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a "where things are" guide for family
+      ru:
+        summary: Написать для семьи памятку «где что лежит»
+      es:
+        summary: Escribir una guía de «dónde está cada cosa» para la familia
+- id: security.job-security
+  value_keys:
+  - security
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Strengthen my job security
+      min: Keep my CV up to date
+      mid: Grow skills that are in demand
+      max: Have a backup plan if my job ends
+    ru:
+      title: Укрепить уверенность в своей работе
+      min: Поддерживать резюме в актуальном состоянии
+      mid: Развивать востребованные навыки
+      max: Иметь запасной план на случай потери работы
+    es:
+      title: Reforzar mi seguridad laboral
+      min: Tener el CV al día
+      mid: Desarrollar habilidades demandadas
+      max: Tener un plan B si pierdo el trabajo
+  actions:
+  - id: security.job-security.cv
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Update my CV
+      ru:
+        summary: Обновить резюме
+      es:
+        summary: Actualizar mi CV
+  - id: security.job-security.achievements
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Add this month's results to my CV notes
+      ru:
+        summary: Добавить результаты месяца в заметки для резюме
+      es:
+        summary: Añadir los resultados del mes a mis notas del CV
+  - id: security.job-security.skills
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Build a skill that's in demand
+      ru:
+        summary: Развивать востребованный навык
+      es:
+        summary: Desarrollar una habilidad demandada
+  - id: security.job-security.network
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Keep in touch with my professional network
+      ru:
+        summary: Поддерживать связь с профессиональными контактами
+      es:
+        summary: Mantener el contacto con mi red profesional
+  - id: security.job-security.plan-b
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write a plan for if my job ended
+      ru:
+        summary: Написать план на случай потери работы
+      es:
+        summary: Escribir un plan por si perdiera el trabajo
+- id: security.health-security
+  value_keys:
+  - security
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Protect my long-term health
+      min: Know my key health numbers
+      mid: Book recommended check-ups
+      max: Build habits that lower my health risks
+    ru:
+      title: Беречь здоровье в долгосрочной перспективе
+      min: Знать ключевые показатели здоровья
+      mid: Проходить рекомендованные осмотры
+      max: Выработать привычки, снижающие риски для здоровья
+    es:
+      title: Proteger mi salud a largo plazo
+      min: Conocer mis cifras de salud clave
+      mid: Hacerme las revisiones recomendadas
+      max: Crear hábitos que reduzcan mis riesgos de salud
+  actions:
+  - id: security.health-security.numbers
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask my doctor which numbers to know
+      ru:
+        summary: Спросить врача, какие показатели важно знать
+      es:
+        summary: Preguntar a mi médico qué cifras debo conocer
+  - id: security.health-security.record
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Keep a simple record of my health results
+      ru:
+        summary: Вести простую запись результатов анализов
+      es:
+        summary: Llevar un registro sencillo de mis resultados de salud
+  - id: security.health-security.checkup
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Book a recommended check-up
+      ru:
+        summary: Записаться на рекомендованный осмотр
+      es:
+        summary: Pedir cita para una revisión recomendada
+  - id: security.health-security.habit
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep one health habit going
+      ru:
+        summary: Поддерживать одну полезную привычку
+      es:
+        summary: Mantener un hábito saludable
+  - id: security.health-security.family-history
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write down my family's health history
+      ru:
+        summary: Записать историю здоровья семьи
+      es:
+        summary: Escribir el historial de salud de mi familia
+- id: security.will
+  value_keys:
+  - security
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  - finance-safety
+  i18n:
+    en:
+      title: Plan for my family's future
+      min: Find out what a will involves
+      mid: Write or update my will
+      max: Share my wishes with my family
+    ru:
+      title: Позаботиться о будущем семьи
+      min: Узнать, что включает завещание
+      mid: Составить или обновить завещание
+      max: Рассказать семье о своих пожеланиях
+    es:
+      title: Planificar el futuro de mi familia
+      min: Informarme de lo que implica un testamento
+      mid: Hacer o actualizar mi testamento
+      max: Contar mis deseos a mi familia
+  actions:
+  - id: security.will.learn
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read how wills work where I live
+      ru:
+        summary: Узнать, как оформляются завещания там, где я живу
+      es:
+        summary: Informarme de cómo funcionan los testamentos donde vivo
+  - id: security.will.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List what I'd want to happen
+      ru:
+        summary: Записать свои пожелания
+      es:
+        summary: Escribir lo que querría que pasara
+  - id: security.will.professional
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Book a meeting with a legal professional
+      ru:
+        summary: Записаться на встречу с юристом
+      es:
+        summary: Pedir cita con un profesional del derecho
+  - id: security.will.beneficiaries
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Check beneficiaries on my accounts
+      ru:
+        summary: Проверить выгодоприобретателей по своим счетам
+      es:
+        summary: Revisar los beneficiarios de mis cuentas
+  - id: security.will.share
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Tell my family where my documents are
+      ru:
+        summary: Рассказать семье, где лежат мои документы
+      es:
+        summary: Decir a mi familia dónde están mis documentos
+- id: security.safe-habits
+  value_keys:
+  - security
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Keep everyday safety habits
+      min: Wear a seatbelt or helmet every time
+      mid: No phone while driving
+      max: Learn basic first aid
+    ru:
+      title: Соблюдать повседневные правила безопасности
+      min: Всегда пристёгиваться или надевать шлем
+      mid: Не пользоваться телефоном за рулём
+      max: Освоить основы первой помощи
+    es:
+      title: Mantener hábitos de seguridad diarios
+      min: Ponerme siempre el cinturón o el casco
+      mid: Nada de móvil al volante
+      max: Aprender primeros auxilios básicos
+  actions:
+  - id: security.safe-habits.belt
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Wear my seatbelt or helmet
+      ru:
+        summary: Пристегнуться или надеть шлем
+      es:
+        summary: Ponerme el cinturón o el casco
+  - id: security.safe-habits.phone-drive
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Put my phone away while driving
+      ru:
+        summary: Убрать телефон во время вождения
+      es:
+        summary: Guardar el móvil mientras conduzco
+  - id: security.safe-habits.lights
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check my bike or car lights
+      ru:
+        summary: Проверить фары велосипеда или машины
+      es:
+        summary: Revisar las luces de la bici o el coche
+  - id: security.safe-habits.first-aid
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 480
+    i18n:
+      en:
+        summary: Take a first-aid course
+      ru:
+        summary: Пройти курс первой помощи
+      es:
+        summary: Hacer un curso de primeros auxilios
+  - id: security.safe-habits.kit
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Keep a first-aid kit at home
+      ru:
+        summary: Держать дома аптечку
+      es:
+        summary: Tener un botiquín en casa
+- id: security.scam-awareness
+  value_keys:
+  - security
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Protect myself from scams
+      min: Learn the common signs of scams
+      mid: Pause before acting on urgent requests
+      max: Help an older relative stay safe
+    ru:
+      title: Защитить себя от мошенников
+      min: Узнать типичные признаки мошенничества
+      mid: Делать паузу перед срочными просьбами
+      max: Помочь пожилому родственнику обезопасить себя
+    es:
+      title: Protegerme de las estafas
+      min: Aprender las señales típicas de una estafa
+      mid: Hacer una pausa ante peticiones urgentes
+      max: Ayudar a un familiar mayor a protegerse
+  actions:
+  - id: security.scam-awareness.signs
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read about common scam signs
+      ru:
+        summary: Прочитать о типичных признаках мошенничества
+      es:
+        summary: Leer sobre las señales típicas de estafa
+  - id: security.scam-awareness.pause
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Pause before clicking a link that pushes urgency
+      ru:
+        summary: Сделать паузу перед переходом по «срочной» ссылке
+      es:
+        summary: Hacer una pausa antes de pulsar un enlace que mete prisa
+  - id: security.scam-awareness.verify
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Call back on a known number to verify a request
+      ru:
+        summary: Перезвонить по известному номеру, чтобы проверить просьбу
+      es:
+        summary: Llamar a un número conocido para verificar una petición
+  - id: security.scam-awareness.alerts
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Turn on account alerts for card payments
+      ru:
+        summary: Включить уведомления о платежах по карте
+      es:
+        summary: Activar los avisos de pagos con tarjeta
+  - id: security.scam-awareness.relative
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk to an older relative about scams
+      ru:
+        summary: Поговорить с пожилым родственником о мошенниках
+      es:
+        summary: Hablar con un familiar mayor sobre estafas

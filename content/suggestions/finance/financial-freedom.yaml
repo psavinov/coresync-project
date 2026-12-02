@@ -1,5 +1,5 @@
 # Value template: Financial freedom (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: financial-freedom
   category: finance
@@ -29,4 +29,796 @@ value:
       - independencia
       - inversión
       - sin deudas
-goals: []
+goals:
+- id: financial-freedom.budget
+  value_keys:
+  - financial-freedom
+  horizon: ongoing
+  default_weight: 5
+  tags:
+  - habit
+  - finance-safety
+  i18n:
+    en:
+      title: Live on a budget
+      min: Write a simple monthly budget
+      mid: Track spending against it weekly
+      max: Stay within budget for three months
+    ru:
+      title: Жить по бюджету
+      min: Составить простой месячный бюджет
+      mid: Еженедельно сверять расходы с бюджетом
+      max: Три месяца укладываться в бюджет
+    es:
+      title: Vivir con un presupuesto
+      min: Hacer un presupuesto mensual sencillo
+      mid: Comparar el gasto con él cada semana
+      max: Ajustarme al presupuesto durante tres meses
+  actions:
+  - id: financial-freedom.budget.income
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write down my monthly income
+      ru:
+        summary: Записать свой месячный доход
+      es:
+        summary: Anotar mis ingresos mensuales
+  - id: financial-freedom.budget.budget
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write a simple monthly budget
+      ru:
+        summary: Составить простой месячный бюджет
+      es:
+        summary: Hacer un presupuesto mensual sencillo
+  - id: financial-freedom.budget.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Compare spending with my budget
+      ru:
+        summary: Сравнить расходы с бюджетом
+      es:
+        summary: Comparar el gasto con mi presupuesto
+  - id: financial-freedom.budget.adjust
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Adjust next month's budget
+      ru:
+        summary: Скорректировать бюджет на следующий месяц
+      es:
+        summary: Ajustar el presupuesto del mes que viene
+  - id: financial-freedom.budget.streak
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check if I stayed within budget this month
+      ru:
+        summary: Проверить, уложился ли я в бюджет в этом месяце
+      es:
+        summary: Comprobar si me ajusté al presupuesto este mes
+- id: financial-freedom.pay-off-debt
+  value_keys:
+  - financial-freedom
+  horizon: 1y
+  default_weight: 5
+  tags:
+  - milestone
+  - finance-safety
+  i18n:
+    en:
+      title: Pay off my debts
+      min: List every debt
+      mid: Make a payoff plan
+      max: Become debt-free
+    ru:
+      title: Выплатить долги
+      min: Составить список всех долгов
+      mid: Составить план погашения
+      max: Освободиться от долгов
+    es:
+      title: Saldar mis deudas
+      min: Hacer una lista de todas las deudas
+      mid: Hacer un plan para pagarlas
+      max: Quedar libre de deudas
+  actions:
+  - id: financial-freedom.pay-off-debt.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List every debt with its rate and balance
+      ru:
+        summary: Записать каждый долг со ставкой и остатком
+      es:
+        summary: Hacer una lista de cada deuda con su interés y saldo
+  - id: financial-freedom.pay-off-debt.plan
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Choose an order to pay them off
+      ru:
+        summary: Выбрать порядок погашения
+      es:
+        summary: Elegir en qué orden pagarlas
+  - id: financial-freedom.pay-off-debt.extra
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pay a little extra on one debt
+      ru:
+        summary: Внести немного сверх платежа по одному долгу
+      es:
+        summary: Pagar un poco más en una deuda
+  - id: financial-freedom.pay-off-debt.no-new
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Avoid taking on new debt
+      ru:
+        summary: Не брать новых долгов
+      es:
+        summary: No contraer deudas nuevas
+  - id: financial-freedom.pay-off-debt.advice
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Talk to a free debt advice service if stuck
+      ru:
+        summary: Обратиться в бесплатную службу консультаций по долгам, если не справляюсь
+      es:
+        summary: Consultar un servicio gratuito de asesoría de deudas si me atasco
+- id: financial-freedom.save-regularly
+  value_keys:
+  - financial-freedom
+  horizon: ongoing
+  default_weight: 5
+  tags:
+  - habit
+  - finance-safety
+  i18n:
+    en:
+      title: Save a part of every income
+      min: Save something every month
+      mid: Save automatically on payday
+      max: Increase my savings rate each year
+    ru:
+      title: Откладывать часть каждого дохода
+      min: Откладывать что-то каждый месяц
+      mid: Автоматически откладывать в день зарплаты
+      max: Каждый год увеличивать долю сбережений
+    es:
+      title: Ahorrar una parte de cada ingreso
+      min: Ahorrar algo cada mes
+      mid: Ahorrar automáticamente el día de cobro
+      max: Aumentar mi tasa de ahorro cada año
+  actions:
+  - id: financial-freedom.save-regularly.account
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Open a separate savings account
+      ru:
+        summary: Открыть отдельный сберегательный счёт
+      es:
+        summary: Abrir una cuenta de ahorro aparte
+  - id: financial-freedom.save-regularly.monthly
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Move money into savings
+      ru:
+        summary: Перевести деньги на сбережения
+      es:
+        summary: Pasar dinero a ahorros
+  - id: financial-freedom.save-regularly.auto
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Set up an automatic transfer on payday
+      ru:
+        summary: Настроить автоперевод в день зарплаты
+      es:
+        summary: Programar una transferencia automática el día de cobro
+  - id: financial-freedom.save-regularly.windfall
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Save part of any bonus or gift
+      ru:
+        summary: Откладывать часть премии или подарка
+      es:
+        summary: Ahorrar parte de cualquier extra o regalo
+  - id: financial-freedom.save-regularly.increase
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Raise my savings amount
+      ru:
+        summary: Увеличить сумму сбережений
+      es:
+        summary: Aumentar la cantidad que ahorro
+- id: financial-freedom.money-literacy
+  value_keys:
+  - financial-freedom
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - learning
+  - finance-safety
+  i18n:
+    en:
+      title: Understand personal finance
+      min: Learn the basics of budgeting and saving
+      mid: Read one personal finance book
+      max: Understand my pension and taxes
+    ru:
+      title: Разобраться в личных финансах
+      min: Изучить основы бюджета и сбережений
+      mid: Прочитать одну книгу о личных финансах
+      max: Разобраться в своей пенсии и налогах
+    es:
+      title: Entender las finanzas personales
+      min: Aprender lo básico de presupuesto y ahorro
+      mid: Leer un libro de finanzas personales
+      max: Entender mi pensión y mis impuestos
+  actions:
+  - id: financial-freedom.money-literacy.basics
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Take a free course on budgeting basics
+      ru:
+        summary: Пройти бесплатный курс по основам бюджета
+      es:
+        summary: Hacer un curso gratuito sobre presupuestos
+  - id: financial-freedom.money-literacy.terms
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Learn five money terms I don't understand
+      ru:
+        summary: Разобрать пять непонятных финансовых терминов
+      es:
+        summary: Aprender cinco términos financieros que no entiendo
+  - id: financial-freedom.money-literacy.book
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read a personal finance book
+      ru:
+        summary: Читать книгу о личных финансах
+      es:
+        summary: Leer un libro de finanzas personales
+  - id: financial-freedom.money-literacy.pension
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Find out how my pension works
+      ru:
+        summary: Разобраться, как работает моя пенсия
+      es:
+        summary: Averiguar cómo funciona mi pensión
+  - id: financial-freedom.money-literacy.adviser
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Book a session with a licensed financial adviser
+      ru:
+        summary: Записаться на консультацию к лицензированному финансовому консультанту
+      es:
+        summary: Pedir cita con un asesor financiero autorizado
+- id: financial-freedom.cut-costs
+  value_keys:
+  - financial-freedom
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  - finance-safety
+  i18n:
+    en:
+      title: Cut unnecessary costs
+      min: Review my subscriptions
+      mid: Cancel what I don't use
+      max: Renegotiate my biggest bills
+    ru:
+      title: Сократить лишние расходы
+      min: Пересмотреть подписки
+      mid: Отменить то, чем не пользуюсь
+      max: Пересмотреть условия по крупнейшим счетам
+    es:
+      title: Recortar gastos innecesarios
+      min: Revisar mis suscripciones
+      mid: Cancelar lo que no uso
+      max: Renegociar mis facturas más altas
+  actions:
+  - id: financial-freedom.cut-costs.subscriptions
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List all my subscriptions
+      ru:
+        summary: Составить список всех подписок
+      es:
+        summary: Hacer una lista de todas mis suscripciones
+  - id: financial-freedom.cut-costs.cancel
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Cancel one subscription I don't use
+      ru:
+        summary: Отменить одну ненужную подписку
+      es:
+        summary: Cancelar una suscripción que no uso
+  - id: financial-freedom.cut-costs.compare
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Compare prices for a regular bill
+      ru:
+        summary: Сравнить цены по регулярному счёту
+      es:
+        summary: Comparar precios de una factura habitual
+  - id: financial-freedom.cut-costs.call
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask a provider for a better deal
+      ru:
+        summary: Попросить у поставщика более выгодные условия
+      es:
+        summary: Pedir a un proveedor una oferta mejor
+  - id: financial-freedom.cut-costs.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review last month's spending for cuts
+      ru:
+        summary: Просмотреть траты прошлого месяца, где можно сэкономить
+      es:
+        summary: Revisar los gastos del mes pasado buscando recortes
+- id: financial-freedom.income-growth
+  value_keys:
+  - financial-freedom
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Grow my income
+      min: Research what my role pays
+      mid: Build a skill that raises my value
+      max: Negotiate a raise or add an income stream
+    ru:
+      title: Увеличить доход
+      min: Узнать, сколько платят на моей должности
+      mid: Развить навык, повышающий мою ценность
+      max: Добиться повышения или найти дополнительный доход
+    es:
+      title: Aumentar mis ingresos
+      min: Investigar cuánto se paga por mi puesto
+      mid: Desarrollar una habilidad que aumente mi valor
+      max: Negociar un aumento o sumar una fuente de ingresos
+  actions:
+  - id: financial-freedom.income-growth.research
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Research typical pay for my role
+      ru:
+        summary: Узнать типичную зарплату на моей должности
+      es:
+        summary: Investigar el sueldo habitual de mi puesto
+  - id: financial-freedom.income-growth.achievements
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List results I've delivered this year
+      ru:
+        summary: Записать результаты за этот год
+      es:
+        summary: Hacer una lista de los resultados de este año
+  - id: financial-freedom.income-growth.skill
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Work on a skill that's in demand
+      ru:
+        summary: Развивать востребованный навык
+      es:
+        summary: Trabajar en una habilidad demandada
+  - id: financial-freedom.income-growth.negotiate
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask for a pay review
+      ru:
+        summary: Попросить пересмотреть зарплату
+      es:
+        summary: Pedir una revisión salarial
+  - id: financial-freedom.income-growth.side-income
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Explore one extra source of income
+      ru:
+        summary: Изучить один дополнительный источник дохода
+      es:
+        summary: Explorar una fuente de ingresos extra
+- id: financial-freedom.financial-goals
+  value_keys:
+  - financial-freedom
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  - finance-safety
+  i18n:
+    en:
+      title: Set clear money goals
+      min: Write three money goals
+      mid: Put a number and date on each
+      max: Review progress every quarter
+    ru:
+      title: Поставить чёткие финансовые цели
+      min: Записать три финансовые цели
+      mid: Указать сумму и срок для каждой
+      max: Пересматривать прогресс каждый квартал
+    es:
+      title: Fijar metas económicas claras
+      min: Escribir tres metas económicas
+      mid: Ponerle cifra y fecha a cada una
+      max: Revisar el progreso cada trimestre
+  actions:
+  - id: financial-freedom.financial-goals.write
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write three money goals
+      ru:
+        summary: Записать три финансовые цели
+      es:
+        summary: Escribir tres metas económicas
+  - id: financial-freedom.financial-goals.why
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write why each goal matters
+      ru:
+        summary: Записать, почему каждая цель важна
+      es:
+        summary: Escribir por qué importa cada meta
+  - id: financial-freedom.financial-goals.numbers
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Put an amount and a date on each goal
+      ru:
+        summary: Указать сумму и срок для каждой цели
+      es:
+        summary: Ponerle cantidad y fecha a cada meta
+  - id: financial-freedom.financial-goals.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Put money toward my top goal
+      ru:
+        summary: Направить деньги на главную цель
+      es:
+        summary: Destinar dinero a mi meta principal
+  - id: financial-freedom.financial-goals.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review my money goals
+      ru:
+        summary: Пересмотреть финансовые цели
+      es:
+        summary: Revisar mis metas económicas
+- id: financial-freedom.money-talks
+  value_keys:
+  - financial-freedom
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  - finance-safety
+  i18n:
+    en:
+      title: Talk openly about money at home
+      min: Share our money goals
+      mid: A monthly money chat
+      max: Make big money decisions together
+    ru:
+      title: Открыто говорить о деньгах дома
+      min: Обсудить финансовые цели
+      mid: Ежемесячный разговор о деньгах
+      max: Принимать крупные финансовые решения вместе
+    es:
+      title: Hablar abiertamente de dinero en casa
+      min: Compartir nuestras metas económicas
+      mid: Una charla mensual sobre dinero
+      max: Tomar juntos las decisiones económicas importantes
+  actions:
+  - id: financial-freedom.money-talks.goals
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share our money goals with each other
+      ru:
+        summary: Рассказать друг другу о финансовых целях
+      es:
+        summary: Compartir nuestras metas económicas
+  - id: financial-freedom.money-talks.kids
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Teach my child one thing about money
+      ru:
+        summary: Научить ребёнка чему-то про деньги
+      es:
+        summary: Enseñar a mi hijo algo sobre el dinero
+  - id: financial-freedom.money-talks.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Have our monthly money chat
+      ru:
+        summary: Провести ежемесячный разговор о деньгах
+      es:
+        summary: Tener nuestra charla mensual sobre dinero
+  - id: financial-freedom.money-talks.big-decisions
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Agree on a limit for joint decisions
+      ru:
+        summary: Договориться о сумме, выше которой решаем вместе
+      es:
+        summary: Acordar a partir de qué cantidad decidimos juntos
+  - id: financial-freedom.money-talks.plan
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make a yearly money plan together
+      ru:
+        summary: Вместе составить финансовый план на год
+      es:
+        summary: Hacer juntos un plan económico anual
+- id: financial-freedom.mindful-spending
+  value_keys:
+  - financial-freedom
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Spend on what matters to me
+      min: Note how purchases make me feel
+      mid: Spend more on values, less on habit
+      max: A spending plan that reflects my values
+    ru:
+      title: Тратить на то, что для меня важно
+      min: Замечать, что я чувствую после покупок
+      mid: Тратить больше на ценности, меньше по привычке
+      max: План расходов, отражающий мои ценности
+    es:
+      title: Gastar en lo que me importa
+      min: Notar cómo me hacen sentir las compras
+      mid: Gastar más en mis valores y menos por costumbre
+      max: Un plan de gastos que refleje mis valores
+  actions:
+  - id: financial-freedom.mindful-spending.feel
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Note how a purchase made me feel
+      ru:
+        summary: Отметить, что почувствовал после покупки
+      es:
+        summary: Anotar cómo me hizo sentir una compra
+  - id: financial-freedom.mindful-spending.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List what I most love spending on
+      ru:
+        summary: Записать, на что мне больше всего нравится тратить
+      es:
+        summary: Hacer una lista de en qué me gusta más gastar
+  - id: financial-freedom.mindful-spending.redirect
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Move money from a habit to a value
+      ru:
+        summary: Перенаправить деньги с привычки на ценность
+      es:
+        summary: Pasar dinero de un hábito a un valor
+  - id: financial-freedom.mindful-spending.experiences
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Choose an experience over a thing
+      ru:
+        summary: Выбрать впечатление вместо вещи
+      es:
+        summary: Elegir una experiencia en lugar de un objeto
+  - id: financial-freedom.mindful-spending.plan
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a values-based spending plan
+      ru:
+        summary: Составить план расходов по своим ценностям
+      es:
+        summary: Escribir un plan de gastos basado en mis valores
+- id: financial-freedom.net-worth
+  value_keys:
+  - financial-freedom
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Know my full financial picture
+      min: List what I own and owe
+      mid: Update it every quarter
+      max: See it grow over a year
+    ru:
+      title: Знать полную картину своих финансов
+      min: Записать, чем владею и сколько должен
+      mid: Обновлять раз в квартал
+      max: Увидеть рост за год
+    es:
+      title: Conocer mi situación financiera completa
+      min: Hacer una lista de lo que tengo y lo que debo
+      mid: Actualizarla cada trimestre
+      max: Verla crecer en un año
+  actions:
+  - id: financial-freedom.net-worth.assets
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List what I own
+      ru:
+        summary: Записать, чем владею
+      es:
+        summary: Hacer una lista de lo que tengo
+  - id: financial-freedom.net-worth.debts
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List what I owe
+      ru:
+        summary: Записать, сколько должен
+      es:
+        summary: Hacer una lista de lo que debo
+  - id: financial-freedom.net-worth.sheet
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Put it all in one simple sheet
+      ru:
+        summary: Свести всё в одну простую таблицу
+      es:
+        summary: Ponerlo todo en una hoja sencilla
+  - id: financial-freedom.net-worth.update
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Update my financial picture
+      ru:
+        summary: Обновить финансовую картину
+      es:
+        summary: Actualizar mi situación financiera
+  - id: financial-freedom.net-worth.compare
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Compare this year with last
+      ru:
+        summary: Сравнить этот год с прошлым
+      es:
+        summary: Comparar este año con el anterior

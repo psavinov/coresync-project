@@ -1,5 +1,5 @@
 # Value template: Stability (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: stability
   category: finance
@@ -29,4 +29,786 @@ value:
       - rutina
       - seguridad
       - ingresos
-goals: []
+goals:
+- id: stability.routine
+  value_keys:
+  - stability
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Build a stable daily routine
+      min: Fixed wake and sleep times
+      mid: Fixed meal and work times
+      max: A routine that holds through busy weeks
+    ru:
+      title: Выстроить стабильный распорядок дня
+      min: Постоянное время подъёма и сна
+      mid: Постоянное время еды и работы
+      max: Распорядок, который выдерживает загруженные недели
+    es:
+      title: Crear una rutina diaria estable
+      min: Horas fijas de despertar y dormir
+      mid: Horas fijas de comida y trabajo
+      max: Una rutina que aguante en semanas intensas
+  actions:
+  - id: stability.routine.wake
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Get up at my usual time
+      ru:
+        summary: Встать в обычное время
+      es:
+        summary: Levantarme a mi hora habitual
+  - id: stability.routine.design
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write my ideal daily routine
+      ru:
+        summary: Описать свой идеальный распорядок дня
+      es:
+        summary: Escribir mi rutina diaria ideal
+  - id: stability.routine.meals
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Eat at regular times
+      ru:
+        summary: Есть в одно и то же время
+      es:
+        summary: Comer a horas regulares
+  - id: stability.routine.work-hours
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Start and stop work at set times
+      ru:
+        summary: Начинать и заканчивать работу в одно время
+      es:
+        summary: Empezar y terminar de trabajar a horas fijas
+  - id: stability.routine.busy-week
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Plan how to keep my routine this week
+      ru:
+        summary: Спланировать, как сохранить распорядок на неделе
+      es:
+        summary: Planificar cómo mantener mi rutina esta semana
+- id: stability.steady-finances
+  value_keys:
+  - stability
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - finance-safety
+  i18n:
+    en:
+      title: Keep my finances steady
+      min: Pay bills on time
+      mid: Automate regular bills
+      max: Keep a buffer in my main account
+    ru:
+      title: Поддерживать стабильность финансов
+      min: Оплачивать счета вовремя
+      mid: Автоматизировать регулярные платежи
+      max: Держать запас на основном счёте
+    es:
+      title: Mantener mis finanzas estables
+      min: Pagar las facturas a tiempo
+      mid: Automatizar los pagos habituales
+      max: Tener un colchón en mi cuenta principal
+  actions:
+  - id: stability.steady-finances.bills
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List my regular bills and due dates
+      ru:
+        summary: Составить список регулярных счетов и сроков
+      es:
+        summary: Hacer una lista de mis facturas fijas y sus fechas
+  - id: stability.steady-finances.pay
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pay this month's bills on time
+      ru:
+        summary: Вовремя оплатить счета за месяц
+      es:
+        summary: Pagar a tiempo las facturas del mes
+  - id: stability.steady-finances.automate
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Set up automatic payments for fixed bills
+      ru:
+        summary: Настроить автоплатежи для постоянных счетов
+      es:
+        summary: Domiciliar los pagos de las facturas fijas
+  - id: stability.steady-finances.check
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check my account balance
+      ru:
+        summary: Проверить баланс счёта
+      es:
+        summary: Consultar el saldo de mi cuenta
+  - id: stability.steady-finances.buffer
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Keep a small buffer in my main account
+      ru:
+        summary: Держать небольшой запас на основном счёте
+      es:
+        summary: Mantener un pequeño colchón en mi cuenta principal
+- id: stability.home-base
+  value_keys:
+  - stability
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Make my home a stable base
+      min: Fix one thing that's broken
+      mid: Make my home comfortable and organised
+      max: A home I'm happy to stay in long-term
+    ru:
+      title: Сделать дом надёжной базой
+      min: Починить одну сломанную вещь
+      mid: Сделать дом уютным и упорядоченным
+      max: Дом, в котором хочется жить долго
+    es:
+      title: Hacer de mi casa una base estable
+      min: Arreglar algo roto
+      mid: Hacer mi casa cómoda y ordenada
+      max: Un hogar en el que quiera quedarme mucho tiempo
+  actions:
+  - id: stability.home-base.fix
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Fix one broken thing at home
+      ru:
+        summary: Починить одну сломанную вещь дома
+      es:
+        summary: Arreglar algo roto en casa
+  - id: stability.home-base.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List what would make home feel better
+      ru:
+        summary: Записать, что сделало бы дом уютнее
+      es:
+        summary: Hacer una lista de lo que haría mi casa más agradable
+  - id: stability.home-base.improve
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make one improvement at home
+      ru:
+        summary: Сделать одно улучшение дома
+      es:
+        summary: Hacer una mejora en casa
+  - id: stability.home-base.organise
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Organise one storage area
+      ru:
+        summary: Разобрать одно место хранения
+      es:
+        summary: Ordenar una zona de almacenaje
+  - id: stability.home-base.long-term
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Plan my housing for the next five years
+      ru:
+        summary: Спланировать жильё на ближайшие пять лет
+      es:
+        summary: Planificar mi vivienda para los próximos cinco años
+- id: stability.emotional-stability
+  value_keys:
+  - stability
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - health
+  i18n:
+    en:
+      title: Feel more emotionally steady
+      min: Name my mood daily
+      mid: Use one calming habit daily
+      max: Notice patterns and adjust my week
+    ru:
+      title: Чувствовать себя эмоционально устойчивее
+      min: Каждый день называть своё настроение
+      mid: Каждый день использовать одну успокаивающую привычку
+      max: Замечать закономерности и менять неделю
+    es:
+      title: Sentirme más estable emocionalmente
+      min: Nombrar mi estado de ánimo cada día
+      mid: Usar un hábito tranquilizador cada día
+      max: Notar patrones y ajustar mi semana
+  actions:
+  - id: stability.emotional-stability.mood
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Rate my mood from 1 to 5
+      ru:
+        summary: Оценить настроение от 1 до 5
+      es:
+        summary: Puntuar mi estado de ánimo del 1 al 5
+  - id: stability.emotional-stability.trigger
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note what affected my mood today
+      ru:
+        summary: Записать, что повлияло на настроение
+      es:
+        summary: Anotar qué afectó a mi ánimo hoy
+  - id: stability.emotional-stability.calm
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do one calming habit
+      ru:
+        summary: Выполнить одну успокаивающую привычку
+      es:
+        summary: Hacer un hábito tranquilizador
+  - id: stability.emotional-stability.patterns
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Look for patterns in my mood notes
+      ru:
+        summary: Поискать закономерности в записях о настроении
+      es:
+        summary: Buscar patrones en mis notas de ánimo
+  - id: stability.emotional-stability.support
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Talk to a professional if low moods persist
+      ru:
+        summary: Обратиться к специалисту, если плохое настроение не проходит
+      es:
+        summary: Hablar con un profesional si el bajo ánimo persiste
+- id: stability.stable-relationships
+  value_keys:
+  - stability
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Nurture stable relationships
+      min: Regular contact with close people
+      mid: A weekly ritual with my partner or family
+      max: Resolve tensions quickly
+    ru:
+      title: Беречь стабильные отношения
+      min: Регулярно общаться с близкими
+      mid: Еженедельный ритуал с партнёром или семьёй
+      max: Быстро разрешать напряжение
+    es:
+      title: Cuidar relaciones estables
+      min: Contacto regular con la gente cercana
+      mid: Un ritual semanal con mi pareja o familia
+      max: Resolver las tensiones rápido
+  actions:
+  - id: stability.stable-relationships.contact
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Contact someone close
+      ru:
+        summary: Связаться с близким человеком
+      es:
+        summary: Contactar con alguien cercano
+  - id: stability.stable-relationships.listen
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Give full attention when a loved one talks
+      ru:
+        summary: Слушать близкого с полным вниманием
+      es:
+        summary: Prestar toda la atención cuando habla un ser querido
+  - id: stability.stable-relationships.ritual
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Keep our weekly ritual
+      ru:
+        summary: Соблюсти наш еженедельный ритуал
+      es:
+        summary: Mantener nuestro ritual semanal
+  - id: stability.stable-relationships.repair
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Make up after a disagreement the same day
+      ru:
+        summary: Помириться после ссоры в тот же день
+      es:
+        summary: Reconciliarme el mismo día tras una discusión
+  - id: stability.stable-relationships.plan
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Plan something together for next month
+      ru:
+        summary: Вместе запланировать что-то на следующий месяц
+      es:
+        summary: Planear algo juntos para el mes que viene
+- id: stability.career-stability
+  value_keys:
+  - stability
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Build a steady career
+      min: Understand what my employer values
+      mid: Deliver consistently for a year
+      max: Earn a reputation for reliability
+    ru:
+      title: Построить стабильную карьеру
+      min: Понять, что ценит работодатель
+      mid: Год работать стабильно
+      max: Заслужить репутацию надёжного сотрудника
+    es:
+      title: Construir una carrera estable
+      min: Entender qué valora mi empresa
+      mid: Cumplir de forma constante durante un año
+      max: Ganarme fama de persona fiable
+  actions:
+  - id: stability.career-stability.ask
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask my manager what matters most
+      ru:
+        summary: Спросить руководителя, что важнее всего
+      es:
+        summary: Preguntar a mi responsable qué es lo más importante
+  - id: stability.career-stability.goals
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Agree clear goals for my role
+      ru:
+        summary: Согласовать чёткие цели своей роли
+      es:
+        summary: Acordar objetivos claros para mi puesto
+  - id: stability.career-stability.deliver
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check I delivered what I promised this week
+      ru:
+        summary: Проверить, сделал ли обещанное за неделю
+      es:
+        summary: Comprobar si cumplí lo prometido esta semana
+  - id: stability.career-stability.feedback
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask for feedback on my work
+      ru:
+        summary: Попросить отзыв о своей работе
+      es:
+        summary: Pedir feedback sobre mi trabajo
+  - id: stability.career-stability.review
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Review my year at work
+      ru:
+        summary: Подвести итоги года на работе
+      es:
+        summary: Hacer balance de mi año en el trabajo
+- id: stability.plan-ahead
+  value_keys:
+  - stability
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Plan ahead to avoid surprises
+      min: Keep a calendar of key dates
+      mid: Plan each month in advance
+      max: A yearly plan for big costs and events
+    ru:
+      title: Планировать заранее, чтобы избегать сюрпризов
+      min: Вести календарь важных дат
+      mid: Планировать каждый месяц заранее
+      max: Годовой план крупных расходов и событий
+    es:
+      title: Planificar con antelación para evitar sorpresas
+      min: Tener un calendario de fechas clave
+      mid: Planificar cada mes por adelantado
+      max: Un plan anual de gastos y eventos importantes
+  actions:
+  - id: stability.plan-ahead.dates
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Put key dates in my calendar
+      ru:
+        summary: Внести важные даты в календарь
+      es:
+        summary: Poner las fechas clave en mi calendario
+  - id: stability.plan-ahead.week
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Look at next week's calendar
+      ru:
+        summary: Просмотреть календарь на следующую неделю
+      es:
+        summary: Mirar el calendario de la semana que viene
+  - id: stability.plan-ahead.month
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Plan next month
+      ru:
+        summary: Спланировать следующий месяц
+      es:
+        summary: Planificar el mes que viene
+  - id: stability.plan-ahead.costs
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List big costs coming this year
+      ru:
+        summary: Записать крупные расходы на этот год
+      es:
+        summary: Hacer una lista de los gastos grandes de este año
+  - id: stability.plan-ahead.yearly
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make a yearly plan
+      ru:
+        summary: Составить план на год
+      es:
+        summary: Hacer un plan anual
+- id: stability.health-routine
+  value_keys:
+  - stability
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Keep steady health habits
+      min: Sleep, meals and movement at regular times
+      mid: Keep them on weekends too
+      max: Keep them through travel and stress
+    ru:
+      title: Поддерживать стабильные привычки для здоровья
+      min: Сон, еда и движение в одно время
+      mid: Сохранять их и в выходные
+      max: Сохранять их в поездках и при стрессе
+    es:
+      title: Mantener hábitos de salud estables
+      min: Sueño, comidas y movimiento a horas regulares
+      mid: Mantenerlos también el fin de semana
+      max: Mantenerlos en viajes y épocas de estrés
+  actions:
+  - id: stability.health-routine.sleep
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Go to bed at my usual time
+      ru:
+        summary: Лечь в обычное время
+      es:
+        summary: Acostarme a mi hora habitual
+  - id: stability.health-routine.move
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Move for 20 minutes
+      ru:
+        summary: Подвигаться 20 минут
+      es:
+        summary: Moverme 20 minutos
+  - id: stability.health-routine.weekend
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Keep my routine over the weekend
+      ru:
+        summary: Сохранить распорядок в выходные
+      es:
+        summary: Mantener mi rutina el fin de semana
+  - id: stability.health-routine.travel-kit
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Pack a kit to keep habits while travelling
+      ru:
+        summary: Собрать набор, чтобы сохранять привычки в поездках
+      es:
+        summary: Preparar un kit para mantener mis hábitos de viaje
+  - id: stability.health-routine.stress
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Plan a minimum routine for stressful weeks
+      ru:
+        summary: Спланировать минимальный распорядок на напряжённые недели
+      es:
+        summary: Planificar una rutina mínima para semanas estresantes
+- id: stability.declutter-commitments
+  value_keys:
+  - stability
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Simplify my commitments
+      min: List all my commitments
+      mid: Drop one that doesn't fit
+      max: Keep only what I can sustain
+    ru:
+      title: Упростить свои обязательства
+      min: Составить список всех обязательств
+      mid: Отказаться от одного неподходящего
+      max: Оставить только то, что могу поддерживать
+    es:
+      title: Simplificar mis compromisos
+      min: Hacer una lista de todos mis compromisos
+      mid: Dejar uno que no encaje
+      max: Quedarme solo con lo que puedo mantener
+  actions:
+  - id: stability.declutter-commitments.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List all my regular commitments
+      ru:
+        summary: Составить список всех регулярных обязательств
+      es:
+        summary: Hacer una lista de mis compromisos habituales
+  - id: stability.declutter-commitments.rate
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Rate each one by energy and value
+      ru:
+        summary: Оценить каждое по энергии и ценности
+      es:
+        summary: Puntuar cada uno según energía y valor
+  - id: stability.declutter-commitments.drop
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Step back from one commitment
+      ru:
+        summary: Отказаться от одного обязательства
+      es:
+        summary: Dejar un compromiso
+  - id: stability.declutter-commitments.pause
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Wait a day before taking on anything new
+      ru:
+        summary: Подождать день, прежде чем брать что-то новое
+      es:
+        summary: Esperar un día antes de asumir algo nuevo
+  - id: stability.declutter-commitments.sustain
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check my commitments are still sustainable
+      ru:
+        summary: Проверить, посильны ли ещё мои обязательства
+      es:
+        summary: Comprobar si mis compromisos siguen siendo sostenibles
+- id: stability.anchor-rituals
+  value_keys:
+  - stability
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep rituals that anchor my week
+      min: One weekly ritual
+      mid: Weekly + monthly rituals
+      max: Rituals that hold through changes
+    ru:
+      title: Соблюдать ритуалы, на которых держится неделя
+      min: Один еженедельный ритуал
+      mid: Еженедельные и ежемесячные ритуалы
+      max: Ритуалы, которые сохраняются при переменах
+    es:
+      title: Mantener rituales que anclen mi semana
+      min: Un ritual semanal
+      mid: Rituales semanales y mensuales
+      max: Rituales que se mantengan con los cambios
+  actions:
+  - id: stability.anchor-rituals.pick
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose one weekly ritual
+      ru:
+        summary: Выбрать один еженедельный ритуал
+      es:
+        summary: Elegir un ritual semanal
+  - id: stability.anchor-rituals.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do my weekly ritual
+      ru:
+        summary: Выполнить еженедельный ритуал
+      es:
+        summary: Hacer mi ritual semanal
+  - id: stability.anchor-rituals.sunday-reset
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do a Sunday reset for the week ahead
+      ru:
+        summary: Воскресная подготовка к новой неделе
+      es:
+        summary: Hacer un repaso el domingo para la semana
+  - id: stability.anchor-rituals.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do my monthly ritual
+      ru:
+        summary: Выполнить ежемесячный ритуал
+      es:
+        summary: Hacer mi ritual mensual
+  - id: stability.anchor-rituals.adapt
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Plan how to keep my rituals during a change
+      ru:
+        summary: Спланировать, как сохранить ритуалы при переменах
+      es:
+        summary: Planificar cómo mantener mis rituales durante un cambio
