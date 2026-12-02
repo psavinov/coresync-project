@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { buildCsp, cspDirectives, nginxHeaderLines, originOf, securityHeaders } from '../../security/headers';
+import { buildCsp, cspDirectives, cspReportUrl, nginxHeaderLines, originOf, securityHeaders } from '../../security/headers';
 import { THEME_SCRIPT_CSP_HASH } from '../../theme/headScript';
 
 describe('SPA security headers and CSP (I-13.02)', () => {
@@ -39,6 +39,17 @@ describe('SPA security headers and CSP (I-13.02)', () => {
       'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
     });
     expect(ro['Permissions-Policy']).toMatch(/camera=\(\)/);
+  });
+
+  test('violations are reported to the API (I-13.03)', () => {
+    const d = cspDirectives({ apiUrl: 'http://localhost:8000/' });
+    expect(d['report-uri']).toEqual(['http://localhost:8000/api/v1/csp-reports']);
+    expect(d['report-to']).toEqual(['csp']);
+    expect(securityHeaders({ apiUrl: 'https://api.coresync.me' })['Reporting-Endpoints'])
+      .toBe('csp="https://api.coresync.me/api/v1/csp-reports"');
+    expect(cspReportUrl('')).toBe('/api/v1/csp-reports');
+    // Report-only mode reports too.
+    expect(securityHeaders({ enforce: false })['Content-Security-Policy-Report-Only']).toContain('report-to csp');
   });
 
   test('nginx lines use `always` so error responses carry the headers too', () => {

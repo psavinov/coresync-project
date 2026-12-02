@@ -23,6 +23,7 @@ NOT_USER_DATA = {
     "analytics_salts": "rotating salts; events are found through them",
     "events": "analytics: actor is an HMAC, erased by recomputing it per salt",
     "error_events": "client errors: only a hashed user on the latest sample, cleared on erasure",
+    "csp_reports": "CSP violation groups (I-13.03): anonymous, URLs cut to origin + path",
     "altcha_used": "spent captcha challenges, no user",
     "deletion_ledger": "hashes of deleted ids (I-12.14), no id",
     "schema_migrations": "applied migrations",

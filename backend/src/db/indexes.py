@@ -145,12 +145,18 @@ REMINDER_SKIP_INDEXES = [
     ("reminder_skips", [("expire_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_expire_at"}),
 ]
 
+# 0028: CSP violation groups (I-13.03), dropped 30 days after the last report
+CSP_REPORT_INDEXES = [
+    ("csp_reports", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_csp_reports"}),
+    ("csp_reports", [("last_seen", DESCENDING)], {"name": "last_seen"}),
+]
+
 EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notifications"] + REMINDER_SKIP_INDEXES
                     + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
                     + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES + ACTION_LOG_INDEXES + CHANGE_LOG_INDEXES
                     + REMINDER_SCHEDULE_INDEXES + DELIVERY_INDEXES
-                    + INSIGHT_DISMISSAL_INDEXES + REPORT_INDEXES + INBOX_INDEXES)
+                    + INSIGHT_DISMISSAL_INDEXES + REPORT_INDEXES + INBOX_INDEXES + CSP_REPORT_INDEXES)
 
 
 def create_indexes(db, specs):

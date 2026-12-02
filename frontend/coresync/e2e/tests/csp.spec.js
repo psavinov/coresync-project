@@ -1,6 +1,8 @@
 // The SPA works under the enforced CSP (I-13.02): `vite preview` sends the same headers as the nginx image
 // (src/security/headers.js). Every page records `securitypolicyviolation` events; any violation fails the test.
+import http from 'node:http';
 import { test, expect } from '@playwright/test';
+import { E2E } from '../config.js';
 import { createUser, logIn, seedValueGoalAction } from '../helpers.js';
 
 async function watchCsp(page) {
@@ -54,5 +56,28 @@ test('app pages run without CSP violations', async ({ page }) => {
   for (const path of ['/app', '/app/values', `/app/values/${value._id}`, `/app/goals/${goal._id}`, '/app/report',
     '/app/report/history', '/app/review', '/app/map', '/settings']) {
     await visit(page, path);
+  }
+});
+
+// I-13.03: a test page whose policy reports to the API with report-uri (Chromium batches report-to deliveries for up
+// to a minute, and doesn't report for pages fulfilled by page.route, so the page comes from a tiny local server).
+// Its inline script is blocked and the browser POSTs the violation to the API. Playwright sees the report request but
+// not its response, so storage and grouping are covered by backend/test/test_csp_reports.py.
+test('violations from a test page are recorded by the API', async ({ page, context }) => {
+  const endpoint = `${E2E.api}/api/v1/csp-reports`;
+  const server = http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/html', 'Content-Security-Policy': `script-src 'self'; report-uri ${endpoint}` });
+    res.end('<!doctype html><title>CSP test</title><script>window.__injected = true</script>');
+  });
+  await new Promise((resolve) => { server.listen(0, '127.0.0.1', resolve); });
+  try {
+    const reported = context.waitForEvent('request', { predicate: (req) => req.url() === endpoint, timeout: 15_000 });
+    await page.goto(`http://127.0.0.1:${server.address().port}/`);
+    const request = await reported;
+    expect(request.method()).toBe('POST');
+    expect(JSON.parse(request.postData())['csp-report']).toMatchObject({ 'effective-directive': 'script-src-elem', 'blocked-uri': 'inline' });
+    expect(await page.evaluate(() => window.__injected)).toBeUndefined();
+  } finally {
+    server.close();
   }
 });

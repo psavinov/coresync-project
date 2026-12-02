@@ -13,6 +13,9 @@
  *  - OpenStreetMap Nominatim ("Locate me" in Settings, until I-05.19): fetch
  *  - Google Maps embed on the landing contact block (B-016, kept by owner decision until I-13.04 consent)
  * Stripe (plan 10) and Sentry are not used yet; add them here when they are.
+ *
+ * Violations are reported to the API (I-13.03, POST /api/v1/csp-reports; staff read them at /api/v1/admin/csp-reports):
+ * `report-to csp` + the Reporting-Endpoints header for current browsers, `report-uri` for Firefox / older Safari.
  */
 import { THEME_SCRIPT_CSP_HASH } from '../theme/headScript.js';
 
@@ -22,6 +25,11 @@ const GSI = 'https://accounts.google.com/gsi/';
 export function originOf(url) {
   if (!url) return null;
   try { return new URL(url).origin; } catch (e) { return null; }
+}
+
+/** Where browsers send violation reports: the API's endpoint (relative to the SPA when the API URL is unset). */
+export function cspReportUrl(apiUrl = '') {
+  return `${(apiUrl || '').replace(/\/+$/, '')}/api/v1/csp-reports`;
 }
 
 export function cspDirectives({ apiUrl = '', eventsUrl = '' } = {}) {
@@ -40,6 +48,8 @@ export function cspDirectives({ apiUrl = '', eventsUrl = '' } = {}) {
     'base-uri': ["'self'"],
     'form-action': ["'self'"],
     'frame-ancestors': ["'none'"],
+    'report-uri': [cspReportUrl(apiUrl)],
+    'report-to': ['csp'],
   };
 }
 
@@ -49,11 +59,12 @@ export function buildCsp(options) {
 
 /**
  * All headers for HTML and asset responses. `enforce: false` sends the CSP as Content-Security-Policy-Report-Only
- * (violations only show in the browser console until the report endpoint, I-13.03, exists).
+ * (violations are reported, not blocked).
  */
 export function securityHeaders({ apiUrl = '', eventsUrl = '', enforce = true } = {}) {
   return {
     [enforce ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only']: buildCsp({ apiUrl, eventsUrl }),
+    'Reporting-Endpoints': `csp="${cspReportUrl(apiUrl)}"`,
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     // geolocation stays allowed for our own origin: Settings › "Locate me" (until I-05.19 replaces it).
