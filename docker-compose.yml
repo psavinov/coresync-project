@@ -9,8 +9,9 @@
 #        MongoDB localhost:27017 · Redis localhost:6379 · SPA (profile web) http://localhost:8080
 # Day-to-day frontend work still uses `npm start` on :3000 against this API. Full guide: docs/local-development.md.
 # Images are coresync-api / coresync-web tagged ${IMAGE_TAG:-latest}: deploy or roll back by tag (docs/runbooks/deploy-rollback.md).
-# Profiles: web (SPA image), mail (GreenMail bounce mailbox), monitoring (Prometheus :9090 + Grafana :3001, I-12.13).
-# Still to come: minio (I-05.11), proxy (I-08.19).
+# Profiles: web (SPA image), mail (GreenMail bounce mailbox), monitoring (Prometheus :9090 + Grafana :3001, I-12.13),
+#           proxy (HTTPS + HTTP/2 reverse proxy on :8443, I-08.19).
+# Still to come: minio (I-05.11).
 
 x-api-env: &api-env
   DEV_MODE: "true"
@@ -140,12 +141,23 @@ services:
       context: ./frontend/coresync
       args:
         REACT_APP_CORESYNC_SERVER: http://localhost:${API_PORT:-8000}
-        # Live notifications straight from the events service (B-012): no proxy in front locally yet (I-08.19).
+        # Live notifications straight from the events service (B-012); with `--profile proxy` the SPA can use
+        # https://localhost:8443 for both (I-08.19, docs/local-development.md).
         REACT_APP_EVENTS_SERVER: http://localhost:${EVENTS_PORT:-8001}
         REACT_APP_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
         VITE_RELEASE: ${VITE_RELEASE:-local}
     image: coresync-web:${IMAGE_TAG:-latest}
     ports: ["8080:8080"]
+    depends_on: [api, events]
+
+  # Production-like edge (I-08.19, `--profile proxy`): https://localhost:8443 (self-signed, kept in `proxy-certs`),
+  # HTTP/2, /events/* -> events unbuffered, the rest -> api. Check: scripts/proxy_idle_check.sh.
+  proxy:
+    build: ./proxy
+    image: coresync-proxy:${IMAGE_TAG:-latest}
+    profiles: [proxy]
+    ports: ["${PROXY_PORT:-8443}:8443"]
+    volumes: [proxy-certs:/certs]
     depends_on: [api, events]
 
   # Metrics (I-12.13, `--profile monitoring`): Prometheus http://localhost:9090, Grafana http://localhost:3001
@@ -179,6 +191,7 @@ services:
     depends_on: [prometheus]
 
 volumes:
+  proxy-certs:
   mongo-data:
   redis-data:
   prometheus-data:
