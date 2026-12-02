@@ -1,5 +1,5 @@
 # Value template: Serenity (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: serenity
   category: health
@@ -30,4 +30,775 @@ value:
       - tranquilidad
       - sosiego
       - quietud
-goals: []
+goals:
+- id: serenity.accept-uncontrollable
+  value_keys:
+  - serenity
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Let go of what I can't control
+      min: Sort one worry into control or not
+      mid: Do it weekly
+      max: It becomes a habit
+    ru:
+      title: Отпускать то, что не могу контролировать
+      min: 'Разобрать одну тревогу: могу ли я повлиять'
+      mid: Делать это каждую неделю
+      max: Это стало привычкой
+    es:
+      title: Soltar lo que no puedo controlar
+      min: 'Clasificar una preocupación: depende de mí o no'
+      mid: Hacerlo cada semana
+      max: Que se convierta en hábito
+  actions:
+  - id: serenity.accept-uncontrollable.two-columns
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write what you can and can't control in two columns
+      ru:
+        summary: Записать в две колонки, что зависит от вас и что нет
+      es:
+        summary: Escribir en dos columnas lo que depende de ti y lo que no
+  - id: serenity.accept-uncontrollable.act-on-one
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Act on one thing in your control
+      ru:
+        summary: Сделать что-то с одним пунктом, который зависит от вас
+      es:
+        summary: Actuar sobre algo que depende de ti
+  - id: serenity.accept-uncontrollable.weekly-sort
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Repeat the two-column sort each week
+      ru:
+        summary: Повторять разбор каждую неделю
+      es:
+        summary: Repetir la clasificación cada semana
+  - id: serenity.accept-uncontrollable.phrase
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Choose a short phrase to remind you to let go
+      ru:
+        summary: Выбрать короткую фразу, которая напомнит отпустить
+      es:
+        summary: Elegir una frase corta que te recuerde soltar
+  - id: serenity.accept-uncontrollable.reflect-month
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Note what you let go of this month
+      ru:
+        summary: Записать, что удалось отпустить за месяц
+      es:
+        summary: Anotar lo que soltaste este mes
+- id: serenity.meditation-habit
+  value_keys:
+  - serenity
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Meditate regularly
+      min: Five minutes, three times a week
+      mid: Ten minutes daily
+      max: Twenty minutes daily
+    ru:
+      title: Регулярно медитировать
+      min: Пять минут три раза в неделю
+      mid: Десять минут в день
+      max: Двадцать минут в день
+    es:
+      title: Meditar con regularidad
+      min: Cinco minutos tres veces por semana
+      mid: Diez minutos al día
+      max: Veinte minutos al día
+  actions:
+  - id: serenity.meditation-habit.guided-start
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Try a five-minute guided meditation
+      ru:
+        summary: Попробовать пятиминутную медитацию с ведущим
+      es:
+        summary: Probar una meditación guiada de cinco minutos
+  - id: serenity.meditation-habit.same-spot
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Pick a regular time and spot
+      ru:
+        summary: Выбрать постоянное время и место
+      es:
+        summary: Elegir un momento y lugar fijos
+  - id: serenity.meditation-habit.daily-ten
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Meditate for ten minutes
+      ru:
+        summary: Медитировать десять минут
+      es:
+        summary: Meditar diez minutos
+  - id: serenity.meditation-habit.log-practice
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Mark each session in a log
+      ru:
+        summary: Отмечать каждую практику
+      es:
+        summary: Marcar cada sesión en un registro
+  - id: serenity.meditation-habit.twenty-min
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Extend to twenty minutes
+      ru:
+        summary: Увеличить до двадцати минут
+      es:
+        summary: Ampliar a veinte minutos
+- id: serenity.quiet-time
+  value_keys:
+  - serenity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Spend time in silence
+      min: Ten quiet minutes a week
+      mid: Ten minutes every day
+      max: A silent morning each month
+    ru:
+      title: Проводить время в тишине
+      min: Десять тихих минут в неделю
+      mid: Десять минут каждый день
+      max: Утро в тишине раз в месяц
+    es:
+      title: Pasar tiempo en silencio
+      min: Diez minutos de silencio a la semana
+      mid: Diez minutos cada día
+      max: Una mañana en silencio cada mes
+  actions:
+  - id: serenity.quiet-time.no-audio-commute
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Travel once without music or podcasts
+      ru:
+        summary: Один раз проехать без музыки и подкастов
+      es:
+        summary: Hacer un trayecto sin música ni pódcast
+  - id: serenity.quiet-time.sit-silence
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Sit in silence for ten minutes
+      ru:
+        summary: Посидеть десять минут в тишине
+      es:
+        summary: Sentarte diez minutos en silencio
+  - id: serenity.quiet-time.daily-quiet
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Take ten quiet minutes every day
+      ru:
+        summary: Каждый день уделять десять минут тишине
+      es:
+        summary: Tomarte diez minutos de silencio cada día
+  - id: serenity.quiet-time.quiet-walk
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a walk without headphones
+      ru:
+        summary: Гулять без наушников
+      es:
+        summary: Pasear sin auriculares
+  - id: serenity.quiet-time.silent-morning
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Spend one morning without talking or screens
+      ru:
+        summary: Провести утро без разговоров и экранов
+      es:
+        summary: Pasar una mañana sin hablar ni pantallas
+- id: serenity.journaling-peace
+  value_keys:
+  - serenity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Write to clear my mind
+      min: Once a week
+      mid: Three times a week
+      max: A few lines every day
+    ru:
+      title: Записывать мысли, чтобы освободить голову
+      min: Раз в неделю
+      mid: Три раза в неделю
+      max: Несколько строк каждый день
+    es:
+      title: Escribir para despejar la mente
+      min: Una vez por semana
+      mid: Tres veces por semana
+      max: Unas líneas cada día
+  actions:
+  - id: serenity.journaling-peace.get-notebook
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose a notebook just for this
+      ru:
+        summary: Завести отдельный блокнот
+      es:
+        summary: Elegir un cuaderno solo para esto
+  - id: serenity.journaling-peace.brain-dump
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write freely for 15 minutes
+      ru:
+        summary: Свободно писать 15 минут
+      es:
+        summary: Escribir libremente 15 minutos
+  - id: serenity.journaling-peace.three-pages
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write on three days this week
+      ru:
+        summary: Писать три дня на этой неделе
+      es:
+        summary: Escribir tres días esta semana
+  - id: serenity.journaling-peace.evening-lines
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write three lines about your day
+      ru:
+        summary: Написать три строки о прошедшем дне
+      es:
+        summary: Escribir tres líneas sobre tu día
+  - id: serenity.journaling-peace.reread
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Reread the month and note what you learned
+      ru:
+        summary: Перечитать записи за месяц и отметить выводы
+      es:
+        summary: Releer el mes y anotar lo aprendido
+- id: serenity.forgive-let-go
+  value_keys:
+  - serenity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Make peace with an old hurt
+      min: Name the hurt
+      mid: Write about it honestly
+      max: Feel lighter about it
+    ru:
+      title: Примириться со старой обидой
+      min: Назвать обиду
+      mid: Честно о ней написать
+      max: Чувствовать облегчение
+    es:
+      title: Hacer las paces con una vieja herida
+      min: Ponerle nombre a la herida
+      mid: Escribir sobre ella con sinceridad
+      max: Sentirme más ligero al respecto
+  actions:
+  - id: serenity.forgive-let-go.name-it
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write down an old hurt that still weighs on you
+      ru:
+        summary: Записать старую обиду, которая всё ещё тяготит
+      es:
+        summary: Escribir una vieja herida que todavía te pesa
+  - id: serenity.forgive-let-go.unsent-letter
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a letter you won't send
+      ru:
+        summary: Написать письмо, которое не отправите
+      es:
+        summary: Escribir una carta que no enviarás
+  - id: serenity.forgive-let-go.other-view
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write how the other person might have seen it
+      ru:
+        summary: Написать, как это мог видеть другой человек
+      es:
+        summary: Escribir cómo pudo verlo la otra persona
+  - id: serenity.forgive-let-go.talk-someone
+    target_level: max
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Talk it through with someone you trust
+      ru:
+        summary: Обсудить это с человеком, которому доверяете
+      es:
+        summary: Hablarlo con alguien de confianza
+  - id: serenity.forgive-let-go.counsellor
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Consider a counsellor if it still hurts a lot
+      ru:
+        summary: Подумать о психологе, если всё ещё очень больно
+      es:
+        summary: Considerar un psicólogo si todavía duele mucho
+- id: serenity.gratitude-evening
+  value_keys:
+  - serenity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: End each day with gratitude
+      min: Once a week
+      mid: Most evenings
+      max: Every evening
+    ru:
+      title: Заканчивать день благодарностью
+      min: Раз в неделю
+      mid: Почти каждый вечер
+      max: Каждый вечер
+    es:
+      title: Terminar cada día con gratitud
+      min: Una vez por semana
+      mid: Casi todas las noches
+      max: Cada noche
+  actions:
+  - id: serenity.gratitude-evening.three-things
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write three things you're grateful for
+      ru:
+        summary: Записать три вещи, за которые благодарны
+      es:
+        summary: Escribir tres cosas por las que estás agradecido
+  - id: serenity.gratitude-evening.by-bed
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep a notebook by your bed
+      ru:
+        summary: Положить блокнот у кровати
+      es:
+        summary: Dejar un cuaderno junto a la cama
+  - id: serenity.gratitude-evening.most-evenings
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write your three things most evenings
+      ru:
+        summary: Записывать три вещи почти каждый вечер
+      es:
+        summary: Escribir tus tres cosas casi todas las noches
+  - id: serenity.gratitude-evening.share-dinner
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share one good thing at dinner
+      ru:
+        summary: Делиться за ужином одним хорошим событием
+      es:
+        summary: Compartir algo bueno en la cena
+  - id: serenity.gratitude-evening.every-evening
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Make it a nightly habit
+      ru:
+        summary: Сделать это ежевечерней привычкой
+      es:
+        summary: Convertirlo en un hábito de cada noche
+- id: serenity.simplify-schedule
+  value_keys:
+  - serenity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep a lighter schedule
+      min: One free evening a week
+      mid: Drop one regular commitment
+      max: White space every day
+    ru:
+      title: Сделать расписание свободнее
+      min: Один свободный вечер в неделю
+      mid: Отказаться от одного регулярного дела
+      max: Свободное время каждый день
+    es:
+      title: Tener una agenda más ligera
+      min: Una tarde libre a la semana
+      mid: Dejar un compromiso habitual
+      max: Espacio libre cada día
+  actions:
+  - id: serenity.simplify-schedule.list-commitments
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List your regular commitments
+      ru:
+        summary: Перечислить регулярные обязательства
+      es:
+        summary: Anotar tus compromisos habituales
+  - id: serenity.simplify-schedule.free-evening
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Keep one evening free
+      ru:
+        summary: Оставлять один вечер свободным
+      es:
+        summary: Dejar una tarde libre
+  - id: serenity.simplify-schedule.drop-one
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Step back from one commitment that drains you
+      ru:
+        summary: Отказаться от одного изматывающего дела
+      es:
+        summary: Dejar un compromiso que te agota
+  - id: serenity.simplify-schedule.ask-before-yes
+    target_level: mid
+    i18n:
+      en:
+        summary: Check your week before saying yes
+      ru:
+        summary: Сверяться с неделей, прежде чем соглашаться
+      es:
+        summary: Mirar tu semana antes de decir que sí
+  - id: serenity.simplify-schedule.daily-gap
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Keep 30 unplanned minutes each day
+      ru:
+        summary: Оставлять 30 незапланированных минут в день
+      es:
+        summary: Dejar 30 minutos sin planes cada día
+- id: serenity.nature-serenity
+  value_keys:
+  - serenity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Find stillness outdoors
+      min: Watch the sky for five minutes
+      mid: A weekly quiet walk
+      max: A day in nature each month
+    ru:
+      title: Находить покой на природе
+      min: Пять минут смотреть на небо
+      mid: Еженедельная тихая прогулка
+      max: День на природе раз в месяц
+    es:
+      title: Encontrar quietud al aire libre
+      min: Mirar el cielo cinco minutos
+      mid: Un paseo tranquilo cada semana
+      max: Un día en la naturaleza cada mes
+  actions:
+  - id: serenity.nature-serenity.sky-watch
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Look at the sky or trees for five minutes
+      ru:
+        summary: Пять минут смотреть на небо или деревья
+      es:
+        summary: Mirar el cielo o los árboles cinco minutos
+  - id: serenity.nature-serenity.sunrise
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Watch a sunrise or sunset
+      ru:
+        summary: Встретить рассвет или закат
+      es:
+        summary: Ver un amanecer o un atardecer
+  - id: serenity.nature-serenity.quiet-walk
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Take a slow walk in a park or by water
+      ru:
+        summary: Медленно погулять в парке или у воды
+      es:
+        summary: Pasear despacio por un parque o junto al agua
+  - id: serenity.nature-serenity.garden
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Tend plants or a small garden
+      ru:
+        summary: Ухаживать за растениями или садиком
+      es:
+        summary: Cuidar plantas o un pequeño huerto
+  - id: serenity.nature-serenity.nature-day
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 360
+    i18n:
+      en:
+        summary: Spend a full day in nature
+      ru:
+        summary: Провести целый день на природе
+      es:
+        summary: Pasar un día entero en la naturaleza
+- id: serenity.calm-mornings-prayer
+  value_keys:
+  - serenity
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Begin the day with a moment of reflection
+      min: One minute of stillness
+      mid: Five minutes of reflection
+      max: A morning reading and reflection
+    ru:
+      title: Начинать день с минуты размышлений
+      min: Минута тишины
+      mid: Пять минут размышлений
+      max: Утреннее чтение и размышление
+    es:
+      title: Empezar el día con un momento de reflexión
+      min: Un minuto de quietud
+      mid: Cinco minutos de reflexión
+      max: Una lectura y reflexión por la mañana
+  actions:
+  - id: serenity.calm-mornings-prayer.one-minute
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Sit still for one minute after waking
+      ru:
+        summary: Посидеть минуту в тишине после пробуждения
+      es:
+        summary: Quedarte quieto un minuto al despertar
+  - id: serenity.calm-mornings-prayer.intention
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 3
+    i18n:
+      en:
+        summary: Set one intention for the day
+      ru:
+        summary: Задать одно намерение на день
+      es:
+        summary: Fijar una intención para el día
+  - id: serenity.calm-mornings-prayer.reflect-five
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Reflect for five minutes on what matters today
+      ru:
+        summary: Пять минут подумать о главном на сегодня
+      es:
+        summary: Reflexionar cinco minutos sobre lo que importa hoy
+  - id: serenity.calm-mornings-prayer.short-reading
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Read a short passage that inspires you
+      ru:
+        summary: Прочитать короткий вдохновляющий отрывок
+      es:
+        summary: Leer un fragmento breve que te inspire
+  - id: serenity.calm-mornings-prayer.morning-prayer
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pray or meditate, as fits your beliefs
+      ru:
+        summary: Помолиться или помедитировать — как вам ближе
+      es:
+        summary: Rezar o meditar, según tus creencias
+- id: serenity.digital-sabbath
+  value_keys:
+  - serenity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Take a regular break from all screens
+      min: Two screen-free hours a week
+      mid: A screen-free half day
+      max: A full screen-free day a month
+    ru:
+      title: Регулярно отдыхать от всех экранов
+      min: Два часа в неделю без экранов
+      mid: Полдня без экранов
+      max: Целый день без экранов раз в месяц
+    es:
+      title: Hacer descansos regulares de todas las pantallas
+      min: Dos horas a la semana sin pantallas
+      mid: Media jornada sin pantallas
+      max: Un día entero sin pantallas al mes
+  actions:
+  - id: serenity.digital-sabbath.two-hours
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Put screens away for two hours
+      ru:
+        summary: Убрать экраны на два часа
+      es:
+        summary: Apartar las pantallas dos horas
+  - id: serenity.digital-sabbath.tell-people
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell people when you'll be offline
+      ru:
+        summary: Предупредить близких, когда вы будете офлайн
+      es:
+        summary: Avisar a la gente de cuándo estarás desconectado
+  - id: serenity.digital-sabbath.plan-offline
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Plan what you'll do offline
+      ru:
+        summary: Спланировать занятия без экранов
+      es:
+        summary: Planear qué harás sin pantallas
+  - id: serenity.digital-sabbath.half-day
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Spend half a day screen-free
+      ru:
+        summary: Провести полдня без экранов
+      es:
+        summary: Pasar media jornada sin pantallas
+  - id: serenity.digital-sabbath.full-day
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Take one full day off screens
+      ru:
+        summary: Провести один день полностью без экранов
+      es:
+        summary: Pasar un día entero sin pantallas

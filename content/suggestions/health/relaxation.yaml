@@ -1,5 +1,5 @@
 # Value template: Relaxation (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: relaxation
   category: health
@@ -29,4 +29,771 @@ value:
       - recuperación
       - calma
       - ocio
-goals: []
+goals:
+- id: relaxation.weekly-unwind
+  value_keys:
+  - relaxation
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Set aside real downtime every week
+      min: One free hour a week
+      mid: A free evening a week
+      max: A half day a week, no chores
+    ru:
+      title: Выделять настоящее время отдыха каждую неделю
+      min: Один свободный час в неделю
+      mid: Свободный вечер в неделю
+      max: Полдня в неделю без дел
+    es:
+      title: Reservar tiempo libre de verdad cada semana
+      min: Una hora libre a la semana
+      mid: Una tarde libre a la semana
+      max: Media jornada a la semana sin tareas
+  actions:
+  - id: relaxation.weekly-unwind.block-calendar
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Block downtime in your calendar
+      ru:
+        summary: Отметить время отдыха в календаре
+      es:
+        summary: Reservar tiempo libre en tu agenda
+  - id: relaxation.weekly-unwind.protect-it
+    target_level: min
+    i18n:
+      en:
+        summary: Keep the slot even when busy
+      ru:
+        summary: Сохранять это время даже в загруженные недели
+      es:
+        summary: Mantener ese rato aunque estés ocupado
+  - id: relaxation.weekly-unwind.free-evening
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Spend one evening doing only what you enjoy
+      ru:
+        summary: Провести вечер только за любимыми делами
+      es:
+        summary: Pasar una tarde solo haciendo lo que te gusta
+  - id: relaxation.weekly-unwind.chores-earlier
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do chores earlier to free up the evening
+      ru:
+        summary: Сделать дела пораньше, чтобы освободить вечер
+      es:
+        summary: Hacer las tareas antes para liberar la tarde
+  - id: relaxation.weekly-unwind.half-day
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Take a half day with no chores or work
+      ru:
+        summary: Взять полдня без дел и работы
+      es:
+        summary: Tomarte media jornada sin tareas ni trabajo
+- id: relaxation.muscle-relaxation
+  value_keys:
+  - relaxation
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  - learning
+  i18n:
+    en:
+      title: Learn progressive muscle relaxation
+      min: Try it once
+      mid: Practise it three times a week
+      max: Use it on my own when tense
+    ru:
+      title: Освоить прогрессивную мышечную релаксацию
+      min: Попробовать один раз
+      mid: Практиковать три раза в неделю
+      max: Самостоятельно использовать при напряжении
+    es:
+      title: Aprender la relajación muscular progresiva
+      min: Probarla una vez
+      mid: Practicarla tres veces por semana
+      max: Usarla por mi cuenta cuando estoy tenso
+  actions:
+  - id: relaxation.muscle-relaxation.guided-audio
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Follow a guided muscle relaxation recording
+      ru:
+        summary: Пройти релаксацию по аудиозаписи
+      es:
+        summary: Seguir una grabación guiada de relajación muscular
+  - id: relaxation.muscle-relaxation.note-feeling
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note how you feel before and after
+      ru:
+        summary: Записать самочувствие до и после
+      es:
+        summary: Anotar cómo te sientes antes y después
+  - id: relaxation.muscle-relaxation.three-sessions
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Practise on three days this week
+      ru:
+        summary: Практиковать три дня на этой неделе
+      es:
+        summary: Practicar tres días esta semana
+  - id: relaxation.muscle-relaxation.short-version
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Learn a short ten-minute version
+      ru:
+        summary: Освоить короткий десятиминутный вариант
+      es:
+        summary: Aprender una versión corta de diez minutos
+  - id: relaxation.muscle-relaxation.on-the-spot
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Relax your shoulders and hands during a tense moment
+      ru:
+        summary: Расслабить плечи и руки в напряжённый момент
+      es:
+        summary: Relajar hombros y manos en un momento tenso
+- id: relaxation.screen-free-evening
+  value_keys:
+  - relaxation
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Have screen-free evenings
+      min: One evening a week
+      mid: Three evenings a week
+      max: Most evenings
+    ru:
+      title: Проводить вечера без экранов
+      min: Один вечер в неделю
+      mid: Три вечера в неделю
+      max: Почти каждый вечер
+    es:
+      title: Tener tardes sin pantallas
+      min: Una tarde por semana
+      mid: Tres tardes por semana
+      max: Casi todas las tardes
+  actions:
+  - id: relaxation.screen-free-evening.pick-evening
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Choose one evening without screens
+      ru:
+        summary: Выбрать вечер без экранов
+      es:
+        summary: Elegir una tarde sin pantallas
+  - id: relaxation.screen-free-evening.alt-activities
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: 'List things to do instead: read, cook, walk'
+      ru:
+        summary: 'Составить список занятий: чтение, готовка, прогулка'
+      es:
+        summary: 'Hacer una lista de alternativas: leer, cocinar, pasear'
+  - id: relaxation.screen-free-evening.charge-outside
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Charge your phone outside the bedroom
+      ru:
+        summary: Заряжать телефон вне спальни
+      es:
+        summary: Cargar el móvil fuera del dormitorio
+  - id: relaxation.screen-free-evening.board-game
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Play a board game or puzzle
+      ru:
+        summary: Поиграть в настольную игру или собрать пазл
+      es:
+        summary: Jugar a un juego de mesa o hacer un puzle
+  - id: relaxation.screen-free-evening.family-rule
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Agree on screen-free evenings with your household
+      ru:
+        summary: Договориться с домашними о вечерах без экранов
+      es:
+        summary: Acordar con tu casa tardes sin pantallas
+- id: relaxation.restful-hobby
+  value_keys:
+  - relaxation
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Take up a relaxing hobby
+      min: Try one hobby
+      mid: Practise weekly
+      max: A hobby I look forward to
+    ru:
+      title: Найти спокойное хобби
+      min: Попробовать одно хобби
+      mid: Заниматься каждую неделю
+      max: Хобби, которого я жду с нетерпением
+    es:
+      title: Empezar un pasatiempo relajante
+      min: Probar un pasatiempo
+      mid: Practicarlo cada semana
+      max: Un pasatiempo que espero con ganas
+  actions:
+  - id: relaxation.restful-hobby.list-hobbies
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'List calm hobbies: knitting, gardening, drawing'
+      ru:
+        summary: 'Составить список спокойных хобби: вязание, сад, рисование'
+      es:
+        summary: 'Anotar pasatiempos tranquilos: punto, jardinería, dibujo'
+  - id: relaxation.restful-hobby.try-one
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Try one of them
+      ru:
+        summary: Попробовать одно из них
+      es:
+        summary: Probar uno de ellos
+  - id: relaxation.restful-hobby.get-supplies
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Get the basic supplies
+      ru:
+        summary: Купить нужные материалы
+      es:
+        summary: Comprar el material básico
+  - id: relaxation.restful-hobby.weekly-session
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour on it each week
+      ru:
+        summary: Уделять этому час в неделю
+      es:
+        summary: Dedicarle una hora a la semana
+  - id: relaxation.restful-hobby.join-group
+    target_level: max
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a class or group for it
+      ru:
+        summary: Записаться в кружок или группу
+      es:
+        summary: Unirte a una clase o grupo
+- id: relaxation.proper-holiday
+  value_keys:
+  - relaxation
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  - health
+  i18n:
+    en:
+      title: Take a proper holiday and switch off
+      min: A long weekend away
+      mid: A week off
+      max: Two weeks fully offline from work
+    ru:
+      title: Взять настоящий отпуск и отключиться
+      min: Длинные выходные вне дома
+      mid: Неделя отдыха
+      max: Две недели полностью без работы
+    es:
+      title: Tomarme unas vacaciones de verdad y desconectar
+      min: Un fin de semana largo fuera
+      mid: Una semana libre
+      max: Dos semanas sin nada de trabajo
+  actions:
+  - id: relaxation.proper-holiday.book-dates
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Book the days off
+      ru:
+        summary: Оформить выходные дни
+      es:
+        summary: Reservar los días libres
+  - id: relaxation.proper-holiday.plan-trip
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Plan where you'll go or what you'll do
+      ru:
+        summary: Спланировать, куда поехать или чем заняться
+      es:
+        summary: Planear adónde irás o qué harás
+  - id: relaxation.proper-holiday.handover
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Hand over work and set an out-of-office reply
+      ru:
+        summary: Передать дела и включить автоответ
+      es:
+        summary: Dejar el trabajo cubierto y poner respuesta automática
+  - id: relaxation.proper-holiday.delete-apps
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Remove work apps from your phone for the trip
+      ru:
+        summary: Убрать рабочие приложения с телефона на время отпуска
+      es:
+        summary: Quitar las apps de trabajo del móvil durante el viaje
+  - id: relaxation.proper-holiday.no-check
+    target_level: max
+    i18n:
+      en:
+        summary: Don't check work messages while away
+      ru:
+        summary: Не проверять рабочие сообщения в отпуске
+      es:
+        summary: No mirar mensajes del trabajo durante las vacaciones
+- id: relaxation.relaxing-bath
+  value_keys:
+  - relaxation
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Unwind with a warm bath or sauna
+      min: Once a month
+      mid: Every other week
+      max: Every week
+    ru:
+      title: Расслабляться в тёплой ванне или сауне
+      min: Раз в месяц
+      mid: Раз в две недели
+      max: Каждую неделю
+    es:
+      title: Relajarme con un baño caliente o una sauna
+      min: Una vez al mes
+      mid: Cada dos semanas
+      max: Cada semana
+  actions:
+  - id: relaxation.relaxing-bath.set-scene
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Prepare towels, music and soft light
+      ru:
+        summary: Приготовить полотенца, музыку и мягкий свет
+      es:
+        summary: Preparar toallas, música y luz suave
+  - id: relaxation.relaxing-bath.monthly-bath
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 40
+    i18n:
+      en:
+        summary: Take a long warm bath
+      ru:
+        summary: Принять долгую тёплую ванну
+      es:
+        summary: Darte un baño caliente largo
+  - id: relaxation.relaxing-bath.sauna-visit
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Visit a sauna or spa
+      ru:
+        summary: Сходить в сауну или спа
+      es:
+        summary: Ir a una sauna o un spa
+  - id: relaxation.relaxing-bath.no-phone
+    target_level: mid
+    i18n:
+      en:
+        summary: Leave the phone in another room
+      ru:
+        summary: Оставить телефон в другой комнате
+      es:
+        summary: Dejar el móvil en otra habitación
+  - id: relaxation.relaxing-bath.weekly-soak
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 40
+    i18n:
+      en:
+        summary: Make a weekly bath part of your routine
+      ru:
+        summary: Сделать еженедельную ванну частью распорядка
+      es:
+        summary: Hacer del baño semanal parte de tu rutina
+- id: relaxation.music-relax
+  value_keys:
+  - relaxation
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Use music to relax
+      min: A calming playlist
+      mid: Listen most evenings
+      max: Live music once a month
+    ru:
+      title: Расслабляться под музыку
+      min: Спокойный плейлист
+      mid: Слушать почти каждый вечер
+      max: Живая музыка раз в месяц
+    es:
+      title: Relajarme con música
+      min: Una lista de música tranquila
+      mid: Escucharla casi todas las tardes
+      max: Música en directo una vez al mes
+  actions:
+  - id: relaxation.music-relax.build-playlist
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Make a playlist of songs that relax you
+      ru:
+        summary: Собрать плейлист расслабляющих песен
+      es:
+        summary: Crear una lista de canciones que te relajan
+  - id: relaxation.music-relax.listen-lying
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Lie down and listen without doing anything else
+      ru:
+        summary: Лечь и слушать, ничего больше не делая
+      es:
+        summary: Tumbarte y escuchar sin hacer nada más
+  - id: relaxation.music-relax.evening-listen
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Listen to your playlist in the evening
+      ru:
+        summary: Слушать плейлист вечером
+      es:
+        summary: Escuchar tu lista por la tarde
+  - id: relaxation.music-relax.play-instrument
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Play or sing something for fun
+      ru:
+        summary: Поиграть или спеть для удовольствия
+      es:
+        summary: Tocar o cantar algo por diversión
+  - id: relaxation.music-relax.concert
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go to a concert or live music evening
+      ru:
+        summary: Сходить на концерт или вечер живой музыки
+      es:
+        summary: Ir a un concierto o a una noche de música en directo
+- id: relaxation.lunch-break
+  value_keys:
+  - relaxation
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Take a real lunch break
+      min: Away from the desk twice a week
+      mid: Every workday
+      max: A full break with a short walk
+    ru:
+      title: Делать настоящий обеденный перерыв
+      min: Вне рабочего места дважды в неделю
+      mid: Каждый рабочий день
+      max: Полный перерыв с короткой прогулкой
+    es:
+      title: Hacer una pausa de comida de verdad
+      min: Lejos de la mesa dos veces por semana
+      mid: Cada día laborable
+      max: Una pausa completa con un paseo corto
+  actions:
+  - id: relaxation.lunch-break.leave-desk
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Eat lunch away from your desk
+      ru:
+        summary: Обедать не за рабочим столом
+      es:
+        summary: Comer lejos de tu mesa
+  - id: relaxation.lunch-break.no-work-chat
+    target_level: min
+    i18n:
+      en:
+        summary: Don't talk about work during the break
+      ru:
+        summary: Не говорить о работе во время перерыва
+      es:
+        summary: No hablar de trabajo durante la pausa
+  - id: relaxation.lunch-break.block-lunch
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Block lunch in your work calendar
+      ru:
+        summary: Отметить обед в рабочем календаре
+      es:
+        summary: Reservar la comida en tu agenda de trabajo
+  - id: relaxation.lunch-break.daily-break
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a full lunch break every workday
+      ru:
+        summary: Делать полный перерыв каждый рабочий день
+      es:
+        summary: Hacer una pausa completa cada día laborable
+  - id: relaxation.lunch-break.walk-after
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Walk for ten minutes after lunch
+      ru:
+        summary: Гулять десять минут после обеда
+      es:
+        summary: Caminar diez minutos después de comer
+- id: relaxation.reading-relax
+  value_keys:
+  - relaxation
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Read for pleasure
+      min: 10 minutes a few times a week
+      mid: 20 minutes most days
+      max: A book a month
+    ru:
+      title: Читать для удовольствия
+      min: 10 минут несколько раз в неделю
+      mid: 20 минут почти каждый день
+      max: Книга в месяц
+    es:
+      title: Leer por placer
+      min: 10 minutos varias veces por semana
+      mid: 20 minutos casi todos los días
+      max: Un libro al mes
+  actions:
+  - id: relaxation.reading-relax.pick-book
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose a book you're curious about
+      ru:
+        summary: Выбрать книгу, которая интересна
+      es:
+        summary: Elegir un libro que te despierte curiosidad
+  - id: relaxation.reading-relax.ten-minutes
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Read for ten minutes
+      ru:
+        summary: Почитать десять минут
+      es:
+        summary: Leer diez minutos
+  - id: relaxation.reading-relax.library
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Visit the library or a bookshop
+      ru:
+        summary: Сходить в библиотеку или книжный
+      es:
+        summary: Visitar la biblioteca o una librería
+  - id: relaxation.reading-relax.bedtime-read
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read before sleep instead of scrolling
+      ru:
+        summary: Читать перед сном вместо ленты
+      es:
+        summary: Leer antes de dormir en vez de mirar el móvil
+  - id: relaxation.reading-relax.book-club
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a book club
+      ru:
+        summary: Вступить в книжный клуб
+      es:
+        summary: Unirte a un club de lectura
+- id: relaxation.nap-rest
+  value_keys:
+  - relaxation
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Rest when my body needs it
+      min: Notice signs of tiredness
+      mid: A short rest when tired
+      max: Rest without guilt
+    ru:
+      title: Отдыхать, когда тело просит
+      min: Замечать признаки усталости
+      mid: Короткий отдых при усталости
+      max: Отдыхать без чувства вины
+    es:
+      title: Descansar cuando el cuerpo lo pide
+      min: Notar las señales de cansancio
+      mid: Un descanso corto cuando estoy cansado
+      max: Descansar sin culpa
+  actions:
+  - id: relaxation.nap-rest.tired-signs
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down how tiredness shows up for you
+      ru:
+        summary: Записать, как у вас проявляется усталость
+      es:
+        summary: Escribir cómo se manifiesta tu cansancio
+  - id: relaxation.nap-rest.power-nap
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Take a 20-minute rest instead of more coffee
+      ru:
+        summary: Отдохнуть 20 минут вместо ещё одной чашки кофе
+      es:
+        summary: Descansar 20 minutos en vez de tomar otro café
+  - id: relaxation.nap-rest.eyes-closed
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Close your eyes for five minutes in the afternoon
+      ru:
+        summary: Закрыть глаза на пять минут днём
+      es:
+        summary: Cerrar los ojos cinco minutos por la tarde
+  - id: relaxation.nap-rest.rest-day
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Plan a lazy day with nothing scheduled
+      ru:
+        summary: Запланировать ленивый день без планов
+      es:
+        summary: Planear un día tranquilo sin nada previsto
+  - id: relaxation.nap-rest.doctor-fatigue
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: See a doctor if you're tired all the time
+      ru:
+        summary: Обратиться к врачу, если усталость постоянная
+      es:
+        summary: Ir al médico si estás cansado todo el tiempo

@@ -1,5 +1,5 @@
 # Value template: Calm (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: calm
   category: health
@@ -29,4 +29,776 @@ value:
       - templanza
       - paciencia
       - estrés
-goals: []
+goals:
+- id: calm.daily-breathing
+  value_keys:
+  - calm
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Practise calm breathing every day
+      min: Two minutes, a few days a week
+      mid: Five minutes every day
+      max: Ten minutes daily, plus when stressed
+    ru:
+      title: Каждый день практиковать спокойное дыхание
+      min: Две минуты несколько дней в неделю
+      mid: Пять минут каждый день
+      max: Десять минут в день и при стрессе
+    es:
+      title: Practicar la respiración tranquila cada día
+      min: Dos minutos, algunos días por semana
+      mid: Cinco minutos cada día
+      max: Diez minutos al día y en momentos de estrés
+  actions:
+  - id: calm.daily-breathing.learn-box
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: 'Learn box breathing: in 4, hold 4, out 4, hold 4'
+      ru:
+        summary: 'Освоить «квадратное» дыхание: вдох 4, пауза 4, выдох 4, пауза 4'
+      es:
+        summary: 'Aprender la respiración cuadrada: inhala 4, pausa 4, exhala 4, pausa 4'
+  - id: calm.daily-breathing.morning-breath
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Take ten slow breaths after waking up
+      ru:
+        summary: Сделать десять медленных вдохов после пробуждения
+      es:
+        summary: Respirar lento diez veces al despertar
+  - id: calm.daily-breathing.timer-session
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Breathe slowly with a five-minute timer
+      ru:
+        summary: Медленно дышать пять минут по таймеру
+      es:
+        summary: Respirar despacio cinco minutos con temporizador
+  - id: calm.daily-breathing.stress-cue
+    target_level: mid
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Pick a cue, like a phone call, to take three slow breaths
+      ru:
+        summary: Выбрать сигнал, например звонок, для трёх медленных вдохов
+      es:
+        summary: Elegir una señal, como una llamada, para respirar lento tres veces
+  - id: calm.daily-breathing.evening-session
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do a ten-minute breathing session before bed
+      ru:
+        summary: Делать десятиминутную дыхательную практику перед сном
+      es:
+        summary: Hacer diez minutos de respiración antes de dormir
+- id: calm.slow-mornings
+  value_keys:
+  - calm
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Start my mornings without rushing
+      min: No phone for the first 10 minutes
+      mid: A calm 20-minute routine
+      max: Up early enough to never rush
+    ru:
+      title: Начинать утро без спешки
+      min: Без телефона первые 10 минут
+      mid: Спокойный 20-минутный ритуал
+      max: Вставать так, чтобы никогда не спешить
+    es:
+      title: Empezar las mañanas sin prisas
+      min: Sin móvil los primeros 10 minutos
+      mid: Una rutina tranquila de 20 minutos
+      max: Levantarme con tiempo para no correr nunca
+  actions:
+  - id: calm.slow-mornings.prep-night
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Lay out clothes and bag the night before
+      ru:
+        summary: Подготовить одежду и сумку с вечера
+      es:
+        summary: Preparar la ropa y la bolsa la noche anterior
+  - id: calm.slow-mornings.phone-away
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep the phone out of reach for the first 10 minutes
+      ru:
+        summary: Не брать телефон первые 10 минут
+      es:
+        summary: Dejar el móvil lejos los primeros 10 minutos
+  - id: calm.slow-mornings.tea-moment
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Have a drink sitting down, without screens
+      ru:
+        summary: Выпить чай или кофе сидя, без экранов
+      es:
+        summary: Tomar algo sentado y sin pantallas
+  - id: calm.slow-mornings.alarm-earlier
+    target_level: mid
+    i18n:
+      en:
+        summary: Set the alarm 15 minutes earlier
+      ru:
+        summary: Поставить будильник на 15 минут раньше
+      es:
+        summary: Poner el despertador 15 minutos antes
+  - id: calm.slow-mornings.morning-walk
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Take a short walk or stretch before starting the day
+      ru:
+        summary: Прогуляться или потянуться перед началом дня
+      es:
+        summary: Dar un paseo corto o estirarte antes de empezar el día
+- id: calm.calm-replies
+  value_keys:
+  - calm
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Respond calmly when I'm upset
+      min: Pause before replying sometimes
+      mid: Pause most of the time
+      max: Calm replies even in hard talks
+    ru:
+      title: Отвечать спокойно, когда я расстроен
+      min: Иногда делать паузу перед ответом
+      mid: Делать паузу в большинстве случаев
+      max: Спокойно отвечать даже в трудных разговорах
+    es:
+      title: Responder con calma cuando estoy molesto
+      min: A veces hacer una pausa antes de responder
+      mid: Hacer una pausa casi siempre
+      max: Responder con calma incluso en charlas difíciles
+  actions:
+  - id: calm.calm-replies.notice-signs
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down how your body signals anger
+      ru:
+        summary: Записать, как тело подаёт сигналы гнева
+      es:
+        summary: Anotar cómo te avisa el cuerpo del enfado
+  - id: calm.calm-replies.count-ten
+    target_level: min
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Count to ten before replying when upset
+      ru:
+        summary: Досчитать до десяти перед ответом, если раздражены
+      es:
+        summary: Contar hasta diez antes de responder si estás molesto
+  - id: calm.calm-replies.wait-email
+    target_level: mid
+    i18n:
+      en:
+        summary: Wait an hour before sending an angry message
+      ru:
+        summary: Подождать час перед отправкой резкого сообщения
+      es:
+        summary: Esperar una hora antes de enviar un mensaje enfadado
+  - id: calm.calm-replies.step-away
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Say you need a few minutes and step away
+      ru:
+        summary: Сказать, что нужно несколько минут, и выйти
+      es:
+        summary: Decir que necesitas unos minutos y apartarte
+  - id: calm.calm-replies.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note one tense moment and how you handled it
+      ru:
+        summary: Записать один напряжённый момент и как вы справились
+      es:
+        summary: Anotar un momento tenso y cómo lo manejaste
+- id: calm.less-news
+  value_keys:
+  - calm
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Limit news and social media
+      min: No news before bed
+      mid: News twice a day at set times
+      max: Under 30 minutes a day in total
+    ru:
+      title: Ограничить новости и соцсети
+      min: Без новостей перед сном
+      mid: Новости дважды в день в определённое время
+      max: Меньше 30 минут в день в сумме
+    es:
+      title: Limitar las noticias y las redes sociales
+      min: Sin noticias antes de dormir
+      mid: Noticias dos veces al día a horas fijas
+      max: Menos de 30 minutos al día en total
+  actions:
+  - id: calm.less-news.turn-off-alerts
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Turn off news notifications
+      ru:
+        summary: Отключить уведомления новостей
+      es:
+        summary: Desactivar las notificaciones de noticias
+  - id: calm.less-news.no-news-bed
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Avoid news in the hour before bed
+      ru:
+        summary: Не читать новости за час до сна
+      es:
+        summary: Evitar las noticias la hora antes de dormir
+  - id: calm.less-news.set-times
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check the news only at two set times
+      ru:
+        summary: Читать новости только в два заданных времени
+      es:
+        summary: Mirar las noticias solo en dos momentos fijos
+  - id: calm.less-news.screen-timer
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Set an app timer for social media
+      ru:
+        summary: Поставить таймер на приложения соцсетей
+      es:
+        summary: Poner un temporizador a las redes sociales
+  - id: calm.less-news.weekly-summary
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read one weekly news summary instead of feeds
+      ru:
+        summary: Читать одну недельную сводку вместо лент
+      es:
+        summary: Leer un resumen semanal en lugar de los feeds
+- id: calm.calm-space
+  value_keys:
+  - calm
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make a calm corner at home
+      min: Clear one surface
+      mid: A tidy corner with a chair
+      max: A space I use daily to unwind
+    ru:
+      title: Создать дома спокойный уголок
+      min: Освободить одну поверхность
+      mid: Уютный уголок с креслом
+      max: Место, где я отдыхаю каждый день
+    es:
+      title: Crear un rincón tranquilo en casa
+      min: Despejar una superficie
+      mid: Un rincón ordenado con un sillón
+      max: Un espacio que uso cada día para relajarme
+  actions:
+  - id: calm.calm-space.pick-spot
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose a spot for your calm corner
+      ru:
+        summary: Выбрать место для спокойного уголка
+      es:
+        summary: Elegir un lugar para tu rincón tranquilo
+  - id: calm.calm-space.clear-surface
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Clear clutter from that spot
+      ru:
+        summary: Убрать лишнее с этого места
+      es:
+        summary: Quitar el desorden de ese lugar
+  - id: calm.calm-space.add-comfort
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Add a cushion, plant or soft light
+      ru:
+        summary: Добавить подушку, растение или мягкий свет
+      es:
+        summary: Añadir un cojín, una planta o una luz suave
+  - id: calm.calm-space.use-daily
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Spend ten minutes there each day
+      ru:
+        summary: Проводить там десять минут каждый день
+      es:
+        summary: Pasar allí diez minutos al día
+  - id: calm.calm-space.keep-tidy
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tidy the corner once a week
+      ru:
+        summary: Раз в неделю наводить там порядок
+      es:
+        summary: Ordenar el rincón una vez por semana
+- id: calm.body-scan
+  value_keys:
+  - calm
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Release tension with a body scan
+      min: Once a week
+      mid: Three times a week
+      max: Every evening
+    ru:
+      title: Снимать напряжение сканированием тела
+      min: Раз в неделю
+      mid: Три раза в неделю
+      max: Каждый вечер
+    es:
+      title: Soltar tensión con un escaneo corporal
+      min: Una vez por semana
+      mid: Tres veces por semana
+      max: Cada noche
+  actions:
+  - id: calm.body-scan.guided-scan
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Follow a guided body scan recording
+      ru:
+        summary: Пройти сканирование тела по записи
+      es:
+        summary: Seguir una grabación guiada de escaneo corporal
+  - id: calm.body-scan.shoulders-check
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Check your shoulders and jaw and relax them
+      ru:
+        summary: Проверить плечи и челюсть и расслабить их
+      es:
+        summary: Revisar hombros y mandíbula y relajarlos
+  - id: calm.body-scan.scan-three
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Do a body scan on three evenings
+      ru:
+        summary: Делать сканирование тела три вечера в неделю
+      es:
+        summary: Hacer el escaneo tres noches por semana
+  - id: calm.body-scan.desk-reset
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 3
+    i18n:
+      en:
+        summary: Do a short tension check at your desk
+      ru:
+        summary: Делать короткую проверку напряжения за столом
+      es:
+        summary: Hacer una revisión breve de tensión en tu mesa
+  - id: calm.body-scan.evening-scan
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Do a body scan every evening in bed
+      ru:
+        summary: Каждый вечер делать сканирование тела в постели
+      es:
+        summary: Hacer el escaneo cada noche en la cama
+- id: calm.nature-calm
+  value_keys:
+  - calm
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Spend calm time in nature
+      min: 20 minutes a week
+      mid: An hour a week
+      max: Two hours a week, phone silent
+    ru:
+      title: Проводить спокойное время на природе
+      min: 20 минут в неделю
+      mid: Час в неделю
+      max: Два часа в неделю, телефон без звука
+    es:
+      title: Pasar tiempo tranquilo en la naturaleza
+      min: 20 minutos a la semana
+      mid: Una hora a la semana
+      max: Dos horas a la semana con el móvil en silencio
+  actions:
+  - id: calm.nature-calm.find-park
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Find the nearest green space
+      ru:
+        summary: Найти ближайший зелёный уголок
+      es:
+        summary: Buscar la zona verde más cercana
+  - id: calm.nature-calm.short-walk
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Take a 20-minute walk among trees
+      ru:
+        summary: Погулять 20 минут среди деревьев
+      es:
+        summary: Pasear 20 minutos entre árboles
+  - id: calm.nature-calm.sit-quietly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Sit quietly outside and listen
+      ru:
+        summary: Тихо посидеть на улице и послушать
+      es:
+        summary: Sentarte en silencio al aire libre y escuchar
+  - id: calm.nature-calm.weekend-outing
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Plan an hour outdoors at the weekend
+      ru:
+        summary: Запланировать час на природе в выходные
+      es:
+        summary: Planear una hora al aire libre el fin de semana
+  - id: calm.nature-calm.silent-phone
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Spend two hours outdoors with the phone silent
+      ru:
+        summary: Провести два часа на природе с выключенным звуком телефона
+      es:
+        summary: Pasar dos horas fuera con el móvil en silencio
+- id: calm.worry-time
+  value_keys:
+  - calm
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Keep worries to a set time
+      min: Write worries down once
+      mid: A daily 15-minute worry slot
+      max: Worries rarely spill into the day
+    ru:
+      title: Отводить для тревог определённое время
+      min: Один раз записать тревоги
+      mid: Ежедневные 15 минут на тревоги
+      max: Тревоги редко мешают днём
+    es:
+      title: Limitar las preocupaciones a un momento fijo
+      min: Escribir las preocupaciones una vez
+      mid: 15 minutos al día para preocuparme
+      max: Las preocupaciones apenas invaden el día
+  actions:
+  - id: calm.worry-time.worry-list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write down everything on your mind
+      ru:
+        summary: Записать всё, что вас беспокоит
+      es:
+        summary: Escribir todo lo que te preocupa
+  - id: calm.worry-time.sort-worries
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Mark which worries you can act on
+      ru:
+        summary: Отметить тревоги, с которыми можно что-то сделать
+      es:
+        summary: Marcar las preocupaciones sobre las que puedes actuar
+  - id: calm.worry-time.worry-slot
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Keep worries for one 15-minute slot
+      ru:
+        summary: Оставлять тревоги на один 15-минутный отрезок
+      es:
+        summary: Dejar las preocupaciones para un rato de 15 minutos
+  - id: calm.worry-time.one-step
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Take one small step on a worry you can act on
+      ru:
+        summary: Сделать маленький шаг по решаемой проблеме
+      es:
+        summary: Dar un pequeño paso sobre algo que puedes resolver
+  - id: calm.worry-time.talk-professional
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: If worry stays high for weeks, talk to a doctor or counsellor
+      ru:
+        summary: Если тревога держится неделями, обратиться к врачу или психологу
+      es:
+        summary: Si la preocupación dura semanas, hablar con un médico o psicólogo
+- id: calm.calm-sleep
+  value_keys:
+  - calm
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Wind down calmly before sleep
+      min: Screens off 15 minutes before bed
+      mid: A 30-minute wind-down routine
+      max: Same calm routine every night
+    ru:
+      title: Спокойно готовиться ко сну
+      min: Экраны выключены за 15 минут до сна
+      mid: 30-минутный ритуал перед сном
+      max: Одинаковый спокойный ритуал каждую ночь
+    es:
+      title: Prepararme con calma para dormir
+      min: Pantallas apagadas 15 minutos antes de dormir
+      mid: Una rutina de 30 minutos antes de dormir
+      max: La misma rutina tranquila cada noche
+  actions:
+  - id: calm.calm-sleep.dim-lights
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Dim the lights an hour before bed
+      ru:
+        summary: Приглушить свет за час до сна
+      es:
+        summary: Bajar la luz una hora antes de dormir
+  - id: calm.calm-sleep.screens-off
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Turn screens off 15 minutes before bed
+      ru:
+        summary: Выключать экраны за 15 минут до сна
+      es:
+        summary: Apagar las pantallas 15 minutos antes de dormir
+  - id: calm.calm-sleep.read-paper
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read a paper book in bed
+      ru:
+        summary: Читать бумажную книгу в постели
+      es:
+        summary: Leer un libro de papel en la cama
+  - id: calm.calm-sleep.warm-shower
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Take a warm shower in the evening
+      ru:
+        summary: Принимать тёплый душ вечером
+      es:
+        summary: Darte una ducha templada por la noche
+  - id: calm.calm-sleep.same-time
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Go to bed at the same time every night
+      ru:
+        summary: Ложиться в одно и то же время
+      es:
+        summary: Acostarte a la misma hora cada noche
+- id: calm.calm-planning
+  value_keys:
+  - calm
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Plan ahead so days feel less hectic
+      min: Plan tomorrow the night before
+      mid: A weekly plan every Sunday
+      max: Buffers between all appointments
+    ru:
+      title: Планировать заранее, чтобы дни были спокойнее
+      min: Планировать завтрашний день с вечера
+      mid: Недельный план каждое воскресенье
+      max: Запас времени между всеми делами
+    es:
+      title: Planificar para que los días sean menos agitados
+      min: Planificar mañana la noche anterior
+      mid: Un plan semanal cada domingo
+      max: Margen entre todas las citas
+  actions:
+  - id: calm.calm-planning.top-three
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write tomorrow's three most important tasks
+      ru:
+        summary: Записать три главных дела на завтра
+      es:
+        summary: Escribir las tres tareas más importantes de mañana
+  - id: calm.calm-planning.calendar-check
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check tomorrow's calendar before bed
+      ru:
+        summary: Проверить календарь на завтра перед сном
+      es:
+        summary: Revisar la agenda de mañana antes de dormir
+  - id: calm.calm-planning.sunday-plan
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan the week on Sunday
+      ru:
+        summary: Планировать неделю в воскресенье
+      es:
+        summary: Planificar la semana el domingo
+  - id: calm.calm-planning.say-no
+    target_level: mid
+    i18n:
+      en:
+        summary: Decline one request that would overload your week
+      ru:
+        summary: Отказаться от одной просьбы, которая перегрузит неделю
+      es:
+        summary: Rechazar una petición que sobrecargaría tu semana
+  - id: calm.calm-planning.add-buffers
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Leave 15 minutes between appointments
+      ru:
+        summary: Оставлять 15 минут между встречами
+      es:
+        summary: Dejar 15 minutos entre citas

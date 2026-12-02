@@ -1,5 +1,5 @@
 # Value template: Comfort (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: comfort
   category: health
@@ -29,4 +29,768 @@ value:
       - seguridad
       - hogar
       - confort
-goals: []
+goals:
+- id: comfort.cosy-home
+  value_keys:
+  - comfort
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make my home feel cosy
+      min: One room feels cosy
+      mid: The main rooms feel cosy
+      max: A home I love coming back to
+    ru:
+      title: Сделать дом уютным
+      min: Одна комната уютная
+      mid: Основные комнаты уютные
+      max: Дом, куда приятно возвращаться
+    es:
+      title: Hacer que mi casa sea acogedora
+      min: Una habitación acogedora
+      mid: Las habitaciones principales acogedoras
+      max: Una casa a la que me encanta volver
+  actions:
+  - id: comfort.cosy-home.pick-room
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose the room you use most
+      ru:
+        summary: Выбрать комнату, где вы бываете чаще всего
+      es:
+        summary: Elegir la habitación que más usas
+  - id: comfort.cosy-home.soft-light
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Add a warm lamp
+      ru:
+        summary: Добавить тёплую лампу
+      es:
+        summary: Añadir una lámpara de luz cálida
+  - id: comfort.cosy-home.textiles
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Add a throw or cushions
+      ru:
+        summary: Добавить плед или подушки
+      es:
+        summary: Añadir una manta o cojines
+  - id: comfort.cosy-home.declutter
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Clear one cluttered spot
+      ru:
+        summary: Разобрать одно захламлённое место
+      es:
+        summary: Despejar un rincón desordenado
+  - id: comfort.cosy-home.personal-touch
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Put up photos or things you love
+      ru:
+        summary: Разместить фото или любимые вещи
+      es:
+        summary: Poner fotos o cosas que te gustan
+- id: comfort.good-sleep-setup
+  value_keys:
+  - comfort
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - health
+  i18n:
+    en:
+      title: Make my bed and bedroom comfortable
+      min: Fresh bedding every week
+      mid: A dark, quiet, cool room
+      max: A bed that supports me well
+    ru:
+      title: Сделать кровать и спальню удобными
+      min: Свежее бельё каждую неделю
+      mid: Тёмная, тихая, прохладная комната
+      max: Кровать, которая хорошо поддерживает
+    es:
+      title: Hacer cómoda mi cama y mi dormitorio
+      min: Ropa de cama limpia cada semana
+      mid: Un cuarto oscuro, silencioso y fresco
+      max: Una cama que me sostiene bien
+  actions:
+  - id: comfort.good-sleep-setup.change-sheets
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Change the bedding
+      ru:
+        summary: Сменить постельное бельё
+      es:
+        summary: Cambiar la ropa de cama
+  - id: comfort.good-sleep-setup.air-room
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Air the bedroom
+      ru:
+        summary: Проветрить спальню
+      es:
+        summary: Ventilar el dormitorio
+  - id: comfort.good-sleep-setup.block-light
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Block outside light with curtains or a mask
+      ru:
+        summary: Закрыть свет шторами или маской
+      es:
+        summary: Tapar la luz con cortinas o un antifaz
+  - id: comfort.good-sleep-setup.remove-screens
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Move screens out of the bedroom
+      ru:
+        summary: Убрать экраны из спальни
+      es:
+        summary: Sacar las pantallas del dormitorio
+  - id: comfort.good-sleep-setup.check-pillow
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Check whether your pillow and mattress still suit you
+      ru:
+        summary: Проверить, подходят ли ещё подушка и матрас
+      es:
+        summary: Comprobar si tu almohada y colchón aún te van bien
+- id: comfort.comfort-food
+  value_keys:
+  - comfort
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Enjoy nourishing comfort food
+      min: One home-cooked comfort meal a week
+      mid: Three a week
+      max: A list of healthy favourites I cook often
+    ru:
+      title: Радоваться полезной домашней еде
+      min: Одно уютное домашнее блюдо в неделю
+      mid: Три в неделю
+      max: Список любимых полезных блюд, которые я часто готовлю
+    es:
+      title: Disfrutar de comida casera reconfortante
+      min: Un plato casero reconfortante por semana
+      mid: Tres por semana
+      max: Una lista de platos sanos favoritos que cocino a menudo
+  actions:
+  - id: comfort.comfort-food.list-favourites
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List dishes that make you feel at home
+      ru:
+        summary: Перечислить блюда, с которыми чувствуешь себя как дома
+      es:
+        summary: Anotar los platos que te hacen sentir en casa
+  - id: comfort.comfort-food.cook-one
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Cook one of them this week
+      ru:
+        summary: Приготовить одно из них на этой неделе
+      es:
+        summary: Cocinar uno de ellos esta semana
+  - id: comfort.comfort-food.healthier-version
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a lighter version of a favourite dish
+      ru:
+        summary: Найти более лёгкий вариант любимого блюда
+      es:
+        summary: Buscar una versión más ligera de un plato favorito
+  - id: comfort.comfort-food.batch-cook
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Cook a batch to freeze for busy days
+      ru:
+        summary: Приготовить впрок и заморозить на загруженные дни
+      es:
+        summary: Cocinar de más y congelar para días ocupados
+  - id: comfort.comfort-food.share-meal
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Share a comfort meal with someone
+      ru:
+        summary: Разделить уютный ужин с кем-то
+      es:
+        summary: Compartir una comida reconfortante con alguien
+- id: comfort.self-soothing
+  value_keys:
+  - comfort
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Have ways to comfort myself on hard days
+      min: Know two things that help
+      mid: A written comfort list
+      max: Use it whenever I need it
+    ru:
+      title: Иметь способы поддержать себя в трудные дни
+      min: Знать две вещи, которые помогают
+      mid: Записанный список утешений
+      max: Пользоваться им, когда нужно
+    es:
+      title: Tener formas de consolarme en los días difíciles
+      min: Saber dos cosas que me ayudan
+      mid: Una lista de consuelos escrita
+      max: Usarla siempre que la necesite
+  actions:
+  - id: comfort.self-soothing.list-helpers
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write down five small things that comfort you
+      ru:
+        summary: Записать пять мелочей, которые вас утешают
+      es:
+        summary: Escribir cinco pequeñas cosas que te reconfortan
+  - id: comfort.self-soothing.comfort-box
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Put a few of them in a box or folder
+      ru:
+        summary: Сложить некоторые из них в коробку или папку
+      es:
+        summary: Guardar algunas en una caja o carpeta
+  - id: comfort.self-soothing.warm-drink
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Make a warm drink and sit for ten minutes
+      ru:
+        summary: Сделать тёплый напиток и посидеть десять минут
+      es:
+        summary: Prepararte algo caliente y sentarte diez minutos
+  - id: comfort.self-soothing.call-friend
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Call someone who makes you feel safe
+      ru:
+        summary: Позвонить человеку, рядом с которым спокойно
+      es:
+        summary: Llamar a alguien que te hace sentir seguro
+  - id: comfort.self-soothing.seek-support
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: If hard days pile up, reach out to a doctor or helpline
+      ru:
+        summary: Если трудных дней всё больше, обратиться к врачу или на линию поддержки
+      es:
+        summary: Si los días difíciles se acumulan, contactar con un médico o una línea de ayuda
+- id: comfort.comfy-clothes
+  value_keys:
+  - comfort
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Wear clothes that feel good
+      min: Sort out clothes that pinch
+      mid: A comfortable everyday outfit
+      max: A wardrobe I enjoy wearing
+    ru:
+      title: Носить одежду, в которой хорошо
+      min: Убрать неудобную одежду
+      mid: Удобный повседневный комплект
+      max: Гардероб, который приятно носить
+    es:
+      title: Llevar ropa con la que me siento bien
+      min: Apartar la ropa que aprieta
+      mid: Un conjunto cómodo para cada día
+      max: Un armario que disfruto ponerme
+  actions:
+  - id: comfort.comfy-clothes.try-on
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Try on clothes and set aside what feels bad
+      ru:
+        summary: Перемерить одежду и отложить неудобное
+      es:
+        summary: Probarte la ropa y apartar lo incómodo
+  - id: comfort.comfy-clothes.donate
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Donate what you no longer wear
+      ru:
+        summary: Отдать то, что больше не носите
+      es:
+        summary: Donar lo que ya no te pones
+  - id: comfort.comfy-clothes.one-outfit
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Put together one outfit that is comfy and smart
+      ru:
+        summary: Собрать один удобный и аккуратный комплект
+      es:
+        summary: Montar un conjunto cómodo y arreglado
+  - id: comfort.comfy-clothes.shoes-check
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Check your everyday shoes for support
+      ru:
+        summary: Проверить, хорошо ли поддерживает ногу повседневная обувь
+      es:
+        summary: Revisar si tu calzado diario sujeta bien
+  - id: comfort.comfy-clothes.replace-one
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Replace one uncomfortable item
+      ru:
+        summary: Заменить одну неудобную вещь
+      es:
+        summary: Sustituir una prenda incómoda
+- id: comfort.warm-rituals
+  value_keys:
+  - comfort
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Build small comforting rituals into my week
+      min: One ritual a week
+      mid: A daily small ritual
+      max: Rituals for mornings and evenings
+    ru:
+      title: Добавить в неделю маленькие уютные ритуалы
+      min: Один ритуал в неделю
+      mid: Маленький ритуал каждый день
+      max: Ритуалы утром и вечером
+    es:
+      title: Incluir pequeños rituales reconfortantes en mi semana
+      min: Un ritual por semana
+      mid: Un pequeño ritual cada día
+      max: Rituales por la mañana y por la noche
+  actions:
+  - id: comfort.warm-rituals.choose-ritual
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: 'Pick a ritual: a bath, a candle, a favourite song'
+      ru:
+        summary: 'Выбрать ритуал: ванна, свеча, любимая песня'
+      es:
+        summary: 'Elegir un ritual: un baño, una vela, una canción favorita'
+  - id: comfort.warm-rituals.weekly-bath
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a long bath or shower with no rush
+      ru:
+        summary: Принять ванну или душ без спешки
+      es:
+        summary: Darte un baño o ducha largos sin prisa
+  - id: comfort.warm-rituals.tea-ritual
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Make your favourite tea and drink it slowly
+      ru:
+        summary: Заварить любимый чай и выпить его не спеша
+      es:
+        summary: Prepararte tu té favorito y tomarlo despacio
+  - id: comfort.warm-rituals.evening-music
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Listen to calming music in the evening
+      ru:
+        summary: Слушать вечером спокойную музыку
+      es:
+        summary: Escuchar música tranquila por la noche
+  - id: comfort.warm-rituals.morning-ritual
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Add a small pleasant ritual to your morning
+      ru:
+        summary: Добавить приятный ритуал в утро
+      es:
+        summary: Añadir un pequeño ritual agradable a tu mañana
+- id: comfort.ergonomic-desk
+  value_keys:
+  - comfort
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Make my workspace comfortable
+      min: Screen at eye level
+      mid: Chair and desk adjusted
+      max: A setup with no aches by evening
+    ru:
+      title: Сделать рабочее место удобным
+      min: Экран на уровне глаз
+      mid: Стул и стол настроены
+      max: Рабочее место, после которого ничего не болит
+    es:
+      title: Hacer cómodo mi espacio de trabajo
+      min: Pantalla a la altura de los ojos
+      mid: Silla y mesa ajustadas
+      max: Un puesto sin molestias al final del día
+  actions:
+  - id: comfort.ergonomic-desk.raise-screen
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Raise the screen to eye level
+      ru:
+        summary: Поднять экран до уровня глаз
+      es:
+        summary: Subir la pantalla a la altura de los ojos
+  - id: comfort.ergonomic-desk.adjust-chair
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Adjust the chair so feet rest flat
+      ru:
+        summary: Настроить стул так, чтобы стопы стояли ровно
+      es:
+        summary: Ajustar la silla para apoyar bien los pies
+  - id: comfort.ergonomic-desk.light-check
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Place the desk so light doesn't glare on the screen
+      ru:
+        summary: Поставить стол так, чтобы свет не бликовал на экране
+      es:
+        summary: Colocar la mesa para que la luz no se refleje en la pantalla
+  - id: comfort.ergonomic-desk.stretch-breaks
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Stand and stretch every hour
+      ru:
+        summary: Каждый час вставать и потягиваться
+      es:
+        summary: Levantarte y estirarte cada hora
+  - id: comfort.ergonomic-desk.pain-check
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: See a doctor or physio about lasting aches
+      ru:
+        summary: Обратиться к врачу или физиотерапевту при постоянной боли
+      es:
+        summary: Consultar a un médico o fisio por molestias persistentes
+- id: comfort.accept-help
+  value_keys:
+  - comfort
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Let others comfort and help me
+      min: Say yes to one offer of help
+      mid: Ask for help when I need it
+      max: Share hard feelings with someone close
+    ru:
+      title: Позволять другим поддерживать и помогать мне
+      min: Принять одно предложение помощи
+      mid: Просить о помощи, когда нужно
+      max: Делиться трудными чувствами с близким
+    es:
+      title: Dejar que otros me consuelen y ayuden
+      min: Aceptar una oferta de ayuda
+      mid: Pedir ayuda cuando la necesito
+      max: Compartir sentimientos difíciles con alguien cercano
+  actions:
+  - id: comfort.accept-help.say-yes
+    target_level: min
+    i18n:
+      en:
+        summary: Accept the next offer of help
+      ru:
+        summary: Принять следующее предложение помощи
+      es:
+        summary: Aceptar la próxima oferta de ayuda
+  - id: comfort.accept-help.list-people
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List three people you could ask for support
+      ru:
+        summary: Перечислить трёх людей, к кому можно обратиться
+      es:
+        summary: Anotar tres personas a las que pedir apoyo
+  - id: comfort.accept-help.ask-small
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask for help with one small task
+      ru:
+        summary: Попросить помощи с одним небольшим делом
+      es:
+        summary: Pedir ayuda con una tarea pequeña
+  - id: comfort.accept-help.share-day
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Tell someone how your week really went
+      ru:
+        summary: Рассказать кому-то, как на самом деле прошла неделя
+      es:
+        summary: Contar a alguien cómo fue de verdad tu semana
+  - id: comfort.accept-help.say-thanks
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Thank someone for the comfort they gave you
+      ru:
+        summary: Поблагодарить человека за поддержку
+      es:
+        summary: Agradecer a alguien el consuelo que te dio
+- id: comfort.gentle-movement
+  value_keys:
+  - comfort
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Move gently to feel good in my body
+      min: Stretch twice a week
+      mid: Gentle movement most days
+      max: A daily gentle routine
+    ru:
+      title: Мягко двигаться, чтобы хорошо себя чувствовать
+      min: Растяжка дважды в неделю
+      mid: Мягкое движение почти каждый день
+      max: Ежедневная мягкая практика
+    es:
+      title: Moverme con suavidad para sentirme bien
+      min: Estirar dos veces por semana
+      mid: Movimiento suave casi todos los días
+      max: Una rutina suave cada día
+  actions:
+  - id: comfort.gentle-movement.stretch-video
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Follow a gentle stretching video
+      ru:
+        summary: Сделать мягкую растяжку по видео
+      es:
+        summary: Seguir un vídeo de estiramientos suaves
+  - id: comfort.gentle-movement.walk-slow
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Take an easy walk
+      ru:
+        summary: Неспешно прогуляться
+      es:
+        summary: Dar un paseo tranquilo
+  - id: comfort.gentle-movement.gentle-yoga
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Try a gentle yoga class
+      ru:
+        summary: Сходить на мягкую йогу
+      es:
+        summary: Probar una clase de yoga suave
+  - id: comfort.gentle-movement.morning-stretch
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Stretch for ten minutes after waking
+      ru:
+        summary: Потягиваться десять минут после пробуждения
+      es:
+        summary: Estirarte diez minutos al despertar
+  - id: comfort.gentle-movement.check-doctor
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask a doctor which movement suits you if you have pain
+      ru:
+        summary: При боли спросить врача, какая нагрузка вам подходит
+      es:
+        summary: Si tienes dolor, preguntar al médico qué movimiento te conviene
+- id: comfort.simple-pleasures
+  value_keys:
+  - comfort
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Notice and enjoy simple comforts
+      min: Once a week
+      mid: A few times a week
+      max: Every day
+    ru:
+      title: Замечать простые радости и наслаждаться ими
+      min: Раз в неделю
+      mid: Несколько раз в неделю
+      max: Каждый день
+    es:
+      title: Notar y disfrutar los pequeños placeres
+      min: Una vez por semana
+      mid: Varias veces por semana
+      max: Cada día
+  actions:
+  - id: comfort.simple-pleasures.note-pleasure
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down one simple pleasure from your week
+      ru:
+        summary: Записать одну простую радость недели
+      es:
+        summary: Anotar un pequeño placer de la semana
+  - id: comfort.simple-pleasures.savour-meal
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Eat one meal slowly, without screens
+      ru:
+        summary: Съесть одно блюдо медленно, без экранов
+      es:
+        summary: Comer una comida despacio y sin pantallas
+  - id: comfort.simple-pleasures.sunlight
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Sit in the sun or daylight for ten minutes
+      ru:
+        summary: Посидеть десять минут на солнце или у окна
+      es:
+        summary: Sentarte al sol o con luz natural diez minutos
+  - id: comfort.simple-pleasures.favourite-thing
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do one small thing you love just for you
+      ru:
+        summary: Сделать одну любимую мелочь только для себя
+      es:
+        summary: Hacer algo pequeño que te encanta solo para ti
+  - id: comfort.simple-pleasures.daily-three
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Name three good moments before sleep
+      ru:
+        summary: Назвать три хороших момента перед сном
+      es:
+        summary: Nombrar tres buenos momentos antes de dormir

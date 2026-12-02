@@ -1,5 +1,5 @@
 # Value template: Self-control (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: self-control
   category: health
@@ -29,4 +29,756 @@ value:
       - fuerza de voluntad
       - hábitos
       - contención
-goals: []
+goals:
+- id: self-control.mindful-spending
+  value_keys:
+  - self-control
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  - finance-safety
+  i18n:
+    en:
+      title: Stop impulse buying
+      min: Wait a day before buying
+      mid: No impulse buys for a month
+      max: Every purchase planned
+    ru:
+      title: Перестать покупать импульсивно
+      min: Ждать день перед покупкой
+      mid: Ни одной импульсивной покупки за месяц
+      max: Все покупки запланированы
+    es:
+      title: Dejar las compras impulsivas
+      min: Esperar un día antes de comprar
+      mid: Ninguna compra impulsiva en un mes
+      max: Todas las compras planificadas
+  actions:
+  - id: self-control.mindful-spending.unsubscribe
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Unsubscribe from shop newsletters
+      ru:
+        summary: Отписаться от рассылок магазинов
+      es:
+        summary: Darte de baja de los boletines de tiendas
+  - id: self-control.mindful-spending.wishlist
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Put wants on a wishlist instead of buying
+      ru:
+        summary: Записывать желания в список вместо покупки
+      es:
+        summary: Apuntar los caprichos en una lista en vez de comprar
+  - id: self-control.mindful-spending.remove-cards
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Remove saved cards from shopping sites
+      ru:
+        summary: Удалить сохранённые карты с сайтов магазинов
+      es:
+        summary: Borrar las tarjetas guardadas de las tiendas online
+  - id: self-control.mindful-spending.wait-rule
+    target_level: mid
+    i18n:
+      en:
+        summary: Wait 48 hours before any non-essential buy
+      ru:
+        summary: Ждать 48 часов перед необязательной покупкой
+      es:
+        summary: Esperar 48 horas antes de comprar algo no esencial
+  - id: self-control.mindful-spending.monthly-review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review purchases and spot impulse ones
+      ru:
+        summary: Пересмотреть покупки и найти импульсивные
+      es:
+        summary: Revisar las compras y detectar las impulsivas
+- id: self-control.phone-control
+  value_keys:
+  - self-control
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Use my phone on purpose, not by habit
+      min: Know my daily screen time
+      mid: Cut it by a quarter
+      max: Under two hours of leisure use a day
+    ru:
+      title: Пользоваться телефоном осознанно, а не по привычке
+      min: Знать своё ежедневное экранное время
+      mid: Сократить его на четверть
+      max: Меньше двух часов развлечений в день
+    es:
+      title: Usar el móvil con intención y no por costumbre
+      min: Saber mi tiempo diario de pantalla
+      mid: Reducirlo una cuarta parte
+      max: Menos de dos horas de ocio al día
+  actions:
+  - id: self-control.phone-control.check-stats
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check your screen time statistics
+      ru:
+        summary: Посмотреть статистику экранного времени
+      es:
+        summary: Mirar tus estadísticas de tiempo de pantalla
+  - id: self-control.phone-control.move-apps
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Move tempting apps off the home screen
+      ru:
+        summary: Убрать соблазнительные приложения с главного экрана
+      es:
+        summary: Quitar las apps tentadoras de la pantalla de inicio
+  - id: self-control.phone-control.app-limits
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Set daily limits on two apps
+      ru:
+        summary: Поставить дневные лимиты на два приложения
+      es:
+        summary: Poner límites diarios a dos apps
+  - id: self-control.phone-control.grey-mode
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Try greyscale mode for a week
+      ru:
+        summary: Неделю пожить в чёрно-белом режиме
+      es:
+        summary: Probar el modo escala de grises una semana
+  - id: self-control.phone-control.phone-free-meals
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep phones away during meals
+      ru:
+        summary: Убирать телефоны во время еды
+      es:
+        summary: Dejar los móviles lejos durante las comidas
+- id: self-control.healthy-snacking
+  value_keys:
+  - self-control
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Snack less on sweets
+      min: Notice when and why I snack
+      mid: Sweets only a few times a week
+      max: Fruit or nuts as my usual snack
+    ru:
+      title: Реже перекусывать сладким
+      min: Замечать, когда и почему перекусываю
+      mid: Сладкое только несколько раз в неделю
+      max: Фрукты или орехи как обычный перекус
+    es:
+      title: Picar menos dulces
+      min: Notar cuándo y por qué pico
+      mid: Dulces solo algunas veces por semana
+      max: Fruta o frutos secos como picoteo habitual
+  actions:
+  - id: self-control.healthy-snacking.snack-log
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note what you snacked on and how you felt
+      ru:
+        summary: Записывать перекусы и настроение
+      es:
+        summary: Anotar lo que picas y cómo te sentías
+  - id: self-control.healthy-snacking.out-of-sight
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Keep sweets out of sight
+      ru:
+        summary: Убрать сладости с глаз
+      es:
+        summary: Guardar los dulces fuera de la vista
+  - id: self-control.healthy-snacking.prep-snacks
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Prepare healthy snacks for the week
+      ru:
+        summary: Подготовить полезные перекусы на неделю
+      es:
+        summary: Preparar picoteo sano para la semana
+  - id: self-control.healthy-snacking.water-first
+    target_level: mid
+    i18n:
+      en:
+        summary: Drink a glass of water before a snack
+      ru:
+        summary: Выпить стакан воды перед перекусом
+      es:
+        summary: Beber un vaso de agua antes de picar
+  - id: self-control.healthy-snacking.treat-day
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Pick set days for treats
+      ru:
+        summary: Выбрать определённые дни для сладкого
+      es:
+        summary: Elegir días fijos para los caprichos
+- id: self-control.anger-management
+  value_keys:
+  - self-control
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  - health
+  i18n:
+    en:
+      title: Handle anger in healthy ways
+      min: Notice early signs of anger
+      mid: Use a calming step every time
+      max: No outbursts for a month
+    ru:
+      title: Справляться с гневом здоровыми способами
+      min: Замечать ранние признаки гнева
+      mid: Каждый раз использовать способ успокоиться
+      max: Ни одной вспышки за месяц
+    es:
+      title: Manejar el enfado de forma sana
+      min: Notar las primeras señales de enfado
+      mid: Usar un paso para calmarme cada vez
+      max: Ningún arrebato en un mes
+  actions:
+  - id: self-control.anger-management.triggers
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List what usually makes you angry
+      ru:
+        summary: Перечислить, что обычно вызывает гнев
+      es:
+        summary: Anotar qué suele enfadarte
+  - id: self-control.anger-management.time-out
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Take a short time-out when anger rises
+      ru:
+        summary: Брать короткий перерыв, когда закипает гнев
+      es:
+        summary: Hacer una pausa breve cuando sube el enfado
+  - id: self-control.anger-management.exercise-outlet
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Use exercise to release tension
+      ru:
+        summary: Снимать напряжение физической нагрузкой
+      es:
+        summary: Liberar tensión con ejercicio
+  - id: self-control.anger-management.i-statements
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Say 'I feel' instead of blaming
+      ru:
+        summary: Говорить «я чувствую» вместо обвинений
+      es:
+        summary: Decir «me siento» en lugar de culpar
+  - id: self-control.anger-management.seek-help
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: If anger hurts relationships, talk to a counsellor
+      ru:
+        summary: Если гнев вредит отношениям, обратиться к психологу
+      es:
+        summary: Si el enfado daña tus relaciones, hablar con un psicólogo
+- id: self-control.focus-blocks
+  value_keys:
+  - self-control
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Resist distractions while working
+      min: One focus block a day
+      mid: Three blocks a day
+      max: Deep work every morning
+    ru:
+      title: Не поддаваться отвлечениям во время работы
+      min: Один блок концентрации в день
+      mid: Три блока в день
+      max: Глубокая работа каждое утро
+    es:
+      title: Resistir las distracciones al trabajar
+      min: Un bloque de concentración al día
+      mid: Tres bloques al día
+      max: Trabajo profundo cada mañana
+  actions:
+  - id: self-control.focus-blocks.one-block
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 25
+    i18n:
+      en:
+        summary: Work 25 minutes on one task, notifications off
+      ru:
+        summary: Поработать 25 минут над одной задачей без уведомлений
+      es:
+        summary: Trabajar 25 minutos en una tarea sin notificaciones
+  - id: self-control.focus-blocks.close-tabs
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Close tabs you don't need
+      ru:
+        summary: Закрыть ненужные вкладки
+      es:
+        summary: Cerrar las pestañas que no necesitas
+  - id: self-control.focus-blocks.blocker
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Install a site blocker for work hours
+      ru:
+        summary: Установить блокировщик сайтов на рабочее время
+      es:
+        summary: Instalar un bloqueador de webs en horario de trabajo
+  - id: self-control.focus-blocks.three-blocks
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 75
+    i18n:
+      en:
+        summary: Do three focus blocks
+      ru:
+        summary: Сделать три блока концентрации
+      es:
+        summary: Hacer tres bloques de concentración
+  - id: self-control.focus-blocks.morning-deep
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Start each morning with 90 minutes of deep work
+      ru:
+        summary: Начинать утро с 90 минут глубокой работы
+      es:
+        summary: Empezar cada mañana con 90 minutos de trabajo profundo
+- id: self-control.drink-less
+  value_keys:
+  - self-control
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Drink less alcohol
+      min: Know how much I drink
+      mid: Several alcohol-free days a week
+      max: Within health guidelines
+    ru:
+      title: Пить меньше алкоголя
+      min: Знать, сколько я пью
+      mid: Несколько дней в неделю без алкоголя
+      max: В пределах рекомендаций врачей
+    es:
+      title: Beber menos alcohol
+      min: Saber cuánto bebo
+      mid: Varios días a la semana sin alcohol
+      max: Dentro de las recomendaciones de salud
+  actions:
+  - id: self-control.drink-less.track-drinks
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note every drink
+      ru:
+        summary: Записывать каждую порцию
+      es:
+        summary: Anotar cada bebida
+  - id: self-control.drink-less.alcohol-free-days
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Pick alcohol-free days for the week
+      ru:
+        summary: Выбрать дни без алкоголя на неделю
+      es:
+        summary: Elegir días sin alcohol en la semana
+  - id: self-control.drink-less.alt-drinks
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Find two alcohol-free drinks you enjoy
+      ru:
+        summary: Найти два безалкогольных напитка по вкусу
+      es:
+        summary: Encontrar dos bebidas sin alcohol que te gusten
+  - id: self-control.drink-less.smaller-glass
+    target_level: mid
+    i18n:
+      en:
+        summary: Choose smaller servings
+      ru:
+        summary: Выбирать меньшие порции
+      es:
+        summary: Elegir raciones más pequeñas
+  - id: self-control.drink-less.doctor-talk
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk to a doctor if cutting down is hard
+      ru:
+        summary: Поговорить с врачом, если сократить трудно
+      es:
+        summary: Hablar con un médico si te cuesta reducir
+- id: self-control.keep-promises
+  value_keys:
+  - self-control
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Do what I say I'll do
+      min: Keep one small promise to myself a day
+      mid: Keep most daily plans
+      max: A month of kept commitments
+    ru:
+      title: Делать то, что обещал себе
+      min: Выполнять одно маленькое обещание себе в день
+      mid: Выполнять большинство планов на день
+      max: Месяц выполненных обязательств
+    es:
+      title: Hacer lo que digo que haré
+      min: Cumplir una pequeña promesa conmigo cada día
+      mid: Cumplir la mayoría de los planes del día
+      max: Un mes de compromisos cumplidos
+  actions:
+  - id: self-control.keep-promises.one-promise
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Set one small promise for today
+      ru:
+        summary: Дать себе одно маленькое обещание на сегодня
+      es:
+        summary: Fijar una pequeña promesa para hoy
+  - id: self-control.keep-promises.tick-off
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Tick it off when done
+      ru:
+        summary: Отметить, когда выполнено
+      es:
+        summary: Marcarla al cumplirla
+  - id: self-control.keep-promises.fewer-plans
+    target_level: mid
+    i18n:
+      en:
+        summary: Plan fewer things so you can keep them
+      ru:
+        summary: Планировать меньше, чтобы успевать
+      es:
+        summary: Planear menos cosas para poder cumplirlas
+  - id: self-control.keep-promises.evening-check
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check in the evening what you kept
+      ru:
+        summary: Вечером проверить, что выполнено
+      es:
+        summary: Revisar por la noche lo que cumpliste
+  - id: self-control.keep-promises.streak
+    target_level: max
+    i18n:
+      en:
+        summary: Keep a 30-day streak
+      ru:
+        summary: Продержать серию 30 дней
+      es:
+        summary: Mantener una racha de 30 días
+- id: self-control.delay-gratification
+  value_keys:
+  - self-control
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Choose long-term rewards over quick ones
+      min: Notice one tempting choice a day
+      mid: Choose the long-term option often
+      max: It becomes my default
+    ru:
+      title: Выбирать долгосрочную пользу вместо быстрой
+      min: Замечать один соблазн в день
+      mid: Часто выбирать долгосрочный вариант
+      max: Это становится привычкой
+    es:
+      title: Elegir la recompensa a largo plazo frente a la rápida
+      min: Notar una elección tentadora al día
+      mid: Elegir a menudo la opción a largo plazo
+      max: Que sea mi opción por defecto
+  actions:
+  - id: self-control.delay-gratification.name-goal
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write the long-term goal you want to protect
+      ru:
+        summary: Записать долгосрочную цель, которую хотите беречь
+      es:
+        summary: Escribir la meta a largo plazo que quieres proteger
+  - id: self-control.delay-gratification.if-then
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write an if–then plan for one temptation
+      ru:
+        summary: Составить план «если — то» для одного соблазна
+      es:
+        summary: Escribir un plan «si pasa esto, haré aquello» para una tentación
+  - id: self-control.delay-gratification.ten-minute-rule
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Wait ten minutes before giving in
+      ru:
+        summary: Подождать десять минут, прежде чем поддаться
+      es:
+        summary: Esperar diez minutos antes de ceder
+  - id: self-control.delay-gratification.reward-later
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Save a treat for after a task is done
+      ru:
+        summary: Оставить награду на после выполнения дела
+      es:
+        summary: Guardar un capricho para después de terminar una tarea
+  - id: self-control.delay-gratification.weekly-reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note one time you chose the long-term option
+      ru:
+        summary: Записать случай, когда выбрали долгосрочное
+      es:
+        summary: Anotar una vez en que elegiste lo de largo plazo
+- id: self-control.sleep-on-time
+  value_keys:
+  - self-control
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Go to bed on time instead of staying up
+      min: A set bedtime on weeknights
+      mid: Kept five nights a week
+      max: Kept every night
+    ru:
+      title: Ложиться вовремя, а не засиживаться
+      min: Определённое время отбоя в будни
+      mid: Соблюдать пять ночей в неделю
+      max: Соблюдать каждую ночь
+    es:
+      title: Acostarme a tiempo en lugar de trasnochar
+      min: Una hora fija de dormir entre semana
+      mid: Cumplirla cinco noches por semana
+      max: Cumplirla cada noche
+  actions:
+  - id: self-control.sleep-on-time.set-bedtime
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Choose a bedtime that gives you enough sleep
+      ru:
+        summary: Выбрать время отбоя, при котором хватает сна
+      es:
+        summary: Elegir una hora que te deje dormir lo suficiente
+  - id: self-control.sleep-on-time.alarm-bed
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Set an alarm to start getting ready for bed
+      ru:
+        summary: Поставить будильник на подготовку ко сну
+      es:
+        summary: Poner una alarma para empezar a prepararte para dormir
+  - id: self-control.sleep-on-time.no-next-episode
+    target_level: mid
+    i18n:
+      en:
+        summary: Stop after one episode
+      ru:
+        summary: Останавливаться после одной серии
+      es:
+        summary: Parar después de un episodio
+  - id: self-control.sleep-on-time.wifi-off
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Switch off Wi-Fi or devices at a set time
+      ru:
+        summary: Отключать Wi-Fi или устройства в заданное время
+      es:
+        summary: Apagar el wifi o los aparatos a una hora fija
+  - id: self-control.sleep-on-time.weekend-same
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep the same bedtime at weekends
+      ru:
+        summary: Соблюдать то же время по выходным
+      es:
+        summary: Mantener la misma hora el fin de semana
+- id: self-control.quit-habit
+  value_keys:
+  - self-control
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - health
+  - milestone
+  i18n:
+    en:
+      title: Break one habit I want to quit
+      min: Name the habit and its triggers
+      mid: Cut it by half
+      max: Free of it for three months
+    ru:
+      title: Избавиться от одной вредной привычки
+      min: Назвать привычку и её триггеры
+      mid: Сократить вдвое
+      max: Три месяца без неё
+    es:
+      title: Dejar un hábito que quiero abandonar
+      min: Identificar el hábito y sus desencadenantes
+      mid: Reducirlo a la mitad
+      max: Tres meses sin él
+  actions:
+  - id: self-control.quit-habit.name-habit
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down the habit and why you want to quit
+      ru:
+        summary: Записать привычку и зачем от неё избавиться
+      es:
+        summary: Escribir el hábito y por qué quieres dejarlo
+  - id: self-control.quit-habit.triggers-list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List the situations that trigger it
+      ru:
+        summary: Перечислить ситуации, которые её запускают
+      es:
+        summary: Anotar las situaciones que lo provocan
+  - id: self-control.quit-habit.replacement
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pick a replacement action for each trigger
+      ru:
+        summary: Подобрать замену для каждого триггера
+      es:
+        summary: Elegir una acción alternativa para cada desencadenante
+  - id: self-control.quit-habit.tell-friend
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tell a friend and ask them to check in
+      ru:
+        summary: Рассказать другу и попросить поддержать
+      es:
+        summary: Contárselo a un amigo y pedirle que te pregunte
+  - id: self-control.quit-habit.professional-help
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Ask a doctor about support programmes if it's an addiction
+      ru:
+        summary: Если это зависимость, спросить врача о программах поддержки
+      es:
+        summary: Si es una adicción, preguntar al médico por programas de apoyo
