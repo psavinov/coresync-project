@@ -46,6 +46,7 @@ First run only: `npx playwright install chromium`.
 | `report.spec.js` | report sections, History and Weekly review for a seeded plan |
 | `notifications.spec.js` | new-login alert in the bell, a second login arrives live over SSE (and by email), Mark all read |
 | `live-today.spec.js` | an action added elsewhere with a reminder due in ~1 min appears on an open Today page (SSE, no reload; ≈ 1–2.5 min: it waits for the minute scheduler) |
+| `csp.spec.js` | the enforced CSP + security headers (I-13.02): anonymous pages, the sign-up ALTCHA proof of work and every app page record no `securitypolicyviolation` |
 | `a11y.spec.js` | axe on every route (I-04.22): anonymous pages + log-in/sign-up dialogs, then every app page, the inbox and each settings tab for a seeded user in light and dark |
 | `preferences.spec.js` | dark theme + Spanish apply at once and come back in a fresh browser after login |
 

@@ -1,6 +1,7 @@
 /// <reference types="vitest" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { securityHeaders } from './src/security/headers.js';
 
 // Source files keep the .js extension (CRA convention), so JSX is enabled for .js too.
 const JSX_IN_JS = /src\/.*\.jsx?$/;
@@ -30,11 +31,22 @@ export default defineConfig({
   esbuild: { loader: 'jsx', include: JSX_IN_JS, exclude: [] },
   optimizeDeps: { esbuildOptions: { loader: { '.js': 'jsx' } } },
   server: { port: 3000, strictPort: true },   // the backend's default CORS_ORIGINS is http://localhost:3000
-  preview: { port: 3000, strictPort: true },
+  // `vite preview` (E2E, Lighthouse) sends the same security headers + CSP as the nginx image (I-13.02). The dev
+  // server doesn't: Vite injects inline scripts for hot reload.
+  preview: {
+    port: 3000,
+    strictPort: true,
+    headers: securityHeaders({
+      apiUrl: process.env.REACT_APP_CORESYNC_SERVER,
+      eventsUrl: process.env.REACT_APP_EVENTS_SERVER,
+      enforce: process.env.CSP_ENFORCE !== 'false',
+    }),
+  },
   // Source maps are 'hidden' (no sourceMappingURL in bundles, nginx 404s *.map); the API reads them
   // from SOURCEMAP_DIR to de-minify client errors (I-12.12).
   // The big lazy chunk is the password-strength dictionary (zxcvbn), fetched on the sign-up form only.
-  build: { outDir: 'build', sourcemap: 'hidden', chunkSizeWarningLimit: 700 },
+  // Scripts are never inlined as data: URLs (ALTCHA's worker file would be): the CSP allows workers from 'self' only.
+  build: { outDir: 'build', sourcemap: 'hidden', chunkSizeWarningLimit: 700, assetsInlineLimit: (file) => (file.endsWith('.js') ? false : undefined) },
   test: {
     environment: 'jsdom',
     globals: true,

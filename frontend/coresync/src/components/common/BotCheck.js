@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { apiUrl } from '../../util/api/client';
+import workerUrl from 'altcha/worker?url';
 
 /**
  * Self-hosted, accessible bot check (plans/11 I-13.08): the ALTCHA widget solves a
@@ -13,7 +14,7 @@ export default function BotCheck({ onChange }) {
 
   useEffect(() => {
     let cancelled = false;
-    import('altcha').catch(() => {});      // registers <altcha-widget>
+    import('./altchaWidget').catch(() => {});   // registers <altcha-widget> (CSP-friendly external build)
     const widget = ref.current;
     const handle = (event) => {
       if (cancelled) return;
@@ -32,6 +33,7 @@ export default function BotCheck({ onChange }) {
       <altcha-widget
         ref={ref}
         challengeurl={apiUrl('/auth/challenge')}
+        workerurl={workerUrl}
         auto="onload"
         hidelogo=""
         hidefooter=""

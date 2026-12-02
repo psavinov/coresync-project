@@ -9,7 +9,11 @@ export const BUDGET = {
   cssGzip: 35 * 1024,     // all app CSS, gzip
   fontsPerPage: 120 * 1024, // woff2 a page needs for en/es/ru: Latin (incl. á é ñ ¿) + Cyrillic + Cyrillic-Ext
   initialJsGzip: 250 * 1024, // I-04.26: the entry script and everything it imports statically (lazy chunks excluded)
+  vendorCssGzip: 3 * 1024,  // I-13.02: third-party widget CSS loaded lazily with its widget (ALTCHA on the bot-checked forms)
 };
+// Lazily loaded vendor widget stylesheets, kept out of the app CSS budget (I-13.02: ALTCHA's styles used to be injected
+// by its JS; the CSP-friendly build ships them as a file instead).
+const VENDOR_CSS = /^altchaWidget-.*\.css$/;
 const PAGE_FONT_SUBSETS = ['latin', 'cyrillic', 'cyrillic-ext'];
 
 /** Gzip size of the JS the first page needs: index.html's module scripts and modulepreloads, plus their static
@@ -39,11 +43,14 @@ export function measure(dir) {
   const assets = join(dir, 'assets');
   const files = readdirSync(assets);
   const size = (name) => readFileSync(join(assets, name)).length;
-  const css = files.filter((f) => f.endsWith('.css'));
+  const css = files.filter((f) => f.endsWith('.css') && !VENDOR_CSS.test(f));
+  const vendorCss = files.filter((f) => VENDOR_CSS.test(f));
+  const gz = (list) => list.reduce((sum, f) => sum + gzipSync(readFileSync(join(assets, f)), { level: 9 }).length, 0);
   const fonts = files.filter((f) => /\.(woff2?|ttf|otf|eot)$/.test(f));
   const subset = (f) => (f.match(/^inter-([a-z-]+?)-wght-normal/) || [])[1];
   return {
-    cssGzip: css.reduce((sum, f) => sum + gzipSync(readFileSync(join(assets, f)), { level: 9 }).length, 0),
+    cssGzip: gz(css),
+    vendorCssGzip: gz(vendorCss),
     fontsPerPage: fonts.filter((f) => PAGE_FONT_SUBSETS.includes(subset(f))).reduce((sum, f) => sum + size(f), 0),
     fontsTotal: fonts.reduce((sum, f) => sum + size(f), 0),
     foreignFonts: fonts.filter((f) => !f.startsWith('inter-') || !f.endsWith('.woff2')),
@@ -54,6 +61,7 @@ export function measure(dir) {
 export function check(result, budget = BUDGET) {
   const problems = [];
   if (result.cssGzip > budget.cssGzip) problems.push(`CSS ${kb(result.cssGzip)} gzip > ${kb(budget.cssGzip)}`);
+  if (result.vendorCssGzip > budget.vendorCssGzip) problems.push(`vendor widget CSS ${kb(result.vendorCssGzip)} gzip > ${kb(budget.vendorCssGzip)}`);
   if (result.fontsPerPage > budget.fontsPerPage) problems.push(`fonts per page ${kb(result.fontsPerPage)} > ${kb(budget.fontsPerPage)}`);
   if (result.initialJsGzip > budget.initialJsGzip) problems.push(`initial JS ${kb(result.initialJsGzip)} gzip > ${kb(budget.initialJsGzip)}`);
   if (result.foreignFonts.length) problems.push(`unexpected font files (icon font?): ${result.foreignFonts.join(', ')}`);
@@ -64,7 +72,7 @@ const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const result = measure(resolve(process.argv[2] || 'build'));
-  console.log(`CSS ${kb(result.cssGzip)} gzip (budget ${kb(BUDGET.cssGzip)}) · fonts per page ${kb(result.fontsPerPage)} `
+  console.log(`CSS ${kb(result.cssGzip)} gzip (budget ${kb(BUDGET.cssGzip)}; vendor widgets ${kb(result.vendorCssGzip)}) · fonts per page ${kb(result.fontsPerPage)} `
     + `(budget ${kb(BUDGET.fontsPerPage)}; ${kb(result.fontsTotal)} shipped in total) · initial JS ${kb(result.initialJsGzip)} gzip `
     + `(budget ${kb(BUDGET.initialJsGzip)})`);
   const problems = check(result);

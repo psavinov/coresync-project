@@ -29,6 +29,17 @@ describe('CSS / font budget gate (I-09.24)', () => {
     expect(check(measure(dir)).join()).toMatch(/CSS .* gzip > 35.0 KB/);
   });
 
+  test('lazy vendor widget CSS has its own 3 KB budget, outside the app CSS (I-13.02)', () => {
+    asset('index-a.css', randomBytes(17 * 1024).toString('hex').slice(0, 30 * 1024));
+    asset('altchaWidget-x.css', randomBytes(2 * 1024).toString('hex'));
+    const result = measure(dir);
+    expect(result.vendorCssGzip).toBeGreaterThan(2 * 1024);
+    expect(result.cssGzip).toBeLessThan(BUDGET.cssGzip);
+    expect(check(result)).toEqual([]);
+    asset('altchaWidget-x.css', randomBytes(4 * 1024).toString('hex'));
+    expect(check(measure(dir)).join()).toMatch(/vendor widget CSS .* gzip > 3.0 KB/);
+  });
+
   test('fails when page fonts exceed 120 KB or an icon font sneaks in', () => {
     asset('inter-latin-wght-normal-x.woff2', Buffer.alloc(BUDGET.fontsPerPage));
     asset('inter-cyrillic-wght-normal-x.woff2', Buffer.alloc(1024));
