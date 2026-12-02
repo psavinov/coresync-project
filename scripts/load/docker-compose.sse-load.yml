@@ -16,9 +16,9 @@ services:
     environment:
       DEV_MODE: "true"
       SECRET_KEY: ${SECRET_KEY:-local-dev-secret-key-change-me-0123456789abcdef}
-      MONGO_URI: mongodb://mongo:27017
+      MONGO_URI: mongodb://${MONGO_APP_USERNAME:-coresync}:${MONGO_APP_PASSWORD:-local-mongo-app-change-me}@mongo:27017/?authSource=admin   # B-028
       DATABASE_NAME: ${DATABASE_NAME:-coresync}
-      REDIS_URL: redis://redis:6379/0
+      REDIS_URL: redis://:${REDIS_PASSWORD:-local-redis-change-me}@redis:6379/0
     volumes: ["./scripts/load:/load"]
     ulimits:
       nofile: {soft: 65536, hard: 65536}

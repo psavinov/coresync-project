@@ -57,6 +57,6 @@ echo "4/5 re-applying the deletion ledger and pending migrations"
 echo "5/5 smoke check"
 mongosh_eval='db.getCollectionNames().sort().forEach(c => print(c.padEnd(28) + db[c].estimatedDocumentCount()))'
 if command -v mongosh >/dev/null; then
-  mongosh --quiet "$uri/$db" --eval "$mongosh_eval"
+  mongosh --quiet "$uri" --eval "db = db.getSiblingDB('$db'); $mongosh_eval"   # $uri may carry ?authSource=… (B-028)
 fi
 echo "Restored $db in $((SECONDS - start)) s."

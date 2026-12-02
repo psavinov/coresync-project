@@ -74,6 +74,8 @@ SAMESITE_VALUES = {"Lax", "Strict", "None"}
 MIN_SECRET_KEY_LENGTH = 32
 # Values that were committed to the repository and must never be accepted again.
 LEAKED_SECRETS = {"1234567890", "REMOVED"}
+# B-028: the local-only data-store passwords committed in docker-compose.yml.
+LOCAL_STORE_PASSWORDS = ("local-mongo-app-change-me", "local-mongo-root-change-me", "local-redis-change-me")
 
 
 class ConfigError(RuntimeError):
@@ -175,8 +177,24 @@ def _validate(config):
     if not config["cookie_secure"] and not dev:
         log.warning("COOKIE_SECURE is off outside dev mode; the refresh cookie can leak over plain HTTP.")
 
+    _validate_data_stores(config, dev)
+
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
     try:
         ZoneInfo(config.setdefault("default_timezone", "UTC"))
     except (ZoneInfoNotFoundError, ValueError):
         raise ConfigError(f"Unknown DEFAULT_TIMEZONE {config['default_timezone']!r}.")
+
+
+def _validate_data_stores(config, dev):
+    """B-028 (ASVS V13.2.1–3): outside dev mode MongoDB/Redis must not use the committed local passwords; a URI
+    without credentials only warns (a managed service may authenticate by other means, e.g. x509)."""
+    if dev:
+        return
+    mongo_uri, redis_url = str(config.get("mongo_uri") or ""), str(config.get("redis_url") or "")
+    if any(p in mongo_uri or p in redis_url for p in LOCAL_STORE_PASSWORDS):
+        raise ConfigError("MONGO_URI / REDIS_URL use the local docker-compose password; set real credentials.")
+    if "@" not in mongo_uri.split("//", 1)[-1].split("/", 1)[0] and "authMechanism=MONGODB-X509" not in mongo_uri:
+        log.warning("MONGO_URI has no credentials outside dev mode; MongoDB should require authentication (B-028).")
+    if redis_url and "@" not in redis_url:
+        log.warning("REDIS_URL has no password outside dev mode; Redis should require authentication (B-028).")

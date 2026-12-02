@@ -6,7 +6,7 @@ services:
     profiles: [load]
     working_dir: /app/src
     environment:
-      MONGO_URI: mongodb://mongo:27017
+      MONGO_URI: mongodb://${MONGO_APP_USERNAME:-coresync}:${MONGO_APP_PASSWORD:-local-mongo-app-change-me}@mongo:27017/?authSource=admin   # B-028
       DATABASE_NAME: ${DATABASE_NAME:-coresync}
     volumes: ["./scripts/load:/load:ro"]
     depends_on: [mongo]

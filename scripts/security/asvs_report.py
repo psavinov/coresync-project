@@ -151,14 +151,14 @@ REQ = {
  "V12.1.3": (NA, "No mTLS."),
  "V12.2.1": (OK, "HTTPS only in production; HSTS; SPA and API refuse plain HTTP behind the proxy."),
  "V12.2.2": (PART, "Local proxy uses a self-made localhost certificate; publicly trusted certificates are set up at first deploy."),
- "V12.3.1": (PART, "Outbound SMTP/IMAP use TLS (STARTTLS/SSL config); Mongo and Redis on the private compose network without TLS → **B-028**."),
+ "V12.3.1": (PART, "Outbound SMTP/IMAP use TLS (STARTTLS/SSL config). Mongo and Redis now require credentials (B-028) but stay plain on the private compose network; production TLS (`tls=true`, `rediss://`) is documented in `docs/local-development.md`, not yet deployed."),
  "V12.3.2": (OK, "Python `requests`/`smtplib`/`imaplib` verify certificates by default (no `verify=False`)."),
- "V12.3.3": (PART, "API ↔ events ↔ Mongo/Redis plain on the internal network (B-028)."),
- "V12.3.4": (PART, "Same as V12.3.3 (B-028)."),
+ "V12.3.3": (PART, "API ↔ events ↔ Mongo/Redis authenticated but plain on the internal network; TLS is a production deployment item (B-028)."),
+ "V12.3.4": (PART, "Same as V12.3.3: no internal certificates yet (B-028)."),
  "V13.1.1": (PART, "Services and external dependencies listed in `docs/local-development.md` and the threat model data-flow diagram; no outbound allowlist document."),
- "V13.2.1": (PART, "Mongo/Redis reached without credentials inside the compose network → **B-028**."),
- "V13.2.2": (PART, "Containers run as non-root; Mongo user is not least-privilege (no auth) → B-028."),
- "V13.2.3": (PART, "No default credentials, but also no credentials on Mongo/Redis → B-028."),
+ "V13.2.1": (OK, "Mongo runs with `--auth` (app user `coresync`) and Redis with `requirepass`; every service connects with credentials from its environment (B-028, 2026-12-02)."),
+ "V13.2.2": (OK, "Containers run as non-root; the app's Mongo user has `readWrite` on its own database only, root is kept for admin work (`mongo/initdb/10-app-user.js`, B-028)."),
+ "V13.2.3": (OK, "Compose ships local-only `local-…-change-me` passwords; the API refuses them (and warns on credential-less URIs) outside dev mode (`config._validate_data_stores`, B-028)."),
  "V13.2.4": (PART, "Outbound hosts are fixed in code/config; no egress allowlist enforced at the network level."),
  "V13.2.5": (PART, "As V13.2.4."),
  "V13.3.1": (PART, "Secrets in environment variables / `.env` (git-ignored, gitleaks in `make check`); no vault. Accepted for beta; revisit at production hosting."),
@@ -255,7 +255,7 @@ item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 | No session inactivity timeout | V7.1.1, V7.3.1 | **B-025** closed: accepted by owner decision 2026-12-02 (threat model A23) |
 | No product-specific password word list | V6.1.2, V6.2.11 | **B-026** ✅ fixed 2026-12-02 |
 | JSON-body ids reach Mongo filters before a type check | V1.2.4, V15.3.5 | **B-027** ✅ fixed 2026-12-02 |
-| Mongo/Redis without auth or TLS on the internal network | V12.3.x, V13.2.x | **B-028** |
+| Mongo/Redis without auth or TLS on the internal network | V12.3.x, V13.2.x | **B-028** ✅ auth fixed 2026-12-02; TLS documented for production (V12.3.x stays 🟨) |
 | No `Clear-Site-Data` on logout | V14.3.1 | **B-029** ✅ fixed 2026-12-02 |
 | No MFA (users, then required for staff) | V6.3.3, V6.4.4, V6.5 | I-13.04, I-13.05 |
 | No re-authentication for email change / ending sessions | V7.5.1, V7.5.2 | I-13.06 (+ I-07.08) |
