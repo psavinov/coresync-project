@@ -1,7 +1,7 @@
 import React from 'react';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import AccountSecurity, { DeleteAccount, PasswordSection, SessionsList } from '../../components/AccountSecurity';
+import AccountSecurity, { DeleteAccount, ExportData, PasswordSection, SessionsList } from '../../components/AccountSecurity';
 import { useAuth } from '../../context/AuthContext';
 import { jsonResponse, PROFILE } from '../../test-utils';
 
@@ -151,5 +151,44 @@ describe('DeleteAccount (I-05.09)', () => {
     expect(logout).not.toHaveBeenCalled();
     userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});
+
+describe('Download my data (I-05.10)', () => {
+  const zipResponse = () => Promise.resolve({
+    ok: true, status: 200,
+    headers: { get: (name) => (name === 'Content-Disposition' ? 'attachment; filename="coresync-data-2026-12-02.zip"' : null) },
+    blob: () => Promise.resolve(new Blob(['PK'], { type: 'application/zip' })),
+  });
+
+  test('downloads the ZIP with the server file name', async () => {
+    useAuth.mockReturnValue({ profile: PROFILE });
+    fetch.mockReturnValue(zipResponse());
+    URL.createObjectURL = vi.fn(() => 'blob:zip');
+    URL.revokeObjectURL = vi.fn();
+    const clicked = [];
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function record() { clicked.push(this.download); });
+    render(<ExportData />);
+    userEvent.click(screen.getByRole('button', { name: 'Download my data' }));
+    expect(await screen.findByText('Your download has started.')).toBeInTheDocument();
+    expect(fetch.mock.calls[0][0]).toMatch(/\/users\/u1\/export$/);
+    expect(fetch.mock.calls[0][1].headers.Authorization).toBe('Bearer jwt-token');
+    expect(clicked).toEqual(['coresync-data-2026-12-02.zip']);
+    click.mockRestore();
+  });
+
+  test('a server error is shown next to the button', async () => {
+    useAuth.mockReturnValue({ profile: PROFILE });
+    fetch.mockReturnValue(jsonResponse({ code: 'EXPORT_TOO_LARGE', error: 'Payload Too Large', message: 'x' }, { ok: false, status: 413 }));
+    render(<ExportData />);
+    userEvent.click(screen.getByRole('button', { name: 'Download my data' }));
+    expect(await screen.findByText(/too large to download here/)).toBeInTheDocument();
+  });
+
+  test('is part of Settings › Security', () => {
+    useAuth.mockReturnValue({ profile: PROFILE });
+    fetch.mockReturnValue(jsonResponse([]));
+    render(<AccountSecurity />);
+    expect(screen.getByRole('heading', { name: 'Download my data' })).toBeInTheDocument();
   });
 });

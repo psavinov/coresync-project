@@ -77,5 +77,6 @@
   "DOB_REQUIRED": "Introduce tu fecha de nacimiento.",
   "AGE_RESTRICTED": "¡Gracias por tu interés! CoreSync es para personas de {{min_age}} años o más, así que aún no podemos crear tu cuenta.",
   "SOCIAL_AGE_RESTRICTED": "Las funciones de comunidad son para personas de {{min_age}} años o más.",
-  "DISPOSABLE_EMAIL": "Usa un correo electrónico permanente. Las direcciones temporales no reciben los correos de tu cuenta."
+  "DISPOSABLE_EMAIL": "Usa un correo electrónico permanente. Las direcciones temporales no reciben los correos de tu cuenta.",
+  "EXPORT_TOO_LARGE": "Tus datos son demasiado grandes para descargarlos aquí. Escribe a info@coresync.me y te los enviaremos."
 }

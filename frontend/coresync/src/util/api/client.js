@@ -61,7 +61,7 @@ async function parseBody(response) {
   }
 }
 
-export async function request(method, path, { token, body, authorization } = {}) {
+export async function request(method, path, { token, body, authorization, blob = false } = {}) {
   const headers = { Accept: 'application/json', 'X-CoreSync-Client': 'web' };
   // I-01.06: the server can answer in the active language (emails, catalogue, messages).
   headers['Accept-Language'] = activeLanguage();
@@ -82,6 +82,11 @@ export async function request(method, path, { token, body, authorization } = {})
     throw new ApiError(networkErrorMessage(), { status: 0 });
   }
 
+  // A file download (I-05.10): `{ blob, filename }` from Content-Disposition; errors are still JSON.
+  if (blob && response.ok) {
+    const match = /filename="?([^";]+)"?/.exec(response.headers?.get?.('Content-Disposition') || '');
+    return { blob: await response.blob(), filename: match ? match[1] : 'download' };
+  }
   const data = await parseBody(response);
   if (!response.ok || (data && typeof data === 'object' && !Array.isArray(data) && data.error)) {
     const status = response.status || 0;

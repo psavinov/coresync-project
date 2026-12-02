@@ -6,8 +6,9 @@ from datetime import datetime
 from pydantic import TypeAdapter
 from util.time_util import utcnow
 from util.account_deletion import erase_user_data
+from util import data_export
 import bcrypt
-from flask import Blueprint, g, request
+from flask import Blueprint, Response, g, request
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
@@ -178,6 +179,24 @@ def delete_user(user_id):
     revoke_all_sessions(user_id)
 
     return User(**removed).to_json()
+
+
+@bp.route("/users/<user_id>/export", methods=["GET"])
+@bp.route("/api/v1/users/<user_id>/export", methods=["GET"])
+@rate_limit(3, 3600, "data_export")
+@returns_json
+@token_required
+def export_user_data(user_id):
+    """I-05.10: everything we hold about the user as a ZIP of JSON files (GDPR Art. 15/20)."""
+    try:
+        filename, payload = data_export.build_zip(get_db(), user_id)
+    except data_export.ExportTooLarge:
+        return error(413, "Your data is too large to download here. Please write to info@coresync.me.",
+                     code="EXPORT_TOO_LARGE")
+    return Response(payload, mimetype="application/zip", headers={
+        "Content-Disposition": f'attachment; filename="{filename}"',
+        "Cache-Control": "no-store",
+    })
 
 
 def verify_google_signup(credential):

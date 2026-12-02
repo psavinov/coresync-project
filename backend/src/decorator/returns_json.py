@@ -10,6 +10,8 @@ def returns_json(f):
     @wraps(f)
     def decorated(*args, **kwargs):
         result = f(*args, **kwargs)
+        if isinstance(result, Response):   # a file download (I-05.10) whose errors are still JSON
+            return result
         status = 200
 
         # BE-01: detect the status tuple by type, not by len(): a 2-char body

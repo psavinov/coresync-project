@@ -71,7 +71,12 @@
     "delete_confirm_body": "This can’t be undone. Everything you’ve added is erased and you’ll be logged out on all devices.",
     "delete_type_email": "Type your email ({{email}}) to confirm",
     "delete_forever": "Delete forever",
-    "deleting": "Deleting…"
+    "deleting": "Deleting…",
+    "export": "Download my data",
+    "export_info": "A ZIP of JSON files with your account, profile, values, goals, actions, check-ins, reports and notifications.",
+    "export_working": "Preparing…",
+    "export_done": "Your download has started.",
+    "export_failed": "We couldn't prepare your data. Please try again later."
   },
   "saved": "Profile updated.",
   "saved_email_pending": "Check {{email}} for a confirmation link. Your email stays {{current}} until you confirm.",

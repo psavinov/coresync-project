@@ -8,7 +8,7 @@ import Modal from 'react-bootstrap/Modal';
 import DialogShell from './common/DialogShell';
 import { useAuth } from '../context/AuthContext';
 import PasswordStrengthMeter from './common/PasswordStrengthMeter';
-import { changePasswordAPICall, deleteAccountAPICall, getSessionsAPICall, revokeSessionAPICall } from '../util/api/user.api';
+import { changePasswordAPICall, deleteAccountAPICall, exportDataAPICall, getSessionsAPICall, revokeSessionAPICall } from '../util/api/user.api';
 import { toUserMessage } from '../util/api/errorMessages';
 import { formatDisplayDate } from '../util/dates';
 
@@ -158,6 +158,43 @@ export function SessionsList() {
   );
 }
 
+/** Hands the browser a file to save (an object URL on a temporary link). */
+export function saveFile(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Settings › Security › Download my data (I-05.10): a ZIP of JSON files with everything we hold. */
+export function ExportData() {
+  const { t } = useTranslation('settings');
+  const { profile } = useAuth();
+  const [state, setState] = useState({ status: 'idle', message: '' });
+  const download = () => {
+    setState({ status: 'working', message: '' });
+    exportDataAPICall(profile._id, profile.token,
+      ({ blob, filename }) => { saveFile(blob, filename); setState({ status: 'done', message: t('security.export_done') }); },
+      (error) => setState({ status: 'error', message: toUserMessage(error, t('security.export_failed')) }));
+  };
+  return (
+    <section aria-labelledby="export-data-title" className="cs-setting-row mt-4">
+      <div>
+        <h3 id="export-data-title" className="h6 mb-1">{t('security.export')}</h3>
+        <p className="mb-0 small text-muted">{t('security.export_info')}</p>
+        <p className={`mb-0 small ${state.status === 'error' ? 'text-danger' : 'text-muted'}`} role="status">{state.message}</p>
+      </div>
+      <Button size="sm" variant="outline-secondary" className="flex-shrink-0" disabled={state.status === 'working'} onClick={download}>
+        {state.status === 'working' ? t('security.export_working') : t('security.export')}
+      </Button>
+    </section>
+  );
+}
+
 /** Settings › Security › Delete account (I-05.09): a confirm dialog that re-authenticates, then erases everything. */
 export function DeleteAccount() {
   const { t } = useTranslation('settings');
@@ -222,6 +259,7 @@ export default function AccountSecurity() {
     <div>
       <PasswordSection />
       <SessionsList />
+      <ExportData />
       <DeleteAccount />
     </div>
   );

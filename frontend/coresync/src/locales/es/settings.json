@@ -71,7 +71,12 @@
     "delete_confirm_body": "No se puede deshacer. Se borrará todo lo que has añadido y se cerrará la sesión en todos tus dispositivos.",
     "delete_type_email": "Escribe tu correo ({{email}}) para confirmar",
     "delete_forever": "Eliminar para siempre",
-    "deleting": "Eliminando…"
+    "deleting": "Eliminando…",
+    "export": "Descargar mis datos",
+    "export_info": "Un ZIP de archivos JSON con tu cuenta, perfil, valores, metas, acciones, registros, informes y notificaciones.",
+    "export_working": "Preparando…",
+    "export_done": "La descarga ha empezado.",
+    "export_failed": "No pudimos preparar tus datos. Inténtalo más tarde."
   },
   "saved": "Perfil actualizado.",
   "saved_email_pending": "Revisa {{email}}: te enviamos un enlace de confirmación. Tu correo sigue siendo {{current}} hasta que lo confirmes.",

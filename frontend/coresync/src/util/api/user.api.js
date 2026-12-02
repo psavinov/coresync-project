@@ -94,3 +94,8 @@ export function consentAPICall(id, token, kind, granted, source, successCallback
     token, body: { kind, granted, source },
   }), successCallback, errorCallback);
 }
+
+/** Download my data (I-05.10): resolves to `{ blob, filename }` of the ZIP. */
+export function exportDataAPICall(id, token, successCallback, errorCallback) {
+  return withCallbacks(request('GET', `/users/${id}/export`, { token, blob: true }), successCallback, errorCallback);
+}
