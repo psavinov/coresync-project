@@ -1,5 +1,5 @@
 # Value template: Harmony (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: harmony
   category: relationships
@@ -30,4 +30,748 @@ value:
       - entendimiento
       - equilibrio
       - paz
-goals: []
+goals:
+- id: harmony.calm-home
+  value_keys:
+  - harmony
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Keep a peaceful atmosphere at home
+      min: Fewer raised voices
+      mid: Shared house rules
+      max: Disagreements handled calmly
+    ru:
+      title: Сохранять мирную атмосферу дома
+      min: Реже повышать голос
+      mid: Общие домашние правила
+      max: Споры решаются спокойно
+    es:
+      title: Mantener un ambiente tranquilo en casa
+      min: Menos gritos
+      mid: Normas de casa compartidas
+      max: Los desacuerdos se resuelven con calma
+  actions:
+  - id: harmony.calm-home.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Notice what usually sparks tension at home
+      ru:
+        summary: Заметить, что обычно вызывает напряжение дома
+      es:
+        summary: Notar qué suele provocar tensión en casa
+  - id: harmony.calm-home.lower-voice
+    target_level: min
+    i18n:
+      en:
+        summary: Lower your voice when things heat up
+      ru:
+        summary: Говорить тише, когда страсти накаляются
+      es:
+        summary: Bajar la voz cuando las cosas se calientan
+  - id: harmony.calm-home.rules
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Agree on a few house rules together
+      ru:
+        summary: Вместе договориться о нескольких правилах
+      es:
+        summary: Acordar juntos unas pocas normas de casa
+  - id: harmony.calm-home.weekly-talk
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Hold a short weekly family check-in
+      ru:
+        summary: Проводить короткий еженедельный семейный разговор
+      es:
+        summary: Hacer una breve reunión familiar semanal
+  - id: harmony.calm-home.cool-down
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Agree a cool-down signal for heated moments
+      ru:
+        summary: Договориться о сигнале «остыть» в жарких спорах
+      es:
+        summary: Acordar una señal para calmarse en momentos tensos
+- id: harmony.fair-chores
+  value_keys:
+  - harmony
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Share household tasks fairly
+      min: List all chores
+      mid: Divide them openly
+      max: Review the split monthly
+    ru:
+      title: Справедливо делить домашние дела
+      min: Перечислить все дела
+      mid: Открыто их распределить
+      max: Пересматривать распределение ежемесячно
+    es:
+      title: Repartir las tareas de casa con justicia
+      min: Hacer una lista de todas las tareas
+      mid: Repartirlas abiertamente
+      max: Revisar el reparto cada mes
+  actions:
+  - id: harmony.fair-chores.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List every household task, including invisible ones
+      ru:
+        summary: Перечислить все домашние дела, включая незаметные
+      es:
+        summary: Anotar todas las tareas de casa, incluidas las invisibles
+  - id: harmony.fair-chores.time
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Estimate how long each takes
+      ru:
+        summary: Оценить, сколько времени занимает каждое
+      es:
+        summary: Calcular cuánto tiempo lleva cada una
+  - id: harmony.fair-chores.divide
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Divide them by preference and time
+      ru:
+        summary: Распределить по желанию и времени
+      es:
+        summary: Repartirlas según preferencias y tiempo
+  - id: harmony.fair-chores.chart
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Put the split on a shared chart
+      ru:
+        summary: Отразить распределение в общей таблице
+      es:
+        summary: Poner el reparto en un cuadro compartido
+  - id: harmony.fair-chores.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review and adjust each month
+      ru:
+        summary: Пересматривать и корректировать каждый месяц
+      es:
+        summary: Revisarlo y ajustarlo cada mes
+- id: harmony.resolve-conflicts
+  value_keys:
+  - harmony
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Resolve conflicts constructively
+      min: Talk about one issue at a time
+      mid: Use 'I' statements
+      max: Find win–win solutions
+    ru:
+      title: Конструктивно решать конфликты
+      min: Обсуждать одну проблему за раз
+      mid: Говорить от первого лица
+      max: Находить решения, выгодные обоим
+    es:
+      title: Resolver los conflictos de forma constructiva
+      min: Hablar de un tema cada vez
+      mid: Usar frases en primera persona
+      max: Encontrar soluciones en las que ganen todos
+  actions:
+  - id: harmony.resolve-conflicts.one-issue
+    target_level: min
+    i18n:
+      en:
+        summary: Stick to one issue in a disagreement
+      ru:
+        summary: Придерживаться одной темы в споре
+      es:
+        summary: Centrarte en un solo tema en una discusión
+  - id: harmony.resolve-conflicts.timing
+    target_level: min
+    i18n:
+      en:
+        summary: Choose a calm time to talk, not in the heat of the moment
+      ru:
+        summary: Выбирать спокойное время для разговора, а не в пылу
+      es:
+        summary: Elegir un momento tranquilo para hablar, no en caliente
+  - id: harmony.resolve-conflicts.i-statements
+    target_level: mid
+    i18n:
+      en:
+        summary: Say how you feel and what you need
+      ru:
+        summary: Говорить, что чувствуете и что нужно
+      es:
+        summary: Decir cómo te sientes y qué necesitas
+  - id: harmony.resolve-conflicts.summarise
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Summarise the other's view before replying
+      ru:
+        summary: Пересказать позицию другого перед ответом
+      es:
+        summary: Resumir la postura del otro antes de responder
+  - id: harmony.resolve-conflicts.options
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List options together and pick one you both accept
+      ru:
+        summary: Вместе составить варианты и выбрать подходящий обоим
+      es:
+        summary: Hacer juntos una lista de opciones y elegir una que aceptéis los dos
+- id: harmony.work-life-harmony
+  value_keys:
+  - harmony
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Bring work and life into harmony
+      min: A clear finish time
+      mid: No work messages at dinner
+      max: Evenings and weekends protected
+    ru:
+      title: Гармонизировать работу и личную жизнь
+      min: Чёткое время окончания работы
+      mid: Никаких рабочих сообщений за ужином
+      max: Вечера и выходные защищены
+    es:
+      title: Armonizar el trabajo y la vida personal
+      min: Una hora clara de terminar
+      mid: Sin mensajes de trabajo en la cena
+      max: Tardes y fines de semana protegidos
+  actions:
+  - id: harmony.work-life-harmony.finish
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Set a finish time and stick to it
+      ru:
+        summary: Установить время окончания и соблюдать
+      es:
+        summary: Fijar una hora de terminar y respetarla
+  - id: harmony.work-life-harmony.shutdown
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Do a short end-of-day shutdown routine
+      ru:
+        summary: Делать короткий ритуал завершения дня
+      es:
+        summary: Hacer un breve ritual de cierre de la jornada
+  - id: harmony.work-life-harmony.dinner
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep work messages away at dinner
+      ru:
+        summary: Не читать рабочие сообщения за ужином
+      es:
+        summary: No mirar mensajes de trabajo durante la cena
+  - id: harmony.work-life-harmony.notifications
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Turn off work notifications after hours
+      ru:
+        summary: Отключить рабочие уведомления после работы
+      es:
+        summary: Desactivar las notificaciones de trabajo fuera de horario
+  - id: harmony.work-life-harmony.weekends
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Keep weekends free of work
+      ru:
+        summary: Не работать по выходным
+      es:
+        summary: No trabajar los fines de semana
+- id: harmony.harmony-nature
+  value_keys:
+  - harmony
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Live in harmony with nature
+      min: One green habit
+      mid: Three green habits
+      max: Follow the seasons in food and routine
+    ru:
+      title: Жить в гармонии с природой
+      min: Одна экологичная привычка
+      mid: Три экологичные привычки
+      max: Жить в ритме сезонов в еде и распорядке
+    es:
+      title: Vivir en armonía con la naturaleza
+      min: Un hábito ecológico
+      mid: Tres hábitos ecológicos
+      max: Seguir las estaciones en la comida y la rutina
+  actions:
+  - id: harmony.harmony-nature.bag
+    target_level: min
+    i18n:
+      en:
+        summary: Carry a reusable bag and bottle
+      ru:
+        summary: Носить многоразовую сумку и бутылку
+      es:
+        summary: Llevar una bolsa y una botella reutilizables
+  - id: harmony.harmony-nature.seasonal
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Buy seasonal, local produce
+      ru:
+        summary: Покупать сезонные местные продукты
+      es:
+        summary: Comprar productos locales de temporada
+  - id: harmony.harmony-nature.compost
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Start composting or sorting waste better
+      ru:
+        summary: Начать компостировать или лучше сортировать отходы
+      es:
+        summary: Empezar a compostar o separar mejor la basura
+  - id: harmony.harmony-nature.daylight
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: 'Follow daylight: early nights in winter, time outside in summer'
+      ru:
+        summary: 'Жить по световому дню: ложиться раньше зимой, гулять летом'
+      es:
+        summary: 'Seguir la luz del día: acostarte antes en invierno, salir más en verano'
+  - id: harmony.harmony-nature.garden
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Grow something you can eat
+      ru:
+        summary: Вырастить что-нибудь съедобное
+      es:
+        summary: Cultivar algo que puedas comer
+- id: harmony.harmony-team
+  value_keys:
+  - harmony
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Help my team work well together
+      min: Clear roles
+      mid: Regular open check-ins
+      max: Tensions addressed early
+    ru:
+      title: Помогать команде слаженно работать
+      min: Чёткие роли
+      mid: Регулярные открытые встречи
+      max: Напряжение снимается вовремя
+    es:
+      title: Ayudar a mi equipo a trabajar bien junto
+      min: Funciones claras
+      mid: Reuniones abiertas regulares
+      max: Las tensiones se tratan pronto
+  actions:
+  - id: harmony.harmony-team.roles
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Clarify who does what
+      ru:
+        summary: Прояснить, кто что делает
+      es:
+        summary: Aclarar quién hace qué
+  - id: harmony.harmony-team.norms
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Agree on a few team norms
+      ru:
+        summary: Договориться о нескольких правилах команды
+      es:
+        summary: Acordar unas normas de equipo
+  - id: harmony.harmony-team.checkin
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Hold a short weekly team check-in
+      ru:
+        summary: Проводить короткую еженедельную встречу команды
+      es:
+        summary: Hacer una breve reunión semanal del equipo
+  - id: harmony.harmony-team.appreciate
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Thank teammates publicly
+      ru:
+        summary: Публично благодарить коллег
+      es:
+        summary: Agradecer públicamente a los compañeros
+  - id: harmony.harmony-team.early
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Raise small tensions privately and early
+      ru:
+        summary: Обсуждать мелкие трения лично и заранее
+      es:
+        summary: Plantear las pequeñas tensiones en privado y pronto
+- id: harmony.inner-harmony
+  value_keys:
+  - harmony
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Align my thoughts, words and actions
+      min: Notice one mismatch a week
+      mid: Fix small mismatches
+      max: Live by my word
+    ru:
+      title: Согласовать мысли, слова и поступки
+      min: Замечать одно несоответствие в неделю
+      mid: Исправлять мелкие несоответствия
+      max: Жить в согласии со своим словом
+    es:
+      title: Alinear mis pensamientos, palabras y actos
+      min: Notar una incoherencia a la semana
+      mid: Corregir las pequeñas incoherencias
+      max: Vivir de acuerdo con mi palabra
+  actions:
+  - id: harmony.inner-harmony.notice
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note where your actions didn't match your values
+      ru:
+        summary: Отметить, где поступки расходились с ценностями
+      es:
+        summary: Anotar dónde tus actos no coincidieron con tus valores
+  - id: harmony.inner-harmony.promise
+    target_level: min
+    i18n:
+      en:
+        summary: Make only promises you can keep
+      ru:
+        summary: Давать только выполнимые обещания
+      es:
+        summary: Hacer solo promesas que puedas cumplir
+  - id: harmony.inner-harmony.fix
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Fix one mismatch this week
+      ru:
+        summary: Исправить одно несоответствие на этой неделе
+      es:
+        summary: Corregir una incoherencia esta semana
+  - id: harmony.inner-harmony.meditate
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Take ten quiet minutes to reflect
+      ru:
+        summary: Уделять десять тихих минут размышлению
+      es:
+        summary: Tomarte diez minutos tranquilos para reflexionar
+  - id: harmony.inner-harmony.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review the month for consistency
+      ru:
+        summary: Подвести итоги месяца по последовательности
+      es:
+        summary: Revisar la coherencia del mes
+- id: harmony.family-meals
+  value_keys:
+  - harmony
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Share calm meals together
+      min: Two shared meals a week
+      mid: Most dinners together
+      max: Phones away at every meal
+    ru:
+      title: Спокойно есть вместе
+      min: Две совместные трапезы в неделю
+      mid: Большинство ужинов вместе
+      max: Телефоны убраны за каждой едой
+    es:
+      title: Compartir comidas tranquilas juntos
+      min: Dos comidas compartidas a la semana
+      mid: Casi todas las cenas juntos
+      max: Móviles fuera en cada comida
+  actions:
+  - id: harmony.family-meals.schedule
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Pick two meals to share this week
+      ru:
+        summary: Выбрать две трапезы для совместного ужина на неделе
+      es:
+        summary: Elegir dos comidas para compartir esta semana
+  - id: harmony.family-meals.prep
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Cook together
+      ru:
+        summary: Готовить вместе
+      es:
+        summary: Cocinar juntos
+  - id: harmony.family-meals.topic
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask everyone about the best part of their day
+      ru:
+        summary: Спросить всех о лучшем моменте дня
+      es:
+        summary: Preguntar a todos qué fue lo mejor de su día
+  - id: harmony.family-meals.phones
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep phones away at meals
+      ru:
+        summary: Убирать телефоны за едой
+      es:
+        summary: Dejar los móviles fuera durante las comidas
+  - id: harmony.family-meals.gratitude
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Start with a moment of thanks
+      ru:
+        summary: Начинать с минуты благодарности
+      es:
+        summary: Empezar con un momento de agradecimiento
+- id: harmony.music-harmony
+  value_keys:
+  - harmony
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Make music with others
+      min: Sing or play once with others
+      mid: Join a group
+      max: Perform together
+    ru:
+      title: Заниматься музыкой вместе с другими
+      min: Один раз спеть или сыграть с другими
+      mid: Присоединиться к коллективу
+      max: Выступить вместе
+    es:
+      title: Hacer música con otros
+      min: Cantar o tocar una vez con otros
+      mid: Unirme a un grupo
+      max: Actuar juntos
+  actions:
+  - id: harmony.music-harmony.sing-along
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join a community sing-along
+      ru:
+        summary: Присоединиться к общему пению
+      es:
+        summary: Unirte a un canto comunitario
+  - id: harmony.music-harmony.learn-part
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Learn a simple harmony part
+      ru:
+        summary: Выучить простую партию для пения на голоса
+      es:
+        summary: Aprender una voz sencilla de armonía
+  - id: harmony.music-harmony.group
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a choir or band
+      ru:
+        summary: Вступить в хор или группу
+      es:
+        summary: Unirte a un coro o grupo de música
+  - id: harmony.music-harmony.practice
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Practise your part at home
+      ru:
+        summary: Разучивать партию дома
+      es:
+        summary: Practicar tu parte en casa
+  - id: harmony.music-harmony.perform
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Perform with the group
+      ru:
+        summary: Выступить с коллективом
+      es:
+        summary: Actuar con el grupo
+- id: harmony.peacemaker
+  value_keys:
+  - harmony
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Help others make peace
+      min: Avoid taking sides in gossip
+      mid: Help two people talk calmly
+      max: Known as a fair peacemaker
+    ru:
+      title: Помогать другим мириться
+      min: Не принимать сторону в сплетнях
+      mid: Помогать двоим спокойно поговорить
+      max: Слыть справедливым миротворцем
+    es:
+      title: Ayudar a otros a reconciliarse
+      min: No tomar partido en los chismes
+      mid: Ayudar a dos personas a hablar con calma
+      max: Ser conocido como un mediador justo
+  actions:
+  - id: harmony.peacemaker.no-gossip
+    target_level: min
+    i18n:
+      en:
+        summary: Step out of gossip politely
+      ru:
+        summary: Вежливо выходить из сплетен
+      es:
+        summary: Apartarte con educación de los chismes
+  - id: harmony.peacemaker.both-sides
+    target_level: min
+    i18n:
+      en:
+        summary: Listen to both sides before judging
+      ru:
+        summary: Выслушивать обе стороны прежде, чем судить
+      es:
+        summary: Escuchar a ambas partes antes de juzgar
+  - id: harmony.peacemaker.bridge
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help two people find common ground
+      ru:
+        summary: Помочь двум людям найти общее
+      es:
+        summary: Ayudar a dos personas a encontrar puntos en común
+  - id: harmony.peacemaker.learn
+    target_level: mid
+    i18n:
+      en:
+        summary: Read a short guide on mediation
+      ru:
+        summary: Прочитать короткое руководство по медиации
+      es:
+        summary: Leer una guía breve sobre mediación
+  - id: harmony.peacemaker.model
+    target_level: max
+    i18n:
+      en:
+        summary: Apologise first when you're part of a conflict
+      ru:
+        summary: Первым извиняться, если вы участник конфликта
+      es:
+        summary: Pedir perdón primero cuando formas parte del conflicto

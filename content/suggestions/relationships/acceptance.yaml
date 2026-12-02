@@ -1,5 +1,5 @@
 # Value template: Acceptance (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: acceptance
   category: relationships
@@ -30,4 +30,755 @@ value:
       - tolerancia
       - comprensión
       - apertura
-goals: []
+goals:
+- id: acceptance.accept-myself
+  value_keys:
+  - acceptance
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Accept myself as I am
+      min: Notice harsh self-talk
+      mid: Replace it with kinder words
+      max: Treat myself like a good friend
+    ru:
+      title: Принимать себя таким, какой я есть
+      min: Замечать резкие мысли о себе
+      mid: Заменять их добрыми словами
+      max: Относиться к себе как к хорошему другу
+    es:
+      title: Aceptarme tal como soy
+      min: Notar cuando me hablo con dureza
+      mid: Cambiarlas por palabras más amables
+      max: Tratarme como a un buen amigo
+  actions:
+  - id: acceptance.accept-myself.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note one harsh thought about yourself
+      ru:
+        summary: Записать одну резкую мысль о себе
+      es:
+        summary: Anotar un pensamiento duro sobre ti
+  - id: acceptance.accept-myself.friend-test
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: 'Ask: would I say this to a friend?'
+      ru:
+        summary: 'Спросить себя: сказал бы я так другу?'
+      es:
+        summary: 'Preguntarte: ¿le diría esto a un amigo?'
+  - id: acceptance.accept-myself.kinder-words
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 3
+    i18n:
+      en:
+        summary: Rewrite the thought in kinder words
+      ru:
+        summary: Переписать мысль добрее
+      es:
+        summary: Reescribir el pensamiento con más amabilidad
+  - id: acceptance.accept-myself.strengths
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List three things you like about yourself
+      ru:
+        summary: Перечислить три вещи, которые вам в себе нравятся
+      es:
+        summary: Anotar tres cosas que te gustan de ti
+  - id: acceptance.accept-myself.counsellor
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: If self-criticism feels heavy, talk to a counsellor
+      ru:
+        summary: Если самокритика давит, поговорить с психологом
+      es:
+        summary: Si la autocrítica pesa mucho, hablar con un psicólogo
+- id: acceptance.accept-others
+  value_keys:
+  - acceptance
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Accept people without trying to change them
+      min: Notice when I try to change someone
+      mid: Let small things go
+      max: Appreciate differences
+    ru:
+      title: Принимать людей, не пытаясь их изменить
+      min: Замечать, когда пытаюсь кого-то изменить
+      mid: Отпускать мелочи
+      max: Ценить различия
+    es:
+      title: Aceptar a las personas sin intentar cambiarlas
+      min: Notar cuando intento cambiar a alguien
+      mid: Dejar pasar las cosas pequeñas
+      max: Valorar las diferencias
+  actions:
+  - id: acceptance.accept-others.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down a habit of someone that annoys you
+      ru:
+        summary: Записать чужую привычку, которая раздражает
+      es:
+        summary: Escribir un hábito de alguien que te molesta
+  - id: acceptance.accept-others.why-matters
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask whether it really matters
+      ru:
+        summary: Спросить себя, действительно ли это важно
+      es:
+        summary: Preguntarte si de verdad importa
+  - id: acceptance.accept-others.let-go
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Let one small thing go without comment
+      ru:
+        summary: Пропустить одну мелочь без комментария
+      es:
+        summary: Dejar pasar algo pequeño sin comentar
+  - id: acceptance.accept-others.good-side
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Name a strength linked to the same trait
+      ru:
+        summary: Назвать сильную сторону, связанную с этой чертой
+      es:
+        summary: Nombrar una virtud ligada al mismo rasgo
+  - id: acceptance.accept-others.appreciate
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell someone you value how they are different
+      ru:
+        summary: Сказать человеку, что цените его непохожесть
+      es:
+        summary: Decir a alguien que valoras que sea diferente
+- id: acceptance.accept-change
+  value_keys:
+  - acceptance
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Accept changes I can't avoid
+      min: Name a change I'm resisting
+      mid: Find one good side in it
+      max: Adapt and move on
+    ru:
+      title: Принимать неизбежные перемены
+      min: Назвать перемену, которой сопротивляюсь
+      mid: Найти в ней одну хорошую сторону
+      max: Приспособиться и двигаться дальше
+    es:
+      title: Aceptar los cambios que no puedo evitar
+      min: Nombrar un cambio al que me resisto
+      mid: Encontrarle un lado bueno
+      max: Adaptarme y seguir adelante
+  actions:
+  - id: acceptance.accept-change.name
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down a change you're struggling with
+      ru:
+        summary: Записать перемену, которая даётся трудно
+      es:
+        summary: Escribir un cambio que te cuesta
+  - id: acceptance.accept-change.feelings
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write how you feel about it, honestly
+      ru:
+        summary: Честно описать свои чувства
+      es:
+        summary: Escribir con sinceridad cómo te sientes
+  - id: acceptance.accept-change.good-side
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List one thing it might make possible
+      ru:
+        summary: Записать одну возможность, которую она даёт
+      es:
+        summary: Anotar algo que podría hacer posible
+  - id: acceptance.accept-change.small-step
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Take one step to adapt
+      ru:
+        summary: Сделать один шаг, чтобы приспособиться
+      es:
+        summary: Dar un paso para adaptarte
+  - id: acceptance.accept-change.support
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk to someone who went through the same
+      ru:
+        summary: Поговорить с человеком, пережившим то же
+      es:
+        summary: Hablar con alguien que pasó por lo mismo
+- id: acceptance.accept-feelings
+  value_keys:
+  - acceptance
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Allow my feelings without judging them
+      min: Name a feeling once a day
+      mid: Sit with hard feelings for a minute
+      max: Share feelings openly
+    ru:
+      title: Позволять себе чувства без осуждения
+      min: Называть чувство раз в день
+      mid: Минуту побыть с трудным чувством
+      max: Открыто делиться чувствами
+    es:
+      title: Permitirme sentir sin juzgarme
+      min: Nombrar una emoción al día
+      mid: Quedarme un minuto con una emoción difícil
+      max: Compartir mis emociones con apertura
+  actions:
+  - id: acceptance.accept-feelings.name
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Name how you feel right now
+      ru:
+        summary: Назвать, что чувствуете сейчас
+      es:
+        summary: Nombrar cómo te sientes ahora
+  - id: acceptance.accept-feelings.feelings-list
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Learn more words for feelings
+      ru:
+        summary: Выучить больше слов для чувств
+      es:
+        summary: Aprender más palabras para las emociones
+  - id: acceptance.accept-feelings.sit-with
+    target_level: mid
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Breathe with a hard feeling for one minute
+      ru:
+        summary: Минуту дышать вместе с трудным чувством
+      es:
+        summary: Respirar un minuto con una emoción difícil
+  - id: acceptance.accept-feelings.journal
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write about a feeling you pushed away
+      ru:
+        summary: Написать о чувстве, которое вы отталкивали
+      es:
+        summary: Escribir sobre una emoción que apartaste
+  - id: acceptance.accept-feelings.share
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tell someone close how you really feel
+      ru:
+        summary: Рассказать близкому, что вы на самом деле чувствуете
+      es:
+        summary: Contar a alguien cercano cómo te sientes de verdad
+- id: acceptance.body-acceptance
+  value_keys:
+  - acceptance
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Make peace with my body
+      min: Stop one critical habit
+      mid: Thank my body for what it does
+      max: Care for it out of kindness
+    ru:
+      title: Примириться со своим телом
+      min: Отказаться от одной критичной привычки
+      mid: Благодарить тело за то, что оно делает
+      max: Заботиться о нём из доброты
+    es:
+      title: Hacer las paces con mi cuerpo
+      min: Dejar un hábito crítico
+      mid: Agradecer a mi cuerpo lo que hace
+      max: Cuidarlo por cariño
+  actions:
+  - id: acceptance.body-acceptance.unfollow
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Unfollow accounts that make you feel bad about your body
+      ru:
+        summary: Отписаться от аккаунтов, после которых плохо относитесь к телу
+      es:
+        summary: Dejar de seguir cuentas que te hacen sentir mal con tu cuerpo
+  - id: acceptance.body-acceptance.no-weigh
+    target_level: min
+    i18n:
+      en:
+        summary: Weigh yourself less often
+      ru:
+        summary: Реже вставать на весы
+      es:
+        summary: Pesarte con menos frecuencia
+  - id: acceptance.body-acceptance.thank
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Name one thing your body let you do today
+      ru:
+        summary: Назвать, что тело позволило вам сделать сегодня
+      es:
+        summary: Nombrar algo que tu cuerpo te permitió hacer hoy
+  - id: acceptance.body-acceptance.comfy-clothes
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Wear clothes that fit you now
+      ru:
+        summary: Носить одежду по нынешнему размеру
+      es:
+        summary: Llevar ropa que te quede bien ahora
+  - id: acceptance.body-acceptance.seek-help
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: If body worries take over, talk to a doctor or counsellor
+      ru:
+        summary: Если переживания о теле берут верх, обратиться к врачу или психологу
+      es:
+        summary: Si la preocupación por tu cuerpo te supera, hablar con un médico o psicólogo
+- id: acceptance.open-welcome
+  value_keys:
+  - acceptance
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Make people feel welcome as they are
+      min: Greet newcomers warmly
+      mid: Include someone left out
+      max: Known for making people feel welcome
+    ru:
+      title: Давать людям почувствовать, что им рады
+      min: Тепло встречать новичков
+      mid: Вовлекать того, кто в стороне
+      max: Быть известным как радушный человек
+    es:
+      title: Hacer que la gente se sienta bienvenida tal como es
+      min: Recibir con calidez a los recién llegados
+      mid: Incluir a alguien que está apartado
+      max: Ser conocido por hacer sentir bienvenida a la gente
+  actions:
+  - id: acceptance.open-welcome.greet
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Greet a new person by name
+      ru:
+        summary: Поприветствовать нового человека по имени
+      es:
+        summary: Saludar a una persona nueva por su nombre
+  - id: acceptance.open-welcome.ask
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask a newcomer about themselves
+      ru:
+        summary: Расспросить новичка о нём самом
+      es:
+        summary: Preguntar a un recién llegado por sí mismo
+  - id: acceptance.open-welcome.include
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Invite someone on the edge into the conversation
+      ru:
+        summary: Пригласить в разговор того, кто в стороне
+      es:
+        summary: Invitar a la conversación a alguien que se queda al margen
+  - id: acceptance.open-welcome.introduce
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Introduce two people who'd get on
+      ru:
+        summary: Познакомить двух людей, которые поладят
+      es:
+        summary: Presentar a dos personas que se llevarían bien
+  - id: acceptance.open-welcome.welcome-event
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Organise a welcome for new neighbours or colleagues
+      ru:
+        summary: Устроить встречу для новых соседей или коллег
+      es:
+        summary: Organizar una bienvenida para vecinos o compañeros nuevos
+- id: acceptance.accept-past
+  value_keys:
+  - acceptance
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Come to terms with my past
+      min: Write my story honestly
+      mid: See what it taught me
+      max: Feel at peace with it
+    ru:
+      title: Примириться со своим прошлым
+      min: Честно записать свою историю
+      mid: Увидеть, чему она меня научила
+      max: Чувствовать покой
+    es:
+      title: Hacer las paces con mi pasado
+      min: Escribir mi historia con sinceridad
+      mid: Ver lo que me enseñó
+      max: Sentirme en paz con él
+  actions:
+  - id: acceptance.accept-past.timeline
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write a timeline of key moments
+      ru:
+        summary: Составить хронологию ключевых моментов
+      es:
+        summary: Escribir una línea del tiempo con los momentos clave
+  - id: acceptance.accept-past.regrets
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Name a regret and what you'd do differently
+      ru:
+        summary: Назвать сожаление и что сделали бы иначе
+      es:
+        summary: Nombrar un arrepentimiento y qué harías distinto
+  - id: acceptance.accept-past.lessons
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write what each hard time taught you
+      ru:
+        summary: Записать, чему научил каждый трудный период
+      es:
+        summary: Escribir lo que te enseñó cada época difícil
+  - id: acceptance.accept-past.self-forgive
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write a few lines of forgiveness to your younger self
+      ru:
+        summary: Написать несколько слов прощения себе в прошлом
+      es:
+        summary: Escribir unas líneas de perdón a tu yo del pasado
+  - id: acceptance.accept-past.therapist
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Consider a therapist for experiences that still hurt
+      ru:
+        summary: Подумать о психотерапевте при всё ещё болезненном опыте
+      es:
+        summary: Considerar un terapeuta para lo que todavía duele
+- id: acceptance.accept-imperfection
+  value_keys:
+  - acceptance
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Let go of perfectionism
+      min: Finish one task at good enough
+      mid: Share unfinished work
+      max: Mistakes feel like learning
+    ru:
+      title: Отпустить перфекционизм
+      min: Закончить одну задачу на «достаточно хорошо»
+      mid: Показывать незавершённую работу
+      max: Ошибки воспринимаются как обучение
+    es:
+      title: Soltar el perfeccionismo
+      min: Terminar una tarea en «suficientemente bien»
+      mid: Compartir trabajo sin terminar
+      max: Ver los errores como aprendizaje
+  actions:
+  - id: acceptance.accept-imperfection.good-enough
+    target_level: min
+    i18n:
+      en:
+        summary: Define good enough before you start
+      ru:
+        summary: Определить «достаточно хорошо» до начала
+      es:
+        summary: Definir qué es «suficientemente bien» antes de empezar
+  - id: acceptance.accept-imperfection.time-limit
+    target_level: min
+    i18n:
+      en:
+        summary: Set a time limit for one task
+      ru:
+        summary: Ограничить время на одну задачу
+      es:
+        summary: Poner un límite de tiempo a una tarea
+  - id: acceptance.accept-imperfection.share-draft
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share a draft and ask for input
+      ru:
+        summary: Показать черновик и попросить отзыв
+      es:
+        summary: Compartir un borrador y pedir opiniones
+  - id: acceptance.accept-imperfection.mistake-log
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write one mistake and what it taught you
+      ru:
+        summary: Записать одну ошибку и чему она научила
+      es:
+        summary: Anotar un error y lo que te enseñó
+  - id: acceptance.accept-imperfection.celebrate
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Celebrate a finished, imperfect thing
+      ru:
+        summary: Отпраздновать завершённое неидеальное дело
+      es:
+        summary: Celebrar algo terminado aunque imperfecto
+- id: acceptance.family-acceptance
+  value_keys:
+  - acceptance
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Accept my family members as they are
+      min: Drop one old argument
+      mid: Focus on what we share
+      max: Peaceful family time
+    ru:
+      title: Принимать родных такими, какие они есть
+      min: Оставить один старый спор
+      mid: Сосредоточиться на общем
+      max: Спокойное время с семьёй
+    es:
+      title: Aceptar a mis familiares tal como son
+      min: Dejar una vieja discusión
+      mid: Centrarme en lo que compartimos
+      max: Tiempo en familia en paz
+  actions:
+  - id: acceptance.family-acceptance.old-argument
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose one old argument to stop having
+      ru:
+        summary: Выбрать один старый спор, который больше не начинать
+      es:
+        summary: Elegir una vieja discusión que dejar de tener
+  - id: acceptance.family-acceptance.shared
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List what you have in common with a relative
+      ru:
+        summary: Перечислить, что общего с родственником
+      es:
+        summary: Anotar lo que tienes en común con un familiar
+  - id: acceptance.family-acceptance.topics
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Agree on topics to avoid at gatherings
+      ru:
+        summary: Договориться о темах, которых избегать на встречах
+      es:
+        summary: Acordar temas que evitar en las reuniones
+  - id: acceptance.family-acceptance.ask-about
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask a relative about their life with real interest
+      ru:
+        summary: С искренним интересом расспросить родственника о его жизни
+      es:
+        summary: Preguntar a un familiar por su vida con interés real
+  - id: acceptance.family-acceptance.boundaries
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Set a kind boundary where needed
+      ru:
+        summary: Мягко обозначить границу, где нужно
+      es:
+        summary: Poner un límite amable donde haga falta
+- id: acceptance.acceptance-practice
+  value_keys:
+  - acceptance
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Practise acceptance each day
+      min: One moment a day
+      mid: Morning reflection
+      max: Acceptance in hard moments
+    ru:
+      title: Практиковать принятие каждый день
+      min: Один момент в день
+      mid: Утреннее размышление
+      max: Принятие в трудные моменты
+    es:
+      title: Practicar la aceptación cada día
+      min: Un momento al día
+      mid: Reflexión matutina
+      max: Aceptación en los momentos difíciles
+  actions:
+  - id: acceptance.acceptance-practice.phrase
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Pick a phrase like 'this is how it is right now'
+      ru:
+        summary: Выбрать фразу вроде «сейчас всё так»
+      es:
+        summary: Elegir una frase como «así son las cosas ahora»
+  - id: acceptance.acceptance-practice.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Use it once a day
+      ru:
+        summary: Использовать её раз в день
+      es:
+        summary: Usarla una vez al día
+  - id: acceptance.acceptance-practice.morning
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Reflect each morning on what you'll accept today
+      ru:
+        summary: Каждое утро думать, что сегодня примете
+      es:
+        summary: Reflexionar cada mañana sobre qué aceptarás hoy
+  - id: acceptance.acceptance-practice.queue
+    target_level: mid
+    i18n:
+      en:
+        summary: Practise acceptance while waiting in queues
+      ru:
+        summary: Практиковать принятие в очередях
+      es:
+        summary: Practicar la aceptación mientras esperas en una cola
+  - id: acceptance.acceptance-practice.hard-moment
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Breathe and accept before reacting in a hard moment
+      ru:
+        summary: В трудный момент вдохнуть и принять, прежде чем реагировать
+      es:
+        summary: Respirar y aceptar antes de reaccionar en un momento difícil

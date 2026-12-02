@@ -1,5 +1,5 @@
 # Value template: Appreciation (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: appreciation
   category: relationships
@@ -29,4 +29,768 @@ value:
       - gracias
       - valorar
       - atención
-goals: []
+goals:
+- id: appreciation.thank-you-notes
+  value_keys:
+  - appreciation
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Thank people often and specifically
+      min: One specific thank-you a week
+      mid: One a day
+      max: Written thanks every month
+    ru:
+      title: Часто и конкретно благодарить людей
+      min: Одно конкретное «спасибо» в неделю
+      mid: Одно в день
+      max: Письменная благодарность каждый месяц
+    es:
+      title: Dar las gracias a menudo y de forma concreta
+      min: Un agradecimiento concreto a la semana
+      mid: Uno al día
+      max: Un agradecimiento por escrito cada mes
+  actions:
+  - id: appreciation.thank-you-notes.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Thank someone and say exactly what for
+      ru:
+        summary: Поблагодарить и сказать, за что именно
+      es:
+        summary: Dar las gracias a alguien diciendo exactamente por qué
+  - id: appreciation.thank-you-notes.service
+    target_level: min
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: 'Thank someone who serves you: a driver, a cashier'
+      ru:
+        summary: 'Поблагодарить того, кто вас обслуживает: водителя, кассира'
+      es:
+        summary: 'Dar las gracias a quien te atiende: un conductor, un cajero'
+  - id: appreciation.thank-you-notes.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Give one specific thank-you a day
+      ru:
+        summary: Говорить одно конкретное «спасибо» в день
+      es:
+        summary: Dar un agradecimiento concreto al día
+  - id: appreciation.thank-you-notes.card
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write a thank-you card
+      ru:
+        summary: Написать благодарственную открытку
+      es:
+        summary: Escribir una tarjeta de agradecimiento
+  - id: appreciation.thank-you-notes.public
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Thank someone in front of others
+      ru:
+        summary: Поблагодарить кого-то при других
+      es:
+        summary: Dar las gracias a alguien delante de otros
+- id: appreciation.appreciate-partner
+  value_keys:
+  - appreciation
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Show appreciation to my partner
+      min: Notice one thing they do
+      mid: Tell them daily
+      max: Make appreciation a habit for both of us
+    ru:
+      title: Показывать партнёру, что я его ценю
+      min: Замечать одно, что он делает
+      mid: Говорить об этом каждый день
+      max: Сделать признательность общей привычкой
+    es:
+      title: Mostrar aprecio a mi pareja
+      min: Fijarme en algo que hace
+      mid: Decírselo cada día
+      max: Hacer del aprecio un hábito de los dos
+  actions:
+  - id: appreciation.appreciate-partner.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice one thing your partner did today
+      ru:
+        summary: Заметить одно, что партнёр сделал сегодня
+      es:
+        summary: Fijarte en algo que hizo hoy tu pareja
+  - id: appreciation.appreciate-partner.say
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Tell them you noticed and thank them
+      ru:
+        summary: Сказать, что заметили, и поблагодарить
+      es:
+        summary: Decirle que lo notaste y darle las gracias
+  - id: appreciation.appreciate-partner.chores
+    target_level: mid
+    i18n:
+      en:
+        summary: Thank them for everyday chores too
+      ru:
+        summary: Благодарить и за повседневные дела
+      es:
+        summary: Darle las gracias también por las tareas diarias
+  - id: appreciation.appreciate-partner.weekly-share
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Each share one thing you appreciated this week
+      ru:
+        summary: Делиться друг с другом, что цените за неделю
+      es:
+        summary: Compartir cada uno algo que apreciasteis esta semana
+  - id: appreciation.appreciate-partner.letter
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a letter of appreciation on your anniversary
+      ru:
+        summary: Написать благодарное письмо к годовщине
+      es:
+        summary: Escribir una carta de aprecio en vuestro aniversario
+- id: appreciation.appreciate-colleagues
+  value_keys:
+  - appreciation
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Recognise my colleagues' work
+      min: Thank one colleague a week
+      mid: Praise good work in meetings
+      max: A culture of thanks on my team
+    ru:
+      title: Отмечать работу коллег
+      min: Благодарить одного коллегу в неделю
+      mid: Хвалить хорошую работу на встречах
+      max: Культура благодарности в команде
+    es:
+      title: Reconocer el trabajo de mis compañeros
+      min: Dar las gracias a un compañero a la semana
+      mid: Elogiar el buen trabajo en las reuniones
+      max: Una cultura de agradecimiento en mi equipo
+  actions:
+  - id: appreciation.appreciate-colleagues.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Thank a colleague for something specific
+      ru:
+        summary: Поблагодарить коллегу за конкретное дело
+      es:
+        summary: Dar las gracias a un compañero por algo concreto
+  - id: appreciation.appreciate-colleagues.manager
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell someone's manager about their good work
+      ru:
+        summary: Рассказать руководителю коллеги о его хорошей работе
+      es:
+        summary: Contar a su responsable el buen trabajo de alguien
+  - id: appreciation.appreciate-colleagues.meeting
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Mention a colleague's contribution in a meeting
+      ru:
+        summary: Отметить вклад коллеги на встрече
+      es:
+        summary: Mencionar la aportación de un compañero en una reunión
+  - id: appreciation.appreciate-colleagues.note
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write a short note of appreciation
+      ru:
+        summary: Написать короткую благодарственную записку
+      es:
+        summary: Escribir una breve nota de agradecimiento
+  - id: appreciation.appreciate-colleagues.ritual
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Start a weekly thanks round on your team
+      ru:
+        summary: Ввести в команде еженедельный круг благодарностей
+      es:
+        summary: Empezar una ronda semanal de agradecimientos en tu equipo
+- id: appreciation.appreciate-everyday
+  value_keys:
+  - appreciation
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Appreciate ordinary things
+      min: Notice one a day
+      mid: Write three a day
+      max: Pause to enjoy them
+    ru:
+      title: Ценить обычные вещи
+      min: Замечать одну в день
+      mid: Записывать три в день
+      max: Останавливаться, чтобы ими насладиться
+    es:
+      title: Valorar las cosas cotidianas
+      min: Notar una al día
+      mid: Escribir tres al día
+      max: Pararme a disfrutarlas
+  actions:
+  - id: appreciation.appreciate-everyday.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice one ordinary thing that makes life easier
+      ru:
+        summary: Заметить одну обычную вещь, которая облегчает жизнь
+      es:
+        summary: Notar algo cotidiano que te facilita la vida
+  - id: appreciation.appreciate-everyday.three
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write three ordinary things you're glad of
+      ru:
+        summary: Записать три обычные вещи, которым рады
+      es:
+        summary: Escribir tres cosas cotidianas de las que te alegras
+  - id: appreciation.appreciate-everyday.pause
+    target_level: mid
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Pause when drinking water or eating to appreciate it
+      ru:
+        summary: Задержаться и оценить воду или еду
+      es:
+        summary: Pararte a apreciar el agua o la comida
+  - id: appreciation.appreciate-everyday.walk
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Take a walk noticing what works well around you
+      ru:
+        summary: Погулять, замечая, что вокруг устроено хорошо
+      es:
+        summary: Pasear notando lo que funciona bien a tu alrededor
+  - id: appreciation.appreciate-everyday.share
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Share one at dinner
+      ru:
+        summary: Делиться одной за ужином
+      es:
+        summary: Compartir una en la cena
+- id: appreciation.appreciate-parents
+  value_keys:
+  - appreciation
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Show appreciation to my parents or elders
+      min: Call to say thanks
+      mid: Ask about their lives
+      max: A letter of gratitude
+    ru:
+      title: Выражать благодарность родителям или старшим
+      min: Позвонить и сказать спасибо
+      mid: Расспрашивать об их жизни
+      max: Благодарственное письмо
+    es:
+      title: Mostrar aprecio a mis padres o mayores
+      min: Llamar para dar las gracias
+      mid: Preguntar por su vida
+      max: Una carta de agradecimiento
+  actions:
+  - id: appreciation.appreciate-parents.call
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Call and thank them for something specific
+      ru:
+        summary: Позвонить и поблагодарить за конкретное
+      es:
+        summary: Llamar y darles las gracias por algo concreto
+  - id: appreciation.appreciate-parents.visit
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Visit or video call regularly
+      ru:
+        summary: Регулярно навещать или созваниваться по видео
+      es:
+        summary: Visitarlos o hacer videollamada con regularidad
+  - id: appreciation.appreciate-parents.stories
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Ask them to tell a story from their youth
+      ru:
+        summary: Попросить рассказать историю из молодости
+      es:
+        summary: Pedirles que cuenten una historia de su juventud
+  - id: appreciation.appreciate-parents.help
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Help with something they find hard
+      ru:
+        summary: Помочь с тем, что им трудно
+      es:
+        summary: Ayudarles con algo que les cuesta
+  - id: appreciation.appreciate-parents.letter
+    target_level: max
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write them a letter of gratitude
+      ru:
+        summary: Написать им благодарственное письмо
+      es:
+        summary: Escribirles una carta de agradecimiento
+- id: appreciation.reviews-praise
+  value_keys:
+  - appreciation
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Praise good service publicly
+      min: One positive review a month
+      mid: Thank staff by name
+      max: Make it a habit
+    ru:
+      title: Публично отмечать хороший сервис
+      min: Один положительный отзыв в месяц
+      mid: Благодарить сотрудников по имени
+      max: Сделать привычкой
+    es:
+      title: Elogiar en público un buen servicio
+      min: Una reseña positiva al mes
+      mid: Dar las gracias al personal por su nombre
+      max: Convertirlo en un hábito
+  actions:
+  - id: appreciation.reviews-praise.review
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write a positive review for a local business
+      ru:
+        summary: Написать положительный отзыв местному бизнесу
+      es:
+        summary: Escribir una reseña positiva de un negocio local
+  - id: appreciation.reviews-praise.name
+    target_level: mid
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Thank staff by name and tell their manager
+      ru:
+        summary: Поблагодарить сотрудника по имени и сообщить руководству
+      es:
+        summary: Dar las gracias al empleado por su nombre y decírselo a su responsable
+  - id: appreciation.reviews-praise.tip
+    target_level: mid
+    i18n:
+      en:
+        summary: Tip or thank generously for great service
+      ru:
+        summary: Оставить чаевые или щедро поблагодарить за отличный сервис
+      es:
+        summary: Dejar propina o agradecer con generosidad un buen servicio
+  - id: appreciation.reviews-praise.habit
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Praise one good service each week
+      ru:
+        summary: Каждую неделю отмечать один хороший сервис
+      es:
+        summary: Elogiar un buen servicio cada semana
+  - id: appreciation.reviews-praise.share
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Recommend a business you love to friends
+      ru:
+        summary: Рекомендовать любимое место друзьям
+      es:
+        summary: Recomendar a tus amigos un negocio que te encanta
+- id: appreciation.appreciation-jar
+  value_keys:
+  - appreciation
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Keep an appreciation jar at home
+      min: Set it up
+      mid: Add notes weekly
+      max: Read them together
+    ru:
+      title: Завести дома банку благодарностей
+      min: Завести её
+      mid: Добавлять записки каждую неделю
+      max: Читать их вместе
+    es:
+      title: Tener un tarro de agradecimientos en casa
+      min: Prepararlo
+      mid: Añadir notas cada semana
+      max: Leerlas juntos
+  actions:
+  - id: appreciation.appreciation-jar.setup
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Set up a jar and slips of paper
+      ru:
+        summary: Подготовить банку и листочки
+      es:
+        summary: Preparar un tarro y papelitos
+  - id: appreciation.appreciation-jar.explain
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Invite your household to join
+      ru:
+        summary: Предложить домашним участвовать
+      es:
+        summary: Invitar a tu casa a participar
+  - id: appreciation.appreciation-jar.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Add a note about someone you appreciate
+      ru:
+        summary: Добавлять записку о человеке, которого цените
+      es:
+        summary: Añadir una nota sobre alguien a quien aprecias
+  - id: appreciation.appreciation-jar.all
+    target_level: mid
+    i18n:
+      en:
+        summary: Encourage everyone to add notes
+      ru:
+        summary: Поощрять всех добавлять записки
+      es:
+        summary: Animar a todos a añadir notas
+  - id: appreciation.appreciation-jar.read
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read the notes together each month
+      ru:
+        summary: Читать записки вместе раз в месяц
+      es:
+        summary: Leer las notas juntos cada mes
+- id: appreciation.appreciate-self
+  value_keys:
+  - appreciation
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Appreciate my own efforts
+      min: Notice one effort a day
+      mid: Write weekly wins
+      max: Celebrate milestones
+    ru:
+      title: Ценить собственные усилия
+      min: Замечать одно усилие в день
+      mid: Записывать победы недели
+      max: Отмечать вехи
+    es:
+      title: Valorar mis propios esfuerzos
+      min: Notar un esfuerzo al día
+      mid: Escribir los logros de la semana
+      max: Celebrar los hitos
+  actions:
+  - id: appreciation.appreciate-self.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note one thing you did well today
+      ru:
+        summary: Отметить одно, что сегодня получилось хорошо
+      es:
+        summary: Anotar algo que hiciste bien hoy
+  - id: appreciation.appreciate-self.effort
+    target_level: min
+    i18n:
+      en:
+        summary: Praise effort, not only results
+      ru:
+        summary: Хвалить себя за усилия, а не только за результат
+      es:
+        summary: Valorar el esfuerzo, no solo el resultado
+  - id: appreciation.appreciate-self.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write three wins from your week
+      ru:
+        summary: Записать три победы недели
+      es:
+        summary: Escribir tres logros de la semana
+  - id: appreciation.appreciate-self.reward
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Give yourself a small reward for progress
+      ru:
+        summary: Сделать себе маленький подарок за прогресс
+      es:
+        summary: Darte una pequeña recompensa por avanzar
+  - id: appreciation.appreciate-self.milestone
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Celebrate a milestone properly
+      ru:
+        summary: Как следует отметить важный этап
+      es:
+        summary: Celebrar un hito como se merece
+- id: appreciation.notice-strengths
+  value_keys:
+  - appreciation
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Notice and name others' strengths
+      min: One strength a week
+      mid: One a day
+      max: People feel seen by me
+    ru:
+      title: Замечать и называть сильные стороны других
+      min: Одна сильная сторона в неделю
+      mid: Одна в день
+      max: Люди чувствуют, что я их вижу
+    es:
+      title: Notar y nombrar las virtudes de los demás
+      min: Una virtud a la semana
+      mid: Una al día
+      max: Que la gente se sienta vista por mí
+  actions:
+  - id: appreciation.notice-strengths.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Tell someone a strength you see in them
+      ru:
+        summary: Сказать человеку о сильной стороне, которую вы в нём видите
+      es:
+        summary: Decirle a alguien una virtud que ves en él
+  - id: appreciation.notice-strengths.kids
+    target_level: min
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Name a strength in a child, not just results
+      ru:
+        summary: Назвать сильную сторону ребёнка, а не только результат
+      es:
+        summary: Nombrar una virtud de un niño, no solo sus resultados
+  - id: appreciation.notice-strengths.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Name one strength each day
+      ru:
+        summary: Называть одну сильную сторону каждый день
+      es:
+        summary: Nombrar una virtud cada día
+  - id: appreciation.notice-strengths.specific
+    target_level: mid
+    i18n:
+      en:
+        summary: Give an example of when you saw it
+      ru:
+        summary: Привести пример, когда вы её заметили
+      es:
+        summary: Dar un ejemplo de cuándo la viste
+  - id: appreciation.notice-strengths.write
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write someone a note about their strengths
+      ru:
+        summary: Написать человеку записку о его сильных сторонах
+      es:
+        summary: Escribir a alguien una nota sobre sus virtudes
+- id: appreciation.appreciate-nature
+  value_keys:
+  - appreciation
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Appreciate the natural world
+      min: Notice nature weekly
+      mid: A weekly nature moment
+      max: Give back to nature
+    ru:
+      title: Ценить мир природы
+      min: Замечать природу каждую неделю
+      mid: Еженедельный момент на природе
+      max: Отдавать долг природе
+    es:
+      title: Valorar el mundo natural
+      min: Fijarme en la naturaleza cada semana
+      mid: Un momento semanal en la naturaleza
+      max: Devolver algo a la naturaleza
+  actions:
+  - id: appreciation.appreciate-nature.notice
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Stop and appreciate a tree, flower or bird
+      ru:
+        summary: Остановиться и полюбоваться деревом, цветком или птицей
+      es:
+        summary: Pararte a admirar un árbol, una flor o un pájaro
+  - id: appreciation.appreciate-nature.photo
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Photograph something beautiful in nature
+      ru:
+        summary: Сфотографировать что-то красивое в природе
+      es:
+        summary: Fotografiar algo bonito de la naturaleza
+  - id: appreciation.appreciate-nature.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Spend time in a park or garden
+      ru:
+        summary: Проводить время в парке или саду
+      es:
+        summary: Pasar tiempo en un parque o jardín
+  - id: appreciation.appreciate-nature.plant
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plant something
+      ru:
+        summary: Посадить что-нибудь
+      es:
+        summary: Plantar algo
+  - id: appreciation.appreciate-nature.clean-up
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Join a park or beach clean-up
+      ru:
+        summary: Принять участие в уборке парка или пляжа
+      es:
+        summary: Participar en una limpieza de un parque o una playa

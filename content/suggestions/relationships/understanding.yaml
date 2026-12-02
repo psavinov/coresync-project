@@ -1,5 +1,5 @@
 # Value template: Understanding (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: understanding
   category: relationships
@@ -30,4 +30,751 @@ value:
       - empatía
       - perspicacia
       - conciencia
-goals: []
+goals:
+- id: understanding.ask-before-assuming
+  value_keys:
+  - understanding
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Ask instead of assuming
+      min: Catch one assumption a day
+      mid: Ask a clarifying question
+      max: Rarely misread people
+    ru:
+      title: Спрашивать, а не додумывать
+      min: Ловить одно допущение в день
+      mid: Задавать уточняющий вопрос
+      max: Редко неверно понимать людей
+    es:
+      title: Preguntar en lugar de suponer
+      min: Detectar una suposición al día
+      mid: Hacer una pregunta para aclarar
+      max: Rara vez malinterpretar a la gente
+  actions:
+  - id: understanding.ask-before-assuming.catch
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Notice one assumption you made about someone
+      ru:
+        summary: Заметить одно своё допущение о ком-то
+      es:
+        summary: Notar una suposición que hiciste sobre alguien
+  - id: understanding.ask-before-assuming.write
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write two other possible explanations
+      ru:
+        summary: Записать два других возможных объяснения
+      es:
+        summary: Escribir otras dos explicaciones posibles
+  - id: understanding.ask-before-assuming.ask
+    target_level: mid
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Ask 'what did you mean by that?' calmly
+      ru:
+        summary: Спокойно спросить «что ты имел в виду?»
+      es:
+        summary: Preguntar con calma «¿qué querías decir?»
+  - id: understanding.ask-before-assuming.check
+    target_level: mid
+    i18n:
+      en:
+        summary: Check your understanding before reacting
+      ru:
+        summary: Проверять, правильно ли поняли, прежде чем реагировать
+      es:
+        summary: Comprobar que entendiste antes de reaccionar
+  - id: understanding.ask-before-assuming.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect on a misunderstanding and what helped
+      ru:
+        summary: Подумать о недоразумении и о том, что помогло
+      es:
+        summary: Reflexionar sobre un malentendido y lo que ayudó
+- id: understanding.learn-cultures
+  value_keys:
+  - understanding
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Understand other cultures better
+      min: Read about one culture
+      mid: Talk with people from it
+      max: Join a cultural event or exchange
+    ru:
+      title: Лучше понимать другие культуры
+      min: Прочитать об одной культуре
+      mid: Поговорить с её представителями
+      max: Участвовать в культурном событии или обмене
+    es:
+      title: Entender mejor otras culturas
+      min: Leer sobre una cultura
+      mid: Hablar con personas de esa cultura
+      max: Participar en un evento o intercambio cultural
+  actions:
+  - id: understanding.learn-cultures.read
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read about the history and customs of a culture
+      ru:
+        summary: Почитать об истории и обычаях культуры
+      es:
+        summary: Leer sobre la historia y las costumbres de una cultura
+  - id: understanding.learn-cultures.film
+    target_level: min
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Watch a film from that culture
+      ru:
+        summary: Посмотреть фильм этой культуры
+      es:
+        summary: Ver una película de esa cultura
+  - id: understanding.learn-cultures.talk
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask someone from that culture about their experience
+      ru:
+        summary: Расспросить представителя культуры о его опыте
+      es:
+        summary: Preguntar a alguien de esa cultura por su experiencia
+  - id: understanding.learn-cultures.food
+    target_level: mid
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Cook or try its traditional food
+      ru:
+        summary: Приготовить или попробовать традиционную еду
+      es:
+        summary: Cocinar o probar su comida tradicional
+  - id: understanding.learn-cultures.event
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Attend a cultural festival or exchange
+      ru:
+        summary: Посетить культурный фестиваль или обмен
+      es:
+        summary: Asistir a un festival o intercambio cultural
+- id: understanding.understand-teens
+  value_keys:
+  - understanding
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Understand my children as they grow
+      min: Ask about their world weekly
+      mid: Listen without lecturing
+      max: They come to me with problems
+    ru:
+      title: Понимать своих детей по мере их взросления
+      min: Расспрашивать об их мире каждую неделю
+      mid: Слушать, не читая нотаций
+      max: Они приходят ко мне с проблемами
+    es:
+      title: Entender a mis hijos a medida que crecen
+      min: Preguntar por su mundo cada semana
+      mid: Escuchar sin sermonear
+      max: Que acudan a mí con sus problemas
+  actions:
+  - id: understanding.understand-teens.ask
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask about their friends, music or games
+      ru:
+        summary: Расспросить о друзьях, музыке или играх
+      es:
+        summary: Preguntar por sus amigos, música o juegos
+  - id: understanding.understand-teens.side-by-side
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk while doing something together, like driving
+      ru:
+        summary: Разговаривать за совместным делом, например в машине
+      es:
+        summary: Hablar mientras hacéis algo juntos, como ir en coche
+  - id: understanding.understand-teens.listen
+    target_level: mid
+    i18n:
+      en:
+        summary: Listen fully before giving advice
+      ru:
+        summary: Дослушать до конца прежде, чем советовать
+      es:
+        summary: Escuchar del todo antes de aconsejar
+  - id: understanding.understand-teens.their-interest
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Try one of their interests with them
+      ru:
+        summary: Попробовать вместе одно из их увлечений
+      es:
+        summary: Probar con ellos una de sus aficiones
+  - id: understanding.understand-teens.calm
+    target_level: max
+    i18n:
+      en:
+        summary: Stay calm when they share hard news
+      ru:
+        summary: Сохранять спокойствие, когда они делятся плохими новостями
+      es:
+        summary: Mantener la calma cuando te cuentan algo difícil
+- id: understanding.understand-myself
+  value_keys:
+  - understanding
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - learning
+  i18n:
+    en:
+      title: Understand my own reactions
+      min: Notice my triggers
+      mid: Track patterns
+      max: Respond rather than react
+    ru:
+      title: Понимать свои реакции
+      min: Замечать свои триггеры
+      mid: Отслеживать закономерности
+      max: Отвечать, а не реагировать
+    es:
+      title: Entender mis propias reacciones
+      min: Notar mis detonantes
+      mid: Registrar patrones
+      max: Responder en lugar de reaccionar
+  actions:
+  - id: understanding.understand-myself.triggers
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List situations that upset you
+      ru:
+        summary: Перечислить ситуации, которые выбивают из колеи
+      es:
+        summary: Anotar situaciones que te alteran
+  - id: understanding.understand-myself.log
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note strong reactions and what came before
+      ru:
+        summary: Записывать сильные реакции и что им предшествовало
+      es:
+        summary: Anotar reacciones fuertes y qué pasó antes
+  - id: understanding.understand-myself.patterns
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Look for patterns in your notes
+      ru:
+        summary: Искать закономерности в записях
+      es:
+        summary: Buscar patrones en tus notas
+  - id: understanding.understand-myself.pause
+    target_level: max
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Take a pause before responding when triggered
+      ru:
+        summary: Делать паузу перед ответом, когда задели
+      es:
+        summary: Hacer una pausa antes de responder cuando algo te afecta
+  - id: understanding.understand-myself.therapist
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Consider a therapist to explore deeper patterns
+      ru:
+        summary: Подумать о психотерапевте для глубоких закономерностей
+      es:
+        summary: Considerar un terapeuta para explorar patrones más profundos
+- id: understanding.understand-other-views
+  value_keys:
+  - understanding
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Understand opinions I disagree with
+      min: Read one opposing view weekly
+      mid: Explain it fairly
+      max: Respectful talks across divides
+    ru:
+      title: Понимать мнения, с которыми не согласен
+      min: Читать одно противоположное мнение в неделю
+      mid: Честно её объяснить
+      max: Уважительные разговоры с теми, кто думает иначе
+    es:
+      title: Entender opiniones con las que no estoy de acuerdo
+      min: Leer una opinión contraria a la semana
+      mid: Explicarla con justicia
+      max: Conversaciones respetuosas con quienes piensan distinto
+  actions:
+  - id: understanding.understand-other-views.read
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Read a thoughtful article from the other side
+      ru:
+        summary: Прочитать вдумчивую статью с противоположной стороны
+      es:
+        summary: Leer un artículo reflexivo del otro lado
+  - id: understanding.understand-other-views.steelman
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write the strongest version of their argument
+      ru:
+        summary: Написать самую сильную версию их аргумента
+      es:
+        summary: Escribir la versión más sólida de su argumento
+  - id: understanding.understand-other-views.ask
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask someone why they hold their view
+      ru:
+        summary: Спросить человека, почему он так считает
+      es:
+        summary: Preguntar a alguien por qué piensa así
+  - id: understanding.understand-other-views.common
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Find one point you agree on
+      ru:
+        summary: Найти один пункт, в котором вы согласны
+      es:
+        summary: Encontrar un punto en el que estáis de acuerdo
+  - id: understanding.understand-other-views.calm
+    target_level: max
+    i18n:
+      en:
+        summary: Keep the conversation calm and curious
+      ru:
+        summary: Вести разговор спокойно и с интересом
+      es:
+        summary: Mantener la conversación tranquila y con curiosidad
+- id: understanding.understand-elders
+  value_keys:
+  - understanding
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Understand the older generation
+      min: One long talk with an elder
+      mid: Learn about their times
+      max: Regular visits
+    ru:
+      title: Понимать старшее поколение
+      min: Один долгий разговор со старшим
+      mid: Узнать об их времени
+      max: Регулярные визиты
+    es:
+      title: Entender a la generación mayor
+      min: Una charla larga con una persona mayor
+      mid: Conocer su época
+      max: Visitas regulares
+  actions:
+  - id: understanding.understand-elders.talk
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Ask an older person about their life
+      ru:
+        summary: Расспросить пожилого человека о его жизни
+      es:
+        summary: Preguntar a una persona mayor por su vida
+  - id: understanding.understand-elders.history
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read about the times they grew up in
+      ru:
+        summary: Почитать о времени, в котором они выросли
+      es:
+        summary: Leer sobre la época en que crecieron
+  - id: understanding.understand-elders.tech
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help them with something new, patiently
+      ru:
+        summary: Терпеливо помочь им с чем-то новым
+      es:
+        summary: Ayudarles con algo nuevo, con paciencia
+  - id: understanding.understand-elders.visit
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Visit an older relative or neighbour regularly
+      ru:
+        summary: Регулярно навещать пожилого родственника или соседа
+      es:
+        summary: Visitar con regularidad a un familiar o vecino mayor
+  - id: understanding.understand-elders.record
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Record their stories with permission
+      ru:
+        summary: Записать их истории с разрешения
+      es:
+        summary: Grabar sus historias con permiso
+- id: understanding.clear-communication
+  value_keys:
+  - understanding
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Communicate clearly to be understood
+      min: Say the main point first
+      mid: Check I was understood
+      max: Rarely misunderstood
+    ru:
+      title: Ясно выражаться, чтобы меня понимали
+      min: Говорить главное сначала
+      mid: Проверять, что меня поняли
+      max: Редко быть непонятым
+    es:
+      title: Comunicarme con claridad para que me entiendan
+      min: Decir primero lo principal
+      mid: Comprobar que me entendieron
+      max: Rara vez ser malinterpretado
+  actions:
+  - id: understanding.clear-communication.main-point
+    target_level: min
+    i18n:
+      en:
+        summary: Start with your main point
+      ru:
+        summary: Начинать с главной мысли
+      es:
+        summary: Empezar por la idea principal
+  - id: understanding.clear-communication.shorter
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Cut one message in half before sending
+      ru:
+        summary: Сократить одно сообщение вдвое перед отправкой
+      es:
+        summary: Recortar a la mitad un mensaje antes de enviarlo
+  - id: understanding.clear-communication.check
+    target_level: mid
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Ask 'does that make sense?'
+      ru:
+        summary: Спросить «понятно ли?»
+      es:
+        summary: Preguntar «¿se entiende?»
+  - id: understanding.clear-communication.examples
+    target_level: mid
+    i18n:
+      en:
+        summary: Give a concrete example
+      ru:
+        summary: Приводить конкретный пример
+      es:
+        summary: Dar un ejemplo concreto
+  - id: understanding.clear-communication.feedback
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask someone how clearly you communicate
+      ru:
+        summary: Спросить кого-то, насколько ясно вы выражаетесь
+      es:
+        summary: Preguntar a alguien si te expresas con claridad
+- id: understanding.understand-illness
+  value_keys:
+  - understanding
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Understand a loved one's health condition
+      min: Read reliable information
+      mid: Ask them what it's like
+      max: Support them in practical ways
+    ru:
+      title: Понимать заболевание близкого человека
+      min: Прочитать достоверную информацию
+      mid: Спросить, каково им
+      max: Практически поддерживать
+    es:
+      title: Entender la enfermedad de un ser querido
+      min: Leer información fiable
+      mid: Preguntarle cómo lo vive
+      max: Apoyarle de forma práctica
+  actions:
+  - id: understanding.understand-illness.read
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read about the condition from a trusted health source
+      ru:
+        summary: Почитать о заболевании из надёжного медицинского источника
+      es:
+        summary: Leer sobre la enfermedad en una fuente sanitaria fiable
+  - id: understanding.understand-illness.ask
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask them what it's like and what helps
+      ru:
+        summary: Спросить, каково им и что помогает
+      es:
+        summary: Preguntarle cómo lo vive y qué le ayuda
+  - id: understanding.understand-illness.appointment
+    target_level: mid
+    i18n:
+      en:
+        summary: Offer to go with them to an appointment
+      ru:
+        summary: Предложить сходить с ними на приём
+      es:
+        summary: Ofrecerte a acompañarle a una cita
+  - id: understanding.understand-illness.practical
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Help with one practical task each week
+      ru:
+        summary: Каждую неделю помогать с одним практическим делом
+      es:
+        summary: Ayudar con una tarea práctica cada semana
+  - id: understanding.understand-illness.support-group
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Find a support group for families
+      ru:
+        summary: Найти группу поддержки для родных
+      es:
+        summary: Buscar un grupo de apoyo para familiares
+- id: understanding.book-club-understanding
+  value_keys:
+  - understanding
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Discuss books to see new perspectives
+      min: Read one book a quarter
+      mid: Join a book club
+      max: Lead a discussion
+    ru:
+      title: Обсуждать книги, чтобы увидеть новые точки зрения
+      min: Одна книга в квартал
+      mid: Вступить в книжный клуб
+      max: Вести обсуждение
+    es:
+      title: Comentar libros para ver nuevas perspectivas
+      min: Un libro por trimestre
+      mid: Unirme a un club de lectura
+      max: Dirigir un debate
+  actions:
+  - id: understanding.book-club-understanding.read
+    target_level: min
+    i18n:
+      en:
+        summary: Read a book from a perspective unlike yours
+      ru:
+        summary: Прочитать книгу с непохожей точки зрения
+      es:
+        summary: Leer un libro desde una perspectiva distinta a la tuya
+  - id: understanding.book-club-understanding.notes
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note what surprised you
+      ru:
+        summary: Записать, что удивило
+      es:
+        summary: Anotar lo que te sorprendió
+  - id: understanding.book-club-understanding.club
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a book club
+      ru:
+        summary: Вступить в книжный клуб
+      es:
+        summary: Unirte a un club de lectura
+  - id: understanding.book-club-understanding.listen
+    target_level: mid
+    i18n:
+      en:
+        summary: Listen to readings that differ from yours
+      ru:
+        summary: Прислушиваться к другим прочтениям
+      es:
+        summary: Escuchar interpretaciones distintas a la tuya
+  - id: understanding.book-club-understanding.lead
+    target_level: max
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Lead one discussion
+      ru:
+        summary: Провести одно обсуждение
+      es:
+        summary: Dirigir un debate
+- id: understanding.mutual-understanding-work
+  value_keys:
+  - understanding
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Understand my colleagues better
+      min: Ask about their work
+      mid: Learn how they like to work
+      max: Smooth collaboration
+    ru:
+      title: Лучше понимать коллег
+      min: Расспросить о работе
+      mid: Узнать, как им удобнее работать
+      max: Слаженное сотрудничество
+    es:
+      title: Entender mejor a mis compañeros
+      min: Preguntar por su trabajo
+      mid: Saber cómo les gusta trabajar
+      max: Colaboración fluida
+  actions:
+  - id: understanding.mutual-understanding-work.ask
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask a colleague what their day looks like
+      ru:
+        summary: Спросить коллегу, как проходит его день
+      es:
+        summary: Preguntar a un compañero cómo es su día
+  - id: understanding.mutual-understanding-work.preferences
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask how they prefer to communicate
+      ru:
+        summary: Спросить, как им удобнее общаться
+      es:
+        summary: Preguntar cómo prefieren comunicarse
+  - id: understanding.mutual-understanding-work.shadow
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour seeing another team's work
+      ru:
+        summary: Час понаблюдать за работой другой команды
+      es:
+        summary: Pasar una hora viendo el trabajo de otro equipo
+  - id: understanding.mutual-understanding-work.thank
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Thank them for something you now understand better
+      ru:
+        summary: Поблагодарить за то, что теперь понимаете лучше
+      es:
+        summary: Darles las gracias por algo que ahora entiendes mejor
+  - id: understanding.mutual-understanding-work.user-manual
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share a short 'how I work' note
+      ru:
+        summary: Поделиться короткой заметкой «как я работаю»
+      es:
+        summary: Compartir una breve nota de «cómo trabajo»

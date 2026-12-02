@@ -1,5 +1,5 @@
 # Value template: Belonging (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: belonging
   category: relationships
@@ -29,4 +29,753 @@ value:
       - hogar
       - grupo
       - inclusión
-goals: []
+goals:
+- id: belonging.find-community
+  value_keys:
+  - belonging
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - relationship
+  - milestone
+  i18n:
+    en:
+      title: Find a community where I belong
+      min: Try two groups
+      mid: Attend one regularly
+      max: Feel at home there
+    ru:
+      title: Найти сообщество, где я свой
+      min: Попробовать две группы
+      mid: Регулярно посещать одну
+      max: Чувствовать себя там как дома
+    es:
+      title: Encontrar una comunidad a la que pertenecer
+      min: Probar dos grupos
+      mid: Asistir a uno con regularidad
+      max: Sentirme allí como en casa
+  actions:
+  - id: belonging.find-community.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List groups that fit your interests
+      ru:
+        summary: Составить список групп по интересам
+      es:
+        summary: Anotar grupos que encajen con tus intereses
+  - id: belonging.find-community.try-two
+    target_level: min
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Go to two of them once
+      ru:
+        summary: Сходить по разу в две из них
+      es:
+        summary: Ir una vez a dos de ellos
+  - id: belonging.find-community.regular
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Attend one every week
+      ru:
+        summary: Ходить в одну каждую неделю
+      es:
+        summary: Ir a uno cada semana
+  - id: belonging.find-community.names
+    target_level: mid
+    i18n:
+      en:
+        summary: Learn people's names
+      ru:
+        summary: Запомнить имена людей
+      es:
+        summary: Aprender los nombres de la gente
+  - id: belonging.find-community.help-out
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Offer to help with something
+      ru:
+        summary: Предложить помощь с чем-нибудь
+      es:
+        summary: Ofrecerte a ayudar con algo
+- id: belonging.know-neighbours
+  value_keys:
+  - belonging
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Get to know my neighbours
+      min: Know three names
+      mid: Chat regularly
+      max: Help each other out
+    ru:
+      title: Познакомиться с соседями
+      min: Знать три имени
+      mid: Регулярно общаться
+      max: Помогать друг другу
+    es:
+      title: Conocer a mis vecinos
+      min: Saber tres nombres
+      mid: Charlar con regularidad
+      max: Ayudarnos unos a otros
+  actions:
+  - id: belonging.know-neighbours.introduce
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Introduce yourself to a neighbour
+      ru:
+        summary: Представиться соседу
+      es:
+        summary: Presentarte a un vecino
+  - id: belonging.know-neighbours.names
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down neighbours' names so you remember
+      ru:
+        summary: Записать имена соседей, чтобы запомнить
+      es:
+        summary: Apuntar los nombres de tus vecinos para recordarlos
+  - id: belonging.know-neighbours.chat
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Stop for a chat when you meet
+      ru:
+        summary: Останавливаться поболтать при встрече
+      es:
+        summary: Pararte a charlar al cruzaros
+  - id: belonging.know-neighbours.treat
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Bring a small treat to a new neighbour
+      ru:
+        summary: Принести угощение новому соседу
+      es:
+        summary: Llevar algo de comer a un vecino nuevo
+  - id: belonging.know-neighbours.group
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Start or join a neighbourhood group chat
+      ru:
+        summary: Создать или вступить в чат соседей
+      es:
+        summary: Crear o unirte a un grupo de chat del barrio
+- id: belonging.team-belonging
+  value_keys:
+  - belonging
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Feel part of my team at work
+      min: Lunch with a colleague weekly
+      mid: Join a team activity
+      max: Help a newcomer settle in
+    ru:
+      title: Чувствовать себя частью команды на работе
+      min: Обед с коллегой каждую неделю
+      mid: Участвовать в командном мероприятии
+      max: Помочь новичку освоиться
+    es:
+      title: Sentirme parte de mi equipo de trabajo
+      min: Comer con un compañero cada semana
+      mid: Unirme a una actividad del equipo
+      max: Ayudar a un recién llegado a adaptarse
+  actions:
+  - id: belonging.team-belonging.lunch
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Have lunch with a colleague
+      ru:
+        summary: Пообедать с коллегой
+      es:
+        summary: Comer con un compañero
+  - id: belonging.team-belonging.ask
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask a colleague about their weekend
+      ru:
+        summary: Спросить коллегу о выходных
+      es:
+        summary: Preguntar a un compañero por su fin de semana
+  - id: belonging.team-belonging.activity
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a team social or activity
+      ru:
+        summary: Прийти на командное мероприятие
+      es:
+        summary: Ir a una actividad social del equipo
+  - id: belonging.team-belonging.share
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share something about yourself
+      ru:
+        summary: Рассказать что-то о себе
+      es:
+        summary: Contar algo sobre ti
+  - id: belonging.team-belonging.buddy
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Offer to be a buddy for a new colleague
+      ru:
+        summary: Вызваться наставником для нового коллеги
+      es:
+        summary: Ofrecerte como compañero guía de alguien nuevo
+- id: belonging.family-roots
+  value_keys:
+  - belonging
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Connect with my roots
+      min: Learn about my family's origins
+      mid: Learn a tradition or recipe
+      max: Visit a place my family comes from
+    ru:
+      title: Почувствовать связь со своими корнями
+      min: Узнать о происхождении семьи
+      mid: Освоить традицию или рецепт
+      max: Побывать в месте, откуда родом семья
+    es:
+      title: Conectar con mis raíces
+      min: Conocer el origen de mi familia
+      mid: Aprender una tradición o receta
+      max: Visitar el lugar de donde viene mi familia
+  actions:
+  - id: belonging.family-roots.ask
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Ask an older relative about where the family comes from
+      ru:
+        summary: Спросить старшего родственника о происхождении семьи
+      es:
+        summary: Preguntar a un familiar mayor de dónde viene la familia
+  - id: belonging.family-roots.tree
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Sketch a simple family tree
+      ru:
+        summary: Набросать простое генеалогическое древо
+      es:
+        summary: Dibujar un árbol genealógico sencillo
+  - id: belonging.family-roots.recipe
+    target_level: mid
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Cook a traditional family recipe
+      ru:
+        summary: Приготовить традиционное семейное блюдо
+      es:
+        summary: Cocinar una receta tradicional de la familia
+  - id: belonging.family-roots.tradition
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Bring back one family tradition
+      ru:
+        summary: Возродить одну семейную традицию
+      es:
+        summary: Recuperar una tradición familiar
+  - id: belonging.family-roots.visit
+    target_level: max
+    i18n:
+      en:
+        summary: Visit a place your family comes from
+      ru:
+        summary: Побывать в месте, откуда родом семья
+      es:
+        summary: Visitar un lugar de donde viene tu familia
+- id: belonging.club-membership
+  value_keys:
+  - belonging
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Join a club or team
+      min: Pick one to try
+      mid: Become a member
+      max: Take on a small role
+    ru:
+      title: Вступить в клуб или команду
+      min: Выбрать один, чтобы попробовать
+      mid: Стать участником
+      max: Взять на себя небольшую роль
+    es:
+      title: Unirme a un club o equipo
+      min: Elegir uno para probar
+      mid: Hacerme socio
+      max: Asumir un pequeño papel
+  actions:
+  - id: belonging.club-membership.research
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: 'Find clubs near you: sport, books, crafts'
+      ru:
+        summary: 'Найти клубы рядом: спорт, книги, рукоделие'
+      es:
+        summary: 'Buscar clubes cerca: deporte, libros, manualidades'
+  - id: belonging.club-membership.trial
+    target_level: min
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Go to a trial session
+      ru:
+        summary: Сходить на пробное занятие
+      es:
+        summary: Ir a una sesión de prueba
+  - id: belonging.club-membership.join
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Join as a member
+      ru:
+        summary: Вступить в клуб
+      es:
+        summary: Hacerte socio
+  - id: belonging.club-membership.regular
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Go every week
+      ru:
+        summary: Ходить каждую неделю
+      es:
+        summary: Ir cada semana
+  - id: belonging.club-membership.role
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Volunteer for a small role in the club
+      ru:
+        summary: Вызваться на небольшую роль в клубе
+      es:
+        summary: Ofrecerte para una pequeña tarea en el club
+- id: belonging.inner-circle
+  value_keys:
+  - belonging
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Nurture a close circle of people
+      min: Know who my people are
+      mid: Regular contact with each
+      max: A circle that shows up for each other
+    ru:
+      title: Беречь близкий круг людей
+      min: Знать, кто мои люди
+      mid: Регулярный контакт с каждым
+      max: Круг, где поддерживают друг друга
+    es:
+      title: Cuidar un círculo cercano de personas
+      min: Saber quiénes son mi gente
+      mid: Contacto regular con cada uno
+      max: Un círculo que se apoya mutuamente
+  actions:
+  - id: belonging.inner-circle.list
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List the five people you feel closest to
+      ru:
+        summary: Перечислить пятерых самых близких людей
+      es:
+        summary: Anotar las cinco personas más cercanas a ti
+  - id: belonging.inner-circle.check-in
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check in with one of them each week
+      ru:
+        summary: Каждую неделю связываться с одним из них
+      es:
+        summary: Hablar con una de ellas cada semana
+  - id: belonging.inner-circle.gather
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Get the group together monthly
+      ru:
+        summary: Собирать всех раз в месяц
+      es:
+        summary: Reunir al grupo cada mes
+  - id: belonging.inner-circle.show-up
+    target_level: max
+    i18n:
+      en:
+        summary: Show up when one of them needs you
+      ru:
+        summary: Приходить, когда кому-то из них нужны
+      es:
+        summary: Estar ahí cuando una de ellas te necesite
+  - id: belonging.inner-circle.traditions
+    target_level: max
+    repeat_rule: yearly
+    i18n:
+      en:
+        summary: Create a yearly tradition together
+      ru:
+        summary: Завести общую ежегодную традицию
+      es:
+        summary: Crear juntos una tradición anual
+- id: belonging.volunteer-belong
+  value_keys:
+  - belonging
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Belong through volunteering
+      min: Volunteer once
+      mid: Monthly
+      max: A regular role
+    ru:
+      title: Обрести своё место через волонтёрство
+      min: Помочь один раз
+      mid: Ежемесячно
+      max: Постоянная роль
+    es:
+      title: Sentirme parte de algo haciendo voluntariado
+      min: Hacer voluntariado una vez
+      mid: Cada mes
+      max: Un papel habitual
+  actions:
+  - id: belonging.volunteer-belong.find
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a local volunteering opportunity
+      ru:
+        summary: Найти возможность помочь рядом
+      es:
+        summary: Buscar una oportunidad de voluntariado cerca
+  - id: belonging.volunteer-belong.first
+    target_level: min
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer once
+      ru:
+        summary: Помочь один раз
+      es:
+        summary: Hacer voluntariado una vez
+  - id: belonging.volunteer-belong.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer each month
+      ru:
+        summary: Помогать каждый месяц
+      es:
+        summary: Hacer voluntariado cada mes
+  - id: belonging.volunteer-belong.friend
+    target_level: mid
+    i18n:
+      en:
+        summary: Make a friend among volunteers
+      ru:
+        summary: Подружиться с другим волонтёром
+      es:
+        summary: Hacer un amigo entre los voluntarios
+  - id: belonging.volunteer-belong.role
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Take on a regular role
+      ru:
+        summary: Взять постоянную роль
+      es:
+        summary: Asumir un papel habitual
+- id: belonging.new-city-belong
+  value_keys:
+  - belonging
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Feel at home in my town
+      min: Find three favourite places
+      mid: Become a regular somewhere
+      max: Know people around town
+    ru:
+      title: Чувствовать себя дома в своём городе
+      min: Найти три любимых места
+      mid: Стать завсегдатаем где-нибудь
+      max: Знать людей в городе
+    es:
+      title: Sentirme en casa en mi ciudad
+      min: Encontrar tres sitios favoritos
+      mid: Ser cliente habitual en algún sitio
+      max: Conocer gente por la ciudad
+  actions:
+  - id: belonging.new-city-belong.explore
+    target_level: min
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Explore a new part of town
+      ru:
+        summary: Исследовать новый район города
+      es:
+        summary: Explorar una zona nueva de la ciudad
+  - id: belonging.new-city-belong.favourites
+    target_level: min
+    i18n:
+      en:
+        summary: Pick a favourite café, park and shop
+      ru:
+        summary: Выбрать любимые кафе, парк и магазин
+      es:
+        summary: Elegir tu café, parque y tienda favoritos
+  - id: belonging.new-city-belong.regular
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Go to the same café or market each week
+      ru:
+        summary: Каждую неделю ходить в одно кафе или на рынок
+      es:
+        summary: Ir cada semana al mismo café o mercado
+  - id: belonging.new-city-belong.local-event
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Attend a local event
+      ru:
+        summary: Сходить на местное мероприятие
+      es:
+        summary: Ir a un evento local
+  - id: belonging.new-city-belong.chat
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Chat with staff and other regulars
+      ru:
+        summary: Общаться с персоналом и постоянными посетителями
+      es:
+        summary: Charlar con el personal y otros habituales
+- id: belonging.online-community
+  value_keys:
+  - belonging
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Take part in a kind online community
+      min: Join one
+      mid: Contribute weekly
+      max: Meet members in person
+    ru:
+      title: Участвовать в доброжелательном онлайн-сообществе
+      min: Вступить в одно
+      mid: Участвовать каждую неделю
+      max: Встретиться с участниками вживую
+    es:
+      title: Participar en una comunidad en línea amable
+      min: Unirme a una
+      mid: Participar cada semana
+      max: Conocer a miembros en persona
+  actions:
+  - id: belonging.online-community.choose
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find a respectful group around an interest
+      ru:
+        summary: Найти уважительное сообщество по интересам
+      es:
+        summary: Buscar un grupo respetuoso sobre un interés
+  - id: belonging.online-community.intro
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Introduce yourself
+      ru:
+        summary: Представиться
+      es:
+        summary: Presentarte
+  - id: belonging.online-community.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Help answer someone's question
+      ru:
+        summary: Помочь ответить на чей-то вопрос
+      es:
+        summary: Ayudar a responder la pregunta de alguien
+  - id: belonging.online-community.limit
+    target_level: mid
+    i18n:
+      en:
+        summary: Keep time online within a limit
+      ru:
+        summary: Ограничивать время в сети
+      es:
+        summary: Limitar el tiempo en línea
+  - id: belonging.online-community.meet
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Meet members at a safe public event
+      ru:
+        summary: Встретиться с участниками на безопасном публичном мероприятии
+      es:
+        summary: Conocer a miembros en un evento público seguro
+- id: belonging.shared-rituals
+  value_keys:
+  - belonging
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Create rituals that bring us together
+      min: A weekly shared meal
+      mid: A monthly gathering
+      max: Yearly traditions
+    ru:
+      title: Создавать ритуалы, которые объединяют
+      min: Общая трапеза каждую неделю
+      mid: Ежемесячная встреча
+      max: Ежегодные традиции
+    es:
+      title: Crear rituales que nos unan
+      min: Una comida compartida a la semana
+      mid: Un encuentro mensual
+      max: Tradiciones anuales
+  actions:
+  - id: belonging.shared-rituals.meal
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Share a meal with your household or friends
+      ru:
+        summary: Разделить трапезу с домашними или друзьями
+      es:
+        summary: Compartir una comida con tu casa o tus amigos
+  - id: belonging.shared-rituals.no-phones
+    target_level: min
+    i18n:
+      en:
+        summary: Keep phones away during it
+      ru:
+        summary: Убирать телефоны на это время
+      es:
+        summary: Dejar los móviles lejos durante la comida
+  - id: belonging.shared-rituals.gathering
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Host or join a monthly gathering
+      ru:
+        summary: Устраивать или посещать ежемесячную встречу
+      es:
+        summary: Organizar o unirte a un encuentro mensual
+  - id: belonging.shared-rituals.celebrate
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Celebrate small milestones together
+      ru:
+        summary: Вместе отмечать маленькие события
+      es:
+        summary: Celebrar juntos los pequeños hitos
+  - id: belonging.shared-rituals.yearly
+    target_level: max
+    repeat_rule: yearly
+    i18n:
+      en:
+        summary: Start a yearly tradition
+      ru:
+        summary: Завести ежегодную традицию
+      es:
+        summary: Empezar una tradición anual

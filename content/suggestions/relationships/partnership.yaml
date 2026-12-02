@@ -1,5 +1,5 @@
 # Value template: Partnership (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: partnership
   category: relationships
@@ -29,4 +29,745 @@ value:
       - igualdad
       - pareja
       - cooperación
-goals: []
+goals:
+- id: partnership.shared-goals
+  value_keys:
+  - partnership
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - relationship
+  - milestone
+  i18n:
+    en:
+      title: Set shared goals with my partner
+      min: Talk about what we each want
+      mid: Three shared goals for the year
+      max: Review them together quarterly
+    ru:
+      title: Ставить общие цели с партнёром
+      min: Обсудить, чего хочет каждый
+      mid: Три общие цели на год
+      max: Вместе пересматривать их ежеквартально
+    es:
+      title: Fijar metas compartidas con mi pareja
+      min: Hablar de lo que quiere cada uno
+      mid: Tres metas compartidas para el año
+      max: Revisarlas juntos cada trimestre
+  actions:
+  - id: partnership.shared-goals.talk
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Talk about each person's hopes for the year
+      ru:
+        summary: Обсудить надежды каждого на год
+      es:
+        summary: Hablar de lo que espera cada uno del año
+  - id: partnership.shared-goals.overlap
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find where your hopes overlap
+      ru:
+        summary: Найти, где надежды совпадают
+      es:
+        summary: Buscar dónde coinciden vuestras esperanzas
+  - id: partnership.shared-goals.three
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Pick three shared goals
+      ru:
+        summary: Выбрать три общие цели
+      es:
+        summary: Elegir tres metas compartidas
+  - id: partnership.shared-goals.steps
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Agree the first step for each
+      ru:
+        summary: Договориться о первом шаге для каждой
+      es:
+        summary: Acordar el primer paso de cada una
+  - id: partnership.shared-goals.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Review progress together
+      ru:
+        summary: Вместе оценивать прогресс
+      es:
+        summary: Revisar juntos los avances
+- id: partnership.team-decisions
+  value_keys:
+  - partnership
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Make big decisions as a team
+      min: Talk before deciding
+      mid: A shared way of deciding
+      max: Both feel heard every time
+    ru:
+      title: Принимать важные решения вместе
+      min: Обсуждать до решения
+      mid: Общий способ принятия решений
+      max: Каждый раз оба чувствуют, что их услышали
+    es:
+      title: Tomar juntos las decisiones importantes
+      min: Hablarlo antes de decidir
+      mid: Una forma compartida de decidir
+      max: Que ambos nos sintamos escuchados siempre
+  actions:
+  - id: partnership.team-decisions.talk-first
+    target_level: min
+    i18n:
+      en:
+        summary: Never commit to big things without talking first
+      ru:
+        summary: Не брать на себя крупного без обсуждения
+      es:
+        summary: No comprometerte a cosas grandes sin hablarlo antes
+  - id: partnership.team-decisions.threshold
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Agree what counts as a big decision
+      ru:
+        summary: Договориться, что считать важным решением
+      es:
+        summary: Acordar qué se considera una decisión importante
+  - id: partnership.team-decisions.pros-cons
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List pros and cons together
+      ru:
+        summary: Вместе составить плюсы и минусы
+      es:
+        summary: Hacer juntos una lista de pros y contras
+  - id: partnership.team-decisions.sleep-on
+    target_level: mid
+    i18n:
+      en:
+        summary: Sleep on big decisions
+      ru:
+        summary: Откладывать важные решения на ночь
+      es:
+        summary: Consultarlo con la almohada en decisiones importantes
+  - id: partnership.team-decisions.check
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask 'do you feel heard?' before deciding
+      ru:
+        summary: Спросить «ты чувствуешь, что тебя услышали?» перед решением
+      es:
+        summary: Preguntar «¿te sientes escuchado?» antes de decidir
+- id: partnership.money-partnership
+  value_keys:
+  - partnership
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - finance-safety
+  - relationship
+  i18n:
+    en:
+      title: Manage money as partners
+      min: Share our numbers openly
+      mid: A joint budget
+      max: Monthly money dates
+    ru:
+      title: Управлять деньгами как партнёры
+      min: Открыто делиться финансами
+      mid: Совместный бюджет
+      max: Ежемесячные финансовые встречи
+    es:
+      title: Gestionar el dinero como pareja
+      min: Compartir nuestras cifras abiertamente
+      mid: Un presupuesto conjunto
+      max: Citas mensuales sobre dinero
+  actions:
+  - id: partnership.money-partnership.share
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Share incomes, debts and savings honestly
+      ru:
+        summary: Честно рассказать о доходах, долгах и сбережениях
+      es:
+        summary: Compartir con sinceridad ingresos, deudas y ahorros
+  - id: partnership.money-partnership.values
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk about what money means to each of you
+      ru:
+        summary: Обсудить, что деньги значат для каждого
+      es:
+        summary: Hablar de lo que significa el dinero para cada uno
+  - id: partnership.money-partnership.budget
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Build a joint budget
+      ru:
+        summary: Составить совместный бюджет
+      es:
+        summary: Hacer un presupuesto conjunto
+  - id: partnership.money-partnership.personal
+    target_level: mid
+    i18n:
+      en:
+        summary: Agree personal spending money for each
+      ru:
+        summary: Договориться о личных деньгах для каждого
+      es:
+        summary: Acordar dinero personal para cada uno
+  - id: partnership.money-partnership.money-date
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Hold a monthly money date
+      ru:
+        summary: Проводить ежемесячную финансовую встречу
+      es:
+        summary: Tener una cita mensual sobre dinero
+- id: partnership.business-partner
+  value_keys:
+  - partnership
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Build a strong working partnership
+      min: Clear roles
+      mid: A written agreement
+      max: Regular partner reviews
+    ru:
+      title: Выстроить крепкое деловое партнёрство
+      min: Чёткие роли
+      mid: Письменное соглашение
+      max: Регулярные встречи партнёров
+    es:
+      title: Crear una sociedad de trabajo sólida
+      min: Funciones claras
+      mid: Un acuerdo por escrito
+      max: Revisiones regulares entre socios
+  actions:
+  - id: partnership.business-partner.roles
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Agree who owns what
+      ru:
+        summary: Договориться, кто за что отвечает
+      es:
+        summary: Acordar quién se encarga de qué
+  - id: partnership.business-partner.expectations
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Share expectations on time and money
+      ru:
+        summary: Обсудить ожидания по времени и деньгам
+      es:
+        summary: Compartir expectativas de tiempo y dinero
+  - id: partnership.business-partner.agreement
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Put the partnership in writing with legal advice
+      ru:
+        summary: Оформить партнёрство письменно с юристом
+      es:
+        summary: Poner la sociedad por escrito con asesoría legal
+  - id: partnership.business-partner.exit
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Agree what happens if one wants to leave
+      ru:
+        summary: Договориться, что будет, если один захочет уйти
+      es:
+        summary: Acordar qué pasa si uno quiere salir
+  - id: partnership.business-partner.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Hold a monthly partner review
+      ru:
+        summary: Проводить ежемесячную встречу партнёров
+      es:
+        summary: Hacer una revisión mensual entre socios
+- id: partnership.co-parenting
+  value_keys:
+  - partnership
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Parent as a united team
+      min: Agree on key rules
+      mid: Back each other up
+      max: A weekly parenting check-in
+    ru:
+      title: Воспитывать детей единой командой
+      min: Договориться об основных правилах
+      mid: Поддерживать друг друга
+      max: Еженедельный разговор о воспитании
+    es:
+      title: Criar a los hijos como un equipo unido
+      min: Acordar las normas clave
+      mid: Respaldarnos mutuamente
+      max: Una charla semanal sobre la crianza
+  actions:
+  - id: partnership.co-parenting.rules
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: 'Agree on a few key rules: bedtime, screens'
+      ru:
+        summary: 'Договориться о главных правилах: сон, экраны'
+      es:
+        summary: 'Acordar unas normas clave: hora de dormir, pantallas'
+  - id: partnership.co-parenting.disagree-private
+    target_level: min
+    i18n:
+      en:
+        summary: Disagree in private, not in front of the kids
+      ru:
+        summary: Спорить наедине, а не при детях
+      es:
+        summary: Discrepar en privado, no delante de los niños
+  - id: partnership.co-parenting.back-up
+    target_level: mid
+    i18n:
+      en:
+        summary: Back up the other parent's decision
+      ru:
+        summary: Поддерживать решение другого родителя
+      es:
+        summary: Respaldar la decisión del otro progenitor
+  - id: partnership.co-parenting.share-load
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share school runs and appointments fairly
+      ru:
+        summary: Справедливо делить школьные поездки и визиты
+      es:
+        summary: Repartir de forma justa los trayectos al colegio y las citas
+  - id: partnership.co-parenting.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Hold a weekly parenting check-in
+      ru:
+        summary: Проводить еженедельный разговор о воспитании
+      es:
+        summary: Hacer una charla semanal sobre la crianza
+- id: partnership.support-dreams
+  value_keys:
+  - partnership
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Support my partner's dreams
+      min: Ask about their dreams
+      mid: Help with one step
+      max: Make room in our life for it
+    ru:
+      title: Поддерживать мечты партнёра
+      min: Расспросить о мечтах
+      mid: Помочь с одним шагом
+      max: Освободить для этого место в нашей жизни
+    es:
+      title: Apoyar los sueños de mi pareja
+      min: Preguntar por sus sueños
+      mid: Ayudar con un paso
+      max: Hacerle hueco en nuestra vida
+  actions:
+  - id: partnership.support-dreams.ask
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask what they'd love to do in the next few years
+      ru:
+        summary: Спросить, чем бы хотелось заняться в ближайшие годы
+      es:
+        summary: Preguntar qué le encantaría hacer en los próximos años
+  - id: partnership.support-dreams.cheer
+    target_level: min
+    i18n:
+      en:
+        summary: Cheer their progress
+      ru:
+        summary: Радоваться их успехам
+      es:
+        summary: Celebrar sus avances
+  - id: partnership.support-dreams.help
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Help with one practical step
+      ru:
+        summary: Помочь с одним практическим шагом
+      es:
+        summary: Ayudar con un paso práctico
+  - id: partnership.support-dreams.time
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Cover chores so they have time for it
+      ru:
+        summary: Брать на себя дела, чтобы освободить им время
+      es:
+        summary: Encargarte de tareas para que tenga tiempo
+  - id: partnership.support-dreams.plan
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Plan together how to make space for the dream
+      ru:
+        summary: Вместе спланировать, как освободить место для мечты
+      es:
+        summary: Planear juntos cómo hacer hueco al sueño
+- id: partnership.shared-chores-partner
+  value_keys:
+  - partnership
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Share the mental load
+      min: Name invisible tasks
+      mid: Divide planning, not just doing
+      max: Each owns tasks end to end
+    ru:
+      title: Делить «невидимую» нагрузку
+      min: Назвать незаметные задачи
+      mid: Делить планирование, а не только выполнение
+      max: Каждый ведёт свои задачи от начала до конца
+    es:
+      title: Compartir la carga mental
+      min: Nombrar las tareas invisibles
+      mid: Repartir la planificación, no solo la ejecución
+      max: Que cada uno se encargue de sus tareas de principio a fin
+  actions:
+  - id: partnership.shared-chores-partner.list
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: 'List invisible tasks: planning, remembering, booking'
+      ru:
+        summary: 'Перечислить незаметные задачи: планирование, напоминания, записи'
+      es:
+        summary: 'Anotar las tareas invisibles: planificar, recordar, reservar'
+  - id: partnership.shared-chores-partner.notice
+    target_level: min
+    i18n:
+      en:
+        summary: Notice who carries each one now
+      ru:
+        summary: Заметить, кто сейчас несёт каждую
+      es:
+        summary: Notar quién lleva cada una ahora
+  - id: partnership.shared-chores-partner.divide
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Divide them so each owns some fully
+      ru:
+        summary: Распределить так, чтобы каждый полностью вёл часть
+      es:
+        summary: Repartirlas para que cada uno se encargue de algunas por completo
+  - id: partnership.shared-chores-partner.shared-calendar
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Use a shared calendar
+      ru:
+        summary: Пользоваться общим календарём
+      es:
+        summary: Usar un calendario compartido
+  - id: partnership.shared-chores-partner.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review the split monthly
+      ru:
+        summary: Пересматривать распределение каждый месяц
+      es:
+        summary: Revisar el reparto cada mes
+- id: partnership.partnership-growth
+  value_keys:
+  - partnership
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Grow together as a couple
+      min: Read one relationship book together
+      mid: Learn something new together
+      max: A couples workshop or retreat
+    ru:
+      title: Расти вместе как пара
+      min: Прочитать вместе книгу об отношениях
+      mid: Вместе освоить что-то новое
+      max: Семинар или выезд для пар
+    es:
+      title: Crecer juntos como pareja
+      min: Leer juntos un libro sobre relaciones
+      mid: Aprender algo nuevo juntos
+      max: Un taller o retiro para parejas
+  actions:
+  - id: partnership.partnership-growth.book
+    target_level: min
+    i18n:
+      en:
+        summary: Read a relationship book and discuss chapters
+      ru:
+        summary: Прочитать книгу об отношениях и обсуждать главы
+      es:
+        summary: Leer un libro sobre relaciones y comentar los capítulos
+  - id: partnership.partnership-growth.class
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: 'Take a class together: dance, cooking, language'
+      ru:
+        summary: 'Вместе ходить на занятия: танцы, кулинария, язык'
+      es:
+        summary: 'Ir juntos a una clase: baile, cocina, idiomas'
+  - id: partnership.partnership-growth.goals
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk about how you've each changed
+      ru:
+        summary: Обсудить, как изменился каждый
+      es:
+        summary: Hablar de cómo ha cambiado cada uno
+  - id: partnership.partnership-growth.workshop
+    target_level: max
+    i18n:
+      en:
+        summary: Attend a couples workshop or retreat
+      ru:
+        summary: Посетить семинар или выезд для пар
+      es:
+        summary: Asistir a un taller o retiro para parejas
+  - id: partnership.partnership-growth.yearly
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Review your relationship each year
+      ru:
+        summary: Ежегодно подводить итоги отношений
+      es:
+        summary: Revisar vuestra relación cada año
+- id: partnership.fair-fighting
+  value_keys:
+  - partnership
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Disagree respectfully
+      min: No name-calling
+      mid: Take breaks when heated
+      max: Disagreements bring us closer
+    ru:
+      title: Спорить уважительно
+      min: Без оскорблений
+      mid: Делать перерывы, когда накаляется
+      max: Споры сближают нас
+    es:
+      title: Discrepar con respeto
+      min: Sin insultos
+      mid: Hacer pausas cuando se calienta la cosa
+      max: Que los desacuerdos nos acerquen
+  actions:
+  - id: partnership.fair-fighting.rules
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Agree on rules for arguments together
+      ru:
+        summary: Вместе договориться о правилах спора
+      es:
+        summary: Acordar juntos unas normas para discutir
+  - id: partnership.fair-fighting.no-names
+    target_level: min
+    i18n:
+      en:
+        summary: Avoid insults and 'always/never'
+      ru:
+        summary: Избегать оскорблений и слов «всегда/никогда»
+      es:
+        summary: Evitar los insultos y el «siempre/nunca»
+  - id: partnership.fair-fighting.break
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Take a 20-minute break when it gets heated
+      ru:
+        summary: Брать 20-минутный перерыв, если накаляется
+      es:
+        summary: Hacer una pausa de 20 minutos si se calienta
+  - id: partnership.fair-fighting.return
+    target_level: mid
+    i18n:
+      en:
+        summary: Come back to the talk after the break
+      ru:
+        summary: Возвращаться к разговору после перерыва
+      es:
+        summary: Volver a la conversación después de la pausa
+  - id: partnership.fair-fighting.learn
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Name what you learned about each other
+      ru:
+        summary: Назвать, что вы узнали друг о друге
+      es:
+        summary: Nombrar lo que aprendisteis el uno del otro
+- id: partnership.celebrate-partnership
+  value_keys:
+  - partnership
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Celebrate our partnership
+      min: Mark our anniversary
+      mid: Celebrate shared wins
+      max: Regular moments of thanks
+    ru:
+      title: Отмечать наше партнёрство
+      min: Отмечать годовщину
+      mid: Отмечать общие победы
+      max: Регулярные моменты благодарности
+    es:
+      title: Celebrar nuestra relación
+      min: Celebrar el aniversario
+      mid: Celebrar los logros compartidos
+      max: Momentos regulares de agradecimiento
+  actions:
+  - id: partnership.celebrate-partnership.anniversary
+    target_level: min
+    repeat_rule: yearly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Plan something special for your anniversary
+      ru:
+        summary: Запланировать что-то особенное к годовщине
+      es:
+        summary: Planear algo especial para el aniversario
+  - id: partnership.celebrate-partnership.wins
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Celebrate a shared achievement
+      ru:
+        summary: Отпраздновать общее достижение
+      es:
+        summary: Celebrar un logro compartido
+  - id: partnership.celebrate-partnership.photos
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make a photo book of your year together
+      ru:
+        summary: Сделать фотокнигу о совместном годе
+      es:
+        summary: Hacer un álbum de fotos de vuestro año juntos
+  - id: partnership.celebrate-partnership.thanks
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Thank each other for one thing each week
+      ru:
+        summary: Каждую неделю благодарить друг друга за что-то одно
+      es:
+        summary: Agradeceros una cosa cada semana
+  - id: partnership.celebrate-partnership.story
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Retell the story of how you met
+      ru:
+        summary: Вспомнить историю знакомства
+      es:
+        summary: Recordar la historia de cómo os conocisteis

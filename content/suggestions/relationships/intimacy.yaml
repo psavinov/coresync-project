@@ -1,5 +1,5 @@
 # Value template: Intimacy (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: intimacy
   category: relationships
@@ -29,4 +29,760 @@ value:
       - apertura
       - pareja
       - vulnerabilidad
-goals: []
+goals:
+- id: intimacy.deep-talks
+  value_keys:
+  - intimacy
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Have deeper conversations with my partner
+      min: One deep talk a month
+      mid: One a week
+      max: We share hopes and fears freely
+    ru:
+      title: Вести с партнёром более глубокие разговоры
+      min: Один глубокий разговор в месяц
+      mid: Один в неделю
+      max: Мы свободно делимся надеждами и страхами
+    es:
+      title: Tener conversaciones más profundas con mi pareja
+      min: Una charla profunda al mes
+      mid: Una a la semana
+      max: Compartimos esperanzas y miedos con libertad
+  actions:
+  - id: intimacy.deep-talks.questions
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Find a list of conversation questions for couples
+      ru:
+        summary: Найти список вопросов для разговора пары
+      es:
+        summary: Buscar una lista de preguntas para parejas
+  - id: intimacy.deep-talks.monthly
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Set aside an hour to talk without screens
+      ru:
+        summary: Выделить час на разговор без экранов
+      es:
+        summary: Reservar una hora para hablar sin pantallas
+  - id: intimacy.deep-talks.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask one deep question each week
+      ru:
+        summary: Задавать один глубокий вопрос в неделю
+      es:
+        summary: Hacer una pregunta profunda cada semana
+  - id: intimacy.deep-talks.share
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share a hope or fear you haven't before
+      ru:
+        summary: Поделиться надеждой или страхом, о которых не говорили
+      es:
+        summary: Compartir una esperanza o un miedo que no habías contado
+  - id: intimacy.deep-talks.listen
+    target_level: max
+    i18n:
+      en:
+        summary: Listen without fixing or judging
+      ru:
+        summary: Слушать, не исправляя и не осуждая
+      es:
+        summary: Escuchar sin arreglar ni juzgar
+- id: intimacy.date-nights
+  value_keys:
+  - intimacy
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Keep regular date nights
+      min: Once a month
+      mid: Every other week
+      max: Every week
+    ru:
+      title: Регулярно устраивать свидания
+      min: Раз в месяц
+      mid: Раз в две недели
+      max: Каждую неделю
+    es:
+      title: Mantener citas regulares
+      min: Una vez al mes
+      mid: Cada dos semanas
+      max: Cada semana
+  actions:
+  - id: intimacy.date-nights.calendar
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Put the next date in the calendar
+      ru:
+        summary: Внести следующее свидание в календарь
+      es:
+        summary: Apuntar la próxima cita en la agenda
+  - id: intimacy.date-nights.take-turns
+    target_level: min
+    i18n:
+      en:
+        summary: Take turns planning
+      ru:
+        summary: Планировать по очереди
+      es:
+        summary: Turnaros para planearla
+  - id: intimacy.date-nights.new
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Try something new together
+      ru:
+        summary: Попробовать вместе что-то новое
+      es:
+        summary: Probar algo nuevo juntos
+  - id: intimacy.date-nights.home-date
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Plan a special evening at home
+      ru:
+        summary: Устроить особенный вечер дома
+      es:
+        summary: Preparar una velada especial en casa
+  - id: intimacy.date-nights.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Have a date every week
+      ru:
+        summary: Устраивать свидание каждую неделю
+      es:
+        summary: Tener una cita cada semana
+- id: intimacy.physical-closeness
+  value_keys:
+  - intimacy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Keep physical closeness in our relationship
+      min: Daily touch
+      mid: Regular time just for us
+      max: Talk openly about needs
+    ru:
+      title: Сохранять физическую близость в отношениях
+      min: Ежедневные прикосновения
+      mid: Регулярное время только для нас
+      max: Открыто говорить о потребностях
+    es:
+      title: Mantener la cercanía física en nuestra relación
+      min: Contacto físico diario
+      mid: Tiempo regular solo para nosotros
+      max: Hablar abiertamente de nuestras necesidades
+  actions:
+  - id: intimacy.physical-closeness.touch
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Hug, kiss or hold hands every day
+      ru:
+        summary: Каждый день обниматься, целоваться или держаться за руки
+      es:
+        summary: Abrazaros, besaros o daros la mano cada día
+  - id: intimacy.physical-closeness.massage
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Give a shoulder or foot massage
+      ru:
+        summary: Сделать массаж плеч или стоп
+      es:
+        summary: Dar un masaje de hombros o pies
+  - id: intimacy.physical-closeness.time
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Protect time alone together
+      ru:
+        summary: Беречь время наедине
+      es:
+        summary: Proteger vuestro tiempo a solas
+  - id: intimacy.physical-closeness.talk
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk openly about what each of you needs
+      ru:
+        summary: Открыто обсудить, что нужно каждому
+      es:
+        summary: Hablar abiertamente de lo que necesita cada uno
+  - id: intimacy.physical-closeness.counsellor
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Consider a couples counsellor if you feel distant
+      ru:
+        summary: Подумать о семейном психологе, если отдалились
+      es:
+        summary: Considerar terapia de pareja si os sentís distantes
+- id: intimacy.vulnerability
+  value_keys:
+  - intimacy
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  - health
+  i18n:
+    en:
+      title: Let myself be seen, flaws and all
+      min: Share one feeling honestly
+      mid: Ask for support when I need it
+      max: Share something I've kept hidden
+    ru:
+      title: Позволять видеть себя настоящего, с недостатками
+      min: Честно поделиться одним чувством
+      mid: Просить поддержки, когда нужно
+      max: Рассказать о том, что скрывал
+    es:
+      title: Dejarme ver tal como soy, con mis defectos
+      min: Compartir una emoción con sinceridad
+      mid: Pedir apoyo cuando lo necesito
+      max: Compartir algo que he guardado en secreto
+  actions:
+  - id: intimacy.vulnerability.feeling
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Share how you really feel with someone close
+      ru:
+        summary: Рассказать близкому, что вы на самом деле чувствуете
+      es:
+        summary: Contar a alguien cercano cómo te sientes de verdad
+  - id: intimacy.vulnerability.small
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Admit a small mistake openly
+      ru:
+        summary: Открыто признать мелкую ошибку
+      es:
+        summary: Admitir abiertamente un pequeño error
+  - id: intimacy.vulnerability.ask
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask for help or comfort when you need it
+      ru:
+        summary: Попросить о помощи или утешении, когда нужно
+      es:
+        summary: Pedir ayuda o consuelo cuando lo necesites
+  - id: intimacy.vulnerability.story
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Tell a story from your life that shaped you
+      ru:
+        summary: Рассказать историю из жизни, которая вас сформировала
+      es:
+        summary: Contar una historia de tu vida que te marcó
+  - id: intimacy.vulnerability.hidden
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share something you've kept to yourself with someone you trust
+      ru:
+        summary: Поделиться тайной с человеком, которому доверяете
+      es:
+        summary: Compartir algo que te has guardado con alguien de confianza
+- id: intimacy.know-partner
+  value_keys:
+  - intimacy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Keep learning about my partner
+      min: Ask one new question a week
+      mid: Learn their love language
+      max: Know their current dreams and worries
+    ru:
+      title: Продолжать узнавать партнёра
+      min: Задавать один новый вопрос в неделю
+      mid: Узнать его «язык любви»
+      max: Знать его нынешние мечты и тревоги
+    es:
+      title: Seguir conociendo a mi pareja
+      min: Hacer una pregunta nueva a la semana
+      mid: Conocer su lenguaje del amor
+      max: Conocer sus sueños y preocupaciones actuales
+  actions:
+  - id: intimacy.know-partner.question
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask your partner something you don't know about them
+      ru:
+        summary: Спросить партнёра о том, чего вы о нём не знаете
+      es:
+        summary: Preguntar a tu pareja algo que no sabes de ella
+  - id: intimacy.know-partner.love-language
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Explore together how each of you feels loved
+      ru:
+        summary: Вместе понять, как каждый чувствует любовь
+      es:
+        summary: Explorar juntos cómo se siente querido cada uno
+  - id: intimacy.know-partner.act
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Show love in their preferred way
+      ru:
+        summary: Проявлять любовь так, как предпочитает партнёр
+      es:
+        summary: Mostrar amor de la forma que prefiere
+  - id: intimacy.know-partner.dreams
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask about their current dreams
+      ru:
+        summary: Спросить о его нынешних мечтах
+      es:
+        summary: Preguntar por sus sueños actuales
+  - id: intimacy.know-partner.worries
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask what's worrying them lately
+      ru:
+        summary: Спросить, что его тревожит в последнее время
+      es:
+        summary: Preguntar qué le preocupa últimamente
+- id: intimacy.couple-rituals
+  value_keys:
+  - intimacy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Create rituals just for the two of us
+      min: A daily check-in
+      mid: A weekly ritual
+      max: A yearly getaway
+    ru:
+      title: Создать ритуалы только для двоих
+      min: Ежедневный разговор о дне
+      mid: Еженедельный ритуал
+      max: Ежегодная поездка вдвоём
+    es:
+      title: Crear rituales solo para los dos
+      min: Una charla diaria sobre el día
+      mid: Un ritual semanal
+      max: Una escapada anual
+  actions:
+  - id: intimacy.couple-rituals.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Spend ten minutes catching up on each other's day
+      ru:
+        summary: Десять минут рассказывать друг другу о дне
+      es:
+        summary: Dedicar diez minutos a contaros el día
+  - id: intimacy.couple-rituals.morning
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Share a coffee or tea together in the morning
+      ru:
+        summary: Вместе выпить кофе или чай утром
+      es:
+        summary: Tomar juntos un café o té por la mañana
+  - id: intimacy.couple-rituals.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: 'Start a weekly ritual: a walk, a breakfast, a show'
+      ru:
+        summary: 'Завести еженедельный ритуал: прогулка, завтрак, сериал'
+      es:
+        summary: 'Empezar un ritual semanal: un paseo, un desayuno, una serie'
+  - id: intimacy.couple-rituals.anniversary
+    target_level: mid
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Celebrate your anniversary in a special way
+      ru:
+        summary: Особенно отмечать годовщину
+      es:
+        summary: Celebrar vuestro aniversario de forma especial
+  - id: intimacy.couple-rituals.getaway
+    target_level: max
+    repeat_rule: yearly
+    i18n:
+      en:
+        summary: Plan a yearly getaway for two
+      ru:
+        summary: Планировать ежегодную поездку вдвоём
+      es:
+        summary: Planear una escapada anual para dos
+- id: intimacy.repair-after-fights
+  value_keys:
+  - intimacy
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Repair quickly after arguments
+      min: Make up within a day
+      mid: Talk about what happened
+      max: Learn from each conflict
+    ru:
+      title: Быстро мириться после ссор
+      min: Мириться в течение дня
+      mid: Обсуждать случившееся
+      max: Извлекать уроки из каждого конфликта
+    es:
+      title: Reconciliarnos rápido después de discutir
+      min: Hacer las paces en un día
+      mid: Hablar de lo que pasó
+      max: Aprender de cada conflicto
+  actions:
+  - id: intimacy.repair-after-fights.apologise
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Apologise for your part
+      ru:
+        summary: Извиниться за свою часть
+      es:
+        summary: Pedir perdón por tu parte
+  - id: intimacy.repair-after-fights.reach-out
+    target_level: min
+    i18n:
+      en:
+        summary: Reach out first, even with a small gesture
+      ru:
+        summary: Сделать первый шаг, хотя бы маленьким жестом
+      es:
+        summary: Dar el primer paso, aunque sea con un pequeño gesto
+  - id: intimacy.repair-after-fights.talk
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk calmly about what happened later
+      ru:
+        summary: Позже спокойно обсудить произошедшее
+      es:
+        summary: Hablar con calma más tarde de lo ocurrido
+  - id: intimacy.repair-after-fights.needs
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Each say what you needed in that moment
+      ru:
+        summary: Каждому сказать, что ему было нужно в тот момент
+      es:
+        summary: Que cada uno diga qué necesitaba en ese momento
+  - id: intimacy.repair-after-fights.lesson
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Agree on one thing to do differently next time
+      ru:
+        summary: Договориться, что сделать иначе в следующий раз
+      es:
+        summary: Acordar algo que hacer distinto la próxima vez
+- id: intimacy.emotional-intimacy-friends
+  value_keys:
+  - intimacy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Build close friendships
+      min: One honest talk with a friend a month
+      mid: Regular one-to-one time
+      max: A friend I can tell anything
+    ru:
+      title: Строить близкую дружбу
+      min: Один честный разговор с другом в месяц
+      mid: Регулярные встречи один на один
+      max: Друг, которому можно рассказать всё
+    es:
+      title: Crear amistades cercanas
+      min: Una charla sincera con un amigo al mes
+      mid: Ratos a solas con amigos regularmente
+      max: Un amigo al que contarle todo
+  actions:
+  - id: intimacy.emotional-intimacy-friends.honest
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Have one honest heart-to-heart
+      ru:
+        summary: Поговорить по душам
+      es:
+        summary: Tener una charla de corazón a corazón
+  - id: intimacy.emotional-intimacy-friends.one-to-one
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Meet a close friend one to one
+      ru:
+        summary: Встречаться с близким другом наедине
+      es:
+        summary: Quedar a solas con un buen amigo
+  - id: intimacy.emotional-intimacy-friends.share
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share something personal
+      ru:
+        summary: Поделиться чем-то личным
+      es:
+        summary: Compartir algo personal
+  - id: intimacy.emotional-intimacy-friends.ask-deeper
+    target_level: max
+    i18n:
+      en:
+        summary: Ask how they really are, and wait
+      ru:
+        summary: Спросить, как дела на самом деле, и дождаться ответа
+      es:
+        summary: Preguntar cómo está de verdad y esperar la respuesta
+  - id: intimacy.emotional-intimacy-friends.trust
+    target_level: max
+    i18n:
+      en:
+        summary: Keep what they share private
+      ru:
+        summary: Хранить в тайне то, чем делятся
+      es:
+        summary: Guardar en privado lo que te cuenta
+- id: intimacy.intimacy-self
+  value_keys:
+  - intimacy
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - health
+  i18n:
+    en:
+      title: Get to know myself more deeply
+      min: Weekly reflection
+      mid: Notice my needs and feelings
+      max: Clear sense of who I am
+    ru:
+      title: Глубже узнать себя
+      min: Еженедельное размышление
+      mid: Замечать свои потребности и чувства
+      max: Ясное понимание, кто я
+    es:
+      title: Conocerme más a fondo
+      min: Reflexión semanal
+      mid: Notar mis necesidades y emociones
+      max: Tener claro quién soy
+  actions:
+  - id: intimacy.intimacy-self.reflect
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write about what mattered to you this week
+      ru:
+        summary: Написать о том, что было важно на неделе
+      es:
+        summary: Escribir sobre lo que te importó esta semana
+  - id: intimacy.intimacy-self.needs
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Ask yourself what you need right now
+      ru:
+        summary: Спрашивать себя, что вам сейчас нужно
+      es:
+        summary: Preguntarte qué necesitas ahora
+  - id: intimacy.intimacy-self.values
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write your core values
+      ru:
+        summary: Записать свои ключевые ценности
+      es:
+        summary: Escribir tus valores fundamentales
+  - id: intimacy.intimacy-self.solo-date
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Take yourself on a solo date
+      ru:
+        summary: Устроить свидание с собой
+      es:
+        summary: Tener una cita contigo mismo
+  - id: intimacy.intimacy-self.therapy
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Consider therapy as a way to know yourself
+      ru:
+        summary: Рассмотреть терапию как способ узнать себя
+      es:
+        summary: Considerar la terapia como forma de conocerte
+- id: intimacy.screen-free-bedroom
+  value_keys:
+  - intimacy
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  - health
+  i18n:
+    en:
+      title: Keep the bedroom for rest and closeness
+      min: No phones in bed
+      mid: No screens in the bedroom
+      max: Bedtime talk every night
+    ru:
+      title: Оставить спальню для отдыха и близости
+      min: Без телефонов в постели
+      mid: Без экранов в спальне
+      max: Разговор перед сном каждый вечер
+    es:
+      title: Reservar el dormitorio para descansar y estar juntos
+      min: Sin móviles en la cama
+      mid: Sin pantallas en el dormitorio
+      max: Una charla antes de dormir cada noche
+  actions:
+  - id: intimacy.screen-free-bedroom.charger
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Move phone chargers out of the bedroom
+      ru:
+        summary: Вынести зарядки телефонов из спальни
+      es:
+        summary: Sacar los cargadores del dormitorio
+  - id: intimacy.screen-free-bedroom.alarm
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Use a separate alarm clock
+      ru:
+        summary: Пользоваться отдельным будильником
+      es:
+        summary: Usar un despertador aparte
+  - id: intimacy.screen-free-bedroom.no-tv
+    target_level: mid
+    i18n:
+      en:
+        summary: Keep the TV out of the bedroom
+      ru:
+        summary: Убрать телевизор из спальни
+      es:
+        summary: Sacar la tele del dormitorio
+  - id: intimacy.screen-free-bedroom.talk
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Talk for ten minutes before sleep
+      ru:
+        summary: Разговаривать десять минут перед сном
+      es:
+        summary: Hablar diez minutos antes de dormir
+  - id: intimacy.screen-free-bedroom.same-bedtime
+    target_level: max
+    i18n:
+      en:
+        summary: Go to bed at the same time when you can
+      ru:
+        summary: По возможности ложиться в одно время
+      es:
+        summary: Acostaros a la misma hora cuando podáis

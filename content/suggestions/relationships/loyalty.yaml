@@ -1,5 +1,5 @@
 # Value template: Loyalty (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: loyalty
   category: relationships
@@ -30,4 +30,739 @@ value:
       - entrega
       - compromiso
       - constancia
-goals: []
+goals:
+- id: loyalty.stand-by-friends
+  value_keys:
+  - loyalty
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Stand by my friends
+      min: Defend them when they're not there
+      mid: Show up when they need me
+      max: Friends know they can count on me
+    ru:
+      title: Быть рядом с друзьями
+      min: Заступаться за них в их отсутствие
+      mid: Приходить, когда я им нужен
+      max: Друзья знают, что на меня можно рассчитывать
+    es:
+      title: Apoyar a mis amigos
+      min: Defenderlos cuando no están
+      mid: Estar ahí cuando me necesitan
+      max: Que mis amigos sepan que pueden contar conmigo
+  actions:
+  - id: loyalty.stand-by-friends.defend
+    target_level: min
+    i18n:
+      en:
+        summary: Speak up kindly when a friend is criticised unfairly
+      ru:
+        summary: Мягко заступиться за друга при несправедливой критике
+      es:
+        summary: Defender con calma a un amigo criticado injustamente
+  - id: loyalty.stand-by-friends.no-gossip
+    target_level: min
+    i18n:
+      en:
+        summary: Don't share friends' private matters
+      ru:
+        summary: Не разглашать личное друзей
+      es:
+        summary: No contar los asuntos privados de tus amigos
+  - id: loyalty.stand-by-friends.show-up
+    target_level: mid
+    i18n:
+      en:
+        summary: Show up for a friend's important moment
+      ru:
+        summary: Прийти на важное событие друга
+      es:
+        summary: Ir a un momento importante de un amigo
+  - id: loyalty.stand-by-friends.hard-times
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Offer help when a friend is struggling
+      ru:
+        summary: Предложить помощь, когда другу тяжело
+      es:
+        summary: Ofrecer ayuda cuando un amigo lo pasa mal
+  - id: loyalty.stand-by-friends.remember
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Remember and mark their big dates
+      ru:
+        summary: Помнить и отмечать их важные даты
+      es:
+        summary: Recordar y celebrar sus fechas importantes
+- id: loyalty.keep-commitments
+  value_keys:
+  - loyalty
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep my commitments to others
+      min: Write down what I promise
+      mid: Deliver on time
+      max: Reliable without reminders
+    ru:
+      title: Выполнять обязательства перед другими
+      min: Записывать обещания
+      mid: Выполнять вовремя
+      max: Надёжен без напоминаний
+    es:
+      title: Cumplir mis compromisos con los demás
+      min: Apuntar lo que prometo
+      mid: Cumplir a tiempo
+      max: Fiable sin recordatorios
+  actions:
+  - id: loyalty.keep-commitments.write
+    target_level: min
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Write down every promise you make
+      ru:
+        summary: Записывать каждое обещание
+      es:
+        summary: Apuntar cada promesa que haces
+  - id: loyalty.keep-commitments.fewer
+    target_level: min
+    i18n:
+      en:
+        summary: Say yes only when you can deliver
+      ru:
+        summary: Соглашаться, только если сможете выполнить
+      es:
+        summary: Decir que sí solo cuando puedas cumplir
+  - id: loyalty.keep-commitments.on-time
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check your promises list each week
+      ru:
+        summary: Проверять список обещаний каждую неделю
+      es:
+        summary: Revisar tu lista de promesas cada semana
+  - id: loyalty.keep-commitments.early-warning
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell people early if you can't deliver
+      ru:
+        summary: Заранее предупреждать, если не успеваете
+      es:
+        summary: Avisar pronto si no vas a poder cumplir
+  - id: loyalty.keep-commitments.no-reminders
+    target_level: max
+    i18n:
+      en:
+        summary: Deliver before anyone has to remind you
+      ru:
+        summary: Выполнять до того, как напомнят
+      es:
+        summary: Cumplir antes de que nadie tenga que recordártelo
+- id: loyalty.long-friendships
+  value_keys:
+  - loyalty
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Keep old friendships alive
+      min: Contact one old friend a month
+      mid: Regular calls
+      max: Yearly meet-ups
+    ru:
+      title: Поддерживать старую дружбу
+      min: Связываться с одним старым другом в месяц
+      mid: Регулярные звонки
+      max: Ежегодные встречи
+    es:
+      title: Mantener vivas las viejas amistades
+      min: Contactar con un viejo amigo al mes
+      mid: Llamadas regulares
+      max: Encuentros anuales
+  actions:
+  - id: loyalty.long-friendships.list
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List old friends you've lost touch with
+      ru:
+        summary: Перечислить старых друзей, с которыми потеряли связь
+      es:
+        summary: Anotar viejos amigos con los que has perdido el contacto
+  - id: loyalty.long-friendships.message
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Message one of them
+      ru:
+        summary: Написать одному из них
+      es:
+        summary: Escribir a uno de ellos
+  - id: loyalty.long-friendships.call
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Schedule regular calls
+      ru:
+        summary: Запланировать регулярные звонки
+      es:
+        summary: Programar llamadas regulares
+  - id: loyalty.long-friendships.memories
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Send an old photo or memory
+      ru:
+        summary: Отправить старое фото или воспоминание
+      es:
+        summary: Enviar una foto o un recuerdo antiguo
+  - id: loyalty.long-friendships.meet
+    target_level: max
+    repeat_rule: yearly
+    i18n:
+      en:
+        summary: Plan a yearly meet-up
+      ru:
+        summary: Планировать ежегодную встречу
+      es:
+        summary: Planear un encuentro anual
+- id: loyalty.family-loyalty
+  value_keys:
+  - loyalty
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Be there for my family
+      min: Regular contact
+      mid: Help in hard times
+      max: Family knows I've got their back
+    ru:
+      title: Быть опорой для семьи
+      min: Регулярная связь
+      mid: Помогать в трудные времена
+      max: Семья знает, что я её поддержу
+    es:
+      title: Estar ahí para mi familia
+      min: Contacto regular
+      mid: Ayudar en los momentos difíciles
+      max: Que mi familia sepa que la respaldo
+  actions:
+  - id: loyalty.family-loyalty.call
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Call a family member each week
+      ru:
+        summary: Звонить кому-то из родных каждую неделю
+      es:
+        summary: Llamar a un familiar cada semana
+  - id: loyalty.family-loyalty.events
+    target_level: min
+    i18n:
+      en:
+        summary: Attend family events when you can
+      ru:
+        summary: По возможности приходить на семейные события
+      es:
+        summary: Ir a los eventos familiares cuando puedas
+  - id: loyalty.family-loyalty.help
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Offer help with a family task
+      ru:
+        summary: Предложить помощь с семейным делом
+      es:
+        summary: Ofrecer ayuda con una tarea familiar
+  - id: loyalty.family-loyalty.support
+    target_level: mid
+    i18n:
+      en:
+        summary: Stand by a relative going through a hard time
+      ru:
+        summary: Поддержать родственника в трудный период
+      es:
+        summary: Apoyar a un familiar que pasa por un mal momento
+  - id: loyalty.family-loyalty.plan
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Agree how the family will support ageing relatives
+      ru:
+        summary: Договориться, как семья будет поддерживать пожилых родных
+      es:
+        summary: Acordar cómo apoyará la familia a los mayores
+- id: loyalty.trustworthy
+  value_keys:
+  - loyalty
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Be someone people can trust
+      min: Keep secrets I'm told
+      mid: Be honest even when it's hard
+      max: A reputation for reliability
+    ru:
+      title: Быть человеком, которому доверяют
+      min: Хранить доверенные секреты
+      mid: Быть честным, даже когда трудно
+      max: Репутация надёжного человека
+    es:
+      title: Ser alguien de confianza
+      min: Guardar los secretos que me cuentan
+      mid: Ser sincero incluso cuando cuesta
+      max: Una reputación de persona fiable
+  actions:
+  - id: loyalty.trustworthy.secrets
+    target_level: min
+    i18n:
+      en:
+        summary: Keep what people tell you in confidence
+      ru:
+        summary: Хранить сказанное по секрету
+      es:
+        summary: Guardar lo que te cuentan en confianza
+  - id: loyalty.trustworthy.honest
+    target_level: mid
+    i18n:
+      en:
+        summary: Tell the truth kindly when it's hard
+      ru:
+        summary: Мягко говорить правду, даже когда трудно
+      es:
+        summary: Decir la verdad con amabilidad aunque cueste
+  - id: loyalty.trustworthy.admit
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Admit mistakes quickly
+      ru:
+        summary: Быстро признавать ошибки
+      es:
+        summary: Admitir los errores enseguida
+  - id: loyalty.trustworthy.consistent
+    target_level: max
+    i18n:
+      en:
+        summary: Act the same whether or not anyone is watching
+      ru:
+        summary: Поступать одинаково, видит кто-то или нет
+      es:
+        summary: Actuar igual tanto si te ven como si no
+  - id: loyalty.trustworthy.follow-through
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: 'Review the week: did you do what you said?'
+      ru:
+        summary: 'Подвести итоги недели: сделали ли вы, что сказали?'
+      es:
+        summary: 'Revisar la semana: ¿hiciste lo que dijiste?'
+- id: loyalty.loyal-partner
+  value_keys:
+  - loyalty
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Be a loyal partner
+      min: Speak well of my partner to others
+      mid: Make decisions together
+      max: Protect our relationship first
+    ru:
+      title: Быть верным партнёром
+      min: Хорошо отзываться о партнёре при других
+      mid: Принимать решения вместе
+      max: Ставить отношения на первое место
+    es:
+      title: Ser una pareja leal
+      min: Hablar bien de mi pareja ante otros
+      mid: Tomar decisiones juntos
+      max: Proteger nuestra relación ante todo
+  actions:
+  - id: loyalty.loyal-partner.speak-well
+    target_level: min
+    i18n:
+      en:
+        summary: Speak well of your partner when they're not there
+      ru:
+        summary: Хорошо отзываться о партнёре в его отсутствие
+      es:
+        summary: Hablar bien de tu pareja cuando no está
+  - id: loyalty.loyal-partner.private
+    target_level: min
+    i18n:
+      en:
+        summary: Keep couple matters private
+      ru:
+        summary: Не выносить дела пары на публику
+      es:
+        summary: Mantener en privado los asuntos de pareja
+  - id: loyalty.loyal-partner.decide
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Talk big decisions through together
+      ru:
+        summary: Вместе обсуждать важные решения
+      es:
+        summary: Hablar juntos las decisiones importantes
+  - id: loyalty.loyal-partner.boundaries
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Agree on boundaries that protect your relationship
+      ru:
+        summary: Договориться о границах, которые защищают отношения
+      es:
+        summary: Acordar límites que protejan vuestra relación
+  - id: loyalty.loyal-partner.priority
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Put time together first on your weekly plan
+      ru:
+        summary: Ставить время вдвоём первым в недельном плане
+      es:
+        summary: Poner el tiempo juntos lo primero en tu plan semanal
+- id: loyalty.loyal-local
+  value_keys:
+  - loyalty
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Support local businesses I love
+      min: Buy local once a week
+      mid: Become a regular
+      max: Recommend them often
+    ru:
+      title: Поддерживать любимые местные заведения
+      min: Покупать у местных раз в неделю
+      mid: Стать постоянным клиентом
+      max: Часто их рекомендовать
+    es:
+      title: Apoyar los negocios locales que me gustan
+      min: Comprar en el barrio una vez por semana
+      mid: Ser cliente habitual
+      max: Recomendarlos a menudo
+  actions:
+  - id: loyalty.loyal-local.weekly
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Buy something from a local shop
+      ru:
+        summary: Купить что-нибудь в местном магазине
+      es:
+        summary: Comprar algo en una tienda del barrio
+  - id: loyalty.loyal-local.market
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Shop at a local market
+      ru:
+        summary: Ходить на местный рынок
+      es:
+        summary: Comprar en un mercado local
+  - id: loyalty.loyal-local.regular
+    target_level: mid
+    i18n:
+      en:
+        summary: Return to the same places and get to know staff
+      ru:
+        summary: Возвращаться в те же места и знакомиться с персоналом
+      es:
+        summary: Volver a los mismos sitios y conocer al personal
+  - id: loyalty.loyal-local.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Leave a positive review
+      ru:
+        summary: Оставить положительный отзыв
+      es:
+        summary: Dejar una reseña positiva
+  - id: loyalty.loyal-local.recommend
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Recommend them to friends
+      ru:
+        summary: Рекомендовать их друзьям
+      es:
+        summary: Recomendarlos a tus amigos
+- id: loyalty.loyal-to-values
+  value_keys:
+  - loyalty
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Stay loyal to my values under pressure
+      min: Know my top three values
+      mid: Check choices against them
+      max: Hold firm when it's hard
+    ru:
+      title: Оставаться верным ценностям под давлением
+      min: Знать три главные ценности
+      mid: Сверять с ними выборы
+      max: Стоять на своём, когда трудно
+    es:
+      title: Mantenerme fiel a mis valores bajo presión
+      min: Conocer mis tres valores principales
+      mid: Contrastar mis decisiones con ellos
+      max: Mantenerme firme cuando cuesta
+  actions:
+  - id: loyalty.loyal-to-values.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write your top three values
+      ru:
+        summary: Записать три главные ценности
+      es:
+        summary: Escribir tus tres valores principales
+  - id: loyalty.loyal-to-values.display
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep them where you'll see them
+      ru:
+        summary: Держать их на виду
+      es:
+        summary: Tenerlos a la vista
+  - id: loyalty.loyal-to-values.check
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check one decision against your values
+      ru:
+        summary: Сверить одно решение с ценностями
+      es:
+        summary: Contrastar una decisión con tus valores
+  - id: loyalty.loyal-to-values.practice-no
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Practise saying no to something that clashes with them
+      ru:
+        summary: Потренироваться отказываться от того, что им противоречит
+      es:
+        summary: Practicar decir que no a algo que choque con ellos
+  - id: loyalty.loyal-to-values.reflect
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Reflect on a time you held firm
+      ru:
+        summary: Вспомнить случай, когда вы устояли
+      es:
+        summary: Reflexionar sobre una vez en que te mantuviste firme
+- id: loyalty.loyal-team
+  value_keys:
+  - loyalty
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Be a loyal team member
+      min: Support teammates in meetings
+      mid: Share credit
+      max: Raise concerns privately first
+    ru:
+      title: Быть верным членом команды
+      min: Поддерживать коллег на встречах
+      mid: Делиться заслугами
+      max: Сначала высказывать опасения лично
+    es:
+      title: Ser un miembro leal del equipo
+      min: Apoyar a los compañeros en las reuniones
+      mid: Compartir el mérito
+      max: Plantear las dudas primero en privado
+  actions:
+  - id: loyalty.loyal-team.support
+    target_level: min
+    i18n:
+      en:
+        summary: Back a teammate's good idea in a meeting
+      ru:
+        summary: Поддержать хорошую идею коллеги на встрече
+      es:
+        summary: Respaldar la buena idea de un compañero en una reunión
+  - id: loyalty.loyal-team.credit
+    target_level: min
+    i18n:
+      en:
+        summary: Name who helped when you present results
+      ru:
+        summary: Называть, кто помог, представляя результаты
+      es:
+        summary: Nombrar quién ayudó al presentar resultados
+  - id: loyalty.loyal-team.help
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help a teammate who's behind
+      ru:
+        summary: Помочь отстающему коллеге
+      es:
+        summary: Ayudar a un compañero que va atrasado
+  - id: loyalty.loyal-team.private
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Raise criticism privately before publicly
+      ru:
+        summary: Высказывать критику сначала лично
+      es:
+        summary: Plantear las críticas en privado antes que en público
+  - id: loyalty.loyal-team.stay
+    target_level: max
+    i18n:
+      en:
+        summary: Stay through hard projects instead of stepping back
+      ru:
+        summary: Не отходить в сторону в трудных проектах
+      es:
+        summary: Quedarte en los proyectos difíciles en lugar de apartarte
+- id: loyalty.loyal-memory
+  value_keys:
+  - loyalty
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Honour the people I've lost
+      min: Remember them on key dates
+      mid: Share their stories
+      max: Keep a tradition in their name
+    ru:
+      title: Чтить память ушедших
+      min: Вспоминать их в памятные даты
+      mid: Делиться их историями
+      max: Сохранять традицию в их честь
+    es:
+      title: Honrar a las personas que he perdido
+      min: Recordarlas en fechas clave
+      mid: Compartir sus historias
+      max: Mantener una tradición en su nombre
+  actions:
+  - id: loyalty.loyal-memory.dates
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Mark their important dates in your calendar
+      ru:
+        summary: Отметить их памятные даты в календаре
+      es:
+        summary: Apuntar sus fechas importantes en tu agenda
+  - id: loyalty.loyal-memory.visit
+    target_level: min
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Visit a place that reminds you of them
+      ru:
+        summary: Посетить место, связанное с ними
+      es:
+        summary: Visitar un lugar que te recuerde a ellas
+  - id: loyalty.loyal-memory.stories
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share a story about them with family
+      ru:
+        summary: Рассказать о них историю родным
+      es:
+        summary: Contar a la familia una historia sobre ellas
+  - id: loyalty.loyal-memory.album
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Put together photos and memories
+      ru:
+        summary: Собрать фотографии и воспоминания
+      es:
+        summary: Reunir fotos y recuerdos
+  - id: loyalty.loyal-memory.tradition
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Keep a tradition they loved
+      ru:
+        summary: Сохранять любимую ими традицию
+      es:
+        summary: Mantener una tradición que les encantaba

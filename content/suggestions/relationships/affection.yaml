@@ -1,5 +1,5 @@
 # Value template: Affection (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: affection
   category: relationships
@@ -29,4 +29,769 @@ value:
       - cuidado
       - ternura
       - abrazos
-goals: []
+goals:
+- id: affection.daily-hug
+  value_keys:
+  - affection
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Show affection to loved ones every day
+      min: A warm word daily
+      mid: A hug or touch daily
+      max: Affection a natural part of each day
+    ru:
+      title: Каждый день проявлять нежность к близким
+      min: Тёплое слово каждый день
+      mid: Объятие или прикосновение каждый день
+      max: Нежность как естественная часть дня
+    es:
+      title: Mostrar cariño a mis seres queridos cada día
+      min: Una palabra cariñosa cada día
+      mid: Un abrazo o una caricia cada día
+      max: El cariño como parte natural de cada día
+  actions:
+  - id: affection.daily-hug.warm-word
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Say one warm word to someone you love
+      ru:
+        summary: Сказать близкому тёплое слово
+      es:
+        summary: Decir una palabra cariñosa a alguien que quieres
+  - id: affection.daily-hug.goodbye
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Never leave without a warm goodbye
+      ru:
+        summary: Не уходить без тёплого прощания
+      es:
+        summary: No salir nunca sin una despedida cariñosa
+  - id: affection.daily-hug.hug
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Give a long hug
+      ru:
+        summary: Крепко и долго обнять
+      es:
+        summary: Dar un abrazo largo
+  - id: affection.daily-hug.ask-preference
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask how they like to receive affection
+      ru:
+        summary: Спросить, как они любят получать нежность
+      es:
+        summary: Preguntar cómo les gusta recibir cariño
+  - id: affection.daily-hug.small-gesture
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: 'Add a small gesture: a note, a hand on the shoulder'
+      ru:
+        summary: 'Добавить жест: записку, руку на плече'
+      es:
+        summary: 'Añadir un pequeño gesto: una nota, una mano en el hombro'
+- id: affection.love-notes
+  value_keys:
+  - affection
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Leave notes of affection
+      min: One note a month
+      mid: One a week
+      max: Little surprises often
+    ru:
+      title: Оставлять записки с тёплыми словами
+      min: Одна записка в месяц
+      mid: Одна в неделю
+      max: Частые маленькие сюрпризы
+    es:
+      title: Dejar notas cariñosas
+      min: Una nota al mes
+      mid: Una a la semana
+      max: Pequeñas sorpresas a menudo
+  actions:
+  - id: affection.love-notes.first-note
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Hide a short note for someone you love
+      ru:
+        summary: Спрятать короткую записку для близкого
+      es:
+        summary: Esconder una nota corta para alguien que quieres
+  - id: affection.love-notes.lunchbox
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Slip a note into a bag or lunchbox
+      ru:
+        summary: Положить записку в сумку или ланч-бокс
+      es:
+        summary: Meter una nota en una bolsa o una fiambrera
+  - id: affection.love-notes.message
+    target_level: mid
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Send an unexpected affectionate message
+      ru:
+        summary: Отправить неожиданное тёплое сообщение
+      es:
+        summary: Enviar un mensaje cariñoso inesperado
+  - id: affection.love-notes.letter
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a longer letter for a special day
+      ru:
+        summary: Написать длинное письмо к особому дню
+      es:
+        summary: Escribir una carta más larga para un día especial
+  - id: affection.love-notes.jar
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make a jar of small notes to open on hard days
+      ru:
+        summary: Сделать банку с записками на трудные дни
+      es:
+        summary: Preparar un tarro de notas para abrir los días difíciles
+- id: affection.pet-care
+  value_keys:
+  - affection
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Give my pet daily affection and play
+      min: Ten minutes of play a day
+      mid: A daily walk or play session
+      max: Learn a new trick together
+    ru:
+      title: Каждый день уделять питомцу ласку и игры
+      min: Десять минут игры в день
+      mid: Ежедневная прогулка или игра
+      max: Выучить вместе новый трюк
+    es:
+      title: Dar a mi mascota cariño y juego cada día
+      min: Diez minutos de juego al día
+      mid: Un paseo o juego diario
+      max: Aprender juntos un truco nuevo
+  actions:
+  - id: affection.pet-care.play
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Play with your pet for ten minutes
+      ru:
+        summary: Поиграть с питомцем десять минут
+      es:
+        summary: Jugar con tu mascota diez minutos
+  - id: affection.pet-care.brush
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Brush or groom your pet
+      ru:
+        summary: Расчесать питомца
+      es:
+        summary: Cepillar a tu mascota
+  - id: affection.pet-care.walk
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a daily walk or play session
+      ru:
+        summary: Ежедневно гулять или играть
+      es:
+        summary: Dar un paseo o jugar cada día
+  - id: affection.pet-care.vet
+    target_level: mid
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Book a yearly vet check
+      ru:
+        summary: Записаться на ежегодный осмотр у ветеринара
+      es:
+        summary: Pedir la revisión anual del veterinario
+  - id: affection.pet-care.trick
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Teach a new trick with treats
+      ru:
+        summary: Научить новому трюку с лакомствами
+      es:
+        summary: Enseñar un truco nuevo con premios
+- id: affection.express-love
+  value_keys:
+  - affection
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Say 'I love you' more often
+      min: Once a week
+      mid: Every day
+      max: Say why, not just that
+    ru:
+      title: Чаще говорить «я тебя люблю»
+      min: Раз в неделю
+      mid: Каждый день
+      max: Говорить почему, а не только что
+    es:
+      title: Decir «te quiero» más a menudo
+      min: Una vez por semana
+      mid: Cada día
+      max: Decir por qué, no solo que sí
+  actions:
+  - id: affection.express-love.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Tell someone you love them
+      ru:
+        summary: Сказать кому-то, что любите
+      es:
+        summary: Decirle a alguien que le quieres
+  - id: affection.express-love.family
+    target_level: min
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Say it to a family member you rarely tell
+      ru:
+        summary: Сказать это родственнику, которому редко говорите
+      es:
+        summary: Decírselo a un familiar al que casi nunca se lo dices
+  - id: affection.express-love.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Say it every day to someone close
+      ru:
+        summary: Говорить это близкому каждый день
+      es:
+        summary: Decirlo cada día a alguien cercano
+  - id: affection.express-love.why
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Add one specific reason
+      ru:
+        summary: Добавить одну конкретную причину
+      es:
+        summary: Añadir un motivo concreto
+  - id: affection.express-love.friends
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell a close friend you care about them
+      ru:
+        summary: Сказать близкому другу, что он вам дорог
+      es:
+        summary: Decir a un buen amigo que te importa
+- id: affection.affectionate-family
+  value_keys:
+  - affection
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Bring more warmth to family life
+      min: One warm ritual a week
+      mid: Daily moments of closeness
+      max: A home full of warmth
+    ru:
+      title: Добавить тепла в семейную жизнь
+      min: Один тёплый ритуал в неделю
+      mid: Ежедневные моменты близости
+      max: Дом, полный тепла
+    es:
+      title: Dar más calidez a la vida familiar
+      min: Un ritual cariñoso a la semana
+      mid: Momentos diarios de cercanía
+      max: Un hogar lleno de calidez
+  actions:
+  - id: affection.affectionate-family.ritual
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: 'Start a cosy weekly ritual: film night, cocoa, stories'
+      ru:
+        summary: 'Завести уютный ритуал: кино, какао, истории'
+      es:
+        summary: 'Empezar un ritual acogedor semanal: cine, chocolate, cuentos'
+  - id: affection.affectionate-family.bedtime
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share a few words at bedtime
+      ru:
+        summary: Обменяться парой слов перед сном
+      es:
+        summary: Compartir unas palabras antes de dormir
+  - id: affection.affectionate-family.welcome-home
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Greet each other warmly when coming home
+      ru:
+        summary: Тепло встречать друг друга дома
+      es:
+        summary: Recibiros con cariño al llegar a casa
+  - id: affection.affectionate-family.photos
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make a family photo album together
+      ru:
+        summary: Вместе сделать семейный фотоальбом
+      es:
+        summary: Hacer juntos un álbum de fotos familiar
+  - id: affection.affectionate-family.family-day
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Plan a family day each month
+      ru:
+        summary: Планировать семейный день раз в месяц
+      es:
+        summary: Planear un día en familia cada mes
+- id: affection.affection-friends
+  value_keys:
+  - affection
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Show warmth to my friends
+      min: A friendly message weekly
+      mid: A thoughtful gesture monthly
+      max: Friends know they matter to me
+    ru:
+      title: Проявлять тепло к друзьям
+      min: Дружеское сообщение каждую неделю
+      mid: Внимательный жест каждый месяц
+      max: Друзья знают, что они мне дороги
+    es:
+      title: Mostrar calidez a mis amigos
+      min: Un mensaje amistoso cada semana
+      mid: Un detalle cada mes
+      max: Que mis amigos sepan que me importan
+  actions:
+  - id: affection.affection-friends.message
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Send a friend a warm message
+      ru:
+        summary: Отправить другу тёплое сообщение
+      es:
+        summary: Enviar un mensaje cariñoso a un amigo
+  - id: affection.affection-friends.birthdays
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Put friends' birthdays in your calendar
+      ru:
+        summary: Внести дни рождения друзей в календарь
+      es:
+        summary: Apuntar los cumpleaños de tus amigos
+  - id: affection.affection-friends.gesture
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Send a small surprise or card
+      ru:
+        summary: Отправить маленький сюрприз или открытку
+      es:
+        summary: Enviar una pequeña sorpresa o una tarjeta
+  - id: affection.affection-friends.listen
+    target_level: mid
+    i18n:
+      en:
+        summary: Remember and ask about what matters to them
+      ru:
+        summary: Помнить и спрашивать о важном для них
+      es:
+        summary: Recordar y preguntar por lo que les importa
+  - id: affection.affection-friends.tell
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell a friend what they mean to you
+      ru:
+        summary: Сказать другу, что он для вас значит
+      es:
+        summary: Decir a un amigo lo que significa para ti
+- id: affection.self-affection
+  value_keys:
+  - affection
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Treat myself with tenderness
+      min: One kind act for myself weekly
+      mid: A daily self-care moment
+      max: Speak to myself warmly
+    ru:
+      title: Относиться к себе с нежностью
+      min: Одно доброе дело для себя в неделю
+      mid: Ежедневная минута заботы о себе
+      max: Говорить с собой тепло
+    es:
+      title: Tratarme con ternura
+      min: Un gesto amable conmigo cada semana
+      mid: Un momento de autocuidado cada día
+      max: Hablarme con cariño
+  actions:
+  - id: affection.self-affection.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do one kind thing just for you
+      ru:
+        summary: Сделать что-то доброе только для себя
+      es:
+        summary: Hacer algo amable solo por ti
+  - id: affection.self-affection.hand-heart
+    target_level: min
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Put a hand on your heart in a hard moment
+      ru:
+        summary: Положить руку на сердце в трудный момент
+      es:
+        summary: Poner la mano en el corazón en un momento difícil
+  - id: affection.self-affection.daily-care
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Take ten minutes of care for yourself
+      ru:
+        summary: Уделить себе десять минут заботы
+      es:
+        summary: Dedicarte diez minutos de cuidado
+  - id: affection.self-affection.kind-voice
+    target_level: mid
+    i18n:
+      en:
+        summary: Use your name and a kind tone in self-talk
+      ru:
+        summary: Обращаться к себе по имени и мягко
+      es:
+        summary: Llamarte por tu nombre y hablarte con dulzura
+  - id: affection.self-affection.letter
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write yourself a kind letter
+      ru:
+        summary: Написать себе доброе письмо
+      es:
+        summary: Escribirte una carta amable
+- id: affection.partner-closeness
+  value_keys:
+  - affection
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Stay close and affectionate with my partner
+      min: A daily kiss goodbye and hello
+      mid: Cuddle time several times a week
+      max: A weekly date
+    ru:
+      title: Сохранять близость и нежность с партнёром
+      min: Поцелуй при встрече и прощании каждый день
+      mid: Объятия несколько раз в неделю
+      max: Свидание каждую неделю
+    es:
+      title: Mantener la cercanía y el cariño con mi pareja
+      min: Un beso de despedida y de llegada cada día
+      mid: Ratos de mimos varias veces por semana
+      max: Una cita cada semana
+  actions:
+  - id: affection.partner-closeness.kiss
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Kiss hello and goodbye
+      ru:
+        summary: Целовать при встрече и прощании
+      es:
+        summary: Darle un beso al llegar y al irte
+  - id: affection.partner-closeness.hand
+    target_level: min
+    i18n:
+      en:
+        summary: Hold hands when you walk together
+      ru:
+        summary: Держаться за руки на прогулке
+      es:
+        summary: Ir de la mano al pasear juntos
+  - id: affection.partner-closeness.cuddle
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Cuddle without screens
+      ru:
+        summary: Обниматься без экранов
+      es:
+        summary: Abrazaros sin pantallas
+  - id: affection.partner-closeness.compliment
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Give your partner a sincere compliment
+      ru:
+        summary: Делать партнёру искренний комплимент
+      es:
+        summary: Hacer un cumplido sincero a tu pareja
+  - id: affection.partner-closeness.date
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Plan a weekly date
+      ru:
+        summary: Планировать свидание каждую неделю
+      es:
+        summary: Planear una cita cada semana
+- id: affection.thoughtful-gifts
+  value_keys:
+  - affection
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Give small, thoughtful gifts
+      min: One small gift a quarter
+      mid: Monthly
+      max: Know what each loved one enjoys
+    ru:
+      title: Дарить маленькие продуманные подарки
+      min: Небольшой подарок раз в квартал
+      mid: Ежемесячно
+      max: Знать, что радует каждого близкого
+    es:
+      title: Hacer pequeños regalos con cariño
+      min: Un pequeño regalo cada trimestre
+      mid: Cada mes
+      max: Saber qué le gusta a cada ser querido
+  actions:
+  - id: affection.thoughtful-gifts.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Keep a list of things loved ones mention liking
+      ru:
+        summary: Вести список того, что нравится близким
+      es:
+        summary: Llevar una lista de lo que tus seres queridos dicen que les gusta
+  - id: affection.thoughtful-gifts.small-gift
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Give a small, unexpected gift
+      ru:
+        summary: Подарить небольшой неожиданный подарок
+      es:
+        summary: Hacer un pequeño regalo inesperado
+  - id: affection.thoughtful-gifts.handmade
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make something by hand
+      ru:
+        summary: Сделать что-то своими руками
+      es:
+        summary: Hacer algo a mano
+  - id: affection.thoughtful-gifts.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Give one thoughtful gift a month
+      ru:
+        summary: Дарить один продуманный подарок в месяц
+      es:
+        summary: Hacer un regalo pensado cada mes
+  - id: affection.thoughtful-gifts.experience
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Give an experience instead of a thing
+      ru:
+        summary: Подарить впечатление вместо вещи
+      es:
+        summary: Regalar una experiencia en lugar de un objeto
+- id: affection.warm-hospitality
+  value_keys:
+  - affection
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Welcome people warmly into my home
+      min: Host once a quarter
+      mid: Once a month
+      max: Open house regularly
+    ru:
+      title: Тепло принимать гостей дома
+      min: Принимать гостей раз в квартал
+      mid: Раз в месяц
+      max: Регулярно держать дом открытым
+    es:
+      title: Recibir con calidez a la gente en mi casa
+      min: Invitar una vez por trimestre
+      mid: Una vez al mes
+      max: Puertas abiertas con regularidad
+  actions:
+  - id: affection.warm-hospitality.invite
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Invite someone for tea or a meal
+      ru:
+        summary: Пригласить кого-то на чай или обед
+      es:
+        summary: Invitar a alguien a un té o a comer
+  - id: affection.warm-hospitality.simple
+    target_level: min
+    i18n:
+      en:
+        summary: 'Keep it simple: soup and bread is enough'
+      ru:
+        summary: 'Не усложнять: суп и хлеб — уже достаточно'
+      es:
+        summary: 'Hazlo sencillo: con sopa y pan basta'
+  - id: affection.warm-hospitality.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Host someone once a month
+      ru:
+        summary: Принимать гостей раз в месяц
+      es:
+        summary: Invitar a alguien una vez al mes
+  - id: affection.warm-hospitality.welcome
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Greet guests at the door with warmth
+      ru:
+        summary: Тепло встречать гостей у двери
+      es:
+        summary: Recibir a los invitados en la puerta con cariño
+  - id: affection.warm-hospitality.open-house
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Hold a regular open house
+      ru:
+        summary: Регулярно устраивать день открытых дверей
+      es:
+        summary: Organizar unas puertas abiertas habituales

@@ -1,5 +1,5 @@
 # Value template: Empathy (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: empathy
   category: relationships
@@ -30,4 +30,744 @@ value:
       - compasión
       - sensibilidad
       - escucha
-goals: []
+goals:
+- id: empathy.active-listening
+  value_keys:
+  - empathy
+  horizon: ongoing
+  default_weight: 5
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Listen to understand, not to reply
+      min: One conversation a day
+      mid: Most conversations
+      max: People feel heard by me
+    ru:
+      title: Слушать, чтобы понять, а не чтобы ответить
+      min: Один разговор в день
+      mid: Большинство разговоров
+      max: Люди чувствуют, что я их слышу
+    es:
+      title: Escuchar para entender, no para responder
+      min: Una conversación al día
+      mid: La mayoría de las conversaciones
+      max: Que la gente se sienta escuchada por mí
+  actions:
+  - id: empathy.active-listening.no-interrupt
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Let someone finish without interrupting
+      ru:
+        summary: Дать человеку договорить, не перебивая
+      es:
+        summary: Dejar terminar a alguien sin interrumpir
+  - id: empathy.active-listening.phone-down
+    target_level: min
+    i18n:
+      en:
+        summary: Put your phone away while someone talks
+      ru:
+        summary: Убирать телефон, когда с вами говорят
+      es:
+        summary: Guardar el móvil mientras alguien te habla
+  - id: empathy.active-listening.reflect-back
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Repeat back what you heard in your own words
+      ru:
+        summary: Пересказать услышанное своими словами
+      es:
+        summary: Repetir con tus palabras lo que escuchaste
+  - id: empathy.active-listening.ask-more
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask 'how did that feel?' before giving advice
+      ru:
+        summary: Спрашивать «каково тебе было?», прежде чем советовать
+      es:
+        summary: Preguntar «¿cómo te sentiste?» antes de aconsejar
+  - id: empathy.active-listening.feedback
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask someone close how well you listen
+      ru:
+        summary: Спросить близкого, хорошо ли вы слушаете
+      es:
+        summary: Preguntar a alguien cercano si sabes escuchar
+- id: empathy.walk-in-shoes
+  value_keys:
+  - empathy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: See situations from others' point of view
+      min: Once a week
+      mid: In every disagreement
+      max: Before I judge anyone
+    ru:
+      title: Смотреть на ситуации глазами других
+      min: Раз в неделю
+      mid: При каждом несогласии
+      max: Прежде чем кого-то судить
+    es:
+      title: Ver las situaciones desde el punto de vista de los demás
+      min: Una vez por semana
+      mid: En cada desacuerdo
+      max: Antes de juzgar a nadie
+  actions:
+  - id: empathy.walk-in-shoes.write-view
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write a recent conflict from the other person's view
+      ru:
+        summary: Описать недавний конфликт глазами другого
+      es:
+        summary: Escribir un conflicto reciente desde el punto de vista del otro
+  - id: empathy.walk-in-shoes.ask-why
+    target_level: min
+    i18n:
+      en:
+        summary: Ask what might be going on for them
+      ru:
+        summary: Спросить себя, что может происходить у них
+      es:
+        summary: Preguntarte qué le puede estar pasando
+  - id: empathy.walk-in-shoes.disagreement
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: State their view fairly before yours
+      ru:
+        summary: Честно изложить их позицию, прежде чем свою
+      es:
+        summary: Exponer su postura con justicia antes de la tuya
+  - id: empathy.walk-in-shoes.stories
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read a memoir from a very different life
+      ru:
+        summary: Прочитать мемуары человека с совсем другой судьбой
+      es:
+        summary: Leer las memorias de alguien con una vida muy distinta
+  - id: empathy.walk-in-shoes.pause-judge
+    target_level: max
+    i18n:
+      en:
+        summary: Pause before judging and imagine their day
+      ru:
+        summary: Сделать паузу перед осуждением и представить их день
+      es:
+        summary: Hacer una pausa antes de juzgar e imaginar su día
+- id: empathy.emotional-support
+  value_keys:
+  - empathy
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Be there for people having a hard time
+      min: Check in on one person
+      mid: Offer practical help
+      max: Stay present through hard times
+    ru:
+      title: Быть рядом с теми, кому тяжело
+      min: Справиться о делах одного человека
+      mid: Предлагать практическую помощь
+      max: Оставаться рядом в трудные времена
+    es:
+      title: Estar ahí para quien lo está pasando mal
+      min: Preguntar a una persona cómo está
+      mid: Ofrecer ayuda práctica
+      max: Estar presente en los momentos difíciles
+  actions:
+  - id: empathy.emotional-support.check-in
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Message someone going through a hard time
+      ru:
+        summary: Написать человеку, которому сейчас трудно
+      es:
+        summary: Escribir a alguien que lo está pasando mal
+  - id: empathy.emotional-support.listen
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Offer to listen without fixing
+      ru:
+        summary: Предложить выслушать, не пытаясь исправить
+      es:
+        summary: Ofrecerte a escuchar sin intentar arreglarlo
+  - id: empathy.emotional-support.practical
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: 'Offer one concrete help: a meal, a lift, childcare'
+      ru:
+        summary: 'Предложить конкретную помощь: еду, подвезти, посидеть с детьми'
+      es:
+        summary: 'Ofrecer una ayuda concreta: comida, llevarle, cuidar a los niños'
+  - id: empathy.emotional-support.follow-up
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Follow up a week later
+      ru:
+        summary: Связаться ещё раз через неделю
+      es:
+        summary: Volver a preguntar una semana después
+  - id: empathy.emotional-support.resources
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Know where to point someone for professional help
+      ru:
+        summary: Знать, куда направить человека за профессиональной помощью
+      es:
+        summary: Saber adónde derivar a alguien para ayuda profesional
+- id: empathy.empathy-kids
+  value_keys:
+  - empathy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Help children understand feelings
+      min: Name feelings with them
+      mid: Talk about others' feelings in stories
+      max: They show empathy on their own
+    ru:
+      title: Помогать детям понимать чувства
+      min: Называть чувства вместе
+      mid: Обсуждать чувства героев историй
+      max: Они сами проявляют сочувствие
+    es:
+      title: Ayudar a los niños a entender las emociones
+      min: Nombrar las emociones con ellos
+      mid: Hablar de lo que sienten los personajes de los cuentos
+      max: Que muestren empatía por sí solos
+  actions:
+  - id: empathy.empathy-kids.name
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Name a feeling you see in your child
+      ru:
+        summary: Назвать чувство, которое видите у ребёнка
+      es:
+        summary: Nombrar una emoción que ves en tu hijo
+  - id: empathy.empathy-kids.model
+    target_level: min
+    i18n:
+      en:
+        summary: Talk about your own feelings simply
+      ru:
+        summary: Просто говорить о своих чувствах
+      es:
+        summary: Hablar de tus propias emociones con sencillez
+  - id: empathy.empathy-kids.stories
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask how a character in a book might feel
+      ru:
+        summary: Спросить, что мог чувствовать герой книги
+      es:
+        summary: Preguntar cómo se sentiría un personaje del libro
+  - id: empathy.empathy-kids.kind-act
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Do a kind act for someone together
+      ru:
+        summary: Вместе сделать доброе дело для кого-то
+      es:
+        summary: Hacer juntos un acto amable por alguien
+  - id: empathy.empathy-kids.praise
+    target_level: max
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Praise them when they show care for others
+      ru:
+        summary: Хвалить их, когда они проявляют заботу о других
+      es:
+        summary: Elogiarles cuando muestran cuidado por otros
+- id: empathy.empathy-strangers
+  value_keys:
+  - empathy
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Show kindness to strangers
+      min: Smile and greet
+      mid: Help when someone struggles
+      max: Patience with difficult strangers
+    ru:
+      title: Проявлять доброту к незнакомцам
+      min: Улыбаться и здороваться
+      mid: Помогать, если кому-то трудно
+      max: Терпение к трудным незнакомцам
+    es:
+      title: Ser amable con desconocidos
+      min: Sonreír y saludar
+      mid: Ayudar cuando alguien tiene dificultades
+      max: Paciencia con los desconocidos difíciles
+  actions:
+  - id: empathy.empathy-strangers.greet
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Smile and greet someone you pass
+      ru:
+        summary: Улыбнуться и поздороваться с прохожим
+      es:
+        summary: Sonreír y saludar a alguien con quien te cruces
+  - id: empathy.empathy-strangers.door
+    target_level: min
+    i18n:
+      en:
+        summary: Hold a door or offer your seat
+      ru:
+        summary: Придержать дверь или уступить место
+      es:
+        summary: Sujetar una puerta o ceder tu asiento
+  - id: empathy.empathy-strangers.help
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Offer help to someone who looks lost or stuck
+      ru:
+        summary: Предложить помощь тому, кто растерян
+      es:
+        summary: Ofrecer ayuda a alguien que parece perdido
+  - id: empathy.empathy-strangers.patience
+    target_level: mid
+    i18n:
+      en:
+        summary: Assume a rude person is having a bad day
+      ru:
+        summary: Считать, что у грубого человека плохой день
+      es:
+        summary: Suponer que una persona brusca está teniendo un mal día
+  - id: empathy.empathy-strangers.kind-word
+    target_level: max
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Say a kind word to a stressed worker
+      ru:
+        summary: Сказать доброе слово уставшему работнику
+      es:
+        summary: Decir una palabra amable a un trabajador estresado
+- id: empathy.understand-feelings
+  value_keys:
+  - empathy
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn more about emotions
+      min: Read one book on emotions
+      mid: Recognise feelings in myself and others
+      max: Respond with care
+    ru:
+      title: Больше узнать об эмоциях
+      min: Прочитать одну книгу об эмоциях
+      mid: Распознавать чувства в себе и других
+      max: Отвечать с заботой
+    es:
+      title: Aprender más sobre las emociones
+      min: Leer un libro sobre emociones
+      mid: Reconocer emociones en mí y en otros
+      max: Responder con cuidado
+  actions:
+  - id: empathy.understand-feelings.book
+    target_level: min
+    i18n:
+      en:
+        summary: Read a book on emotional intelligence
+      ru:
+        summary: Прочитать книгу об эмоциональном интеллекте
+      es:
+        summary: Leer un libro sobre inteligencia emocional
+  - id: empathy.understand-feelings.wheel
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Learn a feelings wheel
+      ru:
+        summary: Изучить «колесо эмоций»
+      es:
+        summary: Aprender la rueda de las emociones
+  - id: empathy.understand-feelings.spot
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Guess what someone feels and check gently
+      ru:
+        summary: Угадать чувство человека и мягко уточнить
+      es:
+        summary: Adivinar lo que alguien siente y comprobarlo con tacto
+  - id: empathy.understand-feelings.course
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Take a short course on emotional skills
+      ru:
+        summary: Пройти короткий курс по эмоциональным навыкам
+      es:
+        summary: Hacer un curso corto de habilidades emocionales
+  - id: empathy.understand-feelings.respond
+    target_level: max
+    i18n:
+      en:
+        summary: Respond to feelings before facts
+      ru:
+        summary: Сначала откликаться на чувства, потом на факты
+      es:
+        summary: Responder a las emociones antes que a los hechos
+- id: empathy.compassionate-feedback
+  value_keys:
+  - empathy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Give feedback with empathy
+      min: Start with something positive
+      mid: Focus on actions, not character
+      max: Feedback people welcome
+    ru:
+      title: Давать обратную связь с сочувствием
+      min: Начинать с хорошего
+      mid: Говорить о поступках, а не о личности
+      max: Обратная связь, которую рады получить
+    es:
+      title: Dar opiniones con empatía
+      min: Empezar con algo positivo
+      mid: Centrarme en los actos, no en la persona
+      max: Opiniones que la gente agradece
+  actions:
+  - id: empathy.compassionate-feedback.positive
+    target_level: min
+    i18n:
+      en:
+        summary: Begin with what went well
+      ru:
+        summary: Начинать с того, что получилось
+      es:
+        summary: Empezar por lo que salió bien
+  - id: empathy.compassionate-feedback.ask-first
+    target_level: min
+    i18n:
+      en:
+        summary: Ask if they want feedback now
+      ru:
+        summary: Спрашивать, хочет ли человек отзыв сейчас
+      es:
+        summary: Preguntar si quiere tu opinión ahora
+  - id: empathy.compassionate-feedback.actions
+    target_level: mid
+    i18n:
+      en:
+        summary: Describe the action and its effect
+      ru:
+        summary: Описывать поступок и его последствия
+      es:
+        summary: Describir el acto y su efecto
+  - id: empathy.compassionate-feedback.their-view
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask for their view before yours
+      ru:
+        summary: Спрашивать их мнение раньше своего
+      es:
+        summary: Pedir su opinión antes de dar la tuya
+  - id: empathy.compassionate-feedback.follow
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check later how the feedback landed
+      ru:
+        summary: Позже уточнить, как был воспринят отзыв
+      es:
+        summary: Comprobar después cómo le llegó tu opinión
+- id: empathy.empathy-self
+  value_keys:
+  - empathy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Show myself the empathy I give others
+      min: Notice my own needs
+      mid: Respond kindly to myself
+      max: Self-compassion as a habit
+    ru:
+      title: Проявлять к себе то же сочувствие, что к другим
+      min: Замечать свои потребности
+      mid: Отвечать себе по-доброму
+      max: Сочувствие к себе как привычка
+    es:
+      title: Darme la misma empatía que doy a los demás
+      min: Notar mis propias necesidades
+      mid: Responderme con amabilidad
+      max: La autocompasión como hábito
+  actions:
+  - id: empathy.empathy-self.needs
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: 'Ask yourself: what do I need right now?'
+      ru:
+        summary: 'Спросить себя: что мне сейчас нужно?'
+      es:
+        summary: 'Preguntarte: ¿qué necesito ahora?'
+  - id: empathy.empathy-self.friend-voice
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Talk to yourself as you would to a friend
+      ru:
+        summary: Говорить с собой, как с другом
+      es:
+        summary: Hablarte como le hablarías a un amigo
+  - id: empathy.empathy-self.break
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Take a break when you're overwhelmed
+      ru:
+        summary: Делать перерыв при перегрузке
+      es:
+        summary: Hacer una pausa cuando te sientas desbordado
+  - id: empathy.empathy-self.practice
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Do a self-compassion exercise
+      ru:
+        summary: Выполнить упражнение на сочувствие к себе
+      es:
+        summary: Hacer un ejercicio de autocompasión
+  - id: empathy.empathy-self.help
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Seek support if you feel low for weeks
+      ru:
+        summary: Обратиться за поддержкой, если плохо неделями
+      es:
+        summary: Buscar apoyo si llevas semanas desanimado
+- id: empathy.diverse-friends
+  value_keys:
+  - empathy
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Get to know people unlike me
+      min: One new conversation a month
+      mid: A friend from a different background
+      max: Regular contact across differences
+    ru:
+      title: Знакомиться с непохожими на меня людьми
+      min: Один новый разговор в месяц
+      mid: Друг из другой среды
+      max: Регулярное общение вне своего круга
+    es:
+      title: Conocer a personas distintas a mí
+      min: Una conversación nueva al mes
+      mid: Un amigo de otro origen
+      max: Contacto habitual con personas distintas
+  actions:
+  - id: empathy.diverse-friends.conversation
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk with someone from a different generation or culture
+      ru:
+        summary: Поговорить с человеком другого поколения или культуры
+      es:
+        summary: Hablar con alguien de otra generación o cultura
+  - id: empathy.diverse-friends.event
+    target_level: min
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Go to a cultural event outside your usual circle
+      ru:
+        summary: Сходить на культурное событие вне своего круга
+      es:
+        summary: Ir a un evento cultural fuera de tu círculo habitual
+  - id: empathy.diverse-friends.exchange
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join a language exchange or intercultural group
+      ru:
+        summary: Присоединиться к языковому обмену или межкультурной группе
+      es:
+        summary: Unirte a un intercambio de idiomas o grupo intercultural
+  - id: empathy.diverse-friends.ask
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask about their experience with curiosity
+      ru:
+        summary: С интересом расспросить об их опыте
+      es:
+        summary: Preguntar por su experiencia con curiosidad
+  - id: empathy.diverse-friends.keep-in-touch
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Keep in touch with a new friend
+      ru:
+        summary: Поддерживать связь с новым другом
+      es:
+        summary: Mantener el contacto con un amigo nuevo
+- id: empathy.empathy-conflict
+  value_keys:
+  - empathy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Use empathy in conflicts
+      min: Pause before replying
+      mid: Name the other's feelings
+      max: Find solutions that work for both
+    ru:
+      title: Проявлять сочувствие в конфликтах
+      min: Делать паузу перед ответом
+      mid: Называть чувства другого
+      max: Находить решения, подходящие обоим
+    es:
+      title: Usar la empatía en los conflictos
+      min: Hacer una pausa antes de responder
+      mid: Nombrar lo que siente el otro
+      max: Encontrar soluciones que sirvan a los dos
+  actions:
+  - id: empathy.empathy-conflict.pause
+    target_level: min
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Take a breath before you reply
+      ru:
+        summary: Сделать вдох перед ответом
+      es:
+        summary: Respirar antes de responder
+  - id: empathy.empathy-conflict.name
+    target_level: mid
+    i18n:
+      en:
+        summary: Say 'it sounds like you feel…'
+      ru:
+        summary: Сказать «похоже, ты чувствуешь…»
+      es:
+        summary: Decir «parece que te sientes…»
+  - id: empathy.empathy-conflict.needs
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask what they need from this
+      ru:
+        summary: Спросить, что им нужно
+      es:
+        summary: Preguntar qué necesita
+  - id: empathy.empathy-conflict.both
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Brainstorm options together
+      ru:
+        summary: Вместе искать варианты
+      es:
+        summary: Buscar opciones juntos
+  - id: empathy.empathy-conflict.repair
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Apologise for your part
+      ru:
+        summary: Извиниться за свою часть
+      es:
+        summary: Pedir perdón por tu parte
