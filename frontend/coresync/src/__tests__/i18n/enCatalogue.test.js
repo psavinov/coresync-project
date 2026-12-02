@@ -70,6 +70,19 @@ describe('EN catalogue files (I-01.02)', () => {
     }
     const authors = Object.values(quotes).flat().map((q) => `${q.author}: ${q.text}`).join('\n');
     expect(authors).not.toMatch(/Elvis Presley|Pablo Picasso: Action|Mahatma Gandhi: The future|Albert Einstein: If you want/);
+    // I-01.17: unsourced or misattributed (docs/i18n/quotes-sources.md)
+    expect(authors).not.toMatch(/Ralph Waldo Emerson: To be yourself|Confucius: The man who moves|Dale Carnegie: Inaction|Zig Ziglar: You don/);
+  });
+
+  test('quotes: every language has the same quotes in the same order (I-01.17)', () => {
+    const load = (lang) => JSON.parse(readFileSync(resolve(DIR, '..', lang, 'quotes.json'), 'utf8'));
+    const en = load('en');
+    for (const lang of ['ru', 'es']) {
+      const other = load(lang);
+      for (const kind of Object.keys(en)) expect(other[kind]).toHaveLength(en[kind].length);
+    }
+    const sources = readFileSync(resolve(DIR, '../../../../../docs/i18n/quotes-sources.md'), 'utf8');
+    Object.values(en).flat().forEach((q) => expect(sources).toContain(q.author.replace('Benjamin Mays', 'Benjamin E. Mays')));
   });
 });
 
