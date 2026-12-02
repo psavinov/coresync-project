@@ -1,5 +1,5 @@
 # Value template: Work-life balance (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: work-life-balance
   category: health
@@ -29,4 +29,780 @@ value:
       - límites
       - tiempo
       - bienestar
-goals: []
+goals:
+- id: work-life-balance.finish-on-time
+  value_keys:
+  - work-life-balance
+  horizon: ongoing
+  default_weight: 5
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Finish work on time
+      min: On time three days a week
+      mid: On time every day
+      max: On time daily + no work messages in the evening
+    ru:
+      title: Заканчивать работу вовремя
+      min: Вовремя три дня в неделю
+      mid: Вовремя каждый день
+      max: Вовремя каждый день + без рабочих сообщений вечером
+    es:
+      title: Terminar de trabajar a mi hora
+      min: A mi hora tres días por semana
+      mid: A mi hora cada día
+      max: Cada día a mi hora + sin mensajes de trabajo por la tarde
+  actions:
+  - id: work-life-balance.finish-on-time.set-time
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Set my finish time
+      ru:
+        summary: Определить время окончания работы
+      es:
+        summary: Fijar mi hora de salida
+  - id: work-life-balance.finish-on-time.alarm
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Set an alarm 30 minutes before finishing
+      ru:
+        summary: Поставить будильник за 30 минут до конца работы
+      es:
+        summary: Poner una alarma 30 minutos antes de terminar
+  - id: work-life-balance.finish-on-time.shutdown
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do a 10-minute end-of-day shutdown
+      ru:
+        summary: 10 минут на завершение рабочего дня
+      es:
+        summary: Hacer un cierre del día de 10 minutos
+  - id: work-life-balance.finish-on-time.leave
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Leave work at my set time
+      ru:
+        summary: Уйти с работы в назначенное время
+      es:
+        summary: Salir del trabajo a mi hora
+  - id: work-life-balance.finish-on-time.no-messages
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: No work messages after hours
+      ru:
+        summary: Никаких рабочих сообщений после работы
+      es:
+        summary: Nada de mensajes de trabajo fuera de horario
+- id: work-life-balance.unplug-weekends
+  value_keys:
+  - work-life-balance
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Unplug from work at weekends
+      min: No work on Sundays
+      mid: No work all weekend
+      max: Work apps off from Friday evening to Monday
+    ru:
+      title: Отключаться от работы на выходных
+      min: Не работать по воскресеньям
+      mid: Не работать все выходные
+      max: Рабочие приложения выключены с вечера пятницы до понедельника
+    es:
+      title: Desconectar del trabajo el fin de semana
+      min: No trabajar los domingos
+      mid: No trabajar en todo el fin de semana
+      max: Apps de trabajo apagadas desde el viernes por la tarde hasta el lunes
+  actions:
+  - id: work-life-balance.unplug-weekends.sunday
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Keep Sunday work-free
+      ru:
+        summary: Не работать в воскресенье
+      es:
+        summary: Dejar el domingo libre de trabajo
+  - id: work-life-balance.unplug-weekends.friday-list
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write Monday's priorities on Friday
+      ru:
+        summary: В пятницу записать приоритеты на понедельник
+      es:
+        summary: Escribir el viernes las prioridades del lunes
+  - id: work-life-balance.unplug-weekends.weekend
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Keep the whole weekend work-free
+      ru:
+        summary: Все выходные без работы
+      es:
+        summary: Pasar todo el fin de semana sin trabajar
+  - id: work-life-balance.unplug-weekends.plans
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Plan something fun for the weekend
+      ru:
+        summary: Запланировать что-то приятное на выходные
+      es:
+        summary: Planear algo divertido para el fin de semana
+  - id: work-life-balance.unplug-weekends.apps-off
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Log out of work apps on Friday evening
+      ru:
+        summary: Выйти из рабочих приложений в пятницу вечером
+      es:
+        summary: Cerrar sesión en las apps de trabajo el viernes por la tarde
+- id: work-life-balance.take-holidays
+  value_keys:
+  - work-life-balance
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Use all my holiday days
+      min: Plan this year's holidays
+      mid: Take at least one week off
+      max: Use every day, including a two-week break
+    ru:
+      title: Использовать весь отпуск
+      min: Спланировать отпуск на год
+      mid: Взять хотя бы неделю отпуска
+      max: Использовать все дни, включая двухнедельный отдых
+    es:
+      title: Disfrutar todos mis días de vacaciones
+      min: Planificar las vacaciones del año
+      mid: Tomarme al menos una semana libre
+      max: Usar todos los días, con un descanso de dos semanas
+  actions:
+  - id: work-life-balance.take-holidays.count
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check how many holiday days I have
+      ru:
+        summary: Проверить, сколько у меня дней отпуска
+      es:
+        summary: Comprobar cuántos días de vacaciones tengo
+  - id: work-life-balance.take-holidays.plan
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Put my holidays in the calendar
+      ru:
+        summary: Внести отпуск в календарь
+      es:
+        summary: Poner mis vacaciones en el calendario
+  - id: work-life-balance.take-holidays.week
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Take a full week off
+      ru:
+        summary: Взять целую неделю отпуска
+      es:
+        summary: Tomarme una semana entera libre
+  - id: work-life-balance.take-holidays.out-of-office
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Set an out-of-office and a handover
+      ru:
+        summary: Настроить автоответ и передать дела
+      es:
+        summary: Configurar la respuesta automática y dejar el traspaso
+  - id: work-life-balance.take-holidays.two-weeks
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Book a two-week break
+      ru:
+        summary: Запланировать двухнедельный отдых
+      es:
+        summary: Reservar un descanso de dos semanas
+- id: work-life-balance.focused-work
+  value_keys:
+  - work-life-balance
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Get more done in work hours
+      min: One focus block a day
+      mid: Two focus blocks a day
+      max: Meetings in the afternoon only
+    ru:
+      title: Успевать больше в рабочее время
+      min: Один блок сосредоточенной работы в день
+      mid: Два блока в день
+      max: Встречи только после обеда
+    es:
+      title: Rendir más en horario laboral
+      min: Un bloque de concentración al día
+      mid: Dos bloques al día
+      max: Reuniones solo por la tarde
+  actions:
+  - id: work-life-balance.focused-work.plan-top3
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Pick my top 3 tasks for the day
+      ru:
+        summary: Выбрать три главные задачи дня
+      es:
+        summary: Elegir mis 3 tareas principales del día
+  - id: work-life-balance.focused-work.block
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Work for an hour without interruptions
+      ru:
+        summary: Час работать без отвлечений
+      es:
+        summary: Trabajar una hora sin interrupciones
+  - id: work-life-balance.focused-work.two-blocks
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Second focus block of the day
+      ru:
+        summary: Второй блок сосредоточенной работы
+      es:
+        summary: Segundo bloque de concentración del día
+  - id: work-life-balance.focused-work.status
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Set a "focusing" status during focus time
+      ru:
+        summary: Ставить статус «не беспокоить» во время работы
+      es:
+        summary: Poner el estado «concentrado» durante el tiempo de foco
+  - id: work-life-balance.focused-work.meetings
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Move my meetings to the afternoon
+      ru:
+        summary: Перенести встречи на вторую половину дня
+      es:
+        summary: Pasar mis reuniones a la tarde
+- id: work-life-balance.family-time-weekday
+  value_keys:
+  - work-life-balance
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Make time for loved ones on weekdays
+      min: One evening a week
+      mid: Three evenings a week
+      max: Every evening, phone away
+    ru:
+      title: Находить время для близких в будни
+      min: Один вечер в неделю
+      mid: Три вечера в неделю
+      max: Каждый вечер, без телефона
+    es:
+      title: Sacar tiempo para mis seres queridos entre semana
+      min: Una tarde a la semana
+      mid: Tres tardes a la semana
+      max: Cada tarde, sin móvil
+  actions:
+  - id: work-life-balance.family-time-weekday.one-evening
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Keep one evening for loved ones
+      ru:
+        summary: Оставить один вечер для близких
+      es:
+        summary: Reservar una tarde para mis seres queridos
+  - id: work-life-balance.family-time-weekday.block-calendar
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Block family time in my calendar
+      ru:
+        summary: Забронировать время для семьи в календаре
+      es:
+        summary: Bloquear tiempo familiar en mi calendario
+  - id: work-life-balance.family-time-weekday.three
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Spend an evening with loved ones
+      ru:
+        summary: Провести вечер с близкими
+      es:
+        summary: Pasar una tarde con mis seres queridos
+  - id: work-life-balance.family-time-weekday.dinner
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Have dinner together
+      ru:
+        summary: Поужинать вместе
+      es:
+        summary: Cenar juntos
+  - id: work-life-balance.family-time-weekday.phone-away
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Put my phone away for the evening
+      ru:
+        summary: Убрать телефон на весь вечер
+      es:
+        summary: Guardar el móvil durante la tarde
+- id: work-life-balance.boundaries-at-work
+  value_keys:
+  - work-life-balance
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Set clear boundaries at work
+      min: Share my working hours
+      mid: Decline meetings outside them
+      max: Agree on response times with my team
+    ru:
+      title: Установить чёткие границы на работе
+      min: Сообщить свои рабочие часы
+      mid: Отклонять встречи вне их
+      max: Договориться с командой о сроках ответа
+    es:
+      title: Poner límites claros en el trabajo
+      min: Comunicar mi horario laboral
+      mid: Rechazar reuniones fuera de él
+      max: Acordar tiempos de respuesta con mi equipo
+  actions:
+  - id: work-life-balance.boundaries-at-work.hours
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Put my working hours in my calendar and profile
+      ru:
+        summary: Указать рабочие часы в календаре и профиле
+      es:
+        summary: Poner mi horario en el calendario y en mi perfil
+  - id: work-life-balance.boundaries-at-work.status
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Set my status to away after hours
+      ru:
+        summary: После работы ставить статус «нет на месте»
+      es:
+        summary: Poner el estado «ausente» fuera de horario
+  - id: work-life-balance.boundaries-at-work.decline
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Decline a meeting outside my hours
+      ru:
+        summary: Отклонить встречу вне рабочего времени
+      es:
+        summary: Rechazar una reunión fuera de mi horario
+  - id: work-life-balance.boundaries-at-work.expectations
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk to my manager about workload
+      ru:
+        summary: Поговорить с руководителем о нагрузке
+      es:
+        summary: Hablar con mi responsable sobre la carga de trabajo
+  - id: work-life-balance.boundaries-at-work.team
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Agree on response times with my team
+      ru:
+        summary: Договориться с командой о сроках ответа
+      es:
+        summary: Acordar tiempos de respuesta con mi equipo
+- id: work-life-balance.commute-transition
+  value_keys:
+  - work-life-balance
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Switch off from work on my way home
+      min: No work email on the commute
+      mid: A transition ritual after work
+      max: A walk or workout between work and home
+    ru:
+      title: Переключаться с работы по дороге домой
+      min: Никакой рабочей почты в дороге
+      mid: Ритуал перехода после работы
+      max: Прогулка или тренировка между работой и домом
+    es:
+      title: Desconectar del trabajo de camino a casa
+      min: Nada de correo de trabajo en el trayecto
+      mid: Un ritual de transición al acabar
+      max: Un paseo o entrenamiento entre el trabajo y casa
+  actions:
+  - id: work-life-balance.commute-transition.no-email
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: No work email on the way home
+      ru:
+        summary: Не читать рабочую почту по дороге домой
+      es:
+        summary: No mirar el correo de trabajo de camino a casa
+  - id: work-life-balance.commute-transition.podcast
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Listen to something fun on the way home
+      ru:
+        summary: Слушать что-то приятное по дороге домой
+      es:
+        summary: Escuchar algo divertido de vuelta a casa
+  - id: work-life-balance.commute-transition.ritual
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do my after-work transition ritual
+      ru:
+        summary: Выполнить ритуал перехода после работы
+      es:
+        summary: Hacer mi ritual de transición al acabar
+  - id: work-life-balance.commute-transition.clothes
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Change out of work clothes when I get home
+      ru:
+        summary: Переодеться дома из рабочей одежды
+      es:
+        summary: Cambiarme la ropa de trabajo al llegar a casa
+  - id: work-life-balance.commute-transition.walk
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Walk or exercise after work
+      ru:
+        summary: Прогуляться или потренироваться после работы
+      es:
+        summary: Caminar o hacer ejercicio después del trabajo
+- id: work-life-balance.burnout-prevention
+  value_keys:
+  - work-life-balance
+  horizon: 3m
+  default_weight: 5
+  tags:
+  - health
+  i18n:
+    en:
+      title: Prevent burnout
+      min: Check my stress weekly
+      mid: Act early on warning signs
+      max: Keep a sustainable workload for three months
+    ru:
+      title: Не допустить выгорания
+      min: Оценивать стресс раз в неделю
+      mid: Реагировать на ранние признаки
+      max: Три месяца держать посильную нагрузку
+    es:
+      title: Prevenir el agotamiento
+      min: Revisar mi estrés cada semana
+      mid: Actuar ante las primeras señales
+      max: Mantener una carga sostenible durante tres meses
+  actions:
+  - id: work-life-balance.burnout-prevention.check
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Rate my stress and energy for the week
+      ru:
+        summary: Оценить стресс и энергию за неделю
+      es:
+        summary: Puntuar mi estrés y mi energía de la semana
+  - id: work-life-balance.burnout-prevention.signs
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List my personal warning signs
+      ru:
+        summary: Записать свои тревожные признаки
+      es:
+        summary: Escribir mis señales de alarma personales
+  - id: work-life-balance.burnout-prevention.act
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Cut one task when warning signs appear
+      ru:
+        summary: Убрать одну задачу при первых признаках
+      es:
+        summary: Quitar una tarea cuando aparezcan las señales
+  - id: work-life-balance.burnout-prevention.talk
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk to someone about how work feels
+      ru:
+        summary: Поговорить с кем-то о том, как я чувствую себя на работе
+      es:
+        summary: Hablar con alguien sobre cómo me siento en el trabajo
+  - id: work-life-balance.burnout-prevention.professional
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Reach out to a professional if stress stays high
+      ru:
+        summary: Обратиться к специалисту, если стресс не спадает
+      es:
+        summary: Pedir ayuda profesional si el estrés sigue alto
+- id: work-life-balance.lunch-break
+  value_keys:
+  - work-life-balance
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Take a real lunch break
+      min: 20 minutes away from my desk
+      mid: 30 minutes, no screens
+      max: A daily lunch walk or lunch with others
+    ru:
+      title: Делать настоящий обеденный перерыв
+      min: 20 минут вне рабочего места
+      mid: 30 минут без экранов
+      max: Ежедневная прогулка или обед с коллегами
+    es:
+      title: Hacer una pausa de verdad para comer
+      min: 20 minutos lejos del escritorio
+      mid: 30 minutos sin pantallas
+      max: Un paseo o una comida con otros cada día
+  actions:
+  - id: work-life-balance.lunch-break.away
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Eat lunch away from my desk
+      ru:
+        summary: Пообедать не за рабочим столом
+      es:
+        summary: Comer lejos del escritorio
+  - id: work-life-balance.lunch-break.calendar
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Block lunch in my calendar
+      ru:
+        summary: Забронировать обед в календаре
+      es:
+        summary: Bloquear la hora de comer en el calendario
+  - id: work-life-balance.lunch-break.no-screens
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a 30-minute screen-free lunch
+      ru:
+        summary: 30-минутный обед без экранов
+      es:
+        summary: Comer 30 minutos sin pantallas
+  - id: work-life-balance.lunch-break.walk
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Take a short walk after lunch
+      ru:
+        summary: Немного пройтись после обеда
+      es:
+        summary: Dar un paseo corto después de comer
+  - id: work-life-balance.lunch-break.with-others
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Have lunch with colleagues or friends
+      ru:
+        summary: Пообедать с коллегами или друзьями
+      es:
+        summary: Comer con compañeros o amigos
+- id: work-life-balance.life-outside-work
+  value_keys:
+  - work-life-balance
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Build a life outside work
+      min: One regular non-work activity
+      mid: Two activities + a weekly social plan
+      max: A project I'm proud of outside work
+    ru:
+      title: Построить жизнь вне работы
+      min: Одно регулярное занятие вне работы
+      mid: Два занятия + встреча с друзьями каждую неделю
+      max: Проект вне работы, которым я горжусь
+    es:
+      title: Construir una vida fuera del trabajo
+      min: Una actividad habitual fuera del trabajo
+      mid: Dos actividades + un plan social semanal
+      max: Un proyecto fuera del trabajo del que me sienta orgulloso
+  actions:
+  - id: work-life-balance.life-outside-work.choose
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose one activity just for me
+      ru:
+        summary: Выбрать одно занятие только для себя
+      es:
+        summary: Elegir una actividad solo para mí
+  - id: work-life-balance.life-outside-work.sign-up
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Sign up for a class or club
+      ru:
+        summary: Записаться на занятия или в клуб
+      es:
+        summary: Apuntarme a una clase o un club
+  - id: work-life-balance.life-outside-work.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Do my non-work activity
+      ru:
+        summary: Заняться своим делом вне работы
+      es:
+        summary: Hacer mi actividad fuera del trabajo
+  - id: work-life-balance.life-outside-work.social
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Make one social plan this week
+      ru:
+        summary: Запланировать встречу на этой неделе
+      es:
+        summary: Hacer un plan social esta semana
+  - id: work-life-balance.life-outside-work.project
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Work on my personal project
+      ru:
+        summary: Поработать над личным проектом
+      es:
+        summary: Trabajar en mi proyecto personal

@@ -1,5 +1,5 @@
 # Value template: Health (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: health
   category: health
@@ -30,4 +30,790 @@ value:
       - deporte
       - vitalidad
       - forma física
-goals: []
+goals:
+- id: health.walk-daily
+  value_keys:
+  - health
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Walk more every day
+      min: A 10-minute walk a day
+      mid: A 30-minute walk a day
+      max: 30 min a day + a long weekend walk
+    ru:
+      title: Больше ходить каждый день
+      min: 10-минутная прогулка в день
+      mid: 30-минутная прогулка в день
+      max: 30 минут в день + долгая прогулка в выходные
+    es:
+      title: Caminar más cada día
+      min: Un paseo de 10 minutos al día
+      mid: Un paseo de 30 minutos al día
+      max: 30 min al día + un paseo largo el fin de semana
+  actions:
+  - id: health.walk-daily.walk-10
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Take a 10-minute walk
+      ru:
+        summary: Прогуляться 10 минут
+      es:
+        summary: Dar un paseo de 10 minutos
+  - id: health.walk-daily.stairs
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Take the stairs instead of the lift
+      ru:
+        summary: Подняться по лестнице, а не на лифте
+      es:
+        summary: Subir por las escaleras en vez del ascensor
+  - id: health.walk-daily.walk-30
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a 30-minute walk
+      ru:
+        summary: Прогуляться 30 минут
+      es:
+        summary: Dar un paseo de 30 minutos
+  - id: health.walk-daily.walk-calls
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Walk during a phone call
+      ru:
+        summary: Ходить во время телефонного разговора
+      es:
+        summary: Caminar durante una llamada
+  - id: health.walk-daily.long-walk
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Take a long weekend walk
+      ru:
+        summary: Долгая прогулка в выходные
+      es:
+        summary: Dar un paseo largo el fin de semana
+- id: health.sleep-routine
+  value_keys:
+  - health
+  horizon: ongoing
+  default_weight: 5
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Keep a regular sleep routine
+      min: Same bedtime on weekdays
+      mid: Same bedtime every day, 7+ hours
+      max: Screens off an hour before bed
+    ru:
+      title: Соблюдать режим сна
+      min: Ложиться в одно время по будням
+      mid: Каждый день в одно время, 7+ часов сна
+      max: Без экранов за час до сна
+    es:
+      title: Mantener una rutina de sueño regular
+      min: Misma hora de acostarme entre semana
+      mid: Misma hora cada día, 7+ horas
+      max: Sin pantallas una hora antes de dormir
+  actions:
+  - id: health.sleep-routine.bedtime
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Choose a regular bedtime
+      ru:
+        summary: Выбрать постоянное время отхода ко сну
+      es:
+        summary: Elegir una hora fija para acostarme
+  - id: health.sleep-routine.alarm
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Set a reminder to start winding down
+      ru:
+        summary: Поставить напоминание, что пора готовиться ко сну
+      es:
+        summary: Poner un recordatorio para empezar a relajarme
+  - id: health.sleep-routine.same-time
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Go to bed at my set time
+      ru:
+        summary: Лечь в запланированное время
+      es:
+        summary: Acostarme a la hora fijada
+  - id: health.sleep-routine.dark-room
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Make my bedroom dark and quiet
+      ru:
+        summary: Сделать спальню тёмной и тихой
+      es:
+        summary: Dejar el dormitorio oscuro y silencioso
+  - id: health.sleep-routine.screens-off
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Put screens away an hour before bed
+      ru:
+        summary: Убрать экраны за час до сна
+      es:
+        summary: Dejar las pantallas una hora antes de dormir
+- id: health.drink-water
+  value_keys:
+  - health
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Drink enough water
+      min: A glass with every meal
+      mid: A bottle always with me
+      max: Track water for a month
+    ru:
+      title: Пить достаточно воды
+      min: Стакан воды с каждым приёмом пищи
+      mid: Всегда носить с собой бутылку
+      max: Месяц отслеживать, сколько пью
+    es:
+      title: Beber suficiente agua
+      min: Un vaso con cada comida
+      mid: Llevar siempre una botella
+      max: Registrar el agua durante un mes
+  actions:
+  - id: health.drink-water.meal-glass
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Drink a glass of water with each meal
+      ru:
+        summary: Выпить стакан воды с едой
+      es:
+        summary: Beber un vaso de agua con cada comida
+  - id: health.drink-water.morning
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Drink a glass of water after waking up
+      ru:
+        summary: Выпить стакан воды после пробуждения
+      es:
+        summary: Beber un vaso de agua al despertar
+  - id: health.drink-water.bottle
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Carry a refillable water bottle
+      ru:
+        summary: Носить с собой бутылку для воды
+      es:
+        summary: Llevar una botella reutilizable
+  - id: health.drink-water.swap
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Swap one sugary drink for water
+      ru:
+        summary: Заменить один сладкий напиток водой
+      es:
+        summary: Cambiar una bebida azucarada por agua
+  - id: health.drink-water.track
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Log how much water I drank
+      ru:
+        summary: Записать, сколько воды выпил
+      es:
+        summary: Anotar cuánta agua he bebido
+- id: health.checkups
+  value_keys:
+  - health
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  - health
+  i18n:
+    en:
+      title: Keep up with health check-ups
+      min: Book a general check-up
+      mid: Check-up + dentist this year
+      max: All recommended screenings up to date
+    ru:
+      title: Регулярно проходить медосмотры
+      min: Записаться на общий осмотр
+      mid: Осмотр и стоматолог в этом году
+      max: Все рекомендованные обследования пройдены
+    es:
+      title: Estar al día con las revisiones médicas
+      min: Pedir cita para una revisión general
+      mid: Revisión + dentista este año
+      max: Todas las pruebas recomendadas al día
+  actions:
+  - id: health.checkups.book-gp
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Book a general check-up
+      ru:
+        summary: Записаться на общий осмотр
+      es:
+        summary: Pedir cita para una revisión general
+  - id: health.checkups.questions
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down questions for my doctor
+      ru:
+        summary: Записать вопросы врачу
+      es:
+        summary: Apuntar las preguntas para mi médico
+  - id: health.checkups.dentist
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Book a dentist appointment
+      ru:
+        summary: Записаться к стоматологу
+      es:
+        summary: Pedir cita con el dentista
+  - id: health.checkups.ask-screenings
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Ask my doctor which screenings I need
+      ru:
+        summary: Спросить врача, какие обследования мне нужны
+      es:
+        summary: Preguntar a mi médico qué pruebas necesito
+  - id: health.checkups.calendar
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Put next year's check-ups in my calendar
+      ru:
+        summary: Внести осмотры на следующий год в календарь
+      es:
+        summary: Anotar en el calendario las revisiones del año que viene
+- id: health.move-body
+  value_keys:
+  - health
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Exercise regularly
+      min: Twice a week
+      mid: Three times a week
+      max: Four times a week, one session with others
+    ru:
+      title: Регулярно тренироваться
+      min: Дважды в неделю
+      mid: Три раза в неделю
+      max: Четыре раза в неделю, одна тренировка с кем-то
+    es:
+      title: Hacer ejercicio con regularidad
+      min: Dos veces por semana
+      mid: Tres veces por semana
+      max: Cuatro veces por semana, una sesión con otros
+  actions:
+  - id: health.move-body.choose
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose an activity I enjoy
+      ru:
+        summary: Выбрать занятие, которое нравится
+      es:
+        summary: Elegir una actividad que me guste
+  - id: health.move-body.twice
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do a 30-minute workout
+      ru:
+        summary: Сделать 30-минутную тренировку
+      es:
+        summary: Hacer 30 minutos de ejercicio
+  - id: health.move-body.schedule
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Put my workouts in my calendar
+      ru:
+        summary: Внести тренировки в календарь
+      es:
+        summary: Poner mis entrenamientos en el calendario
+  - id: health.move-body.three
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 40
+    i18n:
+      en:
+        summary: Do a 40-minute workout
+      ru:
+        summary: Сделать 40-минутную тренировку
+      es:
+        summary: Hacer 40 minutos de ejercicio
+  - id: health.move-body.buddy
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Work out with a friend or class
+      ru:
+        summary: Потренироваться с другом или в группе
+      es:
+        summary: Entrenar con un amigo o en clase
+- id: health.vegetables
+  value_keys:
+  - health
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Eat more vegetables and fruit
+      min: One extra portion a day
+      mid: Vegetables with every meal
+      max: Try a new vegetable recipe each week
+    ru:
+      title: Есть больше овощей и фруктов
+      min: Одна дополнительная порция в день
+      mid: Овощи к каждому приёму пищи
+      max: Каждую неделю пробовать новый овощной рецепт
+    es:
+      title: Comer más verdura y fruta
+      min: Una ración extra al día
+      mid: Verdura en cada comida
+      max: Probar una receta de verdura nueva cada semana
+  actions:
+  - id: health.vegetables.extra
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Add one portion of vegetables or fruit
+      ru:
+        summary: Добавить порцию овощей или фруктов
+      es:
+        summary: Añadir una ración de verdura o fruta
+  - id: health.vegetables.shop
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Put vegetables at the top of my shopping list
+      ru:
+        summary: Начать список покупок с овощей
+      es:
+        summary: Poner las verduras al principio de la lista de la compra
+  - id: health.vegetables.every-meal
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Include vegetables in each meal
+      ru:
+        summary: Добавлять овощи к каждому приёму пищи
+      es:
+        summary: Incluir verdura en cada comida
+  - id: health.vegetables.snack
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Swap one snack for fruit
+      ru:
+        summary: Заменить один перекус фруктом
+      es:
+        summary: Cambiar un tentempié por fruta
+  - id: health.vegetables.recipe
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Cook a new vegetable recipe
+      ru:
+        summary: Приготовить новое овощное блюдо
+      es:
+        summary: Cocinar una receta de verdura nueva
+- id: health.less-sitting
+  value_keys:
+  - health
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Sit less during the day
+      min: Stand up every hour
+      mid: Move 5 minutes every hour
+      max: Walking meetings + a standing desk
+    ru:
+      title: Меньше сидеть днём
+      min: Вставать каждый час
+      mid: Двигаться 5 минут каждый час
+      max: Встречи на ходу + стол для работы стоя
+    es:
+      title: Estar menos tiempo sentado
+      min: Levantarme cada hora
+      mid: Moverme 5 minutos cada hora
+      max: Reuniones caminando + mesa elevable
+  actions:
+  - id: health.less-sitting.reminder
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Set an hourly move reminder
+      ru:
+        summary: Поставить ежечасное напоминание подвигаться
+      es:
+        summary: Poner un recordatorio cada hora para moverme
+  - id: health.less-sitting.stand
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Stand up and stretch every hour
+      ru:
+        summary: Каждый час вставать и потягиваться
+      es:
+        summary: Levantarme y estirarme cada hora
+  - id: health.less-sitting.move-5
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Move for 5 minutes each hour
+      ru:
+        summary: Двигаться 5 минут каждый час
+      es:
+        summary: Moverme 5 minutos cada hora
+  - id: health.less-sitting.walking-meeting
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Hold a meeting while walking
+      ru:
+        summary: Провести встречу на ходу
+      es:
+        summary: Hacer una reunión caminando
+  - id: health.less-sitting.standing
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Work standing for an hour
+      ru:
+        summary: Поработать час стоя
+      es:
+        summary: Trabajar una hora de pie
+- id: health.less-alcohol
+  value_keys:
+  - health
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Drink less alcohol
+      min: Two alcohol-free days a week
+      mid: Four alcohol-free days a week
+      max: An alcohol-free month
+    ru:
+      title: Пить меньше алкоголя
+      min: Два дня без алкоголя в неделю
+      mid: Четыре дня без алкоголя в неделю
+      max: Месяц без алкоголя
+    es:
+      title: Beber menos alcohol
+      min: Dos días sin alcohol a la semana
+      mid: Cuatro días sin alcohol a la semana
+      max: Un mes sin alcohol
+  actions:
+  - id: health.less-alcohol.pick-days
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Pick my alcohol-free days for the week
+      ru:
+        summary: Выбрать дни без алкоголя на неделю
+      es:
+        summary: Elegir los días sin alcohol de la semana
+  - id: health.less-alcohol.alternative
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Find an alcohol-free drink I like
+      ru:
+        summary: Найти безалкогольный напиток, который нравится
+      es:
+        summary: Encontrar una bebida sin alcohol que me guste
+  - id: health.less-alcohol.log
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Log whether today was alcohol-free
+      ru:
+        summary: Отметить, был ли день без алкоголя
+      es:
+        summary: Anotar si hoy fue un día sin alcohol
+  - id: health.less-alcohol.social
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Order an alcohol-free drink when out
+      ru:
+        summary: Заказать безалкогольный напиток в гостях или баре
+      es:
+        summary: Pedir una bebida sin alcohol al salir
+  - id: health.less-alcohol.month
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Start an alcohol-free month
+      ru:
+        summary: Начать месяц без алкоголя
+      es:
+        summary: Empezar un mes sin alcohol
+- id: health.stretching
+  value_keys:
+  - health
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Stay flexible and mobile
+      min: 5 minutes of stretching a day
+      mid: 10 minutes a day
+      max: A weekly yoga or mobility class
+    ru:
+      title: Сохранять гибкость и подвижность
+      min: 5 минут растяжки в день
+      mid: 10 минут в день
+      max: Йога или занятие на мобильность раз в неделю
+    es:
+      title: Mantenerme flexible y con movilidad
+      min: 5 minutos de estiramientos al día
+      mid: 10 minutos al día
+      max: Una clase de yoga o movilidad a la semana
+  actions:
+  - id: health.stretching.morning
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Stretch for 5 minutes after waking up
+      ru:
+        summary: 5 минут растяжки после пробуждения
+      es:
+        summary: Estirar 5 minutos al despertar
+  - id: health.stretching.routine
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Pick a simple stretching routine
+      ru:
+        summary: Выбрать простой комплекс растяжки
+      es:
+        summary: Elegir una rutina sencilla de estiramientos
+  - id: health.stretching.ten
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Stretch for 10 minutes
+      ru:
+        summary: 10 минут растяжки
+      es:
+        summary: Estirar 10 minutos
+  - id: health.stretching.evening
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do gentle stretches before bed
+      ru:
+        summary: Мягкая растяжка перед сном
+      es:
+        summary: Estiramientos suaves antes de dormir
+  - id: health.stretching.class
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Go to a yoga or mobility class
+      ru:
+        summary: Сходить на йогу или занятие на мобильность
+      es:
+        summary: Ir a una clase de yoga o movilidad
+- id: health.cook-at-home
+  value_keys:
+  - health
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Cook more meals at home
+      min: Twice a week
+      mid: Four times a week
+      max: Most meals, with a weekly meal plan
+    ru:
+      title: Чаще готовить дома
+      min: Дважды в неделю
+      mid: Четыре раза в неделю
+      max: Почти всегда, с планом меню на неделю
+    es:
+      title: Cocinar más en casa
+      min: Dos veces por semana
+      mid: Cuatro veces por semana
+      max: Casi siempre, con un menú semanal
+  actions:
+  - id: health.cook-at-home.recipes
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Save five simple recipes
+      ru:
+        summary: Сохранить пять простых рецептов
+      es:
+        summary: Guardar cinco recetas sencillas
+  - id: health.cook-at-home.cook-twice
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Cook a meal at home
+      ru:
+        summary: Приготовить еду дома
+      es:
+        summary: Cocinar una comida en casa
+  - id: health.cook-at-home.batch
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Batch-cook for the week
+      ru:
+        summary: Приготовить еду на несколько дней
+      es:
+        summary: Cocinar por adelantado para la semana
+  - id: health.cook-at-home.lunch-box
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pack a homemade lunch
+      ru:
+        summary: Взять с собой домашний обед
+      es:
+        summary: Llevar una comida hecha en casa
+  - id: health.cook-at-home.meal-plan
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Plan the week's meals
+      ru:
+        summary: Спланировать меню на неделю
+      es:
+        summary: Planificar las comidas de la semana

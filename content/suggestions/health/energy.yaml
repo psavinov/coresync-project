@@ -1,5 +1,5 @@
 # Value template: Energy (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: energy
   category: health
@@ -29,4 +29,785 @@ value:
       - resistencia
       - impulso
       - descanso
-goals: []
+goals:
+- id: energy.sleep-enough
+  value_keys:
+  - energy
+  horizon: ongoing
+  default_weight: 5
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Get enough sleep to feel rested
+      min: 7 hours most nights
+      mid: 7–8 hours every night
+      max: Consistent wake time, weekends included
+    ru:
+      title: Высыпаться, чтобы чувствовать бодрость
+      min: 7 часов почти каждую ночь
+      mid: 7–8 часов каждую ночь
+      max: Подъём в одно время, включая выходные
+    es:
+      title: Dormir lo suficiente para sentirme descansado
+      min: 7 horas casi todas las noches
+      mid: 7–8 horas cada noche
+      max: Despertar a la misma hora, también el fin de semana
+  actions:
+  - id: energy.sleep-enough.bedtime
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Start getting ready for bed on time
+      ru:
+        summary: Вовремя начать готовиться ко сну
+      es:
+        summary: Empezar a prepararme para dormir a tiempo
+  - id: energy.sleep-enough.track
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Note how many hours I slept
+      ru:
+        summary: Отметить, сколько часов я спал
+      es:
+        summary: Anotar cuántas horas he dormido
+  - id: energy.sleep-enough.caffeine
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: No coffee after 2 pm
+      ru:
+        summary: Не пить кофе после 14:00
+      es:
+        summary: Nada de café después de las 14:00
+  - id: energy.sleep-enough.wind-down
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: A 20-minute wind-down before sleep
+      ru:
+        summary: 20 минут спокойного времени перед сном
+      es:
+        summary: 20 minutos para relajarme antes de dormir
+  - id: energy.sleep-enough.wake-time
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Get up at the same time every day
+      ru:
+        summary: Вставать в одно и то же время
+      es:
+        summary: Levantarme a la misma hora cada día
+- id: energy.morning-light
+  value_keys:
+  - energy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Get daylight every morning
+      min: 5 minutes outside in the morning
+      mid: A 15-minute morning walk
+      max: Morning walk daily + breakfast outdoors at weekends
+    ru:
+      title: Каждое утро получать дневной свет
+      min: 5 минут на улице утром
+      mid: 15-минутная утренняя прогулка
+      max: Прогулка каждое утро + завтрак на воздухе по выходным
+    es:
+      title: Tomar luz natural cada mañana
+      min: 5 minutos fuera por la mañana
+      mid: Un paseo matutino de 15 minutos
+      max: Paseo diario + desayuno al aire libre el fin de semana
+  actions:
+  - id: energy.morning-light.step-out
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Step outside within an hour of waking
+      ru:
+        summary: Выйти на улицу в течение часа после пробуждения
+      es:
+        summary: Salir a la calle en la primera hora tras despertar
+  - id: energy.morning-light.curtains
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Open the curtains as soon as I wake
+      ru:
+        summary: Сразу после пробуждения открыть шторы
+      es:
+        summary: Abrir las cortinas nada más despertar
+  - id: energy.morning-light.walk-15
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Take a 15-minute morning walk
+      ru:
+        summary: Прогуляться 15 минут утром
+      es:
+        summary: Dar un paseo de 15 minutos por la mañana
+  - id: energy.morning-light.commute
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Walk part of my commute
+      ru:
+        summary: Пройти часть пути на работу пешком
+      es:
+        summary: Hacer a pie parte del trayecto al trabajo
+  - id: energy.morning-light.breakfast-out
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Have breakfast outdoors
+      ru:
+        summary: Позавтракать на улице
+      es:
+        summary: Desayunar al aire libre
+- id: energy.energy-breaks
+  value_keys:
+  - energy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Take breaks that recharge me
+      min: A short break every 2 hours
+      mid: 5 minutes every hour
+      max: A real lunch break away from screens daily
+    ru:
+      title: Делать перерывы, которые заряжают
+      min: Короткий перерыв каждые 2 часа
+      mid: 5 минут каждый час
+      max: Настоящий обеденный перерыв без экранов каждый день
+    es:
+      title: Hacer pausas que me recarguen
+      min: Una pausa corta cada 2 horas
+      mid: 5 minutos cada hora
+      max: Una pausa para comer sin pantallas cada día
+  actions:
+  - id: energy.energy-breaks.two-hours
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Take a 5-minute break every 2 hours
+      ru:
+        summary: Делать 5-минутный перерыв каждые 2 часа
+      es:
+        summary: Hacer una pausa de 5 minutos cada 2 horas
+  - id: energy.energy-breaks.breathe
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Take ten slow breaths between tasks
+      ru:
+        summary: Сделать десять медленных вдохов между задачами
+      es:
+        summary: Respirar despacio diez veces entre tareas
+  - id: energy.energy-breaks.hourly
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Take a 5-minute break each hour
+      ru:
+        summary: Делать 5-минутный перерыв каждый час
+      es:
+        summary: Hacer una pausa de 5 minutos cada hora
+  - id: energy.energy-breaks.step-out
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Go outside during a break
+      ru:
+        summary: Выйти на улицу в перерыв
+      es:
+        summary: Salir fuera durante una pausa
+  - id: energy.energy-breaks.lunch
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a lunch break away from screens
+      ru:
+        summary: Обедать без экранов
+      es:
+        summary: Comer lejos de las pantallas
+- id: energy.move-for-energy
+  value_keys:
+  - energy
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Move to boost my energy
+      min: 5 minutes of movement a day
+      mid: 20 minutes a day
+      max: 30 minutes a day + something energetic at weekends
+    ru:
+      title: Двигаться, чтобы прибавилось сил
+      min: 5 минут движения в день
+      mid: 20 минут в день
+      max: 30 минут в день + активные выходные
+    es:
+      title: Moverme para tener más energía
+      min: 5 minutos de movimiento al día
+      mid: 20 minutos al día
+      max: 30 minutos al día + algo activo el fin de semana
+  actions:
+  - id: energy.move-for-energy.five
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Move for 5 minutes
+      ru:
+        summary: Подвигаться 5 минут
+      es:
+        summary: Moverme 5 minutos
+  - id: energy.move-for-energy.dance
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Dance to one song
+      ru:
+        summary: Потанцевать под одну песню
+      es:
+        summary: Bailar una canción
+  - id: energy.move-for-energy.twenty
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Do 20 minutes of activity
+      ru:
+        summary: 20 минут активности
+      es:
+        summary: Hacer 20 minutos de actividad
+  - id: energy.move-for-energy.slump
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Walk when the afternoon slump hits
+      ru:
+        summary: Пройтись, когда накатывает дневная усталость
+      es:
+        summary: Caminar cuando llegue el bajón de la tarde
+  - id: energy.move-for-energy.weekend
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Do something energetic at the weekend
+      ru:
+        summary: Заняться чем-то активным на выходных
+      es:
+        summary: Hacer algo activo el fin de semana
+- id: energy.regular-meals
+  value_keys:
+  - energy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Eat regularly to keep my energy steady
+      min: Don't skip breakfast
+      mid: Three regular meals a day
+      max: Plan meals and snacks for the week
+    ru:
+      title: Регулярно есть, чтобы энергия была ровной
+      min: Не пропускать завтрак
+      mid: Три регулярных приёма пищи в день
+      max: Планировать еду и перекусы на неделю
+    es:
+      title: Comer con regularidad para mantener la energía
+      min: No saltarme el desayuno
+      mid: Tres comidas regulares al día
+      max: Planificar comidas y tentempiés de la semana
+  actions:
+  - id: energy.regular-meals.breakfast
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Eat breakfast
+      ru:
+        summary: Позавтракать
+      es:
+        summary: Desayunar
+  - id: energy.regular-meals.snacks
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Keep a few simple snacks at hand
+      ru:
+        summary: Держать под рукой несколько простых перекусов
+      es:
+        summary: Tener a mano algunos tentempiés sencillos
+  - id: energy.regular-meals.three
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Eat three meals at regular times
+      ru:
+        summary: Поесть три раза в обычное время
+      es:
+        summary: Hacer tres comidas a horas regulares
+  - id: energy.regular-meals.notice
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice how my energy feels after meals
+      ru:
+        summary: Заметить, как меняется энергия после еды
+      es:
+        summary: Notar cómo está mi energía después de comer
+  - id: energy.regular-meals.plan
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Plan the week's meals and snacks
+      ru:
+        summary: Спланировать еду и перекусы на неделю
+      es:
+        summary: Planificar las comidas y tentempiés de la semana
+- id: energy.energy-drains
+  value_keys:
+  - energy
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Cut what drains my energy
+      min: List my top energy drains
+      mid: Remove one drain
+      max: Remove three drains and keep them out
+    ru:
+      title: Убрать то, что отнимает силы
+      min: Составить список главных «пожирателей» энергии
+      mid: Убрать один из них
+      max: Убрать три и не допускать их возвращения
+    es:
+      title: Eliminar lo que me roba energía
+      min: Hacer una lista de lo que más me agota
+      mid: Eliminar una cosa
+      max: Eliminar tres y mantenerlas fuera
+  actions:
+  - id: energy.energy-drains.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List what drains my energy
+      ru:
+        summary: Записать, что отнимает силы
+      es:
+        summary: Escribir qué me roba energía
+  - id: energy.energy-drains.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note the moment I felt most drained today
+      ru:
+        summary: Отметить момент, когда сегодня было меньше всего сил
+      es:
+        summary: Anotar el momento en que hoy me sentí más agotado
+  - id: energy.energy-drains.remove-one
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Remove or reduce one energy drain
+      ru:
+        summary: Убрать или сократить одну причину усталости
+      es:
+        summary: Eliminar o reducir algo que me agota
+  - id: energy.energy-drains.delegate
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Hand over one draining task
+      ru:
+        summary: Передать кому-то одну изматывающую задачу
+      es:
+        summary: Delegar una tarea que me agota
+  - id: energy.energy-drains.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review my energy drains
+      ru:
+        summary: Пересмотреть то, что отнимает силы
+      es:
+        summary: Revisar lo que me roba energía
+- id: energy.recharge-weekly
+  value_keys:
+  - energy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Do something that recharges me every week
+      min: One recharging activity a week
+      mid: Two a week
+      max: A recharging ritual + a monthly day off
+    ru:
+      title: Каждую неделю делать то, что заряжает
+      min: Одно восстанавливающее занятие в неделю
+      mid: Два в неделю
+      max: Ритуал восстановления + выходной раз в месяц
+    es:
+      title: Hacer algo que me recargue cada semana
+      min: Una actividad que me recargue a la semana
+      mid: Dos a la semana
+      max: Un ritual para recargarme + un día libre al mes
+  actions:
+  - id: energy.recharge-weekly.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List activities that recharge me
+      ru:
+        summary: Составить список того, что меня заряжает
+      es:
+        summary: Hacer una lista de lo que me recarga
+  - id: energy.recharge-weekly.one
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do one recharging activity
+      ru:
+        summary: Сделать что-то, что заряжает
+      es:
+        summary: Hacer algo que me recargue
+  - id: energy.recharge-weekly.two
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do a second recharging activity this week
+      ru:
+        summary: Второе восстанавливающее занятие за неделю
+      es:
+        summary: Hacer una segunda actividad que me recargue esta semana
+  - id: energy.recharge-weekly.ritual
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Create a weekly recharging ritual
+      ru:
+        summary: Придумать еженедельный ритуал восстановления
+      es:
+        summary: Crear un ritual semanal para recargarme
+  - id: energy.recharge-weekly.day-off
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Take a recharge day off
+      ru:
+        summary: Взять выходной для восстановления
+      es:
+        summary: Tomar un día libre para recargarme
+- id: energy.afternoon-slump
+  value_keys:
+  - energy
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Beat the afternoon slump
+      min: Notice when it hits
+      mid: Use a fresh-air break instead of sugar
+      max: Plan easy tasks for low-energy hours
+    ru:
+      title: Справиться с дневным спадом
+      min: Замечать, когда он наступает
+      mid: Выходить на воздух вместо сладкого
+      max: Планировать лёгкие дела на часы спада
+    es:
+      title: Superar el bajón de la tarde
+      min: Notar cuándo llega
+      mid: Tomar el aire en lugar de azúcar
+      max: Dejar las tareas fáciles para las horas de poca energía
+  actions:
+  - id: energy.afternoon-slump.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Note when my energy dips
+      ru:
+        summary: Отметить, когда падает энергия
+      es:
+        summary: Anotar cuándo baja mi energía
+  - id: energy.afternoon-slump.fresh-air
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Get fresh air when the slump hits
+      ru:
+        summary: Выйти на воздух, когда накатывает спад
+      es:
+        summary: Tomar el aire cuando llegue el bajón
+  - id: energy.afternoon-slump.water
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Drink a glass of water in the afternoon
+      ru:
+        summary: Выпить стакан воды днём
+      es:
+        summary: Beber un vaso de agua por la tarde
+  - id: energy.afternoon-slump.easy-tasks
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Save easy tasks for my low-energy hours
+      ru:
+        summary: Оставлять лёгкие дела на часы спада
+      es:
+        summary: Dejar tareas fáciles para las horas de poca energía
+  - id: energy.afternoon-slump.light-lunch
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Have a lighter lunch
+      ru:
+        summary: Обедать легче
+      es:
+        summary: Comer algo más ligero a mediodía
+- id: energy.mood-boost
+  value_keys:
+  - energy
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Lift my mood day to day
+      min: Listen to music I love daily
+      mid: Do one thing I enjoy every day
+      max: A weekly activity with friends that lifts me up
+    ru:
+      title: Поднимать себе настроение каждый день
+      min: Каждый день слушать любимую музыку
+      mid: Каждый день делать что-то приятное
+      max: Еженедельное занятие с друзьями, которое радует
+    es:
+      title: Mejorar mi ánimo día a día
+      min: Escuchar música que me encanta cada día
+      mid: Hacer algo que disfruto cada día
+      max: Una actividad semanal con amigos que me anime
+  actions:
+  - id: energy.mood-boost.music
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Listen to a song I love
+      ru:
+        summary: Послушать любимую песню
+      es:
+        summary: Escuchar una canción que me encanta
+  - id: energy.mood-boost.sunlight
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Spend 10 minutes in daylight
+      ru:
+        summary: Провести 10 минут на дневном свету
+      es:
+        summary: Pasar 10 minutos a la luz del día
+  - id: energy.mood-boost.enjoy
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Do one thing I enjoy
+      ru:
+        summary: Сделать что-то приятное
+      es:
+        summary: Hacer algo que disfruto
+  - id: energy.mood-boost.good-things
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down three good things from today
+      ru:
+        summary: Записать три хороших события дня
+      es:
+        summary: Escribir tres cosas buenas del día
+  - id: energy.mood-boost.friends
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Do something fun with friends
+      ru:
+        summary: Заняться чем-то весёлым с друзьями
+      es:
+        summary: Hacer algo divertido con amigos
+- id: energy.caffeine
+  value_keys:
+  - energy
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Rely less on caffeine
+      min: No caffeine after lunch
+      mid: One less cup a day
+      max: Two coffees a day at most
+    ru:
+      title: Меньше зависеть от кофеина
+      min: Без кофеина после обеда
+      mid: На одну чашку в день меньше
+      max: Не больше двух чашек кофе в день
+    es:
+      title: Depender menos de la cafeína
+      min: Sin cafeína después de comer
+      mid: Una taza menos al día
+      max: Como mucho dos cafés al día
+  actions:
+  - id: energy.caffeine.track
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Count my caffeinated drinks today
+      ru:
+        summary: Посчитать напитки с кофеином за день
+      es:
+        summary: Contar las bebidas con cafeína de hoy
+  - id: energy.caffeine.cutoff
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Switch to decaf or tea after lunch
+      ru:
+        summary: После обеда переходить на кофе без кофеина или травяной чай
+      es:
+        summary: Pasar a descafeinado o infusión después de comer
+  - id: energy.caffeine.one-less
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Have one cup less than usual
+      ru:
+        summary: Выпить на одну чашку меньше обычного
+      es:
+        summary: Tomar una taza menos de lo habitual
+  - id: energy.caffeine.alternative
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Find a warm drink I like without caffeine
+      ru:
+        summary: Найти горячий напиток без кофеина, который нравится
+      es:
+        summary: Encontrar una bebida caliente sin cafeína que me guste
+  - id: energy.caffeine.max-two
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Stop at two coffees today
+      ru:
+        summary: Остановиться на двух чашках кофе
+      es:
+        summary: Quedarme en dos cafés hoy

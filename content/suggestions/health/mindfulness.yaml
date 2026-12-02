@@ -1,5 +1,5 @@
 # Value template: Mindfulness (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: mindfulness
   category: health
@@ -29,4 +29,791 @@ value:
       - conciencia
       - meditación
       - atención
-goals: []
+goals:
+- id: mindfulness.daily-meditation
+  value_keys:
+  - mindfulness
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Meditate every day
+      min: 3 minutes a day
+      mid: 10 minutes a day
+      max: 20 minutes a day + a monthly longer session
+    ru:
+      title: Медитировать каждый день
+      min: 3 минуты в день
+      mid: 10 минут в день
+      max: 20 минут в день + длинная сессия раз в месяц
+    es:
+      title: Meditar cada día
+      min: 3 minutos al día
+      mid: 10 minutos al día
+      max: 20 minutos al día + una sesión larga al mes
+  actions:
+  - id: mindfulness.daily-meditation.spot
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose a quiet spot and time to meditate
+      ru:
+        summary: Выбрать тихое место и время для медитации
+      es:
+        summary: Elegir un lugar tranquilo y una hora para meditar
+  - id: mindfulness.daily-meditation.three
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 3
+    i18n:
+      en:
+        summary: Meditate for 3 minutes
+      ru:
+        summary: Медитировать 3 минуты
+      es:
+        summary: Meditar 3 minutos
+  - id: mindfulness.daily-meditation.ten
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Meditate for 10 minutes
+      ru:
+        summary: Медитировать 10 минут
+      es:
+        summary: Meditar 10 minutos
+  - id: mindfulness.daily-meditation.app
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Try a guided meditation
+      ru:
+        summary: Попробовать медитацию с ведущим
+      es:
+        summary: Probar una meditación guiada
+  - id: mindfulness.daily-meditation.long
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Do a longer meditation session
+      ru:
+        summary: Провести длинную сессию медитации
+      es:
+        summary: Hacer una sesión de meditación más larga
+- id: mindfulness.mindful-eating
+  value_keys:
+  - mindfulness
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Eat mindfully
+      min: One meal a day without screens
+      mid: Slow down and taste every meal
+      max: A silent, mindful meal each week
+    ru:
+      title: Есть осознанно
+      min: Одна еда в день без экранов
+      mid: Есть медленно, чувствуя вкус
+      max: Одна тихая осознанная трапеза в неделю
+    es:
+      title: Comer con atención plena
+      min: Una comida al día sin pantallas
+      mid: Comer despacio y saborear cada comida
+      max: Una comida en silencio y atención plena cada semana
+  actions:
+  - id: mindfulness.mindful-eating.no-screens
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Eat one meal without screens
+      ru:
+        summary: Поесть один раз без экранов
+      es:
+        summary: Hacer una comida sin pantallas
+  - id: mindfulness.mindful-eating.first-bites
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Pay full attention to the first three bites
+      ru:
+        summary: Полностью сосредоточиться на первых трёх кусочках
+      es:
+        summary: Prestar toda la atención a los tres primeros bocados
+  - id: mindfulness.mindful-eating.fork-down
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Put my fork down between bites
+      ru:
+        summary: Откладывать вилку между кусочками
+      es:
+        summary: Dejar el tenedor entre bocado y bocado
+  - id: mindfulness.mindful-eating.hunger
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Check how hungry I am before eating
+      ru:
+        summary: Перед едой оценить, насколько я голоден
+      es:
+        summary: Comprobar cuánta hambre tengo antes de comer
+  - id: mindfulness.mindful-eating.silent
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Have a silent, mindful meal
+      ru:
+        summary: Поесть в тишине и осознанно
+      es:
+        summary: Hacer una comida en silencio y con atención
+- id: mindfulness.breathing-pauses
+  value_keys:
+  - mindfulness
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Pause and breathe during the day
+      min: One breathing pause a day
+      mid: Three a day
+      max: A breathing pause before every meeting
+    ru:
+      title: Делать дыхательные паузы днём
+      min: Одна пауза в день
+      mid: Три в день
+      max: Пауза перед каждой встречей
+    es:
+      title: Hacer pausas para respirar durante el día
+      min: Una pausa al día
+      mid: Tres al día
+      max: Una pausa antes de cada reunión
+  actions:
+  - id: mindfulness.breathing-pauses.one
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Take one minute of slow breathing
+      ru:
+        summary: Минута медленного дыхания
+      es:
+        summary: Un minuto de respiración lenta
+  - id: mindfulness.breathing-pauses.cue
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Pick a daily cue to pause and breathe
+      ru:
+        summary: Выбрать сигнал для дыхательной паузы
+      es:
+        summary: Elegir una señal diaria para parar y respirar
+  - id: mindfulness.breathing-pauses.three
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 3
+    i18n:
+      en:
+        summary: Take three breathing pauses today
+      ru:
+        summary: Сделать сегодня три дыхательные паузы
+      es:
+        summary: Hacer hoy tres pausas para respirar
+  - id: mindfulness.breathing-pauses.box
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 4
+    i18n:
+      en:
+        summary: 'Try box breathing: in 4, hold 4, out 4, hold 4'
+      ru:
+        summary: 'Квадратное дыхание: вдох 4, пауза 4, выдох 4, пауза 4'
+      es:
+        summary: 'Probar la respiración cuadrada: inspira 4, retén 4, espira 4, retén 4'
+  - id: mindfulness.breathing-pauses.meetings
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Breathe slowly before each meeting
+      ru:
+        summary: Медленно подышать перед каждой встречей
+      es:
+        summary: Respirar despacio antes de cada reunión
+- id: mindfulness.body-scan
+  value_keys:
+  - mindfulness
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  - health
+  i18n:
+    en:
+      title: Get to know my body's signals
+      min: A 5-minute body scan weekly
+      mid: A 10-minute body scan daily
+      max: Notice tension and release it during the day
+    ru:
+      title: Научиться слышать сигналы тела
+      min: 5-минутное сканирование тела раз в неделю
+      mid: 10-минутное сканирование каждый день
+      max: Замечать и отпускать напряжение в течение дня
+    es:
+      title: Conocer las señales de mi cuerpo
+      min: Un escaneo corporal de 5 minutos a la semana
+      mid: Un escaneo de 10 minutos al día
+      max: Notar la tensión y soltarla durante el día
+  actions:
+  - id: mindfulness.body-scan.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Do a 5-minute body scan
+      ru:
+        summary: Сделать 5-минутное сканирование тела
+      es:
+        summary: Hacer un escaneo corporal de 5 minutos
+  - id: mindfulness.body-scan.guide
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Find a guided body scan I like
+      ru:
+        summary: Найти аудио для сканирования тела
+      es:
+        summary: Buscar un escaneo corporal guiado que me guste
+  - id: mindfulness.body-scan.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do a 10-minute body scan
+      ru:
+        summary: Сделать 10-минутное сканирование тела
+      es:
+        summary: Hacer un escaneo corporal de 10 minutos
+  - id: mindfulness.body-scan.shoulders
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice and drop my shoulders
+      ru:
+        summary: Заметить и опустить плечи
+      es:
+        summary: Notar los hombros y relajarlos
+  - id: mindfulness.body-scan.tension-check
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Check for tension three times a day
+      ru:
+        summary: Три раза в день проверять тело на напряжение
+      es:
+        summary: Revisar la tensión del cuerpo tres veces al día
+- id: mindfulness.journaling
+  value_keys:
+  - mindfulness
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep a reflective journal
+      min: A few lines twice a week
+      mid: A few lines every day
+      max: Daily journal + a monthly read-back
+    ru:
+      title: Вести дневник размышлений
+      min: Несколько строк дважды в неделю
+      mid: Несколько строк каждый день
+      max: Ежедневный дневник + перечитывать раз в месяц
+    es:
+      title: Llevar un diario de reflexión
+      min: Unas líneas dos veces por semana
+      mid: Unas líneas cada día
+      max: Diario cada día + releerlo cada mes
+  actions:
+  - id: mindfulness.journaling.notebook
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose a notebook or app for journaling
+      ru:
+        summary: Выбрать тетрадь или приложение для дневника
+      es:
+        summary: Elegir un cuaderno o una app para el diario
+  - id: mindfulness.journaling.twice
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write a few lines about my day
+      ru:
+        summary: Написать несколько строк о дне
+      es:
+        summary: Escribir unas líneas sobre mi día
+  - id: mindfulness.journaling.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Journal for 10 minutes
+      ru:
+        summary: 10 минут вести дневник
+      es:
+        summary: Escribir en el diario 10 minutos
+  - id: mindfulness.journaling.prompt
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Answer "what did I notice today?"
+      ru:
+        summary: Ответить на вопрос «что я сегодня заметил?»
+      es:
+        summary: Responder a «¿qué he notado hoy?»
+  - id: mindfulness.journaling.read-back
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read back the month's entries
+      ru:
+        summary: Перечитать записи за месяц
+      es:
+        summary: Releer las entradas del mes
+- id: mindfulness.single-tasking
+  value_keys:
+  - mindfulness
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Do one thing at a time
+      min: One focused block a day
+      mid: Close other tabs and apps while working
+      max: Single-task all day, once a week
+    ru:
+      title: Делать одно дело за раз
+      min: Один блок сосредоточенной работы в день
+      mid: Закрывать лишние вкладки и приложения
+      max: Раз в неделю весь день делать по одному делу
+    es:
+      title: Hacer una cosa a la vez
+      min: Un bloque de concentración al día
+      mid: Cerrar otras pestañas y apps al trabajar
+      max: Un día a la semana haciendo una sola cosa a la vez
+  actions:
+  - id: mindfulness.single-tasking.block
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 25
+    i18n:
+      en:
+        summary: Work on one task for 25 minutes
+      ru:
+        summary: 25 минут работать над одной задачей
+      es:
+        summary: Trabajar 25 minutos en una sola tarea
+  - id: mindfulness.single-tasking.tabs
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Close everything not needed for the task
+      ru:
+        summary: Закрыть всё, что не нужно для задачи
+      es:
+        summary: Cerrar todo lo que no necesito para la tarea
+  - id: mindfulness.single-tasking.phone-away
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Put my phone in another room while focusing
+      ru:
+        summary: Убрать телефон в другую комнату на время работы
+      es:
+        summary: Dejar el móvil en otra habitación mientras me concentro
+  - id: mindfulness.single-tasking.notice
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice when I start multitasking and stop
+      ru:
+        summary: Заметить, что начинаю делать несколько дел, и остановиться
+      es:
+        summary: Notar cuando empiezo a hacer varias cosas y parar
+  - id: mindfulness.single-tasking.day
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Single-task for a whole day
+      ru:
+        summary: Весь день делать по одному делу
+      es:
+        summary: Hacer una sola cosa a la vez durante todo el día
+- id: mindfulness.mindful-walk
+  value_keys:
+  - mindfulness
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Walk mindfully
+      min: One mindful walk a week
+      mid: 10 minutes every day
+      max: A long walk in silence each month
+    ru:
+      title: Гулять осознанно
+      min: Одна осознанная прогулка в неделю
+      mid: 10 минут каждый день
+      max: Долгая прогулка в тишине раз в месяц
+    es:
+      title: Caminar con atención plena
+      min: Un paseo consciente a la semana
+      mid: 10 minutos cada día
+      max: Un paseo largo en silencio cada mes
+  actions:
+  - id: mindfulness.mindful-walk.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Take a walk without headphones
+      ru:
+        summary: Прогуляться без наушников
+      es:
+        summary: Dar un paseo sin auriculares
+  - id: mindfulness.mindful-walk.senses
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Name five things I see, hear and smell
+      ru:
+        summary: Назвать пять вещей, которые вижу, слышу и чую
+      es:
+        summary: Nombrar cinco cosas que veo, oigo y huelo
+  - id: mindfulness.mindful-walk.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Walk mindfully for 10 minutes
+      ru:
+        summary: 10 минут осознанной ходьбы
+      es:
+        summary: Caminar con atención 10 minutos
+  - id: mindfulness.mindful-walk.steps
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Feel each step for one minute
+      ru:
+        summary: Минуту чувствовать каждый шаг
+      es:
+        summary: Sentir cada paso durante un minuto
+  - id: mindfulness.mindful-walk.silent
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Take a long walk in silence
+      ru:
+        summary: Долгая прогулка в тишине
+      es:
+        summary: Dar un paseo largo en silencio
+- id: mindfulness.gratitude-moments
+  value_keys:
+  - mindfulness
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Notice good moments
+      min: One good moment a day
+      mid: Three a day
+      max: Share one with someone each evening
+    ru:
+      title: Замечать хорошие моменты
+      min: Один хороший момент в день
+      mid: Три в день
+      max: Каждый вечер делиться одним с близким
+    es:
+      title: Fijarme en los buenos momentos
+      min: Un buen momento al día
+      mid: Tres al día
+      max: Compartir uno con alguien cada noche
+  actions:
+  - id: mindfulness.gratitude-moments.one
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice one good moment today
+      ru:
+        summary: Заметить один хороший момент за день
+      es:
+        summary: Fijarme en un buen momento hoy
+  - id: mindfulness.gratitude-moments.savour
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Pause for 20 seconds to enjoy something pleasant
+      ru:
+        summary: На 20 секунд задержаться на приятном
+      es:
+        summary: Pararme 20 segundos a disfrutar algo agradable
+  - id: mindfulness.gratitude-moments.three
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down three good moments
+      ru:
+        summary: Записать три хороших момента
+      es:
+        summary: Escribir tres buenos momentos
+  - id: mindfulness.gratitude-moments.photo
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Take a photo of a small good thing
+      ru:
+        summary: Сфотографировать маленькую радость
+      es:
+        summary: Hacer una foto de algo bueno y pequeño
+  - id: mindfulness.gratitude-moments.share
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Share a good moment with someone
+      ru:
+        summary: Поделиться хорошим моментом с кем-то
+      es:
+        summary: Compartir un buen momento con alguien
+- id: mindfulness.mindful-mornings
+  value_keys:
+  - mindfulness
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Start the day mindfully
+      min: One minute of stillness after waking
+      mid: 5 minutes of quiet before my phone
+      max: A 15-minute mindful morning routine
+    ru:
+      title: Начинать день осознанно
+      min: Минута тишины после пробуждения
+      mid: 5 минут тишины до телефона
+      max: 15-минутный осознанный утренний ритуал
+    es:
+      title: Empezar el día con atención plena
+      min: Un minuto de quietud al despertar
+      mid: 5 minutos de calma antes del móvil
+      max: Una rutina consciente de 15 minutos por la mañana
+  actions:
+  - id: mindfulness.mindful-mornings.stillness
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Sit still for one minute after waking
+      ru:
+        summary: Минуту посидеть в тишине после пробуждения
+      es:
+        summary: Quedarme quieto un minuto al despertar
+  - id: mindfulness.mindful-mornings.intention
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Set one intention for the day
+      ru:
+        summary: Определить одно намерение на день
+      es:
+        summary: Fijar una intención para el día
+  - id: mindfulness.mindful-mornings.quiet
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Spend 5 quiet minutes before my phone
+      ru:
+        summary: Провести 5 тихих минут до телефона
+      es:
+        summary: Pasar 5 minutos de calma antes del móvil
+  - id: mindfulness.mindful-mornings.alarm-away
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Use an alarm clock instead of my phone
+      ru:
+        summary: Будильник вместо телефона
+      es:
+        summary: Usar un despertador en lugar del móvil
+  - id: mindfulness.mindful-mornings.routine
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Do my 15-minute mindful morning routine
+      ru:
+        summary: Выполнить 15-минутный осознанный утренний ритуал
+      es:
+        summary: Hacer mi rutina consciente de 15 minutos
+- id: mindfulness.reactions
+  value_keys:
+  - mindfulness
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Respond instead of react
+      min: Notice my triggers
+      mid: Pause before reacting
+      max: Stay calm in my most common trigger
+    ru:
+      title: Отвечать, а не реагировать
+      min: Замечать свои триггеры
+      mid: Делать паузу перед реакцией
+      max: Сохранять спокойствие в самой частой ситуации
+    es:
+      title: Responder en lugar de reaccionar
+      min: Notar lo que me dispara
+      mid: Hacer una pausa antes de reaccionar
+      max: Mantener la calma ante mi detonante más habitual
+  actions:
+  - id: mindfulness.reactions.triggers
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List situations that trigger me
+      ru:
+        summary: Записать ситуации, которые меня задевают
+      es:
+        summary: Hacer una lista de situaciones que me alteran
+  - id: mindfulness.reactions.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note one moment I reacted on autopilot
+      ru:
+        summary: Отметить момент, когда я среагировал на автомате
+      es:
+        summary: Anotar un momento en que reaccioné en automático
+  - id: mindfulness.reactions.pause
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Pause for three breaths before reacting
+      ru:
+        summary: Сделать три вдоха перед реакцией
+      es:
+        summary: Respirar tres veces antes de reaccionar
+  - id: mindfulness.reactions.name
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Name the emotion before I respond
+      ru:
+        summary: Назвать эмоцию, прежде чем ответить
+      es:
+        summary: Nombrar la emoción antes de responder
+  - id: mindfulness.reactions.review
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review a moment I responded well
+      ru:
+        summary: Вспомнить момент, когда я ответил спокойно
+      es:
+        summary: Repasar un momento en que respondí bien

@@ -1,5 +1,5 @@
 # Value template: Peace (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: peace
   category: health
@@ -30,4 +30,785 @@ value:
       - serenidad
       - calma
       - armonía
-goals: []
+goals:
+- id: peace.calm-evenings
+  value_keys:
+  - peace
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Have calm evenings
+      min: A quiet 15 minutes each evening
+      mid: No work after 8 pm
+      max: A screen-free evening routine every night
+    ru:
+      title: Проводить вечера спокойно
+      min: 15 тихих минут каждый вечер
+      mid: Никакой работы после 20:00
+      max: Вечерний ритуал без экранов каждый день
+    es:
+      title: Tener tardes tranquilas
+      min: 15 minutos de calma cada tarde
+      mid: Nada de trabajo después de las 20:00
+      max: Una rutina nocturna sin pantallas cada noche
+  actions:
+  - id: peace.calm-evenings.quiet-15
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Spend 15 quiet minutes in the evening
+      ru:
+        summary: Провести 15 тихих минут вечером
+      es:
+        summary: Pasar 15 minutos tranquilos por la tarde
+  - id: peace.calm-evenings.tea
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Make a warm drink and sit with it
+      ru:
+        summary: Заварить горячий напиток и посидеть с ним
+      es:
+        summary: Prepararme una bebida caliente y sentarme a disfrutarla
+  - id: peace.calm-evenings.work-off
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Close work apps by 8 pm
+      ru:
+        summary: Закрыть рабочие приложения до 20:00
+      es:
+        summary: Cerrar las apps de trabajo antes de las 20:00
+  - id: peace.calm-evenings.dim-lights
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Dim the lights an hour before bed
+      ru:
+        summary: Приглушить свет за час до сна
+      es:
+        summary: Bajar las luces una hora antes de dormir
+  - id: peace.calm-evenings.routine
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Follow my screen-free evening routine
+      ru:
+        summary: Выполнить вечерний ритуал без экранов
+      es:
+        summary: Seguir mi rutina nocturna sin pantallas
+- id: peace.worry-time
+  value_keys:
+  - peace
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  - health
+  i18n:
+    en:
+      title: Worry less
+      min: Write worries down
+      mid: A 15-minute daily "worry time"
+      max: Turn each worry into one action or let it go
+    ru:
+      title: Меньше тревожиться
+      min: Записывать тревоги
+      mid: 15 минут «времени для тревог» в день
+      max: Превращать каждую тревогу в действие или отпускать
+    es:
+      title: Preocuparme menos
+      min: Escribir mis preocupaciones
+      mid: 15 minutos diarios de «tiempo para preocuparme»
+      max: Convertir cada preocupación en una acción o dejarla ir
+  actions:
+  - id: peace.worry-time.write
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down what's worrying me
+      ru:
+        summary: Записать, что тревожит
+      es:
+        summary: Escribir lo que me preocupa
+  - id: peace.worry-time.park
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Postpone a worry to my worry time
+      ru:
+        summary: Отложить тревогу до «времени для тревог»
+      es:
+        summary: Aplazar una preocupación a mi tiempo para preocuparme
+  - id: peace.worry-time.worry-time
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Sit with my worry list for 15 minutes
+      ru:
+        summary: 15 минут поработать со списком тревог
+      es:
+        summary: Dedicar 15 minutos a mi lista de preocupaciones
+  - id: peace.worry-time.control
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Mark which worries I can act on
+      ru:
+        summary: Отметить, на какие тревоги я могу повлиять
+      es:
+        summary: Marcar sobre qué preocupaciones puedo actuar
+  - id: peace.worry-time.action
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Take one small step on a worry I can control
+      ru:
+        summary: Сделать маленький шаг по тревоге, на которую могу повлиять
+      es:
+        summary: Dar un paso pequeño sobre una preocupación que puedo controlar
+- id: peace.peace-with-past
+  value_keys:
+  - peace
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Make peace with my past
+      min: Write about one painful memory
+      mid: Talk it through with someone
+      max: Let go of one regret for good
+    ru:
+      title: Примириться с прошлым
+      min: Написать об одном болезненном воспоминании
+      mid: Обсудить его с кем-то
+      max: Окончательно отпустить одно сожаление
+    es:
+      title: Hacer las paces con mi pasado
+      min: Escribir sobre un recuerdo doloroso
+      mid: Hablarlo con alguien
+      max: Soltar un arrepentimiento para siempre
+  actions:
+  - id: peace.peace-with-past.write
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write about a memory that still hurts
+      ru:
+        summary: Написать о воспоминании, которое всё ещё ранит
+      es:
+        summary: Escribir sobre un recuerdo que todavía duele
+  - id: peace.peace-with-past.lesson
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write what I learned from it
+      ru:
+        summary: Записать, чему оно меня научило
+      es:
+        summary: Escribir qué aprendí de ello
+  - id: peace.peace-with-past.talk
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Talk it through with someone I trust
+      ru:
+        summary: Обсудить это с тем, кому доверяю
+      es:
+        summary: Hablarlo con alguien de confianza
+  - id: peace.peace-with-past.therapist
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Look into talking with a counsellor
+      ru:
+        summary: Узнать о встрече с психологом
+      es:
+        summary: Informarme sobre hablar con un profesional
+  - id: peace.peace-with-past.ritual
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do a small ritual to let it go
+      ru:
+        summary: Провести маленький ритуал прощания с прошлым
+      es:
+        summary: Hacer un pequeño ritual para soltarlo
+- id: peace.quiet-space
+  value_keys:
+  - peace
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Create a peaceful space at home
+      min: Clear one corner
+      mid: Make a calm corner with a chair and light
+      max: Keep the space tidy and use it daily
+    ru:
+      title: Создать дома спокойный уголок
+      min: Освободить один угол
+      mid: Устроить тихий уголок с креслом и светом
+      max: Поддерживать порядок и бывать там каждый день
+    es:
+      title: Crear un espacio tranquilo en casa
+      min: Despejar un rincón
+      mid: Montar un rincón de calma con silla y luz
+      max: Mantenerlo ordenado y usarlo cada día
+  actions:
+  - id: peace.quiet-space.pick-spot
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose a spot for my calm corner
+      ru:
+        summary: Выбрать место для тихого уголка
+      es:
+        summary: Elegir un sitio para mi rincón de calma
+  - id: peace.quiet-space.clear
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Clear the clutter from that spot
+      ru:
+        summary: Убрать лишнее из этого места
+      es:
+        summary: Quitar lo que sobra de ese sitio
+  - id: peace.quiet-space.furnish
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Add a comfy seat, a lamp and a plant
+      ru:
+        summary: Поставить удобное кресло, лампу и растение
+      es:
+        summary: Poner un asiento cómodo, una lámpara y una planta
+  - id: peace.quiet-space.use
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Spend 10 minutes in my calm corner
+      ru:
+        summary: Провести 10 минут в тихом уголке
+      es:
+        summary: Pasar 10 minutos en mi rincón de calma
+  - id: peace.quiet-space.tidy
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tidy my calm corner
+      ru:
+        summary: Навести порядок в тихом уголке
+      es:
+        summary: Ordenar mi rincón de calma
+- id: peace.news-diet
+  value_keys:
+  - peace
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Limit news and doomscrolling
+      min: Check news at set times only
+      mid: News twice a day, max 15 minutes
+      max: One news-free day a week
+    ru:
+      title: Ограничить новости и бесконечную ленту
+      min: Смотреть новости только в определённое время
+      mid: Дважды в день, не дольше 15 минут
+      max: Один день в неделю без новостей
+    es:
+      title: Limitar las noticias y el scroll sin fin
+      min: Ver noticias solo a horas fijas
+      mid: Dos veces al día, como mucho 15 minutos
+      max: Un día a la semana sin noticias
+  actions:
+  - id: peace.news-diet.notifications
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Turn off news notifications
+      ru:
+        summary: Отключить уведомления новостей
+      es:
+        summary: Desactivar las notificaciones de noticias
+  - id: peace.news-diet.set-times
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Check news only at my set times
+      ru:
+        summary: Смотреть новости только в выбранное время
+      es:
+        summary: Mirar las noticias solo a mis horas fijas
+  - id: peace.news-diet.limit
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Keep news to 15 minutes
+      ru:
+        summary: Ограничить новости 15 минутами
+      es:
+        summary: Limitar las noticias a 15 minutos
+  - id: peace.news-diet.no-bed
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: No news in the hour before sleep
+      ru:
+        summary: Без новостей за час до сна
+      es:
+        summary: Sin noticias la hora antes de dormir
+  - id: peace.news-diet.free-day
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Have a news-free day
+      ru:
+        summary: Провести день без новостей
+      es:
+        summary: Pasar un día sin noticias
+- id: peace.resolve-conflicts
+  value_keys:
+  - peace
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Resolve conflicts that weigh on me
+      min: List open conflicts
+      mid: Resolve one
+      max: Resolve all that I can
+    ru:
+      title: Разрешить конфликты, которые тяготят
+      min: Составить список открытых конфликтов
+      mid: Разрешить один
+      max: Разрешить все, какие могу
+    es:
+      title: Resolver los conflictos que me pesan
+      min: Hacer una lista de conflictos abiertos
+      mid: Resolver uno
+      max: Resolver todos los que pueda
+  actions:
+  - id: peace.resolve-conflicts.list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List conflicts that are on my mind
+      ru:
+        summary: Записать конфликты, которые не выходят из головы
+      es:
+        summary: Hacer una lista de los conflictos que tengo en mente
+  - id: peace.resolve-conflicts.prepare
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write what I want to say, calmly
+      ru:
+        summary: Спокойно записать, что я хочу сказать
+      es:
+        summary: Escribir con calma lo que quiero decir
+  - id: peace.resolve-conflicts.talk
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Have the conversation
+      ru:
+        summary: Провести разговор
+      es:
+        summary: Tener la conversación
+  - id: peace.resolve-conflicts.apologise
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Apologise for my part
+      ru:
+        summary: Извиниться за свою часть
+      es:
+        summary: Pedir perdón por mi parte
+  - id: peace.resolve-conflicts.next
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pick the next conflict to resolve
+      ru:
+        summary: Выбрать следующий конфликт для решения
+      es:
+        summary: Elegir el siguiente conflicto a resolver
+- id: peace.slow-down
+  value_keys:
+  - peace
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Slow down my pace
+      min: One unhurried task a day
+      mid: Leave buffer time between plans
+      max: One unplanned afternoon a week
+    ru:
+      title: Замедлить темп
+      min: Одно неспешное дело в день
+      mid: Оставлять запас времени между делами
+      max: Один свободный от планов день в неделю
+    es:
+      title: Bajar el ritmo
+      min: Una tarea sin prisas al día
+      mid: Dejar margen entre un plan y otro
+      max: Una tarde sin planes a la semana
+  actions:
+  - id: peace.slow-down.unhurried
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do one task slowly, on purpose
+      ru:
+        summary: Намеренно медленно сделать одно дело
+      es:
+        summary: Hacer una tarea despacio, a propósito
+  - id: peace.slow-down.walk-slow
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Walk somewhere without rushing
+      ru:
+        summary: Дойти куда-то без спешки
+      es:
+        summary: Ir caminando a algún sitio sin prisa
+  - id: peace.slow-down.buffer
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Leave 15 minutes between appointments
+      ru:
+        summary: Оставлять 15 минут между встречами
+      es:
+        summary: Dejar 15 minutos entre citas
+  - id: peace.slow-down.fewer
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Remove one non-essential plan from my week
+      ru:
+        summary: Убрать одно необязательное дело из недели
+      es:
+        summary: Quitar un plan no esencial de mi semana
+  - id: peace.slow-down.free-afternoon
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Keep one afternoon unplanned
+      ru:
+        summary: Оставить один вечер без планов
+      es:
+        summary: Dejar una tarde sin planes
+- id: peace.acceptance-practice
+  value_keys:
+  - peace
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Accept what I can't change
+      min: Notice what's outside my control
+      mid: Let go of one thing a week
+      max: Practise acceptance in daily frustrations
+    ru:
+      title: Принимать то, что не могу изменить
+      min: Замечать, что вне моего контроля
+      mid: Отпускать одно в неделю
+      max: Практиковать принятие в бытовых раздражениях
+    es:
+      title: Aceptar lo que no puedo cambiar
+      min: Notar lo que no depende de mí
+      mid: Soltar una cosa a la semana
+      max: Practicar la aceptación en las frustraciones diarias
+  actions:
+  - id: peace.acceptance-practice.circles
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Sort my worries into "can control" and "can't"
+      ru:
+        summary: Разделить тревоги на «могу повлиять» и «не могу»
+      es:
+        summary: Separar mis preocupaciones en «depende de mí» y «no depende»
+  - id: peace.acceptance-practice.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Notice one thing I can't control today
+      ru:
+        summary: Заметить одно, что сегодня не в моей власти
+      es:
+        summary: Notar algo que hoy no depende de mí
+  - id: peace.acceptance-practice.let-go
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Consciously let go of one thing
+      ru:
+        summary: Сознательно отпустить что-то одно
+      es:
+        summary: Soltar algo de forma consciente
+  - id: peace.acceptance-practice.phrase
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Say "it is what it is" and breathe
+      ru:
+        summary: Сказать «так есть» и выдохнуть
+      es:
+        summary: Decir «es lo que hay» y respirar
+  - id: peace.acceptance-practice.frustration
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Meet a daily frustration with a calm breath
+      ru:
+        summary: Встретить бытовое раздражение спокойным вдохом
+      es:
+        summary: Recibir una frustración diaria con una respiración tranquila
+- id: peace.peaceful-sleep
+  value_keys:
+  - peace
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Fall asleep with a quiet mind
+      min: Write tomorrow's to-do list before bed
+      mid: A 10-minute wind-down every night
+      max: A full evening routine with reading
+    ru:
+      title: Засыпать со спокойной головой
+      min: Писать список дел на завтра перед сном
+      mid: 10 минут на расслабление каждый вечер
+      max: Полный вечерний ритуал с чтением
+    es:
+      title: Dormirme con la mente tranquila
+      min: Escribir las tareas de mañana antes de dormir
+      mid: 10 minutos para relajarme cada noche
+      max: Una rutina nocturna completa con lectura
+  actions:
+  - id: peace.peaceful-sleep.to-do
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write tomorrow's to-do list
+      ru:
+        summary: Записать дела на завтра
+      es:
+        summary: Escribir las tareas de mañana
+  - id: peace.peaceful-sleep.brain-dump
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down everything on my mind
+      ru:
+        summary: Выписать всё, что крутится в голове
+      es:
+        summary: Escribir todo lo que tengo en la cabeza
+  - id: peace.peaceful-sleep.wind-down
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do a 10-minute wind-down
+      ru:
+        summary: 10 минут расслабиться перед сном
+      es:
+        summary: Dedicar 10 minutos a relajarme
+  - id: peace.peaceful-sleep.read
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read a paper book in bed
+      ru:
+        summary: Почитать бумажную книгу перед сном
+      es:
+        summary: Leer un libro en papel en la cama
+  - id: peace.peaceful-sleep.breathe
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Do slow breathing in bed
+      ru:
+        summary: Медленно подышать в постели
+      es:
+        summary: Respirar despacio en la cama
+- id: peace.nature-calm
+  value_keys:
+  - peace
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Find calm in nature
+      min: Sit outside for 10 minutes a week
+      mid: A quiet walk in green space every week
+      max: A monthly half-day somewhere peaceful
+    ru:
+      title: Находить покой на природе
+      min: 10 минут посидеть на улице раз в неделю
+      mid: Тихая прогулка в зелёной зоне каждую неделю
+      max: Полдня в спокойном месте раз в месяц
+    es:
+      title: Encontrar calma en la naturaleza
+      min: Sentarme fuera 10 minutos a la semana
+      mid: Un paseo tranquilo por una zona verde cada semana
+      max: Media jornada al mes en un lugar tranquilo
+  actions:
+  - id: peace.nature-calm.sit-outside
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Sit outside and just watch for 10 minutes
+      ru:
+        summary: Посидеть на улице 10 минут, просто наблюдая
+      es:
+        summary: Sentarme fuera 10 minutos solo a observar
+  - id: peace.nature-calm.sky
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Look at the sky for one minute
+      ru:
+        summary: Минуту посмотреть на небо
+      es:
+        summary: Mirar el cielo durante un minuto
+  - id: peace.nature-calm.green-walk
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a quiet walk in a park or forest
+      ru:
+        summary: Тихо прогуляться в парке или лесу
+      es:
+        summary: Dar un paseo tranquilo por un parque o un bosque
+  - id: peace.nature-calm.plant
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Bring a plant into my home
+      ru:
+        summary: Поставить дома растение
+      es:
+        summary: Poner una planta en casa
+  - id: peace.nature-calm.half-day
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Spend half a day somewhere peaceful
+      ru:
+        summary: Провести полдня в спокойном месте
+      es:
+        summary: Pasar media jornada en un lugar tranquilo

@@ -1,5 +1,5 @@
 # Value template: Balance (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: balance
   category: health
@@ -30,4 +30,787 @@ value:
       - estabilidad
       - moderación
       - balance
-goals: []
+goals:
+- id: balance.weekly-review
+  value_keys:
+  - balance
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Review my week's balance
+      min: A 10-minute weekly review
+      mid: Weekly review + plan the next week
+      max: Weekly review + a monthly life check
+    ru:
+      title: Оценивать баланс недели
+      min: 10-минутный обзор недели
+      mid: Обзор + план следующей недели
+      max: Обзор недели + ежемесячная проверка жизни
+    es:
+      title: Revisar el equilibrio de mi semana
+      min: Una revisión semanal de 10 minutos
+      mid: Revisión semanal + planificar la siguiente
+      max: Revisión semanal + un repaso mensual de mi vida
+  actions:
+  - id: balance.weekly-review.review
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Look back on how I spent my week
+      ru:
+        summary: Оглянуться на то, как прошла неделя
+      es:
+        summary: Repasar cómo pasé la semana
+  - id: balance.weekly-review.rate
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Rate work, rest, people and health from 1 to 5
+      ru:
+        summary: Оценить работу, отдых, людей и здоровье от 1 до 5
+      es:
+        summary: Puntuar trabajo, descanso, personas y salud del 1 al 5
+  - id: balance.weekly-review.plan
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Plan next week with time for each area
+      ru:
+        summary: Спланировать неделю с временем на каждую сферу
+      es:
+        summary: Planificar la próxima semana con tiempo para cada área
+  - id: balance.weekly-review.adjust
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Change one thing to restore balance
+      ru:
+        summary: Изменить одно, чтобы вернуть баланс
+      es:
+        summary: Cambiar una cosa para recuperar el equilibrio
+  - id: balance.weekly-review.monthly
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do a monthly check of my whole life
+      ru:
+        summary: Ежемесячно оценить все сферы жизни
+      es:
+        summary: Hacer un repaso mensual de toda mi vida
+- id: balance.rest-days
+  value_keys:
+  - balance
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Make real time for rest
+      min: Half a day off each week
+      mid: A full day off each week
+      max: A rest day weekly + a long break each quarter
+    ru:
+      title: Находить настоящее время для отдыха
+      min: Полдня отдыха в неделю
+      mid: Целый выходной каждую неделю
+      max: Выходной каждую неделю + долгий отдых раз в квартал
+    es:
+      title: Reservar tiempo de verdad para descansar
+      min: Media jornada libre a la semana
+      mid: Un día libre completo a la semana
+      max: Un día de descanso semanal + un descanso largo cada trimestre
+  actions:
+  - id: balance.rest-days.half-day
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Keep half a day free of tasks
+      ru:
+        summary: Оставить полдня без дел
+      es:
+        summary: Dejar media jornada libre de tareas
+  - id: balance.rest-days.no-chores
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Take a full day off from work and chores
+      ru:
+        summary: Взять целый день без работы и домашних дел
+      es:
+        summary: Tomar un día entero libre de trabajo y tareas
+  - id: balance.rest-days.plan-fun
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Plan something restful for my day off
+      ru:
+        summary: Запланировать что-то спокойное на выходной
+      es:
+        summary: Planear algo relajante para mi día libre
+  - id: balance.rest-days.guard
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Say no to plans that eat my rest day
+      ru:
+        summary: Отказываться от планов, которые съедают выходной
+      es:
+        summary: Decir no a planes que se comen mi día de descanso
+  - id: balance.rest-days.long-break
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Book a long break for this quarter
+      ru:
+        summary: Запланировать долгий отдых в этом квартале
+      es:
+        summary: Reservar un descanso largo este trimestre
+- id: balance.time-audit
+  value_keys:
+  - balance
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Know where my time goes
+      min: Track one typical day
+      mid: Track a full week
+      max: Rebalance my week based on what I found
+    ru:
+      title: Знать, куда уходит время
+      min: Отследить один обычный день
+      mid: Отследить целую неделю
+      max: Перестроить неделю по итогам
+    es:
+      title: Saber en qué se va mi tiempo
+      min: Registrar un día normal
+      mid: Registrar una semana completa
+      max: Reequilibrar mi semana con lo que descubra
+  actions:
+  - id: balance.time-audit.one-day
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Log how I spend one day
+      ru:
+        summary: Записать, на что уходит один день
+      es:
+        summary: Anotar en qué paso un día
+  - id: balance.time-audit.week
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Log today's time by area
+      ru:
+        summary: Записать время за день по сферам
+      es:
+        summary: Anotar el tiempo de hoy por áreas
+  - id: balance.time-audit.screen-time
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check my phone's screen time
+      ru:
+        summary: Посмотреть экранное время телефона
+      es:
+        summary: Revisar el tiempo de pantalla del móvil
+  - id: balance.time-audit.compare
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Compare my time with my priorities
+      ru:
+        summary: Сравнить время со своими приоритетами
+      es:
+        summary: Comparar mi tiempo con mis prioridades
+  - id: balance.time-audit.rebalance
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Move one hour a week to what matters
+      ru:
+        summary: Перенести час в неделю на важное
+      es:
+        summary: Dedicar una hora a la semana a lo importante
+- id: balance.hobbies
+  value_keys:
+  - balance
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make time for a hobby
+      min: One hour a week
+      mid: Three hours a week
+      max: A weekly hobby session + a hobby goal
+    ru:
+      title: Находить время для хобби
+      min: Час в неделю
+      mid: Три часа в неделю
+      max: Еженедельное занятие + цель в хобби
+    es:
+      title: Sacar tiempo para un hobby
+      min: Una hora a la semana
+      mid: Tres horas a la semana
+      max: Una sesión semanal + una meta en mi hobby
+  actions:
+  - id: balance.hobbies.pick
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pick a hobby to come back to
+      ru:
+        summary: Выбрать хобби, к которому хочу вернуться
+      es:
+        summary: Elegir un hobby al que volver
+  - id: balance.hobbies.one-hour
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour on my hobby
+      ru:
+        summary: Час заниматься хобби
+      es:
+        summary: Dedicar una hora a mi hobby
+  - id: balance.hobbies.three-hours
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Hobby session
+      ru:
+        summary: Занятие хобби
+      es:
+        summary: Sesión de mi hobby
+  - id: balance.hobbies.space
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Set up a space for my hobby
+      ru:
+        summary: Обустроить место для хобби
+      es:
+        summary: Preparar un espacio para mi hobby
+  - id: balance.hobbies.goal
+    target_level: max
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Set a small goal in my hobby
+      ru:
+        summary: Поставить небольшую цель в хобби
+      es:
+        summary: Ponerme una pequeña meta en mi hobby
+- id: balance.say-no
+  value_keys:
+  - balance
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Protect my time by saying no
+      min: Pause before saying yes
+      mid: Say no to one request a week
+      max: Keep a "not now" list
+    ru:
+      title: Беречь время, умея отказывать
+      min: Делать паузу перед «да»
+      mid: Отказывать на одну просьбу в неделю
+      max: Вести список «не сейчас»
+    es:
+      title: Proteger mi tiempo diciendo que no
+      min: Hacer una pausa antes de decir que sí
+      mid: Decir no a una petición a la semana
+      max: Llevar una lista de «ahora no»
+  actions:
+  - id: balance.say-no.pause
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Say "let me check and get back to you"
+      ru:
+        summary: Сказать «я проверю и отвечу»
+      es:
+        summary: Decir «déjame mirarlo y te digo»
+  - id: balance.say-no.script
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write a polite way to say no
+      ru:
+        summary: Придумать вежливую формулу отказа
+      es:
+        summary: Escribir una forma educada de decir que no
+  - id: balance.say-no.no-weekly
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Decline one request that doesn't fit
+      ru:
+        summary: Отказаться от одной неподходящей просьбы
+      es:
+        summary: Rechazar una petición que no encaja
+  - id: balance.say-no.not-now
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Start a "not now" list
+      ru:
+        summary: Начать список «не сейчас»
+      es:
+        summary: Empezar una lista de «ahora no»
+  - id: balance.say-no.review-commitments
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Drop one commitment that no longer fits
+      ru:
+        summary: Отказаться от одного обязательства, которое уже не подходит
+      es:
+        summary: Dejar un compromiso que ya no encaja
+- id: balance.morning-routine
+  value_keys:
+  - balance
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Start the day calmly
+      min: 5 calm minutes before screens
+      mid: A 20-minute morning routine
+      max: Wake up early enough for an unhurried morning
+    ru:
+      title: Начинать день спокойно
+      min: 5 спокойных минут до экранов
+      mid: 20-минутный утренний ритуал
+      max: Вставать так, чтобы утро было без спешки
+    es:
+      title: Empezar el día con calma
+      min: 5 minutos tranquilos antes de las pantallas
+      mid: Una rutina de mañana de 20 minutos
+      max: Despertarme con tiempo para una mañana sin prisas
+  actions:
+  - id: balance.morning-routine.no-phone
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Spend 5 minutes before checking my phone
+      ru:
+        summary: Провести 5 минут, прежде чем смотреть в телефон
+      es:
+        summary: Pasar 5 minutos antes de mirar el móvil
+  - id: balance.morning-routine.plan
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Design my morning routine
+      ru:
+        summary: Составить свой утренний ритуал
+      es:
+        summary: Diseñar mi rutina de mañana
+  - id: balance.morning-routine.routine
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Do my morning routine
+      ru:
+        summary: Выполнить утренний ритуал
+      es:
+        summary: Hacer mi rutina de mañana
+  - id: balance.morning-routine.prep
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Prepare for the morning the night before
+      ru:
+        summary: С вечера подготовиться к утру
+      es:
+        summary: Preparar la mañana la noche anterior
+  - id: balance.morning-routine.early
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Wake up 20 minutes earlier
+      ru:
+        summary: Встать на 20 минут раньше
+      es:
+        summary: Despertarme 20 minutos antes
+- id: balance.digital-balance
+  value_keys:
+  - balance
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Use screens in a balanced way
+      min: Track my screen time
+      mid: Cut social media to 30 min a day
+      max: One screen-free evening a week
+    ru:
+      title: Пользоваться экранами без перекоса
+      min: Отслеживать экранное время
+      mid: Сократить соцсети до 30 минут в день
+      max: Один вечер в неделю без экранов
+    es:
+      title: Usar las pantallas con equilibrio
+      min: Registrar mi tiempo de pantalla
+      mid: Reducir las redes sociales a 30 min al día
+      max: Una tarde a la semana sin pantallas
+  actions:
+  - id: balance.digital-balance.check
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check my weekly screen time
+      ru:
+        summary: Посмотреть экранное время за неделю
+      es:
+        summary: Revisar mi tiempo de pantalla semanal
+  - id: balance.digital-balance.limit
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Set an app limit for social media
+      ru:
+        summary: Поставить лимит на соцсети
+      es:
+        summary: Poner un límite de uso a las redes sociales
+  - id: balance.digital-balance.home-screen
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Move distracting apps off my home screen
+      ru:
+        summary: Убрать отвлекающие приложения с главного экрана
+      es:
+        summary: Quitar las apps que distraen de la pantalla de inicio
+  - id: balance.digital-balance.offline-activity
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Replace 30 minutes of scrolling with something offline
+      ru:
+        summary: Заменить 30 минут ленты делом без экрана
+      es:
+        summary: Cambiar 30 minutos de scroll por algo sin pantalla
+  - id: balance.digital-balance.evening
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Have a screen-free evening
+      ru:
+        summary: Провести вечер без экранов
+      es:
+        summary: Pasar una tarde sin pantallas
+- id: balance.declutter
+  value_keys:
+  - balance
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Simplify my space
+      min: Clear one drawer
+      mid: Clear one room
+      max: Keep my home clutter-free with a weekly reset
+    ru:
+      title: Упростить пространство вокруг
+      min: Разобрать один ящик
+      mid: Разобрать одну комнату
+      max: Поддерживать порядок еженедельной уборкой
+    es:
+      title: Simplificar mi espacio
+      min: Ordenar un cajón
+      mid: Ordenar una habitación
+      max: Mantener la casa ordenada con un repaso semanal
+  actions:
+  - id: balance.declutter.drawer
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Clear out one drawer
+      ru:
+        summary: Разобрать один ящик
+      es:
+        summary: Vaciar y ordenar un cajón
+  - id: balance.declutter.donate-box
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Start a box for things to give away
+      ru:
+        summary: Завести коробку для вещей, которые отдам
+      es:
+        summary: Empezar una caja con cosas para regalar
+  - id: balance.declutter.room
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Declutter one room
+      ru:
+        summary: Разобрать одну комнату
+      es:
+        summary: Ordenar una habitación
+  - id: balance.declutter.fifteen
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Tidy for 15 minutes
+      ru:
+        summary: Наводить порядок 15 минут
+      es:
+        summary: Ordenar durante 15 minutos
+  - id: balance.declutter.weekly-reset
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do a weekly home reset
+      ru:
+        summary: Еженедельная уборка
+      es:
+        summary: Repaso semanal de la casa
+- id: balance.energy-budget
+  value_keys:
+  - balance
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  - health
+  i18n:
+    en:
+      title: Balance energy, not just time
+      min: Notice what drains me
+      mid: Plan one recharging activity daily
+      max: Shape my week around my energy
+    ru:
+      title: Балансировать энергию, а не только время
+      min: Замечать, что меня истощает
+      mid: Планировать одно восстанавливающее дело в день
+      max: Строить неделю вокруг своей энергии
+    es:
+      title: Equilibrar la energía, no solo el tiempo
+      min: Notar lo que me agota
+      mid: Planear una actividad que me recargue cada día
+      max: Organizar mi semana según mi energía
+  actions:
+  - id: balance.energy-budget.drain-list
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List what drains and recharges me
+      ru:
+        summary: Составить список того, что истощает и восстанавливает
+      es:
+        summary: Hacer una lista de lo que me agota y me recarga
+  - id: balance.energy-budget.rate
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Rate my energy at the end of the day
+      ru:
+        summary: Вечером оценить свою энергию
+      es:
+        summary: Puntuar mi energía al final del día
+  - id: balance.energy-budget.recharge
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Do one recharging activity
+      ru:
+        summary: Сделать одно восстанавливающее дело
+      es:
+        summary: Hacer una actividad que me recargue
+  - id: balance.energy-budget.peak-hours
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Put demanding work in my best hours
+      ru:
+        summary: Ставить сложную работу на лучшие часы
+      es:
+        summary: Poner el trabajo exigente en mis mejores horas
+  - id: balance.energy-budget.shape-week
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Plan the week around my energy
+      ru:
+        summary: Спланировать неделю под свою энергию
+      es:
+        summary: Planificar la semana según mi energía
+- id: balance.nature-time
+  value_keys:
+  - balance
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Spend time in nature
+      min: 20 minutes outdoors a week
+      mid: 2 hours outdoors a week
+      max: A day in nature every month
+    ru:
+      title: Проводить время на природе
+      min: 20 минут на воздухе в неделю
+      mid: 2 часа на природе в неделю
+      max: День на природе каждый месяц
+    es:
+      title: Pasar tiempo en la naturaleza
+      min: 20 minutos al aire libre a la semana
+      mid: 2 horas al aire libre a la semana
+      max: Un día en la naturaleza cada mes
+  actions:
+  - id: balance.nature-time.park
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Spend 20 minutes in a park
+      ru:
+        summary: Провести 20 минут в парке
+      es:
+        summary: Pasar 20 minutos en un parque
+  - id: balance.nature-time.lunch-outside
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Eat lunch outdoors
+      ru:
+        summary: Пообедать на улице
+      es:
+        summary: Comer al aire libre
+  - id: balance.nature-time.two-hours
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Spend two hours outdoors
+      ru:
+        summary: Провести два часа на природе
+      es:
+        summary: Pasar dos horas al aire libre
+  - id: balance.nature-time.find-places
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find three green spots near me
+      ru:
+        summary: Найти три зелёных места рядом
+      es:
+        summary: Buscar tres zonas verdes cerca de mí
+  - id: balance.nature-time.day-out
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Spend a day in nature
+      ru:
+        summary: Провести день на природе
+      es:
+        summary: Pasar un día en la naturaleza

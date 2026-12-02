@@ -1,5 +1,5 @@
 # Value template: Strength (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content wave 1 (I-03.15), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: strength
   category: health
@@ -29,4 +29,791 @@ value:
       - fuerza
       - resistencia
       - resiliencia
-goals: []
+goals:
+- id: strength.strength-training
+  value_keys:
+  - strength
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Build strength with regular training
+      min: Once a week
+      mid: Twice a week
+      max: Three times a week with a plan
+    ru:
+      title: Развивать силу регулярными тренировками
+      min: Раз в неделю
+      mid: Дважды в неделю
+      max: Три раза в неделю по плану
+    es:
+      title: Ganar fuerza con entrenamiento regular
+      min: Una vez por semana
+      mid: Dos veces por semana
+      max: Tres veces por semana con un plan
+  actions:
+  - id: strength.strength-training.learn
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn five basic exercises with good form
+      ru:
+        summary: Освоить пять базовых упражнений с правильной техникой
+      es:
+        summary: Aprender cinco ejercicios básicos con buena técnica
+  - id: strength.strength-training.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do a 30-minute strength session
+      ru:
+        summary: Сделать 30-минутную силовую тренировку
+      es:
+        summary: Hacer una sesión de fuerza de 30 minutos
+  - id: strength.strength-training.twice
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 40
+    i18n:
+      en:
+        summary: Strength session
+      ru:
+        summary: Силовая тренировка
+      es:
+        summary: Sesión de fuerza
+  - id: strength.strength-training.log
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Log my sets and weights
+      ru:
+        summary: Записать подходы и веса
+      es:
+        summary: Anotar mis series y pesos
+  - id: strength.strength-training.plan
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Follow a structured training plan
+      ru:
+        summary: Начать тренироваться по плану
+      es:
+        summary: Seguir un plan de entrenamiento estructurado
+- id: strength.push-ups
+  value_keys:
+  - strength
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - milestone
+  - health
+  i18n:
+    en:
+      title: Do more push-ups
+      min: 10 in a row
+      mid: 20 in a row
+      max: 40 in a row
+    ru:
+      title: Отжиматься больше
+      min: 10 раз подряд
+      mid: 20 раз подряд
+      max: 40 раз подряд
+    es:
+      title: Hacer más flexiones
+      min: 10 seguidas
+      mid: 20 seguidas
+      max: 40 seguidas
+  actions:
+  - id: strength.push-ups.test
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Test how many push-ups I can do
+      ru:
+        summary: Проверить, сколько раз я могу отжаться
+      es:
+        summary: Comprobar cuántas flexiones puedo hacer
+  - id: strength.push-ups.incline
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Do incline push-ups against a table
+      ru:
+        summary: Отжаться от стола
+      es:
+        summary: Hacer flexiones inclinadas contra una mesa
+  - id: strength.push-ups.sets
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do three sets of push-ups
+      ru:
+        summary: Сделать три подхода отжиманий
+      es:
+        summary: Hacer tres series de flexiones
+  - id: strength.push-ups.retest
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Retest my maximum
+      ru:
+        summary: Повторно проверить максимум
+      es:
+        summary: Volver a medir mi máximo
+  - id: strength.push-ups.ladder
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do a push-up ladder
+      ru:
+        summary: Отжимания «лесенкой»
+      es:
+        summary: Hacer flexiones en escalera
+- id: strength.inner-strength
+  value_keys:
+  - strength
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Grow my inner strength
+      min: Do one uncomfortable thing a week
+      mid: Face one fear each month
+      max: Keep going on a hard goal for three months
+    ru:
+      title: Развивать внутреннюю силу
+      min: Делать одно некомфортное дело в неделю
+      mid: Встречаться с одним страхом в месяц
+      max: Три месяца не сдаваться в трудной цели
+    es:
+      title: Desarrollar mi fortaleza interior
+      min: Hacer algo incómodo a la semana
+      mid: Enfrentar un miedo cada mes
+      max: Seguir con una meta difícil durante tres meses
+  actions:
+  - id: strength.inner-strength.uncomfortable
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Do one thing outside my comfort zone
+      ru:
+        summary: Сделать что-то вне зоны комфорта
+      es:
+        summary: Hacer algo fuera de mi zona de confort
+  - id: strength.inner-strength.journal
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write about a hard moment I got through
+      ru:
+        summary: Написать о трудном моменте, который я пережил
+      es:
+        summary: Escribir sobre un momento difícil que superé
+  - id: strength.inner-strength.fear
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Face one small fear
+      ru:
+        summary: Встретиться с одним небольшим страхом
+      es:
+        summary: Enfrentar un miedo pequeño
+  - id: strength.inner-strength.cold
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: End my shower with 30 seconds of cold water
+      ru:
+        summary: Заканчивать душ 30 секундами прохладной воды
+      es:
+        summary: Terminar la ducha con 30 segundos de agua fría
+  - id: strength.inner-strength.keep-going
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Take one step on my hardest goal
+      ru:
+        summary: Сделать шаг к самой трудной цели
+      es:
+        summary: Dar un paso en mi meta más difícil
+- id: strength.posture
+  value_keys:
+  - strength
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Improve my posture
+      min: Check posture three times a day
+      mid: Daily posture exercises
+      max: Set up an ergonomic desk
+    ru:
+      title: Улучшить осанку
+      min: Проверять осанку трижды в день
+      mid: Ежедневные упражнения для осанки
+      max: Обустроить эргономичное рабочее место
+    es:
+      title: Mejorar mi postura
+      min: Revisar la postura tres veces al día
+      mid: Ejercicios de postura cada día
+      max: Montar un escritorio ergonómico
+  actions:
+  - id: strength.posture.check
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Check and correct my posture
+      ru:
+        summary: Проверить и выправить осанку
+      es:
+        summary: Revisar y corregir mi postura
+  - id: strength.posture.reminder
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Set three posture reminders a day
+      ru:
+        summary: Поставить три напоминания об осанке в день
+      es:
+        summary: Poner tres recordatorios de postura al día
+  - id: strength.posture.exercises
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do 10 minutes of posture exercises
+      ru:
+        summary: 10 минут упражнений для осанки
+      es:
+        summary: Hacer 10 minutos de ejercicios de postura
+  - id: strength.posture.screen-height
+    target_level: mid
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Raise my screen to eye level
+      ru:
+        summary: Поднять экран до уровня глаз
+      es:
+        summary: Subir la pantalla a la altura de los ojos
+  - id: strength.posture.desk
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Set up an ergonomic workspace
+      ru:
+        summary: Обустроить эргономичное рабочее место
+      es:
+        summary: Montar un puesto de trabajo ergonómico
+- id: strength.core
+  value_keys:
+  - strength
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - milestone
+  - health
+  i18n:
+    en:
+      title: Build a stronger core
+      min: Hold a plank for 30 seconds
+      mid: 1 minute
+      max: 2 minutes
+    ru:
+      title: Укрепить мышцы кора
+      min: Держать планку 30 секунд
+      mid: 1 минуту
+      max: 2 минуты
+    es:
+      title: Fortalecer el core
+      min: Aguantar una plancha 30 segundos
+      mid: 1 minuto
+      max: 2 minutos
+  actions:
+  - id: strength.core.test
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Time my longest plank
+      ru:
+        summary: Засечь самую долгую планку
+      es:
+        summary: Cronometrar mi plancha más larga
+  - id: strength.core.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Do a short core routine
+      ru:
+        summary: Сделать короткий комплекс на кор
+      es:
+        summary: Hacer una rutina corta de core
+  - id: strength.core.plank
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Hold three planks
+      ru:
+        summary: Сделать три планки
+      es:
+        summary: Hacer tres planchas
+  - id: strength.core.side
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Add side planks
+      ru:
+        summary: Добавить боковые планки
+      es:
+        summary: Añadir planchas laterales
+  - id: strength.core.retest
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Retest my plank time
+      ru:
+        summary: Повторно засечь время планки
+      es:
+        summary: Volver a medir el tiempo de plancha
+- id: strength.resilient-mind
+  value_keys:
+  - strength
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  - health
+  i18n:
+    en:
+      title: Stay strong under pressure
+      min: Name stress when it starts
+      mid: Use one calming tool daily
+      max: Keep a routine through a stressful month
+    ru:
+      title: Оставаться сильным под давлением
+      min: Замечать стресс в начале
+      mid: Каждый день использовать один способ успокоиться
+      max: Сохранять режим в напряжённый месяц
+    es:
+      title: Mantenerme fuerte bajo presión
+      min: Nombrar el estrés cuando empieza
+      mid: Usar una herramienta para calmarme cada día
+      max: Mantener mi rutina en un mes estresante
+  actions:
+  - id: strength.resilient-mind.name
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Name my stress level from 1 to 10
+      ru:
+        summary: Оценить уровень стресса от 1 до 10
+      es:
+        summary: Puntuar mi estrés del 1 al 10
+  - id: strength.resilient-mind.toolkit
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List three things that calm me down
+      ru:
+        summary: Записать три способа, которые меня успокаивают
+      es:
+        summary: Escribir tres cosas que me calman
+  - id: strength.resilient-mind.calm-tool
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Use one of my calming tools
+      ru:
+        summary: Использовать один из своих способов успокоиться
+      es:
+        summary: Usar una de mis herramientas para calmarme
+  - id: strength.resilient-mind.basics
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep sleep, food and movement on track
+      ru:
+        summary: Сохранять сон, питание и движение
+      es:
+        summary: Mantener el sueño, la comida y el movimiento
+  - id: strength.resilient-mind.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write what helped me cope this week
+      ru:
+        summary: Записать, что помогло справиться на этой неделе
+      es:
+        summary: Escribir qué me ayudó a sobrellevar la semana
+- id: strength.grip-carry
+  value_keys:
+  - strength
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - health
+  i18n:
+    en:
+      title: Be strong for everyday life
+      min: Carry shopping with ease
+      mid: Daily functional exercises
+      max: Comfortably lift and carry heavy things
+    ru:
+      title: Быть сильным для повседневной жизни
+      min: Легко носить покупки
+      mid: Ежедневные функциональные упражнения
+      max: Без труда поднимать и носить тяжёлое
+    es:
+      title: Tener fuerza para el día a día
+      min: Llevar la compra sin esfuerzo
+      mid: Ejercicios funcionales cada día
+      max: Levantar y cargar cosas pesadas con comodidad
+  actions:
+  - id: strength.grip-carry.squats
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Do 10 chair squats
+      ru:
+        summary: Сделать 10 приседаний со стулом
+      es:
+        summary: Hacer 10 sentadillas con silla
+  - id: strength.grip-carry.carry
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Carry my shopping instead of using a trolley
+      ru:
+        summary: Нести покупки, а не везти тележку
+      es:
+        summary: Llevar la compra en brazos en vez de en carro
+  - id: strength.grip-carry.routine
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Do a 15-minute functional routine
+      ru:
+        summary: 15 минут функциональных упражнений
+      es:
+        summary: Hacer 15 minutos de ejercicios funcionales
+  - id: strength.grip-carry.lunges
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Do lunges while waiting
+      ru:
+        summary: Делать выпады в ожидании
+      es:
+        summary: Hacer zancadas mientras espero
+  - id: strength.grip-carry.lift-form
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn safe lifting technique
+      ru:
+        summary: Освоить безопасную технику подъёма тяжестей
+      es:
+        summary: Aprender a levantar peso con seguridad
+- id: strength.recover
+  value_keys:
+  - strength
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Recover well between efforts
+      min: One rest day a week
+      mid: Rest days + stretching after training
+      max: Rest, stretching and 8 hours' sleep
+    ru:
+      title: Хорошо восстанавливаться между нагрузками
+      min: Один день отдыха в неделю
+      mid: Дни отдыха + растяжка после тренировок
+      max: Отдых, растяжка и 8 часов сна
+    es:
+      title: Recuperarme bien entre esfuerzos
+      min: Un día de descanso a la semana
+      mid: Días de descanso + estiramientos tras entrenar
+      max: Descanso, estiramientos y 8 horas de sueño
+  actions:
+  - id: strength.recover.rest-day
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Take a full rest day
+      ru:
+        summary: Устроить полный день отдыха
+      es:
+        summary: Tomar un día completo de descanso
+  - id: strength.recover.stretch
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Stretch after training
+      ru:
+        summary: Растянуться после тренировки
+      es:
+        summary: Estirar después de entrenar
+  - id: strength.recover.gentle
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Do a gentle walk on rest days
+      ru:
+        summary: Спокойно прогуляться в день отдыха
+      es:
+        summary: Dar un paseo suave en los días de descanso
+  - id: strength.recover.sleep
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Get 8 hours of sleep
+      ru:
+        summary: Поспать 8 часов
+      es:
+        summary: Dormir 8 horas
+  - id: strength.recover.listen
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Adjust training when my body is tired
+      ru:
+        summary: Менять нагрузку, когда тело устало
+      es:
+        summary: Ajustar el entrenamiento cuando mi cuerpo esté cansado
+- id: strength.strong-voice
+  value_keys:
+  - strength
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Speak up with confidence
+      min: Share one opinion in a meeting
+      mid: Speak up in every meeting
+      max: Lead a discussion or give a talk
+    ru:
+      title: Уверенно высказываться
+      min: Высказать одно мнение на встрече
+      mid: Высказываться на каждой встрече
+      max: Провести обсуждение или выступить
+    es:
+      title: Hablar con confianza
+      min: Dar una opinión en una reunión
+      mid: Hablar en cada reunión
+      max: Dirigir un debate o dar una charla
+  actions:
+  - id: strength.strong-voice.prepare
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Prepare one point before a meeting
+      ru:
+        summary: Подготовить одну мысль перед встречей
+      es:
+        summary: Preparar una idea antes de una reunión
+  - id: strength.strong-voice.share
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Share my opinion in a meeting
+      ru:
+        summary: Высказать мнение на встрече
+      es:
+        summary: Dar mi opinión en una reunión
+  - id: strength.strong-voice.every-meeting
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Say at least one thing in each meeting
+      ru:
+        summary: Сказать хотя бы одну мысль на каждой встрече
+      es:
+        summary: Decir al menos algo en cada reunión
+  - id: strength.strong-voice.disagree
+    target_level: mid
+    repeat_rule: null
+    i18n:
+      en:
+        summary: Respectfully disagree once
+      ru:
+        summary: Один раз уважительно не согласиться
+      es:
+        summary: Discrepar con respeto una vez
+  - id: strength.strong-voice.lead
+    target_level: max
+    repeat_rule: null
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Lead a discussion or give a short talk
+      ru:
+        summary: Провести обсуждение или короткое выступление
+      es:
+        summary: Dirigir un debate o dar una charla corta
+- id: strength.active-weekends
+  value_keys:
+  - strength
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Use weekends to get stronger
+      min: One active hour each weekend
+      mid: An active outing every weekend
+      max: A new physical challenge each month
+    ru:
+      title: Использовать выходные, чтобы становиться сильнее
+      min: Час активности в выходные
+      mid: Активная вылазка каждые выходные
+      max: Новый физический вызов каждый месяц
+    es:
+      title: Aprovechar el fin de semana para ganar fuerza
+      min: Una hora activa cada fin de semana
+      mid: Una salida activa cada fin de semana
+      max: Un reto físico nuevo cada mes
+  actions:
+  - id: strength.active-weekends.hour
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an active hour outdoors
+      ru:
+        summary: Час активности на улице
+      es:
+        summary: Pasar una hora activa al aire libre
+  - id: strength.active-weekends.ideas
+    target_level: min
+    repeat_rule: null
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List active things to do nearby
+      ru:
+        summary: Составить список активных занятий рядом
+      es:
+        summary: Hacer una lista de actividades cerca de mí
+  - id: strength.active-weekends.outing
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go on an active outing
+      ru:
+        summary: Отправиться на активную вылазку
+      es:
+        summary: Hacer una salida activa
+  - id: strength.active-weekends.bike
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Cycle somewhere instead of driving
+      ru:
+        summary: Доехать куда-то на велосипеде, а не на машине
+      es:
+        summary: Ir en bici a algún sitio en vez de en coche
+  - id: strength.active-weekends.challenge
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Try a new physical challenge
+      ru:
+        summary: Попробовать новый физический вызов
+      es:
+        summary: Probar un reto físico nuevo
