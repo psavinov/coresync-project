@@ -119,3 +119,20 @@ def test_popularity_job_is_scheduled_nightly():
     from jobs.scheduler import PERIODIC_JOBS
     from jobs.suggestions import update_suggestion_popularity
     assert (update_suggestion_popularity, {"hour": 3, "minute": 45}) in PERIODIC_JOBS
+
+
+def test_acceptance_report_is_read_only_and_says_when_there_is_enough_data(catalogue):
+    empty = events.acceptance_report(catalogue)
+    assert empty["goal"]["shown"] == 0 and not empty["goal"]["ready_to_tune"] and empty["goal"]["best"] == []
+    users = [f"u{i}" for i in range(events.PRIOR_WEIGHT)]
+    _events(catalogue, "health.run-10k", users, users[:15])
+    _events(catalogue, "health.run-10k", users[:3], [], event_extra=[
+        {"user_id": "u0", "kind": "goal", "template_id": "health.run-10k", "event": "dismissed", "lang": "en",
+         "at": events.utcnow()}])
+    before = list(catalogue.goal_templates.find({}, {"popularity": 1, "acceptance": 1}))
+    report = events.acceptance_report(catalogue)["goal"]
+    assert list(catalogue.goal_templates.find({}, {"popularity": 1, "acceptance": 1})) == before   # nothing written
+    assert report["shown_templates"] == 1 and report["seasoned_templates"] == 1 and not report["ready_to_tune"]
+    assert report["best"][0]["template_id"] == "health.run-10k" and report["best"][0]["accepted"] == 15
+    assert report["most_dismissed"][0]["dismissed"] == 1
+    assert report["prior"] == 0.75

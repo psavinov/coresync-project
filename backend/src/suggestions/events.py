@@ -106,3 +106,36 @@ def update_popularity(db, now=None):
             db[collection].update_one({"_id": doc["_id"]}, {"$set": update})
             changed[kind] += 1
     return changed
+
+
+# Before PRIOR_WEIGHT or the ranking order is tuned (I-03.17 step 3) there must be enough distinct-user views:
+# at least this many templates of a kind, each shown to at least PRIOR_WEIGHT users.
+TUNING_MIN_TEMPLATES = 30
+
+
+def acceptance_report(db, top=10):
+    """Read-only summary of suggestion events for tuning the ranking. {kind: {...}}; nothing is written."""
+    report = {}
+    for kind, collection in KINDS.items():
+        counts = _distinct_users(db, kind)
+        total_shown = sum(max(c.get("shown", 0), c.get("accepted", 0)) for c in counts.values())
+        total_accepted = sum(c.get("accepted", 0) for c in counts.values())
+        total_dismissed = sum(c.get("dismissed", 0) for c in counts.values())
+        prior = total_accepted / total_shown if total_shown else DEFAULT_PRIOR
+        templates = db[collection].count_documents({"active": {"$ne": False}})
+        rows = []
+        for template_id, c in counts.items():
+            shown = max(c.get("shown", 0), c.get("accepted", 0))
+            rows.append({"template_id": template_id, "shown": shown, "accepted": c.get("accepted", 0),
+                         "dismissed": c.get("dismissed", 0),
+                         "score": round(smoothed(c.get("accepted", 0), shown, prior), 4)})
+        seasoned = [r for r in rows if r["shown"] >= PRIOR_WEIGHT]
+        seasoned.sort(key=lambda r: (-r["score"], r["template_id"]))
+        report[kind] = {
+            "templates": templates, "shown_templates": len(rows), "seasoned_templates": len(seasoned),
+            "shown": total_shown, "accepted": total_accepted, "dismissed": total_dismissed,
+            "prior": round(prior, 4), "ready_to_tune": len(seasoned) >= TUNING_MIN_TEMPLATES,
+            "best": seasoned[:top], "worst": seasoned[::-1][:top],
+            "most_dismissed": sorted(rows, key=lambda r: (-r["dismissed"], r["template_id"]))[:top] if rows else [],
+        }
+    return report
