@@ -1,5 +1,5 @@
 # Value template: Hope (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: hope
   category: growth
@@ -29,4 +29,754 @@ value:
       - fe
       - futuro
       - confianza
-goals: []
+goals:
+- id: hope.hopeful-future
+  value_keys:
+  - hope
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - health
+  i18n:
+    en:
+      title: Picture a hopeful future
+      min: Write one hope
+      mid: Best possible self exercise
+      max: A vision board or letter
+    ru:
+      title: Представить светлое будущее
+      min: Записать одну надежду
+      mid: Упражнение «лучшая версия себя»
+      max: Доска желаний или письмо
+    es:
+      title: Imaginar un futuro esperanzador
+      min: Escribir una esperanza
+      mid: Ejercicio del mejor yo posible
+      max: Un tablero de visión o una carta
+  actions:
+  - id: hope.hopeful-future.hope
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write one thing you hope for this year
+      ru:
+        summary: Записать одну надежду на этот год
+      es:
+        summary: Escribir algo que esperas este año
+  - id: hope.hopeful-future.small
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note one small thing you look forward to
+      ru:
+        summary: Отмечать одну мелочь, которую ждёте с нетерпением
+      es:
+        summary: Anotar algo pequeño que esperas con ilusión
+  - id: hope.hopeful-future.best-self
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write about your life going as well as it could
+      ru:
+        summary: Описать жизнь, сложившуюся наилучшим образом
+      es:
+        summary: Escribir sobre tu vida yendo lo mejor posible
+  - id: hope.hopeful-future.steps
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Note one step towards that life
+      ru:
+        summary: Записать один шаг к такой жизни
+      es:
+        summary: Anotar un paso hacia esa vida
+  - id: hope.hopeful-future.board
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make a vision board or letter to your future self
+      ru:
+        summary: Сделать доску желаний или письмо себе в будущее
+      es:
+        summary: Hacer un tablero de visión o una carta a tu yo futuro
+- id: hope.hope-hard-times
+  value_keys:
+  - hope
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - health
+  i18n:
+    en:
+      title: Keep hope during hard times
+      min: Name what's hard
+      mid: Find small lights
+      max: Reach out for support
+    ru:
+      title: Сохранять надежду в трудные времена
+      min: Назвать, что трудно
+      mid: Находить маленькие огоньки
+      max: Обращаться за поддержкой
+    es:
+      title: Mantener la esperanza en los momentos difíciles
+      min: Nombrar lo que es difícil
+      mid: Encontrar pequeñas luces
+      max: Buscar apoyo
+  actions:
+  - id: hope.hope-hard-times.name
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write what's hard right now
+      ru:
+        summary: Записать, что сейчас трудно
+      es:
+        summary: Escribir lo que es difícil ahora mismo
+  - id: hope.hope-hard-times.past
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Recall a past hard time you got through
+      ru:
+        summary: Вспомнить трудный период, который вы пережили
+      es:
+        summary: Recordar un momento difícil que superaste
+  - id: hope.hope-hard-times.lights
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note one good moment each day
+      ru:
+        summary: Отмечать один хороший момент каждый день
+      es:
+        summary: Anotar un buen momento cada día
+  - id: hope.hope-hard-times.talk
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk to someone you trust
+      ru:
+        summary: Поговорить с доверенным человеком
+      es:
+        summary: Hablar con alguien de confianza
+  - id: hope.hope-hard-times.help
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Contact a doctor, counsellor or helpline if you feel hopeless
+      ru:
+        summary: Обратиться к врачу, психологу или на линию помощи при чувстве безнадёжности
+      es:
+        summary: Contactar con un médico, psicólogo o línea de ayuda si sientes desesperanza
+- id: hope.hope-goals
+  value_keys:
+  - hope
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Turn hopes into goals
+      min: Pick one hope
+      mid: Make a plan
+      max: Take regular steps
+    ru:
+      title: Превратить надежды в цели
+      min: Выбрать одну надежду
+      mid: Составить план
+      max: Делать регулярные шаги
+    es:
+      title: Convertir esperanzas en metas
+      min: Elegir una esperanza
+      mid: Hacer un plan
+      max: Dar pasos regulares
+  actions:
+  - id: hope.hope-goals.pick
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pick one hope you'd like to act on
+      ru:
+        summary: Выбрать одну надежду, над которой хотите поработать
+      es:
+        summary: Elegir una esperanza sobre la que actuar
+  - id: hope.hope-goals.goal
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Rewrite it as a clear goal
+      ru:
+        summary: Переформулировать в ясную цель
+      es:
+        summary: Reescribirla como una meta clara
+  - id: hope.hope-goals.plan
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan three steps
+      ru:
+        summary: Спланировать три шага
+      es:
+        summary: Planificar tres pasos
+  - id: hope.hope-goals.obstacles
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Plan how to get past likely obstacles
+      ru:
+        summary: Продумать, как обойти вероятные препятствия
+      es:
+        summary: Planear cómo superar los obstáculos probables
+  - id: hope.hope-goals.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take one step each week
+      ru:
+        summary: Делать один шаг каждую неделю
+      es:
+        summary: Dar un paso cada semana
+- id: hope.hopeful-news
+  value_keys:
+  - hope
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Balance bad news with hopeful stories
+      min: Limit news time
+      mid: Follow solutions-focused sources
+      max: Share hopeful stories
+    ru:
+      title: Уравновешивать плохие новости хорошими историями
+      min: Ограничить время на новости
+      mid: Следить за источниками о решениях
+      max: Делиться обнадёживающими историями
+    es:
+      title: Equilibrar las malas noticias con historias esperanzadoras
+      min: Limitar el tiempo de noticias
+      mid: Seguir fuentes centradas en soluciones
+      max: Compartir historias esperanzadoras
+  actions:
+  - id: hope.hopeful-news.limit
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Limit news to 15 minutes a day
+      ru:
+        summary: Ограничить новости 15 минутами в день
+      es:
+        summary: Limitar las noticias a 15 minutos al día
+  - id: hope.hopeful-news.no-bed
+    target_level: min
+    i18n:
+      en:
+        summary: Avoid news right before bed
+      ru:
+        summary: Не читать новости перед сном
+      es:
+        summary: Evitar las noticias justo antes de dormir
+  - id: hope.hopeful-news.solutions
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Find one source of solutions journalism
+      ru:
+        summary: Найти источник журналистики решений
+      es:
+        summary: Buscar una fuente de periodismo de soluciones
+  - id: hope.hopeful-news.progress
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Read about one area of human progress
+      ru:
+        summary: Читать об одной области человеческого прогресса
+      es:
+        summary: Leer sobre un ámbito del progreso humano
+  - id: hope.hopeful-news.share
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Share a hopeful story with a friend
+      ru:
+        summary: Поделиться обнадёживающей историей с другом
+      es:
+        summary: Compartir una historia esperanzadora con un amigo
+- id: hope.give-hope
+  value_keys:
+  - hope
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Bring hope to others
+      min: Encourage one person
+      mid: Share my story
+      max: Support someone through a hard time
+    ru:
+      title: Дарить надежду другим
+      min: Подбодрить одного человека
+      mid: Поделиться своей историей
+      max: Поддержать кого-то в трудный период
+    es:
+      title: Dar esperanza a otros
+      min: Animar a una persona
+      mid: Compartir mi historia
+      max: Apoyar a alguien en un mal momento
+  actions:
+  - id: hope.give-hope.encourage
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Send an encouraging message
+      ru:
+        summary: Отправить ободряющее сообщение
+      es:
+        summary: Enviar un mensaje de ánimo
+  - id: hope.give-hope.believe
+    target_level: min
+    i18n:
+      en:
+        summary: Tell someone you believe in them
+      ru:
+        summary: Сказать кому-то, что верите в него
+      es:
+        summary: Decirle a alguien que crees en él
+  - id: hope.give-hope.story
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Share how you got through something hard
+      ru:
+        summary: Рассказать, как пережили трудное
+      es:
+        summary: Contar cómo superaste algo difícil
+  - id: hope.give-hope.listen
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Listen to someone who's struggling
+      ru:
+        summary: Выслушать того, кому тяжело
+      es:
+        summary: Escuchar a alguien que lo está pasando mal
+  - id: hope.give-hope.support
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check in weekly with someone going through a hard time
+      ru:
+        summary: Еженедельно узнавать, как дела у того, кому трудно
+      es:
+        summary: Preguntar cada semana cómo está a alguien que pasa un mal momento
+- id: hope.hope-rituals
+  value_keys:
+  - hope
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Build small rituals of hope
+      min: Morning intention
+      mid: Weekly look-forward list
+      max: Seasonal planning ritual
+    ru:
+      title: Создать маленькие ритуалы надежды
+      min: Утреннее намерение
+      mid: Еженедельный список ожиданий
+      max: Сезонный ритуал планирования
+    es:
+      title: Crear pequeños rituales de esperanza
+      min: Una intención matinal
+      mid: Una lista semanal de cosas que espero
+      max: Un ritual de planificación por estaciones
+  actions:
+  - id: hope.hope-rituals.intention
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Set one hopeful intention each morning
+      ru:
+        summary: Каждое утро ставить одно обнадёживающее намерение
+      es:
+        summary: Fijar cada mañana una intención esperanzadora
+  - id: hope.hope-rituals.plant
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plant seeds or a bulb and watch it grow
+      ru:
+        summary: Посадить семена или луковицу и наблюдать за ростом
+      es:
+        summary: Plantar semillas o un bulbo y verlo crecer
+  - id: hope.hope-rituals.look-forward
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List things you look forward to next week
+      ru:
+        summary: Перечислить, чего ждёте на следующей неделе
+      es:
+        summary: Anotar lo que esperas con ilusión la próxima semana
+  - id: hope.hope-rituals.plan-joy
+    target_level: mid
+    i18n:
+      en:
+        summary: Plan one thing to look forward to each month
+      ru:
+        summary: Планировать одно приятное событие каждый месяц
+      es:
+        summary: Planear algo ilusionante cada mes
+  - id: hope.hope-rituals.seasonal
+    target_level: max
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Plan the next season's hopes and plans
+      ru:
+        summary: Планировать надежды и планы на следующий сезон
+      es:
+        summary: Planificar las esperanzas y planes de la próxima estación
+- id: hope.hopeful-health
+  value_keys:
+  - hope
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Stay hopeful about my health
+      min: Learn from trusted sources
+      mid: Small health wins
+      max: Support from others
+    ru:
+      title: Сохранять надежду в отношении здоровья
+      min: Узнавать из надёжных источников
+      mid: Маленькие победы в здоровье
+      max: Поддержка от других
+    es:
+      title: Mantener la esperanza respecto a mi salud
+      min: Informarme en fuentes fiables
+      mid: Pequeños logros de salud
+      max: Apoyo de otras personas
+  actions:
+  - id: hope.hopeful-health.trusted
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read about your condition from a trusted health source
+      ru:
+        summary: Почитать о своём состоянии в надёжном медицинском источнике
+      es:
+        summary: Leer sobre tu situación en una fuente sanitaria fiable
+  - id: hope.hopeful-health.questions
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write questions for your next doctor's appointment
+      ru:
+        summary: Записать вопросы к следующему визиту к врачу
+      es:
+        summary: Escribir preguntas para tu próxima cita médica
+  - id: hope.hopeful-health.wins
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note small health wins each week
+      ru:
+        summary: Отмечать маленькие победы в здоровье каждую неделю
+      es:
+        summary: Anotar cada semana pequeños logros de salud
+  - id: hope.hopeful-health.group
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join a support group for people in similar situations
+      ru:
+        summary: Вступить в группу поддержки для людей в похожей ситуации
+      es:
+        summary: Unirte a un grupo de apoyo de personas en situaciones similares
+  - id: hope.hopeful-health.team
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Agree a plan with your care team
+      ru:
+        summary: Согласовать план с лечащей командой
+      es:
+        summary: Acordar un plan con tu equipo médico
+- id: hope.hope-stories
+  value_keys:
+  - hope
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Collect stories of hope
+      min: Read one inspiring story
+      mid: Keep a hope journal
+      max: Share them with others
+    ru:
+      title: Собирать истории надежды
+      min: Прочитать одну вдохновляющую историю
+      mid: Вести дневник надежды
+      max: Делиться ими с другими
+    es:
+      title: Reunir historias de esperanza
+      min: Leer una historia inspiradora
+      mid: Llevar un diario de esperanza
+      max: Compartirlas con otros
+  actions:
+  - id: hope.hope-stories.read
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read a story of someone who overcame great odds
+      ru:
+        summary: Прочитать историю человека, преодолевшего огромные трудности
+      es:
+        summary: Leer la historia de alguien que superó grandes dificultades
+  - id: hope.hope-stories.family
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask a relative for a family story of hope
+      ru:
+        summary: Попросить родственника рассказать семейную историю надежды
+      es:
+        summary: Pedir a un familiar una historia familiar de esperanza
+  - id: hope.hope-stories.journal
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note stories of hope you come across
+      ru:
+        summary: Записывать встреченные истории надежды
+      es:
+        summary: Anotar las historias de esperanza que encuentres
+  - id: hope.hope-stories.reread
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reread them on hard days
+      ru:
+        summary: Перечитывать их в трудные дни
+      es:
+        summary: Releerlas en los días difíciles
+  - id: hope.hope-stories.share
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share one with someone who needs it
+      ru:
+        summary: Поделиться одной с тем, кому это нужно
+      es:
+        summary: Compartir una con alguien que la necesite
+- id: hope.hopeful-self-talk
+  value_keys:
+  - hope
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Speak to myself with hope
+      min: Notice hopeless thoughts
+      mid: Reframe them
+      max: Hopeful by default
+    ru:
+      title: Говорить с собой с надеждой
+      min: Замечать безнадёжные мысли
+      mid: Переосмысливать их
+      max: Надежда по умолчанию
+    es:
+      title: Hablarme con esperanza
+      min: Notar los pensamientos desesperanzados
+      mid: Reformularlos
+      max: Esperanzado por defecto
+  actions:
+  - id: hope.hopeful-self-talk.notice
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note thoughts like 'it'll never work'
+      ru:
+        summary: Отмечать мысли вроде «ничего не выйдет»
+      es:
+        summary: Anotar pensamientos como «nunca funcionará»
+  - id: hope.hopeful-self-talk.evidence
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Look for evidence against one of them
+      ru:
+        summary: Найти доводы против одной из них
+      es:
+        summary: Buscar pruebas en contra de uno de ellos
+  - id: hope.hopeful-self-talk.reframe
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Rewrite it as 'it might work if…'
+      ru:
+        summary: Переписать как «может получиться, если…»
+      es:
+        summary: Reescribirlo como «podría funcionar si…»
+  - id: hope.hopeful-self-talk.yet
+    target_level: mid
+    i18n:
+      en:
+        summary: Add 'yet' to 'I can't'
+      ru:
+        summary: Добавлять «пока» к «не могу»
+      es:
+        summary: Añadir «todavía» a «no puedo»
+  - id: hope.hopeful-self-talk.counsellor
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Talk to a counsellor if negative thoughts persist
+      ru:
+        summary: Обратиться к психологу, если негативные мысли не уходят
+      es:
+        summary: Hablar con un psicólogo si los pensamientos negativos persisten
+- id: hope.community-hope
+  value_keys:
+  - hope
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Help build hope in my community
+      min: Notice what's good locally
+      mid: Celebrate local heroes
+      max: Start a hopeful project
+    ru:
+      title: Помогать укреплять надежду в сообществе
+      min: Замечать хорошее вокруг
+      mid: Отмечать местных героев
+      max: Начать обнадёживающий проект
+    es:
+      title: Ayudar a construir esperanza en mi comunidad
+      min: Notar lo bueno de mi zona
+      mid: Celebrar a los héroes locales
+      max: Empezar un proyecto esperanzador
+  actions:
+  - id: hope.community-hope.notice
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List good things happening in your area
+      ru:
+        summary: Перечислить хорошее, что происходит в районе
+      es:
+        summary: Anotar cosas buenas que pasan en tu zona
+  - id: hope.community-hope.thank
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Thank a local volunteer or worker
+      ru:
+        summary: Поблагодарить местного волонтёра или работника
+      es:
+        summary: Dar las gracias a un voluntario o trabajador local
+  - id: hope.community-hope.celebrate
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Share a local good-news story
+      ru:
+        summary: Поделиться местной хорошей новостью
+      es:
+        summary: Compartir una buena noticia local
+  - id: hope.community-hope.join
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join a local improvement group
+      ru:
+        summary: Вступить в местную группу по благоустройству
+      es:
+        summary: Unirte a un grupo local de mejora
+  - id: hope.community-hope.project
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Start a small project like a mural or garden
+      ru:
+        summary: Начать небольшой проект, например роспись стены или сад
+      es:
+        summary: Empezar un pequeño proyecto como un mural o un huerto

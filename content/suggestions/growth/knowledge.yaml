@@ -1,5 +1,5 @@
 # Value template: Knowledge (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: knowledge
   category: growth
@@ -29,4 +29,746 @@ value:
       - estudio
       - curiosidad
       - lectura
-goals: []
+goals:
+- id: knowledge.reading-habit
+  value_keys:
+  - knowledge
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Read regularly
+      min: Ten pages a day
+      mid: A book a month
+      max: Twenty books a year
+    ru:
+      title: Регулярно читать
+      min: Десять страниц в день
+      mid: Книга в месяц
+      max: Двадцать книг в год
+    es:
+      title: Leer con regularidad
+      min: Diez páginas al día
+      mid: Un libro al mes
+      max: Veinte libros al año
+  actions:
+  - id: knowledge.reading-habit.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Read ten pages a day
+      ru:
+        summary: Читать десять страниц в день
+      es:
+        summary: Leer diez páginas al día
+  - id: knowledge.reading-habit.carry
+    target_level: min
+    i18n:
+      en:
+        summary: Carry a book or reader with you
+      ru:
+        summary: Носить с собой книгу или читалку
+      es:
+        summary: Llevar contigo un libro o lector
+  - id: knowledge.reading-habit.list
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Keep a list of books to read
+      ru:
+        summary: Вести список книг к прочтению
+      es:
+        summary: Llevar una lista de libros por leer
+  - id: knowledge.reading-habit.library
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Visit the library monthly
+      ru:
+        summary: Ходить в библиотеку ежемесячно
+      es:
+        summary: Ir a la biblioteca cada mes
+  - id: knowledge.reading-habit.track
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Track the books you finish
+      ru:
+        summary: Отмечать прочитанные книги
+      es:
+        summary: Registrar los libros que terminas
+- id: knowledge.learn-subject
+  value_keys:
+  - knowledge
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn a new subject in depth
+      min: Choose a subject
+      mid: Complete a course
+      max: Apply or teach it
+    ru:
+      title: Глубоко изучить новый предмет
+      min: Выбрать предмет
+      mid: Пройти курс
+      max: Применить или преподать
+    es:
+      title: Aprender a fondo una materia nueva
+      min: Elegir una materia
+      mid: Completar un curso
+      max: Aplicarla o enseñarla
+  actions:
+  - id: knowledge.learn-subject.choose
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose a subject you're curious about
+      ru:
+        summary: Выбрать интересующий предмет
+      es:
+        summary: Elegir una materia que te despierte curiosidad
+  - id: knowledge.learn-subject.intro
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read an introductory book or watch a lecture
+      ru:
+        summary: Прочитать вводную книгу или посмотреть лекцию
+      es:
+        summary: Leer un libro introductorio o ver una conferencia
+  - id: knowledge.learn-subject.course
+    target_level: mid
+    i18n:
+      en:
+        summary: Complete a free online course
+      ru:
+        summary: Пройти бесплатный онлайн-курс
+      es:
+        summary: Completar un curso gratuito en línea
+  - id: knowledge.learn-subject.notes
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write summaries in your own words
+      ru:
+        summary: Писать конспекты своими словами
+      es:
+        summary: Escribir resúmenes con tus palabras
+  - id: knowledge.learn-subject.apply
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Apply it to a project or explain it to someone
+      ru:
+        summary: Применить в проекте или объяснить кому-то
+      es:
+        summary: Aplicarla en un proyecto o explicársela a alguien
+- id: knowledge.knowledge-notes
+  value_keys:
+  - knowledge
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep a personal knowledge system
+      min: One place for notes
+      mid: Weekly review
+      max: Linked, searchable notes
+    ru:
+      title: Вести личную систему знаний
+      min: Одно место для заметок
+      mid: Еженедельный просмотр
+      max: Связанные заметки с поиском
+    es:
+      title: Llevar un sistema personal de conocimiento
+      min: Un sitio para mis notas
+      mid: Revisión semanal
+      max: Notas enlazadas y fáciles de buscar
+  actions:
+  - id: knowledge.knowledge-notes.tool
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose one notes app or notebook
+      ru:
+        summary: Выбрать одно приложение или блокнот для заметок
+      es:
+        summary: Elegir una app o libreta para tus notas
+  - id: knowledge.knowledge-notes.capture
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down ideas and facts you want to keep
+      ru:
+        summary: Записывать идеи и факты, которые хотите сохранить
+      es:
+        summary: Apuntar las ideas y datos que quieres guardar
+  - id: knowledge.knowledge-notes.review
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review and tidy notes weekly
+      ru:
+        summary: Еженедельно просматривать и упорядочивать заметки
+      es:
+        summary: Revisar y ordenar las notas cada semana
+  - id: knowledge.knowledge-notes.summarise
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Summarise each book or course in one page
+      ru:
+        summary: Резюмировать каждую книгу или курс на одной странице
+      es:
+        summary: Resumir cada libro o curso en una página
+  - id: knowledge.knowledge-notes.link
+    target_level: max
+    i18n:
+      en:
+        summary: Link related notes together
+      ru:
+        summary: Связывать связанные заметки
+      es:
+        summary: Enlazar las notas relacionadas
+- id: knowledge.ask-questions
+  value_keys:
+  - knowledge
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - learning
+  - habit
+  i18n:
+    en:
+      title: Ask more questions
+      min: One question a day
+      mid: Ask experts
+      max: Curiosity guides my learning
+    ru:
+      title: Задавать больше вопросов
+      min: Один вопрос в день
+      mid: Спрашивать экспертов
+      max: Любопытство направляет учёбу
+    es:
+      title: Hacer más preguntas
+      min: Una pregunta al día
+      mid: Preguntar a expertos
+      max: Que la curiosidad guíe mi aprendizaje
+  actions:
+  - id: knowledge.ask-questions.daily
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Ask one genuine question a day
+      ru:
+        summary: Задавать один искренний вопрос в день
+      es:
+        summary: Hacer una pregunta sincera al día
+  - id: knowledge.ask-questions.list
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep a list of things you wonder about
+      ru:
+        summary: Вести список того, что вас интересует
+      es:
+        summary: Llevar una lista de cosas que te preguntas
+  - id: knowledge.ask-questions.look-up
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Look up the answer to one question each week
+      ru:
+        summary: Каждую неделю искать ответ на один вопрос
+      es:
+        summary: Buscar cada semana la respuesta a una pregunta
+  - id: knowledge.ask-questions.expert
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask an expert about their field
+      ru:
+        summary: Расспросить эксперта о его сфере
+      es:
+        summary: Preguntar a un experto por su campo
+  - id: knowledge.ask-questions.follow
+    target_level: max
+    i18n:
+      en:
+        summary: Follow one question down a rabbit hole
+      ru:
+        summary: Углубиться в один вопрос до конца
+      es:
+        summary: Seguir una pregunta hasta el fondo
+- id: knowledge.knowledge-share
+  value_keys:
+  - knowledge
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Share what I know
+      min: Explain one thing a week
+      mid: Write it down
+      max: Give a talk
+    ru:
+      title: Делиться тем, что знаю
+      min: Объяснять одну вещь в неделю
+      mid: Записывать
+      max: Выступить с докладом
+    es:
+      title: Compartir lo que sé
+      min: Explicar una cosa a la semana
+      mid: Ponerlo por escrito
+      max: Dar una charla
+  actions:
+  - id: knowledge.knowledge-share.explain
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Explain something you learned to someone
+      ru:
+        summary: Объяснить кому-то выученное
+      es:
+        summary: Explicar a alguien algo que aprendiste
+  - id: knowledge.knowledge-share.recommend
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Recommend a good book or source
+      ru:
+        summary: Порекомендовать хорошую книгу или источник
+      es:
+        summary: Recomendar un buen libro o fuente
+  - id: knowledge.knowledge-share.write
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Write a short article or guide
+      ru:
+        summary: Написать короткую статью или руководство
+      es:
+        summary: Escribir un artículo o guía breve
+  - id: knowledge.knowledge-share.answer
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Answer a question in an online community
+      ru:
+        summary: Ответить на вопрос в онлайн-сообществе
+      es:
+        summary: Responder una pregunta en una comunidad en línea
+  - id: knowledge.knowledge-share.talk
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Give a short talk on your topic
+      ru:
+        summary: Выступить с коротким докладом по своей теме
+      es:
+        summary: Dar una breve charla sobre tu tema
+- id: knowledge.knowledge-history
+  value_keys:
+  - knowledge
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn more history
+      min: One history book
+      mid: A local history tour
+      max: A period in depth
+    ru:
+      title: Больше узнать об истории
+      min: Одна книга по истории
+      mid: Экскурсия по местной истории
+      max: Глубокое изучение одного периода
+    es:
+      title: Aprender más historia
+      min: Un libro de historia
+      mid: Una visita de historia local
+      max: Un periodo a fondo
+  actions:
+  - id: knowledge.knowledge-history.book
+    target_level: min
+    i18n:
+      en:
+        summary: Read a well-reviewed history book
+      ru:
+        summary: Прочитать хорошо оценённую книгу по истории
+      es:
+        summary: Leer un libro de historia bien valorado
+  - id: knowledge.knowledge-history.podcast
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Listen to a history podcast
+      ru:
+        summary: Слушать исторический подкаст
+      es:
+        summary: Escuchar un pódcast de historia
+  - id: knowledge.knowledge-history.local
+    target_level: mid
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Take a local history walk or visit a heritage site
+      ru:
+        summary: Пройти маршрут по местной истории или посетить памятник
+      es:
+        summary: Hacer un paseo de historia local o visitar un sitio histórico
+  - id: knowledge.knowledge-history.museum
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Visit a history museum
+      ru:
+        summary: Посетить исторический музей
+      es:
+        summary: Visitar un museo de historia
+  - id: knowledge.knowledge-history.period
+    target_level: max
+    i18n:
+      en:
+        summary: Study one period from several sources
+      ru:
+        summary: Изучить один период по нескольким источникам
+      es:
+        summary: Estudiar un periodo con varias fuentes
+- id: knowledge.knowledge-science
+  value_keys:
+  - knowledge
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Understand more science
+      min: One popular science book
+      mid: Follow science news
+      max: Explain a concept clearly
+    ru:
+      title: Лучше понимать науку
+      min: Одна научно-популярная книга
+      mid: Следить за научными новостями
+      max: Ясно объяснить концепцию
+    es:
+      title: Entender más de ciencia
+      min: Un libro de divulgación científica
+      mid: Seguir noticias de ciencia
+      max: Explicar un concepto con claridad
+  actions:
+  - id: knowledge.knowledge-science.book
+    target_level: min
+    i18n:
+      en:
+        summary: Read a popular science book
+      ru:
+        summary: Прочитать научно-популярную книгу
+      es:
+        summary: Leer un libro de divulgación científica
+  - id: knowledge.knowledge-science.lecture
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Watch a public science lecture
+      ru:
+        summary: Посмотреть публичную научную лекцию
+      es:
+        summary: Ver una conferencia científica pública
+  - id: knowledge.knowledge-science.news
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Follow a reliable science news source
+      ru:
+        summary: Следить за надёжным источником научных новостей
+      es:
+        summary: Seguir una fuente fiable de noticias científicas
+  - id: knowledge.knowledge-science.method
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn how to read a scientific study
+      ru:
+        summary: Научиться читать научные исследования
+      es:
+        summary: Aprender a leer un estudio científico
+  - id: knowledge.knowledge-science.explain
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Explain a science concept to a friend
+      ru:
+        summary: Объяснить научную концепцию другу
+      es:
+        summary: Explicar un concepto científico a un amigo
+- id: knowledge.knowledge-practical
+  value_keys:
+  - knowledge
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn something useful for daily life
+      min: Pick a practical topic
+      mid: Learn the basics
+      max: Use it regularly
+    ru:
+      title: Узнать что-то полезное для повседневной жизни
+      min: Выбрать практическую тему
+      mid: Изучить основы
+      max: Регулярно применять
+    es:
+      title: Aprender algo útil para el día a día
+      min: Elegir un tema práctico
+      mid: Aprender lo básico
+      max: Usarlo con regularidad
+  actions:
+  - id: knowledge.knowledge-practical.pick
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: 'Pick a topic: first aid, money basics, cooking, repair'
+      ru:
+        summary: 'Выбрать тему: первая помощь, основы финансов, готовка, ремонт'
+      es:
+        summary: 'Elegir un tema: primeros auxilios, finanzas básicas, cocina, reparaciones'
+  - id: knowledge.knowledge-practical.source
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find a trusted free course or guide
+      ru:
+        summary: Найти надёжный бесплатный курс или руководство
+      es:
+        summary: Buscar un curso o guía gratuita y fiable
+  - id: knowledge.knowledge-practical.learn
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Study it weekly
+      ru:
+        summary: Изучать еженедельно
+      es:
+        summary: Estudiarlo cada semana
+  - id: knowledge.knowledge-practical.practise
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Practise what you learn
+      ru:
+        summary: Практиковать изученное
+      es:
+        summary: Practicar lo aprendido
+  - id: knowledge.knowledge-practical.use
+    target_level: max
+    i18n:
+      en:
+        summary: Use it in real life
+      ru:
+        summary: Применять в реальной жизни
+      es:
+        summary: Usarlo en la vida real
+- id: knowledge.knowledge-family
+  value_keys:
+  - knowledge
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Learn together as a family
+      min: A family quiz night
+      mid: Visit a museum together
+      max: A shared learning project
+    ru:
+      title: Учиться вместе всей семьёй
+      min: Семейная викторина
+      mid: Сходить в музей вместе
+      max: Совместный учебный проект
+    es:
+      title: Aprender juntos en familia
+      min: Una noche de preguntas en familia
+      mid: Visitar un museo juntos
+      max: Un proyecto de aprendizaje compartido
+  actions:
+  - id: knowledge.knowledge-family.quiz
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Hold a family quiz night
+      ru:
+        summary: Устроить семейную викторину
+      es:
+        summary: Organizar una noche de preguntas en familia
+  - id: knowledge.knowledge-family.questions
+    target_level: min
+    i18n:
+      en:
+        summary: Look up answers to kids' questions together
+      ru:
+        summary: Вместе искать ответы на детские вопросы
+      es:
+        summary: Buscar juntos las respuestas a las preguntas de los niños
+  - id: knowledge.knowledge-family.museum
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Visit a museum or science centre together
+      ru:
+        summary: Сходить вместе в музей или научный центр
+      es:
+        summary: Visitar juntos un museo o centro de ciencia
+  - id: knowledge.knowledge-family.documentary
+    target_level: mid
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Watch a documentary and discuss it
+      ru:
+        summary: Посмотреть документальный фильм и обсудить
+      es:
+        summary: Ver un documental y comentarlo
+  - id: knowledge.knowledge-family.project
+    target_level: max
+    i18n:
+      en:
+        summary: 'Do a learning project together: a garden, a model, a trip plan'
+      ru:
+        summary: 'Сделать вместе учебный проект: сад, модель, план поездки'
+      es:
+        summary: 'Hacer juntos un proyecto: un huerto, una maqueta, un plan de viaje'
+- id: knowledge.check-knowledge
+  value_keys:
+  - knowledge
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Check facts before believing them
+      min: Pause before sharing
+      mid: Use fact-checking sites
+      max: Help others check too
+    ru:
+      title: Проверять факты, прежде чем верить
+      min: Делать паузу перед тем, как делиться
+      mid: Пользоваться сайтами проверки фактов
+      max: Помогать проверять и другим
+    es:
+      title: Comprobar los hechos antes de creerlos
+      min: Parar antes de compartir
+      mid: Usar webs de verificación
+      max: Ayudar a otros a comprobar también
+  actions:
+  - id: knowledge.check-knowledge.pause
+    target_level: min
+    i18n:
+      en:
+        summary: Pause before sharing surprising claims
+      ru:
+        summary: Делать паузу, прежде чем делиться удивительными утверждениями
+      es:
+        summary: Parar antes de compartir afirmaciones sorprendentes
+  - id: knowledge.check-knowledge.source
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check who published it
+      ru:
+        summary: Проверить, кто опубликовал
+      es:
+        summary: Comprobar quién lo publicó
+  - id: knowledge.check-knowledge.fact-check
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Use a fact-checking site
+      ru:
+        summary: Воспользоваться сайтом проверки фактов
+      es:
+        summary: Usar una web de verificación de datos
+  - id: knowledge.check-knowledge.lateral
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Search what other sources say
+      ru:
+        summary: Поискать, что говорят другие источники
+      es:
+        summary: Buscar qué dicen otras fuentes
+  - id: knowledge.check-knowledge.help
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Kindly share a correction with a friend
+      ru:
+        summary: Мягко поделиться поправкой с другом
+      es:
+        summary: Compartir con amabilidad una corrección con un amigo

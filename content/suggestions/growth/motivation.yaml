@@ -1,5 +1,5 @@
 # Value template: Motivation (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: motivation
   category: growth
@@ -29,4 +29,748 @@ value:
       - energía
       - metas
       - entusiasmo
-goals: []
+goals:
+- id: motivation.find-why
+  value_keys:
+  - motivation
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - health
+  i18n:
+    en:
+      title: Find my deeper why
+      min: Write my reasons
+      mid: Ask 'why' five times
+      max: Keep my why visible
+    ru:
+      title: Найти глубинную мотивацию
+      min: Записать причины
+      mid: Пять раз спросить «зачем?»
+      max: Держать мотивацию на виду
+    es:
+      title: Encontrar mi porqué profundo
+      min: Escribir mis motivos
+      mid: Preguntarme «por qué» cinco veces
+      max: Tener mi porqué a la vista
+  actions:
+  - id: motivation.find-why.reasons
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write why your main goal matters
+      ru:
+        summary: Записать, почему главная цель важна
+      es:
+        summary: Escribir por qué importa tu meta principal
+  - id: motivation.find-why.who
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Name who benefits if you succeed
+      ru:
+        summary: Назвать, кому поможет ваш успех
+      es:
+        summary: Nombrar quién se beneficia si lo logras
+  - id: motivation.find-why.five-whys
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask 'why' five times to find the root
+      ru:
+        summary: Спросить «зачем?» пять раз, чтобы найти корень
+      es:
+        summary: Preguntar «por qué» cinco veces para llegar a la raíz
+  - id: motivation.find-why.image
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find an image that captures it
+      ru:
+        summary: Найти изображение, которое это отражает
+      es:
+        summary: Buscar una imagen que lo represente
+  - id: motivation.find-why.visible
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep your why where you'll see it daily
+      ru:
+        summary: Держать мотивацию на виду каждый день
+      es:
+        summary: Tener tu porqué donde lo veas a diario
+- id: motivation.small-wins
+  value_keys:
+  - motivation
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Build motivation through small wins
+      min: One tiny step daily
+      mid: Track progress
+      max: Celebrate milestones
+    ru:
+      title: Наращивать мотивацию маленькими победами
+      min: Один крошечный шаг в день
+      mid: Отслеживать прогресс
+      max: Отмечать вехи
+    es:
+      title: Aumentar la motivación con pequeños logros
+      min: Un pasito diario
+      mid: Seguir mis avances
+      max: Celebrar los hitos
+  actions:
+  - id: motivation.small-wins.tiny
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Take one tiny step towards your goal
+      ru:
+        summary: Сделать один крошечный шаг к цели
+      es:
+        summary: Dar un pasito hacia tu meta
+  - id: motivation.small-wins.two-minute
+    target_level: min
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Start with just two minutes
+      ru:
+        summary: Начать всего с двух минут
+      es:
+        summary: Empezar con solo dos minutos
+  - id: motivation.small-wins.track
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Mark progress on a visible tracker
+      ru:
+        summary: Отмечать прогресс на видном трекере
+      es:
+        summary: Marcar tus avances en un registro visible
+  - id: motivation.small-wins.review
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Look back at the week's wins
+      ru:
+        summary: Оглядываться на победы недели
+      es:
+        summary: Repasar los logros de la semana
+  - id: motivation.small-wins.celebrate
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Celebrate each milestone
+      ru:
+        summary: Отмечать каждую веху
+      es:
+        summary: Celebrar cada hito
+- id: motivation.accountability
+  value_keys:
+  - motivation
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Get an accountability partner
+      min: Find a partner
+      mid: Weekly check-ins
+      max: Hit goals together
+    ru:
+      title: Найти партнёра для взаимного контроля
+      min: Найти партнёра
+      mid: Еженедельные отчёты
+      max: Достигать целей вместе
+    es:
+      title: Buscar un compañero de responsabilidad
+      min: Encontrar un compañero
+      mid: Revisiones semanales
+      max: Lograr metas juntos
+  actions:
+  - id: motivation.accountability.find
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask a friend to be your accountability partner
+      ru:
+        summary: Попросить друга стать партнёром по взаимному контролю
+      es:
+        summary: Pedir a un amigo que sea tu compañero de responsabilidad
+  - id: motivation.accountability.goals
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Share your goals with each other
+      ru:
+        summary: Поделиться целями друг с другом
+      es:
+        summary: Compartir vuestras metas
+  - id: motivation.accountability.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check in every week
+      ru:
+        summary: Отчитываться каждую неделю
+      es:
+        summary: Hablar cada semana
+  - id: motivation.accountability.group
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join a group working on similar goals
+      ru:
+        summary: Вступить в группу с похожими целями
+      es:
+        summary: Unirte a un grupo con metas similares
+  - id: motivation.accountability.celebrate
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Celebrate goals reached together
+      ru:
+        summary: Вместе отмечать достигнутые цели
+      es:
+        summary: Celebrar juntos las metas alcanzadas
+- id: motivation.motivation-slumps
+  value_keys:
+  - motivation
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Get through motivation slumps
+      min: Notice the slump
+      mid: Lower the bar
+      max: Restart reliably
+    ru:
+      title: Переживать спады мотивации
+      min: Замечать спад
+      mid: Снизить планку
+      max: Надёжно возобновлять
+    es:
+      title: Superar las rachas de desmotivación
+      min: Notar el bajón
+      mid: Bajar el listón
+      max: Retomar siempre
+  actions:
+  - id: motivation.motivation-slumps.notice
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note when motivation drops and why
+      ru:
+        summary: Отмечать, когда и почему падает мотивация
+      es:
+        summary: Anotar cuándo baja tu motivación y por qué
+  - id: motivation.motivation-slumps.rest
+    target_level: min
+    i18n:
+      en:
+        summary: Check if you need rest instead
+      ru:
+        summary: Проверить, не нужен ли вам отдых
+      es:
+        summary: Comprobar si lo que necesitas es descansar
+  - id: motivation.motivation-slumps.minimum
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Do the smallest possible version
+      ru:
+        summary: Сделать минимально возможную версию
+      es:
+        summary: Hacer la versión más pequeña posible
+  - id: motivation.motivation-slumps.change
+    target_level: mid
+    i18n:
+      en:
+        summary: Change the place or time of your practice
+      ru:
+        summary: Сменить место или время занятий
+      es:
+        summary: Cambiar el lugar o la hora de tu práctica
+  - id: motivation.motivation-slumps.doctor
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: See a doctor if low motivation lasts weeks
+      ru:
+        summary: Обратиться к врачу, если низкая мотивация длится неделями
+      es:
+        summary: Ir al médico si la falta de motivación dura semanas
+- id: motivation.reward-system
+  value_keys:
+  - motivation
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Use healthy rewards
+      min: Pair a task with something enjoyable
+      mid: Rewards for milestones
+      max: Intrinsic enjoyment grows
+    ru:
+      title: Использовать здоровые награды
+      min: Совмещать задачу с приятным
+      mid: Награды за вехи
+      max: Внутреннее удовольствие растёт
+    es:
+      title: Usar recompensas sanas
+      min: Combinar una tarea con algo agradable
+      mid: Recompensas por hitos
+      max: Que crezca el disfrute propio
+  actions:
+  - id: motivation.reward-system.pair
+    target_level: min
+    i18n:
+      en:
+        summary: Listen to a favourite podcast only while exercising
+      ru:
+        summary: Слушать любимый подкаст только во время тренировки
+      es:
+        summary: Escuchar tu pódcast favorito solo mientras haces ejercicio
+  - id: motivation.reward-system.list
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List small healthy rewards
+      ru:
+        summary: Составить список маленьких здоровых наград
+      es:
+        summary: Hacer una lista de pequeñas recompensas sanas
+  - id: motivation.reward-system.milestone
+    target_level: mid
+    i18n:
+      en:
+        summary: Give yourself a reward at each milestone
+      ru:
+        summary: Награждать себя на каждой вехе
+      es:
+        summary: Darte una recompensa en cada hito
+  - id: motivation.reward-system.enjoy
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Notice what you enjoy about the task itself
+      ru:
+        summary: Замечать, что нравится в самой задаче
+      es:
+        summary: Notar qué disfrutas de la propia tarea
+  - id: motivation.reward-system.fade
+    target_level: max
+    i18n:
+      en:
+        summary: Gradually rely less on rewards
+      ru:
+        summary: Постепенно меньше полагаться на награды
+      es:
+        summary: Depender cada vez menos de las recompensas
+- id: motivation.motivate-others
+  value_keys:
+  - motivation
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Motivate the people around me
+      min: Notice others' effort
+      mid: Encourage specifically
+      max: Help them find their why
+    ru:
+      title: Мотивировать окружающих
+      min: Замечать усилия других
+      mid: Конкретно подбадривать
+      max: Помогать найти их мотивацию
+    es:
+      title: Motivar a quienes me rodean
+      min: Notar el esfuerzo de otros
+      mid: Animar de forma concreta
+      max: Ayudarles a encontrar su porqué
+  actions:
+  - id: motivation.motivate-others.notice
+    target_level: min
+    i18n:
+      en:
+        summary: Notice when someone is trying hard
+      ru:
+        summary: Замечать, когда кто-то очень старается
+      es:
+        summary: Notar cuando alguien se esfuerza mucho
+  - id: motivation.motivate-others.praise
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Praise effort, not only results
+      ru:
+        summary: Хвалить за старание, а не только за результат
+      es:
+        summary: Elogiar el esfuerzo, no solo los resultados
+  - id: motivation.motivate-others.encourage
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Send an encouraging message
+      ru:
+        summary: Отправить ободряющее сообщение
+      es:
+        summary: Enviar un mensaje de ánimo
+  - id: motivation.motivate-others.ask
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask what matters to them about their goal
+      ru:
+        summary: Спросить, что для них важно в их цели
+      es:
+        summary: Preguntar qué les importa de su meta
+  - id: motivation.motivate-others.support
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help someone plan their next step
+      ru:
+        summary: Помочь кому-то спланировать следующий шаг
+      es:
+        summary: Ayudar a alguien a planificar su siguiente paso
+- id: motivation.morning-motivation
+  value_keys:
+  - motivation
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Start the day motivated
+      min: A calm wake-up
+      mid: A short morning routine
+      max: One win before 9am
+    ru:
+      title: Начинать день с мотивацией
+      min: Спокойное пробуждение
+      mid: Короткий утренний ритуал
+      max: Одна победа до 9 утра
+    es:
+      title: Empezar el día motivado
+      min: Un despertar tranquilo
+      mid: Una rutina matinal breve
+      max: Un logro antes de las 9
+  actions:
+  - id: motivation.morning-motivation.no-phone
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Avoid your phone for the first 20 minutes
+      ru:
+        summary: Не брать телефон первые 20 минут
+      es:
+        summary: Evitar el móvil los primeros 20 minutos
+  - id: motivation.morning-motivation.light
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Get daylight early in the day
+      ru:
+        summary: Выходить на дневной свет утром
+      es:
+        summary: Tomar luz natural temprano
+  - id: motivation.morning-motivation.routine
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'Do a short routine: stretch, water, plan'
+      ru:
+        summary: 'Делать короткий ритуал: разминка, вода, план'
+      es:
+        summary: 'Hacer una rutina breve: estirar, agua, planificar'
+  - id: motivation.morning-motivation.win
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Do one meaningful task before 9am
+      ru:
+        summary: Выполнять одно важное дело до 9 утра
+      es:
+        summary: Hacer una tarea importante antes de las 9
+  - id: motivation.morning-motivation.sleep
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Go to bed on time to support mornings
+      ru:
+        summary: Ложиться вовремя, чтобы утро удавалось
+      es:
+        summary: Acostarte a tu hora para que las mañanas vayan bien
+- id: motivation.motivation-environment
+  value_keys:
+  - motivation
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Design my surroundings for motivation
+      min: Make good habits easy
+      mid: Remove friction
+      max: Surroundings that pull me forward
+    ru:
+      title: Обустроить окружение для мотивации
+      min: Сделать хорошие привычки лёгкими
+      mid: Убрать препятствия
+      max: Окружение, которое тянет вперёд
+    es:
+      title: Diseñar mi entorno para motivarme
+      min: Hacer fáciles los buenos hábitos
+      mid: Quitar fricciones
+      max: Un entorno que me impulse
+  actions:
+  - id: motivation.motivation-environment.visible
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Put tools for your goal where you'll see them
+      ru:
+        summary: Положить нужное для цели на видное место
+      es:
+        summary: Poner lo necesario para tu meta a la vista
+  - id: motivation.motivation-environment.prepare
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Prepare tomorrow's gear tonight
+      ru:
+        summary: Готовить всё нужное с вечера
+      es:
+        summary: Preparar esta noche lo de mañana
+  - id: motivation.motivation-environment.friction
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Remove one obstacle to a good habit
+      ru:
+        summary: Убрать одно препятствие для хорошей привычки
+      es:
+        summary: Quitar un obstáculo a un buen hábito
+  - id: motivation.motivation-environment.people
+    target_level: mid
+    i18n:
+      en:
+        summary: Spend time with motivated people
+      ru:
+        summary: Проводить время с мотивированными людьми
+      es:
+        summary: Pasar tiempo con gente motivada
+  - id: motivation.motivation-environment.space
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Create a space dedicated to your goal
+      ru:
+        summary: Создать место, посвящённое вашей цели
+      es:
+        summary: Crear un espacio dedicado a tu meta
+- id: motivation.motivation-progress
+  value_keys:
+  - motivation
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: See how far I've come
+      min: Record a starting point
+      mid: Monthly comparison
+      max: Yearly progress review
+    ru:
+      title: Видеть, какой путь пройден
+      min: Зафиксировать отправную точку
+      mid: Ежемесячное сравнение
+      max: Ежегодный обзор прогресса
+    es:
+      title: Ver cuánto he avanzado
+      min: Anotar mi punto de partida
+      mid: Comparación mensual
+      max: Revisión anual de avances
+  actions:
+  - id: motivation.motivation-progress.start
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Record where you're starting from
+      ru:
+        summary: Записать, откуда начинаете
+      es:
+        summary: Anotar desde dónde empiezas
+  - id: motivation.motivation-progress.photos
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Take a photo or note as a baseline
+      ru:
+        summary: Сделать фото или заметку как отправную точку
+      es:
+        summary: Hacer una foto o nota como punto de partida
+  - id: motivation.motivation-progress.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Compare progress monthly
+      ru:
+        summary: Сравнивать прогресс ежемесячно
+      es:
+        summary: Comparar tus avances cada mes
+  - id: motivation.motivation-progress.share
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share your progress with a friend
+      ru:
+        summary: Поделиться прогрессом с другом
+      es:
+        summary: Compartir tus avances con un amigo
+  - id: motivation.motivation-progress.yearly
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Review the year's progress
+      ru:
+        summary: Подвести итоги прогресса за год
+      es:
+        summary: Repasar los avances del año
+- id: motivation.purposeful-work
+  value_keys:
+  - motivation
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Connect my work to a purpose
+      min: See who benefits
+      mid: Talk to those people
+      max: Shape my role towards purpose
+    ru:
+      title: Связать работу со смыслом
+      min: Увидеть, кому это помогает
+      mid: Поговорить с этими людьми
+      max: Сместить роль в сторону смысла
+    es:
+      title: Conectar mi trabajo con un propósito
+      min: Ver quién se beneficia
+      mid: Hablar con esas personas
+      max: Orientar mi puesto hacia un propósito
+  actions:
+  - id: motivation.purposeful-work.benefit
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write who benefits from your work
+      ru:
+        summary: Записать, кому помогает ваша работа
+      es:
+        summary: Escribir quién se beneficia de tu trabajo
+  - id: motivation.purposeful-work.story
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Collect a story of your work helping someone
+      ru:
+        summary: Собрать историю о том, как ваша работа помогла кому-то
+      es:
+        summary: Reunir una historia de tu trabajo ayudando a alguien
+  - id: motivation.purposeful-work.meet
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Meet or hear from the people you serve
+      ru:
+        summary: Встретиться с теми, кому служите, или услышать их
+      es:
+        summary: Conocer o escuchar a las personas a las que sirves
+  - id: motivation.purposeful-work.craft
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find one way to add more meaning to your tasks
+      ru:
+        summary: Найти способ добавить больше смысла в задачи
+      es:
+        summary: Encontrar una forma de dar más sentido a tus tareas
+  - id: motivation.purposeful-work.shape
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Discuss shaping your role with your manager
+      ru:
+        summary: Обсудить с руководителем изменение роли
+      es:
+        summary: Hablar con tu responsable sobre ajustar tu puesto

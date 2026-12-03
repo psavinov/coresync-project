@@ -1,5 +1,5 @@
 # Value template: Integrity (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: integrity
   category: growth
@@ -30,4 +30,729 @@ value:
       - rectitud
       - ética
       - coherencia
-goals: []
+goals:
+- id: integrity.walk-the-talk
+  value_keys:
+  - integrity
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Do what I say I'll do
+      min: Track promises
+      mid: Keep every small promise
+      max: Known for my word
+    ru:
+      title: Делать то, что говорю
+      min: Отслеживать обещания
+      mid: Выполнять каждое маленькое обещание
+      max: Славиться верностью слову
+    es:
+      title: Hacer lo que digo
+      min: Registrar mis promesas
+      mid: Cumplir cada pequeña promesa
+      max: Ser conocido por cumplir mi palabra
+  actions:
+  - id: integrity.walk-the-talk.track
+    target_level: min
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note each promise you make
+      ru:
+        summary: Записывать каждое обещание
+      es:
+        summary: Anotar cada promesa que haces
+  - id: integrity.walk-the-talk.careful
+    target_level: min
+    i18n:
+      en:
+        summary: Only promise what you can deliver
+      ru:
+        summary: Обещать только выполнимое
+      es:
+        summary: Prometer solo lo que puedas cumplir
+  - id: integrity.walk-the-talk.small
+    target_level: mid
+    i18n:
+      en:
+        summary: Keep small promises like calling back
+      ru:
+        summary: Выполнять мелкие обещания, например перезвонить
+      es:
+        summary: Cumplir las pequeñas promesas, como devolver una llamada
+  - id: integrity.walk-the-talk.renegotiate
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell people early if plans change
+      ru:
+        summary: Заранее предупреждать, если планы меняются
+      es:
+        summary: Avisar pronto si cambian los planes
+  - id: integrity.walk-the-talk.review
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: 'Review the week: did your actions match your words?'
+      ru:
+        summary: 'Подвести итоги недели: совпадали ли дела со словами?'
+      es:
+        summary: 'Revisar la semana: ¿coincidieron tus actos con tus palabras?'
+- id: integrity.honest-always
+  value_keys:
+  - integrity
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Be honest in small things too
+      min: Notice small lies
+      mid: A week of full honesty
+      max: Honest by habit
+    ru:
+      title: Быть честным и в мелочах
+      min: Замечать мелкую ложь
+      mid: Неделя полной честности
+      max: Честность как привычка
+    es:
+      title: Ser sincero también en lo pequeño
+      min: Notar las pequeñas mentiras
+      mid: Una semana de total sinceridad
+      max: Sincero por costumbre
+  actions:
+  - id: integrity.honest-always.notice
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note small untruths you tell
+      ru:
+        summary: Отмечать мелкие неправды
+      es:
+        summary: Anotar las pequeñas mentiras que dices
+  - id: integrity.honest-always.excuses
+    target_level: min
+    i18n:
+      en:
+        summary: Give real reasons instead of excuses
+      ru:
+        summary: Называть настоящие причины вместо оправданий
+      es:
+        summary: Dar motivos reales en vez de excusas
+  - id: integrity.honest-always.week
+    target_level: mid
+    i18n:
+      en:
+        summary: Go a week without any lies
+      ru:
+        summary: Прожить неделю без лжи
+      es:
+        summary: Pasar una semana sin mentir
+  - id: integrity.honest-always.change
+    target_level: mid
+    i18n:
+      en:
+        summary: Point out when you're given too much change
+      ru:
+        summary: Сообщать, когда дали лишнюю сдачу
+      es:
+        summary: Avisar cuando te den cambio de más
+  - id: integrity.honest-always.habit
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect on your honesty each month
+      ru:
+        summary: Ежемесячно размышлять о своей честности
+      es:
+        summary: Reflexionar sobre tu sinceridad cada mes
+- id: integrity.integrity-work
+  value_keys:
+  - integrity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Act with integrity at work
+      min: Report honestly
+      mid: Raise concerns
+      max: Stand firm when pressured
+    ru:
+      title: Поступать честно на работе
+      min: Честно отчитываться
+      mid: Высказывать опасения
+      max: Стоять на своём под давлением
+    es:
+      title: Actuar con integridad en el trabajo
+      min: Informar con honestidad
+      mid: Plantear preocupaciones
+      max: Mantenerme firme bajo presión
+  actions:
+  - id: integrity.integrity-work.report
+    target_level: min
+    i18n:
+      en:
+        summary: Report results accurately, good and bad
+      ru:
+        summary: Точно сообщать результаты, хорошие и плохие
+      es:
+        summary: Informar los resultados con exactitud, buenos y malos
+  - id: integrity.integrity-work.hours
+    target_level: min
+    i18n:
+      en:
+        summary: Record your time and expenses honestly
+      ru:
+        summary: Честно учитывать время и расходы
+      es:
+        summary: Registrar tu tiempo y gastos con honestidad
+  - id: integrity.integrity-work.concern
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Raise a concern through the right channel
+      ru:
+        summary: Поднять вопрос по правильному каналу
+      es:
+        summary: Plantear una preocupación por el cauce adecuado
+  - id: integrity.integrity-work.policy
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Know your organisation's whistleblowing policy
+      ru:
+        summary: Знать политику организации о сообщениях о нарушениях
+      es:
+        summary: Conocer la política de denuncias de tu organización
+  - id: integrity.integrity-work.firm
+    target_level: max
+    i18n:
+      en:
+        summary: Refuse to cut corners when asked
+      ru:
+        summary: Отказываться халтурить, когда просят
+      es:
+        summary: Negarte a hacer trampas cuando te lo pidan
+- id: integrity.consistent-self
+  value_keys:
+  - integrity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Be the same person everywhere
+      min: Notice differences
+      mid: Same values at home and work
+      max: Consistent when unobserved
+    ru:
+      title: Быть одинаковым везде
+      min: Замечать различия
+      mid: Одни ценности дома и на работе
+      max: Последовательность, даже когда никто не видит
+    es:
+      title: Ser la misma persona en todas partes
+      min: Notar las diferencias
+      mid: Los mismos valores en casa y en el trabajo
+      max: Coherente aunque nadie mire
+  actions:
+  - id: integrity.consistent-self.notice
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Note how you act differently in different groups
+      ru:
+        summary: Отметить, как ведёте себя по-разному в разных группах
+      es:
+        summary: Anotar cómo actúas distinto en distintos grupos
+  - id: integrity.consistent-self.choose
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose which version reflects your values
+      ru:
+        summary: Выбрать версию, отражающую ваши ценности
+      es:
+        summary: Elegir qué versión refleja tus valores
+  - id: integrity.consistent-self.same
+    target_level: mid
+    i18n:
+      en:
+        summary: Act on the same values at home and work
+      ru:
+        summary: Поступать по тем же ценностям дома и на работе
+      es:
+        summary: Actuar con los mismos valores en casa y en el trabajo
+  - id: integrity.consistent-self.unobserved
+    target_level: mid
+    i18n:
+      en:
+        summary: Do the right thing when no one's watching
+      ru:
+        summary: Поступать правильно, когда никто не видит
+      es:
+        summary: Hacer lo correcto cuando nadie mira
+  - id: integrity.consistent-self.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review where you were inconsistent
+      ru:
+        summary: Подумать, где были непоследовательны
+      es:
+        summary: Revisar dónde fuiste incoherente
+- id: integrity.integrity-money
+  value_keys:
+  - integrity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Handle money with integrity
+      min: Pay debts on time
+      mid: Honest taxes
+      max: Fair in all dealings
+    ru:
+      title: Честно обращаться с деньгами
+      min: Вовремя возвращать долги
+      mid: Честные налоги
+      max: Честность во всех сделках
+    es:
+      title: Manejar el dinero con integridad
+      min: Pagar las deudas a tiempo
+      mid: Impuestos honestos
+      max: Justo en todos los tratos
+  actions:
+  - id: integrity.integrity-money.debts
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List any money you owe people and repay it
+      ru:
+        summary: Перечислить долги людям и вернуть их
+      es:
+        summary: Anotar el dinero que debes a otros y devolverlo
+  - id: integrity.integrity-money.split
+    target_level: min
+    i18n:
+      en:
+        summary: Pay your fair share when splitting bills
+      ru:
+        summary: Платить свою честную долю при разделе счёта
+      es:
+        summary: Pagar tu parte justa al dividir la cuenta
+  - id: integrity.integrity-money.taxes
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: File taxes accurately and on time
+      ru:
+        summary: Подавать налоговые декларации точно и вовремя
+      es:
+        summary: Presentar los impuestos con exactitud y a tiempo
+  - id: integrity.integrity-money.advice
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Use official guidance or a qualified adviser if unsure
+      ru:
+        summary: Пользоваться официальными разъяснениями или квалифицированным консультантом при сомнениях
+      es:
+        summary: Usar la información oficial o un asesor cualificado si tienes dudas
+  - id: integrity.integrity-money.fair
+    target_level: max
+    i18n:
+      en:
+        summary: Return items or money given by mistake
+      ru:
+        summary: Возвращать вещи или деньги, отданные по ошибке
+      es:
+        summary: Devolver cosas o dinero que te dieron por error
+- id: integrity.integrity-relationships
+  value_keys:
+  - integrity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Be trustworthy in relationships
+      min: Keep confidences
+      mid: No gossip
+      max: Loyal and honest
+    ru:
+      title: Быть надёжным в отношениях
+      min: Хранить секреты
+      mid: Без сплетен
+      max: Верен и честен
+    es:
+      title: Ser de confianza en mis relaciones
+      min: Guardar confidencias
+      mid: Sin chismes
+      max: Leal y sincero
+  actions:
+  - id: integrity.integrity-relationships.secrets
+    target_level: min
+    i18n:
+      en:
+        summary: Keep what people tell you private
+      ru:
+        summary: Хранить в тайне то, что вам рассказывают
+      es:
+        summary: Guardar en privado lo que te cuentan
+  - id: integrity.integrity-relationships.no-gossip
+    target_level: min
+    i18n:
+      en:
+        summary: Change the subject when gossip starts
+      ru:
+        summary: Менять тему, когда начинаются сплетни
+      es:
+        summary: Cambiar de tema cuando empiece el chisme
+  - id: integrity.integrity-relationships.direct
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Raise issues with people directly
+      ru:
+        summary: Обсуждать проблемы с людьми напрямую
+      es:
+        summary: Plantear los problemas directamente a la persona
+  - id: integrity.integrity-relationships.defend
+    target_level: mid
+    i18n:
+      en:
+        summary: Defend people who aren't present
+      ru:
+        summary: Заступаться за отсутствующих
+      es:
+        summary: Defender a quien no está presente
+  - id: integrity.integrity-relationships.honest
+    target_level: max
+    i18n:
+      en:
+        summary: Tell a friend a kind but hard truth
+      ru:
+        summary: Сказать другу мягкую, но неприятную правду
+      es:
+        summary: Decirle a un amigo una verdad amable pero difícil
+- id: integrity.integrity-values
+  value_keys:
+  - integrity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Clarify the values I won't compromise
+      min: List them
+      mid: Test them against real choices
+      max: Live by them consistently
+    ru:
+      title: Определить ценности, которыми не поступлюсь
+      min: Перечислить их
+      mid: Проверить на реальных выборах
+      max: Последовательно жить по ним
+    es:
+      title: Aclarar los valores que no negociaré
+      min: Hacer una lista
+      mid: Ponerlos a prueba con decisiones reales
+      max: Vivir de acuerdo con ellos siempre
+  actions:
+  - id: integrity.integrity-values.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List three values you won't compromise
+      ru:
+        summary: Перечислить три ценности, которыми не поступитесь
+      es:
+        summary: Anotar tres valores que no negociarás
+  - id: integrity.integrity-values.why
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write why each matters
+      ru:
+        summary: Записать, почему каждая важна
+      es:
+        summary: Escribir por qué importa cada uno
+  - id: integrity.integrity-values.test
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Recall a time you were tested on one
+      ru:
+        summary: Вспомнить случай, когда одну из них испытывали
+      es:
+        summary: Recordar una vez en que uno de ellos se puso a prueba
+  - id: integrity.integrity-values.plan
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Decide in advance how you'd act next time
+      ru:
+        summary: Заранее решить, как поступите в следующий раз
+      es:
+        summary: Decidir de antemano cómo actuarías la próxima vez
+  - id: integrity.integrity-values.live
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review how well you lived by them
+      ru:
+        summary: Подводить итоги, насколько жили по ним
+      es:
+        summary: Revisar cómo viviste de acuerdo con ellos
+- id: integrity.integrity-online
+  value_keys:
+  - integrity
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Act with integrity online
+      min: Share only what I've checked
+      mid: Credit sources
+      max: Online and offline match
+    ru:
+      title: Поступать честно в интернете
+      min: Делиться только проверенным
+      mid: Указывать источники
+      max: Совпадение онлайн и офлайн
+    es:
+      title: Actuar con integridad en internet
+      min: Compartir solo lo que he comprobado
+      mid: Citar las fuentes
+      max: Que coincida mi yo en línea y fuera de ella
+  actions:
+  - id: integrity.integrity-online.check
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check facts before sharing
+      ru:
+        summary: Проверять факты перед публикацией
+      es:
+        summary: Comprobar los hechos antes de compartir
+  - id: integrity.integrity-online.correct
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Correct or delete posts that turn out false
+      ru:
+        summary: Исправлять или удалять оказавшиеся ложными публикации
+      es:
+        summary: Corregir o borrar publicaciones que resulten falsas
+  - id: integrity.integrity-online.credit
+    target_level: mid
+    i18n:
+      en:
+        summary: Credit the original creator
+      ru:
+        summary: Указывать автора оригинала
+      es:
+        summary: Citar al autor original
+  - id: integrity.integrity-online.reviews
+    target_level: mid
+    i18n:
+      en:
+        summary: Write only honest reviews
+      ru:
+        summary: Писать только честные отзывы
+      es:
+        summary: Escribir solo reseñas sinceras
+  - id: integrity.integrity-online.same
+    target_level: max
+    i18n:
+      en:
+        summary: Say nothing online you wouldn't say in person
+      ru:
+        summary: Не писать в сети того, чего не сказали бы лично
+      es:
+        summary: No decir nada en internet que no dirías en persona
+- id: integrity.repair-integrity
+  value_keys:
+  - integrity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Make amends when I fall short
+      min: Acknowledge it
+      mid: Apologise sincerely
+      max: Change the behaviour
+    ru:
+      title: Заглаживать вину, когда не дотягиваю
+      min: Признать
+      mid: Искренне извиниться
+      max: Изменить поведение
+    es:
+      title: Reparar cuando no estoy a la altura
+      min: Reconocerlo
+      mid: Pedir perdón con sinceridad
+      max: Cambiar la conducta
+  actions:
+  - id: integrity.repair-integrity.acknowledge
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Name where you fell short
+      ru:
+        summary: Назвать, в чём не дотянули
+      es:
+        summary: Nombrar en qué fallaste
+  - id: integrity.repair-integrity.impact
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Think about how it affected others
+      ru:
+        summary: Подумать, как это повлияло на других
+      es:
+        summary: Pensar en cómo afectó a otros
+  - id: integrity.repair-integrity.apologise
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Apologise sincerely to those affected
+      ru:
+        summary: Искренне извиниться перед затронутыми
+      es:
+        summary: Pedir perdón con sinceridad a los afectados
+  - id: integrity.repair-integrity.repair
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do something to repair the harm
+      ru:
+        summary: Сделать что-то, чтобы исправить вред
+      es:
+        summary: Hacer algo para reparar el daño
+  - id: integrity.repair-integrity.change
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Plan how to act differently next time
+      ru:
+        summary: Спланировать, как поступить иначе в следующий раз
+      es:
+        summary: Planear cómo actuar distinto la próxima vez
+- id: integrity.integrity-role-model
+  value_keys:
+  - integrity
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Be a role model of integrity
+      min: Notice who watches me
+      mid: Explain my choices
+      max: Others follow the example
+    ru:
+      title: Быть примером честности
+      min: Замечать, кто на меня смотрит
+      mid: Объяснять свои выборы
+      max: Другие следуют примеру
+    es:
+      title: Ser un ejemplo de integridad
+      min: Notar quién me observa
+      mid: Explicar mis decisiones
+      max: Que otros sigan el ejemplo
+  actions:
+  - id: integrity.integrity-role-model.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note who might learn from how you act
+      ru:
+        summary: Отметить, кто может учиться на ваших поступках
+      es:
+        summary: Anotar quién podría aprender de cómo actúas
+  - id: integrity.integrity-role-model.kids
+    target_level: min
+    i18n:
+      en:
+        summary: Keep promises to children
+      ru:
+        summary: Выполнять обещания детям
+      es:
+        summary: Cumplir las promesas a los niños
+  - id: integrity.integrity-role-model.explain
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Explain why you chose the honest option
+      ru:
+        summary: Объяснить, почему выбрали честный вариант
+      es:
+        summary: Explicar por qué elegiste la opción honesta
+  - id: integrity.integrity-role-model.story
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share a story about integrity
+      ru:
+        summary: Рассказать историю о честности
+      es:
+        summary: Contar una historia sobre la integridad
+  - id: integrity.integrity-role-model.praise
+    target_level: max
+    i18n:
+      en:
+        summary: Praise integrity when you see it
+      ru:
+        summary: Хвалить честность, когда видите её
+      es:
+        summary: Elogiar la integridad cuando la veas

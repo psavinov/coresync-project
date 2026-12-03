@@ -1,5 +1,5 @@
 # Value template: Humility (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: humility
   category: growth
@@ -30,4 +30,737 @@ value:
       - autoconocimiento
       - sencillez
       - naturalidad
-goals: []
+goals:
+- id: humility.admit-mistakes
+  value_keys:
+  - humility
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Admit mistakes openly
+      min: Admit one a week
+      mid: Apologise without excuses
+      max: Model it for others
+    ru:
+      title: Открыто признавать ошибки
+      min: Признавать одну в неделю
+      mid: Извиняться без оправданий
+      max: Подавать в этом пример
+    es:
+      title: Admitir los errores abiertamente
+      min: Admitir uno a la semana
+      mid: Pedir perdón sin excusas
+      max: Dar ejemplo a los demás
+  actions:
+  - id: humility.admit-mistakes.admit
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Admit one mistake out loud
+      ru:
+        summary: Признать одну ошибку вслух
+      es:
+        summary: Admitir un error en voz alta
+  - id: humility.admit-mistakes.wrong
+    target_level: min
+    i18n:
+      en:
+        summary: Say 'I was wrong' when you were
+      ru:
+        summary: Говорить «я был неправ», когда это так
+      es:
+        summary: Decir «me equivoqué» cuando así sea
+  - id: humility.admit-mistakes.apologise
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Apologise without adding 'but'
+      ru:
+        summary: Извиняться без «но»
+      es:
+        summary: Pedir perdón sin añadir «pero»
+  - id: humility.admit-mistakes.fix
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Put the mistake right
+      ru:
+        summary: Исправить ошибку
+      es:
+        summary: Corregir el error
+  - id: humility.admit-mistakes.model
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share a mistake and lesson with your team
+      ru:
+        summary: Рассказать команде об ошибке и уроке
+      es:
+        summary: Compartir con tu equipo un error y su lección
+- id: humility.learn-from-everyone
+  value_keys:
+  - humility
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Learn from everyone I meet
+      min: Ask one curious question a day
+      mid: Learn from people younger than me
+      max: Seek out people who disagree
+    ru:
+      title: Учиться у каждого встречного
+      min: Задавать один любопытный вопрос в день
+      mid: Учиться у тех, кто младше
+      max: Искать тех, кто не согласен
+    es:
+      title: Aprender de todas las personas que conozco
+      min: Hacer una pregunta curiosa al día
+      mid: Aprender de personas más jóvenes
+      max: Buscar a quienes discrepan
+  actions:
+  - id: humility.learn-from-everyone.ask
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Ask someone about something they know well
+      ru:
+        summary: Расспросить кого-то о том, в чём он разбирается
+      es:
+        summary: Preguntar a alguien sobre algo que conoce bien
+  - id: humility.learn-from-everyone.note
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note one thing you learned from someone
+      ru:
+        summary: Записать, чему научились у кого-то
+      es:
+        summary: Anotar algo que aprendiste de alguien
+  - id: humility.learn-from-everyone.younger
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask a younger person to teach you something
+      ru:
+        summary: Попросить младшего чему-то вас научить
+      es:
+        summary: Pedir a alguien más joven que te enseñe algo
+  - id: humility.learn-from-everyone.reverse
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a reverse mentor at work
+      ru:
+        summary: Найти обратного наставника на работе
+      es:
+        summary: Buscar un mentor inverso en el trabajo
+  - id: humility.learn-from-everyone.disagree
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Have coffee with someone who sees things differently
+      ru:
+        summary: Выпить кофе с тем, кто смотрит иначе
+      es:
+        summary: Tomar un café con alguien que ve las cosas de otra manera
+- id: humility.accept-feedback
+  value_keys:
+  - humility
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Take feedback without getting defensive
+      min: Say thank you first
+      mid: Ask for feedback monthly
+      max: Act on what I hear
+    ru:
+      title: Принимать отзывы, не защищаясь
+      min: Сначала говорить спасибо
+      mid: Просить отзыв ежемесячно
+      max: Действовать по услышанному
+    es:
+      title: Aceptar opiniones sin ponerme a la defensiva
+      min: Dar las gracias primero
+      mid: Pedir opinión cada mes
+      max: Actuar según lo que escucho
+  actions:
+  - id: humility.accept-feedback.thanks
+    target_level: min
+    i18n:
+      en:
+        summary: Respond to feedback with 'thank you'
+      ru:
+        summary: Отвечать на отзыв «спасибо»
+      es:
+        summary: Responder a las opiniones con un «gracias»
+  - id: humility.accept-feedback.pause
+    target_level: min
+    i18n:
+      en:
+        summary: Pause before explaining yourself
+      ru:
+        summary: Делать паузу, прежде чем объясняться
+      es:
+        summary: Hacer una pausa antes de justificarte
+  - id: humility.accept-feedback.ask
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask someone what you could improve
+      ru:
+        summary: Спросить кого-то, что можно улучшить
+      es:
+        summary: Preguntar a alguien qué podrías mejorar
+  - id: humility.accept-feedback.clarify
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask for an example to understand
+      ru:
+        summary: Попросить пример, чтобы понять
+      es:
+        summary: Pedir un ejemplo para entender
+  - id: humility.accept-feedback.act
+    target_level: max
+    i18n:
+      en:
+        summary: Change one thing based on feedback
+      ru:
+        summary: Изменить одно по итогам отзыва
+      es:
+        summary: Cambiar algo según una opinión
+- id: humility.share-credit
+  value_keys:
+  - humility
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Share credit generously
+      min: Name helpers
+      mid: Highlight others' work
+      max: Step back so others shine
+    ru:
+      title: Щедро делиться заслугами
+      min: Называть помощников
+      mid: Выделять работу других
+      max: Отходить в сторону, чтобы другие сияли
+    es:
+      title: Compartir el mérito con generosidad
+      min: Nombrar a quienes ayudaron
+      mid: Destacar el trabajo de otros
+      max: Apartarme para que otros brillen
+  actions:
+  - id: humility.share-credit.name
+    target_level: min
+    i18n:
+      en:
+        summary: Name everyone who helped when you share results
+      ru:
+        summary: Называть всех помощников, представляя результаты
+      es:
+        summary: Nombrar a todos los que ayudaron al compartir resultados
+  - id: humility.share-credit.thank
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Thank people specifically
+      ru:
+        summary: Благодарить людей конкретно
+      es:
+        summary: Agradecer a la gente de forma concreta
+  - id: humility.share-credit.highlight
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Point out a colleague's contribution in a meeting
+      ru:
+        summary: Отметить вклад коллеги на встрече
+      es:
+        summary: Destacar la aportación de un compañero en una reunión
+  - id: humility.share-credit.manager
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell someone's manager about their good work
+      ru:
+        summary: Рассказать руководителю человека о его хорошей работе
+      es:
+        summary: Contar al responsable de alguien su buen trabajo
+  - id: humility.share-credit.step-back
+    target_level: max
+    i18n:
+      en:
+        summary: Let someone else present your joint work
+      ru:
+        summary: Дать другому представить общую работу
+      es:
+        summary: Dejar que otro presente vuestro trabajo conjunto
+- id: humility.beginner-mind
+  value_keys:
+  - humility
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Approach things with a beginner's mind
+      min: Learn something totally new
+      mid: Be a beginner in a class
+      max: Question what I think I know
+    ru:
+      title: Подходить к делам с умом новичка
+      min: Изучить что-то совершенно новое
+      mid: Быть новичком на занятиях
+      max: Подвергать сомнению то, что знаю
+    es:
+      title: Abordar las cosas con mente de principiante
+      min: Aprender algo totalmente nuevo
+      mid: Ser principiante en una clase
+      max: Cuestionar lo que creo saber
+  actions:
+  - id: humility.beginner-mind.new
+    target_level: min
+    i18n:
+      en:
+        summary: Pick a skill where you're a complete beginner
+      ru:
+        summary: Выбрать навык, где вы полный новичок
+      es:
+        summary: Elegir una habilidad en la que seas principiante total
+  - id: humility.beginner-mind.class
+    target_level: min
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a beginner's class
+      ru:
+        summary: Записаться на занятие для начинающих
+      es:
+        summary: Apuntarte a una clase para principiantes
+  - id: humility.beginner-mind.questions
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask basic questions without embarrassment
+      ru:
+        summary: Задавать базовые вопросы без смущения
+      es:
+        summary: Hacer preguntas básicas sin vergüenza
+  - id: humility.beginner-mind.expert
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Revisit a topic you know well as if new
+      ru:
+        summary: Пересмотреть хорошо знакомую тему как новую
+      es:
+        summary: Repasar un tema que conoces bien como si fuera nuevo
+  - id: humility.beginner-mind.assumptions
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List three things you're sure of and check them
+      ru:
+        summary: Перечислить три вещи, в которых уверены, и проверить
+      es:
+        summary: Anotar tres cosas de las que estás seguro y comprobarlas
+- id: humility.serve-quietly
+  value_keys:
+  - humility
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Help without needing recognition
+      min: One anonymous act
+      mid: Do unseen tasks
+      max: Quiet help is a habit
+    ru:
+      title: Помогать, не нуждаясь в признании
+      min: Одно анонимное дело
+      mid: Выполнять незаметные дела
+      max: Тихая помощь вошла в привычку
+    es:
+      title: Ayudar sin necesitar reconocimiento
+      min: Un acto anónimo
+      mid: Hacer tareas invisibles
+      max: Que la ayuda discreta sea un hábito
+  actions:
+  - id: humility.serve-quietly.anonymous
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Do one helpful thing anonymously
+      ru:
+        summary: Сделать одно полезное дело анонимно
+      es:
+        summary: Hacer algo útil de forma anónima
+  - id: humility.serve-quietly.no-mention
+    target_level: min
+    i18n:
+      en:
+        summary: Help without mentioning it later
+      ru:
+        summary: Помочь и не упоминать об этом
+      es:
+        summary: Ayudar sin mencionarlo después
+  - id: humility.serve-quietly.unseen
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Do an unseen task at home or work
+      ru:
+        summary: Выполнить незаметное дело дома или на работе
+      es:
+        summary: Hacer una tarea invisible en casa o en el trabajo
+  - id: humility.serve-quietly.clean
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tidy a shared space without being asked
+      ru:
+        summary: Убрать общее пространство без просьбы
+      es:
+        summary: Ordenar un espacio compartido sin que te lo pidan
+  - id: humility.serve-quietly.habit
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Make one quiet act of help weekly
+      ru:
+        summary: Совершать одно тихое доброе дело каждую неделю
+      es:
+        summary: Hacer un acto de ayuda discreto cada semana
+- id: humility.listen-more
+  value_keys:
+  - humility
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Listen more than I speak
+      min: Notice how much I talk
+      mid: Ask before telling
+      max: Others speak more around me
+    ru:
+      title: Слушать больше, чем говорить
+      min: Замечать, сколько говорю
+      mid: Спрашивать, прежде чем рассказывать
+      max: Рядом со мной другие говорят больше
+    es:
+      title: Escuchar más de lo que hablo
+      min: Notar cuánto hablo
+      mid: Preguntar antes de contar
+      max: Que otros hablen más a mi lado
+  actions:
+  - id: humility.listen-more.notice
+    target_level: min
+    i18n:
+      en:
+        summary: Notice your share of a conversation
+      ru:
+        summary: Замечать свою долю в разговоре
+      es:
+        summary: Notar cuánto ocupas en una conversación
+  - id: humility.listen-more.count
+    target_level: min
+    i18n:
+      en:
+        summary: Wait three seconds after someone finishes
+      ru:
+        summary: Подождать три секунды после того, как собеседник закончил
+      es:
+        summary: Esperar tres segundos cuando alguien termina
+  - id: humility.listen-more.ask
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask a question before sharing your view
+      ru:
+        summary: Задать вопрос, прежде чем высказаться
+      es:
+        summary: Hacer una pregunta antes de dar tu opinión
+  - id: humility.listen-more.last
+    target_level: mid
+    i18n:
+      en:
+        summary: Speak last in meetings you lead
+      ru:
+        summary: Высказываться последним на встречах, которые ведёте
+      es:
+        summary: Hablar el último en las reuniones que diriges
+  - id: humility.listen-more.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Reflect on who did most of the talking
+      ru:
+        summary: Подумать, кто говорил больше всех
+      es:
+        summary: Reflexionar sobre quién habló más
+- id: humility.humble-success
+  value_keys:
+  - humility
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Stay grounded after success
+      min: Thank those who helped
+      mid: Note the role of luck
+      max: Help others succeed
+    ru:
+      title: Сохранять скромность после успеха
+      min: Благодарить помогавших
+      mid: Отмечать роль везения
+      max: Помогать другим добиваться успеха
+    es:
+      title: Mantener los pies en la tierra tras el éxito
+      min: Agradecer a quienes ayudaron
+      mid: Reconocer el papel de la suerte
+      max: Ayudar a otros a triunfar
+  actions:
+  - id: humility.humble-success.thank
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Thank everyone who helped after a success
+      ru:
+        summary: Поблагодарить всех помогавших после успеха
+      es:
+        summary: Agradecer a todos los que ayudaron tras un éxito
+  - id: humility.humble-success.luck
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write what luck or help played a part
+      ru:
+        summary: Записать, какую роль сыграли удача или помощь
+      es:
+        summary: Escribir qué papel jugaron la suerte o la ayuda
+  - id: humility.humble-success.same
+    target_level: mid
+    i18n:
+      en:
+        summary: Treat everyone the same after a promotion or win
+      ru:
+        summary: Относиться ко всем одинаково после повышения или победы
+      es:
+        summary: Tratar a todos igual tras un ascenso o un logro
+  - id: humility.humble-success.mentor
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Mentor someone earlier on the path
+      ru:
+        summary: Наставлять того, кто в начале пути
+      es:
+        summary: Ser mentor de alguien que empieza
+  - id: humility.humble-success.open-doors
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Open a door for someone else
+      ru:
+        summary: Открыть дверь для кого-то другого
+      es:
+        summary: Abrir una puerta a otra persona
+- id: humility.humble-curiosity
+  value_keys:
+  - humility
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Say 'tell me more' instead of 'I know'
+      min: Notice 'I know' moments
+      mid: Ask to hear more
+      max: Curiosity by default
+    ru:
+      title: Говорить «расскажите подробнее» вместо «я знаю»
+      min: Замечать моменты «я знаю»
+      mid: Просить рассказать больше
+      max: Любопытство по умолчанию
+    es:
+      title: Decir «cuéntame más» en lugar de «ya lo sé»
+      min: Notar los momentos de «ya lo sé»
+      mid: Pedir que me cuenten más
+      max: Curiosidad por defecto
+  actions:
+  - id: humility.humble-curiosity.notice
+    target_level: min
+    i18n:
+      en:
+        summary: Catch yourself saying 'I know'
+      ru:
+        summary: Ловить себя на «я знаю»
+      es:
+        summary: Pillarte diciendo «ya lo sé»
+  - id: humility.humble-curiosity.swap
+    target_level: min
+    i18n:
+      en:
+        summary: Swap it for 'tell me more'
+      ru:
+        summary: Заменять на «расскажите подробнее»
+      es:
+        summary: Cambiarlo por «cuéntame más»
+  - id: humility.humble-curiosity.why
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask 'why do you think that?' with genuine interest
+      ru:
+        summary: Спрашивать с искренним интересом «почему вы так думаете?»
+      es:
+        summary: Preguntar con interés sincero «¿por qué lo piensas?»
+  - id: humility.humble-curiosity.new-angle
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note one new angle you heard today
+      ru:
+        summary: Отметить один новый взгляд, услышанный сегодня
+      es:
+        summary: Anotar un enfoque nuevo que escuchaste hoy
+  - id: humility.humble-curiosity.habit
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Review how curious you were this week
+      ru:
+        summary: Подумать, насколько любознательны были на неделе
+      es:
+        summary: Revisar lo curioso que fuiste esta semana
+- id: humility.gratitude-humility
+  value_keys:
+  - humility
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Recognise how much I owe to others
+      min: List people who helped me
+      mid: Thank one of them
+      max: Daily gratitude
+    ru:
+      title: Признавать, сколь многим обязан другим
+      min: Перечислить тех, кто помог
+      mid: Поблагодарить одного из них
+      max: Ежедневная благодарность
+    es:
+      title: Reconocer cuánto debo a los demás
+      min: Anotar a quienes me ayudaron
+      mid: Agradecérselo a uno
+      max: Gratitud diaria
+  actions:
+  - id: humility.gratitude-humility.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List people who shaped your life
+      ru:
+        summary: Перечислить людей, которые повлияли на вашу жизнь
+      es:
+        summary: Anotar personas que marcaron tu vida
+  - id: humility.gratitude-humility.unseen
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Name people whose work you rely on but rarely see
+      ru:
+        summary: Назвать людей, на чей труд вы полагаетесь, но редко видите
+      es:
+        summary: Nombrar a personas de cuyo trabajo dependes pero apenas ves
+  - id: humility.gratitude-humility.letter
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a thank-you letter to one of them
+      ru:
+        summary: Написать благодарственное письмо одному из них
+      es:
+        summary: Escribir una carta de agradecimiento a una de ellas
+  - id: humility.gratitude-humility.visit
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Deliver it in person if you can
+      ru:
+        summary: Вручить лично, если возможно
+      es:
+        summary: Entregarla en persona si puedes
+  - id: humility.gratitude-humility.daily
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 3
+    i18n:
+      en:
+        summary: Note three things others did for you
+      ru:
+        summary: Отмечать три дела, которые сделали для вас другие
+      es:
+        summary: Anotar tres cosas que otros hicieron por ti

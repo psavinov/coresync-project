@@ -1,5 +1,5 @@
 # Value template: Independence (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: independence
   category: growth
@@ -30,4 +30,735 @@ value:
       - autosuficiencia
       - libertad
       - decisión
-goals: []
+goals:
+- id: independence.financial-independence
+  value_keys:
+  - independence
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Build financial independence
+      min: Know my monthly costs
+      mid: Emergency fund
+      max: Debt-free except mortgage
+    ru:
+      title: Строить финансовую независимость
+      min: Знать свои ежемесячные расходы
+      mid: Резервный фонд
+      max: Без долгов, кроме ипотеки
+    es:
+      title: Construir mi independencia económica
+      min: Conocer mis gastos mensuales
+      mid: Un fondo de emergencia
+      max: Sin deudas salvo la hipoteca
+  actions:
+  - id: independence.financial-independence.costs
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Add up your monthly essential costs
+      ru:
+        summary: Подсчитать ежемесячные обязательные расходы
+      es:
+        summary: Sumar tus gastos esenciales mensuales
+  - id: independence.financial-independence.budget
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Keep a simple monthly budget
+      ru:
+        summary: Вести простой ежемесячный бюджет
+      es:
+        summary: Llevar un presupuesto mensual sencillo
+  - id: independence.financial-independence.emergency
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Save towards three months of costs
+      ru:
+        summary: Копить на три месяца расходов
+      es:
+        summary: Ahorrar hasta cubrir tres meses de gastos
+  - id: independence.financial-independence.debt
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan to pay off costly debts first
+      ru:
+        summary: Спланировать погашение дорогих долгов в первую очередь
+      es:
+        summary: Planear pagar primero las deudas más caras
+  - id: independence.financial-independence.adviser
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Get free debt or money advice if you need it
+      ru:
+        summary: Получить бесплатную консультацию по долгам или деньгам при необходимости
+      es:
+        summary: Pedir asesoramiento gratuito sobre deudas o dinero si lo necesitas
+- id: independence.life-skills
+  value_keys:
+  - independence
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Master everyday life skills
+      min: Cook five meals
+      mid: Basic home repairs
+      max: Handle admin confidently
+    ru:
+      title: Освоить бытовые навыки
+      min: Уметь готовить пять блюд
+      mid: Простой домашний ремонт
+      max: Уверенно справляться с бумажными делами
+    es:
+      title: Dominar habilidades de la vida diaria
+      min: Saber cocinar cinco platos
+      mid: Reparaciones básicas en casa
+      max: Gestionar los trámites con seguridad
+  actions:
+  - id: independence.life-skills.cook
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Learn to cook five simple meals
+      ru:
+        summary: Научиться готовить пять простых блюд
+      es:
+        summary: Aprender a cocinar cinco platos sencillos
+  - id: independence.life-skills.laundry
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Learn to read care labels
+      ru:
+        summary: Научиться читать ярлыки по уходу
+      es:
+        summary: Aprender a leer las etiquetas de lavado
+  - id: independence.life-skills.repair
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Learn three basic repairs
+      ru:
+        summary: Освоить три простых ремонта
+      es:
+        summary: Aprender tres reparaciones básicas
+  - id: independence.life-skills.forms
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn how to handle common forms and bills
+      ru:
+        summary: Разобраться с основными документами и счетами
+      es:
+        summary: Aprender a gestionar formularios y facturas habituales
+  - id: independence.life-skills.taxes
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Understand your tax obligations, with official guidance
+      ru:
+        summary: Разобраться в налоговых обязательствах по официальным разъяснениям
+      es:
+        summary: Entender tus obligaciones fiscales con la información oficial
+- id: independence.own-decisions
+  value_keys:
+  - independence
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make decisions for myself
+      min: Decide small things quickly
+      mid: Gather advice, then decide
+      max: Own the outcomes
+    ru:
+      title: Принимать решения самостоятельно
+      min: Быстро решать мелочи
+      mid: Собирать советы, затем решать
+      max: Отвечать за последствия
+    es:
+      title: Tomar mis propias decisiones
+      min: Decidir rápido las cosas pequeñas
+      mid: Escuchar consejos y luego decidir
+      max: Asumir los resultados
+  actions:
+  - id: independence.own-decisions.small
+    target_level: min
+    i18n:
+      en:
+        summary: Make small choices without asking others
+      ru:
+        summary: Делать мелкие выборы, не спрашивая других
+      es:
+        summary: Tomar decisiones pequeñas sin preguntar a otros
+  - id: independence.own-decisions.time-limit
+    target_level: min
+    i18n:
+      en:
+        summary: Set a time limit for small decisions
+      ru:
+        summary: Ограничивать время на мелкие решения
+      es:
+        summary: Ponerte un límite de tiempo para las decisiones pequeñas
+  - id: independence.own-decisions.advice
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask two people for input, then decide yourself
+      ru:
+        summary: Спросить двоих, затем решить самому
+      es:
+        summary: Pedir opinión a dos personas y luego decidir tú
+  - id: independence.own-decisions.values
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check big decisions against your values
+      ru:
+        summary: Сверять важные решения с ценностями
+      es:
+        summary: Contrastar las decisiones importantes con tus valores
+  - id: independence.own-decisions.own
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect on a decision's outcome without blaming others
+      ru:
+        summary: Обдумать результат решения, не обвиняя других
+      es:
+        summary: Reflexionar sobre el resultado de una decisión sin culpar a otros
+- id: independence.travel-solo
+  value_keys:
+  - independence
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Travel on my own
+      min: A solo day trip
+      mid: A solo weekend
+      max: A longer solo trip
+    ru:
+      title: Путешествовать в одиночку
+      min: Однодневная поездка в одиночку
+      mid: Выходные в одиночку
+      max: Более долгое путешествие в одиночку
+    es:
+      title: Viajar solo
+      min: Una excursión de un día solo
+      mid: Un fin de semana solo
+      max: Un viaje más largo solo
+  actions:
+  - id: independence.travel-solo.day
+    target_level: min
+    i18n:
+      en:
+        summary: Take a day trip alone
+      ru:
+        summary: Съездить в однодневную поездку одному
+      es:
+        summary: Hacer una excursión de un día solo
+  - id: independence.travel-solo.safety
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share your plans with someone you trust
+      ru:
+        summary: Сообщить о планах доверенному человеку
+      es:
+        summary: Compartir tus planes con alguien de confianza
+  - id: independence.travel-solo.weekend
+    target_level: mid
+    i18n:
+      en:
+        summary: Plan and take a solo weekend
+      ru:
+        summary: Спланировать и провести выходные в одиночку
+      es:
+        summary: Planear y hacer un fin de semana solo
+  - id: independence.travel-solo.meal
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Eat out alone and enjoy it
+      ru:
+        summary: Поесть в ресторане одному и получить удовольствие
+      es:
+        summary: Comer fuera solo y disfrutarlo
+  - id: independence.travel-solo.long
+    target_level: max
+    i18n:
+      en:
+        summary: Take a longer solo trip
+      ru:
+        summary: Отправиться в более долгое путешествие в одиночку
+      es:
+        summary: Hacer un viaje más largo solo
+- id: independence.enjoy-solitude
+  value_keys:
+  - independence
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Enjoy my own company
+      min: An hour alone weekly
+      mid: A solo outing
+      max: Comfortable alone
+    ru:
+      title: Получать удовольствие от собственной компании
+      min: Час наедине с собой в неделю
+      mid: Выход куда-то одному
+      max: Комфортно одному
+    es:
+      title: Disfrutar de mi propia compañía
+      min: Una hora a solas a la semana
+      mid: Una salida en solitario
+      max: Cómodo estando solo
+  actions:
+  - id: independence.enjoy-solitude.hour
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour alone with no screens
+      ru:
+        summary: Провести час одному без экранов
+      es:
+        summary: Pasar una hora a solas sin pantallas
+  - id: independence.enjoy-solitude.walk
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a walk alone
+      ru:
+        summary: Прогуляться одному
+      es:
+        summary: Dar un paseo solo
+  - id: independence.enjoy-solitude.outing
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Go to a film, museum or café alone
+      ru:
+        summary: Сходить одному в кино, музей или кафе
+      es:
+        summary: Ir solo al cine, a un museo o a un café
+  - id: independence.enjoy-solitude.hobby
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Have a hobby you do alone
+      ru:
+        summary: Иметь хобби для одного
+      es:
+        summary: Tener una afición que hagas solo
+  - id: independence.enjoy-solitude.reflect
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note how being alone feels over time
+      ru:
+        summary: Отмечать, как меняются ощущения от одиночества
+      es:
+        summary: Anotar cómo te sientes estando solo con el tiempo
+- id: independence.work-independently
+  value_keys:
+  - independence
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Work more independently
+      min: Try before asking
+      mid: Own a project end to end
+      max: Trusted to work alone
+    ru:
+      title: Работать самостоятельнее
+      min: Пробовать, прежде чем спрашивать
+      mid: Вести проект от начала до конца
+      max: Мне доверяют работать самостоятельно
+    es:
+      title: Trabajar con más autonomía
+      min: Intentarlo antes de preguntar
+      mid: Encargarme de un proyecto de principio a fin
+      max: Que confíen en que trabaje solo
+  actions:
+  - id: independence.work-independently.try
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Spend 15 minutes trying before asking for help
+      ru:
+        summary: Потратить 15 минут на попытки, прежде чем просить помощи
+      es:
+        summary: Dedicar 15 minutos a intentarlo antes de pedir ayuda
+  - id: independence.work-independently.resources
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List where to find answers on your own
+      ru:
+        summary: Перечислить, где самостоятельно найти ответы
+      es:
+        summary: Anotar dónde encontrar respuestas por tu cuenta
+  - id: independence.work-independently.own
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask to own a small project
+      ru:
+        summary: Попросить вести небольшой проект
+      es:
+        summary: Pedir encargarte de un proyecto pequeño
+  - id: independence.work-independently.update
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Send short progress updates
+      ru:
+        summary: Отправлять короткие отчёты о прогрессе
+      es:
+        summary: Enviar breves actualizaciones de avances
+  - id: independence.work-independently.deliver
+    target_level: max
+    i18n:
+      en:
+        summary: Deliver it with little supervision
+      ru:
+        summary: Выполнить почти без контроля
+      es:
+        summary: Entregarlo con poca supervisión
+- id: independence.independent-thinking
+  value_keys:
+  - independence
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Think for myself
+      min: Check sources
+      mid: Form my own view
+      max: Hold it under social pressure
+    ru:
+      title: Думать своей головой
+      min: Проверять источники
+      mid: Формировать собственное мнение
+      max: Отстаивать его под давлением окружения
+    es:
+      title: Pensar por mí mismo
+      min: Comprobar las fuentes
+      mid: Formar mi propia opinión
+      max: Mantenerla bajo presión social
+  actions:
+  - id: independence.independent-thinking.source
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check the source of a claim before believing it
+      ru:
+        summary: Проверять источник утверждения, прежде чем верить
+      es:
+        summary: Comprobar la fuente de una afirmación antes de creerla
+  - id: independence.independent-thinking.course
+    target_level: min
+    i18n:
+      en:
+        summary: Take a free critical-thinking course
+      ru:
+        summary: Пройти бесплатный курс критического мышления
+      es:
+        summary: Hacer un curso gratuito de pensamiento crítico
+  - id: independence.independent-thinking.view
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write your own view on a topic before reading others
+      ru:
+        summary: Записать своё мнение по теме, прежде чем читать чужие
+      es:
+        summary: Escribir tu opinión sobre un tema antes de leer las de otros
+  - id: independence.independent-thinking.evidence
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Look at evidence from several sides
+      ru:
+        summary: Изучать доводы разных сторон
+      es:
+        summary: Mirar pruebas de varios lados
+  - id: independence.independent-thinking.hold
+    target_level: max
+    i18n:
+      en:
+        summary: Calmly keep your view when the group disagrees
+      ru:
+        summary: Спокойно сохранять мнение, когда группа не согласна
+      es:
+        summary: Mantener con calma tu opinión cuando el grupo discrepa
+- id: independence.independent-kids
+  value_keys:
+  - independence
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Raise independent children
+      min: Let them do one task alone
+      mid: Age-appropriate responsibilities
+      max: Let them solve their own problems
+    ru:
+      title: Растить самостоятельных детей
+      min: Дать им выполнить одно дело самим
+      mid: Обязанности по возрасту
+      max: Давать им решать свои проблемы
+    es:
+      title: Criar hijos autónomos
+      min: Dejarles hacer una tarea solos
+      mid: Responsabilidades acordes a su edad
+      max: Dejarles resolver sus propios problemas
+  actions:
+  - id: independence.independent-kids.one-task
+    target_level: min
+    i18n:
+      en:
+        summary: Let your child do a task you'd usually do for them
+      ru:
+        summary: Дать ребёнку сделать то, что обычно делаете за него
+      es:
+        summary: Dejar que tu hijo haga algo que sueles hacer por él
+  - id: independence.independent-kids.wait
+    target_level: min
+    i18n:
+      en:
+        summary: Wait before stepping in to help
+      ru:
+        summary: Подождать, прежде чем вмешаться
+      es:
+        summary: Esperar antes de intervenir para ayudar
+  - id: independence.independent-kids.chores
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Give age-appropriate chores
+      ru:
+        summary: Дать обязанности по возрасту
+      es:
+        summary: Darles tareas acordes a su edad
+  - id: independence.independent-kids.money
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Give pocket money and let them manage it
+      ru:
+        summary: Давать карманные деньги и позволять ими распоряжаться
+      es:
+        summary: Darles paga y dejar que la gestionen
+  - id: independence.independent-kids.problems
+    target_level: max
+    i18n:
+      en:
+        summary: Ask 'what do you think you could do?'
+      ru:
+        summary: Спрашивать «как ты думаешь, что можно сделать?»
+      es:
+        summary: Preguntar «¿qué crees que podrías hacer?»
+- id: independence.independent-health
+  value_keys:
+  - independence
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - health
+  i18n:
+    en:
+      title: Take charge of my own health
+      min: Know my numbers
+      mid: Prepare for appointments
+      max: Active partner in my care
+    ru:
+      title: Взять здоровье в свои руки
+      min: Знать свои показатели
+      mid: Готовиться к приёмам
+      max: Активный участник своего лечения
+    es:
+      title: Hacerme cargo de mi propia salud
+      min: Conocer mis valores
+      mid: Preparar mis citas médicas
+      max: Participar activamente en mi atención sanitaria
+  actions:
+  - id: independence.independent-health.numbers
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Know your blood pressure and other key numbers
+      ru:
+        summary: Знать своё давление и другие ключевые показатели
+      es:
+        summary: Conocer tu tensión arterial y otros valores clave
+  - id: independence.independent-health.records
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Keep a simple record of your medicines and history
+      ru:
+        summary: Вести простой учёт лекарств и истории болезни
+      es:
+        summary: Llevar un registro sencillo de tu medicación e historial
+  - id: independence.independent-health.questions
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write questions before each appointment
+      ru:
+        summary: Записывать вопросы перед каждым приёмом
+      es:
+        summary: Escribir preguntas antes de cada cita
+  - id: independence.independent-health.understand
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask your doctor to explain anything unclear
+      ru:
+        summary: Просить врача объяснить непонятное
+      es:
+        summary: Pedir a tu médico que te explique lo que no entiendas
+  - id: independence.independent-health.plan
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Agree a health plan with your doctor
+      ru:
+        summary: Согласовать план здоровья с врачом
+      es:
+        summary: Acordar un plan de salud con tu médico
+- id: independence.independent-transport
+  value_keys:
+  - independence
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Get around on my own
+      min: Learn local transport
+      mid: Ride a bike confidently
+      max: Get a driving licence if useful
+    ru:
+      title: Самостоятельно передвигаться
+      min: Разобраться в местном транспорте
+      mid: Уверенно ездить на велосипеде
+      max: Получить права, если пригодятся
+    es:
+      title: Moverme por mi cuenta
+      min: Conocer el transporte local
+      mid: Ir en bici con seguridad
+      max: Sacarme el carné de conducir si me es útil
+  actions:
+  - id: independence.independent-transport.transit
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn your local transport routes and apps
+      ru:
+        summary: Изучить местные маршруты и приложения транспорта
+      es:
+        summary: Conocer las rutas y apps de transporte local
+  - id: independence.independent-transport.trip
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make one new trip on your own
+      ru:
+        summary: Совершить одну новую поездку самостоятельно
+      es:
+        summary: Hacer un trayecto nuevo por tu cuenta
+  - id: independence.independent-transport.bike
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Take a cycling skills course
+      ru:
+        summary: Пройти курс езды на велосипеде
+      es:
+        summary: Hacer un curso de conducción en bici
+  - id: independence.independent-transport.maintenance
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn basic bike maintenance
+      ru:
+        summary: Освоить базовое обслуживание велосипеда
+      es:
+        summary: Aprender el mantenimiento básico de la bici
+  - id: independence.independent-transport.licence
+    target_level: max
+    i18n:
+      en:
+        summary: Start driving lessons if a licence would help you
+      ru:
+        summary: Начать уроки вождения, если права помогут
+      es:
+        summary: Empezar clases de conducir si el carné te ayudaría

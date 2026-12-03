@@ -1,5 +1,5 @@
 # Value template: Focus (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: focus
   category: growth
@@ -29,4 +29,751 @@ value:
       - prioridades
       - atención
       - claridad
-goals: []
+goals:
+- id: focus.single-tasking
+  value_keys:
+  - focus
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Do one thing at a time
+      min: One task at a time for an hour
+      mid: Single-task most of the day
+      max: Multitasking is rare
+    ru:
+      title: Делать одно дело за раз
+      min: Одна задача за раз в течение часа
+      mid: Однозадачность большую часть дня
+      max: Многозадачность — редкость
+    es:
+      title: Hacer una cosa cada vez
+      min: Una tarea cada vez durante una hora
+      mid: Una sola tarea casi todo el día
+      max: Rara vez hacer varias cosas a la vez
+  actions:
+  - id: focus.single-tasking.one-tab
+    target_level: min
+    i18n:
+      en:
+        summary: Close every tab and app except the one you need
+      ru:
+        summary: Закрыть все вкладки и приложения, кроме нужного
+      es:
+        summary: Cerrar todas las pestañas y apps salvo la que necesitas
+  - id: focus.single-tasking.timer
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 25
+    i18n:
+      en:
+        summary: Work in 25-minute focused blocks
+      ru:
+        summary: Работать 25-минутными блоками сосредоточенности
+      es:
+        summary: Trabajar en bloques de 25 minutos concentrado
+  - id: focus.single-tasking.batch
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Batch email and messages into two slots
+      ru:
+        summary: Разбирать почту и сообщения в два приёма
+      es:
+        summary: Agrupar correo y mensajes en dos momentos
+  - id: focus.single-tasking.notice
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note when you switch tasks and why
+      ru:
+        summary: Отмечать, когда и почему переключаетесь
+      es:
+        summary: Anotar cuándo cambias de tarea y por qué
+  - id: focus.single-tasking.review
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review how often you multitasked
+      ru:
+        summary: Подсчитать, как часто делали несколько дел сразу
+      es:
+        summary: Revisar cuántas veces hiciste varias cosas a la vez
+- id: focus.phone-distraction
+  value_keys:
+  - focus
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Reduce phone distractions
+      min: Know my screen time
+      mid: Notifications off
+      max: Phone-free focus hours
+    ru:
+      title: Меньше отвлекаться на телефон
+      min: Знать своё экранное время
+      mid: Уведомления выключены
+      max: Часы сосредоточенности без телефона
+    es:
+      title: Reducir las distracciones del móvil
+      min: Conocer mi tiempo de pantalla
+      mid: Notificaciones desactivadas
+      max: Horas de concentración sin móvil
+  actions:
+  - id: focus.phone-distraction.check
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check your screen-time report
+      ru:
+        summary: Посмотреть отчёт об экранном времени
+      es:
+        summary: Consultar tu informe de tiempo de pantalla
+  - id: focus.phone-distraction.home-screen
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Move distracting apps off your home screen
+      ru:
+        summary: Убрать отвлекающие приложения с главного экрана
+      es:
+        summary: Quitar las apps que distraen de la pantalla de inicio
+  - id: focus.phone-distraction.notifications
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Turn off non-essential notifications
+      ru:
+        summary: Отключить необязательные уведомления
+      es:
+        summary: Desactivar las notificaciones no esenciales
+  - id: focus.phone-distraction.grey
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Try greyscale mode
+      ru:
+        summary: Попробовать чёрно-белый режим экрана
+      es:
+        summary: Probar el modo en escala de grises
+  - id: focus.phone-distraction.away
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep your phone in another room during focus time
+      ru:
+        summary: Оставлять телефон в другой комнате во время работы
+      es:
+        summary: Dejar el móvil en otra habitación mientras te concentras
+- id: focus.attention-training
+  value_keys:
+  - focus
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  - learning
+  i18n:
+    en:
+      title: Train my attention
+      min: Five minutes of meditation
+      mid: Fifteen minutes daily
+      max: Read for an hour without breaks
+    ru:
+      title: Тренировать внимание
+      min: Пять минут медитации
+      mid: Пятнадцать минут в день
+      max: Читать час без перерывов
+    es:
+      title: Entrenar mi atención
+      min: Cinco minutos de meditación
+      mid: Quince minutos al día
+      max: Leer una hora sin interrupciones
+  actions:
+  - id: focus.attention-training.meditate
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Meditate for five minutes a day
+      ru:
+        summary: Медитировать пять минут в день
+      es:
+        summary: Meditar cinco minutos al día
+  - id: focus.attention-training.breath
+    target_level: min
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Count ten breaths when distracted
+      ru:
+        summary: Сосчитать десять вдохов, когда отвлеклись
+      es:
+        summary: Contar diez respiraciones cuando te distraigas
+  - id: focus.attention-training.fifteen
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Grow to fifteen minutes
+      ru:
+        summary: Довести до пятнадцати минут
+      es:
+        summary: Llegar a quince minutos
+  - id: focus.attention-training.read
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read a paper book for 30 minutes
+      ru:
+        summary: Читать бумажную книгу 30 минут
+      es:
+        summary: Leer un libro en papel 30 minutos
+  - id: focus.attention-training.hour
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read for an hour without checking anything
+      ru:
+        summary: Читать час, ни на что не отвлекаясь
+      es:
+        summary: Leer una hora sin mirar nada más
+- id: focus.clear-priorities
+  value_keys:
+  - focus
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Focus on my top priorities
+      min: Three priorities a day
+      mid: Weekly priority review
+      max: Say no to what doesn't fit
+    ru:
+      title: Сосредоточиться на главных приоритетах
+      min: Три приоритета в день
+      mid: Еженедельный обзор приоритетов
+      max: Отказываться от неподходящего
+    es:
+      title: Centrarme en mis prioridades principales
+      min: Tres prioridades al día
+      mid: Revisión semanal de prioridades
+      max: Decir que no a lo que no encaja
+  actions:
+  - id: focus.clear-priorities.three
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write your top three tasks each morning
+      ru:
+        summary: Записывать три главные задачи каждое утро
+      es:
+        summary: Escribir tus tres tareas principales cada mañana
+  - id: focus.clear-priorities.first
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do the most important one first
+      ru:
+        summary: Делать самую важную первой
+      es:
+        summary: Hacer primero la más importante
+  - id: focus.clear-priorities.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose the week's priorities
+      ru:
+        summary: Выбирать приоритеты недели
+      es:
+        summary: Elegir las prioridades de la semana
+  - id: focus.clear-priorities.not-to-do
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Keep a not-to-do list
+      ru:
+        summary: Вести список «не делать»
+      es:
+        summary: Llevar una lista de «no hacer»
+  - id: focus.clear-priorities.no
+    target_level: max
+    i18n:
+      en:
+        summary: Decline a request that doesn't fit your priorities
+      ru:
+        summary: Отказаться от просьбы, не соответствующей приоритетам
+      es:
+        summary: Rechazar una petición que no encaje con tus prioridades
+- id: focus.focused-workspace
+  value_keys:
+  - focus
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Set up a space for focus
+      min: Clear my desk
+      mid: Reduce noise
+      max: A dedicated focus spot
+    ru:
+      title: Обустроить пространство для сосредоточенности
+      min: Освободить стол
+      mid: Уменьшить шум
+      max: Отдельное место для сосредоточенности
+    es:
+      title: Preparar un espacio para concentrarme
+      min: Despejar mi mesa
+      mid: Reducir el ruido
+      max: Un sitio dedicado a concentrarme
+  actions:
+  - id: focus.focused-workspace.clear
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Clear your desk of everything but today's work
+      ru:
+        summary: Убрать со стола всё, кроме сегодняшней работы
+      es:
+        summary: Quitar de la mesa todo salvo el trabajo de hoy
+  - id: focus.focused-workspace.light
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Improve lighting where you work
+      ru:
+        summary: Улучшить освещение рабочего места
+      es:
+        summary: Mejorar la iluminación donde trabajas
+  - id: focus.focused-workspace.noise
+    target_level: mid
+    i18n:
+      en:
+        summary: Use earplugs or quiet background sound
+      ru:
+        summary: Использовать беруши или тихий фоновый звук
+      es:
+        summary: Usar tapones o un sonido de fondo tranquilo
+  - id: focus.focused-workspace.signal
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Agree a 'do not disturb' signal at home
+      ru:
+        summary: Договориться дома о сигнале «не беспокоить»
+      es:
+        summary: Acordar en casa una señal de «no molestar»
+  - id: focus.focused-workspace.spot
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Create a spot used only for focused work
+      ru:
+        summary: Создать место только для сосредоточенной работы
+      es:
+        summary: Crear un sitio solo para el trabajo concentrado
+- id: focus.focus-on-people
+  value_keys:
+  - focus
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Give people my full attention
+      min: Phone away in conversations
+      mid: Listen without planning replies
+      max: People feel truly heard
+    ru:
+      title: Уделять людям полное внимание
+      min: Телефон убран во время разговоров
+      mid: Слушать, не обдумывая ответ
+      max: Люди чувствуют, что их действительно слышат
+    es:
+      title: Prestar toda mi atención a las personas
+      min: Móvil fuera en las conversaciones
+      mid: Escuchar sin pensar en la respuesta
+      max: Que la gente se sienta escuchada de verdad
+  actions:
+  - id: focus.focus-on-people.phone
+    target_level: min
+    i18n:
+      en:
+        summary: Put your phone away when someone talks to you
+      ru:
+        summary: Убирать телефон, когда с вами говорят
+      es:
+        summary: Guardar el móvil cuando alguien te habla
+  - id: focus.focus-on-people.eyes
+    target_level: min
+    i18n:
+      en:
+        summary: Make eye contact
+      ru:
+        summary: Смотреть в глаза
+      es:
+        summary: Mirar a los ojos
+  - id: focus.focus-on-people.listen
+    target_level: mid
+    i18n:
+      en:
+        summary: Listen to the end before thinking of your reply
+      ru:
+        summary: Дослушать до конца, прежде чем думать об ответе
+      es:
+        summary: Escuchar hasta el final antes de pensar tu respuesta
+  - id: focus.focus-on-people.reflect
+    target_level: mid
+    i18n:
+      en:
+        summary: Repeat back what you heard
+      ru:
+        summary: Повторить услышанное
+      es:
+        summary: Repetir lo que has oído
+  - id: focus.focus-on-people.ask
+    target_level: max
+    i18n:
+      en:
+        summary: Ask a follow-up question
+      ru:
+        summary: Задать уточняющий вопрос
+      es:
+        summary: Hacer una pregunta de seguimiento
+- id: focus.focus-goal
+  value_keys:
+  - focus
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Focus on one big goal for a year
+      min: Choose it
+      mid: Say no to distractions from it
+      max: Achieve it
+    ru:
+      title: Сосредоточиться на одной большой цели на год
+      min: Выбрать её
+      mid: Отказываться от отвлекающего
+      max: Достичь её
+    es:
+      title: Centrarme en una gran meta durante un año
+      min: Elegirla
+      mid: Decir que no a lo que me desvía
+      max: Lograrla
+  actions:
+  - id: focus.focus-goal.choose
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose one goal above all others
+      ru:
+        summary: Выбрать одну цель превыше остальных
+      es:
+        summary: Elegir una meta por encima de las demás
+  - id: focus.focus-goal.pause
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pause other goals for now
+      ru:
+        summary: Временно отложить другие цели
+      es:
+        summary: Poner en pausa las demás metas
+  - id: focus.focus-goal.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend focused time on it each week
+      ru:
+        summary: Уделять ей сосредоточенное время каждую неделю
+      es:
+        summary: Dedicarle tiempo concentrado cada semana
+  - id: focus.focus-goal.filter
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask 'does this help my goal?' before saying yes
+      ru:
+        summary: Спрашивать «помогает ли это цели?» перед согласием
+      es:
+        summary: Preguntarte «¿esto ayuda a mi meta?» antes de decir que sí
+  - id: focus.focus-goal.achieve
+    target_level: max
+    i18n:
+      en:
+        summary: Reach the goal
+      ru:
+        summary: Достичь цели
+      es:
+        summary: Alcanzar la meta
+- id: focus.info-diet
+  value_keys:
+  - focus
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Cut down information overload
+      min: Unsubscribe from clutter
+      mid: News once a day
+      max: A calm, curated feed
+    ru:
+      title: Сократить информационную перегрузку
+      min: Отписаться от лишнего
+      mid: Новости раз в день
+      max: Спокойная, отобранная лента
+    es:
+      title: Reducir la sobrecarga de información
+      min: Darme de baja de lo que sobra
+      mid: Noticias una vez al día
+      max: Un contenido tranquilo y seleccionado
+  actions:
+  - id: focus.info-diet.unsubscribe
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Unsubscribe from ten newsletters
+      ru:
+        summary: Отписаться от десяти рассылок
+      es:
+        summary: Darte de baja de diez boletines
+  - id: focus.info-diet.unfollow
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Unfollow accounts that add noise
+      ru:
+        summary: Отписаться от шумных аккаунтов
+      es:
+        summary: Dejar de seguir cuentas que solo hacen ruido
+  - id: focus.info-diet.news
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check news once a day at a set time
+      ru:
+        summary: Проверять новости раз в день в определённое время
+      es:
+        summary: Consultar las noticias una vez al día a una hora fija
+  - id: focus.info-diet.long-form
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Swap scrolling for one long article
+      ru:
+        summary: Заменить пролистывание одной длинной статьёй
+      es:
+        summary: Cambiar el scroll por un artículo largo
+  - id: focus.info-diet.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review your sources monthly
+      ru:
+        summary: Пересматривать источники ежемесячно
+      es:
+        summary: Revisar tus fuentes cada mes
+- id: focus.focus-energy
+  value_keys:
+  - focus
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Support focus with good habits
+      min: Regular sleep
+      mid: Movement breaks
+      max: Steady energy all day
+    ru:
+      title: Поддерживать сосредоточенность здоровыми привычками
+      min: Регулярный сон
+      mid: Перерывы на движение
+      max: Ровная энергия весь день
+    es:
+      title: Apoyar mi concentración con buenos hábitos
+      min: Sueño regular
+      mid: Pausas para moverme
+      max: Energía estable todo el día
+  actions:
+  - id: focus.focus-energy.sleep
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep a regular sleep schedule
+      ru:
+        summary: Соблюдать режим сна
+      es:
+        summary: Mantener un horario de sueño regular
+  - id: focus.focus-energy.water
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep water at your desk
+      ru:
+        summary: Держать воду на рабочем месте
+      es:
+        summary: Tener agua en tu mesa
+  - id: focus.focus-energy.move
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Move for five minutes every hour
+      ru:
+        summary: Двигаться пять минут каждый час
+      es:
+        summary: Moverte cinco minutos cada hora
+  - id: focus.focus-energy.lunch
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Take a real lunch break away from screens
+      ru:
+        summary: Делать настоящий обеденный перерыв без экранов
+      es:
+        summary: Hacer una pausa para comer de verdad lejos de las pantallas
+  - id: focus.focus-energy.doctor
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: See a doctor if focus problems are persistent
+      ru:
+        summary: Обратиться к врачу при постоянных проблемах с концентрацией
+      es:
+        summary: Ir al médico si los problemas de concentración persisten
+- id: focus.finish-focus
+  value_keys:
+  - focus
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Finish tasks before starting new ones
+      min: Count open tasks
+      mid: Limit work in progress
+      max: Few half-done tasks
+    ru:
+      title: Заканчивать задачи, прежде чем начинать новые
+      min: Посчитать открытые задачи
+      mid: Ограничить число дел в работе
+      max: Мало недоделанных задач
+    es:
+      title: Terminar las tareas antes de empezar otras
+      min: Contar las tareas abiertas
+      mid: Limitar el trabajo en curso
+      max: Pocas tareas a medias
+  actions:
+  - id: focus.finish-focus.count
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Count tasks you've started but not finished
+      ru:
+        summary: Посчитать начатые и незавершённые задачи
+      es:
+        summary: Contar las tareas empezadas y sin terminar
+  - id: focus.finish-focus.finish-one
+    target_level: min
+    i18n:
+      en:
+        summary: Finish one before starting another
+      ru:
+        summary: Завершить одну, прежде чем браться за другую
+      es:
+        summary: Terminar una antes de empezar otra
+  - id: focus.finish-focus.limit
+    target_level: mid
+    i18n:
+      en:
+        summary: Keep no more than three tasks in progress
+      ru:
+        summary: Держать в работе не больше трёх задач
+      es:
+        summary: No tener más de tres tareas en curso
+  - id: focus.finish-focus.park
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write new ideas down instead of starting them
+      ru:
+        summary: Записывать новые идеи вместо того, чтобы начинать их
+      es:
+        summary: Apuntar las ideas nuevas en lugar de empezarlas
+  - id: focus.finish-focus.review
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review half-done tasks weekly
+      ru:
+        summary: Еженедельно пересматривать недоделанное
+      es:
+        summary: Revisar las tareas a medias cada semana
