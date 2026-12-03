@@ -42,6 +42,12 @@ def register_error_handlers(app):
         return _json_response(error(400, f"Invalid request: {details}", code="VALIDATION_ERROR",
                                     fields=validation_fields(exc)))
 
+    from rbac.decorators import Denied
+
+    @app.errorhandler(Denied)
+    def handle_rbac_denied(exc):           # check_limit / require_enabled inside a handler (I-07.06)
+        return _json_response(exc.response)
+
     @app.errorhandler(Exception)
     def handle_unexpected_error(exc):
         log.exception("Unhandled error")

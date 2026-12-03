@@ -54,6 +54,8 @@
   "CONSENT_REQUIRED": "The terms can’t be withdrawn. Delete your account instead.",
   "REAUTH_REQUIRED": "For your security, please log in again to continue.",
   "REAUTH_FAILED": "We couldn’t confirm it’s you. Please try again.",
+  "FEATURE_NOT_AVAILABLE": "This feature isn’t included in your plan.",
+  "LIMIT_REACHED": "You’ve reached your plan’s limit for this.",
   "MFA_REQUIRED": "Enter the code from your authenticator app.",
   "MFA_INVALID": "That code didn’t work. Check your authenticator app or use a recovery code.",
   "MFA_EXPIRED": "The sign-in step expired. Please log in again.",

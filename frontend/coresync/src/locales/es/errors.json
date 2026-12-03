@@ -54,6 +54,8 @@
   "CONSENT_REQUIRED": "No se pueden retirar los términos. En su lugar, elimina tu cuenta.",
   "REAUTH_REQUIRED": "Por seguridad, vuelve a iniciar sesión para continuar.",
   "REAUTH_FAILED": "No pudimos confirmar que eres tú. Inténtalo de nuevo.",
+  "FEATURE_NOT_AVAILABLE": "Esta función no está incluida en tu plan.",
+  "LIMIT_REACHED": "Has alcanzado el límite de tu plan.",
   "MFA_REQUIRED": "Introduce el código de tu app de autenticación.",
   "MFA_INVALID": "Ese código no funcionó. Revisa tu app de autenticación o usa un código de recuperación.",
   "MFA_EXPIRED": "El paso de inicio de sesión caducó. Vuelve a iniciar sesión.",
