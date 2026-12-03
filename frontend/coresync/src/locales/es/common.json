@@ -37,6 +37,7 @@
   },
   "page_title": {
     "help": "Ayuda",
+    "whats_new": "Novedades",
     "pattern": "{{page}} – CoreSync",
     "not_found": "Página no encontrada",
     "accessibility": "Accesibilidad",
@@ -136,6 +137,7 @@
   },
   "footer": {
     "help": "Ayuda",
+    "whats_new": "Novedades",
     "label": "Pie de página",
     "accessibility": "Accesibilidad",
     "security": "Seguridad",
@@ -143,6 +145,10 @@
   },
   "offline": {
     "banner": "Estás sin conexión. Ves tus últimos datos guardados; para registrar acciones o hacer cambios necesitas conexión."
+  },
+  "whats_new": {
+    "menu": "Novedades",
+    "badge": "Hay novedades desde tu última visita"
   },
   "help": {
     "home": "Centro de ayuda",

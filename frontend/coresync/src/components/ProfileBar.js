@@ -1,7 +1,9 @@
 import { useAuth } from '../context/AuthContext';
 import Dropdown from 'react-bootstrap/Dropdown';
 import { useTranslation } from 'react-i18next';
+import { Link, useInRouterContext } from 'react-router-dom';
 import Icon from './common/Icon';
+import { useWhatsNew, WHATS_NEW_PATH } from '../whatsnew';
 import styles from './ProfileBar.module.css';
 
 // B-007: default (absolute) positioning, so the first open is placed like every later one — the old
@@ -13,15 +15,20 @@ export const POPPER_CONFIG = { modifiers: [{ name: 'flip', enabled: false }] };
 function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings }) {
   const { profile, logout } = useAuth();
   const { t } = useTranslation('auth');
+  const { t: tc } = useTranslation();
+  const inRouter = useInRouterContext();   // Header also renders outside the router (landing tests)
+  const { unseen } = useWhatsNew();   // I-14.15: a dot until the new release notes are opened
 
   return (
     <Dropdown className="mobile-personal-menu personal-menu" align="end">
       <Dropdown.Toggle variant="" id="dropdown-basic" className={`ms-4 ${styles.profileBar} border-0`}>
         <Icon name="user" className="d-inline" />
         <div className="d-inline ms-1">{profile.name}</div>
+        {unseen && <span className={styles.newDot} role="img" aria-label={tc('whats_new.badge')} />}
       </Dropdown.Toggle>
       <Dropdown.Menu className="p-2" popperConfig={POPPER_CONFIG}>
         <Dropdown.Item className={`text-uppercase ${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => setOpenCanvas(true), true)}><span><Icon name="sparkles" className="me-2" />{t('profile_menu.my_coresync')}</span></Dropdown.Item>
+        <Dropdown.Item {...(inRouter ? { as: Link, to: WHATS_NEW_PATH } : { href: WHATS_NEW_PATH })} className={`text-uppercase ${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => {}, true)}><span><Icon name="sparkles" className="me-2" />{tc('whats_new.menu')}{unseen && <span className={`${styles.newDot} ms-2`} aria-hidden="true" />}</span></Dropdown.Item>
         <Dropdown.Item className={`text-uppercase ${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => setOpenSettings(true))}><span><Icon name="settings" className="me-2" />{t('profile_menu.settings')}</span></Dropdown.Item>
         <Dropdown.Item className={`text-uppercase ${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => logout(() => setOpenCanvas(false)), true)}><span><Icon name="logout" className="me-2" />{t('profile_menu.log_out')}</span></Dropdown.Item>
         <Dropdown.Item className={`text-uppercase ${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => logout(() => setOpenCanvas(false), { everywhere: true }), true)}><span><Icon name="devices" className="me-2" />{t('profile_menu.log_out_everywhere')}</span></Dropdown.Item>

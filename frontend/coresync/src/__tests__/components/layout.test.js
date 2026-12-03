@@ -1,5 +1,6 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
 import Header from '../../components/Header';
 import Main from '../../components/Main';
 import About from '../../components/About';
@@ -22,6 +23,7 @@ beforeEach(() => {
   useAuth.mockImplementation(() => auth);
 });
 
+const withRouter = ({ children }) => <MemoryRouter>{children}</MemoryRouter>;
 const withScroll = (ui) => render(<ScrollProvider>{ui}</ScrollProvider>, FEEDBACK);
 
 describe('static sections', () => {
@@ -81,7 +83,7 @@ describe('ProfileBar', () => {
   const renderBar = () => {
     const props = { setOpenCanvas: vi.fn(), setOpenSettings: vi.fn(), handleMenuClick: vi.fn((fn) => fn()) };
     auth.profile = PROFILE;
-    render(<ProfileBar {...props} />);
+    render(<ProfileBar {...props} />, { wrapper: withRouter });
     userEvent.click(screen.getByText(PROFILE.name));
     return props;
   };
@@ -111,7 +113,7 @@ test('ProfileBar: logout everywhere', () => {
   const props = { setOpenCanvas: vi.fn(), setOpenSettings: vi.fn(), handleMenuClick: vi.fn((fn) => fn()) };
   auth.profile = PROFILE;
   auth.logout.mockImplementation((cb) => cb());
-  render(<ProfileBar {...props} />);
+  render(<ProfileBar {...props} />, { wrapper: withRouter });
   userEvent.click(screen.getByText(PROFILE.name));
   userEvent.click(screen.getByText('Log out on all devices'));
   expect(auth.logout).toHaveBeenCalledWith(expect.any(Function), { everywhere: true });

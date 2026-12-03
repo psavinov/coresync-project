@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
 import ProfileBar, { POPPER_CONFIG } from '../../components/ProfileBar';
 import { useAuth } from '../../context/AuthContext';
 import { PROFILE } from '../../test-utils';
@@ -14,7 +15,7 @@ describe('profile menu position (B-007)', () => {
   });
 
   test('the menu opens right-aligned under the name on the first click', () => {
-    render(<ProfileBar setOpenCanvas={vi.fn()} handleMenuClick={(fn) => fn()} setOpenSettings={vi.fn()} />);
+    render(<ProfileBar setOpenCanvas={vi.fn()} handleMenuClick={(fn) => fn()} setOpenSettings={vi.fn()} />, { wrapper: MemoryRouter });
     userEvent.click(screen.getByRole('button', { name: new RegExp(PROFILE.name) }));
     const menu = document.querySelector('.dropdown-menu');
     expect(menu).toHaveClass('show');

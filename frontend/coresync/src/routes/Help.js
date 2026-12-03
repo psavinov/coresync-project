@@ -6,28 +6,14 @@ import NotFound from './NotFound';
 import styles from './Accessibility.module.css';
 
 /**
- * /help and /help/:slug (I-14.14): short localized help pages, public (no login). The HTML is generated at build
- * time from Markdown in the repo and escaped there, so it only holds headings, lists, emphasis, code and links.
- * Links to other help pages navigate inside the app.
+ * Links inside build-time HTML are plain <a>s: route the in-app ones through the router (keyboard Enter fires
+ * `click` on a link too). A layout effect, so the listener is there as soon as the content is. Also used by
+ * "What's new" (I-14.15).
  */
-export default function Help() {
-  const { slug = 'index' } = useParams();
-  const { t, i18n } = useTranslation();
+export function useRouterLinks(ref, content) {
   const navigate = useNavigate();
-  const [page, setPage] = useState(undefined);   // undefined = loading, null = unknown
-  const bodyRef = useRef(null);
-
-  useEffect(() => {
-    let live = true;
-    setPage(undefined);
-    loadHelpPage(slug, i18n.language).then((loaded) => { if (live) setPage(loaded || null); }, () => live && setPage(null));
-    return () => { live = false; };
-  }, [slug, i18n.language]);
-
-  // Links inside the rendered HTML are plain <a>s: route the in-app ones through the router (keyboard Enter fires
-  // `click` on a link too). A layout effect, so the listener is there as soon as the page is.
   useLayoutEffect(() => {
-    const body = bodyRef.current;
+    const body = ref.current;
     if (!body) return undefined;
     const onClick = (event) => {
       const href = event.target.closest('a')?.getAttribute('href');
@@ -39,7 +25,28 @@ export default function Help() {
     };
     body.addEventListener('click', onClick);
     return () => body.removeEventListener('click', onClick);
-  }, [page, navigate]);
+  }, [ref, content, navigate]);
+}
+
+/**
+ * /help and /help/:slug (I-14.14): short localized help pages, public (no login). The HTML is generated at build
+ * time from Markdown in the repo and escaped there, so it only holds headings, lists, emphasis, code and links.
+ * Links to other help pages navigate inside the app.
+ */
+export default function Help() {
+  const { slug = 'index' } = useParams();
+  const { t, i18n } = useTranslation();
+  const [page, setPage] = useState(undefined);   // undefined = loading, null = unknown
+  const bodyRef = useRef(null);
+
+  useEffect(() => {
+    let live = true;
+    setPage(undefined);
+    loadHelpPage(slug, i18n.language).then((loaded) => { if (live) setPage(loaded || null); }, () => live && setPage(null));
+    return () => { live = false; };
+  }, [slug, i18n.language]);
+
+  useRouterLinks(bodyRef, page);
 
   if (page === null) return <NotFound />;
   if (page === undefined) return <div className={styles.page} aria-busy="true" />;

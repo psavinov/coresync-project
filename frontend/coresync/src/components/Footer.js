@@ -1,3 +1,4 @@
+import { WHATS_NEW_PATH } from '../whatsnew';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
 import styles from './Footer.module.css';
@@ -13,6 +14,7 @@ export default function Footer() {
       <nav aria-label={t('footer.label')}>
         <ul className={styles.links}>
           <li><Link to="/help">{t('footer.help')}</Link></li>
+          <li><Link to={WHATS_NEW_PATH}>{t('footer.whats_new')}</Link></li>
           <li><Link to="/accessibility">{t('footer.accessibility')}</Link></li>
           <li><a href="/security.html">{t('footer.security')}</a></li>
         </ul>

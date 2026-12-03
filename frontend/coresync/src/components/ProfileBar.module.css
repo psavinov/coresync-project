@@ -24,3 +24,14 @@
     right: 10px;
   }
 }
+
+/* "What's new" badge (I-14.15) */
+.newDot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.25rem;
+  border-radius: 50%;
+  background: var(--cs-accent);
+  vertical-align: super;
+}
