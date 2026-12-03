@@ -35,3 +35,12 @@ The 120 values were curated in I-03.01 from `docs/values_examples.json` and `def
 adjective variants merged (friendly → Friendship, fearless/daring → Courage, …), work-only or non-life values dropped
 (profitability, customer focus, synergy, neat, efficient, effective, clever, brilliance, approachable, informal,
 real, universal, vital, unique, warm, cheerful, …).
+
+## Editing without a deploy (admin API, I-03.14)
+
+Staff can fix a live template through `/api/v1/admin/suggestions/<values|goals|actions>[/<id>]` (GET / POST / PUT;
+DELETE deactivates) and run this importer with `POST /api/v1/admin/suggestions/import` (`{"dry_run": true}` first).
+The API validates exactly like the importer (whole catalogue, en/ru/es, references, unique titles) and every change
+is audited (`suggestion.*`). **These files remain the source of truth:** the next import puts the files' version
+back and deactivates templates that exist only in the database, so copy an API fix into the YAML as well.
+Code and endpoint table: `backend/src/suggestions/admin_controller.py`.
