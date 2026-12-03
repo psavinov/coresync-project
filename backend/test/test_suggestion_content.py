@@ -42,6 +42,33 @@ def test_missing_translations_are_marked_for_translators():
                 assert lang in pending and pending[lang]["status"], f"{value['id']}: {lang} not marked"
 
 
+def test_full_catalogue_is_valid_in_every_language():
+    _, errors = validate_catalogue(RAW)
+    assert errors == []
+
+
+def test_every_value_has_ten_goals_with_five_actions_covering_all_levels():
+    """Content waves 1–3 (I-03.16, I-03.17): full coverage, EN/RU/ES everywhere."""
+    goals_by_value = {}
+    for goal in RAW["goals"]:
+        for key in goal["value_keys"]:
+            goals_by_value.setdefault(key, []).append(goal)
+    actions_by_goal = {}
+    for action in RAW["actions"]:
+        for gid in action["goal_template_ids"]:
+            actions_by_goal.setdefault(gid, []).append(action)
+    for value in RAW["values"]:
+        goals = goals_by_value.get(value["id"], [])
+        assert len(goals) == 10, f"{value['id']}: {len(goals)} goals"
+        for goal in goals:
+            assert set(goal["i18n"]) >= {"en", "ru", "es"}, goal["id"]
+            actions = actions_by_goal.get(goal["id"], [])
+            assert len(actions) == 5, f"{goal['id']}: {len(actions)} actions"
+            assert {a["target_level"] for a in actions} == {"min", "mid", "max"}, goal["id"]
+            for action in actions:
+                assert set(action["i18n"]) >= {"en", "ru", "es"}, action["id"]
+
+
 def test_non_life_values_were_dropped():
     ids = {v["id"] for v in RAW["values"]}
     assert not ids & {"profitability", "customer-focus", "synergy", "neat", "efficient", "effective", "clever"}
