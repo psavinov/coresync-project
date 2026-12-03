@@ -14,6 +14,7 @@ from decorator.token_required import token_required
 from util.archive import ACTIVE, archive_value, list_query, restore_group
 from util.change_log import record_changes, record_lifecycle
 from jobs.suggestions import request_value_mapping
+from rbac.decorators import check_limit
 from suggestions.links import template_problem
 from util.http import create_body, error, json_body, not_found
 from util.json_util import custom_json_util
@@ -34,6 +35,11 @@ def title_taken(user_id, title, exclude_id=None):
 
 ORDER = [("position", 1), ("weight", -1), ("title", 1)]
 MAX_REORDER = 200
+
+
+def active_value_count(user_id):
+    """Active (not archived) values: what `values.max` counts (I-07.07)."""
+    return get_db().values.count_documents({"user_id": user_id, **ACTIVE})
 
 
 def next_position(user_id):
@@ -67,6 +73,7 @@ def reorder_values(user_id):
 @token_required
 def create_value(user_id):
     value = Value(**create_body(user_id))
+    check_limit("values.max", usage=active_value_count)                   # I-07.07: 403 LIMIT_REACHED
     problem = template_problem(get_db(), "value", value.template_key)   # I-03.05
     if problem:
         return problem
@@ -162,6 +169,7 @@ def restore_value_route(user_id, value_id):
     if value is None:
         return not_found("Value")
     if value.get("archived_at") is not None:
+        check_limit("values.max", usage=active_value_count)               # I-07.07: restoring adds an active value
         if title_taken(user_id, value["title"], exclude_id=value_id):
             return error(409, f"You already have another value called \"{value['title']}\". Rename it first.", code="DUPLICATE_TITLE")
         restore_group(get_db(), user_id, value.get("archive_group") or value_id)
