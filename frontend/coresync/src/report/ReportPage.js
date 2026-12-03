@@ -23,6 +23,7 @@ import UpgradePrompt from '../components/common/UpgradePrompt';
 import { formatPercent } from '../util/numbers';
 import { insightText } from './insightText';
 import styles from './ReportPage.module.css';
+import { FLAGS, useFlag } from '../context/useFlag';
 
 const WHOLE_INSIGHT = '_';
 const FOLLOW_THROUGH_DAYS = 28;
@@ -139,6 +140,7 @@ function NextSteps({ insights, onHide }) {
  */
 const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoal }) {
   const { t } = useTranslation('report');
+  const reportV2 = useFlag(FLAGS.REPORT_V2, true) !== false;      // I-14.09
   const { profile } = useAuth();
   const canCompare = useEntitlement('reports.compare') !== false;   // I-07.14: paid tiers
   const toast = useToast();
@@ -222,12 +224,16 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
   return (
     <div className={styles.page} ref={pageRef}>
       <div className={`${styles.toolbar} ${styles.wide} cs-gap`}>
-        <Link className="btn btn-outline-secondary btn-sm" to="/app/review">
-          <Icon name="calendar-check" className="me-1" />{t('review.link')}
-        </Link>
-        <Link className="btn btn-outline-secondary btn-sm" to="/app/report/history">
-          <Icon name="report" className="me-1" />{t('history.link')}
-        </Link>
+        {reportV2 && (
+          <>
+            <Link className="btn btn-outline-secondary btn-sm" to="/app/review">
+              <Icon name="calendar-check" className="me-1" />{t('review.link')}
+            </Link>
+            <Link className="btn btn-outline-secondary btn-sm" to="/app/report/history">
+              <Icon name="report" className="me-1" />{t('history.link')}
+            </Link>
+          </>
+        )}
         <button type="button" className="btn btn-outline-secondary btn-sm" onClick={print}>
           <Icon name="file-pdf" className="me-1" />{t('pdf.save')}
         </button>

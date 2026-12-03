@@ -118,3 +118,20 @@ describe('routes (I-04.01)', () => {
     expect(await screen.findByText('Welcome to CoreSync')).toBeInTheDocument();
   });
 });
+
+describe('rollout flags (I-14.09)', () => {
+  test('canvas_map / report_v2 off: their pages redirect to the old path', async () => {
+    const base = fetch.getMockImplementation();
+    fetch.mockImplementation((url) => (url === `${API}/me/entitlements`
+      ? jsonResponse({ features: {}, roles: ['free'], flags: { canvas_map: false, report_v2: false } })
+      : base(url)));
+    signedIn();
+    visit('/app/map');
+    const { unmount } = render(<App />);
+    await waitFor(() => expect(window.location.pathname).toBe('/app/values'));
+    unmount();
+    visit('/app/review');
+    render(<App />);
+    await waitFor(() => expect(window.location.pathname).toBe('/app/report'));
+  });
+});

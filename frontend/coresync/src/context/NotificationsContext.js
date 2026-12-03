@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from './AuthContext';
 import { backoffDelay, openEventStream } from '../util/sse';
+import { FLAGS, useFlag } from './useFlag';
 import { getUnreadCountAPICall } from '../util/api/inbox.api';
 
 const NotificationsContext = createContext(null);
@@ -19,11 +20,14 @@ const tabId = () => Math.random().toString(36).slice(2);
  * with replay when a tab becomes visible. After 3 failed connections, or without streaming fetch, `unread-count`
  * is polled every 60 s until SSE works again. Browsers without Web Locks / BroadcastChannel connect per tab.
  *
+ * With the `sse` flag off (I-14.09 kill switch) there is no stream at all: every tab polls the unread count.
+ *
  * The stream reconnects with backoff, refreshes the token on `session.reauth` or a 401 and logs out on
  * `session.revoked`. Components read `unread` and `subscribe(fn)` to every event.
  */
 export function NotificationsProvider({ children }) {
   const { profile, refresh, logout } = useAuth();
+  const live = useFlag(FLAGS.SSE, true) !== false;
   const userId = profile?._id;
   const tokenRef = useRef(profile?.token);
   tokenRef.current = profile?.token;
@@ -170,7 +174,9 @@ export function NotificationsProvider({ children }) {
     if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisibility);
     post({ type: 'visibility', tab: me, visible: isVisible() });     // announce this tab to a running leader
 
-    if (locks && channel) {
+    if (!live) {
+      startPolling();                            // kill switch: the pre-SSE behaviour
+    } else if (locks && channel) {
       setStatus('follower');
       locks.request(`coresync-sse:${userId}`, () => new Promise((resolve) => {
         if (cancelled) { resolve(); return; }
@@ -195,7 +201,7 @@ export function NotificationsProvider({ children }) {
       setLeader(false);
       setStatus('idle');
     };
-  }, [userId, apply]);
+  }, [userId, apply, live]);
 
   const subscribe = useCallback((fn) => {
     listeners.current.add(fn);

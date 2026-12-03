@@ -22,7 +22,8 @@ AB = dict(_id="onboarding", type="variant", variants=[{"key": "a", "weight": 1},
 
 
 @pytest.fixture(autouse=True)
-def fresh_cache():
+def fresh_cache(db):
+    db.flags.delete_many({})               # start without the rollout flags seeded by migration 0035
     service.CACHE.clear()
     yield
     service.CACHE.clear()

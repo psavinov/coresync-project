@@ -113,3 +113,12 @@ test('[B-011] the open card menu is lifted above the neighbouring cards', () => 
   userEvent.click(toggle);
   expect(wrapper.className).not.toMatch(/menuOpen/);
 });
+
+test('canvas_map flag off (I-14.09) hides the map link; on or unknown shows it', () => {
+  const { unmount } = renderGrid();
+  expect(screen.getByRole('link', { name: 'Map' })).toHaveAttribute('href', '/app/map');
+  unmount();
+  useAuth.mockReturnValue({ profile: PROFILE, entitlements: { flags: { canvas_map: false } } });
+  renderGrid();
+  expect(screen.queryByRole('link', { name: 'Map' })).toBeNull();
+});

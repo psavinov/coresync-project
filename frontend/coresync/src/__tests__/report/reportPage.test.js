@@ -362,3 +362,11 @@ describe('ReportPage (I-02.09)', () => {
     expect(await axeViolations(container)).toEqual([]);
   });
 });
+
+test('report_v2 flag off (I-14.09) hides the weekly review and history links', async () => {
+  useAuth.mockReturnValue({ profile: PROFILE, entitlements: { flags: { report_v2: false } } });
+  renderPage();
+  expect(await screen.findByRole('button', { name: /pdf/i })).toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: 'Weekly review' })).toBeNull();
+  expect(screen.queryByRole('link', { name: 'History' })).toBeNull();
+});

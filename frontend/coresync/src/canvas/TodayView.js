@@ -17,6 +17,7 @@ import { formatDisplayDate, formatIsoDay, toDate } from '../util/dates';
 import { insightText } from '../report/insightText';
 import { shouldPromptReview } from '../report/reviewState';
 import styles from './TodayView.module.css';
+import { FLAGS, useFlag } from '../context/useFlag';
 
 const STREAK_LOOKBACK_DAYS = 60;
 const DUE_SOON_DAYS = 14;
@@ -83,6 +84,7 @@ function DueAction({ action, goalTitle, onCheckIn, readOnly = false }) {
 const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
   const { t } = useTranslation('canvas');
   const { t: tr } = useTranslation('report');
+  const reportV2 = useFlag(FLAGS.REPORT_V2, true) !== false;      // I-14.09
   const { profile } = useAuth();
   const toast = useToast();
   const { resolved: theme } = useTheme();
@@ -163,7 +165,7 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
         </span>
       </div>
 
-      {shouldPromptReview(userId) && (
+      {reportV2 && shouldPromptReview(userId) && (
         <aside className="alert alert-secondary d-flex flex-wrap align-items-center gap-2" aria-label={t('today.review_label')}>
           <Icon name="calendar" />
           <span className="flex-grow-1">{t('today.review_prompt')}</span>

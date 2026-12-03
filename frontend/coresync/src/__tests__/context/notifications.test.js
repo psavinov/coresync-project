@@ -114,6 +114,17 @@ describe('NotificationsProvider (I-08.13)', () => {
     await waitFor(() => expect(fetch.mock.calls.some(([url]) => url.endsWith('/users/u1/inbox/unread-count'))).toBe(true));
   });
 
+  test('sse flag off (I-14.09 kill switch): no stream, the unread count is polled', async () => {
+    useAuth.mockReturnValue({ profile: PROFILE, refresh: vi.fn(), logout: vi.fn(), entitlements: { flags: { sse: false } } });
+    fetch.mockResolvedValue({ ok: true, status: 200, json: () => Promise.resolve({ unread: 4 }),
+      text: () => Promise.resolve('{"unread": 4}'), headers: new Headers({ 'Content-Type': 'application/json' }) });
+    render(<NotificationsProvider><Probe /></NotificationsProvider>);
+    expect(await screen.findByText(/polling/)).toBeInTheDocument();
+    expect(fetch.mock.calls.every(([url]) => !url.includes('/events/'))).toBe(true);
+    expect(fetch.mock.calls.some(([url]) => url.endsWith('/users/u1/inbox/unread-count'))).toBe(true);
+    fetch.mockReset();
+  });
+
   test('no stream when logged out', () => {
     useAuth.mockReturnValue({ profile: null, refresh: vi.fn(), logout: vi.fn() });
     render(<NotificationsProvider><Probe /></NotificationsProvider>);

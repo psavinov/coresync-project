@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { CanvasProvider, useCanvas } from '../context/CanvasContext';
 import MyCoreSync from '../canvas/MyCoreSync';
 import Settings from '../components/Settings';
@@ -13,6 +13,7 @@ import MicroSurvey from '../components/survey/MicroSurvey';
 import shellStyles from '../components/shell/Shell.module.css';
 import { documentTitle, pageHeading, routeKey, useDocumentTitle } from './routeTitles';
 import { useTranslation } from 'react-i18next';
+import { FLAGS, useFlag } from '../context/useFlag';
 
 
 /**
@@ -38,6 +39,8 @@ function CanvasShell({ settings = false }) {
   const [sidebarOpen, setSidebarOpen] = useState(readSidebarOpen);
   const [addRequest, setAddRequest] = useState(null);
   const reportOpen = pathname === '/app/report';
+  const mapOn = useFlag(FLAGS.CANVAS_MAP, true) !== false;
+  const reportV2 = useFlag(FLAGS.REPORT_V2, true) !== false;
 
   const closeSettings = useCallback(() => navigate('/app'), [navigate]);
   const toggleSidebar = useCallback((open) => { setSidebarOpen(open); storeSidebarOpen(open); }, []);
@@ -51,6 +54,12 @@ function CanvasShell({ settings = false }) {
   const heading = pageHeading(pathname, items, t);
   const detail = ['value', 'goal'].includes(routeKey(pathname));
   useDocumentTitle(detail ? documentTitle(pathname, items, t) : null);
+
+  // I-14.09 kill switches: a flag turned off sends its pages back to the old path.
+  if (!mapOn && pathname === '/app/map') return <Navigate to="/app/values" replace />;
+  if (!reportV2 && (pathname === '/app/review' || pathname === '/app/report/history')) {
+    return <Navigate to="/app/report" replace />;
+  }
 
   return (
     <div className={`${shellStyles.shell} ${sidebarOpen ? shellStyles.shellSidebarOpen : ''}`}>

@@ -55,10 +55,13 @@ def db(monkeypatch):
     database = client.get_database(APP.config["database_name"])
     from migrations import MigrationRunner
     MigrationRunner(database).upgrade()   # indexes etc., as `python -m migrations upgrade` would
+    from flags import service as flag_service
     from rbac import service
     service.CACHE.clear()                 # entitlement cache keys repeat across fresh databases
+    flag_service.CACHE.clear()            # so do flag_settings versions (I-14.08)
     yield database
     service.CACHE.clear()
+    flag_service.CACHE.clear()
     APP.extensions.pop(connection.EXTENSION_KEY, None)
 
 

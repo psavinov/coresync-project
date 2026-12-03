@@ -39,7 +39,9 @@ def my_entitlements():
     ent = entitlements(g.current_user["_id"], db=db)
     plan, plan_name = plan_of(db, ent)
     from auth.mfa import is_enabled as mfa_enabled
+    from flags import evaluate_all
     staff = ent.features.get("admin.access") or ent.features.get("moderation.access")
     body = {**ent.as_dict(), "plan": plan, "plan_name": plan_name, "upgrades": all_upgrades(db, ent),
-            "staff_mfa_required": bool(staff) and not mfa_enabled(g.current_user)}   # I-13.05: prompt to enrol
+            "staff_mfa_required": bool(staff) and not mfa_enabled(g.current_user),   # I-13.05: prompt to enrol
+            "flags": evaluate_all(g.current_user, db=db)}                              # I-14.09: useFlag
     return json.dumps(body), 200, {"Cache-Control": "no-store"}

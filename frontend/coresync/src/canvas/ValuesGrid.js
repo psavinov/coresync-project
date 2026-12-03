@@ -12,6 +12,7 @@ import { valueColorVars } from '../theme/valuePalette';
 import { getFollowThroughAPICall } from '../util/api/actionLog.api';
 import { formatPercent } from '../util/numbers';
 import styles from './ValuesGrid.module.css';
+import { FLAGS, useFlag } from '../context/useFlag';
 
 const MAX_IMPORTANCE = 5;
 
@@ -84,6 +85,7 @@ const ValueGridCard = memo(function ValueGridCard({ value, index, count, goalsCo
  */
 const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, deleteValue, reorderValues, onAddValue }) {
   const { t } = useTranslation('canvas');
+  const mapOn = useFlag(FLAGS.CANVAS_MAP, true) !== false;        // I-14.09
   const { profile } = useAuth();
   const toast = useToast();
   const [editing, setEditing] = useState(null);
@@ -137,7 +139,7 @@ const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, delete
   return (
     <>
       <div className="d-flex justify-content-end gap-2 px-3 pt-3">
-        <Link className="btn btn-outline-secondary btn-sm d-none d-lg-inline-block" to="/app/map">{t('map.link')}</Link>
+        {mapOn && <Link className="btn btn-outline-secondary btn-sm d-none d-lg-inline-block" to="/app/map">{t('map.link')}</Link>}
         <Button variant="primary" size="sm" onClick={onAddValue}><Icon name="plus" className="me-1" />{t('value.empty_cta')}</Button>
       </div>
       <ul className={styles.grid} aria-label={t('value.count', { count: values.length })}>
