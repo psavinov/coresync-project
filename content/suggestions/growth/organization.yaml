@@ -1,5 +1,5 @@
 # Value template: Organization (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: organization
   category: growth
@@ -29,4 +29,759 @@ value:
       - orden
       - estructura
       - limpieza
-goals: []
+goals:
+- id: organization.declutter-home
+  value_keys:
+  - organization
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Declutter my home
+      min: One drawer
+      mid: One room
+      max: Whole home
+    ru:
+      title: Разобрать дом от лишнего
+      min: Один ящик
+      mid: Одна комната
+      max: Весь дом
+    es:
+      title: Despejar mi casa
+      min: Un cajón
+      mid: Una habitación
+      max: Toda la casa
+  actions:
+  - id: organization.declutter-home.drawer
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Declutter one drawer
+      ru:
+        summary: Разобрать один ящик
+      es:
+        summary: Ordenar un cajón
+  - id: organization.declutter-home.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Declutter for ten minutes a day
+      ru:
+        summary: Разбирать вещи десять минут в день
+      es:
+        summary: Despejar diez minutos al día
+  - id: organization.declutter-home.room
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Declutter one room
+      ru:
+        summary: Разобрать одну комнату
+      es:
+        summary: Despejar una habitación
+  - id: organization.declutter-home.donate
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Donate or sell what you don't need
+      ru:
+        summary: Отдать или продать ненужное
+      es:
+        summary: Donar o vender lo que no necesitas
+  - id: organization.declutter-home.home
+    target_level: max
+    i18n:
+      en:
+        summary: Work through every room
+      ru:
+        summary: Пройтись по всем комнатам
+      es:
+        summary: Recorrer todas las habitaciones
+- id: organization.calendar-system
+  value_keys:
+  - organization
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Use one calendar for everything
+      min: Choose one
+      mid: Everything in it
+      max: Weekly review
+    ru:
+      title: Пользоваться одним календарём для всего
+      min: Выбрать один
+      mid: Всё в нём
+      max: Еженедельный просмотр
+    es:
+      title: Usar una sola agenda para todo
+      min: Elegir una
+      mid: Todo en ella
+      max: Revisión semanal
+  actions:
+  - id: organization.calendar-system.choose
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose one calendar
+      ru:
+        summary: Выбрать один календарь
+      es:
+        summary: Elegir una agenda
+  - id: organization.calendar-system.move
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Move all appointments into it
+      ru:
+        summary: Перенести в него все встречи
+      es:
+        summary: Pasar todas las citas a ella
+  - id: organization.calendar-system.immediately
+    target_level: mid
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Add events as soon as you hear of them
+      ru:
+        summary: Вносить события сразу, как узнаёте
+      es:
+        summary: Apuntar los eventos en cuanto te enteres
+  - id: organization.calendar-system.reminders
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Set reminders for important dates
+      ru:
+        summary: Поставить напоминания о важных датах
+      es:
+        summary: Poner recordatorios para fechas importantes
+  - id: organization.calendar-system.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review next week every Sunday
+      ru:
+        summary: Просматривать следующую неделю каждое воскресенье
+      es:
+        summary: Revisar la semana siguiente cada domingo
+- id: organization.task-system
+  value_keys:
+  - organization
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep a trusted to-do system
+      min: One list
+      mid: Daily planning
+      max: Weekly review
+    ru:
+      title: Вести надёжную систему задач
+      min: Один список
+      mid: Ежедневное планирование
+      max: Еженедельный обзор
+    es:
+      title: Llevar un sistema de tareas fiable
+      min: Una lista
+      mid: Planificación diaria
+      max: Revisión semanal
+  actions:
+  - id: organization.task-system.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Put all tasks in one list or app
+      ru:
+        summary: Собрать все задачи в одном списке или приложении
+      es:
+        summary: Reunir todas las tareas en una lista o app
+  - id: organization.task-system.capture
+    target_level: min
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Write tasks down as soon as they come up
+      ru:
+        summary: Записывать задачи сразу, как появляются
+      es:
+        summary: Apuntar las tareas en cuanto surjan
+  - id: organization.task-system.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Pick today's tasks each morning
+      ru:
+        summary: Выбирать задачи на день каждое утро
+      es:
+        summary: Elegir las tareas del día cada mañana
+  - id: organization.task-system.next
+    target_level: mid
+    i18n:
+      en:
+        summary: Write each task as a clear next action
+      ru:
+        summary: Формулировать каждую задачу как ясное следующее действие
+      es:
+        summary: Escribir cada tarea como una acción concreta
+  - id: organization.task-system.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Do a weekly review of all tasks
+      ru:
+        summary: Еженедельно пересматривать все задачи
+      es:
+        summary: Hacer una revisión semanal de todas las tareas
+- id: organization.paperwork-org
+  value_keys:
+  - organization
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Organise my paperwork
+      min: One place for documents
+      mid: A simple filing system
+      max: Digital backups
+    ru:
+      title: Упорядочить документы
+      min: Одно место для документов
+      mid: Простая система хранения
+      max: Цифровые резервные копии
+    es:
+      title: Organizar mis papeles
+      min: Un sitio para los documentos
+      mid: Un sistema de archivo sencillo
+      max: Copias digitales de seguridad
+  actions:
+  - id: organization.paperwork-org.box
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Gather all papers in one place
+      ru:
+        summary: Собрать все бумаги в одном месте
+      es:
+        summary: Reunir todos los papeles en un sitio
+  - id: organization.paperwork-org.shred
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Shred what you no longer need
+      ru:
+        summary: Уничтожить ненужное
+      es:
+        summary: Destruir lo que ya no necesites
+  - id: organization.paperwork-org.file
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: 'Sort into simple folders: ID, money, health, home'
+      ru:
+        summary: 'Разложить по папкам: документы, финансы, здоровье, дом'
+      es:
+        summary: 'Ordenar en carpetas: identidad, dinero, salud, casa'
+  - id: organization.paperwork-org.digital
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Scan key documents to secure storage
+      ru:
+        summary: Отсканировать ключевые документы в защищённое хранилище
+      es:
+        summary: Escanear los documentos clave a un almacenamiento seguro
+  - id: organization.paperwork-org.monthly
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: File new papers monthly
+      ru:
+        summary: Раскладывать новые бумаги ежемесячно
+      es:
+        summary: Archivar los papeles nuevos cada mes
+- id: organization.digital-org
+  value_keys:
+  - organization
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Organise my digital life
+      min: Clear desktop
+      mid: Folders and backups
+      max: Inbox under control
+    ru:
+      title: Упорядочить цифровую жизнь
+      min: Чистый рабочий стол
+      mid: Папки и резервные копии
+      max: Почта под контролем
+    es:
+      title: Organizar mi vida digital
+      min: Escritorio despejado
+      mid: Carpetas y copias de seguridad
+      max: Bandeja de entrada bajo control
+  actions:
+  - id: organization.digital-org.desktop
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Clear your computer desktop
+      ru:
+        summary: Очистить рабочий стол компьютера
+      es:
+        summary: Despejar el escritorio del ordenador
+  - id: organization.digital-org.photos
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Delete duplicate and blurry photos
+      ru:
+        summary: Удалить дубликаты и размытые фото
+      es:
+        summary: Borrar fotos duplicadas y borrosas
+  - id: organization.digital-org.folders
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Set up a simple folder structure
+      ru:
+        summary: Создать простую структуру папок
+      es:
+        summary: Crear una estructura de carpetas sencilla
+  - id: organization.digital-org.backup
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Set up automatic backups
+      ru:
+        summary: Настроить автоматическое резервное копирование
+      es:
+        summary: Configurar copias de seguridad automáticas
+  - id: organization.digital-org.inbox
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Unsubscribe and archive to get your inbox under control
+      ru:
+        summary: Отписаться и заархивировать, чтобы взять почту под контроль
+      es:
+        summary: Darte de baja y archivar para controlar tu bandeja
+- id: organization.meal-planning
+  value_keys:
+  - organization
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Plan meals for the week
+      min: Plan three dinners
+      mid: Weekly plan and list
+      max: Batch cooking
+    ru:
+      title: Планировать питание на неделю
+      min: Спланировать три ужина
+      mid: Недельный план и список
+      max: Приготовление впрок
+    es:
+      title: Planificar las comidas de la semana
+      min: Planear tres cenas
+      mid: Plan semanal y lista
+      max: Cocinar por tandas
+  actions:
+  - id: organization.meal-planning.three
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Plan three dinners for the week
+      ru:
+        summary: Спланировать три ужина на неделю
+      es:
+        summary: Planear tres cenas para la semana
+  - id: organization.meal-planning.list
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Make a shopping list from the plan
+      ru:
+        summary: Составить список покупок по плану
+      es:
+        summary: Hacer la lista de la compra según el plan
+  - id: organization.meal-planning.full
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Plan all week's meals
+      ru:
+        summary: Спланировать всё питание на неделю
+      es:
+        summary: Planificar todas las comidas de la semana
+  - id: organization.meal-planning.staples
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Keep a list of pantry staples
+      ru:
+        summary: Вести список базовых продуктов
+      es:
+        summary: Llevar una lista de básicos de despensa
+  - id: organization.meal-planning.batch
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Batch cook once a week
+      ru:
+        summary: Готовить впрок раз в неделю
+      es:
+        summary: Cocinar por tandas una vez a la semana
+- id: organization.time-blocking
+  value_keys:
+  - organization
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Plan my time in blocks
+      min: Block one hour
+      mid: Block the whole day
+      max: Weekly time plan
+    ru:
+      title: Планировать время блоками
+      min: Выделить один час
+      mid: Расписать весь день
+      max: Недельный план времени
+    es:
+      title: Planificar mi tiempo por bloques
+      min: Reservar una hora
+      mid: Organizar todo el día por bloques
+      max: Plan semanal de tiempo
+  actions:
+  - id: organization.time-blocking.one
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Block one hour for your top task
+      ru:
+        summary: Выделить час на главную задачу
+      es:
+        summary: Reservar una hora para tu tarea principal
+  - id: organization.time-blocking.buffer
+    target_level: min
+    i18n:
+      en:
+        summary: Add buffers between blocks
+      ru:
+        summary: Добавлять промежутки между блоками
+      es:
+        summary: Añadir márgenes entre bloques
+  - id: organization.time-blocking.day
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Plan the next day in blocks each evening
+      ru:
+        summary: Каждый вечер расписывать следующий день блоками
+      es:
+        summary: Planificar cada noche el día siguiente por bloques
+  - id: organization.time-blocking.adjust
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Adjust blocks when plans change
+      ru:
+        summary: Корректировать блоки при изменениях
+      es:
+        summary: Ajustar los bloques cuando cambien los planes
+  - id: organization.time-blocking.week
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan the week's blocks on Sunday
+      ru:
+        summary: Расписывать блоки на неделю в воскресенье
+      es:
+        summary: Planificar los bloques de la semana el domingo
+- id: organization.home-routines
+  value_keys:
+  - organization
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep simple home routines
+      min: Ten-minute evening tidy
+      mid: A weekly cleaning plan
+      max: Everyone shares the routine
+    ru:
+      title: Соблюдать простые домашние ритуалы
+      min: Десятиминутная уборка вечером
+      mid: Еженедельный план уборки
+      max: Все участвуют в ритуалах
+    es:
+      title: Mantener rutinas sencillas en casa
+      min: Diez minutos de orden cada noche
+      mid: Un plan de limpieza semanal
+      max: Que todos compartan la rutina
+  actions:
+  - id: organization.home-routines.tidy
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do a ten-minute tidy each evening
+      ru:
+        summary: Убираться десять минут каждый вечер
+      es:
+        summary: Ordenar diez minutos cada noche
+  - id: organization.home-routines.dishes
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Never leave dishes overnight
+      ru:
+        summary: Не оставлять посуду на ночь
+      es:
+        summary: No dejar platos sucios por la noche
+  - id: organization.home-routines.plan
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write a weekly cleaning plan
+      ru:
+        summary: Составить недельный план уборки
+      es:
+        summary: Escribir un plan de limpieza semanal
+  - id: organization.home-routines.home-for
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Give everything a home
+      ru:
+        summary: Определить место каждой вещи
+      es:
+        summary: Darle un sitio a cada cosa
+  - id: organization.home-routines.share
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share tasks with everyone at home
+      ru:
+        summary: Распределить дела между всеми домашними
+      es:
+        summary: Repartir las tareas entre todos en casa
+- id: organization.org-work
+  value_keys:
+  - organization
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Get organised at work
+      min: Clean desk
+      mid: Organised files and notes
+      max: Weekly planning ritual
+    ru:
+      title: Навести порядок в работе
+      min: Чистый стол
+      mid: Упорядоченные файлы и заметки
+      max: Еженедельный ритуал планирования
+    es:
+      title: Organizarme en el trabajo
+      min: Mesa despejada
+      mid: Archivos y notas ordenados
+      max: Un ritual semanal de planificación
+  actions:
+  - id: organization.org-work.desk
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Clear your desk at the end of the day
+      ru:
+        summary: Убирать стол в конце дня
+      es:
+        summary: Despejar tu mesa al final del día
+  - id: organization.org-work.notes
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Keep meeting notes in one place
+      ru:
+        summary: Хранить заметки встреч в одном месте
+      es:
+        summary: Guardar las notas de reuniones en un sitio
+  - id: organization.org-work.files
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Organise shared files with clear names
+      ru:
+        summary: Упорядочить общие файлы с понятными названиями
+      es:
+        summary: Organizar los archivos compartidos con nombres claros
+  - id: organization.org-work.templates
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Create templates for repeated tasks
+      ru:
+        summary: Создать шаблоны для повторяющихся задач
+      es:
+        summary: Crear plantillas para tareas repetidas
+  - id: organization.org-work.weekly
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan your work week every Friday
+      ru:
+        summary: Планировать рабочую неделю каждую пятницу
+      es:
+        summary: Planificar tu semana laboral cada viernes
+- id: organization.org-finances
+  value_keys:
+  - organization
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Organise my finances
+      min: Know all my accounts
+      mid: A monthly budget
+      max: Bills automated
+    ru:
+      title: Упорядочить финансы
+      min: Знать все свои счета
+      mid: Ежемесячный бюджет
+      max: Счета автоматизированы
+    es:
+      title: Organizar mis finanzas
+      min: Conocer todas mis cuentas
+      mid: Un presupuesto mensual
+      max: Facturas automatizadas
+  actions:
+  - id: organization.org-finances.accounts
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List all your accounts and logins securely
+      ru:
+        summary: Надёжно записать все счета и логины
+      es:
+        summary: Anotar de forma segura todas tus cuentas y accesos
+  - id: organization.org-finances.subscriptions
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List and cancel unused subscriptions
+      ru:
+        summary: Перечислить и отменить неиспользуемые подписки
+      es:
+        summary: Anotar y cancelar las suscripciones que no usas
+  - id: organization.org-finances.budget
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Keep a simple monthly budget
+      ru:
+        summary: Вести простой ежемесячный бюджет
+      es:
+        summary: Llevar un presupuesto mensual sencillo
+  - id: organization.org-finances.automate
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Automate regular bills and savings
+      ru:
+        summary: Автоматизировать регулярные счета и сбережения
+      es:
+        summary: Automatizar facturas y ahorros periódicos
+  - id: organization.org-finances.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review your finances each month
+      ru:
+        summary: Пересматривать финансы каждый месяц
+      es:
+        summary: Revisar tus finanzas cada mes

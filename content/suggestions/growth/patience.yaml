@@ -1,5 +1,5 @@
 # Value template: Patience (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: patience
   category: growth
@@ -30,4 +30,741 @@ value:
       - tolerancia
       - perseverancia
       - calma
-goals: []
+goals:
+- id: patience.pause-react
+  value_keys:
+  - patience
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Pause before reacting
+      min: Notice impatience in my body
+      mid: Breathe before replying
+      max: Calm by default
+    ru:
+      title: Делать паузу перед реакцией
+      min: Замечать нетерпение в теле
+      mid: Дышать перед ответом
+      max: Спокойствие по умолчанию
+    es:
+      title: Hacer una pausa antes de reaccionar
+      min: Notar la impaciencia en el cuerpo
+      mid: Respirar antes de responder
+      max: Calma por defecto
+  actions:
+  - id: patience.pause-react.body
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note where you feel impatience in your body
+      ru:
+        summary: Отметить, где в теле ощущается нетерпение
+      es:
+        summary: Anotar dónde sientes la impaciencia en el cuerpo
+  - id: patience.pause-react.triggers
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List your common impatience triggers
+      ru:
+        summary: Перечислить частые триггеры нетерпения
+      es:
+        summary: Anotar lo que suele impacientarte
+  - id: patience.pause-react.breathe
+    target_level: mid
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Take three slow breaths before replying
+      ru:
+        summary: Сделать три медленных вдоха перед ответом
+      es:
+        summary: Respirar despacio tres veces antes de responder
+  - id: patience.pause-react.count
+    target_level: mid
+    i18n:
+      en:
+        summary: Count to ten when frustrated
+      ru:
+        summary: Считать до десяти, когда раздражены
+      es:
+        summary: Contar hasta diez cuando te frustres
+  - id: patience.pause-react.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note when you stayed patient
+      ru:
+        summary: Отмечать случаи, когда сохранили терпение
+      es:
+        summary: Anotar cuándo mantuviste la paciencia
+- id: patience.waiting-well
+  value_keys:
+  - patience
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Wait without frustration
+      min: Leave the phone in my pocket
+      mid: Use waits for breathing
+      max: Enjoy slow moments
+    ru:
+      title: Ждать без раздражения
+      min: Не доставать телефон
+      mid: Использовать ожидание для дыхания
+      max: Наслаждаться медленными моментами
+    es:
+      title: Esperar sin frustrarme
+      min: Dejar el móvil en el bolsillo
+      mid: Usar las esperas para respirar
+      max: Disfrutar de los momentos lentos
+  actions:
+  - id: patience.waiting-well.phone
+    target_level: min
+    i18n:
+      en:
+        summary: Wait in a queue without your phone
+      ru:
+        summary: Стоять в очереди без телефона
+      es:
+        summary: Esperar en una cola sin el móvil
+  - id: patience.waiting-well.slow-lane
+    target_level: min
+    i18n:
+      en:
+        summary: Choose the slow lane or queue on purpose
+      ru:
+        summary: Нарочно выбирать медленную очередь
+      es:
+        summary: Elegir a propósito la fila más lenta
+  - id: patience.waiting-well.breathe
+    target_level: mid
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Use waiting time to breathe slowly
+      ru:
+        summary: Использовать ожидание для медленного дыхания
+      es:
+        summary: Usar la espera para respirar despacio
+  - id: patience.waiting-well.notice
+    target_level: mid
+    i18n:
+      en:
+        summary: Notice three things around you while waiting
+      ru:
+        summary: Замечать три вещи вокруг во время ожидания
+      es:
+        summary: Notar tres cosas a tu alrededor mientras esperas
+  - id: patience.waiting-well.slow
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: 'Do something slowly on purpose: cook, walk, eat'
+      ru:
+        summary: 'Делать что-то нарочно медленно: готовить, гулять, есть'
+      es:
+        summary: 'Hacer algo despacio a propósito: cocinar, pasear, comer'
+- id: patience.patient-parent
+  value_keys:
+  - patience
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Be a more patient parent
+      min: Notice my triggers
+      mid: A calm-down plan
+      max: Repair after losing it
+    ru:
+      title: Быть терпеливее как родитель
+      min: Замечать свои триггеры
+      mid: План успокоения
+      max: Мириться после срыва
+    es:
+      title: Ser un padre o madre más paciente
+      min: Notar mis detonantes
+      mid: Un plan para calmarme
+      max: Reconciliarme tras perder los nervios
+  actions:
+  - id: patience.patient-parent.triggers
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note what makes you lose patience with your kids
+      ru:
+        summary: Отметить, из-за чего теряете терпение с детьми
+      es:
+        summary: Anotar qué te hace perder la paciencia con tus hijos
+  - id: patience.patient-parent.tired
+    target_level: min
+    i18n:
+      en:
+        summary: Notice when tiredness or hunger make it worse
+      ru:
+        summary: Замечать, когда усталость или голод усугубляют
+      es:
+        summary: Notar cuándo el cansancio o el hambre lo empeoran
+  - id: patience.patient-parent.plan
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: 'Plan a calm-down step: step out, breathe, then return'
+      ru:
+        summary: 'Наметить шаг успокоения: выйти, подышать, вернуться'
+      es:
+        summary: 'Planear un paso para calmarte: salir, respirar y volver'
+  - id: patience.patient-parent.expectations
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check your expectations match their age
+      ru:
+        summary: Проверить, соответствуют ли ожидания их возрасту
+      es:
+        summary: Comprobar que tus expectativas encajan con su edad
+  - id: patience.patient-parent.repair
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Apologise and reconnect after losing your temper
+      ru:
+        summary: Извиниться и помириться после срыва
+      es:
+        summary: Pedir perdón y reconectar tras perder los nervios
+- id: patience.long-game
+  value_keys:
+  - patience
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Commit to a goal that takes years
+      min: Choose the long goal
+      mid: Steady yearly progress
+      max: Keep going despite slow results
+    ru:
+      title: Взяться за цель, требующую лет
+      min: Выбрать долгую цель
+      mid: Стабильный годовой прогресс
+      max: Продолжать, несмотря на медленные результаты
+    es:
+      title: Comprometerme con una meta que lleva años
+      min: Elegir la meta larga
+      mid: Avances anuales constantes
+      max: Seguir aunque los resultados lleguen despacio
+  actions:
+  - id: patience.long-game.choose
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose a goal that will take years
+      ru:
+        summary: Выбрать цель на годы
+      es:
+        summary: Elegir una meta que llevará años
+  - id: patience.long-game.milestones
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Set yearly milestones
+      ru:
+        summary: Поставить ежегодные вехи
+      es:
+        summary: Fijar hitos anuales
+  - id: patience.long-game.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Work on it every week
+      ru:
+        summary: Работать над ней каждую неделю
+      es:
+        summary: Trabajar en ella cada semana
+  - id: patience.long-game.measure
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Measure progress monthly, not daily
+      ru:
+        summary: Измерять прогресс ежемесячно, а не ежедневно
+      es:
+        summary: Medir los avances cada mes, no cada día
+  - id: patience.long-game.continue
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Review each year and recommit
+      ru:
+        summary: Подводить итоги каждый год и подтверждать обязательство
+      es:
+        summary: Revisar cada año y renovar el compromiso
+- id: patience.patience-others
+  value_keys:
+  - patience
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Be patient with others' pace
+      min: Let people finish speaking
+      mid: Offer help instead of taking over
+      max: Calm with slower learners
+    ru:
+      title: Терпеливо относиться к темпу других
+      min: Давать людям договорить
+      mid: Предлагать помощь, а не перехватывать
+      max: Спокойствие с теми, кто учится медленнее
+    es:
+      title: Tener paciencia con el ritmo de los demás
+      min: Dejar que la gente termine de hablar
+      mid: Ofrecer ayuda en vez de hacerlo yo
+      max: Calma con quien aprende más despacio
+  actions:
+  - id: patience.patience-others.finish
+    target_level: min
+    i18n:
+      en:
+        summary: Let people finish their sentences
+      ru:
+        summary: Давать людям договаривать
+      es:
+        summary: Dejar que la gente termine sus frases
+  - id: patience.patience-others.walk
+    target_level: min
+    i18n:
+      en:
+        summary: Match an older relative's walking pace
+      ru:
+        summary: Идти в темпе пожилого родственника
+      es:
+        summary: Caminar al ritmo de un familiar mayor
+  - id: patience.patience-others.offer
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask 'would you like help?' instead of taking over
+      ru:
+        summary: Спрашивать «помочь?» вместо того, чтобы перехватывать
+      es:
+        summary: Preguntar «¿quieres ayuda?» en vez de hacerlo tú
+  - id: patience.patience-others.teach
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Teach someone slowly and kindly
+      ru:
+        summary: Учить кого-то медленно и доброжелательно
+      es:
+        summary: Enseñar a alguien despacio y con amabilidad
+  - id: patience.patience-others.empathy
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Remember when you were a beginner
+      ru:
+        summary: Вспоминать, как сами были новичком
+      es:
+        summary: Recordar cuando tú eras principiante
+- id: patience.patience-self
+  value_keys:
+  - patience
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Be patient with myself
+      min: Notice harsh self-talk
+      mid: Expect gradual progress
+      max: Kind to myself in setbacks
+    ru:
+      title: Быть терпеливым к себе
+      min: Замечать жёсткий внутренний голос
+      mid: Ожидать постепенного прогресса
+      max: Доброжелателен к себе при неудачах
+    es:
+      title: Tener paciencia conmigo mismo
+      min: Notar cuando me hablo con dureza
+      mid: Esperar un progreso gradual
+      max: Ser amable conmigo en los reveses
+  actions:
+  - id: patience.patience-self.notice
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note when you're harsh with yourself
+      ru:
+        summary: Отмечать, когда вы с собой жёстки
+      es:
+        summary: Anotar cuándo eres duro contigo
+  - id: patience.patience-self.friend
+    target_level: min
+    i18n:
+      en:
+        summary: Ask 'what would I say to a friend?'
+      ru:
+        summary: Спросить себя «что бы я сказал другу?»
+      es:
+        summary: Preguntarte «¿qué le diría a un amigo?»
+  - id: patience.patience-self.gradual
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write a realistic timeline for a goal
+      ru:
+        summary: Записать реалистичный срок для цели
+      es:
+        summary: Escribir un plazo realista para una meta
+  - id: patience.patience-self.progress
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note small progress each week
+      ru:
+        summary: Отмечать маленький прогресс каждую неделю
+      es:
+        summary: Anotar pequeños avances cada semana
+  - id: patience.patience-self.kind
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write yourself a kind note after a setback
+      ru:
+        summary: Написать себе добрую записку после неудачи
+      es:
+        summary: Escribirte una nota amable tras un revés
+- id: patience.patience-traffic
+  value_keys:
+  - patience
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Stay calm in traffic and crowds
+      min: Leave earlier
+      mid: Calming audio
+      max: Calm arrivals
+    ru:
+      title: Сохранять спокойствие в пробках и толпе
+      min: Выходить раньше
+      mid: Успокаивающее аудио
+      max: Спокойно прибывать
+    es:
+      title: Mantener la calma en el tráfico y las multitudes
+      min: Salir antes
+      mid: Audio relajante
+      max: Llegar tranquilo
+  actions:
+  - id: patience.patience-traffic.early
+    target_level: min
+    i18n:
+      en:
+        summary: Leave ten minutes earlier
+      ru:
+        summary: Выходить на десять минут раньше
+      es:
+        summary: Salir diez minutos antes
+  - id: patience.patience-traffic.route
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check traffic before leaving
+      ru:
+        summary: Проверять пробки перед выходом
+      es:
+        summary: Consultar el tráfico antes de salir
+  - id: patience.patience-traffic.audio
+    target_level: mid
+    i18n:
+      en:
+        summary: Listen to calming music or a podcast
+      ru:
+        summary: Слушать спокойную музыку или подкаст
+      es:
+        summary: Escuchar música tranquila o un pódcast
+  - id: patience.patience-traffic.breathe
+    target_level: mid
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Breathe slowly at red lights
+      ru:
+        summary: Медленно дышать на красный свет
+      es:
+        summary: Respirar despacio en los semáforos en rojo
+  - id: patience.patience-traffic.off-peak
+    target_level: max
+    i18n:
+      en:
+        summary: Travel off-peak when you can
+      ru:
+        summary: По возможности ездить не в час пик
+      es:
+        summary: Viajar fuera de hora punta cuando puedas
+- id: patience.patience-learning
+  value_keys:
+  - patience
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn something slowly and well
+      min: Choose a slow skill
+      mid: Daily practice
+      max: Visible progress after months
+    ru:
+      title: Учиться чему-то медленно и хорошо
+      min: Выбрать навык, требующий времени
+      mid: Ежедневная практика
+      max: Заметный прогресс через месяцы
+    es:
+      title: Aprender algo despacio y bien
+      min: Elegir una habilidad lenta
+      mid: Práctica diaria
+      max: Avances visibles tras meses
+  actions:
+  - id: patience.patience-learning.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'Choose a skill that takes time: an instrument, calligraphy, gardening'
+      ru:
+        summary: 'Выбрать навык, требующий времени: инструмент, каллиграфия, садоводство'
+      es:
+        summary: 'Elegir una habilidad que lleve tiempo: un instrumento, caligrafía, jardinería'
+  - id: patience.patience-learning.baseline
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Record where you start
+      ru:
+        summary: Зафиксировать начальный уровень
+      es:
+        summary: Anotar dónde empiezas
+  - id: patience.patience-learning.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Practise 20 minutes daily
+      ru:
+        summary: Практиковаться 20 минут в день
+      es:
+        summary: Practicar 20 minutos al día
+  - id: patience.patience-learning.slow
+    target_level: mid
+    i18n:
+      en:
+        summary: Focus on doing it right, not fast
+      ru:
+        summary: Сосредоточиться на правильности, а не скорости
+      es:
+        summary: Centrarte en hacerlo bien, no rápido
+  - id: patience.patience-learning.compare
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Compare with your start after three months
+      ru:
+        summary: Сравнить с началом через три месяца
+      es:
+        summary: Compararte con el principio a los tres meses
+- id: patience.patience-relationships
+  value_keys:
+  - patience
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Give relationships time to grow
+      min: Keep in touch regularly
+      mid: Be patient with new friendships
+      max: Long-term trust
+    ru:
+      title: Давать отношениям время на развитие
+      min: Регулярно поддерживать связь
+      mid: Терпеливо относиться к новой дружбе
+      max: Долгосрочное доверие
+    es:
+      title: Dar tiempo a las relaciones para crecer
+      min: Mantener el contacto con regularidad
+      mid: Tener paciencia con las amistades nuevas
+      max: Confianza a largo plazo
+  actions:
+  - id: patience.patience-relationships.regular
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reach out to one friend each week
+      ru:
+        summary: Связываться с одним другом каждую неделю
+      es:
+        summary: Contactar con un amigo cada semana
+  - id: patience.patience-relationships.new
+    target_level: min
+    i18n:
+      en:
+        summary: Invite a new acquaintance more than once
+      ru:
+        summary: Приглашать нового знакомого не один раз
+      es:
+        summary: Invitar a un nuevo conocido más de una vez
+  - id: patience.patience-relationships.patient
+    target_level: mid
+    i18n:
+      en:
+        summary: Let friendships grow without rushing
+      ru:
+        summary: Давать дружбе расти без спешки
+      es:
+        summary: Dejar que la amistad crezca sin prisa
+  - id: patience.patience-relationships.forgive
+    target_level: mid
+    i18n:
+      en:
+        summary: Forgive small lapses
+      ru:
+        summary: Прощать мелкие промахи
+      es:
+        summary: Perdonar los pequeños fallos
+  - id: patience.patience-relationships.long-term
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Reflect on how friendships have grown
+      ru:
+        summary: Подумать, как развивалась дружба
+      es:
+        summary: Reflexionar sobre cómo han crecido tus amistades
+- id: patience.patience-practice
+  value_keys:
+  - patience
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Practise patience daily
+      min: One slow activity
+      mid: Meditation
+      max: A patient mindset
+    ru:
+      title: Практиковать терпение ежедневно
+      min: Одно медленное занятие
+      mid: Медитация
+      max: Терпеливый настрой
+    es:
+      title: Practicar la paciencia a diario
+      min: Una actividad lenta
+      mid: Meditación
+      max: Una actitud paciente
+  actions:
+  - id: patience.patience-practice.slow
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do one activity slowly and mindfully
+      ru:
+        summary: Выполнять одно дело медленно и осознанно
+      es:
+        summary: Hacer una actividad despacio y con atención
+  - id: patience.patience-practice.eat
+    target_level: min
+    i18n:
+      en:
+        summary: Eat one meal slowly, without screens
+      ru:
+        summary: Съесть один приём пищи медленно, без экранов
+      es:
+        summary: Comer despacio, sin pantallas, una vez al día
+  - id: patience.patience-practice.meditate
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Meditate for ten minutes
+      ru:
+        summary: Медитировать десять минут
+      es:
+        summary: Meditar diez minutos
+  - id: patience.patience-practice.gardening
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Grow something from seed
+      ru:
+        summary: Вырастить что-то из семян
+      es:
+        summary: Cultivar algo desde la semilla
+  - id: patience.patience-practice.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect on how patience changed your week
+      ru:
+        summary: Подумать, как терпение изменило неделю
+      es:
+        summary: Reflexionar sobre cómo la paciencia cambió tu semana

@@ -1,5 +1,5 @@
 # Value template: Optimism (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: optimism
   category: growth
@@ -30,4 +30,743 @@ value:
       - positividad
       - confianza
       - ilusión
-goals: []
+goals:
+- id: optimism.three-good-things
+  value_keys:
+  - optimism
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Notice what's going well
+      min: One good thing a day
+      mid: Three good things
+      max: A habit for months
+    ru:
+      title: Замечать, что идёт хорошо
+      min: Одна хорошая вещь в день
+      mid: Три хорошие вещи
+      max: Привычка на месяцы
+    es:
+      title: Notar lo que va bien
+      min: Una cosa buena al día
+      mid: Tres cosas buenas
+      max: Un hábito durante meses
+  actions:
+  - id: optimism.three-good-things.one
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Write one thing that went well today
+      ru:
+        summary: Записывать одно, что сегодня получилось
+      es:
+        summary: Escribir algo que salió bien hoy
+  - id: optimism.three-good-things.why
+    target_level: min
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note why it went well
+      ru:
+        summary: Отмечать, почему получилось
+      es:
+        summary: Anotar por qué salió bien
+  - id: optimism.three-good-things.three
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write three good things each evening
+      ru:
+        summary: Записывать три хорошие вещи каждый вечер
+      es:
+        summary: Escribir tres cosas buenas cada noche
+  - id: optimism.three-good-things.share
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Share a good thing at dinner
+      ru:
+        summary: Делиться хорошим за ужином
+      es:
+        summary: Compartir algo bueno en la cena
+  - id: optimism.three-good-things.keep
+    target_level: max
+    i18n:
+      en:
+        summary: Keep the habit for three months
+      ru:
+        summary: Сохранять привычку три месяца
+      es:
+        summary: Mantener el hábito tres meses
+- id: optimism.reframe-thoughts
+  value_keys:
+  - optimism
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  - learning
+  i18n:
+    en:
+      title: Reframe negative thoughts
+      min: Notice them
+      mid: Challenge them
+      max: Balanced thinking by habit
+    ru:
+      title: Переосмысливать негативные мысли
+      min: Замечать их
+      mid: Оспаривать их
+      max: Сбалансированное мышление как привычка
+    es:
+      title: Reformular los pensamientos negativos
+      min: Notarlos
+      mid: Cuestionarlos
+      max: Un pensamiento equilibrado por costumbre
+  actions:
+  - id: optimism.reframe-thoughts.notice
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down a negative thought when it comes
+      ru:
+        summary: Записывать негативную мысль, когда она приходит
+      es:
+        summary: Escribir un pensamiento negativo cuando aparezca
+  - id: optimism.reframe-thoughts.pattern
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Learn common thinking traps
+      ru:
+        summary: Изучить распространённые ловушки мышления
+      es:
+        summary: Conocer las trampas de pensamiento habituales
+  - id: optimism.reframe-thoughts.evidence
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List evidence for and against the thought
+      ru:
+        summary: Перечислить доводы за и против мысли
+      es:
+        summary: Anotar pruebas a favor y en contra del pensamiento
+  - id: optimism.reframe-thoughts.balanced
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write a more balanced version
+      ru:
+        summary: Записать более сбалансированный вариант
+      es:
+        summary: Escribir una versión más equilibrada
+  - id: optimism.reframe-thoughts.therapist
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Consider a CBT course or therapist if negativity is heavy
+      ru:
+        summary: Рассмотреть курс КПТ или психотерапевта, если негатив тяжёл
+      es:
+        summary: Considerar un curso de TCC o un terapeuta si la negatividad pesa mucho
+- id: optimism.optimistic-goals
+  value_keys:
+  - optimism
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Plan with realistic optimism
+      min: Picture success
+      mid: Plan for obstacles
+      max: Reach the goal
+    ru:
+      title: Планировать с реалистичным оптимизмом
+      min: Представить успех
+      mid: Продумать препятствия
+      max: Достичь цели
+    es:
+      title: Planificar con un optimismo realista
+      min: Imaginar el éxito
+      mid: Prever los obstáculos
+      max: Alcanzar la meta
+  actions:
+  - id: optimism.optimistic-goals.wish
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write a goal you're hopeful about
+      ru:
+        summary: Записать цель, на которую надеетесь
+      es:
+        summary: Escribir una meta que te ilusione
+  - id: optimism.optimistic-goals.outcome
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Picture the best outcome
+      ru:
+        summary: Представить лучший исход
+      es:
+        summary: Imaginar el mejor resultado
+  - id: optimism.optimistic-goals.obstacle
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Name the main inner obstacle
+      ru:
+        summary: Назвать главное внутреннее препятствие
+      es:
+        summary: Nombrar el principal obstáculo interno
+  - id: optimism.optimistic-goals.plan
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write 'if this obstacle, then I will…'
+      ru:
+        summary: Записать «если возникнет это препятствие, то я…»
+      es:
+        summary: Escribir «si aparece este obstáculo, entonces…»
+  - id: optimism.optimistic-goals.reach
+    target_level: max
+    i18n:
+      en:
+        summary: Work towards it weekly until you reach it
+      ru:
+        summary: Работать над ней еженедельно до достижения
+      es:
+        summary: Trabajar en ella cada semana hasta lograrla
+- id: optimism.optimistic-company
+  value_keys:
+  - optimism
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Spend time with positive people
+      min: Notice how people affect my mood
+      mid: More time with uplifting people
+      max: Be an uplifting presence
+    ru:
+      title: Проводить время с позитивными людьми
+      min: Замечать, как люди влияют на настроение
+      mid: Больше времени с вдохновляющими людьми
+      max: Быть вдохновляющим для других
+    es:
+      title: Pasar tiempo con gente positiva
+      min: Notar cómo me afecta la gente
+      mid: Más tiempo con gente que me anima
+      max: Ser alguien que anima a los demás
+  actions:
+  - id: optimism.optimistic-company.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note who leaves you feeling better
+      ru:
+        summary: Отметить, после кого становится лучше
+      es:
+        summary: Anotar con quién te sientes mejor después
+  - id: optimism.optimistic-company.limit
+    target_level: min
+    i18n:
+      en:
+        summary: Spend less time on complaining conversations
+      ru:
+        summary: Меньше времени тратить на разговоры-жалобы
+      es:
+        summary: Pasar menos tiempo en conversaciones de queja
+  - id: optimism.optimistic-company.more
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Plan time with people who lift you up
+      ru:
+        summary: Планировать время с теми, кто поднимает настроение
+      es:
+        summary: Planear tiempo con quienes te levantan el ánimo
+  - id: optimism.optimistic-company.share
+    target_level: mid
+    i18n:
+      en:
+        summary: Share good news first when you meet
+      ru:
+        summary: Начинать встречу с хороших новостей
+      es:
+        summary: Compartir primero las buenas noticias al veros
+  - id: optimism.optimistic-company.uplift
+    target_level: max
+    i18n:
+      en:
+        summary: Encourage someone who's feeling down
+      ru:
+        summary: Подбодрить того, кому грустно
+      es:
+        summary: Animar a alguien que está decaído
+- id: optimism.optimism-health
+  value_keys:
+  - optimism
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Support optimism with healthy habits
+      min: Move daily
+      mid: Time outdoors
+      max: Sleep well
+    ru:
+      title: Поддерживать оптимизм здоровыми привычками
+      min: Двигаться ежедневно
+      mid: Время на улице
+      max: Хорошо спать
+    es:
+      title: Apoyar el optimismo con hábitos sanos
+      min: Moverme a diario
+      mid: Tiempo al aire libre
+      max: Dormir bien
+  actions:
+  - id: optimism.optimism-health.walk
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Take a 20-minute walk
+      ru:
+        summary: Гулять 20 минут
+      es:
+        summary: Dar un paseo de 20 minutos
+  - id: optimism.optimism-health.sun
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Get daylight in the morning
+      ru:
+        summary: Бывать на дневном свету утром
+      es:
+        summary: Tomar luz natural por la mañana
+  - id: optimism.optimism-health.nature
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend time in nature each week
+      ru:
+        summary: Бывать на природе каждую неделю
+      es:
+        summary: Pasar tiempo en la naturaleza cada semana
+  - id: optimism.optimism-health.sleep
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep a regular sleep schedule
+      ru:
+        summary: Соблюдать режим сна
+      es:
+        summary: Mantener un horario de sueño regular
+  - id: optimism.optimism-health.doctor
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: See a doctor if low mood lasts more than two weeks
+      ru:
+        summary: Обратиться к врачу, если плохое настроение длится больше двух недель
+      es:
+        summary: Ir al médico si el bajo ánimo dura más de dos semanas
+- id: optimism.optimistic-language
+  value_keys:
+  - optimism
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Use more hopeful language
+      min: Notice complaints
+      mid: Swap for solutions
+      max: A week without complaining
+    ru:
+      title: Говорить с большей надеждой
+      min: Замечать жалобы
+      mid: Заменять на решения
+      max: Неделя без жалоб
+    es:
+      title: Usar un lenguaje más esperanzador
+      min: Notar las quejas
+      mid: Cambiarlas por soluciones
+      max: Una semana sin quejarme
+  actions:
+  - id: optimism.optimistic-language.notice
+    target_level: min
+    i18n:
+      en:
+        summary: Count how often you complain in a day
+      ru:
+        summary: Посчитать, как часто жалуетесь за день
+      es:
+        summary: Contar cuántas veces te quejas en un día
+  - id: optimism.optimistic-language.pause
+    target_level: min
+    i18n:
+      en:
+        summary: Pause before a complaint
+      ru:
+        summary: Делать паузу перед жалобой
+      es:
+        summary: Hacer una pausa antes de quejarte
+  - id: optimism.optimistic-language.swap
+    target_level: mid
+    i18n:
+      en:
+        summary: Follow each complaint with a possible fix
+      ru:
+        summary: После каждой жалобы предлагать возможное решение
+      es:
+        summary: Añadir a cada queja una posible solución
+  - id: optimism.optimistic-language.yet
+    target_level: mid
+    i18n:
+      en:
+        summary: Say 'not yet' instead of 'never'
+      ru:
+        summary: Говорить «пока нет» вместо «никогда»
+      es:
+        summary: Decir «todavía no» en vez de «nunca»
+  - id: optimism.optimistic-language.week
+    target_level: max
+    i18n:
+      en:
+        summary: Try a week without complaining
+      ru:
+        summary: Попробовать неделю без жалоб
+      es:
+        summary: Probar una semana sin quejarte
+- id: optimism.optimism-setbacks
+  value_keys:
+  - optimism
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: See setbacks as temporary
+      min: Name the setback
+      mid: Find what's in my control
+      max: Move forward
+    ru:
+      title: Воспринимать неудачи как временные
+      min: Назвать неудачу
+      mid: Найти, что в моих силах
+      max: Двигаться дальше
+    es:
+      title: Ver los reveses como algo temporal
+      min: Nombrar el revés
+      mid: Ver qué depende de mí
+      max: Seguir adelante
+  actions:
+  - id: optimism.optimism-setbacks.name
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write what happened, factually
+      ru:
+        summary: Записать, что случилось, по фактам
+      es:
+        summary: Escribir lo que pasó, con hechos
+  - id: optimism.optimism-setbacks.temporary
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write how it might look in a year
+      ru:
+        summary: Записать, как это будет выглядеть через год
+      es:
+        summary: Escribir cómo se verá dentro de un año
+  - id: optimism.optimism-setbacks.control
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List what you can do next
+      ru:
+        summary: Перечислить, что можете сделать дальше
+      es:
+        summary: Anotar lo que puedes hacer ahora
+  - id: optimism.optimism-setbacks.support
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk it over with someone supportive
+      ru:
+        summary: Обсудить с поддерживающим человеком
+      es:
+        summary: Hablarlo con alguien que te apoye
+  - id: optimism.optimism-setbacks.step
+    target_level: max
+    i18n:
+      en:
+        summary: Take one step forward
+      ru:
+        summary: Сделать один шаг вперёд
+      es:
+        summary: Dar un paso adelante
+- id: optimism.optimism-gratitude
+  value_keys:
+  - optimism
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Practise gratitude regularly
+      min: Daily thanks
+      mid: A gratitude letter
+      max: Gratitude as a family habit
+    ru:
+      title: Регулярно практиковать благодарность
+      min: Ежедневная благодарность
+      mid: Благодарственное письмо
+      max: Благодарность как семейная привычка
+    es:
+      title: Practicar la gratitud con regularidad
+      min: Agradecimiento diario
+      mid: Una carta de agradecimiento
+      max: La gratitud como hábito familiar
+  actions:
+  - id: optimism.optimism-gratitude.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Name one thing you're grateful for
+      ru:
+        summary: Называть одно, за что благодарны
+      es:
+        summary: Nombrar algo por lo que estés agradecido
+  - id: optimism.optimism-gratitude.thank
+    target_level: min
+    i18n:
+      en:
+        summary: Thank someone specifically
+      ru:
+        summary: Поблагодарить кого-то конкретно
+      es:
+        summary: Agradecer a alguien algo concreto
+  - id: optimism.optimism-gratitude.letter
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a letter of thanks to someone
+      ru:
+        summary: Написать кому-то благодарственное письмо
+      es:
+        summary: Escribir una carta de agradecimiento a alguien
+  - id: optimism.optimism-gratitude.jar
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Start a gratitude jar
+      ru:
+        summary: Завести банку благодарностей
+      es:
+        summary: Empezar un bote de gratitud
+  - id: optimism.optimism-gratitude.family
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Share gratitude at family meals
+      ru:
+        summary: Делиться благодарностью за семейной едой
+      es:
+        summary: Compartir agradecimientos en las comidas familiares
+- id: optimism.optimism-future-self
+  value_keys:
+  - optimism
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Write to my future self
+      min: Write the letter
+      mid: Plan steps towards it
+      max: Open it in a year
+    ru:
+      title: Написать себе в будущее
+      min: Написать письмо
+      mid: Наметить шаги
+      max: Открыть через год
+    es:
+      title: Escribir a mi yo futuro
+      min: Escribir la carta
+      mid: Planear pasos hacia ello
+      max: Abrirla dentro de un año
+  actions:
+  - id: optimism.optimism-future-self.letter
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a hopeful letter to yourself a year from now
+      ru:
+        summary: Написать обнадёживающее письмо себе через год
+      es:
+        summary: Escribir una carta esperanzadora a ti dentro de un año
+  - id: optimism.optimism-future-self.seal
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Seal it and set a reminder
+      ru:
+        summary: Запечатать и поставить напоминание
+      es:
+        summary: Cerrarla y poner un recordatorio
+  - id: optimism.optimism-future-self.steps
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Note three steps towards what you wrote
+      ru:
+        summary: Записать три шага к написанному
+      es:
+        summary: Anotar tres pasos hacia lo que escribiste
+  - id: optimism.optimism-future-self.check
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check your progress monthly
+      ru:
+        summary: Проверять прогресс ежемесячно
+      es:
+        summary: Comprobar tus avances cada mes
+  - id: optimism.optimism-future-self.open
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Open it after a year and reflect
+      ru:
+        summary: Открыть через год и поразмышлять
+      es:
+        summary: Abrirla al cabo de un año y reflexionar
+- id: optimism.optimism-media
+  value_keys:
+  - optimism
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Fill my feed with uplifting content
+      min: Mute negative accounts
+      mid: Follow hopeful creators
+      max: Balanced daily media diet
+    ru:
+      title: Наполнить ленту вдохновляющим контентом
+      min: Скрыть негативные аккаунты
+      mid: Подписаться на позитивных авторов
+      max: Сбалансированное ежедневное потребление медиа
+    es:
+      title: Llenar mis redes de contenido que anime
+      min: Silenciar cuentas negativas
+      mid: Seguir a creadores esperanzadores
+      max: Un consumo diario equilibrado
+  actions:
+  - id: optimism.optimism-media.mute
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Mute accounts that leave you anxious
+      ru:
+        summary: Скрыть аккаунты, вызывающие тревогу
+      es:
+        summary: Silenciar cuentas que te generan ansiedad
+  - id: optimism.optimism-media.follow
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Follow accounts about progress and kindness
+      ru:
+        summary: Подписаться на аккаунты о прогрессе и доброте
+      es:
+        summary: Seguir cuentas sobre progreso y bondad
+  - id: optimism.optimism-media.limit
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Set a daily limit on scrolling
+      ru:
+        summary: Установить дневной лимит на пролистывание
+      es:
+        summary: Fijar un límite diario de scroll
+  - id: optimism.optimism-media.books
+    target_level: mid
+    i18n:
+      en:
+        summary: Read an uplifting book
+      ru:
+        summary: Прочитать вдохновляющую книгу
+      es:
+        summary: Leer un libro que levante el ánimo
+  - id: optimism.optimism-media.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check how your feed makes you feel
+      ru:
+        summary: Проверять, как лента влияет на настроение
+      es:
+        summary: Comprobar cómo te hace sentir lo que ves

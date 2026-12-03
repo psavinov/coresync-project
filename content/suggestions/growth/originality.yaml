@@ -1,5 +1,5 @@
 # Value template: Originality (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: originality
   category: growth
@@ -29,4 +29,748 @@ value:
       - ideas
       - estilo
       - imaginación
-goals: []
+goals:
+- id: originality.own-ideas
+  value_keys:
+  - originality
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Develop my own ideas
+      min: Capture ideas daily
+      mid: Develop one a month
+      max: Share original work
+    ru:
+      title: Развивать собственные идеи
+      min: Записывать идеи ежедневно
+      mid: Развивать одну в месяц
+      max: Делиться оригинальной работой
+    es:
+      title: Desarrollar mis propias ideas
+      min: Apuntar ideas a diario
+      mid: Desarrollar una al mes
+      max: Compartir trabajo original
+  actions:
+  - id: originality.own-ideas.capture
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write down any idea that comes to you
+      ru:
+        summary: Записывать любую пришедшую идею
+      es:
+        summary: Apuntar cualquier idea que se te ocurra
+  - id: originality.own-ideas.walks
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take walks without input to let ideas come
+      ru:
+        summary: Гулять без наушников, чтобы пришли идеи
+      es:
+        summary: Pasear sin auriculares para que surjan ideas
+  - id: originality.own-ideas.develop
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Develop one idea further each month
+      ru:
+        summary: Развивать одну идею каждый месяц
+      es:
+        summary: Desarrollar una idea cada mes
+  - id: originality.own-ideas.combine
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Combine two ideas into something new
+      ru:
+        summary: Соединить две идеи во что-то новое
+      es:
+        summary: Combinar dos ideas en algo nuevo
+  - id: originality.own-ideas.share
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share an original idea with others
+      ru:
+        summary: Поделиться оригинальной идеей с другими
+      es:
+        summary: Compartir una idea original con otros
+- id: originality.creative-voice
+  value_keys:
+  - originality
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Find my own creative voice
+      min: Copy to learn
+      mid: Experiment with style
+      max: Recognisably mine
+    ru:
+      title: Найти собственный творческий голос
+      min: Копировать, чтобы учиться
+      mid: Экспериментировать со стилем
+      max: Узнаваемо моё
+    es:
+      title: Encontrar mi propia voz creativa
+      min: Copiar para aprender
+      mid: Experimentar con el estilo
+      max: Algo reconocible como mío
+  actions:
+  - id: originality.creative-voice.study
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Study work you admire and note what you like
+      ru:
+        summary: Изучить восхищающие работы и отметить, что нравится
+      es:
+        summary: Estudiar obras que admiras y anotar lo que te gusta
+  - id: originality.creative-voice.copy
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Recreate a piece to learn the technique
+      ru:
+        summary: Повторить работу, чтобы освоить технику
+      es:
+        summary: Reproducir una obra para aprender la técnica
+  - id: originality.creative-voice.experiment
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Try a different style each week
+      ru:
+        summary: Пробовать новый стиль каждую неделю
+      es:
+        summary: Probar un estilo distinto cada semana
+  - id: originality.creative-voice.reflect
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Note which experiments feel most like you
+      ru:
+        summary: Отмечать, какие эксперименты больше всего похожи на вас
+      es:
+        summary: Anotar qué experimentos se parecen más a ti
+  - id: originality.creative-voice.body
+    target_level: max
+    i18n:
+      en:
+        summary: Create a small body of work in your style
+      ru:
+        summary: Создать небольшую серию работ в своём стиле
+      es:
+        summary: Crear una pequeña serie de obras con tu estilo
+- id: originality.original-solutions
+  value_keys:
+  - originality
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Find original solutions at work
+      min: Question 'how it's always done'
+      mid: Propose a new approach
+      max: Pilot it
+    ru:
+      title: Находить оригинальные решения на работе
+      min: Ставить под сомнение «как всегда делалось»
+      mid: Предложить новый подход
+      max: Опробовать его
+    es:
+      title: Encontrar soluciones originales en el trabajo
+      min: Cuestionar el «siempre se ha hecho así»
+      mid: Proponer un enfoque nuevo
+      max: Ponerlo a prueba
+  actions:
+  - id: originality.original-solutions.question
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask 'why do we do it this way?'
+      ru:
+        summary: Спросить «почему мы делаем именно так?»
+      es:
+        summary: Preguntar «¿por qué lo hacemos así?»
+  - id: originality.original-solutions.ideas
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write ten alternative approaches
+      ru:
+        summary: Записать десять альтернативных подходов
+      es:
+        summary: Escribir diez enfoques alternativos
+  - id: originality.original-solutions.propose
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Propose the best one to your team
+      ru:
+        summary: Предложить лучший команде
+      es:
+        summary: Proponer el mejor a tu equipo
+  - id: originality.original-solutions.small
+    target_level: mid
+    i18n:
+      en:
+        summary: Start with a small, low-risk trial
+      ru:
+        summary: Начать с небольшой безопасной проверки
+      es:
+        summary: Empezar con una prueba pequeña y de poco riesgo
+  - id: originality.original-solutions.pilot
+    target_level: max
+    i18n:
+      en:
+        summary: Run the pilot and share results
+      ru:
+        summary: Провести пилот и поделиться результатами
+      es:
+        summary: Hacer la prueba piloto y compartir los resultados
+- id: originality.original-project
+  value_keys:
+  - originality
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Create an original project
+      min: Choose the idea
+      mid: Work on it weekly
+      max: Finish and share it
+    ru:
+      title: Создать оригинальный проект
+      min: Выбрать идею
+      mid: Работать над ним еженедельно
+      max: Завершить и показать
+    es:
+      title: Crear un proyecto original
+      min: Elegir la idea
+      mid: Trabajar en él cada semana
+      max: Terminarlo y compartirlo
+  actions:
+  - id: originality.original-project.choose
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose an idea only you could make
+      ru:
+        summary: Выбрать идею, которую можете воплотить только вы
+      es:
+        summary: Elegir una idea que solo tú podrías hacer
+  - id: originality.original-project.plan
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan the main steps
+      ru:
+        summary: Наметить основные шаги
+      es:
+        summary: Planificar los pasos principales
+  - id: originality.original-project.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Work on it every week
+      ru:
+        summary: Работать над ним каждую неделю
+      es:
+        summary: Trabajar en él cada semana
+  - id: originality.original-project.feedback
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Get feedback from someone you trust
+      ru:
+        summary: Получить отзыв от доверенного человека
+      es:
+        summary: Pedir opinión a alguien de confianza
+  - id: originality.original-project.share
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Finish and share it
+      ru:
+        summary: Завершить и показать
+      es:
+        summary: Terminarlo y compartirlo
+- id: originality.inspiration-diet
+  value_keys:
+  - originality
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Feed my mind with varied inspiration
+      min: One new source a week
+      mid: Inspiration journal
+      max: Cross-field ideas
+    ru:
+      title: Питать ум разнообразным вдохновением
+      min: Один новый источник в неделю
+      mid: Дневник вдохновения
+      max: Идеи из разных областей
+    es:
+      title: Alimentar mi mente con inspiración variada
+      min: Una fuente nueva a la semana
+      mid: Diario de inspiración
+      max: Ideas de distintos campos
+  actions:
+  - id: originality.inspiration-diet.source
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Explore one new source of ideas
+      ru:
+        summary: Изучать один новый источник идей
+      es:
+        summary: Explorar una nueva fuente de ideas
+  - id: originality.inspiration-diet.gallery
+    target_level: min
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Visit a gallery or exhibition
+      ru:
+        summary: Посетить галерею или выставку
+      es:
+        summary: Visitar una galería o exposición
+  - id: originality.inspiration-diet.journal
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Keep a journal of things that inspire you
+      ru:
+        summary: Вести дневник вдохновляющих вещей
+      es:
+        summary: Llevar un diario de cosas que te inspiran
+  - id: originality.inspiration-diet.field
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Learn about a field unrelated to yours
+      ru:
+        summary: Узнать о сфере, не связанной с вашей
+      es:
+        summary: Aprender sobre un campo ajeno al tuyo
+  - id: originality.inspiration-diet.connect
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Connect an idea from another field to your work
+      ru:
+        summary: Связать идею из другой сферы со своей работой
+      es:
+        summary: Conectar una idea de otro campo con tu trabajo
+- id: originality.original-writing
+  value_keys:
+  - originality
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Write something original
+      min: Write daily
+      mid: A short piece
+      max: Share or publish it
+    ru:
+      title: Написать что-то оригинальное
+      min: Писать ежедневно
+      mid: Короткое произведение
+      max: Поделиться или опубликовать
+    es:
+      title: Escribir algo original
+      min: Escribir a diario
+      mid: Una pieza breve
+      max: Compartirla o publicarla
+  actions:
+  - id: originality.original-writing.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write freely for ten minutes
+      ru:
+        summary: Свободно писать десять минут
+      es:
+        summary: Escribir libremente diez minutos
+  - id: originality.original-writing.prompts
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Use prompts to spark ideas
+      ru:
+        summary: Использовать подсказки для идей
+      es:
+        summary: Usar propuestas para inspirarte
+  - id: originality.original-writing.short
+    target_level: mid
+    i18n:
+      en:
+        summary: Finish a short story, essay or poem
+      ru:
+        summary: Завершить рассказ, эссе или стихотворение
+      es:
+        summary: Terminar un relato, ensayo o poema
+  - id: originality.original-writing.group
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a writing group
+      ru:
+        summary: Вступить в писательскую группу
+      es:
+        summary: Unirte a un grupo de escritura
+  - id: originality.original-writing.share
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share or publish your piece
+      ru:
+        summary: Поделиться или опубликовать
+      es:
+        summary: Compartir o publicar tu texto
+- id: originality.original-style
+  value_keys:
+  - originality
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Express my individuality
+      min: Notice what I love
+      mid: One bold choice
+      max: A personal signature
+    ru:
+      title: Выражать свою индивидуальность
+      min: Замечать, что люблю
+      mid: Один смелый выбор
+      max: Личный почерк
+    es:
+      title: Expresar mi individualidad
+      min: Notar lo que me encanta
+      mid: Una elección atrevida
+      max: Un sello personal
+  actions:
+  - id: originality.original-style.notice
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Note styles and things you're drawn to
+      ru:
+        summary: Отметить стили и вещи, которые привлекают
+      es:
+        summary: Anotar estilos y cosas que te atraen
+  - id: originality.original-style.board
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Make a mood board of what feels like you
+      ru:
+        summary: Сделать доску настроения с тем, что похоже на вас
+      es:
+        summary: Hacer un tablero de inspiración con lo que te representa
+  - id: originality.original-style.bold
+    target_level: mid
+    i18n:
+      en:
+        summary: Make one bold choice in style, space or hobby
+      ru:
+        summary: Сделать один смелый выбор в стиле, пространстве или хобби
+      es:
+        summary: Hacer una elección atrevida en estilo, espacio o afición
+  - id: originality.original-style.handmade
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make something by hand for yourself
+      ru:
+        summary: Сделать что-то своими руками для себя
+      es:
+        summary: Hacer algo a mano para ti
+  - id: originality.original-style.signature
+    target_level: max
+    i18n:
+      en:
+        summary: Develop a personal signature in something you do
+      ru:
+        summary: Выработать личный почерк в каком-то деле
+      es:
+        summary: Desarrollar un sello personal en algo que haces
+- id: originality.question-norms
+  value_keys:
+  - originality
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  - habit
+  i18n:
+    en:
+      title: Question norms thoughtfully
+      min: Notice unquestioned habits
+      mid: Research their origin
+      max: Change one that doesn't serve me
+    ru:
+      title: Вдумчиво ставить под сомнение нормы
+      min: Замечать неосознанные привычки
+      mid: Изучить их происхождение
+      max: Изменить одну, которая не помогает
+    es:
+      title: Cuestionar las normas con criterio
+      min: Notar los hábitos que nunca cuestiono
+      mid: Investigar su origen
+      max: Cambiar uno que no me sirve
+  actions:
+  - id: originality.question-norms.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List three things you do just because everyone does
+      ru:
+        summary: Перечислить три вещи, которые делаете, потому что все делают
+      es:
+        summary: Anotar tres cosas que haces solo porque todos lo hacen
+  - id: originality.question-norms.why
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask 'does this still make sense for me?'
+      ru:
+        summary: Спросить «имеет ли это для меня смысл?»
+      es:
+        summary: Preguntarte «¿esto sigue teniendo sentido para mí?»
+  - id: originality.question-norms.research
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Research where one norm came from
+      ru:
+        summary: Изучить, откуда взялась одна норма
+      es:
+        summary: Investigar de dónde viene una norma
+  - id: originality.question-norms.alternative
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Imagine an alternative way
+      ru:
+        summary: Представить альтернативный путь
+      es:
+        summary: Imaginar una alternativa
+  - id: originality.question-norms.change
+    target_level: max
+    i18n:
+      en:
+        summary: Change one habit that no longer serves you
+      ru:
+        summary: Изменить одну привычку, которая больше не помогает
+      es:
+        summary: Cambiar un hábito que ya no te sirve
+- id: originality.original-cooking
+  value_keys:
+  - originality
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Create my own recipes
+      min: Tweak a recipe
+      mid: Invent a dish
+      max: A personal recipe book
+    ru:
+      title: Создавать собственные рецепты
+      min: Изменить рецепт
+      mid: Придумать блюдо
+      max: Личная книга рецептов
+    es:
+      title: Crear mis propias recetas
+      min: Modificar una receta
+      mid: Inventar un plato
+      max: Un recetario personal
+  actions:
+  - id: originality.original-cooking.tweak
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Change one ingredient in a recipe you know
+      ru:
+        summary: Заменить один ингредиент в знакомом рецепте
+      es:
+        summary: Cambiar un ingrediente de una receta que conoces
+  - id: originality.original-cooking.flavours
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Learn basic flavour pairings
+      ru:
+        summary: Изучить базовые сочетания вкусов
+      es:
+        summary: Aprender combinaciones básicas de sabores
+  - id: originality.original-cooking.invent
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Invent a dish from what you have
+      ru:
+        summary: Придумать блюдо из имеющегося
+      es:
+        summary: Inventar un plato con lo que tengas
+  - id: originality.original-cooking.feedback
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask others to taste and give feedback
+      ru:
+        summary: Попросить других попробовать и оценить
+      es:
+        summary: Pedir a otros que lo prueben y opinen
+  - id: originality.original-cooking.book
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Write your best recipes in a personal book
+      ru:
+        summary: Записать лучшие рецепты в личную книгу
+      es:
+        summary: Escribir tus mejores recetas en un recetario personal
+- id: originality.original-thinking-time
+  value_keys:
+  - originality
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make time for thinking
+      min: Fifteen minutes weekly
+      mid: An hour weekly
+      max: A thinking retreat
+    ru:
+      title: Выделять время на размышления
+      min: Пятнадцать минут в неделю
+      mid: Час в неделю
+      max: Выезд для размышлений
+    es:
+      title: Reservar tiempo para pensar
+      min: Quince minutos a la semana
+      mid: Una hora a la semana
+      max: Un retiro para pensar
+  actions:
+  - id: originality.original-thinking-time.fifteen
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Sit with a notebook and no devices
+      ru:
+        summary: Посидеть с блокнотом без устройств
+      es:
+        summary: Sentarte con una libreta y sin dispositivos
+  - id: originality.original-thinking-time.question
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Pick one question to think about
+      ru:
+        summary: Выбрать один вопрос для размышления
+      es:
+        summary: Elegir una pregunta sobre la que pensar
+  - id: originality.original-thinking-time.hour
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Block an hour of thinking time
+      ru:
+        summary: Выделить час на размышления
+      es:
+        summary: Reservar una hora para pensar
+  - id: originality.original-thinking-time.walk
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Take a thinking walk
+      ru:
+        summary: Прогуляться, размышляя
+      es:
+        summary: Dar un paseo para pensar
+  - id: originality.original-thinking-time.retreat
+    target_level: max
+    repeat_rule: yearly
+    i18n:
+      en:
+        summary: Take a day away just to think and plan
+      ru:
+        summary: Взять день только на размышления и планы
+      es:
+        summary: Tomarte un día solo para pensar y planificar
