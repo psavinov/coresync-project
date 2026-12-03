@@ -38,6 +38,8 @@ def test_snapshot_is_small_and_reproducible(db, user):
 
 
 def test_api_create_list_get_and_limits(client, db, headers, other_user):
+    from rbac.assignments import grant
+    grant(db, "u1", "advanced", granted_by="t")                     # free keeps only 4 (I-02.20)
     seed(db, values=2, goals=2, actions=2, days=3)
     created = []
     for day in range(1, 6):

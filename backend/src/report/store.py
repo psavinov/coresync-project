@@ -13,6 +13,7 @@ import datetime as dt
 from bson import ObjectId
 
 from report import engine, rules
+from report.retention import VISIBLE, apply_user
 from report import insights as report_insights
 from util.action_logs import list_logs
 from util.archive import ACTIVE
@@ -111,6 +112,7 @@ def create_snapshot(db, user_id, today, trigger="manual", now=None, extra=None):
         **(extra or {}),
     }
     db[COLLECTION].insert_one(doc)
+    apply_user(db, user_id, doc["created_at"])  # I-02.20: over the plan's limit → older ones hidden (not deleted)
     if trigger == "weekly":                    # I-08.18: the user didn't ask for it, so tell them it's ready
         from notifications import producers
         producers.report_ready(user_id, doc, db=db)
@@ -139,7 +141,7 @@ def summary(doc):
 
 
 def list_snapshots(db, user_id, limit=LIST_LIMIT, before=None):
-    query = {"user_id": user_id}
+    query = {"user_id": user_id, **VISIBLE}
     if before is not None:
         query["created_at"] = {"$lt": before}
     limit = max(1, min(int(limit), MAX_LIST_LIMIT))
@@ -149,4 +151,4 @@ def list_snapshots(db, user_id, limit=LIST_LIMIT, before=None):
 
 
 def get_snapshot(db, user_id, report_id):
-    return db[COLLECTION].find_one({"_id": report_id, "user_id": user_id}, {"inputs": 0})
+    return db[COLLECTION].find_one({"_id": report_id, "user_id": user_id, **VISIBLE}, {"inputs": 0, "hidden_at": 0})

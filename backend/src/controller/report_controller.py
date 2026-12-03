@@ -10,6 +10,7 @@ from flask import Blueprint, g, request
 import datetime as dt
 from report import engine, insights as report_insights
 from report import store as report_store
+from report.retention import VISIBLE
 from util.rate_limit import rate_limit
 from util import insight_dismissals
 from util.http import error
@@ -134,7 +135,7 @@ def list_report_snapshots(user_id):
 
 
 def _pair(user_id, a_id, b_id):
-    docs = [get_db().reports.find_one({"_id": rid, "user_id": user_id}) for rid in (a_id, b_id)]
+    docs = [get_db().reports.find_one({"_id": rid, "user_id": user_id, **VISIBLE}) for rid in (a_id, b_id)]
     if None in docs:
         return None
     return sorted(docs, key=lambda d: d["created_at"])
@@ -162,7 +163,7 @@ def explain_score_change(user_id):
     if request.args.get("a") and request.args.get("b"):
         pair = _pair(user_id, request.args["a"], request.args["b"])
     else:
-        latest = list(get_db().reports.find({"user_id": user_id}).sort("created_at", -1).limit(2))
+        latest = list(get_db().reports.find({"user_id": user_id, **VISIBLE}).sort("created_at", -1).limit(2))
         pair = list(reversed(latest)) if len(latest) > 1 else None
     if pair is None:
         return json.dumps({"reasons": [], "a": None, "b": None}), 200
