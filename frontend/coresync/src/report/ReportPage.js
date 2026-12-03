@@ -19,6 +19,7 @@ import { FocusSection, WinsSection } from './FocusAndWins';
 import { streakDays } from '../canvas/TodayView';
 import HowCalculated from './HowCalculated';
 import { CompareSection, WhyChanged } from './Compare';
+import UpgradePrompt from '../components/common/UpgradePrompt';
 import { formatPercent } from '../util/numbers';
 import { insightText } from './insightText';
 import styles from './ReportPage.module.css';
@@ -242,7 +243,7 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
           focus={(report.insights?.problems || []).find((item) => item.code === 'FOCUS')} />
         <WinsSection wins={report.insights?.wins || []} goals={goals} streak={streak} />
       </div>
-      {canCompare && <CompareSection goals={goals} />}
+      {canCompare ? <CompareSection goals={goals} /> : <UpgradePrompt feature="reports.compare" className={styles.wide} />}
       <HowCalculated report={report} values={values} />
     </div>
   );

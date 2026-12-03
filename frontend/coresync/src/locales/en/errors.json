@@ -88,5 +88,40 @@
   "AGE_RESTRICTED": "Thanks for your interest! CoreSync is for people aged {{min_age}} and over, so we can't create an account for you yet.",
   "SOCIAL_AGE_RESTRICTED": "Community features are for people aged {{min_age}} and over.",
   "DISPOSABLE_EMAIL": "Please use a permanent email address. Throwaway addresses can’t receive your account emails.",
-  "EXPORT_TOO_LARGE": "Your data is too large to download here. Please write to info@coresync.me and we'll send it to you."
+  "EXPORT_TOO_LARGE": "Your data is too large to download here. Please write to info@coresync.me and we'll send it to you.",
+  "plan": {
+    "feature_off": "{{feature}}: not included in your plan.",
+    "available_on": "{{feature}}: available on {{plan}}.",
+    "limit_total": "{{feature}}: up to {{limit}} on your plan.",
+    "limit_period": "{{feature}}: you’ve used all {{limit}} for now. More from {{resets}}.",
+    "more_on": "{{plan}}: up to {{limit}}.",
+    "unlimited_on": "{{plan}}: no limit.",
+    "see_plans": "See what each plan includes",
+    "names": {
+      "free": "Free",
+      "advanced": "Advanced",
+      "premium": "Premium"
+    },
+    "features": {
+      "reports_enabled": "Reports",
+      "reports_compare": "Comparing reports",
+      "reports_auto_weekly": "The automatic weekly report",
+      "suggestions_values": "Value ideas",
+      "suggestions_goals": "Goal ideas",
+      "suggestions_actions": "Action ideas",
+      "suggestions_ai": "AI suggestions",
+      "social_enabled": "Sharing with friends",
+      "social_chat": "Chat",
+      "actions_google_calendar": "Google Calendar export",
+      "values_max": "Values",
+      "goals_max_per_value": "Goals per value",
+      "suggestions_requests_per_day": "Suggestion requests per day",
+      "suggestions_goals_shown": "Goal ideas at a time",
+      "social_invites_per_week": "Invites per week",
+      "social_max_contacts": "Contacts",
+      "reports_history_max_snapshots": "Saved reports",
+      "reports_history_max_age_days": "Report history (days)"
+    },
+    "generic_feature": "This feature"
+  }
 }

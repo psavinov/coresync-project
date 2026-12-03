@@ -1,7 +1,8 @@
 """`GET /me/entitlements` (I-07.12, plans/07 §7.5 Frontend): what the signed-in user's plan includes.
 
     {"features": {"<key>": bool | int | null, …}, "roles": ["premium", "free"],
-     "plan": "premium", "plan_name": "Premium"}
+     "plan": "premium", "plan_name": "Premium",
+     "upgrades": {"<key>": {"plan": "advanced", "plan_name": "Advanced", "limit": 25}, …}}   # I-07.13
 
 The frontend only mirrors this to hide or explain features; the backend still enforces every check.
 """
@@ -13,6 +14,7 @@ from db.connection import get_db
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from rbac.service import entitlements, settings
+from rbac.upgrades import all_upgrades
 
 bp = Blueprint("rbac_me", __name__)
 
@@ -36,4 +38,5 @@ def my_entitlements():
     db = get_db()
     ent = entitlements(g.current_user["_id"], db=db)
     plan, plan_name = plan_of(db, ent)
-    return json.dumps({**ent.as_dict(), "plan": plan, "plan_name": plan_name}), 200, {"Cache-Control": "no-store"}
+    body = {**ent.as_dict(), "plan": plan, "plan_name": plan_name, "upgrades": all_upgrades(db, ent)}
+    return json.dumps(body), 200, {"Cache-Control": "no-store"}

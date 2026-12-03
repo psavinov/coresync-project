@@ -66,6 +66,30 @@ describe('ValueEditor', () => {
     expect(valueApi.getValueCatalogueAPICall).toHaveBeenLastCalledWith('en', 'wellbeing', expect.any(Function), expect.any(Function));
   });
 
+  test('[I-07.13] at the plan limit a new value shows the upgrade prompt; a LIMIT_REACHED save does too', () => {
+    useAuth.mockReturnValue({ profile: PROFILE, entitlements: { features: { 'values.max': 1 },
+      upgrades: { 'values.max': { plan: 'advanced', plan_name: 'Advanced', limit: 25 } } } });
+    const { unmount } = render(<ValueEditor setOpen={vi.fn()} currentValues={[VALUE]} addValue={vi.fn()}
+      updateValue={vi.fn()} setSelectedValue={vi.fn()} />);
+    expect(screen.getByRole('note')).toHaveTextContent('Values: up to 1 on your plan. Advanced: up to 25.');
+    unmount();
+    renderEditor({ selectedValue: VALUE, currentValues: [VALUE] });                  // editing is never limited
+    expect(screen.queryByRole('note')).toBeNull();
+  });
+
+  test('[I-07.13] a LIMIT_REACHED answer from the server becomes an upgrade prompt', () => {
+    const body = { code: 'LIMIT_REACHED', feature: 'values.max', limit: 10, resets_at: null, upgrade: null };
+    const props = renderEditor({
+      addValue: vi.fn((u, v, t, ok, err) => err({ code: 'LIMIT_REACHED', message: 'x', body, fields: {} })),
+    });
+    userEvent.click(screen.getByText('Add your own'));
+    userEvent.type(screen.getByPlaceholderText('Name your value…'), 'Curiosity');
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(props.addValue).toHaveBeenCalled();
+    expect(screen.getByRole('note')).toHaveTextContent('Values: up to 10 on your plan.');
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
   test('creates a custom value with weight', () => {
     const props = renderEditor();
     userEvent.click(screen.getByText('Add your own'));

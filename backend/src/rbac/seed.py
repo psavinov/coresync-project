@@ -51,15 +51,15 @@ def _tier(values_max, snapshots, age_days, requests, invites, contacts, *, paid,
 ROLE_MATRIX = {
     "free": {
         "name": "Free", "description": "Everyone without a paid plan (the default role).",
-        "assignable_by_billing": False,
+        "assignable_by_billing": False, "rank": 0,
         "features": _tier(10, 4, 30, 50, 1, 3, paid=False, ai=False, goals_shown=5),
     },
     "advanced": {
-        "name": "Advanced", "description": "Paid tier ($0.99).", "assignable_by_billing": True,
+        "name": "Advanced", "description": "Paid tier ($0.99).", "assignable_by_billing": True, "rank": 1,
         "features": _tier(25, 52, 365, 200, 10, 50, paid=True, ai=False),
     },
     "premium": {
-        "name": "Premium", "description": "Paid tier ($2.99).", "assignable_by_billing": True,
+        "name": "Premium", "description": "Paid tier ($2.99).", "assignable_by_billing": True, "rank": 2,
         "features": _tier(UNLIMITED, UNLIMITED, UNLIMITED, 1000, 30, UNLIMITED, paid=True, ai=True),
     },
     "moderator": {
@@ -81,7 +81,7 @@ def seed_roles():
 def _plan(current, wanted):
     """The `$set` that takes stored role `current` towards `wanted`, respecting admin edits ({} = nothing to do)."""
     if current.get("updated_by") == SEED_ACTOR:
-        changes = {key: wanted[key] for key in ("name", "description", "assignable_by_billing", "built_in")
+        changes = {key: wanted[key] for key in ("name", "description", "assignable_by_billing", "built_in", "rank")
                    if current.get(key) != wanted[key]}
         if current.get("features") != wanted["features"]:
             changes["features"] = wanted["features"]
@@ -92,6 +92,8 @@ def _plan(current, wanted):
     changes = {"features": {**features, **missing}} if missing else {}
     if not current.get("built_in"):
         changes["built_in"] = True
+    if "rank" not in current:
+        changes["rank"] = wanted.get("rank", 0)
     return changes
 
 

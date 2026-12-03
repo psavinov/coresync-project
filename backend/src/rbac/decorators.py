@@ -28,6 +28,7 @@ from flask import g
 from rbac import usage as counters
 from rbac.features import spec
 from rbac.service import entitlements
+from rbac.upgrades import hint
 from util.http import error
 from util.logging_setup import security_event
 from util.time_util import iso_utc, utcnow
@@ -41,13 +42,16 @@ class Denied(Exception):
         self.response = response
 
 
-def feature_error(feature):
-    return error(403, "This feature isn't available on your plan.", code="FEATURE_NOT_AVAILABLE", feature=feature)
+def feature_error(feature, upgrade=None):
+    """403 body; `upgrade` = {plan, plan_name} of the smallest plan that has it (I-07.13), or null."""
+    return error(403, "This feature isn't available on your plan.", code="FEATURE_NOT_AVAILABLE", feature=feature,
+                 upgrade=upgrade)
 
 
-def limit_error(feature, limit, resets_at=None):
+def limit_error(feature, limit, resets_at=None, upgrade=None):
+    """403 body; `upgrade` = {plan, plan_name, limit} of the smallest plan that allows more (I-07.13), or null."""
     return error(403, "You've reached the limit for your plan.", code="LIMIT_REACHED", feature=feature, limit=limit,
-                 resets_at=iso_utc(resets_at) if resets_at else None)
+                 resets_at=iso_utc(resets_at) if resets_at else None, upgrade=upgrade)
 
 
 def _user_id():
@@ -67,7 +71,7 @@ def require_enabled(feature):
     user_id = _user_id()
     if not entitlements(user_id).enabled(feature):
         security_event("feature_denied", user_id, level=logging.INFO, feature=feature)
-        raise Denied(feature_error(feature))
+        raise Denied(feature_error(feature, hint(user_id, feature)))
 
 
 def requires_feature(feature):
@@ -100,12 +104,12 @@ def check_limit(feature, usage=None, amount=1, now=None):
         resets_at = counters.period_bounds(entry["period"], now)[1] if entry.get("period") else None
         if usage(user_id) + amount > limit:
             security_event("limit_reached", user_id, level=logging.INFO, feature=feature, limit=limit)
-            raise Denied(limit_error(feature, limit, resets_at))
+            raise Denied(limit_error(feature, limit, resets_at, hint(user_id, feature)))
         return limit
     allowed, _, resets_at = counters.consume(_db(), user_id, feature, limit, amount, now)
     if not allowed:
         security_event("limit_reached", user_id, level=logging.INFO, feature=feature, limit=limit)
-        raise Denied(limit_error(feature, limit, resets_at))
+        raise Denied(limit_error(feature, limit, resets_at, hint(user_id, feature)))
     return limit
 
 

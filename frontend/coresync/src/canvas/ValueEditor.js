@@ -14,6 +14,8 @@ import FieldHelp from "../components/common/FieldHelp";
 import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/FormErrors";
 import { useTranslation } from "react-i18next";
 import Icon from '../components/common/Icon';
+import UpgradePrompt from '../components/common/UpgradePrompt';
+import { useEntitlement } from '../context/useEntitlement';
 
 function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelectedValue, updateValue}) {
   const { profile } = useAuth();
@@ -26,9 +28,14 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
   const [weight, setWeight] = useState(selectedValue?.weight || 1);
   const [errorMessage, setErrorMessage] = useState("");
   const [serverErrors, setServerErrors] = useState({});
-  // Field-level problems go next to the inputs; anything else goes to the alert at the top.
+  const [planError, setPlanError] = useState(null);
+  // I-07.13: at the plan's value limit a new value can't be saved: say so up front, with the next step.
+  const maxValues = useEntitlement('values.max');
+  const atLimit = !selectedValue && typeof maxValues === 'number' && (currentValues || []).length >= maxValues;
+  // Field-level problems go next to the inputs; plan limits get an upgrade prompt; anything else the alert at the top.
   const showSaveError = (error, fallback) => {
     if (error?.fields && Object.keys(error.fields).length) setServerErrors(error.fields);
+    else if (['LIMIT_REACHED', 'FEATURE_NOT_AVAILABLE'].includes(error?.code) && error.body) setPlanError(error.body);
     else setErrorMessage(error?.message || fallback);
   };
 
@@ -128,6 +135,9 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
       </Modal.Header>
       <Modal.Body>
         <ErrorSummary problems={validation.summary} />
+        {(planError || atLimit) && (
+          <UpgradePrompt className="mb-3" error={planError || undefined} feature="values.max" limit={atLimit ? maxValues : undefined} />
+        )}
         {errorMessage && (
           <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
               <Icon name="frown" className="me-2" /><b>{errorMessage}</b>

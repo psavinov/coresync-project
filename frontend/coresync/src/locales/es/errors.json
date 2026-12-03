@@ -88,5 +88,40 @@
   "AGE_RESTRICTED": "¡Gracias por tu interés! CoreSync es para personas de {{min_age}} años o más, así que aún no podemos crear tu cuenta.",
   "SOCIAL_AGE_RESTRICTED": "Las funciones de comunidad son para personas de {{min_age}} años o más.",
   "DISPOSABLE_EMAIL": "Usa un correo electrónico permanente. Las direcciones temporales no reciben los correos de tu cuenta.",
-  "EXPORT_TOO_LARGE": "Tus datos son demasiado grandes para descargarlos aquí. Escribe a info@coresync.me y te los enviaremos."
+  "EXPORT_TOO_LARGE": "Tus datos son demasiado grandes para descargarlos aquí. Escribe a info@coresync.me y te los enviaremos.",
+  "plan": {
+    "feature_off": "{{feature}}: no está incluido en tu plan.",
+    "available_on": "{{feature}}: disponible en el plan {{plan}}.",
+    "limit_total": "{{feature}}: hasta {{limit}} en tu plan.",
+    "limit_period": "{{feature}}: ya usaste los {{limit}} disponibles por ahora. Más a partir de {{resets}}.",
+    "more_on": "{{plan}}: hasta {{limit}}.",
+    "unlimited_on": "{{plan}}: sin límite.",
+    "see_plans": "Mira qué incluye cada plan",
+    "names": {
+      "free": "Gratis",
+      "advanced": "Avanzado",
+      "premium": "Premium"
+    },
+    "features": {
+      "reports_enabled": "Informes",
+      "reports_compare": "Comparar informes",
+      "reports_auto_weekly": "El informe semanal automático",
+      "suggestions_values": "Ideas de valores",
+      "suggestions_goals": "Ideas de metas",
+      "suggestions_actions": "Ideas de acciones",
+      "suggestions_ai": "Sugerencias con IA",
+      "social_enabled": "Compartir con amigos",
+      "social_chat": "Chat",
+      "actions_google_calendar": "Exportar a Google Calendar",
+      "values_max": "Valores",
+      "goals_max_per_value": "Metas por valor",
+      "suggestions_requests_per_day": "Solicitudes de sugerencias al día",
+      "suggestions_goals_shown": "Ideas de metas a la vez",
+      "social_invites_per_week": "Invitaciones por semana",
+      "social_max_contacts": "Contactos",
+      "reports_history_max_snapshots": "Informes guardados",
+      "reports_history_max_age_days": "Historial de informes (días)"
+    },
+    "generic_feature": "Esta función"
+  }
 }

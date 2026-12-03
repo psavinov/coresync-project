@@ -49,6 +49,7 @@ class Role(_Model):
     features: dict[str, dict] = Field(default_factory=dict)
     built_in: bool = False
     assignable_by_billing: bool = False
+    rank: int = Field(default=0, ge=0, le=1000)    # tier order for upgrade hints: higher = a bigger plan (I-07.13)
     version: int = Field(default=1, ge=1)
     updated_at: datetime.datetime = Field(default_factory=utcnow)
     updated_by: Optional[str] = None

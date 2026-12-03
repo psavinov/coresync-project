@@ -88,5 +88,40 @@
   "AGE_RESTRICTED": "Спасибо за интерес! CoreSync доступен с {{min_age}} лет, поэтому мы пока не можем создать для вас аккаунт.",
   "SOCIAL_AGE_RESTRICTED": "Функции сообщества доступны с {{min_age}} лет.",
   "DISPOSABLE_EMAIL": "Укажите постоянный адрес эл. почты. На одноразовые адреса не доходят письма от аккаунта.",
-  "EXPORT_TOO_LARGE": "Ваших данных слишком много для загрузки здесь. Напишите на info@coresync.me, и мы пришлём их."
+  "EXPORT_TOO_LARGE": "Ваших данных слишком много для загрузки здесь. Напишите на info@coresync.me, и мы пришлём их.",
+  "plan": {
+    "feature_off": "{{feature}}: не входит в ваш тариф.",
+    "available_on": "{{feature}}: доступно на тарифе «{{plan}}».",
+    "limit_total": "{{feature}}: не больше {{limit}} на вашем тарифе.",
+    "limit_period": "{{feature}}: лимит {{limit}} исчерпан. Снова можно с {{resets}}.",
+    "more_on": "Тариф «{{plan}}»: до {{limit}}.",
+    "unlimited_on": "Тариф «{{plan}}»: без ограничений.",
+    "see_plans": "Что входит в каждый тариф",
+    "names": {
+      "free": "Бесплатный",
+      "advanced": "Расширенный",
+      "premium": "Премиум"
+    },
+    "features": {
+      "reports_enabled": "Отчёты",
+      "reports_compare": "Сравнение отчётов",
+      "reports_auto_weekly": "Автоматический еженедельный отчёт",
+      "suggestions_values": "Идеи ценностей",
+      "suggestions_goals": "Идеи целей",
+      "suggestions_actions": "Идеи действий",
+      "suggestions_ai": "Подсказки ИИ",
+      "social_enabled": "Общение с друзьями",
+      "social_chat": "Чат",
+      "actions_google_calendar": "Экспорт в Google Календарь",
+      "values_max": "Ценности",
+      "goals_max_per_value": "Цели на ценность",
+      "suggestions_requests_per_day": "Запросы подсказок в день",
+      "suggestions_goals_shown": "Идеи целей за раз",
+      "social_invites_per_week": "Приглашения в неделю",
+      "social_max_contacts": "Контакты",
+      "reports_history_max_snapshots": "Сохранённые отчёты",
+      "reports_history_max_age_days": "История отчётов (дни)"
+    },
+    "generic_feature": "Эта функция"
+  }
 }

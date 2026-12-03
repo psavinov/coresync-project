@@ -330,11 +330,12 @@ describe('ReportPage (I-02.09)', () => {
     expect(reasonText((k, p) => p.defaultValue || k, { code: 'NEW_CODE', params: {} })).toBe('NEW_CODE');
   });
 
-  test('[I-07.14] compare is hidden when the plan excludes it', async () => {
+  test('[I-07.14] compare is replaced by an upgrade prompt when the plan excludes it', async () => {
     useAuth.mockReturnValue({ profile: PROFILE, entitlements: { features: { 'reports.compare': false } } });
     renderPage({ snapshots: [{ id: 'r1' }, { id: 'r2' }] });
     expect(screen.getByRole('region', { name: 'Summary' })).toBeInTheDocument();
     expect(screen.queryByText('Compare reports')).not.toBeInTheDocument();
+    expect(screen.getByRole('note')).toHaveTextContent('Comparing reports: not included in your plan.');   // I-07.13
     expect(reportApi.compareReportsAPICall).not.toHaveBeenCalled();
   });
 

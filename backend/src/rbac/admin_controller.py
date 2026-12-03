@@ -35,7 +35,7 @@ from util.time_util import utcnow
 
 bp = Blueprint("rbac_admin", __name__)
 PREFIX = "/api/v1/admin"
-AUDITED_FIELDS = ("name", "description", "features", "assignable_by_billing", "built_in", "version")
+AUDITED_FIELDS = ("name", "description", "features", "assignable_by_billing", "built_in", "rank", "version")
 
 
 class RoleBody(BaseModel):
@@ -47,6 +47,7 @@ class RoleBody(BaseModel):
     description: str = ""
     features: dict = Field(default_factory=dict)
     assignable_by_billing: bool = False
+    rank: int = Field(default=0, ge=0, le=1000)
 
 
 def _dump(payload, status=200):

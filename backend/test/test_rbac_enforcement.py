@@ -73,7 +73,8 @@ def test_requires_feature(client, db, user, headers):
     assert res.status_code == 403
     body = {k: v for k, v in res.get_json().items() if k != "request_id"}
     assert body == {"code": "FEATURE_NOT_AVAILABLE", "feature": "social.chat",
-                              "message": "This feature isn't available on your plan.", "error": "Forbidden"}
+                              "message": "This feature isn't available on your plan.", "error": "Forbidden",
+                              "upgrade": {"plan": "advanced", "plan_name": "Advanced"}}            # I-07.13
     grant(db, user["_id"], "advanced", granted_by="t")
     assert client.post("/_probe/chat", headers=auth(user["_id"])).status_code == 200   # next request after grant
 

@@ -1,0 +1,21 @@
+.prompt {
+  display: flex;
+  gap: var(--cs-space-2);
+  align-items: flex-start;
+  padding: var(--cs-space-3);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface-2);
+  color: var(--cs-text);
+}
+
+.icon {
+  flex: none;
+  margin-top: 0.15em;
+  color: var(--cs-accent);
+}
+
+.text {
+  margin: 0;
+  font-size: var(--cs-text-sm);
+}
