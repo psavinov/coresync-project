@@ -27,6 +27,7 @@ import { documentTitle, routeKey, useDocumentTitle } from './routes/routeTitles'
 const Landing = lazy(() => import('./routes/Landing'));
 const CanvasRoute = lazy(() => import('./routes/CanvasRoute'));
 const Accessibility = lazy(() => import('./routes/Accessibility'));
+const Help = lazy(() => import('./routes/Help'));
 const NotFound = lazy(() => import('./routes/NotFound'));
 // Dev-only review page for icons (I-09.11): http://localhost:3000/#icons
 const IconPreview = import.meta.env.DEV ? lazy(() => import('./icons/IconPreview')) : null;
@@ -88,6 +89,8 @@ export function AppShell() {
               <Route path="/app/welcome" element={app(canvas)} />
               <Route path="/settings/*" element={app(<CanvasRoute settings />)} />
               <Route path="/accessibility" element={<Accessibility />} />
+              <Route path="/help" element={<Help />} />
+              <Route path="/help/:slug" element={<Help />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

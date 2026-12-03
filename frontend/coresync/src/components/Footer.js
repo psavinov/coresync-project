@@ -12,6 +12,7 @@ export default function Footer() {
     <footer className={`${styles.footer} d-print-none`}>
       <nav aria-label={t('footer.label')}>
         <ul className={styles.links}>
+          <li><Link to="/help">{t('footer.help')}</Link></li>
           <li><Link to="/accessibility">{t('footer.accessibility')}</Link></li>
           <li><a href="/security.html">{t('footer.security')}</a></li>
         </ul>

@@ -2,6 +2,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { securityHeaders } from './src/security/headers.js';
+import { helpMarkdown } from './scripts/markdown.mjs';
 
 // Source files keep the .js extension (CRA convention), so JSX is enabled for .js too.
 const JSX_IN_JS = /src\/.*\.jsx?$/;
@@ -22,7 +23,7 @@ function preloadInter() {
 }
 
 export default defineConfig({
-  plugins: [react({ include: JSX_IN_JS }), preloadInter()],
+  plugins: [react({ include: JSX_IN_JS }), preloadInter(), helpMarkdown()],   // help pages: .md → HTML at build (I-14.14)
   // Keep the existing REACT_APP_* variable names (Envs.sh, CI); read via import.meta.env.
   envPrefix: ['VITE_', 'REACT_APP_'],
   // Bootstrap 5.3 still uses Sass @import; quiet its deprecation noise until Bootstrap 6 (plans/09 §9.2).

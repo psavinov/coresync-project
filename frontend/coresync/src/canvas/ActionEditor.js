@@ -392,7 +392,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                     onOpen={reportShown}
                   />
                   <FieldError id={validation.errorId('summary')}>{validation.messageFor('summary')}</FieldError>
-                  <FieldHelp id="summaryHelpBlock">
+                  <FieldHelp id="summaryHelpBlock" learnMore="actions">
                     {t('action.editor.summary_help')}{options.length > 0 && ` ${t('suggest.action.combobox_help', { count: options.length })}`}
                   </FieldHelp>
                 </Col>

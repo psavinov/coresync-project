@@ -17,6 +17,7 @@ export const ROUTE_TITLES = {
   welcome: 'page_title.welcome',
   settings: 'nav.settings',
   accessibility: 'page_title.accessibility',
+  help: 'page_title.help',
   notFound: 'page_title.not_found',
 };
 const defaultT = (key, opts) => i18n.t(key, opts);
@@ -33,6 +34,7 @@ export function routeKey(pathname) {
   if (/^\/app\/welcome\/?$/.test(pathname)) return 'welcome';
   if (/^\/settings(\/|$)/.test(pathname)) return 'settings';
   if (/^\/accessibility\/?$/.test(pathname)) return 'accessibility';
+  if (/^\/help(\/[^/]+)?\/?$/.test(pathname)) return 'help';
   if (/^\/(verify-email|confirm-email|cancel-email-change|reset-password|forgot-password)?\/?$/.test(pathname)) return 'landing';
   return 'notFound';
 }

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { formatDisplayDate } from '../util/dates';
 import { formatPercent } from '../util/numbers';
 import styles from './ReportPage.module.css';
+import { helpPath } from '../help/pages';
 
 // Defaults match backend report/rules.py; the report's `inputs_summary.rules` wins when present.
 const DEFAULT_RULES = {
@@ -44,6 +45,7 @@ const HowCalculated = memo(function HowCalculated({ report, values }) {
       <h3 className={styles.metricName}>{t('page.score')}</h3>
       <p className={styles.howText}>{t('how.score', { band: formatPercent(rules.ALIGNED_BAND) })}</p>
       {typeof metrics.alignment === 'number' && <p className={styles.howText}>{t('how.score_yours', { score: metrics.alignment })}</p>}
+      <p className={styles.howText}><a href={helpPath('report-score')} target="_blank" rel="noreferrer">{t('form.learn_more', { ns: 'common' })}</a></p>
 
       <h3 className={styles.metricName}>{t('how.effort_title')}</h3>
       <p className={styles.howText}>{t(`how.basis.${basis}`, {

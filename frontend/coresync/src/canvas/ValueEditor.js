@@ -159,7 +159,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
                       ownedTitles={currentValues.map((v) => v.title)}
                     />
                     <FieldError id={validation.errorId('defaultValuesInput')}>{validation.messageFor('defaultValuesInput')}</FieldError>
-                    <FieldHelp id="defaulValueHelpBlock">{t('value.editor.catalog_help')}</FieldHelp>
+                    <FieldHelp id="defaulValueHelpBlock" learnMore="values">{t('value.editor.catalog_help')}</FieldHelp>
                   </Form.Group>
                 </Col>
               )}
@@ -195,7 +195,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
                 <Form.Label htmlFor="value-weight">{t('importance.label', { value: weight })}</Form.Label>
                 <Form.Range id="value-weight" {...validation.fieldProps('value-weight', 'weightHelpBlock')} min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
                     <FieldError id={validation.errorId('value-weight')}>{validation.messageFor('value-weight')}</FieldError>
-                <FieldHelp id="weightHelpBlock">{t('importance.help')}</FieldHelp>
+                <FieldHelp id="weightHelpBlock" learnMore="values">{t('importance.help')}</FieldHelp>
               </Col>
             </Row>
           </Form>

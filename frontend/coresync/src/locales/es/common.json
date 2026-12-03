@@ -36,6 +36,7 @@
     "map": "Mapa"
   },
   "page_title": {
+    "help": "Ayuda",
     "pattern": "{{page}} – CoreSync",
     "not_found": "Página no encontrada",
     "accessibility": "Accesibilidad",
@@ -91,6 +92,7 @@
   },
   "form": {
     "help_show": "Más sobre este campo",
+    "learn_more": "Más información",
     "help_hide": "Ocultar ayuda",
     "errors_one": "Corrige este problema:",
     "errors_many": "Corrige estos {{count}} problemas:",
@@ -129,6 +131,7 @@
     }
   },
   "footer": {
+    "help": "Ayuda",
     "label": "Pie de página",
     "accessibility": "Accesibilidad",
     "security": "Seguridad",
@@ -136,6 +139,10 @@
   },
   "offline": {
     "banner": "Estás sin conexión. Ves tus últimos datos guardados; para registrar acciones o hacer cambios necesitas conexión."
+  },
+  "help": {
+    "home": "Centro de ayuda",
+    "breadcrumb": "Centro de ayuda"
   },
   "survey": {
     "nps": {

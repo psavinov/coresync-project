@@ -36,6 +36,7 @@
     "map": "Map"
   },
   "page_title": {
+    "help": "Help",
     "pattern": "{{page}} – CoreSync",
     "not_found": "Page not found",
     "accessibility": "Accessibility",
@@ -88,6 +89,7 @@
   },
   "form": {
     "help_show": "More about this field",
+    "learn_more": "Learn more",
     "help_hide": "Hide help",
     "errors_one": "Please fix this problem:",
     "errors_other": "Please fix these {{count}} problems:",
@@ -124,6 +126,7 @@
     }
   },
   "footer": {
+    "help": "Help",
     "label": "Footer",
     "accessibility": "Accessibility",
     "security": "Security",
@@ -131,6 +134,10 @@
   },
   "offline": {
     "banner": "You're offline. You're seeing your last saved data; check-ins and changes need a connection."
+  },
+  "help": {
+    "home": "Help center",
+    "breadcrumb": "Help center"
   },
   "survey": {
     "nps": {

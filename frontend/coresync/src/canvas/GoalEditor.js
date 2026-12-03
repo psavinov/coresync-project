@@ -191,7 +191,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                       onChange={(event) => setTitle(event.target.value)}
                     />
                     <FieldError id={validation.errorId('customTitle')}>{validation.messageFor('customTitle')}</FieldError>
-                    <FieldHelp id="customTitleHelpBlock">{t('goal.editor.help')}</FieldHelp>
+                    <FieldHelp id="customTitleHelpBlock" learnMore="goals">{t('goal.editor.help')}</FieldHelp>
                 </Col>
                </Row>
                <Row className="my-2">
@@ -213,7 +213,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                       label={t('goal.editor.deadline_toggle')}
                       onChange={(event) => setHasDeadline(event.target.checked)}
                     />
-                    <FieldHelp id="dealinetHelpBlock">{t('goal.editor.deadline_help')}</FieldHelp>
+                    <FieldHelp id="dealinetHelpBlock" learnMore="goals">{t('goal.editor.deadline_help')}</FieldHelp>
 
                     {hasDeadline && (
                       <DateField id="goal-deadline" className="form-control mt-2" aria-label={t('goal.editor.deadline')}
@@ -236,7 +236,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                       onChange={(event) => setMin(event.target.value)}
                       style={{resize: "none"}}
                     />
-                    <FieldHelp id="minHelpBlock">{t('target.min_help')}</FieldHelp>
+                    <FieldHelp id="minHelpBlock" learnMore="targets">{t('target.min_help')}</FieldHelp>
                   </Col>
                 </Row>
                 <Row className="my-3">
@@ -252,7 +252,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                       onChange={(event) => setMid(event.target.value)}
                       style={{resize: "none"}}
                     />
-                    <FieldHelp id="midHelpBlock">{t('target.mid_help')}</FieldHelp>
+                    <FieldHelp id="midHelpBlock" learnMore="targets">{t('target.mid_help')}</FieldHelp>
                   </Col>
                 </Row>
                 <Row className="my-3">
@@ -268,7 +268,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                       onChange={(event) => setMax(event.target.value)}
                       style={{resize: "none"}}
                     />
-                    <FieldHelp id="maxHelpBlock">{t('target.max_help')}</FieldHelp>
+                    <FieldHelp id="maxHelpBlock" learnMore="targets">{t('target.max_help')}</FieldHelp>
                   </Col>
                 </Row>
               </Tab>

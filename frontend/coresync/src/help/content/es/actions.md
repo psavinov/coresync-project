@@ -1,0 +1,18 @@
+# Acciones y registros
+
+Una acción es un paso concreto hacia una meta: «Correr 3 km el martes», «Leer 20 páginas antes de dormir».
+
+## Acciones que se repiten
+
+Una acción puede ocurrir una vez o repetirse cada día, semana, dos semanas, mes o año. Cada vez que toca es una repetición; aparece en **Hoy** y en tus recordatorios.
+
+## Registros
+
+Cuando llega una repetición, regístrala: **hecha** u **omitida**. Los registros alimentan tu cumplimiento y el esfuerzo de tu puntuación de alineación. Las repeticiones sin responder de la última semana se pueden completar en la revisión semanal.
+
+## Cómo escribir una buena acción
+
+- Empieza por el objetivo que apoya y añade los detalles que necesites.
+- Hazla lo bastante pequeña para cumplirla en un día ocupado.
+
+Ver también: [Puntuación de alineación y cumplimiento](/help/report-score).

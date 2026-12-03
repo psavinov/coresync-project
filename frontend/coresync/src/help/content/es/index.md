@@ -1,0 +1,12 @@
+# Centro de ayuda
+
+Guías breves sobre las ideas de CoreSync.
+
+- [Valores](/help/values): lo que te importa y cuánto.
+- [Metas](/help/goals): lo que quieres lograr para un valor.
+- [Objetivos](/help/targets): el mínimo, lo esperado y el máximo de una meta.
+- [Acciones y registros](/help/actions): los pequeños pasos que planificas y marcas.
+- [Puntuación de alineación y cumplimiento](/help/report-score): cómo se calcula tu informe.
+- [Preguntas frecuentes](/help/faq).
+
+¿No encuentras la respuesta? Escríbenos a info@coresync.me.

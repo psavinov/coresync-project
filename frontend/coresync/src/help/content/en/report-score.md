@@ -1,0 +1,21 @@
+# Alignment score and follow-through
+
+Your report shows two numbers.
+
+## Alignment (0–100)
+
+How well your effort matches what matters to you. Each value's **importance share** (its importance out of the total) is compared with its **effort share**. The score is 100 minus half the total gap: **100 means your effort matches your priorities exactly**.
+
+Effort is half *planned* (actions expected in the coming days) and half *done* (check-ins in the last days). Before you have check-ins, planned actions are used; with no actions yet, each value's share of your goals is used. Within a value, a goal counts by its importance.
+
+A low score isn't a failure: it shows where your time goes compared with what you said matters.
+
+## Follow-through
+
+Check-ins done out of those expected in the last days. It measures whether planned actions happen, regardless of which value they belong to.
+
+## Next steps
+
+The report suggests a few next steps: overdue goals, goals with actions but no recent check-ins, values without goals. They are ranked by how serious they are times the value's importance. You can hide an item for 30 days.
+
+Open **How is this calculated?** in the report to see your own numbers.
