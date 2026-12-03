@@ -63,7 +63,7 @@ ENV_VARS = {
     "smtp_security": "SMTP_SECURITY",
     "error_alert_email": "ERROR_ALERT_EMAIL",
     "sourcemap_dir": "SOURCEMAP_DIR",
-    "admin_emails": "ADMIN_EMAILS",
+    "admin_ip_allowlist": "ADMIN_IP_ALLOWLIST",   # I-07.09: optional IPs/CIDRs allowed to call /api/v1/admin/*
     "app_version": "APP_VERSION",
     "analytics_salt_rotation_days": "ANALYTICS_SALT_ROTATION_DAYS",
     "consent_versions": "CONSENT_VERSIONS",

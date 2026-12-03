@@ -5,7 +5,7 @@ import json
 import pytest
 from dramatiq import Worker
 
-from conftest import APP, auth, insert_user
+from conftest import APP, make_admin
 from helpers import body
 from jobs import enqueue, job
 from jobs import runtime as broker_module
@@ -193,11 +193,8 @@ def test_failed_job_is_recorded(db):
 # --- admin -------------------------------------------------------------------------------
 
 @pytest.fixture
-def staff(db, app):
-    insert_user(db, user_id="admin", email="Admin@Example.com", email_verified=True)
-    app.config["admin_emails"] = "admin@example.com, other-admin@example.com"
-    yield auth("admin")
-    app.config.pop("admin_emails", None)
+def staff(db):
+    return make_admin(db)
 
 
 def test_admin_list_and_detail(client, db, staff, maps_dir):
@@ -215,23 +212,6 @@ def test_admin_list_and_detail(client, db, staff, maps_dir):
     assert client.get("/api/v1/admin/errors/nope", headers=staff).status_code == 404
 
 
-def test_admin_requires_staff(client, user, headers, app):
+def test_admin_requires_the_admin_role(client, db, user, headers):
     assert client.get("/api/v1/admin/errors").status_code == 401
-    assert client.get("/api/v1/admin/errors", headers=headers).status_code == 403   # no ADMIN_EMAILS
-    app.config["admin_emails"] = "someone-else@example.com"
-    try:
-        assert client.get("/api/v1/admin/errors", headers=headers).status_code == 403
-    finally:
-        app.config.pop("admin_emails", None)
-
-
-def test_admin_email_must_be_verified(client, db, app):
-    """B-017: someone who signs up first with a listed admin address (unverified) must not become staff."""
-    insert_user(db, user_id="squatter", email="admin@example.com")          # never verified
-    app.config["admin_emails"] = "admin@example.com"
-    try:
-        assert client.get("/api/v1/admin/errors", headers=auth("squatter")).status_code == 403
-        db.users.update_one({"_id": "squatter"}, {"$set": {"email_verified": True}})
-        assert client.get("/api/v1/admin/errors", headers=auth("squatter")).status_code == 200
-    finally:
-        app.config.pop("admin_emails", None)
+    assert client.get("/api/v1/admin/errors", headers=headers).status_code == 403   # signed in, no admin.access

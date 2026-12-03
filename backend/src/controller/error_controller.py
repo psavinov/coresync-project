@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from db.connection import get_db
 from decorator.returns_json import returns_json
-from decorator.staff_required import staff_required
+from rbac.admin import admin_required
 from util.error_tracking import COLLECTION, SOURCES, capture_client_error
 from util.http import json_body, not_found
 from util.json_util import custom_json_util
@@ -57,7 +57,7 @@ def _summary(doc):
 
 @bp.route("/api/v1/admin/errors", methods=["GET"])
 @returns_json
-@staff_required
+@admin_required()
 def list_errors():
     query = {}
     source = request.args.get("source")
@@ -77,7 +77,7 @@ def list_errors():
 
 @bp.route("/api/v1/admin/errors/<fingerprint>", methods=["GET"])
 @returns_json
-@staff_required
+@admin_required()
 def get_error(fingerprint):
     doc = get_db()[COLLECTION].find_one({"_id": fingerprint})
     if doc is None:

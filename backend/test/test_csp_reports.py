@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from conftest import APP, auth, insert_user
+from conftest import APP, auth, insert_user, make_admin
 from helpers import body
 from util.csp_reports import clean_url, parse_reports
 
@@ -100,21 +100,17 @@ def test_admin_listing(client, db, app):
     post(client, LEGACY)
     post(client, REPORTING_API, "application/reports+json")
     post(client, REPORTING_API, "application/reports+json")
-    insert_user(db, user_id="admin", email="admin@example.com", email_verified=True)
+    admin = make_admin(db)
     insert_user(db, user_id="someone", email="someone@example.com", email_verified=True)
-    app.config["admin_emails"] = "admin@example.com"
-    try:
-        assert client.get("/api/v1/admin/csp-reports").status_code == 401
-        denied = client.get("/api/v1/admin/csp-reports", headers=auth("someone"))
-        assert denied.status_code == 403 and denied.mimetype == "application/json"     # I-13.16
-        listing = body(client.get("/api/v1/admin/csp-reports?sort=count", headers=auth("admin")))
-        assert listing["total"] == 2
-        assert listing["items"][0]["directive"] == "style-src-elem" and listing["items"][0]["count"] == 2
-        assert "expires_at" not in listing["items"][0]
-        only = body(client.get("/api/v1/admin/csp-reports?directive=script-src-elem", headers=auth("admin")))
-        assert only["total"] == 1
-    finally:
-        app.config.pop("admin_emails", None)
+    assert client.get("/api/v1/admin/csp-reports").status_code == 401
+    denied = client.get("/api/v1/admin/csp-reports", headers=auth("someone"))
+    assert denied.status_code == 403 and denied.mimetype == "application/json"     # I-13.16
+    listing = body(client.get("/api/v1/admin/csp-reports?sort=count", headers=admin))
+    assert listing["total"] == 2
+    assert listing["items"][0]["directive"] == "style-src-elem" and listing["items"][0]["count"] == 2
+    assert "expires_at" not in listing["items"][0]
+    only = body(client.get("/api/v1/admin/csp-reports?directive=script-src-elem", headers=admin))
+    assert only["total"] == 1
 
 
 def test_route_is_registered_on_the_api_only():

@@ -55,7 +55,10 @@ def db(monkeypatch):
     database = client.get_database(APP.config["database_name"])
     from migrations import MigrationRunner
     MigrationRunner(database).upgrade()   # indexes etc., as `python -m migrations upgrade` would
+    from rbac import service
+    service.CACHE.clear()                 # entitlement cache keys repeat across fresh databases
     yield database
+    service.CACHE.clear()
     APP.extensions.pop(connection.EXTENSION_KEY, None)
 
 
@@ -107,6 +110,14 @@ def insert_user(db, user_id="u1", email="user@example.com", password="secret123"
     doc.update(overrides)
     db.users.insert_one(doc)
     return doc
+
+
+def make_admin(db, user_id="admin", email="admin@example.com"):
+    """A verified user holding the `admin` role (I-07.09); returns auth headers with a fresh login."""
+    from rbac.assignments import grant
+    insert_user(db, user_id=user_id, email=email, email_verified=True)
+    grant(db, user_id, "admin", granted_by="test")
+    return auth(user_id)
 
 
 @pytest.fixture

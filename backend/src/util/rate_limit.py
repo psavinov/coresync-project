@@ -143,6 +143,12 @@ def _active_limiter():
     return None
 
 
+def hit(key, limit, per_seconds):
+    """Count one hit for an arbitrary key (e.g. `("admin", user_id)`). Returns 0 if allowed, else Retry-After."""
+    limiter = _active_limiter()
+    return limiter.hit(key, limit, per_seconds) if limiter is not None else 0
+
+
 class FailureThrottle:
     """Counts failures per subject (e.g. one account), whatever the client IP (B-019).
 

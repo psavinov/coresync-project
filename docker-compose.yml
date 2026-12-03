@@ -36,7 +36,7 @@ x-api-env: &api-env
   # client stacks are de-minified with the maps from `npm run build` (mounted below).
   ERROR_ALERT_EMAIL: ${ERROR_ALERT_EMAIL:-ops@coresync.local}
   SOURCEMAP_DIR: /srv/sourcemaps
-  ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+  ADMIN_IP_ALLOWLIST: ${ADMIN_IP_ALLOWLIST:-}   # I-07.09: optional IPs/CIDRs for /api/v1/admin/*
   # Links in emails; the E2E stack (I-12.15, frontend/coresync/e2e/e2e.env) points them at its own SPA port.
   APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
   API_BASE_URL: ${API_BASE_URL:-http://localhost:8000}

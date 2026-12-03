@@ -13,7 +13,7 @@ from flask import Blueprint, request
 
 from db.connection import get_db
 from decorator.returns_json import returns_json
-from decorator.staff_required import staff_required
+from rbac.admin import admin_required
 from util.csp_reports import COLLECTION, parse_reports, record
 from util.json_util import custom_json_util
 from util.rate_limit import rate_limit
@@ -50,7 +50,7 @@ def receive_csp_report():
 
 @bp.route("/api/v1/admin/csp-reports", methods=["GET"])
 @returns_json
-@staff_required
+@admin_required()
 def list_csp_reports():
     query = {}
     directive = request.args.get("directive")
