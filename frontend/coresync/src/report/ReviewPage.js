@@ -2,6 +2,7 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Icon from '../components/common/Icon';
+import MicroSurvey from '../components/survey/MicroSurvey';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../components/feedback/FeedbackProvider';
 import { checkInAPICall, getMissedOccurrencesAPICall } from '../util/api/actionLog.api';
@@ -104,6 +105,7 @@ const ReviewPage = memo(function ReviewPage({ goals = [], values = [], updateGoa
             <Link className="btn btn-primary btn-sm" to="/app/report">{t('review.open_report')}</Link>
             <button type="button" className="btn btn-link btn-sm" onClick={restart}>{t('review.again')}</button>
           </div>
+          <MicroSurvey context="weekly_review" />
         </section>
       </div>
     );

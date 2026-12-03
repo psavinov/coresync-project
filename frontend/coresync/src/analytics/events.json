@@ -14,6 +14,8 @@
     "invite_accepted": {"source": "server", "props": {}},
     "subscription_started": {"source": "server", "props": {"plan": ["advanced", "premium"], "interval": ["month", "year"], "trial": "bool"}},
     "subscription_canceled": {"source": "server", "props": {"plan": ["advanced", "premium"]}},
+    "survey_answered": {"source": "server", "props": {"survey": ["nps", "csat"], "trigger": ["weekly_review", "tenure"], "score": "count"}},
+    "survey_dismissed": {"source": "server", "props": {"survey": ["nps", "csat"], "trigger": ["weekly_review", "tenure"]}},
     "onboarding_step_viewed": {"source": "client", "props": {"step": "key"}},
     "onboarding_completed": {"source": "client", "props": {"values": "count", "goals": "count", "actions": "count"}},
     "suggestion_shown": {"source": "client", "props": {"kind": ["value", "goal", "action"], "template_id": "key"}},

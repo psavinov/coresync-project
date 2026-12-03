@@ -23,6 +23,8 @@ Definitions (rolling windows end on the day, inclusive):
   * `retained` d1 / d7 / d30 — any event on sign-up day + N; `None` until that day is over;
   * `funnel_7d` — users reaching each step within 7 days of sign-up (email verified, value, goal, action,
     check-in done); `None` until the 7 days are over.
+* `surveys` (I-14.13) — answers on the day: NPS promoters (9–10) / passives / detractors (0–6) and
+  score = %promoters − %detractors; CSAT responses and mean (1–5); dismissals.
 * `revenue` — `subscription_started` (and trials) / `subscription_canceled` on the day. MRR and churn come with
   billing data (plan 10).
 * Not computed yet: retention by acquisition channel (no channel in the schema), social metrics (plan 6).
@@ -96,6 +98,19 @@ def _step(e):
     return e["name"]
 
 
+def _surveys(events):
+    nps = [e["props"]["score"] for e in events if e["name"] == "survey_answered" and e["props"].get("survey") == "nps"]
+    csat = [e["props"]["score"] for e in events if e["name"] == "survey_answered" and e["props"].get("survey") == "csat"]
+    promoters, detractors = sum(1 for s in nps if s >= 9), sum(1 for s in nps if s <= 6)
+    return {
+        "nps": {"responses": len(nps), "promoters": promoters, "passives": len(nps) - promoters - detractors,
+                "detractors": detractors,
+                "score": round(100 * (promoters - detractors) / len(nps), 1) if nps else None},
+        "csat": {"responses": len(csat), "mean": round(sum(csat) / len(csat), 2) if csat else None},
+        "dismissed": sum(1 for e in events if e["name"] == "survey_dismissed"),
+    }
+
+
 def compute_day(index, day, now):
     """The metrics document for `day` (a date) from an _Index covering day − 29 … day + 31."""
     start = _start(day)
@@ -145,6 +160,7 @@ def compute_day(index, day, now):
                     funnel[step] += 1
 
     size = len(cohort_signups)
+    surveys = _surveys(today)
     return {
         "_id": day.isoformat(),
         "date": start,
@@ -162,6 +178,7 @@ def compute_day(index, day, now):
                    "retained": retained,
                    "retention_rate": {k: (_ratio(v, size) if v is not None else None) for k, v in retained.items()},
                    "funnel_7d": funnel},
+        "surveys": surveys,
         "revenue": {"subscriptions_started": counts.get("subscription_started", 0),
                     "trials_started": sum(1 for e in today if e["name"] == "subscription_started"
                                           and (e.get("props") or {}).get("trial")),

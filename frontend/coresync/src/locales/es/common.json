@@ -137,6 +137,21 @@
   "offline": {
     "banner": "Estás sin conexión. Ves tus últimos datos guardados; para registrar acciones o hacer cambios necesitas conexión."
   },
+  "survey": {
+    "nps": {
+      "question": "¿Qué probabilidad hay de que recomiendes CoreSync a un amigo?",
+      "low": "Nada probable",
+      "high": "Muy probable"
+    },
+    "csat": {
+      "question": "¿Qué tan útil fue esta revisión semanal?",
+      "low": "Nada útil",
+      "high": "Muy útil"
+    },
+    "score_label": "{{score}} de {{max}}",
+    "not_now": "Ahora no",
+    "thanks": "¡Gracias por tu opinión!"
+  },
   "install": {
     "label": "Instalar CoreSync",
     "body": "Añade CoreSync a tu pantalla de inicio para abrir Hoy con un toque, incluso sin conexión.",

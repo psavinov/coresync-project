@@ -9,6 +9,7 @@ import AddFab from '../components/shell/AddFab';
 import EmailBanner from '../components/shell/EmailBanner';
 import OfflineBanner from '../components/shell/OfflineBanner';
 import InstallPrompt from '../components/shell/InstallPrompt';
+import MicroSurvey from '../components/survey/MicroSurvey';
 import shellStyles from '../components/shell/Shell.module.css';
 import { documentTitle, pageHeading, routeKey, useDocumentTitle } from './routeTitles';
 import { useTranslation } from 'react-i18next';
@@ -58,6 +59,7 @@ function CanvasShell({ settings = false }) {
       <EmailBanner />
       <OfflineBanner />
       <InstallPrompt />
+      {pathname !== '/app/review' && <MicroSurvey context="app" />}
       <MyCoreSync
         routeValueId={valueId}
         routeGoalId={goalId}

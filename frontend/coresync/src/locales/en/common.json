@@ -132,6 +132,21 @@
   "offline": {
     "banner": "You're offline. You're seeing your last saved data; check-ins and changes need a connection."
   },
+  "survey": {
+    "nps": {
+      "question": "How likely are you to recommend CoreSync to a friend?",
+      "low": "Not at all likely",
+      "high": "Extremely likely"
+    },
+    "csat": {
+      "question": "How useful was this weekly review?",
+      "low": "Not useful",
+      "high": "Very useful"
+    },
+    "score_label": "{{score}} out of {{max}}",
+    "not_now": "Not now",
+    "thanks": "Thank you for your feedback!"
+  },
   "install": {
     "label": "Install CoreSync",
     "body": "Add CoreSync to your home screen to open Today in one tap, even offline.",
