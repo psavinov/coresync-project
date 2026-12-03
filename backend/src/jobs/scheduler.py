@@ -8,7 +8,7 @@ here; they use the `next_run_at` pattern (I-12.09).
 import logging
 import os
 
-from jobs import (archive, bounces, delivery, digests, enqueue, maintenance, reminders, retention, suggestions,
+from jobs import (analytics, archive, bounces, delivery, digests, enqueue, maintenance, reminders, retention, suggestions,
                   weekly_reports)
 
 log = logging.getLogger("jobs.scheduler")
@@ -28,6 +28,8 @@ PERIODIC_JOBS = [
     (retention.apply_retention, {"hour": 4, "minute": 0}),       # I-13.12
     (suggestions.update_suggestion_popularity, {"hour": 3, "minute": 45}),   # I-03.10
     (suggestions.refresh_suggestion_embeddings, {"minute": 20}),   # I-03.18: hourly; no-op unless embeddings are on
+    (analytics.aggregate_metrics_daily, {"hour": 1, "minute": 10}),   # I-14.06: last 32 days
+    (analytics.aggregate_metrics_today, {"minute": 5}),             # I-14.06: hourly, today
 ]
 
 

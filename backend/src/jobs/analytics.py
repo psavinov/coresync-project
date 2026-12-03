@@ -9,3 +9,17 @@ def record_analytics_event(event):
     from analytics.tracking import store_event
     event = dict(event, ts=datetime.datetime.fromisoformat(event["ts"]))
     store_event(_db(), event)
+
+
+@job(queue="default", max_retries=1, time_limit_seconds=1800)
+def aggregate_metrics_daily():
+    """Nightly (I-14.06): recompute `metrics_daily` for the last BACKFILL_DAYS days."""
+    from analytics.metrics import aggregate_recent
+    return aggregate_recent(_db())
+
+
+@job(queue="default", max_retries=1, time_limit_seconds=600)
+def aggregate_metrics_today():
+    """Hourly (I-14.06): today's partial `metrics_daily` row."""
+    from analytics.metrics import aggregate_today
+    return aggregate_today(_db())
