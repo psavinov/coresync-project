@@ -103,7 +103,7 @@ def test_every_server_event_is_instrumented_or_pending():
     from analytics.events import EVENTS
     instrumented = {"user_signed_up", "user_logged_in", "email_verified", "value_created", "goal_created",
                     "goal_achieved", "action_created", "report_generated", "check_in_recorded",
-                    "survey_answered", "survey_dismissed"}
+                    "survey_answered", "survey_dismissed", "experiment_exposed"}
     pending = {"invite_sent": "I-06.12", "invite_accepted": "I-06.12",
                "subscription_started": "plan 10", "subscription_canceled": "plan 10"}
     server = {name for name, spec in EVENTS.items() if spec["source"] == "server"}

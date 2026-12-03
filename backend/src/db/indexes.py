@@ -174,6 +174,7 @@ RBAC_INDEXES = [
 RBAC_COLLECTIONS = ("roles", "role_assignments", "rbac_settings", "usage_counters", "audit_log")
 # 0034: feature flags (I-14.08), keyed by `_id`; no extra indexes.
 FLAG_COLLECTIONS = ("flags", "flag_settings")
+EXPERIMENT_COLLECTIONS = ("experiments",)
 
 EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notifications"] + REMINDER_SKIP_INDEXES
                     + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES

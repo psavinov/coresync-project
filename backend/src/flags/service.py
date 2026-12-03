@@ -109,6 +109,25 @@ def evaluate_doc(doc, user_id, locale=None, roles=frozenset(), cohorts=frozenset
     return True if doc.get("type", "bool") == "bool" else _pick_variant(doc, user_id)
 
 
+def assignment_doc(doc, user_id, locale=None, roles=frozenset(), cohorts=frozenset()):
+    """Variant flags: the arm a signed-in user is in, or None when they are outside the audience (flag off, not
+    targeted, outside the rollout). Unlike `evaluate_doc` it never answers with the default (I-14.10 exposures)."""
+    if user_id is None or not doc.get("enabled") or doc.get("type") != "variant":
+        return None
+    if not _matches(doc.get("targeting"), locale, set(roles), set(cohorts)):
+        return None
+    if bucket(doc.get("salt") or doc["_id"], user_id) >= doc.get("rollout", 0) * BUCKETS // 100:
+        return None
+    variants = [v for v in doc.get("variants") or [] if v.get("weight", 0) > 0]
+    return _pick_variant(doc, user_id) if variants else None
+
+
+def assignment(key, user=None, db=None):
+    db = db if db is not None else _db()
+    doc = load(db).get(key)
+    return None if doc is None else assignment_doc(doc, *_context(user, db))
+
+
 def evaluate(key, user=None, db=None):
     db = db if db is not None else _db()
     doc = load(db).get(key)
