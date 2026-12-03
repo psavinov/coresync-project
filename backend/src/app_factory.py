@@ -112,12 +112,13 @@ def create_app(config_overrides=None, service="api"):
     from notifications.controller import bp as inbox_bp
     from rbac.me_controller import bp as rbac_me_bp
     from rbac.admin_controller import bp as rbac_admin_bp
+    from flags.admin_controller import bp as flags_admin_bp
 
     for blueprint in (auth_bp, user_bp, notification_bp, report_bp, value_bp,
                       action_bp, goal_bp, health_bp, verification_bp,
                       password_reset_bp, account_bp, error_bp, consents_bp,
                       analytics_bp, suggestions_bp, action_log_bp, unsubscribe_bp, profile_bp, inbox_bp,
-                      csp_report_bp, email_change_bp, survey_bp, mfa_bp, reauth_bp, rbac_me_bp, rbac_admin_bp):
+                      csp_report_bp, email_change_bp, survey_bp, mfa_bp, reauth_bp, rbac_me_bp, rbac_admin_bp, flags_admin_bp):
         app.register_blueprint(blueprint)
 
     if app.config.get("dev_mode"):
