@@ -11,9 +11,12 @@ In this order, so a refusal reveals as little as possible:
 1. optional `ADMIN_IP_ALLOWLIST` (comma-separated IPs/CIDRs; empty = any): other clients get 403;
 2. a valid access token (401) whose user has the bool feature (`admin.access` by default): else 403 Forbidden and
    security event `admin_denied`;
-3. a login within the last 15 minutes (401 `REAUTH_REQUIRED`, I-07.08);
-4. a stricter rate limit, per staff user across every admin endpoint (`ADMIN_RATE_LIMIT` per minute, 429);
-5. an `admin.call` entry in `audit_log` for **every** call, reads included (`target_id` = "METHOD /path").
+3. two-step verification (I-13.05): the account has MFA on **and** the token comes from a session whose login (or
+   last re-authentication) passed the second factor (`mfa` claim); else 401 `MFA_REQUIRED` with `reason`
+   "enrol" (turn it on) or "login" (log in again with the code);
+4. a login within the last 15 minutes (401 `REAUTH_REQUIRED`, I-07.08);
+5. a stricter rate limit, per staff user across every admin endpoint (`ADMIN_RATE_LIMIT` per minute, 429);
+6. an `admin.call` entry in `audit_log` for **every** call, reads included (`target_id` = "METHOD /path").
    Handlers that change something add their own entry (`role.create`, `role.update`, …) with before/after.
 """
 import ipaddress
@@ -22,6 +25,7 @@ from functools import wraps
 
 from flask import current_app, g, request
 
+from auth.mfa import is_enabled as mfa_enabled
 from auth.tokens import AuthError, authenticate
 from decorator.recent_auth import DEFAULT_MINUTES, is_recent, reauth_error
 from rbac import audit
@@ -33,6 +37,10 @@ from util.logging_setup import security_event
 
 ADMIN_RATE_LIMIT = 60          # calls per minute per staff user, all admin endpoints together
 FORBIDDEN = "Current user is not allowed to access the requested resource."
+MFA_MESSAGES = {
+    "enrol": "Staff accounts need two-step verification: turn it on in your security settings.",
+    "login": "Log in again with your authenticator code to use staff tools.",
+}
 
 
 def allowlist(config):
@@ -80,6 +88,10 @@ def admin_required(feature="admin.access", minutes=DEFAULT_MINUTES):
                 security_event("admin_denied", user["_id"], level=logging.WARNING, reason="no_permission",
                                feature=feature)
                 return error(403, FORBIDDEN)
+            if not mfa_enabled(user) or not claims.get("mfa"):      # I-13.05: a stolen password isn't enough
+                reason = "enrol" if not mfa_enabled(user) else "login"
+                security_event("admin_denied", user["_id"], level=logging.WARNING, reason=f"mfa_{reason}")
+                return error(401, MFA_MESSAGES[reason], code="MFA_REQUIRED", reason=reason)
             if not is_recent(claims, minutes):
                 return reauth_error(minutes, user["_id"])
             retry_after = rate_limit.hit(("admin", user["_id"]), ADMIN_RATE_LIMIT, 60)

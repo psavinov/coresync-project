@@ -60,8 +60,9 @@ def access_token_ttl():
     return datetime.timedelta(minutes=float(current_app.config.get("access_token_minutes", DEFAULT_ACCESS_TOKEN_MINUTES)))
 
 
-def issue_token(user_doc, auth_time=None, session_id=None):
-    """Short-lived access token. `sid` ties it to a refresh session so logout revokes it at once."""
+def issue_token(user_doc, auth_time=None, session_id=None, mfa=False):
+    """Short-lived access token. `sid` ties it to a refresh session so logout revokes it at once. `mfa: true` when
+    the session was started (or last re-authenticated) with a second factor (I-13.05: staff endpoints need it)."""
     now = datetime.datetime.now(datetime.timezone.utc)
     payload = {
         "iss": ISSUER,
@@ -75,6 +76,8 @@ def issue_token(user_doc, auth_time=None, session_id=None):
     }
     if session_id:
         payload["sid"] = session_id
+    if mfa:
+        payload["mfa"] = True
     kid, secret = signing_keys()[0]
     return jwt.encode(payload, secret, ALGORITHM, headers={"kid": kid})
 

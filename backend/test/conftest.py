@@ -120,11 +120,12 @@ def default_role(db, role):
 
 
 def make_admin(db, user_id="admin", email="admin@example.com"):
-    """A verified user holding the `admin` role (I-07.09); returns auth headers with a fresh login."""
+    """A verified user with two-step verification holding the `admin` role (I-07.09, I-13.05); returns auth headers
+    for a fresh login that passed the second factor."""
     from rbac.assignments import grant
-    insert_user(db, user_id=user_id, email=email, email_verified=True)
+    insert_user(db, user_id=user_id, email=email, email_verified=True, mfa={"enabled": True})
     grant(db, user_id, "admin", granted_by="test")
-    return auth(user_id)
+    return auth(user_id, mfa=True)
 
 
 @pytest.fixture

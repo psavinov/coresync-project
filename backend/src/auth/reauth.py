@@ -79,7 +79,9 @@ def reauth():
         return error(401 if failure[0] != "WRONG_PASSWORD" else 400, failure[1], code=failure[0])
 
     REAUTH_THROTTLE.succeeded(user["_id"])
-    get_db().sessions.update_one({"_id": session_id}, {"$set": {"reauth_at": utcnow()}})
+    now = utcnow()
+    changes = {"reauth_at": now, **({"mfa_at": now} if mfa.is_enabled(user) else {})}   # I-13.05: code checked above
+    get_db().sessions.update_one({"_id": session_id}, {"$set": changes})
     security_event("reauth_succeeded", user["_id"])
     from auth.auth_controller import session_response
     return session_response(get_db().users.find_one({"_id": user["_id"]}),

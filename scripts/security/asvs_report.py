@@ -92,7 +92,7 @@ REQ = {
  "V6.2.12": (OK, "SHA-1 breached-password blocklist (`util/passwords.is_breached`)."),
  "V6.3.1": (OK, "Per-IP 10/min, per-account 20 failures / 15 min (B-019), uniform errors and timing."),
  "V6.3.2": (OK, "No default accounts; staff = the `admin` role, granted only by CLI (`scripts.grant_role`), none by default."),
- "V6.3.3": (GAP, "No MFA for anyone → **I-13.04** (TOTP) and **I-13.05** (required for staff)."),
+ "V6.3.3": (OK, "TOTP + recovery codes for every user (optional, I-13.04); **required for staff**: the admin/moderation API needs MFA on the account and a session that passed it (401 `MFA_REQUIRED`, I-13.05)."),
  "V6.3.4": (OK, "All pathways are listed (password, Google, Facebook if configured, email links); Facebook is disabled unless configured."),
  "V6.4.1": (OK, "No system-generated passwords; email tokens are 32 random bytes, single use, 1 h / 24 h."),
  "V6.4.2": (OK, "No hints or secret questions."),

@@ -37,19 +37,23 @@ _DUMMY_HASH = hash_password("timing-equaliser")
 LOGIN_ACCOUNT_THROTTLE = FailureThrottle("login_account", limit=20, per_seconds=15 * 60)
 
 
-def session_response(user_doc, session=None):
+def session_response(user_doc, session=None, mfa=False):
     """Profile + short-lived access token. Starts a cookie session unless one is given.
 
-    A new session means a login: remember the device and alert on unknown ones (I-11.05)."""
+    A new session means a login: remember the device and alert on unknown ones (I-11.05). `mfa=True` (the login's
+    second step passed) marks the new session `mfa_at`, which every token of that session then carries (I-13.05)."""
     if session is None:
         from auth.security_alerts import on_login
         on_login(user_doc)
-    session = session or create_session(user_doc)
+        session = create_session(user_doc)
+        if mfa:
+            session["mfa_at"] = session["created_at"]
+            get_db().sessions.update_one({"_id": session["_id"]}, {"$set": {"mfa_at": session["mfa_at"]}})
     user = User(**user_doc)
     # Last authentication: the login, or a later re-authentication (I-13.06); kept across refreshes.
     authenticated_at = session.get("reauth_at") or session["created_at"]
     auth_time = authenticated_at.replace(tzinfo=datetime.timezone.utc).timestamp()
-    user.token = issue_token(user_doc, auth_time=auth_time, session_id=session["_id"])
+    user.token = issue_token(user_doc, auth_time=auth_time, session_id=session["_id"], mfa=bool(session.get("mfa_at")))
     return user_json_with_flags(user, user_doc)
 
 

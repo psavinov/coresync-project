@@ -109,8 +109,10 @@ def test_an_admin_cant_remove_their_own_admin_role(client, db, admin, target):
     res = client.delete(f"{API}/users/admin/roles/admin", headers=admin)
     assert res.status_code == 409 and res.get_json()["code"] == "OWN_ADMIN_ROLE"
     assert client.post(f"{API}/users/t1/roles", headers=admin, json={"role": "admin", "note": "co-founder"}).status_code == 201
-    assert client.delete(f"{API}/users/admin/roles/admin", headers=auth("t1")).status_code == 204   # another admin may
-    assert client.delete(f"{API}/users/t1/roles/admin", headers=auth("t1")).get_json()["code"] == "OWN_ADMIN_ROLE"
+    db.users.update_one({"_id": "t1"}, {"$set": {"mfa": {"enabled": True}}})
+    t1 = auth("t1", mfa=True)
+    assert client.delete(f"{API}/users/admin/roles/admin", headers=t1).status_code == 204   # another admin may
+    assert client.delete(f"{API}/users/t1/roles/admin", headers=t1).get_json()["code"] == "OWN_ADMIN_ROLE"
 
 
 def test_last_admin_rule_is_409(client, db, admin, target, monkeypatch):

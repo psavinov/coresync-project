@@ -11,6 +11,7 @@ import ScrollHandler from './util/ScrollHandler';
 import {
   CANCEL_EMAIL_CHANGE_PATH, CONFIRM_EMAIL_PATH, EmailVerificationBanner, NoticeArea, VerifyEmailLanding, VERIFY_PATH,
 } from './components/EmailVerification';
+import StaffMfaBanner from './components/StaffMfaBanner';
 import { FORGOT_PATH, PasswordResetLanding, RESET_PATH } from './components/PasswordReset';
 import ReConsent from './components/ReConsent';
 import { ThemeProvider } from './theme/ThemeContext';
@@ -68,6 +69,7 @@ export function AppShell() {
           <NoticeArea>
             <VerifyEmailLanding />
             <EmailVerificationBanner />
+            <StaffMfaBanner />
           </NoticeArea>
           {IconPreview && location.hash === '#icons' && <Suspense fallback={null}><IconPreview /></Suspense>}
           <Suspense fallback={null}>

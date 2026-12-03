@@ -243,7 +243,7 @@ def complete_login():
     from analytics import track
     from auth.auth_controller import session_response
     track("user_logged_in", {"method": method}, user_id=user["_id"], locale=user.get("language"))
-    return session_response(get_db().users.find_one({"_id": user["_id"]}))
+    return session_response(get_db().users.find_one({"_id": user["_id"]}), mfa=True)
 
 
 # --- enrolment ------------------------------------------------------------------------------------------------------

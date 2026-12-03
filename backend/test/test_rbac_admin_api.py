@@ -34,7 +34,7 @@ def test_needs_a_token_and_admin_access(client, db, user, headers):
 
 
 def test_needs_a_recent_login(client, db, admin):
-    old = auth("admin", auth_time=int(time.time()) - 16 * 60)
+    old = auth("admin", auth_time=int(time.time()) - 16 * 60, mfa=True)
     res = client.get(f"{API}/features", headers=old)
     assert res.status_code == 401 and res.get_json()["code"] == "REAUTH_REQUIRED"
 
