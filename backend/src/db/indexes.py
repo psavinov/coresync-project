@@ -175,6 +175,15 @@ RBAC_COLLECTIONS = ("roles", "role_assignments", "rbac_settings", "usage_counter
 # 0034: feature flags (I-14.08), keyed by `_id`; no extra indexes.
 FLAG_COLLECTIONS = ("flags", "flag_settings")
 EXPERIMENT_COLLECTIONS = ("experiments",)
+# 0037: support tickets (I-14.11): the admin list (newest activity first, by status / assignee) and lookups.
+SUPPORT_INDEXES = [
+    ("support_tickets", [("status", ASCENDING), ("last_message_at", DESCENDING)], {"name": "status_activity"}),
+    ("support_tickets", [("assignee", ASCENDING), ("last_message_at", DESCENDING)], {"name": "assignee_activity"}),
+    ("support_tickets", [("last_message_at", DESCENDING)], {"name": "activity"}),
+    ("support_tickets", [("user_id", ASCENDING)], {"name": "user"}),
+    ("support_tickets", [("email", ASCENDING)], {"name": "email"}),
+    ("support_tickets", [("ref", ASCENDING)], {"unique": True, "name": "uniq_ref"}),
+]
 
 EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notifications"] + REMINDER_SKIP_INDEXES
                     + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
@@ -182,7 +191,7 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES + ACTION_LOG_INDEXES + CHANGE_LOG_INDEXES
                     + REMINDER_SCHEDULE_INDEXES + DELIVERY_INDEXES
                     + INSIGHT_DISMISSAL_INDEXES + REPORT_INDEXES + INBOX_INDEXES + CSP_REPORT_INDEXES
-                    + SUGGESTION_EVENT_INDEXES + RBAC_INDEXES)
+                    + SUGGESTION_EVENT_INDEXES + RBAC_INDEXES + SUPPORT_INDEXES)
 
 
 def create_indexes(db, specs):

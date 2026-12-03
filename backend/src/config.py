@@ -62,6 +62,7 @@ ENV_VARS = {
     "smtp_password": "SMTP_PASSWORD",
     "smtp_security": "SMTP_SECURITY",
     "error_alert_email": "ERROR_ALERT_EMAIL",
+    "support_email": "SUPPORT_EMAIL",         # I-14.11: Reply-To of support replies (default support@<EMAIL_FROM domain>)
     "sourcemap_dir": "SOURCEMAP_DIR",
     "admin_ip_allowlist": "ADMIN_IP_ALLOWLIST",   # I-07.09: optional IPs/CIDRs allowed to call /api/v1/admin/*
     "app_version": "APP_VERSION",

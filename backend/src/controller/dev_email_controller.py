@@ -33,6 +33,8 @@ SAMPLE_PARAMS = {
                "link": "http://localhost:3000/app", "settings_link": "http://localhost:3000/settings"},
     "reminder_due": {"name": "Ada", "summary": "Call mom", "link": "http://localhost:3000/app",
                      "settings_link": "http://localhost:3000/settings"},
+    "support_reply": {"name": "Ada", "ticket_subject": "Can't add a goal", "ticket_ref": "T7K2Q9",
+                      "reply": "Thanks for the report!\nIt's fixed in today's release.", "link": "http://localhost:3000/help"},
 }
 
 

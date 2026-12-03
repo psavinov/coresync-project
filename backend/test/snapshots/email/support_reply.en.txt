@@ -1,0 +1,20 @@
+lang: en
+subject: Re: Can't add a goal [#T7K2Q9]
+
+Hi Ada,
+
+Here is our reply to your message:
+
+Thanks for the report!
+It's fixed in today's release.
+
+Reply to this email if you have more to add.
+
+CoreSync support
+
+Help center: http://localhost:3000/help
+
+--
+You received this email because you have a CoreSync account.
+
+--- html bytes: 11709 ---

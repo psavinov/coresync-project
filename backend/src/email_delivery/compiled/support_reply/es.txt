@@ -1,0 +1,15 @@
+Subject: Re: {{ ticket_subject }} [#{{ ticket_ref }}]
+Hola, {{ name }}:
+
+Esta es nuestra respuesta a tu mensaje:
+
+{{ reply }}
+
+Si quieres añadir algo, responde a este correo.
+
+Soporte de CoreSync
+
+Centro de ayuda: {{ link }}
+
+--
+{{ footer_note }}

@@ -1,0 +1,20 @@
+<mjml lang="ru">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Здравствуйте, {{ name }}!</mj-text>
+        <mj-text>Вот наш ответ на ваше сообщение:</mj-text>
+        <mj-text css-class="reply"><div style="white-space: pre-line">{{ reply }}</div></mj-text>
+        <mj-text>Если хотите что-то добавить, просто ответьте на это письмо.</mj-text>
+        <mj-text>Поддержка CoreSync</mj-text>
+        <mj-button href="{{ link }}">Справочный центр</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

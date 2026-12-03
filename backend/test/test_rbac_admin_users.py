@@ -45,6 +45,8 @@ ENDPOINTS = [
     ("PATCH", f"{API}/experiments/x0", {}), ("DELETE", f"{API}/experiments/x0", None),
     ("POST", f"{API}/experiments/x0/start", None), ("POST", f"{API}/experiments/x0/stop", None),
     ("GET", f"{API}/experiments/x0/results", None),
+    ("GET", f"{API}/tickets", None), ("GET", f"{API}/tickets/k0", None), ("PATCH", f"{API}/tickets/k0", {}),
+    ("POST", f"{API}/tickets/k0/replies", {"body": "x"}),
 ]
 
 
@@ -68,7 +70,7 @@ def test_authorisation_matrix(client, db, target, method, url, payload):
 def test_all_admin_routes_are_in_the_matrix():
     routes = {(m, r.rule) for r in APP.url_map.iter_rules() if r.rule.startswith(API) for m in r.methods
               if m not in ("HEAD", "OPTIONS")}
-    covered = {(m, u.replace("/experiments/x0", "/experiments/<key>").replace("/failed/f0/", "/failed/<failed_id>/").replace("/flags/nope", "/flags/<key>").replace("/free", "/<role_id>").replace("/nope", "/<role_id>").replace("/t1/", "/<user_id>/")
+    covered = {(m, u.replace("/tickets/k0", "/tickets/<ticket_id>").replace("/experiments/x0", "/experiments/<key>").replace("/failed/f0/", "/failed/<failed_id>/").replace("/flags/nope", "/flags/<key>").replace("/free", "/<role_id>").replace("/nope", "/<role_id>").replace("/t1/", "/<user_id>/")
                 .replace("/roles/advanced", "/roles/<role>")) for m, u, _ in ENDPOINTS}
     assert {r for r in routes if "<fingerprint>" not in r[1]} <= covered
 

@@ -16,7 +16,7 @@ from jobs import runtime
 log = logging.getLogger(__name__)
 
 
-def _send_now(template, to, lang, params, category):
+def _send_now(template, to, lang, params, category, headers=None):
     from db.connection import get_db
     from email_delivery import bounces
     from email_delivery.sender import get_email_sender
@@ -33,20 +33,23 @@ def _send_now(template, to, lang, params, category):
         log.info("Not sending %s email: the user opted out of %s mail", template, category)
         return None
     return_path = bounces.verp_address(user["_id"]) if user else None
-    return get_email_sender().send(template, to, lang, params, category=category, return_path=return_path)
+    return get_email_sender().send(template, to, lang, params, category=category, return_path=return_path,
+                                   headers=headers)
 
 
 @job(queue="email", max_retries=8)
-def send_templated_email(template, to, lang, params, category="transactional"):
-    _send_now(template, to, lang, params, category)
+def send_templated_email(template, to, lang, params, category="transactional", headers=None):
+    _send_now(template, to, lang, params, category, headers)
 
 
-def send_email_later(template, to, lang="en", params=None, category="transactional"):
+def send_email_later(template, to, lang="en", params=None, category="transactional", headers=None):
+    """`headers`: extra message headers, e.g. {"Reply-To": …} (I-14.11)."""
     params = params or {}
     try:
         if isinstance(runtime.broker, StubBroker):
-            _send_now(template, to, lang, params, category)
+            _send_now(template, to, lang, params, category, headers)
         else:
-            enqueue(send_templated_email, template, to, lang, params, category)
+            extra = {"headers": headers} if headers else {}     # unchanged job message for plain emails
+            enqueue(send_templated_email, template, to, lang, params, category, **extra)
     except Exception:
         log.exception("Could not send %s email", template)
