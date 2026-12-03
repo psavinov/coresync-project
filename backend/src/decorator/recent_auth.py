@@ -44,13 +44,13 @@ def requires_recent_auth(minutes=DEFAULT_MINUTES):
                 user, claims = authenticate(with_claims=True)
             except AuthError as exc:
                 return error(401, str(exc))
+            if "user_id" in kwargs and user["_id"] != kwargs["user_id"]:   # someone else's account: 403 first
+                security_event("authz_denied", user["_id"], level=logging.WARNING, reason="other_user")
+                return error(403, "Current user is not allowed to access the requested resource.")
             if not is_recent(claims, minutes):
                 security_event("reauth_required", user["_id"], level=logging.INFO, max_age_minutes=minutes)
                 return error(401, "Please log in again to continue.", code="REAUTH_REQUIRED",
                              max_age_minutes=minutes)
-            if "user_id" in kwargs and user["_id"] != kwargs["user_id"]:
-                security_event("authz_denied", user["_id"], level=logging.WARNING, reason="other_user")
-                return error(403, "Current user is not allowed to access the requested resource.")
             g.current_user = user
             return f(*args, **kwargs)
         return decorated

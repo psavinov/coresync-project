@@ -25,7 +25,7 @@ from util.time_util import utcnow
 FORMAT_VERSION = 1
 # Too big to build in a request: hand it to support (and, later, a background job) instead of timing out.
 MAX_DOCUMENTS = 200_000
-SECRET_FIELDS = {"password", "token", "current_hash", "previous_hash", "secret"}
+SECRET_FIELDS = {"password", "token", "current_hash", "previous_hash", "secret"}   # + MFA secret: see _clean
 SECRET_IDS = {"email_tokens", "login_devices"}   # their `_id` is a hash of the secret itself
 
 README = """CoreSync data export (format {version}), created {created} UTC for account {user_id}.
@@ -52,7 +52,11 @@ class ExportTooLarge(Exception):
 
 
 def _clean(collection, doc):
-    doc = {k: v for k, v in doc.items() if k not in SECRET_FIELDS}
+    doc = {k: v for k, v in doc.items() if k not in SECRET_FIELDS and k != "mfa_pending"}
+    if isinstance(doc.get("mfa"), dict):   # I-13.04: say whether MFA is on, never the secret or code hashes
+        mfa = doc["mfa"]
+        doc["mfa"] = {"enabled": bool(mfa.get("enabled")), "enrolled_at": mfa.get("enrolled_at"),
+                      "recovery_codes_left": len(mfa.get("recovery") or [])}
     if collection in SECRET_IDS:
         doc.pop("_id", None)
     return doc

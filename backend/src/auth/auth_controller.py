@@ -9,6 +9,7 @@ from flask import Blueprint, current_app, request
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
 
+from auth import mfa
 from auth.sessions import (create_session, require_same_origin_client, revoke_all_sessions,
                            revoke_current_session, rotate_session)
 from auth.tokens import AuthError, authenticate, issue_token
@@ -67,6 +68,7 @@ def user_json_with_flags(user, user_doc):
     if user_doc.get("date_of_birth"):   # B-008: derived from the date of birth, so it moves with birthdays
         data["age_range"] = age_range_for(user_doc["date_of_birth"], datetime.date.today())
     data["has_password"] = bool(user_doc.get("password"))   # I-05.09: how to re-authenticate
+    data["mfa_enabled"] = mfa.is_enabled(user_doc)            # I-13.04
     # I-11.12: "undeliverable" (bounced) or "unverified_fix" (changed, not confirmed yet) shows the email banner
     data["email_status"] = user_doc.get("email_status") if user_doc.get("email_status") in (
         "undeliverable", "unverified_fix") else None
@@ -113,6 +115,8 @@ def login():
     LOGIN_ACCOUNT_THROTTLE.succeeded(account)
     if needs_rehash(hashed):   # B-023: move pre-2026-12-02 hashes to the length-safe format
         get_db().users.update_one({"_id": user["_id"], "password": hashed}, {"$set": {"password": hash_password(credentials.password)}})
+    if mfa.is_enabled(user):                   # I-13.04: second step before any session
+        return mfa.challenge(user, "password")
     security_event("login_succeeded", user["_id"], method="password")
 
     track("user_logged_in", {"method": "password"}, user_id=user["_id"], locale=user.get("language"))
@@ -201,6 +205,9 @@ def google():
         revoke_all_sessions(user["_id"])
 
     get_db().users.update_one({"_id": user["_id"]}, update)
+    user = get_db().users.find_one({"_id": user["_id"]})
+    if mfa.is_enabled(user):
+        return mfa.challenge(user, "google")
     track("user_logged_in", {"method": "google"}, user_id=user["_id"], locale=user.get("language"))
     security_event("login_succeeded", user["_id"], method="google")
     return session_response(get_db().users.find_one({"_id": user["_id"]}))
@@ -256,5 +263,7 @@ def fb():
         return error(404, "User not found. Please sign up first.", "Not Found.", code="USER_NOT_FOUND")
 
     get_db().users.update_one({"_id": user["_id"]}, {"$set": {"source": "facebook"}})
+    if mfa.is_enabled(user):
+        return mfa.challenge(user, "facebook")
     track("user_logged_in", {"method": "facebook"}, user_id=user["_id"], locale=user.get("language"))
     return session_response(get_db().users.find_one({"_id": user["_id"]}))

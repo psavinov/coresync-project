@@ -101,13 +101,14 @@ def create_app(config_overrides=None, service="api"):
     from controller.unsubscribe_controller import bp as unsubscribe_bp
     from controller.profile_controller import bp as profile_bp
     from controller.survey_controller import bp as survey_bp
+    from auth.mfa import bp as mfa_bp
     from notifications.controller import bp as inbox_bp
 
     for blueprint in (auth_bp, user_bp, notification_bp, report_bp, value_bp,
                       action_bp, goal_bp, health_bp, verification_bp,
                       password_reset_bp, account_bp, error_bp, consents_bp,
                       analytics_bp, suggestions_bp, action_log_bp, unsubscribe_bp, profile_bp, inbox_bp,
-                      csp_report_bp, email_change_bp, survey_bp):
+                      csp_report_bp, email_change_bp, survey_bp, mfa_bp):
         app.register_blueprint(blueprint)
 
     if app.config.get("dev_mode"):

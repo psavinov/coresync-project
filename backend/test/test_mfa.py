@@ -1,0 +1,137 @@
+"""TOTP MFA with recovery codes (I-13.04)."""
+import base64
+import time
+from unittest import mock
+
+import pytest
+
+from auth import mfa, totp
+from conftest import auth, insert_user
+from helpers import body
+
+@pytest.fixture(autouse=True)
+def bus(app):
+    from util.pubsub import InProcessPubSub, set_pubsub
+    set_pubsub(app, InProcessPubSub())
+    yield
+    set_pubsub(app, None)
+
+
+BASIC = {"Authorization": "Basic " + base64.b64encode(b"user@example.com:secret123").decode()}
+
+
+def fresh():
+    return auth("u1", auth_time=int(time.time()))
+
+
+def code_for(secret, offset=0):
+    return totp.hotp(secret, totp.step_at() + offset)
+
+
+def enrol(client):
+    setup = client.post("/users/u1/mfa/setup", headers=fresh())
+    assert setup.status_code == 200
+    secret = body(setup)["secret"]
+    resp = client.post("/users/u1/mfa/enable", json={"code": code_for(secret)}, headers=fresh())
+    assert resp.status_code == 200
+    return secret, body(resp)["recovery_codes"]
+
+
+def test_enrolment_needs_recent_auth_and_a_valid_code(client, db, user):
+    assert client.post("/users/u1/mfa/setup", headers=auth("u1")).get_json()["code"] == "REAUTH_REQUIRED"
+    setup = body(client.post("/users/u1/mfa/setup", headers=fresh()))
+    assert setup["otpauth_uri"].startswith("otpauth://totp/CoreSync%3Auser%40example.com?secret=" + setup["secret"])
+    stored = db.users.find_one({"_id": "u1"})["mfa_pending"]["secret"]
+    assert setup["secret"] not in stored                                    # encrypted at rest
+    bad = client.post("/users/u1/mfa/enable", json={"code": "000000"}, headers=fresh())
+    assert bad.status_code == 400 and bad.get_json()["code"] == "MFA_INVALID"
+    ok = client.post("/users/u1/mfa/enable", json={"code": code_for(setup["secret"])}, headers=fresh())
+    codes = body(ok)["recovery_codes"]
+    assert len(codes) == 10 and len(set(codes)) == 10 and all(len(c) == 14 for c in codes)
+    doc = db.users.find_one({"_id": "u1"})
+    assert doc["mfa"]["enabled"] and "mfa_pending" not in doc
+    assert all(c not in str(doc["mfa"]) for c in codes)                    # only salted hashes stored
+    assert body(client.get("/users/u1/mfa", headers=auth("u1")))["recovery_codes_left"] == 10
+    assert db.notifications.find_one({"i18n.code": "MFA_ENABLED"})
+
+
+def test_login_asks_for_the_second_step_and_the_mfa_token_is_not_an_access_token(client, db, user):
+    secret, _ = enrol(client)
+    first = body(client.post("/auth/login", headers=BASIC))
+    assert first["mfa_required"] and "token" not in first and "_id" not in first
+    assert client.get("/users/u1/values", headers={"Authorization": f"Bearer {first['mfa_token']}"}).status_code == 401
+    wrong = client.post("/auth/mfa", json={"mfa_token": first["mfa_token"], "code": "123456"})
+    assert wrong.status_code == 401 and wrong.get_json()["code"] == "MFA_INVALID"
+    done = client.post("/auth/mfa", json={"mfa_token": first["mfa_token"], "code": code_for(secret, 1)})
+    assert done.status_code == 200 and body(done)["token"] and body(done)["mfa_enabled"] is True
+    # The same code can't be used again (replay).
+    again = body(client.post("/auth/login", headers=BASIC))
+    assert client.post("/auth/mfa", json={"mfa_token": again["mfa_token"], "code": code_for(secret, 1)}).status_code == 401
+
+
+def test_a_recovery_code_works_once(client, db, user):
+    _, codes = enrol(client)
+    token = body(client.post("/auth/login", headers=BASIC))["mfa_token"]
+    assert client.post("/auth/mfa", json={"mfa_token": token, "recovery_code": codes[0].lower()}).status_code == 200
+    token = body(client.post("/auth/login", headers=BASIC))["mfa_token"]
+    assert client.post("/auth/mfa", json={"mfa_token": token, "recovery_code": codes[0]}).status_code == 401
+    assert client.post("/auth/mfa", json={"mfa_token": token, "recovery_code": codes[1]}).status_code == 200
+    assert body(client.get("/users/u1/mfa", headers=auth("u1")))["recovery_codes_left"] == 8
+    assert db.notifications.count_documents({"i18n.code": "RECOVERY_CODE_USED"}) == 2
+
+
+def test_expired_forged_or_revoked_challenges_are_refused(client, db, user):
+    enrol(client)
+    for token in ("", "nonsense", auth("u1")["Authorization"].split()[1]):   # an access token isn't a challenge
+        resp = client.post("/auth/mfa", json={"mfa_token": token, "code": "123456"})
+        assert resp.status_code == 401 and resp.get_json()["code"] == "MFA_EXPIRED"
+    token = body(client.post("/auth/login", headers=BASIC))["mfa_token"]
+    db.users.update_one({"_id": "u1"}, {"$inc": {"token_version": 1}})       # logged out everywhere meanwhile
+    assert client.post("/auth/mfa", json={"mfa_token": token, "code": "123456"}).get_json()["code"] == "MFA_EXPIRED"
+    with mock.patch.object(mfa, "MFA_TOKEN_MINUTES", -1):
+        expired = body(client.post("/auth/login", headers=BASIC))["mfa_token"]
+    assert client.post("/auth/mfa", json={"mfa_token": expired, "code": "123456"}).get_json()["code"] == "MFA_EXPIRED"
+
+
+def test_regenerate_and_disable_need_recent_auth(client, db, user):
+    _, old = enrol(client)
+    assert client.delete("/users/u1/mfa", headers=auth("u1")).status_code == 401
+    new = body(client.post("/users/u1/mfa/recovery-codes", headers=fresh()))["recovery_codes"]
+    assert set(new).isdisjoint(old)
+    token = body(client.post("/auth/login", headers=BASIC))["mfa_token"]
+    assert client.post("/auth/mfa", json={"mfa_token": token, "recovery_code": old[0]}).status_code == 401
+    assert client.delete("/users/u1/mfa", headers=fresh()).status_code == 200
+    assert "mfa" not in db.users.find_one({"_id": "u1"})
+    assert body(client.post("/auth/login", headers=BASIC))["token"]          # plain login again
+    assert db.notifications.find_one({"i18n.code": "MFA_DISABLED"})
+
+
+def test_secrets_survive_a_key_rotation_and_are_re_encrypted_on_use(app, client, db, user):
+    secret, _ = enrol(client)
+    old_key = app.config["secret_key"]
+    before = db.users.find_one({"_id": "u1"})["mfa"]["secret"]
+    new_key = "n" * 48
+    with mock.patch.dict(app.config, {"mfa_encryption_key": new_key, "mfa_encryption_key_previous": old_key}):
+        with app.app_context():
+            user_doc = db.users.find_one({"_id": "u1"})
+            assert mfa.verify_totp(user_doc, code_for(secret, 1))
+            after = db.users.find_one({"_id": "u1"})["mfa"]["secret"]
+            assert after != before and mfa.decrypt_secret(after) == (secret, None)
+
+
+def test_export_shows_status_not_secrets(client, db, user):
+    from util.data_export import _clean
+    enrol(client)
+    cleaned = _clean("users", db.users.find_one({"_id": "u1"}))
+    assert cleaned["mfa"]["enabled"] and cleaned["mfa"]["recovery_codes_left"] == 10
+    assert "secret" not in cleaned["mfa"] and "recovery" not in cleaned["mfa"]
+
+
+@pytest.mark.parametrize("method", ["google"])
+def test_social_logins_also_ask_for_the_second_step(client, db, method):
+    insert_user(db, email_verified=True)
+    with mock.patch("auth.auth_controller.id_token.verify_oauth2_token",
+                    return_value={"email": "user@example.com", "email_verified": True}):
+        db.users.update_one({"_id": "u1"}, {"$set": {"mfa": {"enabled": True, "secret": "x", "recovery": []}}})
+        resp = body(client.post("/auth/google", json={"credential": "abc"}))
+    assert resp["mfa_required"] and "token" not in resp
