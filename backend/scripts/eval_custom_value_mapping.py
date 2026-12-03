@@ -46,7 +46,9 @@ def main(argv=None):
     embedder = embeddings.Embedder(args.model_dir)
     goal_titles = embeddings.goal_titles_by_value(goals)
     for doc in values:
-        doc["embedding"] = {"vectors": embedder.encode(embeddings.template_texts(doc, goal_titles.get(doc["_id"], ())))}
+        titles = list(dict.fromkeys(goal_titles.get(doc["_id"], ())))
+        doc["embedding"] = {"vectors": embedder.encode(embeddings.template_texts(doc)),
+                            "goal_vectors": embedder.encode(titles) if titles else []}
     query_vectors = embedder.encode([row["title"] for row in sample])
 
     results = {"keywords": {}, "embeddings": {}, "combined": {}}

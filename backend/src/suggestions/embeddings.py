@@ -6,9 +6,12 @@ not only by shared words. The model is `paraphrase-multilingual-MiniLM-L12-v2` (
 
 * the worker image bakes the model files in at build time and runs with `HF_HUB_OFFLINE=1`; loading uses
   `local_files_only=True`, so nothing is fetched at runtime;
-* `refresh_template_vectors` stores a few vectors per value template (its title, title + description, keywords
-  and the titles of its goal templates, in every language) on the template as `embedding`; it re-encodes only
-  templates whose text changed. Goal titles lift top-3 accuracy on the labelled sample (scripts/eval_…);
+* `refresh_template_vectors` stores a few vectors per value template on the template as `embedding`: `vectors`
+  for its own text (title, title + description, keywords, in every language) and `goal_vectors` for the titles of
+  its goal templates; it re-encodes only templates whose text changed;
+* a template scores its best cosine over `vectors`, blended (GOAL_WEIGHT) with the mean of its GOAL_TOP best
+  goal-title cosines. A plain max over goal titles too let one specific goal title outrank the value itself once
+  every value had 10 goals (I-03.17: top-1 70 → 60 %); the blend gives 73 % / 84 % (scripts/eval_…);
 * `map_user_value` encodes the user's value title and stores the best template keys on the value as
   `embedding_map` (with the title it was computed for, so a rename falls back to keywords until the job reruns);
 * the API never loads the model: `personal.value_keys_for` reads `embedding_map` and falls back to the keyword
@@ -37,6 +40,9 @@ TOP_K = 3
 MIN_SCORE = 0.45
 # A further key is kept only when it is close to the best one (avoids padding with unrelated values).
 RELATIVE_SCORE = 0.85
+# Goal titles support a match but do not decide it: score = (1 - w) * best own cosine + w * mean of top goal cosines.
+GOAL_WEIGHT = 0.25
+GOAL_TOP = 3
 
 
 def enabled():
@@ -81,9 +87,8 @@ def get_embedder():
     return _embedder
 
 
-def template_texts(doc, goal_titles=()):
-    """The strings a value template is known by: per language its title, title + description and keywords,
-    then the titles of its goals."""
+def template_texts(doc):
+    """The strings a value template is known by: per language its title, title + description and keywords."""
     texts = []
     for lang in sorted((doc.get("i18n") or {})):
         t = doc["i18n"][lang] or {}
@@ -93,7 +98,6 @@ def template_texts(doc, goal_titles=()):
             if t.get("description"):
                 texts.append(f"{title}: {t['description'].strip()}")
         texts.extend(k.strip() for k in t.get("keywords") or [] if k and k.strip())
-    texts.extend(g.strip() for g in goal_titles if g and g.strip())
     return list(dict.fromkeys(texts))
 
 
@@ -116,12 +120,14 @@ def refresh_template_vectors(db, embedder):
     updated = 0
     goals = goal_titles_by_value(db.goal_templates.find({"active": {"$ne": False}}, {"i18n": 1, "value_keys": 1}))
     for doc in db.value_templates.find({"active": {"$ne": False}}, {"i18n": 1, "embedding.hash": 1}):
-        texts = template_texts(doc, goals.get(doc["_id"], ()))
-        digest = _hash(texts)
+        texts = template_texts(doc)
+        goal_texts = list(dict.fromkeys(g.strip() for g in goals.get(doc["_id"], ()) if g and g.strip()))
+        digest = _hash(texts + ["\x00goals"] + goal_texts)
         if not texts or (doc.get("embedding") or {}).get("hash") == digest:
             continue
         db.value_templates.update_one({"_id": doc["_id"]}, {"$set": {"embedding": {
-            "model": MODEL_ID, "hash": digest, "vectors": embedder.encode(texts), "at": utcnow()}}})
+            "model": MODEL_ID, "hash": digest, "vectors": embedder.encode(texts),
+            "goal_vectors": embedder.encode(goal_texts) if goal_texts else [], "at": utcnow()}}})
         updated += 1
     return updated
 
@@ -131,13 +137,20 @@ def _cosine(a, b):
     return math.fsum(x * y for x, y in zip(a, b))
 
 
+def template_score(query_vector, embedding, goal_weight=GOAL_WEIGHT, goal_top=GOAL_TOP):
+    """Best cosine over the template's own vectors, blended with the mean of its best goal-title cosines."""
+    own = max(_cosine(query_vector, v) for v in embedding["vectors"])
+    goals = sorted((_cosine(query_vector, v) for v in embedding.get("goal_vectors") or []), reverse=True)[:goal_top]
+    return (1 - goal_weight) * own + goal_weight * (math.fsum(goals) / len(goals)) if goals else own
+
+
 def nearest(query_vector, templates, k=TOP_K, min_score=MIN_SCORE, relative=RELATIVE_SCORE):
-    """[(key, score)] best first: a template scores the best cosine over its vectors."""
+    """[(key, score)] best first, scored by `template_score`."""
     scored = []
     for doc in templates:
-        vectors = (doc.get("embedding") or {}).get("vectors") or []
-        if vectors:
-            scored.append((max(_cosine(query_vector, v) for v in vectors), doc["_id"]))
+        embedding = doc.get("embedding") or {}
+        if embedding.get("vectors"):
+            scored.append((template_score(query_vector, embedding), doc["_id"]))
     scored.sort(key=lambda s: (-s[0], s[1]))
     if not scored or scored[0][0] < min_score:
         return []
@@ -151,7 +164,7 @@ def map_title(title, templates, embedder):
 
 def active_template_vectors(db):
     return list(db.value_templates.find({"active": {"$ne": False}, "embedding.model": MODEL_ID},
-                                        {"embedding.vectors": 1}))
+                                        {"embedding.vectors": 1, "embedding.goal_vectors": 1}))
 
 
 def map_user_value(db, user_id, value_id, embedder, templates=None):

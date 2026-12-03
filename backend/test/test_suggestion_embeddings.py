@@ -52,22 +52,29 @@ def embedder(catalogue):
     return fake
 
 
-def test_template_texts_cover_every_language_keywords_and_goal_titles(catalogue):
+def test_template_texts_cover_every_language_and_keywords_and_goal_titles_are_kept_apart(catalogue):
     doc = catalogue.value_templates.find_one({"_id": "health"})
     goals = embeddings.goal_titles_by_value(catalogue.goal_templates.find())
-    texts = embeddings.template_texts(doc, goals["health"])
+    texts = embeddings.template_texts(doc)
     assert texts[:3] == ["Health", "Health: Physical and mental well-being.", "wellness"]
-    assert "Здоровье" in texts and "спорт" in texts and "Run a 10 km race" in texts
+    assert "Здоровье" in texts and "спорт" in texts and "Run a 10 km race" not in texts
     assert len(texts) == len(set(texts))
+    assert "Run a 10 km race" in goals["health"]
     assert goals["energy"] == ["Walk 8,000 steps a day", "Stretch for 10 minutes every morning"]
 
 
 def test_vectors_are_stored_once_and_redone_only_when_text_changes(catalogue, embedder):
     doc = catalogue.value_templates.find_one({"_id": "family"})
     assert doc["embedding"]["model"] == embeddings.MODEL_ID and len(doc["embedding"]["vectors"]) >= 3
+    health = catalogue.value_templates.find_one({"_id": "health"})["embedding"]
+    assert health["goal_vectors"] and "goal_vectors" in doc["embedding"]
     assert embeddings.refresh_template_vectors(catalogue, embedder) == 0
     catalogue.value_templates.update_one({"_id": "family"}, {"$set": {"i18n.en.title": "Family life"}})
     assert embeddings.refresh_template_vectors(catalogue, embedder) == 1
+    goal = catalogue.goal_templates.find_one({"value_keys": "health"})
+    catalogue.goal_templates.update_one({"_id": goal["_id"]}, {"$set": {"i18n.en.title": "A new goal title"}})
+    # A goal title change re-encodes exactly the values that goal belongs to.
+    assert embeddings.refresh_template_vectors(catalogue, embedder) == len(goal["value_keys"])
 
 
 def test_a_reimport_does_not_count_vectors_as_a_content_change(catalogue, embedder):
@@ -89,6 +96,16 @@ def test_nearest_needs_a_minimum_score_and_drops_far_runners_up():
     assert embeddings.nearest([1.0, 0.0], templates) == [("a", 1.0), ("b", 0.9)]   # c (0.6) is below 85 % of best
     assert embeddings.nearest([1.0, 0.0], templates, relative=0) == [("a", 1.0), ("b", 0.9), ("c", 0.6)]
     assert embeddings.nearest([0.0, -1.0], templates) == []
+
+
+def test_goal_titles_support_a_match_but_one_goal_title_cannot_outrank_the_value():
+    # "b" has one goal title identical to the query; "a" is close on its own text and on several goals.
+    templates = [{"_id": "a", "embedding": {"vectors": [[0.9, 0.4359]], "goal_vectors": [[0.8, 0.6]] * 3}},
+                 {"_id": "b", "embedding": {"vectors": [[0.0, 1.0]], "goal_vectors": [[1.0, 0.0], [0.0, 1.0], [0.0, 1.0]]}}]
+    ranked = embeddings.nearest([1.0, 0.0], templates, min_score=0, relative=0)
+    assert [key for key, _ in ranked] == ["a", "b"]
+    assert ranked[0][1] == round(0.75 * 0.9 + 0.25 * 0.8, 4)
+    assert embeddings.template_score([1.0, 0.0], {"vectors": [[1.0, 0.0]]}) == 1.0   # no goals: own score only
 
 
 def test_a_custom_value_maps_by_meaning_and_suggestions_use_it(client, catalogue, embedder, user):
