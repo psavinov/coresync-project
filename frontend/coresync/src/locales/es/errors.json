@@ -52,6 +52,7 @@
   "VALUE_MISMATCH": "Esta acción no pertenece al valor de esa meta.",
   "RESTORE_PARENT_FIRST": "Primero restaura el valor o la meta a la que pertenece.",
   "CONSENT_REQUIRED": "No se pueden retirar los términos. En su lugar, elimina tu cuenta.",
+  "REAUTH_REQUIRED": "Por seguridad, vuelve a iniciar sesión para continuar.",
   "field": {
     "title": "Título",
     "weight": "Importancia",

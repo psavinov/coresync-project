@@ -52,6 +52,7 @@
   "VALUE_MISMATCH": "This action doesn’t belong to that goal’s value.",
   "RESTORE_PARENT_FIRST": "Restore the value or goal it belongs to first.",
   "CONSENT_REQUIRED": "The terms can’t be withdrawn. Delete your account instead.",
+  "REAUTH_REQUIRED": "For your security, please log in again to continue.",
   "field": {
     "title": "Title",
     "weight": "Importance",
