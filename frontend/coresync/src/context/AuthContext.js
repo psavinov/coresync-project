@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
-  loginAPICall, loginWithGoogleAPICall, logoutAllAPICall, logoutAPICall, profileUpdateAPICall, refreshTokenAPICall,
+  loginAPICall, loginWithGoogleAPICall, mfaLoginAPICall, logoutAllAPICall, logoutAPICall, profileUpdateAPICall, refreshTokenAPICall,
   signupAPICall,
 } from '../util/api/user.api';
 import { clearOfflineData } from '../util/serviceWorker';
@@ -175,9 +175,11 @@ export const AuthProvider = ({ children }) => {
     return () => window.removeEventListener('storage', onStorage);
   }, [session, refresh]);
 
+  // A login with two-step verification on answers `{mfa_required, mfa_token}` (I-13.04): no session yet, the caller
+  // asks for the code and finishes with `completeMfaLogin`.
   const authFlow = useCallback((apiCall) => (args, successCallback, errorCallback) => {
     apiCall(...args, (data) => {
-      setSession(data);
+      if (!data?.mfa_required) setSession(data);
       successCallback && successCallback(data);
     }, (error) => errorCallback && errorCallback(error));
   }, [setSession]);
@@ -185,6 +187,7 @@ export const AuthProvider = ({ children }) => {
   const login = useCallback((email, password, ok, err) => authFlow(loginAPICall)([email, password], ok, err), [authFlow]);
   const loginWithGoogle = useCallback((credentialResponse, ok, err) => authFlow(loginWithGoogleAPICall)([credentialResponse], ok, err), [authFlow]);
   const signup = useCallback((userData, ok, err) => authFlow(signupAPICall)([userData], ok, err), [authFlow]);
+  const completeMfaLogin = useCallback((mfaToken, proof, ok, err) => authFlow(mfaLoginAPICall)([mfaToken, proof], ok, err), [authFlow]);
 
   const logout = useCallback((callback, { everywhere = false } = {}) => {
     const done = () => {};
@@ -209,8 +212,8 @@ export const AuthProvider = ({ children }) => {
   const setProfile = useCallback((data) => setSession(data), [setSession]);
 
   const contextValue = useMemo(() => ({
-    profile, initializing, setProfile, login, logout, updateProfile, signup, loginWithGoogle, refresh,
-  }), [profile, initializing, setProfile, login, logout, updateProfile, signup, loginWithGoogle, refresh]);
+    profile, initializing, setProfile, login, logout, updateProfile, signup, loginWithGoogle, refresh, completeMfaLogin,
+  }), [profile, initializing, setProfile, login, logout, updateProfile, signup, loginWithGoogle, refresh, completeMfaLogin]);
 
   return (
     <AuthContext.Provider value={contextValue}>

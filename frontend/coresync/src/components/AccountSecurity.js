@@ -12,6 +12,7 @@ import { changePasswordAPICall, deleteAccountAPICall, exportDataAPICall, getSess
 import { toUserMessage } from '../util/api/errorMessages';
 import { formatDisplayDate } from '../util/dates';
 import useReauth from './reauth/useReauth';
+import TwoStepVerification from './TwoStepVerification';
 
 /** Settings › Security: change password (I-05.07) and active sessions (I-05.08). */
 
@@ -262,6 +263,7 @@ export default function AccountSecurity() {
   return (
     <div>
       <PasswordSection />
+      <TwoStepVerification />
       <SessionsList />
       <ExportData />
       <DeleteAccount />

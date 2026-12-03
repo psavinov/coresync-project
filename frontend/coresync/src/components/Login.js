@@ -22,10 +22,37 @@ function Login ({setOpenLogin}) {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [forgot, setForgot] = useState(false);
+  const [mfa, setMfa] = useState(null);            // I-13.04: {token} while the second step is asked
+  const [code, setCode] = useState('');
+  const [useRecovery, setUseRecovery] = useState(false);
   const { t } = useTranslation('auth');
   const { t: tc } = useTranslation();
 
-  const { login, loginWithGoogle } = useAuth();
+  const { login, loginWithGoogle, completeMfaLogin } = useAuth();
+
+  // A login answer is either a session (done) or `{mfa_required, mfa_token}` (ask for the code).
+  const onLoggedIn = (data) => {
+    setLoading(false);
+    if (data?.mfa_required) {
+      setMfa({ token: data.mfa_token });
+      setErrorMessage('');
+      return;
+    }
+    setOpenLogin(false);
+  };
+
+  const submitCode = (event) => {
+    event?.preventDefault?.();
+    if (!code.trim()) return;
+    setLoading(true);
+    completeMfaLogin(mfa.token, useRecovery ? { recovery_code: code.trim() } : { code: code.trim() }, onLoggedIn,
+      (error) => {
+        setLoading(false);
+        setCode('');
+        if (error?.code === 'MFA_EXPIRED') setMfa(null);
+        setErrorMessage(error?.message || t('login.failed'));
+      });
+  };
 
   const handleLogin = (event) => {
     event?.preventDefault?.();
@@ -35,10 +62,7 @@ function Login ({setOpenLogin}) {
     }
     setLoading(true);
 
-    login(email.trim(), password, () => {
-      setOpenLogin(false);
-      setLoading(false);
-    }, (error) => {
+    login(email.trim(), password, onLoggedIn, (error) => {
       setLoading(false);
       setErrorMessage(error?.message || t('login.failed'));
     });
@@ -54,7 +78,21 @@ function Login ({setOpenLogin}) {
         </Modal.Header>
         <Modal.Body className="d-flex justify-content-center">
           {forgot && <ForgotPasswordForm onBack={() => setForgot(false)} />}
-          {!loading && !forgot && (
+          {!loading && !forgot && mfa && (
+            <form onSubmit={submitCode} noValidate className="w-100" aria-labelledby="mfa-step-title">
+              <h3 id="mfa-step-title" className="h5">{t('mfa.login_title', { ns: 'settings' })}</h3>
+              <p>{useRecovery ? t('mfa.login_body_recovery', { ns: 'settings' }) : t('mfa.login_body', { ns: 'settings' })}</p>
+              {errorMessage && <Alert variant="danger" role="alert">{errorMessage}</Alert>}
+              <label htmlFor="login-mfa-code" className="form-label mb-0">{useRecovery ? t('mfa.recovery_code', { ns: 'settings' }) : t('mfa.code', { ns: 'settings' })}</label>
+              <input id="login-mfa-code" data-autofocus type="text" inputMode={useRecovery ? 'text' : 'numeric'}
+                autoComplete="one-time-code" className="form-control my-2" value={code} onChange={(e) => setCode(e.target.value)} />
+              <Button variant="link" size="sm" className="px-0" onClick={() => { setUseRecovery(!useRecovery); setCode(''); }}>
+                {useRecovery ? t('mfa.use_app', { ns: 'settings' }) : t('mfa.use_recovery', { ns: 'settings' })}
+              </Button>
+              <button type="submit" hidden aria-hidden="true" tabIndex={-1} />
+            </form>
+          )}
+          {!loading && !forgot && !mfa && (
             <form onSubmit={handleLogin} noValidate>
               <div className="text-center my-1 pb-3">
                 <span>{t('login.no_account')}</span> <span className="btn-link" {...clickable(() => setOpenLogin(false, true))}>{t('login.sign_up_link')}</span>
@@ -82,10 +120,7 @@ function Login ({setOpenLogin}) {
                     setLoading(true);
                     loginWithGoogle(
                       credentialResponse,
-                      () => {
-                        setOpenLogin(false);
-                        setLoading(false);
-                      },
+                      onLoggedIn,
                       (error) => {
                         setLoading(false);
                         setErrorMessage(error?.message || t('login.google_failed'));
@@ -109,7 +144,9 @@ function Login ({setOpenLogin}) {
         {!forgot && (
         <Modal.Footer>
           <Button variant="secondary" onClick={close} disabled={loading}>{tc('action.close')}</Button>
-          <Button variant="primary" onClick={handleLogin} disabled={loading}>{t('login.submit')}</Button>
+          <Button variant="primary" onClick={mfa ? submitCode : handleLogin} disabled={loading || (mfa && !code.trim())}>
+            {mfa ? t('mfa.login_submit', { ns: 'settings' }) : t('login.submit')}
+          </Button>
         </Modal.Footer>
         )}
       </Modal.Dialog>

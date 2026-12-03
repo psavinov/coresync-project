@@ -110,3 +110,31 @@ export function saveOnboardingAPICall(id, token, state, successCallback, errorCa
 export function reauthAPICall(token, body, successCallback, errorCallback) {
   return withCallbacks(request('POST', '/auth/reauth', { token, body }), successCallback, errorCallback);
 }
+
+/** Second login step (I-13.04): `{mfa_token, code}` or `{mfa_token, recovery_code}` → session response. */
+export function mfaLoginAPICall(mfaToken, proof, successCallback, errorCallback) {
+  return withCallbacks(request('POST', '/auth/mfa', { body: { mfa_token: mfaToken, ...proof } }), successCallback, errorCallback);
+}
+
+/** Two-step verification status: `{enabled, enrolled_at, recovery_codes_left}`. */
+export function getMfaStatusAPICall(id, token, successCallback, errorCallback) {
+  return withCallbacks(request('GET', `/users/${id}/mfa`, { token }), successCallback, errorCallback);
+}
+
+/** Start enrolment: `{secret, otpauth_uri}` (needs a recent login). */
+export function setupMfaAPICall(id, token, successCallback, errorCallback) {
+  return withCallbacks(request('POST', `/users/${id}/mfa/setup`, { token, body: {} }), successCallback, errorCallback);
+}
+
+/** Confirm with the first code: `{recovery_codes}` (shown once). */
+export function enableMfaAPICall(id, token, code, successCallback, errorCallback) {
+  return withCallbacks(request('POST', `/users/${id}/mfa/enable`, { token, body: { code } }), successCallback, errorCallback);
+}
+
+export function regenerateRecoveryCodesAPICall(id, token, successCallback, errorCallback) {
+  return withCallbacks(request('POST', `/users/${id}/mfa/recovery-codes`, { token, body: {} }), successCallback, errorCallback);
+}
+
+export function disableMfaAPICall(id, token, successCallback, errorCallback) {
+  return withCallbacks(request('DELETE', `/users/${id}/mfa`, { token }), successCallback, errorCallback);
+}
