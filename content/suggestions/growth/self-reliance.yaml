@@ -1,5 +1,5 @@
 # Value template: Self-reliance (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: self-reliance
   category: growth
@@ -29,4 +29,736 @@ value:
       - autonomía
       - habilidades
       - confianza
-goals: []
+goals:
+- id: self-reliance.basic-skills
+  value_keys:
+  - self-reliance
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn core self-reliance skills
+      min: Cook basic meals
+      mid: Basic repairs
+      max: First aid
+    ru:
+      title: Освоить базовые навыки самостоятельности
+      min: Готовить простые блюда
+      mid: Простой ремонт
+      max: Первая помощь
+    es:
+      title: Aprender habilidades básicas de autonomía
+      min: Cocinar platos básicos
+      mid: Reparaciones básicas
+      max: Primeros auxilios
+  actions:
+  - id: self-reliance.basic-skills.cook
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Learn to cook five simple, healthy meals
+      ru:
+        summary: Научиться готовить пять простых здоровых блюд
+      es:
+        summary: Aprender a cocinar cinco platos sencillos y sanos
+  - id: self-reliance.basic-skills.shopping
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Plan a week's shopping on a budget
+      ru:
+        summary: Спланировать недельные покупки в рамках бюджета
+      es:
+        summary: Planificar la compra semanal con presupuesto
+  - id: self-reliance.basic-skills.repairs
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Learn three basic home repairs
+      ru:
+        summary: Освоить три простых домашних ремонта
+      es:
+        summary: Aprender tres reparaciones básicas en casa
+  - id: self-reliance.basic-skills.tools
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Put together a basic toolkit
+      ru:
+        summary: Собрать базовый набор инструментов
+      es:
+        summary: Reunir una caja de herramientas básica
+  - id: self-reliance.basic-skills.first-aid
+    target_level: max
+    i18n:
+      en:
+        summary: Take a certified first-aid course
+      ru:
+        summary: Пройти сертифицированный курс первой помощи
+      es:
+        summary: Hacer un curso certificado de primeros auxilios
+- id: self-reliance.emergency-fund
+  value_keys:
+  - self-reliance
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Build an emergency fund
+      min: One month of costs
+      mid: Three months
+      max: Six months
+    ru:
+      title: Создать резервный фонд
+      min: Расходы на месяц
+      mid: Три месяца
+      max: Шесть месяцев
+    es:
+      title: Crear un fondo de emergencia
+      min: Un mes de gastos
+      mid: Tres meses
+      max: Seis meses
+  actions:
+  - id: self-reliance.emergency-fund.costs
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Work out your essential monthly costs
+      ru:
+        summary: Рассчитать обязательные ежемесячные расходы
+      es:
+        summary: Calcular tus gastos mensuales esenciales
+  - id: self-reliance.emergency-fund.account
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Open a separate savings account
+      ru:
+        summary: Открыть отдельный сберегательный счёт
+      es:
+        summary: Abrir una cuenta de ahorro aparte
+  - id: self-reliance.emergency-fund.auto
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Save automatically each payday
+      ru:
+        summary: Автоматически откладывать в каждый день зарплаты
+      es:
+        summary: Ahorrar automáticamente cada día de cobro
+  - id: self-reliance.emergency-fund.windfalls
+    target_level: mid
+    i18n:
+      en:
+        summary: Add windfalls to the fund
+      ru:
+        summary: Добавлять в фонд неожиданные доходы
+      es:
+        summary: Añadir al fondo los ingresos inesperados
+  - id: self-reliance.emergency-fund.six
+    target_level: max
+    i18n:
+      en:
+        summary: Grow it to six months of costs
+      ru:
+        summary: Довести до шестимесячных расходов
+      es:
+        summary: Llegar a seis meses de gastos
+- id: self-reliance.solve-problems
+  value_keys:
+  - self-reliance
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Solve my own problems first
+      min: Define the problem
+      mid: List options
+      max: Ask for help wisely
+    ru:
+      title: Сначала решать проблемы самому
+      min: Сформулировать проблему
+      mid: Перечислить варианты
+      max: Разумно просить помощи
+    es:
+      title: Resolver mis problemas primero por mí mismo
+      min: Definir el problema
+      mid: Anotar opciones
+      max: Pedir ayuda con criterio
+  actions:
+  - id: self-reliance.solve-problems.define
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write the problem in one sentence
+      ru:
+        summary: Записать проблему одним предложением
+      es:
+        summary: Escribir el problema en una frase
+  - id: self-reliance.solve-problems.research
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Search for how others solved it
+      ru:
+        summary: Поискать, как другие её решали
+      es:
+        summary: Buscar cómo lo resolvieron otros
+  - id: self-reliance.solve-problems.options
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List three possible solutions
+      ru:
+        summary: Перечислить три возможных решения
+      es:
+        summary: Anotar tres soluciones posibles
+  - id: self-reliance.solve-problems.try
+    target_level: mid
+    i18n:
+      en:
+        summary: Try the most promising one
+      ru:
+        summary: Попробовать самое многообещающее
+      es:
+        summary: Probar la más prometedora
+  - id: self-reliance.solve-problems.ask
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask for help with what you've tried and what's left
+      ru:
+        summary: Просить помощи, рассказав, что пробовали и что осталось
+      es:
+        summary: Pedir ayuda explicando qué probaste y qué falta
+- id: self-reliance.self-care
+  value_keys:
+  - self-reliance
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Take care of my own wellbeing
+      min: Notice my needs
+      mid: Daily self-care
+      max: A self-care plan for hard times
+    ru:
+      title: Заботиться о своём благополучии
+      min: Замечать свои потребности
+      mid: Ежедневная забота о себе
+      max: План заботы о себе на трудные времена
+    es:
+      title: Cuidar de mi propio bienestar
+      min: Notar mis necesidades
+      mid: Autocuidado diario
+      max: Un plan de autocuidado para momentos difíciles
+  actions:
+  - id: self-reliance.self-care.needs
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Ask yourself what you need today
+      ru:
+        summary: Спрашивать себя, что вам нужно сегодня
+      es:
+        summary: Preguntarte qué necesitas hoy
+  - id: self-reliance.self-care.list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List things that restore you
+      ru:
+        summary: Перечислить то, что вас восстанавливает
+      es:
+        summary: Anotar cosas que te recargan
+  - id: self-reliance.self-care.daily
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Do one restorative thing each day
+      ru:
+        summary: Делать одно восстанавливающее дело каждый день
+      es:
+        summary: Hacer algo reparador cada día
+  - id: self-reliance.self-care.boundaries
+    target_level: mid
+    i18n:
+      en:
+        summary: Say no to protect your energy
+      ru:
+        summary: Отказывать, чтобы беречь энергию
+      es:
+        summary: Decir que no para proteger tu energía
+  - id: self-reliance.self-care.plan
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a plan for hard times, including who to call
+      ru:
+        summary: Написать план на трудные времена, включая, кому звонить
+      es:
+        summary: Escribir un plan para momentos difíciles, con a quién llamar
+- id: self-reliance.grow-food
+  value_keys:
+  - self-reliance
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Grow some of my own food
+      min: Herbs on a windowsill
+      mid: A few vegetables
+      max: A regular harvest
+    ru:
+      title: Выращивать часть своей еды
+      min: Зелень на подоконнике
+      mid: Немного овощей
+      max: Регулярный урожай
+    es:
+      title: Cultivar parte de mi comida
+      min: Hierbas en la ventana
+      mid: Algunas hortalizas
+      max: Una cosecha regular
+  actions:
+  - id: self-reliance.grow-food.herbs
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Grow herbs on a windowsill
+      ru:
+        summary: Выращивать зелень на подоконнике
+      es:
+        summary: Cultivar hierbas en la ventana
+  - id: self-reliance.grow-food.learn
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn what grows well where you live
+      ru:
+        summary: Узнать, что хорошо растёт в вашем регионе
+      es:
+        summary: Saber qué crece bien donde vives
+  - id: self-reliance.grow-food.veg
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Grow two easy vegetables
+      ru:
+        summary: Вырастить два простых овоща
+      es:
+        summary: Cultivar dos hortalizas fáciles
+  - id: self-reliance.grow-food.allotment
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Look into a community garden or allotment
+      ru:
+        summary: Узнать об общественном огороде или участке
+      es:
+        summary: Informarte sobre un huerto comunitario o urbano
+  - id: self-reliance.grow-food.harvest
+    target_level: max
+    i18n:
+      en:
+        summary: Plan for a harvest each season
+      ru:
+        summary: Планировать урожай каждый сезон
+      es:
+        summary: Planear una cosecha cada temporada
+- id: self-reliance.independent-learning
+  value_keys:
+  - self-reliance
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Teach myself new things
+      min: Find free resources
+      mid: Learn one skill alone
+      max: A self-directed project
+    ru:
+      title: Учиться новому самостоятельно
+      min: Найти бесплатные ресурсы
+      mid: Самостоятельно освоить один навык
+      max: Самостоятельный проект
+    es:
+      title: Aprender cosas nuevas por mi cuenta
+      min: Encontrar recursos gratuitos
+      mid: Aprender una habilidad por mi cuenta
+      max: Un proyecto autodirigido
+  actions:
+  - id: self-reliance.independent-learning.resources
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find free courses, books and videos on a topic
+      ru:
+        summary: Найти бесплатные курсы, книги и видео по теме
+      es:
+        summary: Buscar cursos, libros y vídeos gratuitos sobre un tema
+  - id: self-reliance.independent-learning.plan
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Plan your own learning path
+      ru:
+        summary: Спланировать собственный путь обучения
+      es:
+        summary: Planificar tu propio camino de aprendizaje
+  - id: self-reliance.independent-learning.practise
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Practise every week
+      ru:
+        summary: Практиковаться каждую неделю
+      es:
+        summary: Practicar cada semana
+  - id: self-reliance.independent-learning.test
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Test yourself to check progress
+      ru:
+        summary: Проверять себя, чтобы оценить прогресс
+      es:
+        summary: Ponerte a prueba para ver tus avances
+  - id: self-reliance.independent-learning.project
+    target_level: max
+    i18n:
+      en:
+        summary: Complete a project using the skill
+      ru:
+        summary: Завершить проект с этим навыком
+      es:
+        summary: Completar un proyecto usando la habilidad
+- id: self-reliance.self-reliant-travel
+  value_keys:
+  - self-reliance
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Get around confidently on my own
+      min: Plan a trip alone
+      mid: Navigate without help
+      max: Handle a travel problem calmly
+    ru:
+      title: Уверенно передвигаться самостоятельно
+      min: Спланировать поездку самостоятельно
+      mid: Ориентироваться без помощи
+      max: Спокойно решить проблему в поездке
+    es:
+      title: Moverme con seguridad por mi cuenta
+      min: Planear un viaje solo
+      mid: Orientarme sin ayuda
+      max: Resolver con calma un problema de viaje
+  actions:
+  - id: self-reliance.self-reliant-travel.plan
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan a day trip on your own
+      ru:
+        summary: Самостоятельно спланировать однодневную поездку
+      es:
+        summary: Planear por tu cuenta una excursión de un día
+  - id: self-reliance.self-reliant-travel.map
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Learn to use maps and timetables
+      ru:
+        summary: Научиться пользоваться картами и расписаниями
+      es:
+        summary: Aprender a usar mapas y horarios
+  - id: self-reliance.self-reliant-travel.go
+    target_level: mid
+    i18n:
+      en:
+        summary: Take the trip alone
+      ru:
+        summary: Совершить поездку одному
+      es:
+        summary: Hacer el viaje solo
+  - id: self-reliance.self-reliant-travel.backup
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Carry a backup plan and emergency contacts
+      ru:
+        summary: Иметь запасной план и контакты на экстренный случай
+      es:
+        summary: Llevar un plan B y contactos de emergencia
+  - id: self-reliance.self-reliant-travel.problem
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note how you handled a travel problem
+      ru:
+        summary: Отметить, как справились с проблемой в поездке
+      es:
+        summary: Anotar cómo resolviste un problema en un viaje
+- id: self-reliance.self-reliant-decisions
+  value_keys:
+  - self-reliance
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Trust my own judgement
+      min: Decide small things alone
+      mid: Gather facts, then decide
+      max: Own the results
+    ru:
+      title: Доверять своему суждению
+      min: Решать мелочи самостоятельно
+      mid: Собрать факты, затем решать
+      max: Отвечать за результаты
+    es:
+      title: Confiar en mi propio criterio
+      min: Decidir solo las cosas pequeñas
+      mid: Reunir datos y luego decidir
+      max: Asumir los resultados
+  actions:
+  - id: self-reliance.self-reliant-decisions.small
+    target_level: min
+    i18n:
+      en:
+        summary: Make small choices without asking anyone
+      ru:
+        summary: Делать мелкие выборы, ни у кого не спрашивая
+      es:
+        summary: Tomar decisiones pequeñas sin preguntar a nadie
+  - id: self-reliance.self-reliant-decisions.gut
+    target_level: min
+    i18n:
+      en:
+        summary: Notice what your gut says first
+      ru:
+        summary: Сначала замечать, что подсказывает интуиция
+      es:
+        summary: Notar primero qué te dice la intuición
+  - id: self-reliance.self-reliant-decisions.facts
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Gather facts before big decisions
+      ru:
+        summary: Собирать факты перед важными решениями
+      es:
+        summary: Reunir datos antes de las decisiones importantes
+  - id: self-reliance.self-reliant-decisions.decide
+    target_level: mid
+    i18n:
+      en:
+        summary: Make the decision yourself
+      ru:
+        summary: Принять решение самому
+      es:
+        summary: Tomar tú la decisión
+  - id: self-reliance.self-reliant-decisions.review
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review the outcome and what you learned
+      ru:
+        summary: Оценить результат и полученный урок
+      es:
+        summary: Revisar el resultado y lo que aprendiste
+- id: self-reliance.home-maintenance
+  value_keys:
+  - self-reliance
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Look after my home myself
+      min: Know where things are
+      mid: Seasonal checklist
+      max: Handle most small jobs
+    ru:
+      title: Самостоятельно ухаживать за домом
+      min: Знать, где что находится
+      mid: Сезонный чек-лист
+      max: Справляться с большинством мелких работ
+    es:
+      title: Cuidar yo mismo de mi casa
+      min: Saber dónde está cada cosa
+      mid: Lista de tareas por estación
+      max: Hacer la mayoría de los arreglos pequeños
+  actions:
+  - id: self-reliance.home-maintenance.shutoffs
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find your water stopcock and fuse box
+      ru:
+        summary: Найти кран водоснабжения и электрощиток
+      es:
+        summary: Localizar la llave de paso del agua y el cuadro eléctrico
+  - id: self-reliance.home-maintenance.manuals
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Keep appliance manuals in one place
+      ru:
+        summary: Хранить инструкции к технике в одном месте
+      es:
+        summary: Guardar los manuales de los aparatos en un sitio
+  - id: self-reliance.home-maintenance.seasonal
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write a seasonal home maintenance checklist
+      ru:
+        summary: Составить сезонный чек-лист ухода за домом
+      es:
+        summary: Escribir una lista de mantenimiento por estación
+  - id: self-reliance.home-maintenance.small-jobs
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do one small job yourself
+      ru:
+        summary: Сделать одну мелкую работу самому
+      es:
+        summary: Hacer tú mismo un pequeño arreglo
+  - id: self-reliance.home-maintenance.pro
+    target_level: max
+    i18n:
+      en:
+        summary: Know when to call a qualified professional
+      ru:
+        summary: Понимать, когда вызывать квалифицированного специалиста
+      es:
+        summary: Saber cuándo llamar a un profesional cualificado
+- id: self-reliance.self-reliance-balance
+  value_keys:
+  - self-reliance
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Balance self-reliance with asking for help
+      min: Notice refusing help
+      mid: Accept one offer
+      max: Healthy give and take
+    ru:
+      title: Сочетать самостоятельность с умением просить помощи
+      min: Замечать отказ от помощи
+      mid: Принять одно предложение
+      max: Здоровый взаимообмен
+    es:
+      title: Equilibrar la autonomía con pedir ayuda
+      min: Notar cuando rechazo ayuda
+      mid: Aceptar un ofrecimiento
+      max: Un intercambio sano
+  actions:
+  - id: self-reliance.self-reliance-balance.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note when you refuse help you need
+      ru:
+        summary: Отмечать, когда отказываетесь от нужной помощи
+      es:
+        summary: Anotar cuándo rechazas ayuda que necesitas
+  - id: self-reliance.self-reliance-balance.why
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write why accepting help feels hard
+      ru:
+        summary: Записать, почему принимать помощь трудно
+      es:
+        summary: Escribir por qué te cuesta aceptar ayuda
+  - id: self-reliance.self-reliance-balance.accept
+    target_level: mid
+    i18n:
+      en:
+        summary: Accept one offer of help this week
+      ru:
+        summary: Принять одно предложение помощи на этой неделе
+      es:
+        summary: Aceptar un ofrecimiento de ayuda esta semana
+  - id: self-reliance.self-reliance-balance.ask
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask for help with one thing
+      ru:
+        summary: Попросить помощи с одним делом
+      es:
+        summary: Pedir ayuda con una cosa
+  - id: self-reliance.self-reliance-balance.balance
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect on your give and take
+      ru:
+        summary: Подумать о балансе взаимопомощи
+      es:
+        summary: Reflexionar sobre tu equilibrio entre dar y recibir

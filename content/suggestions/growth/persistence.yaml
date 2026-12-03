@@ -1,5 +1,5 @@
 # Value template: Persistence (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: persistence
   category: growth
@@ -30,4 +30,737 @@ value:
       - constancia
       - determinación
       - firmeza
-goals: []
+goals:
+- id: persistence.keep-going
+  value_keys:
+  - persistence
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep going when progress is slow
+      min: Show up on hard days
+      mid: Track a streak
+      max: Never miss twice
+    ru:
+      title: Продолжать, когда прогресс медленный
+      min: Приходить даже в трудные дни
+      mid: Отслеживать серию
+      max: Не пропускать дважды подряд
+    es:
+      title: Seguir cuando el progreso es lento
+      min: Presentarme en los días difíciles
+      mid: Seguir una racha
+      max: Nunca fallar dos veces seguidas
+  actions:
+  - id: persistence.keep-going.minimum
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Define a minimum version for hard days
+      ru:
+        summary: Определить минимальную версию для трудных дней
+      es:
+        summary: Definir una versión mínima para los días difíciles
+  - id: persistence.keep-going.show-up
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do at least the minimum each day
+      ru:
+        summary: Делать хотя бы минимум каждый день
+      es:
+        summary: Hacer al menos el mínimo cada día
+  - id: persistence.keep-going.streak
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Mark each day on a calendar
+      ru:
+        summary: Отмечать каждый день в календаре
+      es:
+        summary: Marcar cada día en un calendario
+  - id: persistence.keep-going.plateau
+    target_level: mid
+    i18n:
+      en:
+        summary: Keep going through a plateau
+      ru:
+        summary: Продолжать, несмотря на плато
+      es:
+        summary: Seguir aunque te estanques
+  - id: persistence.keep-going.twice
+    target_level: max
+    i18n:
+      en:
+        summary: If you miss a day, never miss the next
+      ru:
+        summary: Если пропустили день, не пропускать следующий
+      es:
+        summary: Si fallas un día, no falles el siguiente
+- id: persistence.finish-hard-project
+  value_keys:
+  - persistence
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Finish a project I've struggled with
+      min: List what's left
+      mid: Weekly sessions
+      max: Done
+    ru:
+      title: Завершить проект, который давался с трудом
+      min: Перечислить оставшееся
+      mid: Еженедельные занятия
+      max: Готово
+    es:
+      title: Terminar un proyecto que se me ha resistido
+      min: Anotar lo que falta
+      mid: Sesiones semanales
+      max: Terminado
+  actions:
+  - id: persistence.finish-hard-project.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List the remaining steps
+      ru:
+        summary: Перечислить оставшиеся шаги
+      es:
+        summary: Anotar los pasos que faltan
+  - id: persistence.finish-hard-project.obstacle
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Name what's been stopping you
+      ru:
+        summary: Назвать, что мешало
+      es:
+        summary: Nombrar qué te ha frenado
+  - id: persistence.finish-hard-project.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Work on it every week
+      ru:
+        summary: Работать над ним каждую неделю
+      es:
+        summary: Trabajar en él cada semana
+  - id: persistence.finish-hard-project.help
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask for help with the hardest part
+      ru:
+        summary: Попросить помощи с самой трудной частью
+      es:
+        summary: Pedir ayuda con la parte más difícil
+  - id: persistence.finish-hard-project.finish
+    target_level: max
+    i18n:
+      en:
+        summary: Finish and celebrate
+      ru:
+        summary: Завершить и отпраздновать
+      es:
+        summary: Terminarlo y celebrarlo
+- id: persistence.persist-rejection
+  value_keys:
+  - persistence
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  - milestone
+  i18n:
+    en:
+      title: Keep trying after rejection
+      min: Ask for feedback
+      mid: Try again
+      max: Collect ten rejections
+    ru:
+      title: Продолжать пытаться после отказов
+      min: Попросить отзыв
+      mid: Попробовать снова
+      max: Собрать десять отказов
+    es:
+      title: Seguir intentándolo tras un rechazo
+      min: Pedir opinión
+      mid: Volver a intentarlo
+      max: Acumular diez rechazos
+  actions:
+  - id: persistence.persist-rejection.feedback
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask for feedback after a rejection
+      ru:
+        summary: Попросить отзыв после отказа
+      es:
+        summary: Pedir opinión tras un rechazo
+  - id: persistence.persist-rejection.feel
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Give yourself time to feel disappointed
+      ru:
+        summary: Дать себе время на разочарование
+      es:
+        summary: Darte tiempo para sentir la decepción
+  - id: persistence.persist-rejection.improve
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Improve one thing based on feedback
+      ru:
+        summary: Улучшить одно по отзыву
+      es:
+        summary: Mejorar algo según la opinión recibida
+  - id: persistence.persist-rejection.retry
+    target_level: mid
+    i18n:
+      en:
+        summary: Try again
+      ru:
+        summary: Попробовать снова
+      es:
+        summary: Volver a intentarlo
+  - id: persistence.persist-rejection.ten
+    target_level: max
+    i18n:
+      en:
+        summary: Aim to collect ten rejections as proof of trying
+      ru:
+        summary: Поставить цель собрать десять отказов как доказательство попыток
+      es:
+        summary: Proponerte acumular diez rechazos como prueba de que lo intentas
+- id: persistence.persist-learning
+  value_keys:
+  - persistence
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Persist with a difficult skill
+      min: Practise weekly
+      mid: Push through frustration
+      max: Reach a milestone
+    ru:
+      title: Не бросать трудный навык
+      min: Практиковаться еженедельно
+      mid: Преодолевать раздражение
+      max: Достичь вехи
+    es:
+      title: Perseverar con una habilidad difícil
+      min: Practicar cada semana
+      mid: Superar la frustración
+      max: Alcanzar un hito
+  actions:
+  - id: persistence.persist-learning.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Practise every week
+      ru:
+        summary: Практиковаться каждую неделю
+      es:
+        summary: Practicar cada semana
+  - id: persistence.persist-learning.small
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note one small improvement after each session
+      ru:
+        summary: Отмечать одно маленькое улучшение после каждого занятия
+      es:
+        summary: Anotar una pequeña mejora tras cada sesión
+  - id: persistence.persist-learning.frustration
+    target_level: mid
+    i18n:
+      en:
+        summary: When frustrated, take a break, then return
+      ru:
+        summary: При раздражении сделать перерыв и вернуться
+      es:
+        summary: Cuando te frustres, haz una pausa y vuelve
+  - id: persistence.persist-learning.method
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Try a different method if stuck
+      ru:
+        summary: Попробовать другой метод, если застряли
+      es:
+        summary: Probar otro método si te atascas
+  - id: persistence.persist-learning.milestone
+    target_level: max
+    i18n:
+      en:
+        summary: Reach one clear milestone
+      ru:
+        summary: Достичь одной ясной вехи
+      es:
+        summary: Alcanzar un hito claro
+- id: persistence.persistence-health
+  value_keys:
+  - persistence
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Stick with a health routine
+      min: Choose one routine
+      mid: Three months
+      max: A full year
+    ru:
+      title: Придерживаться режима здоровья
+      min: Выбрать один режим
+      mid: Три месяца
+      max: Целый год
+    es:
+      title: Mantener una rutina de salud
+      min: Elegir una rutina
+      mid: Tres meses
+      max: Un año entero
+  actions:
+  - id: persistence.persistence-health.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose one routine, with medical advice if needed
+      ru:
+        summary: Выбрать один режим, при необходимости посоветовавшись с врачом
+      es:
+        summary: Elegir una rutina, con consejo médico si hace falta
+  - id: persistence.persistence-health.schedule
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Put it in your calendar
+      ru:
+        summary: Внести в календарь
+      es:
+        summary: Apuntarla en tu agenda
+  - id: persistence.persistence-health.track
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Track it daily
+      ru:
+        summary: Отслеживать ежедневно
+      es:
+        summary: Registrarla a diario
+  - id: persistence.persistence-health.buddy
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Find a buddy to keep you going
+      ru:
+        summary: Найти напарника для поддержки
+      es:
+        summary: Buscar un compañero que te anime
+  - id: persistence.persistence-health.year
+    target_level: max
+    i18n:
+      en:
+        summary: Keep it up for a year
+      ru:
+        summary: Поддерживать целый год
+      es:
+        summary: Mantenerla un año
+- id: persistence.persistence-job-search
+  value_keys:
+  - persistence
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Keep going in a job search
+      min: A weekly target
+      mid: Track applications
+      max: Land a role
+    ru:
+      title: Не сдаваться в поиске работы
+      min: Еженедельная цель
+      mid: Отслеживать отклики
+      max: Получить должность
+    es:
+      title: Seguir adelante en la búsqueda de empleo
+      min: Un objetivo semanal
+      mid: Registrar las candidaturas
+      max: Conseguir un puesto
+  actions:
+  - id: persistence.persistence-job-search.target
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Set a weekly applications target
+      ru:
+        summary: Установить еженедельную цель по откликам
+      es:
+        summary: Fijar un objetivo semanal de candidaturas
+  - id: persistence.persistence-job-search.tailor
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Tailor your CV to each role
+      ru:
+        summary: Адаптировать резюме под каждую вакансию
+      es:
+        summary: Adaptar tu currículum a cada puesto
+  - id: persistence.persistence-job-search.track
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Track applications in a simple sheet
+      ru:
+        summary: Отслеживать отклики в простой таблице
+      es:
+        summary: Registrar las candidaturas en una hoja sencilla
+  - id: persistence.persistence-job-search.network
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Reach out to one contact each week
+      ru:
+        summary: Связываться с одним контактом каждую неделю
+      es:
+        summary: Contactar con una persona cada semana
+  - id: persistence.persistence-job-search.support
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Use a free careers service for support
+      ru:
+        summary: Воспользоваться бесплатной службой карьерной поддержки
+      es:
+        summary: Usar un servicio gratuito de orientación laboral
+- id: persistence.persist-relationships
+  value_keys:
+  - persistence
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Keep working at important relationships
+      min: Reach out after silence
+      mid: Work through a hard patch
+      max: Stronger over time
+    ru:
+      title: Продолжать работать над важными отношениями
+      min: Связаться после молчания
+      mid: Пережить трудный период
+      max: Крепче со временем
+    es:
+      title: Seguir cuidando las relaciones importantes
+      min: Contactar tras un silencio
+      mid: Superar una mala racha
+      max: Más fuertes con el tiempo
+  actions:
+  - id: persistence.persist-relationships.reach
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Message someone you've lost touch with
+      ru:
+        summary: Написать тому, с кем потеряли связь
+      es:
+        summary: Escribir a alguien con quien perdiste el contacto
+  - id: persistence.persist-relationships.again
+    target_level: min
+    i18n:
+      en:
+        summary: Try again if they don't reply at first
+      ru:
+        summary: Попробовать снова, если сразу не ответили
+      es:
+        summary: Volver a intentarlo si no responde al principio
+  - id: persistence.persist-relationships.talk
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk openly about a difficult patch
+      ru:
+        summary: Открыто обсудить трудный период
+      es:
+        summary: Hablar abiertamente de una mala racha
+  - id: persistence.persist-relationships.counsellor
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Consider a counsellor for an important relationship
+      ru:
+        summary: Рассмотреть психолога ради важных отношений
+      es:
+        summary: Considerar un psicólogo para una relación importante
+  - id: persistence.persist-relationships.invest
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Keep investing time even when it's hard
+      ru:
+        summary: Продолжать вкладывать время, даже когда трудно
+      es:
+        summary: Seguir dedicando tiempo aunque cueste
+- id: persistence.persistence-mindset
+  value_keys:
+  - persistence
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Build a persistent mindset
+      min: Read about grit
+      mid: Reframe failure
+      max: Persistence is part of me
+    ru:
+      title: Развить настойчивое мышление
+      min: Почитать о стойкости
+      mid: Переосмыслить неудачу
+      max: Настойчивость — часть меня
+    es:
+      title: Desarrollar una mentalidad perseverante
+      min: Leer sobre la perseverancia
+      mid: Reformular el fracaso
+      max: Que la perseverancia forme parte de mí
+  actions:
+  - id: persistence.persistence-mindset.read
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read about grit or perseverance
+      ru:
+        summary: Почитать о стойкости или упорстве
+      es:
+        summary: Leer sobre la constancia o la perseverancia
+  - id: persistence.persistence-mindset.stories
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Recall times you persisted and succeeded
+      ru:
+        summary: Вспомнить, когда упорство привело к успеху
+      es:
+        summary: Recordar ocasiones en que perseveraste y lo lograste
+  - id: persistence.persistence-mindset.reframe
+    target_level: mid
+    i18n:
+      en:
+        summary: Call failures 'attempts' in your notes
+      ru:
+        summary: Называть неудачи «попытками» в записях
+      es:
+        summary: Llamar «intentos» a los fracasos en tus notas
+  - id: persistence.persistence-mindset.model
+    target_level: mid
+    i18n:
+      en:
+        summary: Talk to someone you admire for persistence
+      ru:
+        summary: Поговорить с тем, чьим упорством восхищаетесь
+      es:
+        summary: Hablar con alguien a quien admires por su constancia
+  - id: persistence.persistence-mindset.identity
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write 'I'm someone who keeps going' and why
+      ru:
+        summary: Написать «я человек, который не сдаётся» и почему
+      es:
+        summary: Escribir «soy alguien que sigue adelante» y por qué
+- id: persistence.persist-saving
+  value_keys:
+  - persistence
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Keep saving through ups and downs
+      min: Any amount monthly
+      mid: Automatic saving
+      max: A year unbroken
+    ru:
+      title: Продолжать копить при любых обстоятельствах
+      min: Любая сумма ежемесячно
+      mid: Автоматические сбережения
+      max: Год без перерыва
+    es:
+      title: Seguir ahorrando en los buenos y malos momentos
+      min: Cualquier cantidad al mes
+      mid: Ahorro automático
+      max: Un año sin interrupción
+  actions:
+  - id: persistence.persist-saving.any
+    target_level: min
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Save something every month, however small
+      ru:
+        summary: Откладывать хоть что-то каждый месяц
+      es:
+        summary: Ahorrar algo cada mes, aunque sea poco
+  - id: persistence.persist-saving.goal
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Name what you're saving for
+      ru:
+        summary: Назвать, на что копите
+      es:
+        summary: Nombrar para qué ahorras
+  - id: persistence.persist-saving.automatic
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Set up an automatic transfer
+      ru:
+        summary: Настроить автоматический перевод
+      es:
+        summary: Programar una transferencia automática
+  - id: persistence.persist-saving.restart
+    target_level: mid
+    i18n:
+      en:
+        summary: Restart quickly if you pause
+      ru:
+        summary: Быстро возобновлять после паузы
+      es:
+        summary: Retomar rápido si haces una pausa
+  - id: persistence.persist-saving.year
+    target_level: max
+    i18n:
+      en:
+        summary: Save every month for a year
+      ru:
+        summary: Копить каждый месяц в течение года
+      es:
+        summary: Ahorrar cada mes durante un año
+- id: persistence.persistence-reflection
+  value_keys:
+  - persistence
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Learn what keeps me going
+      min: Note when I quit
+      mid: Note what helps
+      max: Use it on purpose
+    ru:
+      title: Понять, что помогает мне не сдаваться
+      min: Отмечать, когда бросаю
+      mid: Отмечать, что помогает
+      max: Использовать это сознательно
+    es:
+      title: Entender qué me ayuda a seguir
+      min: Anotar cuándo abandono
+      mid: Anotar qué me ayuda
+      max: Usarlo a propósito
+  actions:
+  - id: persistence.persistence-reflection.quit
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note when you gave up and why
+      ru:
+        summary: Отметить, когда и почему сдались
+      es:
+        summary: Anotar cuándo te rendiste y por qué
+  - id: persistence.persistence-reflection.helped
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note what helped you continue
+      ru:
+        summary: Отметить, что помогло продолжить
+      es:
+        summary: Anotar qué te ayudó a continuar
+  - id: persistence.persistence-reflection.pattern
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Look for patterns monthly
+      ru:
+        summary: Искать закономерности ежемесячно
+      es:
+        summary: Buscar patrones cada mes
+  - id: persistence.persistence-reflection.plan
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Plan supports for your weak moments
+      ru:
+        summary: Продумать поддержку для слабых моментов
+      es:
+        summary: Planear apoyos para tus momentos flojos
+  - id: persistence.persistence-reflection.apply
+    target_level: max
+    i18n:
+      en:
+        summary: Use those supports on your next big goal
+      ru:
+        summary: Применить эту поддержку к следующей большой цели
+      es:
+        summary: Usar esos apoyos en tu próxima gran meta

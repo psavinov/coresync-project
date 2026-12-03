@@ -1,5 +1,5 @@
 # Value template: Responsibility (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: responsibility
   category: growth
@@ -30,4 +30,739 @@ value:
       - deber
       - obligación
       - compromiso
-goals: []
+goals:
+- id: responsibility.own-actions
+  value_keys:
+  - responsibility
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Take responsibility for my actions
+      min: Notice blaming
+      mid: Own outcomes
+      max: Fix what I can
+    ru:
+      title: Нести ответственность за свои поступки
+      min: Замечать перекладывание вины
+      mid: Отвечать за результаты
+      max: Исправлять, что могу
+    es:
+      title: Asumir la responsabilidad de mis actos
+      min: Notar cuando culpo a otros
+      mid: Asumir los resultados
+      max: Arreglar lo que pueda
+  actions:
+  - id: responsibility.own-actions.notice
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Notice when you blame others or circumstances
+      ru:
+        summary: Замечать, когда вините других или обстоятельства
+      es:
+        summary: Notar cuándo culpas a otros o a las circunstancias
+  - id: responsibility.own-actions.my-part
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask 'what was my part?'
+      ru:
+        summary: Спросить себя «какова моя роль?»
+      es:
+        summary: Preguntarte «¿cuál fue mi parte?»
+  - id: responsibility.own-actions.own
+    target_level: mid
+    i18n:
+      en:
+        summary: Say 'I'm responsible for that' when it's true
+      ru:
+        summary: Говорить «это моя ответственность», когда так и есть
+      es:
+        summary: Decir «eso es responsabilidad mía» cuando lo sea
+  - id: responsibility.own-actions.fix
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Fix one thing you're responsible for
+      ru:
+        summary: Исправить одно, за что отвечаете
+      es:
+        summary: Arreglar algo de lo que eres responsable
+  - id: responsibility.own-actions.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect weekly on what you owned
+      ru:
+        summary: Еженедельно размышлять о том, за что взяли ответственность
+      es:
+        summary: Reflexionar cada semana sobre lo que asumiste
+- id: responsibility.home-responsibility
+  value_keys:
+  - responsibility
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Carry my share at home
+      min: Know my tasks
+      mid: Do them without reminders
+      max: Notice and act
+    ru:
+      title: Выполнять свою долю домашних дел
+      min: Знать свои обязанности
+      mid: Выполнять без напоминаний
+      max: Замечать и делать
+    es:
+      title: Hacer mi parte en casa
+      min: Conocer mis tareas
+      mid: Hacerlas sin recordatorios
+      max: Notar y actuar
+  actions:
+  - id: responsibility.home-responsibility.list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Agree your household tasks
+      ru:
+        summary: Договориться о своих домашних обязанностях
+      es:
+        summary: Acordar tus tareas de casa
+  - id: responsibility.home-responsibility.schedule
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Put them in your calendar
+      ru:
+        summary: Внести их в календарь
+      es:
+        summary: Apuntarlas en tu agenda
+  - id: responsibility.home-responsibility.no-reminders
+    target_level: mid
+    i18n:
+      en:
+        summary: Do them before anyone has to ask
+      ru:
+        summary: Делать до того, как попросят
+      es:
+        summary: Hacerlas antes de que nadie lo pida
+  - id: responsibility.home-responsibility.notice
+    target_level: mid
+    i18n:
+      en:
+        summary: Do one unassigned task you notice
+      ru:
+        summary: Сделать одно неназначенное дело, которое заметили
+      es:
+        summary: Hacer una tarea no asignada que notes
+  - id: responsibility.home-responsibility.check
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask your household how it's going
+      ru:
+        summary: Спросить домашних, как идут дела
+      es:
+        summary: Preguntar en casa cómo va todo
+- id: responsibility.financial-responsibility
+  value_keys:
+  - responsibility
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Manage my money responsibly
+      min: Track spending
+      mid: A budget I stick to
+      max: Savings and no costly debt
+    ru:
+      title: Ответственно управлять деньгами
+      min: Отслеживать расходы
+      mid: Бюджет, которого придерживаюсь
+      max: Сбережения и никаких дорогих долгов
+    es:
+      title: Gestionar mi dinero con responsabilidad
+      min: Registrar mis gastos
+      mid: Un presupuesto que cumplo
+      max: Ahorros y sin deudas caras
+  actions:
+  - id: responsibility.financial-responsibility.track
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Track spending for a month
+      ru:
+        summary: Месяц отслеживать расходы
+      es:
+        summary: Registrar tus gastos durante un mes
+  - id: responsibility.financial-responsibility.bills
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List all regular bills and due dates
+      ru:
+        summary: Перечислить регулярные счета и сроки
+      es:
+        summary: Anotar todas las facturas periódicas y sus fechas
+  - id: responsibility.financial-responsibility.budget
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Make and follow a budget
+      ru:
+        summary: Составить бюджет и следовать ему
+      es:
+        summary: Hacer un presupuesto y cumplirlo
+  - id: responsibility.financial-responsibility.debt
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan to clear costly debt
+      ru:
+        summary: Спланировать погашение дорогих долгов
+      es:
+        summary: Planear liquidar las deudas caras
+  - id: responsibility.financial-responsibility.advice
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Get free money advice if you're struggling
+      ru:
+        summary: Получить бесплатную финансовую консультацию при трудностях
+      es:
+        summary: Pedir asesoramiento económico gratuito si tienes dificultades
+- id: responsibility.work-responsibility
+  value_keys:
+  - responsibility
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Own my work fully
+      min: Clear on my responsibilities
+      mid: Deliver reliably
+      max: Raise problems early
+    ru:
+      title: Полностью отвечать за свою работу
+      min: Ясно понимаю свои обязанности
+      mid: Надёжно выполнять
+      max: Сообщать о проблемах заранее
+    es:
+      title: Hacerme cargo de mi trabajo por completo
+      min: Tener claras mis responsabilidades
+      mid: Cumplir con fiabilidad
+      max: Avisar de los problemas pronto
+  actions:
+  - id: responsibility.work-responsibility.clarify
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write down your responsibilities and confirm them
+      ru:
+        summary: Записать свои обязанности и согласовать их
+      es:
+        summary: Escribir tus responsabilidades y confirmarlas
+  - id: responsibility.work-responsibility.track
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Track what you've committed to
+      ru:
+        summary: Отслеживать, за что взялись
+      es:
+        summary: Registrar lo que te has comprometido a hacer
+  - id: responsibility.work-responsibility.deliver
+    target_level: mid
+    i18n:
+      en:
+        summary: Deliver on time or warn early
+      ru:
+        summary: Выполнять вовремя или заранее предупреждать
+      es:
+        summary: Cumplir a tiempo o avisar con antelación
+  - id: responsibility.work-responsibility.mistakes
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Own mistakes and share the fix
+      ru:
+        summary: Признавать ошибки и сообщать об исправлении
+      es:
+        summary: Asumir los errores y compartir la solución
+  - id: responsibility.work-responsibility.early
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Raise risks as soon as you see them
+      ru:
+        summary: Сообщать о рисках, как только видите их
+      es:
+        summary: Avisar de los riesgos en cuanto los veas
+- id: responsibility.health-responsibility
+  value_keys:
+  - responsibility
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Take responsibility for my health
+      min: Book overdue appointments
+      mid: Daily healthy habit
+      max: Follow medical advice
+    ru:
+      title: Взять ответственность за своё здоровье
+      min: Записаться на просроченные приёмы
+      mid: Ежедневная здоровая привычка
+      max: Следовать рекомендациям врача
+    es:
+      title: Responsabilizarme de mi salud
+      min: Pedir las citas pendientes
+      mid: Un hábito saludable diario
+      max: Seguir los consejos médicos
+  actions:
+  - id: responsibility.health-responsibility.overdue
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Book any overdue check-ups
+      ru:
+        summary: Записаться на просроченные осмотры
+      es:
+        summary: Pedir las revisiones pendientes
+  - id: responsibility.health-responsibility.dentist
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Book a dental check-up
+      ru:
+        summary: Записаться к стоматологу
+      es:
+        summary: Pedir cita con el dentista
+  - id: responsibility.health-responsibility.habit
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Build one daily healthy habit
+      ru:
+        summary: Выработать одну ежедневную здоровую привычку
+      es:
+        summary: Crear un hábito saludable diario
+  - id: responsibility.health-responsibility.medicines
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Take medicines as prescribed
+      ru:
+        summary: Принимать лекарства по назначению
+      es:
+        summary: Tomar la medicación según lo prescrito
+  - id: responsibility.health-responsibility.plan
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Agree a health plan with your doctor
+      ru:
+        summary: Согласовать план здоровья с врачом
+      es:
+        summary: Acordar un plan de salud con tu médico
+- id: responsibility.pet-responsibility
+  value_keys:
+  - responsibility
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Care responsibly for a pet
+      min: Know its needs
+      mid: Daily care routine
+      max: Vet care up to date
+    ru:
+      title: Ответственно заботиться о питомце
+      min: Знать его потребности
+      mid: Ежедневный уход
+      max: Ветеринарный уход по графику
+    es:
+      title: Cuidar responsablemente de una mascota
+      min: Conocer sus necesidades
+      mid: Una rutina de cuidado diaria
+      max: Revisiones veterinarias al día
+  actions:
+  - id: responsibility.pet-responsibility.needs
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read a trusted guide to your pet's needs
+      ru:
+        summary: Прочитать надёжное руководство о потребностях питомца
+      es:
+        summary: Leer una guía fiable sobre las necesidades de tu mascota
+  - id: responsibility.pet-responsibility.costs
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Budget for food, care and vet bills
+      ru:
+        summary: Заложить в бюджет еду, уход и ветеринара
+      es:
+        summary: Presupuestar comida, cuidados y veterinario
+  - id: responsibility.pet-responsibility.routine
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Keep a daily feeding and exercise routine
+      ru:
+        summary: Соблюдать ежедневный режим кормления и прогулок
+      es:
+        summary: Mantener una rutina diaria de comida y ejercicio
+  - id: responsibility.pet-responsibility.train
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Practise training each week
+      ru:
+        summary: Заниматься дрессировкой каждую неделю
+      es:
+        summary: Practicar el adiestramiento cada semana
+  - id: responsibility.pet-responsibility.vet
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Keep vet check-ups and vaccinations up to date
+      ru:
+        summary: Своевременно проходить ветеринарные осмотры и прививки
+      es:
+        summary: Mantener al día las revisiones y vacunas veterinarias
+- id: responsibility.responsibility-community
+  value_keys:
+  - responsibility
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Take responsibility in my community
+      min: Report problems
+      mid: Take a small role
+      max: Lead an initiative
+    ru:
+      title: Брать ответственность в своём сообществе
+      min: Сообщать о проблемах
+      mid: Взять небольшую роль
+      max: Возглавить инициативу
+    es:
+      title: Asumir responsabilidad en mi comunidad
+      min: Comunicar los problemas
+      mid: Asumir un pequeño papel
+      max: Dirigir una iniciativa
+  actions:
+  - id: responsibility.responsibility-community.report
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Report a local problem to the right service
+      ru:
+        summary: Сообщить о местной проблеме в нужную службу
+      es:
+        summary: Comunicar un problema local al servicio adecuado
+  - id: responsibility.responsibility-community.litter
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pick up litter you pass
+      ru:
+        summary: Поднимать встречный мусор
+      es:
+        summary: Recoger la basura que encuentres
+  - id: responsibility.responsibility-community.role
+    target_level: mid
+    i18n:
+      en:
+        summary: Take a role in a local group
+      ru:
+        summary: Взять роль в местной группе
+      es:
+        summary: Asumir un papel en un grupo local
+  - id: responsibility.responsibility-community.neighbours
+    target_level: mid
+    i18n:
+      en:
+        summary: Check on vulnerable neighbours in bad weather
+      ru:
+        summary: Проведывать уязвимых соседей в плохую погоду
+      es:
+        summary: Preguntar por los vecinos vulnerables cuando hace mal tiempo
+  - id: responsibility.responsibility-community.lead
+    target_level: max
+    i18n:
+      en:
+        summary: Lead a local initiative
+      ru:
+        summary: Возглавить местную инициативу
+      es:
+        summary: Dirigir una iniciativa local
+- id: responsibility.responsible-choices
+  value_keys:
+  - responsibility
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make responsible everyday choices
+      min: Think before buying
+      mid: Consider the impact on others
+      max: Choices match my values
+    ru:
+      title: Делать ответственный повседневный выбор
+      min: Думать перед покупкой
+      mid: Учитывать влияние на других
+      max: Выбор соответствует ценностям
+    es:
+      title: Tomar decisiones responsables a diario
+      min: Pensar antes de comprar
+      mid: Pensar en el impacto en los demás
+      max: Decisiones acordes con mis valores
+  actions:
+  - id: responsibility.responsible-choices.pause
+    target_level: min
+    i18n:
+      en:
+        summary: Pause before non-essential purchases
+      ru:
+        summary: Делать паузу перед необязательными покупками
+      es:
+        summary: Hacer una pausa antes de compras no esenciales
+  - id: responsibility.responsible-choices.drink
+    target_level: min
+    i18n:
+      en:
+        summary: Never drive after drinking
+      ru:
+        summary: Никогда не садиться за руль выпившим
+      es:
+        summary: No conducir nunca después de beber
+  - id: responsibility.responsible-choices.impact
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask how a choice affects others
+      ru:
+        summary: Спрашивать, как выбор влияет на других
+      es:
+        summary: Preguntarte cómo afecta una decisión a los demás
+  - id: responsibility.responsible-choices.safety
+    target_level: mid
+    i18n:
+      en:
+        summary: Follow safety rules even when no one checks
+      ru:
+        summary: Соблюдать правила безопасности, даже когда никто не проверяет
+      es:
+        summary: Seguir las normas de seguridad aunque nadie lo compruebe
+  - id: responsibility.responsible-choices.values
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review a month of choices against your values
+      ru:
+        summary: Сверить выборы за месяц со своими ценностями
+      es:
+        summary: Revisar las decisiones del mes frente a tus valores
+- id: responsibility.responsibility-kids
+  value_keys:
+  - responsibility
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Teach my children responsibility
+      min: One chore each
+      mid: Natural consequences
+      max: They own their tasks
+    ru:
+      title: Учить детей ответственности
+      min: По одной обязанности каждому
+      mid: Естественные последствия
+      max: Они отвечают за свои дела
+    es:
+      title: Enseñar responsabilidad a mis hijos
+      min: Una tarea para cada uno
+      mid: Consecuencias naturales
+      max: Que se hagan cargo de sus tareas
+  actions:
+  - id: responsibility.responsibility-kids.chore
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Give each child an age-appropriate chore
+      ru:
+        summary: Дать каждому ребёнку посильную обязанность
+      es:
+        summary: Dar a cada hijo una tarea acorde a su edad
+  - id: responsibility.responsibility-kids.chart
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Make a simple chore chart
+      ru:
+        summary: Сделать простую таблицу обязанностей
+      es:
+        summary: Hacer un cuadro sencillo de tareas
+  - id: responsibility.responsibility-kids.consequences
+    target_level: mid
+    i18n:
+      en:
+        summary: Let small natural consequences happen safely
+      ru:
+        summary: Позволять мелким естественным последствиям наступать безопасно
+      es:
+        summary: Dejar que ocurran pequeñas consecuencias naturales de forma segura
+  - id: responsibility.responsibility-kids.praise
+    target_level: mid
+    i18n:
+      en:
+        summary: Praise follow-through
+      ru:
+        summary: Хвалить за доведённое до конца
+      es:
+        summary: Elogiar que terminen lo que empiezan
+  - id: responsibility.responsibility-kids.own
+    target_level: max
+    i18n:
+      en:
+        summary: Hand over a task fully
+      ru:
+        summary: Полностью передать дело
+      es:
+        summary: Pasarles una tarea por completo
+- id: responsibility.responsibility-environment
+  value_keys:
+  - responsibility
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Take responsibility for my footprint
+      min: Learn my footprint
+      mid: Cut it in one area
+      max: Help others do the same
+    ru:
+      title: Отвечать за свой экологический след
+      min: Узнать свой след
+      mid: Сократить в одной области
+      max: Помогать другим сделать то же
+    es:
+      title: Responsabilizarme de mi huella
+      min: Conocer mi huella
+      mid: Reducirla en un área
+      max: Ayudar a otros a hacer lo mismo
+  actions:
+  - id: responsibility.responsibility-environment.calculate
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Use a footprint calculator
+      ru:
+        summary: Воспользоваться калькулятором следа
+      es:
+        summary: Usar una calculadora de huella
+  - id: responsibility.responsibility-environment.biggest
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Find your biggest impact area
+      ru:
+        summary: Найти область наибольшего воздействия
+      es:
+        summary: Encontrar tu área de mayor impacto
+  - id: responsibility.responsibility-environment.cut
+    target_level: mid
+    i18n:
+      en:
+        summary: Make one change in that area
+      ru:
+        summary: Изменить одно в этой области
+      es:
+        summary: Hacer un cambio en esa área
+  - id: responsibility.responsibility-environment.waste
+    target_level: mid
+    i18n:
+      en:
+        summary: Sort waste correctly
+      ru:
+        summary: Правильно сортировать отходы
+      es:
+        summary: Separar bien los residuos
+  - id: responsibility.responsibility-environment.share
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share a practical tip with others
+      ru:
+        summary: Поделиться практическим советом с другими
+      es:
+        summary: Compartir un consejo práctico con otros

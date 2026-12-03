@@ -1,5 +1,5 @@
 # Value template: Potential (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: potential
   category: growth
@@ -29,4 +29,746 @@ value:
       - crecimiento
       - posibilidades
       - capacidad
-goals: []
+goals:
+- id: potential.strengths
+  value_keys:
+  - potential
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Discover and use my strengths
+      min: Name my strengths
+      mid: Use one more each day
+      max: Build my work around them
+    ru:
+      title: Найти и использовать свои сильные стороны
+      min: Назвать свои сильные стороны
+      mid: Ежедневно больше использовать одну из них
+      max: Построить работу вокруг них
+    es:
+      title: Descubrir y usar mis fortalezas
+      min: Nombrar mis fortalezas
+      mid: Usar una más cada día
+      max: Organizar mi trabajo en torno a ellas
+  actions:
+  - id: potential.strengths.assess
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a free strengths assessment
+      ru:
+        summary: Пройти бесплатный тест сильных сторон
+      es:
+        summary: Hacer un test gratuito de fortalezas
+  - id: potential.strengths.ask
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask three people what you're best at
+      ru:
+        summary: Спросить трёх людей, в чём вы лучше всего
+      es:
+        summary: Preguntar a tres personas en qué destacas
+  - id: potential.strengths.daily
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Use a top strength in a new way each day
+      ru:
+        summary: Каждый день по-новому использовать главную сильную сторону
+      es:
+        summary: Usar cada día una de tus fortalezas de una forma nueva
+  - id: potential.strengths.notice
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note when you felt at your best
+      ru:
+        summary: Отмечать, когда были в лучшей форме
+      es:
+        summary: Anotar cuándo te sentiste en tu mejor momento
+  - id: potential.strengths.role
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Discuss using your strengths more at work
+      ru:
+        summary: Обсудить, как больше использовать сильные стороны на работе
+      es:
+        summary: Hablar de cómo usar más tus fortalezas en el trabajo
+- id: potential.big-dream
+  value_keys:
+  - potential
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Pursue a dream I've put off
+      min: Name the dream
+      mid: First real step
+      max: Steady progress
+    ru:
+      title: Взяться за отложенную мечту
+      min: Назвать мечту
+      mid: Первый реальный шаг
+      max: Стабильный прогресс
+    es:
+      title: Perseguir un sueño que he aplazado
+      min: Nombrar el sueño
+      mid: Primer paso real
+      max: Avances constantes
+  actions:
+  - id: potential.big-dream.name
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write the dream you keep postponing
+      ru:
+        summary: Записать мечту, которую всё откладываете
+      es:
+        summary: Escribir el sueño que siempre aplazas
+  - id: potential.big-dream.fears
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write what's held you back
+      ru:
+        summary: Записать, что вас удерживало
+      es:
+        summary: Escribir qué te ha frenado
+  - id: potential.big-dream.step
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Take one real step this month
+      ru:
+        summary: Сделать один реальный шаг в этом месяце
+      es:
+        summary: Dar un paso real este mes
+  - id: potential.big-dream.share
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tell someone supportive
+      ru:
+        summary: Рассказать поддерживающему человеку
+      es:
+        summary: Contárselo a alguien que te apoye
+  - id: potential.big-dream.monthly
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Take one step every month
+      ru:
+        summary: Делать шаг каждый месяц
+      es:
+        summary: Dar un paso cada mes
+- id: potential.growth-plan
+  value_keys:
+  - potential
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  - learning
+  i18n:
+    en:
+      title: Make a personal growth plan
+      min: Pick three areas
+      mid: Set goals for each
+      max: Review quarterly
+    ru:
+      title: Составить план личностного роста
+      min: Выбрать три области
+      mid: Поставить цели в каждой
+      max: Пересматривать ежеквартально
+    es:
+      title: Hacer un plan de crecimiento personal
+      min: Elegir tres áreas
+      mid: Fijar metas para cada una
+      max: Revisarlo cada trimestre
+  actions:
+  - id: potential.growth-plan.areas
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Pick three areas to grow in
+      ru:
+        summary: Выбрать три области для роста
+      es:
+        summary: Elegir tres áreas en las que crecer
+  - id: potential.growth-plan.where
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Rate where you are in each now
+      ru:
+        summary: Оценить свой текущий уровень в каждой
+      es:
+        summary: Valorar dónde estás ahora en cada una
+  - id: potential.growth-plan.goals
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Set one goal for each area
+      ru:
+        summary: Поставить по одной цели в каждой области
+      es:
+        summary: Fijar una meta para cada área
+  - id: potential.growth-plan.actions
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose a weekly action for each
+      ru:
+        summary: Выбрать еженедельное действие для каждой
+      es:
+        summary: Elegir una acción semanal para cada una
+  - id: potential.growth-plan.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Review your plan regularly
+      ru:
+        summary: Регулярно пересматривать план
+      es:
+        summary: Revisar tu plan con regularidad
+- id: potential.stretch-role
+  value_keys:
+  - potential
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Take on a role that stretches me
+      min: Identify a stretch opportunity
+      mid: Volunteer for it
+      max: Succeed in it
+    ru:
+      title: Взять роль, которая заставит расти
+      min: Найти возможность для роста
+      mid: Вызваться
+      max: Преуспеть в ней
+    es:
+      title: Asumir un papel que me exija crecer
+      min: Identificar una oportunidad para crecer
+      mid: Ofrecerme para ella
+      max: Tener éxito en ella
+  actions:
+  - id: potential.stretch-role.identify
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Look for a role or project slightly beyond you
+      ru:
+        summary: Найти роль или проект чуть выше вашего уровня
+      es:
+        summary: Buscar un papel o proyecto un poco por encima de tu nivel
+  - id: potential.stretch-role.prepare
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List what you'd need to learn
+      ru:
+        summary: Перечислить, чему нужно научиться
+      es:
+        summary: Anotar lo que tendrías que aprender
+  - id: potential.stretch-role.volunteer
+    target_level: mid
+    i18n:
+      en:
+        summary: Volunteer or apply
+      ru:
+        summary: Вызваться или подать заявку
+      es:
+        summary: Ofrecerte o presentarte
+  - id: potential.stretch-role.support
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find a mentor to support you
+      ru:
+        summary: Найти наставника для поддержки
+      es:
+        summary: Buscar un mentor que te apoye
+  - id: potential.stretch-role.reflect
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Reflect on what you learned
+      ru:
+        summary: Осмыслить полученный опыт
+      es:
+        summary: Reflexionar sobre lo aprendido
+- id: potential.potential-others
+  value_keys:
+  - potential
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Help others reach their potential
+      min: Notice others' strengths
+      mid: Tell them
+      max: Open doors for them
+    ru:
+      title: Помогать другим раскрыть потенциал
+      min: Замечать сильные стороны других
+      mid: Говорить им об этом
+      max: Открывать для них двери
+    es:
+      title: Ayudar a otros a alcanzar su potencial
+      min: Notar las fortalezas de otros
+      mid: Decírselo
+      max: Abrirles puertas
+  actions:
+  - id: potential.potential-others.notice
+    target_level: min
+    i18n:
+      en:
+        summary: Notice a strength in someone near you
+      ru:
+        summary: Заметить сильную сторону в ком-то рядом
+      es:
+        summary: Notar una fortaleza en alguien cercano
+  - id: potential.potential-others.tell
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell them what you see
+      ru:
+        summary: Сказать, что видите
+      es:
+        summary: Decirle lo que ves
+  - id: potential.potential-others.encourage
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Encourage them to try something bigger
+      ru:
+        summary: Подбодрить попробовать что-то большее
+      es:
+        summary: Animarle a intentar algo más grande
+  - id: potential.potential-others.mentor
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Mentor someone
+      ru:
+        summary: Наставлять кого-то
+      es:
+        summary: Ser mentor de alguien
+  - id: potential.potential-others.doors
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Introduce them to an opportunity
+      ru:
+        summary: Познакомить их с возможностью
+      es:
+        summary: Presentarle una oportunidad
+- id: potential.potential-health
+  value_keys:
+  - potential
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Build health to support my goals
+      min: A health check
+      mid: Better daily habits
+      max: More energy for what matters
+    ru:
+      title: Укреплять здоровье для своих целей
+      min: Проверка здоровья
+      mid: Лучшие ежедневные привычки
+      max: Больше энергии для важного
+    es:
+      title: Mejorar mi salud para apoyar mis metas
+      min: Una revisión médica
+      mid: Mejores hábitos diarios
+      max: Más energía para lo importante
+  actions:
+  - id: potential.potential-health.check
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Book a general health check
+      ru:
+        summary: Записаться на общий медосмотр
+      es:
+        summary: Pedir una revisión general
+  - id: potential.potential-health.sleep
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Protect seven to nine hours of sleep
+      ru:
+        summary: Беречь семь–девять часов сна
+      es:
+        summary: Proteger de siete a nueve horas de sueño
+  - id: potential.potential-health.move
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Move for 30 minutes a day
+      ru:
+        summary: Двигаться 30 минут в день
+      es:
+        summary: Moverte 30 minutos al día
+  - id: potential.potential-health.food
+    target_level: mid
+    i18n:
+      en:
+        summary: Eat more whole foods
+      ru:
+        summary: Есть больше цельных продуктов
+      es:
+        summary: Comer más alimentos integrales
+  - id: potential.potential-health.energy
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Track your energy weekly
+      ru:
+        summary: Отслеживать энергию еженедельно
+      es:
+        summary: Registrar tu energía cada semana
+- id: potential.potential-learning
+  value_keys:
+  - potential
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn the skill that would unlock the most
+      min: Identify it
+      mid: Study weekly
+      max: Use it in real life
+    ru:
+      title: Освоить навык, открывающий больше всего возможностей
+      min: Определить его
+      mid: Учиться еженедельно
+      max: Применять в жизни
+    es:
+      title: Aprender la habilidad que más puertas me abriría
+      min: Identificarla
+      mid: Estudiar cada semana
+      max: Usarla en la vida real
+  actions:
+  - id: potential.potential-learning.identify
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask which skill would open the most doors for you
+      ru:
+        summary: Спросить себя, какой навык откроет больше всего дверей
+      es:
+        summary: Preguntarte qué habilidad te abriría más puertas
+  - id: potential.potential-learning.advice
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask a mentor what they'd recommend
+      ru:
+        summary: Спросить совета у наставника
+      es:
+        summary: Preguntar a un mentor qué te recomendaría
+  - id: potential.potential-learning.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Study it every week
+      ru:
+        summary: Изучать каждую неделю
+      es:
+        summary: Estudiarla cada semana
+  - id: potential.potential-learning.project
+    target_level: mid
+    i18n:
+      en:
+        summary: Use it on a small project
+      ru:
+        summary: Применить в небольшом проекте
+      es:
+        summary: Usarla en un proyecto pequeño
+  - id: potential.potential-learning.real
+    target_level: max
+    i18n:
+      en:
+        summary: Use it at work or in your community
+      ru:
+        summary: Применять на работе или в сообществе
+      es:
+        summary: Usarla en el trabajo o en tu comunidad
+- id: potential.potential-fears
+  value_keys:
+  - potential
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Overcome a fear that holds me back
+      min: Name the fear
+      mid: Small exposures
+      max: Do the thing
+    ru:
+      title: Преодолеть страх, который меня сдерживает
+      min: Назвать страх
+      mid: Небольшие шаги навстречу
+      max: Сделать то, чего боялся
+    es:
+      title: Superar un miedo que me frena
+      min: Nombrar el miedo
+      mid: Pequeñas exposiciones
+      max: Hacer aquello que temía
+  actions:
+  - id: potential.potential-fears.name
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write a fear that holds you back
+      ru:
+        summary: Записать страх, который вас сдерживает
+      es:
+        summary: Escribir un miedo que te frena
+  - id: potential.potential-fears.ladder
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write small steps from least to most scary
+      ru:
+        summary: Записать шаги от наименее до наиболее страшного
+      es:
+        summary: Escribir pasos pequeños del menos al más temido
+  - id: potential.potential-fears.small
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Take one step from your list each week
+      ru:
+        summary: Делать один шаг из списка каждую неделю
+      es:
+        summary: Dar un paso de tu lista cada semana
+  - id: potential.potential-fears.support
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: See a counsellor if the fear feels overwhelming
+      ru:
+        summary: Обратиться к психологу, если страх подавляет
+      es:
+        summary: Ver a un psicólogo si el miedo te desborda
+  - id: potential.potential-fears.do
+    target_level: max
+    i18n:
+      en:
+        summary: Do the thing you feared
+      ru:
+        summary: Сделать то, чего боялись
+      es:
+        summary: Hacer aquello que temías
+- id: potential.potential-creative
+  value_keys:
+  - potential
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Explore my creative potential
+      min: Try three creative activities
+      mid: Pick one to pursue
+      max: Create something I'm proud of
+    ru:
+      title: Раскрыть творческий потенциал
+      min: Попробовать три творческих занятия
+      mid: Выбрать одно для развития
+      max: Создать то, чем горжусь
+    es:
+      title: Explorar mi potencial creativo
+      min: Probar tres actividades creativas
+      mid: Elegir una para seguir
+      max: Crear algo de lo que esté orgulloso
+  actions:
+  - id: potential.potential-creative.try
+    target_level: min
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Try three creative activities
+      ru:
+        summary: Попробовать три творческих занятия
+      es:
+        summary: Probar tres actividades creativas
+  - id: potential.potential-creative.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note which one you enjoyed most
+      ru:
+        summary: Отметить, какое понравилось больше
+      es:
+        summary: Anotar cuál disfrutaste más
+  - id: potential.potential-creative.pursue
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Practise it weekly
+      ru:
+        summary: Практиковать еженедельно
+      es:
+        summary: Practicarla cada semana
+  - id: potential.potential-creative.class
+    target_level: mid
+    i18n:
+      en:
+        summary: Take a class to improve
+      ru:
+        summary: Пойти на занятия, чтобы стать лучше
+      es:
+        summary: Ir a clases para mejorar
+  - id: potential.potential-creative.proud
+    target_level: max
+    i18n:
+      en:
+        summary: Finish a piece you're proud of
+      ru:
+        summary: Завершить работу, которой гордитесь
+      es:
+        summary: Terminar una obra de la que estés orgulloso
+- id: potential.potential-review
+  value_keys:
+  - potential
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Review whether I'm living up to my potential
+      min: Monthly reflection
+      mid: Ask a trusted person
+      max: Adjust course yearly
+    ru:
+      title: Оценивать, раскрываю ли свой потенциал
+      min: Ежемесячное размышление
+      mid: Спросить доверенного человека
+      max: Корректировать курс ежегодно
+    es:
+      title: Revisar si estoy a la altura de mi potencial
+      min: Reflexión mensual
+      mid: Preguntar a alguien de confianza
+      max: Ajustar el rumbo cada año
+  actions:
+  - id: potential.potential-review.monthly
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'Ask: where am I playing small?'
+      ru:
+        summary: 'Спросить себя: где я себя недооцениваю?'
+      es:
+        summary: 'Preguntarte: ¿dónde me estoy quedando corto?'
+  - id: potential.potential-review.wins
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note where you stretched yourself
+      ru:
+        summary: Отметить, где превзошли себя
+      es:
+        summary: Anotar dónde te superaste
+  - id: potential.potential-review.trusted
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask someone you trust what they think you could do
+      ru:
+        summary: Спросить доверенного человека, на что, по его мнению, вы способны
+      es:
+        summary: Preguntar a alguien de confianza de qué cree que eres capaz
+  - id: potential.potential-review.balance
+    target_level: mid
+    i18n:
+      en:
+        summary: Balance ambition with rest
+      ru:
+        summary: Уравновешивать амбиции отдыхом
+      es:
+        summary: Equilibrar la ambición con el descanso
+  - id: potential.potential-review.yearly
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Adjust your goals each year
+      ru:
+        summary: Корректировать цели ежегодно
+      es:
+        summary: Ajustar tus metas cada año

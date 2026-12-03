@@ -1,5 +1,5 @@
 # Value template: Wisdom (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: wisdom
   category: growth
@@ -30,4 +30,746 @@ value:
       - comprensión
       - criterio
       - experiencia
-goals: []
+goals:
+- id: wisdom.learn-from-elders
+  value_keys:
+  - wisdom
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Learn from older people's experience
+      min: One long conversation
+      mid: Regular conversations
+      max: Record their wisdom
+    ru:
+      title: Учиться на опыте старших
+      min: Один долгий разговор
+      mid: Регулярные разговоры
+      max: Записать их мудрость
+    es:
+      title: Aprender de la experiencia de los mayores
+      min: Una larga conversación
+      mid: Conversaciones regulares
+      max: Recoger su sabiduría
+  actions:
+  - id: wisdom.learn-from-elders.ask
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Ask an older person about lessons from their life
+      ru:
+        summary: Спросить пожилого человека об уроках его жизни
+      es:
+        summary: Preguntar a una persona mayor por las lecciones de su vida
+  - id: wisdom.learn-from-elders.questions
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Prepare thoughtful questions
+      ru:
+        summary: Подготовить вдумчивые вопросы
+      es:
+        summary: Preparar preguntas reflexivas
+  - id: wisdom.learn-from-elders.regular
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Talk with an older relative or neighbour monthly
+      ru:
+        summary: Ежемесячно беседовать с пожилым родственником или соседом
+      es:
+        summary: Hablar cada mes con un familiar o vecino mayor
+  - id: wisdom.learn-from-elders.apply
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Apply one piece of advice
+      ru:
+        summary: Применить один совет
+      es:
+        summary: Aplicar un consejo
+  - id: wisdom.learn-from-elders.record
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Record their stories with permission
+      ru:
+        summary: Записать их истории с разрешения
+      es:
+        summary: Grabar sus historias con permiso
+- id: wisdom.wisdom-reading
+  value_keys:
+  - wisdom
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Read wisdom literature
+      min: One classic work
+      mid: Reflect on passages
+      max: Discuss with others
+    ru:
+      title: Читать мудрую литературу
+      min: Одно классическое произведение
+      mid: Размышлять над отрывками
+      max: Обсуждать с другими
+    es:
+      title: Leer literatura sapiencial
+      min: Una obra clásica
+      mid: Reflexionar sobre pasajes
+      max: Comentarlo con otros
+  actions:
+  - id: wisdom.wisdom-reading.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose a classic work of philosophy or wisdom
+      ru:
+        summary: Выбрать классический труд по философии или мудрости
+      es:
+        summary: Elegir una obra clásica de filosofía o sabiduría
+  - id: wisdom.wisdom-reading.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Read a short passage each day
+      ru:
+        summary: Читать короткий отрывок каждый день
+      es:
+        summary: Leer un pasaje breve cada día
+  - id: wisdom.wisdom-reading.reflect
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write how a passage applies to your life
+      ru:
+        summary: Записать, как отрывок относится к вашей жизни
+      es:
+        summary: Escribir cómo se aplica un pasaje a tu vida
+  - id: wisdom.wisdom-reading.quote
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep a notebook of lines that speak to you
+      ru:
+        summary: Вести тетрадь с близкими вам строками
+      es:
+        summary: Llevar una libreta con frases que te hablen
+  - id: wisdom.wisdom-reading.discuss
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Discuss it in a reading group
+      ru:
+        summary: Обсуждать в читательской группе
+      es:
+        summary: Comentarlo en un grupo de lectura
+- id: wisdom.reflect-experience
+  value_keys:
+  - wisdom
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Learn from my own experience
+      min: Weekly reflection
+      mid: Yearly review
+      max: Lessons guide my choices
+    ru:
+      title: Учиться на собственном опыте
+      min: Еженедельное размышление
+      mid: Ежегодный обзор
+      max: Уроки направляют мой выбор
+    es:
+      title: Aprender de mi propia experiencia
+      min: Reflexión semanal
+      mid: Revisión anual
+      max: Que las lecciones guíen mis decisiones
+  actions:
+  - id: wisdom.reflect-experience.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'Ask: what went well, what didn''t, what did I learn?'
+      ru:
+        summary: 'Спросить себя: что получилось, что нет, чему научился?'
+      es:
+        summary: 'Preguntarte: ¿qué fue bien, qué no y qué aprendí?'
+  - id: wisdom.reflect-experience.note
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write one lesson in a lessons file
+      ru:
+        summary: Записать один урок в файл уроков
+      es:
+        summary: Escribir una lección en un archivo de lecciones
+  - id: wisdom.reflect-experience.yearly
+    target_level: mid
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do a yearly review of lessons
+      ru:
+        summary: Подводить итоги уроков за год
+      es:
+        summary: Hacer una revisión anual de lecciones
+  - id: wisdom.reflect-experience.reread
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Reread your lessons before big decisions
+      ru:
+        summary: Перечитывать уроки перед важными решениями
+      es:
+        summary: Releer tus lecciones antes de decisiones importantes
+  - id: wisdom.reflect-experience.apply
+    target_level: max
+    i18n:
+      en:
+        summary: Apply a past lesson to a current choice
+      ru:
+        summary: Применить прошлый урок к текущему выбору
+      es:
+        summary: Aplicar una lección pasada a una decisión actual
+- id: wisdom.wise-decisions
+  value_keys:
+  - wisdom
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Make wiser decisions
+      min: Slow down big decisions
+      mid: Consider long-term effects
+      max: A personal decision method
+    ru:
+      title: Принимать более мудрые решения
+      min: Не спешить с важными решениями
+      mid: Учитывать долгосрочные последствия
+      max: Собственный метод принятия решений
+    es:
+      title: Tomar decisiones más sabias
+      min: Ir más despacio en las decisiones importantes
+      mid: Pensar en los efectos a largo plazo
+      max: Un método personal para decidir
+  actions:
+  - id: wisdom.wise-decisions.sleep
+    target_level: min
+    i18n:
+      en:
+        summary: Sleep on big decisions
+      ru:
+        summary: Откладывать важные решения на утро
+      es:
+        summary: Consultarlo con la almohada en decisiones importantes
+  - id: wisdom.wise-decisions.write
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write the options and what matters most
+      ru:
+        summary: Записать варианты и самое важное
+      es:
+        summary: Escribir las opciones y lo que más importa
+  - id: wisdom.wise-decisions.future
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask how you'll feel about it in ten years
+      ru:
+        summary: Спросить, что будете думать об этом через десять лет
+      es:
+        summary: Preguntarte cómo lo verás dentro de diez años
+  - id: wisdom.wise-decisions.advice
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask a wise friend for their view
+      ru:
+        summary: Спросить мнение мудрого друга
+      es:
+        summary: Pedir su opinión a un amigo sabio
+  - id: wisdom.wise-decisions.method
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write your own simple decision checklist
+      ru:
+        summary: Написать собственный простой чек-лист для решений
+      es:
+        summary: Escribir tu propia lista sencilla para decidir
+- id: wisdom.wise-listening
+  value_keys:
+  - wisdom
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Listen deeply
+      min: Listen without interrupting
+      mid: Ask deeper questions
+      max: People seek my counsel
+    ru:
+      title: Глубоко слушать
+      min: Слушать не перебивая
+      mid: Задавать более глубокие вопросы
+      max: Люди ищут моего совета
+    es:
+      title: Escuchar con profundidad
+      min: Escuchar sin interrumpir
+      mid: Hacer preguntas más profundas
+      max: Que la gente busque mi consejo
+  actions:
+  - id: wisdom.wise-listening.no-interrupt
+    target_level: min
+    i18n:
+      en:
+        summary: Let people finish completely
+      ru:
+        summary: Давать людям полностью договорить
+      es:
+        summary: Dejar que la gente termine del todo
+  - id: wisdom.wise-listening.silence
+    target_level: min
+    i18n:
+      en:
+        summary: Allow a pause before responding
+      ru:
+        summary: Выдерживать паузу перед ответом
+      es:
+        summary: Permitir una pausa antes de responder
+  - id: wisdom.wise-listening.deeper
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask 'what matters most to you here?'
+      ru:
+        summary: Спрашивать «что для вас здесь важнее всего?»
+      es:
+        summary: Preguntar «¿qué es lo que más te importa aquí?»
+  - id: wisdom.wise-listening.no-fix
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask if they want advice before giving it
+      ru:
+        summary: Спрашивать, нужен ли совет, прежде чем давать
+      es:
+        summary: Preguntar si quiere consejo antes de darlo
+  - id: wisdom.wise-listening.counsel
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Make time for someone who wants to talk something through
+      ru:
+        summary: Найти время для того, кто хочет что-то обсудить
+      es:
+        summary: Sacar tiempo para alguien que quiere hablar algo
+- id: wisdom.wisdom-acceptance
+  value_keys:
+  - wisdom
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Accept what I can't change
+      min: Name what's outside my control
+      mid: Let go of one worry
+      max: Peace with uncertainty
+    ru:
+      title: Принимать то, что не могу изменить
+      min: Назвать то, что вне моего контроля
+      mid: Отпустить одну тревогу
+      max: Мир с неопределённостью
+    es:
+      title: Aceptar lo que no puedo cambiar
+      min: Nombrar lo que no depende de mí
+      mid: Soltar una preocupación
+      max: Paz ante la incertidumbre
+  actions:
+  - id: wisdom.wisdom-acceptance.name
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List worries and mark what you can't control
+      ru:
+        summary: Перечислить тревоги и отметить неподконтрольное
+      es:
+        summary: Anotar tus preocupaciones y marcar lo que no controlas
+  - id: wisdom.wisdom-acceptance.act
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Act on what you can control
+      ru:
+        summary: Действовать в том, что контролируете
+      es:
+        summary: Actuar en lo que sí controlas
+  - id: wisdom.wisdom-acceptance.let-go
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down one worry and consciously set it aside
+      ru:
+        summary: Записать одну тревогу и сознательно отложить её
+      es:
+        summary: Escribir una preocupación y apartarla a conciencia
+  - id: wisdom.wisdom-acceptance.mindful
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Practise ten minutes of mindfulness
+      ru:
+        summary: Практиковать десять минут осознанности
+      es:
+        summary: Practicar diez minutos de atención plena
+  - id: wisdom.wisdom-acceptance.counsellor
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Talk to a counsellor if worry feels constant
+      ru:
+        summary: Поговорить с психологом, если тревога постоянна
+      es:
+        summary: Hablar con un psicólogo si la preocupación es constante
+- id: wisdom.share-wisdom
+  value_keys:
+  - wisdom
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Pass on what I've learned
+      min: Write my top lessons
+      mid: Mentor someone
+      max: Share them widely
+    ru:
+      title: Передавать то, чему научился
+      min: Записать главные уроки
+      mid: Наставлять кого-то
+      max: Широко делиться ими
+    es:
+      title: Transmitir lo que he aprendido
+      min: Escribir mis lecciones principales
+      mid: Ser mentor de alguien
+      max: Compartirlas ampliamente
+  actions:
+  - id: wisdom.share-wisdom.lessons
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write ten lessons life has taught you
+      ru:
+        summary: Записать десять жизненных уроков
+      es:
+        summary: Escribir diez lecciones que te ha dado la vida
+  - id: wisdom.share-wisdom.stories
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Add a story to each lesson
+      ru:
+        summary: Добавить историю к каждому уроку
+      es:
+        summary: Añadir una historia a cada lección
+  - id: wisdom.share-wisdom.mentor
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Mentor someone younger
+      ru:
+        summary: Наставлять кого-то младше
+      es:
+        summary: Ser mentor de alguien más joven
+  - id: wisdom.share-wisdom.family
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Share your lessons with family
+      ru:
+        summary: Поделиться уроками с семьёй
+      es:
+        summary: Compartir tus lecciones con la familia
+  - id: wisdom.share-wisdom.write
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Write or record them to share
+      ru:
+        summary: Записать их письменно или на видео, чтобы поделиться
+      es:
+        summary: Escribirlas o grabarlas para compartirlas
+- id: wisdom.wisdom-perspective
+  value_keys:
+  - wisdom
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep things in perspective
+      min: Ask 'will this matter in a year?'
+      mid: Zoom out regularly
+      max: Calm amid small troubles
+    ru:
+      title: Сохранять верный масштаб
+      min: Спрашивать «будет ли это важно через год?»
+      mid: Регулярно смотреть шире
+      max: Спокойствие среди мелких неприятностей
+    es:
+      title: Ver las cosas con perspectiva
+      min: Preguntar «¿importará esto dentro de un año?»
+      mid: Tomar distancia con regularidad
+      max: Calma ante los pequeños problemas
+  actions:
+  - id: wisdom.wisdom-perspective.year
+    target_level: min
+    i18n:
+      en:
+        summary: Ask 'will this matter in a year?'
+      ru:
+        summary: Спрашивать «будет ли это важно через год?»
+      es:
+        summary: Preguntar «¿importará esto dentro de un año?»
+  - id: wisdom.wisdom-perspective.stars
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Look at the sky or a wide view
+      ru:
+        summary: Посмотреть на небо или на широкий простор
+      es:
+        summary: Mirar el cielo o un paisaje amplio
+  - id: wisdom.wisdom-perspective.zoom
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect on your week from a bigger picture
+      ru:
+        summary: Посмотреть на неделю в широком контексте
+      es:
+        summary: Reflexionar sobre tu semana con una mirada más amplia
+  - id: wisdom.wisdom-perspective.gratitude
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note one thing that's going well despite problems
+      ru:
+        summary: Отмечать одно, что идёт хорошо, несмотря на проблемы
+      es:
+        summary: Anotar algo que va bien pese a los problemas
+  - id: wisdom.wisdom-perspective.calm
+    target_level: max
+    i18n:
+      en:
+        summary: Respond calmly to a small trouble
+      ru:
+        summary: Спокойно отреагировать на мелкую неприятность
+      es:
+        summary: Responder con calma a un pequeño problema
+- id: wisdom.wisdom-humility
+  value_keys:
+  - wisdom
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Know the limits of what I know
+      min: Say 'I'm not sure'
+      mid: Seek expert input
+      max: Hold views loosely
+    ru:
+      title: Знать пределы своих знаний
+      min: Говорить «я не уверен»
+      mid: Искать мнение экспертов
+      max: Держаться мнений без жёсткости
+    es:
+      title: Conocer los límites de lo que sé
+      min: Decir «no estoy seguro»
+      mid: Buscar la opinión de expertos
+      max: Mantener mis opiniones con flexibilidad
+  actions:
+  - id: wisdom.wisdom-humility.unsure
+    target_level: min
+    i18n:
+      en:
+        summary: Say 'I'm not sure' when you aren't
+      ru:
+        summary: Говорить «я не уверен», когда это так
+      es:
+        summary: Decir «no estoy seguro» cuando no lo estés
+  - id: wisdom.wisdom-humility.confidence
+    target_level: min
+    i18n:
+      en:
+        summary: Rate how sure you are before stating a view
+      ru:
+        summary: Оценивать уверенность, прежде чем высказаться
+      es:
+        summary: Valorar tu grado de seguridad antes de opinar
+  - id: wisdom.wisdom-humility.expert
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Check an expert source before deciding
+      ru:
+        summary: Сверяться с экспертным источником перед решением
+      es:
+        summary: Consultar una fuente experta antes de decidir
+  - id: wisdom.wisdom-humility.revisit
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Revisit an old opinion
+      ru:
+        summary: Пересмотреть старое мнение
+      es:
+        summary: Revisar una opinión antigua
+  - id: wisdom.wisdom-humility.loose
+    target_level: max
+    i18n:
+      en:
+        summary: Change your view when the evidence changes
+      ru:
+        summary: Менять мнение, когда меняются факты
+      es:
+        summary: Cambiar de opinión cuando cambien las pruebas
+- id: wisdom.wisdom-practice
+  value_keys:
+  - wisdom
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Build a daily practice of reflection
+      min: Five quiet minutes
+      mid: Morning or evening reflection
+      max: A lasting habit
+    ru:
+      title: Выработать ежедневную практику размышления
+      min: Пять тихих минут
+      mid: Утреннее или вечернее размышление
+      max: Устойчивая привычка
+    es:
+      title: Crear una práctica diaria de reflexión
+      min: Cinco minutos de calma
+      mid: Reflexión matinal o nocturna
+      max: Un hábito duradero
+  actions:
+  - id: wisdom.wisdom-practice.quiet
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Sit quietly for five minutes
+      ru:
+        summary: Посидеть в тишине пять минут
+      es:
+        summary: Sentarte en silencio cinco minutos
+  - id: wisdom.wisdom-practice.question
+    target_level: min
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Choose one question to think about
+      ru:
+        summary: Выбрать один вопрос для размышления
+      es:
+        summary: Elegir una pregunta sobre la que pensar
+  - id: wisdom.wisdom-practice.morning
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect each morning on your intentions
+      ru:
+        summary: Каждое утро размышлять о своих намерениях
+      es:
+        summary: Reflexionar cada mañana sobre tus intenciones
+  - id: wisdom.wisdom-practice.evening
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect each evening on what you learned
+      ru:
+        summary: Каждый вечер размышлять о том, чему научились
+      es:
+        summary: Reflexionar cada noche sobre lo aprendido
+  - id: wisdom.wisdom-practice.lasting
+    target_level: max
+    i18n:
+      en:
+        summary: Keep the practice for three months
+      ru:
+        summary: Сохранять практику три месяца
+      es:
+        summary: Mantener la práctica tres meses

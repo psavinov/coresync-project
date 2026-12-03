@@ -1,5 +1,5 @@
 # Value template: Simplicity (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: simplicity
   category: growth
@@ -30,4 +30,743 @@ value:
       - minimalismo
       - facilidad
       - lo esencial
-goals: []
+goals:
+- id: simplicity.less-stuff
+  value_keys:
+  - simplicity
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Own less stuff
+      min: Declutter one area
+      mid: One-in, one-out
+      max: A calm, simple home
+    ru:
+      title: Иметь меньше вещей
+      min: Разобрать одну зону
+      mid: Одна пришла — одна ушла
+      max: Спокойный, простой дом
+    es:
+      title: Tener menos cosas
+      min: Despejar una zona
+      mid: Una entra, una sale
+      max: Una casa tranquila y sencilla
+  actions:
+  - id: simplicity.less-stuff.area
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Declutter one shelf or drawer
+      ru:
+        summary: Разобрать одну полку или ящик
+      es:
+        summary: Despejar una estantería o cajón
+  - id: simplicity.less-stuff.donate
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Donate what you haven't used in a year
+      ru:
+        summary: Отдать то, чем не пользовались год
+      es:
+        summary: Donar lo que no has usado en un año
+  - id: simplicity.less-stuff.one-out
+    target_level: mid
+    i18n:
+      en:
+        summary: Let go of one item for each new one
+      ru:
+        summary: Избавляться от одной вещи за каждую новую
+      es:
+        summary: Deshacerte de una cosa por cada una nueva
+  - id: simplicity.less-stuff.wait
+    target_level: mid
+    i18n:
+      en:
+        summary: Wait 30 days before non-essential buys
+      ru:
+        summary: Ждать 30 дней перед необязательными покупками
+      es:
+        summary: Esperar 30 días antes de compras no esenciales
+  - id: simplicity.less-stuff.room
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Simplify one room fully
+      ru:
+        summary: Полностью упростить одну комнату
+      es:
+        summary: Simplificar por completo una habitación
+- id: simplicity.simple-schedule
+  value_keys:
+  - simplicity
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Simplify my schedule
+      min: List commitments
+      mid: Drop one
+      max: Free time each week
+    ru:
+      title: Упростить своё расписание
+      min: Перечислить обязательства
+      mid: Отказаться от одного
+      max: Свободное время каждую неделю
+    es:
+      title: Simplificar mi agenda
+      min: Hacer una lista de compromisos
+      mid: Dejar uno
+      max: Tiempo libre cada semana
+  actions:
+  - id: simplicity.simple-schedule.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List all regular commitments
+      ru:
+        summary: Перечислить все регулярные обязательства
+      es:
+        summary: Anotar todos tus compromisos habituales
+  - id: simplicity.simple-schedule.rank
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Mark which ones you truly value
+      ru:
+        summary: Отметить, какие действительно цените
+      es:
+        summary: Marcar cuáles valoras de verdad
+  - id: simplicity.simple-schedule.drop
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Drop one commitment politely
+      ru:
+        summary: Вежливо отказаться от одного обязательства
+      es:
+        summary: Dejar un compromiso con educación
+  - id: simplicity.simple-schedule.white-space
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Keep one evening a week unplanned
+      ru:
+        summary: Оставлять один вечер в неделю незапланированным
+      es:
+        summary: Dejar una tarde a la semana sin planes
+  - id: simplicity.simple-schedule.no
+    target_level: max
+    i18n:
+      en:
+        summary: Say no to a new commitment you don't value
+      ru:
+        summary: Отказаться от нового ненужного обязательства
+      es:
+        summary: Decir que no a un compromiso nuevo que no valoras
+- id: simplicity.digital-simplicity
+  value_keys:
+  - simplicity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Simplify my digital life
+      min: Delete unused apps
+      mid: Fewer notifications
+      max: A calm phone
+    ru:
+      title: Упростить цифровую жизнь
+      min: Удалить неиспользуемые приложения
+      mid: Меньше уведомлений
+      max: Спокойный телефон
+    es:
+      title: Simplificar mi vida digital
+      min: Borrar las apps que no uso
+      mid: Menos notificaciones
+      max: Un móvil tranquilo
+  actions:
+  - id: simplicity.digital-simplicity.apps
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Delete apps you haven't used in a month
+      ru:
+        summary: Удалить приложения, не используемые месяц
+      es:
+        summary: Borrar las apps que no has usado en un mes
+  - id: simplicity.digital-simplicity.unsubscribe
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Unsubscribe from unwanted emails
+      ru:
+        summary: Отписаться от ненужных рассылок
+      es:
+        summary: Darte de baja de correos que no quieres
+  - id: simplicity.digital-simplicity.notifications
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Turn off all but essential notifications
+      ru:
+        summary: Отключить все уведомления, кроме важных
+      es:
+        summary: Desactivar todas las notificaciones salvo las esenciales
+  - id: simplicity.digital-simplicity.home
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Keep only essential apps on your home screen
+      ru:
+        summary: Оставить на главном экране только важные приложения
+      es:
+        summary: Dejar solo las apps esenciales en la pantalla de inicio
+  - id: simplicity.digital-simplicity.sabbath
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Take a few screen-free hours each week
+      ru:
+        summary: Проводить несколько часов без экранов каждую неделю
+      es:
+        summary: Pasar unas horas sin pantallas cada semana
+- id: simplicity.simple-food
+  value_keys:
+  - simplicity
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Eat simply and well
+      min: A few go-to meals
+      mid: Simple weekly plan
+      max: Fewer processed foods
+    ru:
+      title: Питаться просто и хорошо
+      min: Несколько любимых блюд
+      mid: Простой недельный план
+      max: Меньше переработанных продуктов
+    es:
+      title: Comer de forma sencilla y sana
+      min: Unos pocos platos de referencia
+      mid: Un plan semanal sencillo
+      max: Menos alimentos procesados
+  actions:
+  - id: simplicity.simple-food.go-to
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose five simple go-to meals
+      ru:
+        summary: Выбрать пять простых любимых блюд
+      es:
+        summary: Elegir cinco platos sencillos de referencia
+  - id: simplicity.simple-food.ingredients
+    target_level: min
+    i18n:
+      en:
+        summary: Cook with five ingredients or fewer
+      ru:
+        summary: Готовить из пяти ингредиентов или меньше
+      es:
+        summary: Cocinar con cinco ingredientes o menos
+  - id: simplicity.simple-food.plan
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Rotate them in a simple weekly plan
+      ru:
+        summary: Чередовать их в простом недельном плане
+      es:
+        summary: Rotarlos en un plan semanal sencillo
+  - id: simplicity.simple-food.whole
+    target_level: mid
+    i18n:
+      en:
+        summary: Choose whole foods over packaged
+      ru:
+        summary: Выбирать цельные продукты вместо упакованных
+      es:
+        summary: Elegir alimentos frescos en vez de envasados
+  - id: simplicity.simple-food.slow
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Eat one meal a day slowly and without screens
+      ru:
+        summary: Съедать один приём пищи в день медленно и без экранов
+      es:
+        summary: Comer despacio y sin pantallas una vez al día
+- id: simplicity.simple-money
+  value_keys:
+  - simplicity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Simplify my finances
+      min: Fewer accounts
+      mid: Automated bills
+      max: A simple monthly check
+    ru:
+      title: Упростить финансы
+      min: Меньше счетов
+      mid: Автоматические платежи
+      max: Простая ежемесячная проверка
+    es:
+      title: Simplificar mis finanzas
+      min: Menos cuentas
+      mid: Facturas automatizadas
+      max: Una revisión mensual sencilla
+  actions:
+  - id: simplicity.simple-money.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List all your accounts and cards
+      ru:
+        summary: Перечислить все счета и карты
+      es:
+        summary: Anotar todas tus cuentas y tarjetas
+  - id: simplicity.simple-money.close
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Close accounts you don't use
+      ru:
+        summary: Закрыть неиспользуемые счета
+      es:
+        summary: Cerrar las cuentas que no usas
+  - id: simplicity.simple-money.automate
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Automate regular bills and savings
+      ru:
+        summary: Автоматизировать регулярные платежи и сбережения
+      es:
+        summary: Automatizar facturas y ahorros periódicos
+  - id: simplicity.simple-money.subscriptions
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Cancel unused subscriptions
+      ru:
+        summary: Отменить неиспользуемые подписки
+      es:
+        summary: Cancelar las suscripciones que no usas
+  - id: simplicity.simple-money.monthly
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Do one 15-minute money check each month
+      ru:
+        summary: Проводить одну 15-минутную финансовую проверку в месяц
+      es:
+        summary: Hacer una revisión de dinero de 15 minutos al mes
+- id: simplicity.simple-wardrobe
+  value_keys:
+  - simplicity
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Simplify my wardrobe
+      min: Remove what I never wear
+      mid: A core set of clothes
+      max: A capsule wardrobe
+    ru:
+      title: Упростить гардероб
+      min: Убрать то, что не ношу
+      mid: Базовый набор одежды
+      max: Капсульный гардероб
+    es:
+      title: Simplificar mi armario
+      min: Quitar lo que nunca me pongo
+      mid: Un conjunto básico de ropa
+      max: Un armario cápsula
+  actions:
+  - id: simplicity.simple-wardrobe.remove
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Remove clothes you haven't worn in a year
+      ru:
+        summary: Убрать одежду, которую не носили год
+      es:
+        summary: Quitar la ropa que no te has puesto en un año
+  - id: simplicity.simple-wardrobe.donate
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Donate or sell them
+      ru:
+        summary: Отдать или продать
+      es:
+        summary: Donarla o venderla
+  - id: simplicity.simple-wardrobe.core
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Choose a core set that mixes and matches
+      ru:
+        summary: Выбрать базовый набор, где всё сочетается
+      es:
+        summary: Elegir un conjunto básico que combine entre sí
+  - id: simplicity.simple-wardrobe.colours
+    target_level: mid
+    i18n:
+      en:
+        summary: Stick to a few colours
+      ru:
+        summary: Придерживаться нескольких цветов
+      es:
+        summary: Limitarte a unos pocos colores
+  - id: simplicity.simple-wardrobe.capsule
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Try a capsule wardrobe for a season
+      ru:
+        summary: Попробовать капсульный гардероб на сезон
+      es:
+        summary: Probar un armario cápsula durante una temporada
+- id: simplicity.simple-pleasures
+  value_keys:
+  - simplicity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Enjoy simple pleasures
+      min: Notice one a day
+      mid: Schedule them
+      max: A slower pace of life
+    ru:
+      title: Радоваться простым удовольствиям
+      min: Замечать одно в день
+      mid: Планировать их
+      max: Более неспешный темп жизни
+    es:
+      title: Disfrutar de los placeres sencillos
+      min: Notar uno al día
+      mid: Programarlos
+      max: Un ritmo de vida más pausado
+  actions:
+  - id: simplicity.simple-pleasures.notice
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Notice one simple pleasure each day
+      ru:
+        summary: Замечать одно простое удовольствие каждый день
+      es:
+        summary: Notar un placer sencillo cada día
+  - id: simplicity.simple-pleasures.list
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List simple pleasures you love
+      ru:
+        summary: Перечислить любимые простые удовольствия
+      es:
+        summary: Anotar placeres sencillos que te encantan
+  - id: simplicity.simple-pleasures.schedule
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Schedule one each week
+      ru:
+        summary: Планировать одно каждую неделю
+      es:
+        summary: Programar uno cada semana
+  - id: simplicity.simple-pleasures.nature
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend time in nature without a goal
+      ru:
+        summary: Проводить время на природе без цели
+      es:
+        summary: Pasar tiempo en la naturaleza sin un objetivo
+  - id: simplicity.simple-pleasures.slow
+    target_level: max
+    i18n:
+      en:
+        summary: Slow down one daily routine on purpose
+      ru:
+        summary: Нарочно замедлить один ежедневный ритуал
+      es:
+        summary: Ralentizar a propósito una rutina diaria
+- id: simplicity.simple-goals
+  value_keys:
+  - simplicity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Focus on a few goals that matter
+      min: List all goals
+      mid: Pick three
+      max: Let the rest go
+    ru:
+      title: Сосредоточиться на нескольких важных целях
+      min: Перечислить все цели
+      mid: Выбрать три
+      max: Отпустить остальное
+    es:
+      title: Centrarme en unas pocas metas importantes
+      min: Anotar todas mis metas
+      mid: Elegir tres
+      max: Dejar ir el resto
+  actions:
+  - id: simplicity.simple-goals.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List every goal you're carrying
+      ru:
+        summary: Перечислить все цели, которые несёте
+      es:
+        summary: Anotar todas las metas que tienes
+  - id: simplicity.simple-goals.why
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Note why each matters
+      ru:
+        summary: Отметить, почему каждая важна
+      es:
+        summary: Anotar por qué importa cada una
+  - id: simplicity.simple-goals.three
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pick the three that matter most
+      ru:
+        summary: Выбрать три самые важные
+      es:
+        summary: Elegir las tres que más importan
+  - id: simplicity.simple-goals.park
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Park the rest on a someday list
+      ru:
+        summary: Отложить остальные в список «когда-нибудь»
+      es:
+        summary: Aparcar el resto en una lista de «algún día»
+  - id: simplicity.simple-goals.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review progress on your three each month
+      ru:
+        summary: Ежемесячно оценивать прогресс по трём целям
+      es:
+        summary: Revisar cada mes los avances de tus tres metas
+- id: simplicity.simple-communication
+  value_keys:
+  - simplicity
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Communicate simply
+      min: Shorter messages
+      mid: Plain words
+      max: One point per message
+    ru:
+      title: Общаться просто
+      min: Короче сообщения
+      mid: Простые слова
+      max: Одна мысль на сообщение
+    es:
+      title: Comunicarme con sencillez
+      min: Mensajes más cortos
+      mid: Palabras sencillas
+      max: Una idea por mensaje
+  actions:
+  - id: simplicity.simple-communication.short
+    target_level: min
+    i18n:
+      en:
+        summary: Cut one message in half before sending
+      ru:
+        summary: Сократить одно сообщение вдвое перед отправкой
+      es:
+        summary: Recortar a la mitad un mensaje antes de enviarlo
+  - id: simplicity.simple-communication.first
+    target_level: min
+    i18n:
+      en:
+        summary: Put the main point first
+      ru:
+        summary: Начинать с главного
+      es:
+        summary: Poner primero lo principal
+  - id: simplicity.simple-communication.plain
+    target_level: mid
+    i18n:
+      en:
+        summary: Replace jargon with plain words
+      ru:
+        summary: Заменять жаргон простыми словами
+      es:
+        summary: Sustituir la jerga por palabras sencillas
+  - id: simplicity.simple-communication.one-point
+    target_level: mid
+    i18n:
+      en:
+        summary: Send one clear point per message
+      ru:
+        summary: Отправлять по одной ясной мысли в сообщении
+      es:
+        summary: Enviar una idea clara por mensaje
+  - id: simplicity.simple-communication.feedback
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask if your messages are easy to follow
+      ru:
+        summary: Спросить, легко ли понимать ваши сообщения
+      es:
+        summary: Preguntar si tus mensajes se entienden bien
+- id: simplicity.simple-living-reflect
+  value_keys:
+  - simplicity
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - health
+  i18n:
+    en:
+      title: Reflect on what's enough
+      min: Define enough
+      mid: Notice wants vs needs
+      max: Content with enough
+    ru:
+      title: Размышлять о том, что значит «достаточно»
+      min: Определить «достаточно»
+      mid: Различать желания и потребности
+      max: Довольствоваться достаточным
+    es:
+      title: Reflexionar sobre qué es suficiente
+      min: Definir lo suficiente
+      mid: Distinguir deseos de necesidades
+      max: Estar satisfecho con lo suficiente
+  actions:
+  - id: simplicity.simple-living-reflect.define
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write what 'enough' means for you
+      ru:
+        summary: Записать, что для вас значит «достаточно»
+      es:
+        summary: Escribir qué significa «suficiente» para ti
+  - id: simplicity.simple-living-reflect.gratitude
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note one thing you already have and value
+      ru:
+        summary: Отмечать одно, что уже есть и что цените
+      es:
+        summary: Anotar algo que ya tienes y valoras
+  - id: simplicity.simple-living-reflect.wants
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Before buying, ask 'want or need?'
+      ru:
+        summary: Перед покупкой спрашивать «хочу или нужно?»
+      es:
+        summary: Antes de comprar, preguntarte «¿lo quiero o lo necesito?»
+  - id: simplicity.simple-living-reflect.read
+    target_level: mid
+    i18n:
+      en:
+        summary: Read a book on simple living
+      ru:
+        summary: Прочитать книгу о простой жизни
+      es:
+        summary: Leer un libro sobre la vida sencilla
+  - id: simplicity.simple-living-reflect.content
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Reflect monthly on how content you feel
+      ru:
+        summary: Ежемесячно размышлять, насколько вы довольны
+      es:
+        summary: Reflexionar cada mes sobre lo satisfecho que te sientes
