@@ -17,6 +17,7 @@ from auth.tokens import issue_token
 from db.connection import get_db
 from db.model.user import User, UserUpdate
 from decorator.returns_json import returns_json
+from decorator.recent_auth import recent_auth_error, requires_recent_auth
 from decorator.token_required import token_required
 from util.http import error, json_body, not_found
 from util.passwords import hash_password, password_problem, problem_code, verify_password
@@ -133,6 +134,9 @@ def update_user(user_id):
             existing = find_user_by_email(email)
             if existing and existing["_id"] != user_id:
                 return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")
+            problem = recent_auth_error()   # I-13.06: a stolen session can't move the account to another address
+            if problem:
+                return problem
             new_email = email
 
     if update.get("date_of_birth"):
@@ -157,7 +161,7 @@ def update_user(user_id):
 @bp.route("/users/<user_id>", methods=["DELETE"])
 @rate_limit(5, 600, "delete_account")
 @returns_json
-@token_required
+@requires_recent_auth(password_field="password")   # I-13.06: Google-only accounts re-authenticate first
 def delete_user(user_id):
     """I-05.09: re-authenticate (current password, or the account email for Google-only accounts), then erase."""
     body = request.get_json(silent=True) or {}

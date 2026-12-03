@@ -7,6 +7,7 @@ from auth.password_reset import set_password
 from auth.tokens import authenticate
 from db.connection import get_db
 from decorator.returns_json import returns_json
+from decorator.recent_auth import requires_recent_auth
 from decorator.token_required import token_required
 from util.http import error, json_body
 from util.passwords import password_problem, problem_code, verify_password
@@ -26,7 +27,7 @@ def _current_session_id():
 @bp.route("/users/<user_id>/password", methods=["POST"])
 @rate_limit(5, 600, "change_password")
 @returns_json
-@token_required
+@requires_recent_auth(password_field="current_password")   # I-13.06: the current password is the re-auth
 def change_password(user_id):
     body = json_body()
     current, new = body.get("current_password"), body.get("new_password")

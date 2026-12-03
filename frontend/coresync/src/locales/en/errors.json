@@ -53,6 +53,13 @@
   "RESTORE_PARENT_FIRST": "Restore the value or goal it belongs to first.",
   "CONSENT_REQUIRED": "The terms can’t be withdrawn. Delete your account instead.",
   "REAUTH_REQUIRED": "For your security, please log in again to continue.",
+  "REAUTH_FAILED": "We couldn’t confirm it’s you. Please try again.",
+  "MFA_REQUIRED": "Enter the code from your authenticator app.",
+  "MFA_INVALID": "That code didn’t work. Check your authenticator app or use a recovery code.",
+  "MFA_EXPIRED": "The sign-in step expired. Please log in again.",
+  "MFA_SETUP_EXPIRED": "The setup expired. Please start again.",
+  "MFA_ALREADY_ENABLED": "Two-step verification is already on.",
+  "MFA_NOT_ENABLED": "Two-step verification is off.",
   "field": {
     "title": "Title",
     "weight": "Importance",

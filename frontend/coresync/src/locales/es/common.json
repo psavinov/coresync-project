@@ -125,6 +125,10 @@
       "new_login": "Nuevo inicio de sesión desde {{device}}",
       "password_changed": "Tu contraseña ha cambiado",
       "email_changed": "Tu correo electrónico ha cambiado",
+      "mfa_enabled": "Se activó la verificación en dos pasos",
+      "mfa_disabled": "Se desactivó la verificación en dos pasos",
+      "mfa_recovery_codes_changed": "Se crearon nuevos códigos de recuperación",
+      "recovery_code_used": "Se usó un código de recuperación para iniciar sesión",
       "morning_summary_one": "Hoy tienes {{count}} acción",
       "morning_summary_many": "Hoy tienes {{count}} acciones",
       "morning_summary_other": "Hoy tienes {{count}} acciones"

@@ -36,6 +36,8 @@ export const networkErrorMessage = () => i18n.t('errors:network');
 /**  EN text of networkErrorMessage(), kept for existing callers. */
 export const NETWORK_ERROR_MESSAGE = networkErrorMessage();
 
+// 401s that ask the user to confirm it's them (I-13.04/06), not a dead session: they don't log out.
+export const KEEP_SESSION_CODES = new Set(['REAUTH_REQUIRED', 'REAUTH_FAILED', 'MFA_REQUIRED', 'MFA_INVALID']);
 let unauthorizedHandler = null;
 
 /** Register a callback invoked when an authenticated request gets a 401. Returns an unregister fn. */
@@ -90,7 +92,7 @@ export async function request(method, path, { token, body, authorization, blob =
   const data = await parseBody(response);
   if (!response.ok || (data && typeof data === 'object' && !Array.isArray(data) && data.error)) {
     const status = response.status || 0;
-    if (status === 401 && token && unauthorizedHandler) {
+    if (status === 401 && token && unauthorizedHandler && !KEEP_SESSION_CODES.has(data?.code)) {
       unauthorizedHandler();
     }
     const requestId = data?.request_id || response.headers?.get?.('X-Request-ID') || null;

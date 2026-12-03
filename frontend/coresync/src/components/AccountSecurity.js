@@ -11,6 +11,7 @@ import PasswordStrengthMeter from './common/PasswordStrengthMeter';
 import { changePasswordAPICall, deleteAccountAPICall, exportDataAPICall, getSessionsAPICall, revokeSessionAPICall } from '../util/api/user.api';
 import { toUserMessage } from '../util/api/errorMessages';
 import { formatDisplayDate } from '../util/dates';
+import useReauth from './reauth/useReauth';
 
 /** Settings › Security: change password (I-05.07) and active sessions (I-05.08). */
 
@@ -204,15 +205,17 @@ export function DeleteAccount() {
   const [secret, setSecret] = useState('');
   const [state, setState] = useState({ status: 'idle', message: '' });
   const usesPassword = profile?.has_password !== false;
+  const { guarded, reauthDialog } = useReauth();   // Google-only accounts confirm it's them first (I-13.06)
 
   const close = () => { if (state.status !== 'deleting') { setOpen(false); setSecret(''); setState({ status: 'idle', message: '' }); } };
   const submit = (event) => {
     event?.preventDefault();
     setState({ status: 'deleting', message: '' });
     const confirmation = usesPassword ? { password: secret } : { confirm_email: secret };
-    deleteAccountAPICall(profile._id, profile.token, confirmation,
+    guarded((token, ok, fail) => deleteAccountAPICall(profile._id, token, confirmation, ok, fail),
       () => logout(),
-      (error) => setState({ status: 'error', message: toUserMessage(error, t('security.failed')) }));
+      (error) => setState(error?.code === 'REAUTH_CANCELLED' ? { status: 'idle', message: '' }
+        : { status: 'error', message: toUserMessage(error, t('security.failed')) }));
   };
 
   return (
@@ -250,6 +253,7 @@ export function DeleteAccount() {
         </DialogShell>,
         document.body,
       )}
+      {reauthDialog}
     </section>
   );
 }

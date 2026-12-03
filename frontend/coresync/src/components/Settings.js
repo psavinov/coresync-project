@@ -19,6 +19,7 @@ import Tooltip from 'react-bootstrap/Tooltip';
 import DialogShell from './common/DialogShell';
 import { cancelPendingEmailAPICall } from '../util/api/user.api';
 import Icon from './common/Icon';
+import useReauth from './reauth/useReauth';
 
 // Only these fields are sent on save (FE-11); token, _id, source, dates are server-owned.
 export const EDITABLE_FIELDS = ['name', 'email', 'date_of_birth', 'subscribed_to_news', 'gender', 'age_range', 'location'];
@@ -37,6 +38,7 @@ function Settings ({setOpenSettings}) {
   const [successMessage, setSuccessMessage] = useState("");
   const [updatedProfile, setUpdatedProfile] = useState(clone(profile));
   const [section, setSection] = useState("general");
+  const { guarded, reauthDialog } = useReauth();   // I-13.06: an email change needs a recent login
 
   const getAddressFromCoordinates = async (latitude, longitude) => {
     try {
@@ -78,7 +80,7 @@ function Settings ({setOpenSettings}) {
   const handleSave = () => {
     setLoading(true);
     const update = Object.fromEntries(EDITABLE_FIELDS.map((field) => [field, updatedProfile[field] ?? null]));
-    updateProfile(profile._id, profile.token, update, (saved) => {
+    guarded((token, ok, fail) => updateProfile(profile._id, token, update, ok, fail), (saved) => {
       // B-018: a new address waits for its confirmation link; the account keeps the current one meanwhile.
       setSuccessMessage(saved.pending_email && update.email !== profile.email
         ? t('saved_email_pending', { email: saved.pending_email, current: saved.email })
@@ -87,7 +89,7 @@ function Settings ({setOpenSettings}) {
       setLoading(false);
     }, (error) => {
       setLoading(false);
-      setErrorMessage(error?.message || t('save_failed'))
+      if (error?.code !== 'REAUTH_CANCELLED') setErrorMessage(error?.message || t('save_failed'));
     }
   )};
 
@@ -268,8 +270,8 @@ function Settings ({setOpenSettings}) {
           <Button variant="primary" onClick={handleSave} disabled={loading}>{tc('action.save')}</Button>
         </Modal.Footer>
       </Modal.Dialog>
+      {reauthDialog}
     </DialogShell>
-
   )
 }
 

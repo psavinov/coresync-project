@@ -32,7 +32,7 @@ def test_a_fresh_login_passes(app, db, user):
 
 
 def test_an_old_login_or_a_token_without_auth_time_needs_reauth(app, db, user):
-    for headers in (auth("u1", auth_time=int(time.time()) - 16 * 60), auth("u1")):
+    for headers in (auth("u1", auth_time=int(time.time()) - 16 * 60), auth("u1", auth_time=None)):
         payload, status = call(app, headers)
         assert status == 401 and payload["code"] == "REAUTH_REQUIRED" and payload["max_age_minutes"] == 15
 

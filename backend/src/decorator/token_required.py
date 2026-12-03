@@ -13,7 +13,7 @@ def token_required(f):
     @wraps(f)
     def decorated(*args, **kwargs):
         try:
-            user = authenticate()
+            user, claims = authenticate(with_claims=True)
         except AuthError as exc:
             return error(401, str(exc))
 
@@ -22,6 +22,7 @@ def token_required(f):
             return error(403, "Current user is not allowed to access the requested resource.")
 
         g.current_user = user
+        g.auth_claims = claims     # for recent_auth_error() (I-13.06)
         return f(*args, **kwargs)
 
     return decorated

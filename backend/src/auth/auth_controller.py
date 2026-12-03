@@ -46,7 +46,9 @@ def session_response(user_doc, session=None):
         on_login(user_doc)
     session = session or create_session(user_doc)
     user = User(**user_doc)
-    auth_time = session["created_at"].replace(tzinfo=datetime.timezone.utc).timestamp()
+    # Last authentication: the login, or a later re-authentication (I-13.06); kept across refreshes.
+    authenticated_at = session.get("reauth_at") or session["created_at"]
+    auth_time = authenticated_at.replace(tzinfo=datetime.timezone.utc).timestamp()
     user.token = issue_token(user_doc, auth_time=auth_time, session_id=session["_id"])
     return user_json_with_flags(user, user_doc)
 

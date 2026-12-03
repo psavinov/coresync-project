@@ -24,6 +24,10 @@ def fresh():
     return auth("u1", auth_time=int(time.time()))
 
 
+def stale():
+    return auth("u1", auth_time=int(time.time()) - 3600)
+
+
 def code_for(secret, offset=0):
     return totp.hotp(secret, totp.step_at() + offset)
 
@@ -38,7 +42,7 @@ def enrol(client):
 
 
 def test_enrolment_needs_recent_auth_and_a_valid_code(client, db, user):
-    assert client.post("/users/u1/mfa/setup", headers=auth("u1")).get_json()["code"] == "REAUTH_REQUIRED"
+    assert client.post("/users/u1/mfa/setup", headers=stale()).get_json()["code"] == "REAUTH_REQUIRED"
     setup = body(client.post("/users/u1/mfa/setup", headers=fresh()))
     assert setup["otpauth_uri"].startswith("otpauth://totp/CoreSync%3Auser%40example.com?secret=" + setup["secret"])
     stored = db.users.find_one({"_id": "u1"})["mfa_pending"]["secret"]
@@ -95,7 +99,7 @@ def test_expired_forged_or_revoked_challenges_are_refused(client, db, user):
 
 def test_regenerate_and_disable_need_recent_auth(client, db, user):
     _, old = enrol(client)
-    assert client.delete("/users/u1/mfa", headers=auth("u1")).status_code == 401
+    assert client.delete("/users/u1/mfa", headers=stale()).status_code == 401
     new = body(client.post("/users/u1/mfa/recovery-codes", headers=fresh()))["recovery_codes"]
     assert set(new).isdisjoint(old)
     token = body(client.post("/auth/login", headers=BASIC))["mfa_token"]

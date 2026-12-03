@@ -81,6 +81,8 @@ def make_token(user_id, minutes=45, secret=SECRET, **extra):
         "token_use": "access",
         "sub": user_id,
         "exp": datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=minutes),
+        # Real tokens always carry the login time (I-07.08); pass auth_time=<old> / None to test re-auth.
+        "auth_time": int(datetime.datetime.now(datetime.timezone.utc).timestamp()),
     }
     payload.update(extra)
     return jwt.encode(payload, secret, "HS256")

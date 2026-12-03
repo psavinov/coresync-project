@@ -104,3 +104,9 @@ export function exportDataAPICall(id, token, successCallback, errorCallback) {
 export function saveOnboardingAPICall(id, token, state, successCallback, errorCallback) {
   return withCallbacks(request('PUT', `/users/${id}/onboarding`, { token, body: state }), successCallback, errorCallback);
 }
+
+/** Confirm it's you (I-13.06): `{password}` or `{credential}` (Google), plus `{code}` / `{recovery_code}` with MFA.
+ * Answers with a session response carrying a token with a fresh `auth_time`. */
+export function reauthAPICall(token, body, successCallback, errorCallback) {
+  return withCallbacks(request('POST', '/auth/reauth', { token, body }), successCallback, errorCallback);
+}
