@@ -10,7 +10,8 @@
 # Day-to-day frontend work still uses `npm start` on :3000 against this API. Full guide: docs/local-development.md.
 # Images are coresync-api / coresync-worker / coresync-web tagged ${IMAGE_TAG:-latest}: deploy or roll back by tag (docs/runbooks/deploy-rollback.md).
 # Profiles: web (SPA image), mail (GreenMail bounce mailbox), monitoring (Prometheus :9090 + Grafana :3001, I-12.13),
-#           proxy (HTTPS + HTTP/2 reverse proxy on :8443, I-08.19), postfix (Postfix + OpenDKIM on :2525, I-11.14).
+#           proxy (HTTPS + HTTP/2 reverse proxy on :8443, I-08.19), postfix (Postfix + OpenDKIM on :2525, I-11.14),
+#           analytics (Umami :3002 + Metabase :3003 on a read-only Mongo user, I-14.16).
 # Still to come: minio (I-05.11).
 # MongoDB and Redis need credentials (B-028). The defaults below are for this laptop only: production sets its own
 # MONGO_ROOT_PASSWORD, MONGO_APP_PASSWORD and REDIS_PASSWORD (URL-safe, e.g. `openssl rand -hex 24`), and the API
@@ -226,6 +227,63 @@ services:
     ports: ["${GRAFANA_PORT:-3001}:3000"]
     depends_on: [prometheus]
 
+  # Self-hosted analytics (I-14.16, `--profile analytics`), optional and local only — see docs/analytics/self-hosted.md.
+  # Umami http://localhost:3002 (cookieless web stats; first login admin / umami, change it), its own Postgres.
+  # Metabase http://localhost:3003 (ad-hoc questions) on MongoDB as coresync_analytics, who can read only the
+  # pseudonymous `events` and `metrics_daily` collections.
+  umami-db:
+    image: postgres:17-alpine
+    profiles: [analytics]
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${UMAMI_DB_PASSWORD:-local-umami-db-change-me}
+    volumes: [umami-db-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U umami -d umami"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.1
+    profiles: [analytics]
+    environment:
+      DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD:-local-umami-db-change-me}@umami-db:5432/umami
+      APP_SECRET: ${UMAMI_APP_SECRET:-local-umami-secret-change-me-0123456789}
+      DISABLE_TELEMETRY: "1"
+      DISABLE_UPDATES: "1"
+    ports: ["${UMAMI_PORT:-3002}:3000"]
+    depends_on:
+      umami-db: {condition: service_healthy}
+
+  metabase-mongo-user:
+    image: mongo:7
+    profiles: [analytics]
+    environment:
+      MONGO_ANALYTICS_USERNAME: ${MONGO_ANALYTICS_USERNAME:-coresync_analytics}
+      MONGO_ANALYTICS_PASSWORD: ${MONGO_ANALYTICS_PASSWORD:-local-mongo-analytics-change-me}
+      DATABASE_NAME: ${DATABASE_NAME:-coresync}
+    command: ["mongosh", "--quiet",
+              "mongodb://${MONGO_ROOT_USERNAME:-root}:${MONGO_ROOT_PASSWORD:-local-mongo-root-change-me}@mongo:27017/admin",
+              "--file", "/analytics/mongo-reader.js"]
+    volumes: ["./analytics/mongo-reader.js:/analytics/mongo-reader.js:ro"]
+    depends_on:
+      mongo: {condition: service_healthy}
+    restart: "no"
+
+  metabase:
+    image: metabase/metabase:v0.65.8
+    profiles: [analytics]
+    environment:
+      MB_DB_FILE: /metabase-data/metabase.db
+      MB_ANON_TRACKING_ENABLED: "false"
+      MB_CHECK_FOR_UPDATES: "false"
+    volumes: [metabase-data:/metabase-data]
+    ports: ["${METABASE_PORT:-3003}:3000"]
+    depends_on:
+      metabase-mongo-user: {condition: service_completed_successfully}
+
 volumes:
   proxy-certs:
   dkim-keys:
@@ -233,3 +291,5 @@ volumes:
   redis-data:
   prometheus-data:
   grafana-data:
+  umami-db-data:
+  metabase-data:
