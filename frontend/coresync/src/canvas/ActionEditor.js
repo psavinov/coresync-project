@@ -5,6 +5,7 @@ import Button from 'react-bootstrap/Button';
 import Alert from 'react-bootstrap/Alert';
 import Spinner from 'react-bootstrap/Spinner';
 import { useAuth } from "../context/AuthContext";
+import { useEntitlement } from "../context/useEntitlement";
 import { useGoogleLogin } from '@react-oauth/google';
 import WithGoogle, { googleClientId } from '../components/common/WithGoogle';
 import { Row, Col } from "react-bootstrap";
@@ -270,7 +271,9 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
     }
   };
 
-  const googleEnabled = !!googleClientId();
+  // I-07.07/12: the plan may not include calendar export; an existing action still shows its (read-only) switch.
+  const calendarAllowed = useEntitlement('actions.google_calendar') !== false;
+  const googleEnabled = !!googleClientId() && (calendarAllowed || !!action);
   const onGoogleToken = (token) => {
       setLoading(true);
       setAccessToken(token);

@@ -66,6 +66,16 @@ describe('ActionEditor', () => {
     expect(trigger).toHaveBeenCalledTimes(1);
   });
 
+  test('[I-07.12] no calendar option when the plan excludes it; unknown entitlements still show it', () => {
+    const off = { features: { 'actions.google_calendar': false } };
+    useAuth.mockReturnValue({ profile: { ...PROFILE, source: 'google' }, entitlements: off });
+    const { unmount } = renderEditor();
+    expect(screen.queryByLabelText('Add to my Google Calendar')).toBeNull();
+    unmount();
+    renderEditor({ action: { ...ACTION, google: true } });               // an existing action keeps its read-only switch
+    expect(screen.getByLabelText('Add to my Google Calendar')).toBeDisabled();
+  });
+
   test('defaults the summary to the goal target text', () => {
     renderEditor();
     expect(screen.getByDisplayValue('once a month')).toBeInTheDocument();

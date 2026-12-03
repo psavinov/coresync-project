@@ -1,10 +1,10 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
-  loginAPICall, loginWithGoogleAPICall, mfaLoginAPICall, logoutAllAPICall, logoutAPICall, profileUpdateAPICall, refreshTokenAPICall,
+  getEntitlementsAPICall, loginAPICall, loginWithGoogleAPICall, mfaLoginAPICall, logoutAllAPICall, logoutAPICall, profileUpdateAPICall, refreshTokenAPICall,
   signupAPICall,
 } from '../util/api/user.api';
 import { clearOfflineData } from '../util/serviceWorker';
-import { setUnauthorizedHandler } from '../util/api/client';
+import { setEntitlementDeniedHandler, setUnauthorizedHandler } from '../util/api/client';
 import { setAnalyticsUser } from '../analytics/client';
 
 /**
@@ -72,8 +72,10 @@ const storage = {
 export const AuthProvider = ({ children }) => {
   const [session, setSessionState] = useState(null);
   const [initializing, setInitializing] = useState(storage.hasHint);
+  const [entitlements, setEntitlements] = useState(null);
   const refreshTimer = useRef(null);
   const profile = session?.profile || null;
+  const token = session?.offline ? null : profile?.token || null;
 
   const clearTimer = () => {
     if (refreshTimer.current) {
@@ -145,6 +147,28 @@ export const AuthProvider = ({ children }) => {
     setAnalyticsUser(profile?.analytics_consent ? profile.token : null);
   }, [profile]);
 
+  // I-07.12: what the plan includes, loaded after login and after every token refresh. `null` until known (and
+  // when signed out); a failed load keeps the previous copy. Only a mirror: the backend enforces.
+  const latestToken = useRef(null);
+  const refreshEntitlements = useCallback(() => {
+    const current = latestToken.current;
+    if (!current) return Promise.resolve(null);
+    return getEntitlementsAPICall(current)
+      ?.then((data) => {
+        if (latestToken.current === current && data && typeof data === 'object') setEntitlements(data);
+        return data;
+      }, () => null) ?? Promise.resolve(null);
+  }, []);
+
+  useEffect(() => {
+    latestToken.current = token;
+    if (token) refreshEntitlements();
+    else setEntitlements(null);
+  }, [token, refreshEntitlements]);
+
+  // A 403 "not on your plan" means our copy is stale (e.g. a downgrade): reload it.
+  useEffect(() => setEntitlementDeniedHandler(() => { refreshEntitlements(); }), [refreshEntitlements]);
+
   // Any 401 from an authenticated API call ends the session.
   useEffect(() => setUnauthorizedHandler(clearSession), [clearSession]);
 
@@ -213,7 +237,9 @@ export const AuthProvider = ({ children }) => {
 
   const contextValue = useMemo(() => ({
     profile, initializing, setProfile, login, logout, updateProfile, signup, loginWithGoogle, refresh, completeMfaLogin,
-  }), [profile, initializing, setProfile, login, logout, updateProfile, signup, loginWithGoogle, refresh, completeMfaLogin]);
+    entitlements, refreshEntitlements,
+  }), [profile, initializing, setProfile, login, logout, updateProfile, signup, loginWithGoogle, refresh, completeMfaLogin,
+    entitlements, refreshEntitlements]);
 
   return (
     <AuthContext.Provider value={contextValue}>
@@ -223,3 +249,4 @@ export const AuthProvider = ({ children }) => {
 };
 
 export const useAuth = () => useContext(AuthContext);
+

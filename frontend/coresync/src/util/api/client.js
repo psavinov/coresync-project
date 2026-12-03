@@ -50,6 +50,20 @@ export function setUnauthorizedHandler(handler) {
   };
 }
 
+// I-07.12: a 403 FEATURE_NOT_AVAILABLE / LIMIT_REACHED means the UI's copy of the entitlements may be stale.
+export const ENTITLEMENT_CODES = new Set(['FEATURE_NOT_AVAILABLE', 'LIMIT_REACHED']);
+let entitlementDeniedHandler = null;
+
+/** Register a callback invoked when an authenticated request is refused by plan. Returns an unregister fn. */
+export function setEntitlementDeniedHandler(handler) {
+  entitlementDeniedHandler = handler;
+  return () => {
+    if (entitlementDeniedHandler === handler) {
+      entitlementDeniedHandler = null;
+    }
+  };
+}
+
 export function apiUrl(path) {
   // Unset -> same origin (e.g. API behind the same reverse proxy).
   return `${import.meta.env.REACT_APP_CORESYNC_SERVER || ''}${path}`;
@@ -94,6 +108,9 @@ export async function request(method, path, { token, body, authorization, blob =
     const status = response.status || 0;
     if (status === 401 && token && unauthorizedHandler && !KEEP_SESSION_CODES.has(data?.code)) {
       unauthorizedHandler();
+    }
+    if (status === 403 && token && entitlementDeniedHandler && ENTITLEMENT_CODES.has(data?.code)) {
+      entitlementDeniedHandler(data.code);
     }
     const requestId = data?.request_id || response.headers?.get?.('X-Request-ID') || null;
     // I-01.11: translated by `code`, falling back to the server message.

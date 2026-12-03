@@ -138,3 +138,8 @@ export function regenerateRecoveryCodesAPICall(id, token, successCallback, error
 export function disableMfaAPICall(id, token, successCallback, errorCallback) {
   return withCallbacks(request('DELETE', `/users/${id}/mfa`, { token }), successCallback, errorCallback);
 }
+
+/** What the user's plan includes (I-07.12): `{features: {key: bool | number | null}, roles, plan, plan_name}`. */
+export function getEntitlementsAPICall(token, successCallback, errorCallback) {
+  return withCallbacks(request('GET', '/me/entitlements', { token }), successCallback, errorCallback);
+}
