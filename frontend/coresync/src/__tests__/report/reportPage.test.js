@@ -330,6 +330,14 @@ describe('ReportPage (I-02.09)', () => {
     expect(reasonText((k, p) => p.defaultValue || k, { code: 'NEW_CODE', params: {} })).toBe('NEW_CODE');
   });
 
+  test('[I-07.14] compare is hidden when the plan excludes it', async () => {
+    useAuth.mockReturnValue({ profile: PROFILE, entitlements: { features: { 'reports.compare': false } } });
+    renderPage({ snapshots: [{ id: 'r1' }, { id: 'r2' }] });
+    expect(screen.getByRole('region', { name: 'Summary' })).toBeInTheDocument();
+    expect(screen.queryByText('Compare reports')).not.toBeInTheDocument();
+    expect(reportApi.compareReportsAPICall).not.toHaveBeenCalled();
+  });
+
   test('checklist helpers', () => {
     expect(checklistRows(PROBLEMS, GOALS).map((r) => r.code)).toEqual(['GOALS_OVERDUE', 'GOALS_DUE_SOON', 'GOALS_WITHOUT_TARGETS', 'GOALS_NO_ACTIONS', 'GOALS_STALE']);
     expect(withoutEntity(PROBLEMS, null, 'g3').map((i) => i.code)).not.toContain('GOALS_STALE');

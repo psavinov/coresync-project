@@ -147,6 +147,13 @@ describe('suggested actions on the targets ladder (I-03.13)', () => {
     expect(screen.getByTestId('count')).toHaveTextContent('0');
   });
 
+  test('[I-07.14] not on the plan: no request and nothing extra on the ladder', () => {
+    useAuth.mockReturnValue({ profile: PROFILE, entitlements: { features: { 'suggestions.actions': false } } });
+    renderDetail();
+    expect(suggestionsApi.getActionSuggestionsAPICall).not.toHaveBeenCalled();
+    expect(screen.queryByRole('button', { name: /Suggested actions/ })).not.toBeInTheDocument();
+  });
+
   test('no ideas: nothing extra on the ladder', () => {
     suggestionsApi.getActionSuggestionsAPICall.mockImplementation((u, g, o, t, ok) => ok([]));
     renderDetail();

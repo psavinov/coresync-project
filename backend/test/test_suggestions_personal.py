@@ -7,6 +7,13 @@ from conftest import auth
 from suggestions import repository
 from suggestions.importer import run_import
 from suggestions.personal import map_custom_value, words
+from conftest import default_role
+
+
+@pytest.fixture(autouse=True)
+def paid_plan(db):
+    """These tests cover the feature itself; the plan gate (I-07.14) is tested in test_rbac_wiring.py."""
+    default_role(db, "premium")
 
 
 def goal(gid, title, values, mid=None, **extra):

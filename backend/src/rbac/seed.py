@@ -27,7 +27,7 @@ def _off(*keys):
     return {key: {"enabled": False} for key in keys}
 
 
-def _tier(values_max, snapshots, age_days, requests, invites, contacts, *, paid, ai):
+def _tier(values_max, snapshots, age_days, requests, invites, contacts, *, paid, ai, goals_shown=UNLIMITED):
     features = {
         **_on("reports.enabled", "suggestions.values", "suggestions.goals", "social.enabled",
               "actions.google_calendar"),
@@ -40,6 +40,7 @@ def _tier(values_max, snapshots, age_days, requests, invites, contacts, *, paid,
         "reports.history.max_snapshots": {"limit": snapshots},
         "reports.history.max_age_days": {"limit": age_days},
         "suggestions.requests_per_day": {"limit": requests},
+        "suggestions.goals_shown": {"limit": goals_shown},
         "social.invites_per_week": {"limit": invites},
         "social.max_contacts": {"limit": contacts},
     })
@@ -51,7 +52,7 @@ ROLE_MATRIX = {
     "free": {
         "name": "Free", "description": "Everyone without a paid plan (the default role).",
         "assignable_by_billing": False,
-        "features": _tier(10, 4, 30, 50, 1, 3, paid=False, ai=False),
+        "features": _tier(10, 4, 30, 50, 1, 3, paid=False, ai=False, goals_shown=5),
     },
     "advanced": {
         "name": "Advanced", "description": "Paid tier ($0.99).", "assignable_by_billing": True,

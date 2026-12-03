@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { addHours, addWeeks, addMinutes, setMinutes, setSeconds, setMilliseconds } from 'date-fns';
 import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
+import { useEntitlement } from '../context/useEntitlement';
 import { useToast } from '../components/feedback/FeedbackProvider';
 import { activeLanguage } from '../i18n';
 import { toApiDateTime } from '../util/dates';
@@ -57,14 +58,15 @@ export function useActionSuggestions(goalId) {
   const [items, setItems] = useState(null);
   const userId = profile?._id;
   const token = profile?.token;
+  const allowed = useEntitlement('suggestions.actions') !== false;   // I-07.14: paid tiers; no request otherwise
   useEffect(() => {
-    if (!userId || !goalId || String(goalId).startsWith('pending-')) { setItems([]); return undefined; }
+    if (!allowed || !userId || !goalId || String(goalId).startsWith('pending-')) { setItems([]); return undefined; }
     let alive = true;
     getActionSuggestionsAPICall(userId, goalId, { lang: activeLanguage(), limit: PER_LEVEL * 3 }, token,
       (list) => { if (alive) setItems(Array.isArray(list) ? list : []); },
       () => { if (alive) setItems([]); });
     return () => { alive = false; };
-  }, [userId, token, goalId]);
+  }, [allowed, userId, token, goalId]);
   return [items, setItems];
 }
 

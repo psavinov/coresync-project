@@ -6,6 +6,13 @@ from freezegun import freeze_time
 
 from report import weekly
 from util.pubsub import InProcessPubSub, set_pubsub
+from conftest import default_role
+
+
+@pytest.fixture(autouse=True)
+def paid_plan(db):
+    """These tests cover the feature itself; the plan gate (I-07.14) is tested in test_rbac_wiring.py."""
+    default_role(db, "premium")
 
 
 @pytest.fixture

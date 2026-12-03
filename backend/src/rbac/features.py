@@ -26,6 +26,7 @@ FEATURES = {
     # suggestions (plan 3)
     "suggestions.values":             {"type": "bool",  "default": True},
     "suggestions.goals":              {"type": "bool",  "default": True},
+    "suggestions.goals_shown":        {"type": "limit", "default": 5},      # goal ideas per request (I-07.14)
     "suggestions.actions":            {"type": "bool",  "default": False},
     "suggestions.requests_per_day":   {"type": "limit", "default": 50, "period": "day"},
     "suggestions.ai":                 {"type": "bool",  "default": False},

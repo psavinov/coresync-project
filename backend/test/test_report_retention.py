@@ -5,6 +5,7 @@ import datetime as dt
 import pytest
 from freezegun import freeze_time
 
+from conftest import default_role
 from helpers import body
 from jobs.scheduler import PERIODIC_JOBS
 from rbac.assignments import grant, revoke
@@ -93,6 +94,8 @@ def test_hidden_snapshots_are_invisible_in_the_api(client, db, user, headers):
     listed = body(client.get("/users/u1/reports?limit=50", headers=headers))
     assert [s["id"] for s in listed] == ["r0", "r1", "r2", "r3"]
     assert client.get("/users/u1/reports/r5", headers=headers).status_code == 404
+    default_role(db, "premium")                                           # compare is a paid feature
+    db.reports.update_one({"_id": "r5"}, {"$set": {"hidden_at": NOW}})        # premium would un-hide on the next run
     assert client.get("/users/u1/reports/compare?a=r0&b=r5", headers=headers).status_code == 404
 
 

@@ -2,11 +2,13 @@
 (I-03.08), action ideas (I-03.09) and the events that rank them (I-03.10)."""
 import json
 
-from flask import Blueprint, request
+from flask import Blueprint, g, request
 
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from db.connection import get_db
+from rbac.decorators import requires_feature, uses_quota
+from rbac.service import entitlements
 from suggestions import events as suggestion_events, personal, repository
 from suggestions.models import CATEGORIES
 from util.archive import ACTIVE
@@ -68,6 +70,8 @@ def _limit(default, maximum=50):
 @bp.route("/api/v1/users/<user_id>/suggestions/goals", methods=["GET"])
 @returns_json
 @token_required
+@requires_feature("suggestions.goals")                 # I-07.14
+@uses_quota("suggestions.requests_per_day")
 def goal_suggestions(user_id):
     """Ready-made goal ideas for one of the user's values (I-03.08), action ideas (I-03.09) and the events that rank them (I-03.10)."""
     value_id = request.args.get("value_id")
@@ -80,7 +84,9 @@ def goal_suggestions(user_id):
     if horizon not in (None, "ongoing", "1y", "3m"):
         return error(400, "horizon must be one of: ongoing, 1y, 3m.", code="BAD_REQUEST")
     lang = _lang()
-    result = personal.goal_suggestions(get_db(), user_id, value, lang, _limit(10), horizon=horizon)
+    shown = entitlements(g.current_user["_id"]).limit("suggestions.goals_shown")   # free: 5 ideas (§7.8)
+    limit = _limit(10) if shown is None else min(_limit(10), shown)
+    result = personal.goal_suggestions(get_db(), user_id, value, lang, limit, horizon=horizon)
     return json.dumps({"lang": lang, **result}, ensure_ascii=False)
 
 
@@ -88,6 +94,8 @@ def goal_suggestions(user_id):
 @bp.route("/api/v1/users/<user_id>/suggestions/actions", methods=["GET"])
 @returns_json
 @token_required
+@requires_feature("suggestions.actions")               # I-07.14: paid tiers
+@uses_quota("suggestions.requests_per_day")
 def action_suggestions(user_id):
     """Concrete actions for one of the user's goals, the requested target level first (I-03.09)."""
     goal_id = request.args.get("goal_id")

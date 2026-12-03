@@ -112,6 +112,13 @@ def insert_user(db, user_id="u1", email="user@example.com", password="secret123"
     return doc
 
 
+def default_role(db, role):
+    """Every user implicitly holds `role` (I-07.14): for tests of paid features that aren't about the gate."""
+    from rbac.service import bump_global_version
+    db.rbac_settings.update_one({"_id": "global"}, {"$set": {"default_role": role}})
+    bump_global_version(db)
+
+
 def make_admin(db, user_id="admin", email="admin@example.com"):
     """A verified user holding the `admin` role (I-07.09); returns auth headers with a fresh login."""
     from rbac.assignments import grant

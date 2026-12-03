@@ -5,6 +5,7 @@ import Alert from 'react-bootstrap/Alert';
 import Spinner from 'react-bootstrap/Spinner';
 import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
+import { useEntitlement } from '../context/useEntitlement';
 import { useToast } from '../components/feedback/FeedbackProvider';
 import {
   dismissInsightAPICall, getReportV2APICall, listReportSnapshotsAPICall, restoreInsightAPICall,
@@ -138,6 +139,7 @@ function NextSteps({ insights, onHide }) {
 const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoal }) {
   const { t } = useTranslation('report');
   const { profile } = useAuth();
+  const canCompare = useEntitlement('reports.compare') !== false;   // I-07.14: paid tiers
   const toast = useToast();
   const userId = profile?._id;
   const tokenRef = useRef(profile?.token);
@@ -240,7 +242,7 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
           focus={(report.insights?.problems || []).find((item) => item.code === 'FOCUS')} />
         <WinsSection wins={report.insights?.wins || []} goals={goals} streak={streak} />
       </div>
-      <CompareSection goals={goals} />
+      {canCompare && <CompareSection goals={goals} />}
       <HowCalculated report={report} values={values} />
     </div>
   );

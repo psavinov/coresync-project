@@ -12,6 +12,7 @@ from report import engine, insights as report_insights
 from report import store as report_store
 from report.retention import VISIBLE
 from util.rate_limit import rate_limit
+from rbac.decorators import require_enabled, requires_feature
 from util import insight_dismissals
 from util.http import error
 from util.time_util import utcnow
@@ -24,6 +25,7 @@ bp = Blueprint("report", __name__)
 @bp.route("/users/<user_id>/report", methods=["GET"])
 @returns_json
 @token_required
+@requires_feature("reports.enabled")                  # I-07.14
 def generate_report(user_id):
     """The v2 report (I-02.08); the legacy `?v=1` payload went with the old report dialog (I-02.25)."""
     return report_v2(user_id)
@@ -92,6 +94,7 @@ DAY_SECONDS = 86400
 @rate_limit(SNAPSHOTS_PER_DAY, DAY_SECONDS, "report_snapshot")
 @returns_json
 @token_required
+@requires_feature("reports.enabled")
 def create_report_snapshot(user_id):
     """A manual snapshot, or `{"trigger": "review", "focus_goal_ids": [...]}` when the weekly review is finished
     (I-02.22): up to 3 of the user's own open goals picked as next week's focus are stored with it."""
@@ -144,6 +147,7 @@ def _pair(user_id, a_id, b_id):
 @bp.route("/users/<user_id>/reports/compare", methods=["GET"])
 @returns_json
 @token_required
+@requires_feature("reports.compare")                  # I-07.14: paid tiers
 def compare_report_snapshots(user_id):
     """I-02.19: diff of two snapshots (older first, whatever the order of `a` and `b`)."""
     from report.compare import diff
@@ -161,6 +165,7 @@ def explain_score_change(user_id):
     from report.compare import explain
     from util.change_log import COLLECTION as CHANGES
     if request.args.get("a") and request.args.get("b"):
+        require_enabled("reports.compare")               # an arbitrary pair is a comparison (I-07.14)
         pair = _pair(user_id, request.args["a"], request.args["b"])
     else:
         latest = list(get_db().reports.find({"user_id": user_id, **VISIBLE}).sort("created_at", -1).limit(2))

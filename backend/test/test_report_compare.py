@@ -5,6 +5,14 @@ from freezegun import freeze_time
 
 from helpers import action_doc, body, goal_doc, value_doc
 from report import store
+import pytest
+from conftest import default_role
+
+
+@pytest.fixture(autouse=True)
+def paid_plan(db):
+    """These tests cover the feature itself; the plan gate (I-07.14) is tested in test_rbac_wiring.py."""
+    default_role(db, "premium")
 
 
 def seed(db):

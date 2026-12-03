@@ -11,6 +11,7 @@ snapshot's `report.ready` notification comes from the producer in report/store.p
 import datetime as dt
 
 from jobs.schedules import next_weekly_run, remove_schedule, upsert_schedule
+from rbac.service import compute
 from report import store
 from util.reminder_schedule import user_timezone
 from util.time_util import UTC, utcnow
@@ -56,6 +57,8 @@ def create_weekly(db, user_id, run_at, now=None):
     user = db.users.find_one({"_id": user_id})
     if user is None or not wants_weekly(user):
         return "opted_out"
+    if not compute(db, user_id, now)[0].enabled("reports.auto_weekly"):
+        return "not_in_plan"                            # I-07.14: the schedule stays, so an upgrade just works
     if not is_active(db, user_id, now):
         return "inactive"
     local_day = run_at.replace(tzinfo=UTC).astimezone(user_timezone(user)).date()

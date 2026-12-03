@@ -8,6 +8,13 @@ from suggestions import events, repository
 from suggestions.importer import run_import
 from suggestions.ranking import rank
 from test_suggestions_personal import RAW, add_goal, add_value, ids, suggest, suggest_actions
+from conftest import default_role
+
+
+@pytest.fixture(autouse=True)
+def paid_plan(db):
+    """These tests cover the feature itself; the plan gate (I-07.14) is tested in test_rbac_wiring.py."""
+    default_role(db, "premium")
 
 
 @pytest.fixture
