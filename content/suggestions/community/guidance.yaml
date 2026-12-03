@@ -1,5 +1,5 @@
 # Value template: Guidance (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: guidance
   category: community
@@ -29,4 +29,750 @@ value:
       - consejo
       - apoyo
       - guía
-goals: []
+goals:
+- id: guidance.find-mentor
+  value_keys:
+  - guidance
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Find a mentor to guide me
+      min: Know what I need guidance on
+      mid: First meeting
+      max: Regular mentoring
+    ru:
+      title: Найти наставника
+      min: Знать, в чём нужна помощь
+      mid: Первая встреча
+      max: Регулярное наставничество
+    es:
+      title: Encontrar un mentor que me guíe
+      min: Saber en qué necesito orientación
+      mid: Primera reunión
+      max: Mentoría regular
+  actions:
+  - id: guidance.find-mentor.needs
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write what you want guidance on
+      ru:
+        summary: Записать, в чём нужен совет
+      es:
+        summary: Escribir en qué quieres orientación
+  - id: guidance.find-mentor.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List people who could help
+      ru:
+        summary: Перечислить людей, которые могут помочь
+      es:
+        summary: Anotar personas que podrían ayudar
+  - id: guidance.find-mentor.ask
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask one for a short conversation
+      ru:
+        summary: Попросить одного о коротком разговоре
+      es:
+        summary: Pedir a una de ellas una charla breve
+  - id: guidance.find-mentor.prepare
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Prepare specific questions
+      ru:
+        summary: Подготовить конкретные вопросы
+      es:
+        summary: Preparar preguntas concretas
+  - id: guidance.find-mentor.regular
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Meet monthly and report back on advice you used
+      ru:
+        summary: Встречаться ежемесячно и рассказывать о применённых советах
+      es:
+        summary: Reuniros cada mes y contar qué consejos aplicaste
+- id: guidance.mentor-others
+  value_keys:
+  - guidance
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Mentor someone at work
+      min: Offer to mentor
+      mid: Meet regularly
+      max: See them grow
+    ru:
+      title: Наставлять кого-то на работе
+      min: Предложить наставничество
+      mid: Встречаться регулярно
+      max: Увидеть их рост
+    es:
+      title: Ser mentor de alguien en el trabajo
+      min: Ofrecerme como mentor
+      mid: Reunirnos con regularidad
+      max: Verle crecer
+  actions:
+  - id: guidance.mentor-others.offer
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Offer to mentor a junior colleague
+      ru:
+        summary: Предложить наставничество младшему коллеге
+      es:
+        summary: Ofrecerte como mentor a un compañero júnior
+  - id: guidance.mentor-others.goals
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Agree their goals together
+      ru:
+        summary: Вместе определить их цели
+      es:
+        summary: Acordar juntos sus objetivos
+  - id: guidance.mentor-others.meet
+    target_level: mid
+    repeat_rule: bi-weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Meet every two weeks
+      ru:
+        summary: Встречаться раз в две недели
+      es:
+        summary: Reuniros cada dos semanas
+  - id: guidance.mentor-others.listen
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask questions before giving advice
+      ru:
+        summary: Задавать вопросы, прежде чем советовать
+      es:
+        summary: Hacer preguntas antes de aconsejar
+  - id: guidance.mentor-others.review
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Review their progress after six months
+      ru:
+        summary: Подвести итоги их прогресса через полгода
+      es:
+        summary: Revisar sus avances a los seis meses
+- id: guidance.coaching-skills
+  value_keys:
+  - guidance
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn coaching skills
+      min: Learn open questions
+      mid: A coaching course
+      max: Coach others regularly
+    ru:
+      title: Освоить навыки коучинга
+      min: Научиться задавать открытые вопросы
+      mid: Курс по коучингу
+      max: Регулярно коучить других
+    es:
+      title: Aprender habilidades de coaching
+      min: Aprender a hacer preguntas abiertas
+      mid: Un curso de coaching
+      max: Hacer coaching a otros con regularidad
+  actions:
+  - id: guidance.coaching-skills.questions
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn the difference between open and closed questions
+      ru:
+        summary: Понять разницу между открытыми и закрытыми вопросами
+      es:
+        summary: Aprender la diferencia entre preguntas abiertas y cerradas
+  - id: guidance.coaching-skills.model
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn a simple coaching model
+      ru:
+        summary: Изучить простую модель коучинга
+      es:
+        summary: Aprender un modelo sencillo de coaching
+  - id: guidance.coaching-skills.course
+    target_level: mid
+    i18n:
+      en:
+        summary: Take an introductory coaching course
+      ru:
+        summary: Пройти вводный курс по коучингу
+      es:
+        summary: Hacer un curso introductorio de coaching
+  - id: guidance.coaching-skills.practice
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Practise with a friend
+      ru:
+        summary: Попрактиковаться с другом
+      es:
+        summary: Practicar con un amigo
+  - id: guidance.coaching-skills.regular
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Coach a colleague each month
+      ru:
+        summary: Каждый месяц коучить коллегу
+      es:
+        summary: Hacer coaching a un compañero cada mes
+- id: guidance.seek-advice
+  value_keys:
+  - guidance
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Ask for advice before big decisions
+      min: Identify trusted advisers
+      mid: Consult before deciding
+      max: A personal board of advisers
+    ru:
+      title: Советоваться перед важными решениями
+      min: Определить надёжных советчиков
+      mid: Советоваться перед решением
+      max: Личный совет консультантов
+    es:
+      title: Pedir consejo antes de decisiones importantes
+      min: Identificar consejeros de confianza
+      mid: Consultar antes de decidir
+      max: Un consejo asesor personal
+  actions:
+  - id: guidance.seek-advice.list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List three people whose judgement you trust
+      ru:
+        summary: Перечислить трёх людей, чьему суждению доверяете
+      es:
+        summary: Anotar tres personas en cuyo criterio confías
+  - id: guidance.seek-advice.professional
+    target_level: min
+    i18n:
+      en:
+        summary: 'Know when to ask a professional: doctor, lawyer, adviser'
+      ru:
+        summary: 'Понимать, когда нужен специалист: врач, юрист, консультант'
+      es:
+        summary: 'Saber cuándo consultar a un profesional: médico, abogado, asesor'
+  - id: guidance.seek-advice.consult
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask one for advice on your next big decision
+      ru:
+        summary: Попросить одного совета по следующему важному решению
+      es:
+        summary: Pedir consejo a una de ellas en tu próxima gran decisión
+  - id: guidance.seek-advice.thank
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell them what you decided and thank them
+      ru:
+        summary: Рассказать о решении и поблагодарить
+      es:
+        summary: Contarle qué decidiste y agradecérselo
+  - id: guidance.seek-advice.board
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Meet your advisers once a year
+      ru:
+        summary: Встречаться со своими советчиками раз в год
+      es:
+        summary: Reunirte con tus consejeros una vez al año
+- id: guidance.guide-children
+  value_keys:
+  - guidance
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Guide my children with patience
+      min: Explain rules calmly
+      mid: Let them make small choices
+      max: Talk through big decisions together
+    ru:
+      title: Терпеливо направлять своих детей
+      min: Спокойно объяснять правила
+      mid: Давать им делать маленькие выборы
+      max: Вместе обсуждать важные решения
+    es:
+      title: Guiar a mis hijos con paciencia
+      min: Explicar las normas con calma
+      mid: Dejarles tomar pequeñas decisiones
+      max: Hablar juntos de las decisiones importantes
+  actions:
+  - id: guidance.guide-children.explain
+    target_level: min
+    i18n:
+      en:
+        summary: Explain the reason behind a rule
+      ru:
+        summary: Объяснять причину правила
+      es:
+        summary: Explicar el motivo de una norma
+  - id: guidance.guide-children.calm
+    target_level: min
+    i18n:
+      en:
+        summary: Lower your voice when they're upset
+      ru:
+        summary: Говорить тише, когда они расстроены
+      es:
+        summary: Bajar la voz cuando están alterados
+  - id: guidance.guide-children.choices
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Offer two acceptable choices
+      ru:
+        summary: Предлагать два приемлемых варианта
+      es:
+        summary: Ofrecer dos opciones aceptables
+  - id: guidance.guide-children.mistakes
+    target_level: mid
+    i18n:
+      en:
+        summary: Let them learn from small mistakes
+      ru:
+        summary: Давать им учиться на мелких ошибках
+      es:
+        summary: Dejarles aprender de pequeños errores
+  - id: guidance.guide-children.talk
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk through a big decision with them
+      ru:
+        summary: Обсудить с ними важное решение
+      es:
+        summary: Hablar con ellos de una decisión importante
+- id: guidance.career-guidance
+  value_keys:
+  - guidance
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Get guidance on my career direction
+      min: Reflect on what I want
+      mid: Speak to a career adviser
+      max: A clear next step
+    ru:
+      title: Получить совет о направлении карьеры
+      min: Подумать, чего хочу
+      mid: Поговорить с карьерным консультантом
+      max: Ясный следующий шаг
+    es:
+      title: Recibir orientación sobre mi rumbo profesional
+      min: Reflexionar sobre lo que quiero
+      mid: Hablar con un orientador profesional
+      max: Un siguiente paso claro
+  actions:
+  - id: guidance.career-guidance.reflect
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write what you enjoy and what drains you at work
+      ru:
+        summary: Записать, что нравится и что изматывает на работе
+      es:
+        summary: Escribir qué disfrutas y qué te agota en el trabajo
+  - id: guidance.career-guidance.assessment
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a free career interest assessment
+      ru:
+        summary: Пройти бесплатный тест профессиональных интересов
+      es:
+        summary: Hacer un test gratuito de intereses profesionales
+  - id: guidance.career-guidance.adviser
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Book a session with a career adviser
+      ru:
+        summary: Записаться к карьерному консультанту
+      es:
+        summary: Pedir una sesión con un orientador profesional
+  - id: guidance.career-guidance.informational
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk to two people in roles you're curious about
+      ru:
+        summary: Поговорить с двумя людьми на интересующих должностях
+      es:
+        summary: Hablar con dos personas en puestos que te interesen
+  - id: guidance.career-guidance.step
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Decide on one concrete next step
+      ru:
+        summary: Определить один конкретный следующий шаг
+      es:
+        summary: Decidir un siguiente paso concreto
+- id: guidance.write-guides
+  value_keys:
+  - guidance
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Write guides that help others
+      min: One how-to
+      mid: A guide for newcomers
+      max: Kept up to date
+    ru:
+      title: Писать руководства, которые помогают другим
+      min: Одна инструкция
+      mid: Руководство для новичков
+      max: Поддерживается в актуальном виде
+    es:
+      title: Escribir guías que ayuden a otros
+      min: Una guía práctica
+      mid: Una guía para recién llegados
+      max: Mantenida al día
+  actions:
+  - id: guidance.write-guides.how-to
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write a how-to for a task people often ask about
+      ru:
+        summary: Написать инструкцию для частого вопроса
+      es:
+        summary: Escribir una guía para una tarea por la que suelen preguntar
+  - id: guidance.write-guides.test
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask someone to follow it and give feedback
+      ru:
+        summary: Попросить кого-то пройти по ней и дать отзыв
+      es:
+        summary: Pedir a alguien que la siga y opine
+  - id: guidance.write-guides.newcomer
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Write a welcome guide for newcomers
+      ru:
+        summary: Написать приветственное руководство для новичков
+      es:
+        summary: Escribir una guía de bienvenida para recién llegados
+  - id: guidance.write-guides.share
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share it where people will find it
+      ru:
+        summary: Разместить там, где его найдут
+      es:
+        summary: Compartirla donde la gente la encuentre
+  - id: guidance.write-guides.update
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review and update it monthly
+      ru:
+        summary: Пересматривать и обновлять ежемесячно
+      es:
+        summary: Revisarla y actualizarla cada mes
+- id: guidance.spiritual-guidance
+  value_keys:
+  - guidance
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - health
+  i18n:
+    en:
+      title: Seek wisdom from trusted sources
+      min: Read wisdom literature
+      mid: Talk with a wise elder
+      max: A regular reflective practice
+    ru:
+      title: Искать мудрость в надёжных источниках
+      min: Читать книги мудрости
+      mid: Поговорить с мудрым старшим
+      max: Регулярная практика размышлений
+    es:
+      title: Buscar sabiduría en fuentes de confianza
+      min: Leer literatura sapiencial
+      mid: Hablar con una persona mayor sabia
+      max: Una práctica reflexiva regular
+  actions:
+  - id: guidance.spiritual-guidance.read
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read a passage of wisdom literature each week
+      ru:
+        summary: Читать отрывок мудрой литературы каждую неделю
+      es:
+        summary: Leer un pasaje de literatura sapiencial cada semana
+  - id: guidance.spiritual-guidance.journal
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note one idea to apply
+      ru:
+        summary: Записать одну идею для применения
+      es:
+        summary: Anotar una idea para aplicar
+  - id: guidance.spiritual-guidance.elder
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Ask a wise elder about a question you face
+      ru:
+        summary: Спросить мудрого старшего о волнующем вопросе
+      es:
+        summary: Preguntar a una persona mayor sabia por una cuestión que te ocupa
+  - id: guidance.spiritual-guidance.group
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join a reflection or study group
+      ru:
+        summary: Вступить в группу размышлений или изучения
+      es:
+        summary: Unirte a un grupo de reflexión o estudio
+  - id: guidance.spiritual-guidance.practice
+    target_level: max
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Keep a daily reflective practice
+      ru:
+        summary: Ежедневно практиковать размышление
+      es:
+        summary: Mantener una práctica reflexiva diaria
+- id: guidance.peer-support
+  value_keys:
+  - guidance
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Guide and be guided by peers
+      min: Share one lesson a month
+      mid: A peer-support group
+      max: Facilitate the group
+    ru:
+      title: Помогать советом коллегам и получать их советы
+      min: Делиться одним уроком в месяц
+      mid: Группа взаимной поддержки
+      max: Вести группу
+    es:
+      title: Guiar y dejarme guiar por mis iguales
+      min: Compartir una lección al mes
+      mid: Un grupo de apoyo entre iguales
+      max: Dinamizar el grupo
+  actions:
+  - id: guidance.peer-support.share
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share a lesson you learned with peers
+      ru:
+        summary: Поделиться уроком с коллегами
+      es:
+        summary: Compartir con tus iguales una lección aprendida
+  - id: guidance.peer-support.ask
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask peers how they handled a similar problem
+      ru:
+        summary: Спросить коллег, как они справились с похожей задачей
+      es:
+        summary: Preguntar a tus iguales cómo resolvieron un problema parecido
+  - id: guidance.peer-support.group
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join or form a peer-support group
+      ru:
+        summary: Вступить в группу взаимной поддержки или создать её
+      es:
+        summary: Unirte a un grupo de apoyo entre iguales o formarlo
+  - id: guidance.peer-support.listen
+    target_level: mid
+    i18n:
+      en:
+        summary: Listen fully when others share
+      ru:
+        summary: Внимательно слушать, когда делятся другие
+      es:
+        summary: Escuchar con atención cuando otros comparten
+  - id: guidance.peer-support.facilitate
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Facilitate a session
+      ru:
+        summary: Провести встречу
+      es:
+        summary: Dinamizar una sesión
+- id: guidance.give-directions
+  value_keys:
+  - guidance
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Help newcomers find their way
+      min: Welcome a newcomer
+      mid: Show them around
+      max: A buddy for a month
+    ru:
+      title: Помогать новичкам освоиться
+      min: Поприветствовать новичка
+      mid: Показать им всё
+      max: Быть напарником месяц
+    es:
+      title: Ayudar a los recién llegados a orientarse
+      min: Dar la bienvenida a alguien nuevo
+      mid: Enseñarles el lugar
+      max: Ser su compañero de referencia un mes
+  actions:
+  - id: guidance.give-directions.welcome
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Welcome a newcomer at work or in your area
+      ru:
+        summary: Поприветствовать новичка на работе или в районе
+      es:
+        summary: Dar la bienvenida a alguien nuevo en el trabajo o el barrio
+  - id: guidance.give-directions.tips
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share your top local tips
+      ru:
+        summary: Поделиться лучшими местными советами
+      es:
+        summary: Compartir tus mejores consejos locales
+  - id: guidance.give-directions.tour
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Show them around
+      ru:
+        summary: Показать им окрестности
+      es:
+        summary: Enseñarles la zona
+  - id: guidance.give-directions.intro
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Introduce them to a few people
+      ru:
+        summary: Познакомить их с несколькими людьми
+      es:
+        summary: Presentarles a algunas personas
+  - id: guidance.give-directions.buddy
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Check in weekly for their first month
+      ru:
+        summary: Узнавать, как дела, каждую неделю в первый месяц
+      es:
+        summary: Preguntar cómo están cada semana durante su primer mes

@@ -1,5 +1,5 @@
 # Value template: Service (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: service
   category: community
@@ -30,4 +30,741 @@ value:
       - apoyo
       - aportación
       - cuidado
-goals: []
+goals:
+- id: service.serve-community
+  value_keys:
+  - service
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Serve my community regularly
+      min: Try one service activity
+      mid: Serve monthly
+      max: A regular service role
+    ru:
+      title: Регулярно служить своему сообществу
+      min: Попробовать одно общественное дело
+      mid: Служить ежемесячно
+      max: Постоянная роль в служении
+    es:
+      title: Servir a mi comunidad con regularidad
+      min: Probar una actividad de servicio
+      mid: Servir cada mes
+      max: Un papel de servicio habitual
+  actions:
+  - id: service.serve-community.options
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List local services that need volunteers
+      ru:
+        summary: Перечислить местные службы, которым нужны волонтёры
+      es:
+        summary: Anotar servicios locales que necesiten voluntarios
+  - id: service.serve-community.try
+    target_level: min
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Try one session
+      ru:
+        summary: Попробовать одно занятие
+      es:
+        summary: Probar una sesión
+  - id: service.serve-community.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Serve once a month
+      ru:
+        summary: Служить раз в месяц
+      es:
+        summary: Servir una vez al mes
+  - id: service.serve-community.friend
+    target_level: mid
+    i18n:
+      en:
+        summary: Bring a friend along
+      ru:
+        summary: Взять с собой друга
+      es:
+        summary: Llevar a un amigo
+  - id: service.serve-community.role
+    target_level: max
+    i18n:
+      en:
+        summary: Take on a regular role
+      ru:
+        summary: Взять постоянную роль
+      es:
+        summary: Asumir un papel habitual
+- id: service.customer-service
+  value_keys:
+  - service
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Serve customers or clients with care
+      min: Greet every person warmly
+      mid: Solve problems on first contact
+      max: Customers return because of me
+    ru:
+      title: Заботливо обслуживать клиентов
+      min: Тепло приветствовать каждого
+      mid: Решать проблемы с первого обращения
+      max: Клиенты возвращаются из-за меня
+    es:
+      title: Atender a los clientes con cuidado
+      min: Saludar a cada persona con amabilidad
+      mid: Resolver los problemas en el primer contacto
+      max: Que los clientes vuelvan gracias a mí
+  actions:
+  - id: service.customer-service.greet
+    target_level: min
+    i18n:
+      en:
+        summary: Greet each person by name when you can
+      ru:
+        summary: По возможности приветствовать по имени
+      es:
+        summary: Saludar a cada persona por su nombre cuando puedas
+  - id: service.customer-service.listen
+    target_level: min
+    i18n:
+      en:
+        summary: Listen fully before replying
+      ru:
+        summary: Дослушивать до конца перед ответом
+      es:
+        summary: Escuchar del todo antes de responder
+  - id: service.customer-service.solve
+    target_level: mid
+    i18n:
+      en:
+        summary: Try to solve problems on first contact
+      ru:
+        summary: Стараться решать проблемы с первого обращения
+      es:
+        summary: Intentar resolver los problemas en el primer contacto
+  - id: service.customer-service.follow-up
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Follow up on unresolved issues
+      ru:
+        summary: Возвращаться к нерешённым вопросам
+      es:
+        summary: Hacer seguimiento de los temas pendientes
+  - id: service.customer-service.feedback
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask how you could serve them better
+      ru:
+        summary: Спросить, как обслуживать лучше
+      es:
+        summary: Preguntar cómo podrías atenderles mejor
+- id: service.servant-leadership
+  value_keys:
+  - service
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Lead by serving my team
+      min: Ask how I can help
+      mid: Remove blockers weekly
+      max: Team grows and thrives
+    ru:
+      title: Руководить, служа команде
+      min: Спрашивать, чем помочь
+      mid: Еженедельно убирать препятствия
+      max: Команда растёт и процветает
+    es:
+      title: Liderar sirviendo a mi equipo
+      min: Preguntar cómo puedo ayudar
+      mid: Quitar obstáculos cada semana
+      max: Un equipo que crece y prospera
+  actions:
+  - id: service.servant-leadership.ask
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Ask each teammate 'what can I do to help?'
+      ru:
+        summary: Спрашивать каждого коллегу «чем могу помочь?»
+      es:
+        summary: Preguntar a cada compañero «¿en qué puedo ayudarte?»
+  - id: service.servant-leadership.read
+    target_level: min
+    i18n:
+      en:
+        summary: Read about servant leadership
+      ru:
+        summary: Почитать о служащем лидерстве
+      es:
+        summary: Leer sobre el liderazgo de servicio
+  - id: service.servant-leadership.blockers
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Remove one blocker for the team
+      ru:
+        summary: Убрать одно препятствие для команды
+      es:
+        summary: Quitar un obstáculo al equipo
+  - id: service.servant-leadership.credit
+    target_level: mid
+    i18n:
+      en:
+        summary: Give the team credit for success
+      ru:
+        summary: Отдавать успех команде
+      es:
+        summary: Dar al equipo el mérito del éxito
+  - id: service.servant-leadership.growth
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help each person plan their growth
+      ru:
+        summary: Помочь каждому спланировать развитие
+      es:
+        summary: Ayudar a cada persona a planificar su desarrollo
+- id: service.help-elderly
+  value_keys:
+  - service
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Help older people nearby
+      min: Check on an older neighbour
+      mid: Help weekly
+      max: A befriending role
+    ru:
+      title: Помогать пожилым людям рядом
+      min: Навестить пожилого соседа
+      mid: Помогать еженедельно
+      max: Роль «друга» для одинокого пожилого человека
+    es:
+      title: Ayudar a las personas mayores cercanas
+      min: Preguntar por un vecino mayor
+      mid: Ayudar cada semana
+      max: Un papel de acompañamiento
+  actions:
+  - id: service.help-elderly.check
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Knock on an older neighbour's door to say hello
+      ru:
+        summary: Зайти к пожилому соседу поздороваться
+      es:
+        summary: Llamar a la puerta de un vecino mayor para saludar
+  - id: service.help-elderly.errands
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Offer to pick up shopping
+      ru:
+        summary: Предложить купить продукты
+      es:
+        summary: Ofrecerte a hacerle la compra
+  - id: service.help-elderly.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help with one task weekly
+      ru:
+        summary: Помогать с одним делом каждую неделю
+      es:
+        summary: Ayudarle con una tarea cada semana
+  - id: service.help-elderly.tech
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help with a phone or computer
+      ru:
+        summary: Помочь с телефоном или компьютером
+      es:
+        summary: Ayudarle con el móvil o el ordenador
+  - id: service.help-elderly.befriend
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join a befriending scheme
+      ru:
+        summary: Вступить в программу помощи одиноким пожилым
+      es:
+        summary: Unirte a un programa de acompañamiento a mayores
+- id: service.serve-food
+  value_keys:
+  - service
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Help feed people in need
+      min: Donate food
+      mid: Volunteer at a food bank
+      max: A regular shift
+    ru:
+      title: Помогать накормить нуждающихся
+      min: Пожертвовать продукты
+      mid: Помогать в продовольственном банке
+      max: Постоянная смена
+    es:
+      title: Ayudar a alimentar a quien lo necesita
+      min: Donar alimentos
+      mid: Hacer voluntariado en un banco de alimentos
+      max: Un turno habitual
+  actions:
+  - id: service.serve-food.donate
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Donate items your food bank needs
+      ru:
+        summary: Отдать продукты, нужные продовольственному банку
+      es:
+        summary: Donar lo que necesite tu banco de alimentos
+  - id: service.serve-food.list
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check their current needs list
+      ru:
+        summary: Проверить их текущий список нужд
+      es:
+        summary: Consultar su lista de necesidades actual
+  - id: service.serve-food.volunteer
+    target_level: mid
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Volunteer for a shift
+      ru:
+        summary: Отработать смену волонтёром
+      es:
+        summary: Hacer un turno de voluntariado
+  - id: service.serve-food.cook
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Cook for a community kitchen
+      ru:
+        summary: Готовить для общественной кухни
+      es:
+        summary: Cocinar para un comedor social
+  - id: service.serve-food.regular
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Take a regular shift
+      ru:
+        summary: Взять постоянную смену
+      es:
+        summary: Coger un turno habitual
+- id: service.service-at-home
+  value_keys:
+  - service
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Serve my family with care
+      min: One act of care daily
+      mid: Anticipate needs
+      max: A home that feels cared for
+    ru:
+      title: Заботливо служить своей семье
+      min: Один заботливый поступок в день
+      mid: Предугадывать потребности
+      max: Дом, где чувствуется забота
+    es:
+      title: Cuidar de mi familia con cariño
+      min: Un gesto de cuidado al día
+      mid: Anticiparme a las necesidades
+      max: Un hogar en el que se sienta el cuidado
+  actions:
+  - id: service.service-at-home.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do one caring thing for someone at home
+      ru:
+        summary: Сделать одно заботливое дело для домашних
+      es:
+        summary: Hacer algo de cuidado por alguien en casa
+  - id: service.service-at-home.breakfast
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Make breakfast or tea for someone
+      ru:
+        summary: Приготовить кому-то завтрак или чай
+      es:
+        summary: Preparar el desayuno o un té a alguien
+  - id: service.service-at-home.anticipate
+    target_level: mid
+    i18n:
+      en:
+        summary: Do a task before anyone asks
+      ru:
+        summary: Сделать дело до того, как попросят
+      es:
+        summary: Hacer una tarea antes de que nadie lo pida
+  - id: service.service-at-home.sick
+    target_level: mid
+    i18n:
+      en:
+        summary: Take extra care of someone unwell
+      ru:
+        summary: Особо позаботиться о заболевшем
+      es:
+        summary: Cuidar especialmente a alguien que está enfermo
+  - id: service.service-at-home.ask
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask each person what would help them most
+      ru:
+        summary: Спросить каждого, что помогло бы больше всего
+      es:
+        summary: Preguntar a cada uno qué le ayudaría más
+- id: service.public-service
+  value_keys:
+  - service
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Explore public service
+      min: Learn about roles
+      mid: Volunteer in a public body
+      max: Serve on a board or committee
+    ru:
+      title: Познакомиться с государственной службой
+      min: Узнать о должностях
+      mid: Поволонтёрить в государственной организации
+      max: Войти в совет или комитет
+    es:
+      title: Explorar el servicio público
+      min: Conocer los puestos
+      mid: Hacer voluntariado en un organismo público
+      max: Formar parte de una junta o comité
+  actions:
+  - id: service.public-service.learn
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read about public service roles near you
+      ru:
+        summary: Почитать о должностях госслужбы рядом
+      es:
+        summary: Leer sobre puestos de servicio público cerca de ti
+  - id: service.public-service.talk
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk to someone in public service
+      ru:
+        summary: Поговорить с госслужащим
+      es:
+        summary: Hablar con alguien del servicio público
+  - id: service.public-service.volunteer
+    target_level: mid
+    i18n:
+      en:
+        summary: Volunteer at a school, library or hospital
+      ru:
+        summary: Помогать в школе, библиотеке или больнице
+      es:
+        summary: Hacer voluntariado en un colegio, biblioteca u hospital
+  - id: service.public-service.governor
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Look into becoming a school governor or trustee
+      ru:
+        summary: Узнать, как войти в попечительский совет школы
+      es:
+        summary: Informarte sobre formar parte del consejo escolar
+  - id: service.public-service.board
+    target_level: max
+    i18n:
+      en:
+        summary: Join a public board or committee
+      ru:
+        summary: Войти в общественный совет или комитет
+      es:
+        summary: Entrar en una junta o comité público
+- id: service.emergency-volunteer
+  value_keys:
+  - service
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  - learning
+  i18n:
+    en:
+      title: Train to help in emergencies
+      min: First-aid basics
+      mid: Certified first aid
+      max: Join an emergency volunteer team
+    ru:
+      title: Научиться помогать в чрезвычайных ситуациях
+      min: Основы первой помощи
+      mid: Сертифицированная первая помощь
+      max: Вступить в команду волонтёров-спасателей
+    es:
+      title: Formarme para ayudar en emergencias
+      min: Nociones de primeros auxilios
+      mid: Primeros auxilios certificados
+      max: Unirme a un equipo de voluntarios de emergencias
+  actions:
+  - id: service.emergency-volunteer.basics
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn CPR basics from an official guide
+      ru:
+        summary: Изучить основы СЛР по официальному руководству
+      es:
+        summary: Aprender lo básico de la RCP con una guía oficial
+  - id: service.emergency-volunteer.defib
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Find the nearest defibrillator
+      ru:
+        summary: Найти ближайший дефибриллятор
+      es:
+        summary: Localizar el desfibrilador más cercano
+  - id: service.emergency-volunteer.course
+    target_level: mid
+    i18n:
+      en:
+        summary: Take a certified first-aid course
+      ru:
+        summary: Пройти сертифицированный курс первой помощи
+      es:
+        summary: Hacer un curso certificado de primeros auxilios
+  - id: service.emergency-volunteer.refresh
+    target_level: mid
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Refresh your skills yearly
+      ru:
+        summary: Освежать навыки ежегодно
+      es:
+        summary: Repasar tus conocimientos cada año
+  - id: service.emergency-volunteer.team
+    target_level: max
+    i18n:
+      en:
+        summary: Join a first-aid or emergency volunteer group
+      ru:
+        summary: Вступить в группу волонтёров первой помощи или спасения
+      es:
+        summary: Unirte a un grupo de voluntarios de primeros auxilios o emergencias
+- id: service.serve-with-humility
+  value_keys:
+  - service
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Serve without seeking praise
+      min: Notice my motives
+      mid: Anonymous acts
+      max: Quiet, steady service
+    ru:
+      title: Служить, не ища похвалы
+      min: Замечать свои мотивы
+      mid: Анонимные поступки
+      max: Тихое постоянное служение
+    es:
+      title: Servir sin buscar elogios
+      min: Notar mis motivos
+      mid: Actos anónimos
+      max: Un servicio callado y constante
+  actions:
+  - id: service.serve-with-humility.motives
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect on why you help
+      ru:
+        summary: Подумать, почему вы помогаете
+      es:
+        summary: Reflexionar sobre por qué ayudas
+  - id: service.serve-with-humility.no-post
+    target_level: min
+    i18n:
+      en:
+        summary: Help without posting about it
+      ru:
+        summary: Помогать, не публикуя об этом
+      es:
+        summary: Ayudar sin publicarlo
+  - id: service.serve-with-humility.anonymous
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Do one anonymous act of service
+      ru:
+        summary: Совершить одно анонимное доброе дело
+      es:
+        summary: Hacer un acto de servicio anónimo
+  - id: service.serve-with-humility.unseen
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take on an unseen task others avoid
+      ru:
+        summary: Взять незаметное дело, которого избегают
+      es:
+        summary: Asumir una tarea invisible que otros evitan
+  - id: service.serve-with-humility.steady
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Keep a small weekly act of service
+      ru:
+        summary: Совершать маленькое доброе дело каждую неделю
+      es:
+        summary: Mantener un pequeño acto de servicio semanal
+- id: service.service-skills
+  value_keys:
+  - service
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn skills that help others
+      min: Pick a skill
+      mid: Train in it
+      max: Use it to serve
+    ru:
+      title: Освоить навыки, полезные другим
+      min: Выбрать навык
+      mid: Обучиться
+      max: Использовать для помощи
+    es:
+      title: Aprender habilidades que ayudan a otros
+      min: Elegir una habilidad
+      mid: Formarme en ella
+      max: Usarla para servir
+  actions:
+  - id: service.service-skills.pick
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: 'Pick a skill: sign language, mental-health first aid, tutoring'
+      ru:
+        summary: 'Выбрать навык: жестовый язык, первая психологическая помощь, репетиторство'
+      es:
+        summary: 'Elegir una habilidad: lengua de signos, primeros auxilios psicológicos, clases de apoyo'
+  - id: service.service-skills.research
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a course near you
+      ru:
+        summary: Найти курс рядом
+      es:
+        summary: Buscar un curso cerca
+  - id: service.service-skills.train
+    target_level: mid
+    i18n:
+      en:
+        summary: Complete the training
+      ru:
+        summary: Пройти обучение
+      es:
+        summary: Completar la formación
+  - id: service.service-skills.practise
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Practise regularly
+      ru:
+        summary: Регулярно практиковаться
+      es:
+        summary: Practicar con regularidad
+  - id: service.service-skills.use
+    target_level: max
+    i18n:
+      en:
+        summary: Use the skill to help others
+      ru:
+        summary: Применять навык, помогая другим
+      es:
+        summary: Usar la habilidad para ayudar a otros

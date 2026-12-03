@@ -1,5 +1,5 @@
 # Value template: Teaching (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: teaching
   category: community
@@ -29,4 +29,736 @@ value:
       - educación
       - compartir
       - formación
-goals: []
+goals:
+- id: teaching.teach-skill
+  value_keys:
+  - teaching
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Teach someone a skill I have
+      min: Choose skill and learner
+      mid: Plan short lessons
+      max: They can do it alone
+    ru:
+      title: Научить кого-то своему навыку
+      min: Выбрать навык и ученика
+      mid: Спланировать короткие уроки
+      max: Они могут делать это сами
+    es:
+      title: Enseñar a alguien una habilidad que tengo
+      min: Elegir habilidad y alumno
+      mid: Planificar clases breves
+      max: Que sepa hacerlo solo
+  actions:
+  - id: teaching.teach-skill.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pick a skill and someone who wants to learn it
+      ru:
+        summary: Выбрать навык и человека, желающего научиться
+      es:
+        summary: Elegir una habilidad y a alguien que quiera aprenderla
+  - id: teaching.teach-skill.goals
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Agree what they want to be able to do
+      ru:
+        summary: Договориться, чему они хотят научиться
+      es:
+        summary: Acordar qué quiere ser capaz de hacer
+  - id: teaching.teach-skill.plan
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Break it into small steps
+      ru:
+        summary: Разбить на маленькие шаги
+      es:
+        summary: Dividirla en pasos pequeños
+  - id: teaching.teach-skill.lessons
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Hold short weekly lessons
+      ru:
+        summary: Проводить короткие еженедельные уроки
+      es:
+        summary: Dar clases breves cada semana
+  - id: teaching.teach-skill.solo
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Watch them do it alone and give feedback
+      ru:
+        summary: Посмотреть, как они справляются сами, и дать отзыв
+      es:
+        summary: Verle hacerlo solo y darle tu opinión
+- id: teaching.explain-clearly
+  value_keys:
+  - teaching
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Explain things clearly
+      min: Use simple words
+      mid: Use examples
+      max: Check understanding
+    ru:
+      title: Ясно объяснять
+      min: Использовать простые слова
+      mid: Приводить примеры
+      max: Проверять понимание
+    es:
+      title: Explicar las cosas con claridad
+      min: Usar palabras sencillas
+      mid: Usar ejemplos
+      max: Comprobar que se entiende
+  actions:
+  - id: teaching.explain-clearly.simple
+    target_level: min
+    i18n:
+      en:
+        summary: Explain a work topic to a friend outside your field
+      ru:
+        summary: Объяснить рабочую тему другу из другой сферы
+      es:
+        summary: Explicar un tema de trabajo a un amigo de otro campo
+  - id: teaching.explain-clearly.jargon
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Replace jargon with plain words
+      ru:
+        summary: Заменять жаргон простыми словами
+      es:
+        summary: Sustituir la jerga por palabras sencillas
+  - id: teaching.explain-clearly.examples
+    target_level: mid
+    i18n:
+      en:
+        summary: Add one concrete example to each explanation
+      ru:
+        summary: Добавлять конкретный пример к каждому объяснению
+      es:
+        summary: Añadir un ejemplo concreto a cada explicación
+  - id: teaching.explain-clearly.drawing
+    target_level: mid
+    i18n:
+      en:
+        summary: Sketch a simple diagram
+      ru:
+        summary: Нарисовать простую схему
+      es:
+        summary: Dibujar un esquema sencillo
+  - id: teaching.explain-clearly.check
+    target_level: max
+    i18n:
+      en:
+        summary: Ask them to explain it back
+      ru:
+        summary: Попросить пересказать
+      es:
+        summary: Pedirle que te lo explique a su vez
+- id: teaching.tutor
+  value_keys:
+  - teaching
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Tutor a student
+      min: Find an opportunity
+      mid: Tutor weekly
+      max: A term of tutoring
+    ru:
+      title: Заниматься с учеником
+      min: Найти возможность
+      mid: Заниматься еженедельно
+      max: Семестр занятий
+    es:
+      title: Dar clases de apoyo a un estudiante
+      min: Encontrar una oportunidad
+      mid: Dar clases cada semana
+      max: Un trimestre de clases
+  actions:
+  - id: teaching.tutor.find
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a tutoring scheme at a school, library or charity
+      ru:
+        summary: Найти программу репетиторства в школе, библиотеке или организации
+      es:
+        summary: Buscar un programa de apoyo escolar en un colegio, biblioteca u ONG
+  - id: teaching.tutor.checks
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Complete any safeguarding checks
+      ru:
+        summary: Пройти необходимые проверки
+      es:
+        summary: Completar las comprobaciones de protección necesarias
+  - id: teaching.tutor.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Tutor once a week
+      ru:
+        summary: Заниматься раз в неделю
+      es:
+        summary: Dar una clase a la semana
+  - id: teaching.tutor.prepare
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Prepare each session
+      ru:
+        summary: Готовиться к каждому занятию
+      es:
+        summary: Preparar cada sesión
+  - id: teaching.tutor.term
+    target_level: max
+    i18n:
+      en:
+        summary: Commit to a full term
+      ru:
+        summary: Взять обязательство на весь семестр
+      es:
+        summary: Comprometerte durante un trimestre completo
+- id: teaching.teach-children
+  value_keys:
+  - teaching
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Teach my children everyday skills
+      min: One new skill a month
+      mid: Let them practise alone
+      max: Age-appropriate independence
+    ru:
+      title: Учить детей бытовым навыкам
+      min: Один новый навык в месяц
+      mid: Давать им практиковаться самим
+      max: Самостоятельность по возрасту
+    es:
+      title: Enseñar a mis hijos habilidades cotidianas
+      min: Una habilidad nueva al mes
+      mid: Dejarles practicar solos
+      max: Autonomía acorde a su edad
+  actions:
+  - id: teaching.teach-children.list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'List skills for their age: cooking, money, chores'
+      ru:
+        summary: 'Перечислить навыки по возрасту: готовка, деньги, домашние дела'
+      es:
+        summary: 'Anotar habilidades para su edad: cocinar, dinero, tareas'
+  - id: teaching.teach-children.monthly
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Teach one new skill each month
+      ru:
+        summary: Учить одному новому навыку каждый месяц
+      es:
+        summary: Enseñar una habilidad nueva cada mes
+  - id: teaching.teach-children.practise
+    target_level: mid
+    i18n:
+      en:
+        summary: Let them practise without taking over
+      ru:
+        summary: Давать практиковаться, не перехватывая
+      es:
+        summary: Dejarles practicar sin hacerlo por ellos
+  - id: teaching.teach-children.praise
+    target_level: mid
+    i18n:
+      en:
+        summary: Praise effort, not just results
+      ru:
+        summary: Хвалить за старание, а не только за результат
+      es:
+        summary: Elogiar el esfuerzo, no solo el resultado
+  - id: teaching.teach-children.independent
+    target_level: max
+    i18n:
+      en:
+        summary: Hand over a task fully when they're ready
+      ru:
+        summary: Полностью передать дело, когда будут готовы
+      es:
+        summary: Pasarles una tarea por completo cuando estén listos
+- id: teaching.run-workshop
+  value_keys:
+  - teaching
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Run a workshop
+      min: Pick a topic
+      mid: Plan and rehearse
+      max: Deliver it
+    ru:
+      title: Провести мастер-класс
+      min: Выбрать тему
+      mid: Спланировать и отрепетировать
+      max: Провести его
+    es:
+      title: Dar un taller
+      min: Elegir un tema
+      mid: Planificarlo y ensayarlo
+      max: Impartirlo
+  actions:
+  - id: teaching.run-workshop.topic
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Pick a topic you know well
+      ru:
+        summary: Выбрать тему, в которой разбираетесь
+      es:
+        summary: Elegir un tema que domines
+  - id: teaching.run-workshop.audience
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Decide who it's for
+      ru:
+        summary: Решить, для кого он
+      es:
+        summary: Decidir a quién va dirigido
+  - id: teaching.run-workshop.plan
+    target_level: mid
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Plan a 60-minute session with activities
+      ru:
+        summary: Спланировать 60-минутное занятие с упражнениями
+      es:
+        summary: Planificar una sesión de 60 minutos con actividades
+  - id: teaching.run-workshop.rehearse
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Rehearse with a friend
+      ru:
+        summary: Отрепетировать с другом
+      es:
+        summary: Ensayarlo con un amigo
+  - id: teaching.run-workshop.deliver
+    target_level: max
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Deliver it and collect feedback
+      ru:
+        summary: Провести и собрать отзывы
+      es:
+        summary: Impartirlo y recoger opiniones
+- id: teaching.learn-teaching
+  value_keys:
+  - teaching
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn how people learn
+      min: Read about learning
+      mid: Try one method
+      max: Teaching qualification
+    ru:
+      title: Узнать, как люди учатся
+      min: Почитать об обучении
+      mid: Попробовать один метод
+      max: Педагогическая квалификация
+    es:
+      title: Aprender cómo aprende la gente
+      min: Leer sobre el aprendizaje
+      mid: Probar un método
+      max: Una titulación docente
+  actions:
+  - id: teaching.learn-teaching.read
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Read about evidence-based teaching methods
+      ru:
+        summary: Почитать о научно обоснованных методах преподавания
+      es:
+        summary: Leer sobre métodos de enseñanza basados en evidencia
+  - id: teaching.learn-teaching.observe
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Watch a good teacher and take notes
+      ru:
+        summary: Понаблюдать за хорошим преподавателем и сделать заметки
+      es:
+        summary: Observar a un buen profesor y tomar notas
+  - id: teaching.learn-teaching.try
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Try retrieval practice in your next lesson
+      ru:
+        summary: Попробовать практику припоминания на следующем занятии
+      es:
+        summary: Probar la práctica de recuperación en tu próxima clase
+  - id: teaching.learn-teaching.feedback
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask learners what helped most
+      ru:
+        summary: Спросить учеников, что помогло больше всего
+      es:
+        summary: Preguntar a los alumnos qué les ayudó más
+  - id: teaching.learn-teaching.qualify
+    target_level: max
+    i18n:
+      en:
+        summary: Take an introductory teaching course
+      ru:
+        summary: Пройти вводный педагогический курс
+      es:
+        summary: Hacer un curso introductorio de docencia
+- id: teaching.share-knowledge-work
+  value_keys:
+  - teaching
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Share knowledge at work
+      min: Answer questions generously
+      mid: Write it down
+      max: Run a knowledge session
+    ru:
+      title: Делиться знаниями на работе
+      min: Щедро отвечать на вопросы
+      mid: Записывать знания
+      max: Провести сессию обмена знаниями
+    es:
+      title: Compartir conocimientos en el trabajo
+      min: Responder preguntas con generosidad
+      mid: Ponerlo por escrito
+      max: Dar una sesión de conocimiento
+  actions:
+  - id: teaching.share-knowledge-work.answer
+    target_level: min
+    i18n:
+      en:
+        summary: Take time to answer colleagues' questions well
+      ru:
+        summary: Уделять время хорошим ответам на вопросы коллег
+      es:
+        summary: Dedicar tiempo a responder bien a tus compañeros
+  - id: teaching.share-knowledge-work.faq
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write answers to common questions
+      ru:
+        summary: Записать ответы на частые вопросы
+      es:
+        summary: Escribir respuestas a las preguntas frecuentes
+  - id: teaching.share-knowledge-work.doc
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Document a process only you know
+      ru:
+        summary: Описать процесс, который знаете только вы
+      es:
+        summary: Documentar un proceso que solo conoces tú
+  - id: teaching.share-knowledge-work.pair
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Pair with a colleague on a task
+      ru:
+        summary: Поработать в паре с коллегой над задачей
+      es:
+        summary: Trabajar en pareja con un compañero en una tarea
+  - id: teaching.share-knowledge-work.session
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Run a short knowledge-sharing session
+      ru:
+        summary: Провести короткую сессию обмена знаниями
+      es:
+        summary: Dar una breve sesión para compartir conocimientos
+- id: teaching.teach-online
+  value_keys:
+  - teaching
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Teach something online
+      min: One tutorial
+      mid: A short series
+      max: A small audience who learns from me
+    ru:
+      title: Учить чему-то онлайн
+      min: Один урок
+      mid: Короткая серия
+      max: Небольшая аудитория, которая у меня учится
+    es:
+      title: Enseñar algo en línea
+      min: Un tutorial
+      mid: Una serie breve
+      max: Un pequeño público que aprende conmigo
+  actions:
+  - id: teaching.teach-online.topic
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pick a topic you can teach in 10 minutes
+      ru:
+        summary: Выбрать тему, которую можно объяснить за 10 минут
+      es:
+        summary: Elegir un tema que puedas enseñar en 10 minutos
+  - id: teaching.teach-online.make
+    target_level: min
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: 'Make one tutorial: video, post or slides'
+      ru:
+        summary: 'Сделать один урок: видео, пост или слайды'
+      es:
+        summary: 'Hacer un tutorial: vídeo, publicación o diapositivas'
+  - id: teaching.teach-online.series
+    target_level: mid
+    i18n:
+      en:
+        summary: Make a series of five
+      ru:
+        summary: Сделать серию из пяти
+      es:
+        summary: Hacer una serie de cinco
+  - id: teaching.teach-online.feedback
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask viewers what to improve
+      ru:
+        summary: Спросить зрителей, что улучшить
+      es:
+        summary: Preguntar a los espectadores qué mejorar
+  - id: teaching.teach-online.regular
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Publish monthly
+      ru:
+        summary: Публиковать ежемесячно
+      es:
+        summary: Publicar cada mes
+- id: teaching.patient-teacher
+  value_keys:
+  - teaching
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  - relationship
+  i18n:
+    en:
+      title: Be a patient teacher
+      min: Pause before correcting
+      mid: Let them struggle a little
+      max: Calm with every mistake
+    ru:
+      title: Быть терпеливым учителем
+      min: Делать паузу перед исправлением
+      mid: Давать им немного потрудиться
+      max: Спокойствие при каждой ошибке
+    es:
+      title: Ser un profesor paciente
+      min: Hacer una pausa antes de corregir
+      mid: Dejar que les cueste un poco
+      max: Calma ante cada error
+  actions:
+  - id: teaching.patient-teacher.pause
+    target_level: min
+    i18n:
+      en:
+        summary: Count to five before stepping in
+      ru:
+        summary: Сосчитать до пяти, прежде чем вмешаться
+      es:
+        summary: Contar hasta cinco antes de intervenir
+  - id: teaching.patient-teacher.tone
+    target_level: min
+    i18n:
+      en:
+        summary: Keep a warm tone when correcting
+      ru:
+        summary: Сохранять тёплый тон при исправлении
+      es:
+        summary: Mantener un tono cálido al corregir
+  - id: teaching.patient-teacher.struggle
+    target_level: mid
+    i18n:
+      en:
+        summary: Give hints, not answers
+      ru:
+        summary: Давать подсказки, а не ответы
+      es:
+        summary: Dar pistas, no respuestas
+  - id: teaching.patient-teacher.normalise
+    target_level: mid
+    i18n:
+      en:
+        summary: Share a mistake you made learning it
+      ru:
+        summary: Рассказать о своей ошибке при обучении
+      es:
+        summary: Contar un error que cometiste al aprenderlo
+  - id: teaching.patient-teacher.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Reflect on when you lost patience and why
+      ru:
+        summary: Подумать, когда теряли терпение и почему
+      es:
+        summary: Reflexionar sobre cuándo perdiste la paciencia y por qué
+- id: teaching.lifelong-teacher
+  value_keys:
+  - teaching
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Pass on what life has taught me
+      min: Write down lessons
+      mid: Share them in conversation
+      max: Record them for family
+    ru:
+      title: Передавать то, чему научила жизнь
+      min: Записать уроки
+      mid: Делиться ими в разговорах
+      max: Записать их для семьи
+    es:
+      title: Transmitir lo que me ha enseñado la vida
+      min: Escribir lecciones
+      mid: Compartirlas en conversaciones
+      max: Grabarlas para la familia
+  actions:
+  - id: teaching.lifelong-teacher.list
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write ten lessons life has taught you
+      ru:
+        summary: Записать десять уроков жизни
+      es:
+        summary: Escribir diez lecciones que te ha dado la vida
+  - id: teaching.lifelong-teacher.story
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Add a story to each
+      ru:
+        summary: Добавить историю к каждому
+      es:
+        summary: Añadir una historia a cada una
+  - id: teaching.lifelong-teacher.share
+    target_level: mid
+    i18n:
+      en:
+        summary: Share a lesson when someone faces a similar situation
+      ru:
+        summary: Поделиться уроком, когда кто-то в похожей ситуации
+      es:
+        summary: Compartir una lección cuando alguien pase por algo parecido
+  - id: teaching.lifelong-teacher.listen
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask what they think before telling yours
+      ru:
+        summary: Спросить их мнение, прежде чем рассказать своё
+      es:
+        summary: Preguntar qué piensan antes de contar lo tuyo
+  - id: teaching.lifelong-teacher.record
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Record or write them for your family
+      ru:
+        summary: Записать их для семьи
+      es:
+        summary: Grabarlas o escribirlas para tu familia

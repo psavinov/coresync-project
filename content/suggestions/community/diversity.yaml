@@ -1,5 +1,5 @@
 # Value template: Diversity (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: diversity
   category: community
@@ -29,4 +29,734 @@ value:
       - diferencias
       - culturas
       - respeto
-goals: []
+goals:
+- id: diversity.diverse-circle
+  value_keys:
+  - diversity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Widen my circle of friends
+      min: Notice who's in my circle
+      mid: Join a mixed group
+      max: New friendships across differences
+    ru:
+      title: Расширить круг друзей
+      min: Заметить, кто в моём кругу
+      mid: Присоединиться к разнородной группе
+      max: Новая дружба несмотря на различия
+    es:
+      title: Ampliar mi círculo de amigos
+      min: Notar quién está en mi círculo
+      mid: Unirme a un grupo diverso
+      max: Nuevas amistades a pesar de las diferencias
+  actions:
+  - id: diversity.diverse-circle.notice
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Reflect on how similar your friends are to you
+      ru:
+        summary: Подумать, насколько друзья похожи на вас
+      es:
+        summary: Reflexionar sobre cuánto se parecen tus amigos a ti
+  - id: diversity.diverse-circle.curious
+    target_level: min
+    i18n:
+      en:
+        summary: Start a conversation with someone different from you
+      ru:
+        summary: Заговорить с человеком, непохожим на вас
+      es:
+        summary: Empezar una conversación con alguien distinto a ti
+  - id: diversity.diverse-circle.group
+    target_level: mid
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a club with people of different ages and backgrounds
+      ru:
+        summary: Вступить в клуб с людьми разного возраста и происхождения
+      es:
+        summary: Unirte a un club con gente de distintas edades y orígenes
+  - id: diversity.diverse-circle.invite
+    target_level: mid
+    i18n:
+      en:
+        summary: Invite a new acquaintance for coffee
+      ru:
+        summary: Пригласить нового знакомого на кофе
+      es:
+        summary: Invitar a un nuevo conocido a un café
+  - id: diversity.diverse-circle.keep
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Keep in touch with new friends
+      ru:
+        summary: Поддерживать связь с новыми друзьями
+      es:
+        summary: Mantener el contacto con los nuevos amigos
+- id: diversity.diverse-voices
+  value_keys:
+  - diversity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Read and listen to diverse voices
+      min: One book by an author unlike me
+      mid: A diverse reading list
+      max: Share what I learned
+    ru:
+      title: Читать и слушать разнообразные голоса
+      min: Одна книга автора, непохожего на меня
+      mid: Разнообразный список чтения
+      max: Делиться узнанным
+    es:
+      title: Leer y escuchar voces diversas
+      min: Un libro de un autor distinto a mí
+      mid: Una lista de lectura diversa
+      max: Compartir lo aprendido
+  actions:
+  - id: diversity.diverse-voices.audit
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Look at the authors you've read this year
+      ru:
+        summary: Посмотреть на авторов, прочитанных за год
+      es:
+        summary: Revisar los autores que has leído este año
+  - id: diversity.diverse-voices.book
+    target_level: min
+    i18n:
+      en:
+        summary: Read a book by an author from a different background
+      ru:
+        summary: Прочитать книгу автора с иным происхождением
+      es:
+        summary: Leer un libro de un autor de otro origen
+  - id: diversity.diverse-voices.list
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Build a reading and listening list with diverse voices
+      ru:
+        summary: Составить список книг и подкастов с разными голосами
+      es:
+        summary: Hacer una lista de lecturas y pódcasts con voces diversas
+  - id: diversity.diverse-voices.follow
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Follow creators with different perspectives
+      ru:
+        summary: Подписаться на авторов с иными взглядами
+      es:
+        summary: Seguir a creadores con otras perspectivas
+  - id: diversity.diverse-voices.share
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Recommend a book to friends
+      ru:
+        summary: Порекомендовать книгу друзьям
+      es:
+        summary: Recomendar un libro a tus amigos
+- id: diversity.inclusive-language
+  value_keys:
+  - diversity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Use inclusive language
+      min: Learn about it
+      mid: Notice my habits
+      max: Speak inclusively by default
+    ru:
+      title: Использовать инклюзивный язык
+      min: Изучить тему
+      mid: Замечать свои привычки
+      max: Говорить инклюзивно по умолчанию
+    es:
+      title: Usar un lenguaje inclusivo
+      min: Informarme sobre ello
+      mid: Notar mis hábitos
+      max: Hablar de forma inclusiva por defecto
+  actions:
+  - id: diversity.inclusive-language.read
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read a short guide on inclusive language
+      ru:
+        summary: Прочитать краткое руководство по инклюзивному языку
+      es:
+        summary: Leer una guía breve sobre lenguaje inclusivo
+  - id: diversity.inclusive-language.names
+    target_level: min
+    i18n:
+      en:
+        summary: Learn to pronounce colleagues' names correctly
+      ru:
+        summary: Научиться правильно произносить имена коллег
+      es:
+        summary: Aprender a pronunciar bien los nombres de tus compañeros
+  - id: diversity.inclusive-language.notice
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Notice phrases that may exclude people
+      ru:
+        summary: Замечать фразы, которые могут исключать людей
+      es:
+        summary: Notar frases que pueden excluir a la gente
+  - id: diversity.inclusive-language.swap
+    target_level: mid
+    i18n:
+      en:
+        summary: Swap one habit phrase for a more inclusive one
+      ru:
+        summary: Заменить одну привычную фразу на более инклюзивную
+      es:
+        summary: Cambiar una expresión habitual por otra más inclusiva
+  - id: diversity.inclusive-language.correct
+    target_level: max
+    i18n:
+      en:
+        summary: Accept corrections gracefully
+      ru:
+        summary: Спокойно принимать поправки
+      es:
+        summary: Aceptar las correcciones con elegancia
+- id: diversity.inclusive-team
+  value_keys:
+  - diversity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Help my team be more inclusive
+      min: Notice who speaks less
+      mid: Invite quieter voices
+      max: Fairer team practices
+    ru:
+      title: Помогать команде быть инклюзивнее
+      min: Замечать, кто говорит меньше
+      mid: Вовлекать тех, кто тише
+      max: Более справедливые практики в команде
+    es:
+      title: Ayudar a que mi equipo sea más inclusivo
+      min: Notar quién habla menos
+      mid: Invitar a participar a los más callados
+      max: Prácticas de equipo más justas
+  actions:
+  - id: diversity.inclusive-team.notice
+    target_level: min
+    i18n:
+      en:
+        summary: Notice who speaks and who doesn't in meetings
+      ru:
+        summary: Замечать, кто говорит на встречах, а кто нет
+      es:
+        summary: Notar quién habla y quién no en las reuniones
+  - id: diversity.inclusive-team.invite
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask quieter colleagues for their view
+      ru:
+        summary: Спрашивать мнение у тихих коллег
+      es:
+        summary: Pedir su opinión a los compañeros más callados
+  - id: diversity.inclusive-team.written
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Offer a written way to share ideas
+      ru:
+        summary: Предложить письменный способ делиться идеями
+      es:
+        summary: Ofrecer una forma escrita de compartir ideas
+  - id: diversity.inclusive-team.times
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Rotate meeting times for different time zones
+      ru:
+        summary: Чередовать время встреч для разных часовых поясов
+      es:
+        summary: Rotar el horario de reuniones para distintas zonas horarias
+  - id: diversity.inclusive-team.propose
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Propose one fairer team practice
+      ru:
+        summary: Предложить одну более справедливую практику
+      es:
+        summary: Proponer una práctica de equipo más justa
+- id: diversity.accessibility
+  value_keys:
+  - diversity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn about accessibility
+      min: Learn the basics
+      mid: Make my documents accessible
+      max: Advocate for accessibility
+    ru:
+      title: Изучить доступность для людей с инвалидностью
+      min: Изучить основы
+      mid: Делать документы доступными
+      max: Отстаивать доступность
+    es:
+      title: Aprender sobre accesibilidad
+      min: Aprender lo básico
+      mid: Hacer accesibles mis documentos
+      max: Defender la accesibilidad
+  actions:
+  - id: diversity.accessibility.read
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Read an introduction to accessibility
+      ru:
+        summary: Прочитать введение в доступность
+      es:
+        summary: Leer una introducción a la accesibilidad
+  - id: diversity.accessibility.listen
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Listen to a disabled person's perspective
+      ru:
+        summary: Послушать мнение человека с инвалидностью
+      es:
+        summary: Escuchar la perspectiva de una persona con discapacidad
+  - id: diversity.accessibility.docs
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Use headings and alt text in your documents
+      ru:
+        summary: Использовать заголовки и альтернативный текст в документах
+      es:
+        summary: Usar encabezados y texto alternativo en tus documentos
+  - id: diversity.accessibility.captions
+    target_level: mid
+    i18n:
+      en:
+        summary: Turn on captions in meetings
+      ru:
+        summary: Включать субтитры на встречах
+      es:
+        summary: Activar los subtítulos en las reuniones
+  - id: diversity.accessibility.advocate
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Raise one accessibility issue where you work or live
+      ru:
+        summary: Поднять один вопрос доступности на работе или по месту жительства
+      es:
+        summary: Plantear un problema de accesibilidad donde trabajas o vives
+- id: diversity.bias-awareness
+  value_keys:
+  - diversity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  - habit
+  i18n:
+    en:
+      title: Notice and reduce my biases
+      min: Learn about common biases
+      mid: Catch one in action
+      max: Use checks in decisions
+    ru:
+      title: Замечать и уменьшать свои предубеждения
+      min: Изучить распространённые предубеждения
+      mid: Поймать одно в действии
+      max: Использовать проверки в решениях
+    es:
+      title: Notar y reducir mis prejuicios
+      min: Conocer los sesgos comunes
+      mid: Detectar uno en acción
+      max: Usar comprobaciones al decidir
+  actions:
+  - id: diversity.bias-awareness.read
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Read about common cognitive biases
+      ru:
+        summary: Почитать о распространённых когнитивных искажениях
+      es:
+        summary: Leer sobre los sesgos cognitivos comunes
+  - id: diversity.bias-awareness.test
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Take an implicit association test
+      ru:
+        summary: Пройти тест на имплицитные ассоциации
+      es:
+        summary: Hacer un test de asociación implícita
+  - id: diversity.bias-awareness.catch
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note when a first impression was wrong
+      ru:
+        summary: Отмечать, когда первое впечатление оказалось ошибочным
+      es:
+        summary: Anotar cuándo una primera impresión fue errónea
+  - id: diversity.bias-awareness.pause
+    target_level: mid
+    i18n:
+      en:
+        summary: Pause before judging someone new
+      ru:
+        summary: Делать паузу перед оценкой нового человека
+      es:
+        summary: Hacer una pausa antes de juzgar a alguien nuevo
+  - id: diversity.bias-awareness.criteria
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Use written criteria when choosing people
+      ru:
+        summary: Использовать письменные критерии при выборе людей
+      es:
+        summary: Usar criterios escritos al elegir a personas
+- id: diversity.intergenerational
+  value_keys:
+  - diversity
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Connect across generations
+      min: One talk with someone much older or younger
+      mid: A regular intergenerational activity
+      max: Learn a skill from each other
+    ru:
+      title: Общаться с разными поколениями
+      min: Один разговор с кем-то намного старше или младше
+      mid: Регулярное занятие с разными поколениями
+      max: Научиться навыку друг у друга
+    es:
+      title: Conectar con distintas generaciones
+      min: Una charla con alguien mucho mayor o menor
+      mid: Una actividad regular entre generaciones
+      max: Aprender una habilidad mutuamente
+  actions:
+  - id: diversity.intergenerational.talk
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk with someone 30 years older or younger
+      ru:
+        summary: Поговорить с кем-то на 30 лет старше или младше
+      es:
+        summary: Hablar con alguien 30 años mayor o menor
+  - id: diversity.intergenerational.visit
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Visit an older people's home or centre
+      ru:
+        summary: Посещать дом престарелых или центр для пожилых
+      es:
+        summary: Visitar una residencia o centro de mayores
+  - id: diversity.intergenerational.youth
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Help at a youth club
+      ru:
+        summary: Помогать в молодёжном клубе
+      es:
+        summary: Ayudar en un club juvenil
+  - id: diversity.intergenerational.teach
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Teach a skill to someone of another generation
+      ru:
+        summary: Научить навыку человека другого поколения
+      es:
+        summary: Enseñar una habilidad a alguien de otra generación
+  - id: diversity.intergenerational.learn
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Learn a skill from them in return
+      ru:
+        summary: Научиться у них чему-то в ответ
+      es:
+        summary: Aprender de ellos una habilidad a cambio
+- id: diversity.celebrate-cultures
+  value_keys:
+  - diversity
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Celebrate other cultures' festivals
+      min: Learn about one festival
+      mid: Attend one
+      max: Celebrate with friends from that culture
+    ru:
+      title: Отмечать праздники других культур
+      min: Узнать об одном празднике
+      mid: Посетить один
+      max: Отметить с друзьями из этой культуры
+    es:
+      title: Celebrar las fiestas de otras culturas
+      min: Conocer una fiesta
+      mid: Asistir a una
+      max: Celebrarla con amigos de esa cultura
+  actions:
+  - id: diversity.celebrate-cultures.learn
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read about a festival from another culture
+      ru:
+        summary: Почитать о празднике другой культуры
+      es:
+        summary: Leer sobre una fiesta de otra cultura
+  - id: diversity.celebrate-cultures.greet
+    target_level: min
+    i18n:
+      en:
+        summary: Send friends greetings on their festivals
+      ru:
+        summary: Поздравлять друзей с их праздниками
+      es:
+        summary: Felicitar a tus amigos en sus fiestas
+  - id: diversity.celebrate-cultures.attend
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Attend a public celebration
+      ru:
+        summary: Посетить общественное празднование
+      es:
+        summary: Asistir a una celebración pública
+  - id: diversity.celebrate-cultures.food
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Try the festival's traditional food
+      ru:
+        summary: Попробовать традиционную праздничную еду
+      es:
+        summary: Probar la comida tradicional de la fiesta
+  - id: diversity.celebrate-cultures.friends
+    target_level: max
+    i18n:
+      en:
+        summary: Celebrate with friends who invite you
+      ru:
+        summary: Отпраздновать с друзьями по их приглашению
+      es:
+        summary: Celebrarla con amigos que te inviten
+- id: diversity.travel-perspective
+  value_keys:
+  - diversity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Travel to experience different ways of life
+      min: Explore a different neighbourhood
+      mid: A trip to a new region
+      max: Stay with locals
+    ru:
+      title: Путешествовать, чтобы увидеть другой образ жизни
+      min: Исследовать другой район
+      mid: Поездка в новый регион
+      max: Пожить у местных жителей
+    es:
+      title: Viajar para conocer otras formas de vida
+      min: Explorar un barrio distinto
+      mid: Un viaje a una región nueva
+      max: Alojarme con gente local
+  actions:
+  - id: diversity.travel-perspective.neighbourhood
+    target_level: min
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Spend a day in a neighbourhood you don't know
+      ru:
+        summary: Провести день в незнакомом районе
+      es:
+        summary: Pasar un día en un barrio que no conoces
+  - id: diversity.travel-perspective.local-food
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Eat at a family-run place from another culture
+      ru:
+        summary: Поесть в семейном заведении другой культуры
+      es:
+        summary: Comer en un local familiar de otra cultura
+  - id: diversity.travel-perspective.trip
+    target_level: mid
+    i18n:
+      en:
+        summary: Plan a trip somewhere culturally new to you
+      ru:
+        summary: Спланировать поездку в культурно новое место
+      es:
+        summary: Planear un viaje a un lugar culturalmente nuevo
+  - id: diversity.travel-perspective.phrases
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn a few local phrases before going
+      ru:
+        summary: Выучить несколько местных фраз перед поездкой
+      es:
+        summary: Aprender unas frases locales antes de ir
+  - id: diversity.travel-perspective.homestay
+    target_level: max
+    i18n:
+      en:
+        summary: Stay with a local family or host
+      ru:
+        summary: Остановиться у местной семьи или хозяина
+      es:
+        summary: Alojarte con una familia o anfitrión local
+- id: diversity.support-minority-business
+  value_keys:
+  - diversity
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Support businesses run by under-represented groups
+      min: Find a few near me
+      mid: Buy from them regularly
+      max: Recommend them
+    ru:
+      title: Поддерживать бизнес недостаточно представленных групп
+      min: Найти несколько рядом
+      mid: Регулярно у них покупать
+      max: Рекомендовать их
+    es:
+      title: Apoyar negocios de grupos poco representados
+      min: Encontrar algunos cerca
+      mid: Comprarles con regularidad
+      max: Recomendarlos
+  actions:
+  - id: diversity.support-minority-business.find
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find local businesses run by under-represented owners
+      ru:
+        summary: Найти местный бизнес владельцев из недостаточно представленных групп
+      es:
+        summary: Buscar negocios locales de propietarios poco representados
+  - id: diversity.support-minority-business.try
+    target_level: min
+    i18n:
+      en:
+        summary: Try one of them
+      ru:
+        summary: Попробовать один
+      es:
+        summary: Probar uno de ellos
+  - id: diversity.support-minority-business.regular
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Buy from them each month
+      ru:
+        summary: Покупать у них каждый месяц
+      es:
+        summary: Comprarles cada mes
+  - id: diversity.support-minority-business.review
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Leave a positive review
+      ru:
+        summary: Оставить положительный отзыв
+      es:
+        summary: Dejar una reseña positiva
+  - id: diversity.support-minority-business.recommend
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Recommend them to friends
+      ru:
+        summary: Рекомендовать их друзьям
+      es:
+        summary: Recomendarlos a tus amigos

@@ -1,5 +1,5 @@
 # Value template: Contribution (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: contribution
   category: community
@@ -29,4 +29,745 @@ value:
       - ayuda
       - dar
       - diferencia
-goals: []
+goals:
+- id: contribution.volunteer-regularly
+  value_keys:
+  - contribution
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Volunteer regularly for a cause I care about
+      min: Find a cause
+      mid: Volunteer monthly
+      max: Take on a regular role
+    ru:
+      title: Регулярно волонтёрить ради важного дела
+      min: Найти дело
+      mid: Волонтёрить ежемесячно
+      max: Взять постоянную роль
+    es:
+      title: Hacer voluntariado regular por una causa que me importa
+      min: Encontrar una causa
+      mid: Hacer voluntariado cada mes
+      max: Asumir un papel habitual
+  actions:
+  - id: contribution.volunteer-regularly.causes
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List three causes that matter to you
+      ru:
+        summary: Перечислить три важных для вас дела
+      es:
+        summary: Anotar tres causas que te importan
+  - id: contribution.volunteer-regularly.search
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find local groups working on one
+      ru:
+        summary: Найти местные группы, занимающиеся одним из них
+      es:
+        summary: Buscar grupos locales que trabajen en una
+  - id: contribution.volunteer-regularly.try
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer once to try it out
+      ru:
+        summary: Попробовать один раз
+      es:
+        summary: Hacer voluntariado una vez para probar
+  - id: contribution.volunteer-regularly.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Volunteer once a month
+      ru:
+        summary: Волонтёрить раз в месяц
+      es:
+        summary: Hacer voluntariado una vez al mes
+  - id: contribution.volunteer-regularly.role
+    target_level: max
+    i18n:
+      en:
+        summary: Take on a regular volunteer role
+      ru:
+        summary: Взять постоянную волонтёрскую роль
+      es:
+        summary: Asumir un papel de voluntario habitual
+- id: contribution.share-skills
+  value_keys:
+  - contribution
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Share my professional skills for good
+      min: Offer once
+      mid: A pro bono project
+      max: An ongoing role
+    ru:
+      title: Делиться профессиональными навыками во благо
+      min: Предложить один раз
+      mid: Проект на общественных началах
+      max: Постоянная роль
+    es:
+      title: Compartir mis habilidades profesionales por el bien común
+      min: Ofrecerlas una vez
+      mid: Un proyecto pro bono
+      max: Un papel continuo
+  actions:
+  - id: contribution.share-skills.list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List skills a charity could use
+      ru:
+        summary: Перечислить навыки, полезные благотворительной организации
+      es:
+        summary: Anotar habilidades que podría aprovechar una ONG
+  - id: contribution.share-skills.offer
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Offer them to a local group
+      ru:
+        summary: Предложить их местной группе
+      es:
+        summary: Ofrecérselas a un grupo local
+  - id: contribution.share-skills.project
+    target_level: mid
+    i18n:
+      en:
+        summary: Complete one pro bono project
+      ru:
+        summary: Выполнить один проект на общественных началах
+      es:
+        summary: Completar un proyecto pro bono
+  - id: contribution.share-skills.platform
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Sign up to a skills-volunteering platform
+      ru:
+        summary: Зарегистрироваться на платформе профессионального волонтёрства
+      es:
+        summary: Apuntarte a una plataforma de voluntariado profesional
+  - id: contribution.share-skills.board
+    target_level: max
+    i18n:
+      en:
+        summary: Join a charity's board or advisory group
+      ru:
+        summary: Войти в совет или консультативную группу организации
+      es:
+        summary: Entrar en la junta o el comité asesor de una ONG
+- id: contribution.give-time-neighbours
+  value_keys:
+  - contribution
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Help my neighbours
+      min: Learn neighbours' names
+      mid: Help one neighbour a month
+      max: A neighbourhood helper
+    ru:
+      title: Помогать соседям
+      min: Узнать имена соседей
+      mid: Помогать одному соседу в месяц
+      max: Помощник для всего района
+    es:
+      title: Ayudar a mis vecinos
+      min: Aprender el nombre de mis vecinos
+      mid: Ayudar a un vecino al mes
+      max: Ser alguien que ayuda en el barrio
+  actions:
+  - id: contribution.give-time-neighbours.names
+    target_level: min
+    i18n:
+      en:
+        summary: Introduce yourself to neighbours
+      ru:
+        summary: Познакомиться с соседями
+      es:
+        summary: Presentarte a tus vecinos
+  - id: contribution.give-time-neighbours.offer
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Offer help to an older or busy neighbour
+      ru:
+        summary: Предложить помощь пожилому или занятому соседу
+      es:
+        summary: Ofrecer ayuda a un vecino mayor o muy ocupado
+  - id: contribution.give-time-neighbours.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Help one neighbour each month
+      ru:
+        summary: Помогать одному соседу каждый месяц
+      es:
+        summary: Ayudar a un vecino cada mes
+  - id: contribution.give-time-neighbours.group
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Join or start a neighbourhood chat group
+      ru:
+        summary: Вступить в чат района или создать его
+      es:
+        summary: Unirte a un grupo vecinal o crearlo
+  - id: contribution.give-time-neighbours.event
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Organise a small neighbourhood event
+      ru:
+        summary: Организовать небольшое районное мероприятие
+      es:
+        summary: Organizar un pequeño evento vecinal
+- id: contribution.donate-wisely
+  value_keys:
+  - contribution
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Give to causes thoughtfully
+      min: Set a giving budget
+      mid: Research the charities
+      max: Regular giving to chosen causes
+    ru:
+      title: Обдуманно жертвовать на благие дела
+      min: Определить бюджет на пожертвования
+      mid: Изучить организации
+      max: Регулярные пожертвования выбранным делам
+    es:
+      title: Donar a causas con criterio
+      min: Fijar un presupuesto para donar
+      mid: Investigar las organizaciones
+      max: Donaciones regulares a causas elegidas
+  actions:
+  - id: contribution.donate-wisely.budget
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Decide how much you can comfortably give
+      ru:
+        summary: Решить, сколько можете комфортно жертвовать
+      es:
+        summary: Decidir cuánto puedes donar con comodidad
+  - id: contribution.donate-wisely.research
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Check charities on an official register
+      ru:
+        summary: Проверить организации в официальном реестре
+      es:
+        summary: Comprobar las ONG en un registro oficial
+  - id: contribution.donate-wisely.choose
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose one to three causes
+      ru:
+        summary: Выбрать от одного до трёх дел
+      es:
+        summary: Elegir de una a tres causas
+  - id: contribution.donate-wisely.regular
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Set up a regular donation
+      ru:
+        summary: Настроить регулярное пожертвование
+      es:
+        summary: Configurar una donación periódica
+  - id: contribution.donate-wisely.review
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Review your giving each year
+      ru:
+        summary: Пересматривать пожертвования ежегодно
+      es:
+        summary: Revisar tus donaciones cada año
+- id: contribution.contribute-team
+  value_keys:
+  - contribution
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Contribute beyond my job description
+      min: Help a colleague weekly
+      mid: Improve a shared resource
+      max: Lead a team improvement
+    ru:
+      title: Вносить вклад за пределами своих обязанностей
+      min: Помогать коллеге каждую неделю
+      mid: Улучшить общий ресурс
+      max: Возглавить улучшение в команде
+    es:
+      title: Aportar más allá de mis funciones
+      min: Ayudar a un compañero cada semana
+      mid: Mejorar un recurso compartido
+      max: Dirigir una mejora del equipo
+  actions:
+  - id: contribution.contribute-team.help
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help a colleague with something outside your role
+      ru:
+        summary: Помочь коллеге с делом вне вашей роли
+      es:
+        summary: Ayudar a un compañero con algo fuera de tu función
+  - id: contribution.contribute-team.docs
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Improve a shared document or guide
+      ru:
+        summary: Улучшить общий документ или руководство
+      es:
+        summary: Mejorar un documento o guía compartida
+  - id: contribution.contribute-team.onboard
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Help onboard a new colleague
+      ru:
+        summary: Помочь адаптироваться новому коллеге
+      es:
+        summary: Ayudar a integrarse a un compañero nuevo
+  - id: contribution.contribute-team.idea
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Propose a team improvement
+      ru:
+        summary: Предложить улучшение для команды
+      es:
+        summary: Proponer una mejora para el equipo
+  - id: contribution.contribute-team.lead
+    target_level: max
+    i18n:
+      en:
+        summary: Lead it to completion
+      ru:
+        summary: Довести его до конца
+      es:
+        summary: Llevarla a término
+- id: contribution.open-source
+  value_keys:
+  - contribution
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Contribute to an open project
+      min: Find a project
+      mid: First contribution
+      max: Regular contributor
+    ru:
+      title: Внести вклад в открытый проект
+      min: Найти проект
+      mid: Первый вклад
+      max: Постоянный участник
+    es:
+      title: Contribuir a un proyecto abierto
+      min: Encontrar un proyecto
+      mid: Primera aportación
+      max: Colaborador habitual
+  actions:
+  - id: contribution.open-source.find
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find an open project you use or like
+      ru:
+        summary: Найти открытый проект, которым пользуетесь или который нравится
+      es:
+        summary: Buscar un proyecto abierto que uses o te guste
+  - id: contribution.open-source.read
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read how to contribute
+      ru:
+        summary: Прочитать, как внести вклад
+      es:
+        summary: Leer cómo contribuir
+  - id: contribution.open-source.first
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: 'Make a small contribution: docs, translation, a fix'
+      ru:
+        summary: 'Сделать небольшой вклад: документация, перевод, исправление'
+      es:
+        summary: 'Hacer una pequeña aportación: documentación, traducción, una corrección'
+  - id: contribution.open-source.wiki
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Improve an article in an open encyclopedia
+      ru:
+        summary: Улучшить статью в открытой энциклопедии
+      es:
+        summary: Mejorar un artículo de una enciclopedia abierta
+  - id: contribution.open-source.regular
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Contribute every month
+      ru:
+        summary: Вносить вклад каждый месяц
+      es:
+        summary: Contribuir cada mes
+- id: contribution.family-contribution
+  value_keys:
+  - contribution
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Contribute more at home
+      min: Notice what needs doing
+      mid: Take on one more task
+      max: Do it without being asked
+    ru:
+      title: Больше участвовать в домашних делах
+      min: Замечать, что нужно сделать
+      mid: Взять на себя ещё одно дело
+      max: Делать без просьб
+    es:
+      title: Aportar más en casa
+      min: Notar lo que hay que hacer
+      mid: Encargarme de una tarea más
+      max: Hacerlo sin que me lo pidan
+  actions:
+  - id: contribution.family-contribution.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask your household what would help most
+      ru:
+        summary: Спросить домашних, что помогло бы больше всего
+      es:
+        summary: Preguntar en casa qué ayudaría más
+  - id: contribution.family-contribution.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Do one small task without being asked
+      ru:
+        summary: Делать одно маленькое дело без просьбы
+      es:
+        summary: Hacer una pequeña tarea sin que te lo pidan
+  - id: contribution.family-contribution.own
+    target_level: mid
+    i18n:
+      en:
+        summary: Take full ownership of one household task
+      ru:
+        summary: Полностью взять на себя одно домашнее дело
+      es:
+        summary: Encargarte por completo de una tarea de casa
+  - id: contribution.family-contribution.teach
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Teach a child a household skill
+      ru:
+        summary: Научить ребёнка домашнему навыку
+      es:
+        summary: Enseñar a un niño una tarea de casa
+  - id: contribution.family-contribution.check
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask how the split feels to everyone
+      ru:
+        summary: Спросить всех, как им распределение дел
+      es:
+        summary: Preguntar a todos cómo ven el reparto
+- id: contribution.blood-donation
+  value_keys:
+  - contribution
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - health
+  i18n:
+    en:
+      title: Give blood or register as a donor
+      min: Check if I'm eligible
+      mid: Donate once
+      max: Donate regularly
+    ru:
+      title: Сдавать кровь или стать донором
+      min: Проверить, могу ли я быть донором
+      mid: Сдать один раз
+      max: Сдавать регулярно
+    es:
+      title: Donar sangre o registrarme como donante
+      min: Comprobar si puedo donar
+      mid: Donar una vez
+      max: Donar con regularidad
+  actions:
+  - id: contribution.blood-donation.eligible
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check eligibility with your national blood service
+      ru:
+        summary: Проверить требования в национальной службе крови
+      es:
+        summary: Comprobar los requisitos con tu servicio nacional de sangre
+  - id: contribution.blood-donation.register
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Register your organ donation decision
+      ru:
+        summary: Оформить своё решение о донорстве органов
+      es:
+        summary: Registrar tu decisión sobre la donación de órganos
+  - id: contribution.blood-donation.book
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Book a donation appointment
+      ru:
+        summary: Записаться на сдачу крови
+      es:
+        summary: Pedir cita para donar
+  - id: contribution.blood-donation.donate
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Donate blood
+      ru:
+        summary: Сдать кровь
+      es:
+        summary: Donar sangre
+  - id: contribution.blood-donation.regular
+    target_level: max
+    i18n:
+      en:
+        summary: Donate as often as allowed
+      ru:
+        summary: Сдавать так часто, как разрешено
+      es:
+        summary: Donar tan a menudo como se permita
+- id: contribution.mentor-youth
+  value_keys:
+  - contribution
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Mentor a young person
+      min: Find a programme
+      mid: Meet monthly
+      max: A year of mentoring
+    ru:
+      title: Стать наставником для молодого человека
+      min: Найти программу
+      mid: Встречаться ежемесячно
+      max: Год наставничества
+    es:
+      title: Ser mentor de una persona joven
+      min: Encontrar un programa
+      mid: Reunirnos cada mes
+      max: Un año de mentoría
+  actions:
+  - id: contribution.mentor-youth.find
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a youth mentoring programme
+      ru:
+        summary: Найти программу наставничества для молодёжи
+      es:
+        summary: Buscar un programa de mentoría para jóvenes
+  - id: contribution.mentor-youth.checks
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Complete any required background checks
+      ru:
+        summary: Пройти необходимые проверки
+      es:
+        summary: Completar las comprobaciones de antecedentes necesarias
+  - id: contribution.mentor-youth.meet
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Meet your mentee monthly
+      ru:
+        summary: Встречаться с подопечным ежемесячно
+      es:
+        summary: Reunirte con tu mentorizado cada mes
+  - id: contribution.mentor-youth.listen
+    target_level: mid
+    i18n:
+      en:
+        summary: Listen more than you advise
+      ru:
+        summary: Больше слушать, чем советовать
+      es:
+        summary: Escuchar más que aconsejar
+  - id: contribution.mentor-youth.year
+    target_level: max
+    i18n:
+      en:
+        summary: Commit to a full year
+      ru:
+        summary: Взять обязательство на целый год
+      es:
+        summary: Comprometerte durante un año entero
+- id: contribution.small-acts
+  value_keys:
+  - contribution
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Do small acts of service daily
+      min: One small act a day
+      mid: Notice needs around me
+      max: A habit of helping
+    ru:
+      title: Совершать маленькие добрые дела каждый день
+      min: Одно маленькое дело в день
+      mid: Замечать нужды вокруг
+      max: Привычка помогать
+    es:
+      title: Hacer pequeños actos de servicio a diario
+      min: Un pequeño acto al día
+      mid: Notar las necesidades a mi alrededor
+      max: El hábito de ayudar
+  actions:
+  - id: contribution.small-acts.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Do one small helpful thing
+      ru:
+        summary: Сделать одно маленькое полезное дело
+      es:
+        summary: Hacer algo útil pequeño
+  - id: contribution.small-acts.litter
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Pick up litter on your walk
+      ru:
+        summary: Поднять мусор на прогулке
+      es:
+        summary: Recoger basura durante tu paseo
+  - id: contribution.small-acts.notice
+    target_level: mid
+    i18n:
+      en:
+        summary: Look for someone who needs a hand
+      ru:
+        summary: Искать того, кому нужна помощь
+      es:
+        summary: Buscar a alguien que necesite una mano
+  - id: contribution.small-acts.journal
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note acts of service you did
+      ru:
+        summary: Записывать сделанные добрые дела
+      es:
+        summary: Anotar los actos de servicio que hiciste
+  - id: contribution.small-acts.invite
+    target_level: max
+    i18n:
+      en:
+        summary: Invite a friend to help with you
+      ru:
+        summary: Пригласить друга помогать вместе
+      es:
+        summary: Invitar a un amigo a ayudar contigo

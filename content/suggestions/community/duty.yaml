@@ -1,5 +1,5 @@
 # Value template: Duty (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: duty
   category: community
@@ -29,4 +29,748 @@ value:
       - responsabilidad
       - servicio
       - lealtad
-goals: []
+goals:
+- id: duty.civic-duties
+  value_keys:
+  - duty
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Fulfil my civic duties
+      min: Vote in every election
+      mid: Stay informed on local issues
+      max: Serve when called
+    ru:
+      title: Выполнять гражданские обязанности
+      min: Голосовать на всех выборах
+      mid: Быть в курсе местных вопросов
+      max: Исполнять обязанности, когда призывают
+    es:
+      title: Cumplir mis deberes cívicos
+      min: Votar en todas las elecciones
+      mid: Informarme sobre temas locales
+      max: Cumplir cuando me llamen
+  actions:
+  - id: duty.civic-duties.register
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check your voter registration
+      ru:
+        summary: Проверить регистрацию избирателя
+      es:
+        summary: Comprobar tu inscripción para votar
+  - id: duty.civic-duties.vote
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Vote in the next election
+      ru:
+        summary: Проголосовать на ближайших выборах
+      es:
+        summary: Votar en las próximas elecciones
+  - id: duty.civic-duties.local
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Read local news each week
+      ru:
+        summary: Читать местные новости каждую неделю
+      es:
+        summary: Leer noticias locales cada semana
+  - id: duty.civic-duties.meeting
+    target_level: mid
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Attend one public meeting
+      ru:
+        summary: Посетить одно общественное собрание
+      es:
+        summary: Asistir a una reunión pública
+  - id: duty.civic-duties.serve
+    target_level: max
+    i18n:
+      en:
+        summary: Serve on a jury, poll station or local board when asked
+      ru:
+        summary: Исполнять обязанности присяжного, на избирательном участке или в местном совете по призыву
+      es:
+        summary: Servir en un jurado, mesa electoral o junta local cuando te llamen
+- id: duty.care-parents
+  value_keys:
+  - duty
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Care for my ageing parents
+      min: Regular contact
+      mid: Help with practical tasks
+      max: A family care plan
+    ru:
+      title: Заботиться о стареющих родителях
+      min: Регулярная связь
+      mid: Помогать с практическими делами
+      max: Семейный план ухода
+    es:
+      title: Cuidar de mis padres mayores
+      min: Contacto regular
+      mid: Ayudar con tareas prácticas
+      max: Un plan familiar de cuidados
+  actions:
+  - id: duty.care-parents.call
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Call them every week
+      ru:
+        summary: Звонить им каждую неделю
+      es:
+        summary: Llamarles cada semana
+  - id: duty.care-parents.visit
+    target_level: min
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Visit regularly
+      ru:
+        summary: Регулярно навещать
+      es:
+        summary: Visitarles con regularidad
+  - id: duty.care-parents.tasks
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Help with errands, forms or appointments
+      ru:
+        summary: Помогать с поручениями, документами или приёмами
+      es:
+        summary: Ayudarles con recados, trámites o citas
+  - id: duty.care-parents.health
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Know their doctors and medicines
+      ru:
+        summary: Знать их врачей и лекарства
+      es:
+        summary: Conocer a sus médicos y medicamentos
+  - id: duty.care-parents.plan
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Agree a care plan with siblings
+      ru:
+        summary: Договориться о плане ухода с братьями и сёстрами
+      es:
+        summary: Acordar un plan de cuidados con tus hermanos
+- id: duty.paperwork
+  value_keys:
+  - duty
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Keep my paperwork in order
+      min: Important documents in one place
+      mid: Bills and taxes on time
+      max: A will and emergency info
+    ru:
+      title: Держать документы в порядке
+      min: Важные документы в одном месте
+      mid: Счета и налоги вовремя
+      max: Завещание и информация на случай ЧП
+    es:
+      title: Tener mis papeles en orden
+      min: Documentos importantes en un sitio
+      mid: Facturas e impuestos a tiempo
+      max: Un testamento e información de emergencia
+  actions:
+  - id: duty.paperwork.gather
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Put key documents in one folder
+      ru:
+        summary: Сложить ключевые документы в одну папку
+      es:
+        summary: Guardar los documentos clave en una carpeta
+  - id: duty.paperwork.digital
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Make secure digital copies
+      ru:
+        summary: Сделать защищённые цифровые копии
+      es:
+        summary: Hacer copias digitales seguras
+  - id: duty.paperwork.deadlines
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Put tax and bill deadlines in your calendar
+      ru:
+        summary: Внести сроки налогов и счетов в календарь
+      es:
+        summary: Apuntar en tu agenda los plazos de impuestos y facturas
+  - id: duty.paperwork.autopay
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Set up automatic payments for regular bills
+      ru:
+        summary: Настроить автоплатежи регулярных счетов
+      es:
+        summary: Domiciliar los pagos de las facturas periódicas
+  - id: duty.paperwork.will
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make or update a will with a qualified professional
+      ru:
+        summary: Составить или обновить завещание у специалиста
+      es:
+        summary: Hacer o actualizar el testamento con un profesional cualificado
+- id: duty.duty-at-work
+  value_keys:
+  - duty
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Do my job conscientiously
+      min: Know my responsibilities
+      mid: Deliver them reliably
+      max: Go beyond when it matters
+    ru:
+      title: Добросовестно выполнять свою работу
+      min: Знать свои обязанности
+      mid: Надёжно их выполнять
+      max: Делать больше, когда это важно
+    es:
+      title: Hacer mi trabajo con conciencia
+      min: Conocer mis responsabilidades
+      mid: Cumplirlas con fiabilidad
+      max: Ir más allá cuando importa
+  actions:
+  - id: duty.duty-at-work.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write down your key responsibilities
+      ru:
+        summary: Записать ключевые обязанности
+      es:
+        summary: Escribir tus responsabilidades clave
+  - id: duty.duty-at-work.confirm
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Confirm them with your manager
+      ru:
+        summary: Согласовать их с руководителем
+      es:
+        summary: Confirmarlas con tu responsable
+  - id: duty.duty-at-work.track
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check weekly that each is covered
+      ru:
+        summary: Еженедельно проверять, что всё выполнено
+      es:
+        summary: Comprobar cada semana que todas están cubiertas
+  - id: duty.duty-at-work.raise
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Raise risks early
+      ru:
+        summary: Заранее сообщать о рисках
+      es:
+        summary: Avisar pronto de los riesgos
+  - id: duty.duty-at-work.extra
+    target_level: max
+    i18n:
+      en:
+        summary: Step up when the team needs it
+      ru:
+        summary: Подключаться, когда команде нужно
+      es:
+        summary: Dar un paso al frente cuando el equipo lo necesite
+- id: duty.duty-of-care-kids
+  value_keys:
+  - duty
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Be a present, responsible parent
+      min: Daily one-to-one time
+      mid: Involved in school life
+      max: Know their world well
+    ru:
+      title: Быть внимательным, ответственным родителем
+      min: Ежедневное время один на один
+      mid: Участвовать в школьной жизни
+      max: Хорошо знать их мир
+    es:
+      title: Ser un padre o madre presente y responsable
+      min: Un rato a solas cada día
+      mid: Implicarme en la vida escolar
+      max: Conocer bien su mundo
+  actions:
+  - id: duty.duty-of-care-kids.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Spend 15 minutes of undivided time with each child
+      ru:
+        summary: Уделять каждому ребёнку 15 минут безраздельного внимания
+      es:
+        summary: Pasar 15 minutos de atención plena con cada hijo
+  - id: duty.duty-of-care-kids.health
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Keep health check-ups and vaccinations up to date
+      ru:
+        summary: Своевременно проходить осмотры и прививки
+      es:
+        summary: Mantener al día revisiones y vacunas
+  - id: duty.duty-of-care-kids.school
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Attend school meetings and events
+      ru:
+        summary: Ходить на школьные собрания и мероприятия
+      es:
+        summary: Ir a las reuniones y eventos del colegio
+  - id: duty.duty-of-care-kids.homework
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help with homework or reading
+      ru:
+        summary: Помогать с уроками или чтением
+      es:
+        summary: Ayudar con los deberes o la lectura
+  - id: duty.duty-of-care-kids.friends
+    target_level: max
+    i18n:
+      en:
+        summary: Know their friends and online life
+      ru:
+        summary: Знать их друзей и онлайн-жизнь
+      es:
+        summary: Conocer a sus amigos y su vida en línea
+- id: duty.duty-environment
+  value_keys:
+  - duty
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Do my part for the environment
+      min: Recycle properly
+      mid: Cut waste and energy use
+      max: Low-impact habits
+    ru:
+      title: Вносить свой вклад в защиту природы
+      min: Правильно сортировать отходы
+      mid: Сократить отходы и энергопотребление
+      max: Привычки с низким воздействием на природу
+    es:
+      title: Hacer mi parte por el medio ambiente
+      min: Reciclar correctamente
+      mid: Reducir residuos y consumo de energía
+      max: Hábitos de bajo impacto
+  actions:
+  - id: duty.duty-environment.rules
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Learn your local recycling rules
+      ru:
+        summary: Изучить местные правила сортировки
+      es:
+        summary: Conocer las normas locales de reciclaje
+  - id: duty.duty-environment.bins
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Set up separate bins at home
+      ru:
+        summary: Поставить дома отдельные контейнеры
+      es:
+        summary: Poner contenedores separados en casa
+  - id: duty.duty-environment.energy
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find three ways to save energy at home
+      ru:
+        summary: Найти три способа экономить энергию дома
+      es:
+        summary: Encontrar tres formas de ahorrar energía en casa
+  - id: duty.duty-environment.transport
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Walk, cycle or take transit once a week instead of driving
+      ru:
+        summary: Раз в неделю идти пешком, ехать на велосипеде или транспорте вместо машины
+      es:
+        summary: Ir andando, en bici o en transporte público una vez por semana en vez de en coche
+  - id: duty.duty-environment.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review your habits monthly
+      ru:
+        summary: Пересматривать привычки ежемесячно
+      es:
+        summary: Revisar tus hábitos cada mes
+- id: duty.keep-word
+  value_keys:
+  - duty
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep my word
+      min: Write down promises
+      mid: Deliver every promise
+      max: Trusted without question
+    ru:
+      title: Держать слово
+      min: Записывать обещания
+      mid: Выполнять каждое обещание
+      max: Доверяют безоговорочно
+    es:
+      title: Cumplir mi palabra
+      min: Apuntar las promesas
+      mid: Cumplir cada promesa
+      max: Que confíen en mí sin dudar
+  actions:
+  - id: duty.keep-word.write
+    target_level: min
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note every promise you make
+      ru:
+        summary: Записывать каждое обещание
+      es:
+        summary: Anotar cada promesa que haces
+  - id: duty.keep-word.careful
+    target_level: min
+    i18n:
+      en:
+        summary: Think before saying yes
+      ru:
+        summary: Думать, прежде чем соглашаться
+      es:
+        summary: Pensar antes de decir que sí
+  - id: duty.keep-word.deliver
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check your promises list weekly
+      ru:
+        summary: Еженедельно проверять список обещаний
+      es:
+        summary: Revisar tu lista de promesas cada semana
+  - id: duty.keep-word.renegotiate
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Renegotiate early if you can't deliver
+      ru:
+        summary: Заранее пересогласовывать, если не успеваете
+      es:
+        summary: Renegociar pronto si no puedes cumplir
+  - id: duty.keep-word.reflect
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect on how reliably you kept your word
+      ru:
+        summary: Подумать, насколько надёжно держали слово
+      es:
+        summary: Reflexionar sobre lo bien que cumpliste tu palabra
+- id: duty.duty-health
+  value_keys:
+  - duty
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Look after my health as a duty to those I love
+      min: A yearly check-up
+      mid: Screenings up to date
+      max: Healthy daily habits
+    ru:
+      title: Заботиться о здоровье ради близких
+      min: Ежегодный осмотр
+      mid: Обследования по графику
+      max: Здоровые ежедневные привычки
+    es:
+      title: Cuidar mi salud por quienes quiero
+      min: Una revisión anual
+      mid: Revisiones al día
+      max: Hábitos diarios saludables
+  actions:
+  - id: duty.duty-health.checkup
+    target_level: min
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Book a yearly check-up with your doctor
+      ru:
+        summary: Записываться на ежегодный осмотр к врачу
+      es:
+        summary: Pedir una revisión anual con tu médico
+  - id: duty.duty-health.dentist
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Book a dental check-up
+      ru:
+        summary: Записаться к стоматологу
+      es:
+        summary: Pedir cita con el dentista
+  - id: duty.duty-health.screenings
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask your doctor which screenings you need
+      ru:
+        summary: Спросить врача, какие обследования нужны
+      es:
+        summary: Preguntar a tu médico qué revisiones necesitas
+  - id: duty.duty-health.walk
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Walk 30 minutes a day
+      ru:
+        summary: Ходить пешком 30 минут в день
+      es:
+        summary: Caminar 30 minutos al día
+  - id: duty.duty-health.sleep
+    target_level: max
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Protect seven to nine hours of sleep
+      ru:
+        summary: Беречь семь–девять часов сна
+      es:
+        summary: Proteger de siete a nueve horas de sueño
+- id: duty.duty-community
+  value_keys:
+  - duty
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Do my share in the community
+      min: Join a local group
+      mid: Take on a small role
+      max: Organise a community action
+    ru:
+      title: Вносить свою долю в жизнь сообщества
+      min: Вступить в местную группу
+      mid: Взять небольшую роль
+      max: Организовать общественную акцию
+    es:
+      title: Hacer mi parte en la comunidad
+      min: Unirme a un grupo local
+      mid: Asumir un pequeño papel
+      max: Organizar una acción comunitaria
+  actions:
+  - id: duty.duty-community.join
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Join a residents' or parents' group
+      ru:
+        summary: Вступить в группу жильцов или родителей
+      es:
+        summary: Unirte a un grupo de vecinos o de padres
+  - id: duty.duty-community.attend
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Attend its next meeting
+      ru:
+        summary: Сходить на ближайшее собрание
+      es:
+        summary: Asistir a su próxima reunión
+  - id: duty.duty-community.role
+    target_level: mid
+    i18n:
+      en:
+        summary: Volunteer for a small role
+      ru:
+        summary: Вызваться на небольшую роль
+      es:
+        summary: Ofrecerte para un pequeño papel
+  - id: duty.duty-community.clean-up
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Join a local clean-up
+      ru:
+        summary: Принять участие в местном субботнике
+      es:
+        summary: Participar en una limpieza local
+  - id: duty.duty-community.organise
+    target_level: max
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Organise a community action
+      ru:
+        summary: Организовать общественную акцию
+      es:
+        summary: Organizar una acción comunitaria
+- id: duty.honour-commitments-hard
+  value_keys:
+  - duty
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Honour commitments when it's hard
+      min: Notice urges to quit
+      mid: Finish what I signed up for
+      max: Exit honourably when needed
+    ru:
+      title: Выполнять обязательства, даже когда трудно
+      min: Замечать желание бросить
+      mid: Доводить до конца взятое на себя
+      max: При необходимости уходить достойно
+    es:
+      title: Cumplir mis compromisos aunque cueste
+      min: Notar las ganas de abandonar
+      mid: Terminar aquello a lo que me apunté
+      max: Salir con honestidad cuando haga falta
+  actions:
+  - id: duty.honour-commitments-hard.notice
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note when you want to back out and why
+      ru:
+        summary: Отмечать, когда хочется отказаться и почему
+      es:
+        summary: Anotar cuándo quieres echarte atrás y por qué
+  - id: duty.honour-commitments-hard.remind
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Remind yourself why you said yes
+      ru:
+        summary: Напомнить себе, почему согласились
+      es:
+        summary: Recordarte por qué dijiste que sí
+  - id: duty.honour-commitments-hard.finish
+    target_level: mid
+    i18n:
+      en:
+        summary: Finish one commitment you wanted to drop
+      ru:
+        summary: Завершить одно дело, которое хотелось бросить
+      es:
+        summary: Terminar un compromiso que querías dejar
+  - id: duty.honour-commitments-hard.support
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask for support to see it through
+      ru:
+        summary: Попросить поддержки, чтобы довести до конца
+      es:
+        summary: Pedir apoyo para llevarlo a término
+  - id: duty.honour-commitments-hard.exit
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: If you must leave, give notice and hand over well
+      ru:
+        summary: Если нужно уйти, предупредить и хорошо передать дела
+      es:
+        summary: Si debes dejarlo, avisa con tiempo y haz un buen traspaso

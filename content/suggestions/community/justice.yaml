@@ -1,5 +1,5 @@
 # Value template: Justice (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: justice
   category: community
@@ -30,4 +30,732 @@ value:
       - igualdad
       - imparcialidad
       - derechos
-goals: []
+goals:
+- id: justice.know-rights
+  value_keys:
+  - justice
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Know my rights and others'
+      min: Learn basic rights
+      mid: Know where to get help
+      max: Help someone use their rights
+    ru:
+      title: Знать свои и чужие права
+      min: Изучить основные права
+      mid: Знать, куда обращаться за помощью
+      max: Помочь кому-то воспользоваться правами
+    es:
+      title: Conocer mis derechos y los de los demás
+      min: Conocer los derechos básicos
+      mid: Saber dónde pedir ayuda
+      max: Ayudar a alguien a ejercer sus derechos
+  actions:
+  - id: justice.know-rights.read
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Read about your rights as a worker and tenant
+      ru:
+        summary: Почитать о своих правах работника и арендатора
+      es:
+        summary: Leer sobre tus derechos como trabajador e inquilino
+  - id: justice.know-rights.consumer
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn your consumer rights
+      ru:
+        summary: Изучить права потребителя
+      es:
+        summary: Conocer tus derechos como consumidor
+  - id: justice.know-rights.help
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find your local free legal advice service
+      ru:
+        summary: Найти местную бесплатную юридическую консультацию
+      es:
+        summary: Buscar el servicio local de asesoría legal gratuita
+  - id: justice.know-rights.save
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Save its contact details
+      ru:
+        summary: Сохранить её контакты
+      es:
+        summary: Guardar sus datos de contacto
+  - id: justice.know-rights.assist
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Help someone find the right advice service
+      ru:
+        summary: Помочь кому-то найти нужную консультацию
+      es:
+        summary: Ayudar a alguien a encontrar el servicio de asesoría adecuado
+- id: justice.fair-in-daily-life
+  value_keys:
+  - justice
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Act fairly in everyday situations
+      min: Notice unfairness
+      mid: Correct it when I can
+      max: Stand up for others
+    ru:
+      title: Поступать справедливо в повседневных ситуациях
+      min: Замечать несправедливость
+      mid: Исправлять, когда могу
+      max: Заступаться за других
+    es:
+      title: Actuar con justicia en el día a día
+      min: Notar la injusticia
+      mid: Corregirla cuando pueda
+      max: Defender a los demás
+  actions:
+  - id: justice.fair-in-daily-life.notice
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note one unfair situation you see this week
+      ru:
+        summary: Отметить одну несправедливость, увиденную на неделе
+      es:
+        summary: Anotar una situación injusta que veas esta semana
+  - id: justice.fair-in-daily-life.queue
+    target_level: min
+    i18n:
+      en:
+        summary: Give up your place or seat to someone who needs it more
+      ru:
+        summary: Уступать место тому, кому нужнее
+      es:
+        summary: Ceder tu sitio o asiento a quien lo necesite más
+  - id: justice.fair-in-daily-life.correct
+    target_level: mid
+    i18n:
+      en:
+        summary: Correct an unfair split, credit or decision you're part of
+      ru:
+        summary: Исправить несправедливое распределение, заслугу или решение, в котором участвуете
+      es:
+        summary: Corregir un reparto, mérito o decisión injusta en la que participes
+  - id: justice.fair-in-daily-life.ask
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask 'is this fair to everyone?'
+      ru:
+        summary: Спросить «справедливо ли это для всех?»
+      es:
+        summary: Preguntar «¿es esto justo para todos?»
+  - id: justice.fair-in-daily-life.stand
+    target_level: max
+    i18n:
+      en:
+        summary: Speak up calmly for someone treated unfairly
+      ru:
+        summary: Спокойно заступиться за того, с кем обошлись несправедливо
+      es:
+        summary: Defender con calma a alguien tratado injustamente
+- id: justice.justice-reading
+  value_keys:
+  - justice
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn about justice and fairness
+      min: One book or course
+      mid: Follow a justice issue
+      max: Discuss it with others
+    ru:
+      title: Изучать справедливость и правосудие
+      min: Одна книга или курс
+      mid: Следить за вопросом справедливости
+      max: Обсуждать с другими
+    es:
+      title: Aprender sobre la justicia y la equidad
+      min: Un libro o curso
+      mid: Seguir un tema de justicia
+      max: Hablarlo con otros
+  actions:
+  - id: justice.justice-reading.book
+    target_level: min
+    i18n:
+      en:
+        summary: Read a book on justice or fairness
+      ru:
+        summary: Прочитать книгу о справедливости
+      es:
+        summary: Leer un libro sobre justicia o equidad
+  - id: justice.justice-reading.course
+    target_level: min
+    i18n:
+      en:
+        summary: Take a free online course on justice
+      ru:
+        summary: Пройти бесплатный онлайн-курс о справедливости
+      es:
+        summary: Hacer un curso gratuito en línea sobre justicia
+  - id: justice.justice-reading.follow
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Follow one justice issue in reliable news
+      ru:
+        summary: Следить за одним вопросом справедливости в надёжных новостях
+      es:
+        summary: Seguir un tema de justicia en noticias fiables
+  - id: justice.justice-reading.court
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Visit a public court session, if allowed
+      ru:
+        summary: Посетить открытое судебное заседание, если разрешено
+      es:
+        summary: Asistir a una vista judicial pública, si se permite
+  - id: justice.justice-reading.discuss
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Discuss it with friends or a group
+      ru:
+        summary: Обсудить с друзьями или в группе
+      es:
+        summary: Hablarlo con amigos o en un grupo
+- id: justice.restorative
+  value_keys:
+  - justice
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Repair harm rather than punish
+      min: Ask what's needed to put it right
+      mid: Make amends myself
+      max: Help others reconcile
+    ru:
+      title: Исправлять вред, а не наказывать
+      min: Спрашивать, что нужно, чтобы исправить
+      mid: Заглаживать свою вину
+      max: Помогать другим примиряться
+    es:
+      title: Reparar el daño en lugar de castigar
+      min: Preguntar qué hace falta para arreglarlo
+      mid: Reparar yo mismo
+      max: Ayudar a otros a reconciliarse
+  actions:
+  - id: justice.restorative.ask
+    target_level: min
+    i18n:
+      en:
+        summary: When hurt, say what would put it right
+      ru:
+        summary: Когда обидели, сказать, что исправит ситуацию
+      es:
+        summary: Cuando te hagan daño, decir qué lo arreglaría
+  - id: justice.restorative.learn
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read about restorative approaches
+      ru:
+        summary: Почитать о восстановительных подходах
+      es:
+        summary: Leer sobre enfoques restaurativos
+  - id: justice.restorative.amends
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Make amends for harm you caused
+      ru:
+        summary: Загладить причинённый вред
+      es:
+        summary: Reparar un daño que causaste
+  - id: justice.restorative.kids
+    target_level: mid
+    i18n:
+      en:
+        summary: With children, focus on fixing, not blaming
+      ru:
+        summary: С детьми сосредоточиться на исправлении, а не на обвинении
+      es:
+        summary: Con los niños, centrarte en reparar, no en culpar
+  - id: justice.restorative.mediate
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Help two people talk through a harm
+      ru:
+        summary: Помочь двоим обсудить причинённый вред
+      es:
+        summary: Ayudar a dos personas a hablar de un daño
+- id: justice.support-justice-org
+  value_keys:
+  - justice
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Support an organisation working for justice
+      min: Find one
+      mid: Give time or money
+      max: Regular volunteer
+    ru:
+      title: Поддерживать организацию, работающую за справедливость
+      min: Найти одну
+      mid: Помогать временем или деньгами
+      max: Постоянный волонтёр
+    es:
+      title: Apoyar una organización que trabaje por la justicia
+      min: Encontrar una
+      mid: Dar tiempo o dinero
+      max: Voluntario habitual
+  actions:
+  - id: justice.support-justice-org.find
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a reputable legal aid or rights organisation
+      ru:
+        summary: Найти авторитетную организацию юридической помощи или защиты прав
+      es:
+        summary: Buscar una organización de ayuda legal o de derechos con buena reputación
+  - id: justice.support-justice-org.learn
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Learn how they work
+      ru:
+        summary: Узнать, как она работает
+      es:
+        summary: Conocer cómo trabaja
+  - id: justice.support-justice-org.donate
+    target_level: mid
+    i18n:
+      en:
+        summary: Donate within your budget
+      ru:
+        summary: Пожертвовать в рамках бюджета
+      es:
+        summary: Donar dentro de tu presupuesto
+  - id: justice.support-justice-org.skills
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Offer a skill they need
+      ru:
+        summary: Предложить нужный им навык
+      es:
+        summary: Ofrecer una habilidad que necesiten
+  - id: justice.support-justice-org.volunteer
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer regularly
+      ru:
+        summary: Регулярно волонтёрить
+      es:
+        summary: Hacer voluntariado con regularidad
+- id: justice.fair-decisions
+  value_keys:
+  - justice
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make fair decisions
+      min: Hear all sides
+      mid: Use clear criteria
+      max: Explain my reasoning
+    ru:
+      title: Принимать справедливые решения
+      min: Выслушивать все стороны
+      mid: Использовать ясные критерии
+      max: Объяснять своё обоснование
+    es:
+      title: Tomar decisiones justas
+      min: Escuchar a todas las partes
+      mid: Usar criterios claros
+      max: Explicar mi razonamiento
+  actions:
+  - id: justice.fair-decisions.sides
+    target_level: min
+    i18n:
+      en:
+        summary: Hear each side before deciding
+      ru:
+        summary: Выслушать каждую сторону перед решением
+      es:
+        summary: Escuchar a cada parte antes de decidir
+  - id: justice.fair-decisions.facts
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check the facts, not just the stories
+      ru:
+        summary: Проверять факты, а не только рассказы
+      es:
+        summary: Comprobar los hechos, no solo los relatos
+  - id: justice.fair-decisions.criteria
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write criteria before choosing
+      ru:
+        summary: Записать критерии перед выбором
+      es:
+        summary: Escribir criterios antes de elegir
+  - id: justice.fair-decisions.conflict
+    target_level: mid
+    i18n:
+      en:
+        summary: Step back when you have a conflict of interest
+      ru:
+        summary: Отстраняться при конфликте интересов
+      es:
+        summary: Apartarte cuando tengas un conflicto de intereses
+  - id: justice.fair-decisions.explain
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Explain your reasons to those affected
+      ru:
+        summary: Объяснить причины тем, кого это касается
+      es:
+        summary: Explicar tus motivos a los afectados
+- id: justice.jury-ready
+  value_keys:
+  - justice
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Be ready to serve in the justice system
+      min: Know how jury service works
+      mid: Understand local courts
+      max: Serve when called
+    ru:
+      title: Быть готовым к участию в правосудии
+      min: Знать, как устроена служба присяжных
+      mid: Понимать устройство местных судов
+      max: Исполнять обязанности при вызове
+    es:
+      title: Estar preparado para participar en la justicia
+      min: Saber cómo funciona el jurado
+      mid: Entender los tribunales locales
+      max: Servir cuando me llamen
+  actions:
+  - id: justice.jury-ready.jury
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read how jury service works where you live
+      ru:
+        summary: Почитать, как устроена служба присяжных в вашем регионе
+      es:
+        summary: Leer cómo funciona el jurado donde vives
+  - id: justice.jury-ready.rights
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Learn your rights and duties if called
+      ru:
+        summary: Узнать свои права и обязанности при вызове
+      es:
+        summary: Conocer tus derechos y deberes si te llaman
+  - id: justice.jury-ready.courts
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Learn how your local courts are organised
+      ru:
+        summary: Узнать, как устроены местные суды
+      es:
+        summary: Aprender cómo se organizan tus tribunales locales
+  - id: justice.jury-ready.visit
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Observe a public hearing
+      ru:
+        summary: Посетить открытое заседание
+      es:
+        summary: Asistir como público a una vista
+  - id: justice.jury-ready.serve
+    target_level: max
+    i18n:
+      en:
+        summary: Serve if summoned
+      ru:
+        summary: Исполнить обязанности, если вызовут
+      es:
+        summary: Servir si te convocan
+- id: justice.speak-truth
+  value_keys:
+  - justice
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Speak up about injustice
+      min: Inform myself
+      mid: Speak up once
+      max: Join a campaign
+    ru:
+      title: Высказываться против несправедливости
+      min: Изучить вопрос
+      mid: Высказаться один раз
+      max: Присоединиться к кампании
+    es:
+      title: Hablar contra la injusticia
+      min: Informarme
+      mid: Alzar la voz una vez
+      max: Unirme a una campaña
+  actions:
+  - id: justice.speak-truth.inform
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read reliable sources on an issue you care about
+      ru:
+        summary: Почитать надёжные источники по волнующему вопросу
+      es:
+        summary: Leer fuentes fiables sobre un tema que te importa
+  - id: justice.speak-truth.facts
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check claims before you share them
+      ru:
+        summary: Проверять утверждения перед тем, как делиться
+      es:
+        summary: Comprobar las afirmaciones antes de compartirlas
+  - id: justice.speak-truth.write
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write to a representative about it
+      ru:
+        summary: Написать представителю об этом
+      es:
+        summary: Escribir a un representante sobre ello
+  - id: justice.speak-truth.conversation
+    target_level: mid
+    i18n:
+      en:
+        summary: Raise it calmly with friends or family
+      ru:
+        summary: Спокойно поднять тему с друзьями или семьёй
+      es:
+        summary: Plantearlo con calma con amigos o familia
+  - id: justice.speak-truth.campaign
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join a peaceful campaign on the issue
+      ru:
+        summary: Присоединиться к мирной кампании по вопросу
+      es:
+        summary: Unirte a una campaña pacífica sobre el tema
+- id: justice.fair-at-home
+  value_keys:
+  - justice
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Keep things fair at home
+      min: Same rules for all children
+      mid: Family decisions talked through
+      max: Everyone feels heard
+    ru:
+      title: Поддерживать справедливость дома
+      min: Одинаковые правила для всех детей
+      mid: Семейные решения обсуждаются
+      max: Каждый чувствует, что его слышат
+    es:
+      title: Mantener la justicia en casa
+      min: Las mismas normas para todos los hijos
+      mid: Decisiones familiares habladas
+      max: Que todos se sientan escuchados
+  actions:
+  - id: justice.fair-at-home.rules
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Check that rules apply fairly to each child
+      ru:
+        summary: Проверить, что правила справедливы для каждого ребёнка
+      es:
+        summary: Comprobar que las normas son justas para cada hijo
+  - id: justice.fair-at-home.listen
+    target_level: min
+    i18n:
+      en:
+        summary: Hear each side before settling disputes
+      ru:
+        summary: Выслушивать каждого перед разрешением споров
+      es:
+        summary: Escuchar a cada uno antes de resolver disputas
+  - id: justice.fair-at-home.meeting
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Hold a short family meeting
+      ru:
+        summary: Проводить короткое семейное собрание
+      es:
+        summary: Hacer una breve reunión familiar
+  - id: justice.fair-at-home.vote
+    target_level: mid
+    i18n:
+      en:
+        summary: Let children have a say in some decisions
+      ru:
+        summary: Давать детям голос в некоторых решениях
+      es:
+        summary: Dejar que los niños opinen en algunas decisiones
+  - id: justice.fair-at-home.apologise
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Apologise when you were unfair
+      ru:
+        summary: Извиняться, если были несправедливы
+      es:
+        summary: Pedir perdón cuando fuiste injusto
+- id: justice.justice-for-self
+  value_keys:
+  - justice
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - health
+  i18n:
+    en:
+      title: Stand up for myself fairly
+      min: Know when I'm treated unfairly
+      mid: Raise it calmly
+      max: Get support when needed
+    ru:
+      title: Справедливо отстаивать себя
+      min: Понимать, когда со мной несправедливы
+      mid: Спокойно об этом говорить
+      max: Получать поддержку, когда нужно
+    es:
+      title: Defenderme con justicia
+      min: Saber cuándo me tratan injustamente
+      mid: Plantearlo con calma
+      max: Buscar apoyo cuando haga falta
+  actions:
+  - id: justice.justice-for-self.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write down a situation that felt unfair
+      ru:
+        summary: Записать ситуацию, показавшуюся несправедливой
+      es:
+        summary: Escribir una situación que te pareció injusta
+  - id: justice.justice-for-self.check
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check it with someone you trust
+      ru:
+        summary: Обсудить её с доверенным человеком
+      es:
+        summary: Comentarla con alguien de confianza
+  - id: justice.justice-for-self.raise
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Raise it calmly with the person involved
+      ru:
+        summary: Спокойно поднять вопрос с тем, кого это касается
+      es:
+        summary: Plantearlo con calma a la persona implicada
+  - id: justice.justice-for-self.record
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Keep a dated record if it continues
+      ru:
+        summary: Вести датированные записи, если продолжается
+      es:
+        summary: Llevar un registro con fechas si continúa
+  - id: justice.justice-for-self.advice
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Get advice from HR, a union or a free advice service
+      ru:
+        summary: Получить совет в отделе кадров, профсоюзе или бесплатной консультации
+      es:
+        summary: Pedir consejo a RR. HH., un sindicato o un servicio gratuito

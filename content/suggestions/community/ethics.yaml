@@ -1,5 +1,5 @@
 # Value template: Ethics (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: ethics
   category: community
@@ -29,4 +29,734 @@ value:
       - principios
       - justicia
       - honestidad
-goals: []
+goals:
+- id: ethics.values-code
+  value_keys:
+  - ethics
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Write my personal code of ethics
+      min: List my values
+      mid: A one-page code
+      max: Use it in decisions
+    ru:
+      title: Сформулировать личный этический кодекс
+      min: Перечислить свои ценности
+      mid: Кодекс на одну страницу
+      max: Использовать в решениях
+    es:
+      title: Escribir mi código ético personal
+      min: Anotar mis valores
+      mid: Un código de una página
+      max: Usarlo al decidir
+  actions:
+  - id: ethics.values-code.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List the values you never want to break
+      ru:
+        summary: Перечислить ценности, которые никогда не хотите нарушать
+      es:
+        summary: Anotar los valores que nunca quieres romper
+  - id: ethics.values-code.examples
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write an example for each
+      ru:
+        summary: Написать пример для каждой
+      es:
+        summary: Escribir un ejemplo de cada uno
+  - id: ethics.values-code.code
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Turn them into a one-page code
+      ru:
+        summary: Превратить их в кодекс на одну страницу
+      es:
+        summary: Convertirlos en un código de una página
+  - id: ethics.values-code.use
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check one decision against it
+      ru:
+        summary: Проверить одно решение по кодексу
+      es:
+        summary: Contrastar una decisión con él
+  - id: ethics.values-code.review
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Review and update it each year
+      ru:
+        summary: Пересматривать и обновлять ежегодно
+      es:
+        summary: Revisarlo y actualizarlo cada año
+- id: ethics.ethical-dilemmas
+  value_keys:
+  - ethics
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Think through ethical dilemmas
+      min: Read one book on ethics
+      mid: Discuss dilemmas with others
+      max: A framework for hard choices
+    ru:
+      title: Разбирать этические дилеммы
+      min: Прочитать книгу об этике
+      mid: Обсуждать дилеммы с другими
+      max: Подход к трудным выборам
+    es:
+      title: Reflexionar sobre dilemas éticos
+      min: Leer un libro de ética
+      mid: Hablar de dilemas con otros
+      max: Un marco para decisiones difíciles
+  actions:
+  - id: ethics.ethical-dilemmas.book
+    target_level: min
+    i18n:
+      en:
+        summary: Read an accessible book on ethics
+      ru:
+        summary: Прочитать доступную книгу об этике
+      es:
+        summary: Leer un libro accesible sobre ética
+  - id: ethics.ethical-dilemmas.course
+    target_level: min
+    i18n:
+      en:
+        summary: Take a free online ethics course
+      ru:
+        summary: Пройти бесплатный онлайн-курс по этике
+      es:
+        summary: Hacer un curso gratuito de ética en línea
+  - id: ethics.ethical-dilemmas.discuss
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Discuss a real dilemma with a friend
+      ru:
+        summary: Обсудить реальную дилемму с другом
+      es:
+        summary: Comentar un dilema real con un amigo
+  - id: ethics.ethical-dilemmas.questions
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write three questions you'll ask in hard choices
+      ru:
+        summary: Записать три вопроса для трудных решений
+      es:
+        summary: Escribir tres preguntas para decisiones difíciles
+  - id: ethics.ethical-dilemmas.apply
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Use your questions on a real decision
+      ru:
+        summary: Применить вопросы к реальному решению
+      es:
+        summary: Usar tus preguntas en una decisión real
+- id: ethics.honest-work
+  value_keys:
+  - ethics
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Act with integrity at work
+      min: Honest reporting
+      mid: Raise concerns
+      max: Known as principled
+    ru:
+      title: Честно поступать на работе
+      min: Честная отчётность
+      mid: Высказывать опасения
+      max: Иметь репутацию принципиального
+    es:
+      title: Actuar con integridad en el trabajo
+      min: Informar con honestidad
+      mid: Plantear preocupaciones
+      max: Ser conocido por mis principios
+  actions:
+  - id: ethics.honest-work.report
+    target_level: min
+    i18n:
+      en:
+        summary: Report results honestly, good or bad
+      ru:
+        summary: Честно сообщать результаты, хорошие и плохие
+      es:
+        summary: Informar los resultados con honestidad, buenos o malos
+  - id: ethics.honest-work.policy
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read your organisation's code of conduct
+      ru:
+        summary: Прочитать кодекс поведения организации
+      es:
+        summary: Leer el código de conducta de tu organización
+  - id: ethics.honest-work.concern
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Raise an ethical concern through the right channel
+      ru:
+        summary: Поднять этический вопрос по правильному каналу
+      es:
+        summary: Plantear una duda ética por el canal adecuado
+  - id: ethics.honest-work.gifts
+    target_level: mid
+    i18n:
+      en:
+        summary: Decline gifts that could affect your judgement
+      ru:
+        summary: Отказываться от подарков, способных повлиять на суждения
+      es:
+        summary: Rechazar regalos que puedan influir en tu criterio
+  - id: ethics.honest-work.support
+    target_level: max
+    i18n:
+      en:
+        summary: Support colleagues who speak up
+      ru:
+        summary: Поддерживать коллег, которые высказываются
+      es:
+        summary: Apoyar a los compañeros que alzan la voz
+- id: ethics.ethical-consumer
+  value_keys:
+  - ethics
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Shop more ethically
+      min: Learn about one product's supply chain
+      mid: Switch three products
+      max: Ethical by default
+    ru:
+      title: Покупать более этично
+      min: Узнать о цепочке поставок одного продукта
+      mid: Заменить три продукта
+      max: Этичный выбор по умолчанию
+    es:
+      title: Comprar de forma más ética
+      min: Conocer la cadena de suministro de un producto
+      mid: Cambiar tres productos
+      max: Ético por defecto
+  actions:
+  - id: ethics.ethical-consumer.research
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Research how a product you buy often is made
+      ru:
+        summary: Изучить, как производится часто покупаемый продукт
+      es:
+        summary: Investigar cómo se fabrica un producto que compras a menudo
+  - id: ethics.ethical-consumer.labels
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Learn what common ethical labels mean
+      ru:
+        summary: Узнать, что означают распространённые этические маркировки
+      es:
+        summary: Aprender qué significan las etiquetas éticas habituales
+  - id: ethics.ethical-consumer.switch
+    target_level: mid
+    i18n:
+      en:
+        summary: Switch three products to more ethical options
+      ru:
+        summary: Заменить три продукта более этичными
+      es:
+        summary: Cambiar tres productos por opciones más éticas
+  - id: ethics.ethical-consumer.less
+    target_level: mid
+    i18n:
+      en:
+        summary: Buy less overall
+      ru:
+        summary: Покупать меньше в целом
+      es:
+        summary: Comprar menos en general
+  - id: ethics.ethical-consumer.review
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Review your shopping habits each year
+      ru:
+        summary: Пересматривать привычки покупок ежегодно
+      es:
+        summary: Revisar tus hábitos de compra cada año
+- id: ethics.kind-honesty
+  value_keys:
+  - ethics
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Be honest and kind at the same time
+      min: No white lies for a week
+      mid: Hard truths, said kindly
+      max: Trusted for honest advice
+    ru:
+      title: Быть честным и добрым одновременно
+      min: Неделя без «невинной» лжи
+      mid: Неприятная правда, сказанная мягко
+      max: Мне доверяют за честный совет
+    es:
+      title: Ser sincero y amable a la vez
+      min: Una semana sin mentiras piadosas
+      mid: Verdades difíciles dichas con amabilidad
+      max: Que confíen en mí para un consejo sincero
+  actions:
+  - id: ethics.kind-honesty.white-lies
+    target_level: min
+    i18n:
+      en:
+        summary: Notice and avoid white lies for a week
+      ru:
+        summary: Неделю замечать и избегать «невинной» лжи
+      es:
+        summary: Notar y evitar las mentiras piadosas durante una semana
+  - id: ethics.kind-honesty.tact
+    target_level: min
+    i18n:
+      en:
+        summary: Find a kind way to say an honest thing
+      ru:
+        summary: Найти мягкий способ сказать правду
+      es:
+        summary: Encontrar una forma amable de decir algo sincero
+  - id: ethics.kind-honesty.hard
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share a hard truth someone needs to hear
+      ru:
+        summary: Сказать неприятную правду, которую человеку нужно услышать
+      es:
+        summary: Decir una verdad difícil que alguien necesita oír
+  - id: ethics.kind-honesty.ask
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask if they want advice before giving it
+      ru:
+        summary: Спрашивать, нужен ли совет, прежде чем давать
+      es:
+        summary: Preguntar si quiere un consejo antes de darlo
+  - id: ethics.kind-honesty.reflect
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect on how honest and kind you were
+      ru:
+        summary: Подумать, насколько были честны и добры
+      es:
+        summary: Reflexionar sobre lo sincero y amable que fuiste
+- id: ethics.digital-ethics
+  value_keys:
+  - ethics
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Behave ethically online
+      min: Check before sharing
+      mid: Respect others' privacy
+      max: Positive presence online
+    ru:
+      title: Вести себя этично в интернете
+      min: Проверять перед тем, как делиться
+      mid: Уважать чужую приватность
+      max: Позитивное присутствие в сети
+    es:
+      title: Comportarme de forma ética en internet
+      min: Comprobar antes de compartir
+      mid: Respetar la privacidad ajena
+      max: Una presencia positiva en internet
+  actions:
+  - id: ethics.digital-ethics.check
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check the source before sharing news
+      ru:
+        summary: Проверять источник перед тем, как делиться новостью
+      es:
+        summary: Comprobar la fuente antes de compartir una noticia
+  - id: ethics.digital-ethics.tone
+    target_level: min
+    i18n:
+      en:
+        summary: Write online as you'd speak in person
+      ru:
+        summary: Писать в сети так, как говорили бы лично
+      es:
+        summary: Escribir en internet como hablarías en persona
+  - id: ethics.digital-ethics.photos
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask before posting photos of others
+      ru:
+        summary: Спрашивать разрешения перед публикацией чужих фото
+      es:
+        summary: Pedir permiso antes de publicar fotos de otros
+  - id: ethics.digital-ethics.credit
+    target_level: mid
+    i18n:
+      en:
+        summary: Credit creators when you share their work
+      ru:
+        summary: Указывать авторов, когда делитесь их работой
+      es:
+        summary: Citar a los autores al compartir su trabajo
+  - id: ethics.digital-ethics.positive
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Leave one supportive comment each week
+      ru:
+        summary: Оставлять один поддерживающий комментарий в неделю
+      es:
+        summary: Dejar un comentario de apoyo cada semana
+- id: ethics.animal-welfare
+  value_keys:
+  - ethics
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Consider animal welfare in my choices
+      min: Learn about welfare labels
+      mid: Choose higher-welfare products
+      max: Support an animal charity
+    ru:
+      title: Учитывать благополучие животных в своих выборах
+      min: Изучить маркировки благополучия животных
+      mid: Выбирать продукты с лучшими условиями содержания
+      max: Поддерживать благотворительность для животных
+    es:
+      title: Tener en cuenta el bienestar animal en mis decisiones
+      min: Conocer las etiquetas de bienestar animal
+      mid: Elegir productos de mayor bienestar animal
+      max: Apoyar una organización de protección animal
+  actions:
+  - id: ethics.animal-welfare.labels
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Learn what animal welfare labels mean
+      ru:
+        summary: Узнать, что означают маркировки благополучия животных
+      es:
+        summary: Aprender qué significan las etiquetas de bienestar animal
+  - id: ethics.animal-welfare.meat-free
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Try one meat-free day a week
+      ru:
+        summary: Попробовать один день без мяса в неделю
+      es:
+        summary: Probar un día sin carne a la semana
+  - id: ethics.animal-welfare.choose
+    target_level: mid
+    i18n:
+      en:
+        summary: Choose higher-welfare options when you buy animal products
+      ru:
+        summary: Выбирать продукты с лучшими условиями содержания животных
+      es:
+        summary: Elegir opciones de mayor bienestar al comprar productos animales
+  - id: ethics.animal-welfare.cosmetics
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check whether your cosmetics are tested on animals
+      ru:
+        summary: Проверить, тестируется ли ваша косметика на животных
+      es:
+        summary: Comprobar si tus cosméticos se prueban en animales
+  - id: ethics.animal-welfare.charity
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Volunteer at or donate to an animal shelter
+      ru:
+        summary: Помочь приюту для животных временем или деньгами
+      es:
+        summary: Ayudar en una protectora o donar a ella
+- id: ethics.ethical-money
+  value_keys:
+  - ethics
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Align my money with my values
+      min: Know where my money is held
+      mid: Check its ethical record
+      max: Move it if needed, with advice
+    ru:
+      title: Привести финансы в соответствие с ценностями
+      min: Знать, где хранятся деньги
+      mid: Проверить этическую репутацию
+      max: Перевести при необходимости, посоветовавшись
+    es:
+      title: Alinear mi dinero con mis valores
+      min: Saber dónde está mi dinero
+      mid: Comprobar su historial ético
+      max: Moverlo si hace falta, con asesoramiento
+  actions:
+  - id: ethics.ethical-money.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List your bank, pension and savings providers
+      ru:
+        summary: Перечислить банк, пенсионный фонд и поставщиков сбережений
+      es:
+        summary: Anotar tu banco, plan de pensiones y entidades de ahorro
+  - id: ethics.ethical-money.research
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Research their ethical policies
+      ru:
+        summary: Изучить их этическую политику
+      es:
+        summary: Investigar sus políticas éticas
+  - id: ethics.ethical-money.options
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Look at ethical alternatives
+      ru:
+        summary: Рассмотреть этичные альтернативы
+      es:
+        summary: Mirar alternativas éticas
+  - id: ethics.ethical-money.adviser
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Talk to a licensed adviser before moving pensions or investments
+      ru:
+        summary: Посоветоваться с лицензированным консультантом перед переводом пенсий или вложений
+      es:
+        summary: Hablar con un asesor autorizado antes de mover pensiones o inversiones
+  - id: ethics.ethical-money.bank
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Switch to a bank that matches your values
+      ru:
+        summary: Перейти в банк, соответствующий ценностям
+      es:
+        summary: Cambiarte a un banco acorde con tus valores
+- id: ethics.fair-treatment
+  value_keys:
+  - ethics
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Treat everyone fairly
+      min: Notice favouritism
+      mid: Same standards for all
+      max: Fair even when it costs me
+    ru:
+      title: Относиться ко всем справедливо
+      min: Замечать фаворитизм
+      mid: Одинаковые требования ко всем
+      max: Справедлив, даже когда это мне невыгодно
+    es:
+      title: Tratar a todos con justicia
+      min: Notar el favoritismo
+      mid: Los mismos criterios para todos
+      max: Justo aunque me cueste
+  actions:
+  - id: ethics.fair-treatment.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Notice where you treat people differently
+      ru:
+        summary: Замечать, где относитесь к людям по-разному
+      es:
+        summary: Notar dónde tratas distinto a la gente
+  - id: ethics.fair-treatment.service
+    target_level: min
+    i18n:
+      en:
+        summary: Be equally polite to everyone, from cleaner to CEO
+      ru:
+        summary: Быть одинаково вежливым со всеми, от уборщика до директора
+      es:
+        summary: Ser igual de educado con todos, del personal de limpieza al director
+  - id: ethics.fair-treatment.standards
+    target_level: mid
+    i18n:
+      en:
+        summary: Apply the same rules to everyone
+      ru:
+        summary: Применять одинаковые правила ко всем
+      es:
+        summary: Aplicar las mismas normas a todos
+  - id: ethics.fair-treatment.explain
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Explain your decisions openly
+      ru:
+        summary: Открыто объяснять свои решения
+      es:
+        summary: Explicar tus decisiones abiertamente
+  - id: ethics.fair-treatment.cost
+    target_level: max
+    i18n:
+      en:
+        summary: Choose fairness even when it costs you
+      ru:
+        summary: Выбирать справедливость, даже когда это невыгодно
+      es:
+        summary: Elegir la justicia incluso cuando te cuesta
+- id: ethics.reflect-actions
+  value_keys:
+  - ethics
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Reflect on my actions regularly
+      min: A weekly review
+      mid: Make amends when needed
+      max: Steady moral growth
+    ru:
+      title: Регулярно размышлять о своих поступках
+      min: Еженедельный обзор
+      mid: Заглаживать вину, когда нужно
+      max: Постоянный нравственный рост
+    es:
+      title: Reflexionar con regularidad sobre mis actos
+      min: Una revisión semanal
+      mid: Reparar el daño cuando haga falta
+      max: Crecimiento moral constante
+  actions:
+  - id: ethics.reflect-actions.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'Ask: did I act in line with my values this week?'
+      ru:
+        summary: 'Спросить себя: поступал ли я по своим ценностям на этой неделе?'
+      es:
+        summary: 'Preguntarte: ¿actué según mis valores esta semana?'
+  - id: ethics.reflect-actions.journal
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write about one choice you're unsure of
+      ru:
+        summary: Написать об одном выборе, в котором сомневаетесь
+      es:
+        summary: Escribir sobre una decisión de la que dudas
+  - id: ethics.reflect-actions.amends
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Make amends for one mistake
+      ru:
+        summary: Загладить одну ошибку
+      es:
+        summary: Reparar un error
+  - id: ethics.reflect-actions.advice
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask a wise friend for their view
+      ru:
+        summary: Спросить мнения мудрого друга
+      es:
+        summary: Pedir su opinión a un amigo sabio
+  - id: ethics.reflect-actions.yearly
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Review your year's ethical growth
+      ru:
+        summary: Подвести итоги нравственного роста за год
+      es:
+        summary: Repasar tu crecimiento ético del año

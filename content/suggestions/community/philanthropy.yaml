@@ -1,5 +1,5 @@
 # Value template: Philanthropy (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: philanthropy
   category: community
@@ -29,4 +29,749 @@ value:
       - donaciones
       - voluntariado
       - causas
-goals: []
+goals:
+- id: philanthropy.giving-plan
+  value_keys:
+  - philanthropy
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - finance-safety
+  - milestone
+  i18n:
+    en:
+      title: Create a personal giving plan
+      min: Choose a giving amount
+      mid: Choose causes
+      max: Review it yearly
+    ru:
+      title: Составить личный план пожертвований
+      min: Выбрать сумму пожертвований
+      mid: Выбрать дела
+      max: Пересматривать ежегодно
+    es:
+      title: Crear un plan personal de donaciones
+      min: Elegir una cantidad para donar
+      mid: Elegir causas
+      max: Revisarlo cada año
+  actions:
+  - id: philanthropy.giving-plan.budget
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Decide what you can give without strain
+      ru:
+        summary: Решить, сколько можете отдавать без напряжения
+      es:
+        summary: Decidir cuánto puedes donar sin agobiarte
+  - id: philanthropy.giving-plan.tax
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Check tax relief rules for donations
+      ru:
+        summary: Проверить правила налоговых вычетов за пожертвования
+      es:
+        summary: Consultar las deducciones fiscales por donaciones
+  - id: philanthropy.giving-plan.causes
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Pick one to three causes
+      ru:
+        summary: Выбрать от одного до трёх дел
+      es:
+        summary: Elegir de una a tres causas
+  - id: philanthropy.giving-plan.schedule
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Set up regular or yearly gifts
+      ru:
+        summary: Настроить регулярные или ежегодные пожертвования
+      es:
+        summary: Programar donaciones periódicas o anuales
+  - id: philanthropy.giving-plan.review
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Review your plan each year
+      ru:
+        summary: Пересматривать план ежегодно
+      es:
+        summary: Revisar tu plan cada año
+- id: philanthropy.research-charities
+  value_keys:
+  - philanthropy
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn how to judge a charity
+      min: Check registration
+      mid: Read accounts and reports
+      max: Compare effectiveness
+    ru:
+      title: Научиться оценивать благотворительные организации
+      min: Проверить регистрацию
+      mid: Читать отчётность и отчёты
+      max: Сравнивать эффективность
+    es:
+      title: Aprender a evaluar una ONG
+      min: Comprobar el registro
+      mid: Leer cuentas e informes
+      max: Comparar la eficacia
+  actions:
+  - id: philanthropy.research-charities.register
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Look a charity up on the official register
+      ru:
+        summary: Найти организацию в официальном реестре
+      es:
+        summary: Buscar una ONG en el registro oficial
+  - id: philanthropy.research-charities.red-flags
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Learn common signs of charity scams
+      ru:
+        summary: Узнать признаки мошеннических сборов
+      es:
+        summary: Conocer las señales de fraudes benéficos
+  - id: philanthropy.research-charities.accounts
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read its latest accounts and report
+      ru:
+        summary: Прочитать последнюю отчётность и отчёт
+      es:
+        summary: Leer sus últimas cuentas e informe
+  - id: philanthropy.research-charities.ask
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask them how they measure results
+      ru:
+        summary: Спросить, как они измеряют результаты
+      es:
+        summary: Preguntarles cómo miden los resultados
+  - id: philanthropy.research-charities.compare
+    target_level: max
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Compare two charities on the same cause
+      ru:
+        summary: Сравнить две организации по одному делу
+      es:
+        summary: Comparar dos ONG de la misma causa
+- id: philanthropy.give-time
+  value_keys:
+  - philanthropy
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Give my time as generously as money
+      min: One volunteering day
+      mid: Monthly volunteering
+      max: Skilled volunteering
+    ru:
+      title: Отдавать время так же щедро, как деньги
+      min: Один день волонтёрства
+      mid: Ежемесячное волонтёрство
+      max: Профессиональное волонтёрство
+    es:
+      title: Dar mi tiempo tan generosamente como mi dinero
+      min: Un día de voluntariado
+      mid: Voluntariado mensual
+      max: Voluntariado profesional
+  actions:
+  - id: philanthropy.give-time.day
+    target_level: min
+    i18n:
+      en:
+        summary: Volunteer for one day
+      ru:
+        summary: Поволонтёрить один день
+      es:
+        summary: Hacer voluntariado un día
+  - id: philanthropy.give-time.employer
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check if your employer offers volunteering days
+      ru:
+        summary: Узнать, даёт ли работодатель дни для волонтёрства
+      es:
+        summary: Comprobar si tu empresa ofrece días de voluntariado
+  - id: philanthropy.give-time.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Volunteer monthly
+      ru:
+        summary: Волонтёрить ежемесячно
+      es:
+        summary: Hacer voluntariado cada mes
+  - id: philanthropy.give-time.family
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer together as a family
+      ru:
+        summary: Волонтёрить всей семьёй
+      es:
+        summary: Hacer voluntariado en familia
+  - id: philanthropy.give-time.skilled
+    target_level: max
+    i18n:
+      en:
+        summary: Offer your professional skills to a charity
+      ru:
+        summary: Предложить организации профессиональные навыки
+      es:
+        summary: Ofrecer tus habilidades profesionales a una ONG
+- id: philanthropy.fundraise
+  value_keys:
+  - philanthropy
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Raise money for a cause
+      min: Pick a cause and goal
+      mid: Run a small fundraiser
+      max: Reach the target
+    ru:
+      title: Собрать деньги на благое дело
+      min: Выбрать дело и цель
+      mid: Провести небольшой сбор
+      max: Достичь цели
+    es:
+      title: Recaudar dinero para una causa
+      min: Elegir una causa y un objetivo
+      mid: Organizar una pequeña recaudación
+      max: Alcanzar el objetivo
+  actions:
+  - id: philanthropy.fundraise.choose
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose a registered charity and a target
+      ru:
+        summary: Выбрать зарегистрированную организацию и цель
+      es:
+        summary: Elegir una ONG registrada y un objetivo
+  - id: philanthropy.fundraise.idea
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: 'Pick a fundraising idea: a run, a bake sale, a challenge'
+      ru:
+        summary: 'Выбрать идею сбора: забег, ярмарка выпечки, челлендж'
+      es:
+        summary: 'Elegir una idea: una carrera, una venta de pasteles, un reto'
+  - id: philanthropy.fundraise.page
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Set up an official fundraising page
+      ru:
+        summary: Создать официальную страницу сбора
+      es:
+        summary: Crear una página oficial de recaudación
+  - id: philanthropy.fundraise.share
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share it with friends and colleagues
+      ru:
+        summary: Поделиться с друзьями и коллегами
+      es:
+        summary: Compartirla con amigos y compañeros
+  - id: philanthropy.fundraise.thank
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Thank every donor and share the result
+      ru:
+        summary: Поблагодарить каждого и рассказать о результате
+      es:
+        summary: Agradecer a cada donante y compartir el resultado
+- id: philanthropy.teach-kids-giving
+  value_keys:
+  - philanthropy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Teach my children about giving
+      min: Talk about giving
+      mid: A giving jar
+      max: They choose a cause
+    ru:
+      title: Учить детей отдавать
+      min: Говорить о пожертвованиях
+      mid: Копилка для пожертвований
+      max: Они сами выбирают дело
+    es:
+      title: Enseñar a mis hijos a dar
+      min: Hablar sobre dar
+      mid: Una hucha para donar
+      max: Que elijan una causa
+  actions:
+  - id: philanthropy.teach-kids-giving.talk
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Talk about why people give
+      ru:
+        summary: Обсудить, зачем люди жертвуют
+      es:
+        summary: Hablar de por qué la gente dona
+  - id: philanthropy.teach-kids-giving.book
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Read a children's book about kindness
+      ru:
+        summary: Прочитать детскую книгу о доброте
+      es:
+        summary: Leer un libro infantil sobre la bondad
+  - id: philanthropy.teach-kids-giving.jar
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Start a giving jar from pocket money
+      ru:
+        summary: Завести копилку для пожертвований из карманных денег
+      es:
+        summary: Empezar una hucha para donar con la paga
+  - id: philanthropy.teach-kids-giving.toys
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Donate toys together
+      ru:
+        summary: Вместе отдать игрушки
+      es:
+        summary: Donar juguetes juntos
+  - id: philanthropy.teach-kids-giving.choose
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Let them choose where the jar goes
+      ru:
+        summary: Дать им выбрать, куда отправить копилку
+      es:
+        summary: Dejar que elijan adónde va la hucha
+- id: philanthropy.local-giving
+  value_keys:
+  - philanthropy
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Support local causes
+      min: Find local charities
+      mid: Give to one regularly
+      max: Help with a local appeal
+    ru:
+      title: Поддерживать местные дела
+      min: Найти местные организации
+      mid: Регулярно поддерживать одну
+      max: Помочь с местным сбором
+    es:
+      title: Apoyar causas locales
+      min: Encontrar ONG locales
+      mid: Donar a una con regularidad
+      max: Ayudar en una campaña local
+  actions:
+  - id: philanthropy.local-giving.find
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find charities working in your area
+      ru:
+        summary: Найти организации, работающие в вашем районе
+      es:
+        summary: Buscar ONG que trabajen en tu zona
+  - id: philanthropy.local-giving.food-bank
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Donate to a local food bank
+      ru:
+        summary: Сдать продукты в местный продовольственный банк
+      es:
+        summary: Donar a un banco de alimentos local
+  - id: philanthropy.local-giving.regular
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Give to one local cause regularly
+      ru:
+        summary: Регулярно поддерживать одно местное дело
+      es:
+        summary: Donar a una causa local con regularidad
+  - id: philanthropy.local-giving.visit
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Visit and learn about their work
+      ru:
+        summary: Посетить и узнать об их работе
+      es:
+        summary: Visitarla y conocer su trabajo
+  - id: philanthropy.local-giving.appeal
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Help with a local appeal or event
+      ru:
+        summary: Помочь с местным сбором или мероприятием
+      es:
+        summary: Ayudar en una campaña o evento local
+- id: philanthropy.give-in-kind
+  value_keys:
+  - philanthropy
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Give useful things I no longer need
+      min: Declutter one area
+      mid: Donate to the right place
+      max: A regular donate box
+    ru:
+      title: Отдавать полезные вещи, которые больше не нужны
+      min: Разобрать одну зону
+      mid: Отдать в нужное место
+      max: Постоянная коробка для пожертвований
+    es:
+      title: Donar cosas útiles que ya no necesito
+      min: Ordenar una zona
+      mid: Donarlas al sitio adecuado
+      max: Una caja de donaciones habitual
+  actions:
+  - id: philanthropy.give-in-kind.declutter
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Sort one cupboard or wardrobe
+      ru:
+        summary: Разобрать один шкаф или гардероб
+      es:
+        summary: Ordenar un armario
+  - id: philanthropy.give-in-kind.sort
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Separate items in good condition
+      ru:
+        summary: Отложить вещи в хорошем состоянии
+      es:
+        summary: Apartar lo que esté en buen estado
+  - id: philanthropy.give-in-kind.where
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'Find who needs them: shelters, charity shops, schools'
+      ru:
+        summary: 'Найти, кому нужно: приюты, благотворительные магазины, школы'
+      es:
+        summary: 'Buscar quién lo necesita: albergues, tiendas solidarias, colegios'
+  - id: philanthropy.give-in-kind.donate
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Drop them off
+      ru:
+        summary: Отвезти их
+      es:
+        summary: Llevarlo
+  - id: philanthropy.give-in-kind.box
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep a donate box and empty it quarterly
+      ru:
+        summary: Держать коробку для пожертвований и разбирать ежеквартально
+      es:
+        summary: Tener una caja de donaciones y vaciarla cada trimestre
+- id: philanthropy.workplace-giving
+  value_keys:
+  - philanthropy
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Encourage giving at work
+      min: Learn about schemes
+      mid: Use matching or payroll giving
+      max: Organise a team effort
+    ru:
+      title: Поощрять благотворительность на работе
+      min: Изучить программы
+      mid: Пользоваться удвоением или пожертвованиями из зарплаты
+      max: Организовать командную акцию
+    es:
+      title: Fomentar las donaciones en el trabajo
+      min: Informarme sobre los programas
+      mid: Usar la donación por nómina o la aportación equivalente
+      max: Organizar una acción en equipo
+  actions:
+  - id: philanthropy.workplace-giving.schemes
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask HR about giving or volunteering schemes
+      ru:
+        summary: Спросить в отделе кадров о программах пожертвований или волонтёрства
+      es:
+        summary: Preguntar a RR. HH. por programas de donación o voluntariado
+  - id: philanthropy.workplace-giving.matching
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Use donation matching if offered
+      ru:
+        summary: Пользоваться удвоением пожертвований, если есть
+      es:
+        summary: Usar la aportación equivalente si existe
+  - id: philanthropy.workplace-giving.payroll
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Set up payroll giving if available
+      ru:
+        summary: Настроить пожертвования из зарплаты, если возможно
+      es:
+        summary: Configurar la donación por nómina si está disponible
+  - id: philanthropy.workplace-giving.team
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Organise a team volunteering day
+      ru:
+        summary: Организовать день командного волонтёрства
+      es:
+        summary: Organizar un día de voluntariado en equipo
+  - id: philanthropy.workplace-giving.share
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share the results with colleagues
+      ru:
+        summary: Поделиться результатами с коллегами
+      es:
+        summary: Compartir los resultados con los compañeros
+- id: philanthropy.legacy-giving
+  value_keys:
+  - philanthropy
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Consider a gift in my will
+      min: Learn how it works
+      mid: Talk it through with family
+      max: Add it with professional help
+    ru:
+      title: Подумать о пожертвовании по завещанию
+      min: Узнать, как это работает
+      mid: Обсудить с семьёй
+      max: Оформить с помощью специалиста
+    es:
+      title: Plantearme un legado en mi testamento
+      min: Saber cómo funciona
+      mid: Hablarlo con la familia
+      max: Incluirlo con ayuda profesional
+  actions:
+  - id: philanthropy.legacy-giving.learn
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read how gifts in wills work
+      ru:
+        summary: Почитать, как работают пожертвования по завещанию
+      es:
+        summary: Leer cómo funcionan los legados en testamentos
+  - id: philanthropy.legacy-giving.cause
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose a cause you'd want to support
+      ru:
+        summary: Выбрать дело, которое хотели бы поддержать
+      es:
+        summary: Elegir una causa que te gustaría apoyar
+  - id: philanthropy.legacy-giving.family
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk with your family about it
+      ru:
+        summary: Обсудить с семьёй
+      es:
+        summary: Hablarlo con tu familia
+  - id: philanthropy.legacy-giving.balance
+    target_level: mid
+    i18n:
+      en:
+        summary: Make sure your family is provided for first
+      ru:
+        summary: Убедиться, что семья обеспечена в первую очередь
+      es:
+        summary: Asegurarte primero de que tu familia queda protegida
+  - id: philanthropy.legacy-giving.will
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Update your will with a qualified professional
+      ru:
+        summary: Обновить завещание у квалифицированного специалиста
+      es:
+        summary: Actualizar tu testamento con un profesional cualificado
+- id: philanthropy.joyful-giving
+  value_keys:
+  - philanthropy
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Give in ways that bring joy
+      min: Notice how giving feels
+      mid: Small spontaneous gifts
+      max: Giving as a family ritual
+    ru:
+      title: Отдавать так, чтобы это радовало
+      min: Замечать, что чувствую, когда отдаю
+      mid: Маленькие спонтанные подарки
+      max: Благотворительность как семейный ритуал
+    es:
+      title: Dar de formas que traigan alegría
+      min: Notar cómo me siento al dar
+      mid: Pequeños regalos espontáneos
+      max: Dar como ritual familiar
+  actions:
+  - id: philanthropy.joyful-giving.notice
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note how you feel after giving
+      ru:
+        summary: Отмечать, что чувствуете после пожертвования
+      es:
+        summary: Anotar cómo te sientes después de dar
+  - id: philanthropy.joyful-giving.coffee
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Pay for a stranger's coffee
+      ru:
+        summary: Оплатить кофе незнакомцу
+      es:
+        summary: Pagar el café a un desconocido
+  - id: philanthropy.joyful-giving.surprise
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Surprise someone with a small gift
+      ru:
+        summary: Удивить кого-то маленьким подарком
+      es:
+        summary: Sorprender a alguien con un pequeño regalo
+  - id: philanthropy.joyful-giving.thank-givers
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Thank a volunteer you meet
+      ru:
+        summary: Поблагодарить встреченного волонтёра
+      es:
+        summary: Dar las gracias a un voluntario que conozcas
+  - id: philanthropy.joyful-giving.ritual
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Make a yearly family giving day
+      ru:
+        summary: Устроить ежегодный семейный день пожертвований
+      es:
+        summary: Crear un día anual de donaciones en familia

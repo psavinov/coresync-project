@@ -1,5 +1,5 @@
 # Value template: Equality (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: equality
   category: community
@@ -29,4 +29,732 @@ value:
       - derechos
       - inclusión
       - equidad
-goals: []
+goals:
+- id: equality.learn-inequality
+  value_keys:
+  - equality
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Understand inequality in my society
+      min: Read one book
+      mid: Look at local data
+      max: Discuss it with others
+    ru:
+      title: Понимать неравенство в своём обществе
+      min: Прочитать одну книгу
+      mid: Изучить местные данные
+      max: Обсуждать с другими
+    es:
+      title: Entender la desigualdad en mi sociedad
+      min: Leer un libro
+      mid: Mirar datos locales
+      max: Hablarlo con otros
+  actions:
+  - id: equality.learn-inequality.book
+    target_level: min
+    i18n:
+      en:
+        summary: Read a well-researched book on inequality
+      ru:
+        summary: Прочитать хорошо исследованную книгу о неравенстве
+      es:
+        summary: Leer un libro bien documentado sobre la desigualdad
+  - id: equality.learn-inequality.documentary
+    target_level: min
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Watch a documentary on the topic
+      ru:
+        summary: Посмотреть документальный фильм на эту тему
+      es:
+        summary: Ver un documental sobre el tema
+  - id: equality.learn-inequality.data
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Look at official data on inequality where you live
+      ru:
+        summary: Изучить официальные данные о неравенстве в вашем регионе
+      es:
+        summary: Consultar datos oficiales sobre la desigualdad donde vives
+  - id: equality.learn-inequality.listen
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Listen to people directly affected
+      ru:
+        summary: Выслушать тех, кого это касается напрямую
+      es:
+        summary: Escuchar a personas directamente afectadas
+  - id: equality.learn-inequality.discuss
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Discuss it in a group or book club
+      ru:
+        summary: Обсудить в группе или книжном клубе
+      es:
+        summary: Hablarlo en un grupo o club de lectura
+- id: equality.fair-pay
+  value_keys:
+  - equality
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Support fair pay
+      min: Know pay norms in my field
+      mid: Discuss pay openly
+      max: Advocate for transparency
+    ru:
+      title: Поддерживать справедливую оплату труда
+      min: Знать нормы оплаты в своей сфере
+      mid: Открыто обсуждать оплату
+      max: Отстаивать прозрачность
+    es:
+      title: Apoyar un salario justo
+      min: Conocer los sueldos habituales de mi campo
+      mid: Hablar del sueldo abiertamente
+      max: Defender la transparencia
+  actions:
+  - id: equality.fair-pay.research
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Research pay ranges in your field
+      ru:
+        summary: Изучить диапазоны зарплат в своей сфере
+      es:
+        summary: Investigar las bandas salariales de tu campo
+  - id: equality.fair-pay.rights
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn your rights on equal pay
+      ru:
+        summary: Узнать свои права на равную оплату
+      es:
+        summary: Conocer tus derechos sobre igualdad salarial
+  - id: equality.fair-pay.talk
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Discuss pay with a trusted colleague
+      ru:
+        summary: Обсудить оплату с доверенным коллегой
+      es:
+        summary: Hablar del sueldo con un compañero de confianza
+  - id: equality.fair-pay.tip
+    target_level: mid
+    i18n:
+      en:
+        summary: Pay fairly when you hire help
+      ru:
+        summary: Справедливо платить, когда нанимаете помощь
+      es:
+        summary: Pagar de forma justa cuando contratas ayuda
+  - id: equality.fair-pay.advocate
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask your organisation to publish pay ranges
+      ru:
+        summary: Попросить организацию публиковать диапазоны зарплат
+      es:
+        summary: Pedir a tu organización que publique las bandas salariales
+- id: equality.equal-home
+  value_keys:
+  - equality
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Share home life equally
+      min: Audit who does what
+      mid: Rebalance tasks
+      max: Equal mental load
+    ru:
+      title: Делить домашнюю жизнь поровну
+      min: Проанализировать, кто что делает
+      mid: Перераспределить дела
+      max: Равная «невидимая» нагрузка
+    es:
+      title: Compartir la vida en casa a partes iguales
+      min: Analizar quién hace qué
+      mid: Reequilibrar las tareas
+      max: Carga mental equilibrada
+  actions:
+  - id: equality.equal-home.audit
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: List who does each household task
+      ru:
+        summary: Перечислить, кто выполняет каждое домашнее дело
+      es:
+        summary: Anotar quién hace cada tarea de casa
+  - id: equality.equal-home.talk
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk about how it feels
+      ru:
+        summary: Обсудить, как это ощущается
+      es:
+        summary: Hablar de cómo os sentís con ello
+  - id: equality.equal-home.rebalance
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Rebalance the tasks together
+      ru:
+        summary: Вместе перераспределить дела
+      es:
+        summary: Reequilibrar juntos las tareas
+  - id: equality.equal-home.kids
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Give children tasks regardless of gender
+      ru:
+        summary: Давать детям дела независимо от пола
+      es:
+        summary: Dar tareas a los niños sin importar su género
+  - id: equality.equal-home.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review the balance monthly
+      ru:
+        summary: Пересматривать баланс ежемесячно
+      es:
+        summary: Revisar el equilibrio cada mes
+- id: equality.equal-opportunity
+  value_keys:
+  - equality
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Open doors for others
+      min: Share opportunities
+      mid: Sponsor someone
+      max: Mentor someone from an under-represented group
+    ru:
+      title: Открывать возможности для других
+      min: Делиться возможностями
+      mid: Продвигать кого-то
+      max: Наставлять человека из недостаточно представленной группы
+    es:
+      title: Abrir puertas a otros
+      min: Compartir oportunidades
+      mid: Respaldar a alguien
+      max: Ser mentor de alguien de un grupo poco representado
+  actions:
+  - id: equality.equal-opportunity.share
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Share job openings widely
+      ru:
+        summary: Широко распространять вакансии
+      es:
+        summary: Compartir ofertas de empleo ampliamente
+  - id: equality.equal-opportunity.recommend
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Recommend someone talented who's often overlooked
+      ru:
+        summary: Порекомендовать талантливого человека, которого часто не замечают
+      es:
+        summary: Recomendar a alguien con talento que suele pasar desapercibido
+  - id: equality.equal-opportunity.sponsor
+    target_level: mid
+    i18n:
+      en:
+        summary: Speak up for someone in rooms they're not in
+      ru:
+        summary: Замолвить слово за человека там, где его нет
+      es:
+        summary: Hablar a favor de alguien en espacios donde no está
+  - id: equality.equal-opportunity.intro
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Introduce them to useful contacts
+      ru:
+        summary: Познакомить с полезными людьми
+      es:
+        summary: Presentarle a contactos útiles
+  - id: equality.equal-opportunity.mentor
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Mentor someone through a programme
+      ru:
+        summary: Наставлять кого-то в рамках программы
+      es:
+        summary: Ser mentor de alguien a través de un programa
+- id: equality.challenge-discrimination
+  value_keys:
+  - equality
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Speak up against discrimination
+      min: Learn how to respond
+      mid: Speak up once
+      max: Support those affected
+    ru:
+      title: Выступать против дискриминации
+      min: Научиться реагировать
+      mid: Выступить один раз
+      max: Поддерживать пострадавших
+    es:
+      title: Alzar la voz contra la discriminación
+      min: Aprender a responder
+      mid: Hablar una vez
+      max: Apoyar a los afectados
+  actions:
+  - id: equality.challenge-discrimination.learn
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read a bystander intervention guide
+      ru:
+        summary: Прочитать руководство по вмешательству очевидца
+      es:
+        summary: Leer una guía de intervención de testigos
+  - id: equality.challenge-discrimination.phrases
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Prepare a few calm phrases to use
+      ru:
+        summary: Подготовить несколько спокойных фраз
+      es:
+        summary: Preparar algunas frases tranquilas para usar
+  - id: equality.challenge-discrimination.speak
+    target_level: mid
+    i18n:
+      en:
+        summary: Calmly challenge a discriminatory comment
+      ru:
+        summary: Спокойно возразить на дискриминационное высказывание
+      es:
+        summary: Rebatir con calma un comentario discriminatorio
+  - id: equality.challenge-discrimination.check-in
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check in with the person targeted
+      ru:
+        summary: Поговорить с тем, на кого было направлено
+      es:
+        summary: Preguntar cómo está a la persona afectada
+  - id: equality.challenge-discrimination.report
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Report serious incidents through proper channels
+      ru:
+        summary: Сообщать о серьёзных случаях по официальным каналам
+      es:
+        summary: Denunciar los incidentes graves por los cauces adecuados
+- id: equality.equal-voice
+  value_keys:
+  - equality
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Make sure everyone gets heard
+      min: Notice interruptions
+      mid: Redirect to the speaker
+      max: Fair discussion norms
+    ru:
+      title: Следить, чтобы всех услышали
+      min: Замечать, когда перебивают
+      mid: Возвращать слово говорившему
+      max: Справедливые правила обсуждения
+    es:
+      title: Asegurarme de que todos sean escuchados
+      min: Notar las interrupciones
+      mid: Devolver la palabra a quien hablaba
+      max: Normas de debate justas
+  actions:
+  - id: equality.equal-voice.notice
+    target_level: min
+    i18n:
+      en:
+        summary: Notice who gets interrupted
+      ru:
+        summary: Замечать, кого перебивают
+      es:
+        summary: Notar a quién interrumpen
+  - id: equality.equal-voice.self
+    target_level: min
+    i18n:
+      en:
+        summary: Catch yourself before interrupting
+      ru:
+        summary: Ловить себя, прежде чем перебить
+      es:
+        summary: Pillarte antes de interrumpir
+  - id: equality.equal-voice.redirect
+    target_level: mid
+    i18n:
+      en:
+        summary: Say 'I'd like to hear the end of their point'
+      ru:
+        summary: Сказать «давайте дослушаем мысль»
+      es:
+        summary: Decir «me gustaría oír el final de su idea»
+  - id: equality.equal-voice.credit
+    target_level: mid
+    i18n:
+      en:
+        summary: Credit ideas to who said them first
+      ru:
+        summary: Отдавать должное автору идеи
+      es:
+        summary: Atribuir las ideas a quien las dijo primero
+  - id: equality.equal-voice.norms
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Propose round-robin turns in meetings
+      ru:
+        summary: Предложить высказываться по кругу на встречах
+      es:
+        summary: Proponer turnos rotativos en las reuniones
+- id: equality.accessible-events
+  value_keys:
+  - equality
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Plan events everyone can join
+      min: Ask about needs
+      mid: Choose accessible venues
+      max: Low-cost options
+    ru:
+      title: Планировать мероприятия, доступные всем
+      min: Спрашивать о потребностях
+      mid: Выбирать доступные места
+      max: Недорогие варианты
+    es:
+      title: Organizar eventos a los que todos puedan ir
+      min: Preguntar por las necesidades
+      mid: Elegir lugares accesibles
+      max: Opciones de bajo coste
+  actions:
+  - id: equality.accessible-events.ask
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask guests about access or dietary needs
+      ru:
+        summary: Спросить гостей о доступности или питании
+      es:
+        summary: Preguntar a los invitados por necesidades de acceso o dieta
+  - id: equality.accessible-events.venue
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Check step-free access and toilets
+      ru:
+        summary: Проверить безбарьерный доступ и туалеты
+      es:
+        summary: Comprobar el acceso sin escalones y los aseos
+  - id: equality.accessible-events.time
+    target_level: mid
+    i18n:
+      en:
+        summary: Pick times that work for parents and shift workers
+      ru:
+        summary: Выбирать время, удобное родителям и сменным работникам
+      es:
+        summary: Elegir horarios que vayan bien a padres y trabajadores por turnos
+  - id: equality.accessible-events.cost
+    target_level: max
+    i18n:
+      en:
+        summary: Offer a free or low-cost option
+      ru:
+        summary: Предложить бесплатный или недорогой вариант
+      es:
+        summary: Ofrecer una opción gratuita o barata
+  - id: equality.accessible-events.online
+    target_level: max
+    i18n:
+      en:
+        summary: Offer a way to join online
+      ru:
+        summary: Предложить онлайн-участие
+      es:
+        summary: Ofrecer una forma de unirse en línea
+- id: equality.support-equality-orgs
+  value_keys:
+  - equality
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Support an equality organisation
+      min: Find one
+      mid: Give time or money
+      max: Help with a campaign
+    ru:
+      title: Поддерживать организацию за равенство
+      min: Найти одну
+      mid: Помогать временем или деньгами
+      max: Помогать с кампанией
+    es:
+      title: Apoyar una organización por la igualdad
+      min: Encontrar una
+      mid: Dar tiempo o dinero
+      max: Ayudar en una campaña
+  actions:
+  - id: equality.support-equality-orgs.find
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a reputable equality organisation
+      ru:
+        summary: Найти авторитетную организацию за равенство
+      es:
+        summary: Buscar una organización por la igualdad con buena reputación
+  - id: equality.support-equality-orgs.follow
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Follow their updates
+      ru:
+        summary: Следить за их новостями
+      es:
+        summary: Seguir sus novedades
+  - id: equality.support-equality-orgs.donate
+    target_level: mid
+    i18n:
+      en:
+        summary: Donate or become a member
+      ru:
+        summary: Пожертвовать или стать членом
+      es:
+        summary: Donar o hacerte socio
+  - id: equality.support-equality-orgs.volunteer
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Volunteer at one of their events
+      ru:
+        summary: Помочь на одном из их мероприятий
+      es:
+        summary: Ayudar como voluntario en uno de sus eventos
+  - id: equality.support-equality-orgs.campaign
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Support one of their campaigns
+      ru:
+        summary: Поддержать одну из их кампаний
+      es:
+        summary: Apoyar una de sus campañas
+- id: equality.equal-parenting-teach
+  value_keys:
+  - equality
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - learning
+  i18n:
+    en:
+      title: Teach children about fairness
+      min: Read diverse books together
+      mid: Talk about fairness
+      max: Model fair behaviour
+    ru:
+      title: Учить детей справедливости
+      min: Вместе читать разнообразные книги
+      mid: Говорить о справедливости
+      max: Подавать пример справедливого поведения
+    es:
+      title: Enseñar a los niños sobre la justicia
+      min: Leer juntos libros diversos
+      mid: Hablar de la justicia
+      max: Dar ejemplo de un comportamiento justo
+  actions:
+  - id: equality.equal-parenting-teach.books
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Choose children's books with diverse characters
+      ru:
+        summary: Выбрать детские книги с разнообразными героями
+      es:
+        summary: Elegir libros infantiles con personajes diversos
+  - id: equality.equal-parenting-teach.toys
+    target_level: min
+    i18n:
+      en:
+        summary: Let children choose toys freely
+      ru:
+        summary: Давать детям свободно выбирать игрушки
+      es:
+        summary: Dejar que los niños elijan juguetes libremente
+  - id: equality.equal-parenting-teach.talk
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Talk about a fairness question from daily life
+      ru:
+        summary: Обсудить вопрос справедливости из жизни
+      es:
+        summary: Hablar de una cuestión de justicia de la vida diaria
+  - id: equality.equal-parenting-teach.questions
+    target_level: mid
+    i18n:
+      en:
+        summary: Answer their questions about differences honestly
+      ru:
+        summary: Честно отвечать на их вопросы о различиях
+      es:
+        summary: Responder con sinceridad a sus preguntas sobre las diferencias
+  - id: equality.equal-parenting-teach.model
+    target_level: max
+    i18n:
+      en:
+        summary: Show fairness in how you treat everyone
+      ru:
+        summary: Показывать справедливость в отношении ко всем
+      es:
+        summary: Mostrar justicia en cómo tratas a todos
+- id: equality.equal-self-respect
+  value_keys:
+  - equality
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - health
+  i18n:
+    en:
+      title: Treat myself as an equal
+      min: Notice self-put-downs
+      mid: Ask for what I deserve
+      max: Equal relationships
+    ru:
+      title: Относиться к себе как к равному
+      min: Замечать самоуничижение
+      mid: Просить того, что заслуживаю
+      max: Равноправные отношения
+    es:
+      title: Tratarme como un igual
+      min: Notar cuando me menosprecio
+      mid: Pedir lo que merezco
+      max: Relaciones de igual a igual
+  actions:
+  - id: equality.equal-self-respect.notice
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note when you put yourself down
+      ru:
+        summary: Отмечать, когда принижаете себя
+      es:
+        summary: Anotar cuándo te menosprecias
+  - id: equality.equal-self-respect.reframe
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Rewrite one put-down as a fair statement
+      ru:
+        summary: Переписать самоуничижение как справедливое утверждение
+      es:
+        summary: Reescribir un menosprecio como una afirmación justa
+  - id: equality.equal-self-respect.ask
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask for something you deserve
+      ru:
+        summary: Попросить то, что заслуживаете
+      es:
+        summary: Pedir algo que mereces
+  - id: equality.equal-self-respect.balance
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Notice relationships where the give and take is uneven
+      ru:
+        summary: Замечать неравные по отдаче отношения
+      es:
+        summary: Notar relaciones en las que el dar y recibir es desigual
+  - id: equality.equal-self-respect.counsellor
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Talk to a counsellor if you struggle with self-respect
+      ru:
+        summary: Обратиться к психологу при трудностях с самоуважением
+      es:
+        summary: Hablar con un psicólogo si te cuesta respetarte

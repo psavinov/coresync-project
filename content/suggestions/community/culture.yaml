@@ -1,5 +1,5 @@
 # Value template: Culture (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: culture
   category: community
@@ -29,4 +29,749 @@ value:
       - patrimonio
       - tradiciones
       - música
-goals: []
+goals:
+- id: culture.visit-museums
+  value_keys:
+  - culture
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Visit museums and galleries
+      min: One visit a quarter
+      mid: One a month
+      max: Explore a theme in depth
+    ru:
+      title: Посещать музеи и галереи
+      min: Одно посещение в квартал
+      mid: Одно в месяц
+      max: Глубоко изучить тему
+    es:
+      title: Visitar museos y galerías
+      min: Una visita por trimestre
+      mid: Una al mes
+      max: Explorar un tema a fondo
+  actions:
+  - id: culture.visit-museums.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List museums near you
+      ru:
+        summary: Составить список ближайших музеев
+      es:
+        summary: Hacer una lista de museos cercanos
+  - id: culture.visit-museums.free-day
+    target_level: min
+    i18n:
+      en:
+        summary: Check for free entry days
+      ru:
+        summary: Узнать о днях бесплатного входа
+      es:
+        summary: Consultar los días de entrada gratuita
+  - id: culture.visit-museums.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Visit one museum or gallery a month
+      ru:
+        summary: Посещать музей или галерею раз в месяц
+      es:
+        summary: Visitar un museo o galería al mes
+  - id: culture.visit-museums.tour
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join a guided tour
+      ru:
+        summary: Присоединиться к экскурсии
+      es:
+        summary: Unirte a una visita guiada
+  - id: culture.visit-museums.theme
+    target_level: max
+    i18n:
+      en:
+        summary: Pick a theme and follow it across visits
+      ru:
+        summary: Выбрать тему и следовать ей в посещениях
+      es:
+        summary: Elegir un tema y seguirlo en varias visitas
+- id: culture.heritage
+  value_keys:
+  - culture
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Learn about my family's heritage
+      min: Ask elders about our roots
+      mid: A family tree
+      max: Visit a place of origin
+    ru:
+      title: Узнать о наследии своей семьи
+      min: Расспросить старших о корнях
+      mid: Семейное древо
+      max: Побывать на родине предков
+    es:
+      title: Conocer la herencia de mi familia
+      min: Preguntar a los mayores por nuestras raíces
+      mid: Un árbol genealógico
+      max: Visitar un lugar de origen
+  actions:
+  - id: culture.heritage.ask
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Ask an older relative about family history
+      ru:
+        summary: Расспросить старшего родственника об истории семьи
+      es:
+        summary: Preguntar a un familiar mayor por la historia familiar
+  - id: culture.heritage.photos
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Collect old family photos
+      ru:
+        summary: Собрать старые семейные фотографии
+      es:
+        summary: Reunir fotos familiares antiguas
+  - id: culture.heritage.tree
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Draw a family tree
+      ru:
+        summary: Нарисовать семейное древо
+      es:
+        summary: Dibujar un árbol genealógico
+  - id: culture.heritage.records
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Search public archives
+      ru:
+        summary: Поискать в открытых архивах
+      es:
+        summary: Buscar en archivos públicos
+  - id: culture.heritage.visit
+    target_level: max
+    i18n:
+      en:
+        summary: Visit a place your family came from
+      ru:
+        summary: Побывать там, откуда родом семья
+      es:
+        summary: Visitar un lugar del que viene tu familia
+- id: culture.live-performance
+  value_keys:
+  - culture
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: See live performances
+      min: One show a quarter
+      mid: One a month
+      max: Try a new art form
+    ru:
+      title: Ходить на живые выступления
+      min: Одно выступление в квартал
+      mid: Одно в месяц
+      max: Попробовать новый вид искусства
+    es:
+      title: Ver actuaciones en directo
+      min: Un espectáculo por trimestre
+      mid: Uno al mes
+      max: Probar una nueva forma de arte
+  actions:
+  - id: culture.live-performance.listings
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check local event listings
+      ru:
+        summary: Посмотреть афишу местных событий
+      es:
+        summary: Consultar la agenda local
+  - id: culture.live-performance.book
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Book a show
+      ru:
+        summary: Купить билет на выступление
+      es:
+        summary: Reservar un espectáculo
+  - id: culture.live-performance.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: See a concert, play or dance show monthly
+      ru:
+        summary: Ходить на концерт, спектакль или танцы ежемесячно
+      es:
+        summary: Ver un concierto, obra o espectáculo de danza al mes
+  - id: culture.live-performance.local
+    target_level: mid
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Support a local or amateur production
+      ru:
+        summary: Поддержать местную или любительскую постановку
+      es:
+        summary: Apoyar una producción local o aficionada
+  - id: culture.live-performance.new
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Try an art form you've never seen live
+      ru:
+        summary: Сходить на вид искусства, который не видели вживую
+      es:
+        summary: Probar una forma de arte que nunca hayas visto en directo
+- id: culture.read-classics
+  value_keys:
+  - culture
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Read classic literature
+      min: One classic
+      mid: One a quarter
+      max: Discuss them with others
+    ru:
+      title: Читать классическую литературу
+      min: Одна классическая книга
+      mid: Одна в квартал
+      max: Обсуждать с другими
+    es:
+      title: Leer literatura clásica
+      min: Un clásico
+      mid: Uno por trimestre
+      max: Comentarlos con otros
+  actions:
+  - id: culture.read-classics.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Make a list of classics you want to read
+      ru:
+        summary: Составить список желанных классических книг
+      es:
+        summary: Hacer una lista de clásicos que quieras leer
+  - id: culture.read-classics.start
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read 20 minutes a day
+      ru:
+        summary: Читать 20 минут в день
+      es:
+        summary: Leer 20 minutos al día
+  - id: culture.read-classics.quarter
+    target_level: mid
+    i18n:
+      en:
+        summary: Finish one classic each quarter
+      ru:
+        summary: Дочитывать одну книгу в квартал
+      es:
+        summary: Terminar un clásico cada trimestre
+  - id: culture.read-classics.context
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read about the author and era
+      ru:
+        summary: Почитать об авторе и эпохе
+      es:
+        summary: Leer sobre el autor y su época
+  - id: culture.read-classics.discuss
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Discuss them in a book club
+      ru:
+        summary: Обсуждать их в книжном клубе
+      es:
+        summary: Comentarlos en un club de lectura
+- id: culture.learn-language
+  value_keys:
+  - culture
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - learning
+  - habit
+  i18n:
+    en:
+      title: Learn a new language
+      min: Basic phrases
+      mid: Simple conversations
+      max: A real conversation with a native speaker
+    ru:
+      title: Выучить новый язык
+      min: Базовые фразы
+      mid: Простые разговоры
+      max: Настоящий разговор с носителем
+    es:
+      title: Aprender un idioma nuevo
+      min: Frases básicas
+      mid: Conversaciones sencillas
+      max: Una conversación real con un nativo
+  actions:
+  - id: culture.learn-language.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose a language and a learning app or course
+      ru:
+        summary: Выбрать язык и приложение или курс
+      es:
+        summary: Elegir un idioma y una aplicación o curso
+  - id: culture.learn-language.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Practise 15 minutes a day
+      ru:
+        summary: Заниматься 15 минут в день
+      es:
+        summary: Practicar 15 minutos al día
+  - id: culture.learn-language.exchange
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join a language exchange
+      ru:
+        summary: Участвовать в языковом обмене
+      es:
+        summary: Unirte a un intercambio de idiomas
+  - id: culture.learn-language.media
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Watch or listen to something in the language
+      ru:
+        summary: Смотреть или слушать что-то на этом языке
+      es:
+        summary: Ver o escuchar algo en ese idioma
+  - id: culture.learn-language.native
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Hold a conversation with a native speaker
+      ru:
+        summary: Поговорить с носителем языка
+      es:
+        summary: Mantener una conversación con un nativo
+- id: culture.cook-cuisines
+  value_keys:
+  - culture
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Cook dishes from other cultures
+      min: One new dish
+      mid: One a month
+      max: Host a world dinner
+    ru:
+      title: Готовить блюда других культур
+      min: Одно новое блюдо
+      mid: Одно в месяц
+      max: Устроить ужин блюд разных стран
+    es:
+      title: Cocinar platos de otras culturas
+      min: Un plato nuevo
+      mid: Uno al mes
+      max: Organizar una cena del mundo
+  actions:
+  - id: culture.cook-cuisines.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose a cuisine you've never cooked
+      ru:
+        summary: Выбрать кухню, которую никогда не готовили
+      es:
+        summary: Elegir una cocina que nunca hayas cocinado
+  - id: culture.cook-cuisines.cook
+    target_level: min
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Cook one dish from it
+      ru:
+        summary: Приготовить одно блюдо
+      es:
+        summary: Cocinar un plato de ella
+  - id: culture.cook-cuisines.monthly
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Try a new cuisine each month
+      ru:
+        summary: Пробовать новую кухню каждый месяц
+      es:
+        summary: Probar una cocina nueva cada mes
+  - id: culture.cook-cuisines.story
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Learn the story behind the dish
+      ru:
+        summary: Узнать историю блюда
+      es:
+        summary: Conocer la historia del plato
+  - id: culture.cook-cuisines.host
+    target_level: max
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Host a dinner with dishes from several cultures
+      ru:
+        summary: Устроить ужин с блюдами разных культур
+      es:
+        summary: Organizar una cena con platos de varias culturas
+- id: culture.local-traditions
+  value_keys:
+  - culture
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Take part in local traditions
+      min: Learn about one
+      mid: Join a festival
+      max: Help organise one
+    ru:
+      title: Участвовать в местных традициях
+      min: Узнать об одной
+      mid: Участвовать в празднике
+      max: Помочь организовать
+    es:
+      title: Participar en las tradiciones locales
+      min: Conocer una
+      mid: Participar en una fiesta
+      max: Ayudar a organizar una
+  actions:
+  - id: culture.local-traditions.learn
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read about a local tradition
+      ru:
+        summary: Почитать о местной традиции
+      es:
+        summary: Leer sobre una tradición local
+  - id: culture.local-traditions.calendar
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Mark local festivals in your calendar
+      ru:
+        summary: Отметить местные праздники в календаре
+      es:
+        summary: Apuntar las fiestas locales en tu agenda
+  - id: culture.local-traditions.join
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Attend a local festival
+      ru:
+        summary: Посетить местный праздник
+      es:
+        summary: Asistir a una fiesta local
+  - id: culture.local-traditions.share
+    target_level: mid
+    i18n:
+      en:
+        summary: Bring a friend who's new to the area
+      ru:
+        summary: Взять с собой друга, недавно переехавшего
+      es:
+        summary: Llevar a un amigo que sea nuevo en la zona
+  - id: culture.local-traditions.organise
+    target_level: max
+    i18n:
+      en:
+        summary: Volunteer to help organise it
+      ru:
+        summary: Вызваться помочь с организацией
+      es:
+        summary: Ofrecerte para ayudar a organizarla
+- id: culture.arts-practice
+  value_keys:
+  - culture
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  - habit
+  i18n:
+    en:
+      title: Practise an art form
+      min: Try a class
+      mid: Practise weekly
+      max: Show my work
+    ru:
+      title: Заниматься каким-либо искусством
+      min: Попробовать занятие
+      mid: Практиковать еженедельно
+      max: Показать свои работы
+    es:
+      title: Practicar una forma de arte
+      min: Probar una clase
+      mid: Practicar cada semana
+      max: Mostrar mi trabajo
+  actions:
+  - id: culture.arts-practice.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'Choose: painting, pottery, music, dance, writing'
+      ru:
+        summary: 'Выбрать: живопись, керамика, музыка, танцы, литература'
+      es:
+        summary: 'Elegir: pintura, cerámica, música, danza, escritura'
+  - id: culture.arts-practice.class
+    target_level: min
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Take a beginner's class
+      ru:
+        summary: Сходить на занятие для начинающих
+      es:
+        summary: Ir a una clase para principiantes
+  - id: culture.arts-practice.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Practise every week
+      ru:
+        summary: Практиковать каждую неделю
+      es:
+        summary: Practicar cada semana
+  - id: culture.arts-practice.group
+    target_level: mid
+    i18n:
+      en:
+        summary: Join a group or studio
+      ru:
+        summary: Присоединиться к группе или студии
+      es:
+        summary: Unirte a un grupo o estudio
+  - id: culture.arts-practice.show
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Share your work at a show or online
+      ru:
+        summary: Показать работы на выставке или онлайн
+      es:
+        summary: Mostrar tu trabajo en una muestra o en línea
+- id: culture.world-film
+  value_keys:
+  - culture
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Watch films from around the world
+      min: One foreign film a month
+      mid: A film from each continent
+      max: Discuss them with others
+    ru:
+      title: Смотреть фильмы со всего мира
+      min: Один зарубежный фильм в месяц
+      mid: По фильму с каждого континента
+      max: Обсуждать с другими
+    es:
+      title: Ver películas de todo el mundo
+      min: Una película extranjera al mes
+      mid: Una película de cada continente
+      max: Comentarlas con otros
+  actions:
+  - id: culture.world-film.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Make a list of acclaimed world films
+      ru:
+        summary: Составить список признанных фильмов разных стран
+      es:
+        summary: Hacer una lista de películas aclamadas del mundo
+  - id: culture.world-film.monthly
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Watch one with subtitles each month
+      ru:
+        summary: Смотреть один с субтитрами каждый месяц
+      es:
+        summary: Ver una con subtítulos cada mes
+  - id: culture.world-film.continents
+    target_level: mid
+    i18n:
+      en:
+        summary: Watch a film from every continent
+      ru:
+        summary: Посмотреть фильм с каждого континента
+      es:
+        summary: Ver una película de cada continente
+  - id: culture.world-film.festival
+    target_level: mid
+    i18n:
+      en:
+        summary: Attend a film festival or cinema club
+      ru:
+        summary: Сходить на кинофестиваль или в киноклуб
+      es:
+        summary: Ir a un festival de cine o cineclub
+  - id: culture.world-film.discuss
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Discuss a film with friends
+      ru:
+        summary: Обсудить фильм с друзьями
+      es:
+        summary: Comentar una película con amigos
+- id: culture.family-traditions
+  value_keys:
+  - culture
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Keep and create family traditions
+      min: Name our traditions
+      mid: Keep one going
+      max: Start a new one
+    ru:
+      title: Хранить и создавать семейные традиции
+      min: Назвать наши традиции
+      mid: Поддерживать одну
+      max: Начать новую
+    es:
+      title: Mantener y crear tradiciones familiares
+      min: Nombrar nuestras tradiciones
+      mid: Mantener una viva
+      max: Empezar una nueva
+  actions:
+  - id: culture.family-traditions.list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List traditions your family has
+      ru:
+        summary: Перечислить семейные традиции
+      es:
+        summary: Anotar las tradiciones de tu familia
+  - id: culture.family-traditions.recipe
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Write down a family recipe
+      ru:
+        summary: Записать семейный рецепт
+      es:
+        summary: Escribir una receta familiar
+  - id: culture.family-traditions.keep
+    target_level: mid
+    repeat_rule: yearly
+    i18n:
+      en:
+        summary: Keep one tradition going this year
+      ru:
+        summary: Сохранить одну традицию в этом году
+      es:
+        summary: Mantener viva una tradición este año
+  - id: culture.family-traditions.explain
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Tell children why it matters
+      ru:
+        summary: Рассказать детям, почему это важно
+      es:
+        summary: Contar a los niños por qué importa
+  - id: culture.family-traditions.new
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Start a new family tradition
+      ru:
+        summary: Начать новую семейную традицию
+      es:
+        summary: Empezar una nueva tradición familiar

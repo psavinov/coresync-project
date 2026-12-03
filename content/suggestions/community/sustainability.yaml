@@ -1,5 +1,5 @@
 # Value template: Sustainability (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: sustainability
   category: community
@@ -29,4 +29,735 @@ value:
       - naturaleza
       - clima
       - reciclaje
-goals: []
+goals:
+- id: sustainability.cut-waste
+  value_keys:
+  - sustainability
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Cut my household waste
+      min: Measure a week's waste
+      mid: Halve single-use items
+      max: Near-zero landfill waste
+    ru:
+      title: Сократить бытовые отходы
+      min: Измерить отходы за неделю
+      mid: Вдвое сократить одноразовое
+      max: Почти никаких отходов на свалку
+    es:
+      title: Reducir los residuos de mi hogar
+      min: Medir los residuos de una semana
+      mid: Reducir a la mitad lo desechable
+      max: Casi cero residuos al vertedero
+  actions:
+  - id: sustainability.cut-waste.measure
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Note what you throw away for a week
+      ru:
+        summary: Неделю отмечать, что выбрасываете
+      es:
+        summary: Anotar lo que tiras durante una semana
+  - id: sustainability.cut-waste.reusables
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Get a reusable bottle, cup and bags
+      ru:
+        summary: Завести многоразовые бутылку, стакан и сумки
+      es:
+        summary: Conseguir botella, taza y bolsas reutilizables
+  - id: sustainability.cut-waste.single-use
+    target_level: mid
+    i18n:
+      en:
+        summary: Replace three single-use items
+      ru:
+        summary: Заменить три одноразовые вещи
+      es:
+        summary: Sustituir tres artículos desechables
+  - id: sustainability.cut-waste.compost
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Start composting food scraps
+      ru:
+        summary: Начать компостировать пищевые отходы
+      es:
+        summary: Empezar a compostar los restos de comida
+  - id: sustainability.cut-waste.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Check your bin each month
+      ru:
+        summary: Проверять мусорное ведро каждый месяц
+      es:
+        summary: Revisar tu cubo cada mes
+- id: sustainability.energy-home
+  value_keys:
+  - sustainability
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  - habit
+  i18n:
+    en:
+      title: Use less energy at home
+      min: Read my meter
+      mid: Three energy-saving changes
+      max: Bills noticeably lower
+    ru:
+      title: Меньше тратить энергии дома
+      min: Снимать показания счётчика
+      mid: Три изменения для экономии энергии
+      max: Счета заметно ниже
+    es:
+      title: Usar menos energía en casa
+      min: Leer mi contador
+      mid: Tres cambios para ahorrar energía
+      max: Facturas claramente más bajas
+  actions:
+  - id: sustainability.energy-home.meter
+    target_level: min
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Read your meter monthly
+      ru:
+        summary: Снимать показания ежемесячно
+      es:
+        summary: Leer el contador cada mes
+  - id: sustainability.energy-home.lights
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Switch to LED bulbs
+      ru:
+        summary: Перейти на светодиодные лампы
+      es:
+        summary: Cambiar a bombillas LED
+  - id: sustainability.energy-home.heating
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Lower the heating by one degree
+      ru:
+        summary: Снизить отопление на один градус
+      es:
+        summary: Bajar la calefacción un grado
+  - id: sustainability.energy-home.draughts
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Seal draughts around doors and windows
+      ru:
+        summary: Утеплить щели у дверей и окон
+      es:
+        summary: Sellar las corrientes de puertas y ventanas
+  - id: sustainability.energy-home.compare
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Compare bills year on year
+      ru:
+        summary: Сравнивать счета год к году
+      es:
+        summary: Comparar las facturas año a año
+- id: sustainability.green-travel
+  value_keys:
+  - sustainability
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Travel more sustainably
+      min: One car trip replaced weekly
+      mid: Walk or cycle short trips
+      max: Train over plane where possible
+    ru:
+      title: Путешествовать экологичнее
+      min: Одна поездка на машине в неделю заменена
+      mid: Короткие поездки пешком или на велосипеде
+      max: Поезд вместо самолёта, где возможно
+    es:
+      title: Viajar de forma más sostenible
+      min: Sustituir un viaje en coche a la semana
+      mid: Ir andando o en bici en trayectos cortos
+      max: Tren en vez de avión cuando se pueda
+  actions:
+  - id: sustainability.green-travel.replace
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Replace one car trip with walking, cycling or transit
+      ru:
+        summary: Заменить одну поездку на машине ходьбой, велосипедом или транспортом
+      es:
+        summary: Sustituir un viaje en coche por ir andando, en bici o en transporte público
+  - id: sustainability.green-travel.map
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Map walking and cycling routes near you
+      ru:
+        summary: Изучить пешие и велосипедные маршруты рядом
+      es:
+        summary: Buscar rutas a pie y en bici cerca de ti
+  - id: sustainability.green-travel.short
+    target_level: mid
+    i18n:
+      en:
+        summary: Walk or cycle any trip under 2 km
+      ru:
+        summary: Ходить пешком или ездить на велосипеде на расстояния до 2 км
+      es:
+        summary: Ir andando o en bici en trayectos de menos de 2 km
+  - id: sustainability.green-travel.share
+    target_level: mid
+    i18n:
+      en:
+        summary: Share rides when you can
+      ru:
+        summary: Ездить вместе, когда возможно
+      es:
+        summary: Compartir coche cuando puedas
+  - id: sustainability.green-travel.train
+    target_level: max
+    i18n:
+      en:
+        summary: Choose the train for your next trip if practical
+      ru:
+        summary: Выбрать поезд для следующей поездки, если удобно
+      es:
+        summary: Elegir el tren en tu próximo viaje si es práctico
+- id: sustainability.sustainable-food
+  value_keys:
+  - sustainability
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Eat more sustainably
+      min: Less food waste
+      mid: More plant-based meals
+      max: Seasonal and local by default
+    ru:
+      title: Питаться экологичнее
+      min: Меньше выбрасывать еды
+      mid: Больше растительных блюд
+      max: Сезонное и местное по умолчанию
+    es:
+      title: Comer de forma más sostenible
+      min: Menos desperdicio de comida
+      mid: Más comidas vegetales
+      max: Productos de temporada y locales por defecto
+  actions:
+  - id: sustainability.sustainable-food.plan
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Plan meals and shop with a list
+      ru:
+        summary: Планировать питание и покупать по списку
+      es:
+        summary: Planificar comidas y comprar con lista
+  - id: sustainability.sustainable-food.leftovers
+    target_level: min
+    i18n:
+      en:
+        summary: Use leftovers before cooking new food
+      ru:
+        summary: Доедать остатки, прежде чем готовить новое
+      es:
+        summary: Usar las sobras antes de cocinar más
+  - id: sustainability.sustainable-food.plant
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Have three plant-based dinners a week
+      ru:
+        summary: Есть три растительных ужина в неделю
+      es:
+        summary: Tomar tres cenas vegetales a la semana
+  - id: sustainability.sustainable-food.seasonal
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Learn what's in season locally
+      ru:
+        summary: Узнать, что сейчас в сезоне в вашем регионе
+      es:
+        summary: Saber qué es de temporada en tu zona
+  - id: sustainability.sustainable-food.local
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Buy most produce seasonal and local
+      ru:
+        summary: Покупать в основном сезонные и местные продукты
+      es:
+        summary: Comprar sobre todo productos locales y de temporada
+- id: sustainability.repair-reuse
+  value_keys:
+  - sustainability
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Repair and reuse before buying new
+      min: Fix one item
+      mid: Buy second-hand first
+      max: Repairs are routine
+    ru:
+      title: Чинить и использовать повторно, прежде чем покупать новое
+      min: Починить одну вещь
+      mid: Сначала смотреть б/у
+      max: Ремонт — привычное дело
+    es:
+      title: Reparar y reutilizar antes de comprar nuevo
+      min: Arreglar un objeto
+      mid: Mirar primero de segunda mano
+      max: Que reparar sea lo habitual
+  actions:
+  - id: sustainability.repair-reuse.fix
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Repair one broken item
+      ru:
+        summary: Починить одну сломанную вещь
+      es:
+        summary: Reparar un objeto roto
+  - id: sustainability.repair-reuse.sew
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Learn to sew on a button or patch
+      ru:
+        summary: Научиться пришивать пуговицу или заплатку
+      es:
+        summary: Aprender a coser un botón o un parche
+  - id: sustainability.repair-reuse.second-hand
+    target_level: mid
+    i18n:
+      en:
+        summary: Check second-hand options before buying new
+      ru:
+        summary: Проверять варианты б/у перед покупкой нового
+      es:
+        summary: Mirar opciones de segunda mano antes de comprar nuevo
+  - id: sustainability.repair-reuse.cafe
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Visit a repair café
+      ru:
+        summary: Сходить в ремонтное кафе
+      es:
+        summary: Ir a un café de reparación
+  - id: sustainability.repair-reuse.routine
+    target_level: max
+    i18n:
+      en:
+        summary: Make repair your first choice
+      ru:
+        summary: Сделать ремонт первым выбором
+      es:
+        summary: Hacer de la reparación tu primera opción
+- id: sustainability.green-garden
+  value_keys:
+  - sustainability
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make my garden or balcony greener
+      min: Add pollinator plants
+      mid: Collect rainwater
+      max: A wildlife-friendly space
+    ru:
+      title: Озеленить сад или балкон
+      min: Посадить растения для опылителей
+      mid: Собирать дождевую воду
+      max: Пространство, дружелюбное к дикой природе
+    es:
+      title: Hacer más verde mi jardín o balcón
+      min: Añadir plantas para polinizadores
+      mid: Recoger agua de lluvia
+      max: Un espacio amigable con la fauna
+  actions:
+  - id: sustainability.green-garden.plants
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Plant flowers that feed bees
+      ru:
+        summary: Посадить цветы для пчёл
+      es:
+        summary: Plantar flores que alimenten a las abejas
+  - id: sustainability.green-garden.no-chemicals
+    target_level: min
+    i18n:
+      en:
+        summary: Stop using garden pesticides
+      ru:
+        summary: Отказаться от садовых пестицидов
+      es:
+        summary: Dejar de usar pesticidas en el jardín
+  - id: sustainability.green-garden.water
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Set up a rainwater butt
+      ru:
+        summary: Установить бочку для дождевой воды
+      es:
+        summary: Instalar un depósito de agua de lluvia
+  - id: sustainability.green-garden.herbs
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Grow herbs or vegetables
+      ru:
+        summary: Выращивать зелень или овощи
+      es:
+        summary: Cultivar hierbas u hortalizas
+  - id: sustainability.green-garden.wildlife
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Add a bird box, bug hotel or small pond
+      ru:
+        summary: Добавить скворечник, домик для насекомых или маленький пруд
+      es:
+        summary: Añadir una caja nido, un hotel de insectos o un pequeño estanque
+- id: sustainability.sustainable-wardrobe
+  value_keys:
+  - sustainability
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Build a sustainable wardrobe
+      min: Count what I own
+      mid: Buy less, better
+      max: One-in, one-out
+    ru:
+      title: Собрать экологичный гардероб
+      min: Посчитать, что есть
+      mid: Покупать меньше, но лучше
+      max: Одна вещь пришла — одна ушла
+    es:
+      title: Crear un armario sostenible
+      min: Contar lo que tengo
+      mid: Comprar menos y mejor
+      max: Una entra, una sale
+  actions:
+  - id: sustainability.sustainable-wardrobe.count
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Go through your wardrobe and note what you wear
+      ru:
+        summary: Пересмотреть гардероб и отметить, что носите
+      es:
+        summary: Revisar tu armario y anotar lo que usas
+  - id: sustainability.sustainable-wardrobe.pause
+    target_level: min
+    i18n:
+      en:
+        summary: Wait 30 days before buying clothes
+      ru:
+        summary: Ждать 30 дней перед покупкой одежды
+      es:
+        summary: Esperar 30 días antes de comprar ropa
+  - id: sustainability.sustainable-wardrobe.quality
+    target_level: mid
+    i18n:
+      en:
+        summary: Choose durable pieces
+      ru:
+        summary: Выбирать долговечные вещи
+      es:
+        summary: Elegir prendas duraderas
+  - id: sustainability.sustainable-wardrobe.swap
+    target_level: mid
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a clothes swap
+      ru:
+        summary: Поучаствовать в обмене одеждой
+      es:
+        summary: Participar en un intercambio de ropa
+  - id: sustainability.sustainable-wardrobe.one-out
+    target_level: max
+    i18n:
+      en:
+        summary: Donate one item for each new one
+      ru:
+        summary: Отдавать одну вещь за каждую новую
+      es:
+        summary: Donar una prenda por cada una nueva
+- id: sustainability.green-work
+  value_keys:
+  - sustainability
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Make my workplace more sustainable
+      min: One change at my desk
+      mid: Suggest a team change
+      max: Join or start a green team
+    ru:
+      title: Сделать рабочее место экологичнее
+      min: Одно изменение на рабочем месте
+      mid: Предложить изменение для команды
+      max: Вступить в «зелёную» команду или создать её
+    es:
+      title: Hacer más sostenible mi lugar de trabajo
+      min: Un cambio en mi puesto
+      mid: Proponer un cambio al equipo
+      max: Unirme a un equipo verde o crearlo
+  actions:
+  - id: sustainability.green-work.desk
+    target_level: min
+    i18n:
+      en:
+        summary: Switch off screens and lights when you leave
+      ru:
+        summary: Выключать экраны и свет, уходя
+      es:
+        summary: Apagar pantallas y luces al irte
+  - id: sustainability.green-work.paper
+    target_level: min
+    i18n:
+      en:
+        summary: Print only when you must
+      ru:
+        summary: Печатать только по необходимости
+      es:
+        summary: Imprimir solo cuando sea necesario
+  - id: sustainability.green-work.suggest
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: 'Suggest one change: recycling, travel, suppliers'
+      ru:
+        summary: 'Предложить одно изменение: сортировка, поездки, поставщики'
+      es:
+        summary: 'Proponer un cambio: reciclaje, viajes, proveedores'
+  - id: sustainability.green-work.meetings
+    target_level: mid
+    i18n:
+      en:
+        summary: Choose video calls over short-haul travel
+      ru:
+        summary: Выбирать видеозвонки вместо коротких командировок
+      es:
+        summary: Elegir videollamadas en vez de viajes cortos
+  - id: sustainability.green-work.green-team
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join or start a green team
+      ru:
+        summary: Вступить в «зелёную» команду или создать её
+      es:
+        summary: Unirte a un equipo verde o crearlo
+- id: sustainability.water-saving
+  value_keys:
+  - sustainability
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Save water
+      min: Shorter showers
+      mid: Fix leaks
+      max: Water-saving devices
+    ru:
+      title: Экономить воду
+      min: Более короткий душ
+      mid: Устранить протечки
+      max: Водосберегающие устройства
+    es:
+      title: Ahorrar agua
+      min: Duchas más cortas
+      mid: Arreglar fugas
+      max: Dispositivos de ahorro de agua
+  actions:
+  - id: sustainability.water-saving.shower
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep showers to five minutes
+      ru:
+        summary: Принимать душ не дольше пяти минут
+      es:
+        summary: Ducharte en cinco minutos
+  - id: sustainability.water-saving.tap
+    target_level: min
+    i18n:
+      en:
+        summary: Turn off the tap while brushing teeth
+      ru:
+        summary: Закрывать кран, пока чистите зубы
+      es:
+        summary: Cerrar el grifo al lavarte los dientes
+  - id: sustainability.water-saving.leaks
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Check for and fix leaks
+      ru:
+        summary: Проверить и устранить протечки
+      es:
+        summary: Buscar y arreglar fugas
+  - id: sustainability.water-saving.full-loads
+    target_level: mid
+    i18n:
+      en:
+        summary: Run washing machines only when full
+      ru:
+        summary: Запускать стиральную машину только с полной загрузкой
+      es:
+        summary: Poner la lavadora solo llena
+  - id: sustainability.water-saving.devices
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Fit a water-saving shower head
+      ru:
+        summary: Установить водосберегающую лейку для душа
+      es:
+        summary: Instalar una alcachofa de ducha de bajo consumo
+- id: sustainability.sustainability-learning
+  value_keys:
+  - sustainability
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn about climate and nature
+      min: One reliable book or course
+      mid: Follow trusted sources
+      max: Share what I learn
+    ru:
+      title: Изучать климат и природу
+      min: Одна надёжная книга или курс
+      mid: Следить за надёжными источниками
+      max: Делиться узнанным
+    es:
+      title: Aprender sobre el clima y la naturaleza
+      min: Un libro o curso fiable
+      mid: Seguir fuentes de confianza
+      max: Compartir lo que aprendo
+  actions:
+  - id: sustainability.sustainability-learning.book
+    target_level: min
+    i18n:
+      en:
+        summary: Read a well-reviewed book on climate or nature
+      ru:
+        summary: Прочитать хорошо оценённую книгу о климате или природе
+      es:
+        summary: Leer un libro bien valorado sobre el clima o la naturaleza
+  - id: sustainability.sustainability-learning.course
+    target_level: min
+    i18n:
+      en:
+        summary: Take a free online course on sustainability
+      ru:
+        summary: Пройти бесплатный онлайн-курс по устойчивому развитию
+      es:
+        summary: Hacer un curso gratuito en línea sobre sostenibilidad
+  - id: sustainability.sustainability-learning.sources
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Follow science-based sources
+      ru:
+        summary: Следить за научными источниками
+      es:
+        summary: Seguir fuentes basadas en la ciencia
+  - id: sustainability.sustainability-learning.nature
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Join a local nature walk or survey
+      ru:
+        summary: Присоединиться к местной природной прогулке или учёту
+      es:
+        summary: Unirte a un paseo o censo de naturaleza local
+  - id: sustainability.sustainability-learning.share
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Share one practical tip with friends
+      ru:
+        summary: Поделиться одним практическим советом с друзьями
+      es:
+        summary: Compartir un consejo práctico con amigos

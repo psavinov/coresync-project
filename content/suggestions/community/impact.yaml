@@ -1,5 +1,5 @@
 # Value template: Impact (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: impact
   category: community
@@ -29,4 +29,747 @@ value:
       - cambio
       - resultados
       - aportación
-goals: []
+goals:
+- id: impact.define-impact
+  value_keys:
+  - impact
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Define the impact I want to have
+      min: One sentence
+      mid: Three measurable outcomes
+      max: Reviewed each quarter
+    ru:
+      title: Определить, какое влияние хочу оказывать
+      min: Одно предложение
+      mid: Три измеримых результата
+      max: Пересматривается ежеквартально
+    es:
+      title: Definir el impacto que quiero tener
+      min: Una frase
+      mid: Tres resultados medibles
+      max: Revisado cada trimestre
+  actions:
+  - id: impact.define-impact.sentence
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write one sentence about the difference you want to make
+      ru:
+        summary: Написать одно предложение о том, что хотите изменить
+      es:
+        summary: Escribir una frase sobre la diferencia que quieres marcar
+  - id: impact.define-impact.who
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Name who benefits
+      ru:
+        summary: Назвать, кому это поможет
+      es:
+        summary: Nombrar quién se beneficia
+  - id: impact.define-impact.outcomes
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Turn it into three measurable outcomes
+      ru:
+        summary: Превратить в три измеримых результата
+      es:
+        summary: Convertirla en tres resultados medibles
+  - id: impact.define-impact.first-step
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pick the first step for each
+      ru:
+        summary: Выбрать первый шаг для каждого
+      es:
+        summary: Elegir el primer paso de cada uno
+  - id: impact.define-impact.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review progress against them
+      ru:
+        summary: Сверять прогресс с ними
+      es:
+        summary: Revisar los avances frente a ellos
+- id: impact.measure-impact
+  value_keys:
+  - impact
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Measure the results of what I do
+      min: Pick one metric
+      mid: Track it monthly
+      max: Use it to improve
+    ru:
+      title: Измерять результаты своих действий
+      min: Выбрать один показатель
+      mid: Отслеживать ежемесячно
+      max: Использовать для улучшений
+    es:
+      title: Medir los resultados de lo que hago
+      min: Elegir una métrica
+      mid: Seguirla cada mes
+      max: Usarla para mejorar
+  actions:
+  - id: impact.measure-impact.metric
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose one number that shows your impact
+      ru:
+        summary: Выбрать одно число, показывающее ваше влияние
+      es:
+        summary: Elegir un número que muestre tu impacto
+  - id: impact.measure-impact.baseline
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Record where it stands today
+      ru:
+        summary: Зафиксировать текущее значение
+      es:
+        summary: Anotar dónde está hoy
+  - id: impact.measure-impact.track
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Update it monthly
+      ru:
+        summary: Обновлять ежемесячно
+      es:
+        summary: Actualizarla cada mes
+  - id: impact.measure-impact.stories
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Collect a story behind the numbers
+      ru:
+        summary: Собрать историю за цифрами
+      es:
+        summary: Recoger una historia detrás de las cifras
+  - id: impact.measure-impact.improve
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Change one thing based on what it shows
+      ru:
+        summary: Изменить одно по итогам
+      es:
+        summary: Cambiar algo según lo que muestre
+- id: impact.impact-at-work
+  value_keys:
+  - impact
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Focus my work on what matters most
+      min: Know the top priorities
+      mid: Spend most time on them
+      max: Deliver one high-impact project
+    ru:
+      title: Сосредоточить работу на самом важном
+      min: Знать главные приоритеты
+      mid: Тратить на них большую часть времени
+      max: Реализовать один проект с большим эффектом
+    es:
+      title: Centrar mi trabajo en lo que más importa
+      min: Conocer las prioridades principales
+      mid: Dedicarles la mayor parte del tiempo
+      max: Entregar un proyecto de alto impacto
+  actions:
+  - id: impact.impact-at-work.ask
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask your manager what matters most this year
+      ru:
+        summary: Спросить руководителя, что важнее всего в этом году
+      es:
+        summary: Preguntar a tu responsable qué importa más este año
+  - id: impact.impact-at-work.audit
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Track a week of time against priorities
+      ru:
+        summary: Неделю сверять время с приоритетами
+      es:
+        summary: Registrar una semana de tiempo frente a las prioridades
+  - id: impact.impact-at-work.shift
+    target_level: mid
+    i18n:
+      en:
+        summary: Drop or delegate low-impact tasks
+      ru:
+        summary: Отказаться от малоэффективных задач или делегировать
+      es:
+        summary: Dejar o delegar tareas de poco impacto
+  - id: impact.impact-at-work.propose
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Propose a project with clear impact
+      ru:
+        summary: Предложить проект с ясным эффектом
+      es:
+        summary: Proponer un proyecto con un impacto claro
+  - id: impact.impact-at-work.deliver
+    target_level: max
+    i18n:
+      en:
+        summary: Deliver it and share the results
+      ru:
+        summary: Реализовать и поделиться результатами
+      es:
+        summary: Entregarlo y compartir los resultados
+- id: impact.local-impact
+  value_keys:
+  - impact
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Make a visible difference where I live
+      min: Spot one local need
+      mid: Act on it with others
+      max: A lasting improvement
+    ru:
+      title: Заметно улучшить место, где живу
+      min: Найти одну местную проблему
+      mid: Решать её вместе с другими
+      max: Долговременное улучшение
+    es:
+      title: Marcar una diferencia visible donde vivo
+      min: Detectar una necesidad local
+      mid: Actuar junto a otros
+      max: Una mejora duradera
+  actions:
+  - id: impact.local-impact.spot
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Walk your area and note one thing to improve
+      ru:
+        summary: Пройтись по району и отметить, что улучшить
+      es:
+        summary: Recorrer tu zona y anotar algo que mejorar
+  - id: impact.local-impact.ask
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask neighbours what they'd change
+      ru:
+        summary: Спросить соседей, что бы они изменили
+      es:
+        summary: Preguntar a tus vecinos qué cambiarían
+  - id: impact.local-impact.act
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Organise a small fix with others
+      ru:
+        summary: Вместе организовать небольшое улучшение
+      es:
+        summary: Organizar con otros un pequeño arreglo
+  - id: impact.local-impact.council
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Report the issue to your local council
+      ru:
+        summary: Сообщить о проблеме в местную администрацию
+      es:
+        summary: Comunicar el problema a tu ayuntamiento
+  - id: impact.local-impact.lasting
+    target_level: max
+    i18n:
+      en:
+        summary: Set up a group to keep it going
+      ru:
+        summary: Создать группу, чтобы поддерживать результат
+      es:
+        summary: Crear un grupo para mantenerlo
+- id: impact.impact-family
+  value_keys:
+  - impact
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Make a positive difference in my family
+      min: Notice my effect on the mood
+      mid: One supportive act daily
+      max: Pass on good values
+    ru:
+      title: Позитивно влиять на свою семью
+      min: Замечать своё влияние на настроение
+      mid: Один поддерживающий поступок в день
+      max: Передавать хорошие ценности
+    es:
+      title: Influir positivamente en mi familia
+      min: Notar mi efecto en el ambiente
+      mid: Un gesto de apoyo diario
+      max: Transmitir buenos valores
+  actions:
+  - id: impact.impact-family.mood
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Notice how your mood affects others at home
+      ru:
+        summary: Замечать, как ваше настроение влияет на домашних
+      es:
+        summary: Notar cómo tu estado de ánimo afecta a los demás en casa
+  - id: impact.impact-family.greet
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Greet everyone warmly when you come home
+      ru:
+        summary: Тепло приветствовать всех, приходя домой
+      es:
+        summary: Saludar a todos con cariño al llegar a casa
+  - id: impact.impact-family.support
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Do one supportive thing for a family member
+      ru:
+        summary: Сделать одно поддерживающее дело для родного
+      es:
+        summary: Hacer algo de apoyo por un familiar
+  - id: impact.impact-family.values
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Talk with your family about what matters to you
+      ru:
+        summary: Поговорить с семьёй о том, что для вас важно
+      es:
+        summary: Hablar con tu familia de lo que te importa
+  - id: impact.impact-family.model
+    target_level: max
+    i18n:
+      en:
+        summary: Show those values in your daily actions
+      ru:
+        summary: Показывать эти ценности в повседневных поступках
+      es:
+        summary: Mostrar esos valores en tus actos diarios
+- id: impact.impact-environment
+  value_keys:
+  - impact
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Reduce my environmental footprint
+      min: Measure my footprint
+      mid: Cut it in one area
+      max: Cut it in three areas
+    ru:
+      title: Уменьшить свой экологический след
+      min: Измерить свой след
+      mid: Сократить в одной области
+      max: Сократить в трёх областях
+    es:
+      title: Reducir mi huella ambiental
+      min: Medir mi huella
+      mid: Reducirla en un área
+      max: Reducirla en tres áreas
+  actions:
+  - id: impact.impact-environment.calculate
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Use a footprint calculator
+      ru:
+        summary: Воспользоваться калькулятором следа
+      es:
+        summary: Usar una calculadora de huella
+  - id: impact.impact-environment.biggest
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Find your biggest source
+      ru:
+        summary: Найти главный источник
+      es:
+        summary: Encontrar tu fuente principal
+  - id: impact.impact-environment.one-area
+    target_level: mid
+    i18n:
+      en:
+        summary: Make one change in your biggest area
+      ru:
+        summary: Изменить одно в главной области
+      es:
+        summary: Hacer un cambio en tu área principal
+  - id: impact.impact-environment.food-waste
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Plan meals to cut food waste
+      ru:
+        summary: Планировать питание, чтобы меньше выбрасывать еды
+      es:
+        summary: Planificar comidas para reducir el desperdicio
+  - id: impact.impact-environment.three
+    target_level: max
+    i18n:
+      en:
+        summary: Make changes in three areas
+      ru:
+        summary: Внести изменения в трёх областях
+      es:
+        summary: Hacer cambios en tres áreas
+- id: impact.impact-giving
+  value_keys:
+  - impact
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Make my giving count
+      min: Know where my donations go
+      mid: Choose effective charities
+      max: Regular planned giving
+    ru:
+      title: Сделать пожертвования эффективнее
+      min: Знать, куда идут пожертвования
+      mid: Выбирать эффективные организации
+      max: Регулярные запланированные пожертвования
+    es:
+      title: Que mis donaciones cuenten
+      min: Saber adónde van mis donaciones
+      mid: Elegir organizaciones eficaces
+      max: Donaciones regulares y planificadas
+  actions:
+  - id: impact.impact-giving.review
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List the charities you gave to this year
+      ru:
+        summary: Перечислить организации, которым жертвовали в этом году
+      es:
+        summary: Anotar las ONG a las que donaste este año
+  - id: impact.impact-giving.reports
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read their impact reports
+      ru:
+        summary: Прочитать их отчёты о результатах
+      es:
+        summary: Leer sus informes de impacto
+  - id: impact.impact-giving.evaluators
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Check independent charity evaluators
+      ru:
+        summary: Изучить независимые оценки благотворительных организаций
+      es:
+        summary: Consultar evaluadores independientes de ONG
+  - id: impact.impact-giving.plan
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Set a yearly giving plan within your budget
+      ru:
+        summary: Составить годовой план пожертвований в рамках бюджета
+      es:
+        summary: Fijar un plan anual de donaciones dentro de tu presupuesto
+  - id: impact.impact-giving.regular
+    target_level: max
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Give regularly to your chosen causes
+      ru:
+        summary: Регулярно жертвовать выбранным делам
+      es:
+        summary: Donar con regularidad a las causas elegidas
+- id: impact.impact-mentoring
+  value_keys:
+  - impact
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Change one person's path for the better
+      min: Offer help to one person
+      mid: Support them for months
+      max: See a real change
+    ru:
+      title: Изменить к лучшему путь одного человека
+      min: Предложить помощь одному человеку
+      mid: Поддерживать месяцами
+      max: Увидеть настоящие перемены
+    es:
+      title: Cambiar a mejor el camino de una persona
+      min: Ofrecer ayuda a una persona
+      mid: Apoyarle durante meses
+      max: Ver un cambio real
+  actions:
+  - id: impact.impact-mentoring.offer
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Offer support to someone starting out
+      ru:
+        summary: Предложить поддержку начинающему
+      es:
+        summary: Ofrecer apoyo a alguien que empieza
+  - id: impact.impact-mentoring.goal
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Help them name one goal
+      ru:
+        summary: Помочь им сформулировать одну цель
+      es:
+        summary: Ayudarle a nombrar un objetivo
+  - id: impact.impact-mentoring.meet
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Meet monthly
+      ru:
+        summary: Встречаться ежемесячно
+      es:
+        summary: Reuniros cada mes
+  - id: impact.impact-mentoring.doors
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Open one door for them
+      ru:
+        summary: Открыть им одну дверь
+      es:
+        summary: Abrirle una puerta
+  - id: impact.impact-mentoring.celebrate
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Celebrate when they reach their goal
+      ru:
+        summary: Отпраздновать, когда они достигнут цели
+      es:
+        summary: Celebrar cuando alcance su objetivo
+- id: impact.leave-legacy
+  value_keys:
+  - impact
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Create something that outlasts me
+      min: Decide what it is
+      mid: Start building it
+      max: Hand it on
+    ru:
+      title: Создать то, что меня переживёт
+      min: Решить, что это будет
+      mid: Начать создавать
+      max: Передать дальше
+    es:
+      title: Crear algo que me sobreviva
+      min: Decidir qué será
+      mid: Empezar a construirlo
+      max: Transmitirlo
+  actions:
+  - id: impact.leave-legacy.reflect
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Reflect on what you'd like to leave behind
+      ru:
+        summary: Подумать, что хотите оставить после себя
+      es:
+        summary: Reflexionar sobre lo que te gustaría dejar
+  - id: impact.leave-legacy.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'Choose one project: a garden, a book, a group, a tradition'
+      ru:
+        summary: 'Выбрать проект: сад, книга, сообщество, традиция'
+      es:
+        summary: 'Elegir un proyecto: un jardín, un libro, un grupo, una tradición'
+  - id: impact.leave-legacy.start
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Work on it every week
+      ru:
+        summary: Работать над ним каждую неделю
+      es:
+        summary: Trabajar en él cada semana
+  - id: impact.leave-legacy.involve
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Involve others who could carry it on
+      ru:
+        summary: Вовлечь тех, кто сможет продолжить
+      es:
+        summary: Implicar a otros que puedan continuarlo
+  - id: impact.leave-legacy.hand-on
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Teach someone to keep it going
+      ru:
+        summary: Научить кого-то продолжать
+      es:
+        summary: Enseñar a alguien a mantenerlo
+- id: impact.impact-reflection
+  value_keys:
+  - impact
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Reflect on the difference I make
+      min: Weekly note
+      mid: Ask others for feedback
+      max: Adjust my focus yearly
+    ru:
+      title: Размышлять о том, что я меняю
+      min: Еженедельная заметка
+      mid: Просить отзывы у других
+      max: Ежегодно корректировать фокус
+    es:
+      title: Reflexionar sobre la diferencia que marco
+      min: Una nota semanal
+      mid: Pedir opiniones a otros
+      max: Ajustar mi enfoque cada año
+  actions:
+  - id: impact.impact-reflection.weekly
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write one way you helped someone this week
+      ru:
+        summary: Записать, как помогли кому-то на неделе
+      es:
+        summary: Escribir una forma en que ayudaste a alguien esta semana
+  - id: impact.impact-reflection.received
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note help you received too
+      ru:
+        summary: Отмечать и полученную помощь
+      es:
+        summary: Anotar también la ayuda que recibiste
+  - id: impact.impact-reflection.feedback
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask someone what difference you've made to them
+      ru:
+        summary: Спросить человека, что вы изменили в его жизни
+      es:
+        summary: Preguntar a alguien qué diferencia has marcado para él
+  - id: impact.impact-reflection.patterns
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Look for patterns in your notes
+      ru:
+        summary: Искать закономерности в записях
+      es:
+        summary: Buscar patrones en tus notas
+  - id: impact.impact-reflection.adjust
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Adjust where you put your effort
+      ru:
+        summary: Скорректировать, куда направляете усилия
+      es:
+        summary: Ajustar dónde pones tu esfuerzo

@@ -1,5 +1,5 @@
 # Value template: Unity (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: unity
   category: community
@@ -29,4 +29,739 @@ value:
       - juntos
       - equipo
       - armonía
-goals: []
+goals:
+- id: unity.bring-together
+  value_keys:
+  - unity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Bring people together
+      min: Host a small gathering
+      mid: Mix different groups
+      max: A regular community event
+    ru:
+      title: Объединять людей
+      min: Устроить небольшую встречу
+      mid: Знакомить разные группы
+      max: Регулярное общественное мероприятие
+    es:
+      title: Unir a las personas
+      min: Organizar una pequeña reunión
+      mid: Mezclar grupos distintos
+      max: Un evento comunitario regular
+  actions:
+  - id: unity.bring-together.host
+    target_level: min
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Invite a few people over
+      ru:
+        summary: Пригласить нескольких человек в гости
+      es:
+        summary: Invitar a unas cuantas personas a casa
+  - id: unity.bring-together.intro
+    target_level: min
+    i18n:
+      en:
+        summary: Introduce two people who'd get on
+      ru:
+        summary: Познакомить двоих, которые поладят
+      es:
+        summary: Presentar a dos personas que se llevarían bien
+  - id: unity.bring-together.mix
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Host a gathering mixing friends, neighbours and colleagues
+      ru:
+        summary: Устроить встречу друзей, соседей и коллег
+      es:
+        summary: Organizar una reunión que mezcle amigos, vecinos y compañeros
+  - id: unity.bring-together.potluck
+    target_level: mid
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Organise a shared-dish meal
+      ru:
+        summary: Организовать ужин, куда каждый приносит блюдо
+      es:
+        summary: Organizar una comida en la que cada uno lleve un plato
+  - id: unity.bring-together.regular
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Make it a regular event
+      ru:
+        summary: Сделать это регулярным
+      es:
+        summary: Convertirlo en un evento habitual
+- id: unity.common-ground
+  value_keys:
+  - unity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  - habit
+  i18n:
+    en:
+      title: Look for common ground
+      min: Find one shared interest
+      mid: Start from agreement
+      max: Bridge divides
+    ru:
+      title: Искать общее
+      min: Найти один общий интерес
+      mid: Начинать с согласия
+      max: Преодолевать разногласия
+    es:
+      title: Buscar puntos en común
+      min: Encontrar un interés común
+      mid: Empezar por lo que nos une
+      max: Tender puentes
+  actions:
+  - id: unity.common-ground.interest
+    target_level: min
+    i18n:
+      en:
+        summary: Find one shared interest with someone very different
+      ru:
+        summary: Найти общий интерес с очень непохожим человеком
+      es:
+        summary: Encontrar un interés común con alguien muy distinto
+  - id: unity.common-ground.curious
+    target_level: min
+    i18n:
+      en:
+        summary: Ask about their story before their opinions
+      ru:
+        summary: Спросить об их истории, прежде чем о мнениях
+      es:
+        summary: Preguntar por su historia antes que por sus opiniones
+  - id: unity.common-ground.agree
+    target_level: mid
+    i18n:
+      en:
+        summary: Start hard talks by naming what you agree on
+      ru:
+        summary: Начинать трудные разговоры с того, в чём согласны
+      es:
+        summary: Empezar las charlas difíciles nombrando en qué estáis de acuerdo
+  - id: unity.common-ground.values
+    target_level: mid
+    i18n:
+      en:
+        summary: Look for the shared value behind a disagreement
+      ru:
+        summary: Искать общую ценность за разногласием
+      es:
+        summary: Buscar el valor compartido detrás de un desacuerdo
+  - id: unity.common-ground.bridge
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Join a dialogue group across divides
+      ru:
+        summary: Вступить в группу диалога между разными взглядами
+      es:
+        summary: Unirte a un grupo de diálogo entre posturas distintas
+- id: unity.family-unity
+  value_keys:
+  - unity
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Keep my family close
+      min: Regular family contact
+      mid: Family gatherings
+      max: Heal a family rift
+    ru:
+      title: Сохранять близость в семье
+      min: Регулярная семейная связь
+      mid: Семейные встречи
+      max: Преодолеть семейный разлад
+    es:
+      title: Mantener unida a mi familia
+      min: Contacto familiar regular
+      mid: Reuniones familiares
+      max: Sanar una ruptura familiar
+  actions:
+  - id: unity.family-unity.chat
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Start a family group chat
+      ru:
+        summary: Создать семейный чат
+      es:
+        summary: Crear un grupo familiar de mensajes
+  - id: unity.family-unity.call
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Call a relative each week
+      ru:
+        summary: Звонить родственнику каждую неделю
+      es:
+        summary: Llamar a un familiar cada semana
+  - id: unity.family-unity.gather
+    target_level: mid
+    i18n:
+      en:
+        summary: Organise a family gathering
+      ru:
+        summary: Организовать семейную встречу
+      es:
+        summary: Organizar una reunión familiar
+  - id: unity.family-unity.traditions
+    target_level: mid
+    repeat_rule: yearly
+    i18n:
+      en:
+        summary: Keep a family tradition going
+      ru:
+        summary: Поддерживать семейную традицию
+      es:
+        summary: Mantener viva una tradición familiar
+  - id: unity.family-unity.rift
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Reach out to a relative you've drifted from
+      ru:
+        summary: Связаться с родственником, от которого отдалились
+      es:
+        summary: Contactar con un familiar del que te has distanciado
+- id: unity.team-unity
+  value_keys:
+  - unity
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Build a united team
+      min: Shared goal
+      mid: Team rituals
+      max: Team pulls together under pressure
+    ru:
+      title: Создать сплочённую команду
+      min: Общая цель
+      mid: Командные ритуалы
+      max: Команда сплачивается под давлением
+    es:
+      title: Crear un equipo unido
+      min: Un objetivo común
+      mid: Rituales de equipo
+      max: Un equipo que se une bajo presión
+  actions:
+  - id: unity.team-unity.goal
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Agree a shared team goal
+      ru:
+        summary: Договориться об общей цели команды
+      es:
+        summary: Acordar un objetivo común de equipo
+  - id: unity.team-unity.visible
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Make progress visible to all
+      ru:
+        summary: Сделать прогресс видимым всем
+      es:
+        summary: Hacer visibles los avances para todos
+  - id: unity.team-unity.ritual
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Start a weekly team ritual
+      ru:
+        summary: Ввести еженедельный командный ритуал
+      es:
+        summary: Empezar un ritual semanal de equipo
+  - id: unity.team-unity.social
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Have a team lunch or social
+      ru:
+        summary: Устраивать командный обед или встречу
+      es:
+        summary: Hacer una comida o actividad de equipo
+  - id: unity.team-unity.retro
+    target_level: max
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Hold a retrospective after hard periods
+      ru:
+        summary: Проводить ретроспективу после трудных периодов
+      es:
+        summary: Hacer una retrospectiva después de etapas difíciles
+- id: unity.neighbourhood-unity
+  value_keys:
+  - unity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Strengthen my neighbourhood
+      min: Know neighbours by name
+      mid: A neighbourhood group
+      max: A street event
+    ru:
+      title: Укреплять соседское сообщество
+      min: Знать соседей по имени
+      mid: Соседская группа
+      max: Уличное мероприятие
+    es:
+      title: Fortalecer mi barrio
+      min: Conocer a mis vecinos por su nombre
+      mid: Un grupo vecinal
+      max: Una fiesta en la calle
+  actions:
+  - id: unity.neighbourhood-unity.names
+    target_level: min
+    i18n:
+      en:
+        summary: Learn five neighbours' names
+      ru:
+        summary: Узнать имена пяти соседей
+      es:
+        summary: Aprender el nombre de cinco vecinos
+  - id: unity.neighbourhood-unity.card
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Leave a friendly note introducing yourself
+      ru:
+        summary: Оставить дружескую записку с представлением
+      es:
+        summary: Dejar una nota amable para presentarte
+  - id: unity.neighbourhood-unity.group
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Join or start a neighbourhood group
+      ru:
+        summary: Вступить в соседскую группу или создать её
+      es:
+        summary: Unirte a un grupo vecinal o crearlo
+  - id: unity.neighbourhood-unity.share
+    target_level: mid
+    i18n:
+      en:
+        summary: Share tools or food with neighbours
+      ru:
+        summary: Делиться инструментами или едой с соседями
+      es:
+        summary: Compartir herramientas o comida con los vecinos
+  - id: unity.neighbourhood-unity.event
+    target_level: max
+    duration_minutes: 240
+    i18n:
+      en:
+        summary: Organise a street party or clean-up
+      ru:
+        summary: Организовать уличный праздник или уборку
+      es:
+        summary: Organizar una fiesta o una limpieza en la calle
+- id: unity.unity-in-diversity
+  value_keys:
+  - unity
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  - relationship
+  i18n:
+    en:
+      title: Celebrate what different people bring
+      min: Learn about a neighbour's culture
+      mid: Join a multicultural event
+      max: Help organise one
+    ru:
+      title: Ценить вклад разных людей
+      min: Узнать о культуре соседа
+      mid: Посетить мультикультурное мероприятие
+      max: Помочь организовать
+    es:
+      title: Celebrar lo que aporta cada persona
+      min: Conocer la cultura de un vecino
+      mid: Ir a un evento multicultural
+      max: Ayudar a organizar uno
+  actions:
+  - id: unity.unity-in-diversity.ask
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask a neighbour or colleague about their traditions
+      ru:
+        summary: Расспросить соседа или коллегу о традициях
+      es:
+        summary: Preguntar a un vecino o compañero por sus tradiciones
+  - id: unity.unity-in-diversity.food
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Try a dish from their culture
+      ru:
+        summary: Попробовать блюдо их культуры
+      es:
+        summary: Probar un plato de su cultura
+  - id: unity.unity-in-diversity.event
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Attend a multicultural festival
+      ru:
+        summary: Посетить мультикультурный фестиваль
+      es:
+        summary: Asistir a un festival multicultural
+  - id: unity.unity-in-diversity.share
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Share one of your traditions with others
+      ru:
+        summary: Поделиться своей традицией с другими
+      es:
+        summary: Compartir una de tus tradiciones con otros
+  - id: unity.unity-in-diversity.organise
+    target_level: max
+    i18n:
+      en:
+        summary: Help organise a community celebration
+      ru:
+        summary: Помочь организовать общественный праздник
+      es:
+        summary: Ayudar a organizar una celebración comunitaria
+- id: unity.reconcile
+  value_keys:
+  - unity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Reconcile with someone I've fallen out with
+      min: Reflect on what happened
+      mid: Reach out
+      max: Rebuild the relationship
+    ru:
+      title: Помириться с тем, с кем поссорился
+      min: Обдумать, что произошло
+      mid: Сделать шаг навстречу
+      max: Восстановить отношения
+    es:
+      title: Reconciliarme con alguien con quien me peleé
+      min: Reflexionar sobre lo que pasó
+      mid: Dar el primer paso
+      max: Reconstruir la relación
+  actions:
+  - id: unity.reconcile.reflect
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write your part in the falling-out
+      ru:
+        summary: Записать свою роль в ссоре
+      es:
+        summary: Escribir tu parte en la pelea
+  - id: unity.reconcile.ready
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Decide if you're ready to reach out
+      ru:
+        summary: Решить, готовы ли сделать шаг
+      es:
+        summary: Decidir si estás listo para dar el paso
+  - id: unity.reconcile.message
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Send a short, warm message
+      ru:
+        summary: Отправить короткое тёплое сообщение
+      es:
+        summary: Enviar un mensaje breve y cálido
+  - id: unity.reconcile.meet
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Meet and listen to their side
+      ru:
+        summary: Встретиться и выслушать их сторону
+      es:
+        summary: Quedar y escuchar su versión
+  - id: unity.reconcile.rebuild
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend time together regularly
+      ru:
+        summary: Регулярно проводить время вместе
+      es:
+        summary: Pasar tiempo juntos con regularidad
+- id: unity.inner-unity
+  value_keys:
+  - unity
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - health
+  i18n:
+    en:
+      title: Feel whole and at peace with myself
+      min: Notice inner conflict
+      mid: Align choices with values
+      max: Steady inner peace
+    ru:
+      title: Ощущать цельность и мир с собой
+      min: Замечать внутренний конфликт
+      mid: Согласовывать выбор с ценностями
+      max: Устойчивый внутренний покой
+    es:
+      title: Sentirme completo y en paz conmigo mismo
+      min: Notar el conflicto interno
+      mid: Alinear mis decisiones con mis valores
+      max: Una paz interior estable
+  actions:
+  - id: unity.inner-unity.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write about a part of you that feels in conflict
+      ru:
+        summary: Написать о части себя, которая в конфликте
+      es:
+        summary: Escribir sobre una parte de ti que siente conflicto
+  - id: unity.inner-unity.breathe
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Take five quiet minutes each day
+      ru:
+        summary: Уделять пять тихих минут каждый день
+      es:
+        summary: Tomarte cinco minutos de calma cada día
+  - id: unity.inner-unity.align
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Make one choice that fits your values better
+      ru:
+        summary: Сделать один выбор, лучше соответствующий ценностям
+      es:
+        summary: Tomar una decisión más acorde con tus valores
+  - id: unity.inner-unity.kind
+    target_level: mid
+    i18n:
+      en:
+        summary: Speak to yourself as you would to a friend
+      ru:
+        summary: Говорить с собой, как с другом
+      es:
+        summary: Hablarte como le hablarías a un amigo
+  - id: unity.inner-unity.support
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Talk to a counsellor if inner conflict feels heavy
+      ru:
+        summary: Поговорить с психологом, если внутренний конфликт тяжёл
+      es:
+        summary: Hablar con un psicólogo si el conflicto interno pesa mucho
+- id: unity.shared-project
+  value_keys:
+  - unity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  - relationship
+  i18n:
+    en:
+      title: Work on a shared project with others
+      min: Find a project
+      mid: Regular meet-ups
+      max: Finish it together
+    ru:
+      title: Работать над общим проектом с другими
+      min: Найти проект
+      mid: Регулярные встречи
+      max: Завершить вместе
+    es:
+      title: Trabajar en un proyecto compartido con otros
+      min: Encontrar un proyecto
+      mid: Reuniones regulares
+      max: Terminarlo juntos
+  actions:
+  - id: unity.shared-project.choose
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: 'Pick a project: a garden, a mural, a fundraiser'
+      ru:
+        summary: 'Выбрать проект: сад, роспись стены, сбор средств'
+      es:
+        summary: 'Elegir un proyecto: un huerto, un mural, una recaudación'
+  - id: unity.shared-project.recruit
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Invite a few people to join
+      ru:
+        summary: Пригласить нескольких человек присоединиться
+      es:
+        summary: Invitar a algunas personas a unirse
+  - id: unity.shared-project.roles
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Agree roles that suit each person
+      ru:
+        summary: Распределить роли по силам каждого
+      es:
+        summary: Acordar papeles que encajen con cada persona
+  - id: unity.shared-project.meet
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Meet regularly to work on it
+      ru:
+        summary: Регулярно встречаться и работать
+      es:
+        summary: Reuniros con regularidad para trabajar en él
+  - id: unity.shared-project.celebrate
+    target_level: max
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Finish and celebrate together
+      ru:
+        summary: Завершить и отпраздновать вместе
+      es:
+        summary: Terminarlo y celebrarlo juntos
+- id: unity.kind-discourse
+  value_keys:
+  - unity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep conversations civil
+      min: No insults online
+      mid: Disagree respectfully
+      max: Calm difficult conversations
+    ru:
+      title: Вести разговоры вежливо
+      min: Без оскорблений в сети
+      mid: Уважительно не соглашаться
+      max: Успокаивать трудные разговоры
+    es:
+      title: Mantener conversaciones respetuosas
+      min: Sin insultos en internet
+      mid: Discrepar con respeto
+      max: Calmar conversaciones difíciles
+  actions:
+  - id: unity.kind-discourse.online
+    target_level: min
+    i18n:
+      en:
+        summary: Never post anything you wouldn't say face to face
+      ru:
+        summary: Не публиковать то, что не сказали бы в лицо
+      es:
+        summary: No publicar nada que no dirías cara a cara
+  - id: unity.kind-discourse.pause
+    target_level: min
+    i18n:
+      en:
+        summary: Wait before replying to provoking posts
+      ru:
+        summary: Делать паузу перед ответом на провокации
+      es:
+        summary: Esperar antes de responder a mensajes provocadores
+  - id: unity.kind-discourse.respect
+    target_level: mid
+    i18n:
+      en:
+        summary: Address the idea, not the person
+      ru:
+        summary: Обсуждать идею, а не человека
+      es:
+        summary: Hablar de la idea, no de la persona
+  - id: unity.kind-discourse.questions
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask genuine questions instead of scoring points
+      ru:
+        summary: Задавать искренние вопросы, а не набирать очки
+      es:
+        summary: Hacer preguntas sinceras en vez de buscar ganar
+  - id: unity.kind-discourse.calm
+    target_level: max
+    i18n:
+      en:
+        summary: Help cool down a heated conversation
+      ru:
+        summary: Помогать остудить жаркий разговор
+      es:
+        summary: Ayudar a calmar una conversación acalorada
