@@ -50,6 +50,7 @@ ENDPOINTS = [
     ("GET", f"{API}/suggestions/values", None), ("POST", f"{API}/suggestions/values", {}),
     ("GET", f"{API}/suggestions/values/s0", None), ("PUT", f"{API}/suggestions/values/s0", {}),
     ("DELETE", f"{API}/suggestions/values/s0", None), ("POST", f"{API}/suggestions/import", {"dry_run": True}),
+    ("GET", f"{API}/metrics", None), ("GET", f"{API}/metrics.csv", None),
 ]
 
 

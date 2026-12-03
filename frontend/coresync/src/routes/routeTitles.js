@@ -19,6 +19,7 @@ export const ROUTE_TITLES = {
   accessibility: 'page_title.accessibility',
   help: 'page_title.help',
   whatsNew: 'page_title.whats_new',
+  adminKpis: 'page_title.admin_kpis',
   notFound: 'page_title.not_found',
 };
 const defaultT = (key, opts) => i18n.t(key, opts);
@@ -37,6 +38,7 @@ export function routeKey(pathname) {
   if (/^\/accessibility\/?$/.test(pathname)) return 'accessibility';
   if (/^\/help(\/[^/]+)?\/?$/.test(pathname)) return 'help';
   if (/^\/whats-new\/?$/.test(pathname)) return 'whatsNew';
+  if (/^\/admin\/kpis\/?$/.test(pathname)) return 'adminKpis';
   if (/^\/(verify-email|confirm-email|cancel-email-change|reset-password|forgot-password)?\/?$/.test(pathname)) return 'landing';
   return 'notFound';
 }

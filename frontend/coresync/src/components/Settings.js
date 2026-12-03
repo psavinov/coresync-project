@@ -2,6 +2,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import AccountSecurity from './AccountSecurity';
 import PrivacySettings from './PrivacySettings';
+import StaffLinks from './StaffLinks';
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import Alert from 'react-bootstrap/Alert';
@@ -262,6 +263,7 @@ function Settings ({setOpenSettings}) {
                   </Tab>
                   <Tab eventKey="security" title={t('tabs.security')} mountOnEnter>
                     <AccountSecurity />
+                    <StaffLinks />
                   </Tab>
               </Tabs>
         </Modal.Body>

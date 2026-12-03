@@ -41,7 +41,8 @@
     "pattern": "{{page}} – CoreSync",
     "not_found": "Page not found",
     "accessibility": "Accessibility",
-    "welcome": "Welcome"
+    "welcome": "Welcome",
+    "admin_kpis": "KPI dashboard"
   },
   "not_found": {
     "title": "Page not found",
@@ -176,5 +177,46 @@
     "none": "No suggestions.",
     "toggle": "Show suggestions",
     "list": "Suggestions"
+  },
+  "admin_kpis": {
+    "title": "KPI dashboard",
+    "intro": "Daily product metrics from consenting users (analytics consent), recomputed nightly and hourly for today.",
+    "range": "Period",
+    "days_one": "Last {{count}} day",
+    "days_other": "Last {{count}} days",
+    "csv": "Download CSV",
+    "loading": "Loading metrics…",
+    "empty": "No metrics for this period yet.",
+    "forbidden": "This page is for admins only.",
+    "security_link": "Security settings",
+    "latest": "Latest: {{values}}",
+    "show_data": "Show the numbers",
+    "date": "Date",
+    "so_far": "(so far)",
+    "chart_label": "{{title}}: line chart over {{count}} days. {{values}}",
+    "link": "KPI dashboard (staff)",
+    "chart": {
+      "north_star": "North star: users following through (7 days)",
+      "active": "Active users",
+      "signups": "Sign-ups",
+      "activation": "Activation within 24 h",
+      "retention": "Retention by sign-up day",
+      "follow_through": "Follow-through rate (7 days)",
+      "nps": "NPS"
+    },
+    "series": {
+      "follow_through_users_7d": "Users",
+      "dau": "Daily",
+      "wau": "Weekly",
+      "mau": "Monthly",
+      "signups": "All sign-ups",
+      "cohort_size": "With analytics consent",
+      "activation_rate": "Activated",
+      "retention_d1": "Day 1",
+      "retention_d7": "Day 7",
+      "retention_d30": "Day 30",
+      "follow_through_rate_7d": "Done of answered",
+      "nps_score": "Score"
+    }
   }
 }

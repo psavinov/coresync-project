@@ -30,6 +30,7 @@ const CanvasRoute = lazy(() => import('./routes/CanvasRoute'));
 const Accessibility = lazy(() => import('./routes/Accessibility'));
 const Help = lazy(() => import('./routes/Help'));
 const WhatsNew = lazy(() => import('./routes/WhatsNew'));
+const AdminKpis = lazy(() => import('./routes/AdminKpis'));
 const NotFound = lazy(() => import('./routes/NotFound'));
 // Dev-only review page for icons (I-09.11): http://localhost:3000/#icons
 const IconPreview = import.meta.env.DEV ? lazy(() => import('./icons/IconPreview')) : null;
@@ -95,6 +96,7 @@ export function AppShell() {
               <Route path="/help" element={<Help />} />
               <Route path="/help/:slug" element={<Help />} />
               <Route path="/whats-new" element={<WhatsNew />} />
+              <Route path="/admin/kpis" element={app(<AdminKpis />)} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

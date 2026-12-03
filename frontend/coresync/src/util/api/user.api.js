@@ -143,3 +143,14 @@ export function disableMfaAPICall(id, token, successCallback, errorCallback) {
 export function getEntitlementsAPICall(token, successCallback, errorCallback) {
   return withCallbacks(request('GET', '/me/entitlements', { token }), successCallback, errorCallback);
 }
+
+/** Admin KPI rows (I-14.07): `{columns, items, from, to}` for the last `days` days. */
+export function adminMetricsAPICall(days, token, successCallback, errorCallback) {
+  return withCallbacks(request('GET', `/api/v1/admin/metrics?days=${days}`, { token }), successCallback, errorCallback);
+}
+
+/** The same rows as CSV: resolves to `{ blob, filename }`. */
+export function adminMetricsCsvAPICall(days, token, successCallback, errorCallback) {
+  return withCallbacks(request('GET', `/api/v1/admin/metrics.csv?days=${days}`, { token, blob: true }),
+    successCallback, errorCallback);
+}

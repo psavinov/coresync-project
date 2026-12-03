@@ -41,7 +41,8 @@
     "pattern": "{{page}} – CoreSync",
     "not_found": "Página no encontrada",
     "accessibility": "Accesibilidad",
-    "welcome": "Bienvenida"
+    "welcome": "Bienvenida",
+    "admin_kpis": "Panel de KPI"
   },
   "not_found": {
     "title": "Página no encontrada",
@@ -181,5 +182,46 @@
     "none": "No hay sugerencias.",
     "toggle": "Mostrar sugerencias",
     "list": "Sugerencias"
+  },
+  "admin_kpis": {
+    "title": "Panel de KPI",
+    "intro": "Métricas diarias del producto de usuarios con consentimiento de analítica, recalculadas cada noche y cada hora para hoy.",
+    "range": "Periodo",
+    "days_one": "Último {{count}} día",
+    "days_other": "Últimos {{count}} días",
+    "csv": "Descargar CSV",
+    "loading": "Cargando métricas…",
+    "empty": "Aún no hay métricas para este periodo.",
+    "forbidden": "Esta página es solo para administradores.",
+    "security_link": "Ajustes de seguridad",
+    "latest": "Últimos valores: {{values}}",
+    "show_data": "Mostrar los números",
+    "date": "Fecha",
+    "so_far": "(hasta ahora)",
+    "chart_label": "{{title}}: gráfico de líneas de {{count}} días. {{values}}",
+    "link": "Panel de KPI (equipo)",
+    "chart": {
+      "north_star": "Estrella polar: usuarios que cumplen (7 días)",
+      "active": "Usuarios activos",
+      "signups": "Registros",
+      "activation": "Activación en 24 h",
+      "retention": "Retención por día de registro",
+      "follow_through": "Tasa de cumplimiento (7 días)",
+      "nps": "NPS"
+    },
+    "series": {
+      "follow_through_users_7d": "Usuarios",
+      "dau": "Diarios",
+      "wau": "Semanales",
+      "mau": "Mensuales",
+      "signups": "Todos los registros",
+      "cohort_size": "Con consentimiento de analítica",
+      "activation_rate": "Activados",
+      "retention_d1": "Día 1",
+      "retention_d7": "Día 7",
+      "retention_d30": "Día 30",
+      "follow_through_rate_7d": "Hechas de las respondidas",
+      "nps_score": "Puntuación"
+    }
   }
 }
