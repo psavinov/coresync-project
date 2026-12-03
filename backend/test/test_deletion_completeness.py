@@ -30,6 +30,9 @@ NOT_USER_DATA = {
     "schema_migrations": "applied migrations",
     "migration_locks": "migration runner lock",
     "job_runs": "job bookkeeping, no user",
+    "roles": "RBAC role definitions (I-07.03), no user",
+    "rbac_settings": "global RBAC settings, no user",
+    "audit_log": "insert-only security audit trail (I-07.03): ids only, IP hashed; kept as evidence (Art. 17(3)(e))",
     "match_candidates": "social matching (plan 06): not built yet — classify when it is",
 }
 CLASSIFIED = set(OWNED_BY_USER_ID) | set(OWNED_BY_ID) | {"users"} | set(NOT_USER_DATA)

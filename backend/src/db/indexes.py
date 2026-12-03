@@ -157,13 +157,29 @@ SUGGESTION_EVENT_INDEXES = [
     ("suggestion_events", [("user_id", ASCENDING), ("kind", ASCENDING), ("event", ASCENDING)], {"name": "user_kind_event"}),
 ]
 
+# 0030: RBAC (I-07.03, plans/07 §7.4). `roles` and `rbac_settings` are keyed by `_id` and need no extra index.
+# A live assignment carries `active: true` (unset on revoke or lapse), so one user can't hold the same role twice
+# at once while revoked history stays. Usage counters go 7 days after their period ends; the audit log is kept.
+RBAC_INDEXES = [
+    ("role_assignments", [("user_id", ASCENDING), ("role", ASCENDING)],
+     {"unique": True, "partialFilterExpression": {"active": True}, "name": "uniq_active_user_role"}),
+    ("role_assignments", [("user_id", ASCENDING), ("revoked_at", ASCENDING)], {"name": "user_revoked"}),
+    ("role_assignments", [("role", ASCENDING), ("active", ASCENDING)], {"name": "role_active"}),
+    ("usage_counters", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_usage_counters"}),
+    ("usage_counters", [("user_id", ASCENDING)], {"name": "user"}),
+    ("audit_log", [("at", DESCENDING)], {"name": "at"}),
+    ("audit_log", [("actor", ASCENDING), ("at", DESCENDING)], {"name": "actor_at"}),
+    ("audit_log", [("target_type", ASCENDING), ("target_id", ASCENDING), ("at", DESCENDING)], {"name": "target_at"}),
+]
+RBAC_COLLECTIONS = ("roles", "role_assignments", "rbac_settings", "usage_counters", "audit_log")
+
 EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notifications"] + REMINDER_SKIP_INDEXES
                     + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
                     + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES + ACTION_LOG_INDEXES + CHANGE_LOG_INDEXES
                     + REMINDER_SCHEDULE_INDEXES + DELIVERY_INDEXES
                     + INSIGHT_DISMISSAL_INDEXES + REPORT_INDEXES + INBOX_INDEXES + CSP_REPORT_INDEXES
-                    + SUGGESTION_EVENT_INDEXES)
+                    + SUGGESTION_EVENT_INDEXES + RBAC_INDEXES)
 
 
 def create_indexes(db, specs):
