@@ -1,5 +1,5 @@
 # Value template: Authenticity (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: authenticity
   category: growth
@@ -30,4 +30,742 @@ value:
       - honestidad
       - naturalidad
       - integridad
-goals: []
+goals:
+- id: authenticity.know-true-self
+  value_keys:
+  - authenticity
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - health
+  - learning
+  i18n:
+    en:
+      title: Get clear on who I really am
+      min: Write my core values
+      mid: Notice where I pretend
+      max: Live by my own values
+    ru:
+      title: Понять, кто я на самом деле
+      min: Записать ключевые ценности
+      mid: Замечать, где притворяюсь
+      max: Жить по своим ценностям
+    es:
+      title: Tener claro quién soy de verdad
+      min: Escribir mis valores fundamentales
+      mid: Notar dónde finjo
+      max: Vivir según mis propios valores
+  actions:
+  - id: authenticity.know-true-self.values
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Write the five values that matter most to you
+      ru:
+        summary: Записать пять самых важных ценностей
+      es:
+        summary: Escribir los cinco valores que más te importan
+  - id: authenticity.know-true-self.proud
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Recall moments you felt most yourself
+      ru:
+        summary: Вспомнить моменты, когда были собой больше всего
+      es:
+        summary: Recordar momentos en que te sentiste más tú
+  - id: authenticity.know-true-self.pretend
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note situations where you acted against yourself
+      ru:
+        summary: Отмечать ситуации, где поступали не по себе
+      es:
+        summary: Anotar situaciones en que actuaste en contra de ti
+  - id: authenticity.know-true-self.why
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask what you were afraid of in those moments
+      ru:
+        summary: Спросить себя, чего боялись в те моменты
+      es:
+        summary: Preguntarte qué temías en esos momentos
+  - id: authenticity.know-true-self.live
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review one area of life against your values
+      ru:
+        summary: Сверить одну сферу жизни со своими ценностями
+      es:
+        summary: Revisar un área de tu vida frente a tus valores
+- id: authenticity.say-what-i-think
+  value_keys:
+  - authenticity
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Say what I really think, kindly
+      min: Share one honest opinion a week
+      mid: Disagree openly when it matters
+      max: Consistent in private and public
+    ru:
+      title: Говорить, что думаю на самом деле, мягко
+      min: Высказывать одно честное мнение в неделю
+      mid: Открыто не соглашаться, когда важно
+      max: Одинаков наедине и на людях
+    es:
+      title: Decir lo que pienso de verdad, con amabilidad
+      min: Dar una opinión sincera a la semana
+      mid: Discrepar abiertamente cuando importa
+      max: Coherente en privado y en público
+  actions:
+  - id: authenticity.say-what-i-think.weekly
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Share one honest opinion you'd usually hide
+      ru:
+        summary: Высказать одно честное мнение, которое обычно скрываете
+      es:
+        summary: Dar una opinión sincera que normalmente callarías
+  - id: authenticity.say-what-i-think.kind
+    target_level: min
+    i18n:
+      en:
+        summary: Start with what you appreciate, then say your view
+      ru:
+        summary: Начать с того, что цените, затем высказать мнение
+      es:
+        summary: Empezar por lo que valoras y luego dar tu opinión
+  - id: authenticity.say-what-i-think.disagree
+    target_level: mid
+    i18n:
+      en:
+        summary: Disagree openly in a meeting when it matters
+      ru:
+        summary: Открыто возразить на встрече, когда это важно
+      es:
+        summary: Discrepar abiertamente en una reunión cuando importe
+  - id: authenticity.say-what-i-think.no-fake
+    target_level: mid
+    i18n:
+      en:
+        summary: Skip fake enthusiasm
+      ru:
+        summary: Не изображать фальшивого энтузиазма
+      es:
+        summary: Evitar el entusiasmo fingido
+  - id: authenticity.say-what-i-think.consistent
+    target_level: max
+    i18n:
+      en:
+        summary: Say the same thing to someone's face as behind their back
+      ru:
+        summary: Говорить одно и то же в лицо и за спиной
+      es:
+        summary: Decir lo mismo en la cara que a espaldas
+- id: authenticity.drop-masks
+  value_keys:
+  - authenticity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Stop trying to please everyone
+      min: Notice people-pleasing
+      mid: Say no without excuses
+      max: Comfortable being disliked sometimes
+    ru:
+      title: Перестать стараться угодить всем
+      min: Замечать угодничество
+      mid: Отказывать без оправданий
+      max: Спокойно отношусь к тому, что кому-то не нравлюсь
+    es:
+      title: Dejar de intentar agradar a todos
+      min: Notar cuando intento agradar
+      mid: Decir que no sin excusas
+      max: Estar cómodo con no gustar a veces
+  actions:
+  - id: authenticity.drop-masks.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List three situations where you say yes to please
+      ru:
+        summary: Перечислить три ситуации, где соглашаетесь, чтобы угодить
+      es:
+        summary: Anotar tres situaciones en que dices que sí para agradar
+  - id: authenticity.drop-masks.cost
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write what pleasing costs you
+      ru:
+        summary: Записать, во что вам обходится угодничество
+      es:
+        summary: Escribir lo que te cuesta complacer
+  - id: authenticity.drop-masks.no
+    target_level: mid
+    i18n:
+      en:
+        summary: Say no once without explaining at length
+      ru:
+        summary: Один раз отказать без долгих объяснений
+      es:
+        summary: Decir que no una vez sin dar largas explicaciones
+  - id: authenticity.drop-masks.tolerate
+    target_level: mid
+    i18n:
+      en:
+        summary: Let someone be mildly disappointed
+      ru:
+        summary: Позволить кому-то слегка разочароваться
+      es:
+        summary: Permitir que alguien se decepcione un poco
+  - id: authenticity.drop-masks.counsellor
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Talk to a counsellor if pleasing feels compulsive
+      ru:
+        summary: Поговорить с психологом, если угодничество навязчиво
+      es:
+        summary: Hablar con un psicólogo si complacer se vuelve compulsivo
+- id: authenticity.authentic-style
+  value_keys:
+  - authenticity
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Express myself through my style and space
+      min: Notice what feels like me
+      mid: Change one thing
+      max: A home and look that feel like me
+    ru:
+      title: Выражать себя через стиль и пространство
+      min: Замечать, что мне подходит
+      mid: Изменить одну вещь
+      max: Дом и образ, отражающие меня
+    es:
+      title: Expresarme con mi estilo y mi espacio
+      min: Notar qué me representa
+      mid: Cambiar una cosa
+      max: Una casa y un estilo que me reflejen
+  actions:
+  - id: authenticity.authentic-style.notice
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Note which clothes and objects feel most like you
+      ru:
+        summary: Отметить, какие вещи больше всего отражают вас
+      es:
+        summary: Anotar qué ropa y objetos te representan más
+  - id: authenticity.authentic-style.let-go
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Let go of items kept only for others
+      ru:
+        summary: Избавиться от вещей, которые храните только ради других
+      es:
+        summary: Deshacerte de cosas que guardas solo por otros
+  - id: authenticity.authentic-style.change
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Change one thing in your space to reflect you
+      ru:
+        summary: Изменить одну вещь в пространстве под себя
+      es:
+        summary: Cambiar algo de tu espacio para que te refleje
+  - id: authenticity.authentic-style.wear
+    target_level: mid
+    i18n:
+      en:
+        summary: Wear something you love but rarely wear
+      ru:
+        summary: Надеть любимую, но редко носимую вещь
+      es:
+        summary: Ponerte algo que te encanta pero apenas usas
+  - id: authenticity.authentic-style.create
+    target_level: max
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Make or display something personal at home
+      ru:
+        summary: Создать или выставить дома что-то личное
+      es:
+        summary: Hacer o exponer en casa algo personal
+- id: authenticity.authentic-work
+  value_keys:
+  - authenticity
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Bring more of myself to work
+      min: Know my strengths
+      mid: Use them more each week
+      max: Work that fits who I am
+    ru:
+      title: Привносить больше себя в работу
+      min: Знать свои сильные стороны
+      mid: Использовать их больше каждую неделю
+      max: Работа, соответствующая мне
+    es:
+      title: Aportar más de mí al trabajo
+      min: Conocer mis fortalezas
+      mid: Usarlas más cada semana
+      max: Un trabajo que encaje conmigo
+  actions:
+  - id: authenticity.authentic-work.strengths
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a free strengths assessment
+      ru:
+        summary: Пройти бесплатный тест сильных сторон
+      es:
+        summary: Hacer un test gratuito de fortalezas
+  - id: authenticity.authentic-work.energy
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note tasks that energise you
+      ru:
+        summary: Отмечать задачи, которые заряжают
+      es:
+        summary: Anotar las tareas que te dan energía
+  - id: authenticity.authentic-work.more
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Ask to do more of those tasks
+      ru:
+        summary: Попросить больше таких задач
+      es:
+        summary: Pedir hacer más de esas tareas
+  - id: authenticity.authentic-work.share
+    target_level: mid
+    i18n:
+      en:
+        summary: Share a personal interest with colleagues
+      ru:
+        summary: Поделиться личным увлечением с коллегами
+      es:
+        summary: Compartir una afición personal con tus compañeros
+  - id: authenticity.authentic-work.fit
+    target_level: max
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Assess whether your role fits you and plan next steps
+      ru:
+        summary: Оценить, подходит ли роль, и наметить шаги
+      es:
+        summary: Valorar si tu puesto encaja contigo y planear los siguientes pasos
+- id: authenticity.authentic-relationships
+  value_keys:
+  - authenticity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Keep relationships where I can be myself
+      min: Notice how I feel with people
+      mid: More time with those who accept me
+      max: Show my real self to close friends
+    ru:
+      title: Сохранять отношения, где можно быть собой
+      min: Замечать, что чувствую рядом с людьми
+      mid: Больше времени с теми, кто меня принимает
+      max: Показывать себя настоящего близким друзьям
+    es:
+      title: Mantener relaciones en las que puedo ser yo
+      min: Notar cómo me siento con la gente
+      mid: Más tiempo con quienes me aceptan
+      max: Mostrarme tal como soy a mis amigos cercanos
+  actions:
+  - id: authenticity.authentic-relationships.notice
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Note who you feel relaxed and real with
+      ru:
+        summary: Отметить, с кем вы расслаблены и настоящие
+      es:
+        summary: Anotar con quién te sientes relajado y auténtico
+  - id: authenticity.authentic-relationships.drain
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note who you feel you must perform for
+      ru:
+        summary: Отметить, перед кем приходится играть роль
+      es:
+        summary: Anotar ante quién sientes que debes actuar
+  - id: authenticity.authentic-relationships.time
+    target_level: mid
+    repeat_rule: monthly
+    i18n:
+      en:
+        summary: Spend more time with people who accept you
+      ru:
+        summary: Проводить больше времени с теми, кто вас принимает
+      es:
+        summary: Pasar más tiempo con quienes te aceptan
+  - id: authenticity.authentic-relationships.share
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share a quirk or interest you usually hide
+      ru:
+        summary: Рассказать о причуде или увлечении, которое обычно скрываете
+      es:
+        summary: Compartir una rareza o afición que sueles ocultar
+  - id: authenticity.authentic-relationships.deep
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Tell a close friend something real about how you're doing
+      ru:
+        summary: Честно рассказать близкому другу, как у вас дела
+      es:
+        summary: Contar a un amigo cercano algo real sobre cómo estás
+- id: authenticity.authentic-online
+  value_keys:
+  - authenticity
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Be the same person online as offline
+      min: Notice curating
+      mid: Share something real
+      max: Less time comparing
+    ru:
+      title: Быть одинаковым в сети и в жизни
+      min: Замечать приукрашивание
+      mid: Поделиться чем-то настоящим
+      max: Меньше времени на сравнение
+    es:
+      title: Ser la misma persona en internet que fuera
+      min: Notar cuándo maquillo mi imagen
+      mid: Compartir algo real
+      max: Menos tiempo comparándome
+  actions:
+  - id: authenticity.authentic-online.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Notice what you edit out before posting
+      ru:
+        summary: Замечать, что убираете перед публикацией
+      es:
+        summary: Notar lo que eliminas antes de publicar
+  - id: authenticity.authentic-online.unfollow
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Unfollow accounts that make you feel fake
+      ru:
+        summary: Отписаться от аккаунтов, рядом с которыми чувствуете себя фальшиво
+      es:
+        summary: Dejar de seguir cuentas que te hacen sentir falso
+  - id: authenticity.authentic-online.real
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Post something honest rather than polished
+      ru:
+        summary: Опубликовать что-то честное, а не отполированное
+      es:
+        summary: Publicar algo sincero en vez de perfecto
+  - id: authenticity.authentic-online.limit
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Set a daily social media limit
+      ru:
+        summary: Установить дневной лимит на соцсети
+      es:
+        summary: Fijar un límite diario de redes sociales
+  - id: authenticity.authentic-online.offline
+    target_level: max
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Spend one day a week offline
+      ru:
+        summary: Проводить один день в неделю без сети
+      es:
+        summary: Pasar un día a la semana sin conexión
+- id: authenticity.inner-voice
+  value_keys:
+  - authenticity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Listen to my inner voice
+      min: Daily check-in
+      mid: Trust my gut on small things
+      max: Decide from my own values
+    ru:
+      title: Слушать свой внутренний голос
+      min: Ежедневная сверка с собой
+      mid: Доверять интуиции в мелочах
+      max: Принимать решения из своих ценностей
+    es:
+      title: Escuchar mi voz interior
+      min: Un momento diario conmigo
+      mid: Confiar en mi intuición en cosas pequeñas
+      max: Decidir desde mis propios valores
+  actions:
+  - id: authenticity.inner-voice.check-in
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask yourself 'what do I want right now?'
+      ru:
+        summary: Спрашивать себя «чего я хочу сейчас?»
+      es:
+        summary: Preguntarte «¿qué quiero ahora mismo?»
+  - id: authenticity.inner-voice.journal
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write freely for ten minutes
+      ru:
+        summary: Писать свободно десять минут
+      es:
+        summary: Escribir libremente diez minutos
+  - id: authenticity.inner-voice.gut
+    target_level: mid
+    i18n:
+      en:
+        summary: Follow your gut on one small decision
+      ru:
+        summary: Довериться интуиции в одном небольшом решении
+      es:
+        summary: Seguir tu intuición en una decisión pequeña
+  - id: authenticity.inner-voice.quiet
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Take a walk alone without headphones
+      ru:
+        summary: Прогуляться одному без наушников
+      es:
+        summary: Dar un paseo solo sin auriculares
+  - id: authenticity.inner-voice.decide
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Make one bigger choice based on your values, not others' views
+      ru:
+        summary: Принять одно важное решение по своим ценностям, а не по чужому мнению
+      es:
+        summary: Tomar una decisión importante según tus valores y no la opinión ajena
+- id: authenticity.authentic-creativity
+  value_keys:
+  - authenticity
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Create something truly mine
+      min: Start a personal project
+      mid: Work on it weekly
+      max: Share it
+    ru:
+      title: Создать что-то по-настоящему своё
+      min: Начать личный проект
+      mid: Работать над ним еженедельно
+      max: Показать его
+    es:
+      title: Crear algo realmente mío
+      min: Empezar un proyecto personal
+      mid: Trabajar en él cada semana
+      max: Compartirlo
+  actions:
+  - id: authenticity.authentic-creativity.idea
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Pick a project that expresses you
+      ru:
+        summary: Выбрать проект, который выражает вас
+      es:
+        summary: Elegir un proyecto que te exprese
+  - id: authenticity.authentic-creativity.start
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Spend an hour starting it
+      ru:
+        summary: Потратить час на начало
+      es:
+        summary: Dedicar una hora a empezarlo
+  - id: authenticity.authentic-creativity.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Work on it each week
+      ru:
+        summary: Работать над ним каждую неделю
+      es:
+        summary: Trabajar en él cada semana
+  - id: authenticity.authentic-creativity.no-compare
+    target_level: mid
+    i18n:
+      en:
+        summary: Avoid comparing it to others' work
+      ru:
+        summary: Не сравнивать с чужими работами
+      es:
+        summary: Evitar compararlo con el trabajo de otros
+  - id: authenticity.authentic-creativity.share
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share it with someone you trust
+      ru:
+        summary: Показать доверенному человеку
+      es:
+        summary: Compartirlo con alguien de confianza
+- id: authenticity.admit-limits
+  value_keys:
+  - authenticity
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Admit what I don't know
+      min: Say 'I don't know' once a week
+      mid: Ask for help openly
+      max: Comfortable with my limits
+    ru:
+      title: Признавать, чего не знаю
+      min: Говорить «я не знаю» раз в неделю
+      mid: Открыто просить помощи
+      max: Спокойно принимаю свои ограничения
+    es:
+      title: Admitir lo que no sé
+      min: Decir «no lo sé» una vez a la semana
+      mid: Pedir ayuda abiertamente
+      max: Sentirme cómodo con mis límites
+  actions:
+  - id: authenticity.admit-limits.dont-know
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Say 'I don't know' instead of bluffing
+      ru:
+        summary: Говорить «не знаю» вместо того, чтобы блефовать
+      es:
+        summary: Decir «no lo sé» en vez de fingir
+  - id: authenticity.admit-limits.find-out
+    target_level: min
+    i18n:
+      en:
+        summary: Add 'I'll find out' and follow up
+      ru:
+        summary: Добавлять «узнаю» и узнавать
+      es:
+        summary: Añadir «lo averiguaré» y hacerlo
+  - id: authenticity.admit-limits.help
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Ask for help with something you struggle with
+      ru:
+        summary: Попросить помощи с тем, что даётся трудно
+      es:
+        summary: Pedir ayuda con algo que te cuesta
+  - id: authenticity.admit-limits.weakness
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Name one weakness honestly to your manager or a friend
+      ru:
+        summary: Честно назвать одну слабость руководителю или другу
+      es:
+        summary: Nombrar con sinceridad una debilidad a tu responsable o a un amigo
+  - id: authenticity.admit-limits.reflect
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Reflect on how admitting limits went
+      ru:
+        summary: Подумать, как прошло признание ограничений
+      es:
+        summary: Reflexionar sobre cómo fue admitir tus límites

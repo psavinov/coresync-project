@@ -1,5 +1,5 @@
 # Value template: Challenge (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: challenge
   category: growth
@@ -29,4 +29,743 @@ value:
       - esfuerzo
       - crecimiento
       - prueba
-goals: []
+goals:
+- id: challenge.monthly-challenge
+  value_keys:
+  - challenge
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - habit
+  - milestone
+  i18n:
+    en:
+      title: Take on a new challenge each month
+      min: Pick one challenge
+      mid: Complete three
+      max: Twelve in a year
+    ru:
+      title: Браться за новый вызов каждый месяц
+      min: Выбрать один вызов
+      mid: Выполнить три
+      max: Двенадцать за год
+    es:
+      title: Asumir un reto nuevo cada mes
+      min: Elegir un reto
+      mid: Completar tres
+      max: Doce en un año
+  actions:
+  - id: challenge.monthly-challenge.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List twelve challenges you'd like to try
+      ru:
+        summary: Составить список из двенадцати вызовов
+      es:
+        summary: Hacer una lista de doce retos que te gustaría probar
+  - id: challenge.monthly-challenge.first
+    target_level: min
+    i18n:
+      en:
+        summary: Start the first one this month
+      ru:
+        summary: Начать первый в этом месяце
+      es:
+        summary: Empezar el primero este mes
+  - id: challenge.monthly-challenge.track
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Track progress each week
+      ru:
+        summary: Отслеживать прогресс каждую неделю
+      es:
+        summary: Seguir tus avances cada semana
+  - id: challenge.monthly-challenge.share
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tell a friend about each one
+      ru:
+        summary: Рассказывать другу о каждом
+      es:
+        summary: Contarle cada uno a un amigo
+  - id: challenge.monthly-challenge.review
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Review the year's challenges
+      ru:
+        summary: Подвести итоги вызовов за год
+      es:
+        summary: Repasar los retos del año
+- id: challenge.physical-challenge
+  value_keys:
+  - challenge
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  - milestone
+  i18n:
+    en:
+      title: Complete a physical challenge
+      min: Choose an event
+      mid: Follow a training plan
+      max: Finish it
+    ru:
+      title: Пройти физическое испытание
+      min: Выбрать мероприятие
+      mid: Следовать плану тренировок
+      max: Пройти его до конца
+    es:
+      title: Completar un reto físico
+      min: Elegir un evento
+      mid: Seguir un plan de entrenamiento
+      max: Terminarlo
+  actions:
+  - id: challenge.physical-challenge.doctor
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Check with a doctor if you have health concerns
+      ru:
+        summary: Проконсультироваться с врачом при проблемах со здоровьем
+      es:
+        summary: Consultar con un médico si tienes dudas de salud
+  - id: challenge.physical-challenge.choose
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: 'Choose an event: a 5 km run, a hike, a swim'
+      ru:
+        summary: 'Выбрать: забег на 5 км, поход, заплыв'
+      es:
+        summary: 'Elegir un evento: una carrera de 5 km, una ruta, una travesía a nado'
+  - id: challenge.physical-challenge.plan
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Find a beginner training plan
+      ru:
+        summary: Найти план тренировок для начинающих
+      es:
+        summary: Buscar un plan de entrenamiento para principiantes
+  - id: challenge.physical-challenge.train
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Train three times a week
+      ru:
+        summary: Тренироваться три раза в неделю
+      es:
+        summary: Entrenar tres veces por semana
+  - id: challenge.physical-challenge.finish
+    target_level: max
+    i18n:
+      en:
+        summary: Take part and finish
+      ru:
+        summary: Принять участие и финишировать
+      es:
+        summary: Participar y terminar
+- id: challenge.intellectual-challenge
+  value_keys:
+  - challenge
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Stretch my mind with hard material
+      min: One hard book
+      mid: A demanding course
+      max: Master a hard topic
+    ru:
+      title: Нагружать ум сложным материалом
+      min: Одна трудная книга
+      mid: Требовательный курс
+      max: Освоить трудную тему
+    es:
+      title: Estirar mi mente con material difícil
+      min: Un libro difícil
+      mid: Un curso exigente
+      max: Dominar un tema difícil
+  actions:
+  - id: challenge.intellectual-challenge.book
+    target_level: min
+    i18n:
+      en:
+        summary: Read a book that's slightly beyond you
+      ru:
+        summary: Прочитать книгу чуть выше вашего уровня
+      es:
+        summary: Leer un libro un poco por encima de tu nivel
+  - id: challenge.intellectual-challenge.notes
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Summarise each chapter in your own words
+      ru:
+        summary: Пересказывать каждую главу своими словами
+      es:
+        summary: Resumir cada capítulo con tus palabras
+  - id: challenge.intellectual-challenge.course
+    target_level: mid
+    i18n:
+      en:
+        summary: Take a demanding online course
+      ru:
+        summary: Пройти сложный онлайн-курс
+      es:
+        summary: Hacer un curso en línea exigente
+  - id: challenge.intellectual-challenge.puzzle
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Solve a hard puzzle or problem daily
+      ru:
+        summary: Решать сложную головоломку или задачу ежедневно
+      es:
+        summary: Resolver un acertijo o problema difícil cada día
+  - id: challenge.intellectual-challenge.explain
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Explain the topic to someone else
+      ru:
+        summary: Объяснить тему кому-то другому
+      es:
+        summary: Explicar el tema a otra persona
+- id: challenge.comfort-zone
+  value_keys:
+  - challenge
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Step outside my comfort zone weekly
+      min: One small stretch
+      mid: One a week
+      max: A big leap
+    ru:
+      title: Еженедельно выходить из зоны комфорта
+      min: Один маленький шаг
+      mid: Один в неделю
+      max: Большой рывок
+    es:
+      title: Salir de mi zona de confort cada semana
+      min: Un pequeño reto
+      mid: Uno a la semana
+      max: Un gran salto
+  actions:
+  - id: challenge.comfort-zone.list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List things that make you a little nervous
+      ru:
+        summary: Перечислить то, что вызывает лёгкое волнение
+      es:
+        summary: Anotar cosas que te ponen un poco nervioso
+  - id: challenge.comfort-zone.small
+    target_level: min
+    i18n:
+      en:
+        summary: Do one small thing from the list
+      ru:
+        summary: Сделать одно маленькое дело из списка
+      es:
+        summary: Hacer una cosa pequeña de la lista
+  - id: challenge.comfort-zone.weekly
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Do one thing outside your comfort zone each week
+      ru:
+        summary: Каждую неделю делать что-то вне зоны комфорта
+      es:
+        summary: Hacer algo fuera de tu zona de confort cada semana
+  - id: challenge.comfort-zone.reflect
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note how it felt afterwards
+      ru:
+        summary: Записывать ощущения после
+      es:
+        summary: Anotar cómo te sentiste después
+  - id: challenge.comfort-zone.leap
+    target_level: max
+    i18n:
+      en:
+        summary: Take one big step you've been avoiding
+      ru:
+        summary: Сделать один большой шаг, которого избегали
+      es:
+        summary: Dar un gran paso que has estado evitando
+- id: challenge.career-challenge
+  value_keys:
+  - challenge
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Take on a challenging project at work
+      min: Ask for a stretch task
+      mid: Lead a hard project
+      max: Deliver it successfully
+    ru:
+      title: Взяться за сложный проект на работе
+      min: Попросить задачу на вырост
+      mid: Возглавить трудный проект
+      max: Успешно его завершить
+    es:
+      title: Asumir un proyecto difícil en el trabajo
+      min: Pedir una tarea que me exija
+      mid: Dirigir un proyecto difícil
+      max: Entregarlo con éxito
+  actions:
+  - id: challenge.career-challenge.ask
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask your manager for a stretch assignment
+      ru:
+        summary: Попросить руководителя о задаче на вырост
+      es:
+        summary: Pedir a tu responsable una tarea que te exija
+  - id: challenge.career-challenge.skills
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List the skills it will build
+      ru:
+        summary: Перечислить навыки, которые она разовьёт
+      es:
+        summary: Anotar las habilidades que te hará desarrollar
+  - id: challenge.career-challenge.lead
+    target_level: mid
+    i18n:
+      en:
+        summary: Volunteer to lead a difficult project
+      ru:
+        summary: Вызваться руководить трудным проектом
+      es:
+        summary: Ofrecerte para dirigir un proyecto difícil
+  - id: challenge.career-challenge.support
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a mentor to support you
+      ru:
+        summary: Найти наставника для поддержки
+      es:
+        summary: Buscar un mentor que te apoye
+  - id: challenge.career-challenge.deliver
+    target_level: max
+    i18n:
+      en:
+        summary: Deliver it and reflect on lessons
+      ru:
+        summary: Завершить и осмыслить уроки
+      es:
+        summary: Entregarlo y reflexionar sobre lo aprendido
+- id: challenge.challenge-beliefs
+  value_keys:
+  - challenge
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Challenge my own assumptions
+      min: Name one belief
+      mid: Look for counter-evidence
+      max: Change my mind when warranted
+    ru:
+      title: Подвергать сомнению свои допущения
+      min: Назвать одно убеждение
+      mid: Искать опровержения
+      max: Менять мнение, когда есть основания
+    es:
+      title: Cuestionar mis propias suposiciones
+      min: Nombrar una creencia
+      mid: Buscar pruebas en contra
+      max: Cambiar de opinión cuando esté justificado
+  actions:
+  - id: challenge.challenge-beliefs.name
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write a belief you hold strongly
+      ru:
+        summary: Записать убеждение, в котором вы уверены
+      es:
+        summary: Escribir una creencia que tengas muy firme
+  - id: challenge.challenge-beliefs.why
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write why you hold it
+      ru:
+        summary: Записать, почему так считаете
+      es:
+        summary: Escribir por qué la tienes
+  - id: challenge.challenge-beliefs.counter
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Read the best case against it
+      ru:
+        summary: Прочитать сильнейший аргумент против
+      es:
+        summary: Leer el mejor argumento en contra
+  - id: challenge.challenge-beliefs.ask
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask someone who disagrees
+      ru:
+        summary: Спросить того, кто не согласен
+      es:
+        summary: Preguntar a alguien que no esté de acuerdo
+  - id: challenge.challenge-beliefs.update
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note one view you've updated
+      ru:
+        summary: Отметить одно изменённое мнение
+      es:
+        summary: Anotar una opinión que hayas cambiado
+- id: challenge.creative-challenge
+  value_keys:
+  - challenge
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Complete a creative challenge
+      min: Pick a challenge
+      mid: Keep going for two weeks
+      max: Finish 30 days
+    ru:
+      title: Выполнить творческий челлендж
+      min: Выбрать челлендж
+      mid: Продержаться две недели
+      max: Завершить 30 дней
+    es:
+      title: Completar un reto creativo
+      min: Elegir un reto
+      mid: Mantenerlo dos semanas
+      max: Terminar los 30 días
+  actions:
+  - id: challenge.creative-challenge.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'Choose: a drawing, poem or photo a day'
+      ru:
+        summary: 'Выбрать: рисунок, стихотворение или фото в день'
+      es:
+        summary: 'Elegir: un dibujo, poema o foto al día'
+  - id: challenge.creative-challenge.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Create something small each day
+      ru:
+        summary: Создавать что-то маленькое каждый день
+      es:
+        summary: Crear algo pequeño cada día
+  - id: challenge.creative-challenge.two-weeks
+    target_level: mid
+    i18n:
+      en:
+        summary: Keep going for two weeks
+      ru:
+        summary: Продолжать две недели
+      es:
+        summary: Seguir durante dos semanas
+  - id: challenge.creative-challenge.share
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share your favourite piece each week
+      ru:
+        summary: Делиться лучшей работой каждую неделю
+      es:
+        summary: Compartir tu pieza favorita cada semana
+  - id: challenge.creative-challenge.finish
+    target_level: max
+    i18n:
+      en:
+        summary: Finish all 30 days
+      ru:
+        summary: Пройти все 30 дней
+      es:
+        summary: Completar los 30 días
+- id: challenge.learn-hard-skill
+  value_keys:
+  - challenge
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn a skill I find hard
+      min: Choose it
+      mid: Practise through frustration
+      max: Reach basic competence
+    ru:
+      title: Освоить навык, который мне трудно даётся
+      min: Выбрать его
+      mid: Практиковаться, преодолевая раздражение
+      max: Достичь базового уровня
+    es:
+      title: Aprender una habilidad que me cuesta
+      min: Elegirla
+      mid: Practicar a pesar de la frustración
+      max: Alcanzar un nivel básico
+  actions:
+  - id: challenge.learn-hard-skill.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Pick a skill you've always found hard
+      ru:
+        summary: Выбрать навык, который всегда давался трудно
+      es:
+        summary: Elegir una habilidad que siempre te ha costado
+  - id: challenge.learn-hard-skill.teacher
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find a patient teacher or course
+      ru:
+        summary: Найти терпеливого учителя или курс
+      es:
+        summary: Buscar un profesor paciente o un curso
+  - id: challenge.learn-hard-skill.practise
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Practise every week, even when frustrated
+      ru:
+        summary: Практиковаться каждую неделю, даже когда раздражает
+      es:
+        summary: Practicar cada semana, aunque te frustre
+  - id: challenge.learn-hard-skill.small-wins
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note each small improvement
+      ru:
+        summary: Отмечать каждое маленькое улучшение
+      es:
+        summary: Anotar cada pequeña mejora
+  - id: challenge.learn-hard-skill.test
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Test yourself on a real task
+      ru:
+        summary: Проверить себя на реальной задаче
+      es:
+        summary: Ponerte a prueba en una tarea real
+- id: challenge.social-challenge
+  value_keys:
+  - challenge
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Push myself socially
+      min: Talk to one stranger
+      mid: Attend an event alone
+      max: Host a gathering
+    ru:
+      title: Бросать себе вызов в общении
+      min: Заговорить с одним незнакомцем
+      mid: Сходить на мероприятие одному
+      max: Устроить встречу
+    es:
+      title: Retarme en lo social
+      min: Hablar con un desconocido
+      mid: Ir solo a un evento
+      max: Organizar una reunión
+  actions:
+  - id: challenge.social-challenge.stranger
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Start a short chat with a stranger
+      ru:
+        summary: Начать короткий разговор с незнакомцем
+      es:
+        summary: Empezar una breve charla con un desconocido
+  - id: challenge.social-challenge.compliment
+    target_level: min
+    i18n:
+      en:
+        summary: Give a genuine compliment to someone new
+      ru:
+        summary: Сделать искренний комплимент новому знакомому
+      es:
+        summary: Hacer un cumplido sincero a alguien nuevo
+  - id: challenge.social-challenge.alone
+    target_level: mid
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Attend an event on your own
+      ru:
+        summary: Сходить на мероприятие одному
+      es:
+        summary: Ir solo a un evento
+  - id: challenge.social-challenge.follow-up
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Follow up with someone you met
+      ru:
+        summary: Написать новому знакомому
+      es:
+        summary: Escribir a alguien que conociste
+  - id: challenge.social-challenge.host
+    target_level: max
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Host a small gathering
+      ru:
+        summary: Устроить небольшую встречу
+      es:
+        summary: Organizar una pequeña reunión
+- id: challenge.reflect-challenges
+  value_keys:
+  - challenge
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Learn from each challenge
+      min: Note what was hard
+      mid: Note what helped
+      max: Use lessons next time
+    ru:
+      title: Учиться на каждом вызове
+      min: Отмечать, что было трудно
+      mid: Отмечать, что помогло
+      max: Применять уроки в следующий раз
+    es:
+      title: Aprender de cada reto
+      min: Anotar qué fue difícil
+      mid: Anotar qué ayudó
+      max: Aplicar lo aprendido la próxima vez
+  actions:
+  - id: challenge.reflect-challenges.hard
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write what made the last challenge hard
+      ru:
+        summary: Записать, что сделало последний вызов трудным
+      es:
+        summary: Escribir qué hizo difícil el último reto
+  - id: challenge.reflect-challenges.helped
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Write what helped you push through
+      ru:
+        summary: Записать, что помогло справиться
+      es:
+        summary: Escribir qué te ayudó a seguir
+  - id: challenge.reflect-challenges.pattern
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Look for patterns across challenges
+      ru:
+        summary: Искать закономерности в разных вызовах
+      es:
+        summary: Buscar patrones entre los retos
+  - id: challenge.reflect-challenges.share
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Share a lesson with someone facing a similar challenge
+      ru:
+        summary: Поделиться уроком с тем, кто сталкивается с похожим
+      es:
+        summary: Compartir una lección con alguien que afronte un reto parecido
+  - id: challenge.reflect-challenges.apply
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Plan how to apply one lesson to your next challenge
+      ru:
+        summary: Спланировать, как применить урок в следующем вызове
+      es:
+        summary: Planear cómo aplicar una lección a tu próximo reto

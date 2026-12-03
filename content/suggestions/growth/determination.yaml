@@ -1,5 +1,5 @@
 # Value template: Determination (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: determination
   category: growth
@@ -30,4 +30,741 @@ value:
       - voluntad
       - perseverancia
       - firmeza
-goals: []
+goals:
+- id: determination.hard-goal
+  value_keys:
+  - determination
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Reach a goal that once felt impossible
+      min: Name it
+      mid: Steady progress
+      max: Achieve it
+    ru:
+      title: Достичь цели, казавшейся невозможной
+      min: Назвать её
+      mid: Стабильный прогресс
+      max: Достичь её
+    es:
+      title: Alcanzar una meta que parecía imposible
+      min: Nombrarla
+      mid: Avances constantes
+      max: Lograrla
+  actions:
+  - id: determination.hard-goal.name
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write a goal you've doubted you could reach
+      ru:
+        summary: Записать цель, в достижении которой сомневались
+      es:
+        summary: Escribir una meta que dudabas poder alcanzar
+  - id: determination.hard-goal.why
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write why it matters deeply
+      ru:
+        summary: Записать, почему это глубоко важно
+      es:
+        summary: Escribir por qué te importa tanto
+  - id: determination.hard-goal.steps
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Break it into monthly milestones
+      ru:
+        summary: Разбить на ежемесячные вехи
+      es:
+        summary: Dividirla en hitos mensuales
+  - id: determination.hard-goal.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Work on it every week
+      ru:
+        summary: Работать над ней каждую неделю
+      es:
+        summary: Trabajar en ella cada semana
+  - id: determination.hard-goal.achieve
+    target_level: max
+    i18n:
+      en:
+        summary: Keep going until you reach it
+      ru:
+        summary: Продолжать, пока не достигнете
+      es:
+        summary: Seguir hasta conseguirla
+- id: determination.push-through
+  value_keys:
+  - determination
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Push through when I want to quit
+      min: Notice the urge to quit
+      mid: Use the five-more rule
+      max: Finish what I start
+    ru:
+      title: Продолжать, когда хочется бросить
+      min: Замечать желание бросить
+      mid: Правило «ещё пять»
+      max: Доводить до конца начатое
+    es:
+      title: Seguir cuando quiero abandonar
+      min: Notar las ganas de abandonar
+      mid: Usar la regla de «cinco más»
+      max: Terminar lo que empiezo
+  actions:
+  - id: determination.push-through.notice
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note when you want to give up
+      ru:
+        summary: Отмечать, когда хочется сдаться
+      es:
+        summary: Anotar cuándo quieres rendirte
+  - id: determination.push-through.why
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Reread your reason for starting
+      ru:
+        summary: Перечитать причину, по которой начали
+      es:
+        summary: Releer tu motivo para empezar
+  - id: determination.push-through.five
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Do five more minutes before stopping
+      ru:
+        summary: Сделать ещё пять минут, прежде чем остановиться
+      es:
+        summary: Hacer cinco minutos más antes de parar
+  - id: determination.push-through.break
+    target_level: mid
+    i18n:
+      en:
+        summary: Take a short break instead of quitting
+      ru:
+        summary: Сделать короткий перерыв вместо того, чтобы бросить
+      es:
+        summary: Hacer una pausa corta en vez de abandonar
+  - id: determination.push-through.finish
+    target_level: max
+    i18n:
+      en:
+        summary: Finish one thing you nearly gave up on
+      ru:
+        summary: Завершить одно дело, которое почти бросили
+      es:
+        summary: Terminar algo que casi abandonaste
+- id: determination.overcome-setback
+  value_keys:
+  - determination
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Bounce back from a setback
+      min: Acknowledge it
+      mid: Learn from it
+      max: Try again
+    ru:
+      title: Восстановиться после неудачи
+      min: Признать её
+      mid: Извлечь урок
+      max: Попробовать снова
+    es:
+      title: Recuperarme de un revés
+      min: Reconocerlo
+      mid: Aprender de él
+      max: Volver a intentarlo
+  actions:
+  - id: determination.overcome-setback.acknowledge
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write what happened and how you feel
+      ru:
+        summary: Записать, что случилось и что чувствуете
+      es:
+        summary: Escribir qué pasó y cómo te sientes
+  - id: determination.overcome-setback.support
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk it over with someone you trust
+      ru:
+        summary: Обсудить с доверенным человеком
+      es:
+        summary: Hablarlo con alguien de confianza
+  - id: determination.overcome-setback.learn
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write three lessons from it
+      ru:
+        summary: Записать три урока
+      es:
+        summary: Escribir tres lecciones
+  - id: determination.overcome-setback.plan
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Plan a new approach
+      ru:
+        summary: Спланировать новый подход
+      es:
+        summary: Planear un nuevo enfoque
+  - id: determination.overcome-setback.retry
+    target_level: max
+    i18n:
+      en:
+        summary: Try again with the new plan
+      ru:
+        summary: Попробовать снова с новым планом
+      es:
+        summary: Volver a intentarlo con el nuevo plan
+- id: determination.determined-learning
+  value_keys:
+  - determination
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Stick with learning something difficult
+      min: Daily practice
+      mid: Through the first plateau
+      max: Reach my target level
+    ru:
+      title: Не бросать изучение трудного
+      min: Ежедневная практика
+      mid: Преодолеть первое плато
+      max: Достичь целевого уровня
+    es:
+      title: Seguir aprendiendo algo difícil
+      min: Práctica diaria
+      mid: Superar el primer estancamiento
+      max: Llegar a mi nivel objetivo
+  actions:
+  - id: determination.determined-learning.target
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Set a clear target level
+      ru:
+        summary: Определить ясный целевой уровень
+      es:
+        summary: Fijar un nivel objetivo claro
+  - id: determination.determined-learning.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Practise daily
+      ru:
+        summary: Практиковаться ежедневно
+      es:
+        summary: Practicar a diario
+  - id: determination.determined-learning.plateau
+    target_level: mid
+    i18n:
+      en:
+        summary: Change method when progress stalls
+      ru:
+        summary: Менять метод, когда прогресс останавливается
+      es:
+        summary: Cambiar de método cuando te estanques
+  - id: determination.determined-learning.test
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Test yourself monthly
+      ru:
+        summary: Проверять себя ежемесячно
+      es:
+        summary: Ponerte a prueba cada mes
+  - id: determination.determined-learning.target-reached
+    target_level: max
+    i18n:
+      en:
+        summary: Reach your target level
+      ru:
+        summary: Достичь целевого уровня
+      es:
+        summary: Alcanzar tu nivel objetivo
+- id: determination.determination-health
+  value_keys:
+  - determination
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Stick with a health change
+      min: Choose one change
+      mid: Three months
+      max: Lasting result
+    ru:
+      title: Не отступать от изменения в здоровье
+      min: Выбрать одно изменение
+      mid: Три месяца
+      max: Стойкий результат
+    es:
+      title: Mantener un cambio de salud
+      min: Elegir un cambio
+      mid: Tres meses
+      max: Un resultado duradero
+  actions:
+  - id: determination.determination-health.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose one health change with your doctor's advice if needed
+      ru:
+        summary: Выбрать одно изменение, при необходимости посоветовавшись с врачом
+      es:
+        summary: Elegir un cambio de salud, con consejo médico si hace falta
+  - id: determination.determination-health.track
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Track it daily
+      ru:
+        summary: Отслеживать ежедневно
+      es:
+        summary: Registrarlo a diario
+  - id: determination.determination-health.support
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Find a buddy or group for support
+      ru:
+        summary: Найти напарника или группу для поддержки
+      es:
+        summary: Buscar un compañero o grupo de apoyo
+  - id: determination.determination-health.obstacles
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Plan for hard days
+      ru:
+        summary: Продумать трудные дни
+      es:
+        summary: Planear para los días difíciles
+  - id: determination.determination-health.lasting
+    target_level: max
+    i18n:
+      en:
+        summary: Keep it going for six months
+      ru:
+        summary: Поддерживать полгода
+      es:
+        summary: Mantenerlo seis meses
+- id: determination.determined-project
+  value_keys:
+  - determination
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Finish a long project
+      min: Restart it
+      mid: Weekly sessions
+      max: Finished
+    ru:
+      title: Завершить долгий проект
+      min: Возобновить его
+      mid: Еженедельные занятия
+      max: Завершён
+    es:
+      title: Terminar un proyecto largo
+      min: Retomarlo
+      mid: Sesiones semanales
+      max: Terminado
+  actions:
+  - id: determination.determined-project.pick
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Pick an unfinished project that matters
+      ru:
+        summary: Выбрать важный незавершённый проект
+      es:
+        summary: Elegir un proyecto inacabado que importe
+  - id: determination.determined-project.remaining
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List what's left to do
+      ru:
+        summary: Перечислить, что осталось
+      es:
+        summary: Anotar lo que falta
+  - id: determination.determined-project.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Work on it every week
+      ru:
+        summary: Работать над ним каждую неделю
+      es:
+        summary: Trabajar en él cada semana
+  - id: determination.determined-project.deadline
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Set a finish date and tell someone
+      ru:
+        summary: Назначить дату завершения и сообщить кому-то
+      es:
+        summary: Fijar una fecha de fin y contárselo a alguien
+  - id: determination.determined-project.finish
+    target_level: max
+    i18n:
+      en:
+        summary: Finish and celebrate
+      ru:
+        summary: Завершить и отпраздновать
+      es:
+        summary: Terminarlo y celebrarlo
+- id: determination.mental-toughness
+  value_keys:
+  - determination
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Build mental toughness
+      min: Small daily discomfort
+      mid: Calm self-talk
+      max: Steady under pressure
+    ru:
+      title: Развить психологическую устойчивость
+      min: Небольшой ежедневный дискомфорт
+      mid: Спокойный внутренний диалог
+      max: Устойчив под давлением
+    es:
+      title: Desarrollar fortaleza mental
+      min: Una pequeña incomodidad diaria
+      mid: Diálogo interno sereno
+      max: Firme bajo presión
+  actions:
+  - id: determination.mental-toughness.discomfort
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Do one small uncomfortable thing daily
+      ru:
+        summary: Делать одно небольшое некомфортное дело в день
+      es:
+        summary: Hacer algo pequeño e incómodo cada día
+  - id: determination.mental-toughness.cold
+    target_level: min
+    i18n:
+      en:
+        summary: End a shower with 30 seconds of cool water, if healthy
+      ru:
+        summary: Заканчивать душ 30 секундами прохладной воды, если позволяет здоровье
+      es:
+        summary: Terminar la ducha con 30 segundos de agua fría, si tu salud lo permite
+  - id: determination.mental-toughness.self-talk
+    target_level: mid
+    i18n:
+      en:
+        summary: Replace 'I can't' with 'this is hard, and I can try'
+      ru:
+        summary: Заменять «не могу» на «трудно, но попробую»
+      es:
+        summary: Cambiar «no puedo» por «es difícil, pero puedo intentarlo»
+  - id: determination.mental-toughness.breathe
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Practise slow breathing under stress
+      ru:
+        summary: Практиковать медленное дыхание в стрессе
+      es:
+        summary: Practicar la respiración lenta bajo estrés
+  - id: determination.mental-toughness.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note how you handled pressure this week
+      ru:
+        summary: Отмечать, как справлялись с давлением на неделе
+      es:
+        summary: Anotar cómo llevaste la presión esta semana
+- id: determination.determined-saving
+  value_keys:
+  - determination
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - finance-safety
+  i18n:
+    en:
+      title: Save steadily towards a goal
+      min: Set the target
+      mid: Automatic saving
+      max: Reach the target
+    ru:
+      title: Стабильно копить на цель
+      min: Определить сумму
+      mid: Автоматические сбережения
+      max: Достичь цели
+    es:
+      title: Ahorrar con constancia para una meta
+      min: Fijar el objetivo
+      mid: Ahorro automático
+      max: Alcanzar el objetivo
+  actions:
+  - id: determination.determined-saving.target
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Set a savings target and date
+      ru:
+        summary: Определить сумму и срок накоплений
+      es:
+        summary: Fijar un objetivo y una fecha de ahorro
+  - id: determination.determined-saving.budget
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Find room in your budget
+      ru:
+        summary: Найти место в бюджете
+      es:
+        summary: Encontrar margen en tu presupuesto
+  - id: determination.determined-saving.automatic
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Set up an automatic transfer on payday
+      ru:
+        summary: Настроить автоматический перевод в день зарплаты
+      es:
+        summary: Programar una transferencia automática el día de cobro
+  - id: determination.determined-saving.protect
+    target_level: mid
+    i18n:
+      en:
+        summary: Keep savings separate from spending
+      ru:
+        summary: Держать сбережения отдельно от расходов
+      es:
+        summary: Mantener el ahorro separado del gasto
+  - id: determination.determined-saving.reach
+    target_level: max
+    i18n:
+      en:
+        summary: Reach your target
+      ru:
+        summary: Достичь цели
+      es:
+        summary: Alcanzar tu objetivo
+- id: determination.determination-stories
+  value_keys:
+  - determination
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn from determined people
+      min: One biography
+      mid: Note common traits
+      max: Apply one lesson
+    ru:
+      title: Учиться у целеустремлённых людей
+      min: Одна биография
+      mid: Отметить общие черты
+      max: Применить один урок
+    es:
+      title: Aprender de personas decididas
+      min: Una biografía
+      mid: Anotar rasgos comunes
+      max: Aplicar una lección
+  actions:
+  - id: determination.determination-stories.read
+    target_level: min
+    i18n:
+      en:
+        summary: Read a biography of someone who overcame obstacles
+      ru:
+        summary: Прочитать биографию человека, преодолевшего препятствия
+      es:
+        summary: Leer la biografía de alguien que superó obstáculos
+  - id: determination.determination-stories.ask
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Ask an older relative how they got through hard times
+      ru:
+        summary: Спросить старшего родственника, как он пережил трудности
+      es:
+        summary: Preguntar a un familiar mayor cómo superó los momentos difíciles
+  - id: determination.determination-stories.traits
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Note what they had in common
+      ru:
+        summary: Отметить, что у них общего
+      es:
+        summary: Anotar qué tenían en común
+  - id: determination.determination-stories.quote
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep a line that inspires you where you'll see it
+      ru:
+        summary: Держать вдохновляющую цитату на виду
+      es:
+        summary: Tener a la vista una frase que te inspire
+  - id: determination.determination-stories.apply
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Apply one lesson to your own goal
+      ru:
+        summary: Применить один урок к своей цели
+      es:
+        summary: Aplicar una lección a tu propia meta
+- id: determination.determined-career
+  value_keys:
+  - determination
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Keep going after a career knock-back
+      min: Ask for feedback
+      mid: Improve one gap
+      max: Apply again
+    ru:
+      title: Не сдаваться после карьерной неудачи
+      min: Попросить обратную связь
+      mid: Закрыть один пробел
+      max: Подать заявку снова
+    es:
+      title: Seguir adelante tras un revés profesional
+      min: Pedir opinión
+      mid: Mejorar una carencia
+      max: Volver a presentarme
+  actions:
+  - id: determination.determined-career.feedback
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask for feedback after a rejection
+      ru:
+        summary: Попросить отзыв после отказа
+      es:
+        summary: Pedir opinión tras un rechazo
+  - id: determination.determined-career.feelings
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Allow yourself time to feel disappointed
+      ru:
+        summary: Позволить себе время на разочарование
+      es:
+        summary: Darte tiempo para sentir la decepción
+  - id: determination.determined-career.gap
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Work on the biggest gap named
+      ru:
+        summary: Работать над главным названным пробелом
+      es:
+        summary: Trabajar en la mayor carencia señalada
+  - id: determination.determined-career.practice
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Practise interviews with a friend
+      ru:
+        summary: Тренировать собеседования с другом
+      es:
+        summary: Practicar entrevistas con un amigo
+  - id: determination.determined-career.apply
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Apply again
+      ru:
+        summary: Подать заявку снова
+      es:
+        summary: Volver a presentarte

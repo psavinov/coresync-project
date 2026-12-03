@@ -1,5 +1,5 @@
 # Value template: Flexibility (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: flexibility
   category: growth
@@ -29,4 +29,743 @@ value:
       - apertura
       - agilidad
       - cambio
-goals: []
+goals:
+- id: flexibility.adapt-plans-flex
+  value_keys:
+  - flexibility
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Adjust plans without stress
+      min: Notice rigid reactions
+      mid: Have a plan B
+      max: Change course calmly
+    ru:
+      title: Менять планы без стресса
+      min: Замечать жёсткие реакции
+      mid: Иметь план Б
+      max: Спокойно менять курс
+    es:
+      title: Ajustar los planes sin estrés
+      min: Notar mis reacciones rígidas
+      mid: Tener un plan B
+      max: Cambiar de rumbo con calma
+  actions:
+  - id: flexibility.adapt-plans-flex.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note when a change of plan upset you
+      ru:
+        summary: Отмечать, когда смена планов расстроила
+      es:
+        summary: Anotar cuándo te molestó un cambio de planes
+  - id: flexibility.adapt-plans-flex.breathe
+    target_level: min
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Take three breaths before reacting
+      ru:
+        summary: Сделать три вдоха перед реакцией
+      es:
+        summary: Respirar tres veces antes de reaccionar
+  - id: flexibility.adapt-plans-flex.plan-b
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write a plan B for important days
+      ru:
+        summary: Записывать план Б для важных дней
+      es:
+        summary: Escribir un plan B para días importantes
+  - id: flexibility.adapt-plans-flex.options
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: List two options when plans change
+      ru:
+        summary: Перечислять два варианта при смене планов
+      es:
+        summary: Anotar dos opciones cuando cambian los planes
+  - id: flexibility.adapt-plans-flex.reflect
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note one time you adapted well
+      ru:
+        summary: Отмечать случай, когда хорошо адаптировались
+      es:
+        summary: Anotar una vez en que te adaptaste bien
+- id: flexibility.physical-flexibility
+  value_keys:
+  - flexibility
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Improve my physical flexibility
+      min: Stretch daily
+      mid: Weekly yoga or mobility class
+      max: Noticeably more flexible
+    ru:
+      title: Улучшить физическую гибкость
+      min: Растягиваться ежедневно
+      mid: Еженедельная йога или занятие на мобильность
+      max: Заметно гибче
+    es:
+      title: Mejorar mi flexibilidad física
+      min: Estirar a diario
+      mid: Una clase semanal de yoga o movilidad
+      max: Notablemente más flexible
+  actions:
+  - id: flexibility.physical-flexibility.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Stretch for ten minutes a day
+      ru:
+        summary: Растягиваться десять минут в день
+      es:
+        summary: Estirar diez minutos al día
+  - id: flexibility.physical-flexibility.desk
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Stretch at your desk every hour
+      ru:
+        summary: Разминаться за столом каждый час
+      es:
+        summary: Estirar en tu mesa cada hora
+  - id: flexibility.physical-flexibility.class
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Take a yoga or mobility class
+      ru:
+        summary: Ходить на йогу или занятие на мобильность
+      es:
+        summary: Ir a una clase de yoga o movilidad
+  - id: flexibility.physical-flexibility.doctor
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: See a physiotherapist if something hurts
+      ru:
+        summary: Обратиться к физиотерапевту, если что-то болит
+      es:
+        summary: Ir a un fisioterapeuta si algo te duele
+  - id: flexibility.physical-flexibility.measure
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Check your reach monthly
+      ru:
+        summary: Ежемесячно проверять гибкость
+      es:
+        summary: Comprobar tu flexibilidad cada mes
+- id: flexibility.flexible-thinking
+  value_keys:
+  - flexibility
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Think more flexibly
+      min: See another view
+      mid: Generate alternatives
+      max: Change my mind gracefully
+    ru:
+      title: Мыслить гибче
+      min: Увидеть другую точку зрения
+      mid: Придумывать альтернативы
+      max: Изящно менять мнение
+    es:
+      title: Pensar con más flexibilidad
+      min: Ver otro punto de vista
+      mid: Generar alternativas
+      max: Cambiar de opinión con naturalidad
+  actions:
+  - id: flexibility.flexible-thinking.view
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write how someone else might see a situation
+      ru:
+        summary: Записать, как другой мог бы видеть ситуацию
+      es:
+        summary: Escribir cómo podría ver otra persona una situación
+  - id: flexibility.flexible-thinking.both
+    target_level: min
+    i18n:
+      en:
+        summary: Replace 'either-or' with 'both-and'
+      ru:
+        summary: Заменять «или — или» на «и то, и другое»
+      es:
+        summary: Cambiar «o esto o aquello» por «esto y aquello»
+  - id: flexibility.flexible-thinking.alternatives
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List three solutions to one problem
+      ru:
+        summary: Перечислить три решения одной проблемы
+      es:
+        summary: Anotar tres soluciones a un problema
+  - id: flexibility.flexible-thinking.games
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Play strategy or lateral-thinking games
+      ru:
+        summary: Играть в стратегические игры или головоломки на нестандартное мышление
+      es:
+        summary: Jugar a juegos de estrategia o de pensamiento lateral
+  - id: flexibility.flexible-thinking.change
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tell someone 'you've changed my mind'
+      ru:
+        summary: Сказать кому-то «вы меня переубедили»
+      es:
+        summary: Decirle a alguien «me has hecho cambiar de opinión»
+- id: flexibility.flexible-work
+  value_keys:
+  - flexibility
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Find a more flexible way of working
+      min: Know the options
+      mid: Propose a change
+      max: Agreed flexible arrangement
+    ru:
+      title: Найти более гибкий формат работы
+      min: Знать варианты
+      mid: Предложить изменение
+      max: Согласованный гибкий формат
+    es:
+      title: Encontrar una forma de trabajar más flexible
+      min: Conocer las opciones
+      mid: Proponer un cambio
+      max: Un acuerdo flexible aprobado
+  actions:
+  - id: flexibility.flexible-work.policy
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Read your organisation's flexible work policy
+      ru:
+        summary: Прочитать политику организации о гибкой работе
+      es:
+        summary: Leer la política de trabajo flexible de tu organización
+  - id: flexibility.flexible-work.what
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Decide what flexibility would help most
+      ru:
+        summary: Решить, какая гибкость поможет больше всего
+      es:
+        summary: Decidir qué flexibilidad te ayudaría más
+  - id: flexibility.flexible-work.proposal
+    target_level: mid
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Write a proposal showing how work will get done
+      ru:
+        summary: Написать предложение, показав, как будет выполняться работа
+      es:
+        summary: Escribir una propuesta que muestre cómo se hará el trabajo
+  - id: flexibility.flexible-work.ask
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Discuss it with your manager
+      ru:
+        summary: Обсудить с руководителем
+      es:
+        summary: Hablarlo con tu responsable
+  - id: flexibility.flexible-work.trial
+    target_level: max
+    i18n:
+      en:
+        summary: Agree a trial period and review it
+      ru:
+        summary: Договориться об испытательном периоде и подвести итоги
+      es:
+        summary: Acordar un periodo de prueba y revisarlo
+- id: flexibility.flexible-parenting
+  value_keys:
+  - flexibility
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Adapt my parenting to each child
+      min: Notice differences
+      mid: Adjust my approach
+      max: Each child feels understood
+    ru:
+      title: Подстраивать воспитание под каждого ребёнка
+      min: Замечать различия
+      mid: Корректировать подход
+      max: Каждый ребёнок чувствует себя понятым
+    es:
+      title: Adaptar mi forma de educar a cada hijo
+      min: Notar las diferencias
+      mid: Ajustar mi enfoque
+      max: Que cada hijo se sienta comprendido
+  actions:
+  - id: flexibility.flexible-parenting.notice
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write how each child is different
+      ru:
+        summary: Записать, чем отличается каждый ребёнок
+      es:
+        summary: Escribir en qué se diferencia cada hijo
+  - id: flexibility.flexible-parenting.ask
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask each what helps them
+      ru:
+        summary: Спросить каждого, что ему помогает
+      es:
+        summary: Preguntar a cada uno qué le ayuda
+  - id: flexibility.flexible-parenting.adjust
+    target_level: mid
+    i18n:
+      en:
+        summary: Try a different approach with one child
+      ru:
+        summary: Попробовать другой подход с одним ребёнком
+      es:
+        summary: Probar un enfoque distinto con un hijo
+  - id: flexibility.flexible-parenting.rules
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Review which rules still fit as they grow
+      ru:
+        summary: Пересмотреть, какие правила ещё подходят по мере взросления
+      es:
+        summary: Revisar qué normas siguen encajando a medida que crecen
+  - id: flexibility.flexible-parenting.check
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check how each child is feeling
+      ru:
+        summary: Узнавать, как себя чувствует каждый ребёнок
+      es:
+        summary: Preguntar cómo se siente cada hijo
+- id: flexibility.flexible-routines
+  value_keys:
+  - flexibility
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Keep routines without being rigid
+      min: A minimum version
+      mid: Swap rather than skip
+      max: Routines survive disruption
+    ru:
+      title: Соблюдать распорядок без жёсткости
+      min: Минимальная версия
+      mid: Заменять, а не пропускать
+      max: Привычки выдерживают сбои
+    es:
+      title: Mantener rutinas sin rigidez
+      min: Una versión mínima
+      mid: Cambiar en lugar de saltar
+      max: Rutinas que aguantan los imprevistos
+  actions:
+  - id: flexibility.flexible-routines.minimum
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Define a five-minute version of key routines
+      ru:
+        summary: Определить пятиминутную версию ключевых привычек
+      es:
+        summary: Definir una versión de cinco minutos de tus rutinas clave
+  - id: flexibility.flexible-routines.travel
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Plan how routines work when travelling
+      ru:
+        summary: Продумать привычки в поездках
+      es:
+        summary: Planear cómo seguir tus rutinas cuando viajas
+  - id: flexibility.flexible-routines.swap
+    target_level: mid
+    i18n:
+      en:
+        summary: Swap a missed routine for a shorter one
+      ru:
+        summary: Заменять пропущенную привычку более короткой
+      es:
+        summary: Sustituir una rutina perdida por otra más corta
+  - id: flexibility.flexible-routines.no-guilt
+    target_level: mid
+    i18n:
+      en:
+        summary: Skip without guilt when truly needed
+      ru:
+        summary: Пропускать без чувства вины, когда действительно нужно
+      es:
+        summary: Saltártela sin culpa cuando de verdad haga falta
+  - id: flexibility.flexible-routines.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review which routines still serve you
+      ru:
+        summary: Пересматривать, какие привычки ещё полезны
+      es:
+        summary: Revisar qué rutinas te siguen sirviendo
+- id: flexibility.flexible-relationships
+  value_keys:
+  - flexibility
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Compromise well in relationships
+      min: Hear their preference
+      mid: Meet in the middle
+      max: Take turns fairly
+    ru:
+      title: Хорошо находить компромиссы в отношениях
+      min: Выслушать их предпочтения
+      mid: Встречаться на полпути
+      max: Справедливо чередовать
+    es:
+      title: Saber ceder en las relaciones
+      min: Escuchar sus preferencias
+      mid: Encontrar un punto medio
+      max: Turnarnos de forma justa
+  actions:
+  - id: flexibility.flexible-relationships.hear
+    target_level: min
+    i18n:
+      en:
+        summary: Ask what the other person would prefer
+      ru:
+        summary: Спросить, что предпочёл бы другой
+      es:
+        summary: Preguntar qué preferiría la otra persona
+  - id: flexibility.flexible-relationships.let-go
+    target_level: min
+    i18n:
+      en:
+        summary: Let go of one small preference
+      ru:
+        summary: Отказаться от одного мелкого предпочтения
+      es:
+        summary: Renunciar a una pequeña preferencia
+  - id: flexibility.flexible-relationships.middle
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Find a middle option together
+      ru:
+        summary: Вместе найти промежуточный вариант
+      es:
+        summary: Buscar juntos una opción intermedia
+  - id: flexibility.flexible-relationships.turns
+    target_level: mid
+    i18n:
+      en:
+        summary: Take turns choosing plans
+      ru:
+        summary: По очереди выбирать планы
+      es:
+        summary: Turnaros para elegir planes
+  - id: flexibility.flexible-relationships.check
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Ask if things feel balanced
+      ru:
+        summary: Спросить, ощущается ли баланс
+      es:
+        summary: Preguntar si las cosas se sienten equilibradas
+- id: flexibility.flexible-learning
+  value_keys:
+  - flexibility
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Learn in new ways
+      min: Try a new format
+      mid: Mix methods
+      max: Pick the best method for each topic
+    ru:
+      title: Учиться по-новому
+      min: Попробовать новый формат
+      mid: Сочетать методы
+      max: Выбирать лучший метод для каждой темы
+    es:
+      title: Aprender de formas nuevas
+      min: Probar un formato nuevo
+      mid: Combinar métodos
+      max: Elegir el mejor método para cada tema
+  actions:
+  - id: flexibility.flexible-learning.format
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Try a podcast, video or hands-on class instead of reading
+      ru:
+        summary: Попробовать подкаст, видео или практическое занятие вместо чтения
+      es:
+        summary: Probar un pódcast, vídeo o clase práctica en vez de leer
+  - id: flexibility.flexible-learning.teach
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Learn by teaching someone
+      ru:
+        summary: Учиться, объясняя кому-то
+      es:
+        summary: Aprender enseñando a alguien
+  - id: flexibility.flexible-learning.mix
+    target_level: mid
+    i18n:
+      en:
+        summary: Combine two methods on one topic
+      ru:
+        summary: Сочетать два метода в одной теме
+      es:
+        summary: Combinar dos métodos en un tema
+  - id: flexibility.flexible-learning.reflect
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note which methods work best for which topics
+      ru:
+        summary: Отметить, какие методы лучше для каких тем
+      es:
+        summary: Anotar qué métodos funcionan mejor para cada tema
+  - id: flexibility.flexible-learning.share
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Share your best method with a friend
+      ru:
+        summary: Поделиться лучшим методом с другом
+      es:
+        summary: Compartir tu mejor método con un amigo
+- id: flexibility.uncertainty
+  value_keys:
+  - flexibility
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Get comfortable with uncertainty
+      min: Notice need for certainty
+      mid: Act without all the answers
+      max: Calm with the unknown
+    ru:
+      title: Спокойнее относиться к неопределённости
+      min: Замечать потребность в определённости
+      mid: Действовать без всех ответов
+      max: Спокойствие перед неизвестным
+    es:
+      title: Sentirme cómodo con la incertidumbre
+      min: Notar mi necesidad de certeza
+      mid: Actuar sin tener todas las respuestas
+      max: Calma ante lo desconocido
+  actions:
+  - id: flexibility.uncertainty.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Note what you worry about not knowing
+      ru:
+        summary: Записать, что тревожит из-за неизвестности
+      es:
+        summary: Anotar lo que te preocupa no saber
+  - id: flexibility.uncertainty.good-enough
+    target_level: min
+    i18n:
+      en:
+        summary: Make one decision with 'good enough' information
+      ru:
+        summary: Принять одно решение на основе достаточной информации
+      es:
+        summary: Tomar una decisión con información «suficiente»
+  - id: flexibility.uncertainty.act
+    target_level: mid
+    i18n:
+      en:
+        summary: Take a step before you're fully sure
+      ru:
+        summary: Сделать шаг, не будучи полностью уверенным
+      es:
+        summary: Dar un paso antes de estar del todo seguro
+  - id: flexibility.uncertainty.mindful
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Practise ten minutes of mindfulness
+      ru:
+        summary: Практиковать десять минут осознанности
+      es:
+        summary: Practicar diez minutos de atención plena
+  - id: flexibility.uncertainty.counsellor
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: See a counsellor if worry about uncertainty is constant
+      ru:
+        summary: Обратиться к психологу при постоянной тревоге о неизвестности
+      es:
+        summary: Ver a un psicólogo si la incertidumbre te preocupa constantemente
+- id: flexibility.flexible-diet
+  value_keys:
+  - flexibility
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - health
+  i18n:
+    en:
+      title: Eat flexibly and enjoy variety
+      min: Try one new food
+      mid: Cook with what's available
+      max: Relaxed about food
+    ru:
+      title: Питаться гибко и разнообразно
+      min: Попробовать одну новую еду
+      mid: Готовить из того, что есть
+      max: Спокойное отношение к еде
+    es:
+      title: Comer con flexibilidad y disfrutar de la variedad
+      min: Probar un alimento nuevo
+      mid: Cocinar con lo que haya
+      max: Relajado con la comida
+  actions:
+  - id: flexibility.flexible-diet.new
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Try one new food a week
+      ru:
+        summary: Пробовать одну новую еду в неделю
+      es:
+        summary: Probar un alimento nuevo a la semana
+  - id: flexibility.flexible-diet.swap
+    target_level: min
+    i18n:
+      en:
+        summary: Swap an ingredient in a recipe
+      ru:
+        summary: Заменить ингредиент в рецепте
+      es:
+        summary: Cambiar un ingrediente de una receta
+  - id: flexibility.flexible-diet.available
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Cook a meal from what's in the fridge
+      ru:
+        summary: Приготовить блюдо из того, что есть в холодильнике
+      es:
+        summary: Cocinar con lo que haya en la nevera
+  - id: flexibility.flexible-diet.eat-out
+    target_level: mid
+    i18n:
+      en:
+        summary: Let others choose where to eat
+      ru:
+        summary: Давать другим выбирать, где поесть
+      es:
+        summary: Dejar que otros elijan dónde comer
+  - id: flexibility.flexible-diet.support
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: See a doctor or dietitian if food feels stressful
+      ru:
+        summary: Обратиться к врачу или диетологу, если еда вызывает стресс
+      es:
+        summary: Ver a un médico o dietista si la comida te genera estrés

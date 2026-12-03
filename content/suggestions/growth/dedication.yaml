@@ -1,5 +1,5 @@
 # Value template: Dedication (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: dedication
   category: growth
@@ -29,4 +29,748 @@ value:
       - entrega
       - constancia
       - enfoque
-goals: []
+goals:
+- id: dedication.daily-practice
+  value_keys:
+  - dedication
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Practise my craft every day
+      min: Ten minutes a day
+      mid: Thirty minutes a day
+      max: A year without breaks
+    ru:
+      title: Ежедневно оттачивать своё мастерство
+      min: Десять минут в день
+      mid: Тридцать минут в день
+      max: Год без перерывов
+    es:
+      title: Practicar mi oficio cada día
+      min: Diez minutos al día
+      mid: Treinta minutos al día
+      max: Un año sin pausas
+  actions:
+  - id: dedication.daily-practice.choose
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose the craft you want to dedicate yourself to
+      ru:
+        summary: Выбрать дело, которому хотите себя посвятить
+      es:
+        summary: Elegir el oficio al que quieres dedicarte
+  - id: dedication.daily-practice.ten
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Practise ten minutes daily
+      ru:
+        summary: Практиковаться десять минут в день
+      es:
+        summary: Practicar diez minutos al día
+  - id: dedication.daily-practice.thirty
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Grow to thirty minutes daily
+      ru:
+        summary: Довести до тридцати минут в день
+      es:
+        summary: Llegar a treinta minutos al día
+  - id: dedication.daily-practice.log
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Log each session
+      ru:
+        summary: Записывать каждое занятие
+      es:
+        summary: Registrar cada sesión
+  - id: dedication.daily-practice.year
+    target_level: max
+    i18n:
+      en:
+        summary: Keep a daily streak for a year
+      ru:
+        summary: Сохранять ежедневную серию год
+      es:
+        summary: Mantener una racha diaria durante un año
+- id: dedication.deep-work
+  value_keys:
+  - dedication
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Do deep, focused work
+      min: One focused hour daily
+      mid: Two hours most days
+      max: A protected deep-work routine
+    ru:
+      title: Заниматься глубокой сосредоточенной работой
+      min: Один сосредоточенный час в день
+      mid: Два часа в большинство дней
+      max: Защищённый режим глубокой работы
+    es:
+      title: Hacer trabajo profundo y concentrado
+      min: Una hora de concentración al día
+      mid: Dos horas casi todos los días
+      max: Una rutina de trabajo profundo protegida
+  actions:
+  - id: dedication.deep-work.block
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Block one hour with no distractions
+      ru:
+        summary: Выделить час без отвлечений
+      es:
+        summary: Reservar una hora sin distracciones
+  - id: dedication.deep-work.phone
+    target_level: min
+    i18n:
+      en:
+        summary: Put your phone in another room
+      ru:
+        summary: Убрать телефон в другую комнату
+      es:
+        summary: Dejar el móvil en otra habitación
+  - id: dedication.deep-work.two
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 120
+    i18n:
+      en:
+        summary: Extend to two hours
+      ru:
+        summary: Увеличить до двух часов
+      es:
+        summary: Ampliarlo a dos horas
+  - id: dedication.deep-work.notify
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Turn off notifications during deep work
+      ru:
+        summary: Отключать уведомления во время глубокой работы
+      es:
+        summary: Desactivar las notificaciones durante el trabajo profundo
+  - id: dedication.deep-work.protect
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tell colleagues your deep-work hours
+      ru:
+        summary: Сообщить коллегам свои часы глубокой работы
+      es:
+        summary: Comunicar a tus compañeros tus horas de trabajo profundo
+- id: dedication.dedicated-parent
+  value_keys:
+  - dedication
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Dedicate real time to my children
+      min: Daily undivided time
+      mid: Weekly special time
+      max: Know what matters to them
+    ru:
+      title: Уделять детям настоящее время
+      min: Ежедневное безраздельное внимание
+      mid: Еженедельное особое время
+      max: Знать, что для них важно
+    es:
+      title: Dedicar tiempo real a mis hijos
+      min: Tiempo diario de atención plena
+      mid: Un rato especial semanal
+      max: Saber qué les importa
+  actions:
+  - id: dedication.dedicated-parent.daily
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Give each child 15 minutes of full attention
+      ru:
+        summary: Уделять каждому ребёнку 15 минут полного внимания
+      es:
+        summary: Dar a cada hijo 15 minutos de atención completa
+  - id: dedication.dedicated-parent.phone
+    target_level: min
+    i18n:
+      en:
+        summary: Put your phone away during that time
+      ru:
+        summary: Убирать телефон в это время
+      es:
+        summary: Dejar el móvil durante ese rato
+  - id: dedication.dedicated-parent.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Do a weekly activity they choose
+      ru:
+        summary: Еженедельно заниматься тем, что выберут они
+      es:
+        summary: Hacer cada semana una actividad que elijan ellos
+  - id: dedication.dedicated-parent.ask
+    target_level: mid
+    i18n:
+      en:
+        summary: Ask about their highs and lows each day
+      ru:
+        summary: Каждый день спрашивать о радостях и огорчениях
+      es:
+        summary: Preguntar cada día por lo mejor y lo peor de su día
+  - id: dedication.dedicated-parent.know
+    target_level: max
+    i18n:
+      en:
+        summary: Learn their friends, worries and dreams
+      ru:
+        summary: Узнать их друзей, тревоги и мечты
+      es:
+        summary: Conocer a sus amigos, preocupaciones y sueños
+- id: dedication.dedicated-learning
+  value_keys:
+  - dedication
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Dedicate myself to mastering a subject
+      min: Choose the subject
+      mid: Study weekly for months
+      max: Reach an advanced level
+    ru:
+      title: Посвятить себя освоению предмета
+      min: Выбрать предмет
+      mid: Учиться еженедельно месяцами
+      max: Достичь продвинутого уровня
+    es:
+      title: Dedicarme a dominar una materia
+      min: Elegir la materia
+      mid: Estudiar cada semana durante meses
+      max: Alcanzar un nivel avanzado
+  actions:
+  - id: dedication.dedicated-learning.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose a subject you love
+      ru:
+        summary: Выбрать любимый предмет
+      es:
+        summary: Elegir una materia que te encante
+  - id: dedication.dedicated-learning.plan
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan a year of study
+      ru:
+        summary: Спланировать год учёбы
+      es:
+        summary: Planificar un año de estudio
+  - id: dedication.dedicated-learning.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Study 90 minutes every week
+      ru:
+        summary: Заниматься по 90 минут каждую неделю
+      es:
+        summary: Estudiar 90 minutos cada semana
+  - id: dedication.dedicated-learning.community
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Join a community of learners
+      ru:
+        summary: Вступить в сообщество учащихся
+      es:
+        summary: Unirte a una comunidad de aprendizaje
+  - id: dedication.dedicated-learning.advanced
+    target_level: max
+    i18n:
+      en:
+        summary: Complete an advanced course or project
+      ru:
+        summary: Завершить продвинутый курс или проект
+      es:
+        summary: Completar un curso o proyecto avanzado
+- id: dedication.dedicated-cause
+  value_keys:
+  - dedication
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Dedicate myself to a cause
+      min: Choose the cause
+      mid: Give regular time
+      max: Long-term involvement
+    ru:
+      title: Посвятить себя благому делу
+      min: Выбрать дело
+      mid: Регулярно уделять время
+      max: Долгосрочное участие
+    es:
+      title: Dedicarme a una causa
+      min: Elegir la causa
+      mid: Dedicarle tiempo con regularidad
+      max: Implicación a largo plazo
+  actions:
+  - id: dedication.dedicated-cause.choose
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose one cause you care deeply about
+      ru:
+        summary: Выбрать дело, которое вас глубоко волнует
+      es:
+        summary: Elegir una causa que te importe de verdad
+  - id: dedication.dedicated-cause.learn
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Learn about the issue in depth
+      ru:
+        summary: Глубоко изучить проблему
+      es:
+        summary: Informarte a fondo sobre el tema
+  - id: dedication.dedicated-cause.regular
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 180
+    i18n:
+      en:
+        summary: Volunteer monthly
+      ru:
+        summary: Волонтёрить ежемесячно
+      es:
+        summary: Hacer voluntariado cada mes
+  - id: dedication.dedicated-cause.skills
+    target_level: mid
+    i18n:
+      en:
+        summary: Offer your best skills
+      ru:
+        summary: Предложить свои лучшие навыки
+      es:
+        summary: Ofrecer tus mejores habilidades
+  - id: dedication.dedicated-cause.long-term
+    target_level: max
+    i18n:
+      en:
+        summary: Commit for at least a year
+      ru:
+        summary: Взять обязательство минимум на год
+      es:
+        summary: Comprometerte al menos un año
+- id: dedication.dedicated-fitness
+  value_keys:
+  - dedication
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Dedicate myself to fitness
+      min: Three sessions a week
+      mid: Train for an event
+      max: Keep it up for a year
+    ru:
+      title: Посвятить себя физической форме
+      min: Три занятия в неделю
+      mid: Готовиться к соревнованию
+      max: Поддерживать год
+    es:
+      title: Dedicarme a estar en forma
+      min: Tres sesiones a la semana
+      mid: Entrenar para un evento
+      max: Mantenerlo un año
+  actions:
+  - id: dedication.dedicated-fitness.doctor
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Check with a doctor before a big increase in exercise
+      ru:
+        summary: Проконсультироваться с врачом перед резким увеличением нагрузки
+      es:
+        summary: Consultar con un médico antes de aumentar mucho el ejercicio
+  - id: dedication.dedicated-fitness.three
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Exercise three times a week
+      ru:
+        summary: Заниматься три раза в неделю
+      es:
+        summary: Hacer ejercicio tres veces por semana
+  - id: dedication.dedicated-fitness.event
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Sign up for an event
+      ru:
+        summary: Записаться на соревнование
+      es:
+        summary: Apuntarte a un evento
+  - id: dedication.dedicated-fitness.plan
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Follow a training plan
+      ru:
+        summary: Следовать плану тренировок
+      es:
+        summary: Seguir un plan de entrenamiento
+  - id: dedication.dedicated-fitness.year
+    target_level: max
+    i18n:
+      en:
+        summary: Keep training for a full year
+      ru:
+        summary: Тренироваться целый год
+      es:
+        summary: Seguir entrenando un año entero
+- id: dedication.dedication-rituals
+  value_keys:
+  - dedication
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Create rituals that keep me dedicated
+      min: A start ritual
+      mid: A weekly review
+      max: A yearly renewal
+    ru:
+      title: Создать ритуалы, поддерживающие преданность делу
+      min: Ритуал начала
+      mid: Еженедельный обзор
+      max: Ежегодное обновление
+    es:
+      title: Crear rituales que me mantengan dedicado
+      min: Un ritual de inicio
+      mid: Una revisión semanal
+      max: Una renovación anual
+  actions:
+  - id: dedication.dedication-rituals.start
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Use the same short ritual to begin work
+      ru:
+        summary: Начинать работу с одного и того же короткого ритуала
+      es:
+        summary: Usar el mismo breve ritual para empezar a trabajar
+  - id: dedication.dedication-rituals.space
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Set up a dedicated space for your practice
+      ru:
+        summary: Обустроить отдельное место для занятий
+      es:
+        summary: Preparar un espacio dedicado a tu práctica
+  - id: dedication.dedication-rituals.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review the week's progress
+      ru:
+        summary: Подводить итоги недели
+      es:
+        summary: Revisar los avances de la semana
+  - id: dedication.dedication-rituals.why
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write why this matters to you and keep it visible
+      ru:
+        summary: Записать, почему это важно, и держать на виду
+      es:
+        summary: Escribir por qué te importa y tenerlo a la vista
+  - id: dedication.dedication-rituals.yearly
+    target_level: max
+    repeat_rule: yearly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Renew your commitment each year
+      ru:
+        summary: Ежегодно обновлять обязательство
+      es:
+        summary: Renovar tu compromiso cada año
+- id: dedication.dedicated-friend
+  value_keys:
+  - dedication
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Be a dedicated friend
+      min: Stay in touch
+      mid: Show up for big moments
+      max: Lifelong friendships
+    ru:
+      title: Быть преданным другом
+      min: Поддерживать связь
+      mid: Приходить в важные моменты
+      max: Дружба на всю жизнь
+    es:
+      title: Ser un amigo entregado
+      min: Mantener el contacto
+      mid: Estar en los grandes momentos
+      max: Amistades para toda la vida
+  actions:
+  - id: dedication.dedicated-friend.contact
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Message a close friend each week
+      ru:
+        summary: Писать близкому другу каждую неделю
+      es:
+        summary: Escribir a un amigo cercano cada semana
+  - id: dedication.dedicated-friend.dates
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Put friends' birthdays in your calendar
+      ru:
+        summary: Внести дни рождения друзей в календарь
+      es:
+        summary: Apuntar los cumpleaños de tus amigos
+  - id: dedication.dedicated-friend.big
+    target_level: mid
+    i18n:
+      en:
+        summary: Show up for their big moments
+      ru:
+        summary: Приходить на их важные события
+      es:
+        summary: Ir a sus grandes momentos
+  - id: dedication.dedicated-friend.hard
+    target_level: mid
+    i18n:
+      en:
+        summary: Be there in their hard times
+      ru:
+        summary: Быть рядом в их трудные времена
+      es:
+        summary: Estar a su lado en los momentos difíciles
+  - id: dedication.dedicated-friend.visit
+    target_level: max
+    repeat_rule: yearly
+    i18n:
+      en:
+        summary: Visit a faraway friend yearly
+      ru:
+        summary: Ежегодно навещать живущего далеко друга
+      es:
+        summary: Visitar cada año a un amigo que vive lejos
+- id: dedication.dedicated-work-quality
+  value_keys:
+  - dedication
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Dedicate myself to excellent work
+      min: Define excellence
+      mid: Practise it daily
+      max: Recognised for it
+    ru:
+      title: Посвятить себя отличной работе
+      min: Определить, что такое отлично
+      mid: Практиковать ежедневно
+      max: Получить признание
+    es:
+      title: Dedicarme a hacer un trabajo excelente
+      min: Definir la excelencia
+      mid: Practicarla cada día
+      max: Que se me reconozca
+  actions:
+  - id: dedication.dedicated-work-quality.define
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write what excellent work looks like in your role
+      ru:
+        summary: Описать, как выглядит отличная работа в вашей роли
+      es:
+        summary: Escribir cómo es un trabajo excelente en tu puesto
+  - id: dedication.dedicated-work-quality.examples
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Study examples of excellent work
+      ru:
+        summary: Изучить образцы отличной работы
+      es:
+        summary: Estudiar ejemplos de trabajo excelente
+  - id: dedication.dedicated-work-quality.daily
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do one task to that standard each day
+      ru:
+        summary: Выполнять одну задачу на этом уровне ежедневно
+      es:
+        summary: Hacer cada día una tarea con ese nivel
+  - id: dedication.dedicated-work-quality.feedback
+    target_level: mid
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Ask for feedback monthly
+      ru:
+        summary: Просить отзывы ежемесячно
+      es:
+        summary: Pedir opinión cada mes
+  - id: dedication.dedicated-work-quality.recognised
+    target_level: max
+    i18n:
+      en:
+        summary: Share a piece of excellent work
+      ru:
+        summary: Показать пример отличной работы
+      es:
+        summary: Compartir un trabajo excelente
+- id: dedication.sustainable-dedication
+  value_keys:
+  - dedication
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Stay dedicated without burning out
+      min: Rest days
+      mid: Notice warning signs
+      max: Balance for the long run
+    ru:
+      title: Сохранять преданность делу без выгорания
+      min: Дни отдыха
+      mid: Замечать тревожные сигналы
+      max: Баланс на долгую дистанцию
+    es:
+      title: Mantener la dedicación sin quemarme
+      min: Días de descanso
+      mid: Notar las señales de alarma
+      max: Equilibrio a largo plazo
+  actions:
+  - id: dedication.sustainable-dedication.rest
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Take one full rest day a week
+      ru:
+        summary: Брать один полный выходной в неделю
+      es:
+        summary: Tomarte un día de descanso completo a la semana
+  - id: dedication.sustainable-dedication.sleep
+    target_level: min
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Protect your sleep
+      ru:
+        summary: Беречь сон
+      es:
+        summary: Proteger tu sueño
+  - id: dedication.sustainable-dedication.signs
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: List your burnout warning signs
+      ru:
+        summary: Перечислить сигналы выгорания
+      es:
+        summary: Anotar tus señales de agotamiento
+  - id: dedication.sustainable-dedication.check
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Rate your energy weekly
+      ru:
+        summary: Оценивать энергию еженедельно
+      es:
+        summary: Puntuar tu energía cada semana
+  - id: dedication.sustainable-dedication.doctor
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: See a doctor if exhaustion persists
+      ru:
+        summary: Обратиться к врачу при затяжном истощении
+      es:
+        summary: Ir al médico si el agotamiento persiste

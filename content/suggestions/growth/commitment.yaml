@@ -1,5 +1,5 @@
 # Value template: Commitment (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: commitment
   category: growth
@@ -29,4 +29,745 @@ value:
       - promesas
       - lealtad
       - constancia
-goals: []
+goals:
+- id: commitment.commit-goal
+  value_keys:
+  - commitment
+  horizon: 1y
+  default_weight: 4
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Commit fully to one important goal
+      min: Choose and write it down
+      mid: Weekly action
+      max: Achieve it
+    ru:
+      title: Полностью посвятить себя одной важной цели
+      min: Выбрать и записать
+      mid: Еженедельные действия
+      max: Достичь её
+    es:
+      title: Comprometerme por completo con una meta importante
+      min: Elegirla y escribirla
+      mid: Acción semanal
+      max: Lograrla
+  actions:
+  - id: commitment.commit-goal.choose
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose the one goal that matters most this year
+      ru:
+        summary: Выбрать главную цель года
+      es:
+        summary: Elegir la meta que más importa este año
+  - id: commitment.commit-goal.public
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Tell someone you trust about it
+      ru:
+        summary: Рассказать о ней доверенному человеку
+      es:
+        summary: Contársela a alguien de confianza
+  - id: commitment.commit-goal.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Take one action every week
+      ru:
+        summary: Делать один шаг каждую неделю
+      es:
+        summary: Dar un paso cada semana
+  - id: commitment.commit-goal.obstacles
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Plan for likely obstacles
+      ru:
+        summary: Продумать вероятные препятствия
+      es:
+        summary: Prever los obstáculos probables
+  - id: commitment.commit-goal.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review progress monthly
+      ru:
+        summary: Оценивать прогресс ежемесячно
+      es:
+        summary: Revisar los avances cada mes
+- id: commitment.fewer-commitments
+  value_keys:
+  - commitment
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Make fewer, stronger commitments
+      min: List all commitments
+      mid: Drop one
+      max: Say yes only to what I'll keep
+    ru:
+      title: Брать меньше обязательств, но твёрже
+      min: Перечислить все обязательства
+      mid: Отказаться от одного
+      max: Соглашаться только на то, что выполню
+    es:
+      title: Asumir menos compromisos, pero más firmes
+      min: Hacer una lista de mis compromisos
+      mid: Dejar uno
+      max: Decir que sí solo a lo que cumpliré
+  actions:
+  - id: commitment.fewer-commitments.list
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: List everything you've committed to
+      ru:
+        summary: Перечислить все взятые обязательства
+      es:
+        summary: Anotar todo aquello con lo que te has comprometido
+  - id: commitment.fewer-commitments.rank
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Rank them by importance
+      ru:
+        summary: Расставить по важности
+      es:
+        summary: Ordenarlos por importancia
+  - id: commitment.fewer-commitments.drop
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Step back from one with notice
+      ru:
+        summary: Корректно отказаться от одного, предупредив заранее
+      es:
+        summary: Retirarte de uno avisando con tiempo
+  - id: commitment.fewer-commitments.pause
+    target_level: mid
+    i18n:
+      en:
+        summary: Wait a day before agreeing to new commitments
+      ru:
+        summary: Ждать день, прежде чем брать новые обязательства
+      es:
+        summary: Esperar un día antes de aceptar compromisos nuevos
+  - id: commitment.fewer-commitments.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review your commitments monthly
+      ru:
+        summary: Пересматривать обязательства ежемесячно
+      es:
+        summary: Revisar tus compromisos cada mes
+- id: commitment.relationship-commitment
+  value_keys:
+  - commitment
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Show commitment in my close relationships
+      min: Regular time together
+      mid: Show up in hard times
+      max: Plan a future together
+    ru:
+      title: Проявлять преданность в близких отношениях
+      min: Регулярное время вместе
+      mid: Быть рядом в трудные времена
+      max: Планировать совместное будущее
+    es:
+      title: Mostrar compromiso en mis relaciones cercanas
+      min: Tiempo juntos regular
+      mid: Estar ahí en los momentos difíciles
+      max: Planear un futuro juntos
+  actions:
+  - id: commitment.relationship-commitment.time
+    target_level: min
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Protect time together every week
+      ru:
+        summary: Беречь время вместе каждую неделю
+      es:
+        summary: Proteger el tiempo juntos cada semana
+  - id: commitment.relationship-commitment.remember
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Remember and mark important dates
+      ru:
+        summary: Помнить и отмечать важные даты
+      es:
+        summary: Recordar y celebrar las fechas importantes
+  - id: commitment.relationship-commitment.hard
+    target_level: mid
+    i18n:
+      en:
+        summary: Stay close when things are difficult
+      ru:
+        summary: Оставаться рядом, когда трудно
+      es:
+        summary: Seguir cerca cuando las cosas son difíciles
+  - id: commitment.relationship-commitment.repair
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Repair after conflict quickly
+      ru:
+        summary: Быстро мириться после ссор
+      es:
+        summary: Reconciliaros rápido tras un conflicto
+  - id: commitment.relationship-commitment.future
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Talk about plans for the next few years
+      ru:
+        summary: Обсудить планы на ближайшие годы
+      es:
+        summary: Hablar de los planes para los próximos años
+- id: commitment.practice-commitment
+  value_keys:
+  - commitment
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - habit
+  - learning
+  i18n:
+    en:
+      title: Stick with a practice for a full year
+      min: Choose the practice
+      mid: Three months straight
+      max: A full year
+    ru:
+      title: Заниматься практикой целый год
+      min: Выбрать практику
+      mid: Три месяца подряд
+      max: Целый год
+    es:
+      title: Mantener una práctica durante un año entero
+      min: Elegir la práctica
+      mid: Tres meses seguidos
+      max: Un año entero
+  actions:
+  - id: commitment.practice-commitment.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'Choose: an instrument, a sport, a language'
+      ru:
+        summary: 'Выбрать: инструмент, спорт, язык'
+      es:
+        summary: 'Elegir: un instrumento, un deporte, un idioma'
+  - id: commitment.practice-commitment.schedule
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Set fixed practice times
+      ru:
+        summary: Установить постоянное время занятий
+      es:
+        summary: Fijar horarios de práctica
+  - id: commitment.practice-commitment.track
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Track every session
+      ru:
+        summary: Отмечать каждое занятие
+      es:
+        summary: Registrar cada sesión
+  - id: commitment.practice-commitment.plateau
+    target_level: mid
+    i18n:
+      en:
+        summary: Keep going through plateaus
+      ru:
+        summary: Продолжать, несмотря на плато
+      es:
+        summary: Seguir aunque te estanques
+  - id: commitment.practice-commitment.year
+    target_level: max
+    i18n:
+      en:
+        summary: Reach one full year
+      ru:
+        summary: Продержаться целый год
+      es:
+        summary: Llegar a un año completo
+- id: commitment.work-commitment
+  value_keys:
+  - commitment
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Be fully committed at work
+      min: Clear priorities
+      mid: Focused work blocks
+      max: Deliver what I commit to
+    ru:
+      title: Полностью отдаваться работе
+      min: Чёткие приоритеты
+      mid: Блоки сосредоточенной работы
+      max: Выполнять взятые обязательства
+    es:
+      title: Estar plenamente comprometido en el trabajo
+      min: Prioridades claras
+      mid: Bloques de trabajo concentrado
+      max: Cumplir lo que me comprometo a hacer
+  actions:
+  - id: commitment.work-commitment.priorities
+    target_level: min
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Set three priorities for the week
+      ru:
+        summary: Определить три приоритета на неделю
+      es:
+        summary: Fijar tres prioridades para la semana
+  - id: commitment.work-commitment.clarify
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Confirm what's expected of you
+      ru:
+        summary: Уточнить, чего от вас ждут
+      es:
+        summary: Confirmar qué se espera de ti
+  - id: commitment.work-commitment.focus
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Do one 90-minute focused block
+      ru:
+        summary: Работать один 90-минутный сосредоточенный блок
+      es:
+        summary: Hacer un bloque de 90 minutos de concentración
+  - id: commitment.work-commitment.deliver
+    target_level: mid
+    i18n:
+      en:
+        summary: Deliver what you promise by the date
+      ru:
+        summary: Выполнять обещанное к сроку
+      es:
+        summary: Cumplir lo prometido en la fecha
+  - id: commitment.work-commitment.review
+    target_level: max
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review what you delivered each week
+      ru:
+        summary: Подводить итоги выполненного каждую неделю
+      es:
+        summary: Revisar lo que entregaste cada semana
+- id: commitment.health-commitment
+  value_keys:
+  - commitment
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  i18n:
+    en:
+      title: Commit to a long-term health habit
+      min: Choose the habit
+      mid: Three months consistent
+      max: Part of who I am
+    ru:
+      title: Взять обязательство по долгосрочной привычке здоровья
+      min: Выбрать привычку
+      mid: Три месяца последовательно
+      max: Часть моей личности
+    es:
+      title: Comprometerme con un hábito de salud a largo plazo
+      min: Elegir el hábito
+      mid: Tres meses con constancia
+      max: Parte de quién soy
+  actions:
+  - id: commitment.health-commitment.choose
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: 'Choose one habit: walking, sleep, vegetables'
+      ru:
+        summary: 'Выбрать одну привычку: ходьба, сон, овощи'
+      es:
+        summary: 'Elegir un hábito: caminar, dormir bien, comer verdura'
+  - id: commitment.health-commitment.doctor
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Check with a doctor if you have health conditions
+      ru:
+        summary: Проконсультироваться с врачом при наличии заболеваний
+      es:
+        summary: Consultar con un médico si tienes problemas de salud
+  - id: commitment.health-commitment.daily
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Do it every day
+      ru:
+        summary: Выполнять каждый день
+      es:
+        summary: Hacerlo cada día
+  - id: commitment.health-commitment.restart
+    target_level: mid
+    i18n:
+      en:
+        summary: Restart the next day if you miss one
+      ru:
+        summary: Возобновлять на следующий день, если пропустили
+      es:
+        summary: Retomarlo al día siguiente si fallas uno
+  - id: commitment.health-commitment.identity
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Describe yourself as someone who does it
+      ru:
+        summary: Описывать себя как человека, который это делает
+      es:
+        summary: Describirte como alguien que lo hace
+- id: commitment.community-commitment
+  value_keys:
+  - commitment
+  horizon: 1y
+  default_weight: 2
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Commit to a community role
+      min: Choose a group
+      mid: Attend every meeting
+      max: Take on responsibility
+    ru:
+      title: Взять на себя роль в сообществе
+      min: Выбрать группу
+      mid: Посещать каждое собрание
+      max: Взять ответственность
+    es:
+      title: Comprometerme con un papel en la comunidad
+      min: Elegir un grupo
+      mid: Asistir a todas las reuniones
+      max: Asumir una responsabilidad
+  actions:
+  - id: commitment.community-commitment.choose
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Choose one group to commit to
+      ru:
+        summary: Выбрать одну группу для участия
+      es:
+        summary: Elegir un grupo con el que comprometerte
+  - id: commitment.community-commitment.calendar
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Put its meetings in your calendar
+      ru:
+        summary: Внести её встречи в календарь
+      es:
+        summary: Apuntar sus reuniones en tu agenda
+  - id: commitment.community-commitment.attend
+    target_level: mid
+    i18n:
+      en:
+        summary: Attend every meeting for three months
+      ru:
+        summary: Посещать каждое собрание три месяца
+      es:
+        summary: Asistir a todas las reuniones durante tres meses
+  - id: commitment.community-commitment.help
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Help with one event
+      ru:
+        summary: Помочь с одним мероприятием
+      es:
+        summary: Ayudar en un evento
+  - id: commitment.community-commitment.role
+    target_level: max
+    i18n:
+      en:
+        summary: Take on a named role
+      ru:
+        summary: Взять конкретную роль
+      es:
+        summary: Asumir un papel concreto
+- id: commitment.commitment-tracker
+  value_keys:
+  - commitment
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Track the commitments I make
+      min: One list
+      mid: Weekly review
+      max: Nothing slips
+    ru:
+      title: Отслеживать взятые обязательства
+      min: Один список
+      mid: Еженедельный просмотр
+      max: Ничего не упускается
+    es:
+      title: Seguir los compromisos que asumo
+      min: Una lista
+      mid: Revisión semanal
+      max: Que nada se escape
+  actions:
+  - id: commitment.commitment-tracker.list
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Keep one list of all promises
+      ru:
+        summary: Вести один список всех обещаний
+      es:
+        summary: Llevar una lista de todas tus promesas
+  - id: commitment.commitment-tracker.capture
+    target_level: min
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Add commitments the moment you make them
+      ru:
+        summary: Записывать обязательства сразу
+      es:
+        summary: Apuntar los compromisos en el momento
+  - id: commitment.commitment-tracker.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Review the list weekly
+      ru:
+        summary: Просматривать список еженедельно
+      es:
+        summary: Revisar la lista cada semana
+  - id: commitment.commitment-tracker.close
+    target_level: mid
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Tick off and tell people when done
+      ru:
+        summary: Отмечать выполненное и сообщать людям
+      es:
+        summary: Marcar lo hecho y avisar a la gente
+  - id: commitment.commitment-tracker.audit
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check how many you kept on time
+      ru:
+        summary: Проверять, сколько выполнено вовремя
+      es:
+        summary: Comprobar cuántos cumpliste a tiempo
+- id: commitment.learning-commitment
+  value_keys:
+  - commitment
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Finish a course I start
+      min: Choose one course
+      mid: Halfway through
+      max: Completed
+    ru:
+      title: Заканчивать начатые курсы
+      min: Выбрать один курс
+      mid: Половина пройдена
+      max: Завершён
+    es:
+      title: Terminar los cursos que empiezo
+      min: Elegir un curso
+      mid: A mitad de camino
+      max: Terminado
+  actions:
+  - id: commitment.learning-commitment.choose
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Choose one course and drop the others
+      ru:
+        summary: Выбрать один курс и отложить остальные
+      es:
+        summary: Elegir un curso y dejar los demás
+  - id: commitment.learning-commitment.schedule
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Book weekly study time
+      ru:
+        summary: Запланировать еженедельное время для учёбы
+      es:
+        summary: Reservar tiempo semanal de estudio
+  - id: commitment.learning-commitment.weekly
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Study every week
+      ru:
+        summary: Учиться каждую неделю
+      es:
+        summary: Estudiar cada semana
+  - id: commitment.learning-commitment.buddy
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Find a study buddy
+      ru:
+        summary: Найти партнёра по учёбе
+      es:
+        summary: Buscar un compañero de estudio
+  - id: commitment.learning-commitment.finish
+    target_level: max
+    i18n:
+      en:
+        summary: Complete the course
+      ru:
+        summary: Завершить курс
+      es:
+        summary: Completar el curso
+- id: commitment.recommit
+  value_keys:
+  - commitment
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Recommit after slipping
+      min: Notice the slip without blame
+      mid: Restart within a day
+      max: Bounce back reliably
+    ru:
+      title: Возвращаться к обязательствам после срывов
+      min: Замечать срыв без самобичевания
+      mid: Возобновлять в течение дня
+      max: Надёжно восстанавливаться
+    es:
+      title: Volver a comprometerme tras fallar
+      min: Notar el fallo sin culparme
+      mid: Retomarlo en un día
+      max: Recuperarme siempre
+  actions:
+  - id: commitment.recommit.notice
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note when you slip, without judging yourself
+      ru:
+        summary: Отмечать срыв без самоосуждения
+      es:
+        summary: Anotar cuándo fallas, sin juzgarte
+  - id: commitment.recommit.kind
+    target_level: min
+    i18n:
+      en:
+        summary: Talk to yourself kindly about it
+      ru:
+        summary: Говорить с собой доброжелательно
+      es:
+        summary: Hablarte con amabilidad sobre ello
+  - id: commitment.recommit.restart
+    target_level: mid
+    i18n:
+      en:
+        summary: Restart the next day
+      ru:
+        summary: Возобновить на следующий день
+      es:
+        summary: Retomarlo al día siguiente
+  - id: commitment.recommit.learn
+    target_level: mid
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write what led to the slip
+      ru:
+        summary: Записать, что привело к срыву
+      es:
+        summary: Escribir qué llevó al fallo
+  - id: commitment.recommit.plan
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Plan for that situation next time
+      ru:
+        summary: Продумать эту ситуацию на будущее
+      es:
+        summary: Planear para esa situación la próxima vez

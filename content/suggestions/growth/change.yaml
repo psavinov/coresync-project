@@ -1,5 +1,5 @@
 # Value template: Change (I-03.01). Format: content/suggestions/README.md.
-# Goals (10) and actions (5 per goal) arrive with the content waves (I-03.15).
+# Goals and actions: content waves 2–3 (I-03.17), drafted with AI by owner consent (2026-12-02), EN/RU/ES.
 value:
   id: change
   category: growth
@@ -29,4 +29,741 @@ value:
       - renovación
       - adaptación
       - novedad
-goals: []
+goals:
+- id: change.embrace-change
+  value_keys:
+  - change
+  horizon: ongoing
+  default_weight: 4
+  tags:
+  - health
+  - habit
+  i18n:
+    en:
+      title: Handle change with less stress
+      min: Notice my reaction to change
+      mid: Focus on what I can control
+      max: See change as opportunity
+    ru:
+      title: Переживать перемены с меньшим стрессом
+      min: Замечать свою реакцию на перемены
+      mid: Сосредоточиться на том, что контролирую
+      max: Видеть в переменах возможность
+    es:
+      title: Afrontar los cambios con menos estrés
+      min: Notar mi reacción al cambio
+      mid: Centrarme en lo que controlo
+      max: Ver el cambio como una oportunidad
+  actions:
+  - id: change.embrace-change.notice
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write how you usually react to change
+      ru:
+        summary: Записать, как обычно реагируете на перемены
+      es:
+        summary: Escribir cómo sueles reaccionar al cambio
+  - id: change.embrace-change.breathe
+    target_level: min
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Take slow breaths when change feels overwhelming
+      ru:
+        summary: Дышать медленно, когда перемены подавляют
+      es:
+        summary: Respirar despacio cuando el cambio te abrume
+  - id: change.embrace-change.control
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: List what you can and can't control in a change
+      ru:
+        summary: Перечислить, что в переменах можете и не можете контролировать
+      es:
+        summary: Anotar lo que puedes y no puedes controlar en un cambio
+  - id: change.embrace-change.routine
+    target_level: mid
+    repeat_rule: daily
+    i18n:
+      en:
+        summary: Keep a few steady routines during change
+      ru:
+        summary: Сохранять несколько постоянных привычек в период перемен
+      es:
+        summary: Mantener algunas rutinas fijas durante el cambio
+  - id: change.embrace-change.opportunity
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Write one opportunity a change brings
+      ru:
+        summary: Записать одну возможность, которую дают перемены
+      es:
+        summary: Escribir una oportunidad que trae un cambio
+- id: change.break-habit
+  value_keys:
+  - change
+  horizon: 3m
+  default_weight: 4
+  tags:
+  - habit
+  - health
+  i18n:
+    en:
+      title: Break one habit I want to change
+      min: Track the habit
+      mid: Replace it
+      max: 30 days free
+    ru:
+      title: Избавиться от одной нежелательной привычки
+      min: Отслеживать привычку
+      mid: Заменить её
+      max: 30 дней без неё
+    es:
+      title: Dejar un hábito que quiero cambiar
+      min: Registrar el hábito
+      mid: Sustituirlo
+      max: 30 días sin él
+  actions:
+  - id: change.break-habit.track
+    target_level: min
+    repeat_rule: daily
+    duration_minutes: 2
+    i18n:
+      en:
+        summary: Note each time you do it and what triggered it
+      ru:
+        summary: Отмечать каждый раз и что спровоцировало
+      es:
+        summary: Anotar cada vez que lo haces y qué lo provocó
+  - id: change.break-habit.trigger
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Find your main trigger
+      ru:
+        summary: Найти главный триггер
+      es:
+        summary: Encontrar tu principal desencadenante
+  - id: change.break-habit.replace
+    target_level: mid
+    i18n:
+      en:
+        summary: Choose a healthier replacement
+      ru:
+        summary: Выбрать более здоровую замену
+      es:
+        summary: Elegir un sustituto más sano
+  - id: change.break-habit.environment
+    target_level: mid
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Change your environment to make it harder
+      ru:
+        summary: Изменить обстановку, чтобы усложнить привычку
+      es:
+        summary: Cambiar tu entorno para ponértelo más difícil
+  - id: change.break-habit.support
+    target_level: max
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Get support from a doctor or service if it's an addiction
+      ru:
+        summary: Обратиться за поддержкой к врачу или в службу, если это зависимость
+      es:
+        summary: Buscar apoyo médico o de un servicio si es una adicción
+- id: change.new-routine
+  value_keys:
+  - change
+  horizon: 3m
+  default_weight: 3
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Build a new positive routine
+      min: Start tiny
+      mid: Do it most days
+      max: It's automatic
+    ru:
+      title: Выработать новую полезную привычку
+      min: Начать с малого
+      mid: Выполнять почти каждый день
+      max: Это стало автоматическим
+    es:
+      title: Crear una nueva rutina positiva
+      min: Empezar con algo mínimo
+      mid: Hacerla casi todos los días
+      max: Que sea automática
+  actions:
+  - id: change.new-routine.choose
+    target_level: min
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Choose one routine and make it tiny
+      ru:
+        summary: Выбрать одну привычку и сделать её крошечной
+      es:
+        summary: Elegir una rutina y hacerla mínima
+  - id: change.new-routine.anchor
+    target_level: min
+    i18n:
+      en:
+        summary: Attach it to an existing habit
+      ru:
+        summary: Привязать к существующей привычке
+      es:
+        summary: Asociarla a un hábito existente
+  - id: change.new-routine.track
+    target_level: mid
+    repeat_rule: daily
+    duration_minutes: 1
+    i18n:
+      en:
+        summary: Mark each day you do it
+      ru:
+        summary: Отмечать каждый выполненный день
+      es:
+        summary: Marcar cada día que la hagas
+  - id: change.new-routine.grow
+    target_level: mid
+    i18n:
+      en:
+        summary: Grow it slowly once it sticks
+      ru:
+        summary: Постепенно увеличивать, когда закрепится
+      es:
+        summary: Ampliarla poco a poco cuando se asiente
+  - id: change.new-routine.review
+    target_level: max
+    repeat_rule: monthly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Review after a month
+      ru:
+        summary: Подвести итоги через месяц
+      es:
+        summary: Revisarla al cabo de un mes
+- id: change.career-change
+  value_keys:
+  - change
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - milestone
+  i18n:
+    en:
+      title: Explore a career change
+      min: Research options
+      mid: Test one option
+      max: Make a decision
+    ru:
+      title: Рассмотреть смену карьеры
+      min: Изучить варианты
+      mid: Попробовать один вариант
+      max: Принять решение
+    es:
+      title: Explorar un cambio de carrera
+      min: Investigar opciones
+      mid: Probar una opción
+      max: Tomar una decisión
+  actions:
+  - id: change.career-change.why
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write why you want to change
+      ru:
+        summary: Записать, почему хотите перемен
+      es:
+        summary: Escribir por qué quieres cambiar
+  - id: change.career-change.research
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Research three possible fields
+      ru:
+        summary: Изучить три возможные сферы
+      es:
+        summary: Investigar tres campos posibles
+  - id: change.career-change.talk
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Talk with people working in them
+      ru:
+        summary: Поговорить с людьми из этих сфер
+      es:
+        summary: Hablar con personas que trabajen en ellos
+  - id: change.career-change.try
+    target_level: mid
+    i18n:
+      en:
+        summary: Try a short course, volunteering or side project
+      ru:
+        summary: Попробовать короткий курс, волонтёрство или проект
+      es:
+        summary: Probar un curso corto, voluntariado o un proyecto paralelo
+  - id: change.career-change.finances
+    target_level: max
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Plan the finances of a switch before deciding
+      ru:
+        summary: Спланировать финансы перехода перед решением
+      es:
+        summary: Planificar la parte económica del cambio antes de decidir
+- id: change.change-environment
+  value_keys:
+  - change
+  horizon: 3m
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Refresh my surroundings
+      min: Rearrange one room
+      mid: Declutter
+      max: A space that supports new habits
+    ru:
+      title: Обновить окружение
+      min: Переставить мебель в одной комнате
+      mid: Избавиться от лишнего
+      max: Пространство, поддерживающее новые привычки
+    es:
+      title: Renovar mi entorno
+      min: Reorganizar una habitación
+      mid: Despejar lo que sobra
+      max: Un espacio que apoye nuevos hábitos
+  actions:
+  - id: change.change-environment.rearrange
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Rearrange one room
+      ru:
+        summary: Переставить мебель в одной комнате
+      es:
+        summary: Reorganizar una habitación
+  - id: change.change-environment.declutter
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Declutter one area
+      ru:
+        summary: Разобрать одну зону
+      es:
+        summary: Despejar una zona
+  - id: change.change-environment.route
+    target_level: mid
+    i18n:
+      en:
+        summary: Take a different route to work
+      ru:
+        summary: Поехать на работу другим маршрутом
+      es:
+        summary: Ir al trabajo por otra ruta
+  - id: change.change-environment.cues
+    target_level: max
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: 'Set up cues for good habits: a book on the pillow, shoes by the door'
+      ru:
+        summary: 'Расставить подсказки для хороших привычек: книга на подушке, обувь у двери'
+      es:
+        summary: 'Poner señales para buenos hábitos: un libro en la almohada, zapatillas en la puerta'
+  - id: change.change-environment.remove
+    target_level: max
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Remove cues for habits you want to drop
+      ru:
+        summary: Убрать подсказки для привычек, от которых хотите избавиться
+      es:
+        summary: Quitar las señales de los hábitos que quieres dejar
+- id: change.support-others-change
+  value_keys:
+  - change
+  horizon: ongoing
+  default_weight: 3
+  tags:
+  - relationship
+  i18n:
+    en:
+      title: Help others through change
+      min: Listen to their worries
+      mid: Offer practical help
+      max: Be a steady presence
+    ru:
+      title: Помогать другим переживать перемены
+      min: Выслушивать их тревоги
+      mid: Предлагать практическую помощь
+      max: Быть надёжной опорой
+    es:
+      title: Ayudar a otros en los cambios
+      min: Escuchar sus preocupaciones
+      mid: Ofrecer ayuda práctica
+      max: Ser una presencia estable
+  actions:
+  - id: change.support-others-change.listen
+    target_level: min
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Listen to someone going through a change
+      ru:
+        summary: Выслушать того, кто переживает перемены
+      es:
+        summary: Escuchar a alguien que está pasando por un cambio
+  - id: change.support-others-change.ask
+    target_level: min
+    i18n:
+      en:
+        summary: Ask what would help
+      ru:
+        summary: Спросить, что поможет
+      es:
+        summary: Preguntar qué le ayudaría
+  - id: change.support-others-change.practical
+    target_level: mid
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: 'Help with a practical task: a move, a form, a meal'
+      ru:
+        summary: 'Помочь с практическим делом: переезд, документы, еда'
+      es:
+        summary: 'Ayudar con algo práctico: una mudanza, un trámite, una comida'
+  - id: change.support-others-change.check-in
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 10
+    i18n:
+      en:
+        summary: Check in regularly
+      ru:
+        summary: Регулярно узнавать, как дела
+      es:
+        summary: Preguntar cómo está con regularidad
+  - id: change.support-others-change.steady
+    target_level: max
+    i18n:
+      en:
+        summary: Stay in touch after the change settles
+      ru:
+        summary: Оставаться на связи и после перемен
+      es:
+        summary: Seguir en contacto cuando el cambio se asiente
+- id: change.change-mindset
+  value_keys:
+  - change
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - learning
+  i18n:
+    en:
+      title: Develop a growth mindset
+      min: Learn the idea
+      mid: Catch fixed thinking
+      max: Effort over talent
+    ru:
+      title: Развить установку на рост
+      min: Изучить концепцию
+      mid: Ловить фиксированное мышление
+      max: Усилия важнее таланта
+    es:
+      title: Desarrollar una mentalidad de crecimiento
+      min: Conocer la idea
+      mid: Detectar el pensamiento fijo
+      max: El esfuerzo por encima del talento
+  actions:
+  - id: change.change-mindset.learn
+    target_level: min
+    duration_minutes: 45
+    i18n:
+      en:
+        summary: Read about growth mindset
+      ru:
+        summary: Почитать об установке на рост
+      es:
+        summary: Leer sobre la mentalidad de crecimiento
+  - id: change.change-mindset.yet
+    target_level: min
+    i18n:
+      en:
+        summary: Add 'yet' when you say 'I can't'
+      ru:
+        summary: Добавлять «пока» к «я не могу»
+      es:
+        summary: Añadir «todavía» cuando digas «no puedo»
+  - id: change.change-mindset.catch
+    target_level: mid
+    repeat_rule: weekly
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Note fixed-mindset thoughts
+      ru:
+        summary: Отмечать мысли фиксированного мышления
+      es:
+        summary: Anotar pensamientos de mentalidad fija
+  - id: change.change-mindset.praise
+    target_level: mid
+    i18n:
+      en:
+        summary: Praise effort in yourself and others
+      ru:
+        summary: Хвалить себя и других за усилия
+      es:
+        summary: Elogiar el esfuerzo en ti y en otros
+  - id: change.change-mindset.hard
+    target_level: max
+    i18n:
+      en:
+        summary: Choose a hard task to grow from
+      ru:
+        summary: Выбрать трудную задачу для роста
+      es:
+        summary: Elegir una tarea difícil para crecer
+- id: change.life-transition
+  value_keys:
+  - change
+  horizon: 1y
+  default_weight: 3
+  tags:
+  - health
+  - milestone
+  i18n:
+    en:
+      title: Navigate a big life transition well
+      min: Name the transition
+      mid: A plan with support
+      max: Settled into the new chapter
+    ru:
+      title: Хорошо пройти большой жизненный переход
+      min: Назвать переход
+      mid: План с поддержкой
+      max: Освоиться в новой главе
+    es:
+      title: Atravesar bien una gran transición vital
+      min: Nombrar la transición
+      mid: Un plan con apoyos
+      max: Asentarme en la nueva etapa
+  actions:
+  - id: change.life-transition.name
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Write what's changing and what you feel about it
+      ru:
+        summary: Записать, что меняется и что вы чувствуете
+      es:
+        summary: Escribir qué está cambiando y cómo te sientes
+  - id: change.life-transition.grieve
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Allow yourself to miss what's ending
+      ru:
+        summary: Позволить себе скучать по уходящему
+      es:
+        summary: Permitirte echar de menos lo que termina
+  - id: change.life-transition.plan
+    target_level: mid
+    duration_minutes: 30
+    i18n:
+      en:
+        summary: Plan practical steps
+      ru:
+        summary: Спланировать практические шаги
+      es:
+        summary: Planificar los pasos prácticos
+  - id: change.life-transition.support
+    target_level: mid
+    i18n:
+      en:
+        summary: Lean on friends or a support group
+      ru:
+        summary: Опереться на друзей или группу поддержки
+      es:
+        summary: Apoyarte en amigos o un grupo de apoyo
+  - id: change.life-transition.counsellor
+    target_level: max
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: See a counsellor if the transition is overwhelming
+      ru:
+        summary: Обратиться к психологу, если переход даётся тяжело
+      es:
+        summary: Ver a un psicólogo si la transición te desborda
+- id: change.try-new-things
+  value_keys:
+  - change
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Try something new every week
+      min: One new thing a month
+      mid: One a week
+      max: Keep a list of firsts
+    ru:
+      title: Пробовать что-то новое каждую неделю
+      min: Одно новое в месяц
+      mid: Одно в неделю
+      max: Вести список «впервые»
+    es:
+      title: Probar algo nuevo cada semana
+      min: Una cosa nueva al mes
+      mid: Una a la semana
+      max: Llevar una lista de primeras veces
+  actions:
+  - id: change.try-new-things.food
+    target_level: min
+    i18n:
+      en:
+        summary: Try a new food or recipe
+      ru:
+        summary: Попробовать новую еду или рецепт
+      es:
+        summary: Probar una comida o receta nueva
+  - id: change.try-new-things.place
+    target_level: min
+    duration_minutes: 60
+    i18n:
+      en:
+        summary: Visit a place you've never been
+      ru:
+        summary: Посетить место, где никогда не были
+      es:
+        summary: Visitar un sitio en el que nunca has estado
+  - id: change.try-new-things.weekly
+    target_level: mid
+    repeat_rule: weekly
+    i18n:
+      en:
+        summary: Try one new thing each week
+      ru:
+        summary: Пробовать одно новое каждую неделю
+      es:
+        summary: Probar una cosa nueva cada semana
+  - id: change.try-new-things.activity
+    target_level: mid
+    duration_minutes: 90
+    i18n:
+      en:
+        summary: Try a new activity or class
+      ru:
+        summary: Попробовать новое занятие или класс
+      es:
+        summary: Probar una actividad o clase nueva
+  - id: change.try-new-things.list
+    target_level: max
+    duration_minutes: 5
+    i18n:
+      en:
+        summary: Keep a list of your firsts
+      ru:
+        summary: Вести список своих «впервые»
+      es:
+        summary: Llevar una lista de tus primeras veces
+- id: change.change-reflection
+  value_keys:
+  - change
+  horizon: ongoing
+  default_weight: 2
+  tags:
+  - habit
+  i18n:
+    en:
+      title: Reflect on how I've changed
+      min: Compare with a year ago
+      mid: Note what drove change
+      max: Choose my next change
+    ru:
+      title: Размышлять о том, как я изменился
+      min: Сравнить с собой год назад
+      mid: Отметить, что вызвало перемены
+      max: Выбрать следующее изменение
+    es:
+      title: Reflexionar sobre cómo he cambiado
+      min: Compararme con hace un año
+      mid: Anotar qué impulsó el cambio
+      max: Elegir mi próximo cambio
+  actions:
+  - id: change.change-reflection.compare
+    target_level: min
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write how you differ from a year ago
+      ru:
+        summary: Записать, чем отличаетесь от себя год назад
+      es:
+        summary: Escribir en qué eres distinto respecto a hace un año
+  - id: change.change-reflection.photos
+    target_level: min
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Look at old photos or notes
+      ru:
+        summary: Посмотреть старые фото или записи
+      es:
+        summary: Mirar fotos o notas antiguas
+  - id: change.change-reflection.drivers
+    target_level: mid
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Note what helped you change
+      ru:
+        summary: Отметить, что помогло измениться
+      es:
+        summary: Anotar qué te ayudó a cambiar
+  - id: change.change-reflection.letter
+    target_level: mid
+    repeat_rule: yearly
+    duration_minutes: 20
+    i18n:
+      en:
+        summary: Write a letter to your future self
+      ru:
+        summary: Написать письмо себе в будущее
+      es:
+        summary: Escribir una carta a tu yo futuro
+  - id: change.change-reflection.next
+    target_level: max
+    duration_minutes: 15
+    i18n:
+      en:
+        summary: Choose one change for the year ahead
+      ru:
+        summary: Выбрать одно изменение на следующий год
+      es:
+        summary: Elegir un cambio para el próximo año
