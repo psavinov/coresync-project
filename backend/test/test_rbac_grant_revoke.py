@@ -135,7 +135,12 @@ def test_only_the_assignments_module_writes_role_assignments():
     assert writers == {"rbac/assignments.py"}
     callers = {p.relative_to(SRC).as_posix() for p in SRC.rglob("*.py")
                if re.search(r"from rbac\.assignments import [^\n]*\bgrant\b|assignments\.grant\(", p.read_text())}
-    assert callers <= {"scripts/grant_role.py"}, callers
+    # The admin API (I-07.10) grants too, but only to a caller who already holds admin.access: never the first admin.
+    assert callers <= {"scripts/grant_role.py", "rbac/admin_controller.py"}, callers
+    admin_api = (SRC / "rbac/admin_controller.py").read_text()
+    grant_route = admin_api[admin_api.index('def grant_user_role'):]
+    assert admin_api.rfind("@admin_required()", 0, admin_api.index("def grant_user_role")) > \
+        admin_api.rfind("@bp.route", 0, admin_api.index("def grant_user_role")) and grant_route
 
 
 def test_audit_log_is_never_updated_or_deleted():

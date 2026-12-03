@@ -13,20 +13,24 @@ Features are validated against the registry (400 `VALIDATION_ERROR` naming the b
 role's `version` and the global RBAC version (every cached entitlement is dropped, so it applies on the next
 request in every process) and writes `role.create` / `role.update` / `role.delete` to `audit_log`.
 """
+import datetime as dt
 import json
+import logging
 from typing import Optional
 
-from flask import Blueprint, g
+from flask import Blueprint, current_app, g, request
 from pydantic import BaseModel, ConfigDict, Field
 
 from db.connection import get_db
 from decorator.returns_json import returns_json
 from rbac import features as registry
 from rbac.admin import actor, admin_required, record
-from rbac.models import Role
-from rbac.service import bump_global_version, settings
+from rbac.assignments import ADMIN_ROLE, LastAdmin, NotAllowed, UnknownRole, grant, revoke
+from rbac.models import STAFF_ROLES, Role
+from rbac.service import bump_global_version, compute, forget, settings
 from util.http import error, json_body, not_found
 from util.json_util import custom_json_util
+from util.logging_setup import security_event
 from util.time_util import utcnow
 
 bp = Blueprint("rbac_admin", __name__)
@@ -171,3 +175,190 @@ def delete_role(role_id):
     bump_global_version(db)
     record(db, "role.delete", "role", role_id, _snapshot(current), None)
     return "", 204
+
+
+# --- users, audit, settings (I-07.10) ------------------------------------------------------------------------------
+
+AUDIT_PAGE, AUDIT_MAX_PAGE = 50, 200
+ASSIGNMENT_FIELDS = ("role", "source", "granted_by", "granted_at", "expires_at", "revoked_at", "revoked_by", "note")
+
+
+class GrantBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    role: str = Field(min_length=1, max_length=40)
+    note: str = Field(min_length=1, max_length=500)          # why: required for every manual grant
+    expires_at: Optional[str] = None
+
+
+class SettingsBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    default_role: str = Field(min_length=1, max_length=40)
+
+
+def _when(value, field):
+    """ISO date-time (any offset, or naive UTC) → naive UTC; (None, error) when unreadable."""
+    try:
+        parsed = dt.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None, error(400, f"`{field}` must be an ISO date-time.", code="INVALID_DATE", params={"field": field})
+    if parsed.tzinfo is not None:
+        parsed = parsed.astimezone(dt.timezone.utc).replace(tzinfo=None)
+    return parsed, None
+
+
+def _target_user(db, user_id):
+    return db.users.find_one({"_id": user_id}, {"email_verified": 1})
+
+
+def _assignment(doc, now):
+    out = {k: doc.get(k) for k in ASSIGNMENT_FIELDS}
+    out["id"] = str(doc["_id"])
+    out["active"] = bool(doc.get("active")) and doc.get("revoked_at") is None and (
+        doc.get("expires_at") is None or doc["expires_at"] > now)
+    return out
+
+
+def _secret():
+    return current_app.config.get("secret_key")
+
+
+@bp.route(f"{PREFIX}/users/<user_id>/roles", methods=["GET"])
+@returns_json
+@admin_required()
+def user_roles(user_id):
+    db = get_db()
+    if _target_user(db, user_id) is None:
+        return not_found("User")
+    now = utcnow()
+    docs = [_assignment(d, now) for d in db.role_assignments.find({"user_id": user_id}).sort("granted_at", -1)]
+    return _dump({"active": [d for d in docs if d["active"]], "history": [d for d in docs if not d["active"]],
+                  "default_role": settings(db)["default_role"]})
+
+
+@bp.route(f"{PREFIX}/users/<user_id>/entitlements", methods=["GET"])
+@returns_json
+@admin_required()
+def user_entitlements(user_id):
+    from rbac.me_controller import plan_of
+    db = get_db()
+    if _target_user(db, user_id) is None:
+        return not_found("User")
+    ent, valid_until = compute(db, user_id)                    # fresh, never the cache
+    plan, plan_name = plan_of(db, ent)
+    return _dump({**ent.as_dict(), "assigned": list(ent.assigned), "plan": plan, "plan_name": plan_name,
+                  "valid_until": valid_until})
+
+
+@bp.route(f"{PREFIX}/users/<user_id>/roles", methods=["POST"])
+@returns_json
+@admin_required()
+def grant_user_role(user_id):
+    body = GrantBody(**json_body())
+    db = get_db()
+    target = _target_user(db, user_id)
+    if target is None:
+        return not_found("User")
+    expires_at = None
+    if body.expires_at:
+        expires_at, problem = _when(body.expires_at, "expires_at")
+        if problem:
+            return problem
+        if expires_at <= utcnow():
+            return error(400, "`expires_at` must be in the future.", code="INVALID_DATE", params={"field": "expires_at"})
+    if body.role in STAFF_ROLES and not target.get("email_verified"):
+        return error(409, "Staff roles need a verified email address.", code="EMAIL_NOT_VERIFIED")
+    try:
+        doc, outcome = grant(db, user_id, body.role, granted_by=actor(g.current_user), source="manual",
+                             expires_at=expires_at, note=body.note, ip=request.remote_addr, secret=_secret())
+    except UnknownRole:
+        return error(400, f"Role {body.role!r} doesn't exist.", code="UNKNOWN_ROLE")
+    except NotAllowed as exc:
+        return error(409, str(exc), code="NOT_ALLOWED")
+    forget(user_id)
+    if body.role in STAFF_ROLES:
+        security_event("staff_role_granted", user_id, level=logging.WARNING, role=body.role,
+                       by=g.current_user["_id"])
+    return _dump({"outcome": outcome, "assignment": _assignment(doc, utcnow())}, 201 if outcome == "created" else 200)
+
+
+@bp.route(f"{PREFIX}/users/<user_id>/roles/<role>", methods=["DELETE"])
+@returns_json
+@admin_required()
+def revoke_user_role(user_id, role):
+    db = get_db()
+    if _target_user(db, user_id) is None:
+        return not_found("User")
+    if role == ADMIN_ROLE and user_id == g.current_user["_id"]:
+        return error(409, "You can't remove your own admin role.", code="OWN_ADMIN_ROLE")
+    note = request.args.get("note", "")[:500]
+    try:
+        outcome = revoke(db, user_id, role, revoked_by=actor(g.current_user), note=note, ip=request.remote_addr,
+                         secret=_secret())
+    except LastAdmin:
+        return error(409, "Can't revoke the last active admin.", code="LAST_ADMIN")
+    if outcome == "not_assigned":
+        return error(404, "The user doesn't hold this role.", code="NOT_FOUND", params={"entity": "assignment"})
+    forget(user_id)
+    return "", 204
+
+
+@bp.route(f"{PREFIX}/audit", methods=["GET"])
+@returns_json
+@admin_required()
+def audit_search():
+    """`?actor=user:<id>&target=<id>&target_type=&action=&from=&to=&before=&limit=`, newest first."""
+    query = {}
+    for arg, field in (("actor", "actor"), ("target", "target_id"), ("target_type", "target_type"),
+                       ("action", "action")):
+        if request.args.get(arg):
+            query[field] = request.args[arg][:200]
+    span = {}
+    for arg, op in (("from", "$gte"), ("to", "$lt"), ("before", "$lt")):
+        if request.args.get(arg):
+            when, problem = _when(request.args[arg], arg)
+            if problem:
+                return problem
+            span[op] = min(span[op], when) if op in span else when
+    if span:
+        query["at"] = span
+    try:
+        limit = max(1, min(int(request.args.get("limit", AUDIT_PAGE)), AUDIT_MAX_PAGE))
+    except ValueError:
+        limit = AUDIT_PAGE
+    items = []
+    for doc in get_db().audit_log.find(query).sort("at", -1).limit(limit):
+        doc["id"] = str(doc.pop("_id"))
+        items.append(doc)
+    next_before = items[-1]["at"] if len(items) == limit else None
+    return _dump({"items": items, "limit": limit, "next_before": next_before})
+
+
+@bp.route(f"{PREFIX}/settings", methods=["GET"])
+@returns_json
+@admin_required()
+def get_settings():
+    return _dump(settings(get_db()))
+
+
+@bp.route(f"{PREFIX}/settings", methods=["PUT"])
+@returns_json
+@admin_required()
+def put_settings():
+    body = SettingsBody(**json_body())
+    db = get_db()
+    role = db.roles.find_one({"_id": body.default_role})
+    if role is None:
+        return error(400, f"Role {body.default_role!r} doesn't exist.", code="UNKNOWN_ROLE")
+    staff = [k for k in ("admin.access", "moderation.access") if (role.get("features") or {}).get(k, {}).get("enabled")]
+    if body.default_role in STAFF_ROLES or staff:
+        return error(409, "A role with staff access can't be everyone's default.", code="NOT_ALLOWED")
+    before = settings(db)
+    if before["default_role"] == body.default_role:
+        return _dump(before)
+    db.rbac_settings.update_one({"_id": "global"}, {"$set": {"default_role": body.default_role}}, upsert=True)
+    bump_global_version(db)
+    record(db, "settings.update", "settings", "global", {"default_role": before["default_role"]},
+           {"default_role": body.default_role})
+    return _dump(settings(db))
