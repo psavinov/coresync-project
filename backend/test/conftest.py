@@ -66,6 +66,13 @@ def db(monkeypatch):
 
 
 @pytest.fixture
+def app_ctx(app):
+    """An application context for code that reads `current_app` (e.g. the chat keyring, I-13.19)."""
+    with app.app_context():
+        yield app
+
+
+@pytest.fixture
 def outbox(app):
     """Emails sent during the test (memory backend), as email.message.EmailMessage objects."""
     from email_delivery import get_email_sender

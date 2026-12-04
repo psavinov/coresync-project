@@ -22,7 +22,6 @@ Matching is designed against the Scunthorpe problem: whole-word or word-start ma
 a known prefix), on text normalised the same way as the lists (see content_lists/README.md).
 """
 import datetime as dt
-import hashlib
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -175,7 +174,9 @@ def check_text(text, kind="invite", first_messages=False):
 
 
 def fingerprint(text):
-    return hashlib.sha256(" ".join(normalise(text)).encode()).hexdigest()
+    """Keyed (I-13.19): a database dump must not let anyone confirm what a message said by hashing guesses."""
+    from util.field_crypto import chat_keyring
+    return chat_keyring().mac(" ".join(normalise(text)))
 
 
 def spam_check(db, sender_id, text, recipient_id, now=None):

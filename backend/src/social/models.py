@@ -129,7 +129,7 @@ class Conversation(_Doc):
     closed: bool = False
     created_at: dt.datetime = Field(default_factory=utcnow)
     last_message_at: Optional[dt.datetime] = None
-    last_message_preview: Optional[Annotated[str, StringConstraints(max_length=120)]] = None
+    last_message_preview_enc: Optional[str] = None   # I-13.19: util.field_crypto, aad preview:<id>
     purged_at: Optional[dt.datetime] = None      # I-06.24: messages deleted 90 days after the contact ended
 
     @model_validator(mode="after")
@@ -143,7 +143,7 @@ class Message(_Doc):
     id: str = Field(alias="_id")
     conversation_id: str
     sender: UserId
-    body: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=MESSAGE_MAX)]
+    body_enc: Annotated[str, StringConstraints(pattern=r"^enc1\.")]   # I-13.19: util.field_crypto, aad message:<id>
     created_at: dt.datetime = Field(default_factory=utcnow)
     edited_at: Optional[dt.datetime] = None
     deleted_at: Optional[dt.datetime] = None

@@ -81,7 +81,7 @@ def test_lists_load_for_every_language():
     assert langs == {"en", "ru", "es"} and len(lists["word"]) > 30
 
 
-def test_same_text_to_many_is_spam(db):
+def test_same_text_to_many_is_spam(app_ctx, db):
     now = dt.datetime(2026, 12, 4, 12)
     text = "Hey! Want to be accountability partners?"
     for i in range(4):

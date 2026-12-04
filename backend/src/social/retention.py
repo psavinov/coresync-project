@@ -13,6 +13,7 @@ only, so a purged message can't reappear in a download.
 import datetime as dt
 
 from social import ABUSE_REPORTS, CONTACTS, CONVERSATIONS, MESSAGES
+from util.field_crypto import chat_keyring, message_body
 from util.time_util import utcnow
 
 RETENTION_DAYS = 90
@@ -42,7 +43,7 @@ def purge_closed_conversations(db, now=None):
             continue
         out["messages"] += db[MESSAGES].delete_many({"conversation_id": conversation["_id"]}).deleted_count
         db[CONVERSATIONS].update_one({"_id": conversation["_id"]}, {
-            "$set": {"purged_at": now, "closed": True}, "$unset": {"last_message_preview": ""}})
+            "$set": {"purged_at": now, "closed": True}, "$unset": {"last_message_preview": "", "last_message_preview_enc": ""}})
         out["conversations"] += 1
     return out
 
@@ -59,7 +60,8 @@ def social_export(db, user_id):
                                                                    {"handle": 1})}
     out_contacts = [{"id": c["_id"], "with_handle": handles.get(others[c["_id"]]), "active": c.get("active", False),
                      "created_at": c.get("created_at"), "removed_at": c.get("removed_at")} for c in contacts]
-    out_messages = [{"id": m["_id"], "conversation_id": m["conversation_id"], "body": m["body"],
+    ring = chat_keyring()
+    out_messages = [{"id": m["_id"], "conversation_id": m["conversation_id"], "body": message_body(m, ring),
                      "created_at": m["created_at"], "edited_at": m.get("edited_at")}
                     for m in db[MESSAGES].find({"sender": user_id, "deleted_at": None}).sort("_id", 1)]
     out_invites = [{"id": i["_id"], "status": i["status"], "preset_id": i.get("preset_id"), "message": i.get("message"),

@@ -21,6 +21,7 @@ from decorator.token_required import token_required
 from social import CONTACTS, CONVERSATIONS, refs
 from social.cooldowns import start_cooldown
 from social.matching import purge_pair
+from util.field_crypto import chat_keyring, conversation_preview
 from util.http import error
 from util.rate_limit import rate_limit
 from util.time_util import iso_utc, utcnow
@@ -56,7 +57,7 @@ def list_contacts():
     others = {c["_id"]: other_of(c, me) for c in contacts}
     profiles = {p["_id"]: p for p in db.profiles.find({"_id": {"$in": list(others.values())}})}
     chats = {c["contact_id"]: c for c in db[CONVERSATIONS].find({"contact_id": {"$in": list(others)}})}
-    items = []
+    items, ring = [], chat_keyring()
     for contact in contacts:
         profile = profiles.get(others[contact["_id"]])
         if profile is None:                                   # the account is being erased
@@ -67,7 +68,7 @@ def list_contacts():
             "person": contact_view(profile), "user_ref": refs.make_ref(me, profile["_id"], kind="user"),
             "conversation_id": chat.get("_id"),
             "last_message_at": iso_utc(chat["last_message_at"]) if chat.get("last_message_at") else None,
-            "last_message_preview": chat.get("last_message_preview"),
+            "last_message_preview": conversation_preview(chat, ring) if chat else None,
         })
     items.sort(key=lambda i: i["last_message_at"] or i["created_at"], reverse=True)
     return json.dumps({"items": items})

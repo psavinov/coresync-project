@@ -72,8 +72,8 @@ def test_model_rules():
         lambda: Invite(_id="i", from_user="u1", to_user="u1", preset_id="p"),
         lambda: Invite(_id="i", from_user="u1", to_user="u2"),                       # no preset, no message
         lambda: Invite(_id="i", from_user="u1", to_user="u2", message="x" * 201),
-        lambda: Message(_id="m", conversation_id="c", sender="u1", body="x" * 2001),
-        lambda: Message(_id="m", conversation_id="c", sender="u1", body="   "),
+        lambda: Message(_id="m", conversation_id="c", sender="u1", body_enc="plain text"),   # I-13.19: ciphertext only
+        lambda: Message(_id="m", conversation_id="c", sender="u1", body="hi", body_enc="enc1.k.a.b"),
         lambda: MatchCandidate(user_id="u1", candidate_id="u1", score=0.5, algo_version="v1"),
         lambda: MatchCandidate(user_id="u1", candidate_id="u2", score=1.5, algo_version="v1"),
         lambda: Block(_id="b", blocker="u1", blocked="u1"),
@@ -98,8 +98,8 @@ def seed_social(db):
                              Contact(_id="c2", users=["u2", "u3"]).to_bson()])
     db.conversations.insert_many([Conversation(_id="k1", contact_id="c1", participants=["gone", "u2"]).to_bson(),
                                   Conversation(_id="k2", contact_id="c2", participants=["u2", "u3"]).to_bson()])
-    db.messages.insert_many([Message(_id="m1", conversation_id="k1", sender="u2", body="hi").to_bson(),
-                             Message(_id="m2", conversation_id="k2", sender="u2", body="hi").to_bson()])
+    db.messages.insert_many([Message(_id="m1", conversation_id="k1", sender="u2", body_enc="enc1.k.a.b").to_bson(),
+                             Message(_id="m2", conversation_id="k2", sender="u2", body_enc="enc1.k.a.b").to_bson()])
     db.blocks.insert_many([Block(_id="b1", blocker="u3", blocked="gone").to_bson(),
                            Block(_id="b2", blocker="u2", blocked="u3").to_bson()])
     db.cooldowns.insert_many([Cooldown(users=["gone", "u3"], cause="declined").to_bson(),

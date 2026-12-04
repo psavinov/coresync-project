@@ -13,8 +13,9 @@
                                                        polled every 60 s)
 
 Message ids are ULIDs, so they sort by time and serve as cursors. A message is `{id, mine, body, created_at,
-read}`: `read` (for your own) says the other person has read it. Bodies are plain text, stored and returned as
-typed; clients must not turn links into anchors.
+read}`: `read` (for your own) says the other person has read it. Bodies are plain text, returned as typed; clients
+must not turn links into anchors. At rest the body and the conversation preview are encrypted (I-13.19,
+`util.field_crypto`): the database holds only `body_enc` / `last_message_preview_enc` ciphertext.
 
 Who may do what: a participant of an **open** conversation reads and marks read; anyone else, and everyone once the
 contact was removed or blocked (the conversation is `closed`, history hidden), gets 404, so a block can't be told
@@ -52,6 +53,7 @@ from social import CONVERSATIONS, INVITES, MESSAGES
 from social.content_filter import FIRST_MESSAGES, check_text, record_sent, spam_check
 from social.models import MESSAGE_MAX, Message
 from social.rules import can_message
+from util.field_crypto import chat_keyring, conversation_preview, message_aad, message_body, preview_aad
 from util.http import error, json_body
 from util.rate_limit import rate_limit
 from util.time_util import iso_utc, utcnow
@@ -87,8 +89,9 @@ def _other(conversation, me):
     return next(u for u in conversation["participants"] if u != me)
 
 
-def _message_out(doc, me, other):
-    out = {"id": doc["_id"], "mine": doc["sender"] == me, "body": doc["body"], "created_at": iso_utc(doc["created_at"])}
+def _message_out(doc, me, other, ring=None):
+    out = {"id": doc["_id"], "mine": doc["sender"] == me, "body": message_body(doc, ring),
+           "created_at": iso_utc(doc["created_at"])}
     if out["mine"]:
         out["read"] = other in (doc.get("read_by") or {})
     return out
@@ -116,7 +119,7 @@ def list_conversations():
         {"$match": {"conversation_id": {"$in": list(others)}, "sender": {"$ne": me}, f"read_by.{me}": {"$exists": False},
                     "deleted_at": None}},
         {"$group": {"_id": "$conversation_id", "n": {"$sum": 1}}}])}
-    items = []
+    items, ring = [], chat_keyring()
     for c in conversations:
         profile = profiles.get(others[c["_id"]])
         if profile is None:
@@ -124,7 +127,7 @@ def list_conversations():
         items.append({"id": c["_id"], "contact_id": c["contact_id"],
                       "person": {k: profile.get(k) for k in ("display_name", "handle", "avatar_key")},
                       "last_message_at": iso_utc(c["last_message_at"]) if c.get("last_message_at") else None,
-                      "last_message_preview": c.get("last_message_preview"), "unread": unread.get(c["_id"], 0)})
+                      "last_message_preview": conversation_preview(c, ring), "unread": unread.get(c["_id"], 0)})
     items.sort(key=lambda i: i["last_message_at"] or "", reverse=True)
     return _with_etag({"items": items, "unread_total": sum(i["unread"] for i in items)})
 
@@ -138,7 +141,7 @@ def list_messages(conversation_id):
     if conversation is None:
         return error(404, "Conversation not found.", code="NOT_FOUND")
     other = _other(conversation, me)
-    query = {"conversation_id": conversation["_id"], "deleted_at": None}
+    query, ring = {"conversation_id": conversation["_id"], "deleted_at": None}, chat_keyring()
     before, after = request.args.get("before"), request.args.get("after")
     for name, value in (("before", before), ("after", after)):
         if value is not None and not re.match(CURSOR, value):
@@ -146,13 +149,13 @@ def list_messages(conversation_id):
     if after:
         query["_id"] = {"$gt": after}
         docs = list(db[MESSAGES].find(query).sort("_id", 1).limit(PAGE * 4))
-        return _with_etag({"items": [_message_out(d, me, other) for d in docs]})
+        return _with_etag({"items": [_message_out(d, me, other, ring) for d in docs]})
     if before:
         query["_id"] = {"$lt": before}
     docs = list(db[MESSAGES].find(query).sort("_id", -1).limit(PAGE + 1))
     more = len(docs) > PAGE
     docs = docs[:PAGE]
-    return json.dumps({"items": [_message_out(d, me, other) for d in docs],
+    return json.dumps({"items": [_message_out(d, me, other, ring) for d in docs],
                        "next_before": docs[-1]["_id"] if more else None})
 
 
@@ -191,17 +194,20 @@ def send_message(conversation_id):
     now = utcnow()
     had_unread = db[MESSAGES].count_documents({"conversation_id": conversation["_id"], "sender": me,
                                                f"read_by.{other}": {"$exists": False}, "deleted_at": None}, limit=1)
-    doc = Message(_id=new_ulid(), conversation_id=conversation["_id"], sender=me, body=body.body, created_at=now,
-                  read_by={me: now}).to_bson()
+    ring, message_id = chat_keyring(), new_ulid()
+    doc = Message(_id=message_id, conversation_id=conversation["_id"], sender=me, created_at=now, read_by={me: now},
+                  body_enc=ring.encrypt(body.body, message_aad(message_id))).to_bson()
     db[MESSAGES].insert_one(doc)
-    db[CONVERSATIONS].update_one({"_id": conversation["_id"]}, {"$set": {
-        "last_message_at": now, "last_message_preview": body.body[:PREVIEW]}})
+    db[CONVERSATIONS].update_one({"_id": conversation["_id"]}, {
+        "$set": {"last_message_at": now,
+                 "last_message_preview_enc": ring.encrypt(body.body[:PREVIEW], preview_aad(conversation["_id"]))},
+        "$unset": {"last_message_preview": ""}})
     record_sent(db, me, body.body, other, now)
     if not had_unread:
         _notify_message(db, me, other, conversation["_id"], doc["_id"])
     for user in (other, me):                                  # me: my other tabs and devices
         publish_control(user, "chat.message", {"conversation_id": conversation["_id"], "id": doc["_id"]})
-    return json.dumps(_message_out(doc, me, other)), 201
+    return json.dumps(_message_out(doc, me, other, ring)), 201
 
 
 def _notify_message(db, sender, recipient, conversation_id, message_id):

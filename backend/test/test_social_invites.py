@@ -104,8 +104,10 @@ def test_filtered_messages_are_blocked_and_cost_nothing(client, app, people, mes
 def test_spam_same_text_to_many_people(client, app, people):
     db = people
     text = "Hello there, shall we team up on goals?"
+    with app.app_context():
+        digest = fingerprint(text)
     for i in range(4):
-        db.content_fingerprints.insert_one({"user_id": "me", "hash": fingerprint(text), "recipient": f"x{i}",
+        db.content_fingerprints.insert_one({"user_id": "me", "hash": digest, "recipient": f"x{i}",
                                             "at": dt.datetime.utcnow()})
     res = send(client, app, "them", preset_id=None, message=text)
     assert res.status_code == 422 and res.get_json()["findings"] == ["SPAM"]
