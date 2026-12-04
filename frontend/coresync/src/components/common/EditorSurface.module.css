@@ -24,6 +24,7 @@
 
 .surface :global(.modal-header) {
   flex: none;
+  padding: 0.5em;
 }
 
 .surface :global(.modal-body) {
@@ -37,6 +38,7 @@
   flex: none;
   padding-bottom: calc(var(--cs-space-2) + env(safe-area-inset-bottom, 0px));
   background: var(--cs-surface);
+  padding: 0.5em;
 }
 
 .surface :global(.modal-footer .btn) {
