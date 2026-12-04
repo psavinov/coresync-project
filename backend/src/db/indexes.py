@@ -190,6 +190,11 @@ PASSKEY_INDEXES = [
     ("passkeys", [("user_id", ASCENDING), ("created_at", ASCENDING)], {"name": "user_created"}),
     ("webauthn_challenges", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_webauthn_challenge"}),
 ]
+# 0045: candidate generation (I-06.05): value_key → discoverable profiles (partial multikey index).
+CANDIDATE_INDEXES = [
+    ("profiles", [("derived.top_values", ASCENDING)], {"partialFilterExpression": {"social.discoverable": True},
+                                                       "name": "value_index"}),
+]
 # 0044: k-anonymity (I-06.07): discoverable people per city.
 ALIAS_INDEXES = [
     ("profiles", [("city_id", ASCENDING), ("social.discoverable", ASCENDING)], {"sparse": True, "name": "city_discoverable"}),
@@ -250,7 +255,8 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + SUGGESTION_EVENT_INDEXES + RBAC_INDEXES + SUPPORT_INDEXES
                     + SUPPORT_THREAD_INDEXES + PASSKEY_INDEXES + STORAGE_INDEXES
                     + PLACE_INDEXES + DERIVED_INDEXES
-                    + SOCIAL_INDEXES + ALIAS_INDEXES)
+                    + SOCIAL_INDEXES + ALIAS_INDEXES
+                    + CANDIDATE_INDEXES)
 
 
 def create_indexes(db, specs):

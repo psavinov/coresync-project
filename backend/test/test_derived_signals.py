@@ -126,3 +126,11 @@ def test_profile_edits_still_work_after_a_recompute(client, db, ann):
     assert "derived_due_at" not in res.get_json() and "derived_at" not in res.get_json()
     assert client.post("/users/u1/profile/preview", headers=auth("u1"), json={}).status_code == 200
 
+
+def test_profile_edits_mark_derived_due_but_previews_dont(client, db, ann):
+    with freeze_time(NOW):
+        headers = auth("u1")
+        client.post("/users/u1/profile/preview", headers=headers, json={"bio": "x"})
+        assert db.profiles.find_one({"_id": "u1"}).get("derived_due_at") is None
+        client.patch("/users/u1/profile", headers=headers, json={"bio": "x"})
+        assert db.profiles.find_one({"_id": "u1"})["derived_due_at"] is not None

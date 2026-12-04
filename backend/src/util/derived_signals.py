@@ -34,7 +34,7 @@ TOP_VALUES = 5
 MAX_FOCUS_AREAS = 10
 MAX_STREAK_DAYS = 3660
 WATCHED_RULES = ("/users/<user_id>/values", "/users/<user_id>/goals", "/users/<user_id>/actions/<action_id>/logs",
-                 "/users/<user_id>/onboarding")
+                 "/users/<user_id>/onboarding", "/users/<user_id>/profile")   # profile: opt-in needs fresh top values
 MUTATING = {"POST", "PUT", "PATCH", "DELETE"}
 
 
@@ -126,6 +126,8 @@ def due_user_ids(db, now=None, limit=500):
 
 def _watched():
     rule = request.url_rule.rule if request.url_rule else ""
+    if rule == "/users/<user_id>/profile/preview":
+        return False                                              # a dry run, nothing changed
     return request.method in MUTATING and (rule == "/users/<user_id>" and request.method == "PATCH"
                                            or any(rule.startswith(prefix) for prefix in WATCHED_RULES))
 
