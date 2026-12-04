@@ -12,6 +12,11 @@ import { initReactI18next } from 'react-i18next';
 import resourcesToBackend from 'i18next-resources-to-backend';
 
 export const LANGUAGES = ['en', 'ru', 'es'];
+export const LANGUAGE_FLAGS = {
+  'en':'🇺🇸',
+  'es':'🇪🇸',
+  'ru':'🇷🇺'
+};
 export const DEFAULT_LANGUAGE = 'en';
 export const NAMESPACES = ['common', 'auth', 'canvas', 'report', 'settings', 'landing', 'errors'];
 export const LANG_KEY = 'coresync.lang';
