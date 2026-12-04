@@ -135,3 +135,33 @@ describe('rollout flags (I-14.09)', () => {
     await waitFor(() => expect(window.location.pathname).toBe('/app/report'));
   });
 });
+
+describe('Community route (I-06.20)', () => {
+  const withFlags = (flags, extra = {}) => {
+    const base = fetch.getMockImplementation();
+    fetch.mockImplementation((url) => {
+      if (url === `${API}/me/entitlements`) return jsonResponse({ features: {}, roles: ['free'], flags });
+      if (extra[url]) return jsonResponse(extra[url]);
+      return base(url);
+    });
+  };
+
+  test('social flag off (the default): /app/community goes back to Today and no nav link shows', async () => {
+    withFlags({ social: false });
+    signedIn();
+    visit('/app/community');
+    render(<App />);
+    await waitFor(() => expect(window.location.pathname).toBe('/app'));
+    expect(screen.queryByRole('link', { name: 'Community' })).not.toBeInTheDocument();
+  });
+
+  test('social flag on: Community is in the nav and the page shows Discover', async () => {
+    withFlags({ social: true }, { [`${API}/social/matches`]: { items: [], labels: {}, next_cursor: null } });
+    signedIn();
+    visit('/app/community');
+    render(<App />);
+    expect(await screen.findByRole('heading', { name: 'People like you' })).toBeInTheDocument();
+    expect((await screen.findAllByRole('link', { name: 'Community' }))[0]).toHaveAttribute('aria-current', 'page');
+    expect(document.title).toMatch(/^Community/);
+  });
+});

@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { CanvasProvider, useCanvas } from '../context/CanvasContext';
 import MyCoreSync from '../canvas/MyCoreSync';
@@ -15,6 +15,8 @@ import { documentTitle, pageHeading, routeKey, useDocumentTitle } from './routeT
 import { useTranslation } from 'react-i18next';
 import { FLAGS, useFlag } from '../context/useFlag';
 
+const Discover = lazy(() => import('../components/community/Discover'));
+
 
 /**
  * The canvas behind real URLs (I-04.01): /app, /app/values, /app/values/:valueId, /app/goals/:goalId,
@@ -30,7 +32,7 @@ export default function CanvasRoute(props) {
   );
 }
 
-function CanvasShell({ settings = false }) {
+function CanvasShell({ settings = false, community = false }) {
   const { valueId, goalId } = useParams();
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -41,6 +43,7 @@ function CanvasShell({ settings = false }) {
   const reportOpen = pathname === '/app/report';
   const mapOn = useFlag(FLAGS.CANVAS_MAP, true) !== false;
   const reportV2 = useFlag(FLAGS.REPORT_V2, true) !== false;
+  const social = useFlag(FLAGS.SOCIAL, null);   // null while flags load: don't redirect a deep link yet
 
   const closeSettings = useCallback(() => navigate('/app'), [navigate]);
   // I-05.16: /settings/<tab> deep links; old or unknown tab names are rewritten to the canonical one.
@@ -62,6 +65,7 @@ function CanvasShell({ settings = false }) {
   // I-14.09 kill switches: a flag turned off sends its pages back to the old path.
   if (settings && settingsTabRaw !== settingsTab) return <Navigate to={`/settings/${settingsTab}`} replace />;
   if (!mapOn && pathname === '/app/map') return <Navigate to="/app/values" replace />;
+  if (community && social !== null && social !== true) return <Navigate to="/app" replace />;
   if (!reportV2 && (pathname === '/app/review' || pathname === '/app/report/history')) {
     return <Navigate to="/app/report" replace />;
   }
@@ -73,8 +77,12 @@ function CanvasShell({ settings = false }) {
       <EmailBanner />
       <OfflineBanner />
       <InstallPrompt />
-      {pathname !== '/app/review' && <MicroSurvey context="app" />}
-      <MyCoreSync
+      {pathname !== '/app/review' && !community && <MicroSurvey context="app" />}
+      {community ? (
+        <div className="container py-3">
+          {social === true && <Suspense fallback={null}><Discover /></Suspense>}
+        </div>
+      ) : <MyCoreSync
         routeValueId={valueId}
         routeGoalId={goalId}
         reportOpen={reportOpen}
@@ -87,8 +95,8 @@ function CanvasShell({ settings = false }) {
         tree={routeKey(pathname) === 'value'}
         today={routeKey(pathname) === 'today'}
         onAdd={onAdd}
-      />
-      <AddFab onAdd={onAdd} />
+      />}
+      {!community && <AddFab onAdd={onAdd} />}
       <BottomTabBar />
       {settings && <Settings tab={settingsTab} onTabChange={openSettingsTab}
         setOpenSettings={(open) => { if (!open) closeSettings(); }} />}

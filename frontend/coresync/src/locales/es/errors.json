@@ -124,7 +124,8 @@
       "social_invites_per_week": "Invitaciones por semana",
       "social_max_contacts": "Contactos",
       "reports_history_max_snapshots": "Informes guardados",
-      "reports_history_max_age_days": "Historial de informes (días)"
+      "reports_history_max_age_days": "Historial de informes (días)",
+      "social_match_pages_per_day": "Páginas de sugerencias al día"
     },
     "generic_feature": "Esta función"
   }

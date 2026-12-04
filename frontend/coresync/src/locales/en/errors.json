@@ -124,7 +124,8 @@
       "social_invites_per_week": "Invites per week",
       "social_max_contacts": "Contacts",
       "reports_history_max_snapshots": "Saved reports",
-      "reports_history_max_age_days": "Report history (days)"
+      "reports_history_max_age_days": "Report history (days)",
+      "social_match_pages_per_day": "Suggestion pages per day"
     },
     "generic_feature": "This feature"
   }

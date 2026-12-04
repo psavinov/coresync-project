@@ -33,7 +33,8 @@
     "menu_close": "Close menu",
     "breadcrumb": "Breadcrumb",
     "review": "Weekly review",
-    "map": "Map"
+    "map": "Map",
+    "community": "Community"
   },
   "page_title": {
     "help": "Help",
@@ -272,6 +273,50 @@
       "share_values": "We seem to care about the same things. Want to talk about how we live our values?",
       "mentor": "I'd love to learn from your experience. Would you be open to chatting now and then?",
       "say_hello": "Hi! Looks like we have a lot in common. Want to connect?"
+    },
+    "discover": {
+      "title": "People like you",
+      "intro": "Cards are anonymous: names and handles appear only after you both accept an invite.",
+      "loading": "Loading suggestions…",
+      "error": "Couldn't load suggestions.",
+      "retry": "Try again",
+      "empty": "No suggestions right now. New people are matched every day, so check back soon.",
+      "more": "Show more",
+      "limit": "You've seen all the suggestion pages for today.",
+      "join_first": "Join the community to see people who share your values. Turn on matching in Settings › Social & privacy.",
+      "not_yet": "Community isn't available for your account yet:",
+      "open_settings": "Open Social & privacy",
+      "why": "Why you match",
+      "why_values": "You both value {{list}}",
+      "why_goal_categories": "Both working on {{list}}",
+      "why_intents": "Both looking for: {{list}}",
+      "languages": "Languages:",
+      "badge": {
+        "very_similar": "Very similar",
+        "similar": "Similar",
+        "some_overlap": "Some overlap"
+      },
+      "invite": "Invite",
+      "invite_label": "Invite {{alias}}",
+      "dismiss": "Not interested",
+      "dismiss_label": "Not interested in {{alias}}",
+      "dismissed": "{{alias}} won't be suggested for 30 days."
+    },
+    "invite": {
+      "title": "Invite {{alias}}",
+      "anonymous_note": "They'll see your anonymous card and this message, not your name.",
+      "presets_legend": "Pick a message",
+      "note_label": "Add a personal note (optional)",
+      "note_help": "No links, emails, phone numbers or handles: you can share contact details after you both accept.",
+      "counter": "{{count}} of {{max}} characters",
+      "too_long": "Keep the note to {{max}} characters.",
+      "send": "Send invite",
+      "sent": "Invite sent to {{alias}}.",
+      "pending": "There's already an invite between you.",
+      "gone": "This person can't be invited any more.",
+      "blocked_contact": "Remove links, emails, phone numbers and handles: contact details can be shared after you both accept.",
+      "blocked_words": "Please keep it friendly: this note contains words we don't allow.",
+      "blocked_spam": "This note was already sent to many people. Try writing something personal."
     }
   }
 }

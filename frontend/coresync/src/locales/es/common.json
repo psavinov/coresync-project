@@ -33,7 +33,8 @@
     "menu_close": "Cerrar menú",
     "breadcrumb": "Ruta de navegación",
     "review": "Repaso semanal",
-    "map": "Mapa"
+    "map": "Mapa",
+    "community": "Comunidad"
   },
   "page_title": {
     "help": "Ayuda",
@@ -277,6 +278,50 @@
       "share_values": "Parece que nos importan las mismas cosas. ¿Hablamos de cómo vivimos nuestros valores?",
       "mentor": "Me encantaría aprender de tu experiencia. ¿Te parece si hablamos de vez en cuando?",
       "say_hello": "¡Hola! Parece que tenemos mucho en común. ¿Conectamos?"
+    },
+    "discover": {
+      "title": "Personas como tú",
+      "intro": "Las tarjetas son anónimas: los nombres y alias se ven solo cuando los dos aceptáis una invitación.",
+      "loading": "Cargando sugerencias…",
+      "error": "No se pudieron cargar las sugerencias.",
+      "retry": "Reintentar",
+      "empty": "Ahora no hay sugerencias. Cada día buscamos personas nuevas, vuelve pronto.",
+      "more": "Ver más",
+      "limit": "Ya has visto todas las páginas de sugerencias de hoy.",
+      "join_first": "Únete a la comunidad para ver personas que comparten tus valores. Activa las coincidencias en Ajustes › Comunidad y privacidad.",
+      "not_yet": "La comunidad aún no está disponible para tu cuenta:",
+      "open_settings": "Abrir Comunidad y privacidad",
+      "why": "Por qué coincidís",
+      "why_values": "Los dos valoráis {{list}}",
+      "why_goal_categories": "Los dos trabajáis en {{list}}",
+      "why_intents": "Los dos buscáis: {{list}}",
+      "languages": "Idiomas:",
+      "badge": {
+        "very_similar": "Muy parecidos",
+        "similar": "Parecidos",
+        "some_overlap": "Algo en común"
+      },
+      "invite": "Invitar",
+      "invite_label": "Invitar a {{alias}}",
+      "dismiss": "No me interesa",
+      "dismiss_label": "No me interesa {{alias}}",
+      "dismissed": "No te sugeriremos a {{alias}} durante 30 días."
+    },
+    "invite": {
+      "title": "Invitar a {{alias}}",
+      "anonymous_note": "Verá tu tarjeta anónima y este mensaje, no tu nombre.",
+      "presets_legend": "Elige un mensaje",
+      "note_label": "Añade una nota personal (opcional)",
+      "note_help": "Sin enlaces, correos, teléfonos ni alias: podréis compartir el contacto cuando los dos aceptéis.",
+      "counter": "{{count}} de {{max}} caracteres",
+      "too_long": "La nota no puede superar los {{max}} caracteres.",
+      "send": "Enviar invitación",
+      "sent": "Invitación enviada a {{alias}}.",
+      "pending": "Ya hay una invitación entre vosotros.",
+      "gone": "Ya no se puede invitar a esta persona.",
+      "blocked_contact": "Quita enlaces, correos, teléfonos y alias: podréis compartir el contacto cuando los dos aceptéis.",
+      "blocked_words": "Mantén un tono amable: la nota contiene palabras no permitidas.",
+      "blocked_spam": "Esta nota ya se envió a muchas personas. Prueba a escribir algo personal."
     }
   }
 }

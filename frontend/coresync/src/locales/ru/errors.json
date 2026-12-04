@@ -124,7 +124,8 @@
       "social_invites_per_week": "Приглашения в неделю",
       "social_max_contacts": "Контакты",
       "reports_history_max_snapshots": "Сохранённые отчёты",
-      "reports_history_max_age_days": "История отчётов (дни)"
+      "reports_history_max_age_days": "История отчётов (дни)",
+      "social_match_pages_per_day": "Страниц подборки в день"
     },
     "generic_feature": "Эта функция"
   }

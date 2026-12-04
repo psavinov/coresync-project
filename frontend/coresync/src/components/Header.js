@@ -17,7 +17,7 @@ import Logo from './common/Logo';
 import ThemeSwitcher from '../theme/ThemeSwitcher';
 import LanguageSelector from './LanguageSelector';
 import styles from './Header.module.css';
-import { HEADER_NAV } from './shell/navItems';
+import { HEADER_NAV, useVisibleNav } from './shell/navItems';
 import { routeKey } from '../routes/routeTitles';
 
 // I-14.12: the feedback widget, loaded when first opened.
@@ -27,7 +27,8 @@ const FeedbackDialog = lazy(() => import('./support/FeedbackDialog'));
 function AppNavItems({ onNavigate }) {
   const { pathname } = useLocation();
   const { t } = useTranslation();
-  return HEADER_NAV.map((item) => {
+  const items = useVisibleNav(HEADER_NAV);
+  return items.map((item) => {
     const active = item.match(pathname);
     return (
       <li key={item.key}>
