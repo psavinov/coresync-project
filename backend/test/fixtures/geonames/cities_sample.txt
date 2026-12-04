@@ -1,0 +1,7 @@
+# small GeoNames-format sample for tests (I-05.15); real data: cities15000 (CC BY 4.0, geonames.org)
+3117735	Madrid	Madrid	MAD,Madri,Madrid,Madryt,Мадрид,マドリード	40.4165	-3.70256	P	PPLC	ES		29	M	28079		3255944		667	Europe/Madrid	2024-01-01
+2514256	Málaga	Malaga	AGP,Malaga,Málaga,Малага	36.72016	-4.42034	P	PPLA2	ES		51	MA	29067		568305		16	Europe/Madrid	2024-01-01
+524901	Moscow	Moscow	MOW,Moscou,Moscu,Moscú,Moskau,Москва	55.75222	37.61556	P	PPLC	RU		48				10381222		144	Europe/Moscow	2024-01-01
+9999001	Madridejos	Madridejos		39.46	-3.53	P	PPL	ES		54	TO			15100			Europe/Madrid	2024-01-01
+9999002	Madrid	Madrid		41.0	-74.0	P	PPL	US		NY				16000			America/New_York	2024-01-01
+9999003	Some Lake	Some Lake	Madrid Lake	40	-3	H	LK	ES		29				0			Europe/Madrid	2024-01-01

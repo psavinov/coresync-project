@@ -190,6 +190,12 @@ PASSKEY_INDEXES = [
     ("passkeys", [("user_id", ASCENDING), ("created_at", ASCENDING)], {"name": "user_created"}),
     ("webauthn_challenges", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_webauthn_challenge"}),
 ]
+# 0041: places (I-05.15): prefix search on normalised names (optionally by country), most populous first.
+PLACE_INDEXES = [
+    ("places", [("search", ASCENDING), ("population", DESCENDING)], {"name": "search_population"}),
+    ("places", [("country", ASCENDING), ("search", ASCENDING)], {"name": "country_search"}),
+    ("places", [("import_id", ASCENDING)], {"name": "import"}),
+]
 # 0040: object storage, GridFS backend (I-05.11): the standard GridFS indexes on its two collections.
 STORAGE_INDEXES = [
     ("storage.files", [("filename", ASCENDING), ("uploadDate", ASCENDING)], {"name": "filename_upload"}),
@@ -207,7 +213,8 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + REMINDER_SCHEDULE_INDEXES + DELIVERY_INDEXES
                     + INSIGHT_DISMISSAL_INDEXES + REPORT_INDEXES + INBOX_INDEXES + CSP_REPORT_INDEXES
                     + SUGGESTION_EVENT_INDEXES + RBAC_INDEXES + SUPPORT_INDEXES
-                    + SUPPORT_THREAD_INDEXES + PASSKEY_INDEXES + STORAGE_INDEXES)
+                    + SUPPORT_THREAD_INDEXES + PASSKEY_INDEXES + STORAGE_INDEXES
+                    + PLACE_INDEXES)
 
 
 def create_indexes(db, specs):

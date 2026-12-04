@@ -78,6 +78,12 @@ def update_profile(user_id):
         if get_db().profiles.find_one({"handle_lc": patch["handle"].lower(), "_id": {"$ne": user_id}}, {"_id": 1}):
             return error(409, HANDLE_TAKEN, code="HANDLE_TAKEN")
         merged["handle_changed_at"] = now
+    if patch.get("city_id"):                       # I-05.15: a GeoNames city from `places`; it decides the country
+        place = get_db().places.find_one({"_id": patch["city_id"]}, {"country": 1})
+        if place is None:
+            return error(400, "Pick a city from the list.", code="VALIDATION_ERROR",
+                         fields=[{"field": "city_id", "rule": "exists"}])
+        merged["country"] = place["country"]
     merged["updated_at"] = now
     doc = Profile(**merged).to_bson()            # validates first (e.g. discoverable needs matching consent)
     if doc["social"]["discoverable"] and not may_use_social(        # I-13.11: social features are 18+
