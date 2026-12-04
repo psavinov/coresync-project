@@ -5,7 +5,10 @@ import Icon from './common/Icon';
 import { LANGUAGES, LANGUAGE_FLAGS, PSEUDO_LANGUAGE, SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
 import { useLanguageSync } from './LanguageSync';
 
-/** Each language is named in itself, never with a flag (plans/01 §1.3, glossary §3.8). */
+/**
+ * Each language is named in itself (plans/01 §1.3, glossary §3.8). Its flag (LANGUAGE_FLAGS) is decoration only:
+ * hidden from assistive tech, so the option's name stays the language name, not "flag: United States, English".
+ */
 export const LANGUAGE_NAMES = {
   en: 'English', ru: 'Русский', es: 'Español',
   ...(import.meta.env.DEV ? { [PSEUDO_LANGUAGE]: 'Pseudo (en-XA, dev)' } : {}),   // dropped from production builds
@@ -47,7 +50,10 @@ export default function LanguageSelector({ className = '', variant = 'link', onC
             onClick={() => choose(lang)}
             className="d-flex align-items-center gap-2"
           >
-            <span className="flex-grow-1">{LANGUAGE_FLAGS[lang]}&nbsp;{LANGUAGE_NAMES[lang]}</span>
+            <span className="flex-grow-1">
+              {LANGUAGE_FLAGS[lang] && <span aria-hidden="true">{LANGUAGE_FLAGS[lang]}&nbsp;</span>}
+              {LANGUAGE_NAMES[lang]}
+            </span>
             {lang === current && <Icon name="checkmark" />}
           </Dropdown.Item>
         ))}

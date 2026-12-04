@@ -5,13 +5,16 @@ import { detectLanguage, LANG_KEY } from '../../i18n';
 import App from '../../App';
 
 describe('LanguageSelector (I-01.04)', () => {
-  test('announced as "Language: English" with the ISO code visible; options in their own language, no flags', () => {
+  test('announced as "Language: English" with the ISO code visible; options in their own language; flags are decorative', () => {
     render(<LanguageSelector />);
     const toggle = screen.getByRole('button', { name: 'Language: English, EN' });
     expect(toggle).toHaveTextContent('EN');
     userEvent.click(toggle);
     const options = screen.getAllByRole('menuitemradio');
-    expect(options.map((o) => o.textContent)).toEqual(['English', 'Русский', 'Español']);
+    // Accessible names are the language names alone; the flag is shown but hidden from assistive tech.
+    options.forEach((o, i) => expect(o).toHaveAccessibleName(['English', 'Русский', 'Español'][i]));
+    expect(options.map((o) => o.textContent)).toEqual(['🇺🇸\u00a0English', '🇷🇺\u00a0Русский', '🇪🇸\u00a0Español']);
+    options.forEach((o) => expect(o.querySelector('[aria-hidden="true"]')).toHaveTextContent(/\p{Regional_Indicator}/u));
     expect(options.map((o) => o.getAttribute('lang'))).toEqual(['en', 'ru', 'es']);
     expect(options[0]).toHaveAttribute('aria-checked', 'true');
     expect(Object.values(LANGUAGE_NAMES).join('')).not.toMatch(/\p{Regional_Indicator}/u);
