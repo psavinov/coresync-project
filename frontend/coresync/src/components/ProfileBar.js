@@ -27,7 +27,7 @@ function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings, onFeedba
   const { unseen } = useWhatsNew();   // I-14.15: a dot until the new release notes are opened
 
   return (
-    <Dropdown className="mobile-personal-menu personal-menu" align="end">
+    <Dropdown className="mobile-personal-menu personal-menu text-uppercase" align="end">
       <Dropdown.Toggle variant="" id="dropdown-basic" className={`ms-4 ${styles.profileBar} border-0`}>
         <Avatar seed={profile._id} color={profile.avatar_color} imageUrl={profile.avatar_url} size={24} className="align-middle" />
         <div className="d-inline ms-1">{profile.name}</div>
