@@ -120,6 +120,7 @@ def create_app(config_overrides=None, service="api"):
     from support.controller import bp as support_bp
     from storage.controller import bp as storage_bp
     from places.controller import bp as places_bp
+    from social.controller import bp as social_bp
     from suggestions.admin_controller import bp as suggestions_admin_bp
     from analytics.admin_controller import bp as analytics_admin_bp
 
@@ -127,7 +128,7 @@ def create_app(config_overrides=None, service="api"):
                       action_bp, goal_bp, health_bp, verification_bp,
                       password_reset_bp, account_bp, error_bp, consents_bp,
                       analytics_bp, suggestions_bp, action_log_bp, unsubscribe_bp, profile_bp, inbox_bp,
-                      csp_report_bp, email_change_bp, survey_bp, mfa_bp, passkeys_bp, reauth_bp, rbac_me_bp, rbac_admin_bp, flags_admin_bp, jobs_admin_bp, experiments_bp, support_admin_bp, support_bp, storage_bp, places_bp, suggestions_admin_bp, analytics_admin_bp):
+                      csp_report_bp, email_change_bp, survey_bp, mfa_bp, passkeys_bp, reauth_bp, rbac_me_bp, rbac_admin_bp, flags_admin_bp, jobs_admin_bp, experiments_bp, support_admin_bp, support_bp, storage_bp, places_bp, social_bp, suggestions_admin_bp, analytics_admin_bp):
         app.register_blueprint(blueprint)
 
     from util.derived_signals import register as register_derived_signals

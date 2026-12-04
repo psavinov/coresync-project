@@ -18,6 +18,7 @@ Hard filters for see / invite (both directions unless noted):
     ALREADY_CONTACTS     an active contact exists
     INVITE_PENDING       a pending invite either way
     COOLDOWN             a cooldown (declined / expired / removed / unblocked / dismissed) hasn't ended
+    REPORTED             one has reported the other (I-06.18 auto-hide, both ways)
     NO_SHARED_LANGUAGE   no language in common
     INVITES_CLOSED       the target's `invites_from` excludes the viewer ("nobody"; "same_country" and another
                          country). Seeing and inviting share it: people who can't be invited aren't suggested.
@@ -31,6 +32,7 @@ from dataclasses import dataclass, field
 
 from social import BLOCKS, CONTACTS, COOLDOWNS, INVITES, pair_key
 from social.eligibility import check as eligibility_check
+from social.reports import reported_either_way
 from util.time_util import utcnow
 
 
@@ -63,6 +65,7 @@ class PairFacts:
     contact: bool = False             # an active contact
     pending_invite: bool = False      # either direction
     cooldown: bool = False            # an unexpired cooldown
+    reported: bool = False            # an abuse report either way (I-06.18: hidden from each other)
 
 
 def _see(viewer, target, pair):
@@ -80,6 +83,8 @@ def _see(viewer, target, pair):
         return Decision(False, "INVITE_PENDING")
     if pair.cooldown:
         return Decision(False, "COOLDOWN")
+    if pair.reported:
+        return Decision(False, "REPORTED")
     if not (viewer.languages & target.languages):
         return Decision(False, "NO_SHARED_LANGUAGE")
     if target.invites_from == "nobody" or (
@@ -137,6 +142,7 @@ def load_pair(db, a, b, now=None):
         contact=db[CONTACTS].count_documents({"pair_key": key, "active": True}, limit=1) > 0,
         pending_invite=db[INVITES].count_documents({"pair_key": key, "status": "pending"}, limit=1) > 0,
         cooldown=db[COOLDOWNS].count_documents({"pair_key": key, "until": {"$gt": now}}, limit=1) > 0,
+        reported=reported_either_way(db, a, b),
     )
 
 

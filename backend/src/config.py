@@ -57,6 +57,7 @@ ENV_VARS = {
     "bounce_imap_ssl": "BOUNCE_IMAP_SSL",
     "support_imap_host": "SUPPORT_IMAP_HOST",     # I-11.13: support@ mailbox → tickets
     "support_imap_port": "SUPPORT_IMAP_PORT",
+    "social_auto_suspend_reports": "SOCIAL_AUTO_SUSPEND_REPORTS",
     "support_imap_user": "SUPPORT_IMAP_USER",
     "support_imap_password": "SUPPORT_IMAP_PASSWORD",
     "support_imap_ssl": "SUPPORT_IMAP_SSL",
