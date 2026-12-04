@@ -146,7 +146,7 @@ export default function TwoStepVerification() {
         {enabled && <p className="mb-0 small text-muted">{t('mfa.codes_left', { count: status.recovery_codes_left || 0 })}</p>}
         {state.status === 'error' && !setup && <p className="mb-0 small text-danger" role="alert">{state.message}</p>}
       </div>
-      <div className="d-flex flex-wrap gap-2 flex-shrink-0">
+      <div className="cs-setting-actions d-flex flex-wrap gap-2 flex-shrink-0">
         {!enabled && <Button size="sm" variant="outline-primary" disabled={busy || !status} onClick={start}>{t('mfa.turn_on')}</Button>}
         {enabled && <Button size="sm" variant="outline-secondary" disabled={busy} onClick={regenerate}>{t('mfa.new_codes')}</Button>}
         {enabled && <Button size="sm" variant="outline-danger" disabled={busy} onClick={turnOff}>{t('mfa.turn_off')}</Button>}

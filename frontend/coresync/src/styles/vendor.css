@@ -75,6 +75,12 @@
   flex: 1 1 14rem;
 }
 
+/* A group of buttons sits at the end like a single button does, instead of growing as the text column (two-step). */
+.cs-setting-row > .cs-setting-actions {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+}
+
 .cs-sessions-list {
   max-height: 10rem;
   overflow-y: auto;
