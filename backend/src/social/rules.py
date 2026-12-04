@@ -1,0 +1,160 @@
+"""Relationship rules (I-06.03, plans/06 §6.2 "Hard filters", §6.6 "Block guarantees"): the one place that decides
+whether two people may see, invite or message each other. Matching, invites and chat must ask here.
+
+    can_see(db, viewer, target)       target may appear in viewer's suggestions / as an anonymous card
+    can_invite(db, sender, recipient) sender may send an invite (everything can_see needs, from the sender's side)
+    can_message(db, sender, other)    sender may write in their chat
+
+Each returns a `Decision(allowed, reason)`. Checks run in a fixed order and a **block always wins**: a blocked pair
+(either direction) gets reason BLOCKED from every check. Callers must not tell the user *why* someone is out of
+reach: answer like for an unknown person (404) so a block can't be detected.
+
+Hard filters for see / invite (both directions unless noted):
+    SELF                 the same person
+    BLOCKED              a block either way
+    NOT_ELIGIBLE         either side fails social.eligibility (18+, verified, ≥ 7 days, ≥ 3 values, consent,
+                         not suspended)
+    NOT_DISCOVERABLE     either side isn't discoverable
+    ALREADY_CONTACTS     an active contact exists
+    INVITE_PENDING       a pending invite either way
+    COOLDOWN             a cooldown (declined / expired / removed / unblocked / dismissed) hasn't ended
+    NO_SHARED_LANGUAGE   no language in common
+    INVITES_CLOSED       the target's `invites_from` excludes the viewer ("nobody"; "same_country" and another
+                         country). Seeing and inviting share it: people who can't be invited aren't suggested.
+Messaging needs only: not BLOCKED, the sender not suspended (SOCIAL_SUSPENDED), and an active contact
+(NOT_CONTACTS otherwise).
+
+The decisions are pure functions over loaded facts (`UserFacts`, `PairFacts`), so the matching job can check many
+pairs from one bulk load and the property tests can run without a database.
+"""
+from dataclasses import dataclass, field
+
+from social import BLOCKS, CONTACTS, COOLDOWNS, INVITES, pair_key
+from social.eligibility import check as eligibility_check
+from util.time_util import utcnow
+
+
+@dataclass(frozen=True)
+class Decision:
+    allowed: bool
+    reason: str | None = None
+
+    def __bool__(self):
+        return self.allowed
+
+
+ALLOWED = Decision(True)
+
+
+@dataclass(frozen=True)
+class UserFacts:
+    id: str
+    eligible: bool = False
+    suspended: bool = False
+    discoverable: bool = False
+    languages: frozenset = field(default_factory=frozenset)
+    country: str | None = None
+    invites_from: str = "matches"
+
+
+@dataclass(frozen=True)
+class PairFacts:
+    blocked: bool = False             # either direction
+    contact: bool = False             # an active contact
+    pending_invite: bool = False      # either direction
+    cooldown: bool = False            # an unexpired cooldown
+
+
+def _see(viewer, target, pair):
+    if viewer.id == target.id:
+        return Decision(False, "SELF")
+    if pair.blocked:
+        return Decision(False, "BLOCKED")
+    if not (viewer.eligible and target.eligible):
+        return Decision(False, "NOT_ELIGIBLE")
+    if not (viewer.discoverable and target.discoverable):
+        return Decision(False, "NOT_DISCOVERABLE")
+    if pair.contact:
+        return Decision(False, "ALREADY_CONTACTS")
+    if pair.pending_invite:
+        return Decision(False, "INVITE_PENDING")
+    if pair.cooldown:
+        return Decision(False, "COOLDOWN")
+    if not (viewer.languages & target.languages):
+        return Decision(False, "NO_SHARED_LANGUAGE")
+    if target.invites_from == "nobody" or (
+            target.invites_from == "same_country" and (not viewer.country or viewer.country != target.country)):
+        return Decision(False, "INVITES_CLOSED")
+    return ALLOWED
+
+
+def see_decision(viewer, target, pair):
+    return _see(viewer, target, pair)
+
+
+def invite_decision(sender, recipient, pair):
+    return _see(sender, recipient, pair)
+
+
+def message_decision(sender, other, pair):
+    if sender.id == other.id:
+        return Decision(False, "SELF")
+    if pair.blocked:
+        return Decision(False, "BLOCKED")
+    if sender.suspended:
+        return Decision(False, "SOCIAL_SUSPENDED")
+    if not pair.contact:
+        return Decision(False, "NOT_CONTACTS")
+    return ALLOWED
+
+
+# --- loading facts -----------------------------------------------------------------------------------------------------
+
+def load_user(db, user_id, now=None):
+    now = now or utcnow()
+    user = db.users.find_one({"_id": user_id}, {"date_of_birth": 1, "email_verified": 1, "create_date": 1,
+                                                "social_suspended_until": 1})
+    profile = db.profiles.find_one({"_id": user_id}, {"social": 1, "languages": 1, "country": 1}) or {}
+    if user is None:
+        return UserFacts(id=user_id)
+    values = db["values"].count_documents({"user_id": user_id, "archived_at": None})
+    verdict = eligibility_check(user, profile, values, now)
+    social = profile.get("social") or {}
+    return UserFacts(
+        id=user_id, eligible=verdict.eligible, suspended="SOCIAL_SUSPENDED" in verdict.codes,
+        discoverable=bool(social.get("discoverable")), languages=frozenset(profile.get("languages") or ()),
+        country=profile.get("country"), invites_from=social.get("invites_from") or "matches")
+
+
+def load_pair(db, a, b, now=None):
+    if a == b:
+        return PairFacts()
+    now = now or utcnow()
+    key = pair_key(a, b)
+    return PairFacts(
+        blocked=db[BLOCKS].count_documents({"$or": [{"blocker": a, "blocked": b}, {"blocker": b, "blocked": a}]},
+                                           limit=1) > 0,
+        contact=db[CONTACTS].count_documents({"pair_key": key, "active": True}, limit=1) > 0,
+        pending_invite=db[INVITES].count_documents({"pair_key": key, "status": "pending"}, limit=1) > 0,
+        cooldown=db[COOLDOWNS].count_documents({"pair_key": key, "until": {"$gt": now}}, limit=1) > 0,
+    )
+
+
+def blocked_either_way(db, a, b):
+    return db[BLOCKS].count_documents({"$or": [{"blocker": a, "blocked": b}, {"blocker": b, "blocked": a}]},
+                                      limit=1) > 0
+
+
+def can_see(db, viewer_id, target_id, now=None):
+    return see_decision(load_user(db, viewer_id, now), load_user(db, target_id, now),
+                        load_pair(db, viewer_id, target_id, now))
+
+
+def can_invite(db, sender_id, recipient_id, now=None):
+    return invite_decision(load_user(db, sender_id, now), load_user(db, recipient_id, now),
+                           load_pair(db, sender_id, recipient_id, now))
+
+
+def can_message(db, sender_id, other_id, now=None):
+    return message_decision(load_user(db, sender_id, now), load_user(db, other_id, now),
+                            load_pair(db, sender_id, other_id, now))

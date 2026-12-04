@@ -5,6 +5,7 @@
 .venv
 .git
 .pytest_cache
+.hypothesis
 .ruff_cache
 .coverage
 htmlcov
