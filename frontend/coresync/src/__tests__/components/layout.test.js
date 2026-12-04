@@ -266,17 +266,14 @@ describe('Settings', () => {
 
   test('saves edits and keeps the token', () => {
     auth.updateProfile.mockImplementation((id, token, update, ok) => ok({ ...update, token: undefined }));
-    renderSettings({ ...PROFILE, date_of_birth: null });   // with a date of birth the age range is derived (B-008)
+    renderSettings({ ...PROFILE, date_of_birth: null });
     userEvent.clear(screen.getByLabelText('Name'));
     userEvent.type(screen.getByLabelText('Name'), 'Ada K.');
     userEvent.click(screen.getByRole('tab', { name: 'Account' }));
     userEvent.click(screen.getByLabelText('Send me CoreSync news'));
-    userEvent.click(screen.getByText('Social & privacy'));
-    userEvent.selectOptions(screen.getByLabelText('Gender'), 'female');
-    userEvent.selectOptions(screen.getByLabelText('Age range'), '25-34');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(auth.updateProfile).toHaveBeenCalledWith('u1', 'jwt-token', expect.objectContaining({
-      name: 'Ada K.', subscribed_to_news: true, gender: 'female', age_range: '25-34',
+      name: 'Ada K.', subscribed_to_news: true,
     }), expect.any(Function), expect.any(Function));
     expect(screen.getByText('Profile updated.')).toBeInTheDocument();
   });

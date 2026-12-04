@@ -207,13 +207,7 @@ def test_action_update_missing_is_404(client, headers):
     assert client.patch("/users/u1/actions/none", headers=headers, json={"summary": "x"}).status_code == 404
 
 
-def test_blank_gender_and_age_are_stored_as_null(client, db, headers):
-    client.patch("/users/u1", headers=headers, json={"gender": "", "age_range": ""})
-    stored = db.users.find_one({"_id": "u1"})
-    assert stored["gender"] is None and stored["age_range"] is None
-
-
-@pytest.mark.parametrize("payload", [{"gender": "robot"}, {"age_range": "99+"}, {"email": "nope"}, {"name": ""}])
+@pytest.mark.parametrize("payload", [{"email": "nope"}, {"name": ""}])   # gender/age_range: ignored (I-05.21)
 def test_user_update_validation(client, headers, payload):
     assert client.patch("/users/u1", headers=headers, json=payload).status_code == 400
 

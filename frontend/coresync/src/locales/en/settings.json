@@ -59,25 +59,13 @@
     "news_help": "Only important updates, never spam."
   },
   "social": {
-    "gender": "Gender",
-    "gender_placeholder": "Select your gender",
-    "gender_options": {
-      "male": "Male",
-      "female": "Female",
-      "other": "Other",
-      "prefer_not_to_say": "Prefer not to say"
-    },
-    "gender_help": "Private. Only used to personalise your report.",
     "location": "Location",
     "location_placeholder": "Your location (city, country)…",
     "locate": "Locate me",
     "locate_label": "Use my current location",
     "location_help": "Helps you find like-minded people nearby. \"Locate me\" asks your browser for your position and looks up your city with OpenStreetMap.",
     "location_not_found": "We couldn't find your address.",
-    "location_unsupported": "Your browser can't share your location.",
-    "age_range": "Age range",
-    "age_range_placeholder": "Select an age range",
-    "age_range_from_dob": "Set from your date of birth."
+    "location_unsupported": "Your browser can't share your location."
   },
   "privacy": {
     "analytics": "Use my activity to improve CoreSync",

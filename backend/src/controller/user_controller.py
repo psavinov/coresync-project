@@ -2,7 +2,7 @@ import json
 from analytics import track
 from util import reminder_schedule
 from util.profiles import ensure_profile
-from util.age import MIN_APP_AGE, age_range_for, may_use_app
+from util.age import MIN_APP_AGE, may_use_app
 from datetime import datetime
 from pydantic import TypeAdapter
 from util.time_util import utcnow
@@ -37,8 +37,10 @@ from google.oauth2 import id_token
 bp = Blueprint("user", __name__)
 
 # Fields a client may provide at signup; everything else is server-controlled (BE-15).
-SIGNUP_FIELDS = ("name", "email", "password", "date_of_birth", "gender", "age_range",
+SIGNUP_FIELDS = ("name", "email", "password", "date_of_birth",
                  "location", "agreed_with_terms", "subscribed_to_news", "language", "theme")
+# I-05.21 (data minimisation, plans/05 §5.3/§5.7): no longer collected. Old clients may still send them: ignored.
+RETIRED_FIELDS = ("gender", "age_range")
 EMAIL_TAKEN = "User with this email already exists, please login instead."
 DISPOSABLE_EMAIL = "Please use a permanent email address; throwaway addresses can't receive account emails."   # I-13.09
 DOB = TypeAdapter(datetime)
@@ -87,7 +89,6 @@ def create_user():
         return error(400, "Please enter your date of birth.", code="DOB_REQUIRED")
     if not may_use_app(dob, utcnow().date()):
         return error(400, AGE_RESTRICTED, code="AGE_RESTRICTED", params={"min_age": MIN_APP_AGE})
-    user_json["age_range"] = age_range_for(dob, utcnow().date())   # B-008: follows from the date of birth
 
     # The source is decided by how the user authenticates, never by the client (BE-15).
     if google_user is None:
@@ -120,7 +121,8 @@ def create_user():
 @returns_json
 @token_required
 def update_user(user_id):
-    update = UserUpdate(**json_body()).to_update_bson()
+    payload = {k: v for k, v in json_body().items() if k not in RETIRED_FIELDS}   # I-05.21
+    update = UserUpdate(**payload).to_update_bson()
     previous_news = (g.current_user or {}).get("subscribed_to_news")
 
     new_email = None
@@ -138,9 +140,6 @@ def update_user(user_id):
             if problem:
                 return problem
             new_email = email
-
-    if update.get("date_of_birth"):
-        update["age_range"] = age_range_for(update["date_of_birth"], utcnow().date())   # B-008
 
     updated_user = get_db().users.find_one_and_update(
         {"_id": user_id}, {"$set": update},

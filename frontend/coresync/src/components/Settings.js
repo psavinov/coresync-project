@@ -9,7 +9,7 @@ import Alert from 'react-bootstrap/Alert';
 import Spinner from 'react-bootstrap/Spinner';
 import { useState } from 'react';
 import clone from 'lodash/clone';
-import { ageRangeFor, toApiDate, toDate } from '../util/dates';
+import { toApiDate, toDate } from '../util/dates';
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import DateField from './common/DateField';
 import Form from 'react-bootstrap/Form';
@@ -27,7 +27,8 @@ import { SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
 import { useTheme } from '../theme/ThemeContext';
 
 // Only these fields are sent on save (FE-11); token, _id, source, dates are server-owned.
-export const EDITABLE_FIELDS = ['name', 'email', 'date_of_birth', 'subscribed_to_news', 'gender', 'age_range', 'location'];
+// I-05.21: gender and age range are no longer collected.
+export const EDITABLE_FIELDS = ['name', 'email', 'date_of_birth', 'subscribed_to_news', 'location'];
 
 export function placeFromAddress(address = {}) {
   const place = address.city || address.town || address.village || address.municipality || address.county || address.state;
@@ -212,8 +213,6 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
                           onChange={(date) => setUpdatedProfile({
                             ...updatedProfile,
                             date_of_birth: date ? toApiDate(date) : null,
-                            // B-008: the age range follows from the date (kept as chosen when the date is cleared)
-                            ...(date ? { age_range: ageRangeFor(date) } : {}),
                           })} />
                         <Form.Text className="fw-light helper-text" id="dobHelpBlock" muted>
                           {t('general.dob_help')}
@@ -222,23 +221,6 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
 
                   </Tab>
                   <Tab className="text-justify" eventKey="social" title={t('tabs.social')}>
-                    <Form.Group className="mb-3" controlId="genderSelector">
-                      <Form.Label>{t('social.gender')}</Form.Label>
-                      <Form.Select value={updatedProfile.gender || ""} onChange={(event) => setUpdatedProfile({
-                            ...updatedProfile,
-                            gender: event.target.value
-                          })}
-                      >
-                        <option value="">{t('social.gender_placeholder')}</option>
-                        <option value="male">{t('social.gender_options.male')}</option>
-                        <option value="female">{t('social.gender_options.female')}</option>
-                        <option value="other">{t('social.gender_options.other')}</option>
-                        <option value="preferNotToSay">{t('social.gender_options.prefer_not_to_say')}</option>
-                      </Form.Select>
-                      <Form.Text className="fw-light helper-text" id="genderHelpBlock" muted>
-                          {t('social.gender_help')}
-                      </Form.Text>
-                    </Form.Group>
                     <InputGroup className="mb-3">
                         <Form.Control
                           placeholder={t('social.location_placeholder')}
@@ -260,26 +242,6 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
                           {t('social.location_help')}
                       </Form.Text>
                     </InputGroup>
-                      <Form.Group controlId="ageRangeSelect">
-                        <Form.Label>{t('social.age_range')}</Form.Label>
-                        <Form.Select value={updatedProfile.age_range || ""} disabled={Boolean(updatedProfile.date_of_birth)}
-                          aria-describedby={updatedProfile.date_of_birth ? "ageRangeHelpBlock" : undefined} onChange={(event) => setUpdatedProfile({
-                            ...updatedProfile,
-                            age_range: event.target.value
-                          })}>
-                          <option value="">{t('social.age_range_placeholder')}</option>
-                          <option value="0-17">0-17</option>
-                          <option value="18-24">18-24</option>
-                          <option value="25-34">25-34</option>
-                          <option value="35-44">35-44</option>
-                          <option value="45-54">45-54</option>
-                          <option value="55-64">55-64</option>
-                          <option value="65+">65+</option>
-                        </Form.Select>
-                        {updatedProfile.date_of_birth && (
-                          <Form.Text className="fw-light helper-text" id="ageRangeHelpBlock" muted>{t('social.age_range_from_dob')}</Form.Text>
-                        )}
-                      </Form.Group>
                     <div className="mt-4"><PrivacySettings /></div>
                   </Tab>
                   <Tab eventKey="account" title={t('tabs.account')} mountOnEnter>
