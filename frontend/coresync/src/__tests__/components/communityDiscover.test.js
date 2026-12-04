@@ -162,7 +162,10 @@ describe('helpers and texts', () => {
   });
 
   test('every preset has text in en, ru and es, and the catalogues have the same Community keys', () => {
-    const keys = (obj, prefix = '') => Object.entries(obj).flatMap(([k, v]) => (typeof v === 'object' ? keys(v, `${prefix}${k}.`) : [`${prefix}${k}`])).sort();
+    // Plural forms differ by language (ru: one/few/many/other, es: one/many/other): compare base keys.
+    const base = (key) => key.replace(/_(zero|one|two|few|many|other)$/, '');
+    const keys = (obj, prefix = '') => [...new Set(Object.entries(obj).flatMap(([k, v]) => (
+      typeof v === 'object' ? keys(v, `${prefix}${k}.`) : [`${prefix}${base(k)}`])))].sort();
     for (const catalogue of [en, ru, es]) {
       expect(Object.keys(catalogue.community.invite_presets).sort()).toEqual([...INVITE_PRESETS].sort());
       expect(keys(catalogue.community)).toEqual(keys(en.community));

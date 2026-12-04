@@ -142,7 +142,8 @@
       "social_banned": "Tras una revisión de moderación, se han desactivado tus funciones de comunidad.",
       "social_restored": "Tus funciones de comunidad vuelven a estar disponibles.",
       "invite_received": "Alguien de la comunidad te ha enviado una invitación",
-      "invite_accepted": "Han aceptado tu invitación: ya podéis ver vuestros perfiles y chatear"
+      "invite_accepted": "Han aceptado tu invitación: ya podéis ver vuestros perfiles y chatear",
+      "message_received": "{{name}} te ha enviado un mensaje"
     }
   },
   "footer": {
@@ -340,7 +341,8 @@
     "sections": "Secciones de la comunidad",
     "section": {
       "discover": "Descubrir",
-      "invites": "Invitaciones"
+      "invites": "Invitaciones",
+      "contacts": "Contactos"
     },
     "invites": {
       "title": "Invitaciones",
@@ -369,6 +371,84 @@
       "withdraw": "Retirar",
       "withdraw_label": "Retirar la invitación a {{alias}}",
       "withdrawn": "Invitación a {{alias}} retirada."
+    },
+    "badge": {
+      "invites_one": "{{count}} invitación nueva",
+      "invites_many": "{{count}} invitaciones nuevas",
+      "invites_other": "{{count}} invitaciones nuevas",
+      "messages_one": "{{count}} mensaje sin leer",
+      "messages_many": "{{count}} mensajes sin leer",
+      "messages_other": "{{count}} mensajes sin leer",
+      "total_one": "{{count}} novedad en Comunidad",
+      "total_many": "{{count}} novedades en Comunidad",
+      "total_other": "{{count}} novedades en Comunidad"
+    },
+    "contacts": {
+      "title": "Contactos",
+      "loading": "Cargando contactos…",
+      "error": "No se pudieron cargar tus contactos.",
+      "empty": "Aún no tienes contactos. Cuando tú y otra persona aceptéis una invitación, aparecerá aquí y podréis chatear.",
+      "no_messages": "Aún no hay mensajes: saluda.",
+      "actions_label": "Más acciones para {{name}}",
+      "remove": "Eliminar contacto",
+      "remove_title": "¿Eliminar a {{name}}?",
+      "remove_confirm": "El chat se cierra para los dos y su historial se oculta. No se le avisará y no se os volverá a emparejar durante 90 días.",
+      "removed": "{{name}} se ha eliminado de tus contactos.",
+      "block_confirm": "El chat se cierra para los dos. No podrá encontrarte ni contactarte, y no se le avisará.",
+      "gone": "Este contacto ya no está disponible.",
+      "unread_one": "{{count}} mensaje sin leer",
+      "unread_many": "{{count}} mensajes sin leer",
+      "unread_other": "{{count}} mensajes sin leer"
+    },
+    "report": {
+      "action": "Denunciar",
+      "title": "Denunciar a {{name}}",
+      "intro": "Las denuncias llegan a nuestros moderadores. {{name}} no sabrá quién le denunció.",
+      "reason_legend": "¿Qué ocurre?",
+      "reason_required": "Elige un motivo.",
+      "note_label": "¿Algo más que debamos saber? (opcional)",
+      "also_block": "Bloquear también a {{name}}",
+      "send": "Enviar denuncia",
+      "done": "Gracias: nuestros moderadores revisarán tu denuncia.",
+      "done_blocked": "Gracias: nuestros moderadores revisarán tu denuncia. {{name}} está bloqueado/a.",
+      "reasons": {
+        "harassment": "Acoso o intimidación",
+        "spam": "Spam o publicidad",
+        "scam": "Estafa o petición de dinero",
+        "hate": "Discurso de odio",
+        "sexual": "Contenido sexual o no deseado",
+        "impersonation": "Se hace pasar por otra persona",
+        "underage": "Parece menor de 18 años",
+        "other": "Otro motivo"
+      }
+    },
+    "chat": {
+      "loading": "Cargando la conversación…",
+      "gone": "Esta conversación ya no está disponible.",
+      "back": "‹ Volver a contactos",
+      "error": "No se pudo cargar la conversación.",
+      "history": "Conversación con {{name}}",
+      "older": "Mostrar mensajes anteriores",
+      "new_marker": "Mensajes nuevos",
+      "you_said": "Tú:",
+      "they_said": "{{name}}:",
+      "seen": "Visto",
+      "sent": "Enviado",
+      "composer_label": "Mensaje para {{name}}",
+      "placeholder": "Escribe un mensaje…",
+      "composer_help": "Intro para enviar, Mayús+Intro para una nueva línea.",
+      "send": "Enviar",
+      "too_long": "El mensaje no puede superar {{max}} caracteres.",
+      "warning_title": "¿Compartir datos de contacto?",
+      "warning_body": "Este mensaje contiene un enlace, un correo o un número de teléfono. Compártelos solo con personas de confianza.",
+      "send_anyway": "Enviar de todos modos",
+      "blocked_words": "Mantén un tono amable: este mensaje contiene palabras que no permitimos.",
+      "blocked_spam": "Este mensaje ya se envió a muchas personas. Prueba a escribir algo personal.",
+      "suspended": "Las funciones de comunidad están en pausa para tu cuenta, así que ahora no puedes enviar mensajes.",
+      "new_message": "Mensaje nuevo de {{name}}: {{body}}",
+      "new_messages_one": "{{count}} mensaje nuevo de {{name}}. Último: {{body}}",
+      "new_messages_many": "{{count}} mensajes nuevos de {{name}}. Último: {{body}}",
+      "new_messages_other": "{{count}} mensajes nuevos de {{name}}. Último: {{body}}"
     }
   }
 }

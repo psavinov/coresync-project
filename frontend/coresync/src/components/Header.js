@@ -18,6 +18,8 @@ import ThemeSwitcher from '../theme/ThemeSwitcher';
 import LanguageSelector from './LanguageSelector';
 import styles from './Header.module.css';
 import { HEADER_NAV, useVisibleNav } from './shell/navItems';
+import { useSocialBadge } from '../context/useSocialBadge';
+import CountBadge from './community/CountBadge';
 import { routeKey } from '../routes/routeTitles';
 
 // I-14.12: the feedback widget, loaded when first opened.
@@ -28,12 +30,16 @@ function AppNavItems({ onNavigate }) {
   const { pathname } = useLocation();
   const { t } = useTranslation();
   const items = useVisibleNav(HEADER_NAV);
+  const badge = useSocialBadge();
   return items.map((item) => {
     const active = item.match(pathname);
+    const count = item.key === 'community' ? badge.total : 0;
     return (
       <li key={item.key}>
         <Link to={item.to} className={`lnk nav-link ${active ? "active" : ""}`} aria-current={active ? "page" : undefined}
-          onClick={onNavigate}>{t(item.labelKey)}</Link>
+          onClick={onNavigate}>{t(item.labelKey)}
+          <CountBadge count={count} label={t('community.badge.total', { count })} className="ms-1" />
+        </Link>
       </li>
     );
   });

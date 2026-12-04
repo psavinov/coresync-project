@@ -102,3 +102,70 @@ def test_chat_is_a_paid_feature(client, chat):
     res = post(client, cid, "hi")
     assert res.status_code == 403 and res.get_json()["code"] == "FEATURE_NOT_AVAILABLE"
     assert client.get(f"/social/conversations/{cid}/messages", headers=auth("me")).status_code == 200
+
+
+def test_badge_counts_invites_and_unread_messages_with_etag(client, app, chat):
+    db, cid, _ = chat
+    empty = client.get("/social/badge", headers=auth("me"))
+    assert empty.get_json() == {"invites": 0, "messages": 0, "total": 0}
+    post(client, cid, "first", who="them")
+    post(client, cid, "second", who="them")
+    res = client.get("/social/badge", headers=auth("me"))
+    assert res.get_json() == {"invites": 0, "messages": 2, "total": 2}
+    assert client.get("/social/badge", headers={**auth("me"), "If-None-Match": res.headers["ETag"]}).status_code == 304
+    client.post(f"/social/conversations/{cid}/read", headers=auth("me"))
+    assert client.get("/social/badge", headers=auth("me")).get_json()["messages"] == 0
+    assert client.get("/social/badge").status_code == 401
+
+
+def test_message_received_notifies_once_per_unread_batch(client, chat):
+    db, cid, _ = chat
+    notes = lambda: list(db.notifications.find({"user_id": "me", "type": "message.received"}))  # noqa: E731
+    post(client, cid, "one", who="them")
+    post(client, cid, "two", who="them")
+    assert len(notes()) == 1
+    note = notes()[0]
+    assert note["i18n"] == {"code": "MESSAGE_RECEIVED", "params": {"name": note["i18n"]["params"]["name"]}}
+    assert note["i18n"]["params"]["name"] and note["data"] == {"conversation_id": cid}
+    client.post(f"/social/conversations/{cid}/read", headers=auth("me"))
+    post(client, cid, "three", who="them")
+    assert len(notes()) == 2
+    assert not list(db.notifications.find({"user_id": "them", "type": "message.received"}))
+
+
+def test_live_chat_events_reach_both_users_across_processes(client, app, chat):
+    """I-06.26: the API process publishes, an events process on the same Redis receives within a second."""
+    import time
+
+    import fakeredis
+
+    from util.pubsub import RedisPubSub, set_pubsub
+
+    db, cid, _ = chat
+    server = fakeredis.FakeServer()
+    api_bus = RedisPubSub(fakeredis.FakeRedis(server=server))            # this API process
+    events_bus = RedisPubSub(fakeredis.FakeRedis(server=server))         # the events process
+    sub = events_bus.subscribe("user:*")
+    set_pubsub(app, api_bus)
+    try:
+        sent_at = time.time()
+        mid = post(client, cid, "Live?").get_json()["id"]
+        got = {}
+        while len(got) < 2 and time.time() - sent_at < 1.0:
+            msg = sub.get(timeout=0.2)
+            if msg and msg["data"]["event"] == "chat.message":
+                got[msg["channel"]] = msg["data"]["data"]
+        assert time.time() - sent_at < 1.0
+        assert got == {"user:them": {"conversation_id": cid, "id": mid}, "user:me": {"conversation_id": cid, "id": mid}}
+        assert all("body" not in d for d in got.values())                 # text never goes over pub/sub
+
+        client.post(f"/social/conversations/{cid}/read", headers=auth("them"))
+        msg = sub.get(timeout=1.0)
+        while msg and msg["data"]["event"] != "chat.read":
+            msg = sub.get(timeout=1.0)
+        assert msg["channel"] == "user:me" and msg["data"]["data"] == {"conversation_id": cid}
+        client.post(f"/social/conversations/{cid}/read", headers=auth("them"))   # nothing new read: no event
+        assert sub.get(timeout=0.2) is None
+    finally:
+        sub.close()
+        set_pubsub(app, None)

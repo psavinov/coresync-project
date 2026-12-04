@@ -137,7 +137,8 @@
       "social_banned": "Your community features have been turned off after a moderator review.",
       "social_restored": "Your community features are available again.",
       "invite_received": "Someone from the community sent you an invite",
-      "invite_accepted": "Your invite was accepted: you can now see each other's profiles and chat"
+      "invite_accepted": "Your invite was accepted: you can now see each other's profiles and chat",
+      "message_received": "{{name}} sent you a message"
     }
   },
   "footer": {
@@ -335,7 +336,8 @@
     "sections": "Community sections",
     "section": {
       "discover": "Discover",
-      "invites": "Invites"
+      "invites": "Invites",
+      "contacts": "Contacts"
     },
     "invites": {
       "title": "Invites",
@@ -364,6 +366,79 @@
       "withdraw": "Withdraw",
       "withdraw_label": "Withdraw the invite to {{alias}}",
       "withdrawn": "Invite to {{alias}} withdrawn."
+    },
+    "badge": {
+      "invites_one": "{{count}} new invite",
+      "invites_other": "{{count}} new invites",
+      "messages_one": "{{count}} unread message",
+      "messages_other": "{{count}} unread messages",
+      "total_one": "{{count}} new in Community",
+      "total_other": "{{count}} new in Community"
+    },
+    "contacts": {
+      "title": "Contacts",
+      "loading": "Loading contacts…",
+      "error": "Couldn't load your contacts.",
+      "empty": "No contacts yet. When you and someone accept an invite, they appear here and you can chat.",
+      "no_messages": "No messages yet: say hello.",
+      "actions_label": "More actions for {{name}}",
+      "remove": "Remove contact",
+      "remove_title": "Remove {{name}}?",
+      "remove_confirm": "The chat closes for both of you and its history is hidden. They won't be told, and you won't be matched again for 90 days.",
+      "removed": "{{name}} was removed from your contacts.",
+      "block_confirm": "The chat closes for both of you. They won't be able to find or contact you, and they won't be told.",
+      "gone": "This contact is no longer available.",
+      "unread_one": "{{count}} unread message",
+      "unread_other": "{{count}} unread messages"
+    },
+    "report": {
+      "action": "Report",
+      "title": "Report {{name}}",
+      "intro": "Reports go to our moderators. {{name}} won't be told who reported them.",
+      "reason_legend": "What's wrong?",
+      "reason_required": "Choose a reason.",
+      "note_label": "Anything else we should know? (optional)",
+      "also_block": "Also block {{name}}",
+      "send": "Send report",
+      "done": "Thanks: our moderators will review your report.",
+      "done_blocked": "Thanks: our moderators will review your report. {{name}} is blocked.",
+      "reasons": {
+        "harassment": "Harassment or bullying",
+        "spam": "Spam or advertising",
+        "scam": "Scam or asking for money",
+        "hate": "Hate speech",
+        "sexual": "Sexual or unwanted content",
+        "impersonation": "Pretending to be someone else",
+        "underage": "Seems to be under 18",
+        "other": "Something else"
+      }
+    },
+    "chat": {
+      "loading": "Loading the conversation…",
+      "gone": "This conversation is no longer available.",
+      "back": "‹ Back to contacts",
+      "error": "Couldn't load the conversation.",
+      "history": "Conversation with {{name}}",
+      "older": "Show earlier messages",
+      "new_marker": "New messages",
+      "you_said": "You:",
+      "they_said": "{{name}}:",
+      "seen": "Seen",
+      "sent": "Sent",
+      "composer_label": "Message to {{name}}",
+      "placeholder": "Write a message…",
+      "composer_help": "Enter to send, Shift+Enter for a new line.",
+      "send": "Send",
+      "too_long": "Keep the message to {{max}} characters.",
+      "warning_title": "Share contact details?",
+      "warning_body": "This message contains a link, email address or phone number. Only share them with people you trust.",
+      "send_anyway": "Send anyway",
+      "blocked_words": "Please keep it friendly: this message contains words we don't allow.",
+      "blocked_spam": "This message was already sent to many people. Try writing something personal.",
+      "suspended": "Community features are paused for your account, so you can't send messages right now.",
+      "new_message": "New message from {{name}}: {{body}}",
+      "new_messages_one": "{{count}} new message from {{name}}. Latest: {{body}}",
+      "new_messages_other": "{{count}} new messages from {{name}}. Latest: {{body}}"
     }
   }
 }

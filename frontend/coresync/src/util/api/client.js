@@ -81,7 +81,12 @@ async function parseBody(response) {
   }
 }
 
-export async function request(method, path, { token, body, authorization, blob = false } = {}) {
+/**
+ * `etag` (I-06.17/22): a conditional GET for polling. Sends `If-None-Match` and resolves to
+ * `{ notModified: true, etag }` on 304, else `{ notModified: false, etag, data }`.
+ */
+export async function request(method, path, { token, body, authorization, blob = false, etag } = {}) {
+  const conditional = etag !== undefined;
   const headers = { Accept: 'application/json', 'X-CoreSync-Client': 'web' };
   // I-01.06: the server can answer in the active language (emails, catalogue, messages).
   headers['Accept-Language'] = activeLanguage();
@@ -89,6 +94,7 @@ export async function request(method, path, { token, body, authorization, blob =
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (authorization) headers.Authorization = authorization;
   else if (token) headers.Authorization = `Bearer ${token}`;
+  if (conditional && etag) headers['If-None-Match'] = etag;
 
   let response;
   try {
@@ -97,6 +103,7 @@ export async function request(method, path, { token, body, authorization, blob =
       headers,
       credentials: 'include',
       body: body === undefined ? undefined : JSON.stringify(body),
+      ...(conditional ? { cache: 'no-store' } : {}),
     });
   } catch (cause) {
     throw new ApiError(networkErrorMessage(), { status: 0 });
@@ -107,6 +114,8 @@ export async function request(method, path, { token, body, authorization, blob =
     const match = /filename="?([^";]+)"?/.exec(response.headers?.get?.('Content-Disposition') || '');
     return { blob: await response.blob(), filename: match ? match[1] : 'download' };
   }
+  const responseTag = conditional ? (response.headers?.get?.('ETag') || etag || null) : null;
+  if (conditional && response.status === 304) return { notModified: true, etag: responseTag };
   const data = await parseBody(response);
   if (!response.ok || (data && typeof data === 'object' && !Array.isArray(data) && data.error)) {
     const status = response.status || 0;
@@ -125,7 +134,7 @@ export async function request(method, path, { token, body, authorization, blob =
       status, error: data?.error || null, body: data, requestId, code: data?.code || null, fields: fieldErrors(data),
     });
   }
-  return data;
+  return conditional ? { notModified: false, etag: responseTag, data } : data;
 }
 
 /** Bridge to the callback style used across the app. */

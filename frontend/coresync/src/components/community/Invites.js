@@ -5,6 +5,7 @@ import Avatar from '../common/Avatar';
 import UpgradePrompt from '../common/UpgradePrompt';
 import { useConfirm, useToast } from '../feedback/FeedbackProvider';
 import { useAuth } from '../../context/AuthContext';
+import { refreshSocialBadge } from '../../context/useSocialBadge';
 import { blockPersonAPICall, getInvitesAPICall, respondInviteAPICall } from '../../util/api/social.api';
 import { CardDetails } from './Discover';
 
@@ -40,6 +41,7 @@ export default function Invites() {
   const update = (which, id, change, message) => {
     setLists((current) => ({ ...current, [which]: change(current[which] || [], id) }));
     if (message) setAnnouncement(message);
+    refreshSocialBadge();
   };
 
   const onKeyDown = (event) => {

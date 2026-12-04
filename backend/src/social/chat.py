@@ -8,6 +8,9 @@
                                                        of an open chat; also ETag / 304)
     POST /social/conversations/<id>/messages {body, confirm?}   send (≤ 2000 characters)
     POST /social/conversations/<id>/read                mark everything from the other person read
+    GET  /social/badge                                 {invites, messages, total}: pending received invites and
+                                                       unread messages, for the header badge (I-06.17; ETag / 304,
+                                                       polled every 60 s)
 
 Message ids are ULIDs, so they sort by time and serve as cursors. A message is `{id, mine, body, created_at,
 read}`: `read` (for your own) says the other person has read it. Bodies are plain text, stored and returned as
@@ -21,9 +24,19 @@ still read and mark read), at most 20 messages a minute, and the content filter:
 CONTENT_BLOCKED; in the sender's first 3 messages of a conversation, links / emails / phone numbers → 422
 CONTENT_WARNING with `findings` unless the client resends with `confirm: true`; the same text to 5 people in a day
 → 422 CONTENT_BLOCKED SPAM.
+
+The recipient gets one `message.received` inbox notice (I-06.17) when a conversation goes from nothing unread to
+something unread, not one per message: the inbox, push and the e-mail digest then say "X sent you a message" once
+until they read it.
+
+Live delivery (I-06.26, plans/06 §6.5 v2): after a send, both participants' SSE streams get a `chat.message`
+control event `{conversation_id, id}`, and after a read the other person gets `chat.read` `{conversation_id}`. The
+events carry no message text: an open chat answers them by fetching `?after=` at once, so REST stays the source of
+truth and polling remains the fallback. Redis pub/sub (I-08.07) carries them across API processes.
 """
 import hashlib
 import json
+import logging
 import re
 from typing import Annotated
 
@@ -34,7 +47,8 @@ from db.connection import get_db
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from rbac.decorators import Denied, require_enabled
-from social import CONVERSATIONS, MESSAGES
+from notifications.service import notify, publish_control
+from social import CONVERSATIONS, INVITES, MESSAGES
 from social.content_filter import FIRST_MESSAGES, check_text, record_sent, spam_check
 from social.models import MESSAGE_MAX, Message
 from social.rules import can_message
@@ -44,6 +58,7 @@ from util.time_util import iso_utc, utcnow
 from util.ulid import new_ulid
 
 bp = Blueprint("social_chat", __name__)
+log = logging.getLogger(__name__)
 PAGE = 30
 PREVIEW = 120
 CURSOR = r"^[0-9A-HJKMNP-TV-Z]{26}$"
@@ -53,6 +68,15 @@ class MessageIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     body: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=MESSAGE_MAX)]
     confirm: bool = False
+
+
+def unread_messages(db, me):
+    """Unread messages from the other person across `me`'s open conversations."""
+    open_ids = [c["_id"] for c in db[CONVERSATIONS].find({"participants": me, "closed": {"$ne": True}}, {"_id": 1})]
+    if not open_ids:
+        return 0
+    return db[MESSAGES].count_documents({"conversation_id": {"$in": open_ids}, "sender": {"$ne": me},
+                                         f"read_by.{me}": {"$exists": False}, "deleted_at": None})
 
 
 def _open_conversation(db, conversation_id, me):
@@ -165,13 +189,40 @@ def send_message(conversation_id):
         return error(422, "Check before sending: this shares contact details.", code="CONTENT_WARNING",
                      findings=list(verdict.reasons))
     now = utcnow()
+    had_unread = db[MESSAGES].count_documents({"conversation_id": conversation["_id"], "sender": me,
+                                               f"read_by.{other}": {"$exists": False}, "deleted_at": None}, limit=1)
     doc = Message(_id=new_ulid(), conversation_id=conversation["_id"], sender=me, body=body.body, created_at=now,
                   read_by={me: now}).to_bson()
     db[MESSAGES].insert_one(doc)
     db[CONVERSATIONS].update_one({"_id": conversation["_id"]}, {"$set": {
         "last_message_at": now, "last_message_preview": body.body[:PREVIEW]}})
     record_sent(db, me, body.body, other, now)
+    if not had_unread:
+        _notify_message(db, me, other, conversation["_id"], doc["_id"])
+    for user in (other, me):                                  # me: my other tabs and devices
+        publish_control(user, "chat.message", {"conversation_id": conversation["_id"], "id": doc["_id"]})
     return json.dumps(_message_out(doc, me, other)), 201
+
+
+def _notify_message(db, sender, recipient, conversation_id, message_id):
+    """Names the sender: they are a contact, so their name is already revealed. Never breaks the send."""
+    try:
+        profile = db.profiles.find_one({"_id": sender}, {"display_name": 1, "handle": 1}) or {}
+        notify(recipient, "message.received", "MESSAGE_RECEIVED",
+               {"name": profile.get("display_name") or profile.get("handle") or ""},
+               data={"conversation_id": conversation_id}, dedupe_key=f"message:{message_id}", db=db)
+    except Exception:
+        log.exception("message.received notification failed")
+
+
+@bp.route("/social/badge", methods=["GET"])
+@returns_json
+@token_required
+def badge():
+    db, me = get_db(), g.current_user["_id"]
+    invites = db[INVITES].count_documents({"to_user": me, "status": "pending", "expires_at": {"$gt": utcnow()}})
+    messages = unread_messages(db, me)
+    return _with_etag({"invites": invites, "messages": messages, "total": invites + messages})
 
 
 @bp.route("/social/conversations/<conversation_id>/read", methods=["POST"])
@@ -182,6 +233,8 @@ def mark_read(conversation_id):
     conversation = _open_conversation(db, conversation_id, me)
     if conversation is None:
         return error(404, "Conversation not found.", code="NOT_FOUND")
-    db[MESSAGES].update_many({"conversation_id": conversation["_id"], "sender": {"$ne": me},
-                              f"read_by.{me}": {"$exists": False}}, {"$set": {f"read_by.{me}": utcnow()}})
+    done = db[MESSAGES].update_many({"conversation_id": conversation["_id"], "sender": {"$ne": me},
+                                     f"read_by.{me}": {"$exists": False}}, {"$set": {f"read_by.{me}": utcnow()}})
+    if done.modified_count:
+        publish_control(_other(conversation, me), "chat.read", {"conversation_id": conversation["_id"]})
     return "", 204

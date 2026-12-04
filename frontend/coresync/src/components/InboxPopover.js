@@ -7,15 +7,25 @@ import { activeLanguage } from '../i18n';
 import styles from './Header.module.css';
 
 const GROUPS = ['today', 'earlier'];
-const ICON = { 'reminder.due': 'bell', 'report.ready': 'report', 'security.alert': 'warning', 'system.notice': 'info' };
+const ICON = {
+  'reminder.due': 'bell', 'report.ready': 'report', 'security.alert': 'warning', 'system.notice': 'info',
+  'invite.received': 'category-community', 'invite.accepted': 'category-community', 'message.received': 'email',
+};
 
-/** Where a notification leads (I-08.15): reminders → Today, reports → Report, security → Settings › Security. */
+/**
+ * Where a notification leads (I-08.15): reminders → Today, reports → Report, security → Settings › Security;
+ * community invites → Invites / Contacts, a message → its chat (I-06.17).
+ */
 export function linkFor(notification) {
   switch (notification.type) {
     case 'reminder.due': return '/app';
     case 'report.ready': return '/app/report';
     case 'security.alert': return '/settings/security';
     case 'system.notice': return '/settings';
+    case 'invite.received': return '/app/community/invites';
+    case 'invite.accepted': return '/app/community/contacts';
+    case 'message.received': return notification.data?.conversation_id
+      ? `/app/community/chat/${encodeURIComponent(notification.data.conversation_id)}` : '/app/community/contacts';
     default: return '/app';
   }
 }
