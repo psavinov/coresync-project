@@ -1,4 +1,5 @@
-"""Send an invite (I-06.11, plans/06 §6.1 #3, §6.4): `POST /social/invites {candidate_ref, preset_id?, message?}`.
+"""Invites (plans/06 §6.1 #3–6, §6.4). Sending (I-06.11): `POST /social/invites {candidate_ref, preset_id?, message?}`;
+boxes, accept, decline and withdraw (I-06.12) are further down.
 
 The sender picks a localized preset (`PRESETS`; texts live in the SPA, `common.community.invite_presets.<id>`)
 and/or writes up to 200 characters. Checks, in order (the quota is only spent on an invite that is actually sent):
@@ -17,26 +18,30 @@ leaves both Discover lists, and the recipient gets an `invite.received` inbox no
 Aliases are frozen on the invite: `alias_from` is how the recipient sees the sender, `alias_to` how the sender saw
 the recipient, so both boxes keep showing the names each side knew.
 """
+import datetime as dt
 import json
 import uuid
 from typing import Annotated, Optional
 
-from flask import Blueprint, g
+from flask import Blueprint, g, request
 from pydantic import BaseModel, ConfigDict, StringConstraints, model_validator
 from pymongo.errors import DuplicateKeyError
 
 from db.connection import get_db
+from db.serializers import anonymous_card, contact_view
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from notifications.service import notify
 from rbac.decorators import Denied, check_limit, requires_feature
-from social import INVITES, MATCH_CANDIDATES, refs
-from social.aliases import alias_key
+from social import CONTACTS, CONVERSATIONS, COOLDOWNS, INVITES, MATCH_CANDIDATES, discover, pair_key, refs
+from social.aliases import alias_key, discoverable_city_counts, render_alias
 from social.content_filter import check_text, record_sent, spam_check
 from social.discover import _gate
+from social.eligibility import social_eligibility
 from social.matching import purge_pair
-from social.models import INVITE_MESSAGE_MAX, Invite
+from social.models import INVITE_MESSAGE_MAX, Contact, Conversation, Cooldown, Invite
 from social.rules import can_invite
+from suggestions.repository import resolve_lang
 from util.http import error, json_body
 from util.rate_limit import rate_limit
 from util.time_util import iso_utc, utcnow
@@ -118,3 +123,167 @@ def create_invite():
     if doc is None:
         return error(409, "There is already a pending invite between you.", code="INVITE_PENDING")
     return json.dumps({"id": doc["_id"], "status": doc["status"], "expires_at": iso_utc(doc["expires_at"])}), 201
+
+
+# --- boxes and responses (I-06.12) -------------------------------------------------------------------------------------
+#
+#   GET  /social/invites?box=received|sent
+#   POST /social/invites/<id>/accept     the recipient: contact + conversation, both profiles revealed
+#   POST /social/invites/<id>/decline    the recipient: silent; a 90-day cooldown for the pair
+#   POST /social/invites/<id>/withdraw   the sender: the pair is free again (no cooldown)
+#
+# Reveal rule: before acceptance the recipient sees the sender's anonymous card (`anonymous_card`, alias_from) with a
+# `user` ref for Block / Report, and the sender sees only the alias they invited (alias_to). Names, handles and
+# avatars (`contact_view`) appear only in the accept response and for accepted invites in the sent box.
+# Declining is silent: the sender's box shows "no_response" for pending, declined and blocked invites alike, and
+# "expired" once `expires_at` passes; withdrawn invites leave the box. Someone else's invite id answers 404.
+
+BOX_LIMIT = 50
+SENT_DAYS = 30
+
+
+def _invite_out(doc):
+    out = {"id": doc["_id"], "preset_id": doc.get("preset_id"), "message": doc.get("message"),
+           "created_at": iso_utc(doc["created_at"]), "expires_at": iso_utc(doc["expires_at"])}
+    return {key: value for key, value in out.items() if value is not None}
+
+
+def _sent_status(doc, now):
+    if doc["status"] in ("accepted", "expired"):
+        return doc["status"]
+    return "expired" if doc["expires_at"] <= now else "no_response"
+
+
+def _contact_of(db, pair):
+    return db[CONTACTS].find_one({"pair_key": pair, "active": True}, {"_id": 1})
+
+
+@bp.route("/social/invites", methods=["GET"])
+@returns_json
+@token_required
+@requires_feature("social.enabled")
+def list_invites():
+    db, me, now = get_db(), g.current_user["_id"], utcnow()
+    box = request.args.get("box", "received")
+    if box not in ("received", "sent"):
+        return error(400, "Unknown box.", code="VALIDATION_ERROR", fields=[{"field": "box", "rule": "enum"}])
+    lang = resolve_lang((g.current_user or {}).get("language"))
+    items = []
+    if box == "received":
+        docs = list(db[INVITES].find({"to_user": me, "status": "pending", "expires_at": {"$gt": now}})
+                    .sort("created_at", -1).limit(BOX_LIMIT))
+        profiles = {p["_id"]: p for p in db.profiles.find({"_id": {"$in": [d["from_user"] for d in docs]}},
+                                                         discover.PROFILE_FIELDS)}
+        counts = discoverable_city_counts(db, [p.get("city_id") for p in profiles.values()])
+        for doc in docs:
+            profile = profiles.get(doc["from_user"])
+            if profile is None:
+                continue
+            card = anonymous_card(profile, refs.make_ref(me, doc["from_user"], kind="user"), city_counts=counts)
+            card["alias"] = render_alias(doc.get("alias_from"), lang)
+            items.append({**_invite_out(doc), "from": card})
+    else:
+        docs = list(db[INVITES].find({"from_user": me, "status": {"$ne": "withdrawn"}, "withdrawn_at": None,
+                                      "created_at": {"$gte": now - dt.timedelta(days=SENT_DAYS)}})
+                    .sort("created_at", -1).limit(BOX_LIMIT))
+        accepted = [d["to_user"] for d in docs if d["status"] == "accepted"]
+        revealed = {p["_id"]: p for p in db.profiles.find({"_id": {"$in": accepted}})} if accepted else {}
+        for doc in docs:
+            item = {**_invite_out(doc), "status": _sent_status(doc, now),
+                    "to": {"alias": render_alias(doc.get("alias_to"), lang)}}
+            if item["status"] == "accepted" and doc["to_user"] in revealed:
+                item["to"]["person"] = contact_view(revealed[doc["to_user"]])
+            items.append(item)
+    return json.dumps({"items": items})
+
+
+def _pending_for(db, invite_id, field, me, now):
+    return db[INVITES].find_one({"_id": invite_id[:64], field: me, "status": "pending", "expires_at": {"$gt": now}})
+
+
+@bp.route("/social/invites/<invite_id>/accept", methods=["POST"])
+@rate_limit(60, 3600, "social_invite_respond")
+@returns_json
+@token_required
+@requires_feature("social.enabled")
+def accept_invite(invite_id):
+    db, me, now = get_db(), g.current_user["_id"], utcnow()
+    doc = _pending_for(db, invite_id, "to_user", me, now)
+    if doc is None:
+        return error(404, "Invite not found.", code="NOT_FOUND")
+    verdict = social_eligibility(db, me)
+    if not verdict.eligible:
+        first = verdict.reasons[0]
+        return error(403, first["message"], code=first["code"], params=first["params"], reasons=verdict.reasons)
+    try:
+        check_limit("social.max_contacts", usage=lambda uid: db[CONTACTS].count_documents({"users": uid, "active": True}))
+    except Denied as exc:
+        return exc.response
+    contact = accept(db, doc, now)
+    if contact is None:
+        return error(404, "Invite not found.", code="NOT_FOUND")
+    other = db.profiles.find_one({"_id": doc["from_user"]}) or {"_id": doc["from_user"]}
+    return json.dumps({"id": doc["_id"], "status": "accepted", "contact_id": contact["_id"],
+                       "conversation_id": contact["conversation_id"], "person": contact_view(other)})
+
+
+def accept(db, doc, now=None):
+    """pending → accepted (atomically, so two clicks make one contact), then the contact, its conversation, the pair
+    purged from matching, and an `invite.accepted` notice for the sender. None when the invite was no longer pending."""
+    now = now or utcnow()
+    won = db[INVITES].find_one_and_update({"_id": doc["_id"], "status": "pending"},
+                                          {"$set": {"status": "accepted", "responded_at": now}})
+    if won is None:
+        return None
+    pair = pair_key(doc["from_user"], doc["to_user"])
+    contact = Contact(_id=uuid.uuid4().hex, users=[doc["from_user"], doc["to_user"]], invite_id=doc["_id"],
+                      created_at=now).to_bson()
+    try:
+        db[CONTACTS].insert_one(contact)
+    except DuplicateKeyError:                                          # already contacts: reuse that one
+        contact = _contact_of(db, pair)
+    conversation = Conversation(_id=uuid.uuid4().hex, contact_id=contact["_id"],
+                                participants=[doc["from_user"], doc["to_user"]], created_at=now).to_bson()
+    db[CONVERSATIONS].update_one({"contact_id": contact["_id"]}, {"$setOnInsert": conversation}, upsert=True)
+    conversation_id = db[CONVERSATIONS].find_one({"contact_id": contact["_id"]}, {"_id": 1})["_id"]
+    purge_pair(db, doc["from_user"], doc["to_user"])
+    notify(doc["from_user"], "invite.accepted", "INVITE_ACCEPTED", {},
+           data={"invite_id": doc["_id"], "contact_id": contact["_id"]}, db=db)
+    return {"_id": contact["_id"], "conversation_id": conversation_id}
+
+
+@bp.route("/social/invites/<invite_id>/decline", methods=["POST"])
+@rate_limit(60, 3600, "social_invite_respond")
+@returns_json
+@token_required
+@requires_feature("social.enabled")
+def decline_invite(invite_id):
+    db, me, now = get_db(), g.current_user["_id"], utcnow()
+    doc = _pending_for(db, invite_id, "to_user", me, now)
+    if doc is None or db[INVITES].update_one({"_id": doc["_id"], "status": "pending"},
+                                             {"$set": {"status": "declined", "responded_at": now}}).modified_count == 0:
+        return error(404, "Invite not found.", code="NOT_FOUND")
+    cooldown = Cooldown(users=[doc["from_user"], me], cause="declined", created_at=now).to_bson()
+    existing = db[COOLDOWNS].find_one({"pair_key": cooldown["pair_key"]}, {"until": 1})
+    if existing is None or existing["until"] < cooldown["until"]:
+        db[COOLDOWNS].update_one({"pair_key": cooldown["pair_key"]}, {"$set": cooldown}, upsert=True)
+    return "", 204
+
+
+@bp.route("/social/invites/<invite_id>/withdraw", methods=["POST"])
+@rate_limit(60, 3600, "social_invite_respond")
+@returns_json
+@token_required
+@requires_feature("social.enabled")
+def withdraw_invite(invite_id):
+    db, me, now = get_db(), g.current_user["_id"], utcnow()
+    doc = db[INVITES].find_one({"_id": invite_id[:64], "from_user": me, "status": {"$in": ["pending", "declined",
+                                                                                          "blocked"]}})
+    if doc is None or doc["expires_at"] <= now:
+        return error(404, "Invite not found.", code="NOT_FOUND")
+    # Declined and blocked invites look pending to the sender, so withdrawing them must look the same: the stored
+    # status only changes for a really pending invite (a decline's cooldown stays).
+    db[INVITES].update_one({"_id": doc["_id"], "status": "pending"}, {"$set": {"status": "withdrawn", "responded_at": now}})
+    db[INVITES].update_one({"_id": doc["_id"], "status": {"$in": ["declined", "blocked"]}},
+                           {"$set": {"withdrawn_at": now}})
+    return "", 204

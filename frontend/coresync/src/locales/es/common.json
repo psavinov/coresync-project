@@ -141,7 +141,8 @@
       "social_suspended": "Tras una revisión de moderación, tus funciones de comunidad están en pausa hasta el {{until}}.",
       "social_banned": "Tras una revisión de moderación, se han desactivado tus funciones de comunidad.",
       "social_restored": "Tus funciones de comunidad vuelven a estar disponibles.",
-      "invite_received": "Alguien de la comunidad te ha enviado una invitación"
+      "invite_received": "Alguien de la comunidad te ha enviado una invitación",
+      "invite_accepted": "Han aceptado tu invitación: ya podéis ver vuestros perfiles y chatear"
     }
   },
   "footer": {

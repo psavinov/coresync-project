@@ -136,7 +136,8 @@
       "social_suspended": "Your community features are paused until {{until}} after a moderator review.",
       "social_banned": "Your community features have been turned off after a moderator review.",
       "social_restored": "Your community features are available again.",
-      "invite_received": "Someone from the community sent you an invite"
+      "invite_received": "Someone from the community sent you an invite",
+      "invite_accepted": "Your invite was accepted: you can now see each other's profiles and chat"
     }
   },
   "footer": {

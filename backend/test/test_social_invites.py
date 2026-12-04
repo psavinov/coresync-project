@@ -159,4 +159,110 @@ def test_presets_and_notice_are_localized():
         presets = common["community"]["invite_presets"]
         assert set(presets) == set(PRESETS), lang
         assert all(0 < len(text) <= 200 for text in presets.values())
-        assert common["inbox"]["codes"]["invite_received"]
+        assert common["inbox"]["codes"]["invite_received"] and common["inbox"]["codes"]["invite_accepted"]
+
+
+# --- boxes and responses (I-06.12) --------------------------------------------------------------------------------------
+
+IDENTITY = ("handle_me", "Name me", "me@x.io")
+
+
+def test_received_box_is_anonymous_until_accept_then_both_revealed(client, app, people):
+    db = people
+    invite_id = send(client, app, "them").get_json()["id"]
+    box = client.get("/social/invites?box=received", headers=auth("them")).get_json()["items"]
+    assert [i["id"] for i in box] == [invite_id]
+    item = box[0]
+    assert item["preset_id"] == "accountability" and item["from"]["alias"] and item["from"]["card_id"]
+    raw = json.dumps(box)
+    assert not any(s in raw for s in IDENTITY) and '"me"' not in raw and "display_name" not in raw
+    sent = client.get("/social/invites?box=sent", headers=auth("me")).get_json()["items"]
+    assert sent[0]["status"] == "no_response" and set(sent[0]["to"]) == {"alias"} and "handle_them" not in json.dumps(sent)
+
+    res = client.post(f"/social/invites/{invite_id}/accept", headers=auth("them"))
+    assert res.status_code == 200
+    out = res.get_json()
+    assert out["status"] == "accepted" and out["person"]["handle"] == "handle_me"
+    contact = db.contacts.find_one({"_id": out["contact_id"]})
+    assert contact["active"] and sorted(contact["users"]) == ["me", "them"] and contact["invite_id"] == invite_id
+    assert db.conversations.find_one({"_id": out["conversation_id"]})["contact_id"] == out["contact_id"]
+    sent = client.get("/social/invites?box=sent", headers=auth("me")).get_json()["items"]
+    assert sent[0]["status"] == "accepted" and sent[0]["to"]["person"]["handle"] == "handle_them"
+    assert client.get("/social/invites?box=received", headers=auth("them")).get_json()["items"] == []
+    note = db.notifications.find_one({"user_id": "me", "type": "invite.accepted"})
+    assert note["i18n"]["code"] == "INVITE_ACCEPTED" and note["data"]["contact_id"] == out["contact_id"]
+    assert client.post(f"/social/invites/{invite_id}/accept", headers=auth("them")).status_code == 404   # once only
+    assert db.contacts.count_documents({}) == 1
+
+
+def test_received_card_ref_works_for_block_and_report(client, app, people):
+    send(client, app, "them")
+    card = client.get("/social/invites?box=received", headers=auth("them")).get_json()["items"][0]["from"]
+    res = client.post("/social/blocks", headers=auth("them"), json={"user_ref": card["card_id"]})
+    assert res.status_code == 201
+    assert client.get("/social/invites?box=received", headers=auth("them")).get_json()["items"] == []
+    sent = client.get("/social/invites?box=sent", headers=auth("me")).get_json()["items"]
+    assert sent[0]["status"] == "no_response"                         # a block looks like silence
+
+
+def test_decline_is_silent_and_starts_a_cooldown(client, app, people):
+    db = people
+    invite_id = send(client, app, "them").get_json()["id"]
+    assert client.post(f"/social/invites/{invite_id}/decline", headers=auth("them")).status_code == 204
+    assert db.invites.find_one({"_id": invite_id})["status"] == "declined"
+    assert db.notifications.count_documents({"user_id": "me"}) == 0
+    assert client.get("/social/invites?box=sent", headers=auth("me")).get_json()["items"][0]["status"] == "no_response"
+    cooldown = db.cooldowns.find_one({"pair_key": pair_key("me", "them")})
+    assert cooldown["cause"] == "declined" and (cooldown["until"] - cooldown["created_at"]).days == 90
+    db.invites.update_one({"_id": invite_id}, {"$set": {"expires_at": dt.datetime.utcnow() - dt.timedelta(seconds=1)}})
+    assert client.get("/social/invites?box=sent", headers=auth("me")).get_json()["items"][0]["status"] == "expired"
+
+
+def test_withdraw_and_who_may_respond(client, app, people):
+    db = people
+    invite_id = send(client, app, "them").get_json()["id"]
+    for path, who in (("accept", "me"), ("decline", "me"), ("withdraw", "them"), ("accept", "p1")):
+        assert client.post(f"/social/invites/{invite_id}/{path}", headers=auth(who)).status_code == 404, (path, who)
+    assert client.post("/social/invites/nope/accept", headers=auth("them")).status_code == 404
+    assert client.post(f"/social/invites/{invite_id}/withdraw", headers=auth("me")).status_code == 204
+    assert db.invites.find_one({"_id": invite_id})["status"] == "withdrawn"
+    assert client.get("/social/invites?box=sent", headers=auth("me")).get_json()["items"] == []
+    assert client.get("/social/invites?box=received", headers=auth("them")).get_json()["items"] == []
+    assert db.cooldowns.count_documents({}) == 0
+    assert client.post(f"/social/invites/{invite_id}/accept", headers=auth("them")).status_code == 404
+
+
+def test_withdrawing_a_declined_invite_looks_the_same_and_keeps_the_cooldown(client, app, people):
+    db = people
+    invite_id = send(client, app, "them").get_json()["id"]
+    client.post(f"/social/invites/{invite_id}/decline", headers=auth("them"))
+    assert client.post(f"/social/invites/{invite_id}/withdraw", headers=auth("me")).status_code == 204
+    assert db.invites.find_one({"_id": invite_id})["status"] == "declined"
+    assert client.get("/social/invites?box=sent", headers=auth("me")).get_json()["items"] == []
+    assert db.cooldowns.count_documents({"pair_key": pair_key("me", "them")}) == 1
+
+
+def test_expired_invites_cant_be_accepted(client, app, people):
+    db = people
+    invite_id = send(client, app, "them").get_json()["id"]
+    db.invites.update_one({"_id": invite_id}, {"$set": {"expires_at": dt.datetime.utcnow() - dt.timedelta(seconds=1)}})
+    assert client.get("/social/invites?box=received", headers=auth("them")).get_json()["items"] == []
+    assert client.post(f"/social/invites/{invite_id}/accept", headers=auth("them")).status_code == 404
+
+
+def test_accept_respects_the_contacts_limit_and_eligibility(client, app, people):
+    db = people
+    invite_id = send(client, app, "them").get_json()["id"]
+    from social.models import Contact
+    for i in range(3):                                                  # free: 3 contacts
+        db.contacts.insert_one(Contact(_id=f"c{i}", users=["them", f"x{i}"]).to_bson())
+    res = client.post(f"/social/invites/{invite_id}/accept", headers=auth("them"))
+    assert res.status_code == 403 and res.get_json()["feature"] == "social.max_contacts"
+    db.contacts.delete_many({})
+    db.users.update_one({"_id": "them"}, {"$set": {"social_suspended_until": dt.datetime.utcnow() + dt.timedelta(days=2)}})
+    assert client.post(f"/social/invites/{invite_id}/accept", headers=auth("them")).get_json()["code"] == "SOCIAL_SUSPENDED"
+    assert db.invites.find_one({"_id": invite_id})["status"] == "pending"
+
+
+def test_unknown_box_is_rejected(client, people):
+    assert client.get("/social/invites?box=all", headers=auth("me")).status_code == 400

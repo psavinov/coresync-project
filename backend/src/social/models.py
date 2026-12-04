@@ -61,6 +61,7 @@ class Invite(_Doc):
     created_at: dt.datetime = Field(default_factory=utcnow)
     responded_at: Optional[dt.datetime] = None
     expires_at: Optional[dt.datetime] = None
+    withdrawn_at: Optional[dt.datetime] = None   # the sender withdrew a declined/blocked invite (looked pending)
 
     @model_validator(mode="after")
     def _derive(self):
