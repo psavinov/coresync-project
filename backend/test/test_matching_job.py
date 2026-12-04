@@ -136,3 +136,59 @@ def test_jobs(app, db, town):
             assert matching_jobs.recompute_due_matches.fn() == 1
             assert matching_jobs.recompute_active_matches.fn() == 5                # every discoverable, active user
     assert rows(db, "me") == ["a", "b"]
+
+
+def test_batch_cache_gives_the_same_lists_with_fewer_loads(app, db, town, monkeypatch):
+    """I-06.25: a job run shares one BatchCache; the lists match per-user recomputes, and each person loads once."""
+    ids = ["me", "a", "b", "far", "c"]
+    with app.app_context():
+        for uid in ids:
+            recompute_for(db, uid, NOW)
+        plain = {uid: sorted((r["candidate_id"], r["score"]) for r in db.match_candidates.find({"user_id": uid}))
+                 for uid in ids}
+        db.match_candidates.delete_many({})
+        loaded = []
+        real = matching.load_match_profiles
+        monkeypatch.setattr(matching, "load_match_profiles", lambda d, u, now=None: loaded.extend(u) or real(d, u, now))
+        cache = matching.BatchCache(NOW)
+        for uid in ids:
+            recompute_for(db, uid, cache=cache)
+    cached = {uid: sorted((r["candidate_id"], r["score"]) for r in db.match_candidates.find({"user_id": uid}))
+              for uid in ids}
+    assert cached == plain
+    assert len(loaded) == len(set(loaded))
+
+
+def test_batch_cache_is_bounded(monkeypatch):
+    monkeypatch.setattr(matching.BatchCache, "MAX", 3)
+    cache = matching.BatchCache(NOW)
+    loader = lambda db, ids, now: {i: i.upper() for i in ids}  # noqa: E731
+    assert cache._fill(cache.facts, ["a", "b"], loader, None) == {"a": "A", "b": "B"}
+    assert cache._fill(cache.facts, ["c", "d"], loader, None) == {"c": "C", "d": "D"}
+    assert set(cache.facts) == {"c", "d"}
+
+
+def test_large_nightly_runs_fan_out_in_chunks(app, db, town, monkeypatch):
+    sent = []
+    monkeypatch.setattr(matching_jobs, "CHUNK", 2)
+    monkeypatch.setattr(matching_jobs.recompute_match_chunk, "send", lambda ids: sent.append(list(ids)))
+    with app.app_context(), freeze_time(NOW):
+        assert matching_jobs.recompute_active_matches.fn() == 5
+        assert [len(c) for c in sent] == [2, 2, 1] and sorted(sum(sent, [])) == sorted(matching.active_user_ids(db))
+        assert matching_jobs.recompute_match_chunk.fn(sent[0]) == 2
+
+
+def test_a_concurrent_duplicate_pair_does_not_fail_the_recompute(app, db, town):
+    """Another chunk wrote "me sees a" between this run's delete and insert: the unique index keeps one row."""
+    real = db.match_candidates.delete_many
+
+    def delete_then_race(query, *args, **kwargs):
+        out = real(query, *args, **kwargs)
+        if query == {"user_id": "me"}:
+            db.match_candidates.insert_one({"user_id": "me", "candidate_id": "a", "score": 0.1, "alias": "x",
+                                            "computed_at": NOW})
+        return out
+    db.match_candidates.delete_many = delete_then_race
+    with app.app_context():
+        assert recompute_for(db, "me", NOW, cache=matching.BatchCache(NOW)) == 2
+    assert sorted(rows(db, "me")) == ["a", "b"]

@@ -117,10 +117,7 @@ def activity(c, p):
 
 # --- score -------------------------------------------------------------------------------------------------------------
 
-def score(u, c, version=None):
-    """`{score, algo_version, components, contributions, shared, explanation, badge}` for viewer `u`, candidate `c`."""
-    version, p = params(version)
-    w = p["weights"]
+def _components(u, c, p):
     fit, intent = intent_fit(u.intents, c.intents, p["intent_partial"])
     near, near_kind = proximity(u, c, p["proximity"])
     components = {
@@ -131,8 +128,33 @@ def score(u, c, version=None):
         "life_stage": 1.0 if u.life_stage and u.life_stage == c.life_stage else 0.0,
         "activity": activity(c, p["activity"]),
     }
+    return components, intent, near_kind
+
+
+def _total(contributions):
+    return round(min(1.0, max(0.0, sum(contributions.values()))), 4)
+
+
+def score_total(u, c, version=None):
+    """Just `score(u, c)["score"]`: the matching job ranks ~2,000 candidates per user with this and builds the full
+    result (shared, explanation) only for the rows it writes (I-06.25)."""
+    _, p = params(version)
+    w = p["weights"]
+    parts = {"values": cosine(u.values, c.values), "goals": jaccard(u.goals, c.goals),
+             "intents": intent_fit(u.intents, c.intents, p["intent_partial"])[0],
+             "proximity": proximity(u, c, p["proximity"])[0],
+             "life_stage": 1.0 if u.life_stage and u.life_stage == c.life_stage else 0.0,
+             "activity": activity(c, p["activity"])}
+    return _total({k: w[k] * parts[k] for k in COMPONENTS})
+
+
+def score(u, c, version=None):
+    """`{score, algo_version, components, contributions, shared, explanation, badge}` for viewer `u`, candidate `c`."""
+    version, p = params(version)
+    w = p["weights"]
+    components, intent, near_kind = _components(u, c, p)
     contributions = {k: w[k] * components[k] for k in COMPONENTS}
-    total = round(min(1.0, max(0.0, sum(contributions.values()))), 4)
+    total = _total(contributions)
 
     shared_values = sorted(set(u.values) & set(c.values), key=lambda k: (-(u.values[k] * c.values[k]), k))
     shared_goal_categories = sorted(g[4:] for g in set(u.goals) & set(c.goals) if g.startswith("cat:"))

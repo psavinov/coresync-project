@@ -81,3 +81,23 @@ def test_explanation_from_top_contributors():
                                 "intents": ["accountability_partner"]}
     assert result["algo_version"] == scoring.current_version()
     assert 0 <= result["score"] <= 1 and result["badge"] in ("similar", "very_similar")
+
+
+def test_score_total_equals_full_score():
+    """I-06.25: the job ranks with score_total; it must agree with score()["score"]."""
+    import random
+
+    from social.scoring import MatchProfile, score, score_total
+    rng = random.Random(5)
+    keys, intents = ["family", "health", "growth", "career", "fun", "music"], ["discussion", "mentor", "mentee", "buddy"]
+
+    def person():
+        return MatchProfile(values={k: rng.uniform(0.1, 5) for k in rng.sample(keys, rng.randint(1, 5))},
+                            goals={f"cat:{k}" for k in rng.sample(keys, rng.randint(0, 3))},
+                            intents=set(rng.sample(intents, rng.randint(0, 2))), country=rng.choice(["ES", "DE", None]),
+                            city_id=rng.choice(["c1", "c2", None]), utc_offset_hours=rng.choice([0, 1, 5, None]),
+                            life_stage=rng.choice(["student", "parent", None]), days_inactive=rng.choice([None, 1, 20, 90]),
+                            streak_days=rng.randint(0, 40))
+    for _ in range(300):
+        u, c = person(), person()
+        assert score_total(u, c) == score(u, c)["score"]

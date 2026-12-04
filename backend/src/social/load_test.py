@@ -1,6 +1,6 @@
 """Matching load test (I-06.25, plans/06 §6.8): synthetic users, then the nightly job, timed.
 
-    backend/.venv/bin/python backend/scripts/matching_load_test.py --users 100000 [--profile] [--keep]
+    backend/.venv/bin/python backend/scripts/matching_load_test.py --users 100000 --workers 8 [--profile] [--keep]
     backend/.venv/bin/python backend/scripts/matching_load_test.py --users 2000 --mock      # quick, in memory
 
 It never touches real data: it writes to `<database_name>_loadtest` on the configured MONGO_URI (or `--database`,
@@ -88,20 +88,54 @@ def generate(db, users, seed=7, now=None, batch=5000):
     return users
 
 
-def run(db, now=None, limit=None):
-    """The nightly path over every active discoverable user. Returns a stats dict."""
+def _chunk(db, ids, now):
+    """Recompute `ids` with one BatchCache, as `jobs.matching.recompute_match_chunk` does. (timings, sizes)."""
+    from social import matching
+    cache = matching.BatchCache(now, members=lambda: matching.active_user_ids(db, now))
+    timings, sizes = [], []
+    for uid in ids:
+        t0 = time.perf_counter()
+        sizes.append(matching.recompute_for(db, uid, now, cache=cache))
+        timings.append(time.perf_counter() - t0)
+    return timings, sizes
+
+
+def _chunk_in_process(job):
+    """A worker process: its own client and app context (spawned, so nothing is shared)."""
+    uri, name, secret, ids, now = job
+    from pymongo import MongoClient
+    client = MongoClient(uri, serverSelectionTimeoutMS=10000)
+    try:
+        with app_for(secret).app_context():
+            return _chunk(client[name], ids, now)
+    finally:
+        client.close()
+
+
+def run(db, now=None, limit=None, workers=1, uri=None, secret="load-test"):
+    """The nightly path over every active discoverable user, in CHUNK-sized chunks like the job; with `workers` > 1
+    the chunks run in that many processes (needs `uri`). Returns a stats dict; `seconds` is wall time."""
+    from jobs.matching import CHUNK
     from social import matching
     now = now or dt.datetime.utcnow()
     ids = matching.active_user_ids(db, now)[:limit]
+    chunks = [ids[i:i + CHUNK] for i in range(0, len(ids), CHUNK)]
     timings, sizes = [], []
     started = time.perf_counter()
-    for uid in ids:
-        t0 = time.perf_counter()
-        sizes.append(matching.recompute_for(db, uid, now))
-        timings.append(time.perf_counter() - t0)
+    if workers > 1:
+        import multiprocessing
+        with multiprocessing.get_context("spawn").Pool(workers) as pool:
+            for t, z in pool.imap_unordered(_chunk_in_process, [(uri, db.name, secret, c, now) for c in chunks]):
+                timings += t
+                sizes += z
+    else:
+        for c in chunks:
+            t, z = _chunk(db, c, now)
+            timings += t
+            sizes += z
     total = time.perf_counter() - started
     timings.sort()
-    return {"users": len(ids), "seconds": round(total, 2),
+    return {"users": len(ids), "workers": workers, "seconds": round(total, 2),
             "per_user_ms": {"p50": round(1000 * statistics.median(timings), 2) if timings else 0,
                             "p95": round(1000 * timings[int(0.95 * (len(timings) - 1))], 2) if timings else 0,
                             "max": round(1000 * timings[-1], 2) if timings else 0},
@@ -125,6 +159,7 @@ def main(argv=None):
     parser.add_argument("--keep", action="store_true", help="keep the data afterwards")
     parser.add_argument("--limit", type=int, help="time only the first N users")
     parser.add_argument("--profile", action="store_true", help="print the top functions by cumulative time")
+    parser.add_argument("--workers", type=int, default=1, help="parallel processes, like nightly chunks on N workers")
     args = parser.parse_args(argv)
 
     from config import load_config
@@ -133,6 +168,8 @@ def main(argv=None):
     name = args.database or f"{config['database_name']}_loadtest"
     if not name.endswith("_loadtest"):
         parser.error("the database name must end in _loadtest")
+    if args.mock and args.workers > 1:
+        parser.error("--workers needs a real MongoDB")
     if args.mock:
         import mongomock
         client = mongomock.MongoClient()
@@ -152,7 +189,8 @@ def main(argv=None):
         profiler = cProfile.Profile() if args.profile else None
         if profiler:
             profiler.enable()
-        stats = run(db, limit=args.limit)
+        stats = run(db, limit=args.limit, workers=args.workers, uri=config["mongo_uri"],
+                    secret=config.get("secret_key") or "load-test")
         if profiler:
             profiler.disable()
             out = io.StringIO()

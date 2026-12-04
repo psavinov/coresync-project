@@ -41,3 +41,63 @@ def candidate_ids(db, user_id, top_values=None, min_shared=MIN_SHARED, cap=CAP):
         {"$limit": cap},
     ])
     return [(row["_id"], row["shared"]) for row in rows]
+
+
+class CandidateIndex:
+    """The same answer as `candidate_ids`, from memory, for a batch run (I-06.25).
+
+    The aggregation costs ~0.4 s per user on 100k profiles (popular values match a large share of everyone), which
+    alone would take hours for a nightly run. This loads every discoverable profile's top values once and keeps one
+    bitset (a Python int) per value key, bit i = the i-th profile by id; a lookup adds the user's ≤ 5 bitsets with
+    bitwise full adders and reads the "shared = 5, 4, 3, 2" sets in id order. Built once per run (~1 s per 100k), so
+    people who opt in during the run join the next one.
+    """
+
+    def __init__(self, db):
+        rows = sorted(db[COLLECTION].find({"social.discoverable": True}, {"derived.top_values": 1}),
+                      key=lambda r: r["_id"])
+        self.ids = [r["_id"] for r in rows]
+        self.position = {uid: i for i, uid in enumerate(self.ids)}
+        bits = {}
+        for i, row in enumerate(rows):
+            for key in set((row.get("derived") or {}).get("top_values") or ()):
+                bits.setdefault(key, []).append(i)
+        self.masks = {key: self._mask(positions, len(rows)) for key, positions in bits.items()}
+        self.top = {r["_id"]: list(((r.get("derived") or {}).get("top_values") or [])[:TOP]) for r in rows}
+
+    @staticmethod
+    def _mask(positions, size):
+        raw = bytearray((size + 7) // 8)
+        for i in positions:
+            raw[i >> 3] |= 1 << (i & 7)
+        return int.from_bytes(raw, "little")
+
+    def candidate_ids(self, db, user_id, min_shared=MIN_SHARED, cap=CAP):
+        keys = self.top[user_id] if user_id in self.top else top_values_of(db, user_id)
+        keys = list(dict.fromkeys(keys))[:TOP]
+        if len(keys) < min_shared:
+            return []
+        s0 = s1 = s2 = 0                       # the per-person count of shared keys, as three bit planes
+        for key in keys:
+            m = self.masks.get(key, 0)
+            carry0 = s0 & m
+            s0 ^= m
+            carry1 = s1 & carry0
+            s1 ^= carry0
+            s2 |= carry1
+        if user_id in self.position:
+            me = ~(1 << self.position[user_id])
+            s0, s1, s2 = s0 & me, s1 & me, s2 & me
+        levels = [(5, s2 & s0), (4, s2 & ~s0), (3, s1 & s0 & ~s2), (2, s1 & ~s0 & ~s2)]
+        out = []
+        for shared, mask in levels:
+            if shared < min_shared or not mask:
+                continue
+            text = format(mask, "b")[::-1]         # character i = bit i
+            at = text.find("1")
+            while at != -1:
+                out.append((self.ids[at], shared))
+                if len(out) >= cap:
+                    return out
+                at = text.find("1", at + 1)
+        return out

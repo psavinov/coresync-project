@@ -14,3 +14,18 @@ def test_generator_and_timed_run():
         stats = run(db, limit=40)
     assert stats["users"] == 40 and stats["rows"] > 0 and stats["list_size_avg"] > 0
     assert stats["per_user_ms"]["p50"] <= stats["per_user_ms"]["p95"] <= stats["per_user_ms"]["max"]
+
+
+def test_candidate_index_matches_the_aggregation():
+    """I-06.25: the batch's in-memory bitset index gives exactly what `candidate_ids` gives, order and cap included."""
+    from social.candidates import CandidateIndex, candidate_ids
+    db = mongomock.MongoClient().db
+    create_indexes(db, [spec for spec in EXPECTED_INDEXES if "expireAfterSeconds" not in spec[2]])
+    generate(db, 400, seed=3)
+    index = CandidateIndex(db)
+    users = [p["_id"] for p in db.profiles.find({}, {"_id": 1})]
+    for uid in users:
+        assert index.candidate_ids(db, uid) == candidate_ids(db, uid), uid
+    some = next(uid for uid in users if len(candidate_ids(db, uid)) > 5)
+    assert index.candidate_ids(db, some, cap=5) == candidate_ids(db, some, cap=5)
+    assert index.candidate_ids(db, some, min_shared=3) == candidate_ids(db, some, min_shared=3)
