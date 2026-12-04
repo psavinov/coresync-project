@@ -8,12 +8,12 @@ Responses are `self_view` (db/serializers.py).
 import datetime as dt
 import json
 
-from flask import Blueprint
+from flask import Blueprint, g, request
 from pymongo.errors import DuplicateKeyError
 
 from db.connection import get_db
 from db.model.profile import Profile, ProfilePatch
-from db.serializers import self_view
+from db.serializers import anonymous_card, self_view
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.http import error, json_body, not_found
@@ -21,7 +21,10 @@ from util.json_util import custom_json_util
 from util.profiles import ensure_profile
 from util.rate_limit import rate_limit
 from util.time_util import utcnow
+from places import display_name
+from social.aliases import alias_key, discoverable_city_counts, render_alias
 from social.eligibility import social_eligibility
+from suggestions.repository import resolve_lang
 from util.age import MIN_SOCIAL_AGE, may_use_social
 
 
@@ -109,3 +112,49 @@ def update_profile(user_id):
 def get_social_eligibility(user_id):
     """What the user still needs before social features open (I-06.04): `{eligible, reasons: [{code, message, params}]}`."""
     return json.dumps(social_eligibility(get_db(), user_id).to_json())
+
+
+@bp.route("/users/<user_id>/profile/preview", methods=["POST"])
+@rate_limit(120, 60, "profile_preview")
+@returns_json
+@token_required
+def preview_card(user_id):
+    """How others see you (I-05.17): the anonymous card for the profile with an unsaved draft applied (same body as
+    PATCH /profile), built by the same serializer and k-anonymity rule the suggestions use. Nothing is stored.
+    `{card, alias, labels: {top_values: {key: title}, city}, city_generalised}`."""
+    draft = request.get_json(silent=True) or {}                  # no body: the saved profile as it is
+    patch = ProfilePatch(**(draft if isinstance(draft, dict) else {})).model_dump(exclude_unset=True)
+    current = _load(user_id)
+    if current is None:
+        return not_found("User")
+    merged = _merge({k: v for k, v in current.items() if k != "handle_lc"}, patch)
+    if patch.get("city_id"):
+        place = get_db().places.find_one({"_id": patch["city_id"]}, {"country": 1})
+        if place:
+            merged["country"] = place["country"]
+    profile = Profile(**merged).to_bson()
+    profile["derived"] = current.get("derived") or {}
+    counts = discoverable_city_counts(get_db(), [profile.get("city_id")])
+    if profile.get("city_id") and not current.get("social", {}).get("discoverable"):
+        counts[profile["city_id"]] = counts.get(profile["city_id"], 0) + 1      # you'd count once you're visible
+    card = anonymous_card(profile, "preview", city_counts=counts)
+    lang = resolve_lang((g.current_user or {}).get("language"))
+    titles = {}
+    keys = card.get("top_values") or []
+    for doc in get_db().value_templates.find({"_id": {"$in": keys}}, {"i18n": 1}):
+        i18n = doc.get("i18n") or {}
+        titles[doc["_id"]] = (i18n.get(lang) or {}).get("title") or (i18n.get("en") or {}).get("title") or doc["_id"]
+    city = None
+    if card.get("city_id"):
+        place = get_db().places.find_one({"_id": card["city_id"]}, {"name": 1, "names": 1})
+        city = display_name(place, lang) if place else None
+    return json.dumps({
+        "card": card,
+        "alias": render_alias(alias_key("preview", user_id), lang),
+        "labels": {"top_values": {k: titles.get(k, k) for k in keys}, "city": city},
+        "city_generalised": bool(profile.get("city_id") and _show_city(profile) and not card.get("city_id")),
+    }, default=custom_json_util)
+
+
+def _show_city(profile):
+    return bool(((profile.get("social") or {}).get("show") or {}).get("city"))

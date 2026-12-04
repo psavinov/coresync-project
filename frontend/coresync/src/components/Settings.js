@@ -18,7 +18,7 @@ import DialogShell from './common/DialogShell';
 import { cancelPendingEmailAPICall } from '../util/api/user.api';
 import Icon from './common/Icon';
 import useReauth from './reauth/useReauth';
-import CitySetting from './profile/CitySetting';
+import SocialPrivacySettings from './profile/SocialPrivacySettings';
 import { LANGUAGE_NAMES } from './LanguageSelector';
 import { useLanguageSync } from './LanguageSync';
 import { SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
@@ -34,7 +34,7 @@ export const EDITABLE_FIELDS = ['name', 'email', 'date_of_birth', 'subscribed_to
  */
 export const SETTINGS_TABS = ['profile', 'social', 'account', 'language', 'appearance'];
 const TAB_ALIASES = { general: 'profile', privacy: 'social', security: 'account' };
-const SAVED_TABS = new Set(['profile', 'social', 'account']);   // language and appearance apply at once
+const SAVED_TABS = new Set(['profile', 'account']);   // social, language and appearance save as you go
 const THEMES = [['light', 'sun'], ['dark', 'moon'], ['system', 'monitor']];
 
 export function resolveSettingsTab(tab) {
@@ -176,8 +176,8 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
                       </div>
 
                   </Tab>
-                  <Tab className="text-justify" eventKey="social" title={t('tabs.social')}>
-                    <CitySetting />
+                  <Tab eventKey="social" title={t('tabs.social')} mountOnEnter>
+                    <SocialPrivacySettings />
                     <div className="mt-4"><PrivacySettings /></div>
                   </Tab>
                   <Tab eventKey="account" title={t('tabs.account')} mountOnEnter>

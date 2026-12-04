@@ -139,5 +139,68 @@
     "credit": "City data: GeoNames (CC BY 4.0)",
     "saved": "City saved.",
     "search_failed": "City search isn't available right now."
+  },
+  "social_profile": {
+    "loading": "Loading…",
+    "saved": "Saved.",
+    "visibility_title": "Community visibility",
+    "consent": "Use my values and goals to find similar people",
+    "consent_help": "Your values can say a lot about you, so this needs your explicit consent. Turning it off hides you and removes you from everyone's suggestions.",
+    "discoverable": "Show me in “People like you”",
+    "not_yet": "Not available yet",
+    "reason": {
+      "social_age_restricted": "Community features are for people aged {{min_age}} and over (add your date of birth in Profile).",
+      "email_not_verified": "Confirm your email address.",
+      "account_too_new": "Available {{days}} days after you join.",
+      "too_few_values": "Add at least {{need}} values (you have {{have}}).",
+      "social_suspended": "Community features are suspended for your account."
+    },
+    "intents": "What are you looking for?",
+    "intent": {
+      "accountability_partner": "An accountability partner",
+      "mentor": "To mentor someone",
+      "mentee": "A mentor",
+      "discussion": "People to talk ideas through with",
+      "local_meetups": "Local meetups",
+      "just_browsing": "Just looking around"
+    },
+    "life_stage": "Life stage",
+    "life_stage_none": "Prefer not to say",
+    "stage": {
+      "student": "Student",
+      "early_career": "Early career",
+      "established_career": "Established career",
+      "career_change": "Changing careers",
+      "parent_young_kids": "Parent of young children",
+      "entrepreneur": "Running my own business",
+      "retired": "Retired",
+      "other": "Something else"
+    },
+    "languages": "Languages you can chat in",
+    "show_title": "What your card shows",
+    "show": {
+      "values": "Your top values",
+      "goals_categories": "Your goal areas",
+      "life_stage": "Life stage",
+      "city": "City (only in cities with at least 20 members)",
+      "age_bracket": "Age bracket",
+      "bio": "Bio"
+    },
+    "invites_from": "Who can invite you",
+    "invites": {
+      "matches": "Anyone I'm suggested to",
+      "same_country": "Only people in my country",
+      "nobody": "Nobody"
+    },
+    "preview_title": "How others see you",
+    "city_generalised": "Your city has few members yet, so only your country is shown.",
+    "completeness": "Your card is {{percent}}% complete. Add:",
+    "missing": {
+      "intents": "what you're looking for",
+      "languages": "languages",
+      "life_stage": "life stage",
+      "city": "city",
+      "bio": "a short bio"
+    }
   }
 }

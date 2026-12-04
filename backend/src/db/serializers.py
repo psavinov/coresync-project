@@ -79,9 +79,15 @@ def contact_view(profile):
             "avatar_key": profile.get("avatar_key"), "pronouns": profile.get("pronouns"), **_shared_signals(profile)}
 
 
-def anonymous_card(profile, card_id):
-    """`card_id` is an opaque, per-viewer reference (plan 6); the user id is never on a card."""
-    return {"card_id": card_id, **_shared_signals(profile)}
+def anonymous_card(profile, card_id, city_counts=None):
+    """`card_id` is an opaque, per-viewer reference (plan 6); the user id is never on a card.
+    With `city_counts` ({city_id: discoverable people}, I-06.07) a city shared by too few people becomes the
+    country only; without it the city follows the `show.city` flag alone."""
+    card = {"card_id": card_id, **_shared_signals(profile)}
+    if city_counts is not None and "country" in card:
+        from social.aliases import card_location
+        card.update(card_location(profile, city_counts))
+    return card
 
 
 def admin_view(profile):

@@ -139,5 +139,68 @@
     "credit": "Datos de ciudades: GeoNames (CC BY 4.0)",
     "saved": "Ciudad guardada.",
     "search_failed": "La búsqueda de ciudades no está disponible ahora."
+  },
+  "social_profile": {
+    "loading": "Cargando…",
+    "saved": "Guardado.",
+    "visibility_title": "Visibilidad en la comunidad",
+    "consent": "Usar mis valores y metas para encontrar personas afines",
+    "consent_help": "Tus valores pueden decir mucho de ti, por eso necesitamos tu consentimiento explícito. Si lo retiras, desapareces de todas las sugerencias.",
+    "discoverable": "Mostrarme en «Personas como tú»",
+    "not_yet": "Aún no disponible",
+    "reason": {
+      "social_age_restricted": "Las funciones de comunidad son para mayores de {{min_age}} años (añade tu fecha de nacimiento en Perfil).",
+      "email_not_verified": "Confirma tu dirección de correo.",
+      "account_too_new": "Disponible {{days}} días después de registrarte.",
+      "too_few_values": "Añade al menos {{need}} valores (tienes {{have}}).",
+      "social_suspended": "Las funciones de comunidad están suspendidas para tu cuenta."
+    },
+    "intents": "¿Qué buscas?",
+    "intent": {
+      "accountability_partner": "Un compañero de compromiso",
+      "mentor": "Ser mentor de alguien",
+      "mentee": "Un mentor",
+      "discussion": "Gente con quien hablar de ideas",
+      "local_meetups": "Encuentros cerca de mí",
+      "just_browsing": "Solo estoy mirando"
+    },
+    "life_stage": "Etapa de vida",
+    "life_stage_none": "Prefiero no decirlo",
+    "stage": {
+      "student": "Estudiante",
+      "early_career": "Inicio de carrera",
+      "established_career": "Carrera consolidada",
+      "career_change": "Cambiando de profesión",
+      "parent_young_kids": "Con hijos pequeños",
+      "entrepreneur": "Tengo mi propio negocio",
+      "retired": "Jubilado/a",
+      "other": "Otra"
+    },
+    "languages": "Idiomas en los que puedes chatear",
+    "show_title": "Qué muestra tu tarjeta",
+    "show": {
+      "values": "Tus valores principales",
+      "goals_categories": "Áreas de tus metas",
+      "life_stage": "Etapa de vida",
+      "city": "Ciudad (solo en ciudades con al menos 20 miembros)",
+      "age_bracket": "Franja de edad",
+      "bio": "Biografía"
+    },
+    "invites_from": "Quién puede invitarte",
+    "invites": {
+      "matches": "Cualquiera a quien me sugieran",
+      "same_country": "Solo gente de mi país",
+      "nobody": "Nadie"
+    },
+    "preview_title": "Cómo te ven los demás",
+    "city_generalised": "Tu ciudad aún tiene pocos miembros, así que solo se muestra tu país.",
+    "completeness": "Tu tarjeta está completa al {{percent}} %. Añade:",
+    "missing": {
+      "intents": "qué buscas",
+      "languages": "idiomas",
+      "life_stage": "etapa de vida",
+      "city": "ciudad",
+      "bio": "una breve biografía"
+    }
   }
 }

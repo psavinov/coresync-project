@@ -7,6 +7,7 @@ import { useAuth } from '../../context/AuthContext';
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../../components/AccountSecurity', () => ({ default: () => <div>security panel</div> }));
 vi.mock('../../components/PrivacySettings', () => ({ default: () => <div>privacy panel</div> }));
+vi.mock('../../components/profile/SocialPrivacySettings', () => ({ default: () => <div>social panel</div> }));
 
 const PROFILE = { _id: 'u1', name: 'Ada', email: 'ada@example.com', token: 't' };
 
@@ -45,7 +46,7 @@ describe('settings tabs as routes (I-05.16)', () => {
     expect(screen.getByRole('tab', { selected: true })).toHaveTextContent(
       { profile: 'Profile', social: 'Social & privacy', account: 'Account', language: 'Language', appearance: 'Appearance' }[tab]);
     expect(find()).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Save' }) === null).toBe(['language', 'appearance'].includes(tab));
+    expect(screen.queryByRole('button', { name: 'Save' }) === null).toBe(['social', 'language', 'appearance'].includes(tab));
   });
 
   test('choosing a tab reports it to the router', () => {
