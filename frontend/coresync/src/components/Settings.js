@@ -21,6 +21,10 @@ import DialogShell from './common/DialogShell';
 import { cancelPendingEmailAPICall } from '../util/api/user.api';
 import Icon from './common/Icon';
 import useReauth from './reauth/useReauth';
+import { LANGUAGE_NAMES } from './LanguageSelector';
+import { useLanguageSync } from './LanguageSync';
+import { SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
+import { useTheme } from '../theme/ThemeContext';
 
 // Only these fields are sent on save (FE-11); token, _id, source, dates are server-owned.
 export const EDITABLE_FIELDS = ['name', 'email', 'date_of_birth', 'subscribed_to_news', 'gender', 'age_range', 'location'];
@@ -30,7 +34,56 @@ export function placeFromAddress(address = {}) {
   return [place, address.country].filter(Boolean).join(', ');
 }
 
-function Settings ({setOpenSettings}) {
+/**
+ * Settings tabs (I-05.16, plans/05 §5.6): each is a route, /settings/<tab>, so a tab can be linked to directly.
+ * Older links keep working: general → profile, privacy → social, security → account.
+ */
+export const SETTINGS_TABS = ['profile', 'social', 'account', 'language', 'appearance'];
+const TAB_ALIASES = { general: 'profile', privacy: 'social', security: 'account' };
+const SAVED_TABS = new Set(['profile', 'social', 'account']);   // language and appearance apply at once
+const THEMES = [['light', 'sun'], ['dark', 'moon'], ['system', 'monitor']];
+
+export function resolveSettingsTab(tab) {
+  const key = TAB_ALIASES[tab] || tab;
+  return SETTINGS_TABS.includes(key) ? key : 'profile';
+}
+
+function LanguageTab() {
+  const { t, i18n } = useTranslation('settings');
+  const saveChoice = useLanguageSync();
+  const current = String(i18n.language || 'en').split('-')[0];
+  return (
+    <Form.Group as="fieldset">
+      <Form.Label as="legend" className="fs-6">{t('language_tab.label')}</Form.Label>
+      {SELECTABLE_LANGUAGES.map((lang) => (
+        <Form.Check key={lang} type="radio" name="settings-language" id={`settings-language-${lang}`} lang={lang}
+          label={LANGUAGE_NAMES[lang] || lang} checked={current === lang}
+          onChange={() => { setLanguage(lang); saveChoice(lang); }} />
+      ))}
+      <Form.Text className="fw-light helper-text" muted>{t('language_tab.help')}</Form.Text>
+    </Form.Group>
+  );
+}
+
+function AppearanceTab() {
+  const { t } = useTranslation('settings');
+  const { t: tc } = useTranslation();
+  const { preference, setPreference, syncError } = useTheme();
+  return (
+    <Form.Group as="fieldset">
+      <Form.Label as="legend" className="fs-6">{t('appearance.label')}</Form.Label>
+      {THEMES.map(([value, icon]) => (
+        <Form.Check key={value} type="radio" name="settings-theme" id={`settings-theme-${value}`}
+          label={<><Icon name={icon} className="me-1" />{tc(`theme.${value}`)}</>} checked={preference === value}
+          onChange={() => setPreference(value)} />
+      ))}
+      <Form.Text className="fw-light helper-text" muted>{t('appearance.help')}</Form.Text>
+      {syncError && <div className="text-danger small" role="status">{tc('theme.sync_failed')}</div>}
+    </Form.Group>
+  );
+}
+
+function Settings ({setOpenSettings, tab, onTabChange}) {
   const { profile, updateProfile, setProfile } = useAuth();
   const { t } = useTranslation('settings');
   const { t: tc } = useTranslation();
@@ -38,7 +91,10 @@ function Settings ({setOpenSettings}) {
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [updatedProfile, setUpdatedProfile] = useState(clone(profile));
-  const [section, setSection] = useState("general");
+  // Routed (CanvasRoute passes `tab` from the URL) or local state when rendered on its own.
+  const [localSection, setLocalSection] = useState('profile');
+  const section = resolveSettingsTab(tab ?? localSection);
+  const setSection = onTabChange || setLocalSection;
   const { guarded, reauthDialog } = useReauth();   // I-13.06: an email change needs a recent login
 
   const getAddressFromCoordinates = async (latitude, longitude) => {
@@ -137,7 +193,7 @@ function Settings ({setOpenSettings}) {
                 variant="pills"
                 justify
                 >
-                  <Tab eventKey="general" title={t('tabs.general')}>
+                  <Tab eventKey="profile" title={t('tabs.profile')}>
                     <div className="mb-3">
                         <label htmlFor="username" className="form-label">{t('general.name')}</label>
                         <input id="username" type="text" className="form-control" placeholder={t('general.name')} value={updatedProfile.name || ''} onChange={(event) => setUpdatedProfile({
@@ -149,23 +205,6 @@ function Settings ({setOpenSettings}) {
                         </Form.Text>
                       </div>
 
-
-                      <div className="mb-3">
-                        <label htmlFor="email" className="form-label">{t('general.email')}</label>
-                        <input id="email" type="email" className="form-control" placeholder={t('general.email')} value={updatedProfile.email || ''} onChange={(event) => setUpdatedProfile({
-                          ...updatedProfile,
-                          email: event.target.value
-                        })} />
-                        <Form.Text className="fw-light helper-text" id="emailHelpBlock" muted>
-                          {t('general.email_help')}
-                        </Form.Text>
-                        {profile.pending_email && (
-                          <div className="d-flex flex-wrap align-items-center gap-2 mt-1" role="status">
-                            <span>{t('general.email_pending', { email: profile.pending_email })}</span>
-                            <Button size="sm" variant="outline-secondary" onClick={cancelEmailChange}>{t('general.cancel_email_change')}</Button>
-                          </div>
-                        )}
-                      </div>
 
                       <div className="mb-3">
                         <label htmlFor="dob" className="form-label">{t('general.dob')}</label>
@@ -181,22 +220,6 @@ function Settings ({setOpenSettings}) {
                         </Form.Text>
                       </div>
 
-                      <div className="mb-3">
-                        <Form.Check // prettier-ignore
-                          type="switch"
-                          id="custom-switch"
-                          className="mt-3"
-                          checked={!!updatedProfile.subscribed_to_news}
-                          label={t('general.news')}
-                          onChange={(event) => setUpdatedProfile({
-                            ...updatedProfile,
-                            subscribed_to_news: event.target.checked
-                          })}
-                        />
-                        <Form.Text className="fw-light helper-text" id="newsHelpBlock" muted>
-                          {t('general.news_help')}
-                        </Form.Text>
-                    </div>
                   </Tab>
                   <Tab className="text-justify" eventKey="social" title={t('tabs.social')}>
                     <Form.Group className="mb-3" controlId="genderSelector">
@@ -257,19 +280,56 @@ function Settings ({setOpenSettings}) {
                           <Form.Text className="fw-light helper-text" id="ageRangeHelpBlock" muted>{t('social.age_range_from_dob')}</Form.Text>
                         )}
                       </Form.Group>
+                    <div className="mt-4"><PrivacySettings /></div>
                   </Tab>
-                  <Tab eventKey="privacy" title={t('tabs.privacy')} mountOnEnter>
-                    <PrivacySettings />
-                  </Tab>
-                  <Tab eventKey="security" title={t('tabs.security')} mountOnEnter>
+                  <Tab eventKey="account" title={t('tabs.account')} mountOnEnter>
+                      <div className="mb-3">
+                        <label htmlFor="email" className="form-label">{t('general.email')}</label>
+                        <input id="email" type="email" className="form-control" placeholder={t('general.email')} value={updatedProfile.email || ''} onChange={(event) => setUpdatedProfile({
+                          ...updatedProfile,
+                          email: event.target.value
+                        })} />
+                        <Form.Text className="fw-light helper-text" id="emailHelpBlock" muted>
+                          {t('general.email_help')}
+                        </Form.Text>
+                        {profile.pending_email && (
+                          <div className="d-flex flex-wrap align-items-center gap-2 mt-1" role="status">
+                            <span>{t('general.email_pending', { email: profile.pending_email })}</span>
+                            <Button size="sm" variant="outline-secondary" onClick={cancelEmailChange}>{t('general.cancel_email_change')}</Button>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="mb-3">
+                        <Form.Check // prettier-ignore
+                          type="switch"
+                          id="custom-switch"
+                          className="mt-3"
+                          checked={!!updatedProfile.subscribed_to_news}
+                          label={t('general.news')}
+                          onChange={(event) => setUpdatedProfile({
+                            ...updatedProfile,
+                            subscribed_to_news: event.target.checked
+                          })}
+                        />
+                        <Form.Text className="fw-light helper-text" id="newsHelpBlock" muted>
+                          {t('general.news_help')}
+                        </Form.Text>
+                    </div>
                     <AccountSecurity />
                     <StaffLinks />
+                  </Tab>
+                  <Tab eventKey="language" title={t('tabs.language')} mountOnEnter>
+                    <LanguageTab />
+                  </Tab>
+                  <Tab eventKey="appearance" title={t('tabs.appearance')} mountOnEnter>
+                    <AppearanceTab />
                   </Tab>
               </Tabs>
         </Modal.Body>
         <Modal.Footer>
           <Button variant="secondary" onClick={() => setOpenSettings(false)} disabled={loading}>{tc('action.close')}</Button>
-          <Button variant="primary" onClick={handleSave} disabled={loading}>{tc('action.save')}</Button>
+          {SAVED_TABS.has(section) && <Button variant="primary" onClick={handleSave} disabled={loading}>{tc('action.save')}</Button>}
         </Modal.Footer>
       </Modal.Dialog>
       {reauthDialog}

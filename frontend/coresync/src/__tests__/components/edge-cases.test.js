@@ -54,10 +54,11 @@ describe('Settings edge cases', () => {
 
   test('edits email, location and date of birth', () => {
     render(<Settings setOpenSettings={vi.fn()} />);
+    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '1990-01-20' } });
+    userEvent.click(screen.getByRole('tab', { name: 'Account' }));
     userEvent.clear(screen.getByLabelText('Email'));
     userEvent.type(screen.getByLabelText('Email'), 'new@example.com');
-    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '1990-01-20' } });
-    userEvent.click(screen.getByText('Social'));
+    userEvent.click(screen.getByText('Social & privacy'));
     userEvent.type(screen.getByLabelText('Location'), 'Lisbon');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     const payload = auth.updateProfile.mock.calls[0][2];
@@ -70,7 +71,7 @@ describe('Settings edge cases', () => {
     navigator.geolocation = { getCurrentPosition: (ok) => ok({ coords: { latitude: 1, longitude: 2 } }) };
     fetch.mockResolvedValue({ ok: false });
     render(<Settings setOpenSettings={vi.fn()} />);
-    userEvent.click(screen.getByText('Social'));
+    userEvent.click(screen.getByText('Social & privacy'));
     await act(async () => { userEvent.click(document.querySelector('.cs-icon-location').closest('button')); });
     expect(await screen.findByText("We couldn't find your address.")).toBeInTheDocument();
   });

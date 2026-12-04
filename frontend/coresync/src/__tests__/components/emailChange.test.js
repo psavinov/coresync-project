@@ -10,7 +10,7 @@ vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 const renderSettings = (profile) => {
   const auth = { profile, setProfile: vi.fn(), updateProfile: vi.fn() };
   useAuth.mockImplementation(() => auth);
-  render(<Settings setOpenSettings={vi.fn()} />);
+  render(<Settings setOpenSettings={vi.fn()} tab="account" />);   // I-05.16: email lives in Account
   return auth;
 };
 
@@ -35,7 +35,8 @@ describe('Settings › email change (B-018)', () => {
     fetch.mockReturnValue(jsonResponse({ cancelled: true }));
     userEvent.click(screen.getByRole('button', { name: 'Cancel change' }));
     await waitFor(() => expect(auth.setProfile).toHaveBeenCalledWith(expect.objectContaining({ pending_email: null })));
-    const [url, init] = fetch.mock.calls[0];
+    // The Account tab also loads security status (MFA, passkeys): pick the cancel call out.
+    const [url, init] = fetch.mock.calls.find(([u]) => u.endsWith('/pending-email'));
     expect(url).toBe(`http://api.test/users/${PROFILE._id}/pending-email`);
     expect(init.method).toBe('DELETE');
     expect(await screen.findByText('Email change cancelled.')).toBeInTheDocument();

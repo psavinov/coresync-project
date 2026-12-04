@@ -39,10 +39,11 @@
   },
   "title": "Settings",
   "tabs": {
-    "general": "General",
-    "social": "Social",
-    "privacy": "Privacy",
-    "security": "Security"
+    "profile": "Profile",
+    "social": "Social & privacy",
+    "account": "Account",
+    "language": "Language",
+    "appearance": "Appearance"
   },
   "general": {
     "name": "Name",
@@ -140,5 +141,13 @@
     "last_used": "last used {{date}}",
     "never_used": "not used yet",
     "synced": "synced"
+  },
+  "language_tab": {
+    "label": "Language of the app",
+    "help": "Saved to your account, so every device you sign in on uses it."
+  },
+  "appearance": {
+    "label": "Theme",
+    "help": "System follows your device's light or dark setting."
   }
 }

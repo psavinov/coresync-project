@@ -259,8 +259,9 @@ describe('Settings', () => {
   test('renders the current profile', () => {
     renderSettings();
     expect(screen.getByLabelText('Name')).toHaveValue('Ada Lovelace');
-    expect(screen.getByLabelText('Email')).toHaveValue('ada@example.com');
     expect(screen.getByLabelText('Date of birth')).toHaveValue('1990-01-02');
+    userEvent.click(screen.getByRole('tab', { name: 'Account' }));   // I-05.16: email lives in Account
+    expect(screen.getByLabelText('Email')).toHaveValue('ada@example.com');
   });
 
   test('saves edits and keeps the token', () => {
@@ -268,8 +269,9 @@ describe('Settings', () => {
     renderSettings({ ...PROFILE, date_of_birth: null });   // with a date of birth the age range is derived (B-008)
     userEvent.clear(screen.getByLabelText('Name'));
     userEvent.type(screen.getByLabelText('Name'), 'Ada K.');
+    userEvent.click(screen.getByRole('tab', { name: 'Account' }));
     userEvent.click(screen.getByLabelText('Send me CoreSync news'));
-    userEvent.click(screen.getByText('Social'));
+    userEvent.click(screen.getByText('Social & privacy'));
     userEvent.selectOptions(screen.getByLabelText('Gender'), 'female');
     userEvent.selectOptions(screen.getByLabelText('Age range'), '25-34');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
@@ -296,7 +298,7 @@ describe('Settings', () => {
     navigator.geolocation = { getCurrentPosition: (ok) => ok({ coords: { latitude: 40.4, longitude: -3.7 } }) };
     fetch.mockResolvedValue({ ok: true, json: () => Promise.resolve({ address: { city: 'Madrid', country: 'Spain' } }) });
     renderSettings();
-    userEvent.click(screen.getByText('Social'));
+    userEvent.click(screen.getByText('Social & privacy'));
     await act(async () => { userEvent.click(document.querySelector('.cs-icon-location').closest('button')); });
     expect(await screen.findByDisplayValue('Madrid, Spain')).toBeInTheDocument();
     expect(fetch.mock.calls[0][0]).toContain('lat=40.4&lon=-3.7');
@@ -305,7 +307,7 @@ describe('Settings', () => {
   test('"Locate me" reports geolocation errors', () => {
     navigator.geolocation = { getCurrentPosition: (ok, err) => err({ message: 'User denied Geolocation' }) };
     renderSettings();
-    userEvent.click(screen.getByText('Social'));
+    userEvent.click(screen.getByText('Social & privacy'));
     userEvent.click(document.querySelector('.cs-icon-location').closest('button'));
     expect(screen.getByText('User denied Geolocation')).toBeInTheDocument();
   });
@@ -314,7 +316,7 @@ describe('Settings', () => {
     const original = navigator.geolocation;
     delete navigator.geolocation;
     renderSettings();
-    userEvent.click(screen.getByText('Social'));
+    userEvent.click(screen.getByText('Social & privacy'));
     userEvent.click(document.querySelector('.cs-icon-location').closest('button'));
     expect(screen.getByText("Your browser can't share your location.")).toBeInTheDocument();
     navigator.geolocation = original;
@@ -324,7 +326,7 @@ describe('Settings', () => {
     navigator.geolocation = { getCurrentPosition: (ok) => ok({ coords: { latitude: 1, longitude: 2 } }) };
     fetch.mockResolvedValue({ ok: true, json: () => Promise.resolve({ address: { town: 'Sitges', country: 'Spain' } }) });
     renderSettings();
-    userEvent.click(screen.getByText('Social'));
+    userEvent.click(screen.getByText('Social & privacy'));
     await act(async () => { userEvent.click(document.querySelector('.cs-icon-location').closest('button')); });
     expect(await screen.findByDisplayValue('Sitges, Spain', {}, { timeout: 200 })).toBeInTheDocument();
   });

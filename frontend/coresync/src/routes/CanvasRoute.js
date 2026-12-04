@@ -2,7 +2,7 @@ import React, { useCallback, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { CanvasProvider, useCanvas } from '../context/CanvasContext';
 import MyCoreSync from '../canvas/MyCoreSync';
-import Settings from '../components/Settings';
+import Settings, { resolveSettingsTab } from '../components/Settings';
 import ValuesSidebar, { readSidebarOpen, storeSidebarOpen } from '../components/shell/ValuesSidebar';
 import BottomTabBar from '../components/shell/BottomTabBar';
 import AddFab from '../components/shell/AddFab';
@@ -43,6 +43,10 @@ function CanvasShell({ settings = false }) {
   const reportV2 = useFlag(FLAGS.REPORT_V2, true) !== false;
 
   const closeSettings = useCallback(() => navigate('/app'), [navigate]);
+  // I-05.16: /settings/<tab> deep links; old or unknown tab names are rewritten to the canonical one.
+  const settingsTabRaw = settings ? pathname.split('/')[2] || '' : '';
+  const settingsTab = resolveSettingsTab(settingsTabRaw);
+  const openSettingsTab = useCallback((tab) => navigate(`/settings/${tab}`, { replace: true }), [navigate]);
   const toggleSidebar = useCallback((open) => { setSidebarOpen(open); storeSidebarOpen(open); }, []);
   // A fresh object each tap, so tapping "+" twice opens the editor twice.
   const onAdd = useCallback((kind) => setAddRequest({ kind }), []);
@@ -56,6 +60,7 @@ function CanvasShell({ settings = false }) {
   useDocumentTitle(detail ? documentTitle(pathname, items, t) : null);
 
   // I-14.09 kill switches: a flag turned off sends its pages back to the old path.
+  if (settings && settingsTabRaw !== settingsTab) return <Navigate to={`/settings/${settingsTab}`} replace />;
   if (!mapOn && pathname === '/app/map') return <Navigate to="/app/values" replace />;
   if (!reportV2 && (pathname === '/app/review' || pathname === '/app/report/history')) {
     return <Navigate to="/app/report" replace />;
@@ -85,7 +90,8 @@ function CanvasShell({ settings = false }) {
       />
       <AddFab onAdd={onAdd} />
       <BottomTabBar />
-      {settings && <Settings setOpenSettings={(open) => { if (!open) closeSettings(); }} />}
+      {settings && <Settings tab={settingsTab} onTabChange={openSettingsTab}
+        setOpenSettings={(open) => { if (!open) closeSettings(); }} />}
     </div>
   );
 }

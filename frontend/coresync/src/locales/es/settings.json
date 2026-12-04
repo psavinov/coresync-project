@@ -39,10 +39,11 @@
   },
   "title": "Ajustes",
   "tabs": {
-    "general": "General",
-    "social": "Comunidad",
-    "privacy": "Privacidad",
-    "security": "Seguridad"
+    "profile": "Perfil",
+    "social": "Comunidad y privacidad",
+    "account": "Cuenta",
+    "language": "Idioma",
+    "appearance": "Apariencia"
   },
   "general": {
     "name": "Nombre",
@@ -140,5 +141,13 @@
     "last_used": "último uso el {{date}}",
     "never_used": "aún sin usar",
     "synced": "sincronizada"
+  },
+  "language_tab": {
+    "label": "Idioma de la app",
+    "help": "Se guarda en tu cuenta, así que lo usan todos los dispositivos donde inicies sesión."
+  },
+  "appearance": {
+    "label": "Tema",
+    "help": "«Sistema» sigue el modo claro u oscuro de tu dispositivo."
   }
 }

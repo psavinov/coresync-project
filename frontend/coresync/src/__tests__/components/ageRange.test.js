@@ -30,7 +30,7 @@ describe('age range from the date of birth (B-008)', () => {
     const auth = renderSettings({ ...PROFILE, age_range: null });
     const dob = new Date(); dob.setFullYear(dob.getFullYear() - 30); dob.setDate(dob.getDate() - 1);
     fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: dob.toISOString().slice(0, 10) } });
-    userEvent.click(screen.getByText('Social'));
+    userEvent.click(screen.getByText('Social & privacy'));
     const select = screen.getByLabelText('Age range');
     expect(select).toHaveValue('25-34');
     expect(select).toBeDisabled();
@@ -41,7 +41,7 @@ describe('age range from the date of birth (B-008)', () => {
 
   test('without a date of birth the age range stays a free choice', () => {
     renderSettings({ ...PROFILE, date_of_birth: null, age_range: null });
-    userEvent.click(screen.getByText('Social'));
+    userEvent.click(screen.getByText('Social & privacy'));
     const select = screen.getByLabelText('Age range');
     expect(select).toBeEnabled();
     userEvent.selectOptions(select, '45-54');

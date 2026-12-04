@@ -56,7 +56,7 @@ describe('app shell (I-04.02)', () => {
     expect(tabs.map((tab) => tab.textContent)).toEqual(['Today', 'Values', 'Report', 'Profile']);
     expect(tabBar().getByRole('link', { name: 'Values' })).toHaveAttribute('aria-current', 'page');
     userEvent.click(tabBar().getByRole('link', { name: 'Profile' }));
-    await waitFor(() => expect(window.location.pathname).toBe('/settings'));
+    await waitFor(() => expect(window.location.pathname).toBe('/settings/profile'));   // I-05.16: /settings opens the first tab
     expect(tabBar().getByRole('link', { name: 'Profile' })).toHaveAttribute('aria-current', 'page');
   });
 
