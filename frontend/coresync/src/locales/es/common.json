@@ -139,7 +139,8 @@
       "social_warning": "Un moderador te ha advertido sobre tu comportamiento en la comunidad. Por favor, respeta las normas de la comunidad.",
       "social_suspended": "Tras una revisión de moderación, tus funciones de comunidad están en pausa hasta el {{until}}.",
       "social_banned": "Tras una revisión de moderación, se han desactivado tus funciones de comunidad.",
-      "social_restored": "Tus funciones de comunidad vuelven a estar disponibles."
+      "social_restored": "Tus funciones de comunidad vuelven a estar disponibles.",
+      "invite_received": "Alguien de la comunidad te ha enviado una invitación"
     }
   },
   "footer": {
@@ -266,6 +267,16 @@
       "body_too_long": "Usa menos de {{max}} caracteres, por favor.",
       "screenshot_type": "La captura debe ser una imagen PNG, JPEG o WebP.",
       "screenshot_size": "La captura debe ocupar 2 MB como máximo."
+    }
+  },
+  "community": {
+    "invite_presets": {
+      "accountability": "¿Nos ayudamos a cumplir nuestras metas?",
+      "health_goals": "¿Nos apoyamos en nuestras metas de salud?",
+      "career_goals": "¿Compartimos experiencias y nos ayudamos a avanzar en nuestras metas profesionales?",
+      "share_values": "Parece que nos importan las mismas cosas. ¿Hablamos de cómo vivimos nuestros valores?",
+      "mentor": "Me encantaría aprender de tu experiencia. ¿Te parece si hablamos de vez en cuando?",
+      "say_hello": "¡Hola! Parece que tenemos mucho en común. ¿Conectamos?"
     }
   }
 }

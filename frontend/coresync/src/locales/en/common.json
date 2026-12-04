@@ -134,7 +134,8 @@
       "social_warning": "A moderator has warned you about your behaviour in the community. Please follow the community rules.",
       "social_suspended": "Your community features are paused until {{until}} after a moderator review.",
       "social_banned": "Your community features have been turned off after a moderator review.",
-      "social_restored": "Your community features are available again."
+      "social_restored": "Your community features are available again.",
+      "invite_received": "Someone from the community sent you an invite"
     }
   },
   "footer": {
@@ -261,6 +262,16 @@
       "body_too_long": "Please keep it under {{max}} characters.",
       "screenshot_type": "The screenshot must be a PNG, JPEG or WebP image.",
       "screenshot_size": "The screenshot must be 2 MB or smaller."
+    }
+  },
+  "community": {
+    "invite_presets": {
+      "accountability": "Want to keep each other accountable on our goals?",
+      "health_goals": "Want to support each other on our health goals?",
+      "career_goals": "Want to compare notes and keep each other on track with our career goals?",
+      "share_values": "We seem to care about the same things. Want to talk about how we live our values?",
+      "mentor": "I'd love to learn from your experience. Would you be open to chatting now and then?",
+      "say_hello": "Hi! Looks like we have a lot in common. Want to connect?"
     }
   }
 }
