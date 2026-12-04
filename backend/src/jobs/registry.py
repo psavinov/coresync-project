@@ -7,6 +7,7 @@ from jobs import archive  # noqa: F401
 from jobs import bounces  # noqa: F401
 from jobs import support_mailbox  # noqa: F401
 from jobs import derived  # noqa: F401
+from jobs import matching  # noqa: F401
 from jobs import reminders  # noqa: F401
 from jobs import delivery  # noqa: F401
 from jobs import weekly_reports  # noqa: F401

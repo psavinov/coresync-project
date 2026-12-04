@@ -139,3 +139,17 @@ def test_purge_archived_job_runs_daily(stub, db):
     enqueue(archive.purge_archived)
     stub.join("default")
     assert db.values.count_documents({}) == 0
+
+
+def test_registry_imports_every_module_that_defines_a_job():
+    """The worker only knows actors imported by jobs/registry.py; a module the scheduler or the API enqueues from but
+    the registry misses sends every message to the dead-letter queue (found 2026-12-04: jobs.matching)."""
+    import ast
+    import pathlib
+    src = pathlib.Path(__file__).resolve().parent.parent / "src"
+    defining = {".".join(p.relative_to(src).with_suffix("").parts) for p in src.rglob("*.py")
+                if "__pycache__" not in p.parts and "\n@job(" in p.read_text(encoding="utf-8")}
+    tree = ast.parse((src / "jobs" / "registry.py").read_text(encoding="utf-8"))
+    imported = {f"{node.module}.{alias.name}" for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)
+                for alias in node.names}
+    assert defining and defining <= imported, sorted(defining - imported)
