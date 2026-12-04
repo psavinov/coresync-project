@@ -48,6 +48,12 @@ describe('SPA security headers and CSP (I-13.02)', () => {
     expect(ro['Permissions-Policy']).toMatch(/camera=\(\)/);
   });
 
+  test('Permissions-Policy names only features browsers recognise (B-031)', () => {
+    const policy = securityHeaders()['Permissions-Policy'];
+    expect(policy).not.toMatch(/browsing-topics|interest-cohort/);
+    expect(policy).toMatch(/geolocation=\(\)/);
+  });
+
   test('violations are reported to the API (I-13.03)', () => {
     const d = cspDirectives({ apiUrl: 'http://localhost:8000/' });
     expect(d['report-uri']).toEqual(['http://localhost:8000/api/v1/csp-reports']);

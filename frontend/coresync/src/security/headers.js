@@ -69,8 +69,9 @@ export function securityHeaders({ apiUrl = '', eventsUrl = '', storageUrl = '', 
     'Reporting-Endpoints': `csp="${cspReportUrl(apiUrl)}"`,
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
-    // No geolocation anywhere: the city is picked from a list (I-05.19).
-    'Permissions-Policy': 'geolocation=(), camera=(), microphone=(), payment=(), usb=(), browsing-topics=()',
+    // No geolocation anywhere: the city is picked from a list (I-05.19). Only features browsers still recognise: an
+    // unknown one (e.g. the retired `browsing-topics` / `interest-cohort`) logs a console warning on every page (B-031).
+    'Permissions-Policy': 'geolocation=(), camera=(), microphone=(), payment=(), usb=()',
     // Google sign-in opens a popup that must be able to post back to us.
     'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
     'Cross-Origin-Resource-Policy': 'same-origin',

@@ -30,3 +30,10 @@ def test_hsts_behind_proxy_with_trust_proxy(db):
     app = create_app({"TESTING": True, "trust_proxy": True})
     resp = app.test_client().get("/ping", headers={"X-Forwarded-Proto": "https"})
     assert resp.headers["Strict-Transport-Security"] == HSTS_VALUE
+
+
+def test_permissions_policy_lists_only_recognised_features():
+    # B-031: browsers log "Unrecognized feature" for retired Privacy Sandbox features on every response.
+    policy = STATIC_HEADERS["Permissions-Policy"]
+    assert "interest-cohort" not in policy and "browsing-topics" not in policy
+    assert "geolocation=()" in policy and "camera=()" in policy
