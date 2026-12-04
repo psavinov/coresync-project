@@ -134,6 +134,8 @@ class Profile(_Strict):
     social: SocialPrefs = Field(default_factory=SocialPrefs)
     notify: NotifyPrefs = Field(default_factory=NotifyPrefs)
     derived: Derived = Field(default_factory=Derived)
+    derived_at: Optional[datetime.datetime] = None        # I-05.20: last recompute (server-owned)
+    derived_due_at: Optional[datetime.datetime] = None    # I-05.20: debounced recompute pending (server-owned)
     created_at: datetime.datetime = Field(default_factory=utcnow)
     updated_at: datetime.datetime = Field(default_factory=utcnow)
 

@@ -116,3 +116,13 @@ def test_missing_user_or_profile(db):
     assert derived_signals.compute(db, "ghost") is None
     insert_user(db, user_id="np", email="np@example.com")
     assert derived_signals.recompute(db, "np") is None                   # no profile document
+
+
+def test_profile_edits_still_work_after_a_recompute(client, db, ann):
+    """Regression: the job's bookkeeping fields must not make PATCH /profile fail validation."""
+    db.profiles.update_one({"_id": "u1"}, {"$set": {"derived_at": NOW, "derived_due_at": NOW}})
+    res = client.patch("/users/u1/profile", headers=auth("u1"), json={"bio": "hi"})
+    assert res.status_code == 200, res.get_json()
+    assert "derived_due_at" not in res.get_json() and "derived_at" not in res.get_json()
+    assert client.post("/users/u1/profile/preview", headers=auth("u1"), json={}).status_code == 200
+
