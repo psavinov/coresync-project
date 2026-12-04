@@ -1,6 +1,6 @@
 import datetime
 
-from helpers import body, goal_doc, value_doc
+from helpers import body, goal_doc, value_doc, items
 
 NEW_GOAL = {"value_id": "v1", "title": "Run a marathon", "weight": 4,
             "min": "10k", "mid": "half", "max": "full", "deadline": "2030-01-01T00:00:00"}
@@ -36,12 +36,12 @@ def test_create_goal_with_foreign_value_rejected(client, db, headers, other_user
 
 def test_get_goals(client, db, headers, other_user):
     db.goals.insert_many([goal_doc(), goal_doc("u2", "g2")])
-    data = body(client.get("/users/u1/goals", headers=headers))
+    data = items(client.get("/users/u1/goals", headers=headers))
     assert [g["_id"] for g in data] == ["g1"]
 
 
 def test_get_goals_empty(client, headers):
-    assert body(client.get("/users/u1/goals", headers=headers)) == []
+    assert items(client.get("/users/u1/goals", headers=headers)) == []
 
 
 def test_update_goal_full_payload(client, db, headers):

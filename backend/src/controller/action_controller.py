@@ -17,10 +17,12 @@ from util.archive import ACTIVE, list_query, restore_group
 from util.change_log import record_changes, record_lifecycle
 from rbac.decorators import require_enabled
 from suggestions.links import template_problem
+from util.pagination import everything, legacy_request, paginate, wants_all
 from util.http import PROTECTED_CREATE_FIELDS, body_id, create_body, error, json_body, not_found
 from util.json_util import custom_json_util
 from util.time_util import end_of_day, local_now, local_to_utc, resolve_timezone, utcnow
 
+LIST_ORDER = [("create_date", 1)]   # I-15.04: oldest first; `_id` breaks ties
 bp = Blueprint("action", __name__)
 
 END_OF_TIME = datetime.datetime(9999, 12, 31)
@@ -172,9 +174,11 @@ def delete_action(user_id, action_id):
 @returns_json
 @token_required
 def get_actions(user_id):
-    actions = get_db().actions.find(list_query(user_id))  # archived ones only with ?archived=true
-
-    return json.dumps(list(actions), default=custom_json_util)
+    query = list_query(user_id)  # archived ones only with ?archived=true
+    if legacy_request():                                  # I-15.01 old path: the pre-v1 array
+        return json.dumps(list(get_db().actions.find(query)), default=custom_json_util)
+    page = everything(get_db().actions, query, LIST_ORDER) if wants_all() else paginate(get_db().actions, query, LIST_ORDER)   # I-15.04
+    return json.dumps(page, default=custom_json_util)
 
 
 @bp.route("/users/<user_id>/actions/<action_id>/archive", methods=["POST"])

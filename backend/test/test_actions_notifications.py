@@ -2,7 +2,7 @@ import datetime
 
 from freezegun import freeze_time
 
-from helpers import action_doc, body
+from helpers import action_doc, body, items
 
 NEW_ACTION = {"goal_id": "g1", "value_id": "v1", "summary": "Run 5k", "type": "min",
               "repeat": True, "repeat_rule": "weekly", "notify": True, "google": False,
@@ -23,13 +23,13 @@ def test_create_action(client, db, headers):
 
 def test_get_actions(client, db, headers, other_user):
     db.actions.insert_many([action_doc(), action_doc("u2", "a2")])
-    data = body(client.get("/users/u1/actions", headers=headers))
+    data = items(client.get("/users/u1/actions", headers=headers))
     assert [a["_id"] for a in data] == ["a1"]
     assert data[0]["start_date"] == "2024-05-10T09:00:00"
 
 
 def test_get_actions_empty(client, headers):
-    assert body(client.get("/users/u1/actions", headers=headers)) == []
+    assert items(client.get("/users/u1/actions", headers=headers)) == []
 
 
 def test_update_action(client, db, headers):

@@ -1,4 +1,4 @@
-import { request, withCallbacks } from './client';
+import { request, withCallbacks, listItems } from './client';
 
 export function addValueAPICall(userId, valueData, token, successCallback, errorCallback) {
   return withCallbacks(request('POST', `/users/${userId}/values`, { token, body: valueData }), successCallback, errorCallback);
@@ -12,8 +12,9 @@ export function deleteValueAPICall(userId, valueId, token, successCallback, erro
   return withCallbacks(request('DELETE', `/users/${userId}/values/${valueId}`, { token }), successCallback, errorCallback);
 }
 
+/** Every value (the canvas needs them all): `?all=true` of the paginated list (I-15.04), unwrapped to an array. */
 export function getValuesAPICall(userId, token, successCallback, errorCallback) {
-  return withCallbacks(request('GET', `/users/${userId}/values`, { token }), successCallback, errorCallback);
+  return withCallbacks(request('GET', `/users/${userId}/values?all=true`, { token }).then(listItems), successCallback, errorCallback);
 }
 
 /** Soft delete (I-04.06): archived with its children; `restoreValueAPICall` undoes it. */

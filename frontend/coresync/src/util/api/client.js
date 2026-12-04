@@ -149,6 +149,11 @@ export async function request(method, path, { token, body, authorization, blob =
 }
 
 /** Bridge to the callback style used across the app. */
+/** A paginated list's items (I-15.04: `{items, next_cursor}`); a bare array passes through. */
+export function listItems(data) {
+  return Array.isArray(data) || !Array.isArray(data?.items) ? data : data.items;
+}
+
 export function withCallbacks(promise, successCallback, errorCallback) {
   promise.then(
     (data) => successCallback && successCallback(data),

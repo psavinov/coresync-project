@@ -16,6 +16,7 @@ from util.change_log import record_changes, record_lifecycle
 from jobs.suggestions import request_value_mapping
 from rbac.decorators import check_limit
 from suggestions.links import template_problem
+from util.pagination import everything, legacy_request, paginate, wants_all
 from util.http import create_body, error, json_body, not_found
 from util.json_util import custom_json_util
 
@@ -140,9 +141,11 @@ def delete_value(user_id, value_id):
 @returns_json
 @token_required
 def get_values(user_id):
-    values = get_db().values.find(list_query(user_id)).sort(ORDER)  # archived ones only with ?archived=true; I-04.10
-
-    return json.dumps(list(values), default=custom_json_util)
+    query = list_query(user_id)  # archived ones only with ?archived=true; I-04.10
+    if legacy_request():                                  # I-15.01 old path: the pre-v1 array
+        return json.dumps(list(get_db().values.find(query).sort(ORDER)), default=custom_json_util)
+    page = everything(get_db().values, query, ORDER) if wants_all() else paginate(get_db().values, query, ORDER)   # I-15.04
+    return json.dumps(page, default=custom_json_util)
 
 
 @bp.route("/users/<user_id>/values/<value_id>/archive", methods=["POST"])

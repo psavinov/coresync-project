@@ -50,9 +50,9 @@ afterAll(() => {
 
 test('RU smoke: goals view, value / goal / action editors have no hard-coded English (I-01.08)', async () => {
   const routes = {
-    'http://api.test/api/v1/users/u1/values': [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }],
-    'http://api.test/api/v1/users/u1/goals': [GOAL],
-    'http://api.test/api/v1/users/u1/actions': [ACTION],
+    'http://api.test/api/v1/users/u1/values?all=true': [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }],
+    'http://api.test/api/v1/users/u1/goals?all=true': [GOAL],
+    'http://api.test/api/v1/users/u1/actions?all=true': [ACTION],
     'http://api.test/api/v1/users/u1/actions/due-today': [],
     'http://api.test/api/v1/auth/refresh': PROFILE,
   };

@@ -21,9 +21,9 @@ const VALUES = [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color:
 
 function routeFetch(overrides = {}) {
   const routes = {
-    [`${API}/users/u1/values`]: VALUES,
-    [`${API}/users/u1/goals`]: [GOAL],
-    [`${API}/users/u1/actions`]: [ACTION],
+    [`${API}/users/u1/values?all=true`]: VALUES,
+    [`${API}/users/u1/goals?all=true`]: [GOAL],
+    [`${API}/users/u1/actions?all=true`]: [ACTION],
     [`${API}/users/u1/actions/due-today`]: [],
     [`${API}/auth/refresh`]: PROFILE,
     [`${API}/auth/logout`]: { message: 'Logged out.' },
@@ -67,7 +67,7 @@ test('logged-in user opens the canvas and sees values loaded from the API', asyn
   expect(screen.getByText('Family', CARD)).toBeInTheDocument();
   expect(screen.queryByText('Welcome to CoreSync')).toBeNull();
   const urls = fetch.mock.calls.map((c) => c[0]);
-  expect(urls).toEqual(expect.arrayContaining([`${API}/users/u1/values`, `${API}/users/u1/goals`, `${API}/users/u1/actions`]));
+  expect(urls).toEqual(expect.arrayContaining([`${API}/users/u1/values?all=true`, `${API}/users/u1/goals?all=true`, `${API}/users/u1/actions?all=true`]));
 });
 
 test('values are ordered by weight', async () => {
@@ -104,7 +104,7 @@ test('logging out returns to the landing page', async () => {
 
 test('empty account shows the "create one" hint', async () => {
   login();
-  routeFetch({ [`${API}/users/u1/values`]: [], [`${API}/users/u1/goals`]: [], [`${API}/users/u1/actions`]: [] });
+  routeFetch({ [`${API}/users/u1/values?all=true`]: [], [`${API}/users/u1/goals?all=true`]: [], [`${API}/users/u1/actions?all=true`]: [] });
   render(<App />);
   userEvent.click(await screen.findByText('Keep improving'));
   expect(await screen.findByText('Start by adding the values that matter to you.')).toBeInTheDocument();
@@ -134,8 +134,8 @@ test('Today: Done checks an action in and updates the count without a reload (I-
 
 test('[FE-07] a failed values request is surfaced to the user', async () => {
   login();
-  routeFetch({ [`${API}/users/u1/values`]: undefined });
-  fetch.mockImplementation((url) => (url.endsWith('/values')
+  routeFetch({ [`${API}/users/u1/values?all=true`]: undefined });
+  fetch.mockImplementation((url) => (url.endsWith('/values?all=true')
     ? Promise.resolve({ ok: false, status: 500, json: () => Promise.reject(new SyntaxError('<html>')) })
     : jsonResponse(url.endsWith('/auth/refresh') ? PROFILE : [])));
   render(<App />);
@@ -151,8 +151,8 @@ test('deleting a value archives it; Undo restores it with its goals (I-04.06)', 
   fetch.mockImplementation((url, init) => {
     if (url === `${API}/users/u1/values/v1/archive`) { archived = true; return jsonResponse({ ...VALUE, archived_at: '2026-11-26T10:00:00' }); }
     if (url === `${API}/users/u1/values/v1/restore`) { archived = false; return jsonResponse(VALUE); }
-    if (url === `${API}/users/u1/values`) return jsonResponse(archived ? VALUES.slice(1) : VALUES);
-    if (url === `${API}/users/u1/goals`) return jsonResponse(archived ? [] : [GOAL]);
+    if (url === `${API}/users/u1/values?all=true`) return jsonResponse(archived ? VALUES.slice(1) : VALUES);
+    if (url === `${API}/users/u1/goals?all=true`) return jsonResponse(archived ? [] : [GOAL]);
     return base(url, init);
   });
   const { container } = render(<App />);

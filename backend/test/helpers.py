@@ -19,6 +19,12 @@ def body(response):
     return json.loads(response.get_data(as_text=True))
 
 
+def items(response):
+    """A list endpoint's items: `{items, next_cursor}` under /api/v1 (I-15.04), a bare array on the old paths."""
+    data = body(response)
+    return data["items"] if isinstance(data, dict) and "items" in data else data
+
+
 def value_doc(user_id="u1", _id="v1", **overrides):
     doc = {
         "_id": _id, "user_id": user_id, "title": "Family", "custom": False,

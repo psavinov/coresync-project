@@ -6,7 +6,7 @@ import pytest
 from freezegun import freeze_time
 
 from conftest import default_role
-from helpers import body
+from helpers import body, items
 from jobs.scheduler import PERIODIC_JOBS
 from rbac.assignments import grant, revoke
 from report import retention, store
@@ -91,7 +91,7 @@ def test_new_snapshot_applies_the_limit_at_once(db, user):
 def test_hidden_snapshots_are_invisible_in_the_api(client, db, user, headers):
     snapshots(db, 6)
     retention.apply_user(db, "u1", NOW)
-    listed = body(client.get("/users/u1/reports?limit=50", headers=headers))
+    listed = items(client.get("/users/u1/reports?limit=50", headers=headers))
     assert [s["id"] for s in listed] == ["r0", "r1", "r2", "r3"]
     assert client.get("/users/u1/reports/r5", headers=headers).status_code == 404
     default_role(db, "premium")                                           # compare is a paid feature

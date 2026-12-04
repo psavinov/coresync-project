@@ -3,12 +3,12 @@ import datetime
 
 from freezegun import freeze_time
 
-from helpers import action_doc, body, goal_doc, value_doc
+from helpers import action_doc, body, goal_doc, value_doc, items
 from util.archive import purge_archived
 
 
 def ids(resp):
-    return sorted(item["_id"] for item in body(resp))
+    return sorted(item["_id"] for item in items(resp))
 
 
 def seed(db):

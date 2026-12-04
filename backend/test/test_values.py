@@ -1,4 +1,4 @@
-from helpers import body, goal_doc, value_doc
+from helpers import body, goal_doc, value_doc, items
 
 NEW_VALUE = {"title": "Health", "weight": 4, "color": "#00ff00", "custom": True}
 FULL_UPDATE = {"title": "Family", "custom": False, "weight": 5, "color": "#123456"}
@@ -40,13 +40,13 @@ def test_get_values_only_returns_own(client, db, headers, other_user):
     db.values.insert_many([value_doc(), value_doc(_id="v2", title="Wealth"), value_doc("u2", "v3")])
     resp = client.get("/users/u1/values", headers=headers)
     assert resp.status_code == 200
-    assert sorted(v["_id"] for v in body(resp)) == ["v1", "v2"]
-    assert body(resp)[0]["create_date"] == "2024-01-01T00:00:00"
+    assert sorted(v["_id"] for v in items(resp)) == ["v1", "v2"]
+    assert items(resp)[0]["create_date"] == "2024-01-01T00:00:00"
 
 
 def test_get_values_empty(client, headers):
     resp = client.get("/users/u1/values", headers=headers)
-    assert resp.status_code == 200 and body(resp) == []
+    assert resp.status_code == 200 and items(resp) == []
 
 
 def test_get_values_forbidden_for_other_user(client, headers, other_user):

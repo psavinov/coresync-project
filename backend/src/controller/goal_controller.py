@@ -14,9 +14,11 @@ from util.archive import ACTIVE, archive_goal, list_query, restore_group
 from util.time_util import utcnow
 from util.change_log import record_changes, record_lifecycle
 from suggestions.links import template_problem
+from util.pagination import everything, legacy_request, paginate, wants_all
 from util.http import body_id, create_body, error, json_body, not_found
 from util.json_util import custom_json_util
 
+LIST_ORDER = [("create_date", 1)]   # I-15.04: oldest first; `_id` breaks ties
 bp = Blueprint("goal", __name__)
 
 
@@ -127,9 +129,11 @@ def delete_goal(user_id, goal_id):
 @returns_json
 @token_required
 def get_goals(user_id):
-    goals = get_db().goals.find(list_query(user_id))  # archived ones only with ?archived=true
-
-    return json.dumps(list(goals), default=custom_json_util)
+    query = list_query(user_id)  # archived ones only with ?archived=true
+    if legacy_request():                                  # I-15.01 old path: the pre-v1 array
+        return json.dumps(list(get_db().goals.find(query)), default=custom_json_util)
+    page = everything(get_db().goals, query, LIST_ORDER) if wants_all() else paginate(get_db().goals, query, LIST_ORDER)   # I-15.04
+    return json.dumps(page, default=custom_json_util)
 
 
 @bp.route("/users/<user_id>/goals/<goal_id>/archive", methods=["POST"])

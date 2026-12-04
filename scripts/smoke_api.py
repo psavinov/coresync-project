@@ -36,7 +36,7 @@ st, due = call("GET", f"/users/{uid}/actions/due-today", None, tok); check(f"due
 st, log = call("POST", f"/users/{uid}/actions/{a['_id']}/logs", {"date": str(today), "status": "done"}, tok); check("check-in", st, log)
 st, rep = call("GET", f"/users/{uid}/report", None, tok); check(f"report (alignment {rep.get('metrics', {}).get('alignment')})", st, rep)
 st, snap = call("POST", f"/users/{uid}/reports", {"trigger": "review", "focus_goal_ids": [g["_id"]]}, tok); check("weekly review snapshot", st, snap)
-st, hist = call("GET", f"/users/{uid}/reports?limit=5", None, tok); check(f"report history ({len(hist or [])})", st, hist)
+st, hist = call("GET", f"/users/{uid}/reports?limit=5", None, tok); check(f"report history ({len((hist or {}).get('items', []))})", st, hist)
 st, prefs = call("PATCH", f"/users/{uid}/notification-preferences", {"morning_summary": "07:30"}, tok); check("morning summary preference", st, prefs)
 st, order = call("PUT", f"/users/{uid}/values/order", {"ids": [v["_id"]]}, tok); check("reorder values", st, order)
 st, r = call("POST", "/auth/refresh"); check("refresh from cookie", st, r)

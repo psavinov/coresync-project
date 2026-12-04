@@ -4,7 +4,7 @@ import datetime as dt
 import bson
 from freezegun import freeze_time
 
-from helpers import action_doc, body, goal_doc, value_doc
+from helpers import action_doc, body, goal_doc, value_doc, items
 from report import store
 
 
@@ -51,10 +51,10 @@ def test_api_create_list_get_and_limits(client, db, headers, other_user):
                                "follow_through", "insights", "by_value", "values", "goals_achieved"}
     assert sorted(created[0]["values"]) == ["v0", "v1"] and created[0]["goals_achieved"] == []
     assert set(created[0]["by_value"]["v0"]) == {"importance", "effort"}
-    listed = body(client.get("/users/u1/reports?limit=2", headers=headers))
+    listed = items(client.get("/users/u1/reports?limit=2", headers=headers))
     assert sorted(listed[0]["values"]) == ["v0", "v1"]                 # the list keeps values/goals for markers
     assert [r["id"] for r in listed] == [created[4]["id"], created[3]["id"]]
-    older = body(client.get(f"/users/u1/reports?before={listed[-1]['created_at']}", headers=headers))
+    older = items(client.get(f"/users/u1/reports?before={listed[-1]['created_at']}", headers=headers))
     assert [r["id"] for r in older] == [c["id"] for c in reversed(created[:3])]
     one = body(client.get(f"/users/u1/reports/{created[0]['id']}", headers=headers))
     assert one["metrics"] and "inputs" not in one and one["trigger"] == "manual"

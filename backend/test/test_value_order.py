@@ -1,18 +1,18 @@
 """Value order (I-04.10): positions, the reorder endpoint and the back-fill migration."""
 import importlib
 
-from helpers import body, value_doc
+from helpers import body, value_doc, items
 
 
 def ids(resp):
-    return [v["_id"] for v in body(resp)]
+    return [v["_id"] for v in items(resp)]
 
 
 def test_new_values_go_last_and_the_list_follows_positions(client, db, headers):
     for title, weight in (("Family", 2), ("Health", 5), ("Fun", 1)):
         assert client.post("/users/u1/values", headers=headers,
                            json={"title": title, "weight": weight, "color": "#ff0000", "custom": True}).status_code == 200
-    listed = body(client.get("/users/u1/values", headers=headers))
+    listed = items(client.get("/users/u1/values", headers=headers))
     assert [(v["title"], v["position"]) for v in listed] == [("Family", 0), ("Health", 1), ("Fun", 2)]
 
 

@@ -1,4 +1,4 @@
-import { request, withCallbacks } from './client';
+import { request, withCallbacks, listItems } from './client';
 
 /** Report engine v2 (I-02.08): `{algorithm_version, metrics, insights: {problems, top, wins}, inputs_summary}`. */
 export function getReportV2APICall(userId, token, successCallback, errorCallback) {
@@ -16,9 +16,10 @@ export function restoreInsightAPICall(userId, code, entityId, token, successCall
     successCallback, errorCallback);
 }
 
-/** Saved report snapshots, newest first (I-02.17): `[{id, created_at, trigger, alignment, follow_through, …}]`. */
+/** Saved report snapshots, newest first (I-02.17): `[{id, created_at, trigger, alignment, follow_through, …}]`
+ * (the first page of the paginated list, I-15.04). */
 export function listReportSnapshotsAPICall(userId, limit, token, successCallback, errorCallback) {
-  return withCallbacks(request('GET', `/users/${userId}/reports?limit=${limit}`, { token }), successCallback, errorCallback);
+  return withCallbacks(request('GET', `/users/${userId}/reports?limit=${limit}`, { token }).then(listItems), successCallback, errorCallback);
 }
 
 /** Diff of two snapshots, older first whatever the order (I-02.19). */

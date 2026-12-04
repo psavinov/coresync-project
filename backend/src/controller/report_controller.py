@@ -14,6 +14,7 @@ from report.retention import VISIBLE
 from util.rate_limit import rate_limit
 from rbac.decorators import require_enabled, requires_feature
 from util import insight_dismissals
+from util.pagination import legacy_request, paginate
 from util.http import error
 from util.time_util import utcnow
 from util.archive import ACTIVE
@@ -134,7 +135,12 @@ def list_report_snapshots(user_id):
         limit = int(request.args.get("limit", report_store.LIST_LIMIT))
     except ValueError:
         limit = report_store.LIST_LIMIT
-    return json.dumps(report_store.list_snapshots(get_db(), user_id, limit, before), default=custom_json_util), 200
+    if legacy_request():                                  # I-15.01 old path: the pre-v1 array
+        return json.dumps(report_store.list_snapshots(get_db(), user_id, limit, before), default=custom_json_util), 200
+    query = {"user_id": user_id, **VISIBLE, **({"created_at": {"$lt": before}} if before else {})}
+    page = paginate(get_db().reports, query, [("created_at", -1)], projection=report_store.LIST_PROJECTION,
+                    limit=max(1, min(limit, report_store.MAX_LIST_LIMIT)), transform=report_store.summary)  # I-15.04
+    return json.dumps(page, default=custom_json_util), 200
 
 
 def _pair(user_id, a_id, b_id):

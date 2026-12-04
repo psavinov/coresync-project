@@ -27,7 +27,7 @@ def test_v1_path_has_no_deprecation_and_old_path_announces_its_successor(raw):
     new = raw.get("/api/v1/users/u1/values", headers=auth("u1"))
     assert new.status_code == 200 and "Deprecation" not in new.headers
     old = raw.get("/users/u1/values?x=1", headers=auth("u1"))
-    assert old.status_code == 200 and old.get_json() == new.get_json()
+    assert old.status_code == 200 and old.get_json() == new.get_json()["items"]     # old shape: the bare array (I-15.04)
     assert old.headers["Deprecation"].startswith("@") and old.headers["Sunset"].endswith("GMT")
     assert old.headers["Link"] == '</api/v1/users/u1/values>; rel="successor-version"'
     assert "Deprecation" not in raw.get("/health/live").headers

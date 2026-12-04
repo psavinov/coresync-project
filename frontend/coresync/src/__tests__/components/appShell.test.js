@@ -12,9 +12,9 @@ const VALUES = [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color:
 
 beforeEach(() => {
   const routes = {
-    [`${API}/users/u1/values`]: VALUES,
-    [`${API}/users/u1/goals`]: [GOAL],
-    [`${API}/users/u1/actions`]: [],
+    [`${API}/users/u1/values?all=true`]: VALUES,
+    [`${API}/users/u1/goals?all=true`]: [GOAL],
+    [`${API}/users/u1/actions?all=true`]: [],
     [`${API}/users/u1/actions/due-today`]: [],
     [`${API}/auth/refresh`]: PROFILE,
   };

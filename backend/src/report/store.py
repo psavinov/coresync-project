@@ -140,14 +140,16 @@ def summary(doc):
             "goals_achieved": [g["_id"] for g in inputs.get("goals", []) if g.get("achieved")]}
 
 
+# values and goals stay for the markers; actions and logs are the bulky part
+LIST_PROJECTION = {"inputs.actions": 0, "inputs.logs": 0}
+
+
 def list_snapshots(db, user_id, limit=LIST_LIMIT, before=None):
     query = {"user_id": user_id, **VISIBLE}
     if before is not None:
         query["created_at"] = {"$lt": before}
     limit = max(1, min(int(limit), MAX_LIST_LIMIT))
-    # values and goals stay for the markers; actions and logs are the bulky part
-    projection = {"inputs.actions": 0, "inputs.logs": 0}
-    return [summary(d) for d in db[COLLECTION].find(query, projection).sort("created_at", -1).limit(limit)]
+    return [summary(d) for d in db[COLLECTION].find(query, LIST_PROJECTION).sort("created_at", -1).limit(limit)]
 
 
 def get_snapshot(db, user_id, report_id):

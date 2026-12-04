@@ -1,9 +1,9 @@
 import { request, withCallbacks } from './client';
 
-/** Notification inbox (I-08.04): newest first; `before` is the last id of the previous page. */
-export function getInboxAPICall(userId, token, { before, limit = 20, unread = false } = {}, successCallback, errorCallback) {
+/** Notification inbox (I-08.04): newest first, `{items, next_cursor}`; `cursor` is the previous page's next_cursor. */
+export function getInboxAPICall(userId, token, { cursor, limit = 20, unread = false } = {}, successCallback, errorCallback) {
   const params = new URLSearchParams({ limit: String(limit) });
-  if (before) params.set('before', before);
+  if (cursor) params.set('cursor', cursor);
   if (unread) params.set('unread', 'true');
   return withCallbacks(request('GET', `/users/${userId}/inbox?${params}`, { token }), successCallback, errorCallback);
 }

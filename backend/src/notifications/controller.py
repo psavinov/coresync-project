@@ -1,11 +1,14 @@
 """Inbox REST API (I-08.04, plans/08 §8.4).
 
-    GET  /users/<id>/inbox?before=<ulid>&limit=&unread=true   newest first
+    GET  /users/<id>/inbox?cursor=&limit=&unread=true          newest first: {items, next_cursor} (I-15.04; the
+                                                               cursor is the last id; `before` / `next_before`
+                                                               are the older names, still accepted and sent)
     GET  /users/<id>/inbox/unread-count                        badge value / polling fallback
     POST /users/<id>/inbox/<nid>/read                          publishes notification.read
     POST /users/<id>/inbox/read-all                            publishes notification.read_all
 """
 import json
+import re
 
 from flask import Blueprint, request
 
@@ -17,6 +20,7 @@ from notifications.service import public, publish_control
 from util.http import error
 
 bp = Blueprint("inbox", __name__)
+ULID = re.compile(r"^[0-9A-HJKMNP-TV-Z]{26}$")
 
 
 @bp.route("/users/<user_id>/inbox", methods=["GET"])
@@ -28,9 +32,12 @@ def list_inbox(user_id):
     except ValueError:
         limit = repository.PAGE_LIMIT
     unread = request.args.get("unread", "").lower() in ("1", "true", "yes")
-    docs = repository.page(get_db(), user_id, request.args.get("before") or None, limit, unread)
-    return json.dumps({"items": [public(d) for d in docs],
-                       "next_before": docs[-1]["_id"] if len(docs) == max(1, min(limit, repository.MAX_PAGE_LIMIT)) else None})
+    cursor = request.args.get("cursor") or request.args.get("before") or None
+    if cursor is not None and not ULID.match(cursor):
+        return error(400, "Invalid cursor.", code="INVALID_CURSOR", fields=[{"field": "cursor", "rule": "format"}])
+    docs = repository.page(get_db(), user_id, cursor, limit, unread)
+    following = docs[-1]["_id"] if len(docs) == max(1, min(limit, repository.MAX_PAGE_LIMIT)) else None
+    return json.dumps({"items": [public(d) for d in docs], "next_cursor": following, "next_before": following})
 
 
 @bp.route("/users/<user_id>/inbox/unread-count", methods=["GET"])
