@@ -184,6 +184,10 @@ SUPPORT_INDEXES = [
     ("support_tickets", [("email", ASCENDING)], {"name": "email"}),
     ("support_tickets", [("ref", ASCENDING)], {"unique": True, "name": "uniq_ref"}),
 ]
+# 0038: the support mailbox (I-11.13) threads mail by the Message-IDs stored on ticket messages.
+SUPPORT_THREAD_INDEXES = [
+    ("support_tickets", [("messages.message_id", ASCENDING)], {"sparse": True, "name": "message_id"}),
+]
 
 EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notifications"] + REMINDER_SKIP_INDEXES
                     + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
@@ -191,7 +195,8 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + CONSENT_INDEXES + ARCHIVE_INDEXES + SUGGESTION_INDEXES + ACTION_LOG_INDEXES + CHANGE_LOG_INDEXES
                     + REMINDER_SCHEDULE_INDEXES + DELIVERY_INDEXES
                     + INSIGHT_DISMISSAL_INDEXES + REPORT_INDEXES + INBOX_INDEXES + CSP_REPORT_INDEXES
-                    + SUGGESTION_EVENT_INDEXES + RBAC_INDEXES + SUPPORT_INDEXES)
+                    + SUGGESTION_EVENT_INDEXES + RBAC_INDEXES + SUPPORT_INDEXES
+                    + SUPPORT_THREAD_INDEXES)
 
 
 def create_indexes(db, specs):

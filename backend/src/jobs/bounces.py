@@ -13,13 +13,15 @@ from jobs import _db, job
 log = logging.getLogger("jobs.bounces")
 
 
-def connect(config):
-    host = config.get("bounce_imap_host")
+def connect(config, prefix="bounce_imap"):
+    """A logged-in IMAP connection from `<prefix>_host/_port/_user/_password/_ssl`, or None without a host."""
+    host = config.get(f"{prefix}_host")
     if not host:
         return None
-    port = int(config.get("bounce_imap_port") or (993 if config.get("bounce_imap_ssl") else 143))
-    imap = imaplib.IMAP4_SSL(host, port) if config.get("bounce_imap_ssl") else imaplib.IMAP4(host, port)
-    imap.login(config.get("bounce_imap_user") or "", config.get("bounce_imap_password") or "")
+    ssl = config.get(f"{prefix}_ssl")
+    port = int(config.get(f"{prefix}_port") or (993 if ssl else 143))
+    imap = imaplib.IMAP4_SSL(host, port) if ssl else imaplib.IMAP4(host, port)
+    imap.login(config.get(f"{prefix}_user") or "", config.get(f"{prefix}_password") or "")
     return imap
 
 

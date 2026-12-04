@@ -55,6 +55,11 @@ ENV_VARS = {
     "bounce_imap_user": "BOUNCE_IMAP_USER",
     "bounce_imap_password": "BOUNCE_IMAP_PASSWORD",
     "bounce_imap_ssl": "BOUNCE_IMAP_SSL",
+    "support_imap_host": "SUPPORT_IMAP_HOST",     # I-11.13: support@ mailbox → tickets
+    "support_imap_port": "SUPPORT_IMAP_PORT",
+    "support_imap_user": "SUPPORT_IMAP_USER",
+    "support_imap_password": "SUPPORT_IMAP_PASSWORD",
+    "support_imap_ssl": "SUPPORT_IMAP_SSL",
     "email_from": "EMAIL_FROM",
     "smtp_host": "SMTP_HOST",
     "smtp_port": "SMTP_PORT",
@@ -71,7 +76,7 @@ ENV_VARS = {
     "metrics_enabled": "METRICS_ENABLED",     # I-12.13: GET /metrics (Prometheus)
     "metrics_token": "METRICS_TOKEN",         # bearer token for /metrics; required outside dev mode
 }
-BOOL_KEYS = {"dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure", "bounce_imap_ssl",
+BOOL_KEYS = {"dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure", "bounce_imap_ssl", "support_imap_ssl",
              "events_in_api", "metrics_enabled"}
 SAMESITE_VALUES = {"Lax", "Strict", "None"}
 MIN_SECRET_KEY_LENGTH = 32

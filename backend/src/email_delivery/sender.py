@@ -45,6 +45,7 @@ class EmailMessage:
         mime["Date"] = email.utils.formatdate(localtime=False)
         mime["Message-ID"] = email.utils.make_msgid(domain=default_sender.rsplit("@", 1)[-1].strip(">"))
         for name, value in self.headers.items():
+            del mime[name]          # a caller's Message-ID (support threading, I-11.13) replaces the generated one
             mime[name] = value
         mime.set_content(self.text)
         if self.html:

@@ -21,7 +21,7 @@ from db.model.base import new_id
 from decorator.returns_json import returns_json
 from rbac.admin import admin_required, record
 from rbac.service import entitlements
-from support.service import COLLECTION, MAX_BODY, STATUSES, TYPES, send_reply
+from support.service import COLLECTION, MAX_BODY, STATUSES, TYPES, reply_message_id, send_reply
 from util.http import error, json_body, not_found
 from util.json_util import custom_json_util
 from util.time_util import utcnow
@@ -167,14 +167,15 @@ def reply_to_ticket(ticket_id):
     if not ticket.get("email"):
         return error(409, "This ticket has no email address to reply to.", code="TICKET_NO_EMAIL")
     now = utcnow()
-    message = {"_id": new_id(), "from": "staff",
-               "author": g.current_user["_id"], "body": text.strip(), "at": now, "emailed": True}
+    message_id = new_id()
+    message = {"_id": message_id, "from": "staff", "author": g.current_user["_id"], "body": text.strip(), "at": now,
+               "emailed": True, "message_id": reply_message_id(ticket["_id"], message_id)}
     status = "pending" if ticket["status"] in ("open", "pending") else ticket["status"]
     db[COLLECTION].update_one({"_id": ticket["_id"]}, {"$push": {"messages": message},
                                                        "$set": {"status": status, "updated_at": now,
                                                                 "last_message_at": now}})
     owner = db.users.find_one({"_id": ticket["user_id"]}, {"language": 1}) if ticket.get("user_id") else None
-    send_reply(ticket, message["body"], lang=(owner or {}).get("language"))
+    send_reply(ticket, message["body"], lang=(owner or {}).get("language"), message_id=message["message_id"])
     record(db, "ticket.reply", "ticket", ticket["_id"], _summary(ticket),
            {"status": status, "message_id": message["_id"]})
     return _dump({**ticket, "status": status, "messages": [*ticket["messages"], message]}, 201)

@@ -6,7 +6,8 @@ Collection `support_tickets`:
      type: "feedback" | "bug" | "feature" | "support", source: "widget" | "email" | "admin",
      subject, status: "open" | "pending" | "resolved" | "closed", assignee (staff user id or None),
      context: {app_version, route, locale, theme, request_id},     # no PII beyond the user id
-     messages: [{_id, from: "user" | "staff", author (staff user id for replies), body, at, emailed}],
+     messages: [{_id, from: "user" | "staff", author (staff user id for replies), body, at, emailed,
+                 message_id (the email's Message-ID: inbound mail, and our replies, for threading, I-11.13)}],
      attachments: [{_id, content_type, size, data (bytes), at}],   # widget screenshots (I-14.12), never listed
      created_at, updated_at, last_message_at}
 
@@ -98,10 +99,23 @@ def help_link():
     return (current_app.config.get("app_base_url") or "http://localhost:3000").rstrip("/") + "/help"
 
 
-def send_reply(ticket, body, lang=None):
-    """Email a staff reply to the ticket's address (queued; never raises)."""
+def reply_message_id(ticket_id, message_id):
+    """Message-ID of a staff reply: the inbound mailbox (I-11.13) finds the ticket from it in In-Reply-To/References."""
+    return f"<support.{ticket_id}.{message_id}@{support_email().rsplit('@', 1)[-1].strip(' >')}>"
+
+
+def send_reply(ticket, body, lang=None, message_id=None):
+    """Email a staff reply to the ticket's address (queued; never raises). With `message_id` (the stored message's
+    Message-ID) the email threads: it answers the user's last email and the user's answer comes back to the ticket."""
     from email_delivery.outbox import send_email_later
     params = {"name": ticket.get("name") or ticket["email"].split("@")[0], "ticket_subject": ticket["subject"] or "—",
               "ticket_ref": ticket["ref"], "reply": body, "link": help_link()}
+    headers = {"Reply-To": support_email()}
+    if message_id:
+        headers["Message-ID"] = message_id
+    thread = [m["message_id"] for m in ticket.get("messages") or [] if m.get("message_id")]
+    if thread:
+        headers["In-Reply-To"] = thread[-1]
+        headers["References"] = " ".join(thread[-10:])
     send_email_later("support_reply", ticket["email"], lang or "en", params, category="transactional",
-                     headers={"Reply-To": support_email()})
+                     headers=headers)
