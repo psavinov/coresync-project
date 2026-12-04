@@ -22,7 +22,7 @@ import SocialPrivacySettings from './profile/SocialPrivacySettings';
 import AvatarSetting from './profile/AvatarSetting';
 import { LANGUAGE_NAMES } from './LanguageSelector';
 import { useLanguageSync } from './LanguageSync';
-import { SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
+import { LANGUAGE_FLAGS, SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
 import { useTheme } from '../theme/ThemeContext';
 import { osPrefersReducedMotion, setReduceMotion, storedReduceMotion } from '../util/motion';
 
@@ -52,9 +52,12 @@ function LanguageTab() {
     <Form.Group as="fieldset">
       <Form.Label as="legend" className="fs-6">{t('language_tab.label')}</Form.Label>
       {SELECTABLE_LANGUAGES.map((lang) => (
-        <Form.Check key={lang} type="radio" name="settings-language" id={`settings-language-${lang}`} lang={lang}
-          label={LANGUAGE_NAMES[lang] || lang} checked={current === lang}
-          onChange={() => { setLanguage(lang); saveChoice(lang); }} />
+        <Form.Check key={lang} name="settings-language" id={`settings-language-${lang}`}>
+            <Form.Check.Input type="radio" checked={current === lang} lang={lang} onChange={() => { setLanguage(lang); saveChoice(lang); }} />
+            <Form.Check.Label>
+              {LANGUAGE_FLAGS[lang]}&nbsp;{LANGUAGE_NAMES[lang] || lang}
+            </Form.Check.Label>
+          </Form.Check>
       ))}
       <Form.Text className="fw-light helper-text" muted>{t('language_tab.help')}</Form.Text>
     </Form.Group>
@@ -155,7 +158,7 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
 
   return (
     <DialogShell className="settings-modal" onClose={loading ? undefined : () => setOpenSettings(false)} labelledBy="settings-title">
-      <Modal.Dialog centered={true} fullscreen="sm-down">
+      <Modal.Dialog centered={true} fullscreen="sm-down" size="xl">
       {loading && (
           <div className="spinner-overlay d-flex">
             <Spinner animation="border" role="status" className="loading-spinner">
