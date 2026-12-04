@@ -1,0 +1,27 @@
+# Spanish (I-06.10). ñ is kept by normalisation: "coño" is listed, "cono" (cone) is not.
+profanity word puta
+profanity word putas
+profanity word putada
+profanity word hijoputa
+profanity word puto
+profanity word putos
+profanity stem mierd
+profanity word coño
+profanity stem joder
+profanity stem jodid
+profanity word gilipollas
+profanity stem cabron
+profanity stem pendej
+profanity stem chingad
+profanity word verga
+profanity stem culer
+profanity word carajo
+slur stem maricon
+slur word marica
+slur word maricas
+slur stem sudaca
+slur stem negrata
+slur word tortillera
+slur word tortilleras
+slur word travelo
+slur word travelos

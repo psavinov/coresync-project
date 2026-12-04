@@ -190,6 +190,12 @@ PASSKEY_INDEXES = [
     ("passkeys", [("user_id", ASCENDING), ("created_at", ASCENDING)], {"name": "user_created"}),
     ("webauthn_challenges", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_webauthn_challenge"}),
 ]
+# 0046: content filters (I-06.10): same-text-to-many spam check; hashed text only, kept 7 days.
+CONTENT_INDEXES = [
+    ("content_fingerprints", [("user_id", ASCENDING), ("hash", ASCENDING), ("at", DESCENDING)], {"name": "sender_hash"}),
+    ("content_fingerprints", [("recipient", ASCENDING)], {"name": "recipient"}),
+    ("content_fingerprints", [("at", ASCENDING)], {"expireAfterSeconds": 7 * 24 * 3600, "name": "ttl_at"}),
+]
 # 0045: candidate generation (I-06.05): value_key → discoverable profiles (partial multikey index).
 CANDIDATE_INDEXES = [
     ("profiles", [("derived.top_values", ASCENDING)], {"partialFilterExpression": {"social.discoverable": True},
@@ -256,7 +262,7 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + SUPPORT_THREAD_INDEXES + PASSKEY_INDEXES + STORAGE_INDEXES
                     + PLACE_INDEXES + DERIVED_INDEXES
                     + SOCIAL_INDEXES + ALIAS_INDEXES
-                    + CANDIDATE_INDEXES)
+                    + CANDIDATE_INDEXES + CONTENT_INDEXES)
 
 
 def create_indexes(db, specs):

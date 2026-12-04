@@ -23,4 +23,5 @@ def erase_social(db, user_id):
     counts[COOLDOWNS] = db[COOLDOWNS].delete_many({"users": user_id}).deleted_count
     counts[ABUSE_REPORTS] = db[ABUSE_REPORTS].delete_many({"reporter": user_id}).deleted_count
     db[ABUSE_REPORTS].update_many({"target_user": user_id}, {"$set": {"target_user": None}})
+    db.content_fingerprints.delete_many({"recipient": user_id})     # sent *to* them (their own: OWNED_BY_USER_ID)
     return counts

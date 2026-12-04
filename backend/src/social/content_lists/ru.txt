@@ -1,0 +1,35 @@
+# Russian (I-06.10). `stem` also matches after a common prefix (на-, за-, по-, от-, вы-, до-, раз-, рас-, при-, у-,
+# съ-, об-, недо-, пере-, под-, о-), never in the middle of a word ("страхуй", "колебать", "скипидар" stay clean).
+profanity stem хуй
+profanity stem хуе
+profanity stem хуя
+profanity stem пизд
+profanity stem бляд
+profanity stem блят
+profanity stem ебан
+profanity stem ебат
+profanity stem ебал
+profanity stem ебл
+profanity stem ебу
+profanity stem ебн
+profanity word сука
+profanity word суки
+profanity word суку
+profanity word сукой
+profanity stem сучк
+profanity stem мудак
+profanity stem мудил
+profanity stem залуп
+profanity stem гандон
+profanity stem шлюх
+slur stem пидор
+slur stem пидар
+slur stem педик
+slur word жид
+slur word жиды
+slur word жидов
+slur stem жидовк
+slur word хач
+slur word хачи
+slur stem чурк
+slur stem ниггер
