@@ -190,6 +190,10 @@ PASSKEY_INDEXES = [
     ("passkeys", [("user_id", ASCENDING), ("created_at", ASCENDING)], {"name": "user_created"}),
     ("webauthn_challenges", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_webauthn_challenge"}),
 ]
+# 0044: k-anonymity (I-06.07): discoverable people per city.
+ALIAS_INDEXES = [
+    ("profiles", [("city_id", ASCENDING), ("social.discoverable", ASCENDING)], {"sparse": True, "name": "city_discoverable"}),
+]
 # 0043: social (I-06.01, plans/06 §6.3). Uniqueness that keeps the graph consistent: one pending invite and one
 # active contact per unordered pair (`pair_key`), one block per direction, one cooldown per pair.
 SOCIAL_INDEXES = [
@@ -246,7 +250,7 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + SUGGESTION_EVENT_INDEXES + RBAC_INDEXES + SUPPORT_INDEXES
                     + SUPPORT_THREAD_INDEXES + PASSKEY_INDEXES + STORAGE_INDEXES
                     + PLACE_INDEXES + DERIVED_INDEXES
-                    + SOCIAL_INDEXES)
+                    + SOCIAL_INDEXES + ALIAS_INDEXES)
 
 
 def create_indexes(db, specs):
