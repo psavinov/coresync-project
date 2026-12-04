@@ -3,6 +3,7 @@ import {
   getEntitlementsAPICall, loginAPICall, loginWithGoogleAPICall, mfaLoginAPICall, logoutAllAPICall, logoutAPICall, profileUpdateAPICall, refreshTokenAPICall,
   signupAPICall,
 } from '../util/api/user.api';
+import { passkeyLoginAPICall } from '../util/api/passkey.api';
 import { clearOfflineData } from '../util/serviceWorker';
 import { setEntitlementDeniedHandler, setUnauthorizedHandler } from '../util/api/client';
 import { setAnalyticsUser } from '../analytics/client';
@@ -212,6 +213,8 @@ export const AuthProvider = ({ children }) => {
   const loginWithGoogle = useCallback((credentialResponse, ok, err) => authFlow(loginWithGoogleAPICall)([credentialResponse], ok, err), [authFlow]);
   const signup = useCallback((userData, ok, err) => authFlow(signupAPICall)([userData], ok, err), [authFlow]);
   const completeMfaLogin = useCallback((mfaToken, proof, ok, err) => authFlow(mfaLoginAPICall)([mfaToken, proof], ok, err), [authFlow]);
+  // I-13.20: the passkey ceremony (browser dialog included) ending in a session.
+  const loginWithPasskey = useCallback((ok, err) => authFlow(passkeyLoginAPICall)([], ok, err), [authFlow]);
 
   const logout = useCallback((callback, { everywhere = false } = {}) => {
     const done = () => {};
@@ -237,9 +240,9 @@ export const AuthProvider = ({ children }) => {
 
   const contextValue = useMemo(() => ({
     profile, initializing, setProfile, login, logout, updateProfile, signup, loginWithGoogle, refresh, completeMfaLogin,
-    entitlements, refreshEntitlements,
+    loginWithPasskey, entitlements, refreshEntitlements,
   }), [profile, initializing, setProfile, login, logout, updateProfile, signup, loginWithGoogle, refresh, completeMfaLogin,
-    entitlements, refreshEntitlements]);
+    loginWithPasskey, entitlements, refreshEntitlements]);
 
   return (
     <AuthContext.Provider value={contextValue}>

@@ -118,5 +118,27 @@
   },
   "saved": "Perfil actualizado.",
   "saved_email_pending": "Revisa {{email}}: te enviamos un enlace de confirmación. Tu correo sigue siendo {{current}} hasta que lo confirmes.",
-  "save_failed": "No pudimos actualizar tu perfil. Inténtalo más tarde."
+  "save_failed": "No pudimos actualizar tu perfil. Inténtalo más tarde.",
+  "passkeys": {
+    "title": "Llaves de acceso",
+    "info": "Inicia sesión con tu huella, tu cara o el bloqueo de pantalla en lugar de una contraseña. Las llaves de acceso no se pueden robar con phishing.",
+    "unsupported": "Este navegador no admite llaves de acceso.",
+    "add": "Añadir una llave de acceso",
+    "default_name": "Llave de acceso",
+    "added": "Llave de acceso añadida. Ya puedes iniciar sesión con ella.",
+    "add_failed": "No pudimos añadir la llave de acceso.",
+    "name_label": "Nombre de la llave",
+    "rename": "Renombrar",
+    "rename_named": "Renombrar {{name}}",
+    "rename_failed": "No pudimos renombrar la llave de acceso.",
+    "remove": "Eliminar",
+    "remove_named": "Eliminar {{name}}",
+    "remove_title": "Eliminar llave de acceso",
+    "remove_confirm": "¿Eliminar «{{name}}»? Ya no podrás iniciar sesión con ella.",
+    "remove_failed": "No pudimos eliminar la llave de acceso.",
+    "added_on": "Añadida el {{date}}",
+    "last_used": "último uso el {{date}}",
+    "never_used": "aún sin usar",
+    "synced": "sincronizada"
+  }
 }

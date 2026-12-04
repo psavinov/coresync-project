@@ -127,6 +127,8 @@
       "mfa_disabled": "Two-step verification was turned off",
       "mfa_recovery_codes_changed": "New recovery codes were created",
       "recovery_code_used": "A recovery code was used to sign in",
+      "passkey_added": "A passkey was added to your account",
+      "passkey_removed": "A passkey was removed from your account",
       "morning_summary_one": "Today you have {{count}} action",
       "morning_summary_other": "Today you have {{count}} actions"
     }

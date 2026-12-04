@@ -184,6 +184,12 @@ SUPPORT_INDEXES = [
     ("support_tickets", [("email", ASCENDING)], {"name": "email"}),
     ("support_tickets", [("ref", ASCENDING)], {"unique": True, "name": "uniq_ref"}),
 ]
+# 0039: passkeys (I-13.20): sign-in looks a credential up by its id; ceremony challenges expire after 5 minutes.
+PASSKEY_INDEXES = [
+    ("passkeys", [("credential_id", ASCENDING)], {"unique": True, "name": "uniq_credential"}),
+    ("passkeys", [("user_id", ASCENDING), ("created_at", ASCENDING)], {"name": "user_created"}),
+    ("webauthn_challenges", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_webauthn_challenge"}),
+]
 # 0038: the support mailbox (I-11.13) threads mail by the Message-IDs stored on ticket messages.
 SUPPORT_THREAD_INDEXES = [
     ("support_tickets", [("messages.message_id", ASCENDING)], {"sparse": True, "name": "message_id"}),
@@ -196,7 +202,7 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + REMINDER_SCHEDULE_INDEXES + DELIVERY_INDEXES
                     + INSIGHT_DISMISSAL_INDEXES + REPORT_INDEXES + INBOX_INDEXES + CSP_REPORT_INDEXES
                     + SUGGESTION_EVENT_INDEXES + RBAC_INDEXES + SUPPORT_INDEXES
-                    + SUPPORT_THREAD_INDEXES)
+                    + SUPPORT_THREAD_INDEXES + PASSKEY_INDEXES)
 
 
 def create_indexes(db, specs):

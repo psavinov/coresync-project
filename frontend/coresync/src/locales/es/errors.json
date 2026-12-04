@@ -62,6 +62,10 @@
   "MFA_SETUP_EXPIRED": "La configuración caducó. Empieza de nuevo.",
   "MFA_ALREADY_ENABLED": "La verificación en dos pasos ya está activada.",
   "MFA_NOT_ENABLED": "La verificación en dos pasos está desactivada.",
+  "PASSKEY_INVALID": "Esa llave de acceso no funcionó. Inténtalo de nuevo o usa tu contraseña.",
+  "PASSKEY_EXPIRED": "El paso con la llave de acceso caducó. Inténtalo de nuevo.",
+  "PASSKEY_EXISTS": "Esta llave de acceso ya está registrada.",
+  "PASSKEY_LIMIT": "Puedes tener hasta 10 llaves de acceso. Elimina una primero.",
   "field": {
     "title": "Título",
     "weight": "Importancia",

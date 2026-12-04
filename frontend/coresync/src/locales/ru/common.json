@@ -135,6 +135,8 @@
       "mfa_disabled": "Двухэтапная проверка отключена",
       "mfa_recovery_codes_changed": "Созданы новые коды восстановления",
       "recovery_code_used": "Для входа использован код восстановления",
+      "passkey_added": "К аккаунту добавлен ключ доступа",
+      "passkey_removed": "Из аккаунта удалён ключ доступа",
       "morning_summary_one": "Сегодня у вас {{count}} действие",
       "morning_summary_few": "Сегодня у вас {{count}} действия",
       "morning_summary_many": "Сегодня у вас {{count}} действий",

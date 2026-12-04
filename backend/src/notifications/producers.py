@@ -6,6 +6,7 @@
     password_changed(user_id)              password changed or reset (auth/password_reset.py)
     email_changed(user_id)                 email change confirmed (auth/email_change.py, B-018)
     mfa_enabled / mfa_disabled / mfa_recovery_codes_changed / recovery_code_used   (auth/mfa.py, I-13.04)
+    passkey_added / passkey_removed        (auth/passkeys.py, I-13.20)
 
 Social producers (invites, messages) come with plan 6. A producer never breaks its caller: errors are logged.
 """
@@ -76,3 +77,13 @@ def mfa_recovery_codes_changed(user_id, db=None):
 @_safe
 def recovery_code_used(user_id, db=None):
     return notify(user_id, "security.alert", "RECOVERY_CODE_USED", priority="high", db=db)
+
+
+@_safe
+def passkey_added(user_id, db=None):
+    return notify(user_id, "security.alert", "PASSKEY_ADDED", priority="high", db=db)
+
+
+@_safe
+def passkey_removed(user_id, db=None):
+    return notify(user_id, "security.alert", "PASSKEY_REMOVED", priority="high", db=db)

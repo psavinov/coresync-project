@@ -131,6 +131,8 @@
       "mfa_disabled": "Se desactivó la verificación en dos pasos",
       "mfa_recovery_codes_changed": "Se crearon nuevos códigos de recuperación",
       "recovery_code_used": "Se usó un código de recuperación para iniciar sesión",
+      "passkey_added": "Se añadió una llave de acceso a tu cuenta",
+      "passkey_removed": "Se eliminó una llave de acceso de tu cuenta",
       "morning_summary_one": "Hoy tienes {{count}} acción",
       "morning_summary_many": "Hoy tienes {{count}} acciones",
       "morning_summary_other": "Hoy tienes {{count}} acciones"

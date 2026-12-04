@@ -67,6 +67,8 @@ ENV_VARS = {
     "smtp_password": "SMTP_PASSWORD",
     "smtp_security": "SMTP_SECURITY",
     "error_alert_email": "ERROR_ALERT_EMAIL",
+    "webauthn_rp_id": "WEBAUTHN_RP_ID",       # I-13.20: passkeys; default the host of APP_BASE_URL
+    "webauthn_origins": "WEBAUTHN_ORIGINS",   # comma-separated SPA origins; default APP_BASE_URL
     "support_email": "SUPPORT_EMAIL",         # I-14.11: Reply-To of support replies (default support@<EMAIL_FROM domain>)
     "sourcemap_dir": "SOURCEMAP_DIR",
     "admin_ip_allowlist": "ADMIN_IP_ALLOWLIST",   # I-07.09: optional IPs/CIDRs allowed to call /api/v1/admin/*

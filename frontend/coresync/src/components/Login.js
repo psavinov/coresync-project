@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext';
 import Alert from 'react-bootstrap/Alert';
 import { GoogleLogin } from "@react-oauth/google";
 import WithGoogle from "./common/WithGoogle";
+import { isCancelled, passkeysSupported } from '../util/webauthn';
 import { Row } from 'react-bootstrap';
 import DialogShell from './common/DialogShell';
 import { clickable } from '../util/a11y';
@@ -28,7 +29,18 @@ function Login ({setOpenLogin}) {
   const { t } = useTranslation('auth');
   const { t: tc } = useTranslation();
 
-  const { login, loginWithGoogle, completeMfaLogin } = useAuth();
+  const { login, loginWithGoogle, completeMfaLogin, loginWithPasskey } = useAuth();
+  const canUsePasskey = passkeysSupported();
+
+  // I-13.20: discoverable passkey: no email needed; closing the browser dialog is not an error.
+  const handlePasskey = () => {
+    setLoading(true);
+    setErrorMessage('');
+    loginWithPasskey(onLoggedIn, (error) => {
+      setLoading(false);
+      if (!isCancelled(error)) setErrorMessage(error?.message || t('login.passkey_failed'));
+    });
+  };
 
   // A login answer is either a session (done) or `{mfa_required, mfa_token}` (ask for the code).
   const onLoggedIn = (data) => {
@@ -111,6 +123,11 @@ function Login ({setOpenLogin}) {
               </div>
               <button type="submit" hidden aria-hidden="true" tabIndex={-1} />
 
+              {canUsePasskey && (
+                <Button variant="outline-primary" className="w-100 mt-3" disabled={loading} onClick={handlePasskey}>
+                  <Icon name="key" className="me-2" />{t('login.passkey')}
+                </Button>
+              )}
               <Row className="mt-4 d-flex social-login">
                 <WithGoogle>
                 <GoogleLogin

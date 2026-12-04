@@ -118,5 +118,27 @@
   },
   "saved": "Profile updated.",
   "saved_email_pending": "Check {{email}} for a confirmation link. Your email stays {{current}} until you confirm.",
-  "save_failed": "We couldn't update your profile. Please try again later."
+  "save_failed": "We couldn't update your profile. Please try again later.",
+  "passkeys": {
+    "title": "Passkeys",
+    "info": "Sign in with your fingerprint, face or screen lock instead of a password. Passkeys can't be phished.",
+    "unsupported": "This browser doesn't support passkeys.",
+    "add": "Add a passkey",
+    "default_name": "Passkey",
+    "added": "Passkey added. You can now sign in with it.",
+    "add_failed": "We couldn't add the passkey.",
+    "name_label": "Passkey name",
+    "rename": "Rename",
+    "rename_named": "Rename {{name}}",
+    "rename_failed": "We couldn't rename the passkey.",
+    "remove": "Remove",
+    "remove_named": "Remove {{name}}",
+    "remove_title": "Remove passkey",
+    "remove_confirm": "Remove “{{name}}”? You won't be able to sign in with it any more.",
+    "remove_failed": "We couldn't remove the passkey.",
+    "added_on": "Added {{date}}",
+    "last_used": "last used {{date}}",
+    "never_used": "not used yet",
+    "synced": "synced"
+  }
 }

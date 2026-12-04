@@ -62,6 +62,10 @@
   "MFA_SETUP_EXPIRED": "The setup expired. Please start again.",
   "MFA_ALREADY_ENABLED": "Two-step verification is already on.",
   "MFA_NOT_ENABLED": "Two-step verification is off.",
+  "PASSKEY_INVALID": "That passkey didn’t work. Try again or sign in with your password.",
+  "PASSKEY_EXPIRED": "The passkey step expired. Please try again.",
+  "PASSKEY_EXISTS": "This passkey is already registered.",
+  "PASSKEY_LIMIT": "You can have up to 10 passkeys. Remove one first.",
   "field": {
     "title": "Title",
     "weight": "Importance",

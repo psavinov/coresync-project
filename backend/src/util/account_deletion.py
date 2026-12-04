@@ -16,7 +16,7 @@ OWNED_BY_USER_ID = (
     "values", "goals", "actions", "action_logs", "entity_changes", "reminder_skips", "notifications",
     "reminder_schedule", "deliveries", "consents", "sessions", "email_tokens", "login_devices", "schedules",
     "reports", "insight_dismissals", "digests", "suggestion_events", "role_assignments", "usage_counters",
-    "support_tickets",
+    "support_tickets", "passkeys", "webauthn_challenges",
 )
 OWNED_BY_ID = ("profiles", "notification_preferences")
 
