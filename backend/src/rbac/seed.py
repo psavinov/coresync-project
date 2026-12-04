@@ -27,7 +27,8 @@ def _off(*keys):
     return {key: {"enabled": False} for key in keys}
 
 
-def _tier(values_max, snapshots, age_days, requests, invites, contacts, *, paid, ai, goals_shown=UNLIMITED):
+def _tier(values_max, snapshots, age_days, requests, invites, contacts, *, paid, ai, goals_shown=UNLIMITED,
+          match_pages=3):
     features = {
         **_on("reports.enabled", "suggestions.values", "suggestions.goals", "social.enabled",
               "actions.google_calendar"),
@@ -43,6 +44,7 @@ def _tier(values_max, snapshots, age_days, requests, invites, contacts, *, paid,
         "suggestions.goals_shown": {"limit": goals_shown},
         "social.invites_per_week": {"limit": invites},
         "social.max_contacts": {"limit": contacts},
+        "social.match_pages_per_day": {"limit": match_pages},
     })
     return features
 
@@ -56,11 +58,11 @@ ROLE_MATRIX = {
     },
     "advanced": {
         "name": "Advanced", "description": "Paid tier ($0.99).", "assignable_by_billing": True, "rank": 1,
-        "features": _tier(25, 52, 365, 200, 10, 50, paid=True, ai=False),
+        "features": _tier(25, 52, 365, 200, 10, 50, paid=True, ai=False, match_pages=5),
     },
     "premium": {
         "name": "Premium", "description": "Paid tier ($2.99).", "assignable_by_billing": True, "rank": 2,
-        "features": _tier(UNLIMITED, UNLIMITED, UNLIMITED, 1000, 30, UNLIMITED, paid=True, ai=True),
+        "features": _tier(UNLIMITED, UNLIMITED, UNLIMITED, 1000, 30, UNLIMITED, paid=True, ai=True, match_pages=10),
     },
     "moderator": {
         "name": "Moderator", "description": "Staff: moderation tools.", "assignable_by_billing": False,

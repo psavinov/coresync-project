@@ -35,6 +35,7 @@ FEATURES = {
     "social.invites_per_week":        {"type": "limit", "default": 3, "period": "week"},
     "social.chat":                    {"type": "bool",  "default": False},
     "social.max_contacts":            {"type": "limit", "default": 10},
+    "social.match_pages_per_day":     {"type": "limit", "default": 3, "period": "day"},     # I-06.09: Discover pages
     # planning
     "values.max":                     {"type": "limit", "default": 10},
     "goals.max_per_value":            {"type": "limit", "default": None},
