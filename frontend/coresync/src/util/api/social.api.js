@@ -20,3 +20,17 @@ export function sendInviteAPICall(token, { cardId, presetId, message }) {
   if (message && message.trim()) body.message = message.trim();
   return request('POST', '/social/invites', { token, body });
 }
+
+/** `{items}`: received = pending invites with the sender's anonymous card (`from`); sent = `{status, to}` (I-06.12). */
+export function getInvitesAPICall(token, box) {
+  return request('GET', `/social/invites?box=${box === 'sent' ? 'sent' : 'received'}`, { token });
+}
+
+/** action: accept | decline | withdraw. Accept answers `{contact_id, conversation_id, person}`. */
+export function respondInviteAPICall(token, inviteId, action) {
+  return request('POST', `/social/invites/${encodeURIComponent(inviteId)}/${action}`, { token });
+}
+
+export function blockPersonAPICall(token, userRef) {
+  return request('POST', '/social/blocks', { token, body: { user_ref: userRef } });
+}

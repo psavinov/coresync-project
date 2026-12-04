@@ -34,7 +34,7 @@ export function routeKey(pathname) {
   if (/^\/app\/report(\/|$)/.test(pathname)) return 'report';
   if (/^\/app\/review\/?$/.test(pathname)) return 'review';
   if (/^\/app\/map\/?$/.test(pathname)) return 'map';
-  if (/^\/app\/community\/?$/.test(pathname)) return 'community';
+  if (/^\/app\/community(\/invites)?\/?$/.test(pathname)) return 'community';
   if (/^\/app\/welcome\/?$/.test(pathname)) return 'welcome';
   if (/^\/settings(\/|$)/.test(pathname)) return 'settings';
   if (/^\/accessibility\/?$/.test(pathname)) return 'accessibility';

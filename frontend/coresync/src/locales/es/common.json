@@ -336,6 +336,39 @@
         "meet_public": "Si quedáis en persona, elige un lugar público y avisa a alguien.",
         "block_report": "Si algo no va bien, bloquea o denuncia: nunca se le dice a la persona quién lo hizo."
       }
+    },
+    "sections": "Secciones de la comunidad",
+    "section": {
+      "discover": "Descubrir",
+      "invites": "Invitaciones"
+    },
+    "invites": {
+      "title": "Invitaciones",
+      "received": "Recibidas",
+      "sent": "Enviadas",
+      "loading": "Cargando invitaciones…",
+      "error": "No se pudieron cargar las invitaciones.",
+      "empty_received": "Ahora no tienes invitaciones. Cuando alguien te invite, aparecerá aquí.",
+      "empty_sent": "No has enviado invitaciones en los últimos 30 días.",
+      "accept": "Aceptar",
+      "accept_label": "Aceptar la invitación de {{alias}}",
+      "decline": "Rechazar",
+      "decline_label": "Rechazar la invitación de {{alias}}",
+      "block": "Bloquear",
+      "block_label": "Bloquear a {{alias}}",
+      "block_title": "¿Bloquear a {{alias}}?",
+      "block_confirm": "No podrá encontrarte ni contactarte, y no se le avisará.",
+      "accepted": "Ahora sois contactos: {{name}} (@{{handle}}).",
+      "declined": "Invitación de {{alias}} rechazada. No se le avisará.",
+      "blocked": "Has bloqueado a {{alias}}.",
+      "gone": "Esta invitación ya no está disponible.",
+      "status_no_response": "Sin respuesta todavía",
+      "status_expired": "Caducada",
+      "status_accepted": "Aceptada",
+      "status_accepted_person": "Aceptada: {{name}} (@{{handle}})",
+      "withdraw": "Retirar",
+      "withdraw_label": "Retirar la invitación a {{alias}}",
+      "withdrawn": "Invitación a {{alias}} retirada."
     }
   }
 }

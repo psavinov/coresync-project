@@ -15,7 +15,7 @@ import { documentTitle, pageHeading, routeKey, useDocumentTitle } from './routeT
 import { useTranslation } from 'react-i18next';
 import { FLAGS, useFlag } from '../context/useFlag';
 
-const Discover = lazy(() => import('../components/community/Discover'));
+const Community = lazy(() => import('../components/community/Community'));
 
 
 /**
@@ -80,7 +80,7 @@ function CanvasShell({ settings = false, community = false }) {
       {pathname !== '/app/review' && !community && <MicroSurvey context="app" />}
       {community ? (
         <div className="container py-3">
-          {social === true && <Suspense fallback={null}><Discover /></Suspense>}
+          {social === true && <Suspense fallback={null}><Community /></Suspense>}
         </div>
       ) : <MyCoreSync
         routeValueId={valueId}

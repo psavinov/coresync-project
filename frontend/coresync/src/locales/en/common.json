@@ -331,6 +331,39 @@
         "meet_public": "If you meet in person, choose a public place and tell a friend.",
         "block_report": "If something feels wrong, block or report: they're never told who did it."
       }
+    },
+    "sections": "Community sections",
+    "section": {
+      "discover": "Discover",
+      "invites": "Invites"
+    },
+    "invites": {
+      "title": "Invites",
+      "received": "Received",
+      "sent": "Sent",
+      "loading": "Loading invites…",
+      "error": "Couldn't load invites.",
+      "empty_received": "No invites right now. When someone invites you, it appears here.",
+      "empty_sent": "You haven't sent any invites in the last 30 days.",
+      "accept": "Accept",
+      "accept_label": "Accept the invite from {{alias}}",
+      "decline": "Decline",
+      "decline_label": "Decline the invite from {{alias}}",
+      "block": "Block",
+      "block_label": "Block {{alias}}",
+      "block_title": "Block {{alias}}?",
+      "block_confirm": "They won't be able to find or contact you, and they won't be told.",
+      "accepted": "You're now contacts with {{name}} (@{{handle}}).",
+      "declined": "Invite from {{alias}} declined. They won't be told.",
+      "blocked": "{{alias}} is blocked.",
+      "gone": "This invite is no longer available.",
+      "status_no_response": "No response yet",
+      "status_expired": "Expired",
+      "status_accepted": "Accepted",
+      "status_accepted_person": "Accepted: {{name}} (@{{handle}})",
+      "withdraw": "Withdraw",
+      "withdraw_label": "Withdraw the invite to {{alias}}",
+      "withdrawn": "Invite to {{alias}} withdrawn."
     }
   }
 }

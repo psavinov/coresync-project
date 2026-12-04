@@ -92,6 +92,7 @@ export function AppShell() {
               <Route path="/app/map" element={app(canvas)} />
               <Route path="/app/welcome" element={app(canvas)} />
               <Route path="/app/community" element={app(<CanvasRoute community />)} />
+              <Route path="/app/community/invites" element={app(<CanvasRoute community />)} />
               <Route path="/settings/*" element={app(<CanvasRoute settings />)} />
               <Route path="/accessibility" element={<Accessibility />} />
               <Route path="/help" element={<Help />} />

@@ -172,15 +172,7 @@ export function MatchCard({ card, labels, t, languageNames, headingRef, onInvite
           {chips.map((chip) => <li key={chip} className="rounded-pill border px-2 py-1 small">{chip}</li>)}
         </ul>
       )}
-      {card.life_stage && <p className="mb-1 small">{t(`settings:social_profile.stage.${card.life_stage}`)}</p>}
-      {(card.languages || []).length > 0 && (
-        <p className="mb-1 small">
-          <span className="visually-hidden">{t('community.discover.languages')} </span>
-          {card.languages.map((code) => languageNames?.of(code) || code).join(', ')}
-        </p>
-      )}
-      {(card.country || card.age_bracket) && <p className="mb-1 small">{[card.country, card.age_bracket].filter(Boolean).join(DOT)}</p>}
-      {card.bio && <p className="mb-2 small fst-italic">{card.bio}</p>}
+      <CardDetails card={card} t={t} languageNames={languageNames} />
       <div className="d-flex flex-wrap gap-2 mt-auto pt-2">
         <Button size="sm" onClick={onInvite} aria-label={t('community.discover.invite_label', { alias: card.alias })}>
           {t('community.discover.invite')}
@@ -191,6 +183,23 @@ export function MatchCard({ card, labels, t, languageNames, headingRef, onInvite
         </Button>
       </div>
     </article>
+  );
+}
+
+/** Life stage, languages, country · age bracket and bio of an anonymous card (whatever the person shows). */
+export function CardDetails({ card, t, languageNames }) {
+  return (
+    <>
+      {card.life_stage && <p className="mb-1 small">{t(`settings:social_profile.stage.${card.life_stage}`)}</p>}
+      {(card.languages || []).length > 0 && (
+        <p className="mb-1 small">
+          <span className="visually-hidden">{t('community.discover.languages')} </span>
+          {card.languages.map((code) => languageNames?.of(code) || code).join(', ')}
+        </p>
+      )}
+      {(card.country || card.age_bracket) && <p className="mb-1 small">{[card.country, card.age_bracket].filter(Boolean).join(DOT)}</p>}
+      {card.bio && <p className="mb-2 small fst-italic">{card.bio}</p>}
+    </>
   );
 }
 
