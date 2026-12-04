@@ -57,6 +57,14 @@ def session_response(user_doc, session=None, mfa=False):
     return user_json_with_flags(user, user_doc)
 
 
+def favourite_value_color(user_id):
+    """Colour of the user's most important value (highest weight, then their own order), or None without values.
+    The generated default avatar (I-05.13) is drawn in it."""
+    top = get_db().values.find_one({"user_id": user_id, "archived_at": None}, {"color": 1},
+                                   sort=[("weight", -1), ("position", 1), ("_id", 1)])
+    return (top or {}).get("color")
+
+
 def onboarding_json(state):
     """The first-login wizard state as the app sees it (dates as ISO strings), or None before it ever started."""
     if not isinstance(state, dict):
@@ -80,6 +88,7 @@ def user_json_with_flags(user, user_doc):
         "undeliverable", "unverified_fix") else None
     data["pending_email"] = user_doc.get("pending_email")   # B-018: waiting for the confirmation link
     data["onboarding"] = onboarding_json(user_doc.get("onboarding"))   # I-04.17: first-login wizard
+    data["avatar_color"] = favourite_value_color(user_doc["_id"])          # I-05.13: generated default avatar
     return json.dumps(data)
 
 
