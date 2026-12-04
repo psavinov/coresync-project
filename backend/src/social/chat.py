@@ -1,0 +1,187 @@
+"""Chat v1, REST + polling (I-06.16, plans/06 §6.4).
+
+    GET  /social/conversations                         open conversations, newest first, with unread counts.
+                                                       Sends an ETag; `If-None-Match` → 304, so the 60 s badge poll
+                                                       is cheap.
+    GET  /social/conversations/<id>/messages?before=   older history, newest first (30 per page, `next_before`)
+    GET  /social/conversations/<id>/messages?after=    new messages since a message id, oldest first (the 5 s poll
+                                                       of an open chat; also ETag / 304)
+    POST /social/conversations/<id>/messages {body, confirm?}   send (≤ 2000 characters)
+    POST /social/conversations/<id>/read                mark everything from the other person read
+
+Message ids are ULIDs, so they sort by time and serve as cursors. A message is `{id, mine, body, created_at,
+read}`: `read` (for your own) says the other person has read it. Bodies are plain text, stored and returned as
+typed; clients must not turn links into anchors.
+
+Who may do what: a participant of an **open** conversation reads and marks read; anyone else, and everyone once the
+contact was removed or blocked (the conversation is `closed`, history hidden), gets 404, so a block can't be told
+apart from a removal. Sending also needs `social.rules.can_message` (active contact, not blocked, sender not
+suspended → 403 SOCIAL_SUSPENDED), the `social.chat` plan feature (paid plans, per the RBAC matrix; free users can
+still read and mark read), at most 20 messages a minute, and the content filter: slurs → 422
+CONTENT_BLOCKED; in the sender's first 3 messages of a conversation, links / emails / phone numbers → 422
+CONTENT_WARNING with `findings` unless the client resends with `confirm: true`; the same text to 5 people in a day
+→ 422 CONTENT_BLOCKED SPAM.
+"""
+import hashlib
+import json
+import re
+from typing import Annotated
+
+from flask import Blueprint, g, request
+from pydantic import BaseModel, ConfigDict, StringConstraints
+
+from db.connection import get_db
+from decorator.returns_json import returns_json
+from decorator.token_required import token_required
+from rbac.decorators import Denied, require_enabled
+from social import CONVERSATIONS, MESSAGES
+from social.content_filter import FIRST_MESSAGES, check_text, record_sent, spam_check
+from social.models import MESSAGE_MAX, Message
+from social.rules import can_message
+from util.http import error, json_body
+from util.rate_limit import rate_limit
+from util.time_util import iso_utc, utcnow
+from util.ulid import new_ulid
+
+bp = Blueprint("social_chat", __name__)
+PAGE = 30
+PREVIEW = 120
+CURSOR = r"^[0-9A-HJKMNP-TV-Z]{26}$"
+
+
+class MessageIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    body: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=MESSAGE_MAX)]
+    confirm: bool = False
+
+
+def _open_conversation(db, conversation_id, me):
+    return db[CONVERSATIONS].find_one({"_id": conversation_id[:64], "participants": me, "closed": {"$ne": True}})
+
+
+def _other(conversation, me):
+    return next(u for u in conversation["participants"] if u != me)
+
+
+def _message_out(doc, me, other):
+    out = {"id": doc["_id"], "mine": doc["sender"] == me, "body": doc["body"], "created_at": iso_utc(doc["created_at"])}
+    if out["mine"]:
+        out["read"] = other in (doc.get("read_by") or {})
+    return out
+
+
+def _with_etag(payload):
+    """(body, status, headers): 304 with no body when the client already has this exact payload."""
+    body = json.dumps(payload)
+    tag = '"' + hashlib.sha256(body.encode()).hexdigest()[:32] + '"'
+    if tag in request.headers.get("If-None-Match", ""):
+        return "", 304, {"ETag": tag}
+    return body, 200, {"ETag": tag, "Cache-Control": "private, no-cache"}
+
+
+@bp.route("/social/conversations", methods=["GET"])
+@returns_json
+@token_required
+def list_conversations():
+    db, me = get_db(), g.current_user["_id"]
+    conversations = list(db[CONVERSATIONS].find({"participants": me, "closed": {"$ne": True}}))
+    others = {c["_id"]: _other(c, me) for c in conversations}
+    profiles = {p["_id"]: p for p in db.profiles.find({"_id": {"$in": list(others.values())}},
+                                                      {"display_name": 1, "handle": 1, "avatar_key": 1})}
+    unread = {row["_id"]: row["n"] for row in db[MESSAGES].aggregate([
+        {"$match": {"conversation_id": {"$in": list(others)}, "sender": {"$ne": me}, f"read_by.{me}": {"$exists": False},
+                    "deleted_at": None}},
+        {"$group": {"_id": "$conversation_id", "n": {"$sum": 1}}}])}
+    items = []
+    for c in conversations:
+        profile = profiles.get(others[c["_id"]])
+        if profile is None:
+            continue
+        items.append({"id": c["_id"], "contact_id": c["contact_id"],
+                      "person": {k: profile.get(k) for k in ("display_name", "handle", "avatar_key")},
+                      "last_message_at": iso_utc(c["last_message_at"]) if c.get("last_message_at") else None,
+                      "last_message_preview": c.get("last_message_preview"), "unread": unread.get(c["_id"], 0)})
+    items.sort(key=lambda i: i["last_message_at"] or "", reverse=True)
+    return _with_etag({"items": items, "unread_total": sum(i["unread"] for i in items)})
+
+
+@bp.route("/social/conversations/<conversation_id>/messages", methods=["GET"])
+@returns_json
+@token_required
+def list_messages(conversation_id):
+    db, me = get_db(), g.current_user["_id"]
+    conversation = _open_conversation(db, conversation_id, me)
+    if conversation is None:
+        return error(404, "Conversation not found.", code="NOT_FOUND")
+    other = _other(conversation, me)
+    query = {"conversation_id": conversation["_id"], "deleted_at": None}
+    before, after = request.args.get("before"), request.args.get("after")
+    for name, value in (("before", before), ("after", after)):
+        if value is not None and not re.match(CURSOR, value):
+            return error(400, "Invalid cursor.", code="VALIDATION_ERROR", fields=[{"field": name, "rule": "format"}])
+    if after:
+        query["_id"] = {"$gt": after}
+        docs = list(db[MESSAGES].find(query).sort("_id", 1).limit(PAGE * 4))
+        return _with_etag({"items": [_message_out(d, me, other) for d in docs]})
+    if before:
+        query["_id"] = {"$lt": before}
+    docs = list(db[MESSAGES].find(query).sort("_id", -1).limit(PAGE + 1))
+    more = len(docs) > PAGE
+    docs = docs[:PAGE]
+    return json.dumps({"items": [_message_out(d, me, other) for d in docs],
+                       "next_before": docs[-1]["_id"] if more else None})
+
+
+@bp.route("/social/conversations/<conversation_id>/messages", methods=["POST"])
+@rate_limit(20, 60, "social_message")
+@returns_json
+@token_required
+def send_message(conversation_id):
+    body = MessageIn(**json_body())
+    db, me = get_db(), g.current_user["_id"]
+    conversation = _open_conversation(db, conversation_id, me)
+    if conversation is None:
+        return error(404, "Conversation not found.", code="NOT_FOUND")
+    other = _other(conversation, me)
+    decision = can_message(db, me, other)
+    if decision.reason == "SOCIAL_SUSPENDED":
+        return error(403, "Community features are suspended for your account.", code="SOCIAL_SUSPENDED")
+    if not decision:
+        return error(404, "Conversation not found.", code="NOT_FOUND")
+    try:
+        require_enabled("social.chat")
+    except Denied as exc:
+        return exc.response
+    sent_before = db[MESSAGES].count_documents({"conversation_id": conversation["_id"], "sender": me},
+                                               limit=FIRST_MESSAGES)
+    verdict = check_text(body.body, kind="message", first_messages=sent_before < FIRST_MESSAGES)
+    if not verdict.blocked:
+        spam = spam_check(db, me, body.body, other)
+        verdict = spam if spam.blocked else verdict
+    if verdict.blocked:
+        return error(422, "This message can't be sent.", code="CONTENT_BLOCKED", findings=list(verdict.reasons),
+                     fields=[{"field": "body", "rule": "content"}])
+    if verdict.action == "warn" and not body.confirm:
+        return error(422, "Check before sending: this shares contact details.", code="CONTENT_WARNING",
+                     findings=list(verdict.reasons))
+    now = utcnow()
+    doc = Message(_id=new_ulid(), conversation_id=conversation["_id"], sender=me, body=body.body, created_at=now,
+                  read_by={me: now}).to_bson()
+    db[MESSAGES].insert_one(doc)
+    db[CONVERSATIONS].update_one({"_id": conversation["_id"]}, {"$set": {
+        "last_message_at": now, "last_message_preview": body.body[:PREVIEW]}})
+    record_sent(db, me, body.body, other, now)
+    return json.dumps(_message_out(doc, me, other)), 201
+
+
+@bp.route("/social/conversations/<conversation_id>/read", methods=["POST"])
+@returns_json
+@token_required
+def mark_read(conversation_id):
+    db, me = get_db(), g.current_user["_id"]
+    conversation = _open_conversation(db, conversation_id, me)
+    if conversation is None:
+        return error(404, "Conversation not found.", code="NOT_FOUND")
+    db[MESSAGES].update_many({"conversation_id": conversation["_id"], "sender": {"$ne": me},
+                              f"read_by.{me}": {"$exists": False}}, {"$set": {f"read_by.{me}": utcnow()}})
+    return "", 204
