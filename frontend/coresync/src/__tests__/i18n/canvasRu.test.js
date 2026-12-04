@@ -50,11 +50,11 @@ afterAll(() => {
 
 test('RU smoke: goals view, value / goal / action editors have no hard-coded English (I-01.08)', async () => {
   const routes = {
-    'http://api.test/users/u1/values': [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }],
-    'http://api.test/users/u1/goals': [GOAL],
-    'http://api.test/users/u1/actions': [ACTION],
-    'http://api.test/users/u1/actions/due-today': [],
-    'http://api.test/auth/refresh': PROFILE,
+    'http://api.test/api/v1/users/u1/values': [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }],
+    'http://api.test/api/v1/users/u1/goals': [GOAL],
+    'http://api.test/api/v1/users/u1/actions': [ACTION],
+    'http://api.test/api/v1/users/u1/actions/due-today': [],
+    'http://api.test/api/v1/auth/refresh': PROFILE,
   };
   fetch.mockImplementation((url) => (url in routes ? jsonResponse(routes[url]) : jsonResponse({}, { ok: false, status: 404 })));
   localStorage.setItem('coreSyncHasSession', '1');

@@ -26,7 +26,7 @@ describe('VerifyEmailLanding (I-05.05)', () => {
     expect(window.location.pathname).toBe('/');
     expect(await screen.findByText('Thanks! Your email address is confirmed.')).toBeInTheDocument();
     const [url, init] = fetch.mock.calls[0];
-    expect(url).toBe('http://api.test/auth/verify-email');
+    expect(url).toBe('http://api.test/api/v1/auth/verify-email');
     expect(JSON.parse(init.body)).toEqual({ token: 'abc123' });
     await waitFor(() => expect(setProfile).toHaveBeenCalledWith(expect.objectContaining({ email_verified: true })));
   });
@@ -52,7 +52,7 @@ describe('email change links (B-018)', () => {
     expect(window.location.pathname).toBe('/');
     expect(await screen.findByText('Your new email address is confirmed and now in use.')).toBeInTheDocument();
     const [url, init] = fetch.mock.calls[0];
-    expect(url).toBe('http://api.test/auth/email-change/confirm');
+    expect(url).toBe('http://api.test/api/v1/auth/email-change/confirm');
     expect(JSON.parse(init.body)).toEqual({ token: 'tok123' });
     await waitFor(() => expect(setProfile).toHaveBeenCalledWith(
       expect.objectContaining({ email: 'new@example.com', pending_email: null, email_verified: true })));
@@ -64,7 +64,7 @@ describe('email change links (B-018)', () => {
     fetch.mockReturnValue(jsonResponse({ cancelled: true }));
     render(<VerifyEmailLanding />);
     expect(await screen.findByText(/The email change was cancelled/)).toBeInTheDocument();
-    expect(fetch.mock.calls[0][0]).toBe('http://api.test/auth/email-change/cancel');
+    expect(fetch.mock.calls[0][0]).toBe('http://api.test/api/v1/auth/email-change/cancel');
   });
 });
 
@@ -85,7 +85,7 @@ describe('EmailVerificationBanner (I-05.05)', () => {
     expect(screen.getByText(/We sent a link to/)).toBeInTheDocument();
     userEvent.click(screen.getByRole('button', { name: 'Resend link' }));
     expect(await screen.findByText('Sent! Check your inbox.')).toBeInTheDocument();
-    expect(fetch.mock.calls[0][0]).toBe('http://api.test/auth/verify-email/resend');
+    expect(fetch.mock.calls[0][0]).toBe('http://api.test/api/v1/auth/verify-email/resend');
     expect(fetch.mock.calls[0][1].headers.Authorization).toBe('Bearer jwt-token');
   });
 

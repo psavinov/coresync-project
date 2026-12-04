@@ -7,7 +7,7 @@ import userEvent from '@testing-library/user-event';
 import App from '../../App';
 import { ACTION, GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
 
-const API = 'http://api.test';
+const API = 'http://api.test/api/v1';   // I-15.01: the client calls /api/v1
 // Value titles also appear in the shell's values sidebar (I-04.02): match the values grid card only (I-04.07).
 const CARD = { selector: 'li h2 a' };
 /** "Keep improving" lands on Today (I-04.15); the values grid is one tab away. */

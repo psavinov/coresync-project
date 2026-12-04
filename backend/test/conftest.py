@@ -29,8 +29,35 @@ TEST_ENV = {
 os.environ.update(TEST_ENV)
 
 import main  # noqa: E402  (builds the app via create_app())
+from flask.testing import FlaskClient  # noqa: E402
 
 APP = main.app
+
+# I-15.01: every route answers under /api/v1 and, for one release, at its old path. Tests are written with the old
+# paths; by default the test client sends them to /api/v1, and `TEST_API_PATHS=legacy` runs the suite against the
+# old paths instead (`make backend` runs both).
+API_PATHS = os.environ.get("TEST_API_PATHS", "v1")
+API_PREFIX = "" if API_PATHS == "legacy" else "/api/v1"
+COOKIE_PATH = f"{API_PREFIX}/auth"            # the refresh cookie the requests above carry
+
+
+def versioned(path):
+    from util.api_version import PREFIX, _skip
+    if not API_PREFIX or not isinstance(path, str) or not path.startswith("/") or _skip(path.split("?")[0]):
+        return path
+    return PREFIX + path
+
+
+class VersionedClient(FlaskClient):
+    def open(self, *args, **kwargs):
+        if args and isinstance(args[0], str):
+            args = (versioned(args[0]), *args[1:])
+        elif isinstance(kwargs.get("path"), str):
+            kwargs["path"] = versioned(kwargs["path"])
+        return super().open(*args, **kwargs)
+
+
+APP.test_client_class = VersionedClient
 SECRET = APP.config["secret_key"]
 
 

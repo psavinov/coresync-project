@@ -1,4 +1,4 @@
-import { apiUrl } from './api/client';
+import { apiUrl, versionedPath } from './api/client';
 
 /**
  * Minimal Server-Sent Events client over fetch (I-08.13). Unlike `EventSource` it can send the access token in the
@@ -42,7 +42,7 @@ export class SSEParser {
  */
 export function eventsUrl(path) {
   const base = import.meta.env.REACT_APP_EVENTS_SERVER;
-  return base ? `${base}${path}` : apiUrl(path);
+  return base ? `${base}${versionedPath(path)}` : apiUrl(path);
 }
 
 export class StreamError extends Error {

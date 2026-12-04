@@ -5,6 +5,7 @@ import logging
 
 import pytest
 
+from conftest import API_PREFIX
 from helpers import body
 from util import logging_setup
 from util.logging_setup import JsonFormatter, RedactionFilter, RequestContextFilter, redact, user_hash
@@ -50,7 +51,7 @@ def test_access_log_line_with_request_id_route_and_user_hash(client, headers, ca
     assert len(access) == 1
     entry = access[0]
     assert entry["request_id"] == rid
-    assert entry["route"] == "/users/<user_id>/values"
+    assert entry["route"] == f"{API_PREFIX}/users/<user_id>/values"   # the old path logs as itself (I-15.01)
     assert entry["status"] == 200 and entry["method"] == "GET"
     assert entry["duration_ms"] >= 0
     assert entry["user"] == user_hash("u1", client.application.config["secret_key"])

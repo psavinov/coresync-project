@@ -5,7 +5,7 @@ import App from '../../App';
 import { documentTitle, pageHeading, routeKey } from '../../routes/routeTitles';
 import { GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
 
-const API = 'http://api.test';
+const API = 'http://api.test/api/v1';   // I-15.01: the client calls /api/v1
 const VALUES = [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }];
 
 // The axe rules this task owns (WCAG 2.4.1, 2.4.2, 1.3.1): landmarks, headings, bypass, title.

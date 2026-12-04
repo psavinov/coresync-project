@@ -11,7 +11,7 @@ const SHELL = `coresync-shell-${VERSION}`;
 const ASSETS = `coresync-assets-${VERSION}`;
 const DATA = `coresync-data-${VERSION}`;
 const API_ORIGIN = new URL(self.location).searchParams.get('api') || self.location.origin;
-const TODAY_DATA = /^\/users\/[^/]+\/(values|goals|actions|actions\/due-today|action-logs|follow-through|report)$/;
+const TODAY_DATA = /^(\/api\/v1)?\/users\/[^/]+\/(values|goals|actions|actions\/due-today|action-logs|follow-through|report)$/;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(SHELL).then((cache) => cache.addAll(['/', '/manifest.json', '/favicon.svg', '/icon-192.png'])));

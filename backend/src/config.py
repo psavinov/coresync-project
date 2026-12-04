@@ -26,6 +26,8 @@ ENV_VARS = {
     "secret_key_previous": "SECRET_KEY_PREVIOUS",   # I-13.18: still accepted while rotating
     "mfa_encryption_key": "MFA_ENCRYPTION_KEY",                  # I-13.04: encrypts TOTP secrets
     "mfa_encryption_key_previous": "MFA_ENCRYPTION_KEY_PREVIOUS",  # still decrypts while rotating
+    "legacy_api_paths": "LEGACY_API_PATHS",                      # I-15.01: alias | redirect | off
+    "legacy_api_sunset": "LEGACY_API_SUNSET",                    # I-15.01: Sunset header date of the old paths
     "chat_encryption_key": "CHAT_ENCRYPTION_KEY",                # I-13.19: wraps chat message data keys
     "chat_encryption_key_previous": "CHAT_ENCRYPTION_KEY_PREVIOUS",  # still decrypts while rotating
     "altcha_max_number": "ALTCHA_MAX_NUMBER",

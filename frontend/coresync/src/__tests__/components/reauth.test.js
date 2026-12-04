@@ -26,7 +26,7 @@ describe('re-authentication for sensitive actions (I-13.06)', () => {
     userEvent.type(within(dialog).getByLabelText('Current password'), 'secret123');
     userEvent.click(within(dialog).getByRole('button', { name: 'Confirm' }));
     await waitFor(() => expect(logout).toHaveBeenCalled());
-    expect(fetch.mock.calls[1][0]).toBe('http://api.test/auth/reauth');
+    expect(fetch.mock.calls[1][0]).toBe('http://api.test/api/v1/auth/reauth');
     expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({ password: 'secret123' });
     expect(setProfile).toHaveBeenCalledWith(expect.objectContaining({ token: 'fresh' }));
     expect(fetch.mock.calls[2][1].headers.Authorization).toBe('Bearer fresh');

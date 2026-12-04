@@ -68,9 +68,20 @@ export function setEntitlementDeniedHandler(handler) {
 let lastFailedRequestId = null;
 export const getLastFailedRequestId = () => lastFailedRequestId;
 
-export function apiUrl(path) {
+/**
+ * I-15.01: the API lives under /api/v1. Callers keep writing paths without the prefix (`/users/…`); paths that are
+ * versioned already (`/api/…`) and the health checks are left as they are. `{ legacy: true }` sends the old path
+ * (only the one-time refresh fallback below uses it, while the server still serves the old paths).
+ */
+export const API_PREFIX = '/api/v1';
+
+export function versionedPath(path) {
+  return /^\/(api|health)(\/|$)/.test(path) ? path : `${API_PREFIX}${path}`;
+}
+
+export function apiUrl(path, { legacy = false } = {}) {
   // Unset -> same origin (e.g. API behind the same reverse proxy).
-  return `${import.meta.env.REACT_APP_CORESYNC_SERVER || ''}${path}`;
+  return `${import.meta.env.REACT_APP_CORESYNC_SERVER || ''}${legacy ? path : versionedPath(path)}`;
 }
 
 async function parseBody(response) {
@@ -85,7 +96,7 @@ async function parseBody(response) {
  * `etag` (I-06.17/22): a conditional GET for polling. Sends `If-None-Match` and resolves to
  * `{ notModified: true, etag }` on 304, else `{ notModified: false, etag, data }`.
  */
-export async function request(method, path, { token, body, authorization, blob = false, etag } = {}) {
+export async function request(method, path, { token, body, authorization, blob = false, etag, legacy = false } = {}) {
   const conditional = etag !== undefined;
   const headers = { Accept: 'application/json', 'X-CoreSync-Client': 'web' };
   // I-01.06: the server can answer in the active language (emails, catalogue, messages).
@@ -98,7 +109,7 @@ export async function request(method, path, { token, body, authorization, blob =
 
   let response;
   try {
-    response = await fetch(apiUrl(path), {
+    response = await fetch(apiUrl(path, { legacy }), {
       method,
       headers,
       credentials: 'include',

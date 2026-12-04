@@ -73,6 +73,6 @@ def test_due_today_and_the_deprecated_alias_return_the_same_data(client, db, hea
     old = client.get("/users/u1/notifications", headers=headers)
     assert new.status_code == old.status_code == 200
     assert body(new) == body(old) and [a["_id"] for a in body(new)] == ["a1"]
-    assert "Deprecation" not in new.headers
+    assert new.headers.get("Deprecation") != "true"      # (old paths carry the I-15.01 date-form header)
     assert old.headers["Deprecation"] == "true" and "/users/u1/actions/due-today" in old.headers["Link"]
     assert client.get("/users/u1/actions/due-today").status_code == 401

@@ -9,7 +9,7 @@ describe('BotCheck (I-13.08)', () => {
     const { container } = render(<BotCheck onChange={() => {}} />);
     const widget = container.querySelector('altcha-widget');
     expect(widget).not.toBeNull();
-    expect(widget.getAttribute('challengeurl')).toBe('http://api.test/auth/challenge');
+    expect(widget.getAttribute('challengeurl')).toBe('http://api.test/api/v1/auth/challenge');
   });
 
   test('reports the payload only when verified', () => {

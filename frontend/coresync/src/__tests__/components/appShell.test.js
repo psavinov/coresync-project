@@ -7,7 +7,7 @@ import { addTargetFor, APP_NAV } from '../../components/shell/navItems';
 import { SIDEBAR_KEY } from '../../components/shell/ValuesSidebar';
 import { GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
 
-const API = 'http://api.test';
+const API = 'http://api.test/api/v1';   // I-15.01: the client calls /api/v1
 const VALUES = [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }];
 
 beforeEach(() => {

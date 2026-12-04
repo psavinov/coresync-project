@@ -9,7 +9,8 @@ import pytest
 import auth.auth_controller as auth_controller
 import config
 import controller.user_controller as user_controller
-from auth.sessions import COOKIE_NAME, COOKIE_PATH, _hash
+from auth.sessions import COOKIE_NAME, _hash
+from conftest import COOKIE_PATH
 from conftest import APP, SECRET, insert_user
 from helpers import body
 
@@ -33,7 +34,7 @@ def set_refresh_cookie(client, value):
 
 
 def set_cookie_headers(resp):
-    return [h for h in resp.headers.getlist("Set-Cookie") if h.startswith(f"{COOKIE_NAME}=")]
+    return [h for h in resp.headers.getlist("Set-Cookie") if h.startswith(f"{COOKIE_NAME}=") and f"Path={COOKIE_PATH}" in h]
 
 
 def bearer(token):
@@ -47,7 +48,9 @@ def test_login_sets_hardened_refresh_cookie(client, db, user):
     [header] = set_cookie_headers(resp)
     attrs = {part.strip().split("=")[0].lower() for part in header.split(";")}
     assert {"httponly", "secure", "path", "max-age", "samesite"} <= attrs
-    assert "Path=/auth" in header and "SameSite=Lax" in header
+    assert f"Path={COOKIE_PATH}" in header and "SameSite=Lax" in header
+    paths = {h.split("Path=")[1].split(";")[0] for h in resp.headers.getlist("Set-Cookie") if h.startswith(COOKIE_NAME)}
+    assert paths == {"/api/v1/auth", "/auth"}          # I-15.01: both while the old paths are aliases
     max_age = int(header.split("Max-Age=")[1].split(";")[0])
     assert 167 * 3600 < max_age <= 168 * 3600
 

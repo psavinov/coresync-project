@@ -44,7 +44,7 @@ describe('SSE parser and client (I-08.13)', () => {
     const events = [];
     await openEventStream({ token: 'secret-token', lastEventId: '01B', onEvent: (e) => events.push(e) });
     const [url, init] = fetch.mock.calls[0];
-    expect(url).toBe('http://api.test/events/stream');
+    expect(url).toBe('http://api.test/api/v1/events/stream');
     expect(url).not.toContain('secret-token');
     expect(init.headers).toEqual({ Accept: 'text/event-stream', Authorization: 'Bearer secret-token', 'Last-Event-ID': '01B' });
     expect(events).toEqual([{ event: 'unread.count', data: { unread: 2 } }]);
@@ -56,7 +56,7 @@ describe('SSE parser and client (I-08.13)', () => {
       const { response } = streamResponse([]);
       fetch.mockReturnValueOnce(response);
       await openEventStream({ token: 't', onEvent: () => {} });
-      expect(fetch.mock.calls[0][0]).toBe('http://events.test/events/stream');
+      expect(fetch.mock.calls[0][0]).toBe('http://events.test/api/v1/events/stream');
     } finally {
       vi.unstubAllEnvs();
     }

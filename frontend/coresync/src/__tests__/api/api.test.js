@@ -5,12 +5,12 @@ import * as userApi from '../../util/api/user.api';
 import * as notificationApi from '../../util/api/notification.api';
 import * as reportApi from '../../util/api/report.api';
 import {
-  ApiError, NETWORK_ERROR_MESSAGE, request, setUnauthorizedHandler, utf8ToBase64, withCallbacks,
+  ApiError, NETWORK_ERROR_MESSAGE, request, setUnauthorizedHandler, utf8ToBase64, versionedPath, withCallbacks,
 } from '../../util/api/client';
 import { TIMEZONE } from '../../util/dateUtil';
 import { flushPromises, jsonResponse } from '../../test-utils';
 
-const API = 'http://api.test';
+const API = 'http://api.test/api/v1';   // I-15.01: the client calls /api/v1
 const T = 'tok';
 
 // [name, fn, args-before-callbacks, expected url, method, auth header?, body]
@@ -200,10 +200,40 @@ describe('API client (FE-07)', () => {
     fetch.mockReturnValue(jsonResponse({}));
     await request('GET', '/ping');
     vi.unstubAllEnvs();
-    expect(fetch.mock.calls[0][0]).toBe('/ping');
+    expect(fetch.mock.calls[0][0]).toBe('/api/v1/ping');
   });
 
   test('utf8ToBase64', () => {
     expect(utf8ToBase64('abc')).toBe(btoa('abc'));
+  });
+});
+
+describe('API v1 paths (I-15.01)', () => {
+  test('paths get the /api/v1 prefix unless they are versioned already or health checks', () => {
+    expect(versionedPath('/users/u1/values')).toBe('/api/v1/users/u1/values');
+    expect(versionedPath('/api/v1/admin/flags')).toBe('/api/v1/admin/flags');
+    expect(versionedPath('/api/v1/storage/tok')).toBe('/api/v1/storage/tok');
+    expect(versionedPath('/health/ready')).toBe('/health/ready');
+    expect(versionedPath('/apiary')).toBe('/api/v1/apiary');
+  });
+
+  test('a session from before the switch refreshes once on the old /auth path', async () => {
+    fetch
+      .mockReturnValueOnce(jsonResponse({ code: 'UNAUTHORIZED', message: 'no session' }, { ok: false, status: 401 }))
+      .mockReturnValueOnce(jsonResponse({ _id: 'u1', token: 'fresh' }));
+    const ok = vi.fn();
+    await userApi.refreshTokenAPICall(ok, vi.fn());
+    await flushPromises();
+    expect(fetch.mock.calls.map((call) => call[0])).toEqual(['http://api.test/api/v1/auth/refresh', 'http://api.test/auth/refresh']);
+    expect(ok).toHaveBeenCalledWith({ _id: 'u1', token: 'fresh' });
+  });
+
+  test('other refresh failures are not retried', async () => {
+    fetch.mockReturnValueOnce(jsonResponse({ message: 'down' }, { ok: false, status: 503 }));
+    const fail = vi.fn();
+    await userApi.refreshTokenAPICall(vi.fn(), fail)?.catch?.(() => {});
+    await flushPromises();
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(fail).toHaveBeenCalled();
   });
 });

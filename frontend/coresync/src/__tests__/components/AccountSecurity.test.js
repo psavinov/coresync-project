@@ -47,7 +47,7 @@ describe('Change password (I-05.07, B-009)', () => {
     expect(await dialog.findByText(/Password changed/)).toBeInTheDocument();
     expect(setProfile).toHaveBeenCalledWith(expect.objectContaining({ token: 'new-token' }));
     const [url, init] = fetch.mock.calls[0];
-    expect(url).toBe('http://api.test/users/u1/password');
+    expect(url).toBe('http://api.test/api/v1/users/u1/password');
     expect(JSON.parse(init.body)).toEqual({ current_password: 'old-password', new_password: 'brand-New-passphrase-7' });
     userEvent.click(dialog.getAllByRole('button', { name: 'Close' }).at(-1));   // the footer's Close (after success)
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Change password' })).toBeNull());
@@ -98,7 +98,7 @@ describe('SessionsList (I-05.08)', () => {
     expect(screen.getByText('This device')).toBeInTheDocument();
     userEvent.click(screen.getAllByRole('button', { name: 'Log out' })[1]);
     await waitFor(() => expect(screen.queryByText('Safari on iOS')).toBeNull());
-    expect(fetch.mock.calls[1][0]).toBe('http://api.test/users/u1/sessions/s2');
+    expect(fetch.mock.calls[1][0]).toBe('http://api.test/api/v1/users/u1/sessions/s2');
     expect(logout).not.toHaveBeenCalled();
   });
 
@@ -132,7 +132,7 @@ describe('DeleteAccount (I-05.09)', () => {
     userEvent.click(screen.getByRole('button', { name: 'Delete forever' }));
     await waitFor(() => expect(logout).toHaveBeenCalled());
     const [url, init] = fetch.mock.calls[0];
-    expect(url).toBe('http://api.test/users/u1');
+    expect(url).toBe('http://api.test/api/v1/users/u1');
     expect(init.method).toBe('DELETE');
     expect(JSON.parse(init.body)).toEqual({ password: 'secret123' });
     expect(dialog).toBeInTheDocument();

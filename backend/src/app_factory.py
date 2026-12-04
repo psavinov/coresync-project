@@ -19,6 +19,7 @@ from util.logging_setup import configure_logging, init_request_logging
 from util.security_headers import init_security_headers
 from util.rate_limit import init_rate_limiter
 from util.metrics import init_metrics
+from util.api_version import add_versioned_routes
 
 log = logging.getLogger(__name__)
 
@@ -85,6 +86,7 @@ def create_app(config_overrides=None, service="api"):
     if service == "events":
         app.register_blueprint(events_bp)
         app.register_blueprint(health_bp)          # /health/live for the container healthcheck
+        add_versioned_routes(app)                  # I-15.01: /api/v1/events/*
         return app
 
     from auth.auth_controller import bp as auth_bp
@@ -147,4 +149,5 @@ def create_app(config_overrides=None, service="api"):
     if app.config.get("dev_mode") or app.config.get("events_in_api"):
         app.register_blueprint(events_bp)
 
+    add_versioned_routes(app)                      # I-15.01: everything under /api/v1, old paths as aliases
     return app

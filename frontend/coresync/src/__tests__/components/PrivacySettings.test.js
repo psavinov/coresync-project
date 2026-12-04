@@ -18,7 +18,7 @@ describe('PrivacySettings (I-14.05)', () => {
     userEvent.click(toggle);
     await waitFor(() => expect(setProfile).toHaveBeenCalledWith({ ...PROFILE, analytics_consent: true }));
     const [url, init] = fetch.mock.calls[0];
-    expect(url).toBe('http://api.test/users/u1/consents');
+    expect(url).toBe('http://api.test/api/v1/users/u1/consents');
     expect(JSON.parse(init.body)).toEqual({ kind: 'analytics', granted: true, source: 'settings' });
     expect(await screen.findByText('Saved.')).toBeInTheDocument();
   });

@@ -5,14 +5,16 @@ import datetime
 import pytest
 
 from auth import sessions
-from auth.sessions import COOKIE_NAME, COOKIE_PATH, PLAIN_COOKIE_NAME
+from auth.sessions import COOKIE_NAME, PLAIN_COOKIE_NAME
+from conftest import COOKIE_PATH
 
 CSRF = {"X-CoreSync-Client": "web"}
 BASIC = {"Authorization": "Basic " + base64.b64encode(b"user@example.com:secret123").decode()}
 
 
 def set_cookies(resp, name):
-    return [h for h in resp.headers.getlist("Set-Cookie") if h.startswith(f"{name}=")]
+    """Set-Cookie headers for `name` on the path the test requests use (I-15.01 sets /api/v1/auth and /auth)."""
+    return [h for h in resp.headers.getlist("Set-Cookie") if h.startswith(f"{name}=") and f"Path={COOKIE_PATH}" in h]
 
 
 def login_and_move_cookie_to_plain_name(client):

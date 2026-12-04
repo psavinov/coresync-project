@@ -37,7 +37,7 @@ describe('Settings › email change (B-018)', () => {
     await waitFor(() => expect(auth.setProfile).toHaveBeenCalledWith(expect.objectContaining({ pending_email: null })));
     // The Account tab also loads security status (MFA, passkeys): pick the cancel call out.
     const [url, init] = fetch.mock.calls.find(([u]) => u.endsWith('/pending-email'));
-    expect(url).toBe(`http://api.test/users/${PROFILE._id}/pending-email`);
+    expect(url).toBe(`http://api.test/api/v1/users/${PROFILE._id}/pending-email`);
     expect(init.method).toBe('DELETE');
     expect(await screen.findByText('Email change cancelled.')).toBeInTheDocument();
   });

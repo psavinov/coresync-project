@@ -29,7 +29,10 @@ log = logging.getLogger(__name__)
 COOKIE_NAME = "__Secure-cs_refresh"
 PLAIN_COOKIE_NAME = "cs_refresh"
 LEGACY_COOKIE_UNTIL = datetime.datetime(2027, 1, 7)       # naive UTC, like utcnow()
-COOKIE_PATH = "/auth"
+# I-15.01: the SPA refreshes under /api/v1/auth; /auth stays set while the old paths are aliases (one release),
+# so older tabs and the one-time fallback in the SPA keep their session. Drop "/auth" with LEGACY_API_PATHS=off.
+COOKIE_PATHS = ("/api/v1/auth", "/auth")
+COOKIE_PATH = COOKIE_PATHS[0]
 CSRF_HEADER = "X-CoreSync-Client"
 # Two tabs may refresh at the same moment with the same cookie; accept the
 # previous secret briefly instead of treating that as replay.
@@ -54,17 +57,18 @@ def _schedule_cookie(value, expires_at):
 
     @after_this_request
     def apply(response):
-        common = dict(path=COOKIE_PATH, domain=config.get("cookie_domain") or None,
-                      secure=config.get("cookie_secure", True), httponly=True,
-                      samesite=config.get("cookie_samesite", "Lax"))
         name = cookie_name()
-        if value is None:
-            response.delete_cookie(name, **common)
-        else:
-            max_age = max(int((expires_at - utcnow()).total_seconds()), 0)
-            response.set_cookie(name, value, max_age=max_age, **common)
-        if name != PLAIN_COOKIE_NAME and PLAIN_COOKIE_NAME in request.cookies:
-            response.delete_cookie(PLAIN_COOKIE_NAME, **common)    # pre-B-024 cookie, now replaced
+        for path in COOKIE_PATHS:
+            common = dict(path=path, domain=config.get("cookie_domain") or None,
+                          secure=config.get("cookie_secure", True), httponly=True,
+                          samesite=config.get("cookie_samesite", "Lax"))
+            if value is None:
+                response.delete_cookie(name, **common)
+            else:
+                max_age = max(int((expires_at - utcnow()).total_seconds()), 0)
+                response.set_cookie(name, value, max_age=max_age, **common)
+            if name != PLAIN_COOKIE_NAME and PLAIN_COOKIE_NAME in request.cookies:
+                response.delete_cookie(PLAIN_COOKIE_NAME, **common)    # pre-B-024 cookie, now replaced
         return response
 
 

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import App from '../../App';
 import { GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
 
-const API = 'http://api.test';
+const API = 'http://api.test/api/v1';   // I-15.01: the client calls /api/v1
 // Value titles also appear in the shell's values sidebar (I-04.02): match the canvas card only.
 const VALUES = [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }];
 

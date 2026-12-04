@@ -128,7 +128,8 @@ def due_user_ids(db, now=None, limit=500):
 
 
 def _watched():
-    rule = request.url_rule.rule if request.url_rule else ""
+    from util.api_version import canonical_rule
+    rule = canonical_rule(request.url_rule.rule) if request.url_rule else ""
     if rule == "/users/<user_id>/profile/preview":
         return False                                              # a dry run, nothing changed
     return request.method in MUTATING and (rule == "/users/<user_id>" and request.method == "PATCH"

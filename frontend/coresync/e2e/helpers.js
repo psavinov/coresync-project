@@ -14,7 +14,7 @@ export function uniqueEmail(tag = 'user') {
 }
 
 export async function api(method, path, { body, token } = {}) {
-  const res = await fetch(E2E.api + path, {
+  const res = await fetch(E2E.api + (path.startsWith('/api/') ? path : `/api/v1${path}`), {   // I-15.01
     method,
     headers: {
       'Content-Type': 'application/json', 'X-CoreSync-Client': 'web', 'X-Timezone': 'Europe/Madrid',

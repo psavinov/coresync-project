@@ -11,7 +11,7 @@ describe('ForgotPasswordForm (I-05.06)', () => {
     userEvent.type(screen.getByLabelText('Email'), 'ada@example.com');
     userEvent.click(screen.getByRole('button', { name: 'Send link' }));
     expect(await screen.findByText(/If an account exists/)).toBeInTheDocument();
-    expect(fetch.mock.calls[0][0]).toBe('http://api.test/auth/forgot');
+    expect(fetch.mock.calls[0][0]).toBe('http://api.test/api/v1/auth/forgot');
     expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ email: 'ada@example.com' });
   });
 });

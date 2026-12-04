@@ -8,7 +8,7 @@ import App from '../../App';
 import { GOAL, ACTION, jsonResponse, PROFILE, VALUE } from '../../test-utils';
 import { axeViolations } from '../../test-utils/axe';
 
-const API = 'http://api.test';
+const API = 'http://api.test/api/v1';   // I-15.01: the client calls /api/v1
 const VALUES = [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }];
 
 beforeEach(() => {

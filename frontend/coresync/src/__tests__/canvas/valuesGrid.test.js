@@ -36,7 +36,7 @@ describe('ValuesGrid (I-04.07)', () => {
     expect(await family.findByText(/This week: 5 of 7 done \(71\s?%\)/)).toBeInTheDocument();
     expect(within(cards[1]).getByText('Nothing planned this week')).toBeInTheDocument();
     expect(within(cards[1]).getByRole('heading', { level: 2 })).toHaveAttribute('title', HEALTH.title);
-    expect(fetch.mock.calls[0][0]).toBe('http://api.test/users/u1/follow-through?days=7');
+    expect(fetch.mock.calls[0][0]).toBe('http://api.test/api/v1/users/u1/follow-through?days=7');
   });
 
   test('the ⋯ menu is a visible button and offers open, edit and delete', async () => {

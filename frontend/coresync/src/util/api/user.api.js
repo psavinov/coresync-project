@@ -9,9 +9,17 @@ export function loginWithGoogleAPICall(credentialResponse, successCallback, erro
   return withCallbacks(request('POST', '/auth/google', { body: credentialResponse }), successCallback, errorCallback);
 }
 
-/** New access token from the httpOnly refresh cookie (the cookie is rotated by the server). */
+/**
+ * New access token from the httpOnly refresh cookie (the cookie is rotated by the server). I-15.01: sessions started
+ * before the /api/v1 switch only have the cookie on the old /auth path, so a 401 is retried once there; the answer
+ * sets the cookie on both paths. Remove the fallback when the server stops serving the old paths.
+ */
 export function refreshTokenAPICall(successCallback, errorCallback) {
-  return withCallbacks(request('POST', '/auth/refresh'), successCallback, errorCallback);
+  const refresh = request('POST', '/auth/refresh').catch((error) => {
+    if (error?.status !== 401) throw error;
+    return request('POST', '/auth/refresh', { legacy: true });
+  });
+  return withCallbacks(refresh, successCallback, errorCallback);
 }
 
 /** Ends this browser's session and clears the refresh cookie. */

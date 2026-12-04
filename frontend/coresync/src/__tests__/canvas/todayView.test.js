@@ -15,7 +15,7 @@ vi.mock('../../context/NotificationsContext', () => ({
   useNotifications: () => ({ subscribe: (fn) => { liveListener = fn; return () => {}; } }),
 }));
 
-const API = 'http://api.test';
+const API = 'http://api.test/api/v1';   // I-15.01: the client calls /api/v1
 const NOW = new Date();
 const iso = (date) => formatIsoDay(date);
 const HEALTH = { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00aa00' };

@@ -30,8 +30,8 @@ describe('ReConsent (I-13.10)', () => {
     await waitFor(() => expect(setProfile).toHaveBeenCalledWith({ ...profile, consent_required: [] }));
     const bodies = fetch.mock.calls.map(([url, init]) => [url, JSON.parse(init.body)]);
     expect(bodies).toEqual([
-      ['http://api.test/users/u1/consents', { kind: 'terms', granted: true, source: 'reconsent' }],
-      ['http://api.test/users/u1/consents', { kind: 'privacy', granted: true, source: 'reconsent' }],
+      ['http://api.test/api/v1/users/u1/consents', { kind: 'terms', granted: true, source: 'reconsent' }],
+      ['http://api.test/api/v1/users/u1/consents', { kind: 'privacy', granted: true, source: 'reconsent' }],
     ]);
     expect(fetch.mock.calls[0][1].headers.Authorization).toBe('Bearer jwt-token');
   });
