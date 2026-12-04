@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, memo, useRef } from 'react';
+import { lazy, Suspense, useEffect, useState, useCallback, memo, useRef } from 'react';
 import { Link, useInRouterContext, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useScroll } from '../context/ScrollContext';
@@ -19,6 +19,9 @@ import LanguageSelector from './LanguageSelector';
 import styles from './Header.module.css';
 import { HEADER_NAV } from './shell/navItems';
 import { routeKey } from '../routes/routeTitles';
+
+// I-14.12: the feedback widget, loaded when first opened.
+const FeedbackDialog = lazy(() => import('./support/FeedbackDialog'));
 
 /** In-app primary nav (I-04.02): Today · Values · Report as real links; needs the router. */
 function AppNavItems({ onNavigate }) {
@@ -47,6 +50,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
     if (onOpenSettings) { if (open) onOpenSettings(); } else setLocalOpenSettings(open);
   }, [onOpenSettings]);
   const openSettings = !onOpenSettings && localOpenSettings;
+  const [feedbackType, setFeedbackType] = useState(null);
 
   const [mobileNavBar, setMobileNavBar] = useState(false);
   const [activeSection, setActiveSection] = useState(window.location.hash.replace(/^#/, '') || sectionToOpen || 'main');
@@ -214,7 +218,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
               </>
             )}
 
-            {profile && <li className={styles.authItem}><ProfileBar setOpenCanvas={setOpenCanvas} handleMenuClick={handleMenuClick} setOpenSettings={setOpenSettings} /></li>}
+            {profile && <li className={styles.authItem}><ProfileBar setOpenCanvas={setOpenCanvas} handleMenuClick={handleMenuClick} setOpenSettings={setOpenSettings} onFeedback={setFeedbackType} /></li>}
           </ul>
           {/* Dialogs live outside the list: a <ul> may only contain <li> (I-04.21). */}
           {!profile && openLogin && <Login setOpenLogin={handleSetOpenLogin} login={login} />}
@@ -257,6 +261,11 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
 
       {openSettings && (
         <Settings setOpenSettings={setOpenSettings}/>
+      )}
+      {feedbackType && profile && (
+        <Suspense fallback={null}>
+          <FeedbackDialog initialType={feedbackType} onClose={() => setFeedbackType(null)} />
+        </Suspense>
       )}
     </header>
   );

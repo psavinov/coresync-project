@@ -218,5 +218,43 @@
       "follow_through_rate_7d": "Done of answered",
       "nps_score": "Score"
     }
+  },
+  "support": {
+    "menu": "Help & feedback",
+    "help_center": "Help center",
+    "type_label": "What is it about?",
+    "type": {
+      "feedback": "Feedback",
+      "bug": "A bug",
+      "feature": "A feature idea"
+    },
+    "menu_item": {
+      "feedback": "Send feedback",
+      "bug": "Report a bug",
+      "feature": "Request a feature"
+    },
+    "title": {
+      "feedback": "Send feedback",
+      "bug": "Report a bug",
+      "feature": "Request a feature"
+    },
+    "body_label": {
+      "feedback": "What would you like to tell us?",
+      "bug": "What happened, and what did you expect?",
+      "feature": "What would help you, and why?"
+    },
+    "screenshot_label": "Screenshot (optional)",
+    "screenshot_help": "PNG, JPEG or WebP, up to 2 MB.",
+    "privacy": "We also send the app version, this page’s address, your language, the theme and the ID of the last error, nothing else. We reply to {{email}}.",
+    "send": "Send",
+    "sending": "Sending…",
+    "sent": "Thank you! We got it (ticket {{ref}}).",
+    "failed": "Could not send your message",
+    "errors": {
+      "body_required": "Please tell us a bit more.",
+      "body_too_long": "Please keep it under {{max}} characters.",
+      "screenshot_type": "The screenshot must be a PNG, JPEG or WebP image.",
+      "screenshot_size": "The screenshot must be 2 MB or smaller."
+    }
   }
 }

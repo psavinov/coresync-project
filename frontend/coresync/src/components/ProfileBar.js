@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useInRouterContext } from 'react-router-dom';
 import Icon from './common/Icon';
 import { useWhatsNew, WHATS_NEW_PATH } from '../whatsnew';
+import { helpPath } from '../help/pages';
 import styles from './ProfileBar.module.css';
 
 // B-007: default (absolute) positioning, so the first open is placed like every later one — the old
@@ -12,7 +13,12 @@ import styles from './ProfileBar.module.css';
 // would otherwise open the menu upwards, over the nav links.
 export const POPPER_CONFIG = { modifiers: [{ name: 'flip', enabled: false }] };
 
-function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings }) {
+// I-14.12: the help menu: help center, then the feedback widget (FeedbackDialog) preset to each kind.
+const FEEDBACK_ITEMS = [
+  { type: 'feedback', icon: 'smile' }, { type: 'bug', icon: 'alert' }, { type: 'feature', icon: 'flag' },
+];
+
+function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings, onFeedback }) {
   const { profile, logout } = useAuth();
   const { t } = useTranslation('auth');
   const { t: tc } = useTranslation();
@@ -30,6 +36,13 @@ function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings }) {
         <Dropdown.Item className={`text-uppercase ${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => setOpenCanvas(true), true)}><span><Icon name="sparkles" className="me-2" />{t('profile_menu.my_coresync')}</span></Dropdown.Item>
         <Dropdown.Item {...(inRouter ? { as: Link, to: WHATS_NEW_PATH } : { href: WHATS_NEW_PATH })} className={`text-uppercase ${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => {}, true)}><span><Icon name="sparkles" className="me-2" />{tc('whats_new.menu')}{unseen && <span className={`${styles.newDot} ms-2`} aria-hidden="true" />}</span></Dropdown.Item>
         <Dropdown.Item className={`text-uppercase ${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => setOpenSettings(true))}><span><Icon name="settings" className="me-2" />{t('profile_menu.settings')}</span></Dropdown.Item>
+        <Dropdown.Divider />
+        <Dropdown.Header>{tc('support.menu')}</Dropdown.Header>
+        <Dropdown.Item {...(inRouter ? { as: Link, to: helpPath() } : { href: helpPath() })} className={`${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => {}, true)}><span><Icon name="help" className="me-2" />{tc('support.help_center')}</span></Dropdown.Item>
+        {onFeedback && FEEDBACK_ITEMS.map(({ type, icon }) => (
+          <Dropdown.Item key={type} className={`${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => onFeedback(type), true)}><span><Icon name={icon} className="me-2" />{tc(`support.menu_item.${type}`)}</span></Dropdown.Item>
+        ))}
+        <Dropdown.Divider />
         <Dropdown.Item className={`text-uppercase ${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => logout(() => setOpenCanvas(false)), true)}><span><Icon name="logout" className="me-2" />{t('profile_menu.log_out')}</span></Dropdown.Item>
         <Dropdown.Item className={`text-uppercase ${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => logout(() => setOpenCanvas(false), { everywhere: true }), true)}><span><Icon name="devices" className="me-2" />{t('profile_menu.log_out_everywhere')}</span></Dropdown.Item>
       </Dropdown.Menu>

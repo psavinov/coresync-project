@@ -64,6 +64,10 @@ export function setEntitlementDeniedHandler(handler) {
   };
 }
 
+// I-14.12: the request id of the last failed API call, attached to bug reports from the feedback widget.
+let lastFailedRequestId = null;
+export const getLastFailedRequestId = () => lastFailedRequestId;
+
 export function apiUrl(path) {
   // Unset -> same origin (e.g. API behind the same reverse proxy).
   return `${import.meta.env.REACT_APP_CORESYNC_SERVER || ''}${path}`;
@@ -113,6 +117,7 @@ export async function request(method, path, { token, body, authorization, blob =
       entitlementDeniedHandler(data.code);
     }
     const requestId = data?.request_id || response.headers?.get?.('X-Request-ID') || null;
+    if (requestId) lastFailedRequestId = requestId;
     // I-01.11: translated by `code`, falling back to the server message.
     let message = toUserMessage(data, i18n.t('errors:http', { status }));
     if (status >= 500 && requestId) message = `${message} (Error ID: ${requestId})`;

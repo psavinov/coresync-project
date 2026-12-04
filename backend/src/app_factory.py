@@ -116,6 +116,7 @@ def create_app(config_overrides=None, service="api"):
     from controller.jobs_admin_controller import bp as jobs_admin_bp
     from experiments.controller import bp as experiments_bp
     from support.admin_controller import bp as support_admin_bp
+    from support.controller import bp as support_bp
     from suggestions.admin_controller import bp as suggestions_admin_bp
     from analytics.admin_controller import bp as analytics_admin_bp
 
@@ -123,7 +124,7 @@ def create_app(config_overrides=None, service="api"):
                       action_bp, goal_bp, health_bp, verification_bp,
                       password_reset_bp, account_bp, error_bp, consents_bp,
                       analytics_bp, suggestions_bp, action_log_bp, unsubscribe_bp, profile_bp, inbox_bp,
-                      csp_report_bp, email_change_bp, survey_bp, mfa_bp, reauth_bp, rbac_me_bp, rbac_admin_bp, flags_admin_bp, jobs_admin_bp, experiments_bp, support_admin_bp, suggestions_admin_bp, analytics_admin_bp):
+                      csp_report_bp, email_change_bp, survey_bp, mfa_bp, reauth_bp, rbac_me_bp, rbac_admin_bp, flags_admin_bp, jobs_admin_bp, experiments_bp, support_admin_bp, support_bp, suggestions_admin_bp, analytics_admin_bp):
         app.register_blueprint(blueprint)
 
     if app.config.get("dev_mode"):

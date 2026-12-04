@@ -223,5 +223,43 @@
       "follow_through_rate_7d": "Hechas de las respondidas",
       "nps_score": "Puntuación"
     }
+  },
+  "support": {
+    "menu": "Ayuda y comentarios",
+    "help_center": "Centro de ayuda",
+    "type_label": "¿De qué se trata?",
+    "type": {
+      "feedback": "Comentario",
+      "bug": "Un error",
+      "feature": "Una idea"
+    },
+    "menu_item": {
+      "feedback": "Enviar comentarios",
+      "bug": "Informar de un error",
+      "feature": "Sugerir una función"
+    },
+    "title": {
+      "feedback": "Enviar comentarios",
+      "bug": "Informar de un error",
+      "feature": "Sugerir una función"
+    },
+    "body_label": {
+      "feedback": "¿Qué quieres contarnos?",
+      "bug": "¿Qué ha pasado y qué esperabas?",
+      "feature": "¿Qué te ayudaría y por qué?"
+    },
+    "screenshot_label": "Captura de pantalla (opcional)",
+    "screenshot_help": "PNG, JPEG o WebP, hasta 2 MB.",
+    "privacy": "También enviamos la versión de la app, la dirección de esta página, tu idioma, el tema y el ID del último error, nada más. Te responderemos a {{email}}.",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "sent": "¡Gracias! Lo hemos recibido (solicitud {{ref}}).",
+    "failed": "No se pudo enviar tu mensaje",
+    "errors": {
+      "body_required": "Cuéntanos un poco más, por favor.",
+      "body_too_long": "Usa menos de {{max}} caracteres, por favor.",
+      "screenshot_type": "La captura debe ser una imagen PNG, JPEG o WebP.",
+      "screenshot_size": "La captura debe ocupar 2 MB como máximo."
+    }
   }
 }

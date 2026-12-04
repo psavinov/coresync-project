@@ -101,3 +101,82 @@ def test_queued_reply_carries_the_reply_to_header(app, monkeypatch):
     with app.test_request_context("/"):
         send_reply({"email": "a@example.com", "name": "A", "subject": "S", "ref": "TABCDE"}, "Hi")
     assert sent == [("support_reply", {"headers": {"Reply-To": "support@coresync.me"}})]
+
+
+# --- in-app feedback widget (I-14.12) --------------------------------------------------------------------------------
+
+WIDGET = "/api/v1/support/tickets"
+PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
+
+
+def _data_url(data, kind="png"):
+    import base64
+    return f"data:image/{kind};base64," + base64.b64encode(data).decode()
+
+
+def test_widget_creates_a_ticket_with_metadata_and_screenshot(client, db, admin):
+    insert_user(db, user_id="w1", email="wendy@example.com", name="Wendy")
+    res = client.post(WIDGET, headers=auth("w1"), json={
+        "type": "bug", "body": "The report chart is empty\nafter I add a goal.",
+        "context": {"app_version": "1.4.0", "route": "/app/report", "locale": "en", "theme": "dark",
+                    "request_id": "r-123", "email": "leak@example.com", "nested": {"x": 1}},
+        "screenshot": _data_url(PNG)})
+    assert res.status_code == 201
+    out = res.get_json()
+    assert out["ref"].startswith("T") and out["status"] == "open"
+    ticket = db[COLLECTION].find_one({"_id": out["_id"]})
+    assert (ticket["user_id"], ticket["email"], ticket["source"], ticket["type"]) == \
+        ("w1", "wendy@example.com", "widget", "bug")
+    assert ticket["subject"] == "The report chart is empty"
+    assert ticket["context"] == {"app_version": "1.4.0", "route": "/app/report", "locale": "en", "theme": "dark",
+                                 "request_id": "r-123"}
+    shot = ticket["attachments"][0]
+    assert shot["content_type"] == "image/png" and shot["size"] == len(PNG)
+
+    # Staff see the metadata but not the bytes, and download the screenshot separately (audited).
+    detail = client.get(f"{API}/{out['_id']}", headers=admin).get_json()
+    assert "data" not in detail["attachments"][0]
+    assert all("data" not in a for t in client.get(API, headers=admin).get_json()["items"]
+               for a in t.get("attachments", []))
+    file = client.get(f"{API}/{out['_id']}/attachments/{shot['_id']}", headers=admin)
+    assert file.status_code == 200 and file.data == PNG and file.mimetype == "image/png"
+    assert file.headers["Content-Disposition"].startswith("attachment;")
+    assert file.headers["X-Content-Type-Options"] == "nosniff"
+    assert db.audit_log.find_one({"action": "ticket.attachment"})["after"]["attachment_id"] == shot["_id"]
+    assert client.get(f"{API}/{out['_id']}/attachments/nope", headers=admin).status_code == 404
+
+
+@pytest.mark.parametrize("payload, field", [
+    ({"type": "support", "body": "x"}, "type"),
+    ({"type": "feedback", "body": "  "}, "body"),
+    ({"type": "feedback", "body": "x", "context": "route"}, "context"),
+    ({"type": "feedback", "body": "x", "subject": 5}, "subject"),
+    ({"type": "feedback", "body": "x", "screenshot": "data:image/png;base64,aGVsbG8="}, "screenshot"),   # not a PNG
+    ({"type": "feedback", "body": "x", "screenshot": "data:image/svg+xml;base64,PHN2Zz4="}, "screenshot"),
+    ({"type": "feedback", "body": "x", "screenshot": "https://example.com/a.png"}, "screenshot"),
+])
+def test_widget_validation(client, db, payload, field):
+    insert_user(db, user_id="w2", email="w2@example.com")
+    res = client.post(WIDGET, headers=auth("w2"), json=payload)
+    assert res.status_code == 400 and res.get_json()["fields"][0]["field"] == field
+    assert db[COLLECTION].count_documents({}) == 0
+
+
+def test_widget_needs_sign_in_and_rejects_big_screenshots(client, db):
+    assert client.post(WIDGET, json={"type": "feedback", "body": "hi"}).status_code == 401
+    insert_user(db, user_id="w3", email="w3@example.com")
+    just_over = _data_url(PNG + b"\x00" * (2 * 1024 * 1024))
+    res = client.post(WIDGET, headers=auth("w3"), json={"type": "feedback", "body": "x", "screenshot": just_over})
+    assert res.status_code == 400 and res.get_json()["fields"][0]["field"] == "screenshot"
+    huge = _data_url(PNG + b"\x00" * (3 * 1024 * 1024))
+    assert client.post(WIDGET, headers=auth("w3"), json={"type": "feedback", "body": "x", "screenshot": huge}
+                       ).status_code == 413
+
+
+def test_widget_subject_defaults_and_custom(client, db):
+    insert_user(db, user_id="w4", email="w4@example.com")
+    long = "word " * 40
+    res = client.post(WIDGET, headers=auth("w4"), json={"type": "feature", "body": long}).get_json()
+    assert db[COLLECTION].find_one({"_id": res["_id"]})["subject"].endswith("…")
+    res = client.post(WIDGET, headers=auth("w4"), json={"type": "feedback", "body": "b", "subject": " Nice "}).get_json()
+    assert db[COLLECTION].find_one({"_id": res["_id"]})["subject"] == "Nice"

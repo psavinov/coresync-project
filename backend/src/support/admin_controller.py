@@ -5,15 +5,16 @@
 | `GET /api/v1/admin/tickets?status=&type=&assignee=&email=&user_id=&before=&limit=` | List, newest activity first, without message bodies; `next_before` pages |
 | `GET /api/v1/admin/tickets/<id>` | One ticket with its messages |
 | `PATCH /api/v1/admin/tickets/<id>` | `{status?, assignee?}`: assignee is a staff user id (`admin.access` or `moderation.access`) or null |
+| `GET /api/v1/admin/tickets/<id>/attachments/<aid>` | A screenshot from the feedback widget (I-14.12), as a download |
 | `POST /api/v1/admin/tickets/<id>/replies` | `{body}`: emails the reply (Reply-To SUPPORT_EMAIL), appends it, sets status `pending` |
 
-Lookups are audited too, not only changes: `ticket.view` (opening a ticket), `ticket.lookup` (listing filtered by a
+Lookups are audited too, not only changes: `ticket.view` (opening a ticket), `ticket.attachment` (a screenshot), `ticket.lookup` (listing filtered by a
 person: `email` or `user_id`), plus `ticket.update` / `ticket.reply`. The audit holds ids and fields, never bodies.
 """
 import datetime
 import json
 
-from flask import Blueprint, g, request
+from flask import Blueprint, Response, g, request
 
 from db.connection import get_db
 from db.model.base import new_id
@@ -29,7 +30,8 @@ from util.users import normalize_email
 bp = Blueprint("support_admin", __name__)
 PREFIX = "/api/v1/admin/tickets"
 MAX_LIMIT = 100
-LIST_FIELDS = {"messages": 0}
+LIST_FIELDS = {"messages": 0, "attachments.data": 0}
+DETAIL_FIELDS = {"attachments.data": 0}
 
 
 def _dump(payload, status=200):
@@ -79,7 +81,7 @@ def list_tickets():
 
 
 def _load(db, ticket_id):
-    return db[COLLECTION].find_one({"_id": ticket_id[:64]})
+    return db[COLLECTION].find_one({"_id": ticket_id[:64]}, DETAIL_FIELDS)
 
 
 @bp.route(f"{PREFIX}/<ticket_id>", methods=["GET"])
@@ -92,6 +94,22 @@ def get_ticket(ticket_id):
         return not_found("Ticket")
     record(db, "ticket.view", "ticket", ticket["_id"], None, None)
     return _dump(ticket)
+
+
+@bp.route(f"{PREFIX}/<ticket_id>/attachments/<attachment_id>", methods=["GET"])
+@returns_json
+@admin_required()
+def get_attachment(ticket_id, attachment_id):
+    db = get_db()
+    ticket = db[COLLECTION].find_one({"_id": ticket_id[:64]}, {"attachments": 1})
+    found = next((a for a in (ticket or {}).get("attachments") or [] if a["_id"] == attachment_id[:64]), None)
+    if found is None:
+        return not_found("Attachment")
+    record(db, "ticket.attachment", "ticket", ticket["_id"], None, {"attachment_id": found["_id"]})
+    extension = found["content_type"].split("/")[1].replace("jpeg", "jpg")
+    return Response(bytes(found["data"]), mimetype=found["content_type"], headers={
+        "Content-Disposition": f'attachment; filename="ticket-{ticket["_id"][:8]}-{found["_id"][:8]}.{extension}"',
+        "X-Content-Type-Options": "nosniff", "Cache-Control": "no-store"})
 
 
 def _is_staff(db, user_id):

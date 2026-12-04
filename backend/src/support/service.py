@@ -7,6 +7,7 @@ Collection `support_tickets`:
      subject, status: "open" | "pending" | "resolved" | "closed", assignee (staff user id or None),
      context: {app_version, route, locale, theme, request_id},     # no PII beyond the user id
      messages: [{_id, from: "user" | "staff", author (staff user id for replies), body, at, emailed}],
+     attachments: [{_id, content_type, size, data (bytes), at}],   # widget screenshots (I-14.12), never listed
      created_at, updated_at, last_message_at}
 
 Tickets are created by `create_ticket` (the in-app widget I-14.12, the inbound mailbox I-11.13); staff work them
@@ -14,6 +15,9 @@ through the admin API (`support/admin_controller.py`). A staff reply is emailed 
 (`support_reply` template) with Reply-To set to SUPPORT_EMAIL. Tickets belong to the user: exported with their data
 and erased with the account (`util/account_deletion.OWNED_BY_USER_ID`).
 """
+import base64
+import binascii
+import re
 import secrets
 
 from flask import current_app
@@ -30,6 +34,30 @@ CONTEXT_KEYS = ("app_version", "route", "locale", "theme", "request_id")
 MAX_SUBJECT = 200
 MAX_BODY = 10_000
 _REF_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"     # no 0/O, 1/I
+MAX_SCREENSHOT = 2 * 1024 * 1024                         # decoded bytes
+# Accepted screenshot formats, checked by their magic bytes (the declared type isn't trusted).
+_IMAGE_MAGIC = {"image/png": (b"\x89PNG\r\n\x1a\n",), "image/jpeg": (b"\xff\xd8\xff",), "image/webp": (b"RIFF",)}
+_DATA_URL = re.compile(r"^data:(image/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=\s]+)$")
+
+
+class InvalidScreenshot(ValueError):
+    pass
+
+
+def decode_screenshot(data_url, now=None):
+    """An attachment dict from a `data:image/...;base64,` URL, or InvalidScreenshot."""
+    match = _DATA_URL.match(data_url or "") if isinstance(data_url, str) else None
+    if not match or len(match.group(2)) > MAX_SCREENSHOT * 4 // 3 + 8:
+        raise InvalidScreenshot("not a PNG, JPEG or WebP data URL of at most 2 MB")
+    try:
+        data = base64.b64decode(match.group(2), validate=False)
+    except (binascii.Error, ValueError) as exc:
+        raise InvalidScreenshot("bad base64") from exc
+    content_type = match.group(1)
+    if not data or len(data) > MAX_SCREENSHOT or not data.startswith(_IMAGE_MAGIC[content_type]) \
+            or (content_type == "image/webp" and data[8:12] != b"WEBP"):
+        raise InvalidScreenshot("not a PNG, JPEG or WebP image of at most 2 MB")
+    return {"_id": new_id(), "content_type": content_type, "size": len(data), "data": data, "at": now or utcnow()}
 
 
 def new_ref():
@@ -37,7 +65,7 @@ def new_ref():
 
 
 def create_ticket(db, *, email, subject, body, type="support", source="widget", user=None, name=None,
-                  context=None, now=None):
+                  context=None, attachments=None, now=None):
     """Store a new ticket and return it. `user` (a user doc) links it to an account."""
     if type not in TYPES or source not in SOURCES:
         raise ValueError("unknown ticket type or source")
@@ -52,7 +80,7 @@ def create_ticket(db, *, email, subject, body, type="support", source="widget", 
         "context": {k: str(v)[:200] for k, v in (context or {}).items() if k in CONTEXT_KEYS and v is not None},
         "messages": [{"_id": new_id(), "from": "user", "author": None, "body": (body or "")[:MAX_BODY], "at": now,
                       "emailed": False}],
-        "created_at": now, "updated_at": now, "last_message_at": now,
+        "attachments": list(attachments or []), "created_at": now, "updated_at": now, "last_message_at": now,
     }
     db[COLLECTION].insert_one(ticket)
     return ticket
