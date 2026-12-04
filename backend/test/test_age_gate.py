@@ -52,7 +52,9 @@ def test_age_helpers_and_leap_day_birthdays():
 
 @freeze_time("2024-05-10 12:00:00")
 def test_social_features_are_18_plus(client, db, headers):
-    db.users.update_one({"_id": "u1"}, {"$set": {"date_of_birth": dt.datetime(2007, 1, 1)}})          # 17
+    db.users.update_one({"_id": "u1"}, {"$set": {"date_of_birth": dt.datetime(2007, 1, 1),            # 17
+                                                  "email_verified": True}})
+    db["values"].insert_many([{"_id": f"v{i}", "user_id": "u1", "title": f"V{i}"} for i in range(3)])  # I-06.04
     ensure_profile(db, db.users.find_one({"_id": "u1"}))
     db.profiles.update_one({"_id": "u1"}, {"$set": {"social.consent_matching_values.granted": True}})
     resp = client.patch("/users/u1/profile", headers=headers, json={"social": {"discoverable": True}})

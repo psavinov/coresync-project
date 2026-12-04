@@ -21,6 +21,7 @@ from util.json_util import custom_json_util
 from util.profiles import ensure_profile
 from util.rate_limit import rate_limit
 from util.time_util import utcnow
+from social.eligibility import social_eligibility
 from util.age import MIN_SOCIAL_AGE, may_use_social
 
 
@@ -89,8 +90,22 @@ def update_profile(user_id):
     if doc["social"]["discoverable"] and not may_use_social(        # I-13.11: social features are 18+
             get_db().users.find_one({"_id": user_id}, {"date_of_birth": 1}), now.date()):
         return error(403, SOCIAL_AGE_RESTRICTED, code="SOCIAL_AGE_RESTRICTED", params={"min_age": MIN_SOCIAL_AGE})
+    if doc["social"]["discoverable"] and not current.get("social", {}).get("discoverable"):
+        verdict = social_eligibility(get_db(), user_id, now, profile=doc)       # I-06.04: opt-in needs every check
+        if not verdict.eligible:
+            first = verdict.reasons[0]
+            return error(403, first["message"], code=first["code"], params=first["params"], reasons=verdict.reasons)
     try:
         get_db().profiles.replace_one({"_id": user_id}, doc)
     except DuplicateKeyError:                       # lost a race for the same handle
         return error(409, HANDLE_TAKEN, code="HANDLE_TAKEN")
     return _respond(doc)
+
+
+@bp.route("/users/<user_id>/social/eligibility", methods=["GET"])
+@rate_limit(60, 60, "social_eligibility")
+@returns_json
+@token_required
+def get_social_eligibility(user_id):
+    """What the user still needs before social features open (I-06.04): `{eligible, reasons: [{code, message, params}]}`."""
+    return json.dumps(social_eligibility(get_db(), user_id).to_json())
