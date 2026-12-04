@@ -11,7 +11,8 @@ account is also exported with it: a new user-owned collection only has to be add
 * `README.txt`: what each file is.
 
 Secrets are left out: password and refresh-token hashes, and the ids of e-mail links and remembered devices (they
-are hashes of the secret in the link / cookie). Social data (contacts, messages) joins when plan 06 adds it.
+are hashes of the secret in the link / cookie). Social data (I-06.24): `social_contacts`, `social_messages_sent`,
+`social_invites_sent` from `social.retention.social_export` (live data only: purged messages are gone).
 """
 import io
 import json
@@ -41,6 +42,7 @@ action_logs.json         your check-ins (done / skipped)
 reports.json             saved report snapshots
 notifications.json       your in-app inbox
 analytics_events.json    product analytics events linked to you (only with analytics consent)
+social_*.json            community: your contacts (by handle), the messages and invites you sent
 ...                      one file per other collection that holds your data (sessions, consents, reminders, ...)
 
 Left out on purpose: password and session secrets. Questions: info@coresync.me
@@ -77,6 +79,8 @@ def collect(db, user_id):
         files[name] = [_clean(name, d) for d in db[name].find({"_id": user_id})]
     actors = [actor_for(user_id, salt["secret"]) for salt in db[SALTS_COLLECTION].find({}, {"secret": 1})]
     files["analytics_events"] = list(db.events.find({"actor": {"$in": actors}}).sort("_id", 1)) if actors else []
+    from social.retention import social_export
+    files.update(social_export(db, user_id))
     return files
 
 

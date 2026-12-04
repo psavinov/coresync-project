@@ -42,3 +42,12 @@ def expire_social_invites():
     if count:
         log.info("expired %s invites", count)
     return count
+
+
+@job(queue="default", max_retries=1, time_limit_seconds=1800)
+def purge_social_messages():
+    """Daily (I-06.24): messages of contacts that ended 90+ days ago, unless an open report holds them."""
+    from social.retention import purge_closed_conversations
+    out = purge_closed_conversations(_db())
+    log.info("social retention: %s", out)
+    return out

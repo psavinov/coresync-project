@@ -24,6 +24,7 @@ PERIODIC_JOBS = [
     (matching.recompute_due_matches, {"minute": "*"}),              # I-06.08: opt-ins, debounced edits
     (matching.recompute_active_matches, {"hour": 3, "minute": 40}), # I-06.08: active users, after derived
     (matching.expire_social_invites, {"minute": "*/15"}),         # I-06.13: 14-day invite expiry + cooldown
+    (matching.purge_social_messages, {"hour": 4, "minute": 30}),   # I-06.24: 90 days after a contact ends
     (reminders.send_due_reminders, {"minute": "*"}),        # I-08.12: due reminders → inbox
     (delivery.route_notifications, {"minute": "*"}),        # I-11.07: inbox → email / push
     (weekly_reports.dispatch_weekly_reports, {"minute": "*/5"}),     # I-02.21: Sunday 18:00 local

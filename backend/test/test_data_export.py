@@ -38,7 +38,8 @@ def test_export_is_a_zip_with_every_collection_of_the_user(client, db, user, oth
     assert resp.headers["Content-Disposition"].startswith('attachment; filename="coresync-data-')
     assert resp.headers["Cache-Control"] == "no-store"
     files = _zip(resp)
-    expected = {"README.txt", "account.json", "analytics_events.json"} | {f"{n}.json" for n in OWNED_BY_USER_ID + OWNED_BY_ID}
+    expected = {"README.txt", "account.json", "analytics_events.json"} | {f"{n}.json" for n in OWNED_BY_USER_ID + OWNED_BY_ID} \
+        | {"social_contacts.json", "social_messages_sent.json", "social_invites_sent.json"}           # I-06.24
     assert set(files) == expected
     assert json.loads(files["account.json"])["email"] == "user@example.com"
     assert [v["title"] for v in json.loads(files["values.json"])] == ["Value mine"]

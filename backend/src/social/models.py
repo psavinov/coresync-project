@@ -130,6 +130,7 @@ class Conversation(_Doc):
     created_at: dt.datetime = Field(default_factory=utcnow)
     last_message_at: Optional[dt.datetime] = None
     last_message_preview: Optional[Annotated[str, StringConstraints(max_length=120)]] = None
+    purged_at: Optional[dt.datetime] = None      # I-06.24: messages deleted 90 days after the contact ended
 
     @model_validator(mode="after")
     def _derive(self):
