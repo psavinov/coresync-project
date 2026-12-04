@@ -23,6 +23,7 @@ import { LANGUAGE_NAMES } from './LanguageSelector';
 import { useLanguageSync } from './LanguageSync';
 import { SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
 import { useTheme } from '../theme/ThemeContext';
+import { osPrefersReducedMotion, setReduceMotion, storedReduceMotion } from '../util/motion';
 
 // Only these fields are sent on save (FE-11); token, _id, source, dates are server-owned.
 // I-05.21: gender and age range are no longer collected; I-05.19: the free-text location became the city picker.
@@ -59,21 +60,56 @@ function LanguageTab() {
   );
 }
 
+/** A tiny card mock painted in one theme: the subtree's `data-bs-theme` makes every token resolve to that theme. */
+function ThemeMock({ theme }) {
+  return (
+    <div data-bs-theme={theme} className="bg-body-tertiary border rounded p-2 flex-fill" aria-hidden="true">
+      <div className="bg-body border rounded p-2">
+        <div className="bg-primary rounded mb-1" style={{ height: '0.4rem', width: '60%' }} />
+        <div className="bg-secondary-subtle rounded mb-1" style={{ height: '0.3rem' }} />
+        <div className="bg-secondary-subtle rounded" style={{ height: '0.3rem', width: '80%' }} />
+      </div>
+    </div>
+  );
+}
+
 function AppearanceTab() {
   const { t } = useTranslation('settings');
   const { t: tc } = useTranslation();
   const { preference, setPreference, syncError } = useTheme();
+  const osReduce = osPrefersReducedMotion();
+  const [reduce, setReduce] = useState(() => osReduce || storedReduceMotion());
   return (
-    <Form.Group as="fieldset">
-      <Form.Label as="legend" className="fs-6">{t('appearance.label')}</Form.Label>
-      {THEMES.map(([value, icon]) => (
-        <Form.Check key={value} type="radio" name="settings-theme" id={`settings-theme-${value}`}
-          label={<><Icon name={icon} className="me-1" />{tc(`theme.${value}`)}</>} checked={preference === value}
-          onChange={() => setPreference(value)} />
-      ))}
-      <Form.Text className="fw-light helper-text" muted>{t('appearance.help')}</Form.Text>
-      {syncError && <div className="text-danger small" role="status">{tc('theme.sync_failed')}</div>}
-    </Form.Group>
+    <>
+      <fieldset>
+        <legend className="fs-6">{t('appearance.label')}</legend>
+        <div className="d-flex flex-wrap gap-2">
+          {THEMES.map(([value, icon]) => (
+            <label key={value} htmlFor={`settings-theme-${value}`} data-testid={`theme-tile-${value}`}
+              className={`border rounded p-2 d-flex flex-column gap-2 flex-fill ${preference === value ? 'border-primary border-2' : ''}`}
+              style={{ minWidth: '7.5rem', cursor: 'pointer' }}>
+              <span className="d-flex gap-1">
+                {value === 'system' ? <><ThemeMock theme="light" /><ThemeMock theme="dark" /></> : <ThemeMock theme={value} />}
+              </span>
+              <span className="d-flex align-items-center gap-1">
+                <input type="radio" className="form-check-input mt-0" name="settings-theme" id={`settings-theme-${value}`}
+                  value={value} checked={preference === value} onChange={() => setPreference(value)} />
+                <Icon name={icon} />
+                {tc(`theme.${value}`)}
+              </span>
+            </label>
+          ))}
+        </div>
+        <Form.Text className="fw-light helper-text" muted>{t('appearance.help')}</Form.Text>
+        {syncError && <div className="text-danger small" role="status">{tc('theme.sync_failed')}</div>}
+      </fieldset>
+      <Form.Check type="switch" id="settings-reduce-motion" className="mt-4" label={t('appearance.reduce_motion')}
+        checked={reduce} disabled={osReduce} aria-describedby="reduce-motion-help"
+        onChange={(event) => { setReduceMotion(event.target.checked); setReduce(event.target.checked); }} />
+      <Form.Text id="reduce-motion-help" className="fw-light helper-text" muted>
+        {osReduce ? t('appearance.reduce_motion_os') : t('appearance.reduce_motion_help')}
+      </Form.Text>
+    </>
   );
 }
 

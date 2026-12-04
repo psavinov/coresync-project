@@ -127,7 +127,10 @@
   },
   "appearance": {
     "label": "Tema",
-    "help": "«Sistema» sigue el modo claro u oscuro de tu dispositivo."
+    "help": "«Sistema» sigue el modo claro u oscuro de tu dispositivo.",
+    "reduce_motion": "Reducir el movimiento",
+    "reduce_motion_help": "Desactiva las animaciones y el desplazamiento suave en este dispositivo.",
+    "reduce_motion_os": "Tu dispositivo ya pide menos movimiento, así que las animaciones siguen desactivadas."
   },
   "city": {
     "label": "Ciudad",

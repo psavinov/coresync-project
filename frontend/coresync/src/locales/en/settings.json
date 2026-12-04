@@ -127,7 +127,10 @@
   },
   "appearance": {
     "label": "Theme",
-    "help": "System follows your device's light or dark setting."
+    "help": "System follows your device's light or dark setting.",
+    "reduce_motion": "Reduce motion",
+    "reduce_motion_help": "Turns off animations and smooth scrolling on this device.",
+    "reduce_motion_os": "Your device already asks for less motion, so animations stay off."
   },
   "city": {
     "label": "City",

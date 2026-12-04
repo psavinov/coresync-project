@@ -9,6 +9,9 @@ import './styles/utilities.css';        // the few app-wide utilities; component
 import App from './App';
 import { installErrorReporter } from './util/errorReporter';
 import { registerServiceWorker } from './util/serviceWorker';
+import { applyStoredMotion } from './util/motion';
+
+applyStoredMotion();   // Settings › Appearance › Reduce motion (I-09.21), before the first paint of the app
 
 // Uncaught errors go to /api/v1/client-errors (plans/11 I-12.12); not in `vite` dev.
 if (import.meta.env.PROD) installErrorReporter();

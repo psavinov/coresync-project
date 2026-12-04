@@ -167,3 +167,15 @@ section {
     scroll-behavior: auto !important;
   }
 }
+
+/* Settings › Appearance › Reduce motion (I-09.21): the same as the OS setting, chosen in the app. */
+[data-motion="reduce"] [data-reveal] { opacity: 1; transform: none; }
+[data-motion="reduce"] *,
+[data-motion="reduce"] *::before,
+[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
