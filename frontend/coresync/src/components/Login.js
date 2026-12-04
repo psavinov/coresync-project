@@ -26,7 +26,8 @@ function Login ({setOpenLogin}) {
   const [mfa, setMfa] = useState(null);            // I-13.04: {token} while the second step is asked
   const [code, setCode] = useState('');
   const [useRecovery, setUseRecovery] = useState(false);
-  const { t } = useTranslation('auth');
+  // `settings` too: the MFA step's texts live there, and Suspense only waits for the namespaces listed here (B-034).
+  const { t } = useTranslation(['auth', 'settings']);
   const { t: tc } = useTranslation();
 
   const { login, loginWithGoogle, completeMfaLogin, loginWithPasskey } = useAuth();

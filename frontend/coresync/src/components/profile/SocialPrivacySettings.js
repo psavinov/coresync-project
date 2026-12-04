@@ -39,7 +39,7 @@ export function completeness(doc) {
  */
 export default function SocialPrivacySettings() {
   const { profile, setProfile } = useAuth();
-  const { t, i18n } = useTranslation('settings');
+  const { t, i18n } = useTranslation(['settings', 'canvas']);   // canvas: focus-area names (B-034)
   const [doc, setDoc] = useState(null);
   const [preview, setPreview] = useState(null);
   const [eligibility, setEligibility] = useState(null);

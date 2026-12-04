@@ -19,6 +19,9 @@ export const LANGUAGE_FLAGS = {
 };
 export const DEFAULT_LANGUAGE = 'en';
 export const NAMESPACES = ['common', 'auth', 'canvas', 'report', 'settings', 'landing', 'errors'];
+// Loaded at start-up, before any screen: `common`, and `errors`, which API error messages read through the global
+// i18n.t (util/api) outside any component, so no useTranslation/Suspense ever waits for it (B-034).
+export const PRELOADED_NAMESPACES = ['common', 'errors'];
 export const LANG_KEY = 'coresync.lang';
 // I-01.18: the pseudo-locale exists only in `npm start` (never in tests or production builds).
 export const PSEUDO_LANGUAGE = 'en-XA';
@@ -81,7 +84,7 @@ const options = {
   lng: detectLanguage(),
   fallbackLng: DEFAULT_LANGUAGE,
   supportedLngs: SELECTABLE_LANGUAGES,
-  ns: ['common'],
+  ns: PRELOADED_NAMESPACES,
   defaultNS: 'common',
   interpolation: { escapeValue: false },   // React already escapes
   returnNull: false,
