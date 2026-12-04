@@ -6,6 +6,8 @@ import { consentAPICall } from '../../util/api/user.api';
 import { getProfileAPICall, previewCardAPICall, socialEligibilityAPICall, updateProfileFieldsAPICall } from '../../util/api/profile.api';
 import CitySetting from './CitySetting';
 import Avatar from '../common/Avatar';
+import Button from 'react-bootstrap/Button';
+import CommunitySetup from './CommunitySetup';
 
 export const INTENTS = ['accountability_partner', 'mentor', 'mentee', 'discussion', 'local_meetups', 'just_browsing'];
 export const LIFE_STAGES = ['student', 'early_career', 'established_career', 'career_change', 'parent_young_kids',
@@ -42,6 +44,7 @@ export default function SocialPrivacySettings() {
   const [preview, setPreview] = useState(null);
   const [eligibility, setEligibility] = useState(null);
   const [status, setStatus] = useState('');
+  const [setup, setSetup] = useState(false);
   const pending = useRef({});
   const timer = useRef(null);
   const languageNames = useMemo(() => {
@@ -89,6 +92,13 @@ export default function SocialPrivacySettings() {
   };
 
   if (!doc) return <div role="status" className="text-muted small">{t('social_profile.loading')}</div>;
+  if (setup) {
+    return (
+      <CommunitySetup initial={doc} onCancel={() => setSetup(false)}
+        onDone={(saved) => { setDoc(saved); setSetup(false); setStatus(t('community_setup.joined')); refreshPreview();
+          socialEligibilityAPICall(profile._id, profile.token).then(setEligibility).catch(() => {}); }} />
+    );
+  }
   const social = doc.social || {};
   const show = social.show || {};
   const consent = Boolean(social.consent_matching_values?.granted);
@@ -100,6 +110,12 @@ export default function SocialPrivacySettings() {
     <div className="d-flex flex-column flex-lg-row gap-4">
       <div className="flex-grow-1">
         <h3 className="h6">{t('social_profile.visibility_title')}</h3>
+        {!social.discoverable && (
+          <div className="mb-3">
+            <Button size="sm" onClick={() => setSetup(true)}>{t('community_setup.start')}</Button>
+            <Form.Text className="d-block" muted>{t('community_setup.start_help')}</Form.Text>
+          </div>
+        )}
         <Form.Check type="switch" id="matching-consent" checked={consent} label={t('social_profile.consent')}
           aria-describedby="matching-consent-help" onChange={(event) => setConsent(event.target.checked)} />
         <Form.Text id="matching-consent-help" className="d-block mb-2" muted>{t('social_profile.consent_help')}</Form.Text>
@@ -175,7 +191,7 @@ export default function SocialPrivacySettings() {
   );
 }
 
-function PreviewCard({ preview, t, languageNames, seed }) {
+export function PreviewCard({ preview, t, languageNames, seed }) {
   const { card, alias, labels } = preview;
   const values = (card.top_values || []).map((key) => labels?.top_values?.[key] || key);
   return (

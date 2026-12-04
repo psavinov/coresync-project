@@ -205,5 +205,27 @@
       "city": "ciudad",
       "bio": "una breve biografía"
     }
+  },
+  "community_setup": {
+    "start": "Unirme a la comunidad",
+    "start_help": "Tres pasos cortos: consentimiento, qué buscas y cómo se ve tu tarjeta.",
+    "progress": "Paso {{step}} de {{total}}",
+    "consent": {
+      "title": "Tu consentimiento",
+      "body": "Para sugerirte personas con valores parecidos, CoreSync compara tus valores y metas con los suyos. Nadie ve tu nombre, tu foto ni los títulos de tus metas hasta que los dos aceptéis una invitación."
+    },
+    "about": {
+      "title": "¿Qué buscas?"
+    },
+    "preview": {
+      "title": "Tu tarjeta",
+      "body": "Así te verán los demás en «Personas como tú».",
+      "later": "Puedes cambiar todo esto, o salir, cuando quieras en Ajustes › Comunidad y privacidad."
+    },
+    "cancel": "Cancelar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "join": "Unirme",
+    "joined": "¡Listo! Ahora las personas con valores parecidos pueden encontrarte."
   }
 }

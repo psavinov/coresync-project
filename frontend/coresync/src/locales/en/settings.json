@@ -205,5 +205,27 @@
       "city": "city",
       "bio": "a short bio"
     }
+  },
+  "community_setup": {
+    "start": "Join the community",
+    "start_help": "Three short steps: consent, what you're looking for, and a look at your card.",
+    "progress": "Step {{step}} of {{total}}",
+    "consent": {
+      "title": "Your consent",
+      "body": "To suggest people with similar values, CoreSync compares your values and goals with theirs. Others never see your name, photo or goal titles until you both accept an invite."
+    },
+    "about": {
+      "title": "What are you looking for?"
+    },
+    "preview": {
+      "title": "Your card",
+      "body": "This is how others will see you in “People like you”.",
+      "later": "You can change all of this, or leave, any time in Settings › Social & privacy."
+    },
+    "cancel": "Cancel",
+    "back": "Back",
+    "next": "Next",
+    "join": "Join",
+    "joined": "You're in. People with similar values can now find you."
   }
 }
