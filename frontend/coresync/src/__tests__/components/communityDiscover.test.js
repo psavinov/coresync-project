@@ -7,12 +7,15 @@ import FeedbackProvider from '../../components/feedback/FeedbackProvider';
 import { useAuth } from '../../context/AuthContext';
 import { dismissMatchAPICall, getMatchesAPICall, sendInviteAPICall } from '../../util/api/social.api';
 import { axeViolations } from '../../test-utils/axe';
+import { getProfileAPICall, updateProfileFieldsAPICall } from '../../util/api/profile.api';
+import { ChatStartNote, SAFETY_TIPS } from '../../components/community/SafetyTips';
 import en from '../../locales/en/common.json';
 import ru from '../../locales/ru/common.json';
 import es from '../../locales/es/common.json';
 import i18n from '../../i18n';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+vi.mock('../../util/api/profile.api', () => ({ getProfileAPICall: vi.fn(), updateProfileFieldsAPICall: vi.fn() }));
 vi.mock('../../util/api/social.api', () => ({
   getMatchesAPICall: vi.fn(), dismissMatchAPICall: vi.fn(), sendInviteAPICall: vi.fn(),
 }));
@@ -39,6 +42,8 @@ beforeEach(() => {
   getMatchesAPICall.mockResolvedValue(PAGE);
   dismissMatchAPICall.mockResolvedValue('');
   sendInviteAPICall.mockResolvedValue({ id: 'i1', status: 'pending' });
+  getProfileAPICall.mockResolvedValue({ social: { safety_tips_seen: true } });
+  updateProfileFieldsAPICall.mockResolvedValue({});
 });
 
 describe('Community › Discover (I-06.20)', () => {
@@ -163,5 +168,31 @@ describe('helpers and texts', () => {
       expect(keys(catalogue.community)).toEqual(keys(en.community));
       expect(catalogue.nav.community).toBeTruthy();
     }
+  });
+});
+
+describe('safety tips (I-06.23)', () => {
+  test('first visit: the panel shows above the cards; "Got it" hides it and saves the flag', async () => {
+    getProfileAPICall.mockResolvedValue({ social: { safety_tips_seen: false } });
+    renderDiscover();
+    const panel = await screen.findByRole('region', { name: 'Stay safe in the community' });
+    expect(within(panel).getAllByRole('listitem')).toHaveLength(SAFETY_TIPS.length);
+    expect(within(panel).getByRole('link', { name: 'Read the safety guide' })).toHaveAttribute('href', '/help/community-safety');
+    userEvent.click(within(panel).getByRole('button', { name: 'Got it' }));
+    expect(screen.queryByTestId('safety-panel')).not.toBeInTheDocument();
+    expect(updateProfileFieldsAPICall).toHaveBeenCalledWith('u1', 't', { social: { safety_tips_seen: true } });
+  });
+
+  test('already seen: no panel', async () => {
+    renderDiscover();
+    await screen.findByRole('article', { name: 'Calm Heron' });
+    await waitFor(() => expect(getProfileAPICall).toHaveBeenCalled());
+    expect(screen.queryByTestId('safety-panel')).not.toBeInTheDocument();
+  });
+
+  test('chat start note links to the guide', () => {
+    render(<MemoryRouter><ChatStartNote /></MemoryRouter>);
+    expect(screen.getByText(/This is the start of your conversation/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Read the safety guide' })).toHaveAttribute('href', '/help/community-safety');
   });
 });

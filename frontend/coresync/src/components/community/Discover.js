@@ -8,6 +8,7 @@ import { useToast } from '../feedback/FeedbackProvider';
 import { useAuth } from '../../context/AuthContext';
 import { dismissMatchAPICall, getMatchesAPICall } from '../../util/api/social.api';
 import InviteDialog from './InviteDialog';
+import { SafetyPanel } from './SafetyTips';
 
 const DOT = ' · ';
 // Not set up yet: the fix is the same for both (Settings › Social & privacy).
@@ -99,6 +100,7 @@ export default function Discover() {
     <section aria-labelledby="discover-title">
       <h2 className="h4" id="discover-title" tabIndex={-1} ref={listHeading}>{t('community.discover.title')}</h2>
       <p className="text-muted">{t('community.discover.intro')}</p>
+      <SafetyPanel />
       <div className="visually-hidden" aria-live="polite" role="status">{announcement}</div>
       {items.length === 0 ? (
         <p data-testid="discover-empty">{t('community.discover.empty')}</p>

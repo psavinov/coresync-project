@@ -318,6 +318,19 @@
       "blocked_contact": "Remove links, emails, phone numbers and handles: contact details can be shared after you both accept.",
       "blocked_words": "Please keep it friendly: this note contains words we don't allow.",
       "blocked_spam": "This note was already sent to many people. Try writing something personal."
+    },
+    "safety": {
+      "title": "Stay safe in the community",
+      "got_it": "Got it",
+      "read_more": "Read the safety guide",
+      "chat_start": "This is the start of your conversation. Take your time and keep personal details private until you trust each other.",
+      "tips": {
+        "anonymous": "Your card is anonymous: your name and handle appear only after you both accept an invite.",
+        "private_details": "Don't share your address, workplace, phone number or passwords early on.",
+        "money": "Never send money, gifts or codes to someone you met here.",
+        "meet_public": "If you meet in person, choose a public place and tell a friend.",
+        "block_report": "If something feels wrong, block or report: they're never told who did it."
+      }
     }
   }
 }

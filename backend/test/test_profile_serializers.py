@@ -25,7 +25,7 @@ def test_self_view_key_set():
     assert set(view) == {"id", "display_name", "handle", "handle_changed_at", "avatar_key", "bio", "pronouns",
                          "intents", "life_stage", "languages", "country", "city_id", "focus_areas_override",
                          "created_at", "updated_at", "social", "notify", "derived"}
-    assert set(view["social"]) == {"discoverable", "invites_from", "show", "consent_matching_values"}
+    assert set(view["social"]) == {"discoverable", "invites_from", "show", "consent_matching_values", "safety_tips_seen"}
     assert set(view["notify"]) == {"invites", "messages", "email_digest"}
     assert set(view["derived"]) == {"top_values", "focus_areas", "age_bracket", "streak_days", "goals_achieved"}
 

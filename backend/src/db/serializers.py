@@ -12,7 +12,7 @@ nowhere until someone adds it here on purpose (and the key-set tests in test_pro
 """
 SELF_FIELDS = ("display_name", "handle", "handle_changed_at", "avatar_key", "bio", "pronouns", "intents",
                "life_stage", "languages", "country", "city_id", "focus_areas_override", "created_at", "updated_at")
-SOCIAL_FIELDS = ("discoverable", "invites_from")
+SOCIAL_FIELDS = ("discoverable", "invites_from", "safety_tips_seen")
 SHOW_DEFAULTS = {"values": True, "goals_categories": True, "life_stage": True, "city": False, "age_bracket": False,
                  "bio": True}
 NOTIFY_FIELDS = ("invites", "messages", "email_digest")

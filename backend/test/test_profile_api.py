@@ -70,3 +70,11 @@ def test_handle_conflict_is_409(client, db, headers, other_user):
 def test_other_users_profile_is_forbidden(client, db, headers, other_user):
     assert client.get("/users/u2/profile", headers=headers).status_code == 403
     assert client.patch("/users/u2/profile", headers=headers, json={"bio": "x"}).status_code == 403
+
+
+def test_safety_tips_seen_is_saved_once_per_user(client, db, headers):
+    """I-06.23: the Community safety panel's dismissal lives on the profile, so it shows once on every device."""
+    assert client.get("/users/u1/profile", headers=headers).get_json()["social"]["safety_tips_seen"] is False
+    resp = client.patch("/users/u1/profile", headers=headers, json={"social": {"safety_tips_seen": True}})
+    assert resp.status_code == 200 and resp.get_json()["social"]["safety_tips_seen"] is True
+    assert db.profiles.find_one({"_id": "u1"})["social"]["safety_tips_seen"] is True

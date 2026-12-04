@@ -4,7 +4,7 @@
  * `helpPath(slug)` is the only way UI code links to help, so a test can check that every link resolves.
  */
 export const HELP_LANGS = ['en', 'ru', 'es'];
-export const HELP_PAGES = ['index', 'values', 'goals', 'targets', 'actions', 'report-score', 'plans', 'faq'];
+export const HELP_PAGES = ['index', 'values', 'goals', 'targets', 'actions', 'report-score', 'plans', 'faq', 'community-safety'];
 
 const loaders = import.meta.glob('./content/*/*.md', { import: 'default' });
 

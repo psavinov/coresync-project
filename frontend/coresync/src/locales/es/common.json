@@ -323,6 +323,19 @@
       "blocked_contact": "Quita enlaces, correos, teléfonos y alias: podréis compartir el contacto cuando los dos aceptéis.",
       "blocked_words": "Mantén un tono amable: la nota contiene palabras no permitidas.",
       "blocked_spam": "Esta nota ya se envió a muchas personas. Prueba a escribir algo personal."
+    },
+    "safety": {
+      "title": "Seguridad en la comunidad",
+      "got_it": "Entendido",
+      "read_more": "Leer la guía de seguridad",
+      "chat_start": "Este es el inicio de vuestra conversación. Tómate tu tiempo y no compartas datos personales hasta que os conozcáis.",
+      "tips": {
+        "anonymous": "Tu tarjeta es anónima: tu nombre y alias se ven solo cuando los dos aceptáis una invitación.",
+        "private_details": "No compartas pronto tu dirección, lugar de trabajo, teléfono ni contraseñas.",
+        "money": "Nunca envíes dinero, regalos ni códigos a alguien que conociste aquí.",
+        "meet_public": "Si quedáis en persona, elige un lugar público y avisa a alguien.",
+        "block_report": "Si algo no va bien, bloquea o denuncia: nunca se le dice a la persona quién lo hizo."
+      }
     }
   }
 }

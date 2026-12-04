@@ -93,6 +93,7 @@ class SocialPrefs(_Strict):
     invites_from: Literal[INVITES_FROM] = "matches"
     show: ShowFlags = Field(default_factory=ShowFlags)
     consent_matching_values: ConsentState = Field(default_factory=ConsentState)
+    safety_tips_seen: bool = False          # I-06.23: the Community safety panel was dismissed (shown once per user)
 
     @model_validator(mode="after")
     def _discoverable_needs_consent(self):
@@ -198,6 +199,7 @@ class SocialPatch(_Strict):
     discoverable: Optional[bool] = None
     invites_from: Optional[Literal[INVITES_FROM]] = None
     show: Optional[ShowPatch] = None
+    safety_tips_seen: Optional[bool] = None
 
 
 class NotifyPatch(_Strict):
