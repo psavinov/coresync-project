@@ -62,6 +62,28 @@ describe('DialogShell', () => {
     render(<DialogShell><input aria-label="field" autoFocus /></DialogShell>);
     expect(screen.getByLabelText('field')).toHaveFocus();
   });
+
+  test('a new step (focusKey) focuses its data-autofocus field, or keeps focus a step placed itself (B-033)', () => {
+    function Steps({ step }) {
+      return (
+        <DialogShell labelledBy="t" focusKey={step}>
+          <h2 id="t">Title</h2>
+          {step === 'one' && <input aria-label="first step" data-autofocus />}
+          {step === 'two' && <input aria-label="code" data-autofocus />}
+          {step === 'three' && <input aria-label="self-focused" ref={(el) => el?.focus()} />}
+          {step === 'empty' && <p>nothing to type</p>}
+        </DialogShell>
+      );
+    }
+    const { rerender } = render(<Steps step="one" />);
+    expect(screen.getByLabelText('first step')).toHaveFocus();
+    rerender(<Steps step="two" />);
+    expect(screen.getByLabelText('code')).toHaveFocus();
+    rerender(<Steps step="three" />);
+    expect(screen.getByLabelText('self-focused')).toHaveFocus();
+    rerender(<Steps step="empty" />);
+    expect(screen.getByRole('dialog')).toHaveFocus();                 // never <body> while the dialog is open
+  });
 });
 
 describe('clickable()', () => {

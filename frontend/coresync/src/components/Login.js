@@ -81,9 +81,14 @@ function Login ({setOpenLogin}) {
   };
 
   const close = () => setOpenLogin(false);
+  // B-033: which step is on screen; the forms unmount while a request runs, so `loading` is a step too.
+  let step = 'login';
+  if (loading) step = 'loading';
+  else if (forgot) step = 'forgot';
+  else if (mfa) step = useRecovery ? 'mfa-recovery' : 'mfa';
 
   return (
-    <DialogShell className="login-modal" onClose={loading ? undefined : close} labelledBy="login-title">
+    <DialogShell className="login-modal" onClose={loading ? undefined : close} labelledBy="login-title" focusKey={step}>
       <Modal.Dialog centered={true} fullscreen="sm-down">
         <Modal.Header closeButton={!loading} closeLabel={tc('action.close')} onHide={close}>
           <Modal.Title as="h2" id="login-title" className="h4">{t('login.title')}</Modal.Title>

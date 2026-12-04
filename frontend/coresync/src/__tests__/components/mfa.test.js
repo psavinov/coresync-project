@@ -9,7 +9,7 @@ import { FEEDBACK } from '../../test-utils/feedback';
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 
 describe('login second step (I-13.04)', () => {
-  test('asks for the authenticator code, can switch to a recovery code, and closes when done', () => {
+  test('asks for the authenticator code, can switch to a recovery code, and closes when done', async () => {
     const auth = { login: vi.fn(), loginWithGoogle: vi.fn(), completeMfaLogin: vi.fn(), profile: null };
     useAuth.mockReturnValue(auth);
     auth.login.mockImplementation((e, p, ok) => ok({ mfa_required: true, mfa_token: 'challenge' }));
@@ -20,14 +20,20 @@ describe('login second step (I-13.04)', () => {
     userEvent.click(screen.getByRole('button', { name: 'Log in' }));
     expect(setOpenLogin).not.toHaveBeenCalled();
     expect(screen.getByRole('heading', { name: 'Two-step verification' })).toBeInTheDocument();
+    expect(screen.getByLabelText('6-digit code')).toHaveFocus();                       // B-033: type the code at once
 
-    auth.completeMfaLogin.mockImplementationOnce((token, proof, ok, fail) => fail({ code: 'MFA_INVALID', message: 'That code didn’t work.' }));
+    // Answered after a tick, like a real request: the form unmounts while it runs and comes back with the error.
+    auth.completeMfaLogin.mockImplementationOnce((token, proof, ok, fail) => {
+      setTimeout(() => fail({ code: 'MFA_INVALID', message: 'That code didn’t work.' }), 0);
+    });
     userEvent.type(screen.getByLabelText('6-digit code'), '123456');
     userEvent.click(screen.getByRole('button', { name: 'Log in' }));
-    expect(screen.getByRole('alert')).toHaveTextContent('That code didn’t work.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('That code didn’t work.');
+    expect(screen.getByLabelText('6-digit code')).toHaveFocus();                       // B-033: retry without a click
     expect(auth.completeMfaLogin.mock.calls[0].slice(0, 2)).toEqual(['challenge', { code: '123456' }]);
 
     userEvent.click(screen.getByRole('button', { name: 'Use a recovery code instead' }));
+    expect(screen.getByLabelText('Recovery code')).toHaveFocus();
     auth.completeMfaLogin.mockImplementationOnce((token, proof, ok) => ok(PROFILE));
     userEvent.type(screen.getByLabelText('Recovery code'), 'ABCD-EFGH-JKLM');
     userEvent.click(screen.getByRole('button', { name: 'Log in' }));
