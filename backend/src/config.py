@@ -67,6 +67,14 @@ ENV_VARS = {
     "smtp_password": "SMTP_PASSWORD",
     "smtp_security": "SMTP_SECURITY",
     "error_alert_email": "ERROR_ALERT_EMAIL",
+    "storage_backend": "STORAGE_BACKEND",     # I-05.11: gridfs (default) | s3
+    "storage_bucket": "STORAGE_BUCKET",
+    "storage_endpoint": "STORAGE_ENDPOINT",   # S3 API address the server uses (empty = AWS)
+    "storage_public_endpoint": "STORAGE_PUBLIC_ENDPOINT",   # address in presigned URLs (what browsers reach)
+    "storage_region": "STORAGE_REGION",
+    "storage_access_key": "STORAGE_ACCESS_KEY",
+    "storage_secret_key": "STORAGE_SECRET_KEY",
+    "storage_create_bucket": "STORAGE_CREATE_BUCKET",
     "webauthn_rp_id": "WEBAUTHN_RP_ID",       # I-13.20: passkeys; default the host of APP_BASE_URL
     "webauthn_origins": "WEBAUTHN_ORIGINS",   # comma-separated SPA origins; default APP_BASE_URL
     "support_email": "SUPPORT_EMAIL",         # I-14.11: Reply-To of support replies (default support@<EMAIL_FROM domain>)
@@ -78,7 +86,7 @@ ENV_VARS = {
     "metrics_enabled": "METRICS_ENABLED",     # I-12.13: GET /metrics (Prometheus)
     "metrics_token": "METRICS_TOKEN",         # bearer token for /metrics; required outside dev mode
 }
-BOOL_KEYS = {"dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure", "bounce_imap_ssl", "support_imap_ssl",
+BOOL_KEYS = {"dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure", "bounce_imap_ssl", "support_imap_ssl", "storage_create_bucket",
              "events_in_api", "metrics_enabled"}
 SAMESITE_VALUES = {"Lax", "Strict", "None"}
 MIN_SECRET_KEY_LENGTH = 32
@@ -193,6 +201,12 @@ def _validate(config):
         log.warning("COOKIE_SECURE is off outside dev mode; the refresh cookie can leak over plain HTTP.")
 
     _validate_data_stores(config, dev)
+
+    backend = (config.get("storage_backend") or "gridfs").lower()
+    if backend not in ("gridfs", "s3"):
+        raise ConfigError("STORAGE_BACKEND must be gridfs or s3.")
+    if backend == "s3" and not config.get("storage_bucket"):
+        raise ConfigError("STORAGE_BACKEND=s3 needs STORAGE_BUCKET.")
 
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
     try:

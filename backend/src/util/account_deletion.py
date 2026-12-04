@@ -8,7 +8,11 @@ leaves an account without its data, BE-08) and is idempotent, so it can simply b
 * Analytics `events` never store the id: their `actor` is an HMAC with a rotating salt, so we recompute the actor
   for every salt still stored and delete those events.
 * `error_events` keep only a hashed user on the latest sample: it's cleared.
+* Stored objects under the user's prefix (`storage.user_prefix`, avatars and later uploads, I-05.11) are deleted
+  from whichever backend is configured.
 """
+import logging
+
 from analytics.tracking import SALTS_COLLECTION, actor_for
 from util.logging_setup import user_hash
 
@@ -34,4 +38,15 @@ def erase_user_data(db, user_id, secret_key, previous_secret_key=None, reason="r
     hashes = [user_hash(user_id, key) for key in (secret_key, previous_secret_key) if key]
     counts["error_events"] = db.error_events.update_many(
         {"last.user": {"$in": hashes}}, {"$unset": {"last.user": ""}}).modified_count
+    counts["objects"] = _erase_objects(user_id)
     return counts
+
+
+def _erase_objects(user_id):
+    """The user's stored objects; logged (and re-done by a re-run) if the store is unreachable."""
+    from storage import get_storage, user_prefix
+    try:
+        return get_storage().delete_prefix(user_prefix(user_id))
+    except Exception:
+        logging.getLogger(__name__).exception("could not erase stored objects of a deleted user; re-run erasure")
+        return None

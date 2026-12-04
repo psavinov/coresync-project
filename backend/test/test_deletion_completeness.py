@@ -36,6 +36,8 @@ NOT_USER_DATA = {
     "experiments": "experiment definitions (I-14.10); exposures are pseudonymous analytics events",
     "flag_settings": "flag cache version, no user",
     "audit_log": "insert-only security audit trail (I-07.03): ids only, IP hashed; kept as evidence (Art. 17(3)(e))",
+    "storage.files": "object storage (I-05.11): per-user objects live under u/<id>/ and are erased by prefix",
+    "storage.chunks": "object storage (I-05.11): chunks of storage.files, erased with them",
     "match_candidates": "social matching (plan 06): not built yet — classify when it is",
 }
 CLASSIFIED = set(OWNED_BY_USER_ID) | set(OWNED_BY_ID) | {"users"} | set(NOT_USER_DATA)

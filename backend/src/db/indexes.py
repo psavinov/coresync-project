@@ -190,6 +190,11 @@ PASSKEY_INDEXES = [
     ("passkeys", [("user_id", ASCENDING), ("created_at", ASCENDING)], {"name": "user_created"}),
     ("webauthn_challenges", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_webauthn_challenge"}),
 ]
+# 0040: object storage, GridFS backend (I-05.11): the standard GridFS indexes on its two collections.
+STORAGE_INDEXES = [
+    ("storage.files", [("filename", ASCENDING), ("uploadDate", ASCENDING)], {"name": "filename_upload"}),
+    ("storage.chunks", [("files_id", ASCENDING), ("n", ASCENDING)], {"unique": True, "name": "files_n"}),
+]
 # 0038: the support mailbox (I-11.13) threads mail by the Message-IDs stored on ticket messages.
 SUPPORT_THREAD_INDEXES = [
     ("support_tickets", [("messages.message_id", ASCENDING)], {"sparse": True, "name": "message_id"}),
@@ -202,7 +207,7 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + REMINDER_SCHEDULE_INDEXES + DELIVERY_INDEXES
                     + INSIGHT_DISMISSAL_INDEXES + REPORT_INDEXES + INBOX_INDEXES + CSP_REPORT_INDEXES
                     + SUGGESTION_EVENT_INDEXES + RBAC_INDEXES + SUPPORT_INDEXES
-                    + SUPPORT_THREAD_INDEXES + PASSKEY_INDEXES)
+                    + SUPPORT_THREAD_INDEXES + PASSKEY_INDEXES + STORAGE_INDEXES)
 
 
 def create_indexes(db, specs):
