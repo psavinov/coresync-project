@@ -130,7 +130,11 @@
       "passkey_added": "A passkey was added to your account",
       "passkey_removed": "A passkey was removed from your account",
       "morning_summary_one": "Today you have {{count}} action",
-      "morning_summary_other": "Today you have {{count}} actions"
+      "morning_summary_other": "Today you have {{count}} actions",
+      "social_warning": "A moderator has warned you about your behaviour in the community. Please follow the community rules.",
+      "social_suspended": "Your community features are paused until {{until}} after a moderator review.",
+      "social_banned": "Your community features have been turned off after a moderator review.",
+      "social_restored": "Your community features are available again."
     }
   },
   "footer": {

@@ -52,6 +52,28 @@ ENDPOINTS = [
     ("DELETE", f"{API}/suggestions/values/s0", None), ("POST", f"{API}/suggestions/import", {"dry_run": True}),
     ("GET", f"{API}/metrics", None), ("GET", f"{API}/metrics.csv", None),
 ]
+# Moderator tools (I-06.19): `moderation.access`, so moderators get in as well as admins.
+MODERATION_ENDPOINTS = [
+    ("GET", f"{API}/social/reports", None), ("GET", f"{API}/social/reports/r0", None),
+    ("PATCH", f"{API}/social/reports/r0", {"status": "dismissed"}),
+    ("POST", f"{API}/users/t1/suspend", {"action": "warn", "reason": "x"}),
+]
+
+
+@pytest.mark.parametrize("method, url, payload", MODERATION_ENDPOINTS)
+def test_moderation_matrix(client, db, target, method, url, payload):
+    insert_user(db, user_id="plain", email="plain@example.com", email_verified=True, mfa={"enabled": True})
+    insert_user(db, user_id="mod", email="mod@example.com", email_verified=True, mfa={"enabled": True})
+    grant(db, "mod", "moderator", granted_by="t")
+    admin = make_admin(db)
+
+    def call(headers):
+        return client.open(url, method=method, headers=headers, json=payload).status_code
+
+    assert call({}) == 401
+    assert call(auth("plain", mfa=True)) == 403
+    assert call(auth("mod", mfa=True)) not in (401, 403)
+    assert call(admin) not in (401, 403)
 
 
 @pytest.mark.parametrize("method, url, payload", ENDPOINTS)
@@ -74,8 +96,8 @@ def test_authorisation_matrix(client, db, target, method, url, payload):
 def test_all_admin_routes_are_in_the_matrix():
     routes = {(m, r.rule) for r in APP.url_map.iter_rules() if r.rule.startswith(API) for m in r.methods
               if m not in ("HEAD", "OPTIONS")}
-    covered = {(m, u.replace("/suggestions/values/s0", "/suggestions/<kind>/<template_id>").replace("/suggestions/values", "/suggestions/<kind>").replace("/attachments/a0", "/attachments/<attachment_id>").replace("/tickets/k0", "/tickets/<ticket_id>").replace("/experiments/x0", "/experiments/<key>").replace("/failed/f0/", "/failed/<failed_id>/").replace("/flags/nope", "/flags/<key>").replace("/free", "/<role_id>").replace("/nope", "/<role_id>").replace("/t1/", "/<user_id>/")
-                .replace("/roles/advanced", "/roles/<role>")) for m, u, _ in ENDPOINTS}
+    covered = {(m, u.replace("/suggestions/values/s0", "/suggestions/<kind>/<template_id>").replace("/suggestions/values", "/suggestions/<kind>").replace("/attachments/a0", "/attachments/<attachment_id>").replace("/tickets/k0", "/tickets/<ticket_id>").replace("/reports/r0", "/reports/<report_id>").replace("/experiments/x0", "/experiments/<key>").replace("/failed/f0/", "/failed/<failed_id>/").replace("/flags/nope", "/flags/<key>").replace("/free", "/<role_id>").replace("/nope", "/<role_id>").replace("/t1/", "/<user_id>/")
+                .replace("/roles/advanced", "/roles/<role>")) for m, u, _ in ENDPOINTS + MODERATION_ENDPOINTS}
     assert {r for r in routes if "<fingerprint>" not in r[1]} <= covered
 
 

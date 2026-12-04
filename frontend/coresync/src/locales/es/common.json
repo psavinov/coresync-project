@@ -135,7 +135,11 @@
       "passkey_removed": "Se eliminó una llave de acceso de tu cuenta",
       "morning_summary_one": "Hoy tienes {{count}} acción",
       "morning_summary_many": "Hoy tienes {{count}} acciones",
-      "morning_summary_other": "Hoy tienes {{count}} acciones"
+      "morning_summary_other": "Hoy tienes {{count}} acciones",
+      "social_warning": "Un moderador te ha advertido sobre tu comportamiento en la comunidad. Por favor, respeta las normas de la comunidad.",
+      "social_suspended": "Tras una revisión de moderación, tus funciones de comunidad están en pausa hasta el {{until}}.",
+      "social_banned": "Tras una revisión de moderación, se han desactivado tus funciones de comunidad.",
+      "social_restored": "Tus funciones de comunidad vuelven a estar disponibles."
     }
   },
   "footer": {
