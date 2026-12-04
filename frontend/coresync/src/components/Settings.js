@@ -19,6 +19,7 @@ import { cancelPendingEmailAPICall } from '../util/api/user.api';
 import Icon from './common/Icon';
 import useReauth from './reauth/useReauth';
 import SocialPrivacySettings from './profile/SocialPrivacySettings';
+import AvatarSetting from './profile/AvatarSetting';
 import { LANGUAGE_NAMES } from './LanguageSelector';
 import { useLanguageSync } from './LanguageSync';
 import { SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
@@ -187,6 +188,7 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
                 justify
                 >
                   <Tab eventKey="profile" title={t('tabs.profile')}>
+                    <AvatarSetting />
                     <div className="mb-3">
                         <label htmlFor="username" className="form-label">{t('general.name')}</label>
                         <input id="username" type="text" className="form-control" placeholder={t('general.name')} value={updatedProfile.name || ''} onChange={(event) => setUpdatedProfile({

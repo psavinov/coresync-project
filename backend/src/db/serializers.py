@@ -1,6 +1,7 @@
 """Profile projections, one per audience (I-05.02, plans/05 §5.4).
 
-Every function copies an explicit allow-list of fields, so a field added to the model or the document is exposed
+The avatar is exposed as `avatar_url`, a signed, expiring link (I-05.12, `storage/avatars.py`), never as its storage
+key. Every function copies an explicit allow-list of fields, so a field added to the model or the document is exposed
 nowhere until someone adds it here on purpose (and the key-set tests in test_profile_serializers.py change).
 
 | Audience         | Who                                    | Identity | Gated by `social.show` |
@@ -10,13 +11,18 @@ nowhere until someone adds it here on purpose (and the key-set tests in test_pro
 | `anonymous_card` | "People like you" suggestions          | no       | same flags; never name, handle, avatar, pronouns |
 | `admin_view`     | moderation / support                   | yes      | no matching signals (Art. 9 data stays private) |
 """
-SELF_FIELDS = ("display_name", "handle", "handle_changed_at", "avatar_key", "bio", "pronouns", "intents",
+SELF_FIELDS = ("display_name", "handle", "handle_changed_at", "bio", "pronouns", "intents",
                "life_stage", "languages", "country", "city_id", "focus_areas_override", "created_at", "updated_at")
 SOCIAL_FIELDS = ("discoverable", "invites_from", "safety_tips_seen")
 SHOW_DEFAULTS = {"values": True, "goals_categories": True, "life_stage": True, "city": False, "age_bracket": False,
                  "bio": True}
 NOTIFY_FIELDS = ("invites", "messages", "email_digest")
 DERIVED_FIELDS = ("top_values", "focus_areas", "age_bracket", "streak_days", "goals_achieved")
+
+
+def _avatar(profile):
+    from storage.avatars import profile_avatar_url
+    return profile_avatar_url(profile)
 
 
 def _show(profile):
@@ -66,7 +72,7 @@ def self_view(profile):
     social = profile.get("social") or {}
     consent = social.get("consent_matching_values") or {}
     notify = profile.get("notify") or {}
-    out = {"id": profile["_id"], **{key: profile.get(key) for key in SELF_FIELDS}}
+    out = {"id": profile["_id"], **{key: profile.get(key) for key in SELF_FIELDS}, "avatar_url": _avatar(profile)}
     out["social"] = {**{key: social.get(key) for key in SOCIAL_FIELDS}, "show": _show(profile),
                      "consent_matching_values": {key: consent.get(key) for key in ("granted", "at", "version")}}
     out["notify"] = {key: notify.get(key) for key in NOTIFY_FIELDS}
@@ -76,7 +82,7 @@ def self_view(profile):
 
 def contact_view(profile):
     return {"id": profile["_id"], "display_name": profile.get("display_name"), "handle": profile.get("handle"),
-            "avatar_key": profile.get("avatar_key"), "pronouns": profile.get("pronouns"), **_shared_signals(profile)}
+            "avatar_url": _avatar(profile), "pronouns": profile.get("pronouns"), **_shared_signals(profile)}
 
 
 def anonymous_card(profile, card_id, city_counts=None):
@@ -93,7 +99,7 @@ def anonymous_card(profile, card_id, city_counts=None):
 def admin_view(profile):
     social = profile.get("social") or {}
     return {"id": profile["_id"], "display_name": profile.get("display_name"), "handle": profile.get("handle"),
-            "avatar_key": profile.get("avatar_key"), "bio": profile.get("bio"),
+            "avatar_url": _avatar(profile), "bio": profile.get("bio"),
             "discoverable": bool(social.get("discoverable")),
             "consent_matching_values": bool((social.get("consent_matching_values") or {}).get("granted")),
             "created_at": profile.get("created_at"), "updated_at": profile.get("updated_at")}

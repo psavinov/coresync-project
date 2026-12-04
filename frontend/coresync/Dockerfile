@@ -13,6 +13,8 @@ ARG REACT_APP_CORESYNC_SERVER=""
 # Optional: address of the events service for /events/* (B-012); empty = same as the API.
 ARG REACT_APP_EVENTS_SERVER=""
 ARG REACT_APP_GOOGLE_CLIENT_ID=""
+# Only with STORAGE_BACKEND=s3: the bucket's public endpoint (avatars, I-05.12), allowed by the CSP.
+ARG REACT_APP_STORAGE_SERVER=""
 # Release id sent with client error reports (I-12.12), e.g. the git sha.
 ARG VITE_RELEASE=""
 # CSP mode (I-13.02): "true" enforces; "false" sends Content-Security-Policy-Report-Only.
@@ -20,6 +22,7 @@ ARG CSP_ENFORCE="true"
 ENV REACT_APP_CORESYNC_SERVER=$REACT_APP_CORESYNC_SERVER \
     REACT_APP_EVENTS_SERVER=$REACT_APP_EVENTS_SERVER \
     REACT_APP_GOOGLE_CLIENT_ID=$REACT_APP_GOOGLE_CLIENT_ID \
+    REACT_APP_STORAGE_SERVER=$REACT_APP_STORAGE_SERVER \
     VITE_RELEASE=$VITE_RELEASE \
     CSP_ENFORCE=$CSP_ENFORCE
 RUN npm run build && node scripts/write-nginx-headers.mjs /app/security-headers.inc

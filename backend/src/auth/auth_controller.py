@@ -14,6 +14,7 @@ from auth.sessions import (create_session, require_same_origin_client, revoke_al
                            revoke_current_session, rotate_session)
 from auth.tokens import AuthError, authenticate, issue_token
 from db.connection import get_db
+from storage.avatars import profile_avatar_url
 from db.model.user import User
 from decorator.returns_json import returns_json
 from util.bot_protection import new_challenge
@@ -88,6 +89,7 @@ def user_json_with_flags(user, user_doc):
     data["pending_email"] = user_doc.get("pending_email")   # B-018: waiting for the confirmation link
     data["onboarding"] = onboarding_json(user_doc.get("onboarding"))   # I-04.17: first-login wizard
     data["avatar_color"] = favourite_value_color(user_doc["_id"])          # I-05.13: generated default avatar
+    data["avatar_url"] = profile_avatar_url(get_db().profiles.find_one({"_id": user_doc["_id"]}, {"avatar_key": 1}))  # I-05.12
     return json.dumps(data)
 
 

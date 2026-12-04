@@ -197,6 +197,7 @@ services:
         # https://localhost:8443 for both (I-08.19, docs/local-development.md).
         REACT_APP_EVENTS_SERVER: http://localhost:${EVENTS_PORT:-8001}
         REACT_APP_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+        REACT_APP_STORAGE_SERVER: ${STORAGE_PUBLIC_ENDPOINT:-}   # S3 storage only (avatars, I-05.12)
         VITE_RELEASE: ${VITE_RELEASE:-local}
     image: coresync-web:${IMAGE_TAG:-latest}
     ports: ["${WEB_PORT:-8080}:8080"]

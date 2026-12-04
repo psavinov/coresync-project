@@ -227,5 +227,21 @@
     "next": "Next",
     "join": "Join",
     "joined": "You're in. People with similar values can now find you."
+  },
+  "avatar": {
+    "label": "Profile picture",
+    "help": "JPEG, PNG or WebP up to 2 MB, shown only to your contacts, with location and camera details removed.",
+    "upload": "Upload a picture",
+    "change": "Change",
+    "remove": "Remove",
+    "save": "Save picture",
+    "cancel": "Cancel",
+    "preview": "Preview of your new picture",
+    "current": "Your profile picture",
+    "saved": "Picture saved.",
+    "removed": "Picture removed.",
+    "error_type": "Use a JPEG, PNG or WebP picture.",
+    "error_size": "That picture is larger than 2 MB.",
+    "error_retry": "The upload didn't finish. Try again."
   }
 }

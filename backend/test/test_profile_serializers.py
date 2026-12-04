@@ -20,19 +20,20 @@ def profile(**show):
     return doc
 
 
-def test_self_view_key_set():
+def test_self_view_key_set(app_ctx):
     view = self_view(profile())
-    assert set(view) == {"id", "display_name", "handle", "handle_changed_at", "avatar_key", "bio", "pronouns",
+    assert set(view) == {"id", "display_name", "handle", "handle_changed_at", "avatar_url", "bio", "pronouns",
                          "intents", "life_stage", "languages", "country", "city_id", "focus_areas_override",
                          "created_at", "updated_at", "social", "notify", "derived"}
     assert set(view["social"]) == {"discoverable", "invites_from", "show", "consent_matching_values", "safety_tips_seen"}
     assert set(view["notify"]) == {"invites", "messages", "email_digest"}
     assert set(view["derived"]) == {"top_values", "focus_areas", "age_bracket", "streak_days", "goals_achieved"}
+    assert view["avatar_url"].startswith("http") and "avatars/u1.webp" not in view["avatar_url"]   # I-05.12: no key
 
 
-def test_contact_view_honours_default_visibility():
+def test_contact_view_honours_default_visibility(app_ctx):
     view = contact_view(profile())             # defaults: city and age bracket hidden
-    assert set(view) == {"id", "display_name", "handle", "avatar_key", "pronouns", "bio", "life_stage",
+    assert set(view) == {"id", "display_name", "handle", "avatar_url", "pronouns", "bio", "life_stage",
                          "top_values", "focus_areas"} | SIGNALS
     assert view["member_since"] == "2024-03" and view["top_values"] == ["health"]
 
@@ -45,19 +46,19 @@ def test_anonymous_card_never_identifies():
     assert "u1" not in str(everything) and "Ada" not in str(everything) and "ada" not in str(everything)
 
 
-def test_admin_view_has_no_matching_signals():
-    assert set(admin_view(profile())) == {"id", "display_name", "handle", "avatar_key", "bio", "discoverable",
+def test_admin_view_has_no_matching_signals(app_ctx):
+    assert set(admin_view(profile())) == {"id", "display_name", "handle", "avatar_url", "bio", "discoverable",
                                           "consent_matching_values", "created_at", "updated_at"}
 
 
-def test_unknown_fields_are_exposed_nowhere():
+def test_unknown_fields_are_exposed_nowhere(app_ctx):
     doc = profile(city=True, age_bracket=True)
     for view in (self_view(doc), contact_view(doc), anonymous_card(doc, "c"), admin_view(doc)):
         flat = str(view)
         assert "password" not in view and "hash" not in flat and "secret" not in flat
 
 
-def test_override_focus_areas_win():
+def test_override_focus_areas_win(app_ctx):
     doc = profile()
     doc["focus_areas_override"] = ["career"]
     assert contact_view(doc)["focus_areas"] == ["career"]

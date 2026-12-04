@@ -83,7 +83,7 @@ function ContactRow({ item, unread, t, onGone, onReported }) {
   const titleId = `contact-${item.id}`;
   return (
     <article className="border rounded p-3 d-flex align-items-center gap-3" aria-labelledby={titleId} data-testid="contact">
-      <Avatar seed={person.id || item.id} size={40} />
+      <Avatar seed={person.id || item.id} imageUrl={person.avatar_url} size={40} />
       <div className="flex-grow-1" style={{ minWidth: 0 }}>
         <h3 className="h6 mb-0" id={titleId}>
           {item.conversation_id

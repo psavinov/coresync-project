@@ -58,9 +58,12 @@ budget:
 	cd $(FE) && npm run -s build     # postbuild: CSS / font / initial-JS budgets (I-04.26) + no pseudo-locale
 
 # I-12.16: regenerate the hashed Python lockfiles after changing backend/requirements*.txt (needs PyPI).
+# pip-tools 7.4 doesn't run on the pip the app venv pins (26.x), so it gets its own small venv.
+LOCKTOOLS := backend/.venv-locktools
 lock:
-	cd backend && .venv/bin/python -m piptools compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements.lock requirements.txt
-	cd backend && .venv/bin/python -m piptools compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements-dev.lock requirements-dev.txt
+	test -x $(LOCKTOOLS)/bin/pip-compile || { $(PYTHON312) -m venv $(LOCKTOOLS) && $(LOCKTOOLS)/bin/pip install -q "pip<25.1" pip-tools==7.4.1; }
+	cd backend && .venv-locktools/bin/pip-compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements.lock requirements.txt
+	cd backend && .venv-locktools/bin/pip-compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements-dev.lock requirements-dev.txt
 
 # I-03.18: the worker image's lock (requirements.txt + CPU torch + transformers). Linux wheels, so it is compiled in
 # a python:3.12-slim container (backend/scripts/lock_embeddings.sh).

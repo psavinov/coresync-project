@@ -40,6 +40,7 @@ export default defineConfig({
     headers: securityHeaders({
       apiUrl: process.env.REACT_APP_CORESYNC_SERVER,
       eventsUrl: process.env.REACT_APP_EVENTS_SERVER,
+      storageUrl: process.env.REACT_APP_STORAGE_SERVER,
       enforce: process.env.CSP_ENFORCE !== 'false',
     }),
   },

@@ -9,14 +9,14 @@ log = logging.getLogger(__name__)
 class S3Storage:
     name = "s3"
 
-    def __init__(self, bucket, client, presign_client=None, create_bucket=False):
+    def __init__(self, bucket, client, presign_client=None, create_bucket=False, cors_origins=None):
         if not bucket:
             raise StorageError("STORAGE_BUCKET is required for the s3 backend")
         self.bucket = bucket
         self.client = client
         self.presign_client = presign_client or client       # signs with the address browsers reach
         if create_bucket:
-            self.ensure_bucket()
+            self.ensure_bucket(cors_origins)
 
     @classmethod
     def from_config(cls, config):
@@ -35,15 +35,26 @@ class S3Storage:
         client = boto3.client("s3", endpoint_url=endpoint, **common)
         presign = boto3.client("s3", endpoint_url=public, **common) if public != endpoint else client
         return cls(config.get("storage_bucket"), client, presign,
-                   create_bucket=bool(config.get("storage_create_bucket")))
+                   create_bucket=bool(config.get("storage_create_bucket")), cors_origins=config.get("cors_origins"))
 
-    def ensure_bucket(self):
+    def ensure_bucket(self, cors_origins=None):
+        """Local setup: create the bucket and let the SPA's origins PUT presigned uploads and GET objects from the
+        browser (avatars, I-05.12). In production the bucket and its CORS rule are set up with the platform."""
         from botocore.exceptions import ClientError
         try:
             self.client.head_bucket(Bucket=self.bucket)
         except ClientError:
             self.client.create_bucket(Bucket=self.bucket)
             log.info("created storage bucket %s", self.bucket)
+        origins = [cors_origins] if isinstance(cors_origins, str) else list(cors_origins or [])
+        if not origins:
+            return
+        try:
+            self.client.put_bucket_cors(Bucket=self.bucket, CORSConfiguration={"CORSRules": [{
+                "AllowedOrigins": origins, "AllowedMethods": ["PUT", "GET"], "AllowedHeaders": ["Content-Type"],
+                "MaxAgeSeconds": 3600}]})
+        except ClientError as exc:                      # not every S3-compatible server supports bucket CORS
+            log.warning("couldn't set CORS on bucket %s: %s", self.bucket, exc)
 
     def put(self, key, data, content_type):
         self.client.put_object(Bucket=self.bucket, Key=check_key(key), Body=data, ContentType=content_type)

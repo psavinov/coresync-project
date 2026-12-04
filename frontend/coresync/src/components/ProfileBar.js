@@ -29,7 +29,7 @@ function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings, onFeedba
   return (
     <Dropdown className="mobile-personal-menu personal-menu" align="end">
       <Dropdown.Toggle variant="" id="dropdown-basic" className={`ms-4 ${styles.profileBar} border-0`}>
-        <Avatar seed={profile._id} color={profile.avatar_color} size={24} className="align-middle" />
+        <Avatar seed={profile._id} color={profile.avatar_color} imageUrl={profile.avatar_url} size={24} className="align-middle" />
         <div className="d-inline ms-1">{profile.name}</div>
         {unseen && <span className={styles.newDot} role="img" aria-label={tc('whats_new.badge')} />}
       </Dropdown.Toggle>

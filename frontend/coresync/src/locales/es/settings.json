@@ -227,5 +227,21 @@
     "next": "Siguiente",
     "join": "Unirme",
     "joined": "¡Listo! Ahora las personas con valores parecidos pueden encontrarte."
+  },
+  "avatar": {
+    "label": "Foto de perfil",
+    "help": "JPEG, PNG o WebP de hasta 2 MB, visible solo para tus contactos y sin datos de ubicación ni de la cámara.",
+    "upload": "Subir una foto",
+    "change": "Cambiar",
+    "remove": "Quitar",
+    "save": "Guardar foto",
+    "cancel": "Cancelar",
+    "preview": "Vista previa de tu nueva foto",
+    "current": "Tu foto de perfil",
+    "saved": "Foto guardada.",
+    "removed": "Foto quitada.",
+    "error_type": "Usa una foto JPEG, PNG o WebP.",
+    "error_size": "Esa foto pesa más de 2 MB.",
+    "error_retry": "La subida no terminó. Inténtalo de nuevo."
   }
 }

@@ -265,7 +265,7 @@ export default function Chat({ conversationId }) {
         <Link to={CONTACTS_PATH} className="small">{t('community.chat.back')}</Link>
       </div>
       <header className="d-flex align-items-center gap-2 border-bottom pb-2">
-        <Avatar seed={person.id || contact.id} size={40} />
+        <Avatar seed={person.id || contact.id} imageUrl={person.avatar_url} size={40} />
         <h2 className="h5 mb-0 flex-grow-1" id="chat-title">
           {name}
           {person.display_name && person.handle && <span className="text-muted fw-normal small ms-2">@{person.handle}</span>}

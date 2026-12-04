@@ -28,6 +28,13 @@ describe('SPA security headers and CSP (I-13.02)', () => {
     expect(originOf('/relative')).toBeNull();
   });
 
+  test('avatars load from the API and, with S3 storage, the bucket, which uploads also go to (I-05.12)', () => {
+    const d = cspDirectives({ apiUrl: 'http://localhost:8000', storageUrl: 'http://localhost:9000/' });
+    expect(d['img-src']).toEqual(["'self'", 'data:', 'http://localhost:8000', 'http://localhost:9000']);
+    expect(d['connect-src']).toContain('http://localhost:9000');
+    expect(cspDirectives()['img-src']).toEqual(["'self'", 'data:']);
+  });
+
   test('report-only mode swaps the header name; other headers are always sent', () => {
     expect(securityHeaders()).toHaveProperty('Content-Security-Policy');
     const ro = securityHeaders({ enforce: false });

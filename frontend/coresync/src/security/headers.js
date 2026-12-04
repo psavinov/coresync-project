@@ -11,6 +11,8 @@
  *  - Google Identity Services (sign-in, calendar token): script, style, frames and fetches under accounts.google.com/gsi/
  *  - Google Calendar API (ActionEditor): fetch www.googleapis.com
  *  - Google Maps embed on the landing contact block (B-016, kept by owner decision until I-13.04 consent)
+ *  - Avatars (I-05.12): pictures load from the API (signed /api/v1/avatars/ URLs); with S3 storage the API redirects to
+ *    the bucket's public endpoint (`storageUrl`, REACT_APP_STORAGE_SERVER), which uploads are also PUT to
  * Stripe (plan 10) and Sentry are not used yet; add them here when they are.
  *
  * Violations are reported to the API (I-13.03, POST /api/v1/csp-reports; staff read them at /api/v1/admin/csp-reports):
@@ -31,13 +33,14 @@ export function cspReportUrl(apiUrl = '') {
   return `${(apiUrl || '').replace(/\/+$/, '')}/api/v1/csp-reports`;
 }
 
-export function cspDirectives({ apiUrl = '', eventsUrl = '' } = {}) {
-  const backends = [...new Set([originOf(apiUrl), originOf(eventsUrl)].filter(Boolean))];
+export function cspDirectives({ apiUrl = '', eventsUrl = '', storageUrl = '' } = {}) {
+  const backends = [...new Set([originOf(apiUrl), originOf(eventsUrl), originOf(storageUrl)].filter(Boolean))];
+  const images = [...new Set([originOf(apiUrl), originOf(storageUrl)].filter(Boolean))];
   return {
     'default-src': ["'self'"],
     'script-src': ["'self'", `'${THEME_SCRIPT_CSP_HASH}'`, `${GSI}client`],
     'style-src': ["'self'", `${GSI}style`],
-    'img-src': ["'self'", 'data:'],
+    'img-src': ["'self'", 'data:', ...images],
     'font-src': ["'self'"],
     'connect-src': ["'self'", ...backends, GSI, 'https://www.googleapis.com'],
     'frame-src': [GSI, 'https://www.google.com/maps/embed'],
@@ -60,9 +63,9 @@ export function buildCsp(options) {
  * All headers for HTML and asset responses. `enforce: false` sends the CSP as Content-Security-Policy-Report-Only
  * (violations are reported, not blocked).
  */
-export function securityHeaders({ apiUrl = '', eventsUrl = '', enforce = true } = {}) {
+export function securityHeaders({ apiUrl = '', eventsUrl = '', storageUrl = '', enforce = true } = {}) {
   return {
-    [enforce ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only']: buildCsp({ apiUrl, eventsUrl }),
+    [enforce ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only']: buildCsp({ apiUrl, eventsUrl, storageUrl }),
     'Reporting-Endpoints': `csp="${cspReportUrl(apiUrl)}"`,
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',

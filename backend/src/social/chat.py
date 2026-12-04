@@ -53,6 +53,7 @@ from social import CONVERSATIONS, INVITES, MESSAGES
 from social.content_filter import FIRST_MESSAGES, check_text, record_sent, spam_check
 from social.models import MESSAGE_MAX, Message
 from social.rules import can_message
+from storage.avatars import profile_avatar_url
 from util.field_crypto import chat_keyring, conversation_preview, message_aad, message_body, preview_aad
 from util.http import error, json_body
 from util.rate_limit import rate_limit
@@ -125,7 +126,8 @@ def list_conversations():
         if profile is None:
             continue
         items.append({"id": c["_id"], "contact_id": c["contact_id"],
-                      "person": {k: profile.get(k) for k in ("display_name", "handle", "avatar_key")},
+                      "person": {**{k: profile.get(k) for k in ("display_name", "handle")},
+                                 "avatar_url": profile_avatar_url(profile)},
                       "last_message_at": iso_utc(c["last_message_at"]) if c.get("last_message_at") else None,
                       "last_message_preview": conversation_preview(c, ring), "unread": unread.get(c["_id"], 0)})
     items.sort(key=lambda i: i["last_message_at"] or "", reverse=True)
