@@ -19,7 +19,8 @@ export default function FieldHelp({ id, label, learnMore, children }) {
         onClick={() => setOpen((value) => !value)}>
         <Icon name="help" /><span>{open ? t('form.help_hide') : (label || t('form.help_show'))}</span>
       </button>
-      <Form.Text className="fw-light helper-text d-block" id={id} muted hidden={!open}>
+      {/* No `d-block`: its `display: block !important` beats `[hidden]`, so the text never collapsed (B-030). */}
+      <Form.Text className={`fw-light helper-text ${styles.helpText}`} id={id} muted hidden={!open}>
         {children}
         {learnMore && (
           <>

@@ -76,4 +76,13 @@ describe('FieldHelp (I-04.11)', () => {
     expect(help).toBeVisible();
     expect(screen.getByRole('button', { name: 'Hide help' })).toHaveAttribute('aria-expanded', 'true');
   });
+
+  test('the collapsed text is really hidden: no !important display utility beats [hidden] (B-030)', () => {
+    render(<FieldHelp id="weight-help">1 to 5.</FieldHelp>);
+    const help = document.getElementById('weight-help');
+    expect(help).toHaveAttribute('hidden');
+    expect([...help.classList].filter((name) => /^d-/.test(name))).toEqual([]);   // Bootstrap's d-* use !important
+    const css = readFileSync(resolve(__dirname, '../../components/common/EditorSurface.module.css'), 'utf8');
+    expect(css).toMatch(/\.help-text\[hidden\] \{[^}]*display: none/);
+  });
 });

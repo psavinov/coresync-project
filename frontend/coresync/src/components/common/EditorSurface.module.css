@@ -111,6 +111,14 @@
   font-size: var(--cs-text-sm);
 }
 
+.help-text {
+  display: block;
+}
+
+.help-text[hidden] {
+  display: none;
+}
+
 .help-toggle:hover {
   color: var(--cs-primary);
 }

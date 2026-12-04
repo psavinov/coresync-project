@@ -20,6 +20,12 @@ test('value → goal → action → check-in → report', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Health' })).toBeVisible();
 
   await main.getByRole('button', { name: 'Add a goal' }).click();
+  const goalHelp = dialog.getByText('Describe your goal in a few words.');   // B-030: field help really toggles
+  await expect(goalHelp).toBeHidden();
+  await dialog.getByRole('button', { name: 'More about this field' }).first().click();
+  await expect(goalHelp).toBeVisible();
+  await dialog.getByRole('button', { name: 'Hide help' }).click();
+  await expect(goalHelp).toBeHidden();
   await dialog.getByLabel('Goal', { exact: true }).fill('Run a 5k race');
   await dialog.getByRole('tab', { name: 'Targets' }).click();
   await dialog.getByLabel('Minimum').fill('One run a week');
