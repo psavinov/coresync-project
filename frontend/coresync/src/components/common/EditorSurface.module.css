@@ -45,6 +45,7 @@
   min-height: 44px;
   white-space: nowrap;   /* I-01.19: one line; the padding gives way on narrow screens */
   padding-inline: clamp(0.5rem, 3vw, 1rem);
+  margin: 0.2em;
 }
 
 @media (max-width: 991.98px) {
