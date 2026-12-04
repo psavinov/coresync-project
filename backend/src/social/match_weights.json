@@ -1,0 +1,14 @@
+{
+  "_doc": "Match score weights (I-06.06, plans/06 §6.2). Add a new version instead of editing one in use: candidates store the algo_version they were scored with. `current` is what the matching job uses.",
+  "current": "2026-12-v1",
+  "versions": {
+    "2026-12-v1": {
+      "weights": {"values": 0.45, "goals": 0.20, "intents": 0.15, "proximity": 0.10, "life_stage": 0.05, "activity": 0.05},
+      "proximity": {"same_city": 1.0, "same_country": 0.7, "near_timezone": 0.4, "near_timezone_hours": 2},
+      "intent_partial": 0.5,
+      "activity": {"full_days": 3, "zero_days": 30, "recency_share": 0.7, "streak_full_days": 7},
+      "explain": {"max_values": 3, "max_goal_categories": 2},
+      "badges": {"very_similar": 0.7, "similar": 0.5}
+    }
+  }
+}
