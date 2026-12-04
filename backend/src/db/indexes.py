@@ -190,6 +190,10 @@ PASSKEY_INDEXES = [
     ("passkeys", [("user_id", ASCENDING), ("created_at", ASCENDING)], {"name": "user_created"}),
     ("webauthn_challenges", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_webauthn_challenge"}),
 ]
+# 0042: derived profile signals (I-05.20): the per-minute job finds profiles whose debounce window has passed.
+DERIVED_INDEXES = [
+    ("profiles", [("derived_due_at", ASCENDING)], {"sparse": True, "name": "derived_due"}),
+]
 # 0041: places (I-05.15): prefix search on normalised names (optionally by country), most populous first.
 PLACE_INDEXES = [
     ("places", [("search", ASCENDING), ("population", DESCENDING)], {"name": "search_population"}),
@@ -214,7 +218,7 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + INSIGHT_DISMISSAL_INDEXES + REPORT_INDEXES + INBOX_INDEXES + CSP_REPORT_INDEXES
                     + SUGGESTION_EVENT_INDEXES + RBAC_INDEXES + SUPPORT_INDEXES
                     + SUPPORT_THREAD_INDEXES + PASSKEY_INDEXES + STORAGE_INDEXES
-                    + PLACE_INDEXES)
+                    + PLACE_INDEXES + DERIVED_INDEXES)
 
 
 def create_indexes(db, specs):

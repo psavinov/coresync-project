@@ -130,6 +130,9 @@ def create_app(config_overrides=None, service="api"):
                       csp_report_bp, email_change_bp, survey_bp, mfa_bp, passkeys_bp, reauth_bp, rbac_me_bp, rbac_admin_bp, flags_admin_bp, jobs_admin_bp, experiments_bp, support_admin_bp, support_bp, storage_bp, places_bp, suggestions_admin_bp, analytics_admin_bp):
         app.register_blueprint(blueprint)
 
+    from util.derived_signals import register as register_derived_signals
+    register_derived_signals(app)              # I-05.20: edits mark the profile's derived signals as due
+
     if app.config.get("dev_mode"):
         from controller.dev_email_controller import bp as dev_email_bp
         app.register_blueprint(dev_email_bp)
