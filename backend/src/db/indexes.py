@@ -256,6 +256,20 @@ SUPPORT_THREAD_INDEXES = [
     ("support_tickets", [("messages.message_id", ASCENDING)], {"sparse": True, "name": "message_id"}),
 ]
 
+# 0050: list-query review (I-12.19, `scripts/explain_queries.py`): the reads behind GET endpoints that scanned.
+LIST_QUERY_INDEXES = [
+    ("abuse_reports", [("created_at", DESCENDING), ("_id", DESCENDING)], {"name": "created"}),  # moderation list
+    ("contacts", [("pair_key", ASCENDING), ("active", ASCENDING)], {"name": "pair_any"}),  # "ever contacts" (blocks)
+    ("schedules", [("user_id", ASCENDING)], {"name": "user"}),                        # data export, erasure
+    ("webauthn_challenges", [("user_id", ASCENDING)], {"name": "user"}),              # data export, erasure
+    ("error_events", [("count", DESCENDING)], {"name": "count"}),                     # admin: most frequent first
+    ("csp_reports", [("count", DESCENDING)], {"name": "count"}),
+    ("csp_reports", [("directive", ASCENDING), ("last_seen", DESCENDING)], {"name": "directive_last_seen"}),
+    ("value_templates", [("updated_at", DESCENDING)], {"name": "updated"}),           # catalogue cache version
+    ("goal_templates", [("updated_at", DESCENDING)], {"name": "updated"}),
+    ("action_templates", [("updated_at", DESCENDING)], {"name": "updated"}),
+]
+
 EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notifications"] + REMINDER_SKIP_INDEXES
                     + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
@@ -267,7 +281,7 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + PLACE_INDEXES + DERIVED_INDEXES
                     + SOCIAL_INDEXES + ALIAS_INDEXES
                     + CANDIDATE_INDEXES + CONTENT_INDEXES
-                    + MATCHING_INDEXES)
+                    + MATCHING_INDEXES + LIST_QUERY_INDEXES)
 
 
 def create_indexes(db, specs):

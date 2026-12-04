@@ -58,6 +58,92 @@ class VersionedClient(FlaskClient):
 
 
 APP.test_client_class = VersionedClient
+
+
+# I-12.19: `CAPTURE_QUERIES=<file>` records every read made while serving a GET request (collection, filter, sort,
+# endpoint) as JSON lines; `python scripts/explain_queries.py <file>` then explains them against a real MongoDB.
+if os.environ.get("CAPTURE_QUERIES"):
+    import json as _json
+    from bson import json_util as _json_util
+    from flask import has_request_context, request as _request
+    from mongomock.collection import Collection as _Collection
+
+    _capture = open(os.environ["CAPTURE_QUERIES"], "a", encoding="utf-8")
+
+    _nested = []                                            # mongomock runs aggregate() through find()
+
+    def _record(op, collection, filter_, sort=None, pipeline=None):
+        if _nested or not has_request_context() or _request.method != "GET" or _request.url_rule is None:
+            return
+        _capture.write(_json.dumps({"endpoint": _request.url_rule.rule, "op": op, "collection": collection.name,
+                                    "filter": filter_ or {}, "sort": sort, "pipeline": pipeline},
+                                   default=_json_util.default) + "\n")
+
+    class _Recorded:
+        """Cursor proxy that notes `.sort()` before the query runs."""
+        def __init__(self, cursor, collection, filter_):
+            self._cursor, self._collection, self._filter, self._sort, self._done = cursor, collection, filter_, None, False
+
+        def sort(self, key, direction=None):
+            self._sort = [[key, direction or 1]] if isinstance(key, str) else [list(k) for k in key]
+            self._cursor = self._cursor.sort(key, direction) if direction is not None else self._cursor.sort(key)
+            return self
+
+        def _flush(self):
+            if not self._done:
+                self._done = True
+                _record("find", self._collection, self._filter, self._sort)
+
+        def __iter__(self):
+            self._flush()
+            return self
+
+        def __next__(self):
+            self._flush()
+            return next(self._cursor)
+
+        def __getitem__(self, index):
+            self._flush()
+            return self._cursor[index]
+
+        def __getattr__(self, name):
+            attr = getattr(self._cursor, name)
+            if callable(attr) and name in ("limit", "skip", "batch_size", "hint", "collation", "max_time_ms"):
+                def chain(*a, **k):
+                    self._cursor = attr(*a, **k)
+                    return self
+                return chain
+            self._flush()
+            return attr
+
+    _orig_find, _orig_find_one = _Collection.find, _Collection.find_one
+    _orig_count, _orig_aggregate, _orig_distinct = _Collection.count_documents, _Collection.aggregate, _Collection.distinct
+
+    def _find(self, filter=None, *a, **k):
+        return _Recorded(_orig_find(self, filter, *a, **k), self, filter)
+
+    def _find_one(self, filter=None, *a, **k):
+        _record("find_one", self, filter if isinstance(filter, dict) else {"_id": filter}, k.get("sort"))
+        return _orig_find_one(self, filter, *a, **k)
+
+    def _count(self, filter, *a, **k):
+        _record("count", self, filter)
+        return _orig_count(self, filter, *a, **k)
+
+    def _aggregate(self, pipeline, *a, **k):
+        _record("aggregate", self, None, pipeline=pipeline)
+        _nested.append(1)
+        try:
+            return list(_orig_aggregate(self, pipeline, *a, **k))
+        finally:
+            _nested.pop()
+
+    def _distinct(self, key, filter=None, *a, **k):
+        _record("distinct", self, filter)
+        return _orig_distinct(self, key, filter, *a, **k)
+
+    _Collection.find, _Collection.find_one, _Collection.count_documents = _find, _find_one, _count
+    _Collection.aggregate, _Collection.distinct = _aggregate, _distinct
 SECRET = APP.config["secret_key"]
 
 
