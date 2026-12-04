@@ -10,7 +10,7 @@ import base64, hashlib, json, os, time, urllib.request, urllib.error, http.cooki
 B = os.environ.get("BASE", "http://localhost:8000")
 jar = http.cookiejar.CookieJar(); op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
 def call(method, path, body=None, token=None):
-    req = urllib.request.Request(B + "/api/v1" + path, method=method,   # I-15.01 data=json.dumps(body).encode() if body is not None else None,
+    req = urllib.request.Request(B + "/api/v1" + path, method=method, data=json.dumps(body).encode() if body is not None else None,
         headers={"Content-Type": "application/json", "X-CoreSync-Client": "web", "X-Timezone": "Europe/Madrid",
                  **({"Authorization": f"Bearer {token}"} if token else {})})
     try:
