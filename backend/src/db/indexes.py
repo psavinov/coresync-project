@@ -190,6 +190,33 @@ PASSKEY_INDEXES = [
     ("passkeys", [("user_id", ASCENDING), ("created_at", ASCENDING)], {"name": "user_created"}),
     ("webauthn_challenges", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_webauthn_challenge"}),
 ]
+# 0043: social (I-06.01, plans/06 §6.3). Uniqueness that keeps the graph consistent: one pending invite and one
+# active contact per unordered pair (`pair_key`), one block per direction, one cooldown per pair.
+SOCIAL_INDEXES = [
+    ("match_candidates", [("user_id", ASCENDING), ("score", DESCENDING)], {"name": "user_score"}),
+    ("match_candidates", [("user_id", ASCENDING), ("candidate_id", ASCENDING)], {"unique": True, "name": "pair"}),
+    ("match_candidates", [("candidate_id", ASCENDING)], {"name": "candidate"}),
+    ("match_candidates", [("computed_at", ASCENDING)], {"expireAfterSeconds": 7 * 24 * 3600, "name": "ttl_computed"}),
+    ("invites", [("pair_key", ASCENDING)], {"unique": True, "partialFilterExpression": {"status": "pending"},
+                                            "name": "one_pending_per_pair"}),
+    ("invites", [("to_user", ASCENDING), ("status", ASCENDING), ("created_at", DESCENDING)], {"name": "received"}),
+    ("invites", [("from_user", ASCENDING), ("created_at", DESCENDING)], {"name": "sent"}),
+    ("invites", [("status", ASCENDING), ("expires_at", ASCENDING)], {"name": "expiry"}),
+    ("contacts", [("pair_key", ASCENDING)], {"unique": True, "partialFilterExpression": {"active": True},
+                                             "name": "one_active_per_pair"}),
+    ("contacts", [("users", ASCENDING), ("active", ASCENDING)], {"name": "users_active"}),
+    ("blocks", [("blocker", ASCENDING), ("blocked", ASCENDING)], {"unique": True, "name": "blocker_blocked"}),
+    ("blocks", [("blocked", ASCENDING)], {"name": "blocked"}),
+    ("cooldowns", [("pair_key", ASCENDING)], {"unique": True, "name": "pair"}),
+    ("cooldowns", [("users", ASCENDING)], {"name": "users"}),
+    ("cooldowns", [("until", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_until"}),
+    ("conversations", [("contact_id", ASCENDING)], {"unique": True, "name": "contact"}),
+    ("conversations", [("participants", ASCENDING), ("last_message_at", DESCENDING)], {"name": "participant_recent"}),
+    ("messages", [("conversation_id", ASCENDING), ("created_at", DESCENDING)], {"name": "conversation_recent"}),
+    ("abuse_reports", [("status", ASCENDING), ("created_at", ASCENDING)], {"name": "queue"}),
+    ("abuse_reports", [("target_user", ASCENDING), ("created_at", DESCENDING)], {"name": "target"}),
+    ("abuse_reports", [("reporter", ASCENDING), ("created_at", DESCENDING)], {"name": "reporter"}),
+]
 # 0042: derived profile signals (I-05.20): the per-minute job finds profiles whose debounce window has passed.
 DERIVED_INDEXES = [
     ("profiles", [("derived_due_at", ASCENDING)], {"sparse": True, "name": "derived_due"}),
@@ -218,7 +245,8 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + INSIGHT_DISMISSAL_INDEXES + REPORT_INDEXES + INBOX_INDEXES + CSP_REPORT_INDEXES
                     + SUGGESTION_EVENT_INDEXES + RBAC_INDEXES + SUPPORT_INDEXES
                     + SUPPORT_THREAD_INDEXES + PASSKEY_INDEXES + STORAGE_INDEXES
-                    + PLACE_INDEXES + DERIVED_INDEXES)
+                    + PLACE_INDEXES + DERIVED_INDEXES
+                    + SOCIAL_INDEXES)
 
 
 def create_indexes(db, specs):

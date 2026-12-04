@@ -39,6 +39,8 @@ def erase_user_data(db, user_id, secret_key, previous_secret_key=None, reason="r
     counts["error_events"] = db.error_events.update_many(
         {"last.user": {"$in": hashes}}, {"$unset": {"last.user": ""}}).modified_count
     counts["objects"] = _erase_objects(user_id)
+    from social.erasure import erase_social
+    counts.update(erase_social(db, user_id))              # plan 06: invites, contacts, chats, blocks, …
     return counts
 
 

@@ -39,7 +39,15 @@ NOT_USER_DATA = {
     "places": "GeoNames city list (I-05.15), no user data",
     "storage.files": "object storage (I-05.11): per-user objects live under u/<id>/ and are erased by prefix",
     "storage.chunks": "object storage (I-05.11): chunks of storage.files, erased with them",
-    "match_candidates": "social matching (plan 06): not built yet — classify when it is",
+    # Social (plan 06): erased by social.erasure.erase_social (rows keyed by two users, not user_id); tested there.
+    "match_candidates": "social: erased by social.erasure (user_id or candidate_id)",
+    "invites": "social: erased by social.erasure (from_user or to_user)",
+    "contacts": "social: erased by social.erasure (users)",
+    "blocks": "social: erased by social.erasure (blocker or blocked)",
+    "cooldowns": "social: erased by social.erasure (users)",
+    "conversations": "social: erased by social.erasure (participants)",
+    "messages": "social: erased by social.erasure (via the user's conversations)",
+    "abuse_reports": "social: erased by social.erasure (filed); reports about the user are unlinked",
 }
 CLASSIFIED = set(OWNED_BY_USER_ID) | set(OWNED_BY_ID) | {"users"} | set(NOT_USER_DATA)
 
