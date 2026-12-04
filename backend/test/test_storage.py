@@ -146,6 +146,8 @@ def test_live_s3():
     assert requests.put(signed["url"], data=PNG, headers=signed["headers"], timeout=10).status_code == 200
     assert requests.get(store.presigned_get("live/p.png"), timeout=10).content == PNG
     store.delete("live/p.png")
+    prefix_contract(store)
+    store.delete_prefix("u/u10/")
 
 
 def prefix_contract(store):
