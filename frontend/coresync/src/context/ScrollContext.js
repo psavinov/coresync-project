@@ -10,9 +10,10 @@ export const ScrollProvider = ({ children }) => {
   /**
    * Scroll a section's top into view (below the fixed header: sections set `scroll-margin-top`). Called only for
    * an explicit navigation (header link, initial #hash); the scroll position itself only moves the highlight (B-002).
-   * If the section isn't rendered yet (coming from /app to the landing page), retry for a few frames.
+   * If the section isn't rendered yet (coming from /app, /help… to the landing page), retry for up to ~2 s of frames:
+   * the landing chunk may still be downloading on a first visit (B-035).
    */
-  const scrollToElement = useCallback((id, attempts = 30) => {
+  const scrollToElement = useCallback((id, attempts = 120) => {
     const element = id ? document.getElementById(String(id).replace(/^#/, '')) : null;
     if (!element) {
       if (attempts > 0 && typeof window.requestAnimationFrame === 'function') {

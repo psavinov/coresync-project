@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import App from '../../App';
 
 const box = (el, top, height) => {
@@ -39,4 +39,16 @@ describe('landing page scrolling (B-002)', () => {
     expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
     Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
   });
+
+  test.each([['/help', 'about'], ['/accessibility', 'contact'], ['/no-such-page', 'about']])(
+    'from %s the header link goes back to the landing page and its %s section (B-035)', async (path, section) => {
+      window.history.replaceState(null, '', path);
+      render(<App />);
+      const nav = within(await screen.findByRole('navigation', { name: 'Main' }));
+      Element.prototype.scrollIntoView.mockClear();
+      fireEvent.click(nav.getByText(section === 'about' ? 'About' : 'Contact'));
+      expect(window.location.pathname).toBe('/');
+      await screen.findByText('Welcome to CoreSync');
+      await waitFor(() => expect(Element.prototype.scrollIntoView.mock.instances.map((el) => el.id)).toContain(section));
+    });
 });

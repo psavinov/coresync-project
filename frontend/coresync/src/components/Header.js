@@ -45,7 +45,7 @@ function AppNavItems({ onNavigate }) {
   });
 }
 
-const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, onOpenSettings, loginRequested }) {
+const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, onOpenSettings, loginRequested, goToLanding }) {
   const { scrollToElement, scrollRef, setTargetRef } = useScroll();
   const { profile, initializing, login, signup } = useAuth();
   const inRouter = useInRouterContext();
@@ -142,13 +142,15 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   const scrollToRef = useCallback((section) => {
     if (openCanvas) {
       setOpenCanvas(false);
+    } else if (goToLanding && routeKey(window.location.pathname) !== 'landing') {
+      goToLanding();   // B-035: Help, Accessibility, 404… have no such section; scrollToElement waits for the landing
     }
     setTargetRef(section);
     setActiveSection(section);
     scrollToElement(section);
     clearTimeout(scrollTimer.current);
     scrollTimer.current = setTimeout(() => setTargetRef(null), 1000);
-  }, [openCanvas, setOpenCanvas, setTargetRef, scrollToElement]);
+  }, [openCanvas, setOpenCanvas, goToLanding, setTargetRef, scrollToElement]);
   useEffect(() => () => clearTimeout(scrollTimer.current), []);
 
   const handleMenuClick = useCallback((clickHandler, closeNavBar) => {

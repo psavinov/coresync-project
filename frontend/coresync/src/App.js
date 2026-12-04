@@ -48,6 +48,8 @@ export function AppShell() {
     if (!open && inApp) navigate('/');
   }, [navigate]);
   const openSettings = useCallback(() => navigate('/settings'), [navigate]);
+  // B-035: Home · About · Contact are landing sections; from /help, /accessibility, 404… go back to the landing first.
+  const goToLanding = useCallback(() => navigate('/'), [navigate]);
   // Value and goal pages name the item, so CanvasRoute titles those once the data is in (I-04.03).
   const titledHere = !['value', 'goal'].includes(routeKey(location.pathname));
   useDocumentTitle(titledHere ? documentTitle(location.pathname, {}, t) : null);
@@ -61,7 +63,7 @@ export function AppShell() {
       <ScrollHandler>
         <SkipLink />
         <LoginLink />
-        <Header setOpenCanvas={setOpenCanvas} openCanvas={openCanvas} onOpenSettings={openSettings}
+        <Header setOpenCanvas={setOpenCanvas} openCanvas={openCanvas} onOpenSettings={openSettings} goToLanding={goToLanding}
           loginRequested={!!location.state?.login} />
         <PasswordResetLanding />
         <ReConsent />
