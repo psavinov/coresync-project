@@ -10,7 +10,7 @@ import * as inboxApi from '../../util/api/inbox.api';
 import { clickable } from '../../util/a11y';
 import { getContrastColor, normalizeHex, rgbToHex } from '../../util/colorUtil';
 import { normalizeRepeatRule, RECURRENCE_RULES } from '../../canvas/ActionEditor';
-import { placeFromAddress, EDITABLE_FIELDS } from '../../components/Settings';
+import { EDITABLE_FIELDS } from '../../components/Settings';
 import { PROFILE } from '../../test-utils';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
@@ -120,13 +120,6 @@ describe('small helpers', () => {
     expect(normalizeRepeatRule('biWeekly')).toBe('bi-weekly');
     expect(normalizeRepeatRule('biweekly')).toBe('bi-weekly');
     expect(normalizeRepeatRule('nonsense')).toBe('daily');
-  });
-
-  test('placeFromAddress falls back through place types', () => {
-    expect(placeFromAddress({ city: 'Madrid', country: 'Spain' })).toBe('Madrid, Spain');
-    expect(placeFromAddress({ village: 'Cadaqués', country: 'Spain' })).toBe('Cadaqués, Spain');
-    expect(placeFromAddress({ country: 'Spain' })).toBe('Spain');
-    expect(placeFromAddress()).toBe('');
   });
 
   test('Settings only sends editable fields', () => {

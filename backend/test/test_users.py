@@ -80,7 +80,7 @@ def test_update_user_full_payload(client, db, headers):
     resp = client.patch("/users/u1", headers=headers, json=FULL_UPDATE)
     assert resp.status_code == 200
     assert body(resp)["name"] == "Renamed"
-    assert db.users.find_one({"_id": "u1"})["location"] == "Madrid"
+    assert "location" not in db.users.find_one({"_id": "u1"})          # retired (I-05.19): ignored
 
 
 def test_update_user_ignores_password_field(client, db, headers, user):

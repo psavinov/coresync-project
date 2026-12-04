@@ -115,7 +115,7 @@ const FIXES = {
   22: [['report', 'overview.explain.over', "You're investing more here than this value's importance suggests. Is that intentional?"]],
   23: [['report', 'overview.explain.none', "No goals yet. Add one, or lower this value's importance."]],
   27: [['settings', 'general.news', 'Send me CoreSync news'], ['settings', 'general.news_help', 'Only important updates, never spam.']],
-  28: [['settings', 'social.location_not_found', "We couldn't find your address."]],
+  // 28 (location not found) retired with "Locate me" (I-05.19)
   // 29 (gender help) retired with the field (I-05.21)
   31: [['canvas', 'today.due', 'Due today']],          // the due list moved from the bell to Today (I-04.15 / I-08.15)
   32: [['landing', 'hero.subtitle', 'Set goals that match what matters to you, and follow through.']],
@@ -142,8 +142,8 @@ describe('§1.2 wording fixes have keys with the proposed text (I-01.02)', () =>
     ['p1', 'p2', 'p3'].forEach((p) => expect(about[p].length).toBeLessThan(140));
   });
 
-  test('row #34 (quotes) is covered by quotes.json above, 16, 24, 25, 29 and 30 are retired (I-04.27, I-02.25, I-05.21); every row 1–35 is accounted for', () => {
-    const covered = new Set([...Object.keys(FIXES).map(Number), 16, 24, 25, 26, 29, 30, 33, 34]);
+  test('row #34 (quotes) is covered by quotes.json above, 16, 24, 25, 28, 29 and 30 are retired (I-04.27, I-02.25, I-05.19, I-05.21); every row 1–35 is accounted for', () => {
+    const covered = new Set([...Object.keys(FIXES).map(Number), 16, 24, 25, 26, 28, 29, 30, 33, 34]);
     for (let row = 1; row <= 35; row += 1) expect(covered.has(row)).toBe(true);
   });
 });

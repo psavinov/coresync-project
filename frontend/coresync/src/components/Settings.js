@@ -10,30 +10,23 @@ import Spinner from 'react-bootstrap/Spinner';
 import { useState } from 'react';
 import clone from 'lodash/clone';
 import { toApiDate, toDate } from '../util/dates';
-import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import DateField from './common/DateField';
 import Form from 'react-bootstrap/Form';
 import Tabs from 'react-bootstrap/Tabs';
 import Tab from 'react-bootstrap/Tab';
-import InputGroup from 'react-bootstrap/InputGroup';
-import Tooltip from 'react-bootstrap/Tooltip';
 import DialogShell from './common/DialogShell';
 import { cancelPendingEmailAPICall } from '../util/api/user.api';
 import Icon from './common/Icon';
 import useReauth from './reauth/useReauth';
+import CitySetting from './profile/CitySetting';
 import { LANGUAGE_NAMES } from './LanguageSelector';
 import { useLanguageSync } from './LanguageSync';
 import { SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
 import { useTheme } from '../theme/ThemeContext';
 
 // Only these fields are sent on save (FE-11); token, _id, source, dates are server-owned.
-// I-05.21: gender and age range are no longer collected.
-export const EDITABLE_FIELDS = ['name', 'email', 'date_of_birth', 'subscribed_to_news', 'location'];
-
-export function placeFromAddress(address = {}) {
-  const place = address.city || address.town || address.village || address.municipality || address.county || address.state;
-  return [place, address.country].filter(Boolean).join(', ');
-}
+// I-05.21: gender and age range are no longer collected; I-05.19: the free-text location became the city picker.
+export const EDITABLE_FIELDS = ['name', 'email', 'date_of_birth', 'subscribed_to_news'];
 
 /**
  * Settings tabs (I-05.16, plans/05 §5.6): each is a route, /settings/<tab>, so a tab can be linked to directly.
@@ -97,43 +90,6 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
   const section = resolveSettingsTab(tab ?? localSection);
   const setSection = onTabChange || setLocalSection;
   const { guarded, reauthDialog } = useReauth();   // I-13.06: an email change needs a recent login
-
-  const getAddressFromCoordinates = async (latitude, longitude) => {
-    try {
-      const response = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`);
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-      const data = await response.json();
-      const location = placeFromAddress(data.address);
-      if (!location) {
-        throw new Error('No address found');
-      }
-      setUpdatedProfile((current) => ({ ...current, location }));
-      setLoading(false);
-    } catch (error) {
-      setErrorMessage(t('social.location_not_found'));
-      setLoading(false);
-    }
-  };
-
-  const handleGetLocation = () => {
-    if (navigator.geolocation) {
-      setLoading(true);
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const { latitude, longitude } = position.coords;
-          getAddressFromCoordinates(latitude, longitude);
-        },
-        (error) => {
-          setErrorMessage(error.message);
-          setLoading(false);
-        }
-      );
-    } else {
-      setErrorMessage(t('social.location_unsupported'));
-    }
-  };
 
   const handleSave = () => {
     setLoading(true);
@@ -221,27 +177,7 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
 
                   </Tab>
                   <Tab className="text-justify" eventKey="social" title={t('tabs.social')}>
-                    <InputGroup className="mb-3">
-                        <Form.Control
-                          placeholder={t('social.location_placeholder')}
-                          aria-label={t('social.location')}
-                          value={updatedProfile.location || ''}
-                          onChange={(event) => setUpdatedProfile({
-                            ...updatedProfile,
-                            location: event.target.value
-                          })}
-                        />
-                      <InputGroup.Text>
-                        <OverlayTrigger delay={250} overlay={<Tooltip id="locate_me_tt">{t('social.locate')}</Tooltip>}>
-                          <Button variant="light" size="sm" onClick={handleGetLocation} disabled={loading} aria-label={t('social.locate_label')} title={t('social.locate_label')}>
-                            <Icon name="location" />
-                          </Button>
-                        </OverlayTrigger>
-                      </InputGroup.Text>
-                      <Form.Text className="fw-light helper-text" id="locationHelpBlock" muted>
-                          {t('social.location_help')}
-                      </Form.Text>
-                    </InputGroup>
+                    <CitySetting />
                     <div className="mt-4"><PrivacySettings /></div>
                   </Tab>
                   <Tab eventKey="account" title={t('tabs.account')} mountOnEnter>

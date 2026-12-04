@@ -78,7 +78,7 @@ def user_json_with_flags(user, user_doc):
     from auth.consents import outdated_consents
     data = json.loads(user.to_json())
     data["consent_required"] = outdated_consents(user_doc)
-    for field in ("gender", "age_range"):   # I-05.21: not collected any more; stored values wait for the purge
+    for field in ("gender", "age_range", "location"):   # I-05.19/21: not collected any more; purge pending
         data.pop(field, None)
     data["has_password"] = bool(user_doc.get("password"))   # I-05.09: how to re-authenticate
     data["mfa_enabled"] = mfa.is_enabled(user_doc)            # I-13.04

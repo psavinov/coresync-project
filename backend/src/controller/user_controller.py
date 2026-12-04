@@ -38,9 +38,10 @@ bp = Blueprint("user", __name__)
 
 # Fields a client may provide at signup; everything else is server-controlled (BE-15).
 SIGNUP_FIELDS = ("name", "email", "password", "date_of_birth",
-                 "location", "agreed_with_terms", "subscribed_to_news", "language", "theme")
-# I-05.21 (data minimisation, plans/05 §5.3/§5.7): no longer collected. Old clients may still send them: ignored.
-RETIRED_FIELDS = ("gender", "age_range")
+                 "agreed_with_terms", "subscribed_to_news", "language", "theme")
+# No longer collected (data minimisation, plans/05 §5.3/§5.7): gender and age range (I-05.21), the free-text
+# location (I-05.19: `profiles.city_id` from the city picker). Old clients may still send them: ignored.
+RETIRED_FIELDS = ("gender", "age_range", "location")
 EMAIL_TAKEN = "User with this email already exists, please login instead."
 DISPOSABLE_EMAIL = "Please use a permanent email address; throwaway addresses can't receive account emails."   # I-13.09
 DOB = TypeAdapter(datetime)

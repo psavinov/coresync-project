@@ -10,7 +10,6 @@
  * Third parties, each tied to a feature:
  *  - Google Identity Services (sign-in, calendar token): script, style, frames and fetches under accounts.google.com/gsi/
  *  - Google Calendar API (ActionEditor): fetch www.googleapis.com
- *  - OpenStreetMap Nominatim ("Locate me" in Settings, until I-05.19): fetch
  *  - Google Maps embed on the landing contact block (B-016, kept by owner decision until I-13.04 consent)
  * Stripe (plan 10) and Sentry are not used yet; add them here when they are.
  *
@@ -40,7 +39,7 @@ export function cspDirectives({ apiUrl = '', eventsUrl = '' } = {}) {
     'style-src': ["'self'", `${GSI}style`],
     'img-src': ["'self'", 'data:'],
     'font-src': ["'self'"],
-    'connect-src': ["'self'", ...backends, GSI, 'https://www.googleapis.com', 'https://nominatim.openstreetmap.org'],
+    'connect-src': ["'self'", ...backends, GSI, 'https://www.googleapis.com'],
     'frame-src': [GSI, 'https://www.google.com/maps/embed'],
     'worker-src': ["'self'"],
     'manifest-src': ["'self'"],
@@ -67,8 +66,8 @@ export function securityHeaders({ apiUrl = '', eventsUrl = '', enforce = true } 
     'Reporting-Endpoints': `csp="${cspReportUrl(apiUrl)}"`,
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
-    // geolocation stays allowed for our own origin: Settings › "Locate me" (until I-05.19 replaces it).
-    'Permissions-Policy': 'geolocation=(self), camera=(), microphone=(), payment=(), usb=(), browsing-topics=()',
+    // No geolocation anywhere: the city is picked from a list (I-05.19).
+    'Permissions-Policy': 'geolocation=(), camera=(), microphone=(), payment=(), usb=(), browsing-topics=()',
     // Google sign-in opens a popup that must be able to post back to us.
     'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
     'Cross-Origin-Resource-Policy': 'same-origin',

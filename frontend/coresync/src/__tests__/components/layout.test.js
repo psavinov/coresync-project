@@ -291,43 +291,6 @@ describe('Settings', () => {
     expect(setOpenSettings).toHaveBeenCalledWith(false);
   });
 
-  test('"Locate me" fills the location from reverse geocoding', async () => {
-    navigator.geolocation = { getCurrentPosition: (ok) => ok({ coords: { latitude: 40.4, longitude: -3.7 } }) };
-    fetch.mockResolvedValue({ ok: true, json: () => Promise.resolve({ address: { city: 'Madrid', country: 'Spain' } }) });
-    renderSettings();
-    userEvent.click(screen.getByText('Social & privacy'));
-    await act(async () => { userEvent.click(document.querySelector('.cs-icon-location').closest('button')); });
-    expect(await screen.findByDisplayValue('Madrid, Spain')).toBeInTheDocument();
-    expect(fetch.mock.calls[0][0]).toContain('lat=40.4&lon=-3.7');
-  });
-
-  test('"Locate me" reports geolocation errors', () => {
-    navigator.geolocation = { getCurrentPosition: (ok, err) => err({ message: 'User denied Geolocation' }) };
-    renderSettings();
-    userEvent.click(screen.getByText('Social & privacy'));
-    userEvent.click(document.querySelector('.cs-icon-location').closest('button'));
-    expect(screen.getByText('User denied Geolocation')).toBeInTheDocument();
-  });
-
-  test('"Locate me" without geolocation support', () => {
-    const original = navigator.geolocation;
-    delete navigator.geolocation;
-    renderSettings();
-    userEvent.click(screen.getByText('Social & privacy'));
-    userEvent.click(document.querySelector('.cs-icon-location').closest('button'));
-    expect(screen.getByText("Your browser can't share your location.")).toBeInTheDocument();
-    navigator.geolocation = original;
-  });
-
-  test('[FE-11] reverse geocoding falls back to town/village when there is no city', async () => {
-    navigator.geolocation = { getCurrentPosition: (ok) => ok({ coords: { latitude: 1, longitude: 2 } }) };
-    fetch.mockResolvedValue({ ok: true, json: () => Promise.resolve({ address: { town: 'Sitges', country: 'Spain' } }) });
-    renderSettings();
-    userEvent.click(screen.getByText('Social & privacy'));
-    await act(async () => { userEvent.click(document.querySelector('.cs-icon-location').closest('button')); });
-    expect(await screen.findByDisplayValue('Sitges, Spain', {}, { timeout: 200 })).toBeInTheDocument();
-  });
-
   test('[FE-11] only editable fields are sent (no token/_id/source)', () => {
     renderSettings();
     userEvent.click(screen.getByRole('button', { name: 'Save' }));

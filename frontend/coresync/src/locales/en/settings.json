@@ -58,15 +58,6 @@
     "news": "Send me CoreSync news",
     "news_help": "Only important updates, never spam."
   },
-  "social": {
-    "location": "Location",
-    "location_placeholder": "Your location (city, country)…",
-    "locate": "Locate me",
-    "locate_label": "Use my current location",
-    "location_help": "Helps you find like-minded people nearby. \"Locate me\" asks your browser for your position and looks up your city with OpenStreetMap.",
-    "location_not_found": "We couldn't find your address.",
-    "location_unsupported": "Your browser can't share your location."
-  },
   "privacy": {
     "analytics": "Use my activity to improve CoreSync",
     "analytics_help": "Off: we only count anonymous, aggregated usage. On: your usage is linked to a random ID (never your name or email) so we can see which features help. You can change this any time.",
@@ -137,5 +128,16 @@
   "appearance": {
     "label": "Theme",
     "help": "System follows your device's light or dark setting."
+  },
+  "city": {
+    "label": "City",
+    "placeholder": "Start typing your city",
+    "help": "Pick from the list. Only shown to others if you allow it, and only in cities with enough members.",
+    "current": "Your city: {{city}}",
+    "clear": "Remove",
+    "none": "No matching city",
+    "credit": "City data: GeoNames (CC BY 4.0)",
+    "saved": "City saved.",
+    "search_failed": "City search isn't available right now."
   }
 }
