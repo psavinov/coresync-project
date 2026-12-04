@@ -33,13 +33,14 @@ from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from notifications.service import notify
 from rbac.decorators import Denied, check_limit, requires_feature
-from social import CONTACTS, CONVERSATIONS, COOLDOWNS, INVITES, MATCH_CANDIDATES, discover, pair_key, refs
+from social import CONTACTS, CONVERSATIONS, INVITES, MATCH_CANDIDATES, discover, pair_key, refs
 from social.aliases import alias_key, discoverable_city_counts, render_alias
 from social.content_filter import check_text, record_sent, spam_check
 from social.discover import _gate
 from social.eligibility import social_eligibility
 from social.matching import purge_pair
-from social.models import INVITE_MESSAGE_MAX, Contact, Conversation, Cooldown, Invite
+from social.cooldowns import start_cooldown
+from social.models import INVITE_MESSAGE_MAX, Contact, Conversation, Invite
 from social.rules import can_invite
 from suggestions.repository import resolve_lang
 from util.http import error, json_body
@@ -263,10 +264,7 @@ def decline_invite(invite_id):
     if doc is None or db[INVITES].update_one({"_id": doc["_id"], "status": "pending"},
                                              {"$set": {"status": "declined", "responded_at": now}}).modified_count == 0:
         return error(404, "Invite not found.", code="NOT_FOUND")
-    cooldown = Cooldown(users=[doc["from_user"], me], cause="declined", created_at=now).to_bson()
-    existing = db[COOLDOWNS].find_one({"pair_key": cooldown["pair_key"]}, {"until": 1})
-    if existing is None or existing["until"] < cooldown["until"]:
-        db[COOLDOWNS].update_one({"pair_key": cooldown["pair_key"]}, {"$set": cooldown}, upsert=True)
+    start_cooldown(db, doc["from_user"], me, "declined", now)
     return "", 204
 
 

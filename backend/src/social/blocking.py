@@ -14,9 +14,10 @@ suggested again straight away. A closed contact is not restored.
 """
 import uuid
 
-from social import BLOCKS, CONTACTS, CONVERSATIONS, COOLDOWNS, INVITES, pair_key
+from social import BLOCKS, CONTACTS, CONVERSATIONS, INVITES, pair_key
+from social.cooldowns import start_cooldown
 from social.matching import purge_pair
-from social.models import Block, Cooldown
+from social.models import Block
 from util.time_util import utcnow
 
 
@@ -46,8 +47,7 @@ def unblock(db, blocker, block_id, now=None):
     if row is None:
         return False
     db[BLOCKS].delete_one({"_id": block_id})
-    cooldown = Cooldown(users=[blocker, row["blocked"]], cause="unblocked", created_at=now).to_bson()
-    db[COOLDOWNS].update_one({"pair_key": cooldown["pair_key"]}, {"$set": cooldown}, upsert=True)
+    start_cooldown(db, blocker, row["blocked"], "unblocked", now)
     return True
 
 

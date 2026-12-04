@@ -32,3 +32,13 @@ def recompute_active_matches():
     count = _run(db, matching.active_user_ids(db))
     log.info("match lists recomputed for %s users", count)
     return count
+
+
+@job(queue="default", max_retries=3, time_limit_seconds=240)
+def expire_social_invites():
+    """Every 15 minutes (I-06.13): invites unanswered for 14 days → expired + a 90-day cooldown for the pair."""
+    from social.cooldowns import expire_invites
+    count = expire_invites(_db())
+    if count:
+        log.info("expired %s invites", count)
+    return count

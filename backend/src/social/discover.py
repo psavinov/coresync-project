@@ -15,7 +15,6 @@ re-checked against `social.rules` on read (one bulk load), so a pair that change
 hidden at once and purged. The cursor is opaque too (score + alias key, base64).
 """
 import base64
-import datetime as dt
 import json
 
 from flask import Blueprint, g, request
@@ -25,11 +24,11 @@ from db.serializers import anonymous_card
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from rbac.decorators import requires_feature, uses_quota
-from social import COOLDOWNS, MATCH_CANDIDATES, refs
+from social import MATCH_CANDIDATES, refs
 from social.aliases import discoverable_city_counts, render_alias
 from social.eligibility import social_eligibility
 from social.matching import purge_pair
-from social.models import Cooldown
+from social.cooldowns import DISMISS_DAYS, start_cooldown
 from social.rules import load_pairs, load_users, see_decision
 from social.scoring import badge, params
 from suggestions.repository import resolve_lang
@@ -38,7 +37,6 @@ from util.time_util import utcnow
 
 bp = Blueprint("social_discover", __name__)
 PAGE_SIZE = 10
-DISMISS_DAYS = 30
 PROFILE_FIELDS = {"intents": 1, "languages": 1, "derived": 1, "bio": 1, "life_stage": 1, "country": 1, "city_id": 1,
                   "social": 1, "created_at": 1}
 
@@ -150,11 +148,6 @@ def dismiss(card_id):
     target = refs.verify(card_id[:refs.MAX_REF_LENGTH], me, kind="candidate")
     if target is None:
         return error(404, "Suggestion not found.", code="NOT_FOUND")
-    now = utcnow()
-    cooldown = Cooldown(users=[me, target], cause="dismissed", created_at=now,
-                        until=now + dt.timedelta(days=DISMISS_DAYS)).to_bson()
-    existing = db[COOLDOWNS].find_one({"pair_key": cooldown["pair_key"]}, {"until": 1})
-    if existing is None or existing["until"] < cooldown["until"]:          # never shortens a longer cooldown
-        db[COOLDOWNS].update_one({"pair_key": cooldown["pair_key"]}, {"$set": cooldown}, upsert=True)
+    start_cooldown(db, me, target, "dismissed", days=DISMISS_DAYS)     # never shortens a longer cooldown
     purge_pair(db, me, target)
     return "", 204
