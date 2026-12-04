@@ -64,6 +64,8 @@ def file_report(db, reporter_id, target_id, context, reason, note=None, ref_id=N
     doc = AbuseReport(_id=uuid.uuid4().hex, reporter=reporter_id, target_user=target_id, context=context,
                       reason=reason, note=note, ref_id=ref_id, created_at=now).to_bson()
     db[ABUSE_REPORTS].insert_one(doc)
+    db[MATCH_CANDIDATES].delete_many({"$or": [{"user_id": reporter_id, "candidate_id": target_id},
+                                              {"user_id": target_id, "candidate_id": reporter_id}]})   # auto-hide
     suspended = False
     target = db.users.find_one({"_id": target_id}, {"social_suspended_until": 1}) or {}
     already = (target.get("social_suspended_until") or dt.datetime.min) > now

@@ -190,6 +190,10 @@ PASSKEY_INDEXES = [
     ("passkeys", [("user_id", ASCENDING), ("created_at", ASCENDING)], {"name": "user_created"}),
     ("webauthn_challenges", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_webauthn_challenge"}),
 ]
+# 0047: matching job (I-06.08): profiles whose match list is due.
+MATCHING_INDEXES = [
+    ("profiles", [("matching_due_at", ASCENDING)], {"sparse": True, "name": "matching_due"}),
+]
 # 0046: content filters (I-06.10): same-text-to-many spam check; hashed text only, kept 7 days.
 CONTENT_INDEXES = [
     ("content_fingerprints", [("user_id", ASCENDING), ("hash", ASCENDING), ("at", DESCENDING)], {"name": "sender_hash"}),
@@ -262,7 +266,8 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + SUPPORT_THREAD_INDEXES + PASSKEY_INDEXES + STORAGE_INDEXES
                     + PLACE_INDEXES + DERIVED_INDEXES
                     + SOCIAL_INDEXES + ALIAS_INDEXES
-                    + CANDIDATE_INDEXES + CONTENT_INDEXES)
+                    + CANDIDATE_INDEXES + CONTENT_INDEXES
+                    + MATCHING_INDEXES)
 
 
 def create_indexes(db, specs):

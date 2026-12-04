@@ -159,3 +159,19 @@ def test_db_wrappers_end_to_end(app, db):
         db.users.update_one({"_id": "u3"}, {"$set": {"social_suspended_until": NOW + dt.timedelta(days=1)}})
         assert can_message(db, "u3", "u4", NOW).reason == "SOCIAL_SUSPENDED"
         assert can_see(db, "u5", "ghost", NOW).reason == "NOT_ELIGIBLE"
+
+
+@settings(max_examples=15, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(graphs)
+def test_bulk_loaders_agree_with_single_loaders(app, graph):
+    from social.rules import load_pairs, load_user, load_users
+    db = mongomock.MongoClient().db
+    from db.indexes import EXPECTED_INDEXES, create_indexes
+    create_indexes(db, [spec for spec in EXPECTED_INDEXES if "expireAfterSeconds" not in spec[2]])
+    seed(db, graph)
+    with app.app_context():
+        bulk = load_users(db, USERS + ["ghost"], NOW)
+        assert all(bulk[u] == load_user(db, u, NOW) for u in USERS + ["ghost"])
+        for a in USERS:
+            pairs = load_pairs(db, a, USERS, NOW)
+            assert a not in pairs and all(pairs[b] == load_pair(db, a, b, NOW) for b in pairs)

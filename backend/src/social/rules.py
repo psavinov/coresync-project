@@ -30,7 +30,7 @@ pairs from one bulk load and the property tests can run without a database.
 """
 from dataclasses import dataclass, field
 
-from social import BLOCKS, CONTACTS, COOLDOWNS, INVITES, pair_key
+from social import ABUSE_REPORTS, BLOCKS, CONTACTS, COOLDOWNS, INVITES, pair_key
 from social.eligibility import check as eligibility_check
 from social.reports import reported_either_way
 from util.time_util import utcnow
@@ -144,6 +144,51 @@ def load_pair(db, a, b, now=None):
         cooldown=db[COOLDOWNS].count_documents({"pair_key": key, "until": {"$gt": now}}, limit=1) > 0,
         reported=reported_either_way(db, a, b),
     )
+
+
+def load_users(db, user_ids, now=None):
+    """{id: UserFacts} for many users in a few queries (the matching job). Unknown ids get default (ineligible) facts."""
+    now = now or utcnow()
+    ids = list(dict.fromkeys(user_ids))
+    users = {u["_id"]: u for u in db.users.find({"_id": {"$in": ids}}, {
+        "date_of_birth": 1, "email_verified": 1, "create_date": 1, "social_suspended_until": 1})}
+    profiles = {p["_id"]: p for p in db.profiles.find({"_id": {"$in": ids}},
+                                                      {"social": 1, "languages": 1, "country": 1})}
+    counts = {row["_id"]: row["n"] for row in db["values"].aggregate([
+        {"$match": {"user_id": {"$in": ids}, "archived_at": None}}, {"$group": {"_id": "$user_id", "n": {"$sum": 1}}}])}
+    out = {}
+    for uid in ids:
+        user, profile = users.get(uid), profiles.get(uid) or {}
+        if user is None:
+            out[uid] = UserFacts(id=uid)
+            continue
+        verdict = eligibility_check(user, profile, counts.get(uid, 0), now)
+        social = profile.get("social") or {}
+        out[uid] = UserFacts(
+            id=uid, eligible=verdict.eligible, suspended="SOCIAL_SUSPENDED" in verdict.codes,
+            discoverable=bool(social.get("discoverable")), languages=frozenset(profile.get("languages") or ()),
+            country=profile.get("country"), invites_from=social.get("invites_from") or "matches")
+    return out
+
+
+def load_pairs(db, a, others, now=None):
+    """{other: PairFacts} between `a` and many others in five queries (the matching job)."""
+    now = now or utcnow()
+    others = [o for o in dict.fromkeys(others) if o != a]
+    keys = {pair_key(a, o): o for o in others}
+    blocked = {d["blocked"] if d["blocker"] == a else d["blocker"] for d in db[BLOCKS].find(
+        {"$or": [{"blocker": a, "blocked": {"$in": others}}, {"blocked": a, "blocker": {"$in": others}}]})}
+    contact = {keys[d["pair_key"]] for d in db[CONTACTS].find({"pair_key": {"$in": list(keys)}, "active": True},
+                                                              {"pair_key": 1})}
+    pending = {keys[d["pair_key"]] for d in db[INVITES].find({"pair_key": {"$in": list(keys)}, "status": "pending"},
+                                                             {"pair_key": 1})}
+    cooling = {keys[d["pair_key"]] for d in db[COOLDOWNS].find({"pair_key": {"$in": list(keys)}, "until": {"$gt": now}},
+                                                               {"pair_key": 1})}
+    reported = {d["target_user"] if d["reporter"] == a else d["reporter"] for d in db[ABUSE_REPORTS].find(
+        {"$or": [{"reporter": a, "target_user": {"$in": others}}, {"target_user": a, "reporter": {"$in": others}}]},
+        {"reporter": 1, "target_user": 1})}
+    return {o: PairFacts(blocked=o in blocked, contact=o in contact, pending_invite=o in pending, cooldown=o in cooling,
+                         reported=o in reported) for o in others}
 
 
 def blocked_either_way(db, a, b):

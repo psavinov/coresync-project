@@ -108,6 +108,9 @@ def recompute(db, user_id, now=None):
         return None
     result = db[COLLECTION].update_one({"_id": user_id}, {"$set": {"derived": derived, "derived_at": now or utcnow()},
                                                           "$unset": {"derived_due_at": ""}})
+    if result.matched_count:
+        from social.matching import mark_due       # I-06.08: fresh signals → the match list follows (debounced)
+        mark_due(db, user_id, now)
     return derived if result.matched_count else None
 
 

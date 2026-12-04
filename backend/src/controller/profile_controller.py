@@ -23,6 +23,7 @@ from util.rate_limit import rate_limit
 from util.time_util import utcnow
 from places import display_name
 from social.aliases import alias_key, discoverable_city_counts, render_alias
+from social.matching import purge_user
 from social.eligibility import social_eligibility
 from suggestions.repository import resolve_lang
 from util.age import MIN_SOCIAL_AGE, may_use_social
@@ -102,6 +103,8 @@ def update_profile(user_id):
         get_db().profiles.replace_one({"_id": user_id}, doc)
     except DuplicateKeyError:                       # lost a race for the same handle
         return error(409, HANDLE_TAKEN, code="HANDLE_TAKEN")
+    if current.get("social", {}).get("discoverable") and not doc["social"]["discoverable"]:
+        purge_user(get_db(), user_id)              # I-06.08: opting out leaves every list at once
     return _respond(doc)
 
 

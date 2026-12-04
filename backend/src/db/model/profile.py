@@ -136,6 +136,8 @@ class Profile(_Strict):
     derived: Derived = Field(default_factory=Derived)
     derived_at: Optional[datetime.datetime] = None        # I-05.20: last recompute (server-owned)
     derived_due_at: Optional[datetime.datetime] = None    # I-05.20: debounced recompute pending (server-owned)
+    matching_due_at: Optional[datetime.datetime] = None   # I-06.08: match list recompute pending (server-owned)
+    matched_at: Optional[datetime.datetime] = None        # I-06.08: last match list recompute (server-owned)
     created_at: datetime.datetime = Field(default_factory=utcnow)
     updated_at: datetime.datetime = Field(default_factory=utcnow)
 
