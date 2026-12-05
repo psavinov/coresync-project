@@ -12,7 +12,7 @@ PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap
+.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot
 
 check: lockfiles backend frontend security budget
 	@echo "✔ make check passed"
@@ -70,6 +70,20 @@ lock:
 # a python:3.12-slim container (backend/scripts/lock_embeddings.sh).
 lock-embeddings:
 	docker run --rm -v "$(CURDIR)/backend:/w" -w /w python:3.12-slim sh scripts/lock_embeddings.sh
+
+# I-15.03: breaking-change check of the public API against the committed snapshot (oasdiff in Docker; not part of
+# `make check`). Unacknowledged ERR-level changes fail; acknowledge them in docs/api/CHANGELOG.md (see that file).
+OASDIFF := tufin/oasdiff:v1.42.0@sha256:e40b7fc48900e9d25da18a3dfe0d81b6df2ffa15f3e118b93ee75292ce3b7f6e
+API_DIFF_DIR := backend/.api-diff
+api-diff:
+	@mkdir -p $(API_DIFF_DIR)
+	cd backend/src && ../.venv/bin/python -m scripts.dump_openapi ../.api-diff/current.json
+	docker run --rm -v "$(CURDIR):/w" -w /w $(OASDIFF) breaking docs/api/openapi.snapshot.json $(API_DIFF_DIR)/current.json --format json > $(API_DIFF_DIR)/breaking.json
+	cd backend/src && ../.venv/bin/python -m scripts.api_diff ../.api-diff/breaking.json ../../docs/api/CHANGELOG.md
+
+# After a release: the current spec becomes the baseline.
+api-snapshot:
+	cd backend/src && ../.venv/bin/python -m scripts.dump_openapi ../../docs/api/openapi.snapshot.json
 
 # I-04.26: Lighthouse on the production preview (needs local Chrome; not part of `make check`).
 lighthouse:

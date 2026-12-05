@@ -158,6 +158,11 @@ class _Facts(ast.NodeVisitor):
         self.statuses, self.errors = set(), {}
         self.reads_body = False
         self.body_names = set()
+        # I-15.03: `return Model(...).to_json()` / `return name.to_json()` → the response model (by status).
+        self.responses = {}
+        self.model_names = {}           # local name → model it was built from
+        self._response_calls = set()
+        self.body_models = []           # models built from the request body (the request schema when known)
 
     def _add_error(self, status, code):
         self.errors.setdefault(status, set()).add(code or default_code(status))
@@ -165,6 +170,10 @@ class _Facts(ast.NodeVisitor):
     def visit_Assign(self, node):
         if isinstance(node.value, ast.Call) and _call_name(node.value) in BODY_READERS:
             self.body_names |= {t.id for t in node.targets if isinstance(t, ast.Name)}
+        if isinstance(node.value, ast.Call):
+            model = _model_from(node.value, self.env)
+            if model:
+                self.model_names.update({t.id: model for t in node.targets if isinstance(t, ast.Name)})
         self.generic_visit(node)
 
     def visit_Call(self, node):
@@ -173,9 +182,11 @@ class _Facts(ast.NodeVisitor):
             self.calls.add(name)
         if name in BODY_READERS:
             self.reads_body = True
-        model = _model_from(node, self.env)
+        model = None if id(node) in self._response_calls else _model_from(node, self.env)
         if model and model not in self.models:
             self.models.append(model)
+        if model and self._uses_body(node) and model not in self.body_models:
+            self.body_models.append(model)
         # body.get("key") / json_body().get("key")
         if isinstance(node.func, ast.Attribute) and node.func.attr == "get" and node.args \
                 and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
@@ -198,10 +209,34 @@ class _Facts(ast.NodeVisitor):
 
     def visit_Return(self, node):
         value = node.value
+        status = None
         if isinstance(value, ast.Tuple) and len(value.elts) >= 2 and isinstance(value.elts[1], ast.Constant) \
                 and isinstance(value.elts[1].value, int) and value.elts[1].value < 400:
-            self.statuses.add(value.elts[1].value)
+            status = value.elts[1].value
+            self.statuses.add(status)
+        body = value.elts[0] if isinstance(value, ast.Tuple) and value.elts else value
+        if isinstance(body, ast.Call) and isinstance(body.func, ast.Attribute) and body.func.attr == "to_json":
+            owner = body.func.value
+            model = None
+            if isinstance(owner, ast.Call):
+                model = _model_from(owner, self.env)
+                if model:
+                    self._response_calls.add(id(owner))    # built only to answer: not a request model
+            elif isinstance(owner, ast.Name):
+                model = self.model_names.get(owner.id)
+            if model:
+                self.responses.setdefault(status, [])
+                if model not in self.responses[status]:
+                    self.responses[status].append(model)
         self.generic_visit(node)
+
+    def _uses_body(self, node):
+        for arg in [*node.args, *(k.value for k in node.keywords)]:
+            for sub in ast.walk(arg):
+                if (isinstance(sub, ast.Name) and sub.id in self.body_names) or \
+                        (isinstance(sub, ast.Call) and _call_name(sub) in BODY_READERS):
+                    return True
+        return False
 
     def _key(self, key):
         if key not in self.body_keys:
@@ -244,6 +279,22 @@ class _Builder:
             self.schemas[name] = schema
         return {"$ref": REF.format(model=name)}
 
+    def response_ref(self, model):
+        """What `model.to_json()` sends: serialization schema without `JSON_EXCLUDE` fields (passwords...)."""
+        excluded = set(getattr(model, "JSON_EXCLUDE", set()) or set())
+        name = model.__name__ + "Response"
+        if name not in self.schemas:
+            schema = model.model_json_schema(ref_template=REF, mode="serialization", by_alias=True)
+            for def_name, definition in schema.pop("$defs", {}).items():
+                self.schemas.setdefault(def_name, definition)
+            for field in excluded:
+                schema.get("properties", {}).pop(field, None)
+            if "required" in schema:
+                schema["required"] = [f for f in schema["required"] if f not in excluded]
+            schema["title"] = name
+            self.schemas[name] = schema
+        return {"$ref": REF.format(model=name)}
+
     def operation(self, rule, method, view):
         decorators, fn = _chain(view)
         overrides = getattr(fn, "_api_doc", {})
@@ -261,7 +312,7 @@ class _Builder:
             op["security"] = [{"bearerAuth": []}]
 
         # Request body
-        if method in BODY_METHODS and (facts.reads_body or facts.models or "request" in overrides):
+        if method in BODY_METHODS and (facts.reads_body or "request" in overrides):
             schema = self.request_schema(overrides.get("request"), facts)
             op["requestBody"] = {"required": True, "content": {"application/json": {"schema": schema}}}
 
@@ -276,8 +327,12 @@ class _Builder:
             response_models = {success: response_models}
         for status in sorted(facts.statuses | {success} | set(response_models or {})):
             model = (response_models or {}).get(status)
+            inferred = facts.responses.get(status) or (facts.responses.get(None) if status == success else None)
             if model is not None:
                 schema = self.model_ref(model) if inspect.isclass(model) else model
+            elif inferred:
+                refs = [self.response_ref(m) for m in inferred]
+                schema = refs[0] if len(refs) == 1 else {"oneOf": refs}
             elif paginated and status == success:
                 schema = {"oneOf": [{"$ref": REF.format(model="Page")}, {"type": "array", "items": {"type": "object"}}]}
             else:
@@ -290,7 +345,7 @@ class _Builder:
         for name in facts.calls:
             for status, codes in CALL_ERRORS.get(name, {}).items():
                 errors.setdefault(status, set()).update(codes)
-        if facts.models or "request" in overrides:
+        if (facts.reads_body and facts.models) or "request" in overrides:
             errors.setdefault(400, set()).add("VALIDATION_ERROR")
         if is_idempotent(view):
             for status, codes in IDEMPOTENCY_ERRORS.items():
@@ -338,8 +393,9 @@ class _Builder:
     def request_schema(self, explicit, facts):
         if explicit is not None:
             return self.model_ref(explicit) if inspect.isclass(explicit) else explicit
-        if facts.models:
-            refs = [self.model_ref(m) for m in facts.models]
+        models = facts.body_models or facts.models
+        if models:
+            refs = [self.model_ref(m) for m in models]
             return refs[0] if len(refs) == 1 else {"oneOf": refs}
         schema = {"type": "object", "additionalProperties": True}
         if facts.body_keys:
