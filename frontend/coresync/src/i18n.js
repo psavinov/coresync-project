@@ -12,10 +12,22 @@ import { initReactI18next } from 'react-i18next';
 import resourcesToBackend from 'i18next-resources-to-backend';
 
 export const LANGUAGES = ['en', 'ru', 'es'];
+// Decorative flags shown next to language names (hidden from assistive tech: see FlagLabel). Covers the UI languages
+// and the Community chat languages (MATCH_LANGUAGES).
 export const LANGUAGE_FLAGS = {
   'en':'🇺🇸',
   'es':'🇪🇸',
-  'ru':'🇷🇺'
+  'ru':'🇷🇺',
+  'fr':'🇫🇷',
+  'de':'🇩🇪',
+  'it':'🇮🇹',
+  'pt':'🇵🇹',
+  'uk':'🇺🇦',
+  'pl':'🇵🇱',
+  'tr':'🇹🇷',
+  'ar':'🇸🇦',
+  'he':'🇮🇱',
+  'zh':'🇨🇳'
 };
 export const DEFAULT_LANGUAGE = 'en';
 export const NAMESPACES = ['common', 'auth', 'canvas', 'report', 'settings', 'landing', 'errors'];

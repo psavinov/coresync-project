@@ -1,6 +1,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import SocialPrivacySettings, { completeness } from '../../components/profile/SocialPrivacySettings';
+import SocialPrivacySettings, { completeness, MATCH_LANGUAGES } from '../../components/profile/SocialPrivacySettings';
+import { LANGUAGE_FLAGS } from '../../i18n';
 import { useAuth } from '../../context/AuthContext';
 import { getProfileAPICall, previewCardAPICall, socialEligibilityAPICall, updateProfileFieldsAPICall } from '../../util/api/profile.api';
 import { consentAPICall } from '../../util/api/user.api';
@@ -51,6 +52,18 @@ describe('Settings › Social & privacy (I-05.17)', () => {
     expect(updateProfileFieldsAPICall).toHaveBeenCalledWith('u1', 't', {
       intents: ['mentor', 'accountability_partner'], social: { show: { age_bracket: true } } });
     expect(await screen.findByText('Saved.')).toBeInTheDocument();
+  });
+
+  test('chat languages show decorative flags, include Hebrew, and save the code', async () => {
+    render(<SocialPrivacySettings />);
+    const hebrew = await screen.findByRole('checkbox', { name: 'Hebrew' });     // accessible name: no flag
+    const label = document.querySelector('label[for="match-lang-he"]');
+    expect(label.textContent).toBe('🇮🇱\u00a0Hebrew');
+    expect(label.querySelector('[aria-hidden="true"]')).toHaveTextContent('🇮🇱');
+    MATCH_LANGUAGES.forEach((code) => expect(LANGUAGE_FLAGS[code]).toMatch(/\p{Regional_Indicator}{2}/u));
+    userEvent.click(hebrew);
+    await act(async () => { vi.advanceTimersByTime(600); });
+    expect(updateProfileFieldsAPICall).toHaveBeenCalledWith('u1', 't', { languages: ['en', 'he'] });
   });
 
   test('discoverable needs consent and lists what is missing', async () => {

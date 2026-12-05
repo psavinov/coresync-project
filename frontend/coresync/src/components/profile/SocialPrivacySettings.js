@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { consentAPICall } from '../../util/api/user.api';
 import { getProfileAPICall, previewCardAPICall, socialEligibilityAPICall, updateProfileFieldsAPICall } from '../../util/api/profile.api';
 import CitySetting from './CitySetting';
+import { FlagLabel } from '../LanguageSelector';
 import Avatar from '../common/Avatar';
 import Button from 'react-bootstrap/Button';
 import CommunitySetup from './CommunitySetup';
@@ -12,7 +13,7 @@ import CommunitySetup from './CommunitySetup';
 export const INTENTS = ['accountability_partner', 'mentor', 'mentee', 'discussion', 'local_meetups', 'just_browsing'];
 export const LIFE_STAGES = ['student', 'early_career', 'established_career', 'career_change', 'parent_young_kids',
   'entrepreneur', 'retired', 'other'];
-export const MATCH_LANGUAGES = ['en', 'es', 'ru', 'fr', 'de', 'it', 'pt', 'uk', 'pl', 'tr', 'ar', 'zh'];
+export const MATCH_LANGUAGES = ['en', 'es', 'ru', 'fr', 'de', 'it', 'pt', 'uk', 'pl', 'tr', 'ar', 'he', 'zh'];
 export const SHOW_FLAGS = ['values', 'goals_categories', 'life_stage', 'city', 'age_bracket', 'bio'];
 const INVITES_FROM = ['matches', 'same_country', 'nobody'];
 const SAVE_DELAY_MS = 500;
@@ -150,7 +151,7 @@ export default function SocialPrivacySettings() {
           <div className="d-flex flex-wrap gap-3">
             {MATCH_LANGUAGES.map((code) => (
               <Form.Check key={code} id={`match-lang-${code}`} lang={code}
-                label={languageNames?.of(code) || code} checked={(doc.languages || []).includes(code)}
+                label={<FlagLabel code={code}>{languageNames?.of(code) || code}</FlagLabel>} checked={(doc.languages || []).includes(code)}
                 onChange={() => change({ languages: toggle(doc.languages || [], code) })} />
             ))}
           </div>

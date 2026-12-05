@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import { consentAPICall } from '../../util/api/user.api';
 import { previewCardAPICall, socialEligibilityAPICall, updateProfileFieldsAPICall } from '../../util/api/profile.api';
 import { INTENTS, MATCH_LANGUAGES, PreviewCard } from './SocialPrivacySettings';
+import { FlagLabel } from '../LanguageSelector';
 
 const STEPS = ['consent', 'about', 'preview'];
 // Reasons the setup can't get past; consent is what step 1 itself asks for.
@@ -111,7 +112,7 @@ export default function CommunitySetup({ initial = {}, onDone, onCancel }) {
             <Form.Label as="legend" className="h6">{t('social_profile.languages')}</Form.Label>
             <div className="d-flex flex-wrap gap-3">
               {MATCH_LANGUAGES.map((code) => (
-                <Form.Check key={code} id={`setup-lang-${code}`} lang={code} label={languageNames?.of(code) || code}
+                <Form.Check key={code} id={`setup-lang-${code}`} lang={code} label={<FlagLabel code={code}>{languageNames?.of(code) || code}</FlagLabel>}
                   checked={languages.includes(code)} onChange={() => toggle(languages, setLanguages, code)} />
               ))}
             </div>

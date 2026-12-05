@@ -20,9 +20,9 @@ import Icon from './common/Icon';
 import useReauth from './reauth/useReauth';
 import SocialPrivacySettings from './profile/SocialPrivacySettings';
 import AvatarSetting from './profile/AvatarSetting';
-import { LANGUAGE_NAMES } from './LanguageSelector';
+import { FlagLabel, LANGUAGE_NAMES } from './LanguageSelector';
 import { useLanguageSync } from './LanguageSync';
-import { LANGUAGE_FLAGS, SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
+import { SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
 import { useTheme } from '../theme/ThemeContext';
 import { osPrefersReducedMotion, setReduceMotion, storedReduceMotion } from '../util/motion';
 
@@ -55,7 +55,7 @@ function LanguageTab() {
         <Form.Check key={lang} name="settings-language" id={`settings-language-${lang}`}>
             <Form.Check.Input type="radio" checked={current === lang} lang={lang} onChange={() => { setLanguage(lang); saveChoice(lang); }} />
             <Form.Check.Label>
-              {LANGUAGE_FLAGS[lang]}&nbsp;{LANGUAGE_NAMES[lang] || lang}
+              <FlagLabel code={lang}>{LANGUAGE_NAMES[lang] || lang}</FlagLabel>
             </Form.Check.Label>
           </Form.Check>
       ))}

@@ -14,6 +14,12 @@ export const LANGUAGE_NAMES = {
   ...(import.meta.env.DEV ? { [PSEUDO_LANGUAGE]: 'Pseudo (en-XA, dev)' } : {}),   // dropped from production builds
 };
 
+/** A language name with its flag in front; the flag is decoration, so the accessible name stays the language name. */
+export function FlagLabel({ code, children }) {
+  const flag = LANGUAGE_FLAGS[code];
+  return <>{flag && <span aria-hidden="true">{flag}&nbsp;</span>}{children}</>;
+}
+
 /**
  * Header language menu (I-01.04): globe + ISO code; options in their own language with `lang` attributes.
  * Switching is instant (no reload) and remembered on this device; I-01.06 also saves it to the account.
@@ -50,10 +56,7 @@ export default function LanguageSelector({ className = '', variant = 'link', onC
             onClick={() => choose(lang)}
             className="d-flex align-items-center gap-2"
           >
-            <span className="flex-grow-1">
-              {LANGUAGE_FLAGS[lang] && <span aria-hidden="true">{LANGUAGE_FLAGS[lang]}&nbsp;</span>}
-              {LANGUAGE_NAMES[lang]}
-            </span>
+            <span className="flex-grow-1"><FlagLabel code={lang}>{LANGUAGE_NAMES[lang]}</FlagLabel></span>
             {lang === current && <Icon name="checkmark" />}
           </Dropdown.Item>
         ))}
