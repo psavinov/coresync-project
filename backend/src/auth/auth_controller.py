@@ -11,7 +11,7 @@ from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
 
 from auth import mfa
-from auth.sessions import (create_session, require_same_origin_client, revoke_all_sessions,
+from auth.sessions import (create_session, has_refresh_cookie, require_same_origin_client, revoke_all_sessions,
                            revoke_current_session, rotate_session)
 from auth.tokens import AuthError, authenticate, issue_token
 from db.connection import get_db
@@ -183,9 +183,11 @@ def logout():
 @returns_json
 @api_doc(security=[{"refreshCookie": []}])
 def logout_all():
-    """End every session of the user on every device."""
+    """End every session of the user on every device. Native apps call it with their bearer token alone: the CSRF
+    check is for the cookie flow only (I-15.09)."""
     try:
-        require_same_origin_client()
+        if has_refresh_cookie():
+            require_same_origin_client()
         user = authenticate()
     except AuthError as exc:
         return error(401, str(exc))

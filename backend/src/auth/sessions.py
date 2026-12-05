@@ -17,7 +17,7 @@ import hmac
 import logging
 import secrets
 
-from flask import after_this_request, current_app, request
+from flask import after_this_request, current_app, g, request
 
 from auth.tokens import AuthError
 from db.connection import get_db
@@ -37,6 +37,24 @@ CSRF_HEADER = "X-CoreSync-Client"
 # Two tabs may refresh at the same moment with the same cookie; accept the
 # previous secret briefly instead of treating that as replay.
 ROTATION_GRACE = datetime.timedelta(seconds=30)
+
+# I-15.09: native apps get the refresh token in the response body (POST /api/v1/auth/token) instead of the cookie.
+# `/auth/token` sets `g.token_client` ("ios" | "android") for the request; the session records it, and a session is
+# only ever refreshed over the transport it was created with (a mobile token in a cookie, or a browser cookie value
+# in a body, is refused). The freshly issued value is left in `g.issued_refresh` for the endpoint to return.
+MOBILE_CLIENTS = ("ios", "android")
+
+
+def body_transport():
+    return getattr(g, "token_client", None) in MOBILE_CLIENTS
+
+
+def _deliver(value, expires_at):
+    """Hand the new refresh value to the client: the cookie for browsers, `g.issued_refresh` for native apps."""
+    if body_transport():
+        g.issued_refresh = {"refresh_token": value, "refresh_expires_at": expires_at}
+    else:
+        _schedule_cookie(value, expires_at)
 
 
 def _hash(secret):
@@ -73,7 +91,8 @@ def _schedule_cookie(value, expires_at):
 
 
 def clear_cookie():
-    _schedule_cookie(None, None)
+    if not body_transport():
+        _schedule_cookie(None, None)
 
 
 def create_session(user_doc):
@@ -91,11 +110,20 @@ def create_session(user_doc):
         "expires_at": now + _max_age(),
         "user_agent": (request.headers.get("User-Agent") or "")[:200],
     }
+    if body_transport():
+        session["client"] = g.token_client                          # I-15.09: refreshed via /auth/token only
     get_db().sessions.insert_one(session)
     from util.retention import touch            # I-13.12: activity for the retention schedule
     touch(get_db(), user_doc["_id"], now)
-    _schedule_cookie(f"{session['_id']}.{secret}", session["expires_at"])
+    _deliver(f"{session['_id']}.{secret}", session["expires_at"])
     return session
+
+
+def _parse(raw):
+    session_id, _, secret = (raw if isinstance(raw, str) else "").partition(".")
+    if not session_id or not secret:
+        return None, None
+    return session_id, secret
 
 
 def _parse_cookie():
@@ -109,14 +137,18 @@ def _parse_cookie():
     return session_id, secret
 
 
-def rotate_session():
-    """Validate the refresh cookie and rotate it. Returns (user, session). Raises AuthError."""
-    session_id, secret = _parse_cookie()
+def rotate_session(refresh_token=None):
+    """Validate the refresh cookie (or, for native apps, `refresh_token` from the body) and rotate it.
+    Returns (user, session). Raises AuthError."""
+    mobile = body_transport()
+    session_id, secret = _parse(refresh_token) if mobile else _parse_cookie()
     if not session_id:
         raise AuthError("Not logged in.")
 
     sessions = get_db().sessions
     session = sessions.find_one({"_id": session_id})
+    if session is not None and bool(session.get("client")) != mobile:
+        raise AuthError("Not logged in.")                 # wrong transport for this session (I-15.09)
     now = utcnow()
     if session is None or session["expires_at"] <= now:
         if session is not None:
@@ -133,11 +165,20 @@ def rotate_session():
         }})
         # Lost a race with a concurrent refresh: that response sets the new cookie.
         if result.modified_count:
-            _schedule_cookie(f"{session_id}.{new_secret}", session["expires_at"])
+            _deliver(f"{session_id}.{new_secret}", session["expires_at"])
+        elif mobile:
+            raise AuthError("Refresh already in progress, please retry.")
     elif (session.get("previous_hash") and hmac.compare_digest(presented, session["previous_hash"])
           and session.get("rotated_at") and now - session["rotated_at"] <= ROTATION_GRACE):
-        # Concurrent refresh from another tab: the other response carries the new cookie.
-        sessions.update_one({"_id": session_id}, {"$set": {"last_used_at": now}})
+        if mobile:
+            # A native app retrying after a lost response (flaky network) has no other copy of the new token: issue
+            # another one. A replay by someone else still surfaces: the loser's next refresh is a reuse → revoked.
+            new_secret = secrets.token_urlsafe(32)
+            sessions.update_one({"_id": session_id}, {"$set": {"current_hash": _hash(new_secret), "last_used_at": now}})
+            _deliver(f"{session_id}.{new_secret}", session["expires_at"])
+        else:
+            # Concurrent refresh from another tab: the other response carries the new cookie.
+            sessions.update_one({"_id": session_id}, {"$set": {"last_used_at": now}})
     else:
         log.warning("Refresh token reuse detected for session %s (user %s); revoking it.",
                     session_id, session["user_id"])
@@ -153,6 +194,34 @@ def rotate_session():
     from util.retention import touch            # I-13.12
     touch(get_db(), user["_id"], now)
     return user, session
+
+
+def revoke_refresh_token(refresh_token):
+    """Native-app logout (I-15.09): end the session the token belongs to. Only a current or just-rotated secret
+    counts, so a guessed session id can't log anyone out. Returns True when a session ended."""
+    session_id, secret = _parse(refresh_token)
+    if not session_id:
+        return False
+    session = get_db().sessions.find_one({"_id": session_id, "client": {"$in": list(MOBILE_CLIENTS)}})
+    if session is None:
+        return False
+    presented = _hash(secret)
+    if not (hmac.compare_digest(presented, session["current_hash"])
+            or (session.get("previous_hash") and hmac.compare_digest(presented, session["previous_hash"]))):
+        return False
+    _end_session(session_id)
+    return True
+
+
+def _end_session(session_id):
+    session = get_db().sessions.find_one_and_delete({"_id": session_id})
+    if session:                                          # I-08.10: this session's event streams close
+        from notifications.service import publish_control
+        publish_control(session["user_id"], "session.revoked", {"session_id": session_id})
+
+
+def has_refresh_cookie():
+    return _parse_cookie()[0] is not None
 
 
 def revoke_current_session():

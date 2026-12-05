@@ -33,6 +33,7 @@ ENV_VARS = {
     "altcha_max_number": "ALTCHA_MAX_NUMBER",
     "google_client_id": "GOOGLE_CLIENT_ID",
     "cors_origins": "CORS_ORIGINS",
+    "token_endpoint_origins": "TOKEN_ENDPOINT_ORIGINS",   # I-15.09: web views allowed on /auth/token
     "facebook_app_id": "FACEBOOK_APP_ID",
     "facebook_app_secret": "FACEBOOK_APP_SECRET",
     "trust_proxy": "TRUST_PROXY",
@@ -156,6 +157,9 @@ def load_config(environ=None, env_file=None):
         config[key] = _parse_bool(config.get(key, False))
     config["cookie_samesite"] = str(config.get("cookie_samesite") or "Lax").capitalize()
     config["cors_origins"] = _parse_origins(config.get("cors_origins"))
+    if config.get("token_endpoint_origins"):
+        raw = config["token_endpoint_origins"]
+        config["token_endpoint_origins"] = [o.strip() for o in (raw.split(",") if isinstance(raw, str) else raw) if o.strip()]
 
     _validate(config)
     return config
