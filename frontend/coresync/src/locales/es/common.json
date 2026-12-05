@@ -155,7 +155,7 @@
     "copyright": "© {{year}} CoreSync"
   },
   "offline": {
-    "banner": "Estás sin conexión. Ves tus últimos datos guardados; para registrar acciones o hacer cambios necesitas conexión."
+    "banner": "Estás sin conexión. Ves tus últimos datos guardados. Los registros se guardan en este dispositivo y se sincronizan después; otros cambios necesitan conexión."
   },
   "whats_new": {
     "menu": "Novedades",

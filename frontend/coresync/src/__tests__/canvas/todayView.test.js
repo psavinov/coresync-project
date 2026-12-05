@@ -8,6 +8,7 @@ import FeedbackProvider from '../../components/feedback/FeedbackProvider';
 import { ACTION, GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
 import { axeViolations } from '../../test-utils/axe';
 import { formatIsoDay } from '../../util/dates';
+import { clearCheckInQueue } from '../../util/offlineQueue';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 let liveListener = () => {};
@@ -40,7 +41,10 @@ function renderToday(props = {}) {
   return { ...utils, props: all };
 }
 
-beforeEach(() => useAuth.mockReturnValue({ profile: PROFILE }));
+beforeEach(async () => {
+  useAuth.mockReturnValue({ profile: PROFILE });
+  await clearCheckInQueue();
+});
 
 describe('TodayView (I-04.15)', () => {
   test('due actions grouped by value with progress, streak and the top insight', async () => {
@@ -94,13 +98,33 @@ describe('TodayView (I-04.15)', () => {
     expect(screen.queryByRole('link', { name: 'Far' })).toBeNull();
   });
 
-  test('offline, Today is read-only (I-04.24)', async () => {
+  test('offline, check-ins are saved on the device and sent with their key when back online (I-15.12)', async () => {
     useAuth.mockReturnValue({ profile: { ...PROFILE, token: null, offline: true } });
     routes();
+    const view = renderToday();
+    userEvent.click((await screen.findAllByRole('button', { name: 'Mark Call mom done' }))[0]);
+    expect(await screen.findByText('1 check-in saved on this device')).toBeInTheDocument();
+    expect(screen.queryByText('Call mom')).toBeNull();                       // counted as done meanwhile
+    expect(screen.getByText('1 of 2 done today')).toBeInTheDocument();
+    expect(fetch.mock.calls.filter(([url, init]) => url.endsWith('/logs') && init?.method === 'POST')).toHaveLength(0);
+
+    useAuth.mockReturnValue({ profile: PROFILE });                            // signed in again, online
+    // TodayView is memoised; the real AuthContext re-renders it, the mocked hook needs new props.
+    view.rerender(<MemoryRouter><FeedbackProvider><TodayView {...view.props} values={[...view.props.values]} /></FeedbackProvider></MemoryRouter>);
+    expect(await screen.findByText('1 offline check-in synced.')).toBeInTheDocument();
+    const posts = fetch.mock.calls.filter(([url, init]) => url.endsWith('/actions/a1/logs') && init?.method === 'POST');
+    expect(posts).toHaveLength(1);
+    expect(JSON.parse(posts[0][1].body)).toMatchObject({ status: 'done', date: iso(NOW) });
+    expect(posts[0][1].headers['Idempotency-Key']).toBeTruthy();
+    await waitFor(() => expect(screen.queryByText(/saved on this device/)).toBeNull());
+  });
+
+  test('a check-in whose connection drops is queued instead of lost (I-15.12)', async () => {
+    routes({ checkIn: Promise.reject(new TypeError('Failed to fetch')) });
     renderToday();
-    const done = (await screen.findAllByRole('button', { name: /^Mark .* done$/ }))[0];
-    expect(done).toBeDisabled();
-    expect(screen.getAllByRole('button', { name: /^Skip / })[0]).toBeDisabled();
+    userEvent.click((await screen.findAllByRole('button', { name: 'Mark Run 5k done' }))[0]);
+    expect(await screen.findByText(/Saved on this device: Run 5k/, {}, { timeout: 3000 })).toBeInTheDocument();
+    expect(screen.queryByText("We couldn't save that check-in. Please try again.")).toBeNull();
   });
 
   test('helpers', () => {

@@ -5,6 +5,7 @@ import {
 } from '../util/api/user.api';
 import { passkeyLoginAPICall } from '../util/api/passkey.api';
 import { clearOfflineData } from '../util/serviceWorker';
+import { clearCheckInQueue } from '../util/offlineQueue';
 import { setEntitlementDeniedHandler, setUnauthorizedHandler } from '../util/api/client';
 import { setAnalyticsUser } from '../analytics/client';
 
@@ -92,6 +93,7 @@ export const AuthProvider = ({ children }) => {
       storage.setHint(false);
       storage.saveOffline(null);
       clearOfflineData();
+      clearCheckInQueue().catch(() => {});   // I-15.12: a shared device keeps no queued check-ins
       setSessionState(null);
       return;
     }

@@ -228,7 +228,16 @@
     "insight_dismissed": "Hidden for 30 days.",
     "review_label": "Weekly review",
     "review_prompt": "It's Sunday: take five minutes to look back on your week and pick next week's focus.",
-    "review_start": "Start the weekly review"
+    "review_start": "Start the weekly review",
+    "queued": "Saved on this device: {{summary}}. It syncs when you're back online.",
+    "pending_offline_one": "{{count}} check-in saved on this device",
+    "pending_offline_other": "{{count}} check-ins saved on this device",
+    "pending_syncing_one": "Syncing {{count}} check-in…",
+    "pending_syncing_other": "Syncing {{count}} check-ins…",
+    "synced_one": "{{count}} offline check-in synced.",
+    "synced_other": "{{count}} offline check-ins synced.",
+    "sync_dropped_one": "{{count}} offline check-in couldn't be saved (the action may have changed).",
+    "sync_dropped_other": "{{count}} offline check-ins couldn't be saved (the actions may have changed)."
   },
   "detail": {
     "back": "Back to {{title}}",

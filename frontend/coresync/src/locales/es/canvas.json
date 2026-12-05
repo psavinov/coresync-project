@@ -235,7 +235,16 @@
     "insight_dismissed": "Oculto durante 30 días.",
     "review_label": "Revisión semanal",
     "review_prompt": "Es domingo: dedica cinco minutos a repasar tu semana y elegir el foco de la próxima.",
-    "review_start": "Empezar la revisión semanal"
+    "review_start": "Empezar la revisión semanal",
+    "queued": "Guardado en este dispositivo: {{summary}}. Se sincroniza cuando vuelvas a tener conexión.",
+    "pending_offline_one": "{{count}} registro guardado en este dispositivo",
+    "pending_offline_other": "{{count}} registros guardados en este dispositivo",
+    "pending_syncing_one": "Sincronizando {{count}} registro…",
+    "pending_syncing_other": "Sincronizando {{count}} registros…",
+    "synced_one": "{{count}} registro sin conexión sincronizado.",
+    "synced_other": "{{count}} registros sin conexión sincronizados.",
+    "sync_dropped_one": "No se pudo guardar {{count}} registro sin conexión (puede que la acción haya cambiado).",
+    "sync_dropped_other": "No se pudieron guardar {{count}} registros sin conexión (puede que las acciones hayan cambiado)."
   },
   "detail": {
     "back": "Volver a {{title}}",

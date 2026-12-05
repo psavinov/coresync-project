@@ -1,9 +1,12 @@
 import { request, withCallbacks } from './client';
 
-/** Check-ins (I-02.02/I-02.03): mark today's occurrence of an action done or skipped, or undo it. */
-export function checkInAPICall(userId, actionId, date, status, token, successCallback, errorCallback) {
-  return withCallbacks(request('POST', `/users/${userId}/actions/${actionId}/logs`, { token, body: { date, status }, idempotent: true }),
-    successCallback, errorCallback);
+/**
+ * Check-ins (I-02.02/I-02.03): mark today's occurrence of an action done or skipped, or undo it.
+ * `idempotencyKey`: the key a queued check-in was stored with (I-15.12), so a replay can't duplicate it.
+ */
+export function checkInAPICall(userId, actionId, date, status, token, successCallback, errorCallback, { idempotencyKey } = {}) {
+  return withCallbacks(request('POST', `/users/${userId}/actions/${actionId}/logs`,
+    { token, body: { date, status }, idempotent: true, idempotencyKey }), successCallback, errorCallback);
 }
 
 export function undoCheckInAPICall(userId, actionId, date, token, successCallback, errorCallback) {

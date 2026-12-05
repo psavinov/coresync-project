@@ -150,7 +150,7 @@
     "copyright": "© {{year}} CoreSync"
   },
   "offline": {
-    "banner": "You're offline. You're seeing your last saved data; check-ins and changes need a connection."
+    "banner": "You're offline. You're seeing your last saved data. Check-ins are saved on this device and sync later; other changes need a connection."
   },
   "whats_new": {
     "menu": "What’s new",

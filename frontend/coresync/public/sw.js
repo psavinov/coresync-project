@@ -1,4 +1,4 @@
-/* CoreSync service worker (I-04.24): installable app shell and a read-only Today offline.
+/* CoreSync service worker (I-04.24): installable app shell and Today offline (check-ins are queued in IndexedDB by the app, I-15.12).
  *
  * - Pages (navigations): network first; offline, the cached app shell (`/`) is served, so every route opens.
  * - Built assets (/assets/*, hashed, immutable): cache first.

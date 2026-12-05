@@ -11,6 +11,7 @@ import { useNotifications } from '../context/NotificationsContext';
 import { valueColorVars } from '../theme/valuePalette';
 import { checkInAPICall, getActionLogsAPICall, undoCheckInAPICall } from '../util/api/actionLog.api';
 import useOnline from '../util/useOnline';
+import { useCheckInQueue } from '../util/offlineQueue';
 import { getNotificationsAPICall } from '../util/api/notification.api';
 import { dismissInsightAPICall, getReportV2APICall, restoreInsightAPICall } from '../util/api/report.api';
 import { formatDisplayDate, formatIsoDay, toDate } from '../util/dates';
@@ -47,12 +48,12 @@ export function dueSoonGoals(goals, today = new Date()) {
     .sort((a, b) => toDate(a.deadline) - toDate(b.deadline));
 }
 
-function DueAction({ action, goalTitle, onCheckIn, readOnly = false }) {
+function DueAction({ action, goalTitle, onCheckIn }) {
   const { t } = useTranslation('canvas');
   const start = useRef(null);
   const onTouchStart = (event) => { start.current = event.touches[0].clientX; };
   const onTouchEnd = (event) => {
-    if (start.current === null || readOnly) return;
+    if (start.current === null) return;
     const dx = event.changedTouches[0].clientX - start.current;
     start.current = null;
     if (dx > SWIPE_PX) onCheckIn(action, 'done');
@@ -67,9 +68,9 @@ function DueAction({ action, goalTitle, onCheckIn, readOnly = false }) {
         {goalTitle && <small className="d-block text-muted">{goalTitle}</small>}
       </span>
       <span className={`${styles.buttons} cs-gap`}>
-        <Button variant="success" aria-label={t('today.done_named', { summary: action.summary })} disabled={readOnly}
+        <Button variant="success" aria-label={t('today.done_named', { summary: action.summary })}
           onClick={() => onCheckIn(action, 'done')}><Icon name="checkmark" className="me-1" />{t('today.done')}</Button>
-        <Button variant="outline-secondary" aria-label={t('today.skip_named', { summary: action.summary })} disabled={readOnly}
+        <Button variant="outline-secondary" aria-label={t('today.skip_named', { summary: action.summary })}
           onClick={() => onCheckIn(action, 'skipped')}>{t('today.skip')}</Button>
       </span>
     </li>
@@ -89,7 +90,8 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
   const toast = useToast();
   const { resolved: theme } = useTheme();
   const online = useOnline();
-  const readOnly = !online || !!profile?.offline;     // I-04.24: offline Today is read-only
+  // I-15.12: offline check-ins are queued on the device and sent when the connection returns (was read-only, I-04.24).
+  const offline = !online || !!profile?.offline;
   const [due, setDue] = useState(null);
   const [logs, setLogs] = useState([]);
   const [insight, setInsight] = useState(null);
@@ -114,13 +116,26 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
     }
   }), [subscribe, userId]);
 
+  const { pending: queued, queue, unqueue } = useCheckInQueue(userId, token, (result) => {
+    load();
+    if (result.sent) toast.success(t('today.synced', { count: result.sent }));
+    if (result.dropped) toast.warning(t('today.sync_dropped', { count: result.dropped }));
+  });
+
   useEffect(() => {
     load();
     if (!userId) return;
     getReportV2APICall(userId, tokenRef.current, (data) => setInsight(data?.insights?.top?.[0] || null), () => setInsight(null));
   }, [load, userId]);
 
+  const queueCheckIn = useCallback((action, status) => {
+    queue(action._id, today, status).then(() => {
+      toast.undoable(t('today.queued', { summary: action.summary }), (done, fail) => unqueue(action._id, today).then(done, fail));
+    }, (error) => toast.error(error, t('today.check_in_failed')));
+  }, [queue, unqueue, today, toast, t]);
+
   const checkIn = useCallback((action, status) => {
+    if (offline) { queueCheckIn(action, status); return; }
     setDue((prev) => prev.filter((item) => item._id !== action._id));
     const log = { action_id: action._id, occurrence_date: today, status };
     setLogs((prev) => [...prev.filter((l) => !(l.action_id === action._id && l.occurrence_date === today)), log]);
@@ -130,9 +145,10 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
     }, (error) => {
       setDue((prev) => (prev.some((item) => item._id === action._id) ? prev : [...prev, action]));
       setLogs((prev) => prev.filter((l) => l !== log));
+      if (error?.status === 0) { queueCheckIn(action, status); return; }   // the connection dropped: keep it for later
       toast.error(error, t('today.check_in_failed'));
     });
-  }, [userId, today, load, toast, t]);
+  }, [offline, queueCheckIn, userId, today, load, toast, t]);
 
   // I-02.16: "I know, it's intentional" hides the insight for 30 days (Undo restores it).
   const dismissInsight = () => {
@@ -144,14 +160,21 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
     }, (error) => { setInsight(current); toast.error(error, t('today.check_in_failed')); });
   };
 
-  const todayLogs = logs.filter((log) => log.occurrence_date === today);
+  // Queued check-ins count as done/skipped here until the server has them.
+  const queuedKeys = new Set(queued.map((entry) => `${entry.actionId}:${entry.date}`));
+  const shownLogs = [
+    ...logs.filter((log) => !queuedKeys.has(`${log.action_id}:${log.occurrence_date}`)),
+    ...queued.map((entry) => ({ action_id: entry.actionId, occurrence_date: entry.date, status: entry.status, queued: true })),
+  ];
+  const shownDue = due && due.filter((action) => !queuedKeys.has(`${action._id}:${today}`));
+  const todayLogs = shownLogs.filter((log) => log.occurrence_date === today);
   const doneToday = todayLogs.filter((log) => log.status === 'done').length;
-  const total = (due?.length || 0) + todayLogs.length;
-  const streak = streakDays(logs);
+  const total = (shownDue?.length || 0) + todayLogs.length;
+  const streak = streakDays(shownLogs);
   const soon = useMemo(() => dueSoonGoals(goals), [goals]);
   const goalTitle = (id) => goals.find((goal) => goal._id === id)?.title;
   const groups = values
-    .map((value) => ({ value, actions: (due || []).filter((action) => action.value_id === value._id) }))
+    .map((value) => ({ value, actions: (shownDue || []).filter((action) => action.value_id === value._id) }))
     .filter((group) => group.actions.length);
   const topValue = values[0];
 
@@ -163,6 +186,12 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
           <Icon name="flag" className="me-1" />
           {streak ? t('today.streak', { count: streak }) : t('today.streak_none')}
         </span>
+        {queued.length > 0 && (
+          <span className="text-muted">
+            <Icon name="devices" className="me-1" />
+            {offline ? t('today.pending_offline', { count: queued.length }) : t('today.pending_syncing', { count: queued.length })}
+          </span>
+        )}
       </div>
 
       {reportV2 && shouldPromptReview(userId) && (
@@ -184,7 +213,7 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
 
       <section aria-labelledby="today-due-title">
         <h2 id="today-due-title" className="h5">{t('today.due')}</h2>
-        {due !== null && groups.length === 0 && (
+        {shownDue !== null && groups.length === 0 && (
           values.length ? (
             <div className="mb-3">
               <p>{t('today.nothing_due')}</p>
@@ -204,7 +233,7 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
             <h3 className={styles.groupTitle}>{value.title}</h3>
             <ul className={styles.list}>
               {actions.map((action) => (
-                <DueAction key={action._id} action={action} goalTitle={goalTitle(action.goal_id)} onCheckIn={checkIn} readOnly={readOnly} />
+                <DueAction key={action._id} action={action} goalTitle={goalTitle(action.goal_id)} onCheckIn={checkIn} />
               ))}
             </ul>
           </div>
