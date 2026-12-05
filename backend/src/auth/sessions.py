@@ -152,6 +152,7 @@ def rotate_session(refresh_token=None):
     now = utcnow()
     if session is None or session["expires_at"] <= now:
         if session is not None:
+            _drop_devices([session_id])
             sessions.delete_one({"_id": session_id})
         clear_cookie()
         raise AuthError("Session expired, please log in again.")
@@ -182,6 +183,7 @@ def rotate_session(refresh_token=None):
     else:
         log.warning("Refresh token reuse detected for session %s (user %s); revoking it.",
                     session_id, session["user_id"])
+        _drop_devices([session_id])
         sessions.delete_one({"_id": session_id})
         clear_cookie()
         raise AuthError("Session has been revoked, please log in again.")
@@ -213,7 +215,13 @@ def revoke_refresh_token(refresh_token):
     return True
 
 
+def _drop_devices(session_ids):
+    from devices.service import drop_sessions          # I-15.10: a signed-out device gets no pushes
+    drop_sessions(get_db(), session_ids)
+
+
 def _end_session(session_id):
+    _drop_devices([session_id])
     session = get_db().sessions.find_one_and_delete({"_id": session_id})
     if session:                                          # I-08.10: this session's event streams close
         from notifications.service import publish_control
@@ -227,6 +235,7 @@ def has_refresh_cookie():
 def revoke_current_session():
     session_id, _ = _parse_cookie()
     if session_id:
+        _drop_devices([session_id])
         session = get_db().sessions.find_one_and_delete({"_id": session_id})
         if session:                                          # I-08.10: this session's event streams close
             from notifications.service import publish_control
@@ -235,6 +244,7 @@ def revoke_current_session():
 
 
 def revoke_all_sessions(user_id):
+    _drop_devices([s["_id"] for s in get_db().sessions.find({"user_id": user_id}, {"_id": 1})])
     get_db().sessions.delete_many({"user_id": user_id})
     from notifications.service import publish_control   # I-08.03: open event streams close (I-08.10)
     publish_control(user_id, "session.revoked", {"all": True})
