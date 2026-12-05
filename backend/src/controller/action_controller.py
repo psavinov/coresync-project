@@ -1,4 +1,5 @@
 from analytics import track
+from api_docs import api_doc
 from util import reminder_schedule
 from util import reminder_skips
 import datetime
@@ -87,6 +88,9 @@ def create_action(user_id):
 @returns_json
 @token_required
 @idempotent                                  # I-15.05
+@api_doc(request={"type": "object", "required": ["actions"], "properties": {"actions": {
+             "type": "array", "minItems": 1, "maxItems": MAX_BATCH, "items": {"$ref": "#/components/schemas/ActionCreate"}}}},
+         response={200: {"type": "array", "items": {"$ref": "#/components/schemas/ActionResponse"}}})
 def create_actions(user_id):
     """Several actions in one request (I-03.13 bulk add): all are checked first, then all are created, or none."""
     items = json_body().get("actions")

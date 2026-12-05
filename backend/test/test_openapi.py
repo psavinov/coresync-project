@@ -77,14 +77,15 @@ def test_every_operation_has_a_summary_responses_and_error_codes(staff_spec):
 def test_request_bodies_come_from_the_pydantic_models(staff_spec):
     create_value = staff_spec["paths"][f"{PREFIX}/users/{{user_id}}/values"]["post"]
     schema = create_value["requestBody"]["content"]["application/json"]["schema"]
-    assert schema == {"$ref": "#/components/schemas/Value"}
-    value = staff_spec["components"]["schemas"]["Value"]
+    assert schema == {"$ref": "#/components/schemas/ValueCreate"}
+    value = staff_spec["components"]["schemas"]["ValueCreate"]
     assert "title" in value["properties"]
+    assert "user_id" not in value["properties"] and "user_id" not in value["required"]   # set by the server (I-15.07)
     assert "VALIDATION_ERROR" in create_value["x-error-codes"]["400"]
     assert "LIMIT_REACHED" in create_value["x-error-codes"]["403"]          # check_limit("values.max")
     # Through a same-module helper: create_action → _prepare_action builds the Action model.
     create_action = staff_spec["paths"][f"{PREFIX}/users/{{user_id}}/actions"]["post"]
-    assert create_action["requestBody"]["content"]["application/json"]["schema"] == {"$ref": "#/components/schemas/Action"}
+    assert create_action["requestBody"]["content"]["application/json"]["schema"] == {"$ref": "#/components/schemas/ActionCreate"}
 
 
 def test_raw_body_keys_status_codes_and_handler_error_codes(staff_spec):

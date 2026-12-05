@@ -289,8 +289,8 @@ class _Builder:
                 self.schemas.setdefault(def_name, definition)
             for field in excluded:
                 schema.get("properties", {}).pop(field, None)
-            if "required" in schema:
-                schema["required"] = [f for f in schema["required"] if f not in excluded]
+            # `to_json()` dumps every field (nulls included), so each one is always present in the response.
+            schema["required"] = sorted(schema.get("properties", {}))
             schema["title"] = name
             self.schemas[name] = schema
         return {"$ref": REF.format(model=name)}
@@ -390,12 +390,28 @@ class _Builder:
             if inspect.isfunction(helper) and helper.__module__ == fn.__module__ and not hasattr(helper, "__wrapped__"):
                 _Builder.visit_with_helpers(helper, facts, depth - 1, seen)
 
+    def create_ref(self, model):
+        """A create body: the model without the fields the server sets (`util.http.PROTECTED_CREATE_FIELDS`)."""
+        from util.http import PROTECTED_CREATE_FIELDS
+        name = model.__name__ + "Create"
+        if name not in self.schemas:
+            schema = model.model_json_schema(ref_template=REF, by_alias=True)
+            for def_name, definition in schema.pop("$defs", {}).items():
+                self.schemas.setdefault(def_name, definition)
+            for field in PROTECTED_CREATE_FIELDS:
+                schema.get("properties", {}).pop(field, None)
+            schema["required"] = [f for f in schema.get("required", []) if f not in PROTECTED_CREATE_FIELDS]
+            schema["title"] = name
+            self.schemas[name] = schema
+        return {"$ref": REF.format(model=name)}
+
     def request_schema(self, explicit, facts):
         if explicit is not None:
             return self.model_ref(explicit) if inspect.isclass(explicit) else explicit
         models = facts.body_models or facts.models
         if models:
-            refs = [self.model_ref(m) for m in models]
+            make = self.create_ref if "create_body" in facts.calls else self.model_ref
+            refs = [make(m) for m in models]
             return refs[0] if len(refs) == 1 else {"oneOf": refs}
         schema = {"type": "object", "additionalProperties": True}
         if facts.body_keys:

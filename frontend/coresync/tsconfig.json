@@ -1,0 +1,19 @@
+{
+  "//": "I-15.07: type-checks only JS files that start with // @ts-check (the API layer first). `npm run typecheck`.",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "strict": true,
+    "noImplicitAny": false,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+    "skipLibCheck": true,
+    "resolveJsonModule": true
+  },
+  "include": ["src/util/api/*.js", "src/util/api/*.d.ts", "src/util/api/__typecheck__/*.js"]
+}

@@ -12,7 +12,7 @@ PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot
+.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check
 
 check: lockfiles backend frontend security budget
 	@echo "✔ make check passed"
@@ -35,8 +35,9 @@ backend:
 	cd backend && TEST_API_PATHS=legacy .venv/bin/python -m pytest -q -p no:cacheprovider   # I-15.01: old paths still answer
 	cd backend/email-templates && npm run -s check
 
-frontend:
+frontend: api-types-check
 	cd $(FE) && npm run -s lint
+	cd $(FE) && npm run -s typecheck
 	cd $(FE) && npm run -s test:coverage
 	cd $(FE) && npm run -s i18n:check
 	cd $(FE) && npm run -s check:contrast
@@ -80,6 +81,19 @@ api-diff:
 	cd backend/src && ../.venv/bin/python -m scripts.dump_openapi ../.api-diff/current.json
 	docker run --rm -v "$(CURDIR):/w" -w /w $(OASDIFF) breaking docs/api/openapi.snapshot.json $(API_DIFF_DIR)/current.json --format json > $(API_DIFF_DIR)/breaking.json
 	cd backend/src && ../.venv/bin/python -m scripts.api_diff ../.api-diff/breaking.json ../../docs/api/CHANGELOG.md
+
+# I-15.07: TypeScript types for the SPA's API layer from the current spec (src/util/api/schema.d.ts, committed).
+api-types:
+	@mkdir -p $(API_DIFF_DIR)
+	cd backend/src && ../.venv/bin/python -m scripts.dump_openapi ../.api-diff/current.json
+	cd $(FE) && npm run -s api:types
+
+# Part of `make frontend`: fails when schema.d.ts no longer matches the backend (run `make api-types`).
+api-types-check:
+	@mkdir -p $(API_DIFF_DIR)
+	@cd backend/src && ../.venv/bin/python -m scripts.dump_openapi ../.api-diff/current.json
+	@cd $(FE) && npx openapi-typescript ../../backend/.api-diff/current.json --default-non-nullable false -o ../../backend/.api-diff/schema.d.ts >/dev/null 2>&1
+	@cmp -s backend/.api-diff/schema.d.ts $(FE)/src/util/api/schema.d.ts || { echo "✘ src/util/api/schema.d.ts is out of date: run 'make api-types'"; exit 1; }
 
 # After a release: the current spec becomes the baseline.
 api-snapshot:
