@@ -20,6 +20,7 @@ from social.blocking import block, blocks_of, unblock, was_contact
 from social.reports import file_report
 from util.http import error, json_body
 from util.rate_limit import rate_limit
+from util.idempotency import idempotent
 
 bp = Blueprint("social", __name__)
 
@@ -45,6 +46,7 @@ def resolve_person(ref, viewer_id):
 @rate_limit(20, 3600, "social_report")
 @returns_json
 @token_required
+@idempotent                                  # I-15.05
 def create_report():
     body = ReportIn(**json_body())
     me = g.current_user["_id"]

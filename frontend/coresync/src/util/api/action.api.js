@@ -1,7 +1,7 @@
 import { request, withCallbacks, listItems } from './client';
 
 export function addActionAPICall(userId, actionData, token, successCallback, errorCallback) {
-  return withCallbacks(request('POST', `/users/${userId}/actions`, { token, body: actionData }), successCallback, errorCallback);
+  return withCallbacks(request('POST', `/users/${userId}/actions`, { token, body: actionData, idempotent: true }), successCallback, errorCallback);
 }
 
 export function updateActionAPICall(userId, actionId, token, actionUpdate, successCallback, errorCallback) {
@@ -28,5 +28,5 @@ export function restoreActionAPICall(userId, actionId, token, successCallback, e
 
 /** Several actions in one request (I-03.13 bulk add): all are created or none. Resolves to the created actions. */
 export function addActionsBatchAPICall(userId, actions, token, successCallback, errorCallback) {
-  return withCallbacks(request('POST', `/users/${userId}/actions/batch`, { token, body: { actions } }), successCallback, errorCallback);
+  return withCallbacks(request('POST', `/users/${userId}/actions/batch`, { token, body: { actions }, idempotent: true }), successCallback, errorCallback);
 }

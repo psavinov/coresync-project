@@ -24,6 +24,7 @@ from util.http import error, json_body, not_found
 from util.json_util import custom_json_util
 from util.rate_limit import rate_limit
 from util.time_util import local_now, resolve_timezone
+from util.idempotency import idempotent
 
 bp = Blueprint("action_log", __name__)
 
@@ -47,6 +48,7 @@ def _out(log):
 @rate_limit(120, 60, "check_ins")
 @returns_json
 @token_required
+@idempotent                                  # I-15.05
 def check_in(user_id, action_id):
     action = _owned_action(user_id, action_id)
     if action is None:

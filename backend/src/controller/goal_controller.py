@@ -17,6 +17,7 @@ from suggestions.links import template_problem
 from util.pagination import everything, legacy_request, paginate, wants_all
 from util.http import body_id, create_body, error, json_body, not_found
 from util.json_util import custom_json_util
+from util.idempotency import idempotent
 
 LIST_ORDER = [("create_date", 1)]   # I-15.04: oldest first; `_id` breaks ties
 bp = Blueprint("goal", __name__)
@@ -25,6 +26,7 @@ bp = Blueprint("goal", __name__)
 @bp.route("/users/<user_id>/goals", methods=["POST"])
 @returns_json
 @token_required
+@idempotent                                  # I-15.05
 def create_goal(user_id):
     goal_json = create_body(user_id)
 

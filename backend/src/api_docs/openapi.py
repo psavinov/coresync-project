@@ -25,6 +25,7 @@ from pydantic import BaseModel
 
 from util.api_version import PREFIX
 from util.http import STATUS_NAMES, default_code
+from util.idempotency import HEADER as IDEMPOTENCY_HEADER, is_idempotent
 
 OPENAPI_VERSION = "3.1.0"
 BODY_METHODS = {"POST", "PUT", "PATCH"}
@@ -53,6 +54,13 @@ CALL_ERRORS = {
     "json_body": {400: {"BAD_REQUEST"}},
     "create_body": {400: {"BAD_REQUEST"}},
 }
+IDEMPOTENCY_PARAM = {
+    "name": IDEMPOTENCY_HEADER, "in": "header", "required": False, "schema": {"type": "string", "maxLength": 255},
+    "description": "Unique per create; resend the same key on retry to get the original response back "
+                   "(`Idempotent-Replayed: true`), kept 24 h (I-15.05, docs/api/idempotency.md).",
+}
+IDEMPOTENCY_ERRORS = {400: {"IDEMPOTENCY_KEY_INVALID"}, 409: {"IDEMPOTENCY_IN_PROGRESS"},
+                      422: {"IDEMPOTENCY_KEY_REUSED"}}
 AUTH_DECORATORS = {"token_required", "admin_required", "requires_recent_auth"}
 
 ERROR_SCHEMA = {
@@ -278,6 +286,9 @@ class _Builder:
                 errors.setdefault(status, set()).update(codes)
         if facts.models or "request" in overrides:
             errors.setdefault(400, set()).add("VALIDATION_ERROR")
+        if is_idempotent(view):
+            for status, codes in IDEMPOTENCY_ERRORS.items():
+                errors.setdefault(status, set()).update(codes)
         for status, codes in (overrides.get("errors") or {}).items():
             errors.setdefault(int(status), set()).update(codes)
         errors.setdefault(500, set()).add("SERVER_ERROR")
@@ -290,6 +301,8 @@ class _Builder:
                               {"properties": {"code": {"enum": codes}}}]}}},
             }
         op["responses"] = responses
+        if is_idempotent(view):
+            op.setdefault("parameters", []).append(IDEMPOTENCY_PARAM)
         op["x-error-codes"] = {str(s): sorted(c) for s, c in sorted(errors.items())}
         return op
 

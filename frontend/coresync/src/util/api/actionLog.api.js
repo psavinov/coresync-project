@@ -2,7 +2,7 @@ import { request, withCallbacks } from './client';
 
 /** Check-ins (I-02.02/I-02.03): mark today's occurrence of an action done or skipped, or undo it. */
 export function checkInAPICall(userId, actionId, date, status, token, successCallback, errorCallback) {
-  return withCallbacks(request('POST', `/users/${userId}/actions/${actionId}/logs`, { token, body: { date, status } }),
+  return withCallbacks(request('POST', `/users/${userId}/actions/${actionId}/logs`, { token, body: { date, status }, idempotent: true }),
     successCallback, errorCallback);
 }
 

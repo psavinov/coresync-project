@@ -68,8 +68,9 @@ def create_app(config_overrides=None, service="api"):
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
 
     CORS(app, origins=app.config.get("cors_origins", "*"), supports_credentials=True,
-         allow_headers=["Authorization", "Content-Type", "X-Timezone", "X-CoreSync-Client", "X-Request-ID"],
-         expose_headers=["Retry-After", "X-Request-ID"])
+         allow_headers=["Authorization", "Content-Type", "X-Timezone", "X-CoreSync-Client", "X-Request-ID",
+                        "Idempotency-Key"],
+         expose_headers=["Retry-After", "X-Request-ID", "Idempotent-Replayed"])
     configure_logging(app.config.get("log_format") or ("text" if app.config.get("dev_mode") else "json"))
     init_request_logging(app)
     init_security_headers(app)
@@ -151,4 +152,6 @@ def create_app(config_overrides=None, service="api"):
         app.register_blueprint(events_bp)
 
     add_versioned_routes(app)                      # I-15.01: everything under /api/v1, old paths as aliases
+    from util.idempotency import init_idempotency
+    init_idempotency(app)                          # I-15.05: after the legacy-path hook (redirects answer first)
     return app

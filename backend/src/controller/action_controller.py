@@ -21,6 +21,7 @@ from util.pagination import everything, legacy_request, paginate, wants_all
 from util.http import PROTECTED_CREATE_FIELDS, body_id, create_body, error, json_body, not_found
 from util.json_util import custom_json_util
 from util.time_util import end_of_day, local_now, local_to_utc, resolve_timezone, utcnow
+from util.idempotency import idempotent
 
 LIST_ORDER = [("create_date", 1)]   # I-15.04: oldest first; `_id` breaks ties
 bp = Blueprint("action", __name__)
@@ -72,6 +73,7 @@ def _insert_actions(user_id, actions):
 @bp.route("/users/<user_id>/actions", methods=["POST"])
 @returns_json
 @token_required
+@idempotent                                  # I-15.05
 def create_action(user_id):
     action, problem = _prepare_action(user_id, create_body(user_id))
     if problem:
@@ -83,6 +85,7 @@ def create_action(user_id):
 @bp.route("/users/<user_id>/actions/batch", methods=["POST"])
 @returns_json
 @token_required
+@idempotent                                  # I-15.05
 def create_actions(user_id):
     """Several actions in one request (I-03.13 bulk add): all are checked first, then all are created, or none."""
     items = json_body().get("actions")

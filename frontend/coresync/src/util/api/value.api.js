@@ -1,7 +1,7 @@
 import { request, withCallbacks, listItems } from './client';
 
 export function addValueAPICall(userId, valueData, token, successCallback, errorCallback) {
-  return withCallbacks(request('POST', `/users/${userId}/values`, { token, body: valueData }), successCallback, errorCallback);
+  return withCallbacks(request('POST', `/users/${userId}/values`, { token, body: valueData, idempotent: true }), successCallback, errorCallback);
 }
 
 export function updateValueAPICall(userId, valueId, token, valueUpdate, successCallback, errorCallback) {

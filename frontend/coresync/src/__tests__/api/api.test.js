@@ -92,7 +92,7 @@ describe.each(CASES)('%s', (name, fn, args, url, method, authed, payload) => {
     fetch.mockReturnValue(Promise.reject(new TypeError('Failed to fetch')));
     const err = vi.fn();
     fn(...args, vi.fn(), err);
-    await flushPromises();
+    await vi.waitFor(() => expect(err).toHaveBeenCalled(), { timeout: 2000 });   // creates retry once (I-15.05)
     expect(err.mock.calls[0][0]).toMatchObject({ status: 0, message: NETWORK_ERROR_MESSAGE });
   });
 });
@@ -235,5 +235,40 @@ describe('API v1 paths (I-15.01)', () => {
     await flushPromises();
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(fail).toHaveBeenCalled();
+  });
+});
+
+describe('Idempotency-Key on creates (I-15.05)', () => {
+  const header = (call, name) => call[1].headers[name];
+
+  test('a create sends a key and retries once with the same key after a network failure', async () => {
+    fetch.mockReturnValueOnce(Promise.reject(new TypeError('Failed to fetch')))
+      .mockReturnValueOnce(jsonResponse({ _id: 'g1' }));
+    const ok = vi.fn();
+    goalApi.addGoalAPICall('u1', { title: 'Run' }, 'tok', ok, vi.fn());
+    await vi.waitFor(() => expect(ok).toHaveBeenCalledWith({ _id: 'g1' }), { timeout: 2000 });
+    expect(fetch).toHaveBeenCalledTimes(2);
+    const key = header(fetch.mock.calls[0], 'Idempotency-Key');
+    expect(key).toMatch(/^[\x21-\x7e]{8,255}$/);
+    expect(header(fetch.mock.calls[1], 'Idempotency-Key')).toBe(key);
+  });
+
+  test('each create gets its own key; an explicit key is reused', async () => {
+    fetch.mockReturnValue(jsonResponse({}));
+    valueApi.addValueAPICall('u1', { title: 'A' }, 'tok', vi.fn(), vi.fn());
+    valueApi.addValueAPICall('u1', { title: 'B' }, 'tok', vi.fn(), vi.fn());
+    await flushPromises();
+    expect(header(fetch.mock.calls[0], 'Idempotency-Key')).not.toBe(header(fetch.mock.calls[1], 'Idempotency-Key'));
+    await request('POST', '/users/u1/values', { token: 'tok', body: {}, idempotencyKey: 'queued-1' });
+    expect(header(fetch.mock.calls[2], 'Idempotency-Key')).toBe('queued-1');
+  });
+
+  test('other POSTs send no key and never retry (a replayed refresh would trip reuse detection)', async () => {
+    fetch.mockReturnValue(Promise.reject(new TypeError('Failed to fetch')));
+    const err = vi.fn();
+    userApi.refreshTokenAPICall(vi.fn(), err);
+    await vi.waitFor(() => expect(err).toHaveBeenCalled());
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(header(fetch.mock.calls[0], 'Idempotency-Key')).toBeUndefined();
   });
 });

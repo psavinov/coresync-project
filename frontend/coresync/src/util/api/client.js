@@ -92,11 +92,26 @@ async function parseBody(response) {
   }
 }
 
+/** I-15.05: a fresh `Idempotency-Key` (the server ignores it on endpoints that don't take one). */
+export function newIdempotencyKey() {
+  if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
+}
+const NETWORK_RETRY_DELAY_MS = 600;
+const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
 /**
+ * I-15.05: `idempotent: true` (creates the server marks `@idempotent`) sends an `Idempotency-Key` (or reuses
+ * `idempotencyKey`, e.g. from an offline queue) and retries once with the same key when the network fails: if the
+ * first attempt did reach the server, the retry gets the stored response instead of making a duplicate. Never set it
+ * on other calls: replaying e.g. a refresh would trip refresh-token reuse detection.
+ *
  * `etag` (I-06.17/22): a conditional GET for polling. Sends `If-None-Match` and resolves to
  * `{ notModified: true, etag }` on 304, else `{ notModified: false, etag, data }`.
  */
-export async function request(method, path, { token, body, authorization, blob = false, etag, legacy = false } = {}) {
+export async function request(method, path, {
+  token, body, authorization, blob = false, etag, legacy = false, idempotent = false, idempotencyKey,
+} = {}) {
   const conditional = etag !== undefined;
   const headers = { Accept: 'application/json', 'X-CoreSync-Client': 'web' };
   // I-01.06: the server can answer in the active language (emails, catalogue, messages).
@@ -106,18 +121,26 @@ export async function request(method, path, { token, body, authorization, blob =
   if (authorization) headers.Authorization = authorization;
   else if (token) headers.Authorization = `Bearer ${token}`;
   if (conditional && etag) headers['If-None-Match'] = etag;
+  const retryable = (idempotent || Boolean(idempotencyKey)) && String(method).toUpperCase() === 'POST';
+  if (retryable) headers['Idempotency-Key'] = idempotencyKey || newIdempotencyKey();
 
   let response;
-  try {
-    response = await fetch(apiUrl(path, { legacy }), {
-      method,
-      headers,
-      credentials: 'include',
-      body: body === undefined ? undefined : JSON.stringify(body),
-      ...(conditional ? { cache: 'no-store' } : {}),
-    });
-  } catch (cause) {
-    throw new ApiError(networkErrorMessage(), { status: 0 });
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      // eslint-disable-next-line no-await-in-loop -- at most one retry, and only after a network failure
+      response = await fetch(apiUrl(path, { legacy }), {
+        method,
+        headers,
+        credentials: 'include',
+        body: body === undefined ? undefined : JSON.stringify(body),
+        ...(conditional ? { cache: 'no-store' } : {}),
+      });
+      break;
+    } catch (cause) {
+      if (!retryable || attempt >= 2) throw new ApiError(networkErrorMessage(), { status: 0 });
+      // eslint-disable-next-line no-await-in-loop
+      await wait(NETWORK_RETRY_DELAY_MS);
+    }
   }
 
   // A file download (I-05.10): `{ blob, filename }` from Content-Disposition; errors are still JSON.

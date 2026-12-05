@@ -18,7 +18,7 @@ export function sendInviteAPICall(token, { cardId, presetId, message }) {
   const body = { candidate_ref: cardId };
   if (presetId) body.preset_id = presetId;
   if (message && message.trim()) body.message = message.trim();
-  return request('POST', '/social/invites', { token, body });
+  return request('POST', '/social/invites', { token, body, idempotent: true });
 }
 
 /** `{items}`: received = pending invites with the sender's anonymous card (`from`); sent = `{status, to}` (I-06.12). */
@@ -80,7 +80,7 @@ export function reportPersonAPICall(token, { targetRef, context, reason, note, r
   const body = { target_ref: targetRef, context, reason };
   if (note && note.trim()) body.note = note.trim();
   if (refId) body.ref_id = refId;
-  return request('POST', '/social/reports', { token, body });
+  return request('POST', '/social/reports', { token, body, idempotent: true });
 }
 
 export function getSocialBadgeAPICall(token, etag = null) {

@@ -19,6 +19,7 @@ from suggestions.links import template_problem
 from util.pagination import everything, legacy_request, paginate, wants_all
 from util.http import create_body, error, json_body, not_found
 from util.json_util import custom_json_util
+from util.idempotency import idempotent
 
 bp = Blueprint("value", __name__)
 
@@ -72,6 +73,7 @@ def reorder_values(user_id):
 @bp.route("/users/<user_id>/values", methods=["POST"])
 @returns_json
 @token_required
+@idempotent                                  # I-15.05
 def create_value(user_id):
     value = Value(**create_body(user_id))
     check_limit("values.max", usage=active_value_count)                   # I-07.07: 403 LIMIT_REACHED

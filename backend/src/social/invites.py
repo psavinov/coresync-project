@@ -46,6 +46,7 @@ from suggestions.repository import resolve_lang
 from util.http import error, json_body
 from util.rate_limit import rate_limit
 from util.time_util import iso_utc, utcnow
+from util.idempotency import idempotent
 
 bp = Blueprint("social_invites", __name__)
 PRESETS = ("accountability", "health_goals", "career_goals", "share_values", "mentor", "say_hello")
@@ -95,6 +96,7 @@ def send_invite(db, sender, recipient, preset_id=None, message=None, now=None):
 @returns_json
 @token_required
 @requires_feature("social.enabled")
+@idempotent                                  # I-15.05
 def create_invite():
     body = InviteIn(**json_body())
     db, me = get_db(), g.current_user["_id"]

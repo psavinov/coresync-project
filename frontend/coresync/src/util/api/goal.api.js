@@ -1,7 +1,7 @@
 import { request, withCallbacks, listItems } from './client';
 
 export function addGoalAPICall(userId, goalData, token, successCallback, errorCallback) {
-  return withCallbacks(request('POST', `/users/${userId}/goals`, { token, body: goalData }), successCallback, errorCallback);
+  return withCallbacks(request('POST', `/users/${userId}/goals`, { token, body: goalData, idempotent: true }), successCallback, errorCallback);
 }
 
 export function updateGoalAPICall(userId, goalId, token, goalUpdate, successCallback, errorCallback) {

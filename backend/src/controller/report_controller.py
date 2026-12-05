@@ -20,6 +20,7 @@ from util.time_util import utcnow
 from util.archive import ACTIVE
 
 from util.time_util import local_now, resolve_timezone
+from util.idempotency import idempotent
 
 bp = Blueprint("report", __name__)
 
@@ -96,6 +97,7 @@ DAY_SECONDS = 86400
 @returns_json
 @token_required
 @requires_feature("reports.enabled")
+@idempotent                                  # I-15.05
 def create_report_snapshot(user_id):
     """A manual snapshot, or `{"trigger": "review", "focus_goal_ids": [...]}` when the weekly review is finished
     (I-02.22): up to 3 of the user's own open goals picked as next week's focus are stored with it."""

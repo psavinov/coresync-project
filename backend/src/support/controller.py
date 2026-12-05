@@ -18,6 +18,7 @@ from decorator.token_required import token_required
 from support.service import MAX_BODY, MAX_SCREENSHOT, InvalidScreenshot, create_ticket, decode_screenshot
 from util.http import error, json_body
 from util.rate_limit import rate_limit
+from util.idempotency import idempotent
 
 bp = Blueprint("support", __name__)
 WIDGET_TYPES = ("feedback", "bug", "feature")
@@ -33,6 +34,7 @@ def _subject(body):
 @returns_json
 @token_required
 @rate_limit(10, 3600, "support_ticket")
+@idempotent                                  # I-15.05
 def create_widget_ticket():
     if (request.content_length or 0) > MAX_REQUEST:
         return error(413, "The feedback is too large (screenshots up to 2 MB).", code="PAYLOAD_TOO_LARGE")
