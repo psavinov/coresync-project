@@ -10,7 +10,7 @@ import os
 
 from jobs import (analytics, archive, bounces, delivery, derived, digests, enqueue, maintenance, matching, reminders,
                   report_retention,
-                  retention, suggestions, support_mailbox, weekly_reports)
+                  retention, suggestions, support_mailbox, webhooks, weekly_reports)
 
 log = logging.getLogger("jobs.scheduler")
 
@@ -39,6 +39,7 @@ PERIODIC_JOBS = [
     (suggestions.refresh_suggestion_embeddings, {"minute": 20}),   # I-03.18: hourly; no-op unless embeddings are on
     (analytics.aggregate_metrics_daily, {"hour": 1, "minute": 10}),   # I-14.06: last 32 days
     (analytics.aggregate_metrics_today, {"minute": 5}),             # I-14.06: hourly, today
+    (webhooks.sweep_webhook_deliveries, {"minute": "*"}),         # I-15.13: due retries, missed sends
 ]
 
 

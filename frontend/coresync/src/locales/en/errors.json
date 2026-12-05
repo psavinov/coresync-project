@@ -117,6 +117,7 @@
       "social_enabled": "Sharing with friends",
       "social_chat": "Chat",
       "actions_google_calendar": "Google Calendar export",
+      "integrations_webhooks": "Webhooks",
       "values_max": "Values",
       "goals_max_per_value": "Goals per value",
       "suggestions_requests_per_day": "Suggestion requests per day",

@@ -43,6 +43,8 @@ ENV_VARS = {
     "app_store_url_android": "APP_STORE_URL_ANDROID",
     "app_feature_hints": "APP_FEATURE_HINTS",
     "app_maintenance_message": "APP_MAINTENANCE_MESSAGE",
+    "webhooks_allow_http": "WEBHOOKS_ALLOW_HTTP",         # I-15.13: local development only
+    "webhook_encryption_key": "WEBHOOK_ENCRYPTION_KEY",   # I-15.13: seals signing secrets (default: SECRET_KEY)
     "ai_provider": "AI_PROVIDER",                         # I-16.01: rules (default, in-house engine)
     "facebook_app_id": "FACEBOOK_APP_ID",
     "facebook_app_secret": "FACEBOOK_APP_SECRET",
@@ -103,7 +105,7 @@ ENV_VARS = {
     "metrics_token": "METRICS_TOKEN",         # bearer token for /metrics; required outside dev mode
     "api_docs": "API_DOCS",                   # I-15.02: Redoc page + staff spec (dev/staging only); default = dev mode
 }
-BOOL_KEYS = {"dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure", "bounce_imap_ssl", "support_imap_ssl", "storage_create_bucket",
+BOOL_KEYS = {"webhooks_allow_http", "dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure", "bounce_imap_ssl", "support_imap_ssl", "storage_create_bucket",
              "events_in_api", "metrics_enabled", "api_docs"}
 SAMESITE_VALUES = {"Lax", "Strict", "None"}
 MIN_SECRET_KEY_LENGTH = 32
@@ -196,10 +198,14 @@ def _validate(config):
     _validate_app_versions(config)
     dev = config["dev_mode"]
 
-    for name in ("mfa_encryption_key", "mfa_encryption_key_previous", "chat_encryption_key", "chat_encryption_key_previous"):
+    for name in ("mfa_encryption_key", "mfa_encryption_key_previous", "chat_encryption_key", "chat_encryption_key_previous",
+                 "webhook_encryption_key"):
         value = config.get(name)
         if value and (len(value) < MIN_SECRET_KEY_LENGTH or value in LEAKED_SECRETS):
             raise ConfigError(f"{name.upper()} must be at least {MIN_SECRET_KEY_LENGTH} characters and not a published value.")
+
+    if _parse_bool(config.get("webhooks_allow_http", False)) and not dev:
+        raise ConfigError("WEBHOOKS_ALLOW_HTTP is for local development only (DEV_MODE).")
 
     previous = config.get("secret_key_previous")
     if previous and (len(previous) < MIN_SECRET_KEY_LENGTH or previous in LEAKED_SECRETS):

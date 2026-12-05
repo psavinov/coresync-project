@@ -291,6 +291,14 @@ AI_CACHE_INDEXES = [
     ("ai_cache", [("user_id", ASCENDING)], {"name": "user"}),
 ]
 
+WEBHOOK_INDEXES = [
+    ("webhooks", [("user_id", ASCENDING), ("events", ASCENDING)], {"name": "user_events"}),       # I-15.13
+    ("webhook_deliveries", [("webhook_id", ASCENDING), ("created_at", DESCENDING)], {"name": "webhook_log"}),
+    ("webhook_deliveries", [("status", ASCENDING), ("next_attempt_at", ASCENDING)], {"name": "due"}),
+    ("webhook_deliveries", [("user_id", ASCENDING)], {"name": "user"}),
+    ("webhook_deliveries", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_webhook_deliveries"}),
+]
+
 EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notifications"] + REMINDER_SKIP_INDEXES
                     + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
@@ -303,7 +311,7 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + SOCIAL_INDEXES + ALIAS_INDEXES
                     + CANDIDATE_INDEXES + CONTENT_INDEXES
                     + MATCHING_INDEXES + LIST_QUERY_INDEXES + IDEMPOTENCY_INDEXES
-                    + CALENDAR_FEED_INDEXES + DEVICE_INDEXES + AI_CACHE_INDEXES)
+                    + CALENDAR_FEED_INDEXES + DEVICE_INDEXES + AI_CACHE_INDEXES + WEBHOOK_INDEXES)
 
 
 def create_indexes(db, specs):

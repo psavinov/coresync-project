@@ -40,6 +40,8 @@ FEATURES = {
     "values.max":                     {"type": "limit", "default": 10},
     "goals.max_per_value":            {"type": "limit", "default": None},
     "actions.google_calendar":        {"type": "bool",  "default": True},
+    # integrations (plan 15)
+    "integrations.webhooks":          {"type": "bool",  "default": False},   # I-15.13: Premium
     # staff
     "admin.access":                   {"type": "bool",  "default": False},
     "moderation.access":              {"type": "bool",  "default": False},

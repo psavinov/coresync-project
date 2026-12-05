@@ -33,7 +33,7 @@ def _tier(values_max, snapshots, age_days, requests, invites, contacts, *, paid,
         **_on("reports.enabled", "suggestions.values", "suggestions.goals", "social.enabled",
               "actions.google_calendar"),
         **(_on if paid else _off)("reports.auto_weekly", "reports.compare", "suggestions.actions", "social.chat"),
-        **(_on if ai else _off)("suggestions.ai"),
+        **(_on if ai else _off)("suggestions.ai", "integrations.webhooks"),
         **_off("moderation.access", "admin.access"),
     }
     features.update({

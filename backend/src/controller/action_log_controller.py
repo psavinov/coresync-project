@@ -17,6 +17,7 @@ from db.connection import get_db
 from db.model.action_log import ActionLog
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
+from webhooks import service as webhooks
 from util.action_logs import delete_check_in, list_logs, record_check_in
 from util.archive import ACTIVE
 from util.date_util import is_action_due
@@ -69,6 +70,11 @@ def check_in(user_id, action_id):
                      params={"date": day.isoformat()})
     log, created = record_check_in(get_db(), user_id, action, day.isoformat(), body.get("status"), body.get("note"))
     track("check_in_recorded", {"action_id": action_id, "status": log["status"]}, user_id=user_id)
+    if log["status"] == "done":                                        # I-15.13: once per action and day
+        webhooks.emit(get_db(), user_id, "action.completed",
+                      {"action_id": action_id, "goal_id": action.get("goal_id"), "value_id": action.get("value_id"),
+                       "summary": action.get("summary"), "date": day.isoformat()},
+                      natural_key=f"{action_id}:{day.isoformat()}")
     return _out(log), 201 if created else 200
 
 

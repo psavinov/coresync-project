@@ -116,6 +116,11 @@ def create_snapshot(db, user_id, today, trigger="manual", now=None, extra=None):
     if trigger == "weekly":                    # I-08.18: the user didn't ask for it, so tell them it's ready
         from notifications import producers
         producers.report_ready(user_id, doc, db=db)
+    from webhooks import service as webhooks   # I-15.13: every stored snapshot
+    webhooks.emit(db, user_id, "report.ready",
+                  {"report_id": doc["_id"], "trigger": trigger, "alignment": doc["metrics"].get("alignment"),
+                   "follow_through": doc["metrics"].get("follow_through"), "period": doc["period"]},
+                  natural_key=doc["_id"])
     return doc
 
 

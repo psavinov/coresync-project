@@ -9,6 +9,7 @@ from db.connection import get_db
 from db.model.goal import Goal, GoalUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
+from webhooks import service as webhooks
 from util.archive import ACTIVE, archive_goal, list_query, restore_group
 from util.time_util import utcnow
 from util.concurrency import after_update, etag, guarded_update
@@ -85,6 +86,9 @@ def update_goal(user_id, goal_id):
         cascade_achieved(user_id, goal_id, update["achieved"], update["last_modified_date"])
     if was_achieved is False:
         track("goal_achieved", {"goal_id": goal_id, "value_id": updated_goal["value_id"]}, user_id=user_id)
+        webhooks.emit(get_db(), user_id, "goal.achieved",                    # I-15.13: once per goal
+                      {"goal_id": goal_id, "value_id": updated_goal["value_id"], "title": updated_goal.get("title")},
+                      natural_key=goal_id)
 
     return Goal(**updated_goal).to_json(), 200, {"ETag": etag(updated_goal)}
 

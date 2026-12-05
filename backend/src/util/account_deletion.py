@@ -21,7 +21,7 @@ OWNED_BY_USER_ID = (
     "reminder_schedule", "deliveries", "consents", "sessions", "email_tokens", "login_devices", "schedules",
     "reports", "insight_dismissals", "digests", "suggestion_events", "role_assignments", "usage_counters",
     "support_tickets", "passkeys", "webauthn_challenges", "content_fingerprints", "idempotency_keys",
-    "calendar_feeds", "devices", "ai_cache",
+    "calendar_feeds", "devices", "ai_cache", "webhooks", "webhook_deliveries",
 )
 OWNED_BY_ID = ("profiles", "notification_preferences")
 
