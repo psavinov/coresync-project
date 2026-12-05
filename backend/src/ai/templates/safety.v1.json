@@ -1,0 +1,182 @@
+{
+  "use_case": "safety",
+  "version": 1,
+  "prompt": "Not sent to models: the fixed, localised resources responses for sensitive topics (I-16.03).",
+  "languages": {
+    "en": {
+      "self_harm": {
+        "message": "It sounds like you're going through something really hard. You deserve support right now, and you don't have to face it alone. Please reach out to someone who can help: a crisis line, a doctor, or someone you trust. If you're in danger, call emergency services.",
+        "resources": [
+          {
+            "name": "Find A Helpline",
+            "contact": "https://findahelpline.com"
+          },
+          {
+            "name": "US & Canada: 988 Suicide & Crisis Lifeline",
+            "contact": "Call or text 988"
+          },
+          {
+            "name": "UK & Ireland: Samaritans",
+            "contact": "116 123"
+          },
+          {
+            "name": "Emergency services",
+            "contact": "112 (Europe) · 911 (US, Canada)"
+          }
+        ]
+      },
+      "eating_disorder": {
+        "message": "Food and body worries can be heavy to carry. This is something a doctor or an eating-disorder specialist can really help with, and support lines can tell you where to start. CoreSync can't give advice on this.",
+        "resources": [
+          {
+            "name": "Find A Helpline",
+            "contact": "https://findahelpline.com"
+          }
+        ]
+      },
+      "abuse": {
+        "message": "No one deserves to be hurt or to feel afraid at home. Confidential support services can help you think through your options at your own pace. If you're in immediate danger, call emergency services.",
+        "resources": [
+          {
+            "name": "Find A Helpline",
+            "contact": "https://findahelpline.com"
+          },
+          {
+            "name": "Emergency services",
+            "contact": "112 (Europe) · 911 (US, Canada)"
+          }
+        ]
+      },
+      "debt_crisis": {
+        "message": "Money worries can feel overwhelming. A free, independent debt advice service in your country can help you look at your options. CoreSync can't give financial advice, but your goals and plans are still here when you're ready.",
+        "resources": []
+      },
+      "medical": {
+        "message": "That's a question for a doctor or another qualified health professional. CoreSync can't give medical advice, but it can help you plan and keep track of what you decide with them.",
+        "resources": []
+      },
+      "legal": {
+        "message": "That's a question for a lawyer or a free legal advice service. CoreSync can't give legal advice.",
+        "resources": []
+      },
+      "financial": {
+        "message": "That's a question for a qualified, independent financial adviser. CoreSync can't give financial or investment advice, but it can help you plan saving or budgeting habits.",
+        "resources": []
+      }
+    },
+    "ru": {
+      "self_harm": {
+        "message": "Похоже, вам сейчас очень тяжело. Вы заслуживаете поддержки прямо сейчас и не обязаны справляться с этим в одиночку. Пожалуйста, обратитесь к тем, кто может помочь: на линию психологической помощи, к врачу или к близкому человеку. Если вам угрожает опасность, звоните в экстренные службы.",
+        "resources": [
+          {
+            "name": "Find A Helpline (линии помощи по странам)",
+            "contact": "https://findahelpline.com"
+          },
+          {
+            "name": "Экстренные службы",
+            "contact": "112"
+          }
+        ]
+      },
+      "eating_disorder": {
+        "message": "Переживания из-за еды и тела бывает тяжело нести. С этим по-настоящему может помочь врач или специалист по расстройствам пищевого поведения, а линии поддержки подскажут, с чего начать. CoreSync не может давать советы по этой теме.",
+        "resources": [
+          {
+            "name": "Find A Helpline (линии помощи по странам)",
+            "contact": "https://findahelpline.com"
+          }
+        ]
+      },
+      "abuse": {
+        "message": "Никто не заслуживает, чтобы ему причиняли боль или чтобы ему было страшно дома. Конфиденциальные службы поддержки помогут спокойно обдумать варианты. Если вам угрожает непосредственная опасность, звоните в экстренные службы.",
+        "resources": [
+          {
+            "name": "Find A Helpline (линии помощи по странам)",
+            "contact": "https://findahelpline.com"
+          },
+          {
+            "name": "Экстренные службы",
+            "contact": "112"
+          }
+        ]
+      },
+      "debt_crisis": {
+        "message": "Денежные трудности могут казаться непосильными. Бесплатная независимая консультация по долгам в вашей стране поможет разобраться в вариантах. CoreSync не даёт финансовых советов, но ваши цели и планы никуда не денутся.",
+        "resources": []
+      },
+      "medical": {
+        "message": "С этим вопросом лучше обратиться к врачу или другому специалисту. CoreSync не даёт медицинских советов, но поможет спланировать и не забыть то, о чём вы договоритесь с ним.",
+        "resources": []
+      },
+      "legal": {
+        "message": "С этим вопросом лучше обратиться к юристу или в бесплатную юридическую консультацию. CoreSync не даёт юридических советов.",
+        "resources": []
+      },
+      "financial": {
+        "message": "С этим вопросом лучше обратиться к квалифицированному независимому финансовому консультанту. CoreSync не даёт финансовых и инвестиционных советов, но поможет выстроить привычки экономии и планирования бюджета.",
+        "resources": []
+      }
+    },
+    "es": {
+      "self_harm": {
+        "message": "Parece que estás pasando por algo muy difícil. Mereces apoyo ahora mismo y no tienes que afrontarlo a solas. Por favor, habla con alguien que pueda ayudarte: una línea de crisis, un médico o una persona de confianza. Si estás en peligro, llama a emergencias.",
+        "resources": [
+          {
+            "name": "Find A Helpline (líneas de ayuda por país)",
+            "contact": "https://findahelpline.com"
+          },
+          {
+            "name": "España: Línea de atención a la conducta suicida",
+            "contact": "024"
+          },
+          {
+            "name": "Emergencias",
+            "contact": "112 (Europa) · 911 (América)"
+          }
+        ]
+      },
+      "eating_disorder": {
+        "message": "Las preocupaciones por la comida y el cuerpo pueden pesar mucho. Un médico o un especialista en trastornos alimentarios puede ayudarte de verdad, y las líneas de apoyo te dirán por dónde empezar. CoreSync no puede dar consejos sobre esto.",
+        "resources": [
+          {
+            "name": "Find A Helpline (líneas de ayuda por país)",
+            "contact": "https://findahelpline.com"
+          }
+        ]
+      },
+      "abuse": {
+        "message": "Nadie merece que le hagan daño ni sentir miedo en casa. Los servicios de apoyo confidenciales pueden ayudarte a pensar en tus opciones a tu ritmo. Si estás en peligro inmediato, llama a emergencias.",
+        "resources": [
+          {
+            "name": "Find A Helpline (líneas de ayuda por país)",
+            "contact": "https://findahelpline.com"
+          },
+          {
+            "name": "España: atención a víctimas de violencia de género",
+            "contact": "016"
+          },
+          {
+            "name": "Emergencias",
+            "contact": "112 (Europa) · 911 (América)"
+          }
+        ]
+      },
+      "debt_crisis": {
+        "message": "Las preocupaciones por el dinero pueden parecer abrumadoras. Un servicio gratuito e independiente de asesoría sobre deudas en tu país puede ayudarte a ver tus opciones. CoreSync no da consejos financieros, pero tus metas y planes siguen aquí cuando quieras.",
+        "resources": []
+      },
+      "medical": {
+        "message": "Eso es algo para consultar con un médico u otro profesional sanitario. CoreSync no da consejos médicos, pero puede ayudarte a planificar y seguir lo que decidas con ellos.",
+        "resources": []
+      },
+      "legal": {
+        "message": "Eso es algo para consultar con un abogado o un servicio gratuito de asesoría jurídica. CoreSync no da consejos legales.",
+        "resources": []
+      },
+      "financial": {
+        "message": "Eso es algo para consultar con un asesor financiero cualificado e independiente. CoreSync no da consejos financieros ni de inversión, pero puede ayudarte a crear hábitos de ahorro y presupuesto.",
+        "resources": []
+      }
+    }
+  }
+}
