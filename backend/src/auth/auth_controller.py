@@ -5,6 +5,7 @@ import json
 import logging
 
 import requests as http_requests
+from api_docs import api_doc
 from flask import Blueprint, current_app, request
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
@@ -105,6 +106,9 @@ def bot_challenge():
 @bp.route("/auth/login", methods=["POST"])
 @rate_limit(10, 60, "login")
 @returns_json
+@api_doc(security=[{"basicAuth": []}],
+         description="Email and password as HTTP Basic credentials. Answers the session (access token + refresh "
+                     "cookie), or `{mfa_required, mfa_token}` when two-step verification is on.")
 def login():
     credentials = request.authorization
     if not credentials or not credentials.username or credentials.password is None:
@@ -142,6 +146,7 @@ def login():
 @bp.route("/auth/refresh", methods=["POST"])
 @rate_limit(30, 60, "refresh")
 @returns_json
+@api_doc(security=[{"refreshCookie": []}])
 def refresh():
     """Rotate the httpOnly refresh cookie and return a fresh access token."""
     try:
@@ -163,6 +168,7 @@ LOGOUT_HEADERS = {"Clear-Site-Data": '"cache", "storage"'}
 
 @bp.route("/auth/logout", methods=["POST"])
 @returns_json
+@api_doc(security=[{"refreshCookie": []}])
 def logout():
     """End this browser's session (cookie + its access tokens)."""
     try:
@@ -175,6 +181,7 @@ def logout():
 
 @bp.route("/auth/logout-all", methods=["POST"])
 @returns_json
+@api_doc(security=[{"refreshCookie": []}])
 def logout_all():
     """End every session of the user on every device."""
     try:

@@ -90,9 +90,10 @@ ENV_VARS = {
     "consent_versions": "CONSENT_VERSIONS",
     "metrics_enabled": "METRICS_ENABLED",     # I-12.13: GET /metrics (Prometheus)
     "metrics_token": "METRICS_TOKEN",         # bearer token for /metrics; required outside dev mode
+    "api_docs": "API_DOCS",                   # I-15.02: Redoc page + staff spec (dev/staging only); default = dev mode
 }
 BOOL_KEYS = {"dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure", "bounce_imap_ssl", "support_imap_ssl", "storage_create_bucket",
-             "events_in_api", "metrics_enabled"}
+             "events_in_api", "metrics_enabled", "api_docs"}
 SAMESITE_VALUES = {"Lax", "Strict", "None"}
 MIN_SECRET_KEY_LENGTH = 32
 # Values that were committed to the repository and must never be accepted again.
@@ -150,6 +151,7 @@ def load_config(environ=None, env_file=None):
 
     # Refresh cookie is Secure unless explicitly disabled; dev over plain http needs it off.
     config.setdefault("cookie_secure", not _parse_bool(config.get("dev_mode", False)))
+    config.setdefault("api_docs", _parse_bool(config.get("dev_mode", False)))
     for key in BOOL_KEYS:
         config[key] = _parse_bool(config.get(key, False))
     config["cookie_samesite"] = str(config.get("cookie_samesite") or "Lax").capitalize()

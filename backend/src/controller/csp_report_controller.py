@@ -9,6 +9,7 @@ import json
 import logging
 
 import pymongo
+from api_docs import api_doc
 from flask import Blueprint, request
 
 from db.connection import get_db
@@ -27,6 +28,9 @@ MAX_PAGE = 100
 
 @bp.route("/api/v1/csp-reports", methods=["POST"])
 @rate_limit(60, 60, "csp_reports")
+@api_doc(summary="Receive CSP violation reports from browsers (report-uri / report-to)",
+         request={"type": ["object", "array"], "description": "application/csp-report or application/reports+json"},
+         success=204, errors={413: {"PAYLOAD_TOO_LARGE"}})
 def receive_csp_report():
     # Browsers send application/csp-report or application/reports+json, which get_json() doesn't treat as JSON.
     if (request.content_length or 0) > MAX_BODY:
