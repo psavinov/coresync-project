@@ -1,0 +1,64 @@
+{
+  "use_case": "goal_sharpening",
+  "version": 1,
+  "prompt": "You are CoreSync's coaching assistant. Use ONLY the JSON context: the user's values (V*), goals (G*), actions (A*), check-in counts and report insight codes. Refer to items by their ref. Answer in the language given in `language`. Be short, warm and specific; never judge. No medical, financial, legal or crisis advice. Reply with one JSON object matching the schema, nothing else. Task: turn request.title (a goal for request.value_ref) into a measurable goal: min (the smallest version worth doing), mid (the realistic target), max (the stretch), each countable or checkable, plus up to 3 small starter actions with the level they serve. Prefer the catalogue ideas when they fit.",
+  "languages": {
+    "en": {
+      "levels_generic": {
+        "min": "{title}: once a week",
+        "mid": "{title}: three times a week",
+        "max": "{title}: most days"
+      },
+      "actions_generic": [
+        {
+          "summary": "First step: 15 minutes on “{title}”",
+          "target_level": "min"
+        },
+        {
+          "summary": "Weekly check: how did “{title}” go?",
+          "target_level": "mid"
+        }
+      ],
+      "note_catalogue": "Based on the idea “{template}” from our library. Edit anything to make it yours.",
+      "note_generic": "A starting point: adjust the numbers to what feels doable."
+    },
+    "ru": {
+      "levels_generic": {
+        "min": "{title}: раз в неделю",
+        "mid": "{title}: три раза в неделю",
+        "max": "{title}: почти каждый день"
+      },
+      "actions_generic": [
+        {
+          "summary": "Первый шаг: 15 минут на «{title}»",
+          "target_level": "min"
+        },
+        {
+          "summary": "Раз в неделю: как продвигается «{title}»?",
+          "target_level": "mid"
+        }
+      ],
+      "note_catalogue": "По мотивам идеи «{template}» из нашей библиотеки. Меняйте что угодно под себя.",
+      "note_generic": "Это отправная точка: подстройте цифры под свои силы."
+    },
+    "es": {
+      "levels_generic": {
+        "min": "{title}: una vez por semana",
+        "mid": "{title}: tres veces por semana",
+        "max": "{title}: casi todos los días"
+      },
+      "actions_generic": [
+        {
+          "summary": "Primer paso: 15 minutos para «{title}»",
+          "target_level": "min"
+        },
+        {
+          "summary": "Revisión semanal: ¿cómo va «{title}»?",
+          "target_level": "mid"
+        }
+      ],
+      "note_catalogue": "Basado en la idea «{template}» de nuestra biblioteca. Cambia lo que quieras.",
+      "note_generic": "Es un punto de partida: ajusta los números a lo que te parezca posible."
+    }
+  }
+}

@@ -1,0 +1,94 @@
+"""`generate()` (I-16.01): the one entry point coaching features call.
+
+    result = ai.service.generate(db, user, "report_explanation", {"value_id": vid}, language="ru")
+
+1. build the pseudonymised context (ai/context.py);
+2. return the cached result for the same input if there is one (24 h);
+3. ask the provider; validate against the use case's schema; on invalid output retry once with the errors, then
+   give up with `AIUnavailable` (callers fall back to catalogue suggestions);
+4. map aliases back to real ids (`value_ref` → `value_id`, lists of refs too), cache and return:
+
+    {"use_case", "provider", "template_version", "language", "label": "ai_suggestion", "cached": bool,
+     "output": {...validated...}}
+
+`label` is the transparency marker (plans/16 §16.2: always shown as an "AI suggestion" draft; nothing is created).
+"""
+import logging
+
+from ai import adapter, cache, context as ctx, schemas, templates
+from util.time_util import local_now, resolve_timezone, utcnow
+
+log = logging.getLogger(__name__)
+MAX_ATTEMPTS = 2
+LABEL = "ai_suggestion"
+
+
+class AIUnavailable(RuntimeError):
+    """No valid answer (provider down, timeout, invalid output twice). Fall back; never show raw output."""
+
+
+def _settings():
+    try:
+        from flask import current_app
+        return current_app.config
+    except RuntimeError:
+        return {}
+
+
+def _resolve(value, refs):
+    """Output with `<x>_ref` → `<x>_id` and `<x>_refs` → `<x>_ids` (unknown aliases → None / dropped)."""
+    if isinstance(value, dict):
+        out = {}
+        for k, v in value.items():
+            if k.endswith("_refs") and isinstance(v, list):
+                out[k[:-5] + "_ids"] = [refs[r] for r in v if r in refs]
+            elif k.endswith("_ref"):
+                out[k[:-4] + "_id"] = refs.get(v)
+            else:
+                out[k] = _resolve(v, refs)
+        return out
+    if isinstance(value, list):
+        return [_resolve(v, refs) for v in value]
+    return value
+
+
+def ask(provider, use_case, language, context_data, template):
+    """Provider call with schema validation and one retry. Returns the validated output; AIUnavailable otherwise."""
+    errors = ()
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        request = adapter.Request(use_case=use_case, language=language, context=context_data, template=template,
+                                  schema=schemas.json_schema(use_case), attempt=attempt, errors=tuple(errors))
+        try:
+            return schemas.validate(use_case, provider.generate(request))
+        except schemas.InvalidOutput as exc:
+            errors = exc.errors
+            log.warning("ai: %s output invalid (attempt %d, provider %s): %s", use_case, attempt, provider.name,
+                        exc.errors)
+        except adapter.ProviderUnavailable as exc:
+            raise AIUnavailable(str(exc)) from exc
+    raise AIUnavailable(f"{use_case}: no valid output after {MAX_ATTEMPTS} attempts")
+
+
+def generate(db, user, use_case, request=None, language="en", today=None, now=None, catalogue=None, provider=None):
+    if use_case not in schemas.SCHEMAS:
+        raise ValueError(f"Unknown AI use case: {use_case}")
+    settings = _settings()
+    language = templates.resolve_lang(language)
+    today = today or local_now(resolve_timezone(user)).date()
+    template = templates.load(use_case, (settings.get("ai_template_versions") or {}).get(use_case))
+    try:
+        provider = provider or adapter.get_provider(settings.get("ai_provider") or "rules")
+    except adapter.ProviderUnavailable as exc:
+        raise AIUnavailable(str(exc)) from exc
+    context = ctx.build(db, user, today, use_case, language, request=request, catalogue=catalogue)
+
+    cache_key = cache.key(user["_id"], use_case, language, provider.name, template.version, context.data)
+    hit = cache.get(db, cache_key, now)
+    if hit is not None:
+        return {**hit, "cached": True}
+
+    output = ask(provider, use_case, language, context.data, template)
+    result = {"use_case": use_case, "provider": provider.name, "template_version": template.version,
+              "language": language, "label": LABEL, "output": _resolve(output, context.refs)}
+    cache.put(db, cache_key, user["_id"], use_case, result, now or utcnow())
+    return {**result, "cached": False}

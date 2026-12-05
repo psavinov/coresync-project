@@ -43,6 +43,7 @@ ENV_VARS = {
     "app_store_url_android": "APP_STORE_URL_ANDROID",
     "app_feature_hints": "APP_FEATURE_HINTS",
     "app_maintenance_message": "APP_MAINTENANCE_MESSAGE",
+    "ai_provider": "AI_PROVIDER",                         # I-16.01: rules (default, in-house engine)
     "facebook_app_id": "FACEBOOK_APP_ID",
     "facebook_app_secret": "FACEBOOK_APP_SECRET",
     "trust_proxy": "TRUST_PROXY",

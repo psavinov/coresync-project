@@ -1,0 +1,58 @@
+{
+  "use_case": "report_explanation",
+  "version": 1,
+  "prompt": "You are CoreSync's coaching assistant. Use ONLY the JSON context: the user's values (V*), goals (G*), actions (A*), check-in counts and report insight codes. Refer to items by their ref. Answer in the language given in `language`. Be short, warm and specific; never judge. No medical, financial, legal or crisis advice. Reply with one JSON object matching the schema, nothing else. Task: explain why value request.value_ref has its status (values[].status) in plain language: importance_pct vs effort_pct, the last 4 weeks' check-ins (stats.month) and the insights that mention it or its goals. text: 2–3 sentences; facts: up to 4 short lines with the user's numbers.",
+  "languages": {
+    "en": {
+      "status_none": "“{value}” has no goals yet, so the report can’t measure your effort for it. One small goal is enough to start.",
+      "status_aligned": "“{value}” gets about as much of your effort ({effort}%) as its share of what matters to you ({importance}%). That is aligned.",
+      "status_needs_attention": "“{value}” is {importance}% of what matters to you but gets {effort}% of your effort, so it needs attention.",
+      "status_over_invested": "“{value}” gets {effort}% of your effort while its importance is {importance}%: more than its share, possibly at the cost of other values.",
+      "fact_importance": "Importance: weight {weight}, {importance}% of the total",
+      "fact_checkins": "Last 4 weeks: {done} of {expected} planned check-ins done",
+      "fact_no_checkins": "Last 4 weeks: nothing was scheduled",
+      "fact_goals": "Goals: {goals}",
+      "insight_GOALS_WITHOUT_TARGETS": "Some goals have no measurable levels yet",
+      "insight_GOALS_OVERDUE": "A goal is past its deadline",
+      "insight_GOALS_NO_ACTIONS": "A goal has no actions planned",
+      "insight_GOALS_STALE": "A goal has had no check-ins for 30 days",
+      "insight_GOALS_DUE_SOON": "A goal’s deadline is coming up",
+      "insight_VALUES_WITHOUT_GOALS": "This value has no goals",
+      "insight_FOCUS": "Your priorities are spread thin here"
+    },
+    "ru": {
+      "status_none": "У «{value}» пока нет целей, поэтому отчёт не может оценить ваши усилия. Для начала достаточно одной небольшой цели.",
+      "status_aligned": "«{value}» получает примерно столько ваших усилий ({effort}%), сколько весит среди важного для вас ({importance}%). Это баланс.",
+      "status_needs_attention": "«{value}» — это {importance}% важного для вас, но получает {effort}% усилий, поэтому требует внимания.",
+      "status_over_invested": "«{value}» получает {effort}% усилий при важности {importance}% — больше своей доли, возможно, за счёт других ценностей.",
+      "fact_importance": "Важность: вес {weight}, {importance}% от общего",
+      "fact_checkins": "За 4 недели: выполнено {done} из {expected} запланированных отметок",
+      "fact_no_checkins": "За 4 недели ничего не было запланировано",
+      "fact_goals": "Целей: {goals}",
+      "insight_GOALS_WITHOUT_TARGETS": "У некоторых целей нет измеримых уровней",
+      "insight_GOALS_OVERDUE": "У цели прошёл срок",
+      "insight_GOALS_NO_ACTIONS": "У цели нет запланированных действий",
+      "insight_GOALS_STALE": "По цели не было отметок 30 дней",
+      "insight_GOALS_DUE_SOON": "Скоро срок по цели",
+      "insight_VALUES_WITHOUT_GOALS": "У этой ценности нет целей",
+      "insight_FOCUS": "Здесь приоритеты слишком распылены"
+    },
+    "es": {
+      "status_none": "«{value}» aún no tiene metas, así que el informe no puede medir tu esfuerzo. Basta con una meta pequeña para empezar.",
+      "status_aligned": "«{value}» recibe más o menos tanto esfuerzo ({effort}%) como su peso en lo que te importa ({importance}%). Está equilibrado.",
+      "status_needs_attention": "«{value}» es el {importance}% de lo que te importa, pero recibe el {effort}% de tu esfuerzo, así que necesita atención.",
+      "status_over_invested": "«{value}» recibe el {effort}% de tu esfuerzo con una importancia del {importance}%: más de lo que le toca, quizá a costa de otros valores.",
+      "fact_importance": "Importancia: peso {weight}, {importance}% del total",
+      "fact_checkins": "Últimas 4 semanas: {done} de {expected} registros planificados hechos",
+      "fact_no_checkins": "Últimas 4 semanas: no había nada planificado",
+      "fact_goals": "Metas: {goals}",
+      "insight_GOALS_WITHOUT_TARGETS": "Algunas metas aún no tienen niveles medibles",
+      "insight_GOALS_OVERDUE": "Una meta ha pasado su fecha límite",
+      "insight_GOALS_NO_ACTIONS": "Una meta no tiene acciones planificadas",
+      "insight_GOALS_STALE": "Una meta lleva 30 días sin registros",
+      "insight_GOALS_DUE_SOON": "Se acerca la fecha límite de una meta",
+      "insight_VALUES_WITHOUT_GOALS": "Este valor no tiene metas",
+      "insight_FOCUS": "Aquí tus prioridades están muy repartidas"
+    }
+  }
+}

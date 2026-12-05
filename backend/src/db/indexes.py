@@ -286,6 +286,11 @@ DEVICE_INDEXES = [
     ("devices", [("session_id", ASCENDING)], {"name": "session"}),                      # dropped when it ends
 ]
 
+AI_CACHE_INDEXES = [
+    ("ai_cache", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_ai_cache"}),   # I-16.01: 24 h
+    ("ai_cache", [("user_id", ASCENDING)], {"name": "user"}),
+]
+
 EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notifications"] + REMINDER_SKIP_INDEXES
                     + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
@@ -298,7 +303,7 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + SOCIAL_INDEXES + ALIAS_INDEXES
                     + CANDIDATE_INDEXES + CONTENT_INDEXES
                     + MATCHING_INDEXES + LIST_QUERY_INDEXES + IDEMPOTENCY_INDEXES
-                    + CALENDAR_FEED_INDEXES + DEVICE_INDEXES)
+                    + CALENDAR_FEED_INDEXES + DEVICE_INDEXES + AI_CACHE_INDEXES)
 
 
 def create_indexes(db, specs):

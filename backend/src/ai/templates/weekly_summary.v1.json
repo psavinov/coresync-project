@@ -1,0 +1,49 @@
+{
+  "use_case": "weekly_summary",
+  "version": 1,
+  "prompt": "You are CoreSync's coaching assistant. Use ONLY the JSON context: the user's values (V*), goals (G*), actions (A*), check-in counts and report insight codes. Refer to items by their ref. Answer in the language given in `language`. Be short, warm and specific; never judge. No medical, financial, legal or crisis advice. Reply with one JSON object matching the schema, nothing else. Task: summarise the last 7 days (stats.week) in at most 3–4 sentences: went_well (one concrete win), slipped (the clearest miss, or null), suggestion (one small, doable change). List the values you mention in value_refs.",
+  "languages": {
+    "en": {
+      "went_well_win": "You achieved a goal: “{goal}”. That is worth celebrating.",
+      "went_well_value": "“{value}” went well: {done} of {expected} planned check-ins done.",
+      "went_well_none": "A quiet week, and that happens. A fresh one starts now.",
+      "nothing_planned": "Nothing was scheduled this week, so there is nothing to judge.",
+      "slipped_action": "“{action}” slipped: missed {missed} of {expected} times.",
+      "suggest_reschedule": "Try moving “{action}” to a time that suits you better, or make it smaller.",
+      "suggest_plan": "Plan one small action for “{value}” next week.",
+      "suggest_keep_going": "Keep the same rhythm next week; it is working.",
+      "suggest_GOALS_NO_ACTIONS": "Add one action to a goal that has none yet, so it can move.",
+      "suggest_GOALS_OVERDUE": "Look at your overdue goals: give them a new date or let one go.",
+      "suggest_GOALS_STALE": "Pick one goal you have not touched in a while and do one small step.",
+      "suggest_VALUES_WITHOUT_GOALS": "Give one value without goals a first, small goal."
+    },
+    "ru": {
+      "went_well_win": "Цель достигнута: «{goal}». Это стоит отметить.",
+      "went_well_value": "«{value}» — хорошая неделя: выполнено {done} из {expected} запланированных отметок.",
+      "went_well_none": "Неделя выдалась тихой, так бывает. Новая начинается сейчас.",
+      "nothing_planned": "На этой неделе ничего не было запланировано, так что и оценивать нечего.",
+      "slipped_action": "«{action}» не получилось: пропущено {missed} из {expected}.",
+      "suggest_reschedule": "Попробуйте перенести «{action}» на более удобное время или сделать шаг меньше.",
+      "suggest_plan": "Запланируйте одно небольшое действие для «{value}» на следующую неделю.",
+      "suggest_keep_going": "Сохраните тот же ритм на следующей неделе — он работает.",
+      "suggest_GOALS_NO_ACTIONS": "Добавьте одно действие к цели, у которой их пока нет, чтобы она сдвинулась.",
+      "suggest_GOALS_OVERDUE": "Посмотрите на просроченные цели: назначьте новую дату или отпустите одну из них.",
+      "suggest_GOALS_STALE": "Выберите цель, к которой давно не возвращались, и сделайте один маленький шаг.",
+      "suggest_VALUES_WITHOUT_GOALS": "Поставьте первую небольшую цель для ценности, у которой целей пока нет."
+    },
+    "es": {
+      "went_well_win": "Lograste una meta: «{goal}». Merece celebrarse.",
+      "went_well_value": "«{value}» fue bien: {done} de {expected} registros planificados hechos.",
+      "went_well_none": "Una semana tranquila, y pasa. Ahora empieza una nueva.",
+      "nothing_planned": "No había nada planificado esta semana, así que no hay nada que valorar.",
+      "slipped_action": "«{action}» se quedó atrás: faltaron {missed} de {expected} veces.",
+      "suggest_reschedule": "Prueba a mover «{action}» a un momento que te venga mejor, o hazla más pequeña.",
+      "suggest_plan": "Planifica una acción pequeña para «{value}» la próxima semana.",
+      "suggest_keep_going": "Mantén el mismo ritmo la próxima semana: está funcionando.",
+      "suggest_GOALS_NO_ACTIONS": "Añade una acción a una meta que aún no tiene ninguna, para que avance.",
+      "suggest_GOALS_OVERDUE": "Revisa tus metas vencidas: dales una fecha nueva o suelta alguna.",
+      "suggest_GOALS_STALE": "Elige una meta que no tocas desde hace tiempo y da un paso pequeño.",
+      "suggest_VALUES_WITHOUT_GOALS": "Dale una primera meta pequeña a un valor que aún no tiene ninguna."
+    }
+  }
+}
