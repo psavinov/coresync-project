@@ -264,5 +264,56 @@
     "revoke_title": "Turn off the calendar link?",
     "revoke_confirm": "Calendars subscribed to it stop showing your actions.",
     "failed": "We couldn't update the calendar link."
+  },
+  "import": {
+    "title": "Import goals and habits",
+    "info": "Bring values, goals and habits from a CSV or JSON file (up to 1 MB, 500 rows), for example from Loop Habit Tracker. You'll see what would be added before anything is saved; items you already have are skipped.",
+    "templates": "Templates:",
+    "choose": "Choose a file",
+    "working": "Reading the file…",
+    "too_large": "This file is larger than 1 MB.",
+    "failed": "We couldn't read this file. Check it against a template and try again.",
+    "summary": "New values: {{values}} · new goals: {{goals}} · new actions: {{actions}} · already there: {{existing}}",
+    "invalid_one": "{{count}} row has a problem and will be skipped.",
+    "invalid_other": "{{count}} rows have problems and will be skipped.",
+    "table_caption": "What each row of the file would do",
+    "col": {
+      "row": "Row",
+      "item": "Value › goal › action",
+      "status": "Result"
+    },
+    "status": {
+      "new": "Will be added",
+      "existing": "Already there",
+      "invalid": "Skipped"
+    },
+    "confirm_one": "Import {{count}} item",
+    "confirm_other": "Import {{count}} items",
+    "cancel": "Cancel",
+    "done": "Imported. New values: {{values}} · new goals: {{goals}} · new actions: {{actions}}.",
+    "field": {
+      "value": "value",
+      "value_weight": "value weight",
+      "goal": "goal",
+      "goal_weight": "goal weight",
+      "min": "minimum",
+      "mid": "target",
+      "max": "stretch",
+      "deadline": "deadline",
+      "action": "action",
+      "repeat": "repeat",
+      "level": "level"
+    },
+    "error": {
+      "required": "The {{field}} is missing.",
+      "too_long": "The {{field}} is too long.",
+      "invalid_text": "The {{field}} contains characters we can't save.",
+      "bad_weight": "The {{field}} must be a whole number from 1 to 5.",
+      "bad_date": "The {{field}} must be a date like 2027-06-30.",
+      "bad_repeat": "Repeat must be daily, weekly, bi-weekly, monthly, yearly or empty.",
+      "bad_level": "Level must be min, mid or max.",
+      "action_without_goal": "An action needs a goal on the same row.",
+      "values_limit": "Your plan's limit on values is reached."
+    }
   }
 }

@@ -1,0 +1,23 @@
+{
+  "values": [
+    {
+      "title": "Health",
+      "weight": 5,
+      "goals": [
+        {
+          "title": "Run a 10 km race",
+          "weight": 4,
+          "min": "Run 5 km without stopping",
+          "mid": "Run 10 km",
+          "max": "Run 10 km under an hour",
+          "deadline": "2027-06-30",
+          "actions": [
+            {"summary": "Run three times a week", "repeat": "weekly", "level": "mid"},
+            {"summary": "Buy running shoes", "level": "min"}
+          ]
+        }
+      ]
+    },
+    {"title": "Learning", "weight": 3}
+  ]
+}

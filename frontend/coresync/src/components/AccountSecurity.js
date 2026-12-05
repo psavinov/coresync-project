@@ -15,6 +15,7 @@ import useReauth from './reauth/useReauth';
 import TwoStepVerification from './TwoStepVerification';
 import Passkeys from './Passkeys';
 import CalendarFeed from './CalendarFeed';
+import ImportData from './ImportData';
 
 /** Settings › Security: change password (I-05.07) and active sessions (I-05.08). */
 
@@ -270,6 +271,7 @@ export default function AccountSecurity() {
       <SessionsList />
       <CalendarFeed />
       <ExportData />
+      <ImportData />
       <DeleteAccount />
     </div>
   );

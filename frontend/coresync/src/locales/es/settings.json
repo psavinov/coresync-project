@@ -264,5 +264,56 @@
     "revoke_title": "¿Desactivar el enlace de calendario?",
     "revoke_confirm": "Los calendarios suscritos dejarán de mostrar tus acciones.",
     "failed": "No pudimos actualizar el enlace de calendario."
+  },
+  "import": {
+    "title": "Importar metas y hábitos",
+    "info": "Trae valores, metas y hábitos desde un archivo CSV o JSON (hasta 1 MB, 500 filas), por ejemplo de Loop Habit Tracker. Verás qué se añadiría antes de guardar nada; lo que ya tienes se omite.",
+    "templates": "Plantillas:",
+    "choose": "Elige un archivo",
+    "working": "Leyendo el archivo…",
+    "too_large": "El archivo supera 1 MB.",
+    "failed": "No pudimos leer este archivo. Compáralo con una plantilla e inténtalo de nuevo.",
+    "summary": "Valores nuevos: {{values}} · metas nuevas: {{goals}} · acciones nuevas: {{actions}} · ya existentes: {{existing}}",
+    "invalid_one": "{{count}} fila tiene un problema y se omitirá.",
+    "invalid_other": "{{count}} filas tienen problemas y se omitirán.",
+    "table_caption": "Qué haría cada fila del archivo",
+    "col": {
+      "row": "Fila",
+      "item": "Valor › meta › acción",
+      "status": "Resultado"
+    },
+    "status": {
+      "new": "Se añadirá",
+      "existing": "Ya existe",
+      "invalid": "Se omite"
+    },
+    "confirm_one": "Importar {{count}} elemento",
+    "confirm_other": "Importar {{count}} elementos",
+    "cancel": "Cancelar",
+    "done": "Importado. Valores nuevos: {{values}} · metas nuevas: {{goals}} · acciones nuevas: {{actions}}.",
+    "field": {
+      "value": "valor",
+      "value_weight": "peso del valor",
+      "goal": "meta",
+      "goal_weight": "peso de la meta",
+      "min": "mínimo",
+      "mid": "objetivo",
+      "max": "máximo",
+      "deadline": "fecha límite",
+      "action": "acción",
+      "repeat": "repetición",
+      "level": "nivel"
+    },
+    "error": {
+      "required": "Falta el campo «{{field}}».",
+      "too_long": "El campo «{{field}}» es demasiado largo.",
+      "invalid_text": "El campo «{{field}}» tiene caracteres que no podemos guardar.",
+      "bad_weight": "El campo «{{field}}» debe ser un número entero del 1 al 5.",
+      "bad_date": "El campo «{{field}}» debe ser una fecha como 2027-06-30.",
+      "bad_repeat": "Repetición: daily, weekly, bi-weekly, monthly, yearly o vacío.",
+      "bad_level": "Nivel: min, mid o max.",
+      "action_without_goal": "Una acción necesita una meta en la misma fila.",
+      "values_limit": "Has llegado al límite de valores de tu plan."
+    }
   }
 }

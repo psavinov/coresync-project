@@ -1,0 +1,5 @@
+value,value_weight,goal,goal_weight,min,mid,max,deadline,action,repeat,level
+Health,5,Run a 10 km race,4,Run 5 km without stopping,Run 10 km,Run 10 km under an hour,2027-06-30,Run three times a week,weekly,mid
+Health,5,Run a 10 km race,4,,,,,Buy running shoes,,min
+Family,4,Weekly family dinner,3,Once a month,Every other week,Every week,,Plan the menu,weekly,mid
+Learning,3,,,,,,,,,
