@@ -243,5 +243,26 @@
     "error_type": "Usa una foto JPEG, PNG o WebP.",
     "error_size": "Esa foto pesa más de 2 MB.",
     "error_retry": "La subida no terminó. Inténtalo de nuevo."
+  },
+  "calendar_feed": {
+    "title": "Suscripción de calendario",
+    "info": "Ve tus acciones en Apple, Google u Outlook Calendar. Añade este enlace privado como suscripción de calendario: es de solo lectura y se actualiza solo.",
+    "create": "Obtener enlace",
+    "url_label": "Tu enlace privado de calendario",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "open": "Abrir en la app de calendario",
+    "private": "Cualquiera con este enlace puede ver tus acciones. No lo compartas.",
+    "last_fetched": "Última lectura de un calendario: {{date}}",
+    "never_fetched": "Ningún calendario lo ha leído todavía",
+    "status": "{{privacy}} · {{fetched}}",
+    "regenerate": "Nuevo enlace",
+    "regenerate_title": "¿Crear un enlace nuevo?",
+    "regenerate_confirm": "El enlace actual dejará de funcionar. Los calendarios suscritos necesitarán el nuevo.",
+    "regenerated": "Nuevo enlace de calendario creado.",
+    "revoke": "Desactivar",
+    "revoke_title": "¿Desactivar el enlace de calendario?",
+    "revoke_confirm": "Los calendarios suscritos dejarán de mostrar tus acciones.",
+    "failed": "No pudimos actualizar el enlace de calendario."
   }
 }

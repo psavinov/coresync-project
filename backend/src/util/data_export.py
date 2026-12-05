@@ -27,7 +27,7 @@ FORMAT_VERSION = 1
 # Too big to build in a request: hand it to support (and, later, a background job) instead of timing out.
 MAX_DOCUMENTS = 200_000
 SECRET_FIELDS = {"password", "token", "current_hash", "previous_hash", "secret", "challenge"}   # + MFA secret: see _clean
-SECRET_IDS = {"email_tokens", "login_devices"}   # their `_id` is a hash of the secret itself
+SECRET_IDS = {"email_tokens", "login_devices", "calendar_feeds"}   # their `_id` is a hash of the secret itself
 
 README = """CoreSync data export (format {version}), created {created} UTC for account {user_id}.
 

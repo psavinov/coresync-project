@@ -14,6 +14,7 @@ import { formatDisplayDate } from '../util/dates';
 import useReauth from './reauth/useReauth';
 import TwoStepVerification from './TwoStepVerification';
 import Passkeys from './Passkeys';
+import CalendarFeed from './CalendarFeed';
 
 /** Settings › Security: change password (I-05.07) and active sessions (I-05.08). */
 
@@ -267,6 +268,7 @@ export default function AccountSecurity() {
       <TwoStepVerification />
       <Passkeys />
       <SessionsList />
+      <CalendarFeed />
       <ExportData />
       <DeleteAccount />
     </div>

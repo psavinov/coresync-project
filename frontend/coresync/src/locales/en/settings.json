@@ -243,5 +243,26 @@
     "error_type": "Use a JPEG, PNG or WebP picture.",
     "error_size": "That picture is larger than 2 MB.",
     "error_retry": "The upload didn't finish. Try again."
+  },
+  "calendar_feed": {
+    "title": "Calendar subscription",
+    "info": "See your actions in Apple, Google or Outlook Calendar. Add this private link as a calendar subscription; it's read-only and updates on its own.",
+    "create": "Get calendar link",
+    "url_label": "Your private calendar link",
+    "copy": "Copy",
+    "copied": "Copied",
+    "open": "Open in calendar app",
+    "private": "Anyone with this link can see your actions. Don't share it.",
+    "last_fetched": "Last read by a calendar: {{date}}",
+    "never_fetched": "No calendar has read it yet",
+    "status": "{{privacy}} · {{fetched}}",
+    "regenerate": "New link",
+    "regenerate_title": "Make a new link?",
+    "regenerate_confirm": "The current link stops working. Calendars subscribed to it need the new one.",
+    "regenerated": "New calendar link created.",
+    "revoke": "Turn off",
+    "revoke_title": "Turn off the calendar link?",
+    "revoke_confirm": "Calendars subscribed to it stop showing your actions.",
+    "failed": "We couldn't update the calendar link."
   }
 }
