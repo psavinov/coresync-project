@@ -4,7 +4,6 @@ from util import reminder_skips
 import json
 
 from flask import Blueprint, g
-from pymongo import ReturnDocument
 
 from db.connection import get_db
 from db.model.goal import Goal, GoalUpdate
@@ -12,6 +11,7 @@ from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.archive import ACTIVE, archive_goal, list_query, restore_group
 from util.time_util import utcnow
+from util.concurrency import after_update, etag, guarded_update
 from util.change_log import record_changes, record_lifecycle
 from suggestions.links import template_problem
 from util.pagination import everything, legacy_request, paginate, wants_all
@@ -75,19 +75,18 @@ def update_goal(user_id, goal_id):
     if update.get("achieved") is True:
         before = get_db().goals.find_one({"_id": goal_id, "user_id": user_id}, {"achieved": 1})
         was_achieved = bool(before and before.get("achieved"))
-    before = get_db().goals.find_one_and_update(
-        {"_id": goal_id, "user_id": user_id}, {"$set": update}, return_document=ReturnDocument.BEFORE)
-    if before is None:
-        return not_found("Goal")
+    before, problem = guarded_update(get_db().goals, {"_id": goal_id, "user_id": user_id}, update, "Goal")
+    if problem:                                                          # 404, or 412 on If-Match (I-15.06)
+        return problem
     record_changes(get_db(), user_id, "goal", goal_id, before, update)   # I-02.23
-    updated_goal = {**before, **update}
+    updated_goal = after_update(before, update)
 
     if update_children and "achieved" in update:
         cascade_achieved(user_id, goal_id, update["achieved"], update["last_modified_date"])
     if was_achieved is False:
         track("goal_achieved", {"goal_id": goal_id, "value_id": updated_goal["value_id"]}, user_id=user_id)
 
-    return Goal(**updated_goal).to_json()
+    return Goal(**updated_goal).to_json(), 200, {"ETag": etag(updated_goal)}
 
 
 def cascade_achieved(user_id, goal_id, achieved, modified):
@@ -102,7 +101,7 @@ def cascade_achieved(user_id, goal_id, achieved, modified):
         if frontier:
             get_db().goals.update_many(
                 {"_id": {"$in": frontier}, "user_id": user_id},
-                {"$set": {"achieved": achieved, "last_modified_date": modified}})
+                {"$set": {"achieved": achieved, "last_modified_date": modified}, "$inc": {"version": 1}})   # I-15.06
 
 
 @bp.route("/users/<user_id>/goals/<goal_id>", methods=["DELETE"])

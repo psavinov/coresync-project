@@ -8,15 +8,20 @@ vi.mock('../../util/api/value.api');
 vi.mock('../../util/api/goal.api');
 vi.mock('../../util/api/action.api');
 
+const confirmMock = vi.fn();
+vi.mock('../../components/feedback/FeedbackProvider', () => ({ useConfirm: () => confirmMock }));
+
 const setup = () => renderHook(() => useCanvas(), { wrapper: ({ children }) => <CanvasProvider>{children}</CanvasProvider> });
 
 /** An API mock that answers later, so the test can look at the optimistic state first. */
 function deferred(api, name) {
   const calls = [];
   api[name].mockImplementation((...args) => { calls.push(args); });
+  const callbacks = (args) => args.filter((a) => typeof a === 'function').slice(-2);   // [ok, fail]; options may follow
   return {
-    ok: (response) => act(() => calls.shift().at(-2)(response)),
-    fail: (error = { message: 'offline' }) => act(() => calls.shift().at(-1)(error)),
+    calls,
+    ok: (response) => act(() => callbacks(calls.shift())[0](response)),
+    fail: (error = { message: 'offline' }) => act(() => callbacks(calls.shift())[1](error)),
   };
 }
 
@@ -95,5 +100,47 @@ describe('optimistic changes with rollback on network failure (I-04.16)', () => 
     expect(result.current.goals[0]).toEqual({ _id: 'g1', value_id: 'v1', title: 'Dinner', achieved: true });
     goals.fail();
     expect(result.current.goals[0].achieved).toBeUndefined();
+  });
+});
+
+describe('If-Match on updates (I-15.06)', () => {
+  test('updates send the loaded version; a 412 rolls back and offers to reload', async () => {
+    const { result } = load();
+    const api = deferred(goalApi, 'updateGoalAPICall');
+    act(() => result.current.updateGoal('u1', 'g1', { title: 'Lunch' }, 't', vi.fn(), vi.fn()));
+    expect(api.calls[0].at(-1)).toEqual({ ifMatch: '"0"' });              // loaded without a version = 0
+    api.ok({ _id: 'g1', value_id: 'v1', title: 'Lunch', version: 1 });
+
+    confirmMock.mockResolvedValue(true);
+    const err = vi.fn();
+    act(() => result.current.updateGoal('u1', 'g1', { title: 'Brunch' }, 't', vi.fn(), err));
+    expect(api.calls[0].at(-1)).toEqual({ ifMatch: '"1"' });
+    goalApi.getGoalsAPICall.mockClear();
+    const conflict = { status: 412, code: 'PRECONDITION_FAILED', message: 'changed' };
+    api.fail(conflict);
+    expect(result.current.goals[0].title).toBe('Lunch');
+    expect(err).toHaveBeenCalledWith(conflict);
+    await vi.waitFor(() => expect(goalApi.getGoalsAPICall).toHaveBeenCalled());
+    expect(confirmMock).toHaveBeenCalledWith(expect.objectContaining({ confirmLabel: expect.any(String) }));
+  });
+
+  test('a second edit while the first is in flight goes without If-Match (no false conflict)', () => {
+    const { result } = load();
+    const api = deferred(valueApi, 'updateValueAPICall');
+    act(() => result.current.updateValue('u1', 'v1', { weight: 5 }, 't', vi.fn(), vi.fn()));
+    act(() => result.current.updateValue('u1', 'v1', { weight: 6 }, 't', vi.fn(), vi.fn()));
+    expect(api.calls.map((c) => c.at(-1))).toEqual([{ ifMatch: '"0"' }, { ifMatch: undefined }]);
+    api.ok({ _id: 'v1', title: 'Family', weight: 5, position: 0, version: 1 });
+    api.ok({ _id: 'v1', title: 'Family', weight: 6, position: 0, version: 2 });
+    act(() => result.current.updateValue('u1', 'v1', { weight: 7 }, 't', vi.fn(), vi.fn()));
+    expect(api.calls[0].at(-1)).toEqual({ ifMatch: '"2"' });
+  });
+
+  test('other failures do not ask to reload', () => {
+    const { result } = load();
+    const api = deferred(actionApi, 'updateActionAPICall');
+    act(() => result.current.updateAction('u1', 'a1', { summary: 'Text' }, 't', vi.fn(), vi.fn()));
+    api.fail();
+    expect(confirmMock).not.toHaveBeenCalled();
   });
 });

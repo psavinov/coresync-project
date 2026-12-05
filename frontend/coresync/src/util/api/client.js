@@ -92,6 +92,9 @@ async function parseBody(response) {
   }
 }
 
+/** I-15.06: the ETag of a value/goal/action as loaded (`"<version>"`; items stored before versions count as 0). */
+export const versionTag = (item) => `"${Number(item?.version) || 0}"`;
+
 /** I-15.05: a fresh `Idempotency-Key` (the server ignores it on endpoints that don't take one). */
 export function newIdempotencyKey() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
@@ -106,11 +109,13 @@ const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
  * first attempt did reach the server, the retry gets the stored response instead of making a duplicate. Never set it
  * on other calls: replaying e.g. a refresh would trip refresh-token reuse detection.
  *
+ * `ifMatch` (I-15.06): the item's ETag (`versionTag(item)`) for an update; another device's newer edit answers 412.
+ *
  * `etag` (I-06.17/22): a conditional GET for polling. Sends `If-None-Match` and resolves to
  * `{ notModified: true, etag }` on 304, else `{ notModified: false, etag, data }`.
  */
 export async function request(method, path, {
-  token, body, authorization, blob = false, etag, legacy = false, idempotent = false, idempotencyKey,
+  token, body, authorization, blob = false, etag, legacy = false, idempotent = false, idempotencyKey, ifMatch,
 } = {}) {
   const conditional = etag !== undefined;
   const headers = { Accept: 'application/json', 'X-CoreSync-Client': 'web' };
@@ -121,6 +126,7 @@ export async function request(method, path, {
   if (authorization) headers.Authorization = authorization;
   else if (token) headers.Authorization = `Bearer ${token}`;
   if (conditional && etag) headers['If-None-Match'] = etag;
+  if (ifMatch) headers['If-Match'] = ifMatch;   // I-15.06: 412 PRECONDITION_FAILED if the item changed meanwhile
   const retryable = (idempotent || Boolean(idempotencyKey)) && String(method).toUpperCase() === 'POST';
   if (retryable) headers['Idempotency-Key'] = idempotencyKey || newIdempotencyKey();
 

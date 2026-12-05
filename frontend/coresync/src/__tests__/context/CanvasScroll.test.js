@@ -50,7 +50,8 @@ describe.each(ENTITIES)('CanvasContext %s CRUD', (entity, plural, api, key, fns)
     const { result } = setup();
     act(() => result.current[`get${plural}`]('u1', 'tok', vi.fn(), vi.fn()));
     act(() => result.current[`update${Single}`]('u1', '1', { weight: 9 }, 'tok', vi.fn(), vi.fn()));
-    expect(api[fns.update]).toHaveBeenCalledWith('u1', '1', 'tok', { weight: 9 }, expect.any(Function), expect.any(Function));
+    expect(api[fns.update]).toHaveBeenCalledWith('u1', '1', 'tok', { weight: 9 }, expect.any(Function), expect.any(Function),
+      { ifMatch: '"0"' });   // I-15.06
     expect(result.current[key].find((i) => i._id === '1').weight).toBe(9);
   });
 
@@ -65,7 +66,7 @@ describe.each(ENTITIES)('CanvasContext %s CRUD', (entity, plural, api, key, fns)
 
   test('errors are forwarded and state is untouched', () => {
     for (const fn of Object.values(fns)) {
-      api[fn].mockImplementation((...args) => args[args.length - 1]({ message: 'boom' }));
+      api[fn].mockImplementation((...args) => args.filter((a) => typeof a === 'function').at(-1)({ message: 'boom' }));
     }
     const { result } = setup();
     const err = vi.fn();

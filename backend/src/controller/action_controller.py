@@ -14,6 +14,7 @@ from db.model.notification import Notification, NotificationUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.archive import ACTIVE, list_query, restore_group
+from util.concurrency import after_update, etag, guarded_update
 from util.change_log import record_changes, record_lifecycle
 from rbac.decorators import require_enabled
 from suggestions.links import template_problem
@@ -148,15 +149,14 @@ def update_action(user_id, action_id):
         return not_found("Action")
     Action(**{**existing, **update})  # BE-13: the resulting schedule must be valid as a whole
 
-    before = get_db().actions.find_one_and_update(
-        {"_id": action_id, "user_id": user_id}, {"$set": update}, return_document=ReturnDocument.BEFORE)
-    if before is None:
-        return not_found("Action")
+    before, problem = guarded_update(get_db().actions, {"_id": action_id, "user_id": user_id}, update, "Action")
+    if problem:                                                              # 404, or 412 on If-Match (I-15.06)
+        return problem
     record_changes(get_db(), user_id, "action", action_id, before, update)   # I-02.23
-    updated_action = {**before, **update}
+    updated_action = after_update(before, update)
     reminder_schedule.sync_action(get_db(), updated_action, reminder_schedule.user_timezone(g.current_user))
 
-    return Action(**updated_action).to_json()
+    return Action(**updated_action).to_json(), 200, {"ETag": etag(updated_action)}
 
 
 @bp.route("/users/<user_id>/actions/<action_id>", methods=["DELETE"])

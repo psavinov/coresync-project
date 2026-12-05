@@ -4,8 +4,9 @@ export function addGoalAPICall(userId, goalData, token, successCallback, errorCa
   return withCallbacks(request('POST', `/users/${userId}/goals`, { token, body: goalData, idempotent: true }), successCallback, errorCallback);
 }
 
-export function updateGoalAPICall(userId, goalId, token, goalUpdate, successCallback, errorCallback) {
-  return withCallbacks(request('PATCH', `/users/${userId}/goals/${goalId}`, { token, body: goalUpdate }), successCallback, errorCallback);
+/** `ifMatch`: the loaded item's `versionTag` (I-15.06); omit for last-write-wins. */
+export function updateGoalAPICall(userId, goalId, token, goalUpdate, successCallback, errorCallback, { ifMatch } = {}) {
+  return withCallbacks(request('PATCH', `/users/${userId}/goals/${goalId}`, { token, body: goalUpdate, ifMatch }), successCallback, errorCallback);
 }
 
 export function deleteGoalAPICall(userId, goalId, token, successCallback, errorCallback) {

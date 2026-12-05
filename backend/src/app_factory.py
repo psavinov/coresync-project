@@ -69,8 +69,8 @@ def create_app(config_overrides=None, service="api"):
 
     CORS(app, origins=app.config.get("cors_origins", "*"), supports_credentials=True,
          allow_headers=["Authorization", "Content-Type", "X-Timezone", "X-CoreSync-Client", "X-Request-ID",
-                        "Idempotency-Key"],
-         expose_headers=["Retry-After", "X-Request-ID", "Idempotent-Replayed"])
+                        "Idempotency-Key", "If-Match"],
+         expose_headers=["Retry-After", "X-Request-ID", "Idempotent-Replayed", "ETag"])
     configure_logging(app.config.get("log_format") or ("text" if app.config.get("dev_mode") else "json"))
     init_request_logging(app)
     init_security_headers(app)

@@ -5,7 +5,6 @@ import json
 import re
 
 from flask import Blueprint, g
-from pymongo import ReturnDocument
 
 from db.connection import get_db
 from db.model.value import Value, ValueUpdate
@@ -13,6 +12,7 @@ from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.archive import ACTIVE, archive_value, list_query, restore_group
 from util.change_log import record_changes, record_lifecycle
+from util.concurrency import after_update, etag, guarded_update
 from jobs.suggestions import request_value_mapping
 from rbac.decorators import check_limit
 from suggestions.links import template_problem
@@ -105,16 +105,15 @@ def update_value(user_id, value_id):
         return problem
     if "title" in update and title_taken(user_id, update["title"], exclude_id=value_id):
         return error(400, DUPLICATE_TITLE, code="DUPLICATE_TITLE")
-    before = get_db().values.find_one_and_update(
-        {"_id": value_id, "user_id": user_id}, {"$set": update}, return_document=ReturnDocument.BEFORE)
-    if before is None:
-        return not_found("Value")
+    before, problem = guarded_update(get_db().values, {"_id": value_id, "user_id": user_id}, update, "Value")
+    if problem:                                                           # 404, or 412 on If-Match (I-15.06)
+        return problem
     record_changes(get_db(), user_id, "value", value_id, before, update)   # I-02.23
-    updated_value = {**before, **update}
+    updated_value = after_update(before, update)
     if "title" in update and not updated_value.get("template_key"):
         request_value_mapping(user_id, value_id)                          # I-03.18
 
-    return Value(**updated_value).to_json()
+    return Value(**updated_value).to_json(), 200, {"ETag": etag(updated_value)}
 
 
 @bp.route("/users/<user_id>/values/<value_id>", methods=["DELETE"])

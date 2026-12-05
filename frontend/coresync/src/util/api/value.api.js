@@ -4,8 +4,9 @@ export function addValueAPICall(userId, valueData, token, successCallback, error
   return withCallbacks(request('POST', `/users/${userId}/values`, { token, body: valueData, idempotent: true }), successCallback, errorCallback);
 }
 
-export function updateValueAPICall(userId, valueId, token, valueUpdate, successCallback, errorCallback) {
-  return withCallbacks(request('PATCH', `/users/${userId}/values/${valueId}`, { token, body: valueUpdate }), successCallback, errorCallback);
+/** `ifMatch`: the loaded item's `versionTag` (I-15.06); omit for last-write-wins. */
+export function updateValueAPICall(userId, valueId, token, valueUpdate, successCallback, errorCallback, { ifMatch } = {}) {
+  return withCallbacks(request('PATCH', `/users/${userId}/values/${valueId}`, { token, body: valueUpdate, ifMatch }), successCallback, errorCallback);
 }
 
 export function deleteValueAPICall(userId, valueId, token, successCallback, errorCallback) {

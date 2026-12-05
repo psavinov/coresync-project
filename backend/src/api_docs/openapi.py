@@ -52,12 +52,18 @@ CALL_ERRORS = {
     "require_enabled": {403: {"FEATURE_NOT_AVAILABLE"}},
     "recent_auth_error": {401: {"REAUTH_REQUIRED"}},
     "json_body": {400: {"BAD_REQUEST"}},
+    "guarded_update": {404: {"NOT_FOUND"}, 412: {"PRECONDITION_FAILED"}},
     "create_body": {400: {"BAD_REQUEST"}},
 }
 IDEMPOTENCY_PARAM = {
     "name": IDEMPOTENCY_HEADER, "in": "header", "required": False, "schema": {"type": "string", "maxLength": 255},
     "description": "Unique per create; resend the same key on retry to get the original response back "
                    "(`Idempotent-Replayed: true`), kept 24 h (I-15.05, docs/api/idempotency.md).",
+}
+IF_MATCH_PARAM = {
+    "name": "If-Match", "in": "header", "required": False, "schema": {"type": "string", "examples": ['"3"']},
+    "description": "The item's ETag (`\"<version>\"`) as loaded; a newer version answers 412 PRECONDITION_FAILED "
+                   "and writes nothing (I-15.06, docs/api/concurrency.md).",
 }
 IDEMPOTENCY_ERRORS = {400: {"IDEMPOTENCY_KEY_INVALID"}, 409: {"IDEMPOTENCY_IN_PROGRESS"},
                       422: {"IDEMPOTENCY_KEY_REUSED"}}
@@ -303,6 +309,8 @@ class _Builder:
         op["responses"] = responses
         if is_idempotent(view):
             op.setdefault("parameters", []).append(IDEMPOTENCY_PARAM)
+        if "guarded_update" in facts.calls:
+            op.setdefault("parameters", []).append(IF_MATCH_PARAM)
         op["x-error-codes"] = {str(s): sorted(c) for s, c in sorted(errors.items())}
         return op
 

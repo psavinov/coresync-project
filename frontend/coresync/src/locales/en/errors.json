@@ -128,5 +128,11 @@
       "social_match_pages_per_day": "Suggestion pages per day"
     },
     "generic_feature": "This feature"
+  },
+  "PRECONDITION_FAILED": "This item was changed on another device. Reload to see the latest version.",
+  "conflict": {
+    "title": "Changed on another device",
+    "message": "Someone saved this item elsewhere after you opened it, so your change wasn't saved. Reload to get the latest version, then make your change again.",
+    "reload": "Reload"
   }
 }

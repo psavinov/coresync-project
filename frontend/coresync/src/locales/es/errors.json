@@ -128,5 +128,11 @@
       "social_match_pages_per_day": "Páginas de sugerencias al día"
     },
     "generic_feature": "Esta función"
+  },
+  "PRECONDITION_FAILED": "Este elemento se cambió en otro dispositivo. Recarga para ver la versión más reciente.",
+  "conflict": {
+    "title": "Cambiado en otro dispositivo",
+    "message": "Alguien guardó este elemento en otro lugar después de que lo abrieras, así que tu cambio no se guardó. Recarga para obtener la versión más reciente y vuelve a hacer el cambio.",
+    "reload": "Recargar"
   }
 }

@@ -17,6 +17,7 @@ class Value(BaseMongoModel):
     color: HexColor = Field(...)
     create_date: datetime = Field(default_factory=utcnow)
     last_modified_date: datetime = Field(default_factory=utcnow)
+    version: int = Field(default=0, ge=0)   # I-15.06: bumped by every PATCH; the ETag is "<version>"
     archived_at: Optional[datetime] = None  # I-04.05: set while archived; purged 30 days later
     template_key: Optional[TemplateKey] = None  # I-03.05: the suggestion template it came from (null = own wording)
     position: Optional[int] = Field(default=None, ge=0)   # I-04.10: the user's own order (0 first); set by the API

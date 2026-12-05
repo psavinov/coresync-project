@@ -1,4 +1,7 @@
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
+import i18n from '../i18n';
+import { useConfirm } from '../components/feedback/FeedbackProvider';
+import { versionTag } from '../util/api/client';
 import { addValueAPICall, archiveValueAPICall, getValuesAPICall, reorderValuesAPICall, restoreValueAPICall, updateValueAPICall } from '../util/api/value.api';
 import { addGoalAPICall, archiveGoalAPICall, getGoalsAPICall, restoreGoalAPICall, updateGoalAPICall } from '../util/api/goal.api';
 import { addActionAPICall, addActionsBatchAPICall, archiveActionAPICall, deleteActionAPICall, getActionsAPICall, restoreActionAPICall, updateActionAPICall } from '../util/api/action.api';
@@ -32,6 +35,23 @@ export const CanvasProvider = ({ children }) => {
   const [actions, setActions] = useState([]);
   const goalsRef = useRef(goals);
   goalsRef.current = goals;
+  const valuesRef = useRef(values);
+  valuesRef.current = values;
+  const actionsRef = useRef(actions);
+  actionsRef.current = actions;
+  const confirm = useConfirm();
+  // I-15.06: own edits still in flight per item id. A second quick edit of the same item can't know the version the
+  // first one will produce, so it goes without If-Match (our own edits never conflict with each other).
+  const inFlight = useRef(new Map());
+  const guard = useCallback((list, id) => {
+    const busy = inFlight.current.get(id) || 0;
+    inFlight.current.set(id, busy + 1);
+    const done = () => {
+      const left = (inFlight.current.get(id) || 1) - 1;
+      if (left) inFlight.current.set(id, left); else inFlight.current.delete(id);
+    };
+    return { ifMatch: busy ? undefined : versionTag(list.find((item) => item._id === id)), done };
+  }, []);
   // I-04.16: false until the first load, so pages show skeletons instead of an empty state.
   const [loaded, setLoaded] = useState({ values: false, goals: false, actions: false });
   const markLoaded = useCallback((key) => setLoaded((prev) => (prev[key] ? prev : { ...prev, [key]: true })), []);
@@ -68,6 +88,27 @@ export const CanvasProvider = ({ children }) => {
     return { rollback: () => setList((list) => sort([...list, ...removed.filter((r) => !list.some((i) => i._id === r._id))])) };
   }, []);
 
+  // Reload the whole canvas from the server.
+  const reload = useCallback((userId, token, done = () => {}, fail = () => {}) => {
+    let pending = 3;
+    const settle = () => { pending -= 1; if (!pending) done(); };
+    getValuesAPICall(userId, token, (r) => { setValues(sortValues(r)); settle(); }, fail);
+    getGoalsAPICall(userId, token, (r) => { setGoals(r); settle(); }, fail);
+    getActionsAPICall(userId, token, (r) => { setActions(r); settle(); }, fail);
+  }, []);
+
+  // I-15.06: another device saved this item since it was loaded (412). The caller keeps the user's input and shows
+  // the error; this offers to load the latest version of everything.
+  const offerReload = useCallback(async (error, userId, token) => {
+    if (error?.status !== 412 && error?.code !== 'PRECONDITION_FAILED') return;
+    const ok = await confirm({
+      title: i18n.t('errors:conflict.title'),
+      message: i18n.t('errors:conflict.message'),
+      confirmLabel: i18n.t('errors:conflict.reload'),
+    });
+    if (ok) reload(userId, token);
+  }, [confirm, reload]);
+
   /** Value-related routines */
   const getValues = useCallback((userId, token, successCallback, errorCallback) => {
     getValuesAPICall(userId, token,
@@ -90,22 +131,15 @@ export const CanvasProvider = ({ children }) => {
   }, [optimisticCreate]);
 
   const updateValue = useCallback((userId, valueId, valueData, token, successCallback, errorCallback) => {
+    const { ifMatch, done } = guard(valuesRef.current, valueId);   // I-15.06
     const change = optimisticUpdate(setValues, valueId, valueData, sortValues);
     updateValueAPICall(userId, valueId, token, valueData,
-      (response) => { change.commit(response); successCallback(response); },
-      (error) => { change.rollback(); errorCallback(error); });
-  }, [optimisticUpdate]);
+      (response) => { done(); change.commit(response); successCallback(response); },
+      (error) => { done(); change.rollback(); offerReload(error, userId, token); errorCallback(error); }, { ifMatch });
+  }, [optimisticUpdate, offerReload, guard]);
 
   // Deletes are soft (I-04.06): the item is archived with its children and `successCallback(response, undo)`
   // gets an `undo(onDone, onError)` that restores it on the server and reloads the canvas.
-  const reload = useCallback((userId, token, done = () => {}, fail = () => {}) => {
-    let pending = 3;
-    const settle = () => { pending -= 1; if (!pending) done(); };
-    getValuesAPICall(userId, token, (r) => { setValues(sortValues(r)); settle(); }, fail);
-    getGoalsAPICall(userId, token, (r) => { setGoals(r); settle(); }, fail);
-    getActionsAPICall(userId, token, (r) => { setActions(r); settle(); }, fail);
-  }, []);
-
   const undoWith = useCallback((restoreCall, userId, id, token) => (onDone = () => {}, onError = () => {}) => {
     restoreCall(userId, id, token, () => reload(userId, token, onDone, onError), onError);
   }, [reload]);
@@ -144,11 +178,12 @@ export const CanvasProvider = ({ children }) => {
 
   const updateGoal = useCallback((userId, goalId, goalData, token, successCallback, errorCallback) => {
     const { update_children: _children, ...patch } = goalData;   // the cascade is applied by the server (callers reload)
+    const { ifMatch, done } = guard(goalsRef.current, goalId);      // I-15.06
     const change = optimisticUpdate(setGoals, goalId, patch);
     updateGoalAPICall(userId, goalId, token, goalData,
-      (response) => { change.commit(response); successCallback(response); },
-      (error) => { change.rollback(); errorCallback(error); });
-  }, [optimisticUpdate]);
+      (response) => { done(); change.commit(response); successCallback(response); },
+      (error) => { done(); change.rollback(); offerReload(error, userId, token); errorCallback(error); }, { ifMatch });
+  }, [optimisticUpdate, offerReload, guard]);
 
   const deleteGoal = useCallback((userId, goalId, token, successCallback, errorCallback) => {
     const gone = subtreeIds(goalsRef.current, goalId);
@@ -202,11 +237,12 @@ const addActions = useCallback((userId, list, token, successCallback, errorCallb
 }, [reload]);
 
 const updateAction = useCallback((userId, actionId, actionData, token, successCallback, errorCallback) => {
+  const { ifMatch, done } = guard(actionsRef.current, actionId);   // I-15.06
   const change = optimisticUpdate(setActions, actionId, actionData);
   updateActionAPICall(userId, actionId, token, actionData,
-    (response) => { change.commit(response); successCallback(response); },
-    (error) => { change.rollback(); errorCallback(error); });
-}, [optimisticUpdate]);
+    (response) => { done(); change.commit(response); successCallback(response); },
+    (error) => { done(); change.rollback(); offerReload(error, userId, token); errorCallback(error); }, { ifMatch });
+}, [optimisticUpdate, offerReload, guard]);
 
 const deleteAction = useCallback((userId, actionId, token, successCallback, errorCallback) => {
   const change = optimisticRemove(setActions, (item) => item._id !== actionId);

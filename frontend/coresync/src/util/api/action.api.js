@@ -4,8 +4,9 @@ export function addActionAPICall(userId, actionData, token, successCallback, err
   return withCallbacks(request('POST', `/users/${userId}/actions`, { token, body: actionData, idempotent: true }), successCallback, errorCallback);
 }
 
-export function updateActionAPICall(userId, actionId, token, actionUpdate, successCallback, errorCallback) {
-  return withCallbacks(request('PATCH', `/users/${userId}/actions/${actionId}`, { token, body: actionUpdate }), successCallback, errorCallback);
+/** `ifMatch`: the loaded item's `versionTag` (I-15.06); omit for last-write-wins. */
+export function updateActionAPICall(userId, actionId, token, actionUpdate, successCallback, errorCallback, { ifMatch } = {}) {
+  return withCallbacks(request('PATCH', `/users/${userId}/actions/${actionId}`, { token, body: actionUpdate, ifMatch }), successCallback, errorCallback);
 }
 
 export function deleteActionAPICall(userId, actionId, token, successCallback, errorCallback) {
