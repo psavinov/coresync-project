@@ -34,6 +34,15 @@ ENV_VARS = {
     "google_client_id": "GOOGLE_CLIENT_ID",
     "cors_origins": "CORS_ORIGINS",
     "token_endpoint_origins": "TOKEN_ENDPOINT_ORIGINS",   # I-15.09: web views allowed on /auth/token
+    # I-15.11: GET /api/v1/app-config for the native apps (versions like 1.4.0; hints = comma-separated keys)
+    "app_min_version_ios": "APP_MIN_VERSION_IOS",
+    "app_min_version_android": "APP_MIN_VERSION_ANDROID",
+    "app_latest_version_ios": "APP_LATEST_VERSION_IOS",
+    "app_latest_version_android": "APP_LATEST_VERSION_ANDROID",
+    "app_store_url_ios": "APP_STORE_URL_IOS",
+    "app_store_url_android": "APP_STORE_URL_ANDROID",
+    "app_feature_hints": "APP_FEATURE_HINTS",
+    "app_maintenance_message": "APP_MAINTENANCE_MESSAGE",
     "facebook_app_id": "FACEBOOK_APP_ID",
     "facebook_app_secret": "FACEBOOK_APP_SECRET",
     "trust_proxy": "TRUST_PROXY",
@@ -165,7 +174,25 @@ def load_config(environ=None, env_file=None):
     return config
 
 
+def _validate_app_versions(config):
+    """I-15.11: app versions must parse, and the minimum can't be above the latest."""
+    from packaging.version import InvalidVersion, Version
+    for platform in ("ios", "android"):
+        parsed = {}
+        for kind in ("min", "latest"):
+            raw = config.get(f"app_{kind}_version_{platform}")
+            if raw in (None, ""):
+                continue
+            try:
+                parsed[kind] = Version(str(raw))
+            except InvalidVersion:
+                raise ConfigError(f"APP_{kind.upper()}_VERSION_{platform.upper()} is not a version: {raw!r}")
+        if len(parsed) == 2 and parsed["min"] > parsed["latest"]:
+            raise ConfigError(f"APP_MIN_VERSION_{platform.upper()} is above APP_LATEST_VERSION_{platform.upper()}.")
+
+
 def _validate(config):
+    _validate_app_versions(config)
     dev = config["dev_mode"]
 
     for name in ("mfa_encryption_key", "mfa_encryption_key_previous", "chat_encryption_key", "chat_encryption_key_previous"):
