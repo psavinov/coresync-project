@@ -266,5 +266,9 @@
     "busy": "Explaining…",
     "hide": "Hide explanation",
     "failed": "Couldn’t get an explanation. Please try again."
+  },
+  "ai_week": {
+    "title": "Your week",
+    "suggestion": "Suggestion:"
   }
 }

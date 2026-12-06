@@ -2,6 +2,7 @@
 the service's result as is: `{use_case, kind: "draft" | "resources", label: "ai_suggestion", output, …}`.
 
     POST /api/v1/users/<id>/ai/report-explanation   {"value_id": "...", "lang"?: "en|ru|es"}     (I-16.08)
+    GET  /api/v1/users/<id>/ai/weekly-summary        → {"summary": {...} | null}                   (I-16.09)
 
 Errors: 503 `AI_DISABLED` (kill switch), 403 `AI_OPT_IN_REQUIRED`, 403 `LIMIT_REACHED` (`ai.requests_per_day`),
 503 `AI_UNAVAILABLE` (no valid answer: show the report as it is), 404 for an unknown value.
@@ -64,3 +65,15 @@ def explain_report_value(user_id):
     if get_db().values.find_one({"_id": body.value_id, "user_id": user_id, **ACTIVE}, {"_id": 1}) is None:
         return not_found("Value")
     return respond("report_explanation", {"value_id": body.value_id}, language(body.lang))
+
+
+@bp.route("/users/<user_id>/ai/weekly-summary", methods=["GET"])
+@returns_json
+@token_required
+def weekly_summary(user_id):
+    """The latest weekly AI recap (I-16.09), made by a background job after the weekly report snapshot:
+    `{"summary": {report_id, week, created_at, kind, label, output: {went_well, slipped, suggestion, value_ids}} |
+    null}`. Null when there is none from the last 8 days or AI suggestions are off."""
+    from ai import weekly
+    summary = weekly.latest(get_db(), user_id) if access.opted_in(g.current_user) else None
+    return json.dumps({"summary": summary}, ensure_ascii=False, default=str)

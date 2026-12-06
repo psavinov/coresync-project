@@ -132,9 +132,11 @@ def _apply(db, user_id, kind, doc):
 
 @on_withdraw("ai_suggestions")
 def drop_ai_drafts(db, user_id):
-    """Turning AI off also forgets the cached drafts (I-16.05); accepted drafts are the user's own data and stay."""
+    """Turning AI off also forgets the cached drafts (I-16.05) and the stored weekly AI recaps (I-16.09); accepted
+    drafts are the user's own data and stay."""
     from ai import cache
     cache.drop_user(db, user_id)
+    db.reports.update_many({"user_id": user_id, "ai_summary": {"$exists": True}}, {"$unset": {"ai_summary": ""}})
 
 
 @on_withdraw("matching_values")

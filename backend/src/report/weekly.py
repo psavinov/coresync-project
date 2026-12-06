@@ -6,7 +6,8 @@ every user that wants weekly reports (`users.reports.auto_weekly`, default on), 
 
 A snapshot is only made for **active** users (a session used in the last ACTIVE_DAYS) and at most once per user per
 local week (the week is identified by the Sunday's date), so a retried or duplicated job changes nothing. The
-snapshot's `report.ready` notification comes from the producer in report/store.py.
+snapshot's `report.ready` notification comes from the producer in report/store.py. Opted-in users then get a
+weekly AI recap (`jobs.ai.create_weekly_ai_summary`, I-16.09).
 """
 import datetime as dt
 
@@ -66,4 +67,20 @@ def create_weekly(db, user_id, run_at, now=None):
     if db.reports.find_one({"user_id": user_id, "trigger": "weekly", "week": week}, {"_id": 1}):
         return "exists"
     doc = store.create_snapshot(db, user_id, local_day, "weekly", now=now, extra={"week": week})
+    _queue_ai_summary(db, user, doc)
     return doc
+
+
+def _queue_ai_summary(db, user, doc):
+    """I-16.09: opted-in users get an AI recap of the week after the snapshot (the job checks plan, activity and
+    the kill switch). A queue problem never breaks the snapshot."""
+    from ai import weekly as ai_weekly
+    if not ai_weekly.wanted(db, user):
+        return
+    try:
+        from jobs import enqueue
+        from jobs.ai import create_weekly_ai_summary
+        enqueue(create_weekly_ai_summary, user["_id"], doc["_id"], idempotency_key=f"ai-weekly:{doc['_id']}")
+    except Exception:
+        import logging
+        logging.getLogger(__name__).exception("weekly AI summary not queued for %s", user["_id"])

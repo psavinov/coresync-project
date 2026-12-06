@@ -1,0 +1,42 @@
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useAuth } from '../context/AuthContext';
+import AiResult from '../components/ai/AiResult';
+import { getWeeklyAiSummaryAPICall } from '../util/api/ai.api';
+import styles from './ReportPage.module.css';
+
+/**
+ * "Your week" on the report (I-16.09): the AI recap a background job writes after the Sunday snapshot — what went
+ * well, what slipped, one suggestion — labelled "AI suggestion". Only for users who turned AI suggestions on; renders
+ * nothing when there is no recap from the last 8 days (or the request fails: it's a bonus, never an error).
+ */
+export default function WeeklyAiSummary() {
+  const { t } = useTranslation('report');
+  const { profile } = useAuth();
+  const [summary, setSummary] = useState(null);
+  const userId = profile?._id;
+  const token = profile?.token;
+  const optedIn = profile?.ai_opt_in === true;
+
+  useEffect(() => {
+    if (!userId || !optedIn) { setSummary(null); return undefined; }
+    let alive = true;
+    getWeeklyAiSummaryAPICall(userId, token,
+      (data) => { if (alive) setSummary(data?.summary || null); },
+      () => { if (alive) setSummary(null); });
+    return () => { alive = false; };
+  }, [userId, token, optedIn]);
+
+  if (!summary) return null;
+  const out = summary.output || {};
+  return (
+    <section aria-labelledby="report-ai-week" className={styles.card}>
+      <h2 id="report-ai-week" className={styles.cardTitle}>{t('ai_week.title')}</h2>
+      <AiResult result={summary}>
+        <p className="mb-1">{out.went_well}</p>
+        {out.slipped && <p className="mb-1">{out.slipped}</p>}
+        <p className="mb-0"><strong>{t('ai_week.suggestion')}</strong> {out.suggestion}</p>
+      </AiResult>
+    </section>
+  );
+}

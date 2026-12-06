@@ -16,3 +16,13 @@ export function explainReportValueAPICall(userId, valueId, token, successCallbac
     path: { user_id: userId }, body: { value_id: valueId }, token,
   }), successCallback, errorCallback);
 }
+
+/**
+ * The latest weekly AI recap (I-16.09): resolves to `{summary: {report_id, week, created_at, kind, output} | null}`.
+ * @param {string} userId @param {string} token
+ * @param {Done} [successCallback] @param {Fail} [errorCallback]
+ */
+export function getWeeklyAiSummaryAPICall(userId, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/ai/weekly-summary', { path: { user_id: userId }, token }),
+    successCallback, errorCallback);
+}

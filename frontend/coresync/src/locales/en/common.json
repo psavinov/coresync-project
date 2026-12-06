@@ -138,7 +138,8 @@
       "social_restored": "Your community features are available again.",
       "invite_received": "Someone from the community sent you an invite",
       "invite_accepted": "Your invite was accepted: you can now see each other's profiles and chat",
-      "message_received": "{{name}} sent you a message"
+      "message_received": "{{name}} sent you a message",
+      "ai_weekly_summary": "Your AI weekly recap is ready"
     }
   },
   "footer": {

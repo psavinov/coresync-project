@@ -1,6 +1,7 @@
 """Notification producers (I-08.18): the app events that put something in the inbox. Each calls `notify()` only.
 
     report_ready(user_id, report)          weekly / review snapshot stored (report/store.py)
+    ai_weekly_summary(user_id, report_id, summary)   weekly AI recap stored (ai/weekly.py, I-16.09)
     role_changed(user_id, old, new)        role assignment changed (called by plan 7 billing / admin)
     new_login(user_id, device)             login from a new device (auth/security_alerts.py)
     password_changed(user_id)              password changed or reset (auth/password_reset.py)
@@ -36,6 +37,14 @@ def report_ready(user_id, report, db=None):
                   {"alignment": m.get("alignment"), "follow_through": m.get("follow_through")},
                   data={"report_id": report["_id"], "trigger": report.get("trigger")},
                   dedupe_key=f"report:{report['_id']}", db=db)
+
+
+@_safe
+def ai_weekly_summary(user_id, report_id, summary, db=None):
+    """I-16.09: the weekly AI recap is ready (stored on the weekly report). No text in the notification itself."""
+    return notify(user_id, "insight.new", "AI_WEEKLY_SUMMARY", {},
+                  data={"report_id": report_id, "kind": "ai_weekly_summary"},
+                  dedupe_key=f"ai-weekly:{report_id}", db=db)
 
 
 @_safe

@@ -18,6 +18,7 @@ import HealthChecklist from './HealthChecklist';
 import { FocusSection, WinsSection } from './FocusAndWins';
 import { streakDays } from '../canvas/TodayView';
 import HowCalculated from './HowCalculated';
+import WeeklyAiSummary from './WeeklyAiSummary';
 import { CompareSection, WhyChanged } from './Compare';
 import UpgradePrompt from '../components/common/UpgradePrompt';
 import { formatPercent } from '../util/numbers';
@@ -240,6 +241,7 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
       </div>
       <div className={styles.main}>
         <SummaryCard report={report} previous={previous} />
+        <WeeklyAiSummary />
         <NextSteps insights={report.insights?.top || []} onHide={hide} />
         <HealthChecklist problems={report.insights?.problems || []} goals={goals} onHide={hideEntity} onAchieve={achieve} />
       </div>

@@ -290,5 +290,9 @@
     "busy": "Explicando…",
     "hide": "Ocultar explicación",
     "failed": "No se pudo obtener la explicación. Inténtalo de nuevo."
+  },
+  "ai_week": {
+    "title": "Tu semana",
+    "suggestion": "Sugerencia:"
   }
 }
