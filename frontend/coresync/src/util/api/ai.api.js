@@ -26,3 +26,16 @@ export function getWeeklyAiSummaryAPICall(userId, token, successCallback, errorC
   return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/ai/weekly-summary', { path: { user_id: userId }, token }),
     successCallback, errorCallback);
 }
+
+/**
+ * A measurable draft for a goal title (I-16.06): `{kind: 'draft', output: {title, levels, actions, note}}`,
+ * `{kind: 'resources', …}`, or `{kind: 'fallback', items: [catalogue goal ideas]}` when no AI answer came in 10 s.
+ * Nothing is saved. Errors: AI_OPT_IN_REQUIRED, LIMIT_REACHED, AI_DISABLED.
+ * @param {string} userId @param {{title: string, value_id: string}} body @param {string} token
+ * @param {Done} [successCallback] @param {Fail} [errorCallback]
+ */
+export function sharpenGoalAPICall(userId, body, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/ai/goal-sharpening', {
+    path: { user_id: userId }, body, token,
+  }), successCallback, errorCallback);
+}

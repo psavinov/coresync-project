@@ -14,7 +14,8 @@ import importlib
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 
-INTERACTIVE_TIMEOUT_SECONDS = 10          # goal sharpening (plans/16 §16.3); background jobs may wait longer
+INTERACTIVE_TIMEOUT_SECONDS = 10          # goal sharpening and other requests (plans/16 §16.3), enforced by the service
+BACKGROUND_TIMEOUT_SECONDS = 60           # jobs (the weekly summary) may wait longer
 
 
 @dataclass(frozen=True)

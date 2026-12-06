@@ -14,6 +14,7 @@
 `label` is the transparency marker (plans/16 §16.2: always shown as an "AI suggestion" draft; nothing is created).
 """
 import logging
+import threading
 
 from ai import adapter, cache, context as ctx, moderation, schemas, templates
 from util.time_util import local_now, resolve_timezone, utcnow
@@ -65,14 +66,37 @@ def _resolve(value, refs):
     return value
 
 
-def ask(provider, use_case, language, context_data, template):
+def call_with_timeout(provider, request):
+    """`provider.generate(request)`, giving up after `request.timeout_seconds` (I-16.06: interactive calls wait at
+    most 10 s, then the caller falls back to catalogue suggestions). The provider runs in a daemon thread, so a hung
+    back-end can't hold the request; it only sees the context dict, never the database or the app."""
+    box = {}
+
+    def work():
+        try:
+            box["output"] = provider.generate(request)
+        except BaseException as exc:           # handed to the caller below
+            box["error"] = exc
+
+    worker = threading.Thread(target=work, name=f"ai-{request.use_case}", daemon=True)
+    worker.start()
+    worker.join(request.timeout_seconds)
+    if worker.is_alive():
+        raise adapter.ProviderUnavailable(f"{provider.name}: no answer within {request.timeout_seconds:g} s")
+    if "error" in box:
+        raise box["error"]
+    return box.get("output")
+
+
+def ask(provider, use_case, language, context_data, template, timeout=None):
     """Provider call with schema validation and one retry. Returns the validated output; AIUnavailable otherwise."""
     errors = ()
     for attempt in range(1, MAX_ATTEMPTS + 1):
         request = adapter.Request(use_case=use_case, language=language, context=context_data, template=template,
-                                  schema=schemas.json_schema(use_case), attempt=attempt, errors=tuple(errors))
+                                  schema=schemas.json_schema(use_case), attempt=attempt, errors=tuple(errors),
+                                  timeout_seconds=timeout or adapter.INTERACTIVE_TIMEOUT_SECONDS)
         try:
-            output = schemas.validate(use_case, provider.generate(request))
+            output = schemas.validate(use_case, call_with_timeout(provider, request))
             verdict = moderation.check_output(output, context_data)                  # I-16.03
             if verdict and verdict[0] == "crisis":
                 raise _Sensitive(verdict[1])
@@ -88,7 +112,8 @@ def ask(provider, use_case, language, context_data, template):
     raise AIUnavailable(f"{use_case}: no valid output after {MAX_ATTEMPTS} attempts")
 
 
-def generate(db, user, use_case, request=None, language="en", today=None, now=None, catalogue=None, provider=None):
+def generate(db, user, use_case, request=None, language="en", today=None, now=None, catalogue=None, provider=None,
+             timeout=None):
     if use_case not in schemas.SCHEMAS:
         raise ValueError(f"Unknown AI use case: {use_case}")
     settings = _settings()
@@ -112,7 +137,7 @@ def generate(db, user, use_case, request=None, language="en", today=None, now=No
         return {**hit, "cached": True}
 
     try:
-        output = ask(provider, use_case, language, context.data, template)
+        output = ask(provider, use_case, language, context.data, template, timeout=timeout)
     except _Sensitive as exc:
         return safety_result(use_case, exc.category, language)
     result = {"use_case": use_case, "kind": "draft", "provider": provider.name, "template_version": template.version,

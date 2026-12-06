@@ -352,5 +352,14 @@
     "loading": "Loading…",
     "failed": "Something went wrong. Please try again.",
     "celebrate": "You're all set! Here's your Today page."
+  },
+  "sharpen": {
+    "action": "Improve with AI",
+    "busy": "Drafting…",
+    "actions": "Starter actions you could add after saving:",
+    "use": "Use this draft",
+    "dismiss": "Dismiss",
+    "fallback": "No AI draft right now. You could start from one of these ideas:",
+    "failed": "Couldn’t draft this goal. Please try again."
   }
 }

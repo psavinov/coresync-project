@@ -17,6 +17,8 @@ import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/F
 import { useTranslation } from "react-i18next";
 import Icon from '../components/common/Icon';
 import GoalInspiration, { goalDraftFrom } from './GoalInspiration';
+import GoalSharpen, { editedSinceDraft } from './GoalSharpen';
+import { trackEvent } from '../analytics/client';
 import { activeLanguage } from '../i18n';
 import { sendSuggestionEvents } from '../util/api/suggestions.api';
 
@@ -44,6 +46,16 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
   const [mid, setMid] = useState(selectedGoal?.mid || "");
   // I-03.12: the suggestion the user started from; kept even if they reword it (plans/03 §3.6).
   const [templateId, setTemplateId] = useState(null);
+  // I-16.06: the AI draft the user chose to use (fields as applied), so saving can report whether they edited it.
+  const [aiDraft, setAiDraft] = useState(null);
+
+  const applyAiDraft = (fields) => {
+    setAiDraft(fields);
+    setTitle(fields.title);
+    setMin(fields.min);
+    setMid(fields.mid);
+    setMax(fields.max);
+  };
 
   const applySuggestion = (suggestion) => {
     const draft = goalDraftFrom(suggestion);
@@ -105,6 +117,9 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
     addGoal(
       profile._id, goalObject, profile.token,
       (response) => {
+        if (aiDraft) {
+          trackEvent('ai_draft_accepted', { use_case: 'goal_sharpening', edited: editedSinceDraft(aiDraft, goalObject) });
+        }
         if (templateId) {
           sendSuggestionEvents(profile._id, profile.token,
             [{ kind: 'goal', event: 'accepted', template_id: templateId, lang: activeLanguage() }]);
@@ -192,6 +207,9 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                     />
                     <FieldError id={validation.errorId('customTitle')}>{validation.messageFor('customTitle')}</FieldError>
                     <FieldHelp id="customTitleHelpBlock" learnMore="goals">{t('goal.editor.help')}</FieldHelp>
+                    {!selectedGoal && (
+                      <GoalSharpen valueId={value?._id} title={title} onUse={applyAiDraft} onPickIdea={applySuggestion} />
+                    )}
                 </Col>
                </Row>
                <Row className="my-2">

@@ -23,6 +23,10 @@
     "suggestion_shown": {"source": "client", "props": {"kind": ["value", "goal", "action"], "template_id": "key"}},
     "suggestion_accepted": {"source": "client", "props": {"kind": ["value", "goal", "action"], "template_id": "key"}},
     "suggestion_dismissed": {"source": "client", "props": {"kind": ["value", "goal", "action"], "template_id": "key"}},
+    "ai_draft_shown": {"source": "client", "props": {"use_case": ["goal_sharpening", "custom_value_ideas", "report_explanation", "weekly_summary"]}},
+    "ai_draft_accepted": {"source": "client", "props": {"use_case": ["goal_sharpening", "custom_value_ideas", "report_explanation", "weekly_summary"], "edited": "bool"}},
+    "ai_draft_dismissed": {"source": "client", "props": {"use_case": ["goal_sharpening", "custom_value_ideas", "report_explanation", "weekly_summary"]}},
+    "ai_draft_rated": {"source": "client", "props": {"use_case": ["goal_sharpening", "custom_value_ideas", "report_explanation", "weekly_summary"], "rating": ["up", "down"]}},
     "report_viewed": {"source": "client", "props": {"section": ["summary", "values", "health", "focus", "wins", "history"]}},
     "theme_changed": {"source": "client", "props": {"theme": ["light", "dark", "system"]}},
     "language_changed": {"source": "client", "props": {"language": ["en", "ru", "es"]}}

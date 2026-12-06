@@ -16,6 +16,7 @@ import datetime as dt
 import logging
 
 from ai import access, service
+from ai.adapter import BACKGROUND_TIMEOUT_SECONDS
 from rbac.service import compute
 from report.weekly import is_active
 from util.time_util import utcnow
@@ -49,7 +50,7 @@ def create_summary(db, user_id, report_id, now=None):
     today = dt.date.fromisoformat(report["period"]["to"])
     try:
         result = access.run(db, user, "weekly_summary", language=user.get("language") or "en", quota=False,
-                            today=today, now=now)
+                            today=today, now=now, timeout=BACKGROUND_TIMEOUT_SECONDS)
     except access.Blocked as exc:
         return exc.reason                                     # killed (opt-in was checked above)
     except service.AIUnavailable as exc:

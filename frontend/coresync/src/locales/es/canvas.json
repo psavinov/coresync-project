@@ -359,5 +359,14 @@
     "loading": "Cargando…",
     "failed": "Algo salió mal. Inténtalo de nuevo.",
     "celebrate": "¡Todo listo! Esta es tu página Hoy."
+  },
+  "sharpen": {
+    "action": "Mejorar con IA",
+    "busy": "Redactando…",
+    "actions": "Acciones iniciales que puedes añadir después de guardar:",
+    "use": "Usar este borrador",
+    "dismiss": "Descartar",
+    "fallback": "Ahora no hay borrador de IA. Puedes empezar con una de estas ideas:",
+    "failed": "No se pudo redactar esta meta. Inténtalo de nuevo."
   }
 }
