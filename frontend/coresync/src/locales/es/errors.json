@@ -93,6 +93,7 @@
   "SOCIAL_AGE_RESTRICTED": "Las funciones de comunidad son para personas de {{min_age}} años o más.",
   "DISPOSABLE_EMAIL": "Usa un correo electrónico permanente. Las direcciones temporales no reciben los correos de tu cuenta.",
   "EXPORT_TOO_LARGE": "Tus datos son demasiado grandes para descargarlos aquí. Escribe a info@coresync.me y te los enviaremos.",
+  "AI_DISABLED": "Las sugerencias de IA están desactivadas por ahora. Inténtalo más tarde.",
   "plan": {
     "feature_off": "{{feature}}: no está incluido en tu plan.",
     "available_on": "{{feature}}: disponible en el plan {{plan}}.",
@@ -126,7 +127,8 @@
       "social_max_contacts": "Contactos",
       "reports_history_max_snapshots": "Informes guardados",
       "reports_history_max_age_days": "Historial de informes (días)",
-      "social_match_pages_per_day": "Páginas de sugerencias al día"
+      "social_match_pages_per_day": "Páginas de sugerencias al día",
+      "ai_requests_per_day": "Borradores de IA al día"
     },
     "generic_feature": "Esta función"
   },

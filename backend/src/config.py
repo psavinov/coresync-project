@@ -46,6 +46,7 @@ ENV_VARS = {
     "webhooks_allow_http": "WEBHOOKS_ALLOW_HTTP",         # I-15.13: local development only
     "webhook_encryption_key": "WEBHOOK_ENCRYPTION_KEY",   # I-15.13: seals signing secrets (default: SECRET_KEY)
     "ai_provider": "AI_PROVIDER",                         # I-16.01: rules (default, in-house engine)
+    "ai_disabled": "AI_DISABLED",                         # I-16.04: 1 = AI kill switch without a DB write
     "facebook_app_id": "FACEBOOK_APP_ID",
     "facebook_app_secret": "FACEBOOK_APP_SECRET",
     "trust_proxy": "TRUST_PROXY",

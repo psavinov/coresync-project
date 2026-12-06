@@ -93,6 +93,7 @@
   "SOCIAL_AGE_RESTRICTED": "Функции сообщества доступны с {{min_age}} лет.",
   "DISPOSABLE_EMAIL": "Укажите постоянный адрес эл. почты. На одноразовые адреса не доходят письма от аккаунта.",
   "EXPORT_TOO_LARGE": "Ваших данных слишком много для загрузки здесь. Напишите на info@coresync.me, и мы пришлём их.",
+  "AI_DISABLED": "Подсказки ИИ сейчас отключены. Попробуйте позже.",
   "plan": {
     "feature_off": "{{feature}}: не входит в ваш тариф.",
     "available_on": "{{feature}}: доступно на тарифе «{{plan}}».",
@@ -126,7 +127,8 @@
       "social_max_contacts": "Контакты",
       "reports_history_max_snapshots": "Сохранённые отчёты",
       "reports_history_max_age_days": "История отчётов (дни)",
-      "social_match_pages_per_day": "Страниц подборки в день"
+      "social_match_pages_per_day": "Страниц подборки в день",
+      "ai_requests_per_day": "Черновиков ИИ в день"
     },
     "generic_feature": "Эта функция"
   },

@@ -30,6 +30,8 @@ FEATURES = {
     "suggestions.actions":            {"type": "bool",  "default": False},
     "suggestions.requests_per_day":   {"type": "limit", "default": 50, "period": "day"},
     "suggestions.ai":                 {"type": "bool",  "default": False},
+    # AI coaching (plan 16): every fresh AI draft counts; cache hits and safety answers don't (I-16.04)
+    "ai.requests_per_day":            {"type": "limit", "default": 0, "period": "day"},
     # social (plan 6)
     "social.enabled":                 {"type": "bool",  "default": False},
     "social.invites_per_week":        {"type": "limit", "default": 3, "period": "week"},

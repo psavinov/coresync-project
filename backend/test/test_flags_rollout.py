@@ -4,7 +4,7 @@ from migrations.runner import discover
 
 
 def test_seed_creates_missing_flags_once_and_never_overwrites(db):
-    assert db.flags.count_documents({}) == 4             # migration 0035 ran in the db fixture
+    assert db.flags.count_documents({}) == 5             # migrations 0035 + 0056 (ai_kill_switch) ran in the db fixture
     db.flags.delete_many({})
     assert rollout.seed(db) == ["sse", "canvas_map", "report_v2", "social"]
     db.flags.update_one({"_id": "sse"}, {"$set": {"enabled": False, "updated_by": "admin"}})
@@ -19,7 +19,7 @@ def test_seed_creates_missing_flags_once_and_never_overwrites(db):
 def test_me_entitlements_carries_flags_and_a_kill_switch_shows_on_next_load(client, db, user, headers):
     rollout.seed(db)
     flags = client.get("/me/entitlements", headers=headers).get_json()["flags"]
-    assert flags == {"sse": True, "canvas_map": True, "report_v2": True, "social": False}
+    assert flags == {"sse": True, "canvas_map": True, "report_v2": True, "social": False, "ai_kill_switch": False}
     db.flags.update_one({"_id": "report_v2"}, {"$set": {"enabled": False}})
     db.flag_settings.update_one({"_id": "global"}, {"$inc": {"version": 1}})
     assert client.get("/me/entitlements", headers=headers).get_json()["flags"]["report_v2"] is False

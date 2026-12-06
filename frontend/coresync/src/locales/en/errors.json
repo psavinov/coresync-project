@@ -93,6 +93,7 @@
   "SOCIAL_AGE_RESTRICTED": "Community features are for people aged {{min_age}} and over.",
   "DISPOSABLE_EMAIL": "Please use a permanent email address. Throwaway addresses can’t receive your account emails.",
   "EXPORT_TOO_LARGE": "Your data is too large to download here. Please write to info@coresync.me and we'll send it to you.",
+  "AI_DISABLED": "AI suggestions are switched off for now. Please try again later.",
   "plan": {
     "feature_off": "{{feature}}: not included in your plan.",
     "available_on": "{{feature}}: available on {{plan}}.",
@@ -126,7 +127,8 @@
       "social_max_contacts": "Contacts",
       "reports_history_max_snapshots": "Saved reports",
       "reports_history_max_age_days": "Report history (days)",
-      "social_match_pages_per_day": "Suggestion pages per day"
+      "social_match_pages_per_day": "Suggestion pages per day",
+      "ai_requests_per_day": "AI drafts per day"
     },
     "generic_feature": "This feature"
   },
