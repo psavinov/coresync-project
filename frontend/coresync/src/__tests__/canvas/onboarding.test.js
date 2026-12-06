@@ -23,7 +23,7 @@ vi.mock('../../util/api/goal.api', async (importOriginal) => ({ ...(await import
 vi.mock('../../util/api/action.api', async (importOriginal) => ({ ...(await importOriginal()), addActionsBatchAPICall: vi.fn() }));
 vi.mock('../../util/api/user.api', async (importOriginal) => ({ ...(await importOriginal()), saveOnboardingAPICall: vi.fn() }));
 vi.mock('../../util/api/suggestions.api', async (importOriginal) => ({
-  ...(await importOriginal()), getGoalSuggestionsAPICall: vi.fn(), getActionSuggestionsAPICall: vi.fn(), sendSuggestionEvents: vi.fn(),
+  ...(await importOriginal()), getGoalIdeasAPICall: vi.fn(), getActionSuggestionsAPICall: vi.fn(), sendSuggestionEvents: vi.fn(),
 }));
 
 const CATALOGUE = ['family', 'health', 'growth', 'courage', 'fun', 'faith'].map((key) => ({
@@ -73,7 +73,7 @@ beforeEach(() => {
   goalApi.addGoalAPICall.mockImplementation((u, data, t, ok) => ok({ ...data, _id: `g-${data.value_id}` }));
   actionApi.addActionsBatchAPICall.mockImplementation((u, list, t, ok) => ok(list.map((a, i) => ({ ...a, _id: `a${i}` }))));
   userApi.saveOnboardingAPICall.mockImplementation((u, t, state, ok) => ok({ onboarding: state }));
-  suggestionsApi.getGoalSuggestionsAPICall.mockImplementation((u, valueId, o, t, ok) => ok(valueId === 'v-family' ? [DINNER] : []));
+  suggestionsApi.getGoalIdeasAPICall.mockImplementation((u, valueId, o, t, ok) => ok({ items: valueId === 'v-family' ? [DINNER] : [], ai: null }));
   suggestionsApi.getActionSuggestionsAPICall.mockImplementation((u, goalId, o, t, ok) => ok(goalId === 'g-v-family' ? [CALL, MENU] : []));
 });
 

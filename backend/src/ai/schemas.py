@@ -36,6 +36,18 @@ class GoalSharpening(_Strict):
     note: Sentence | None = None
 
 
+class DraftGoal(_Strict):
+    title: Short
+    levels: Levels
+    actions: list[DraftAction] = Field(default_factory=list, max_length=2)
+
+
+class CustomValueIdeas(_Strict):
+    """Use case 2: goal ideas with starter actions for a custom value the catalogue doesn't cover (I-16.07)."""
+    value_ref: Ref
+    goals: list[DraftGoal] = Field(min_length=3, max_length=5)
+
+
 class WeeklySummary(_Strict):
     """Use case 3: 3–4 sentences on the week: what went well, what slipped, one suggestion."""
     went_well: Sentence
@@ -67,6 +79,7 @@ class SafetyResponse(_Strict):
 
 SCHEMAS = {
     "goal_sharpening": GoalSharpening,
+    "custom_value_ideas": CustomValueIdeas,
     "weekly_summary": WeeklySummary,
     "report_explanation": ReportExplanation,
 }

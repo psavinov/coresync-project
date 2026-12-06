@@ -1,10 +1,13 @@
 """In-house rule/template engine (I-16.02, plans/16 §16.3 back-end 1): the default provider, no model.
 
 Deterministic: the output depends only on the context and the template strings, so the same input always gives
-the same output (and evals are exact). Covers use cases 1, 3 and 4 at a basic level:
+the same output (and evals are exact). Covers use cases 1–4 at a basic level:
 
 * `goal_sharpening` — the closest catalogue goal (word overlap with the draft title, I-03.08 stemming) lends its
   min/mid/max levels and starter actions; with no match, generic weekly-frequency levels and two starter actions.
+* `custom_value_ideas` — value-specific ideas (regular time, learning, sharing, a first milestone) with levels and
+  a starter action; the user's own goals and the catalogue ideas already shown (`catalogue.goals`) are skipped;
+  always 3–4 drafts (I-16.07).
 * `weekly_summary` — went well: an achieved goal, else the value with most check-ins done this week; slipped: the
   action with most missed occurrences; suggestion: reschedule that action, else the top report insight, else
   "keep going" (or "plan something" for an empty week).
@@ -116,6 +119,33 @@ class RulesProvider(Provider):
             suggestion = s[f"suggest_{code}"] if code else s["suggest_keep_going"]
         refs = [r for i, r in enumerate(mentioned) if r and r not in mentioned[:i]]
         return {"went_well": went_well, "slipped": slipped, "suggestion": suggestion, "value_refs": refs}
+
+    # use case 2 ---------------------------------------------------------------------------------------------
+    IDEAS = ("routine", "learn", "share", "milestone")
+    MAX_IDEAS = 5
+
+    @classmethod
+    def _custom_value_ideas(cls, context, s):
+        ref = context["request"].get("value_ref")
+        value = _by_ref(context["values"]).get(ref)
+        if not value or not value.get("title"):
+            raise ProviderUnavailable("rules: custom_value_ideas needs a known request.value_ref")
+        name = _short(value["title"], 40)
+        shown = (context.get("catalogue") or {}).get("goals") or []
+        taken = {" ".join(str(g.get("title") or "").casefold().split()) for g in [*context["goals"], *shown]}
+        drafts = []
+
+        def add(draft):
+            key = " ".join(draft["title"].casefold().split())
+            if key not in taken and len(drafts) < cls.MAX_IDEAS:
+                taken.add(key)
+                drafts.append(draft)
+
+        for idea in cls.IDEAS:
+            add({"title": _short(_fmt(s[f"{idea}_title"], value=name), 120),
+                 "levels": {lvl: s[f"{idea}_{lvl}"] for lvl in ("min", "mid", "max")},
+                 "actions": [{"summary": _short(_fmt(s[f"{idea}_action"], value=name), 120), "target_level": "min"}]})
+        return {"value_ref": ref, "goals": drafts}
 
     # use case 4 ---------------------------------------------------------------------------------------------
     @staticmethod

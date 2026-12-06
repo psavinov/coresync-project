@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { addMonths, addYears } from 'date-fns';
+import AiResult from '../components/ai/AiResult';
 import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
 import { activeLanguage } from '../i18n';
-import { getGoalSuggestionsAPICall, sendSuggestionEvents, suggestionEvents } from '../util/api/suggestions.api';
+import { getGoalIdeasAPICall, sendSuggestionEvents, suggestionEvents } from '../util/api/suggestions.api';
 import styles from './canvas.module.css';
 
 export const PAGE_SIZE = 10;
@@ -30,37 +31,51 @@ export function goalDraftFrom(suggestion, today = new Date()) {
   };
 }
 
+/** An AI goal draft (I-16.07) as a suggestion `goalDraftFrom` understands: no template, ongoing, middle weight. */
+export function suggestionFromAiDraft(draft) {
+  return { id: null, title: draft.title, min: draft.levels?.min, mid: draft.levels?.mid, max: draft.levels?.max,
+    horizon: 'ongoing', default_weight: 3 };
+}
+
 /**
  * Goal ideas for one value (I-03.08). Loads up to 30 once per value; `items` is null while loading and [] when
- * there are none (or the request failed: suggestions are a bonus, never an error).
+ * there are none (or the request failed: suggestions are a bonus, never an error). `ai` is the AI answer for a
+ * custom value the catalogue barely covers (I-16.07), else null.
  */
 export function useGoalSuggestions(valueId, limit = 30) {
   const { profile } = useAuth();
   const [items, setItems] = useState(null);
+  const [ai, setAi] = useState(null);
   const userId = profile?._id;
   const token = profile?.token;
   useEffect(() => {
+    setAi(null);
     if (!userId || !valueId || String(valueId).startsWith('pending-')) { setItems([]); return undefined; }
     let alive = true;
     setItems(null);
-    getGoalSuggestionsAPICall(userId, valueId, { lang: activeLanguage(), limit }, token,
-      (list) => { if (alive) setItems(Array.isArray(list) ? list : []); },
+    getGoalIdeasAPICall(userId, valueId, { lang: activeLanguage(), limit }, token,
+      (data) => {
+        if (!alive) return;
+        setItems(Array.isArray(data?.items) ? data.items : []);
+        setAi(data?.ai || null);
+      },
       () => { if (alive) setItems([]); });
     return () => { alive = false; };
   }, [userId, token, valueId, limit]);
-  return [items, setItems];
+  return [items, setItems, ai];
 }
 
 /**
  * "Need inspiration?" in the goal editor (I-03.12, plans/03 §3.6): ten goal ideas for the current value; one click
  * fills the editor (`onPick(suggestion)`), "Show more" reveals the next ten and "Not relevant" hides one and tells
  * the ranking (a `dismissed` event). Ideas count as `shown` once the panel is open and they're on screen.
- * Renders nothing when the value has no ideas, so custom values without a match don't get an empty box.
+ * Custom values the catalogue barely covers also get AI drafts (I-16.07), labelled "AI suggestion"; picking one
+ * fills the editor the same way (no template). Renders nothing when there are no ideas at all.
  */
 export default function GoalInspiration({ valueId, onPick, pickedId = null }) {
   const { t } = useTranslation('canvas');
   const { profile } = useAuth();
-  const [items, setItems] = useGoalSuggestions(valueId);
+  const [items, setItems, ai] = useGoalSuggestions(valueId);
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const reported = useRef(new Set());
@@ -74,7 +89,8 @@ export default function GoalInspiration({ valueId, onPick, pickedId = null }) {
     sendSuggestionEvents(profile?._id, profile?.token, suggestionEvents('goal', 'shown', fresh, activeLanguage()));
   });
 
-  if (!items || !items.length) return null;
+  const aiDrafts = ai?.kind === 'draft' ? ai.output?.goals || [] : [];
+  if (!items || (!items.length && !ai)) return null;
 
   const dismiss = (item) => {
     setItems((list) => list.filter((entry) => entry.id !== item.id));
@@ -111,6 +127,27 @@ export default function GoalInspiration({ valueId, onPick, pickedId = null }) {
             <button type="button" className="btn btn-sm btn-link px-0" onClick={() => setVisible((n) => n + PAGE_SIZE)}>
               {t('suggest.show_more')}
             </button>
+          )}
+          {ai && (
+            <AiResult result={ai} className="mt-2">
+              <ul className={`list-unstyled m-0 ${styles.ideaList}`} aria-label={t('suggest.goal.ai_list')}>
+                {aiDrafts.map((draft) => (
+                  <li key={draft.title} className={styles.idea}>
+                    <button type="button" className={styles.ideaPick} onClick={() => onPick(suggestionFromAiDraft(draft))}>
+                      <span className="d-block">{draft.title}</span>
+                      <small className="text-muted d-block">
+                        {t('suggest.goal.range', { min: draft.levels.min, max: draft.levels.max })}
+                      </small>
+                      {draft.actions?.[0] && (
+                        <small className="text-muted d-block">
+                          {t('suggest.goal.starter_action', { action: draft.actions[0].summary })}
+                        </small>
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </AiResult>
           )}
         </div>
       )}

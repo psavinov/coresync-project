@@ -11,7 +11,7 @@ import { axeViolations } from '../../test-utils/axe';
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../../util/api/suggestions.api', async (importOriginal) => ({
   ...(await importOriginal()),
-  getGoalSuggestionsAPICall: vi.fn(),
+  getGoalIdeasAPICall: vi.fn(),
   sendSuggestionEvents: vi.fn(),
 }));
 
@@ -36,7 +36,7 @@ const sentEvents = () => suggestionsApi.sendSuggestionEvents.mock.calls.flatMap(
 
 beforeEach(() => {
   useAuth.mockReturnValue({ profile: PROFILE });
-  suggestionsApi.getGoalSuggestionsAPICall.mockImplementation((u, valueId, opts, token, ok) => ok(IDEAS));
+  suggestionsApi.getGoalIdeasAPICall.mockImplementation((u, valueId, opts, token, ok) => ok({ items: IDEAS, ai: null }));
 });
 
 describe('goal ideas from the template (I-03.12)', () => {
@@ -53,7 +53,7 @@ describe('goal ideas from the template (I-03.12)', () => {
 describe('"Need inspiration?" panel in the goal editor (I-03.12)', () => {
   test('ten ideas for the current value; nothing is shown before the panel opens', async () => {
     renderEditor();
-    expect(suggestionsApi.getGoalSuggestionsAPICall).toHaveBeenCalledWith('u1', 'v1', expect.objectContaining({ lang: 'en' }),
+    expect(suggestionsApi.getGoalIdeasAPICall).toHaveBeenCalledWith('u1', 'v1', expect.objectContaining({ lang: 'en' }),
       'jwt-token', expect.any(Function), expect.any(Function));
     const toggle = screen.getByRole('button', { name: 'Need inspiration?' });
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
@@ -101,12 +101,12 @@ describe('"Need inspiration?" panel in the goal editor (I-03.12)', () => {
   });
 
   test('no ideas (or a failed request): no panel; editing an existing goal never shows it', () => {
-    suggestionsApi.getGoalSuggestionsAPICall.mockImplementation((u, v, o, t, ok, fail) => fail(new Error('x')));
+    suggestionsApi.getGoalIdeasAPICall.mockImplementation((u, v, o, t, ok, fail) => fail(new Error('x')));
     const { unmount } = render(<GoalEditor value={VALUE} selectedGoal={null} setOpen={vi.fn()} currentGoals={[]}
       addGoal={vi.fn()} setSelectedGoal={vi.fn()} updateGoal={vi.fn()} />);
     expect(screen.queryByRole('button', { name: 'Need inspiration?' })).not.toBeInTheDocument();
     unmount();
-    suggestionsApi.getGoalSuggestionsAPICall.mockImplementation((u, v, o, t, ok) => ok(IDEAS));
+    suggestionsApi.getGoalIdeasAPICall.mockImplementation((u, v, o, t, ok) => ok({ items: IDEAS, ai: null }));
     const props = renderEditor({ selectedGoal: GOAL });
     expect(screen.queryByRole('button', { name: 'Need inspiration?' })).not.toBeInTheDocument();
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
@@ -118,5 +118,43 @@ describe('"Need inspiration?" panel in the goal editor (I-03.12)', () => {
     userEvent.type(screen.getByLabelText('Goal'), 'My own goal');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(props.addGoal.mock.calls[0][1]).not.toHaveProperty('template_id');
+  });
+});
+
+describe('AI drafts for a custom value (I-16.07)', () => {
+  const AI = {
+    use_case: 'custom_value_ideas', kind: 'draft', label: 'ai_suggestion',
+    output: { value_id: 'v1', goals: [
+      { title: 'Make regular time for Pottery', levels: { min: 'Once a month', mid: 'Every week', max: 'Two or three times a week' },
+        actions: [{ summary: 'Block 30 minutes for Pottery in your calendar', target_level: 'min' }] },
+      { title: 'Learn something new about Pottery', levels: { min: 'a', mid: 'b', max: 'c' }, actions: [] },
+      { title: 'Share Pottery with someone', levels: { min: 'd', mid: 'e', max: 'f' }, actions: [] },
+    ] },
+  };
+
+  test('labelled drafts appear even with no catalogue ideas; picking one fills the form without a template', () => {
+    suggestionsApi.getGoalIdeasAPICall.mockImplementation((u, v, o, t, ok) => ok({ items: [], ai: AI }));
+    const props = renderEditor();
+    userEvent.click(screen.getByRole('button', { name: 'Need inspiration?' }));
+    const list = screen.getByRole('list', { name: 'AI goal ideas for this value' });
+    expect(within(list).getAllByRole('listitem')).toHaveLength(3);
+    expect(screen.getByText('AI suggestion')).toBeInTheDocument();
+    expect(screen.getByText('First step: Block 30 minutes for Pottery in your calendar')).toBeInTheDocument();
+    userEvent.click(within(list).getByRole('button', { name: /Make regular time for Pottery/ }));
+    expect(screen.getByLabelText('Goal')).toHaveValue('Make regular time for Pottery');
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    const saved = props.addGoal.mock.calls[0][1];
+    expect(saved).toMatchObject({ title: 'Make regular time for Pottery', min: 'Once a month', mid: 'Every week' });
+    expect(saved).not.toHaveProperty('template_id');
+    expect(sentEvents().filter((e) => e.event === 'accepted')).toEqual([]);
+  });
+
+  test('a resources answer shows the support card, not drafts', () => {
+    suggestionsApi.getGoalIdeasAPICall.mockImplementation((u, v, o, t, ok) => ok({ items: [],
+      ai: { kind: 'resources', output: { message: 'You are not alone.', resources: [] } } }));
+    renderEditor();
+    userEvent.click(screen.getByRole('button', { name: 'Need inspiration?' }));
+    expect(screen.getByText('You are not alone.')).toBeInTheDocument();
+    expect(screen.queryByRole('list', { name: 'AI goal ideas for this value' })).not.toBeInTheDocument();
   });
 });

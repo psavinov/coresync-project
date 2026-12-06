@@ -282,7 +282,9 @@
     "goal": {
       "toggle": "Need inspiration?",
       "intro": "Pick an idea to fill in the form. You can change anything before saving.",
-      "range": "From “{{min}}” to “{{max}}”"
+      "range": "From “{{min}}” to “{{max}}”",
+      "ai_list": "AI goal ideas for this value",
+      "starter_action": "First step: {{action}}"
     },
     "not_relevant_for": "Not relevant: {{title}}",
     "show_more": "Show more",

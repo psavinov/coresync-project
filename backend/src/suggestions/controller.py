@@ -1,5 +1,6 @@
 """Suggestions API: the public values catalogue (I-03.06, localized, cache-friendly) and per-user goal ideas
-(I-03.08), action ideas (I-03.09) and the events that rank them (I-03.10)."""
+(I-03.08), action ideas (I-03.09) and the events that rank them (I-03.10). Custom values the catalogue barely
+covers also get AI drafts (I-16.07)."""
 import json
 
 from flask import Blueprint, g, request
@@ -16,6 +17,7 @@ from util.http import error, json_body, not_found
 from util.rate_limit import rate_limit
 
 bp = Blueprint("suggestions", __name__)
+AI_FALLBACK_BELOW = 3               # I-16.07: fewer catalogue ideas than this for a custom value → ask the AI module
 CACHE = {"Cache-Control": "public, max-age=3600", "Vary": "Accept-Language"}
 
 
@@ -87,7 +89,27 @@ def goal_suggestions(user_id):
     shown = entitlements(g.current_user["_id"]).limit("suggestions.goals_shown")   # free: 5 ideas (§7.8)
     limit = _limit(10) if shown is None else min(_limit(10), shown)
     result = personal.goal_suggestions(get_db(), user_id, value, lang, limit, horizon=horizon)
-    return json.dumps({"lang": lang, **result}, ensure_ascii=False)
+    ai, ai_blocked = custom_value_drafts(value, result["items"], lang)
+    return json.dumps({"lang": lang, **result, "ai": ai, "ai_blocked": ai_blocked}, ensure_ascii=False, default=str)
+
+
+def custom_value_drafts(value, items, lang):
+    """(AI result, None) | (None, blocking error code) | (None, None) (I-16.07, plans/16 §16.1 #2).
+
+    Only for a custom value (no `template_key`) with fewer than AI_FALLBACK_BELOW catalogue ideas; the ideas already
+    shown go along so the drafts don't repeat them. Kill switch, opt-in and the daily AI quota apply
+    (`ai.access`); a block or an unavailable back-end just means no drafts: suggestions are never an error."""
+    if value.get("template_key") or len(items) >= AI_FALLBACK_BELOW:
+        return None, None
+    from ai import access, service
+    shown = {"goals": [{k: item.get(k) for k in ("title", "min", "mid", "max")} for item in items]}
+    try:
+        return access.run(get_db(), g.current_user, "custom_value_ideas", {"value_id": value["_id"]}, language=lang,
+                          catalogue=shown), None
+    except access.Blocked as exc:
+        return None, json.loads(exc.response[0]).get("code")
+    except service.AIUnavailable:
+        return None, None
 
 
 @bp.route("/users/<user_id>/suggestions/actions", methods=["GET"])
