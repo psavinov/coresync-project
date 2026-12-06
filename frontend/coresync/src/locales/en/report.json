@@ -260,5 +260,11 @@
     "done_body": "Your review is saved as a report, so you can compare weeks.",
     "open_report": "Open the report",
     "again": "Start again"
+  },
+  "explain": {
+    "action": "Explain",
+    "busy": "Explaining…",
+    "hide": "Hide explanation",
+    "failed": "Couldn’t get an explanation. Please try again."
   }
 }

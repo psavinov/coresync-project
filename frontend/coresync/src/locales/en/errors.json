@@ -138,5 +138,6 @@
     "message": "Someone saved this item elsewhere after you opened it, so your change wasn't saved. Reload to get the latest version, then make your change again.",
     "reload": "Reload"
   },
-  "AI_OPT_IN_REQUIRED": "Turn on AI suggestions in Settings to use this."
+  "AI_OPT_IN_REQUIRED": "Turn on AI suggestions in Settings to use this.",
+  "AI_UNAVAILABLE": "No AI suggestion is available right now. Please try again later."
 }

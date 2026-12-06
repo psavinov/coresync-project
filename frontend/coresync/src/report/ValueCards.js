@@ -7,6 +7,7 @@ import { useTheme } from '../theme/ThemeContext';
 import { valueColorVars } from '../theme/valuePalette';
 import { toDate } from '../util/dates';
 import { formatPercent } from '../util/numbers';
+import ExplainValue from './ExplainValue';
 import styles from './ReportPage.module.css';
 
 export const SPARK_WEEKS = 8;
@@ -63,7 +64,8 @@ function Bar({ label, share, className }) {
 /**
  * Report value cards (I-02.10): one per value, most important first. Importance share vs. effort share as two
  * labelled bars (the percentages are text, so the bars are decorative), a status chip with icon + text, the
- * plain-language explanation, weekly done check-ins for the last 8 weeks, and a CTA for the status.
+ * plain-language explanation (+ an AI "Explain" draft with the user's numbers, I-16.08), weekly done check-ins for
+ * the last 8 weeks, and a CTA for the status.
  */
 const ValueCards = memo(function ValueCards({ values, byValue = {}, weekly = {} }) {
   const { t } = useTranslation('report');
@@ -91,6 +93,7 @@ const ValueCards = memo(function ValueCards({ values, byValue = {}, weekly = {} 
                 <Bar label={t('values.importance')} share={metrics.importance} className={styles.barImportance} />
                 <Bar label={t('values.effort')} share={metrics.effort} className={styles.barEffort} />
                 <p className={styles.help}>{t(`overview.explain.${status.key}`)}</p>
+                <ExplainValue value={value} />
                 <div className={styles.valueFoot}>
                   <span className={styles.sparkWrap}>
                     <span className={styles.help}>{t('values.spark_label')}</span>

@@ -89,9 +89,9 @@ def test_same_input_is_cached_for_24_hours(db):
     assert db[cache.COLLECTION].count_documents({"user_id": "u1"}) == 2
 
 
-def test_unknown_provider_is_unavailable(db, app_ctx):
+def test_unknown_provider_is_unavailable(db, app_ctx, monkeypatch):
     from flask import current_app
-    current_app.config["ai_provider"] = "hosted-without-consent"
+    monkeypatch.setitem(current_app.config, "ai_provider", "hosted-without-consent")   # restored after the test
     with pytest.raises(service.AIUnavailable):
         service.generate(db, seed(db), "weekly_summary", today=TODAY)
 

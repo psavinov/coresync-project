@@ -284,5 +284,11 @@
     "done_body": "Tu repaso se ha guardado como informe, así puedes comparar semanas.",
     "open_report": "Abrir el informe",
     "again": "Empezar de nuevo"
+  },
+  "explain": {
+    "action": "Explicar",
+    "busy": "Explicando…",
+    "hide": "Ocultar explicación",
+    "failed": "No se pudo obtener la explicación. Inténtalo de nuevo."
   }
 }

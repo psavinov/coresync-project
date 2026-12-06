@@ -138,5 +138,6 @@
     "message": "Alguien guardó este elemento en otro lugar después de que lo abrieras, así que tu cambio no se guardó. Recarga para obtener la versión más reciente y vuelve a hacer el cambio.",
     "reload": "Recargar"
   },
-  "AI_OPT_IN_REQUIRED": "Activa las sugerencias de IA en Ajustes para usar esto."
+  "AI_OPT_IN_REQUIRED": "Activa las sugerencias de IA en Ajustes para usar esto.",
+  "AI_UNAVAILABLE": "No hay ninguna sugerencia de IA disponible ahora. Inténtalo más tarde."
 }
