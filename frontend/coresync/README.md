@@ -1,7 +1,7 @@
 # CoreSync frontend
 
 React 18 SPA built with [Vite](https://vitejs.dev/) and tested with [Vitest](https://vitest.dev/) + React Testing Library.
-(Migrated from Create React App, see `plans/02-frontend-improvement-plan.md`, FE-15/FE-19.)
+(Migrated from Create React App in 2025, FE-15/FE-19.) Languages: English (default), Russian, Spanish.
 
 ## Setup
 
@@ -15,7 +15,10 @@ Running the whole app locally (API, jobs, databases): see [`docs/local-developme
 | Variable | Purpose |
 |----------|---------|
 | `REACT_APP_CORESYNC_SERVER` | API base URL, e.g. `http://localhost:8000`. Unset = same origin. |
+| `REACT_APP_EVENTS_SERVER` | Live notifications (SSE) base URL, e.g. `http://localhost:8001` for the compose events service. Unset = the API URL (production: the reverse proxy routes `/events/*`) |
 | `REACT_APP_GOOGLE_CLIENT_ID` | Google OAuth client id |
+| `REACT_APP_STORAGE_SERVER` | Object storage origin for avatar uploads with the s3 backend (added to the CSP) |
+| `VITE_RELEASE` | Release id shown in feedback and error reports (CI sets it to the image tag) |
 | `REACT_APP_SOCIAL_TWITTER` / `_FACEBOOK` / `_INSTAGRAM` / `_LINKEDIN` | Optional social profile URLs (Contact section) |
 
 Variables are read through `import.meta.env` and inlined at build time. Vite also accepts the `VITE_` prefix.
@@ -30,7 +33,11 @@ Variables are read through `import.meta.env` and inlined at build time. Vite als
 | `npm test` | Vitest in watch mode |
 | `npm run test:ci` | Run all tests once |
 | `npm run test:coverage` | Tests + coverage (`coverage/`, thresholds: 90% lines, 85% branches) |
-| `npm run lint` | ESLint (`eslint-config-react-app` rules), zero warnings allowed |
+| `npm run lint` | ESLint (`eslint-config-react-app` rules + jsx-a11y strict + i18next) and stylelint, zero warnings allowed |
+| `npm run typecheck` | TypeScript check of the `// @ts-check` modules against the generated API types |
+| `npm run api:types` | Regenerate `src/util/api/schema.d.ts` from the backend's OpenAPI spec (or `make api-types` from the root) |
+| `npm run e2e` | Playwright journeys against the isolated compose stack (`e2e/README.md`) |
+| `npm run test:layout` / `test:visual` | Layout and screenshot checks (Playwright, port 3100) |
 | `npm run i18n:check` | Missing / unused keys and placeholder parity |
 | `npm run check:contrast` | Design-token contrast pairs (run after any token change) |
 | `npm run lighthouse` | Build + Lighthouse on `/` and `/accessibility` (needs local Chrome; asserts ≥ 90) |
