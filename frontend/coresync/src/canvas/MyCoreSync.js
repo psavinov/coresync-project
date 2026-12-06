@@ -41,7 +41,6 @@ const MyCoreSync = memo(function MyCoreSync({
 }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
-  const { t: tc } = useTranslation();
 
   const {
     values, goals, actions, loaded,
@@ -103,10 +102,10 @@ const MyCoreSync = memo(function MyCoreSync({
         )}
 
         {/* I-04.16: the shape of the page while the first load runs, never a misleading empty state */}
-        {grid && !loaded.values && <Skeleton kind="grid" label={tc('app.loading')} />}
-        {today && !(loaded.values && loaded.goals) && <Skeleton kind="list" label={tc('app.loading')} />}
-        {tree && !selectedValue && !(loaded.values && loaded.goals) && <Skeleton kind="list" label={tc('app.loading')} />}
-        {routeGoalId && !tree && !routeGoal && !loaded.goals && <Skeleton kind="detail" label={tc('app.loading')} />}
+        {grid && !loaded.values && <Skeleton kind="grid" label={t('common:app.loading')} />}
+        {today && !(loaded.values && loaded.goals) && <Skeleton kind="list" label={t('common:app.loading')} />}
+        {tree && !selectedValue && !(loaded.values && loaded.goals) && <Skeleton kind="list" label={t('common:app.loading')} />}
+        {routeGoalId && !tree && !routeGoal && !loaded.goals && <Skeleton kind="detail" label={t('common:app.loading')} />}
 
         {!routedValueId && grid && loaded.values && (
           <ValuesGrid values={values} goals={goals} updateValue={updateValue} deleteValue={deleteValue} reorderValues={reorderValues}
@@ -147,7 +146,7 @@ const MyCoreSync = memo(function MyCoreSync({
 
         {reportOpen && <ReportPage values={values} goals={goals} updateGoal={updateGoal} />}
         {reportHistory && <ReportHistory values={values} />}
-        {map && (loaded.values && loaded.goals ? <MapView values={values} goals={goals} /> : <Skeleton kind="detail" label={tc('app.loading')} />)}
+        {map && (loaded.values && loaded.goals ? <MapView values={values} goals={goals} /> : <Skeleton kind="detail" label={t('common:app.loading')} />)}
         {review && <ReviewPage goals={goals} values={values} updateGoal={updateGoal} />}
       </div>
     </section>

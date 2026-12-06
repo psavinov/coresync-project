@@ -22,7 +22,6 @@ import ImportData from './ImportData';
 /** The change-password form, in its own dialog (B-009) so the Settings dialog keeps its size. */
 export function ChangePasswordDialog({ onClose }) {
   const { t } = useTranslation('settings');
-  const { t: tc } = useTranslation();
   const { profile, setProfile } = useAuth();
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
@@ -50,7 +49,7 @@ export function ChangePasswordDialog({ onClose }) {
     <DialogShell className="cs-dialog" onClose={close} labelledBy="change-password-title">
       <Modal.Dialog centered={true} fullscreen="sm-down">
         <form onSubmit={submit} noValidate>
-          <Modal.Header closeButton closeLabel={tc('action.close')} onHide={close}>
+          <Modal.Header closeButton closeLabel={t('common:action.close')} onHide={close}>
             <Modal.Title as="h2" id="change-password-title" className="h4">{t('security.change_password')}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
@@ -73,10 +72,10 @@ export function ChangePasswordDialog({ onClose }) {
           </Modal.Body>
           <Modal.Footer>
             {done ? (
-              <Button variant="primary" onClick={onClose}>{tc('action.close')}</Button>
+              <Button variant="primary" onClick={onClose}>{t('common:action.close')}</Button>
             ) : (
               <>
-                <Button variant="secondary" onClick={close} disabled={saving}>{tc('action.cancel')}</Button>
+                <Button variant="secondary" onClick={close} disabled={saving}>{t('common:action.cancel')}</Button>
                 <Button type="submit" disabled={saving || !current || !next}>
                   {saving ? t('security.saving') : t('security.change_password')}
                 </Button>
@@ -117,7 +116,6 @@ function describeAgent(userAgent, t) {
 
 export function SessionsList() {
   const { t } = useTranslation('settings');
-  const { t: tc } = useTranslation();
   const { profile, logout } = useAuth();
   const userId = profile?._id;
   const token = profile?.token;
@@ -141,7 +139,7 @@ export function SessionsList() {
     <section aria-labelledby="sessions-title" className="mt-4">
       <h3 id="sessions-title" className="h6">{t('security.sessions')}</h3>
       {error && <Alert variant="danger" role="alert">{error}</Alert>}
-      {sessions === null && !error && <p>{tc('app.loading')}</p>}
+      {sessions === null && !error && <p>{t('common:app.loading')}</p>}
       {sessions && (
         <ListGroup className="cs-sessions-list">
           {sessions.map((s) => (
@@ -203,7 +201,6 @@ export function ExportData() {
 /** Settings › Security › Delete account (I-05.09): a confirm dialog that re-authenticates, then erases everything. */
 export function DeleteAccount() {
   const { t } = useTranslation('settings');
-  const { t: tc } = useTranslation();
   const { profile, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const [secret, setSecret] = useState('');
@@ -233,7 +230,7 @@ export function DeleteAccount() {
         <DialogShell className="cs-dialog" onClose={close} labelledBy="delete-account-dialog-title">
           <Modal.Dialog centered={true} fullscreen="sm-down">
             <form onSubmit={submit} noValidate>
-              <Modal.Header closeButton closeLabel={tc('action.close')} onHide={close}>
+              <Modal.Header closeButton closeLabel={t('common:action.close')} onHide={close}>
                 <Modal.Title as="h2" id="delete-account-dialog-title" className="h4">{t('security.delete_confirm_title')}</Modal.Title>
               </Modal.Header>
               <Modal.Body>
@@ -247,7 +244,7 @@ export function DeleteAccount() {
                   value={secret} onChange={(e) => setSecret(e.target.value)} />
               </Modal.Body>
               <Modal.Footer>
-                <Button variant="secondary" onClick={close} disabled={state.status === 'deleting'}>{tc('action.cancel')}</Button>
+                <Button variant="secondary" onClick={close} disabled={state.status === 'deleting'}>{t('common:action.cancel')}</Button>
                 <Button type="submit" variant="danger" disabled={state.status === 'deleting' || !secret}>
                   {state.status === 'deleting' ? t('security.deleting') : t('security.delete_forever')}
                 </Button>

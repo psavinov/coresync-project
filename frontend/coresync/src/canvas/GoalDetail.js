@@ -70,14 +70,13 @@ function Schedule({ action }) {
 /** Per-action menu: edit, delete (with Undo), and the reminder controls that left the bell in I-08.15. */
 function ActionMenu({ action, onEdit, onDelete, onPause, onStop, onMove }) {
   const { t } = useTranslation('canvas');
-  const { t: tc } = useTranslation();
   return (
     <Dropdown align="end" className="d-inline-block ms-auto">
       <Dropdown.Toggle variant="light" size="sm" aria-label={t('detail.action_menu', { summary: action.summary })}>
         <Icon name="more" />
       </Dropdown.Toggle>
       <Dropdown.Menu>
-        <Dropdown.Item as="button" onClick={() => onEdit(action)}>{tc('action.edit')}</Dropdown.Item>
+        <Dropdown.Item as="button" onClick={() => onEdit(action)}>{t('common:action.edit')}</Dropdown.Item>
         {LEVELS.filter((level) => level !== action.type).map((level) => (
           <Dropdown.Item key={level} as="button" onClick={() => onMove(action, level)}>
             {t('detail.move_to', { level: t(`target.${level}`) })}
@@ -89,7 +88,7 @@ function ActionMenu({ action, onEdit, onDelete, onPause, onStop, onMove }) {
             <Dropdown.Item as="button" onClick={() => onStop(action)}>{t('reminder.stop')}</Dropdown.Item>
           </>
         )}
-        <Dropdown.Item as="button" className="text-danger" onClick={() => onDelete(action)}>{tc('action.delete')}</Dropdown.Item>
+        <Dropdown.Item as="button" className="text-danger" onClick={() => onDelete(action)}>{t('common:action.delete')}</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
   );
@@ -106,7 +105,6 @@ const GoalDetail = memo(function GoalDetail({
   reloadGoals = () => {}, addActions = null,
 }) {
   const { t } = useTranslation('canvas');
-  const { t: tc } = useTranslation();
   const { profile } = useAuth();
   const toast = useToast();
   const confirm = useConfirm();
@@ -195,7 +193,7 @@ const GoalDetail = memo(function GoalDetail({
       title: t('reminder.stop_confirm.title'),
       message: t('reminder.stop_confirm.body', { summary: action.summary }),
       confirmLabel: t('reminder.stop_confirm.confirm'),
-      cancelLabel: tc('action.cancel'),
+      cancelLabel: t('common:action.cancel'),
       danger: true,
     });
     if (!ok) return;

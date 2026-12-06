@@ -28,7 +28,6 @@ function Login ({setOpenLogin}) {
   const [useRecovery, setUseRecovery] = useState(false);
   // `settings` too: the MFA step's texts live there, and Suspense only waits for the namespaces listed here (B-034).
   const { t } = useTranslation(['auth', 'settings']);
-  const { t: tc } = useTranslation();
 
   const { login, loginWithGoogle, completeMfaLogin, loginWithPasskey } = useAuth();
   const canUsePasskey = passkeysSupported();
@@ -91,7 +90,7 @@ function Login ({setOpenLogin}) {
   return (
     <DialogShell className="login-modal" onClose={loading ? undefined : close} labelledBy="login-title" focusKey={step}>
       <Modal.Dialog centered={true} fullscreen="sm-down">
-        <Modal.Header closeButton={!loading} closeLabel={tc('action.close')} onHide={close}>
+        <Modal.Header closeButton={!loading} closeLabel={t('common:action.close')} onHide={close}>
           <Modal.Title as="h2" id="login-title" className="h4">{t('login.title')}</Modal.Title>
         </Modal.Header>
         <Modal.Body className="d-flex justify-content-center">
@@ -166,7 +165,7 @@ function Login ({setOpenLogin}) {
         </Modal.Body>
         {!forgot && (
         <Modal.Footer>
-          <Button variant="secondary" onClick={close} disabled={loading}>{tc('action.close')}</Button>
+          <Button variant="secondary" onClick={close} disabled={loading}>{t('common:action.close')}</Button>
           <Button variant="primary" onClick={mfa ? submitCode : handleLogin} disabled={loading || (mfa && !code.trim())}>
             {mfa ? t('mfa.login_submit', { ns: 'settings' }) : t('login.submit')}
           </Button>

@@ -19,7 +19,6 @@ const SEPARATOR = ' · ';
  */
 export default function Passkeys() {
   const { t, i18n } = useTranslation('settings');
-  const { t: tc } = useTranslation();
   const { profile } = useAuth();
   const confirm = useConfirm();
   const toast = useToast();
@@ -66,7 +65,7 @@ export default function Passkeys() {
 
   const remove = async (passkey) => {
     const ok = await confirm({ title: t('passkeys.remove_title'), message: t('passkeys.remove_confirm', { name: passkey.name }),
-      confirmLabel: t('passkeys.remove'), cancelLabel: tc('action.cancel'), danger: true });
+      confirmLabel: t('passkeys.remove'), cancelLabel: t('common:action.cancel'), danger: true });
     if (!ok) return;
     setBusy(true);
     guarded((token, done, err) => asCallback(deletePasskeyAPICall(userId, token, passkey.id), done, err), () => {
@@ -95,8 +94,8 @@ export default function Passkeys() {
                   <label htmlFor={`passkey-name-${passkey.id}`} className="visually-hidden">{t('passkeys.name_label')}</label>
                   <input id={`passkey-name-${passkey.id}`} className="form-control form-control-sm" maxLength={60}
                     value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} />
-                  <Button size="sm" type="submit" disabled={!editing.name.trim()}>{tc('action.save')}</Button>
-                  <Button size="sm" variant="outline-secondary" onClick={() => setEditing(null)}>{tc('action.cancel')}</Button>
+                  <Button size="sm" type="submit" disabled={!editing.name.trim()}>{t('common:action.save')}</Button>
+                  <Button size="sm" variant="outline-secondary" onClick={() => setEditing(null)}>{t('common:action.cancel')}</Button>
                 </form>
               ) : (
                 <>

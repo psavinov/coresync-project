@@ -40,11 +40,11 @@ export function QrCode({ value, label }) {
 }
 
 function Dialog({ titleId, title, onClose, children, footer }) {
-  const { t: tc } = useTranslation();
+  const { t } = useTranslation();
   return createPortal(
     <DialogShell className="cs-dialog" onClose={onClose} labelledBy={titleId}>
       <Modal.Dialog centered fullscreen="sm-down">
-        <Modal.Header closeButton={Boolean(onClose)} closeLabel={tc('action.close')} onHide={onClose}>
+        <Modal.Header closeButton={Boolean(onClose)} closeLabel={t('action.close')} onHide={onClose}>
           <Modal.Title as="h2" id={titleId} className="h4">{title}</Modal.Title>
         </Modal.Header>
         <Modal.Body>{children}</Modal.Body>
@@ -92,7 +92,6 @@ function RecoveryCodes({ codes, onDone }) {
  */
 export default function TwoStepVerification() {
   const { t } = useTranslation('settings');
-  const { t: tc } = useTranslation();
   const { profile, setProfile } = useAuth();
   const confirm = useConfirm();
   const { guarded, reauthDialog } = useReauth();
@@ -132,7 +131,7 @@ export default function TwoStepVerification() {
     (data) => setCodes(data.recovery_codes));
   const turnOff = async () => {
     const ok = await confirm({ title: t('mfa.turn_off'), message: t('mfa.off_confirm'), confirmLabel: t('mfa.turn_off'),
-      cancelLabel: tc('action.cancel'), danger: true });
+      cancelLabel: t('common:action.cancel'), danger: true });
     if (!ok) return;
     run((token, done, err) => disableMfaAPICall(userId, token, done, err), (data) => { setStatus(data); markProfile(false); });
   };
@@ -156,7 +155,7 @@ export default function TwoStepVerification() {
         <Dialog titleId="mfa-setup-title" title={t('mfa.setup_title')} onClose={busy ? undefined : () => setSetup(null)}
           footer={(
             <>
-              <Button variant="secondary" onClick={() => setSetup(null)} disabled={busy}>{tc('action.cancel')}</Button>
+              <Button variant="secondary" onClick={() => setSetup(null)} disabled={busy}>{t('common:action.cancel')}</Button>
               <Button onClick={verify} disabled={busy || code.trim().length < 6}>{t('mfa.verify')}</Button>
             </>
           )}>

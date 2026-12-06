@@ -14,7 +14,6 @@ import {
  */
 export default function CalendarFeed() {
   const { t, i18n } = useTranslation('settings');
-  const { t: tc } = useTranslation();
   const { profile } = useAuth();
   const confirm = useConfirm();
   const toast = useToast();
@@ -37,12 +36,12 @@ export default function CalendarFeed() {
   const create = () => run(createCalendarFeedAPICall, setFeed, t('calendar_feed.failed'));
   const regenerate = async () => {
     const ok = await confirm({ title: t('calendar_feed.regenerate_title'), message: t('calendar_feed.regenerate_confirm'),
-      confirmLabel: t('calendar_feed.regenerate'), cancelLabel: tc('action.cancel') });
+      confirmLabel: t('calendar_feed.regenerate'), cancelLabel: t('common:action.cancel') });
     if (ok) run(createCalendarFeedAPICall, (data) => { setFeed(data); toast.success(t('calendar_feed.regenerated')); }, t('calendar_feed.failed'));
   };
   const revoke = async () => {
     const ok = await confirm({ title: t('calendar_feed.revoke_title'), message: t('calendar_feed.revoke_confirm'),
-      confirmLabel: t('calendar_feed.revoke'), cancelLabel: tc('action.cancel'), danger: true });
+      confirmLabel: t('calendar_feed.revoke'), cancelLabel: t('common:action.cancel'), danger: true });
     if (ok) run(revokeCalendarFeedAPICall, () => setFeed({ enabled: false, url: null }), t('calendar_feed.failed'));
   };
   const copy = () => navigator.clipboard?.writeText(feed.url).then(() => setCopied(true), () => {});

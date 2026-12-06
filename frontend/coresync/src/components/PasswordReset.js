@@ -57,7 +57,6 @@ export function ForgotPasswordForm({ onBack }) {
 
 function ResetPasswordForm({ resetToken, onDone }) {
   const { t } = useTranslation('auth');
-  const { t: tc } = useTranslation();
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [state, setState] = useState('idle');
@@ -77,7 +76,7 @@ function ResetPasswordForm({ resetToken, onDone }) {
     return (
       <div className="text-center">
         <Alert variant="success" role="status">{t('reset.done')}</Alert>
-        <Button variant="primary" onClick={onDone}>{tc('action.ok')}</Button>
+        <Button variant="primary" onClick={onDone}>{t('common:action.ok')}</Button>
       </div>
     );
   }
@@ -103,7 +102,6 @@ function ResetPasswordForm({ resetToken, onDone }) {
 /** Handles /reset-password?token=… and /forgot-password links from emails (until the router, I-04.01). */
 export function PasswordResetLanding() {
   const { t } = useTranslation('auth');
-  const { t: tc } = useTranslation();
   const [mode, setMode] = useState(null);       // null | { kind: 'reset', token } | { kind: 'forgot' }
   const handled = useRef(false);
 
@@ -127,7 +125,7 @@ export function PasswordResetLanding() {
   return (
     <DialogShell onClose={close} labelledBy="reset-title">
       <Modal.Dialog centered={true} fullscreen="sm-down">
-        <Modal.Header closeButton closeLabel={tc('action.close')} onHide={close}>
+        <Modal.Header closeButton closeLabel={t('common:action.close')} onHide={close}>
           <Modal.Title as="h2" id="reset-title" className="h4">{title}</Modal.Title>
         </Modal.Header>
         <Modal.Body>

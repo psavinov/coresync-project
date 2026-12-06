@@ -37,7 +37,6 @@ function Signup ({ setOpenSignup, signup }) {
   const { preference: themePreference, resolved: resolvedTheme } = useTheme();
   const { setProfile } = useAuth();
   const { t } = useTranslation('auth');
-  const { t: tc } = useTranslation();
 
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
@@ -124,14 +123,14 @@ function Signup ({ setOpenSignup, signup }) {
   return (
     <DialogShell className="login-modal" onClose={loading ? undefined : () => setOpenSignup(false)} labelledBy="signup-title">
       <Modal.Dialog centered={true} fullscreen="sm-down">
-        <Modal.Header closeButton={!loading} closeLabel={tc('action.close')} onHide={() => setOpenSignup(false)}>
+        <Modal.Header closeButton={!loading} closeLabel={t('common:action.close')} onHide={() => setOpenSignup(false)}>
           <Modal.Title as="h2" id="signup-title" className="h4">{t('signup.title')}</Modal.Title>
         </Modal.Header>
         <Modal.Body className="d-flex justify-content-center">
         {loading && (
           <div className="spinner-overlay d-flex">
             <Spinner animation="border" role="status" className="loading-spinner">
-              <span className="visually-hidden">{tc('app.loading')}</span>
+              <span className="visually-hidden">{t('common:app.loading')}</span>
             </Spinner>
           </div>
         )}
@@ -210,7 +209,7 @@ function Signup ({ setOpenSignup, signup }) {
           </form>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={() => setOpenSignup(false)} disabled={loading}>{tc('action.close')}</Button>
+          <Button variant="secondary" onClick={() => setOpenSignup(false)} disabled={loading}>{t('common:action.close')}</Button>
           <Button variant="primary" onClick={handleSignup} disabled={loading}>{t('signup.submit')}</Button>
         </Modal.Footer>
       </Modal.Dialog>

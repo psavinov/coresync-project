@@ -18,7 +18,6 @@ import { toUserMessage } from '../../util/api/errorMessages';
  */
 export default function ReauthDialog({ onDone, onCancel }) {
   const { t } = useTranslation('settings');
-  const { t: tc } = useTranslation();
   const { profile } = useAuth();
   const usesPassword = profile?.has_password !== false;
   const needsCode = Boolean(profile?.mfa_enabled);
@@ -44,7 +43,7 @@ export default function ReauthDialog({ onDone, onCancel }) {
     <DialogShell className="cs-dialog" onClose={cancel} labelledBy="reauth-title">
       <Modal.Dialog centered fullscreen="sm-down">
         <form onSubmit={submit} noValidate>
-          <Modal.Header closeButton closeLabel={tc('action.close')} onHide={cancel}>
+          <Modal.Header closeButton closeLabel={t('common:action.close')} onHide={cancel}>
             <Modal.Title as="h2" id="reauth-title" className="h4">{t('reauth.title')}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
@@ -77,7 +76,7 @@ export default function ReauthDialog({ onDone, onCancel }) {
             )}
           </Modal.Body>
           <Modal.Footer>
-            <Button variant="secondary" onClick={cancel} disabled={busy}>{tc('action.cancel')}</Button>
+            <Button variant="secondary" onClick={cancel} disabled={busy}>{t('common:action.cancel')}</Button>
             {usesPassword && (
               <Button type="submit" disabled={busy || !password || (needsCode && !code.trim())}>
                 {busy ? t('reauth.checking') : t('reauth.confirm')}

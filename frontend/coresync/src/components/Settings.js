@@ -80,7 +80,6 @@ function ThemeMock({ theme }) {
 
 function AppearanceTab() {
   const { t } = useTranslation('settings');
-  const { t: tc } = useTranslation();
   const { preference, setPreference, syncError } = useTheme();
   const osReduce = osPrefersReducedMotion();
   const [reduce, setReduce] = useState(() => osReduce || storedReduceMotion());
@@ -100,13 +99,13 @@ function AppearanceTab() {
                 <input type="radio" className="form-check-input mt-0" name="settings-theme" id={`settings-theme-${value}`}
                   value={value} checked={preference === value} onChange={() => setPreference(value)} />
                 <Icon name={icon} />
-                {tc(`theme.${value}`)}
+                {t(`common:theme.${value}`)}
               </span>
             </label>
           ))}
         </div>
         <Form.Text className="fw-light helper-text" muted>{t('appearance.help')}</Form.Text>
-        {syncError && <div className="text-danger small" role="status">{tc('theme.sync_failed')}</div>}
+        {syncError && <div className="text-danger small" role="status">{t('common:theme.sync_failed')}</div>}
       </fieldset>
       <Form.Check type="switch" id="settings-reduce-motion" className="mt-4" label={t('appearance.reduce_motion')}
         checked={reduce} disabled={osReduce} aria-describedby="reduce-motion-help"
@@ -121,7 +120,6 @@ function AppearanceTab() {
 function Settings ({setOpenSettings, tab, onTabChange}) {
   const { profile, updateProfile, setProfile } = useAuth();
   const { t } = useTranslation('settings');
-  const { t: tc } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
@@ -163,11 +161,11 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
       {loading && (
           <div className="spinner-overlay d-flex">
             <Spinner animation="border" role="status" className="loading-spinner">
-              <span className="visually-hidden">{tc('app.loading')}</span>
+              <span className="visually-hidden">{t('common:app.loading')}</span>
             </Spinner>
           </div>
         )}
-        <Modal.Header closeButton={!loading} closeLabel={tc('action.close')} onHide={() => setOpenSettings(false)}>
+        <Modal.Header closeButton={!loading} closeLabel={t('common:action.close')} onHide={() => setOpenSettings(false)}>
           <Modal.Title as="h2" id="settings-title" className="h4">{profile.name}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
@@ -269,8 +267,8 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
               </Tabs>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={() => setOpenSettings(false)} disabled={loading}>{tc('action.close')}</Button>
-          {SAVED_TABS.has(section) && <Button variant="primary" onClick={handleSave} disabled={loading}>{tc('action.save')}</Button>}
+          <Button variant="secondary" onClick={() => setOpenSettings(false)} disabled={loading}>{t('common:action.close')}</Button>
+          {SAVED_TABS.has(section) && <Button variant="primary" onClick={handleSave} disabled={loading}>{t('common:action.save')}</Button>}
         </Modal.Footer>
       </Modal.Dialog>
       {reauthDialog}

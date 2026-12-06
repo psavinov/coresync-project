@@ -109,7 +109,6 @@ function GoogleTokenRequest({ onToken, onError }) {
 function ActionEditor({value, goal, setOpen, type, addAction, updateAction, action }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
-  const { t: tc } = useTranslation();
   const toast = useToast();
 
   const [loading, setLoading] = useState(false);
@@ -298,7 +297,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
       {loading && (
         <div className="spinner-overlay d-flex">
           <Spinner animation="border" role="status" className="loading-spinner">
-            <span className="visually-hidden">{tc('app.loading')}</span>
+            <span className="visually-hidden">{t('common:app.loading')}</span>
           </Spinner>
         </div>
       )}
@@ -450,8 +449,8 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
         </div>
       </Modal.Body>
       <Modal.Footer>
-        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>{tc('action.close')}</Button>
-        <Button variant="primary" onClick={handleSave} disabled={loading}>{tc('action.save')}</Button>
+        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>{t('common:action.close')}</Button>
+        <Button variant="primary" onClick={handleSave} disabled={loading}>{t('common:action.save')}</Button>
       </Modal.Footer>
     </EditorSurface>
   );

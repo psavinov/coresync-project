@@ -35,7 +35,6 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
     else setErrorMessage(error?.message || fallback);
   };
   const { t } = useTranslation('canvas');
-  const { t: tc } = useTranslation();
   const [section, setSection] = useState(initialSection);
   const [hasDeadline, setHasDeadline] = useState(!!selectedGoal?.deadline || false);
   // Kept as a Date; only formatted for display (FE-03: no parsing of locale strings).
@@ -167,7 +166,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
       {loading && (
         <div className="spinner-overlay d-flex">
           <Spinner animation="border" role="status" className="loading-spinner">
-            <span className="visually-hidden">{tc('app.loading')}</span>
+            <span className="visually-hidden">{t('common:app.loading')}</span>
           </Spinner>
         </div>
       )}
@@ -298,8 +297,8 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
 
       </Modal.Body>
       <Modal.Footer>
-        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>{tc('action.close')}</Button>
-        <Button variant="primary" onClick={handleSave} disabled={loading}>{tc('action.save')}</Button>
+        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>{t('common:action.close')}</Button>
+        <Button variant="primary" onClick={handleSave} disabled={loading}>{t('common:action.save')}</Button>
       </Modal.Footer>
     </EditorSurface>
   );
