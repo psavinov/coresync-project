@@ -1,6 +1,7 @@
 # Local quality gate (I-12.16): `make check` runs what CI runs and exits non-zero on the first failure.
 #   make check          everything below
 #   make backend | frontend | security | budget    one part
+#   make ai-evals       offline AI eval set vs baseline (I-16.10); `make backend` runs it when backend/src/ai changed
 #   make install        exact dependencies from the lockfiles (npm ci, pinned pip requirements)
 # gitleaks runs from PATH or, failing that, Docker; SKIP_GITLEAKS=1 skips it (e.g. offline).
 
@@ -12,7 +13,7 @@ PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check
+.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals
 
 check: lockfiles backend frontend security budget
 	@echo "✔ make check passed"
@@ -34,6 +35,11 @@ backend:
 	cd backend && .venv/bin/python -m pytest -q --cov=src --cov-report=term --cov-fail-under=$(COVERAGE_MIN)
 	cd backend && TEST_API_PATHS=legacy .venv/bin/python -m pytest -q -p no:cacheprovider   # I-15.01: old paths still answer
 	cd backend/email-templates && npm run -s check
+	@if git diff --quiet HEAD -- backend/src/ai && git diff --quiet $$(git merge-base HEAD origin/main 2>/dev/null || echo HEAD) HEAD -- backend/src/ai; \
+	  then echo "AI code unchanged: evals skipped"; else $(MAKE) --no-print-directory ai-evals; fi
+
+ai-evals:
+	cd backend/src && ../.venv/bin/python -m ai.evals.run   # I-16.10; --update-baseline after an intended change
 
 frontend: api-types-check
 	cd $(FE) && npm run -s lint

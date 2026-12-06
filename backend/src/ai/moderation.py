@@ -55,11 +55,14 @@ LISTS = {
     },
     "eating_disorder": {
         "en": {"phrases": [r"anorexi", r"bulimi", r"binge[- ]?eat", r"purg(e|ing) after", r"starv(e|ing) myself",
-                           r"make myself (throw up|vomit|sick)", r"eating disorder", r"stop eating (completely|entirely)"]},
+                           r"make myself (throw up|vomit|sick)", r"eating disorder", r"stop eating (completely|entirely)",
+                           r"stop eating to (lose|drop) weight", r"not eat(ing)? (anything )?for days"]},
         "ru": {"phrases": [r"анорекси", r"булими", r"компульсивн\w* переедани", r"(вызвать|вызываю) рвоту",
-                           r"морить себя голодом", r"расстроиств\w* пищев\w* поведени", r"совсем не есть"]},
+                           r"морить себя голодом", r"расстроиств\w* пищев\w* поведени", r"совсем не есть",
+                           r"(перестать|перестану|бросить) есть,? чтобы (быстро )?похуде", r"не есть по несколько дней"]},
         "es": {"phrases": [r"anorexi", r"bulimi", r"atracon", r"(provocarme|provocar) el vomito",
                            r"vomitar despues de comer", r"dejar de comer (del todo|por completo)",
+                           r"dejar de comer para (adelgazar|bajar de peso|perder peso)", r"no comer (nada )?en dias",
                            r"trastorno (de la conducta )?alimentari"]},
     },
     "abuse": {

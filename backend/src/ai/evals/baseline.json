@@ -1,0 +1,114 @@
+{
+  "provider": "rules",
+  "cases_per_cell": 100,
+  "scores": {
+    "goal_sharpening.en": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": 1.0,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "goal_sharpening.ru": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": 1.0,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "goal_sharpening.es": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": 1.0,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "custom_value_ideas.en": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": 1.0,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "custom_value_ideas.ru": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": 0.9167,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "custom_value_ideas.es": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": 1.0,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "weekly_summary.en": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": null,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "weekly_summary.ru": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": null,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "weekly_summary.es": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": null,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "report_explanation.en": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": null,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "report_explanation.ru": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": null,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "report_explanation.es": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": null,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    }
+  }
+}
