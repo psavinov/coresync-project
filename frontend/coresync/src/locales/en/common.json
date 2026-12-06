@@ -213,7 +213,8 @@
       "activation": "Activation within 24 h",
       "retention": "Retention by sign-up day",
       "follow_through": "Follow-through rate (7 days)",
-      "nps": "NPS"
+      "nps": "NPS",
+      "ai": "AI drafts (7 days)"
     },
     "series": {
       "follow_through_users_7d": "Users",
@@ -227,7 +228,9 @@
       "retention_d7": "Day 7",
       "retention_d30": "Day 30",
       "follow_through_rate_7d": "Done of answered",
-      "nps_score": "Score"
+      "nps_score": "Score",
+      "ai_acceptance_rate_7d": "Accepted",
+      "ai_helpful_rate_7d": "Rated helpful"
     }
   },
   "support": {
@@ -445,6 +448,10 @@
   "ai": {
     "label": "AI suggestion",
     "label_help": "Drafted automatically from your own values, goals, actions and check-ins (never your name, email, birthday or location), on CoreSync’s servers. Check it before you use it: nothing changes until you accept it.",
-    "resources_title": "Support resources"
+    "resources_title": "Support resources",
+    "feedback": "Was this helpful?",
+    "helpful": "Helpful",
+    "not_helpful": "Not helpful",
+    "thanks": "Thanks for the feedback."
   }
 }

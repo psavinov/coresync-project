@@ -218,7 +218,8 @@
       "activation": "Activación en 24 h",
       "retention": "Retención por día de registro",
       "follow_through": "Tasa de cumplimiento (7 días)",
-      "nps": "NPS"
+      "nps": "NPS",
+      "ai": "Borradores de IA (7 días)"
     },
     "series": {
       "follow_through_users_7d": "Usuarios",
@@ -232,7 +233,9 @@
       "retention_d7": "Día 7",
       "retention_d30": "Día 30",
       "follow_through_rate_7d": "Hechas de las respondidas",
-      "nps_score": "Puntuación"
+      "nps_score": "Puntuación",
+      "ai_acceptance_rate_7d": "Aceptados",
+      "ai_helpful_rate_7d": "Valorados como útiles"
     }
   },
   "support": {
@@ -455,6 +458,10 @@
   "ai": {
     "label": "Sugerencia de IA",
     "label_help": "Redactado automáticamente a partir de tus propios valores, metas, acciones y registros (nunca tu nombre, correo, fecha de nacimiento ni ubicación), en los servidores de CoreSync. Revísalo antes de usarlo: nada cambia hasta que lo aceptes.",
-    "resources_title": "Recursos de apoyo"
+    "resources_title": "Recursos de apoyo",
+    "feedback": "¿Te ha servido?",
+    "helpful": "Útil",
+    "not_helpful": "No útil",
+    "thanks": "Gracias por tu opinión."
   }
 }

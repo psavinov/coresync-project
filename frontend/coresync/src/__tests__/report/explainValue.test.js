@@ -4,8 +4,10 @@ import ExplainValue from '../../report/ExplainValue';
 import { useAuth } from '../../context/AuthContext';
 import { jsonResponse, PROFILE, VALUE } from '../../test-utils';
 import { axeViolations } from '../../test-utils/axe';
+import * as analytics from '../../analytics/client';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+vi.mock('../../analytics/client', async (importOriginal) => ({ ...(await importOriginal()), trackEvent: vi.fn() }));
 
 const HEALTH = { ...VALUE, _id: 'v2', title: 'Health' };
 const ON = { features: { 'ai.requests_per_day': 20 }, flags: { ai_kill_switch: false }, upgrades: {} };
@@ -25,6 +27,7 @@ describe('Explain on report value cards (I-16.08)', () => {
     userEvent.click(screen.getByRole('button', { name: 'Explain: Health' }));
     expect(await screen.findByText(/gets 20% of your effort/)).toBeInTheDocument();
     expect(screen.getByText('AI suggestion')).toBeInTheDocument();
+    expect(analytics.trackEvent).toHaveBeenCalledWith('ai_draft_shown', { use_case: 'report_explanation' });
     expect(screen.getByText('Last 4 weeks: 3 of 12 planned check-ins done')).toBeInTheDocument();
     const [url, init] = fetch.mock.calls[0];
     expect(url).toBe('http://api.test/api/v1/users/u1/ai/report-explanation');

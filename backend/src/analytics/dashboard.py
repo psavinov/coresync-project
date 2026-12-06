@@ -33,6 +33,11 @@ COLUMNS = [
     ("nps_responses", ("surveys", "nps", "responses"), "NPS answers"),
     ("nps_score", ("surveys", "nps", "score"), "NPS (% promoters − % detractors)"),
     ("csat_mean", ("surveys", "csat", "mean"), "CSAT mean (1–5)"),
+    ("ai_shown_7d", ("ai", "shown_7d"), "AI drafts shown in 7 days (I-16.11)"),
+    ("ai_acceptance_rate_7d", ("ai", "acceptance_rate_7d"), "accepted / shown AI drafts (goal sharpening, custom-value ideas), 7 days"),
+    ("ai_acceptance_goal_sharpening_7d", ("ai", "by_use_case", "goal_sharpening", "acceptance_rate"), "accepted / shown goal-sharpening drafts, 7 days"),
+    ("ai_acceptance_custom_value_ideas_7d", ("ai", "by_use_case", "custom_value_ideas", "acceptance_rate"), "accepted / shown custom-value drafts, 7 days"),
+    ("ai_helpful_rate_7d", ("ai", "helpful_rate_7d"), "thumbs up / all thumbs on AI drafts, 7 days"),
     ("subscriptions_started", ("revenue", "subscriptions_started"), "subscriptions started (plan 10)"),
     ("subscriptions_canceled", ("revenue", "subscriptions_canceled"), "subscriptions canceled (plan 10)"),
 ]

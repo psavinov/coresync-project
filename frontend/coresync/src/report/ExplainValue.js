@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import AiResult from '../components/ai/AiResult';
-import { useAiAvailable } from '../components/ai/useAiAvailable';
+import { useAiAvailable, useAiShown } from '../components/ai/useAiAvailable';
 import UpgradePrompt from '../components/common/UpgradePrompt';
 import { explainReportValueAPICall } from '../util/api/ai.api';
 import { toUserMessage } from '../util/api/errorMessages';
@@ -17,6 +17,7 @@ export default function ExplainValue({ value }) {
   const { profile } = useAuth();
   const available = useAiAvailable();
   const [state, setState] = useState({ busy: false, result: null, error: null });
+  useAiShown(state.result, 'report_explanation');
   if (!available || !profile) return null;
 
   const explain = () => {

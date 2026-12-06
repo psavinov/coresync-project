@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { addMonths, addYears } from 'date-fns';
 import AiResult from '../components/ai/AiResult';
+import { useAiShown } from '../components/ai/useAiAvailable';
 import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
 import { activeLanguage } from '../i18n';
@@ -34,7 +35,7 @@ export function goalDraftFrom(suggestion, today = new Date()) {
 /** An AI goal draft (I-16.07) as a suggestion `goalDraftFrom` understands: no template, ongoing, middle weight. */
 export function suggestionFromAiDraft(draft) {
   return { id: null, title: draft.title, min: draft.levels?.min, mid: draft.levels?.mid, max: draft.levels?.max,
-    horizon: 'ongoing', default_weight: 3 };
+    horizon: 'ongoing', default_weight: 3, ai: 'custom_value_ideas' };
 }
 
 /**
@@ -80,6 +81,7 @@ export default function GoalInspiration({ valueId, onPick, pickedId = null }) {
   const [visible, setVisible] = useState(PAGE_SIZE);
   const reported = useRef(new Set());
   const shownItems = (items || []).slice(0, visible);
+  useAiShown(open ? ai : null, 'custom_value_ideas');                    // I-16.11: once the drafts are on screen
 
   useEffect(() => {
     if (!open) return;

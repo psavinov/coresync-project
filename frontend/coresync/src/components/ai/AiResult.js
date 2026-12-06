@@ -1,11 +1,12 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import AiFeedback from './AiFeedback';
 import AiLabel from './AiLabel';
 
 /**
  * Frame for one AI answer (I-16.05). `result` is the API's `{kind, label, output}`:
  *
- * * `kind: "draft"`     → the AI label, then `children` (the draft itself);
+ * * `kind: "draft"`     → the AI label, then `children` (the draft itself), then thumbs up/down (I-16.11);
  * * `kind: "resources"` → a calm card with the localized message and helplines (I-16.03), never an error and
  *   never the draft UI.
  */
@@ -35,6 +36,7 @@ export default function AiResult({ result, children, className = '' }) {
     <div className={className}>
       <AiLabel className="mb-2" />
       {children}
+      <AiFeedback useCase={result.use_case} />
     </div>
   );
 }

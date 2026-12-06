@@ -59,6 +59,8 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
 
   const applySuggestion = (suggestion) => {
     const draft = goalDraftFrom(suggestion);
+    // I-16.11: an AI custom-value draft picked from "Need inspiration?" is accepted (or not) on Save, like I-16.06's.
+    setAiDraft(suggestion.ai ? { title: draft.title, min: draft.min, mid: draft.mid, max: draft.max, useCase: suggestion.ai } : null);
     setTemplateId(draft.template_id);
     setTitle(draft.title);
     setMin(draft.min);
@@ -118,7 +120,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
       profile._id, goalObject, profile.token,
       (response) => {
         if (aiDraft) {
-          trackEvent('ai_draft_accepted', { use_case: 'goal_sharpening', edited: editedSinceDraft(aiDraft, goalObject) });
+          trackEvent('ai_draft_accepted', { use_case: aiDraft.useCase, edited: editedSinceDraft(aiDraft, goalObject) });
         }
         if (templateId) {
           sendSuggestionEvents(profile._id, profile.token,

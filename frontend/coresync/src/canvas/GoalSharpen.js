@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { trackEvent } from '../analytics/client';
 import AiResult from '../components/ai/AiResult';
-import { useAiAvailable } from '../components/ai/useAiAvailable';
+import { useAiAvailable, useAiShown } from '../components/ai/useAiAvailable';
 import Icon from '../components/common/Icon';
 import UpgradePrompt from '../components/common/UpgradePrompt';
 import { useAuth } from '../context/AuthContext';
@@ -10,9 +10,9 @@ import { sharpenGoalAPICall } from '../util/api/ai.api';
 import { toUserMessage } from '../util/api/errorMessages';
 import styles from './canvas.module.css';
 
-/** The editor fields an AI draft fills (I-16.06). */
-export function fieldsFromDraft(output) {
-  return { title: output.title, min: output.levels.min, mid: output.levels.mid, max: output.levels.max };
+/** The editor fields an AI draft fills (I-16.06), tagged with its use case for the accepted event (I-16.11). */
+export function fieldsFromDraft(output, useCase = 'goal_sharpening') {
+  return { title: output.title, min: output.levels.min, mid: output.levels.mid, max: output.levels.max, useCase };
 }
 
 /** True when the saved goal differs from the draft the user accepted (for the `edited` flag of ai_draft_accepted). */
@@ -32,16 +32,14 @@ export default function GoalSharpen({ valueId, title, onUse, onPickIdea }) {
   const { profile } = useAuth();
   const available = useAiAvailable();
   const [state, setState] = useState({ busy: false, result: null, error: null });
+  useAiShown(state.result, 'goal_sharpening');
   if (!available || !profile || !valueId) return null;
 
   const reset = () => setState({ busy: false, result: null, error: null });
   const improve = () => {
     setState({ busy: true, result: null, error: null });
     sharpenGoalAPICall(profile._id, { title: title.trim(), value_id: valueId }, profile.token,
-      (result) => {
-        if (result?.kind === 'draft') trackEvent('ai_draft_shown', { use_case: 'goal_sharpening' });
-        setState({ busy: false, result, error: null });
-      },
+      (result) => setState({ busy: false, result, error: null }),
       (error) => setState({ busy: false, result: null, error: error?.body || { message: error?.message } }));
   };
   const use = () => {

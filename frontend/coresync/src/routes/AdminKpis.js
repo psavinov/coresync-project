@@ -29,6 +29,7 @@ export const CHARTS = [
   ['retention', ['retention_d1', 'retention_d7', 'retention_d30'], true],
   ['follow_through', ['follow_through_rate_7d'], true],
   ['nps', ['nps_score']],
+  ['ai', ['ai_acceptance_rate_7d', 'ai_helpful_rate_7d'], true],     // I-16.11
 ];
 
 const value = (row, key, percent) => {

@@ -11,9 +11,11 @@ vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 
 const ROWS = [
   { date: '2026-11-20', complete: true, signups: 3, cohort_size: 2, dau: 4, wau: 9, mau: 20, follow_through_users_7d: 5,
-    activation_rate: 0.5, retention_d1: 0.5, retention_d7: null, retention_d30: null, follow_through_rate_7d: 0.75, nps_score: 40 },
+    activation_rate: 0.5, retention_d1: 0.5, retention_d7: null, retention_d30: null, follow_through_rate_7d: 0.75, nps_score: 40,
+    ai_acceptance_rate_7d: 0.25, ai_helpful_rate_7d: 0.5 },
   { date: '2026-11-21', complete: false, signups: 1, cohort_size: 1, dau: 6, wau: 10, mau: 21, follow_through_users_7d: 6,
-    activation_rate: 1, retention_d1: null, retention_d7: null, retention_d30: null, follow_through_rate_7d: 0.8, nps_score: null },
+    activation_rate: 1, retention_d1: null, retention_d7: null, retention_d30: null, follow_through_rate_7d: 0.8, nps_score: null,
+    ai_acceptance_rate_7d: 0.4, ai_helpful_rate_7d: null },
 ];
 const admin = (isAdmin) => useAuth.mockReturnValue({ profile: PROFILE, entitlements: { features: { 'admin.access': isAdmin } } });
 const renderPage = () => render(<MemoryRouter><AdminKpis /></MemoryRouter>);
@@ -29,6 +31,8 @@ test('admins see the KPI charts with their numbers as tables (I-14.07)', async (
   expect(within(retention).getByText('Latest: Day 1: 50 %, Day 7: –, Day 30: –')).toBeInTheDocument();
   expect(within(retention).getAllByRole('row')).toHaveLength(3);                   // header + 2 days
   expect(screen.getAllByText(/\(so far\)/).length).toBeGreaterThan(0);
+  const ai = screen.getByRole('heading', { name: 'AI drafts (7 days)' }).closest('section');      // I-16.11
+  expect(within(ai).getByText('Latest: Accepted: 40 %, Rated helpful: 50 %')).toBeInTheDocument();
   expect(fetch.mock.calls[0][0]).toBe('http://api.test/api/v1/admin/metrics?days=30');
   expect(await axeViolations(container)).toEqual([]);
   userEvent.selectOptions(screen.getByLabelText('Period'), '90');

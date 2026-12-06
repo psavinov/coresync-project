@@ -25,6 +25,10 @@ Definitions (rolling windows end on the day, inclusive):
     check-in done); `None` until the 7 days are over.
 * `surveys` (I-14.13) — answers on the day: NPS promoters (9–10) / passives / detractors (0–6) and
   score = %promoters − %detractors; CSAT responses and mean (1–5); dismissals.
+* `ai` (I-16.11) — AI drafts in the 7 days, from the client events (all of them, consent or not: no user is
+  identified): shown / accepted / dismissed / rated up / down, overall and `by_use_case`. `acceptance_rate_7d` =
+  accepted / shown over the use cases that can be accepted (goal sharpening, custom-value ideas);
+  `helpful_rate_7d` = up / (up + down) over all use cases.
 * `revenue` — `subscription_started` (and trials) / `subscription_canceled` on the day. MRR and churn come with
   billing data (plan 10).
 * Not computed yet: retention by acquisition channel (no channel in the schema), social metrics (plan 6).
@@ -111,6 +115,33 @@ def _surveys(events):
     }
 
 
+AI_USE_CASES = ("goal_sharpening", "custom_value_ideas", "report_explanation", "weekly_summary")
+AI_ACCEPTABLE = ("goal_sharpening", "custom_value_ideas")       # the others are read, not accepted
+AI_EVENTS = {"ai_draft_shown": "shown", "ai_draft_accepted": "accepted", "ai_draft_dismissed": "dismissed"}
+
+
+def _ai(events):
+    by = {uc: {"shown": 0, "accepted": 0, "dismissed": 0, "up": 0, "down": 0} for uc in AI_USE_CASES}
+    for e in events:
+        props = e.get("props") or {}
+        row = by.get(props.get("use_case"))
+        if row is None:
+            continue
+        if e["name"] in AI_EVENTS:
+            row[AI_EVENTS[e["name"]]] += 1
+        elif e["name"] == "ai_draft_rated" and props.get("rating") in ("up", "down"):
+            row[props["rating"]] += 1
+    for uc, row in by.items():
+        row["acceptance_rate"] = _ratio(row["accepted"], row["shown"]) if uc in AI_ACCEPTABLE else None
+    total = {k: sum(row[k] for row in by.values()) for k in ("shown", "accepted", "dismissed", "up", "down")}
+    return {"shown_7d": total["shown"], "accepted_7d": total["accepted"], "dismissed_7d": total["dismissed"],
+            "rated_up_7d": total["up"], "rated_down_7d": total["down"],
+            "acceptance_rate_7d": _ratio(sum(by[uc]["accepted"] for uc in AI_ACCEPTABLE),
+                                         sum(by[uc]["shown"] for uc in AI_ACCEPTABLE)),
+            "helpful_rate_7d": _ratio(total["up"], total["up"] + total["down"]),
+            "by_use_case": by}
+
+
 def compute_day(index, day, now):
     """The metrics document for `day` (a date) from an _Index covering day − 29 … day + 31."""
     start = _start(day)
@@ -179,6 +210,7 @@ def compute_day(index, day, now):
                    "retention_rate": {k: (_ratio(v, size) if v is not None else None) for k, v in retained.items()},
                    "funnel_7d": funnel},
         "surveys": surveys,
+        "ai": _ai(week),
         "revenue": {"subscriptions_started": counts.get("subscription_started", 0),
                     "trials_started": sum(1 for e in today if e["name"] == "subscription_started"
                                           and (e.get("props") or {}).get("trial")),

@@ -7,8 +7,10 @@ import * as suggestionsApi from '../../util/api/suggestions.api';
 import { formatIsoDay } from '../../util/dates';
 import { GOAL, PROFILE, VALUE } from '../../test-utils';
 import { axeViolations } from '../../test-utils/axe';
+import * as analytics from '../../analytics/client';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+vi.mock('../../analytics/client', async (importOriginal) => ({ ...(await importOriginal()), trackEvent: vi.fn() }));
 vi.mock('../../util/api/suggestions.api', async (importOriginal) => ({
   ...(await importOriginal()),
   getGoalIdeasAPICall: vi.fn(),
@@ -147,6 +149,9 @@ describe('AI drafts for a custom value (I-16.07)', () => {
     expect(saved).toMatchObject({ title: 'Make regular time for Pottery', min: 'Once a month', mid: 'Every week' });
     expect(saved).not.toHaveProperty('template_id');
     expect(sentEvents().filter((e) => e.event === 'accepted')).toEqual([]);
+    props.addGoal.mock.calls[0][3]({ ...saved, _id: 'g9' });                 // saved → the AI draft counts as accepted
+    expect(analytics.trackEvent).toHaveBeenCalledWith('ai_draft_shown', { use_case: 'custom_value_ideas' });
+    expect(analytics.trackEvent).toHaveBeenCalledWith('ai_draft_accepted', { use_case: 'custom_value_ideas', edited: false });
   });
 
   test('a resources answer shows the support card, not drafts', () => {
