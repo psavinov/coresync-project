@@ -62,7 +62,10 @@
     "analytics": "Usar mi actividad para mejorar CoreSync",
     "analytics_help": "Desactivado: solo contamos el uso anónimo y agregado. Activado: tu uso se vincula a un ID aleatorio (nunca a tu nombre ni a tu correo) para ver qué funciones ayudan. Puedes cambiarlo cuando quieras.",
     "saved": "Guardado.",
-    "save_failed": "No se pudo guardar. Inténtalo de nuevo."
+    "save_failed": "No se pudo guardar. Inténtalo de nuevo.",
+    "ai_opt_in": "Recibir sugerencias de IA",
+    "ai_opt_in_help": "Desactivado por defecto. Activado: CoreSync redacta ideas de metas, explicaciones del informe y un resumen semanal a partir de tus valores, metas, acciones y registros. Nunca usa tu nombre, correo, fecha de nacimiento ni ubicación, y funciona en nuestros propios servidores: nada se envía a una empresa de IA externa. Cada borrador lleva la etiqueta «Sugerencia de IA» y nada cambia hasta que lo aceptes. Al desactivarlo también se borran los borradores guardados.",
+    "ai_paused": "Las sugerencias de IA están en pausa para todos ahora mismo. Tu elección se mantiene."
   },
   "security": {
     "password": "Contraseña",

@@ -14,6 +14,7 @@ Kinds:
 | `marketing`       | product news emails (mirrors `users.subscribed_to_news`) | yes |
 | `matching_values` | GDPR Art. 9: use my values/goals to find similar people | yes: also turns `discoverable` off and purges match candidates |
 | `analytics`       | identified product analytics (plan 14, I-14.05)    | yes |
+| `ai_suggestions`  | AI drafts from my goals and progress (plan 16, I-16.05; in-house engine) | yes: also drops cached AI drafts |
 
 The version recorded is always the server's current version for the kind
 (`CONSENT_VERSIONS`, overridable with `CONSENT_VERSIONS='{"terms": "2027-01"}'`,
@@ -43,10 +44,10 @@ log = logging.getLogger(__name__)
 bp = Blueprint("consents", __name__)
 
 COLLECTION = "consents"
-KINDS = ("terms", "privacy", "marketing", "matching_values", "analytics")
+KINDS = ("terms", "privacy", "marketing", "matching_values", "analytics", "ai_suggestions")
 REQUIRED_KINDS = ("terms", "privacy")          # accepting is a condition of using the app
 DEFAULT_VERSIONS = {"terms": "2026-11", "privacy": "2026-11", "marketing": "2026-11",
-                    "matching_values": "2026-11", "analytics": "2026-11"}
+                    "matching_values": "2026-11", "analytics": "2026-11", "ai_suggestions": "2026-12"}
 SOURCES = ("signup", "settings", "reconsent", "migration", "community_setup", "unsubscribe_link", "complaint")
 HISTORY_LIMIT = 200
 
@@ -112,6 +113,9 @@ def _apply(db, user_id, kind, doc):
     elif kind == "analytics":
         # Read by analytics.tracking on every event: identified analytics only with consent (I-14.05).
         db.users.update_one({"_id": user_id}, {"$set": {"analytics_consent": doc["granted"]}})
+    elif kind == "ai_suggestions":
+        # Read by ai.access on every AI call: off by default, drafts only after opting in (I-16.05).
+        db.users.update_one({"_id": user_id}, {"$set": {"ai_opt_in": doc["granted"]}})
     elif kind == "matching_values":
         state = {"granted": doc["granted"], "at": doc["at"], "version": doc["version"]}
         update = {"social.consent_matching_values": state, "updated_at": doc["at"]}
@@ -124,6 +128,13 @@ def _apply(db, user_id, kind, doc):
                 hook(db, user_id)
             except Exception:
                 log.exception("Consent withdrawal hook %s failed for kind %s", hook.__name__, kind)
+
+
+@on_withdraw("ai_suggestions")
+def drop_ai_drafts(db, user_id):
+    """Turning AI off also forgets the cached drafts (I-16.05); accepted drafts are the user's own data and stay."""
+    from ai import cache
+    cache.drop_user(db, user_id)
 
 
 @on_withdraw("matching_values")

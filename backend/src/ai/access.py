@@ -5,7 +5,7 @@ Endpoints don't call `service.generate` directly; they call `run()`:
     try:
         result = ai.access.run(db, user, "report_explanation", {"value_id": vid}, language=lang)
     except access.Blocked as exc:
-        return exc.response                 # 503 AI_DISABLED / 403 LIMIT_REACHED (with upgrade hint)
+        return exc.response                 # 503 AI_DISABLED / 403 AI_OPT_IN_REQUIRED / LIMIT_REACHED
     except service.AIUnavailable:
         ...                                 # fall back to catalogue suggestions
 
@@ -15,7 +15,9 @@ Checks, in order:
    ai_kill_switch {"enabled": true}`) stops every AI call on the next request in every process; use it when the
    monthly budget is spent or a back-end misbehaves. Targeting/rollout work as usual (e.g. kill for one locale).
    Setting `AI_DISABLED=1` does the same without a database write.
-2. **Daily quota** `ai.requests_per_day` (RBAC, I-07.06): Premium 20, Advanced 3, Free 0. One unit is taken before
+2. **Opt-in** (I-16.05): consent kind `ai_suggestions` (`users.ai_opt_in`), off by default → 403
+   `AI_OPT_IN_REQUIRED`. Background jobs check it too: nobody gets AI output without opting in.
+3. **Daily quota** `ai.requests_per_day` (RBAC, I-07.06): Premium 20, Advanced 3, Free 0. One unit is taken before
    the call and given back when the answer was a cache hit, a safety (resources) answer or no answer at all, so
    only fresh drafts count. Background jobs (the weekly summary) pass `quota=False`.
 """
@@ -66,10 +68,21 @@ def disabled_error():
     return error(503, "AI suggestions are switched off for now. Please try again later.", code="AI_DISABLED")
 
 
+def opted_in(user):
+    """The user turned AI suggestions on in Settings (consent `ai_suggestions`)."""
+    return (user or {}).get("ai_opt_in") is True
+
+
+def opt_in_error():
+    return error(403, "Turn on AI suggestions in Settings to use this.", code="AI_OPT_IN_REQUIRED")
+
+
 def check(db, user, quota=True):
     """Raise Blocked unless `user` may get a draft now. With `quota`, one unit is consumed (see `refund`)."""
     if killed(user, db):
         raise Blocked(disabled_error(), "killed")
+    if not opted_in(user):
+        raise Blocked(opt_in_error(), "opt_in")
     if quota:
         try:
             check_limit(QUOTA)

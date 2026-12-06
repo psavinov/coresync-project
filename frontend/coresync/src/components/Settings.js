@@ -2,6 +2,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import AccountSecurity from './AccountSecurity';
 import PrivacySettings from './PrivacySettings';
+import AiSettings from './ai/AiSettings';
 import StaffLinks from './StaffLinks';
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
@@ -220,6 +221,7 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
                   <Tab eventKey="social" title={t('tabs.social')} mountOnEnter>
                     <SocialPrivacySettings />
                     <div className="mt-4"><PrivacySettings /></div>
+                    <div className="mt-4"><AiSettings /></div>
                   </Tab>
                   <Tab eventKey="account" title={t('tabs.account')} mountOnEnter>
                       <div className="mb-3">

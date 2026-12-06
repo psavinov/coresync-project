@@ -137,5 +137,6 @@
     "title": "Changed on another device",
     "message": "Someone saved this item elsewhere after you opened it, so your change wasn't saved. Reload to get the latest version, then make your change again.",
     "reload": "Reload"
-  }
+  },
+  "AI_OPT_IN_REQUIRED": "Turn on AI suggestions in Settings to use this."
 }

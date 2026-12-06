@@ -1,4 +1,5 @@
-"""AI quotas and kill switch (I-16.04): `ai.requests_per_day` per role, the `ai_kill_switch` flag, refunds."""
+"""AI quotas and kill switch (I-16.04): `ai.requests_per_day` per role, the `ai_kill_switch` flag, refunds;
+opt-in (I-16.05): consent `ai_suggestions`, off by default."""
 import json
 
 import pytest
@@ -16,6 +17,8 @@ from rbac.seed import ROLE_MATRIX
 def ctx(app, db):
     """A request context with the seeded AI user signed in (check_limit reads g.current_user)."""
     user = seed(db)
+    db.users.update_one({"_id": "u1"}, {"$set": {"ai_opt_in": True}})
+    user["ai_opt_in"] = True
     with app.test_request_context("/"):
         g.current_user = user
         yield user
@@ -111,3 +114,30 @@ def test_env_setting_kills_without_a_flag(db, ctx, app, monkeypatch):
 def test_background_runs_skip_the_quota(db, ctx):
     result = access.run(db, ctx, "weekly_summary", quota=False, today=TODAY)   # free plan, no quota
     assert result["kind"] == "draft" and usage.usage(db, "u1", access.QUOTA) == 0
+
+
+def test_opt_in_is_required_even_with_quota_and_for_jobs(db, ctx):
+    default_role(db, "premium")
+    ctx["ai_opt_in"] = False
+    for quota in (True, False):
+        with pytest.raises(access.Blocked) as exc:
+            access.run(db, ctx, "weekly_summary", quota=quota, today=TODAY)
+        body, status = exc.value.response
+        assert status == 403 and json.loads(body)["code"] == "AI_OPT_IN_REQUIRED"
+    assert usage.usage(db, "u1", access.QUOTA) == 0
+
+
+def test_opt_in_is_off_by_default_and_follows_the_consent(client, db, user, headers):
+    from auth.consents import consent_versions
+    with client.application.app_context():
+        assert consent_versions()["ai_suggestions"]
+    assert not access.opted_in(db.users.find_one({"_id": "u1"}))
+    resp = client.post("/users/u1/consents", json={"kind": "ai_suggestions", "granted": True}, headers=headers)
+    assert resp.status_code == 201
+    assert access.opted_in(db.users.find_one({"_id": "u1"}))
+    db.ai_cache.insert_one({"_id": "k", "user_id": "u1", "use_case": "weekly_summary", "result": {}})
+    client.post("/users/u1/consents", json={"kind": "ai_suggestions", "granted": False}, headers=headers)
+    assert not access.opted_in(db.users.find_one({"_id": "u1"}))
+    assert db.ai_cache.count_documents({"user_id": "u1"}) == 0              # withdrawing forgets cached drafts
+    from db.model.user import User
+    assert json.loads(User(**db.users.find_one({"_id": "u1"})).to_json())["ai_opt_in"] is False   # session profile

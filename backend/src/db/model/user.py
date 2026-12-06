@@ -25,6 +25,7 @@ class User(BaseMongoModel):
     agreed_with_terms: bool = Field(...)
     subscribed_to_news: bool = Field(...)
     analytics_consent: bool = Field(default=False)   # set only through consents (I-14.05)
+    ai_opt_in: bool = Field(default=False)           # set only through consents (kind ai_suggestions, I-16.05)
     token: Optional[str] = None
 
     class Config:

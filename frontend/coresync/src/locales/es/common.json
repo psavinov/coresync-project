@@ -450,5 +450,10 @@
       "new_messages_many": "{{count}} mensajes nuevos de {{name}}. Último: {{body}}",
       "new_messages_other": "{{count}} mensajes nuevos de {{name}}. Último: {{body}}"
     }
+  },
+  "ai": {
+    "label": "Sugerencia de IA",
+    "label_help": "Redactado automáticamente a partir de tus propios valores, metas, acciones y registros (nunca tu nombre, correo, fecha de nacimiento ni ubicación), en los servidores de CoreSync. Revísalo antes de usarlo: nada cambia hasta que lo aceptes.",
+    "resources_title": "Recursos de apoyo"
   }
 }

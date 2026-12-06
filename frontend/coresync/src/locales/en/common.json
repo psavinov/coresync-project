@@ -440,5 +440,10 @@
       "new_messages_one": "{{count}} new message from {{name}}. Latest: {{body}}",
       "new_messages_other": "{{count}} new messages from {{name}}. Latest: {{body}}"
     }
+  },
+  "ai": {
+    "label": "AI suggestion",
+    "label_help": "Drafted automatically from your own values, goals, actions and check-ins (never your name, email, birthday or location), on CoreSync’s servers. Check it before you use it: nothing changes until you accept it.",
+    "resources_title": "Support resources"
   }
 }
