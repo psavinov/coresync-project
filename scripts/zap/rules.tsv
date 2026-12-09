@@ -7,3 +7,5 @@
 10024	INFO	Sensitive Information in URL: one-click unsubscribe links carry a signed, single-purpose token (RFC 8058)
 90022	OUTOFSCOPE	http://api:8000/api/v1/admin/.*
 40026	IGNORE	DOM XSS (active): launches a browser inside the ZAP container, which crashes the API scan; the API serves JSON only, the SPA is covered by the baseline scan and CSP
+# 10062 on the API: random hex request ids in JSON bodies sometimes contain a digit run that passes the Luhn check ("credit card"); the product holds no card data. Still active for the SPA baseline.
+10062	OUTOFSCOPE	http://api:8000/.*
