@@ -47,6 +47,9 @@ _NORMALIZE = [
 # Bundle names carry a content hash that changes every deploy: index-3fa9c1b2.js -> index.js
 _BUNDLE_HASH = re.compile(r"-[A-Za-z0-9_-]{8}(?=\.m?js$)")
 _JS_FRAME = re.compile(r"^\s*(?:at\s+(?:(?P<fn>.+?)\s+\()?|(?P<fn2>[^@]*)@)?(?P<url>\S+?):(?P<line>\d+):(?P<col>\d+)\)?\s*$")
+# SF-009: _JS_FRAME backtracks cubically over long whitespace runs (a 3,000-space line took 14 s); one space per run
+# keeps every frame's url/line/column the same and makes the match linear.
+_WHITESPACE_RUN = re.compile(r"\s+")
 
 
 def _now():
@@ -121,7 +124,7 @@ def parse_js_stack(stack):
     """Chrome (`at fn (url:line:col)`) and Firefox/Safari (`fn@url:line:col`) frames."""
     frames = []
     for raw in (stack or "").splitlines():
-        match = _JS_FRAME.match(raw)
+        match = _JS_FRAME.match(_WHITESPACE_RUN.sub(" ", raw))
         if not match:
             continue
         function = (match.group("fn") or match.group("fn2") or "").strip() or "<anonymous>"

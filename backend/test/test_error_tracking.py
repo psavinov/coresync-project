@@ -84,6 +84,17 @@ def test_parse_js_stack_chrome_and_firefox():
         ("unknown-ZZZ999aa.js", "vendor", 3, 7), ("a-1234567.js", "handle", 2, 3), ("x.js", "<anonymous>", 1, 1)]
 
 
+def test_parse_js_stack_is_linear_on_crafted_whitespace():
+    """SF-009: a 20,000-character line of spaces took hours (cubic backtracking) on the public client-errors route."""
+    import time
+    crafted = "\n".join(["at " + " " * 19_990 + "x", "at " + "\t " * 9_990 + "x x:1:1", "    at   Xe   (" + " " * 5_000])
+    started = time.perf_counter()
+    assert error_tracking.parse_js_stack(crafted) == []
+    assert time.perf_counter() - started < 1
+    spaced = error_tracking.parse_js_stack("    at    Xe     (https://x.test/assets/index-AbC123xy.js:1:11)   ")
+    assert [(f["file"], f["function"], f["line"], f["column"]) for f in spaced] == [("index-AbC123xy.js", "Xe", 1, 11)]
+
+
 # --- client errors -----------------------------------------------------------------------
 
 def report(client, **overrides):
