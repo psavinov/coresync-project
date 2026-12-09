@@ -118,6 +118,11 @@ const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
  *
  * `etag` (I-06.17/22): a conditional GET for polling. Sends `If-None-Match` and resolves to
  * `{ notModified: true, etag }` on 304, else `{ notModified: false, etag, data }`.
+ *
+ * @param {string} method @param {string} path
+ * @param {{ token?: string, body?: any, authorization?: string, blob?: boolean, etag?: string | null, legacy?: boolean,
+ *   idempotent?: boolean, idempotencyKey?: string, ifMatch?: string }} [options]
+ * @returns {Promise<any>}
  */
 export async function request(method, path, {
   token, body, authorization, blob = false, etag, legacy = false, idempotent = false, idempotencyKey, ifMatch,
