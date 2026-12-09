@@ -12,12 +12,7 @@ TOKEN_A = "fcm:" + "a" * 150
 TOKEN_B = "b" * 64
 
 
-@pytest.fixture(autouse=True)
-def bus(app):
-    from util.pubsub import InProcessPubSub, set_pubsub
-    set_pubsub(app, InProcessPubSub())
-    yield
-    set_pubsub(app, None)
+pytestmark = pytest.mark.usefixtures("bus")
 
 
 def mobile_session(client, kind="ios"):

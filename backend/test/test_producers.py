@@ -2,20 +2,11 @@
 import datetime as dt
 from unittest import mock
 
-import pytest
 from freezegun import freeze_time
 
 from helpers import body
 from notifications import producers
-from util.pubsub import InProcessPubSub, set_pubsub
 
-
-@pytest.fixture
-def bus(app):
-    bus = InProcessPubSub()
-    set_pubsub(app, bus)
-    yield bus
-    set_pubsub(app, None)
 
 
 def inbox(db, user_id="u1"):

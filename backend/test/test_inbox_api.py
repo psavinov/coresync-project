@@ -1,17 +1,8 @@
 """Inbox REST API (I-08.04)."""
-import pytest
 
 from helpers import body, unstamped
 from notifications.service import notify
-from util.pubsub import InProcessPubSub, set_pubsub
 
-
-@pytest.fixture
-def bus(app):
-    bus = InProcessPubSub()
-    set_pubsub(app, bus)
-    yield bus
-    set_pubsub(app, None)
 
 
 def make(app, n, user_id="u1"):

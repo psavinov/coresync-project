@@ -5,16 +5,9 @@ from pathlib import Path
 import pytest
 
 from notifications import service
-from util.pubsub import InProcessPubSub, set_pubsub
+from util.pubsub import set_pubsub
 from helpers import unstamped
 
-
-@pytest.fixture
-def bus(app):
-    bus = InProcessPubSub()
-    set_pubsub(app, bus)
-    yield bus
-    set_pubsub(app, None)
 
 
 def test_notify_stores_and_publishes_once_per_dedupe_key(app, db, bus):

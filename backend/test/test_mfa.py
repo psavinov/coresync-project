@@ -9,12 +9,7 @@ from auth import mfa, totp
 from conftest import auth, insert_user
 from helpers import body
 
-@pytest.fixture(autouse=True)
-def bus(app):
-    from util.pubsub import InProcessPubSub, set_pubsub
-    set_pubsub(app, InProcessPubSub())
-    yield
-    set_pubsub(app, None)
+pytestmark = pytest.mark.usefixtures("bus")
 
 
 BASIC = {"Authorization": "Basic " + base64.b64encode(b"user@example.com:secret123").decode()}

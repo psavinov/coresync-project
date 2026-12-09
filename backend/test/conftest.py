@@ -193,6 +193,16 @@ def app_ctx(app):
 
 
 @pytest.fixture
+def bus(app):
+    """An in-process pub/sub bus installed on the app for the test (SSE / inbox notifications)."""
+    from util.pubsub import InProcessPubSub, set_pubsub
+    bus = InProcessPubSub()
+    set_pubsub(app, bus)
+    yield bus
+    set_pubsub(app, None)
+
+
+@pytest.fixture
 def outbox(app):
     """Emails sent during the test (memory backend), as email.message.EmailMessage objects."""
     from email_delivery import get_email_sender

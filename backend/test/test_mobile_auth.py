@@ -15,12 +15,7 @@ BASIC = {"Authorization": "Basic " + base64.b64encode(b"user@example.com:secret1
 TOKEN = "/api/v1/auth/token"
 
 
-@pytest.fixture(autouse=True)
-def bus(app):
-    from util.pubsub import InProcessPubSub, set_pubsub
-    set_pubsub(app, InProcessPubSub())
-    yield
-    set_pubsub(app, None)
+pytestmark = pytest.mark.usefixtures("bus")
 
 
 def sign_in(client, client_name="ios"):
