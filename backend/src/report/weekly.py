@@ -10,12 +10,15 @@ snapshot's `report.ready` notification comes from the producer in report/store.p
 weekly AI recap (`jobs.ai.create_weekly_ai_summary`, I-16.09).
 """
 import datetime as dt
+import logging
 
 from jobs.schedules import next_weekly_run, remove_schedule, upsert_schedule
 from rbac.service import compute
 from report import store
 from util.reminder_schedule import user_timezone
 from util.time_util import UTC, utcnow
+
+log = logging.getLogger(__name__)
 
 KIND = "weekly_report"
 SUNDAY, HOUR = 6, 18
@@ -82,5 +85,4 @@ def _queue_ai_summary(db, user, doc):
         from jobs.ai import create_weekly_ai_summary
         enqueue(create_weekly_ai_summary, user["_id"], doc["_id"], idempotency_key=f"ai-weekly:{doc['_id']}")
     except Exception:
-        import logging
-        logging.getLogger(__name__).exception("weekly AI summary not queued for %s", user["_id"])
+        log.exception("weekly AI summary not queued for %s", user["_id"])

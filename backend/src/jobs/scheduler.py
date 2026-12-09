@@ -5,6 +5,7 @@ takes a Redis lock keyed by job + fire time, so several scheduler replicas never
 enqueue the same tick twice. Per-user schedules (e.g. "Sunday 18:00 local") don't go
 here; they use the `next_run_at` pattern (I-12.09).
 """
+import datetime
 import logging
 import os
 
@@ -60,7 +61,6 @@ def build_scheduler(redis_client=None):
         trigger = CronTrigger(**cron, timezone="UTC")
 
         def fire(actor=actor):
-            import datetime
             key = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M")
             if tick(actor, key, redis_client):
                 log.info("enqueued %s for %s", actor.actor_name, key)

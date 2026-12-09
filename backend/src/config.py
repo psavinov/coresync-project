@@ -8,6 +8,7 @@ import json
 import logging
 import os
 import secrets
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 log = logging.getLogger(__name__)
 
@@ -275,7 +276,6 @@ def _validate_storage(config):
 
 
 def _validate_timezone(config):
-    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
     try:
         ZoneInfo(config.setdefault("default_timezone", "UTC"))
     except (ZoneInfoNotFoundError, ValueError):
