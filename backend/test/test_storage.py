@@ -63,6 +63,14 @@ def test_s3_contract(s3_store):
     assert "X-Amz-Signature=" in url and "/coresync-test/avatars/u1/c.png" in url
 
 
+def test_s3_presigned_put_signs_the_content_length(s3_store):
+    """SF-020: with a declared size the PUT URL only accepts a body of exactly that length."""
+    from urllib.parse import parse_qs, urlparse
+    signed_headers = lambda url: parse_qs(urlparse(url).query)["X-Amz-SignedHeaders"][0].split(";")
+    assert "content-length" in signed_headers(s3_store.presigned_put("avatars/u1/d.png", "image/png", size=1234)["url"])
+    assert "content-length" not in signed_headers(s3_store.presigned_put("avatars/u1/d.png", "image/png")["url"])
+
+
 def test_s3_presigns_with_the_public_endpoint():
     store = make_storage({"storage_backend": "s3", "storage_bucket": "b", "storage_endpoint": "http://s3:9000",
                           "storage_public_endpoint": "http://localhost:9000", "storage_access_key": "k",

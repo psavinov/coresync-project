@@ -94,10 +94,11 @@ class S3Storage:
                 removed += len(keys)
         return removed
 
-    def presigned_put(self, key, content_type, expires=PUT_EXPIRES):
-        url = self.presign_client.generate_presigned_url(
-            "put_object", Params={"Bucket": self.bucket, "Key": check_key(key), "ContentType": content_type},
-            ExpiresIn=expires, HttpMethod="PUT")
+    def presigned_put(self, key, content_type, expires=PUT_EXPIRES, size=None):
+        params = {"Bucket": self.bucket, "Key": check_key(key), "ContentType": content_type}
+        if size is not None:
+            params["ContentLength"] = int(size)     # SF-020: signed, so S3 rejects any other body length
+        url = self.presign_client.generate_presigned_url("put_object", Params=params, ExpiresIn=expires, HttpMethod="PUT")
         return {"url": url, "method": "PUT", "headers": {"Content-Type": content_type}, "expires_in": expires}
 
     def presigned_get(self, key, expires=GET_EXPIRES):

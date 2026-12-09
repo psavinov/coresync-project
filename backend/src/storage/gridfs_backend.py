@@ -108,7 +108,7 @@ class GridFSStorage:
         self._remove(ids)
         return len(ids)
 
-    def presigned_put(self, key, content_type, expires=PUT_EXPIRES):
+    def presigned_put(self, key, content_type, expires=PUT_EXPIRES, size=None):   # size: S3 signs it; here put_object caps it
         url = _base_url() + URL_PREFIX + make_token(key, "put", content_type, expires)
         return {"url": url, "method": "PUT", "headers": {"Content-Type": content_type}, "expires_in": expires}
 

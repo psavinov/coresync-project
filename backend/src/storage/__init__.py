@@ -7,7 +7,7 @@
     store.head(key)                             → StoredObject without data, or None
     store.delete(key)
     store.delete_prefix(user_prefix(uid))       → number of objects removed (account erasure)
-    store.presigned_put(key, content_type)      → {"url", "method": "PUT", "headers": {...}, "expires_in"}
+    store.presigned_put(key, content_type, size=None) → {"url", "method": "PUT", "headers": {...}, "expires_in"}
     store.presigned_get(key)                    → url
 
 STORAGE_BACKEND:

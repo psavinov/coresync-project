@@ -157,7 +157,7 @@ def upload_url(user_id):
     store = get_storage()
     store.delete_prefix(_upload_prefix(user_id))           # one pending upload at a time; no orphans pile up
     key = f"{_upload_prefix(user_id)}{secrets.token_hex(16)}"
-    upload = store.presigned_put(key, content_type)
+    upload = store.presigned_put(key, content_type, size=size)
     upload_id = _serializer(UPLOAD_SALT).dumps({"k": key, "ct": content_type, "u": user_id,
                                                 "x": int(time.time()) + PUT_EXPIRES + 120})
     return json.dumps({"upload": upload, "upload_id": upload_id, "max_bytes": MAX_BYTES}), 201
