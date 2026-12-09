@@ -7,8 +7,12 @@
  */
 import { addDays, addHours, format, formatISO, isValid, parseISO, set } from 'date-fns';
 import { enUS, es, ru } from 'date-fns/locale';
-import { DATE_FORMAT } from './dateUtil';
 import { activeLanguage } from '../i18n';
+
+// Short localized date (date-fns "P": MM/DD/YYYY with the default en-US locale); only ever used to *display* dates.
+export const DATE_FORMAT = 'P';
+
+export const TIMEZONE = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 // I-01.12: display formats follow the active language (05/10/2024 · 10.05.2024 · 10/05/2024).
 const DATE_LOCALES = { en: enUS, ru, es };

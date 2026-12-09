@@ -14,7 +14,7 @@
  *   appends it as "Error ID" to server-error messages, so users can quote it
  *   to support (plans/11 I-12.11).
  */
-import { TIMEZONE } from '../dateUtil';
+import { TIMEZONE } from '../dates';
 import i18n, { activeLanguage } from '../../i18n';
 import { fieldErrors, toUserMessage } from './errorMessages';
 

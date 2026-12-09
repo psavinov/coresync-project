@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { getContrastColor, rgbToHex, iconMouseOverConstrastColor, contrastColorStyle } from '../../util/colorUtil';
 import { width, height } from '../../util/screenUtil';
-import { DATE_FORMAT, TIMEZONE } from '../../util/dateUtil';
+import { DATE_FORMAT, TIMEZONE } from '../../util/dates';
 import { CORESYNC_URL } from '../../util/constants/common';
 import { getRandomValueQuote } from '../../util/constants/popularValueQuotes';
 import { getRandomGoalQuote } from '../../util/constants/popularGoalQuotes';
@@ -55,7 +55,7 @@ describe('screenUtil', () => {
   });
 });
 
-describe('dateUtil & constants', () => {
+describe('DATE_FORMAT, TIMEZONE & constants', () => {
   test('DATE_FORMAT is the date-fns short localized date token', () => {
     expect(DATE_FORMAT).toBe('P');
   });

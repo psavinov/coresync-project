@@ -7,7 +7,7 @@ import * as reportApi from '../../util/api/report.api';
 import {
   ApiError, NETWORK_ERROR_MESSAGE, request, setUnauthorizedHandler, utf8ToBase64, versionedPath, withCallbacks,
 } from '../../util/api/client';
-import { TIMEZONE } from '../../util/dateUtil';
+import { TIMEZONE } from '../../util/dates';
 import { flushPromises, jsonResponse } from '../../test-utils';
 
 const API = 'http://api.test/api/v1';   // I-15.01: the client calls /api/v1
