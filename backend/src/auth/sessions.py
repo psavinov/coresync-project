@@ -243,6 +243,20 @@ def revoke_current_session():
     clear_cookie()
 
 
+def end_sessions(user_id, session_ids):
+    """End some of the user's sessions: their push devices go and their event streams close, as on logout (SF-002).
+    Returns how many sessions ended."""
+    ids = [s for s in session_ids if s]
+    if not ids:
+        return 0
+    _drop_devices(ids)
+    ended = get_db().sessions.delete_many({"_id": {"$in": ids}, "user_id": user_id}).deleted_count
+    from notifications.service import publish_control   # I-08.10: only those sessions' streams close
+    for session_id in ids:
+        publish_control(user_id, "session.revoked", {"session_id": session_id})
+    return ended
+
+
 def revoke_all_sessions(user_id):
     _drop_devices([s["_id"] for s in get_db().sessions.find({"user_id": user_id}, {"_id": 1})])
     get_db().sessions.delete_many({"user_id": user_id})

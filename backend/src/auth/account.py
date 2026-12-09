@@ -4,6 +4,7 @@ import json
 from flask import Blueprint, g
 
 from auth.password_reset import set_password
+from auth.sessions import end_sessions
 from auth.tokens import authenticate
 from db.connection import get_db
 from decorator.returns_json import returns_json
@@ -77,9 +78,7 @@ def list_sessions(user_id):
 @token_required
 def revoke_session(user_id, session_id):
     current_id = _current_session_id()
-    result = get_db().sessions.delete_one({"_id": session_id, "user_id": user_id})
-    if not result.deleted_count:
+    if not get_db().sessions.find_one({"_id": session_id, "user_id": user_id}, {"_id": 1}):
         return error(404, "Session not found.")
-    from notifications.service import publish_control   # I-08.03: that device's stream closes (I-08.10)
-    publish_control(user_id, "session.revoked", {"session_id": session_id})
+    end_sessions(user_id, [session_id])   # I-08.03 / SF-002: that device's stream closes and its pushes stop
     return json.dumps({"revoked": session_id, "current": session_id == current_id})

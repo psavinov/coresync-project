@@ -5,7 +5,7 @@ import json
 from flask import Blueprint
 
 from auth.email_tokens import consume_token, create_token, peek_token, revoke_tokens
-from auth.sessions import revoke_all_sessions
+from auth.sessions import end_sessions, revoke_all_sessions
 from auth.verification import INVALID_LINK, app_link
 from db.connection import get_db
 from decorator.returns_json import returns_json
@@ -33,7 +33,8 @@ def set_password(user, new_password, keep_session_id=None):
     get_db().users.update_one({"_id": user["_id"]},
                               {"$set": {"password": hashed}, "$inc": {"token_version": 1}})
     if keep_session_id:
-        get_db().sessions.delete_many({"user_id": user["_id"], "_id": {"$ne": keep_session_id}})
+        others = get_db().sessions.find({"user_id": user["_id"], "_id": {"$ne": keep_session_id}}, {"_id": 1})
+        end_sessions(user["_id"], [s["_id"] for s in others])   # SF-002: their devices and streams go too
     else:
         revoke_all_sessions(user["_id"])
     revoke_tokens(user["_id"], "reset_password")
