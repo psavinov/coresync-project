@@ -16,6 +16,7 @@ from decorator.returns_json import returns_json
 from rbac.admin import admin_required
 from util.error_tracking import COLLECTION, SOURCES, capture_client_error
 from util.http import dumps, json_body, not_found
+from util.pagination import offset_page
 from util.rate_limit import rate_limit
 
 bp = Blueprint("errors", __name__)
@@ -59,11 +60,7 @@ def list_errors():
     source = request.args.get("source")
     if source in SOURCES:
         query["source"] = source
-    try:
-        limit = max(1, min(MAX_PAGE, int(request.args.get("limit", 50))))
-        offset = max(0, int(request.args.get("offset", 0)))
-    except ValueError:
-        limit, offset = 50, 0
+    limit, offset = offset_page(MAX_PAGE)
     sort = "count" if request.args.get("sort") == "count" else "last_seen"
     cursor = (get_db()[COLLECTION].find(query, {"stack": 0, "frames": 0})
               .sort(sort, pymongo.DESCENDING).skip(offset).limit(limit))

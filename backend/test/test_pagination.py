@@ -117,3 +117,19 @@ def test_old_paths_keep_the_array_shape(app, db, headers):
     for path in ("/users/u1/goals", "/users/u1/values", "/users/u1/actions", "/users/u1/reports"):
         assert isinstance(body(raw.get(path, headers=headers)), list), path
         assert isinstance(body(raw.get(f"/api/v1{path}", headers=headers)), dict), path
+
+
+@pytest.mark.parametrize("query, expected", [
+    ("", (50, 0)),
+    ("?limit=10&offset=30", (10, 30)),
+    ("?limit=0&offset=-5", (1, 0)),
+    ("?limit=999", (100, 0)),
+    ("?limit=x&offset=30", (50, 0)),
+    ("?limit=10&offset=x", (50, 0)),     # one bad value resets both (as the admin lists always did)
+])
+def test_offset_page_of_admin_lists(app, query, expected):
+    from util.pagination import offset_page
+    with app.test_request_context(f"/x{query}"):
+        assert offset_page(100) == expected
+    with app.test_request_context(f"/x{query.replace('offset', 'skip')}"):
+        assert offset_page(100, "skip") == expected

@@ -17,6 +17,7 @@ from decorator.returns_json import returns_json
 from rbac.admin import admin_required
 from util.csp_reports import COLLECTION, parse_reports, record
 from util.json_util import custom_json_util
+from util.pagination import offset_page
 from util.rate_limit import rate_limit
 
 log = logging.getLogger(__name__)
@@ -60,11 +61,7 @@ def list_csp_reports():
     directive = request.args.get("directive")
     if directive:
         query["directive"] = directive[:100]
-    try:
-        limit = max(1, min(MAX_PAGE, int(request.args.get("limit", 50))))
-        offset = max(0, int(request.args.get("offset", 0)))
-    except ValueError:
-        limit, offset = 50, 0
+    limit, offset = offset_page(MAX_PAGE)
     sort = "count" if request.args.get("sort") == "count" else "last_seen"
     collection = get_db()[COLLECTION]
     items = list(collection.find(query, {"expires_at": 0}).sort(sort, pymongo.DESCENDING).skip(offset).limit(limit))

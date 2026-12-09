@@ -226,3 +226,12 @@ def test_admin_list_and_detail(client, db, staff, maps_dir):
 def test_admin_requires_the_admin_role(client, db, user, headers):
     assert client.get("/api/v1/admin/errors").status_code == 401
     assert client.get("/api/v1/admin/errors", headers=headers).status_code == 403   # signed in, no admin.access
+
+
+@pytest.mark.parametrize("query, expected", [
+    ("", (50, 0)), ("?limit=10&offset=30", (10, 30)), ("?limit=0&offset=-5", (1, 0)), ("?limit=999", (100, 0)),
+    ("?limit=x&offset=30", (50, 0)), ("?limit=10&offset=x", (50, 0)),
+])
+def test_admin_list_paging_arguments(client, db, query, expected):
+    listing = body(client.get(f"/api/v1/admin/errors{query}", headers=make_admin(db)))
+    assert (listing["limit"], listing["offset"]) == expected

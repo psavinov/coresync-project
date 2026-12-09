@@ -41,6 +41,15 @@ def page_limit(default=DEFAULT_LIMIT, maximum=MAX_LIMIT):
         return default
 
 
+def offset_page(maximum=MAX_LIMIT, offset_param="offset"):
+    """`(limit, offset)` of an offset-paged admin list; any unparsable value falls back to (DEFAULT_LIMIT, 0)."""
+    try:
+        limit = max(1, min(int(request.args.get("limit", DEFAULT_LIMIT)), maximum))
+        return limit, max(0, int(request.args.get(offset_param, 0)))
+    except ValueError:
+        return DEFAULT_LIMIT, 0
+
+
 def _encode_value(value):
     return {"$d": value.isoformat()} if isinstance(value, dt.datetime) else value
 

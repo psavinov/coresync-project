@@ -28,6 +28,7 @@ from rbac.admin import admin_required, record
 from suggestions.importer import COLLECTIONS, MANAGED, run_import
 from suggestions.models import validate_catalogue
 from util.http import dumps, error, json_body, not_found
+from util.pagination import offset_page
 from util.time_util import utcnow
 
 bp = Blueprint("suggestions_admin", __name__)
@@ -95,11 +96,7 @@ def list_templates(kind):
     q = (request.args.get("q") or "").strip()[:100]
     if q:
         query["_id"] = {"$regex": re.escape(q)}
-    try:
-        limit = max(1, min(int(request.args.get("limit", 50)), MAX_LIMIT))
-        skip = max(0, int(request.args.get("skip", 0)))
-    except ValueError:
-        limit, skip = 50, 0
+    limit, skip = offset_page(MAX_LIMIT, "skip")
     collection = get_db()[COLLECTIONS[kind]]
     items = list(collection.find(query, {"embedding": 0}).sort("_id", 1).skip(skip).limit(limit))
     return dumps({"items": items, "total": collection.count_documents(query), "limit": limit, "skip": skip})
