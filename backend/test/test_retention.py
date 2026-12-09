@@ -35,6 +35,21 @@ def test_warn_at_18_months_then_delete_at_24_after_notice(app, db, outbox):
     assert db.users.find_one({"_id": "fresh"}) is not None and db.users.find_one({"_id": "idle"}) is not None
 
 
+def test_users_waiting_out_the_notice_do_not_fill_the_batch(app, db, outbox, monkeypatch):
+    """SF-034: a full batch of already-warned users (18–24 months, still in notice) used to be returned every day,
+    so newer inactive accounts were never warned and due ones never deleted."""
+    monkeypatch.setattr(retention, "BATCH", 2)
+    for n in range(3):
+        insert_user(db, f"waiting{n}", f"waiting{n}@example.com", last_active_at=ago(700 - n), retention_warned_at=ago(5))
+    insert_user(db, "new", "new@example.com", last_active_at=ago(560))
+    insert_user(db, "due", "due@example.com", last_active_at=ago(800), retention_warned_at=ago(40))
+    with app.app_context():
+        report = retention.run(db, NOW)
+    assert report["deleted"] == ["due"] and report["warned"] == ["new"]
+    assert {m["To"] for m in outbox} == {"new@example.com"}
+    assert all(db.users.find_one({"_id": f"waiting{n}"})["retention_warned_at"] == ago(5) for n in range(3))
+
+
 def test_activity_clears_the_warning(app, db):
     insert_user(db, "idle", "idle@example.com", last_active_at=ago(560), retention_warned_at=ago(5))
     retention.touch(db, "idle", NOW)

@@ -37,7 +37,12 @@ def run(db, now=None, dry_run=False):
     now = now or utcnow()
     report = {"warned": [], "deleted": [], "purged": {}}
     fields = {"email": 1, "name": 1, "language": 1, "last_active_at": 1, "create_date": 1, "retention_warned_at": 1}
-    for user in db.users.find({"last_active_at": {"$lt": now - WARN_AFTER}}, fields).limit(BATCH):
+    # Only users with something to do: not warned yet, or past 24 months with the notice period over. Users who
+    # were warned and are still waiting don't count against the batch, so they can't starve the rest (SF-034).
+    due = {"last_active_at": {"$lt": now - WARN_AFTER},
+           "$or": [{"retention_warned_at": None},
+                   {"last_active_at": {"$lt": now - DELETE_AFTER}, "retention_warned_at": {"$lte": now - NOTICE_PERIOD}}]}
+    for user in db.users.find(due, fields).sort("last_active_at", 1).limit(BATCH):
         last = _last_active(user)
         warned = user.get("retention_warned_at")
         if last < now - DELETE_AFTER and warned and warned <= now - NOTICE_PERIOD:
