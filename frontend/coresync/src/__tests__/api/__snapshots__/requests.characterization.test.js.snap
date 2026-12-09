@@ -1,0 +1,3121 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`API layer requests (characterization) > action.api.js › addActionAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value1",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "00000000-0000-4000-8000-000000000000",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/actions",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "actionData",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > action.api.js › addActionsBatchAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "actions": "actions-1",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "00000000-0000-4000-8000-000000000000",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/actions/batch",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "actions",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > action.api.js › archiveActionAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/actions/actionId-1/archive",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "actionId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > action.api.js › deleteActionAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "DELETE",
+      "url": "http://api.test/api/v1/users/userId-0/actions/actionId-1",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "actionId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > action.api.js › getActionsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/actions?all=true",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > action.api.js › restoreActionAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/actions/actionId-1/restore",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "actionId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > action.api.js › updateActionAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value3",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "PATCH",
+      "url": "http://api.test/api/v1/users/userId-0/actions/actionId-1",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "actionId",
+    "token",
+    "actionUpdate",
+    "successCallback",
+    "errorCallback",
+    "{}",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > actionLog.api.js › checkInAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "date": "date-2",
+        "status": "status-3",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "00000000-0000-4000-8000-000000000000",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/actions/actionId-1/logs",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "actionId",
+    "date",
+    "status",
+    "token",
+    "successCallback",
+    "errorCallback",
+    "{}",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > actionLog.api.js › getActionLogsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/action-logs?from=from-1&to=to-2",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "from",
+    "to",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > actionLog.api.js › getFollowThroughAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/follow-through?days=7",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "days",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > actionLog.api.js › getMissedOccurrencesAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/missed-occurrences?days=7",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "days",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > actionLog.api.js › undoCheckInAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "DELETE",
+      "url": "http://api.test/api/v1/users/userId-0/actions/actionId-1/logs/date-2",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "actionId",
+    "date",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > ai.api.js › explainReportValueAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "value_id": "valueId-1",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/ai/report-explanation",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "valueId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > ai.api.js › getWeeklyAiSummaryAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/ai/weekly-summary",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > ai.api.js › sharpenGoalAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value1",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/ai/goal-sharpening",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "body",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > avatar.api.js › deleteAvatarAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "DELETE",
+      "url": "http://api.test/api/v1/users/userId-0/avatar",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > avatar.api.js › uploadAvatar 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "content_type": "image/png",
+        "size": 1,
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/avatar/upload-url",
+    },
+    {
+      "body": "Blob(image/png)",
+      "credentials": "omit",
+      "headers": {
+        "Content-Type": "image/png",
+      },
+      "method": "PUT",
+      "url": "https://storage.test/put",
+    },
+    {
+      "body": {
+        "upload_id": "up1",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/avatar/confirm",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "file",
+    "{}",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > calendar.api.js › createCalendarFeedAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/calendar-feed",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > calendar.api.js › getCalendarFeedAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/calendar-feed",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > calendar.api.js › revokeCalendarFeedAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "DELETE",
+      "url": "http://api.test/api/v1/users/userId-0/calendar-feed",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > calendar.api.js › webcalUrl 1`] = `
+{
+  "calls": [],
+  "outcome": "string",
+  "params": [
+    "url",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > goal.api.js › addGoalAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value1",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "00000000-0000-4000-8000-000000000000",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/goals",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "goalData",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > goal.api.js › archiveGoalAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/goals/goalId-1/archive",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "goalId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > goal.api.js › deleteGoalAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "DELETE",
+      "url": "http://api.test/api/v1/users/userId-0/goals/goalId-1",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "goalId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > goal.api.js › getGoalsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/goals?all=true",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > goal.api.js › restoreGoalAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/goals/goalId-1/restore",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "goalId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > goal.api.js › updateGoalAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value3",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "PATCH",
+      "url": "http://api.test/api/v1/users/userId-0/goals/goalId-1",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "goalId",
+    "token",
+    "goalUpdate",
+    "successCallback",
+    "errorCallback",
+    "{}",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > import.api.js › importTemplateUrl 1`] = `
+{
+  "calls": [],
+  "outcome": "string",
+  "params": [
+    "name",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > import.api.js › previewImportAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value1",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/import/preview",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "body",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > import.api.js › runImportAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value1",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "00000000-0000-4000-8000-000000000000",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/import",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "body",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > inbox.api.js › getInboxAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/inbox?limit=20",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "{}",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > inbox.api.js › getNotificationPreferencesAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/notification-preferences",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > inbox.api.js › getUnreadCountAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/inbox/unread-count",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > inbox.api.js › markAllReadAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/inbox/read-all",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > inbox.api.js › markReadAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/inbox/notificationId-1/read",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "notificationId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > notification.api.js › getNotificationsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/actions/due-today",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > notification.api.js › setNotificationModeAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "mode": "mode-2",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "PATCH",
+      "url": "http://api.test/api/v1/users/userId-0/actions/actionId-1/notifications",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "actionId",
+    "mode",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > passkey.api.js › addPasskey 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/passkeys/options",
+    },
+    {
+      "body": {
+        "name": "name-2",
+        "state": "s",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/passkeys",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "name",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > passkey.api.js › deletePasskeyAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "DELETE",
+      "url": "http://api.test/api/v1/users/userId-0/passkeys/passkeyId-2",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "passkeyId",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > passkey.api.js › listPasskeysAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/passkeys",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > passkey.api.js › passkeyLoginAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/auth/passkey/options",
+    },
+    {
+      "body": {
+        "state": "s",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/auth/passkey",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > passkey.api.js › renamePasskeyAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "name": "name-3",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "PATCH",
+      "url": "http://api.test/api/v1/users/userId-0/passkeys/passkeyId-2",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "passkeyId",
+    "name",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > places.api.js › getPlaceAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/places/id-1?lang=lang-2",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "id",
+    "lang",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > places.api.js › searchPlacesAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/places?q=q-1",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "q",
+    "{}",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > profile.api.js › getProfileAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/profile",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > profile.api.js › previewCardAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value2",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/profile/preview",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "draft",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > profile.api.js › socialEligibilityAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/social/eligibility",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > profile.api.js › updateProfileFieldsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value2",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "PATCH",
+      "url": "http://api.test/api/v1/users/userId-0/profile",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "patch",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > report.api.js › compareReportsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/reports/compare?a=a-1&b=b-2",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "a",
+    "b",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > report.api.js › createReportSnapshotAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value1",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "00000000-0000-4000-8000-000000000000",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/reports",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "body",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > report.api.js › dismissInsightAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {},
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "PUT",
+      "url": "http://api.test/api/v1/users/userId-0/insights/code-1/entityId-2/dismiss",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "code",
+    "entityId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > report.api.js › explainScoreAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/reports/why?a=a-1&b=b-2",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "a",
+    "b",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > report.api.js › getReportV2APICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/report",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > report.api.js › listReportSnapshotsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/reports?limit=7",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "limit",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > report.api.js › restoreInsightAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "DELETE",
+      "url": "http://api.test/api/v1/users/userId-0/insights/code-1/entityId-2/dismiss",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "code",
+    "entityId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > social.api.js › blockPersonAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "user_ref": "userRef-1",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/social/blocks",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "userRef",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > social.api.js › dismissMatchAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/social/matches/cardId-1/dismiss",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "cardId",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > social.api.js › getContactsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/social/contacts",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > social.api.js › getConversationsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "If-None-Match": "etag-1",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/social/conversations",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "etag",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > social.api.js › getInvitesAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/social/invites?box=received",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "box",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > social.api.js › getMatchesAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/social/matches?cursor=cursor-1",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "cursor",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > social.api.js › getMessagesAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/social/conversations/conversationId-1/messages?before=before-2",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "conversationId",
+    "before",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > social.api.js › getSocialBadgeAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "If-None-Match": "etag-1",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/social/badge",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "etag",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > social.api.js › markConversationReadAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/social/conversations/conversationId-1/read",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "conversationId",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > social.api.js › pollMessagesAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "If-None-Match": "etag-3",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/social/conversations/conversationId-1/messages?after=afterId-2",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "conversationId",
+    "afterId",
+    "etag",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > social.api.js › removeContactAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "DELETE",
+      "url": "http://api.test/api/v1/social/contacts/contactId-1",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "contactId",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > social.api.js › reportPersonAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {},
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "00000000-0000-4000-8000-000000000000",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/social/reports",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "{}",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > social.api.js › respondInviteAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/social/invites/inviteId-1/action-2",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "inviteId",
+    "action",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > social.api.js › sendInviteAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {},
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "00000000-0000-4000-8000-000000000000",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/social/invites",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "{}",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > social.api.js › sendMessageAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "body": {
+          "field": "value2",
+        },
+        "confirm": true,
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/social/conversations/conversationId-1/messages",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "conversationId",
+    "body",
+    "confirm",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > suggestions.api.js › getActionSuggestionsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/suggestions/actions?goal_id=goalId-1&limit=15",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "goalId",
+    "{}",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > suggestions.api.js › getGoalIdeasAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/suggestions/goals?value_id=valueId-1&limit=30",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "valueId",
+    "options",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > suggestions.api.js › getGoalSuggestionsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/suggestions/goals?value_id=valueId-1&limit=30",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "valueId",
+    "options",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > suggestions.api.js › sendSuggestionEvents 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "events": "events-2",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/suggestions/events",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "events",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > suggestions.api.js › suggestionEvents 1`] = `
+{
+  "calls": [],
+  "outcome": "throws TypeError: items.map is not a function",
+  "params": [
+    "kind",
+    "event",
+    "items",
+    "lang",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > support.api.js › sendFeedbackAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value0",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "00000000-0000-4000-8000-000000000000",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/support/tickets",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "body",
+    "token",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > survey.api.js › getSurveyAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/survey?context=context-1",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "context",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > survey.api.js › postSurveyAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value1",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/survey",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "body",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › adminMetricsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/admin/metrics?days=7",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "days",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › adminMetricsCsvAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/admin/metrics.csv?days=7",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "days",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › cancelEmailChangeByLinkAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "token": "tok",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/auth/email-change/cancel",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "emailToken",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › cancelPendingEmailAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "DELETE",
+      "url": "http://api.test/api/v1/users/id-0/pending-email",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "id",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › changePasswordAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "current_password": "currentPassword-2",
+        "new_password": "newPassword-3",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/id-0/password",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "id",
+    "token",
+    "currentPassword",
+    "newPassword",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › confirmEmailChangeAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "token": "tok",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/auth/email-change/confirm",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "emailToken",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › consentAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "granted": true,
+        "kind": "kind-2",
+        "source": "source-4",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/id-0/consents",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "id",
+    "token",
+    "kind",
+    "granted",
+    "source",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › deleteAccountAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": "confirmation-2",
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "DELETE",
+      "url": "http://api.test/api/v1/users/id-0",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "id",
+    "token",
+    "confirmation",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › disableMfaAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "DELETE",
+      "url": "http://api.test/api/v1/users/id-0/mfa",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "id",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › enableMfaAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "code": "code-2",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/id-0/mfa/enable",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "id",
+    "token",
+    "code",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › exportDataAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/id-0/export",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "id",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › forgotPasswordAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "email": "email-0",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/auth/forgot",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "email",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › getEntitlementsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/me/entitlements",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › getMfaStatusAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/id-0/mfa",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "id",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › getSessionsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/id-0/sessions",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "id",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › loginAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Basic ZW1haWwtMDpwYXNzd29yZC0x",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/auth/login",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "email",
+    "password",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › loginWithGoogleAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": "credentialResponse-0",
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/auth/google",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "credentialResponse",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › logoutAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/auth/logout",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › logoutAllAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/auth/logout-all",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › mfaLoginAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "0": "p",
+        "1": "r",
+        "2": "o",
+        "3": "o",
+        "4": "f",
+        "5": "-",
+        "6": "1",
+        "mfa_token": "tok",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/auth/mfa",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "mfaToken",
+    "proof",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › profileUpdateAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value2",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "PATCH",
+      "url": "http://api.test/api/v1/users/id-0",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "id",
+    "token",
+    "profileUpdate",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › reauthAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value1",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/auth/reauth",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "body",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › refreshTokenAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/auth/refresh",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › regenerateRecoveryCodesAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {},
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/id-0/mfa/recovery-codes",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "id",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › resendVerificationAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/auth/verify-email/resend",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › resetPasswordAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "password": "password-1",
+        "token": "tok",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/auth/reset",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "resetToken",
+    "password",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › revokeSessionAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "DELETE",
+      "url": "http://api.test/api/v1/users/id-0/sessions/sessionId-2",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "id",
+    "token",
+    "sessionId",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › saveOnboardingAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": "state-2",
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "PUT",
+      "url": "http://api.test/api/v1/users/id-0/onboarding",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "id",
+    "token",
+    "state",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › setupMfaAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {},
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/id-0/mfa/setup",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "id",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › signupAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value0",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userData",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > user.api.js › verifyEmailAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "token": "tok",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/auth/verify-email",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "emailToken",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > value.api.js › addValueAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value1",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "00000000-0000-4000-8000-000000000000",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/values",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "valueData",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > value.api.js › archiveValueAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/values/valueId-1/archive",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "valueId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > value.api.js › deleteValueAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "DELETE",
+      "url": "http://api.test/api/v1/users/userId-0/values/valueId-1",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "valueId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > value.api.js › getValueCatalogueAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/suggestions/values?lang=lang-0&q=%5Bobject+Object%5D",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "lang",
+    "query",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > value.api.js › getValuesAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/values?all=true",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > value.api.js › reorderValuesAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "ids": "ids-1",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "PUT",
+      "url": "http://api.test/api/v1/users/userId-0/values/order",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "ids",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > value.api.js › restoreValueAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/values/valueId-1/restore",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "valueId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > value.api.js › updateValueAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value3",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "PATCH",
+      "url": "http://api.test/api/v1/users/userId-0/values/valueId-1",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "valueId",
+    "token",
+    "valueUpdate",
+    "successCallback",
+    "errorCallback",
+    "{}",
+  ],
+}
+`;

@@ -3,6 +3,7 @@
 #   make backend | frontend | security | budget    one part
 #   make ai-evals       offline AI eval set vs baseline (I-16.10); `make backend` runs it when backend/src/ai changed
 #   make install        exact dependencies from the lockfiles (npm ci, pinned pip requirements)
+#   make verify-no-change   behaviour safety net for refactors (Simplification CS-02); VISUAL=1 / E2E=1 add Docker suites
 # gitleaks runs from PATH or, failing that, Docker; SKIP_GITLEAKS=1 skips it (e.g. offline).
 
 SHELL := /bin/bash
@@ -13,7 +14,7 @@ PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals
+.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals verify-no-change verify-baseline
 
 check: lockfiles backend frontend security budget
 	@echo "✔ make check passed"
@@ -122,3 +123,36 @@ image-scan:
 # Needs Docker; not part of `make check`. Reports in build/security/zap/.
 zap:
 	scripts/zap-scan.sh
+
+# Simplification CS-02: proves a refactor changed nothing observable. Every step compares with a committed baseline:
+#   API contract per route/status (backend/test/contract/api-contract.json, recorded from the whole suite)
+#   OpenAPI document byte for byte (backend/test/contract/openapi.json)
+#   job catalogue + scheduled pipelines on a seeded DB (backend/test/snapshots/jobs), emails (backend/test/snapshots/email)
+#   requests built by every SPA API function (src/__tests__/api/__snapshots__), both test suites, both API paths
+#   lint, types, i18n keys, contrast, CSS/font/JS budgets; VISUAL=1: screenshots en/ru/es × light/dark; E2E=1: Playwright
+# A baseline is only re-recorded (`make verify-baseline`) after its diff was reviewed as non-functional.
+verify-no-change:
+	cd backend && .venv/bin/python -m ruff check src test
+	cd backend && API_CONTRACT=check .venv/bin/python -m pytest -q -p no:cacheprovider
+	cd backend && TEST_API_PATHS=legacy .venv/bin/python -m pytest -q -p no:cacheprovider
+	cd backend/email-templates && npm run -s check
+	@mkdir -p $(API_DIFF_DIR)
+	@cd backend/src && ../.venv/bin/python -m scripts.dump_openapi ../.api-diff/verify.json
+	@cmp -s backend/test/contract/openapi.json $(API_DIFF_DIR)/verify.json \
+	  || { diff <(head -c 200000 backend/test/contract/openapi.json) <(head -c 200000 $(API_DIFF_DIR)/verify.json) | head -40; \
+	       echo "✘ OpenAPI document changed"; exit 1; }
+	@echo "✔ OpenAPI document unchanged"
+	$(MAKE) --no-print-directory api-types-check
+	cd $(FE) && npm run -s lint && npm run -s typecheck
+	cd $(FE) && CI=1 npx vitest run
+	cd $(FE) && npm run -s i18n:check && npm run -s check:contrast
+	cd $(FE) && npm run -s build
+	@if [ "$${VISUAL:-}" = 1 ]; then cd $(FE) && npm run -s test:visual; else echo "visual screenshots skipped (VISUAL=1 runs them; needs Docker)"; fi
+	@if [ "$${E2E:-}" = 1 ]; then $(MAKE) --no-print-directory e2e; else echo "E2E skipped (E2E=1 runs it; needs Docker)"; fi
+	@echo "✔ verify-no-change passed"
+
+verify-baseline:
+	cd backend && API_CONTRACT=record UPDATE_SNAPSHOTS=1 .venv/bin/python -m pytest -q -p no:cacheprovider
+	cd backend/src && ../.venv/bin/python -m scripts.dump_openapi ../test/contract/openapi.json
+	cd $(FE) && npx vitest run -u src/__tests__/api/requests.characterization.test.js
+	@echo "baselines re-recorded: review 'git diff' before committing"

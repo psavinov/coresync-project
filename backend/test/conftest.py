@@ -29,6 +29,7 @@ TEST_ENV = {
 os.environ.update(TEST_ENV)
 
 import main  # noqa: E402  (builds the app via create_app())
+import contract_plugin  # noqa: E402
 from flask.testing import FlaskClient  # noqa: E402
 
 APP = main.app
@@ -54,10 +55,16 @@ class VersionedClient(FlaskClient):
             args = (versioned(args[0]), *args[1:])
         elif isinstance(kwargs.get("path"), str):
             kwargs["path"] = versioned(kwargs["path"])
-        return super().open(*args, **kwargs)
+        response = super().open(*args, **kwargs)
+        contract_plugin.record(APP, response.request.method, response.request.path, response)   # opt-in (CS-02)
+        return response
 
 
 APP.test_client_class = VersionedClient
+
+
+def pytest_sessionfinish(session):
+    contract_plugin.finish(session)
 
 
 # I-12.19: `CAPTURE_QUERIES=<file>` records every read made while serving a GET request (collection, filter, sort,

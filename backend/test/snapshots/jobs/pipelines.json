@@ -1,0 +1,506 @@
+{
+ "after_monday": {
+  "emails": [
+   {
+    "subject": "Your CoreSync summary today",
+    "to": "ann@example.com"
+   },
+   {
+    "subject": "Ваша сводка CoreSync за неделю",
+    "to": "boris@example.com"
+   }
+  ],
+  "inbox": [
+   [
+    "u1",
+    "reminder.due",
+    "MORNING_SUMMARY"
+   ],
+   [
+    "u1",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u1",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u2",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u2",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u3",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u3",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u3",
+    "report.ready",
+    "REPORT_READY"
+   ]
+  ],
+  "reports": [
+   [
+    "u3",
+    null,
+    null
+   ]
+  ],
+  "schedules": [
+   {
+    "kind": "digest_daily",
+    "next_run_at": "2026-05-19 06:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "digest_weekly",
+    "next_run_at": "2026-05-24 16:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "digest_weekly",
+    "next_run_at": "2026-05-24 15:00:00",
+    "tz": "Europe/Moscow",
+    "user_id": "u2"
+   },
+   {
+    "kind": "morning_summary",
+    "next_run_at": "2026-05-19 06:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "weekly_report",
+    "next_run_at": "2026-05-24 16:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "weekly_report",
+    "next_run_at": "2026-05-24 15:00:00",
+    "tz": "Europe/Moscow",
+    "user_id": "u2"
+   },
+   {
+    "kind": "weekly_report",
+    "next_run_at": "2026-05-25 00:00:00",
+    "tz": "America/Mexico_City",
+    "user_id": "u3"
+   }
+  ]
+ },
+ "after_routing": {
+  "emails": [],
+  "inbox": [
+   [
+    "u1",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u1",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u2",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u2",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u3",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u3",
+    "reminder.due",
+    "REMINDER_DUE"
+   ]
+  ],
+  "reports": [],
+  "schedules": [
+   {
+    "kind": "digest_daily",
+    "next_run_at": "2026-05-17 06:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "digest_weekly",
+    "next_run_at": "2026-05-17 16:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "digest_weekly",
+    "next_run_at": "2026-05-17 15:00:00",
+    "tz": "Europe/Moscow",
+    "user_id": "u2"
+   },
+   {
+    "kind": "morning_summary",
+    "next_run_at": "2026-05-17 06:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "weekly_report",
+    "next_run_at": "2026-05-17 16:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "weekly_report",
+    "next_run_at": "2026-05-17 15:00:00",
+    "tz": "Europe/Moscow",
+    "user_id": "u2"
+   },
+   {
+    "kind": "weekly_report",
+    "next_run_at": "2026-05-18 00:00:00",
+    "tz": "America/Mexico_City",
+    "user_id": "u3"
+   }
+  ]
+ },
+ "after_sunday": {
+  "emails": [
+   {
+    "subject": "Your CoreSync summary today",
+    "to": "ann@example.com"
+   },
+   {
+    "subject": "Ваша сводка CoreSync за неделю",
+    "to": "boris@example.com"
+   }
+  ],
+  "inbox": [
+   [
+    "u1",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u1",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u2",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u2",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u3",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u3",
+    "reminder.due",
+    "REMINDER_DUE"
+   ]
+  ],
+  "reports": [],
+  "schedules": [
+   {
+    "kind": "digest_daily",
+    "next_run_at": "2026-05-18 06:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "digest_weekly",
+    "next_run_at": "2026-05-24 16:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "digest_weekly",
+    "next_run_at": "2026-05-24 15:00:00",
+    "tz": "Europe/Moscow",
+    "user_id": "u2"
+   },
+   {
+    "kind": "morning_summary",
+    "next_run_at": "2026-05-18 06:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "weekly_report",
+    "next_run_at": "2026-05-24 16:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "weekly_report",
+    "next_run_at": "2026-05-24 15:00:00",
+    "tz": "Europe/Moscow",
+    "user_id": "u2"
+   },
+   {
+    "kind": "weekly_report",
+    "next_run_at": "2026-05-18 00:00:00",
+    "tz": "America/Mexico_City",
+    "user_id": "u3"
+   }
+  ]
+ },
+ "after_sync": {
+  "emails": [],
+  "inbox": [
+   [
+    "u1",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u1",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u2",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u2",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u3",
+    "reminder.due",
+    "REMINDER_DUE"
+   ],
+   [
+    "u3",
+    "reminder.due",
+    "REMINDER_DUE"
+   ]
+  ],
+  "reports": [],
+  "schedules": [
+   {
+    "kind": "digest_daily",
+    "next_run_at": "2026-05-17 06:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "digest_weekly",
+    "next_run_at": "2026-05-17 16:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "digest_weekly",
+    "next_run_at": "2026-05-17 15:00:00",
+    "tz": "Europe/Moscow",
+    "user_id": "u2"
+   },
+   {
+    "kind": "morning_summary",
+    "next_run_at": "2026-05-17 06:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "weekly_report",
+    "next_run_at": "2026-05-17 16:00:00",
+    "tz": "Europe/Madrid",
+    "user_id": "u1"
+   },
+   {
+    "kind": "weekly_report",
+    "next_run_at": "2026-05-17 15:00:00",
+    "tz": "Europe/Moscow",
+    "user_id": "u2"
+   },
+   {
+    "kind": "weekly_report",
+    "next_run_at": "2026-05-18 00:00:00",
+    "tz": "America/Mexico_City",
+    "user_id": "u3"
+   }
+  ]
+ },
+ "monday_dispatch": {
+  "digests": {
+   "daily": 1,
+   "weekly": 0
+  },
+  "morning": 1,
+  "weekly_reports": 1
+ },
+ "monday_enqueued": [
+  {
+   "actor": "create_weekly_report",
+   "args": [
+    "u3",
+    "2026-05-18T00:00:00"
+   ],
+   "idempotency_key": "weekly_report:u3:2026-05-18T00:00:00"
+  },
+  {
+   "actor": "send_daily_digest_email",
+   "args": [
+    "u1",
+    "2026-05-18T06:00:00"
+   ],
+   "idempotency_key": "digest_daily:u1:2026-05-18T06:00:00"
+  },
+  {
+   "actor": "send_morning_summary",
+   "args": [
+    "u1",
+    "2026-05-18T06:00:00"
+   ],
+   "idempotency_key": "morning_summary:u1:2026-05-18T06:00:00"
+  }
+ ],
+ "monday_results": [
+  [
+   "create_weekly_report",
+   "u3",
+   "<new id>"
+  ],
+  [
+   "send_daily_digest_email",
+   "u1",
+   "empty"
+  ],
+  [
+   "send_morning_summary",
+   "u1",
+   "<new id>"
+  ]
+ ],
+ "routed": {
+  "retried": 0,
+  "routed": 6
+ },
+ "sunday_dispatch": {
+  "digests": {
+   "daily": 1,
+   "weekly": 2
+  },
+  "morning": 1,
+  "weekly_reports": 2
+ },
+ "sunday_enqueued": [
+  {
+   "actor": "create_weekly_report",
+   "args": [
+    "u2",
+    "2026-05-17T15:00:00"
+   ],
+   "idempotency_key": "weekly_report:u2:2026-05-17T15:00:00"
+  },
+  {
+   "actor": "create_weekly_report",
+   "args": [
+    "u1",
+    "2026-05-17T16:00:00"
+   ],
+   "idempotency_key": "weekly_report:u1:2026-05-17T16:00:00"
+  },
+  {
+   "actor": "send_daily_digest_email",
+   "args": [
+    "u1",
+    "2026-05-17T06:00:00"
+   ],
+   "idempotency_key": "digest_daily:u1:2026-05-17T06:00:00"
+  },
+  {
+   "actor": "send_weekly_digest_email",
+   "args": [
+    "u2",
+    "2026-05-17T15:00:00"
+   ],
+   "idempotency_key": "digest_weekly:u2:2026-05-17T15:00:00"
+  },
+  {
+   "actor": "send_weekly_digest_email",
+   "args": [
+    "u1",
+    "2026-05-17T16:00:00"
+   ],
+   "idempotency_key": "digest_weekly:u1:2026-05-17T16:00:00"
+  },
+  {
+   "actor": "send_morning_summary",
+   "args": [
+    "u1",
+    "2026-05-17T06:00:00"
+   ],
+   "idempotency_key": "morning_summary:u1:2026-05-17T06:00:00"
+  }
+ ],
+ "sunday_results": [
+  [
+   "create_weekly_report",
+   "u2",
+   "inactive"
+  ],
+  [
+   "create_weekly_report",
+   "u1",
+   "inactive"
+  ],
+  [
+   "send_daily_digest_email",
+   "u1",
+   "sent"
+  ],
+  [
+   "send_weekly_digest_email",
+   "u2",
+   "sent"
+  ],
+  [
+   "send_weekly_digest_email",
+   "u1",
+   "empty"
+  ],
+  [
+   "send_morning_summary",
+   "u1",
+   "late"
+  ]
+ ],
+ "sync": {
+  "digests": null,
+  "morning_added": 1,
+  "weekly_reports_added": 3
+ }
+}

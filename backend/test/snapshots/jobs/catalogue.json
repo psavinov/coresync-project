@@ -1,0 +1,426 @@
+{
+ "actors": {
+  "aggregate_metrics_daily": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 1800000
+  },
+  "aggregate_metrics_today": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 600000
+  },
+  "apply_report_retention": {
+   "max_backoff": 300000,
+   "max_retries": 3,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 600000
+  },
+  "apply_retention": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 600000
+  },
+  "create_weekly_ai_summary": {
+   "max_backoff": 300000,
+   "max_retries": 2,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 120000
+  },
+  "create_weekly_report": {
+   "max_backoff": 300000,
+   "max_retries": 3,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 120000
+  },
+  "deliver_webhook": {
+   "max_backoff": 300000,
+   "max_retries": 0,
+   "min_backoff": 1000,
+   "queue": "webhooks",
+   "time_limit": 60000
+  },
+  "dispatch_digests": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 240000
+  },
+  "dispatch_morning_summaries": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 240000
+  },
+  "dispatch_weekly_reports": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 240000
+  },
+  "expire_social_invites": {
+   "max_backoff": 300000,
+   "max_retries": 3,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 240000
+  },
+  "map_custom_value_embedding": {
+   "max_backoff": 300000,
+   "max_retries": 3,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 120000
+  },
+  "purge_archived": {
+   "max_backoff": 300000,
+   "max_retries": 3,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 300000
+  },
+  "purge_social_messages": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 1800000
+  },
+  "read_bounce_mailbox": {
+   "max_backoff": 300000,
+   "max_retries": 3,
+   "min_backoff": 1000,
+   "queue": "email",
+   "time_limit": 120000
+  },
+  "read_support_mailbox": {
+   "max_backoff": 300000,
+   "max_retries": 3,
+   "min_backoff": 1000,
+   "queue": "email",
+   "time_limit": 120000
+  },
+  "recompute_active_matches": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 3600000
+  },
+  "recompute_all_profiles": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 3600000
+  },
+  "recompute_due_matches": {
+   "max_backoff": 300000,
+   "max_retries": 3,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 240000
+  },
+  "recompute_due_profiles": {
+   "max_backoff": 300000,
+   "max_retries": 3,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 240000
+  },
+  "recompute_match_chunk": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 1800000
+  },
+  "record_analytics_event": {
+   "max_backoff": 300000,
+   "max_retries": 5,
+   "min_backoff": 1000,
+   "queue": "analytics",
+   "time_limit": 30000
+  },
+  "refresh_suggestion_embeddings": {
+   "max_backoff": 300000,
+   "max_retries": 2,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 1800000
+  },
+  "route_notifications": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "email",
+   "time_limit": 55000
+  },
+  "send_daily_digest_email": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "email",
+   "time_limit": 240000
+  },
+  "send_digest_email": {
+   "max_backoff": 300000,
+   "max_retries": 3,
+   "min_backoff": 1000,
+   "queue": "email",
+   "time_limit": 120000
+  },
+  "send_due_reminders": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 55000
+  },
+  "send_error_alert": {
+   "max_backoff": 300000,
+   "max_retries": 3,
+   "min_backoff": 1000,
+   "queue": "email",
+   "time_limit": 300000
+  },
+  "send_morning_summary": {
+   "max_backoff": 300000,
+   "max_retries": 3,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 60000
+  },
+  "send_templated_email": {
+   "max_backoff": 300000,
+   "max_retries": 8,
+   "min_backoff": 1000,
+   "queue": "email",
+   "time_limit": 300000
+  },
+  "send_weekly_digest_email": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "email",
+   "time_limit": 240000
+  },
+  "sweep_webhook_deliveries": {
+   "max_backoff": 300000,
+   "max_retries": 0,
+   "min_backoff": 1000,
+   "queue": "webhooks",
+   "time_limit": 240000
+  },
+  "sync_digest_schedules": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 600000
+  },
+  "sync_morning_summary_schedules": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 600000
+  },
+  "sync_weekly_report_schedules": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 600000
+  },
+  "update_suggestion_popularity": {
+   "max_backoff": 300000,
+   "max_retries": 1,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 600000
+  },
+  "worker_heartbeat": {
+   "max_backoff": 300000,
+   "max_retries": 0,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 30000
+  }
+ },
+ "periodic": [
+  [
+   "worker_heartbeat",
+   {
+    "minute": "*/5"
+   }
+  ],
+  [
+   "purge_archived",
+   {
+    "hour": 3,
+    "minute": 30
+   }
+  ],
+  [
+   "read_bounce_mailbox",
+   {
+    "minute": "*/5"
+   }
+  ],
+  [
+   "read_support_mailbox",
+   {
+    "minute": "*/5"
+   }
+  ],
+  [
+   "recompute_due_profiles",
+   {
+    "minute": "*"
+   }
+  ],
+  [
+   "recompute_all_profiles",
+   {
+    "hour": 3,
+    "minute": 10
+   }
+  ],
+  [
+   "recompute_due_matches",
+   {
+    "minute": "*"
+   }
+  ],
+  [
+   "recompute_active_matches",
+   {
+    "hour": 3,
+    "minute": 40
+   }
+  ],
+  [
+   "expire_social_invites",
+   {
+    "minute": "*/15"
+   }
+  ],
+  [
+   "purge_social_messages",
+   {
+    "hour": 4,
+    "minute": 30
+   }
+  ],
+  [
+   "send_due_reminders",
+   {
+    "minute": "*"
+   }
+  ],
+  [
+   "route_notifications",
+   {
+    "minute": "*"
+   }
+  ],
+  [
+   "dispatch_weekly_reports",
+   {
+    "minute": "*/5"
+   }
+  ],
+  [
+   "sync_weekly_report_schedules",
+   {
+    "hour": 2,
+    "minute": 15
+   }
+  ],
+  [
+   "dispatch_digests",
+   {
+    "minute": "*/5"
+   }
+  ],
+  [
+   "sync_digest_schedules",
+   {
+    "hour": 2,
+    "minute": 30
+   }
+  ],
+  [
+   "dispatch_morning_summaries",
+   {
+    "minute": "*"
+   }
+  ],
+  [
+   "sync_morning_summary_schedules",
+   {
+    "hour": 2,
+    "minute": 45
+   }
+  ],
+  [
+   "apply_retention",
+   {
+    "hour": 4,
+    "minute": 0
+   }
+  ],
+  [
+   "apply_report_retention",
+   {
+    "hour": 4,
+    "minute": 20
+   }
+  ],
+  [
+   "update_suggestion_popularity",
+   {
+    "hour": 3,
+    "minute": 45
+   }
+  ],
+  [
+   "refresh_suggestion_embeddings",
+   {
+    "minute": 20
+   }
+  ],
+  [
+   "aggregate_metrics_daily",
+   {
+    "hour": 1,
+    "minute": 10
+   }
+  ],
+  [
+   "aggregate_metrics_today",
+   {
+    "minute": 5
+   }
+  ],
+  [
+   "sweep_webhook_deliveries",
+   {
+    "minute": "*"
+   }
+  ]
+ ]
+}

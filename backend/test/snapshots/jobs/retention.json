@@ -1,0 +1,33 @@
+{
+ "results": {
+  "report_retention": {
+   "deleted": 0,
+   "hidden": 0,
+   "restored": 0,
+   "users": 0
+  },
+  "retention": {
+   "deleted": 1,
+   "purged": {
+    "deliveries": 0,
+    "job_runs": 0
+   },
+   "warned": 1
+  }
+ },
+ "state": {
+  "emails": [
+   {
+    "subject": "Ваш аккаунт CoreSync будет удалён 31 Aug 2028",
+    "to": "boris@example.com"
+   }
+  ],
+  "inbox": [],
+  "reports": [],
+  "schedules": []
+ },
+ "users": [
+  "u1",
+  "u2"
+ ]
+}
