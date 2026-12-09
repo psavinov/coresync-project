@@ -48,7 +48,8 @@ def test_one_tap_report_and_idempotent_repeat(client, app, db, people):
     assert again.status_code == 200 and again.get_json()["id"] == res.get_json()["id"]
     stored = db.abuse_reports.find_one({})
     assert (stored["reporter"], stored["target_user"], stored["note"]) == ("r1", "bad", "rude")
-    assert "bad" not in str(res.get_json())
+    # the reported user's id isn't echoed back (the report's own id is random hex and may contain "bad")
+    assert "bad" not in str({k: v for k, v in res.get_json().items() if k != "id"})
 
 
 def test_bad_refs_look_like_unknown_people(client, app, db, people):
