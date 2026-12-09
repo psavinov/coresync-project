@@ -25,49 +25,7 @@ import { activeLanguage } from '../i18n';
 import { sendSuggestionEvents, suggestionEvents } from '../util/api/suggestions.api';
 import { groupByLevel, REPEAT_WEEKS, useActionSuggestions } from './ActionSuggestions';
 import { normalizeRepeatRule, RECURRENCE_RULES } from './repeatRules';
-
-const addGoogleCalendarEvent = (accessToken, calendarId, event, sendNotification, successCallback, errorCallback) => {
-  fetch(`https://www.googleapis.com/calendar/v3/calendars/${calendarId}/events?sendUpdates=${sendNotification ? "all" : "none"}`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(event)
-  })
-  .then((response) => {
-    if (!response.ok) {
-      return response.json().then(errorInfo => Promise.reject(errorInfo));
-    }
-    return response.json();
-  })
-  .then(() => {
-    successCallback();
-  })
-  .catch(error => {
-    if (error.error) {
-      errorCallback(error.error);
-    } else {
-      errorCallback();
-    }
-  });
-};
-
-const getGoogleCalendars = (accessToken, successCallback, errorCallback) => {
-  fetch('https://www.googleapis.com/calendar/v3/users/me/calendarList', {
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-    }
-  })
-  .then((response) => response.json())
-  .then((data) => {
-    const calendars = data.items?.filter((calendar) => calendar.accessRole === "owner")
-      .map((calendar) => ({ id: calendar.id, name: calendar.summary }));
-
-    successCallback(calendars);
-  })
-  .catch(() => errorCallback());
-};
+import { addGoogleCalendarEvent, getGoogleCalendars } from '../util/googleCalendar';
 
 const CALENDAR_SCOPE = 'https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/calendar.events';
 
