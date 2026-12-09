@@ -1,0 +1,99 @@
+# Production hardening override (SF-029, SF-033). Use together with the base file:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# (add `--profile proxy` / `--profile web` as the deployment needs). Needs real MONGO_ROOT_PASSWORD, MONGO_APP_PASSWORD,
+# REDIS_PASSWORD and SECRET_KEY (the API refuses the committed local values outside dev mode, SF-024); see
+# docs/deployment-options.md and docs/runbooks/deploy-rollback.md.
+#
+#   * DEV_MODE off; no service publishes a host port except the proxy (other tiers put their own edge in front of api/events)
+#   * mongo and redis sit on an `internal` network: reachable from the app services only, no route out
+#   * every container: no-new-privileges, all capabilities dropped (data stores keep only what their entrypoints need),
+#     read-only root filesystem + tmpfs /tmp where the image allows it, memory / CPU / process limits
+#   * container logs rotate (10 MB x 5) so they can't fill the disk; retention on the host stays <= 30 days (retention.md)
+#
+# Limits are a starting point for one small host: raise them with the load, never remove them.
+
+x-hardened: &hardened
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  logging: &log-rotation
+    driver: json-file
+    options: {max-size: "10m", max-file: "5"}
+
+x-app: &app
+  <<: *hardened
+  read_only: true
+  tmpfs: ["/tmp:size=128m,mode=1777"]
+  pids_limit: 256
+  networks: [default, data]
+
+x-prod-env: &prod-env
+  DEV_MODE: "false"
+  # Outside dev mode /metrics needs a bearer token (config validation); the scraper sends the same value.
+  METRICS_TOKEN: ${METRICS_TOKEN:?set METRICS_TOKEN (>= 16 characters, e.g. openssl rand -hex 24)}
+
+services:
+  # Data stores: no published ports, internal network only. The entrypoints chown their volume and drop to the
+  # service user, hence the few capabilities.
+  mongo:
+    <<: *hardened
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE]
+    ports: !reset []
+    networks: [data]
+    mem_limit: 2g
+    pids_limit: 512
+  redis:
+    <<: *hardened
+    cap_add: [CHOWN, SETUID, SETGID]
+    ports: !reset []
+    networks: [data]
+    mem_limit: 512m
+    pids_limit: 128
+
+  # Dev-only helpers stay out of a production stack.
+  mailpit:
+    profiles: [local-only]
+
+  migrate:
+    <<: *app
+    environment: *prod-env
+    mem_limit: 512m
+  api:
+    <<: *app
+    environment: *prod-env
+    ports: !reset []
+    mem_limit: 1g
+    cpus: 2
+  events:
+    <<: *app
+    environment: *prod-env
+    ports: !reset []
+    mem_limit: 512m
+    cpus: 1
+  # The worker image carries torch and the embeddings model (~1.5 GB); it needs more room.
+  worker:
+    <<: *app
+    environment: *prod-env
+    mem_limit: 3g
+    cpus: 2
+  scheduler:
+    <<: *app
+    environment: *prod-env
+    mem_limit: 256m
+    cpus: 0.5
+
+  web:
+    <<: *app
+    networks: [default]
+    ports: !reset []
+    mem_limit: 128m
+    cpus: 0.5
+  # The only service that publishes a port (HTTPS on PROXY_PORT).
+  proxy:
+    <<: *app
+    networks: [default]
+    mem_limit: 128m
+    cpus: 0.5
+
+networks:
+  data:
+    internal: true
