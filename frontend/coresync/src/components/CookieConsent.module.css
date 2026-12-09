@@ -13,6 +13,11 @@
   box-shadow: var(--cs-shadow-lg);
 }
 
+/* B-039: the link stands out from the text without relying on colour (WCAG 1.4.1, axe link-in-text-block). */
+.banner a {
+  text-decoration: underline;
+}
+
 .banner:focus {
   outline: 2px solid var(--cs-primary);
   outline-offset: 2px;
