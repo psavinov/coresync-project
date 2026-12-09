@@ -1,40 +1,49 @@
-import { request, withCallbacks, listItems } from './client';
+// @ts-check
+import { withCallbacks, listItems } from './client';
+import { apiCall } from './typed';
+
+const DISMISS = /** @type {const} */ ('/api/v1/users/{user_id}/insights/{code}/{entity_id}/dismiss');
+const SNAPSHOTS = /** @type {const} */ ('/api/v1/users/{user_id}/reports');
 
 /** Report engine v2 (I-02.08): `{algorithm_version, metrics, insights: {problems, top, wins}, inputs_summary}`. */
 export function getReportV2APICall(userId, token, successCallback, errorCallback) {
-  return withCallbacks(request('GET', `/users/${userId}/report`, { token }), successCallback, errorCallback);
+  return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/report', { path: { user_id: userId }, token }),
+    successCallback, errorCallback);
 }
 
 /** Hide an insight entity (or `_`, the whole insight) for 30 days (I-02.16); `restoreInsightAPICall` undoes it. */
 export function dismissInsightAPICall(userId, code, entityId, token, successCallback, errorCallback) {
-  return withCallbacks(request('PUT', `/users/${userId}/insights/${code}/${entityId}/dismiss`, { token, body: {} }),
+  return withCallbacks(apiCall('put', DISMISS, { path: { user_id: userId, code, entity_id: entityId }, token, body: {} }),
     successCallback, errorCallback);
 }
 
 export function restoreInsightAPICall(userId, code, entityId, token, successCallback, errorCallback) {
-  return withCallbacks(request('DELETE', `/users/${userId}/insights/${code}/${entityId}/dismiss`, { token }),
+  return withCallbacks(apiCall('delete', DISMISS, { path: { user_id: userId, code, entity_id: entityId }, token }),
     successCallback, errorCallback);
 }
 
 /** Saved report snapshots, newest first (I-02.17): `[{id, created_at, trigger, alignment, follow_through, …}]`
  * (the first page of the paginated list, I-15.04). */
 export function listReportSnapshotsAPICall(userId, limit, token, successCallback, errorCallback) {
-  return withCallbacks(request('GET', `/users/${userId}/reports?limit=${limit}`, { token }).then(listItems), successCallback, errorCallback);
+  return withCallbacks(apiCall('get', SNAPSHOTS, { path: { user_id: userId }, query: { limit }, token }).then(listItems),
+    successCallback, errorCallback);
 }
 
 /** Diff of two snapshots, older first whatever the order (I-02.19). */
 export function compareReportsAPICall(userId, a, b, token, successCallback, errorCallback) {
-  const query = new URLSearchParams({ a, b }).toString();
-  return withCallbacks(request('GET', `/users/${userId}/reports/compare?${query}`, { token }), successCallback, errorCallback);
+  return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/reports/compare', { path: { user_id: userId }, query: { a, b }, token }),
+    successCallback, errorCallback);
 }
 
 /** Why the score changed (I-02.24): between the latest two snapshots, or `a` and `b` when given. */
 export function explainScoreAPICall(userId, a, b, token, successCallback, errorCallback) {
-  const query = a && b ? `?${new URLSearchParams({ a, b }).toString()}` : '';
-  return withCallbacks(request('GET', `/users/${userId}/reports/why${query}`, { token }), successCallback, errorCallback);
+  const query = a && b ? { a, b } : undefined;
+  return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/reports/why', { path: { user_id: userId }, query, token }),
+    successCallback, errorCallback);
 }
 
 /** Save a snapshot now; `{trigger: 'review', focus_goal_ids}` when the weekly review is finished (I-02.22). */
 export function createReportSnapshotAPICall(userId, body, token, successCallback, errorCallback) {
-  return withCallbacks(request('POST', `/users/${userId}/reports`, { token, body, idempotent: true }), successCallback, errorCallback);
+  return withCallbacks(apiCall('post', SNAPSHOTS, { path: { user_id: userId }, token, body, idempotent: true }),
+    successCallback, errorCallback);
 }
