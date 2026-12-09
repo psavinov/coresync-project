@@ -49,8 +49,6 @@ ENV_VARS = {
     "webhook_encryption_key_previous": "WEBHOOK_ENCRYPTION_KEY_PREVIOUS",   # SF-025: still decrypts while rotating
     "ai_provider": "AI_PROVIDER",                         # I-16.01: rules (default, in-house engine)
     "ai_disabled": "AI_DISABLED",                         # I-16.04: 1 = AI kill switch without a DB write
-    "facebook_app_id": "FACEBOOK_APP_ID",
-    "facebook_app_secret": "FACEBOOK_APP_SECRET",
     "trust_proxy": "TRUST_PROXY",
     "RATELIMIT_ENABLED": "RATELIMIT_ENABLED",
     "default_timezone": "DEFAULT_TIMEZONE",

@@ -4,7 +4,6 @@ import datetime
 import json
 import logging
 
-import requests as http_requests
 from api_docs import api_doc
 from flask import Blueprint, current_app, request
 from google.auth.transport import requests as google_requests
@@ -29,8 +28,6 @@ log = logging.getLogger(__name__)
 
 bp = Blueprint("auth", __name__)
 
-GRAPH_API = "https://graph.facebook.com"
-HTTP_TIMEOUT = 5
 # Compared against when the email is unknown so response timing doesn't reveal which emails exist.
 _DUMMY_HASH = hash_password("timing-equaliser")
 # B-019: failed logins per account across all IPs (the per-IP limit is on the route). Known and
@@ -235,60 +232,4 @@ def google():
         return mfa.challenge(user, "google")
     track("user_logged_in", {"method": "google"}, user_id=user["_id"], locale=user.get("language"))
     security_event("login_succeeded", user["_id"], method="google")
-    return session_response(get_db().users.find_one({"_id": user["_id"]}))
-
-
-def _verify_facebook_token(access_token):
-    """True if the token is valid *and* was issued to our Facebook app (BE-15)."""
-    app_id = current_app.config.get("facebook_app_id")
-    app_secret = current_app.config.get("facebook_app_secret")
-    response = http_requests.get(
-        f"{GRAPH_API}/debug_token",
-        params={"input_token": access_token, "access_token": f"{app_id}|{app_secret}"},
-        timeout=HTTP_TIMEOUT,
-    )
-    if response.status_code != 200:
-        return False
-    data = response.json().get("data") or {}
-    return bool(data.get("is_valid")) and str(data.get("app_id")) == str(app_id)
-
-
-@bp.route("/auth/fb", methods=["POST"])
-@rate_limit(10, 60, "facebook")
-@returns_json
-def fb():
-    if not current_app.config.get("facebook_app_id") or not current_app.config.get("facebook_app_secret"):
-        return error(503, "Facebook login is not configured.", code="FACEBOOK_UNAVAILABLE")
-
-    access_token = json_body().get("access_token")
-    if not isinstance(access_token, str) or not access_token:
-        return error(400, "Facebook access token is required.", code="FACEBOOK_TOKEN_REQUIRED")
-
-    try:
-        if not _verify_facebook_token(access_token):
-            return error(401, "Invalid Facebook token.", code="INVALID_FACEBOOK_TOKEN")
-        fb_response = http_requests.get(
-            f"{GRAPH_API}/me",
-            params={"fields": "email,name", "access_token": access_token},
-            timeout=HTTP_TIMEOUT,
-        )
-    except http_requests.RequestException:
-        log.exception("Facebook Graph API unavailable")
-        return error(503, "Facebook login is temporarily unavailable.", code="FACEBOOK_UNAVAILABLE")
-
-    if fb_response.status_code != 200:
-        return error(401, "Invalid Facebook token.", code="INVALID_FACEBOOK_TOKEN")
-
-    email = fb_response.json().get("email")
-    if not email:
-        return error(400, "Your Facebook account did not share an email address.", code="FACEBOOK_NO_EMAIL")
-
-    user = find_user_by_email(email)
-    if not user:
-        return error(404, "User not found. Please sign up first.", "Not Found.", code="USER_NOT_FOUND")
-
-    get_db().users.update_one({"_id": user["_id"]}, {"$set": {"source": "facebook"}})
-    if mfa.is_enabled(user):
-        return mfa.challenge(user, "facebook")
-    track("user_logged_in", {"method": "facebook"}, user_id=user["_id"], locale=user.get("language"))
     return session_response(get_db().users.find_one({"_id": user["_id"]}))

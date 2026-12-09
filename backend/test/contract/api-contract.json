@@ -224,6 +224,54 @@
    ]
   }
  },
+ "DELETE /admin/users/<user_id>/sessions": {
+  "200": {
+   "headers": "h1",
+   "shapes": [
+    "{\"ended\": \"number\"}"
+   ]
+  },
+  "401": {
+   "codes": [
+    "MFA_REQUIRED",
+    "REAUTH_REQUIRED",
+    "UNAUTHORIZED"
+   ],
+   "headers": "h1",
+   "shapes": [
+    "{\"code\": \"str\", \"error\": \"str\", \"max_age_minutes\": \"number\", \"message\": \"str\", \"request_id\": \"str\"}",
+    "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"reason\": \"str\", \"request_id\": \"str\"}",
+    "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
+   ]
+  },
+  "403": {
+   "codes": [
+    "FORBIDDEN"
+   ],
+   "headers": "h1",
+   "shapes": [
+    "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
+   ]
+  },
+  "404": {
+   "codes": [
+    "NOT_FOUND"
+   ],
+   "headers": "h1",
+   "shapes": [
+    "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"params\": {\"entity\": \"str\"}, \"request_id\": \"str\"}"
+   ]
+  },
+  "409": {
+   "codes": [
+    "OWN_SESSIONS"
+   ],
+   "headers": "h1",
+   "shapes": [
+    "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
+   ]
+  }
+ },
  "DELETE /social/blocks/<block_id>": {
   "204": {
    "headers": "h1",
@@ -3552,6 +3600,15 @@
    "shapes": [
     "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
    ]
+  },
+  "429": {
+   "codes": [
+    "RATE_LIMITED"
+   ],
+   "headers": "h22",
+   "shapes": [
+    "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
+   ]
   }
  },
  "PATCH /users/<user_id>/actions/<action_id>": {
@@ -4362,7 +4419,7 @@
    "headers": "h1",
    "shapes": [
     "{\"_id\": \"str\", \"assignee\": \"null\", \"attachments\": {\"[]\": []}, \"context\": {\"locale\": \"str\", \"route\": \"str\"}, \"created_at\": \"str\", \"email\": \"str\", \"last_message_at\": \"str\", \"messages\": {\"[]\": [{\"_id\": \"str\", \"at\": \"str\", \"author\": \"null\", \"body\": \"str\", \"emailed\": \"bool\", \"from\": \"str\"}, {\"_id\": \"str\", \"at\": \"str\", \"author\": \"str\", \"body\": \"str\", \"emailed\": \"bool\", \"from\": \"str\", \"message_id\": \"str\"}]}, \"name\": \"str\", \"ref\": \"str\", \"source\": \"str\", \"status\": \"str\", \"subject\": \"str\", \"type\": \"str\", \"updated_at\": \"str\", \"user_id\": \"str\"}",
-    "{\"_id\": \"str\", \"assignee\": \"null\", \"attachments\": {\"[]\": []}, \"context\": {}, \"created_at\": \"str\", \"email\": \"str\", \"last_message_at\": \"str\", \"messages\": {\"[]\": [{\"_id\": \"str\", \"at\": \"str\", \"author\": \"null\", \"body\": \"str\", \"emailed\": \"bool\", \"from\": \"str\", \"message_id\": \"str\"}, {\"_id\": \"str\", \"at\": \"str\", \"author\": \"str\", \"body\": \"str\", \"emailed\": \"bool\", \"from\": \"str\", \"message_id\": \"str\"}]}, \"name\": \"str\", \"ref\": \"str\", \"source\": \"str\", \"status\": \"str\", \"subject\": \"str\", \"type\": \"str\", \"updated_at\": \"str\", \"user_id\": \"null\"}"
+    "{\"_id\": \"str\", \"assignee\": \"null\", \"attachments\": {\"[]\": []}, \"context\": {}, \"created_at\": \"str\", \"email\": \"str\", \"last_message_at\": \"str\", \"messages\": {\"[]\": [{\"_id\": \"str\", \"at\": \"str\", \"author\": \"null\", \"body\": \"str\", \"emailed\": \"bool\", \"from\": \"str\", \"message_id\": \"str\", \"sender_verified\": \"bool\"}, {\"_id\": \"str\", \"at\": \"str\", \"author\": \"str\", \"body\": \"str\", \"emailed\": \"bool\", \"from\": \"str\", \"message_id\": \"str\"}]}, \"name\": \"str\", \"ref\": \"str\", \"sender_verified\": \"bool\", \"source\": \"str\", \"status\": \"str\", \"subject\": \"str\", \"type\": \"str\", \"updated_at\": \"str\", \"user_id\": \"null\"}"
    ]
   },
   "400": {
@@ -4555,55 +4612,6 @@
    "codes": [
     "EMAIL_TAKEN",
     "INVALID_LINK"
-   ],
-   "headers": "h1",
-   "shapes": [
-    "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
-   ]
-  }
- },
- "POST /auth/fb": {
-  "200": {
-   "cookies": [
-    "__Secure-cs_refresh; path=/api/v1/auth; samesite=Lax; secure; httponly; max-age",
-    "__Secure-cs_refresh; path=/auth; samesite=Lax; secure; httponly; max-age"
-   ],
-   "headers": "h1",
-   "shapes": [
-    "{\"_id\": \"str\", \"agreed_with_terms\": \"bool\", \"ai_opt_in\": \"bool\", \"analytics_consent\": \"bool\", \"avatar_color\": \"null\", \"avatar_url\": \"null\", \"consent_required\": {\"[]\": [\"str\"]}, \"create_date\": \"str\", \"date_of_birth\": \"null\", \"email\": \"str\", \"email_status\": \"null\", \"email_verified\": \"bool\", \"has_password\": \"bool\", \"language\": \"str\", \"last_modified_date\": \"str\", \"mfa_enabled\": \"bool\", \"name\": \"str\", \"onboarding\": \"null\", \"pending_email\": \"null\", \"source\": \"str\", \"subscribed_to_news\": \"bool\", \"theme\": \"str\", \"timezone\": \"null\", \"token\": \"str\"}"
-   ]
-  },
-  "400": {
-   "codes": [
-    "FACEBOOK_NO_EMAIL",
-    "FACEBOOK_TOKEN_REQUIRED"
-   ],
-   "headers": "h1",
-   "shapes": [
-    "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
-   ]
-  },
-  "401": {
-   "codes": [
-    "INVALID_FACEBOOK_TOKEN"
-   ],
-   "headers": "h1",
-   "shapes": [
-    "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
-   ]
-  },
-  "404": {
-   "codes": [
-    "USER_NOT_FOUND"
-   ],
-   "headers": "h1",
-   "shapes": [
-    "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
-   ]
-  },
-  "503": {
-   "codes": [
-    "FACEBOOK_UNAVAILABLE"
    ],
    "headers": "h1",
    "shapes": [
@@ -6956,6 +6964,17 @@
   "403": {
    "codes": [
     "FORBIDDEN"
+   ],
+   "headers": "h1",
+   "shapes": [
+    "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
+   ]
+  }
+ },
+ "POST <unrouted NotFound>": {
+  "404": {
+   "codes": [
+    "NOT_FOUND"
    ],
    "headers": "h1",
    "shapes": [

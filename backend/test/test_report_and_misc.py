@@ -86,7 +86,7 @@ def test_ping(client):
 def test_all_routes_registered():
     rules = {(r.rule, m) for r in APP.url_map.iter_rules() for m in r.methods}
     expected = {
-        ("/auth/login", "POST"), ("/auth/refresh", "POST"), ("/auth/google", "POST"), ("/auth/fb", "POST"),
+        ("/auth/login", "POST"), ("/auth/refresh", "POST"), ("/auth/google", "POST"),
         ("/users", "POST"), ("/users/<user_id>", "PATCH"), ("/users/<user_id>", "DELETE"),
         ("/users/<user_id>/values", "GET"), ("/users/<user_id>/values", "POST"),
         ("/users/<user_id>/values/<value_id>", "PATCH"), ("/users/<user_id>/values/<value_id>", "DELETE"),

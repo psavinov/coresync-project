@@ -6,7 +6,7 @@ import pytest
 
 from controller import user_controller
 from helpers import action_doc, body, goal_doc, value_doc
-from test_auth import _fb, basic, fb_config  # noqa: F401  (fixture)
+from test_auth import basic
 from test_email_verification import SIGNUP, token_from
 
 
@@ -45,13 +45,6 @@ def test_user_logged_in_google(client, db, user):
                     return_value={"email": "user@example.com", "email_verified": True}):
         client.post("/auth/google", json={"credential": "id-token"})
     assert [e["props"] for e in events(db, "user_logged_in")] == [{"method": "google"}]
-
-
-@pytest.mark.usefixtures("fb_config")
-def test_user_logged_in_facebook(client, db, user):
-    with _fb():
-        assert client.post("/auth/fb", json={"access_token": "fbtok"}).status_code == 200
-    assert [e["props"] for e in events(db, "user_logged_in")] == [{"method": "facebook"}]
 
 
 def test_value_created(client, db, headers):

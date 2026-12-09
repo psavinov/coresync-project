@@ -8,7 +8,7 @@ Enrolment (all under `@requires_recent_auth`, so a stolen long-lived session can
     POST   /users/{id}/mfa/recovery-codes      → {recovery_codes}       (replaces the old set)
     DELETE /users/{id}/mfa                     → MFA off
 
-Login: when the password (or Google / Facebook) check passes and MFA is on, the login endpoints answer
+Login: when the password (or Google) check passes and MFA is on, the login endpoints answer
 `{"mfa_required": true, "mfa_token": …}` instead of a session. `mfa_token` is a 5-minute JWT (`aud` coresync-mfa,
 `token_use` mfa), useless as an access token. `POST /auth/mfa {mfa_token, code | recovery_code}` then starts the
 session. Wrong codes are throttled per account (MFA_THROTTLE); a TOTP step can't be reused (`mfa.last_step`), and a

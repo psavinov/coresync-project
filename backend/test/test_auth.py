@@ -86,79 +86,8 @@ def test_google_login_requires_verified_email(client, user):
         assert client.post("/auth/google", json={"credential": "x"}).status_code == 401
 
 
-# ------------------------------------------------------------------- facebook
+# ------------------------------------------------------------------- facebook (SF-004)
 
-FB_APP_ID = "1234"
-
-
-@pytest.fixture
-def fb_config(app, monkeypatch):
-    monkeypatch.setitem(app.config, "facebook_app_id", FB_APP_ID)
-    monkeypatch.setitem(app.config, "facebook_app_secret", "fb-secret")
-
-
-def _resp(status, payload):
-    r = mock.Mock(status_code=status)
-    r.json.return_value = payload
-    return r
-
-
-def _fb(me_status=200, me=None, debug=None, debug_status=200):
-    """Mock Graph API: /debug_token then /me."""
-    debug = {"data": {"is_valid": True, "app_id": FB_APP_ID}} if debug is None else debug
-
-    def get(url, params=None, timeout=None):
-        assert timeout, "Graph API calls must use a timeout"
-        if url.endswith("/debug_token"):
-            assert params["input_token"] == "fbtok"
-            assert params["access_token"] == f"{FB_APP_ID}|fb-secret"
-            return _resp(debug_status, debug)
-        assert url.endswith("/me") and "access_token" not in url
-        return _resp(me_status, me if me is not None else {"email": "user@example.com", "name": "T"})
-    return mock.patch.object(auth_controller.http_requests, "get", side_effect=get)
-
-
-def test_fb_login_existing_user(client, user, db, fb_config):
-    with _fb():
-        resp = client.post("/auth/fb", json={"access_token": "fbtok"})
-    assert resp.status_code == 200
-    assert db.users.find_one({"_id": "u1"})["source"] == "facebook"
-
-
-def test_fb_login_not_configured_503(client, user):
-    assert client.post("/auth/fb", json={"access_token": "fbtok"}).status_code == 503
-
-
-def test_fb_login_requires_token(client, user, fb_config):
-    assert client.post("/auth/fb", json={}).status_code == 400
-
-
-def test_fb_login_invalid_token(client, user, fb_config):
-    with _fb(debug_status=400, debug={}):
-        assert client.post("/auth/fb", json={"access_token": "fbtok"}).status_code == 401
-
-
-def test_fb_login_token_for_another_app_rejected(client, user, fb_config):
-    with _fb(debug={"data": {"is_valid": True, "app_id": "someone-elses-app"}}):
-        assert client.post("/auth/fb", json={"access_token": "fbtok"}).status_code == 401
-
-
-def test_fb_login_me_failure(client, user, fb_config):
-    with _fb(me_status=400, me={}):
-        assert client.post("/auth/fb", json={"access_token": "fbtok"}).status_code == 401
-
-
-def test_fb_login_unknown_user(client, db, fb_config):
-    with _fb(me={"email": "ghost@example.com"}):
-        assert client.post("/auth/fb", json={"access_token": "fbtok"}).status_code == 404
-
-
-def test_fb_login_without_email_permission(client, user, fb_config):
-    with _fb(me={"name": "no email"}):
-        assert client.post("/auth/fb", json={"access_token": "fbtok"}).status_code == 400
-
-
-def test_fb_graph_api_down_503(client, user, fb_config):
-    import requests
-    with mock.patch.object(auth_controller.http_requests, "get", side_effect=requests.ConnectionError()):
-        assert client.post("/auth/fb", json={"access_token": "fbtok"}).status_code == 503
+def test_facebook_login_route_is_removed(client, user):
+    """The dormant /auth/fb endpoint lacked the pre-hijacking defence and login audit events; it no longer exists."""
+    assert client.post("/auth/fb", json={"access_token": "fbtok"}).status_code in (404, 405)

@@ -44,7 +44,7 @@ def remember_device(user_id, user_agent=None):
 
 
 def on_login(user_doc):
-    """Call after a successful login (password, Google, Facebook)."""
+    """Call after a successful login (password, Google)."""
     had_devices = get_db()[DEVICES].count_documents({"user_id": user_doc["_id"]}, limit=1) > 0
     ua = request.headers.get("User-Agent", "")
     if remember_device(user_doc["_id"], ua) and had_devices:

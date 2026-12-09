@@ -22,7 +22,6 @@ PUBLIC = {
     "auth.bot_challenge": "ALTCHA challenge before sign-up/login",
     "auth.login": "login",
     "auth.google": "login",
-    "auth.fb": "login (dormant, SF-004)",
     "auth.refresh": "refresh cookie + Origin/custom-header check",
     "auth.logout": "refresh cookie + Origin/custom-header check",
     "auth_token.token": "native token endpoint (refresh token in body)",

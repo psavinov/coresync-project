@@ -1,8 +1,8 @@
 {
   "_comment": "Product analytics event schema (plans/11 I-14.01). Canonical copy: backend/src/analytics/events.json; frontend/coresync/src/analytics/events.json must be identical (a backend test checks). Property types: id, key (template/step slug), count, bool, or a list of allowed values. No free text, titles, emails or names ever.",
   "events": {
-    "user_signed_up": {"source": "server", "props": {"method": ["password", "google", "facebook"]}},
-    "user_logged_in": {"source": "server", "props": {"method": ["password", "google", "facebook", "passkey"]}},
+    "user_signed_up": {"source": "server", "props": {"method": ["password", "google"]}},
+    "user_logged_in": {"source": "server", "props": {"method": ["password", "google", "passkey"]}},
     "email_verified": {"source": "server", "props": {}},
     "value_created": {"source": "server", "props": {"value_id": "id", "from_template": "bool"}},
     "goal_created": {"source": "server", "props": {"goal_id": "id", "value_id": "id", "has_deadline": "bool", "from_template": "bool", "is_sub_goal": "bool"}},
