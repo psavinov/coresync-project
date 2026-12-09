@@ -188,6 +188,26 @@ def test_find_user_by_email_handles_legacy_and_regex_chars(app, db):
         assert find_user_by_email("  ") is None
 
 
+def test_find_user_by_email_never_queries_with_an_over_long_address(app, db, monkeypatch):
+    """SR-24: a 40 000-character "email" made Mongo refuse the case-insensitive $regex (pattern too long) → 500 on
+    /auth/forgot. Nothing longer than an address can be (254) is looked up; a 254-character address still is."""
+    import util.users as users
+
+    class Users:
+        def find_one(self, query):
+            pattern = (query.get("email") or {}).get("$regex", "") if isinstance(query.get("email"), dict) else ""
+            assert len(pattern) < 32_000, "regex too long for Mongo"
+            return db.users.find_one(query)
+
+    monkeypatch.setattr(users, "get_db", lambda: type("Db", (), {"users": Users()})())
+    longest = "a" * 64 + "@" + "b" * 185 + ".com"
+    insert_user(db, email=longest)
+    with app.app_context():
+        assert len(longest) == 254 and find_user_by_email(longest.upper())["_id"] == "u1"
+        assert find_user_by_email("a" * 40_000) is None
+        assert find_user_by_email(longest + "x") is None
+
+
 # ------------------------------------------------------------------- signup
 
 SIGNUP = {"date_of_birth": "1990-06-01T00:00:00", "name": "N", "email": "  New@Example.COM ", "password": "s3cure-Pa55word", "agreed_with_terms": True,
@@ -479,7 +499,7 @@ def test_app_uses_redis_limiter_when_configured(db, monkeypatch):
 
 # ------------------------------------------------ found by the ZAP scan (I-13.16)
 
-@pytest.mark.parametrize("email", [5, ["a@b.c"], {"$ne": None}, "a@b.c\u0000", None, ""])
+@pytest.mark.parametrize("email", [5, ["a@b.c"], {"$ne": None}, "a@b.c\u0000", None, "", "a" * 100_000])
 def test_forgot_password_with_a_malformed_email_is_not_a_500(client, db, outbox, email):
     resp = client.post("/auth/forgot", json={"email": email})
     assert resp.status_code == 200 and body(resp)["sent"] is True
