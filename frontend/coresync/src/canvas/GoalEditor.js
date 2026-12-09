@@ -194,6 +194,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                       placeholder={t('goal.editor.placeholder')}
                       value={title}
                       onChange={(event) => setTitle(event.target.value)}
+                      data-autofocus
                     />
                     <FieldError id={validation.errorId('customTitle')}>{validation.messageFor('customTitle')}</FieldError>
                     <FieldHelp id="customTitleHelpBlock" learnMore="goals">{t('goal.editor.help')}</FieldHelp>
@@ -243,6 +244,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                       value={min}
                       onChange={(event) => setMin(event.target.value)}
                       style={{resize: "none"}}
+                      data-autofocus   // B-033: opened on Targets, the title's pane is hidden: the first target
                     />
                     <FieldHelp id="minHelpBlock" learnMore="targets">{t('target.min_help')}</FieldHelp>
                   </Col>

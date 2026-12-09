@@ -72,6 +72,25 @@ describe('Settings › Two-step verification (I-13.04)', () => {
     expect(await screen.findByText('2 recovery codes left')).toBeInTheDocument();
   });
 
+  test('setup: the code field has focus when the dialog opens and again after a wrong code (B-033)', async () => {
+    fetch.mockReturnValueOnce(jsonResponse({ enabled: false, recovery_codes_left: 0 }))
+      .mockReturnValueOnce(jsonResponse({ secret: 'JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP', otpauth_uri: 'otpauth://totp/CoreSync:ada?secret=JBSWY3DPEHPK3PXP' }))
+      .mockReturnValueOnce(jsonResponse({ code: 'INVALID_CODE', message: 'That code is not valid.' }, { ok: false, status: 400 }));
+    render(<TwoStepVerification />, FEEDBACK);
+    const turnOn = await screen.findByRole('button', { name: 'Turn on' });
+    await waitFor(() => expect(turnOn).toBeEnabled());
+    userEvent.click(turnOn);
+    const setup = await screen.findByRole('dialog', { name: 'Set up two-step verification' });
+    const code = within(setup).getByLabelText('6-digit code');
+    expect(code).toHaveFocus();
+    userEvent.type(code, '000000');
+    const verify = within(setup).getByRole('button', { name: 'Verify and turn on' });
+    verify.focus();
+    userEvent.click(verify);
+    expect(await within(setup).findByRole('alert')).toBeInTheDocument();
+    expect(within(setup).getByLabelText('6-digit code')).toHaveFocus();
+  });
+
   test('turning off asks for confirmation', async () => {
     useAuth.mockReturnValue({ profile: { ...PROFILE, mfa_enabled: true }, setProfile });
     fetch.mockReturnValueOnce(jsonResponse({ enabled: true, recovery_codes_left: 9 }))

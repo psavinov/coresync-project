@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
-import DialogShell from './common/DialogShell';
+import DialogShell, { useStepFocus } from './common/DialogShell';
 import PasswordStrengthMeter from './common/PasswordStrengthMeter';
 import { forgotPasswordAPICall, resetPasswordAPICall } from '../util/api/user.api';
 
@@ -17,9 +17,8 @@ export function ForgotPasswordForm({ onBack }) {
   const [email, setEmail] = useState('');
   const [state, setState] = useState('idle');   // idle | sending | sent | error
   const [message, setMessage] = useState('');
-  // Shown inside an already-open dialog, so the dialog's own initial focus doesn't reach it.
-  const emailRef = useRef(null);
-  useEffect(() => { emailRef.current?.focus(); }, []);
+  // B-033: the email field on open (dialog / login step), again after an error; the Back button once sent.
+  const stepRef = useStepFocus(state === 'sending' ? null : state);
 
   const submit = (event) => {
     event?.preventDefault();
@@ -32,18 +31,18 @@ export function ForgotPasswordForm({ onBack }) {
 
   if (state === 'sent') {
     return (
-      <div className="text-center">
+      <div className="text-center" ref={stepRef}>
         <Alert variant="success" role="status">{message || t('forgot.sent')}</Alert>
-        {onBack && <Button variant="link" onClick={onBack}>{t('forgot.back')}</Button>}
+        {onBack && <Button variant="link" onClick={onBack} data-autofocus>{t('forgot.back')}</Button>}
       </div>
     );
   }
   return (
-    <form onSubmit={submit} noValidate>
+    <form onSubmit={submit} noValidate ref={stepRef}>
       <p>{t('forgot.intro')}</p>
       {state === 'error' && <Alert variant="danger" role="alert">{message}</Alert>}
       <label htmlFor="forgot-email" className="form-label">{t('forgot.email')}</label>
-      <input id="forgot-email" ref={emailRef} type="email" autoComplete="email" className="form-control my-2" value={email}
+      <input id="forgot-email" data-autofocus type="email" autoComplete="email" className="form-control my-2" value={email}
         onChange={(event) => setEmail(event.target.value)} />
       <div className="d-flex justify-content-between mt-3">
         {onBack && <Button variant="link" onClick={onBack}>{t('forgot.back')}</Button>}
@@ -61,6 +60,7 @@ function ResetPasswordForm({ resetToken, onDone }) {
   const [confirm, setConfirm] = useState('');
   const [state, setState] = useState('idle');
   const [message, setMessage] = useState('');
+  const stepRef = useStepFocus(state === 'saving' ? null : state);   // B-033: password field after an error, OK when done
 
   const submit = (event) => {
     event?.preventDefault();
@@ -74,14 +74,14 @@ function ResetPasswordForm({ resetToken, onDone }) {
 
   if (state === 'done') {
     return (
-      <div className="text-center">
+      <div className="text-center" ref={stepRef}>
         <Alert variant="success" role="status">{t('reset.done')}</Alert>
-        <Button variant="primary" onClick={onDone}>{t('common:action.ok')}</Button>
+        <Button variant="primary" onClick={onDone} data-autofocus>{t('common:action.ok')}</Button>
       </div>
     );
   }
   return (
-    <form onSubmit={submit} noValidate>
+    <form onSubmit={submit} noValidate ref={stepRef}>
       {state === 'error' && <Alert variant="danger" role="alert">{message}</Alert>}
       <label htmlFor="new-password" className="form-label">{t('reset.password')}</label>
       <input id="new-password" type="password" autoComplete="new-password" className="form-control my-2"

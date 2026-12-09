@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import DialogShell from '../../components/common/DialogShell';
 import userEvent from '@testing-library/user-event';
 import { ForgotPasswordForm, PasswordResetLanding } from '../../components/PasswordReset';
 import { jsonResponse } from '../../test-utils';
@@ -55,5 +56,43 @@ describe('PasswordResetLanding (I-05.06)', () => {
     window.history.replaceState(null, '', '/forgot-password');
     render(<PasswordResetLanding />);
     expect(screen.getByRole('button', { name: 'Send link' })).toBeInTheDocument();
+  });
+});
+
+describe('focus in the reset dialogs (B-033)', () => {
+  afterEach(() => window.history.replaceState(null, '', '/'));
+
+  test('forgot password: email on open, again after an error; Back once sent', async () => {
+    fetch.mockReturnValueOnce(jsonResponse({ message: 'Too many requests' }, { ok: false, status: 429 }))
+      .mockReturnValueOnce(jsonResponse({ sent: true, message: 'Sent.' }));
+    render(<DialogShell labelledBy="t"><h2 id="t">Forgot</h2><ForgotPasswordForm onBack={() => {}} /></DialogShell>);
+    const email = screen.getByLabelText('Email');
+    expect(email).toHaveFocus();
+    userEvent.type(email, 'ada@example.com');
+    const send = screen.getByRole('button', { name: 'Send link' });
+    send.focus();
+    userEvent.click(send);
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(screen.getByLabelText('Email')).toHaveFocus();
+    userEvent.click(screen.getByRole('button', { name: 'Send link' }));
+    expect(await screen.findByText('Sent.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Back to log in' })).toHaveFocus();
+  });
+
+  test('reset link: new password on open and after an error, OK when done', async () => {
+    window.history.replaceState(null, '', '/reset-password?token=t');
+    fetch.mockReturnValue(jsonResponse({ reset: true }));
+    render(<PasswordResetLanding />);
+    expect(screen.getByLabelText('New password')).toHaveFocus();
+    userEvent.type(screen.getByLabelText('New password'), 'short');
+    userEvent.click(screen.getByRole('button', { name: 'Save new password' }));
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByLabelText('New password')).toHaveFocus();
+    userEvent.clear(screen.getByLabelText('New password'));
+    userEvent.type(screen.getByLabelText('New password'), 'brand-New-passphrase-7');
+    userEvent.type(screen.getByLabelText('Confirm new password'), 'brand-New-passphrase-7');
+    userEvent.click(screen.getByRole('button', { name: 'Save new password' }));
+    expect(await screen.findByText(/Your password was changed/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'OK' })).toHaveFocus();
   });
 });

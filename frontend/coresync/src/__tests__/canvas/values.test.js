@@ -152,3 +152,15 @@ describe('ValueEditor', () => {
     expect(screen.getByText('Value already exists')).toBeInTheDocument();
   });
 });
+
+describe('ValueEditor focus (B-033)', () => {
+  const props = { setOpen: vi.fn(), currentValues: [], addValue: vi.fn(), updateValue: vi.fn(), setSelectedValue: vi.fn() };
+
+  test('new: the catalogue search; edit: the dialog (the title is read-only)', () => {
+    const { unmount } = render(<ValueEditor {...props} />);
+    expect(document.getElementById('defaultValuesInput')).toHaveFocus();
+    unmount();
+    render(<ValueEditor {...props} selectedValue={VALUE} />);
+    expect(screen.getByRole('dialog')).toHaveFocus();
+  });
+});

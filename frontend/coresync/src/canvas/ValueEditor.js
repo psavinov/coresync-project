@@ -150,7 +150,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
                     <Form.Label htmlFor="defaultValuesInput">{t('value.editor.field')}</Form.Label>
                     <ValueCatalogue
                       inputId="defaultValuesInput"
-                      inputProps={{ ...validation.fieldProps('defaultValuesInput', 'defaulValueHelpBlock'), className: `form-control mb-2 ${validation.invalid('defaultValuesInput') ? 'is-invalid' : ''}` }}
+                      inputProps={{ ...validation.fieldProps('defaultValuesInput', 'defaulValueHelpBlock'), 'data-autofocus': true, className: `form-control mb-2 ${validation.invalid('defaultValuesInput') ? 'is-invalid' : ''}` }}
                       selectedKey={selectedDefaultValue[0]?.template_key}
                       onSelect={(entry) => setSelectedDefaultValue([entry])}
                       ownedKeys={currentValues.map((v) => v.template_key).filter(Boolean)}
@@ -174,6 +174,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
                     value={title}
                     onChange={(event) => setTitle(event.target.value)}
                     readOnly={!!selectedValue}
+                    data-autofocus={selectedValue ? undefined : true}
                   />
                   <FieldError id={validation.errorId('customTitle')}>{validation.messageFor('customTitle')}</FieldError>
                   <FieldHelp id="customTitleHelpBlock">{t('value.editor.custom_help')}</FieldHelp>

@@ -23,6 +23,7 @@ describe('re-authentication for sensitive actions (I-13.06)', () => {
     userEvent.type(screen.getByLabelText('Current password'), 'secret123');
     userEvent.click(screen.getByRole('button', { name: 'Delete forever' }));
     const dialog = await screen.findByRole('dialog', { name: 'Confirm it’s you' });
+    expect(within(dialog).getByLabelText('Current password')).toHaveFocus();   // B-033
     userEvent.type(within(dialog).getByLabelText('Current password'), 'secret123');
     userEvent.click(within(dialog).getByRole('button', { name: 'Confirm' }));
     await waitFor(() => expect(logout).toHaveBeenCalled());

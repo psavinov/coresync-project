@@ -49,6 +49,7 @@ describe('Change password (I-05.07, B-009)', () => {
     const [url, init] = fetch.mock.calls[0];
     expect(url).toBe('http://api.test/api/v1/users/u1/password');
     expect(JSON.parse(init.body)).toEqual({ current_password: 'old-password', new_password: 'brand-New-passphrase-7' });
+    expect(screen.getByRole('dialog', { name: 'Change password' })).toHaveFocus();   // B-033: the fields are gone
     userEvent.click(dialog.getAllByRole('button', { name: 'Close' }).at(-1));   // the footer's Close (after success)
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Change password' })).toBeNull());
   });
@@ -61,11 +62,13 @@ describe('Change password (I-05.07, B-009)', () => {
     userEvent.type(dialog.getByLabelText('Confirm new password'), 'nope');
     userEvent.click(dialog.getByRole('button', { name: 'Change password' }));
     expect(dialog.getByText("The passwords don't match.")).toBeInTheDocument();
+    expect(dialog.getByLabelText('Current password')).toHaveFocus();   // B-033
     fetch.mockReturnValue(jsonResponse({ error: 'Bad Request', message: 'Your current password is incorrect.' }, { ok: false, status: 400 }));
     userEvent.clear(dialog.getByLabelText('Confirm new password'));
     userEvent.type(dialog.getByLabelText('Confirm new password'), 'brand-New-passphrase-7');
     userEvent.click(dialog.getByRole('button', { name: 'Change password' }));
     expect(await dialog.findByText('Your current password is incorrect.')).toBeInTheDocument();
+    expect(dialog.getByLabelText('Current password')).toHaveFocus();   // B-033: not <body> after the request
   });
 
   test('Cancel closes the dialog', () => {
@@ -144,9 +147,11 @@ describe('DeleteAccount (I-05.09)', () => {
     fetch.mockReturnValue(jsonResponse({ code: 'CONFIRMATION_MISMATCH', message: 'x' }, { ok: false, status: 400 }));
     render(<DeleteAccount />);
     userEvent.click(screen.getByRole('button', { name: 'Delete account' }));
+    expect(screen.getByLabelText(/Type your email/)).toHaveFocus();
     userEvent.type(screen.getByLabelText(/Type your email/), 'wrong@example.com');
     userEvent.click(screen.getByRole('button', { name: 'Delete forever' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('That doesn’t match your account email.');
+    expect(screen.getByLabelText(/Type your email/)).toHaveFocus();   // B-033
     expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ confirm_email: 'wrong@example.com' });
     expect(logout).not.toHaveBeenCalled();
     userEvent.click(screen.getByRole('button', { name: 'Cancel' }));

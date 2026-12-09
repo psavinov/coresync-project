@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Alert from 'react-bootstrap/Alert';
 import { useTranslation } from 'react-i18next';
 
@@ -11,9 +11,12 @@ import { useTranslation } from 'react-i18next';
  *   - `validate()` on Save: false when there are problems; it reveals them all, shows the summary
  *     (`<ErrorSummary>`, a live region) and moves focus to the first invalid field.
  * `immediate` problems (e.g. a duplicate title) show while typing.
+ * B-033: a field the dialog focused for you (`data-autofocus`) counts as left only once it was typed in, so clicking
+ * elsewhere right after opening doesn't flag an untouched field.
  */
 export function useFieldErrors(problems) {
   const [touched, setTouched] = useState({});
+  const edited = useRef(new Set());
   const [submitted, setSubmitted] = useState(false);
   const [focusTarget, setFocusTarget] = useState(null);
   // Focus after the error text is rendered, so screen readers read the field with its message.
@@ -31,7 +34,11 @@ export function useFieldErrors(problems) {
     return {
       'aria-invalid': invalid || undefined,
       'aria-describedby': [helpId, invalid ? errorId(field) : null].filter(Boolean).join(' ') || undefined,
-      onBlur: () => setTouched((t) => (t[field] ? t : { ...t, [field]: true })),
+      onInput: () => { edited.current.add(field); },
+      onBlur: (event) => {
+        if (event?.target?.hasAttribute?.('data-autofocus') && !edited.current.has(field)) return;
+        setTouched((t) => (t[field] ? t : { ...t, [field]: true }));
+      },
     };
   };
 

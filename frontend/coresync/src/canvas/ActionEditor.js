@@ -316,7 +316,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                   <Combobox
                     id="summary"
                     className={`form-control ${validation.invalid('summary') ? 'is-invalid' : ''}`}
-                    inputProps={validation.fieldProps('summary', 'summaryHelpBlock')}
+                    inputProps={{ ...validation.fieldProps('summary', 'summaryHelpBlock'), 'data-autofocus': true }}
                     placeholder={t('action.editor.summary_placeholder')}
                     value={summary}
                     onChange={setSummary}

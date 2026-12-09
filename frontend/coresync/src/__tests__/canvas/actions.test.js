@@ -246,3 +246,13 @@ describe('ActionEditor', () => {
     expect(screen.getByLabelText('Repeat')).toHaveValue('monthly');
   });
 });
+
+describe('ActionEditor focus (B-033)', () => {
+  test('new and edit: the summary field', () => {
+    const { unmount } = renderEditor();
+    expect(document.getElementById('summary')).toHaveFocus();
+    unmount();
+    renderEditor({ action: ACTION });
+    expect(document.getElementById('summary')).toHaveFocus();
+  });
+});

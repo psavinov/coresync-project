@@ -113,3 +113,34 @@ describe('GoalEditor', () => {
     expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled();
   });
 });
+
+describe('GoalEditor focus (B-033)', () => {
+  const props = () => ({
+    value: VALUE, selectedGoal: null, setOpen: vi.fn(), currentGoals: [], addGoal: vi.fn(),
+    setSelectedGoal: vi.fn(), updateGoal: vi.fn(), parentGoalId: undefined,
+  });
+
+  test('new and edit: the title field', () => {
+    const { unmount } = render(<GoalEditor {...props()} />);
+    expect(screen.getByPlaceholderText('Describe your goal…')).toHaveFocus();
+    unmount();
+    render(<GoalEditor {...props()} selectedGoal={GOAL} />);
+    expect(screen.getByPlaceholderText('Describe your goal…')).toHaveFocus();
+  });
+
+  test('leaving the auto-focused title untouched flags nothing; after typing it does', () => {
+    render(<GoalEditor {...props()} />);
+    const title = screen.getByPlaceholderText('Describe your goal…');
+    fireEvent.blur(title);
+    expect(screen.queryByText('Describe your goal.')).toBeNull();
+    userEvent.type(title, 'x');
+    userEvent.clear(title);
+    fireEvent.blur(title);
+    expect(screen.getByText('Describe your goal.')).toBeInTheDocument();
+  });
+
+  test('opened on Targets: the first target (the title\'s pane is hidden)', () => {
+    render(<GoalEditor {...props()} selectedGoal={GOAL} initialSection="measurements" />);
+    expect(document.getElementById('min')).toHaveFocus();
+  });
+});

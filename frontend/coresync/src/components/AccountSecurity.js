@@ -46,7 +46,8 @@ export function ChangePasswordDialog({ onClose }) {
 
   // Portal: outside the Settings tab area, which scrolls (and would clip it); `cs-dialog` shows it over Settings.
   return createPortal(
-    <DialogShell className="cs-dialog" onClose={close} labelledBy="change-password-title">
+    // B-033: after an error the first field again; once done, the dialog (the fields are gone).
+    <DialogShell className="cs-dialog" onClose={close} labelledBy="change-password-title" focusKey={saving ? null : state.status}>
       <Modal.Dialog centered={true} fullscreen="sm-down">
         <form onSubmit={submit} noValidate>
           <Modal.Header closeButton closeLabel={t('common:action.close')} onHide={close}>
@@ -227,7 +228,8 @@ export function DeleteAccount() {
       </div>
       <Button size="sm" variant="outline-danger" className="flex-shrink-0" onClick={() => setOpen(true)}>{t('security.delete_account')}</Button>
       {open && createPortal(
-        <DialogShell className="cs-dialog" onClose={close} labelledBy="delete-account-dialog-title">
+        <DialogShell className="cs-dialog" onClose={close} labelledBy="delete-account-dialog-title"
+          focusKey={state.status === 'deleting' ? null : state.status}>
           <Modal.Dialog centered={true} fullscreen="sm-down">
             <form onSubmit={submit} noValidate>
               <Modal.Header closeButton closeLabel={t('common:action.close')} onHide={close}>

@@ -39,10 +39,10 @@ export function QrCode({ value, label }) {
   );
 }
 
-function Dialog({ titleId, title, onClose, children, footer }) {
+function Dialog({ titleId, title, onClose, children, footer, focusKey }) {
   const { t } = useTranslation('common');
   return createPortal(
-    <DialogShell className="cs-dialog" onClose={onClose} labelledBy={titleId}>
+    <DialogShell className="cs-dialog" onClose={onClose} labelledBy={titleId} focusKey={focusKey}>
       <Modal.Dialog centered fullscreen="sm-down">
         <Modal.Header closeButton={Boolean(onClose)} closeLabel={t('action.close')} onHide={onClose}>
           <Modal.Title as="h2" id={titleId} className="h4">{title}</Modal.Title>
@@ -153,6 +153,7 @@ export default function TwoStepVerification() {
 
       {setup && (
         <Dialog titleId="mfa-setup-title" title={t('mfa.setup_title')} onClose={busy ? undefined : () => setSetup(null)}
+          focusKey={busy ? null : state.status}
           footer={(
             <>
               <Button variant="secondary" onClick={() => setSetup(null)} disabled={busy}>{t('common:action.cancel')}</Button>
