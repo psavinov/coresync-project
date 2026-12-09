@@ -26,6 +26,8 @@ import time
 
 from flask import Flask
 
+from util.time_util import utcnow
+
 VALUE_KEYS = [f"v{i:03d}" for i in range(120)]
 CATEGORIES = ["health", "family", "career", "finance", "growth", "fun", "community", "spirit"]
 COUNTRIES = ["ES", "RU", "US", "GB", "MX", "AR", "DE", "FR", "UA", "KZ", "CO", "PL"]
@@ -40,7 +42,7 @@ def _weights(n, s=1.1):
 
 def generate(db, users, seed=7, now=None, batch=5000):
     """Insert `users` synthetic users with profiles, values and goals. Returns the number inserted."""
-    now = now or dt.datetime.utcnow()
+    now = now or utcnow()
     rng = random.Random(seed)
     popularity = _weights(len(VALUE_KEYS))
     db.value_templates.insert_many([{"_id": k, "category": CATEGORIES[i % len(CATEGORIES)], "active": True,
@@ -117,7 +119,7 @@ def run(db, now=None, limit=None, workers=1, uri=None, secret="load-test"):
     the chunks run in that many processes (needs `uri`). Returns a stats dict; `seconds` is wall time."""
     from jobs.matching import CHUNK
     from social import matching
-    now = now or dt.datetime.utcnow()
+    now = now or utcnow()
     ids = matching.active_user_ids(db, now)[:limit]
     chunks = [ids[i:i + CHUNK] for i in range(0, len(ids), CHUNK)]
     timings, sizes = [], []

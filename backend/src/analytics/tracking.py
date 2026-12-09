@@ -31,6 +31,7 @@ import uuid
 from flask import current_app, g, has_app_context, has_request_context
 
 from analytics.events import EventSchemaError, validate_event
+from util.time_util import utcnow
 
 log = logging.getLogger(__name__)
 
@@ -43,10 +44,6 @@ EPOCH = datetime.datetime(2026, 1, 1)
 
 _salt_cache = {}
 _salt_lock = threading.Lock()
-
-
-def _now():
-    return datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 
 
 def _rotation_days(config):
@@ -65,7 +62,7 @@ def salt_period(at, rotation_days):
 
 def current_salt(db, at=None, rotation_days=DEFAULT_ROTATION_DAYS):
     """(salt id, secret) for the period containing `at`, created on first use (race-safe upsert)."""
-    period_id, start, end = salt_period(at or _now(), rotation_days)
+    period_id, start, end = salt_period(at or utcnow(), rotation_days)
     key = (id(db), period_id)
     cached = _salt_cache.get(key)
     if cached and cached[0] is db:     # identity check: id() of a dropped db can be reused
@@ -99,7 +96,7 @@ def build_event(name, props=None, user_id=None, anonymous_id=None, locale=None, 
     from db.connection import get_db
     clean = validate_event(name, props, source=None)
     db = db if db is not None else get_db()
-    ts = at or _now()
+    ts = at or utcnow()
     salt_id = None
     if user_id is not None and not has_analytics_consent(user_id, db):
         user_id = None

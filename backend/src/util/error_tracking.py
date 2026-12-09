@@ -24,6 +24,7 @@ import traceback
 from flask import current_app, g, has_app_context, has_request_context, request
 
 from util.logging_setup import redact, user_hash
+from util.time_util import utcnow
 
 log = logging.getLogger(__name__)
 
@@ -50,10 +51,6 @@ _JS_FRAME = re.compile(r"^\s*(?:at\s+(?:(?P<fn>.+?)\s+\()?|(?P<fn2>[^@]*)@)?(?P<
 # SF-009: _JS_FRAME backtracks cubically over long whitespace runs (a 3,000-space line took 14 s); one space per run
 # keeps every frame's url/line/column the same and makes the match linear.
 _WHITESPACE_RUN = re.compile(r"\s+")
-
-
-def _now():
-    return datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 
 
 def normalize_message(message):
@@ -201,7 +198,7 @@ def capture_client_error(payload, user=None):
 def record_event(event, fp, db=None):
     from db.connection import get_db
     db = db if db is not None else get_db()
-    now = _now()
+    now = utcnow()
     message = redact(str(event.get("message") or ""))[:MAX_MESSAGE]
     stack = redact(str(event.get("stack") or ""))[-MAX_STACK:]
     last = {k: event.get(k) for k in ("route", "method", "release", "user", "user_agent", "job") if event.get(k)}

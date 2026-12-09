@@ -25,6 +25,7 @@ from decorator.token_required import token_required
 from email_delivery.outbox import send_email_later
 from util.http import error, json_body
 from util.rate_limit import rate_limit
+from util.time_util import utcnow
 from util.users import find_user_by_email, normalize_email
 
 bp = Blueprint("email_change", __name__)
@@ -43,7 +44,7 @@ def request_email_change(user, new_email):
     old_email = user["email"]
     db.users.update_one({"_id": user["_id"]}, {"$set": {
         "pending_email": new_email,
-        "pending_email_requested_at": datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None),
+        "pending_email_requested_at": utcnow(),
     }})
     confirm = create_token(user["_id"], "change_email", data={"email": new_email, "old": normalize_email(old_email)})
     cancel = create_token(user["_id"], "cancel_email_change", data={"email": new_email})

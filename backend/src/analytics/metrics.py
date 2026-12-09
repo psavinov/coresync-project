@@ -36,6 +36,7 @@ Definitions (rolling windows end on the day, inclusive):
 import datetime
 
 from analytics.tracking import EVENTS_COLLECTION, SALTS_COLLECTION, actor_for
+from util.time_util import utcnow
 
 COLLECTION = "metrics_daily"
 BACKFILL_DAYS = 32          # cohort day X's D30 is final once day X + 30 is over
@@ -220,7 +221,7 @@ def compute_day(index, day, now):
 
 def aggregate(db, first, last, now=None):
     """Recompute and upsert metrics for days first … last (dates, inclusive). Returns the number of days written."""
-    now = now or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+    now = now or utcnow()
     index = _Index(load_events(db, _start(first) - 30 * DAY, _start(last) + 32 * DAY), actor_links(db))
     day, written = first, 0
     while day <= last:
@@ -234,11 +235,11 @@ def aggregate(db, first, last, now=None):
 
 def aggregate_recent(db, now=None, days=BACKFILL_DAYS):
     """Nightly: yesterday and the `days` − 1 days before it."""
-    now = now or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+    now = now or utcnow()
     yesterday = now.date() - DAY
     return aggregate(db, yesterday - (days - 1) * DAY, yesterday, now)
 
 
 def aggregate_today(db, now=None):
-    now = now or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+    now = now or utcnow()
     return aggregate(db, now.date(), now.date(), now)

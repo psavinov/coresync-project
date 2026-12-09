@@ -14,12 +14,9 @@ from zoneinfo import ZoneInfo
 
 from pymongo import ReturnDocument
 
+from util.time_util import UTC, utcnow
+
 SCHEDULES = "schedules"
-UTC = datetime.timezone.utc
-
-
-def utcnow():
-    return datetime.datetime.now(UTC).replace(tzinfo=None)
 
 
 def _to_utc_naive(local_dt):

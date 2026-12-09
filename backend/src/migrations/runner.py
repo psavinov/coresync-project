@@ -11,6 +11,8 @@ from dataclasses import dataclass
 
 from pymongo.errors import DuplicateKeyError
 
+from util.time_util import utcnow
+
 log = logging.getLogger(__name__)
 
 VERSIONS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "versions")
@@ -73,7 +75,7 @@ class MigrationLock:
         self.db = db
         self.ttl = datetime.timedelta(seconds=ttl_seconds)
         self.owner = f"{socket.gethostname()}:{os.getpid()}:{uuid.uuid4().hex[:6]}"
-        self._now = clock or (lambda: datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None))
+        self._now = clock or utcnow
 
     def acquire(self):
         now = self._now()
@@ -118,7 +120,7 @@ class MigrationRunner:
                 migration.up(self.db)
                 self.db[APPLIED].insert_one({
                     "_id": migration.version,
-                    "applied_at": datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None),
+                    "applied_at": utcnow(),
                     "duration_ms": int((time.monotonic() - started) * 1000),
                 })
                 applied.append(migration.version)

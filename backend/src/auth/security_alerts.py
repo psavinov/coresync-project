@@ -14,13 +14,10 @@ from flask import has_request_context, request
 from auth.verification import app_link
 from db.connection import get_db
 from email_delivery.outbox import send_email_later
+from util.time_util import utcnow
 
 DEVICES = "login_devices"
 REMEMBER = datetime.timedelta(days=180)
-
-
-def _now():
-    return datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 
 
 def device_label(user_agent):
@@ -37,7 +34,7 @@ def remember_device(user_id, user_agent=None):
     """Record the device; returns True if it was not known before."""
     ua = request.headers.get("User-Agent", "") if user_agent is None else user_agent
     key = f"{user_id}:{hashlib.sha256(ua.encode()).hexdigest()[:32]}"
-    now = _now()
+    now = utcnow()
     result = get_db()[DEVICES].update_one(
         {"_id": key},
         {"$set": {"user_id": user_id, "last_seen": now, "expires_at": now + REMEMBER},
@@ -53,7 +50,7 @@ def on_login(user_doc):
     if remember_device(user_doc["_id"], ua) and had_devices:
         send_email_later("new_login", user_doc["email"], user_doc.get("language") or "en", {
             "name": user_doc.get("name") or "",
-            "time": _now().strftime("%d %b %Y, %H:%M UTC"),
+            "time": utcnow().strftime("%d %b %Y, %H:%M UTC"),
             "device": device_label(ua),
             "sessions_link": app_link("/settings/security"),
         }, category="security")
@@ -90,7 +87,7 @@ def factor_changed(user_id, kind):
         send_email_later("security_factor_changed", user["email"], lang, {
             "name": user.get("name") or "",
             "change": FACTOR_CHANGES[kind][lang],
-            "time": _now().strftime("%d %b %Y, %H:%M UTC"),
+            "time": utcnow().strftime("%d %b %Y, %H:%M UTC"),
             "device": device_label(ua),
             "link": app_link("/settings/security"),
         }, category="security")

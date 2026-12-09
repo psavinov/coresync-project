@@ -16,6 +16,8 @@ import hashlib
 import re
 from urllib.parse import urlsplit
 
+from util.time_util import utcnow
+
 COLLECTION = "csp_reports"
 RETENTION = datetime.timedelta(days=30)
 MAX_REPORTS_PER_REQUEST = 20
@@ -40,10 +42,6 @@ _LEGACY_FIELDS = {
     "referrer": "referrer",
     "script-sample": "sample",
 }
-
-
-def _now():
-    return datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 
 
 def clean_url(value):
@@ -110,7 +108,7 @@ def fingerprint(violation):
 
 
 def record(db, violation, user_agent=None):
-    now = _now()
+    now = utcnow()
     fp = fingerprint(violation)
     last = {k: violation[k] for k in ("line", "column", "disposition", "sample")}
     if user_agent:

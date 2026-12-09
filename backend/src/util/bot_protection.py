@@ -25,6 +25,7 @@ from flask import current_app
 from pymongo.errors import DuplicateKeyError
 
 from db.connection import get_db
+from util.time_util import utcnow
 
 log = logging.getLogger(__name__)
 
@@ -91,7 +92,7 @@ def verify_human(body):
     try:
         get_db()[USED].insert_one({
             "_id": data["signature"],
-            "expires_at": datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+            "expires_at": utcnow()
             + datetime.timedelta(seconds=CHALLENGE_TTL_SECONDS),
         })
     except DuplicateKeyError:

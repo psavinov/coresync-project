@@ -11,6 +11,7 @@ from analytics.events import EventSchemaError
 from conftest import APP
 from db.indexes import ANALYTICS_INDEXES
 from jobs import runtime as broker_module
+from util.time_util import utcnow
 
 USER_ID = "5f2b9c1e-7a1d-4c3b-9e8f-1234567890ab"
 GOAL = {"goal_id": "g-1", "value_id": "v-1", "has_deadline": True, "from_template": False, "is_sub_goal": False}
@@ -53,7 +54,7 @@ def test_same_user_same_actor_within_a_period(app, db):
 
 
 def test_salt_rotates_by_period_and_expires_after_overlap(db):
-    day = tracking._now()   # salts of past periods are already past their TTL
+    day = utcnow()   # salts of past periods are already past their TTL
     later = day + datetime.timedelta(days=90)
     salt_a = tracking.current_salt(db, day, 90)
     salt_b = tracking.current_salt(db, later, 90)

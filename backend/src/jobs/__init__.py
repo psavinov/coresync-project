@@ -12,7 +12,6 @@
 Run locally:  cd backend/src && dramatiq jobs.registry   (needs REDIS_URL)
               python -m jobs.scheduler
 """
-import datetime
 import functools
 import logging
 import uuid
@@ -20,6 +19,7 @@ import uuid
 import dramatiq
 
 from jobs.runtime import broker  # noqa: F401  (must be configured before actors are defined)
+from util.time_util import utcnow
 
 log = logging.getLogger("jobs")
 
@@ -46,7 +46,7 @@ def job(*, queue="default", max_retries=5, time_limit_seconds=300, min_backoff_m
                 _db()[JOB_RUNS].update_one(
                     {"_id": run_id},
                     {"$set": {"status": "done",
-                              "finished_at": datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)}},
+                              "finished_at": utcnow()}},
                     upsert=True)
             return result
 

@@ -11,6 +11,7 @@ import hashlib
 import secrets
 
 from db.connection import get_db
+from util.time_util import utcnow
 
 COLLECTION = "email_tokens"
 TTL = {
@@ -19,10 +20,6 @@ TTL = {
     "cancel_email_change": datetime.timedelta(hours=24),   # B-018: link in the notice to the current address
     "reset_password": datetime.timedelta(hours=1),
 }
-
-
-def _now():
-    return datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 
 
 def _hash(raw):
@@ -36,7 +33,7 @@ def create_token(user_id, purpose, data=None, db=None):
     db = db if db is not None else get_db()
     db[COLLECTION].delete_many({"user_id": user_id, "purpose": purpose})
     raw = secrets.token_urlsafe(32)
-    now = _now()
+    now = utcnow()
     db[COLLECTION].insert_one({
         "_id": _hash(raw), "user_id": user_id, "purpose": purpose, "data": data or {},
         "created_at": now, "expires_at": now + TTL[purpose],
@@ -50,7 +47,7 @@ def consume_token(raw, purpose, db=None):
         return None
     db = db if db is not None else get_db()
     return db[COLLECTION].find_one_and_delete(
-        {"_id": _hash(raw), "purpose": purpose, "expires_at": {"$gt": _now()}})
+        {"_id": _hash(raw), "purpose": purpose, "expires_at": {"$gt": utcnow()}})
 
 
 def peek_token(raw, purpose, db=None):
@@ -58,7 +55,7 @@ def peek_token(raw, purpose, db=None):
     if not isinstance(raw, str) or not 20 <= len(raw) <= 100:
         return None
     db = db if db is not None else get_db()
-    return db[COLLECTION].find_one({"_id": _hash(raw), "purpose": purpose, "expires_at": {"$gt": _now()}})
+    return db[COLLECTION].find_one({"_id": _hash(raw), "purpose": purpose, "expires_at": {"$gt": utcnow()}})
 
 
 def revoke_tokens(user_id, purpose=None, db=None):
