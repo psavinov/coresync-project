@@ -66,11 +66,11 @@ for (const theme of ['light', 'dark']) {
     await page.goto('/settings');
     const settings = page.getByRole('dialog');
     await expect(settings).toBeVisible();
-    for (const tab of ['General', 'Social', 'Privacy', 'Security']) {
+    for (const tab of ['Profile', 'Social & privacy', 'Account', 'Language', 'Appearance']) {   // I-05.16 tabs
       await settings.getByRole('tab', { name: tab }).click();
       await expect(settings.getByRole('tab', { name: tab })).toHaveAttribute('aria-selected', 'true');
       await expect(settings.locator('[aria-busy="true"]')).toHaveCount(0);
-      await expectNoA11yViolations(page, testInfo, `${theme}-settings-${tab.toLowerCase()}`);
+      await expectNoA11yViolations(page, testInfo, `${theme}-settings-${tab.toLowerCase().replace(/\W+/g, '-')}`);
     }
   });
 }

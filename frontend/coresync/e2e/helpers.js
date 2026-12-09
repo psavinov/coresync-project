@@ -117,6 +117,20 @@ export async function logIn(page, user) {
   await dialog.getByRole('button', { name: 'Log in' }).click();
   // Logging in stays on the landing page; the header shows the profile menu instead of "Log in".
   await expect(page.getByRole('banner').getByRole('button', { name: user.name })).toBeVisible();
+  await answerCookieNotice(page);
+}
+
+/**
+ * Answer the cookie notice ("Reject all", the first action) as a visitor would, so the non-modal banner doesn't sit
+ * over the page under test (B-038). Found by its structure, so it works in every locale; tests of the notice itself
+ * (cookie-banner.spec.js, the anonymous a11y pages) don't call it.
+ */
+export async function answerCookieNotice(page) {
+  const notice = page.locator('section[aria-labelledby="cookie-title"]');
+  if (await notice.isVisible()) {
+    await notice.getByRole('button').first().click();
+    await expect(notice).toBeHidden();
+  }
 }
 
 /** Log in and open the app (Today). */

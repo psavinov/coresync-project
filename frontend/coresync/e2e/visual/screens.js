@@ -1,6 +1,6 @@
 // Shared by the layout and visual specs: a seeded user and the screens to visit, in a given language.
 import { expect } from '@playwright/test';
-import { api, createUser, firstLink, seedValueGoalAction, waitForEmail } from '../helpers.js';
+import { answerCookieNotice, api, createUser, firstLink, seedValueGoalAction, waitForEmail } from '../helpers.js';
 
 export const LANG_KEY = 'coresync.lang';
 
@@ -24,6 +24,7 @@ export async function logInAnyWidth(page, user) {
   await dialog.getByLabel('Password', { exact: true }).fill(user.password);
   await dialog.getByRole('button', { name: 'Log in' }).click();
   await expect(dialog).toBeHidden();
+  await answerCookieNotice(page);
 }
 
 /** A user with one value, goal and done check-in, logged in, with the UI in `lang` (and the account `theme`). */
