@@ -1,5 +1,5 @@
 Subject: Confirma tu nueva dirección de correo
-Hola, {{ name }}:
+Hola:
 
 Pediste cambiar tu correo de CoreSync a {{ new_email }}.
 

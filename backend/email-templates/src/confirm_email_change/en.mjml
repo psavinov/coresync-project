@@ -7,7 +7,7 @@
     <mj-include path="../_partials/header.mjml" />
     <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
       <mj-column>
-        <mj-text>Hi {{ name }},</mj-text>
+        <mj-text>Hello,</mj-text>
         <mj-text>You asked to change your CoreSync email to {{ new_email }}.</mj-text>
         <mj-text>Confirm it's yours to finish the change.</mj-text>
         <mj-button href="{{ link }}">Confirm new email</mj-button>

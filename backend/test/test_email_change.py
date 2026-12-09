@@ -147,3 +147,52 @@ def test_signed_in_session_survives_and_sees_the_new_address(client, db, verifie
     client.post("/auth/email-change/confirm", json={"token": link_token(outbox, "new@example.com", "confirm-email")})
     resp = client.patch("/users/u1", headers=auth("u1"), json={"name": "Ada"})
     assert body(resp)["email"] == "new@example.com" and body(resp)["pending_email"] is None
+
+
+# ------------------------------------------------- SF-008 / SF-014: enumeration oracle and mail caps
+
+@pytest.fixture
+def limits_on(app, monkeypatch):
+    monkeypatch.setitem(app.config, "RATELIMIT_ENABLED", True)
+
+
+def test_stale_login_learns_nothing_about_taken_addresses(client, db, verified, outbox):
+    """SF-008: re-auth comes before the lookup, so taken and free addresses answer the same."""
+    insert_user(db, user_id="u2", email="other@example.com")
+    stale = auth("u1", auth_time=int(__import__("time").time()) - 3600)
+    taken = client.patch("/users/u1", headers=stale, json={"email": "other@example.com"})
+    free = client.patch("/users/u1", headers=stale, json={"email": "nobody-here@example.org"})
+    assert taken.status_code == free.status_code == 401
+    assert body(taken)["code"] == body(free)["code"] == "REAUTH_REQUIRED"
+    assert outbox == []
+
+
+def test_email_change_requests_are_capped_per_account(client, db, verified, headers, outbox, limits_on):
+    """SF-008/SF-014: every attempt counts, taken addresses included; past the cap no lookup and no mail."""
+    insert_user(db, user_id="u2", email="other@example.com")
+    assert body(request_change(client, headers, "other@example.com"))["code"] == "EMAIL_TAKEN"
+    assert request_change(client, headers, "a@example.com").status_code == 200
+    assert request_change(client, headers, "b@example.com").status_code == 200
+    sent = len(outbox)
+    over = request_change(client, headers, "c@example.com")
+    assert over.status_code == 429 and body(over)["code"] == "RATE_LIMITED"
+    assert request_change(client, headers, "other@example.com").status_code == 429   # no oracle past the cap
+    assert len(outbox) == sent and db.users.find_one({"_id": "u1"})["pending_email"] == "b@example.com"
+    # Saving the profile with the current address isn't an email change and isn't limited.
+    assert client.patch("/users/u1", headers=headers, json={"name": "Ada L"}).status_code == 200
+
+
+def test_reset_mails_capped_per_account_whatever_the_ip(client, db, verified, outbox, limits_on):
+    """SF-014: the per-IP limit alone let many IPs flood one account; the answer never changes."""
+    answers = [client.post("/auth/forgot", json={"email": "user@example.com"},
+                           environ_base={"REMOTE_ADDR": f"203.0.113.{i}"}) for i in range(6)]
+    assert {a.status_code for a in answers} == {200} and len({a.data for a in answers}) == 1
+    assert len(mails_to(outbox, "user@example.com")) == 3
+
+
+def test_confirmation_to_the_new_address_carries_no_account_name(client, db, verified, headers, outbox):
+    """SF-014: the unconfirmed address doesn't get the account's free-text name."""
+    db.users.update_one({"_id": "u1"}, {"$set": {"name": "Your account is locked. Call now"}})
+    request_change(client, headers)
+    mail = mails_to(outbox, "new@example.com")[0]
+    assert "locked" not in text_of(mail) and "locked" not in mail.get_body(("html",)).get_content()

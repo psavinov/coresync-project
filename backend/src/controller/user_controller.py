@@ -27,7 +27,7 @@ from auth.verification import send_verification_email
 from auth.security_alerts import remember_device
 from auth.auth_controller import onboarding_json, user_json_with_flags
 from auth.consents import record_consent, record_signup_consents
-from util.rate_limit import rate_limit
+from util.rate_limit import hit as rate_limit_hit, rate_limit, too_many_requests
 from util.bot_protection import FAILURE_MESSAGE, check_human
 from util.users import find_user_by_email, normalize_email
 from flask import current_app
@@ -43,6 +43,8 @@ SIGNUP_FIELDS = ("name", "email", "password", "date_of_birth",
 # location (I-05.19: `profiles.city_id` from the city picker). Old clients may still send them: ignored.
 RETIRED_FIELDS = ("gender", "age_range", "location")
 EMAIL_TAKEN = "User with this email already exists, please login instead."
+# SF-008/SF-014: email-change requests per account (each one mails the new and the current address).
+EMAIL_CHANGE_LIMIT, EMAIL_CHANGE_WINDOW = 3, 3600
 DISPOSABLE_EMAIL = "Please use a permanent email address; throwaway addresses can't receive account emails."   # I-13.09
 DOB = TypeAdapter(datetime)
 AGE_RESTRICTED = ("Thanks for your interest! CoreSync is for people aged 16 and over, "
@@ -132,14 +134,21 @@ def update_user(user_id):
         current = get_db().users.find_one({"_id": user_id}) or {}
         # B-018: a new address doesn't switch here; it's confirmed by a link, and the current address is told.
         if email != normalize_email(current.get("email")):
+            # I-13.06: a stolen session can't move the account to another address. SF-008: re-auth comes before
+            # any lookup, so a stale session learns nothing about which addresses have accounts.
+            problem = recent_auth_error()
+            if problem:
+                return problem
+            # SF-008/SF-014: every attempt counts (taken, disposable or sent), per account whatever the IP: caps
+            # both the EMAIL_TAKEN oracle and confirmation mails to arbitrary addresses.
+            retry_after = rate_limit_hit(("email_change", user_id), EMAIL_CHANGE_LIMIT, EMAIL_CHANGE_WINDOW)
+            if retry_after:
+                return too_many_requests(retry_after)
             if is_disposable(email):
                 return error(400, DISPOSABLE_EMAIL, code="DISPOSABLE_EMAIL", fields={"email": DISPOSABLE_EMAIL})
             existing = find_user_by_email(email)
             if existing and existing["_id"] != user_id:
                 return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")
-            problem = recent_auth_error()   # I-13.06: a stolen session can't move the account to another address
-            if problem:
-                return problem
             new_email = email
 
     updated_user = get_db().users.find_one_and_update(

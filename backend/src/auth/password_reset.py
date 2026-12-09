@@ -11,13 +11,16 @@ from decorator.returns_json import returns_json
 from email_delivery.outbox import send_email_later
 from util.http import error, json_body
 from util.passwords import hash_password, password_problem, problem_code
-from util.rate_limit import rate_limit
+from util.rate_limit import hit as rate_limit_hit, rate_limit
 from util.time_util import format_email_date, utcnow
 from util.users import find_user_by_email, normalize_email
 
 bp = Blueprint("password_reset", __name__)
 
 # Same answer whether or not the address has an account (no user enumeration).
+# SF-014: reset emails per account per hour, whatever the client IP.
+RESET_MAILS_LIMIT, RESET_MAILS_WINDOW = 3, 3600
+
 SENT = json.dumps({"sent": True, "message": "If an account exists for this email, we sent a link to reset the password."})
 
 
@@ -50,7 +53,8 @@ def set_password(user, new_password, keep_session_id=None):
 def forgot_password():
     email = normalize_email(json_body().get("email"))
     user = find_user_by_email(email) if email else None
-    if user is not None:
+    # SF-014: per account, whatever the client IP; past the cap the mail is dropped and the answer stays the same.
+    if user is not None and not rate_limit_hit(("forgot_account", user["_id"]), RESET_MAILS_LIMIT, RESET_MAILS_WINDOW):
         raw = create_token(user["_id"], "reset_password")
         send_email_later("reset_password", user["email"], user.get("language") or "en",
                          {"name": user.get("name") or "", "link": app_link(f"/reset-password?token={raw}")},

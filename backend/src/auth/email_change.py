@@ -49,8 +49,9 @@ def request_email_change(user, new_email):
     cancel = create_token(user["_id"], "cancel_email_change", data={"email": new_email})
     lang = user.get("language") or "en"
     name = user.get("name") or ""
+    # SF-014: the new address isn't confirmed yet, so its mail carries no free text from the account (name).
     send_email_later("confirm_email_change", new_email, lang,
-                     {"name": name, "new_email": new_email, "link": app_link(f"/confirm-email?token={confirm}")},
+                     {"new_email": new_email, "link": app_link(f"/confirm-email?token={confirm}")},
                      category="security")
     send_email_later("email_change_requested", old_email, lang,
                      {"name": name, "new_email": new_email, "old_email": old_email, "time": _now_text(lang),
