@@ -13,7 +13,7 @@ Kinds:
 | `privacy`         | privacy policy acknowledged                        | no |
 | `marketing`       | product news emails (mirrors `users.subscribed_to_news`) | yes |
 | `matching_values` | GDPR Art. 9: use my values/goals to find similar people | yes: also turns `discoverable` off and purges match candidates |
-| `analytics`       | identified product analytics (plan 14, I-14.05)    | yes |
+| `analytics`       | identified product analytics (plan 14, I-14.05)    | yes: also unlinks past events (actor removed, SF-037) |
 | `ai_suggestions`  | AI drafts from my goals and progress (plan 16, I-16.05; in-house engine) | yes: also drops cached AI drafts |
 
 The version recorded is always the server's current version for the kind
@@ -139,6 +139,17 @@ def drop_ai_drafts(db, user_id):
     from ai import cache
     cache.drop_user(db, user_id)
     db.reports.update_many({"user_id": user_id, "ai_summary": {"$exists": True}}, {"$unset": {"ai_summary": ""}})
+
+
+@on_withdraw("analytics")
+def unlink_analytics_events(db, user_id):
+    """Withdrawing analytics consent (SF-037) unlinks the events recorded under it: their pseudonymous actor (an HMAC
+    of the user id per salt) is removed, so they stay only as anonymous counts. Already built daily aggregates
+    (`metrics_daily`) hold no actors and are unchanged; new events carry no actor anyway (I-14.05)."""
+    from analytics.tracking import EVENTS_COLLECTION, SALTS_COLLECTION, actor_for
+    actors = [actor_for(user_id, salt["secret"]) for salt in db[SALTS_COLLECTION].find({}, {"secret": 1})]
+    if actors:
+        db[EVENTS_COLLECTION].update_many({"actor": {"$in": actors}}, {"$set": {"actor": None}})
 
 
 @on_withdraw("matching_values")

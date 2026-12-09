@@ -12,7 +12,7 @@ CoreSync («nosotros») es el responsable del tratamiento de tus datos personale
 - **Lo que escribes en la app:** valores, objetivos, acciones, registros, notas, revisiones y los informes que se generan a partir de ellos. Esto puede decir mucho de ti, por ejemplo sobre tu salud, tus creencias o tu familia. Consulta «Información sensible» más abajo.
 - **Comunidad (solo si te unes):** nombre visible, alias, biografía, pronombres, etapa de vida, idiomas, país y ciudad, qué buscas, invitaciones, contactos, mensajes de chat, bloqueos y denuncias.
 - **Seguridad:** sesiones, los dispositivos desde los que inicias sesión (una huella del tipo de navegador, no del dispositivo), la configuración de la verificación en dos pasos y de las llaves de acceso, y registros de eventos de seguridad.
-- **Uso:** qué funciones se usan. Sin tu permiso estos eventos son anónimos y solo se cuentan en conjunto. Con tu permiso («Ajustes › Comunidad y privacidad») se vinculan a un seudónimo aleatorio que cambia periódicamente, nunca a tu nombre, tu email ni tus textos.
+- **Uso:** qué funciones se usan. Sin tu permiso estos eventos son anónimos y solo se cuentan en conjunto. Con tu permiso («Ajustes › Comunidad y privacidad») se vinculan a un seudónimo aleatorio que cambia periódicamente, nunca a tu nombre, tu email ni tus textos. Si lo desactivas, los eventos ya registrados se desvinculan del seudónimo y se conservan solo como recuentos anónimos.
 - **Soporte y emails:** los mensajes que envías a soporte y si nuestros emails se entregaron, rebotaron o se marcaron como spam.
 - **Datos técnicos:** dirección IP, tipo de navegador y páginas solicitadas en los registros del servidor, e informes de errores de la app (sin tu nombre ni tu email).
 

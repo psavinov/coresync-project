@@ -12,7 +12,7 @@ CoreSync ("we") is the controller of your personal data. Address: Example Street
 - **What you write in the app:** values, goals, actions, check-ins, notes, reviews and the reports built from them. This can say a lot about you, for example about your health, beliefs or family. See "Sensitive information" below.
 - **Community (only if you join):** display name, handle, bio, pronouns, life stage, languages, country and city, what you're looking for, invites, contacts, chat messages, blocks and reports.
 - **Security:** sessions, the devices you sign in from (a fingerprint of the browser type, not the device itself), two-step verification and passkey settings, and records of security events.
-- **Usage:** which features are used. Without your permission these events are anonymous and only counted together. With your permission (Settings › Social & privacy) they are linked to a random, regularly changing pseudonym, never to your name, email or texts.
+- **Usage:** which features are used. Without your permission these events are anonymous and only counted together. With your permission (Settings › Social & privacy) they are linked to a random, regularly changing pseudonym, never to your name, email or texts. If you turn it off, the events already recorded are unlinked from the pseudonym and kept only as anonymous counts.
 - **Support and email:** messages you send to support, and whether our emails were delivered, bounced or marked as spam.
 - **Technical data:** IP address, browser type and requested pages in our server logs, and error reports from the app (without your name or email).
 

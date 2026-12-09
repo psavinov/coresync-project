@@ -70,6 +70,27 @@ def test_withdrawing_matching_consent_hides_and_purges(client, db, headers, prof
     assert social["discoverable"] is False      # granting consent never makes anyone discoverable
 
 
+def test_withdrawing_analytics_consent_unlinks_past_events(app, client, db, headers):
+    """SF-037: events recorded under consent lose their pseudonymous actor on withdrawal (kept as anonymous counts);
+    other users' and anonymous visitors' events are untouched, and the export no longer finds them."""
+    from analytics.tracking import actor_for
+    from util.data_export import collect
+    salts = [{"_id": "p1", "secret": "s1"}, {"_id": "p2", "secret": "s2"}]
+    db.analytics_salts.insert_many(salts)
+    mine = [actor_for("u1", s["secret"]) for s in salts]
+    db.events.insert_many([{"_id": "e1", "name": "goal_created", "actor": mine[0]},
+                           {"_id": "e2", "name": "goal_created", "actor": mine[1]},
+                           {"_id": "e3", "name": "goal_created", "actor": actor_for("u2", "s1")},
+                           {"_id": "e4", "name": "page_viewed", "actor": "a:visitor"}])
+    assert post(client, headers, kind="analytics", granted=False).status_code == 201
+    assert [db.events.find_one({"_id": i})["actor"] for i in ("e1", "e2")] == [None, None]
+    assert db.events.count_documents({}) == 4                                  # kept, only unlinked
+    assert db.events.find_one({"_id": "e3"})["actor"] == actor_for("u2", "s1")
+    assert db.events.find_one({"_id": "e4"})["actor"] == "a:visitor"
+    with app.app_context():
+        assert collect(db, "u1")["analytics_events"] == []
+
+
 def test_withdraw_hook_failure_does_not_lose_the_record(client, db, headers, monkeypatch):
     def broken(db, user_id):
         raise RuntimeError("boom")
