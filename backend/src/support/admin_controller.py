@@ -12,7 +12,6 @@ Lookups are audited too, not only changes: `ticket.view` (opening a ticket), `ti
 person: `email` or `user_id`), plus `ticket.update` / `ticket.reply`. The audit holds ids and fields, never bodies.
 """
 import datetime
-import json
 
 from flask import Blueprint, Response, g, request
 
@@ -22,8 +21,7 @@ from decorator.returns_json import returns_json
 from rbac.admin import admin_required, record
 from rbac.service import entitlements
 from support.service import COLLECTION, MAX_BODY, STATUSES, TYPES, reply_message_id, send_reply
-from util.http import error, json_body, not_found
-from util.json_util import custom_json_util
+from util.http import dumps, error, json_body, not_found
 from util.time_util import utcnow
 from util.users import normalize_email
 
@@ -33,9 +31,6 @@ MAX_LIMIT = 100
 LIST_FIELDS = {"messages": 0, "attachments.data": 0}
 DETAIL_FIELDS = {"attachments.data": 0}
 
-
-def _dump(payload, status=200):
-    return json.dumps(payload, default=custom_json_util), status
 
 
 def _summary(ticket):
@@ -77,7 +72,7 @@ def list_tickets():
         record(db, "ticket.lookup", "user", person.get("user_id") or person["email"], None,
                {"filter": person, "results": len(items)})
     next_before = items[-1]["last_message_at"] if len(items) == limit else None
-    return _dump({"items": items, "next_before": next_before})
+    return dumps({"items": items, "next_before": next_before})
 
 
 def _load(db, ticket_id):
@@ -93,7 +88,7 @@ def get_ticket(ticket_id):
     if ticket is None:
         return not_found("Ticket")
     record(db, "ticket.view", "ticket", ticket["_id"], None, None)
-    return _dump(ticket)
+    return dumps(ticket)
 
 
 @bp.route(f"{PREFIX}/<ticket_id>/attachments/<attachment_id>", methods=["GET"])
@@ -144,12 +139,12 @@ def update_ticket(ticket_id):
                          fields=[{"field": "assignee", "rule": "staff"}])
         changes["assignee"] = assignee
     if not changes:
-        return _dump(ticket)
+        return dumps(ticket)
     changes["updated_at"] = utcnow()
     db[COLLECTION].update_one({"_id": ticket["_id"]}, {"$set": changes})
     after = {**ticket, **changes}
     record(db, "ticket.update", "ticket", ticket["_id"], _summary(ticket), _summary(after))
-    return _dump(after)
+    return dumps(after)
 
 
 @bp.route(f"{PREFIX}/<ticket_id>/replies", methods=["POST"])
@@ -178,4 +173,4 @@ def reply_to_ticket(ticket_id):
     send_reply(ticket, message["body"], lang=(owner or {}).get("language"), message_id=message["message_id"])
     record(db, "ticket.reply", "ticket", ticket["_id"], _summary(ticket),
            {"status": status, "message_id": message["_id"]})
-    return _dump({**ticket, "status": status, "messages": [*ticket["messages"], message]}, 201)
+    return dumps({**ticket, "status": status, "messages": [*ticket["messages"], message]}, 201)

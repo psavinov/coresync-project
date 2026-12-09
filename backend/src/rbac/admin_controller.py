@@ -14,7 +14,6 @@ role's `version` and the global RBAC version (every cached entitlement is droppe
 request in every process) and writes `role.create` / `role.update` / `role.delete` to `audit_log`.
 """
 import datetime as dt
-import json
 import logging
 from typing import Optional
 
@@ -28,8 +27,7 @@ from rbac.admin import actor, admin_required, record
 from rbac.assignments import ADMIN_ROLE, LastAdmin, NotAllowed, UnknownRole, grant, revoke
 from rbac.models import STAFF_ROLES, Role
 from rbac.service import bump_global_version, compute, forget, settings
-from util.http import error, json_body, not_found
-from util.json_util import custom_json_util
+from util.http import dumps, error, json_body, not_found
 from util.logging_setup import security_event
 from util.time_util import utcnow
 
@@ -49,9 +47,6 @@ class RoleBody(BaseModel):
     assignable_by_billing: bool = False
     rank: int = Field(default=0, ge=0, le=1000)
 
-
-def _dump(payload, status=200):
-    return json.dumps(payload, default=custom_json_util), status
 
 
 def _active_assignments(db, role_id):
@@ -84,7 +79,7 @@ def _edited(current, **changes):
 @returns_json
 @admin_required()
 def list_features():
-    return _dump(registry.registry())
+    return dumps(registry.registry())
 
 
 @bp.route(f"{PREFIX}/roles", methods=["GET"])
@@ -92,7 +87,7 @@ def list_features():
 @admin_required()
 def list_roles():
     db = get_db()
-    return _dump({"items": [_public(db, doc) for doc in db.roles.find().sort("_id", 1)],
+    return dumps({"items": [_public(db, doc) for doc in db.roles.find().sort("_id", 1)],
                   "default_role": settings(db)["default_role"]})
 
 
@@ -102,7 +97,7 @@ def list_roles():
 def get_role(role_id):
     db = get_db()
     doc = db.roles.find_one({"_id": role_id})
-    return _dump(_public(db, doc)) if doc else not_found("Role")
+    return dumps(_public(db, doc)) if doc else not_found("Role")
 
 
 @bp.route(f"{PREFIX}/roles", methods=["POST"])
@@ -117,7 +112,7 @@ def create_role():
                 updated_by=actor(g.current_user))
     if db.roles.find_one({"_id": role.id}, {"_id": 1}):
         return error(409, f"Role {role.id!r} already exists.", code="ROLE_EXISTS")
-    return _dump(_public(db, _save(db, role, None, "role.create")), 201)
+    return dumps(_public(db, _save(db, role, None, "role.create")), 201)
 
 
 @bp.route(f"{PREFIX}/roles/<role_id>", methods=["PUT"])
@@ -132,7 +127,7 @@ def replace_role(role_id):
     if current is None:
         return not_found("Role")
     role = _edited(current, **body.model_dump(exclude={"id"}))
-    return _dump(_public(db, _save(db, role, current, "role.update")))
+    return dumps(_public(db, _save(db, role, current, "role.update")))
 
 
 @bp.route(f"{PREFIX}/roles/<role_id>/features", methods=["PATCH"])
@@ -155,7 +150,7 @@ def patch_role_features(role_id):
         return error(400, f"Unknown feature: {', '.join(sorted(unknown))}", code="VALIDATION_ERROR",
                      fields=[{"field": key, "rule": "unknown_feature"} for key in sorted(unknown)])
     role = _edited(current, features=features)                  # whole map: keys contain dots
-    return _dump(_public(db, _save(db, role, current, "role.update")))
+    return dumps(_public(db, _save(db, role, current, "role.update")))
 
 
 @bp.route(f"{PREFIX}/roles/<role_id>", methods=["DELETE"])
@@ -234,7 +229,7 @@ def user_roles(user_id):
         return not_found("User")
     now = utcnow()
     docs = [_assignment(d, now) for d in db.role_assignments.find({"user_id": user_id}).sort("granted_at", -1)]
-    return _dump({"active": [d for d in docs if d["active"]], "history": [d for d in docs if not d["active"]],
+    return dumps({"active": [d for d in docs if d["active"]], "history": [d for d in docs if not d["active"]],
                   "default_role": settings(db)["default_role"]})
 
 
@@ -248,7 +243,7 @@ def user_entitlements(user_id):
         return not_found("User")
     ent, valid_until = compute(db, user_id)                    # fresh, never the cache
     plan, plan_name = plan_of(db, ent)
-    return _dump({**ent.as_dict(), "assigned": list(ent.assigned), "plan": plan, "plan_name": plan_name,
+    return dumps({**ent.as_dict(), "assigned": list(ent.assigned), "plan": plan, "plan_name": plan_name,
                   "valid_until": valid_until})
 
 
@@ -281,7 +276,7 @@ def grant_user_role(user_id):
     if body.role in STAFF_ROLES:
         security_event("staff_role_granted", user_id, level=logging.WARNING, role=body.role,
                        by=g.current_user["_id"])
-    return _dump({"outcome": outcome, "assignment": _assignment(doc, utcnow())}, 201 if outcome == "created" else 200)
+    return dumps({"outcome": outcome, "assignment": _assignment(doc, utcnow())}, 201 if outcome == "created" else 200)
 
 
 @bp.route(f"{PREFIX}/users/<user_id>/roles/<role>", methods=["DELETE"])
@@ -333,14 +328,14 @@ def audit_search():
         doc["id"] = str(doc.pop("_id"))
         items.append(doc)
     next_before = items[-1]["at"] if len(items) == limit else None
-    return _dump({"items": items, "limit": limit, "next_before": next_before})
+    return dumps({"items": items, "limit": limit, "next_before": next_before})
 
 
 @bp.route(f"{PREFIX}/settings", methods=["GET"])
 @returns_json
 @admin_required()
 def get_settings():
-    return _dump(settings(get_db()))
+    return dumps(settings(get_db()))
 
 
 @bp.route(f"{PREFIX}/settings", methods=["PUT"])
@@ -357,9 +352,9 @@ def put_settings():
         return error(409, "A role with staff access can't be everyone's default.", code="NOT_ALLOWED")
     before = settings(db)
     if before["default_role"] == body.default_role:
-        return _dump(before)
+        return dumps(before)
     db.rbac_settings.update_one({"_id": "global"}, {"$set": {"default_role": body.default_role}}, upsert=True)
     bump_global_version(db)
     record(db, "settings.update", "settings", "global", {"default_role": before["default_role"]},
            {"default_role": body.default_role})
-    return _dump(settings(db))
+    return dumps(settings(db))

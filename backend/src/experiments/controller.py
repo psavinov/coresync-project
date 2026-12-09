@@ -12,7 +12,6 @@
 
 Changes are audited as `experiment.create` / `.update` / `.start` / `.stop` / `.delete`.
 """
-import json
 
 from flask import Blueprint, g
 from pydantic import ValidationError
@@ -24,8 +23,7 @@ from decorator.token_required import token_required
 from experiments.models import PREREGISTERED, Experiment
 from experiments.service import COLLECTION, arms_of, expose, min_sample, results
 from rbac.admin import actor, admin_required, record
-from util.http import error, json_body, not_found
-from util.json_util import custom_json_util
+from util.http import dumps, error, json_body, not_found
 from util.rate_limit import rate_limit
 from util.time_util import utcnow
 
@@ -33,9 +31,6 @@ bp = Blueprint("experiments", __name__)
 PREFIX = "/api/v1/admin/experiments"
 EDITABLE = {"description", "hypothesis", *PREREGISTERED}
 
-
-def _dump(payload, status=200):
-    return json.dumps(payload, default=custom_json_util), status
 
 
 def _invalid(exc):
@@ -82,7 +77,7 @@ def _unknown(body, allowed):
 @returns_json
 @admin_required()
 def list_experiments():
-    return _dump({"items": list(get_db()[COLLECTION].find().sort("created_at", -1).limit(200))})
+    return dumps({"items": list(get_db()[COLLECTION].find().sort("created_at", -1).limit(200))})
 
 
 @bp.route(PREFIX, methods=["POST"])
@@ -104,7 +99,7 @@ def create_experiment():
         return problem
     if db[COLLECTION].find_one({"_id": exp.id}, {"_id": 1}):
         return error(409, f"Experiment {exp.id!r} already exists.", code="EXPERIMENT_EXISTS")
-    return _dump(_save(db, exp, None, "experiment.create"), 201)
+    return dumps(_save(db, exp, None, "experiment.create"), 201)
 
 
 def _load(key):
@@ -116,7 +111,7 @@ def _load(key):
 @admin_required()
 def get_experiment(key):
     doc = _load(key)
-    return _dump(doc) if doc else not_found("Experiment")
+    return dumps(doc) if doc else not_found("Experiment")
 
 
 @bp.route(f"{PREFIX}/<key>", methods=["PATCH"])
@@ -140,7 +135,7 @@ def update_experiment(key):
         return _invalid(exc)
     db = get_db()
     problem = _check_refs(db, exp) if current["status"] == "draft" else None
-    return problem or _dump(_save(db, exp, current, "experiment.update"))
+    return problem or dumps(_save(db, exp, current, "experiment.update"))
 
 
 @bp.route(f"{PREFIX}/<key>/start", methods=["POST"])
@@ -164,7 +159,7 @@ def start_experiment(key):
     exp = exp.model_copy(update={"status": "running", "started_at": now, "updated_at": now,
                                  "updated_by": actor(g.current_user),
                                  "min_sample_per_arm": min_sample(exp.to_bson(), flag)})
-    return _dump(_save(db, exp, current, "experiment.start"))
+    return dumps(_save(db, exp, current, "experiment.start"))
 
 
 @bp.route(f"{PREFIX}/<key>/stop", methods=["POST"])
@@ -180,7 +175,7 @@ def stop_experiment(key):
     now = utcnow()
     exp = Experiment(**{**current, "status": "stopped", "stopped_at": now, "updated_at": now,
                         "updated_by": actor(g.current_user)})
-    return _dump(_save(db, exp, current, "experiment.stop"))
+    return dumps(_save(db, exp, current, "experiment.stop"))
 
 
 @bp.route(f"{PREFIX}/<key>/results", methods=["GET"])
@@ -191,7 +186,7 @@ def experiment_results(key):
     current = _load(key)
     if current is None:
         return not_found("Experiment")
-    return _dump({"experiment": key, "status": current["status"], "metric": current["metric"],
+    return dumps({"experiment": key, "status": current["status"], "metric": current["metric"],
                   "control": current["control"], **results(db, current)})
 
 
@@ -215,4 +210,4 @@ def delete_experiment(key):
 @rate_limit(120, 60, "experiment_exposure")
 @token_required
 def report_exposure(key):
-    return _dump({"experiment": key[:60], "variant": expose(key[:60], g.current_user)})
+    return dumps({"experiment": key[:60], "variant": expose(key[:60], g.current_user)})

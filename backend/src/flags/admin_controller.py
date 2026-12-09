@@ -13,7 +13,6 @@
 Every change bumps `flag_settings.version` (applies on the next request in every process) and is audited
 (`flag.create` / `flag.update` / `flag.delete` / `user.cohorts`).
 """
-import json
 
 from flask import Blueprint, g, request
 from pydantic import BaseModel, ConfigDict, Field
@@ -23,8 +22,7 @@ from decorator.returns_json import returns_json
 from flags import service
 from flags.models import LABEL_RE, Flag
 from rbac.admin import actor, admin_required, record
-from util.http import error, json_body, not_found
-from util.json_util import custom_json_util
+from util.http import dumps, error, json_body, not_found
 from util.time_util import utcnow
 
 bp = Blueprint("flags_admin", __name__)
@@ -37,9 +35,6 @@ class CohortsBody(BaseModel):
 
     cohorts: list[str] = Field(max_length=20)
 
-
-def _dump(payload, status=200):
-    return json.dumps(payload, default=custom_json_util), status
 
 
 def _snapshot(doc):
@@ -66,7 +61,7 @@ def _editable(body):
 @returns_json
 @admin_required()
 def list_flags():
-    return _dump({"items": list(get_db().flags.find().sort("_id", 1))})
+    return dumps({"items": list(get_db().flags.find().sort("_id", 1))})
 
 
 @bp.route(f"{PREFIX}/flags/<key>", methods=["GET"])
@@ -74,7 +69,7 @@ def list_flags():
 @admin_required()
 def get_flag(key):
     doc = get_db().flags.find_one({"_id": key})
-    return _dump(doc) if doc else not_found("Flag")
+    return dumps(doc) if doc else not_found("Flag")
 
 
 @bp.route(f"{PREFIX}/flags", methods=["POST"])
@@ -91,7 +86,7 @@ def create_flag():
     flag = Flag(_id=body["_id"], **fields, version=1, updated_at=utcnow(), updated_by=actor(g.current_user))
     if db.flags.find_one({"_id": flag.id}, {"_id": 1}):
         return error(409, f"Flag {flag.id!r} already exists.", code="FLAG_EXISTS")
-    return _dump(_save(db, flag, None, "flag.create"), 201)
+    return dumps(_save(db, flag, None, "flag.create"), 201)
 
 
 def _update(key, replace):
@@ -108,7 +103,7 @@ def _update(key, replace):
     base = {"_id": key} if replace else {k: current[k] for k in EDITABLE if k in current} | {"_id": key}
     flag = Flag(**{**base, **fields, "version": int(current.get("version") or 1) + 1, "updated_at": utcnow(),
                    "updated_by": actor(g.current_user)})
-    return _dump(_save(db, flag, current, "flag.update"))
+    return dumps(_save(db, flag, current, "flag.update"))
 
 
 @bp.route(f"{PREFIX}/flags/<key>", methods=["PUT"])
@@ -154,7 +149,7 @@ def evaluate_flag(key):
     user_id, locale, roles, cohorts = service._context(user, db)
     in_bucket = user_id is not None and \
         service.bucket(doc.get("salt") or key, user_id) < doc.get("rollout", 0) * service.BUCKETS // 100
-    return _dump({"flag": key, "user_id": user_id, "value": service.evaluate_doc(doc, user_id, locale, roles, cohorts),
+    return dumps({"flag": key, "user_id": user_id, "value": service.evaluate_doc(doc, user_id, locale, roles, cohorts),
                   "bucket": service.bucket(doc.get("salt") or key, user_id) if user_id else None,
                   "in_rollout": in_bucket, "targeting_matches": service._matches(doc.get("targeting"), locale,
                                                                                  roles, cohorts),
@@ -177,4 +172,4 @@ def set_user_cohorts(user_id):
     cohorts = sorted(set(body.cohorts))
     db.users.update_one({"_id": user_id}, {"$set": {"cohorts": cohorts}})
     record(db, "user.cohorts", "user", user_id, {"cohorts": user.get("cohorts") or []}, {"cohorts": cohorts})
-    return _dump({"user_id": user_id, "cohorts": cohorts})
+    return dumps({"user_id": user_id, "cohorts": cohorts})

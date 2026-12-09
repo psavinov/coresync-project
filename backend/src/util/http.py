@@ -3,6 +3,8 @@ import json
 
 from flask import abort, request
 
+from util.json_util import custom_json_util
+
 STATUS_NAMES = {
     400: "Bad Request", 401: "Unauthorized", 403: "Forbidden", 404: "Not Found", 405: "Method Not Allowed",
     409: "Conflict", 413: "Payload Too Large", 415: "Unsupported Media Type", 429: "Too Many Requests",
@@ -31,6 +33,11 @@ def error(status, message, name=None, code=None, **extra):
     body = {"code": code or default_code(status), "message": message, "error": name or STATUS_NAMES.get(status, "Error")}
     body.update(extra)
     return json.dumps(body), status
+
+
+def dumps(payload, status=200):
+    """`(json_body, status)` success tuple for @returns_json handlers; ObjectId/datetime via `custom_json_util`."""
+    return json.dumps(payload, default=custom_json_util), status
 
 
 def not_found(entity):

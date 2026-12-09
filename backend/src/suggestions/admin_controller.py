@@ -18,7 +18,6 @@ set. Changes are audited (`suggestion.create` / `.update` / `.deactivate` / `.im
 with the files' version (and deactivates templates created only through the API). Make lasting changes in the
 files too; the API is for fixing a typo or switching a bad suggestion off now, without a deploy.
 """
-import json
 import re
 
 from flask import Blueprint, request
@@ -28,8 +27,7 @@ from decorator.returns_json import returns_json
 from rbac.admin import admin_required, record
 from suggestions.importer import COLLECTIONS, MANAGED, run_import
 from suggestions.models import validate_catalogue
-from util.http import error, json_body, not_found
-from util.json_util import custom_json_util
+from util.http import dumps, error, json_body, not_found
 from util.time_util import utcnow
 
 bp = Blueprint("suggestions_admin", __name__)
@@ -37,9 +35,6 @@ PREFIX = "/api/v1/admin/suggestions"
 NOT_CONTENT = MANAGED | {"order"}
 MAX_LIMIT = 200
 
-
-def _dump(payload, status=200):
-    return json.dumps(payload, default=custom_json_util), status
 
 
 def _content(doc):
@@ -107,7 +102,7 @@ def list_templates(kind):
         limit, skip = 50, 0
     collection = get_db()[COLLECTIONS[kind]]
     items = list(collection.find(query, {"embedding": 0}).sort("_id", 1).skip(skip).limit(limit))
-    return _dump({"items": items, "total": collection.count_documents(query), "limit": limit, "skip": skip})
+    return dumps({"items": items, "total": collection.count_documents(query), "limit": limit, "skip": skip})
 
 
 @bp.route(f"{PREFIX}/<kind>/<template_id>", methods=["GET"])
@@ -118,7 +113,7 @@ def get_template(kind, template_id):
     if problem:
         return problem
     doc = get_db()[COLLECTIONS[kind]].find_one({"_id": template_id[:150]}, {"embedding": 0})
-    return _dump(doc) if doc else not_found("Template")
+    return dumps(doc) if doc else not_found("Template")
 
 
 @bp.route(f"{PREFIX}/<kind>", methods=["POST"])
@@ -145,7 +140,7 @@ def create_template(kind):
     doc = _normalised(kind, doc)
     collection.insert_one(doc)
     record(db, "suggestion.create", kind[:-1], doc["_id"], None, _content(doc))
-    return _dump(doc, 201)
+    return dumps(doc, 201)
 
 
 def _normalised(kind, doc):
@@ -186,7 +181,7 @@ def replace_template(kind, template_id):
     doc["updated_at"] = utcnow()
     collection.replace_one({"_id": template_id}, doc)
     record(db, "suggestion.update", kind[:-1], template_id, _content(current), _content(doc))
-    return _dump({k: v for k, v in doc.items() if k != "embedding"})
+    return dumps({k: v for k, v in doc.items() if k != "embedding"})
 
 
 @bp.route(f"{PREFIX}/<kind>/<template_id>", methods=["DELETE"])
@@ -219,4 +214,4 @@ def import_templates():
     if not dry_run and result["ok"]:
         record(db, "suggestion.import", "catalogue", "content", None,
                {"changes": result["changes"], "summary": result["summary"]})
-    return _dump({**result, "dry_run": dry_run}, 200 if result["ok"] else 400)
+    return dumps({**result, "dry_run": dry_run}, 200 if result["ok"] else 400)

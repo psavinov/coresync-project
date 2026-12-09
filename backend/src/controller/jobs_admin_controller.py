@@ -9,7 +9,6 @@
 
 Retry and discard are audited as `job.retry` / `job.discard` (plus `admin.call`).
 """
-import json
 
 from flask import Blueprint, request
 
@@ -17,23 +16,19 @@ from db.connection import get_db
 from decorator.returns_json import returns_json
 from jobs.inspect import inspector
 from rbac.admin import admin_required, record
-from util.http import not_found
-from util.json_util import custom_json_util
+from util.http import dumps, not_found
 
 bp = Blueprint("jobs_admin", __name__)
 PREFIX = "/api/v1/admin/jobs"
 MAX_FAILED = 200
 
 
-def _dump(payload, status=200):
-    return json.dumps(payload, default=custom_json_util), status
-
 
 @bp.route(f"{PREFIX}/queues", methods=["GET"])
 @returns_json
 @admin_required()
 def job_queues():
-    return _dump({"items": inspector().queues()})
+    return dumps({"items": inspector().queues()})
 
 
 @bp.route(f"{PREFIX}/failed", methods=["GET"])
@@ -45,7 +40,7 @@ def failed_jobs():
     except ValueError:
         limit = 50
     queue = (request.args.get("queue") or "").strip()[:100] or None
-    return _dump({"items": inspector().failed(queue, limit), "limit": limit})
+    return dumps({"items": inspector().failed(queue, limit), "limit": limit})
 
 
 def _act(failed_id, action):
@@ -53,7 +48,7 @@ def _act(failed_id, action):
     if done is None:
         return not_found("Failed job")
     record(get_db(), f"job.{action}", "job", failed_id, None, done)
-    return _dump({"id": failed_id, "action": action, **done})
+    return dumps({"id": failed_id, "action": action, **done})
 
 
 @bp.route(f"{PREFIX}/failed/<failed_id>/retry", methods=["POST"])

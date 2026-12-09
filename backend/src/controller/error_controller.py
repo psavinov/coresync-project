@@ -15,15 +15,11 @@ from db.connection import get_db
 from decorator.returns_json import returns_json
 from rbac.admin import admin_required
 from util.error_tracking import COLLECTION, SOURCES, capture_client_error
-from util.http import json_body, not_found
-from util.json_util import custom_json_util
+from util.http import dumps, json_body, not_found
 from util.rate_limit import rate_limit
 
 bp = Blueprint("errors", __name__)
 
-
-def dumps(data):
-    return json.dumps(data, default=custom_json_util)
 
 MAX_PAGE = 100
 
