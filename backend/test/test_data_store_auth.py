@@ -70,3 +70,26 @@ def test_app_user_is_least_privilege():
 def test_load_overlays_use_credentials(overlay):
     text = (ROOT / overlay).read_text()
     assert "mongodb://mongo:27017" not in text and "redis://redis:6379" not in text
+
+
+COMPOSE_SECRET_KEY, COMPOSE_S3_SECRET = config.LOCAL_DEV_SECRETS
+
+
+@pytest.mark.parametrize("var, value", [("SECRET_KEY", COMPOSE_SECRET_KEY), ("SECRET_KEY_PREVIOUS", COMPOSE_SECRET_KEY),
+                                        ("CHAT_ENCRYPTION_KEY", COMPOSE_SECRET_KEY), ("STORAGE_SECRET_KEY", COMPOSE_S3_SECRET)])
+def test_production_refuses_the_local_compose_secrets(var, value):
+    """SF-024: the SECRET_KEY / S3 secret committed in docker-compose.yml are refused outside dev mode."""
+    with pytest.raises(ConfigError, match="local docker-compose value"):
+        load_config({**PROD, "MONGO_URI": "mongodb://app:s3cr3t@db:27017/", var: value})
+
+
+def test_dev_mode_accepts_the_compose_secrets():
+    cfg = load_config({"DEV_MODE": "true", "SECRET_KEY": config.LOCAL_DEV_SECRETS[0],
+                       "STORAGE_SECRET_KEY": config.LOCAL_DEV_SECRETS[1]})
+    assert cfg["secret_key"] == config.LOCAL_DEV_SECRETS[0]
+
+
+def test_local_dev_secrets_match_the_compose_files():
+    text = (ROOT / "docker-compose.yml").read_text()
+    for value in config.LOCAL_DEV_SECRETS:
+        assert value in text

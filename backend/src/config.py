@@ -114,6 +114,11 @@ MIN_SECRET_KEY_LENGTH = 32
 LEAKED_SECRETS = {"1234567890", "REMOVED"}
 # B-028: the local-only data-store passwords committed in docker-compose.yml.
 LOCAL_STORE_PASSWORDS = ("local-mongo-app-change-me", "local-mongo-root-change-me", "local-redis-change-me")
+# SF-024: the other local-only defaults committed in docker-compose.yml (SECRET_KEY, S3 secret); refused outside dev.
+LOCAL_DEV_SECRETS = ("local-dev-secret-key-change-me-0123456789abcdef", "local-s3-secret-change-me")
+LOCAL_DEV_SECRET_KEYS = ("secret_key", "secret_key_previous", "mfa_encryption_key", "mfa_encryption_key_previous",
+                         "chat_encryption_key", "chat_encryption_key_previous", "webhook_encryption_key",
+                         "storage_secret_key")
 
 
 class ConfigError(RuntimeError):
@@ -269,6 +274,9 @@ def _validate_data_stores(config, dev):
     mongo_uri, redis_url = str(config.get("mongo_uri") or ""), str(config.get("redis_url") or "")
     if any(p in mongo_uri or p in redis_url for p in LOCAL_STORE_PASSWORDS):
         raise ConfigError("MONGO_URI / REDIS_URL use the local docker-compose password; set real credentials.")
+    for name in LOCAL_DEV_SECRET_KEYS:
+        if config.get(name) in LOCAL_DEV_SECRETS:
+            raise ConfigError(f"{name.upper()} uses the local docker-compose value; set a real secret.")
     if "@" not in mongo_uri.split("//", 1)[-1].split("/", 1)[0] and "authMechanism=MONGODB-X509" not in mongo_uri:
         log.warning("MONGO_URI has no credentials outside dev mode; MongoDB should require authentication (B-028).")
     if redis_url and "@" not in redis_url:
