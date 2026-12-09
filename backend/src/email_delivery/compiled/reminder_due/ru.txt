@@ -1,4 +1,4 @@
-Subject: Напоминание: {{ summary }}
+Subject: У вас напоминание в CoreSync
 Здравствуйте, {{ name }}!
 
 Напоминание на сегодня: {{ summary }}

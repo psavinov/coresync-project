@@ -76,7 +76,7 @@ def test_route_sends_once_with_unsubscribe_and_verp(db, ctx):
     outbox = ctx
     doc = notify("u1", "reminder.due", "REMINDER_DUE", {"summary": "Call mom"}, db=db)
     assert route(db, doc["_id"], dt.datetime(2024, 5, 10, 10, 0))["email"] == "send"
-    assert len(outbox) == 1 and outbox[0]["Subject"] == "Reminder: Call mom"
+    assert len(outbox) == 1 and outbox[0]["Subject"] == "You have a CoreSync reminder"
     assert outbox[0]["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
     assert outbox[0].envelope_from.startswith("bounce+u1.")
     route(db, doc["_id"], dt.datetime(2024, 5, 10, 10, 1))                          # idempotent
@@ -125,7 +125,7 @@ def test_quiet_hours_defer_email_until_they_end(db, ctx):
     run(db, dt.datetime(2026, 5, 11, 4, 59))
     assert outbox == []
     run(db, dt.datetime(2026, 5, 11, 5, 1))
-    assert len(outbox) == 1 and outbox[0]["Subject"] == "Reminder: Night"
+    assert len(outbox) == 1 and outbox[0]["Subject"] == "You have a CoreSync reminder"
 
 
 def test_job_runs_the_router(db, ctx):

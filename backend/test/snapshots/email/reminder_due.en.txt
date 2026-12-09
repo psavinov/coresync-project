@@ -1,5 +1,5 @@
 lang: en
-subject: Reminder: Call mom
+subject: You have a CoreSync reminder
 
 Hi Ada,
 
@@ -12,4 +12,4 @@ You get these because reminder emails are on. Change notification settings: http
 --
 You received this email because you have a CoreSync account.
 
---- html bytes: 10817 ---
+--- html bytes: 10837 ---

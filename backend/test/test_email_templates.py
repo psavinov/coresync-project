@@ -88,3 +88,11 @@ def test_templates_render_their_link_and_language(template):
         link = next(params[k] for k in ("link", "sessions_link", "support_email") if k in params)
         assert link in msg.text and link in msg.html
         assert f'lang="{lang}"' in msg.html
+
+
+@pytest.mark.parametrize("lang", ["en", "ru", "es"])
+def test_reminder_subject_carries_no_user_text(lang):
+    """SF-018: the action text stays in the body; the subject (lock screens, inbox lists) is generic."""
+    msg = render("reminder_due", "ada@example.com", lang, {**SAMPLE_PARAMS["reminder_due"], "summary": "MARKER-secret-action"})
+    assert "MARKER-secret-action" not in msg.subject
+    assert "MARKER-secret-action" in msg.text

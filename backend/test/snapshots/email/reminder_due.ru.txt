@@ -1,5 +1,5 @@
 lang: ru
-subject: Напоминание: Call mom
+subject: У вас напоминание в CoreSync
 
 Здравствуйте, Ada!
 
@@ -12,4 +12,4 @@ subject: Напоминание: Call mom
 --
 Вы получили это письмо, потому что у вас есть аккаунт CoreSync.
 
---- html bytes: 10869 ---
+--- html bytes: 10883 ---

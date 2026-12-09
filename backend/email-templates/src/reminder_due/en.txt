@@ -1,4 +1,4 @@
-Subject: Reminder: {{ summary }}
+Subject: You have a CoreSync reminder
 Hi {{ name }},
 
 A reminder for today: {{ summary }}

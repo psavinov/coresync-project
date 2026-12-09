@@ -1,5 +1,5 @@
 lang: es
-subject: Recordatorio: Call mom
+subject: Tienes un recordatorio en CoreSync
 
 Hola, Ada:
 
@@ -12,4 +12,4 @@ Recibes estos correos porque tienes activados los recordatorios por correo. Camb
 --
 Recibes este correo porque tienes una cuenta de CoreSync.
 
---- html bytes: 10872 ---
+--- html bytes: 10896 ---

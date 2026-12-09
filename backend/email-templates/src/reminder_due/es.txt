@@ -1,4 +1,4 @@
-Subject: Recordatorio: {{ summary }}
+Subject: Tienes un recordatorio en CoreSync
 Hola, {{ name }}:
 
 Un recordatorio para hoy: {{ summary }}
