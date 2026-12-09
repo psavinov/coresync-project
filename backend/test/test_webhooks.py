@@ -22,8 +22,8 @@ class Sent:
     def __init__(self, *codes):
         self.codes, self.calls = list(codes) or [200], []
 
-    def __call__(self, url, body, headers):
-        self.calls.append({"url": url, "body": body, "headers": headers})
+    def __call__(self, url, body, headers, address=None):
+        self.calls.append({"url": url, "body": body, "headers": headers, "address": address})
         code = self.codes.pop(0) if len(self.codes) > 1 else self.codes[0]
         return type("Response", (), {"status_code": code, "text": "ok" if code < 300 else "nope"})()
 
@@ -231,3 +231,63 @@ def test_http_only_in_dev_mode():
     import config as config_module
     with pytest.raises(config_module.ConfigError, match="WEBHOOKS_ALLOW_HTTP"):
         config_module._validate({"dev_mode": False, "webhooks_allow_http": True, "secret_key": "x" * 40})
+
+
+# --- SF-011: no second DNS lookup between the check and the connect ----------------------------------------------
+
+def test_delivery_connects_to_the_address_that_passed_the_check(client, db, app, headers, monkeypatch):
+    """A rebinding host answers public to the check and private afterwards: the request still goes to the public
+    address the check approved, and the host is resolved only once."""
+    create(client, headers)
+    answers = iter([{"93.184.216.34"}, {"10.0.0.5"}, {"127.0.0.1"}])
+    lookups = []
+    monkeypatch.setattr(service, "_resolve", lambda host: lookups.append(host) or next(answers))
+    sent = Sent(200)
+    with app.app_context():
+        delivery_id = service.queue_delivery(db, db.webhooks.find_one({}), "goal.achieved", {}, "g1")
+        assert service.deliver(db, delivery_id, post=sent) == "delivered"
+    assert lookups == ["hooks.example.com"] and sent.calls[0]["address"] == "93.184.216.34"
+
+
+def test_check_url_returns_the_checked_addresses_ipv4_first():
+    resolve = {"dual.example.com": {"2606:2800:220:1:248:1893:25c8:1946", "93.184.216.34"}}.get
+    assert service.check_url("https://dual.example.com/x", resolve=resolve) == [
+        "93.184.216.34", "2606:2800:220:1:248:1893:25c8:1946"]
+
+
+def test_post_uses_the_given_address_and_keeps_the_host_name(monkeypatch):
+    """The real transport: it connects to the pinned IP, never resolves the URL's host, and sends its Host header."""
+    import socket
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    seen = {}
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            seen.update(path=self.path, host=self.headers["Host"],
+                        body=self.rfile.read(int(self.headers["Content-Length"])))
+            self.send_response(202)
+            self.end_headers()
+            self.wfile.write(b"accepted")
+
+        def log_message(self, *args):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    port = server.server_address[1]
+    threading.Thread(target=server.handle_request, daemon=True).start()
+    real = socket.getaddrinfo
+
+    def guarded(host, *args, **kwargs):
+        assert host != "rebind.example", "the webhook host must not be resolved again"
+        return real(host, *args, **kwargs)
+
+    monkeypatch.setattr(socket, "getaddrinfo", guarded)
+    try:
+        response = service._post(f"http://rebind.example:{port}/hook?x=1", b'{"a":1}',
+                                 {"Content-Type": "application/json"}, address="127.0.0.1")
+    finally:
+        server.server_close()
+    assert response.status_code == 202 and response.text == "accepted"
+    assert seen == {"path": "/hook?x=1", "host": f"rebind.example:{port}", "body": b'{"a":1}'}

@@ -4,7 +4,8 @@ Events: `action.completed` (a check-in marked done), `goal.achieved`, `report.re
 
 * **Endpoints** (`webhooks`): up to MAX_PER_USER per user; `https` only (plain `http` only with
   `webhooks_allow_http`, for local development), no credentials in the URL, and the host must resolve to public
-  addresses only (checked when saved and again before every delivery; redirects aren't followed). The signing
+  addresses only (checked when saved and again before every delivery, and the delivery connects to the address
+  that passed that check: SF-011; redirects aren't followed). The signing
   secret (`whsec_…`) is shown once and stored encrypted (field_crypto, AAD `webhook:<id>`).
 * **Deliveries** (`webhook_deliveries`, the delivery log, kept 30 days): one per endpoint and event; the id is
   derived from the event's natural key (`action.completed` → action + day), so a repeated check-in or a retried
@@ -107,7 +108,9 @@ def _resolve(host):
 
 
 def check_url(url, allow_http=False, resolve=None):
-    """Raise UnsafeURL unless `url` is a public https URL (no credentials, no private / local addresses)."""
+    """Raise UnsafeURL unless `url` is a public https URL (no credentials, no private / local addresses).
+
+    Returns the checked addresses (IPv4 first): delivery connects to one of these, never to a fresh lookup (SF-011)."""
     try:
         parts = urlsplit(url)
     except ValueError:
@@ -129,6 +132,7 @@ def check_url(url, allow_http=False, resolve=None):
             raise UnsafeURL("must point to a public address")
     if not addresses:
         raise UnsafeURL("host can't be resolved")
+    return sorted({a.split("%", 1)[0] for a in addresses}, key=lambda a: (ipaddress.ip_address(a).version, a))
 
 
 # --- endpoints ----------------------------------------------------------------------------------------------------
@@ -227,9 +231,43 @@ def _schedule(delivery_id, delay_ms=None):
 
 # --- delivering ---------------------------------------------------------------------------------------------------
 
-def _post(url, body, headers):
-    import requests
-    return requests.post(url, data=body, headers=headers, timeout=TIMEOUT_SECONDS, allow_redirects=False)
+class _Response:
+    def __init__(self, status_code, text):
+        self.status_code, self.text = status_code, text
+
+
+def _post(url, body, headers, address):
+    """POST to `url` over a connection to `address`, the IP that check_url() just approved (SF-011: no second DNS
+    lookup, so a rebinding host can't swap in an internal address between the check and the connect).
+
+    TLS still uses the URL's host name for SNI and certificate verification, and the Host header names it too.
+    No redirects, no retries (the delivery schedule retries)."""
+    import certifi
+    import urllib3
+    parts = urlsplit(url)
+    port = parts.port or (443 if parts.scheme == "https" else 80)
+    path = parts.path or "/"
+    if parts.query:
+        path += "?" + parts.query
+    name = f"[{parts.hostname}]" if ":" in parts.hostname else parts.hostname
+    host_header = name if parts.port is None else f"{name}:{parts.port}"
+    timeout = urllib3.Timeout(connect=TIMEOUT_SECONDS, read=TIMEOUT_SECONDS)
+    if parts.scheme == "https":
+        pool = urllib3.HTTPSConnectionPool(address, port, server_hostname=parts.hostname,
+                                           assert_hostname=parts.hostname, cert_reqs="CERT_REQUIRED",
+                                           ca_certs=certifi.where(), timeout=timeout, retries=False, maxsize=1)
+    else:                                          # plain http: local development only (webhooks_allow_http)
+        pool = urllib3.HTTPConnectionPool(address, port, timeout=timeout, retries=False, maxsize=1)
+    try:
+        response = pool.urlopen("POST", path, body=body, headers={**headers, "Host": host_header},
+                                redirect=False, assert_same_host=False, preload_content=False)
+        try:
+            excerpt = response.read(RESPONSE_EXCERPT * 4, decode_content=True)
+        finally:
+            response.release_conn()
+        return _Response(response.status, excerpt.decode("utf-8", "replace"))
+    finally:
+        pool.close()
 
 
 def deliver(db, delivery_id, now=None, post=None, resolve=None, config=None):
@@ -249,13 +287,13 @@ def deliver(db, delivery_id, now=None, post=None, resolve=None, config=None):
     attempt = {"at": now, "status_code": None, "error": None, "duration_ms": None, "response": None}
     started = time.monotonic()
     try:
-        check_url(hook["url"], allow_http=bool(config.get("webhooks_allow_http")), resolve=resolve)
+        addresses = check_url(hook["url"], allow_http=bool(config.get("webhooks_allow_http")), resolve=resolve)
         timestamp = int(now.replace(tzinfo=dt.timezone.utc).timestamp())
         body = delivery["payload"].encode("utf-8")
         response = (post or _post)(hook["url"], body, {
             "Content-Type": "application/json", "User-Agent": USER_AGENT,
             "CoreSync-Event": delivery["event"], "CoreSync-Delivery": delivery_id,
-            SIGNATURE_HEADER: sign(unseal(hook, config), timestamp, body)})
+            SIGNATURE_HEADER: sign(unseal(hook, config), timestamp, body)}, address=addresses[0])
         attempt["status_code"] = response.status_code
         attempt["response"] = (getattr(response, "text", "") or "")[:RESPONSE_EXCERPT] or None
     except UnsafeURL as exc:
