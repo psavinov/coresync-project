@@ -7,7 +7,6 @@
   cursor: pointer;
 }
 
-.report-modal,
 .settings-modal,
 .login-modal,
 .cs-dialog {
@@ -34,12 +33,9 @@
   text-decoration-thickness: 2px;
 }
 
-.settings-modal .modal-content {
-  border: 2px solid var(--cs-navy);
-}
-
 /* B-009: one fixed height for every tab; long tab content scrolls inside the tab area, never resizes the dialog. */
 .settings-modal .modal-content {
+  border: 2px solid var(--cs-navy);
   height: min(45rem, calc(100vh - 3.5rem));
 }
 
