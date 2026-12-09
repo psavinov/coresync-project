@@ -76,7 +76,7 @@ def test_invalid_output_is_retried_once_with_the_errors(db):
 def test_same_input_is_cached_for_24_hours(db):
     user = seed(db)
     provider = Scripted(EXPLANATION)
-    now = dt.datetime(2026, 12, 6, 10)
+    now = dt.datetime.utcnow().replace(microsecond=0)        # real time: the TTL index on `expires_at` uses the clock
     args = dict(today=TODAY, provider=provider)
     first = service.generate(db, user, "report_explanation", {"value_id": "val-family"}, now=now, **args)
     second = service.generate(db, user, "report_explanation", {"value_id": "val-family"}, now=now + dt.timedelta(hours=23), **args)
