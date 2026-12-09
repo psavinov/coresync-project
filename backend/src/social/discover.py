@@ -132,7 +132,9 @@ def _page(db, me, query):
         card["alias"] = render_alias(row.get("alias"), lang)
         card["why"] = _why(row, card, thresholds)
         keys.update(card.get("top_values") or [])
-        keys.update(row.get("shared", {}).get("values") or [])
+        for part in card["why"]["parts"]:            # SF-016: only shared values the card shows get a label
+            if part["kind"] == "values":
+                keys.update(part["keys"])
         cards.append(card)
     labels = {"values": _titles(db, keys, lang)}
     return json.dumps({"items": cards, "labels": labels,

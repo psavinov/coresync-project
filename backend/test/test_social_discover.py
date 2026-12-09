@@ -93,3 +93,21 @@ def test_gate(client, crowd):
     res = client.get("/social/matches", headers=auth("me"))
     assert res.status_code == 403 and res.get_json()["code"] == "EMAIL_NOT_VERIFIED"
     assert client.get("/social/matches").status_code == 401
+
+
+def test_labels_name_only_values_a_card_shows(client, app, db):
+    """SF-016: `labels.values` must not name shared values of candidates who hide their values."""
+    db.value_templates.insert_many([{"_id": k, "i18n": {"en": {"title": k.title()}}} for k in VALUES])
+    member(db, "me")
+    for i in range(3):
+        member(db, f"h{i}", show_values=False)
+    with app.app_context():
+        recompute_for(db, "me")
+    body = client.get("/social/matches", headers=auth("me")).get_json()
+    assert len(body["items"]) == 3 and all("top_values" not in c for c in body["items"])
+    assert body["labels"]["values"] == {}
+    member(db, "shown")
+    with app.app_context():
+        recompute_for(db, "me")
+    body = client.get("/social/matches", headers=auth("me")).get_json()
+    assert set(body["labels"]["values"]) == set(VALUES)                    # a card that shows them still gets labels
