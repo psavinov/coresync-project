@@ -1,7 +1,7 @@
 lang: en
 subject: Confirm your new email address
 
-Hi Ada,
+Hello,
 
 You asked to change your CoreSync email to ada.new@example.com.
 
@@ -14,4 +14,4 @@ This link expires in 24 hours. If you didn't ask for this, ignore this email: no
 --
 You received this email because you have a CoreSync account.
 
---- html bytes: 11327 ---
+--- html bytes: 11326 ---
