@@ -21,6 +21,22 @@ def utcnow():
     return datetime.datetime.now(UTC).replace(tzinfo=None)
 
 
+# B-037: short month names for dates in emails, per email language (CLDR abbreviated forms; ru in the genitive).
+EMAIL_MONTHS = {
+    "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "ru": ["янв.", "февр.", "мар.", "апр.", "мая", "июн.", "июл.", "авг.", "сент.", "окт.", "нояб.", "дек."],
+    "es": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"],
+}
+
+
+def format_email_date(value, lang, with_time=False):
+    """"31 Aug 2028" / "31 авг. 2028" / "31 ago 2028" (+ ", 14:03 UTC" with `with_time`; `value` in UTC).
+    Unknown languages get English."""
+    month = EMAIL_MONTHS.get(lang, EMAIL_MONTHS["en"])[value.month - 1]
+    text = f"{value.day:02d} {month} {value.year}"
+    return f"{text}, {value:%H:%M} UTC" if with_time else text
+
+
 def iso_utc(value):
     """A system timestamp (naive UTC, or aware) as ISO 8601 with `Z`, e.g. "2026-11-27T16:52:51.581000Z".
 

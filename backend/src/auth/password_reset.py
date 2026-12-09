@@ -1,5 +1,4 @@
 """Forgotten-password reset (plans/11 I-05.06)."""
-import datetime
 import json
 
 from flask import Blueprint
@@ -13,16 +12,13 @@ from email_delivery.outbox import send_email_later
 from util.http import error, json_body
 from util.passwords import hash_password, password_problem, problem_code
 from util.rate_limit import rate_limit
+from util.time_util import format_email_date, utcnow
 from util.users import find_user_by_email, normalize_email
 
 bp = Blueprint("password_reset", __name__)
 
 # Same answer whether or not the address has an account (no user enumeration).
 SENT = json.dumps({"sent": True, "message": "If an account exists for this email, we sent a link to reset the password."})
-
-
-def _now_text():
-    return datetime.datetime.now(datetime.timezone.utc).strftime("%d %b %Y, %H:%M UTC")
 
 
 def set_password(user, new_password, keep_session_id=None):
@@ -40,8 +36,9 @@ def set_password(user, new_password, keep_session_id=None):
     revoke_tokens(user["_id"], "reset_password")
     from auth.email_change import clear_pending_email
     clear_pending_email(user["_id"])          # B-018: securing the account stops a pending email change
-    send_email_later("password_changed", user["email"], user.get("language") or "en",
-                     {"name": user.get("name") or "", "time": _now_text(),
+    lang = user.get("language") or "en"
+    send_email_later("password_changed", user["email"], lang,
+                     {"name": user.get("name") or "", "time": format_email_date(utcnow(), lang, with_time=True),
                       "link": app_link("/forgot-password")}, category="security")
     from notifications import producers       # I-08.18
     producers.password_changed(user["_id"])

@@ -7,7 +7,7 @@ Activity = `users.last_active_at`, refreshed (at most daily) when a session star
 import datetime as dt
 import logging
 
-from util.time_util import utcnow
+from util.time_util import format_email_date, utcnow
 
 log = logging.getLogger(__name__)
 
@@ -69,6 +69,7 @@ def _warn(db, user, delete_on, now):
     from auth.verification import app_link
     from email_delivery.outbox import send_email_later
     db.users.update_one({"_id": user["_id"]}, {"$set": {"retention_warned_at": now}})
-    send_email_later("account_inactive", user["email"], user.get("language") or "en",
-                     {"name": user.get("name") or "", "date": delete_on.strftime("%d %b %Y"),
+    lang = user.get("language") or "en"
+    send_email_later("account_inactive", user["email"], lang,
+                     {"name": user.get("name") or "", "date": format_email_date(delete_on, lang),
                       "link": app_link("/?login=1")}, category="transactional")

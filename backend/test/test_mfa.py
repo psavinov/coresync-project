@@ -167,6 +167,17 @@ def test_factor_change_email_follows_the_account_language(client, db, user, outb
     assert "включена двухэтапная проверка" in mail.get_body(("plain",)).get_content()
 
 
+def test_factor_change_email_date_is_in_the_account_language(client, db, user, outbox):
+    """B-037: "09 дек. 2026, 14:03 UTC", not "09 Dec 2026"."""
+    from freezegun import freeze_time
+    db.users.update_one({"_id": "u1"}, {"$set": {"language": "ru"}})
+    with freeze_time("2026-12-09 14:03:00"):
+        enrol(client)
+    (mail,) = _factor_mails(outbox)
+    text = mail.get_body(("plain",)).get_content()
+    assert "09 дек. 2026, 14:03 UTC" in text and "Dec" not in text
+
+
 def test_a_failing_factor_email_never_breaks_the_change(client, db, user, monkeypatch):
     from auth import security_alerts
     monkeypatch.setattr(security_alerts, "send_email_later", mock.Mock(side_effect=RuntimeError("smtp down")))

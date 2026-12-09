@@ -11,7 +11,6 @@
 A password change or reset cancels a pending change (the owner securing the account stops the attacker's change).
 Re-authentication for the request itself comes with I-13.06.
 """
-import datetime
 import json
 
 from flask import Blueprint
@@ -25,7 +24,7 @@ from decorator.token_required import token_required
 from email_delivery.outbox import send_email_later
 from util.http import error, json_body
 from util.rate_limit import rate_limit
-from util.time_util import utcnow
+from util.time_util import format_email_date, utcnow
 from util.users import find_user_by_email, normalize_email
 
 bp = Blueprint("email_change", __name__)
@@ -34,8 +33,8 @@ EMAIL_TAKEN = "User with this email already exists, please login instead."
 SUPPORT_EMAIL = "security@coresync.me"
 
 
-def _now_text():
-    return datetime.datetime.now(datetime.timezone.utc).strftime("%d %b %Y, %H:%M UTC")
+def _now_text(lang):
+    return format_email_date(utcnow(), lang, with_time=True)
 
 
 def request_email_change(user, new_email):
@@ -54,7 +53,7 @@ def request_email_change(user, new_email):
                      {"name": name, "new_email": new_email, "link": app_link(f"/confirm-email?token={confirm}")},
                      category="security")
     send_email_later("email_change_requested", old_email, lang,
-                     {"name": name, "new_email": new_email, "old_email": old_email, "time": _now_text(),
+                     {"name": name, "new_email": new_email, "old_email": old_email, "time": _now_text(lang),
                       "link": app_link(f"/cancel-email-change?token={cancel}"),
                       "reset_link": app_link("/forgot-password")},
                      category="security")
@@ -98,8 +97,9 @@ def confirm_email_change():
     revoke_tokens(user["_id"], "cancel_email_change", db=db)
     revoke_tokens(user["_id"], "verify_email", db=db)        # links for the old address are void
     revoke_tokens(user["_id"], "reset_password", db=db)
-    send_email_later("email_changed", user["email"], user.get("language") or "en",
-                     {"name": user.get("name") or "", "new_email": new_email, "time": _now_text(),
+    lang = user.get("language") or "en"
+    send_email_later("email_changed", user["email"], lang,
+                     {"name": user.get("name") or "", "new_email": new_email, "time": _now_text(lang),
                       "support_email": SUPPORT_EMAIL}, category="security")
     from notifications import producers       # I-08.18: in-app security alert too
     producers.email_changed(user["_id"])

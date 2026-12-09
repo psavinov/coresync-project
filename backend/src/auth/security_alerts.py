@@ -14,7 +14,7 @@ from flask import has_request_context, request
 from auth.verification import app_link
 from db.connection import get_db
 from email_delivery.outbox import send_email_later
-from util.time_util import utcnow
+from util.time_util import format_email_date, utcnow
 
 DEVICES = "login_devices"
 REMEMBER = datetime.timedelta(days=180)
@@ -50,7 +50,7 @@ def on_login(user_doc):
     if remember_device(user_doc["_id"], ua) and had_devices:
         send_email_later("new_login", user_doc["email"], user_doc.get("language") or "en", {
             "name": user_doc.get("name") or "",
-            "time": utcnow().strftime("%d %b %Y, %H:%M UTC"),
+            "time": format_email_date(utcnow(), user_doc.get("language") or "en", with_time=True),
             "device": device_label(ua),
             "sessions_link": app_link("/settings/security"),
         }, category="security")
@@ -87,7 +87,7 @@ def factor_changed(user_id, kind):
         send_email_later("security_factor_changed", user["email"], lang, {
             "name": user.get("name") or "",
             "change": FACTOR_CHANGES[kind][lang],
-            "time": utcnow().strftime("%d %b %Y, %H:%M UTC"),
+            "time": format_email_date(utcnow(), lang, with_time=True),
             "device": device_label(ua),
             "link": app_link("/settings/security"),
         }, category="security")
