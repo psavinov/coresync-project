@@ -28,7 +28,7 @@ export function featureName(key) {
 }
 
 /** Localized plan name (`errors:plan.names.<id>`), else the server's name. */
-export function planName(upgrade) {
+function planName(upgrade) {
   if (!upgrade) return '';
   return i18n.t(`errors:plan.names.${upgrade.plan}`, { defaultValue: upgrade.plan_name || upgrade.plan });
 }

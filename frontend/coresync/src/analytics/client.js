@@ -24,7 +24,7 @@ import { hasCookieConsent, onCookieConsentChange } from '../privacy/cookieConsen
 
 export const ENDPOINT = '/api/v1/events';
 export const MAX_BATCH = 20;          // server accepts up to 50
-export const MAX_QUEUE = 200;         // offline: drop the oldest beyond this
+const MAX_QUEUE = 200;         // offline: drop the oldest beyond this
 export const FLUSH_INTERVAL = 10000;
 export const ANON_KEY = 'coreSyncAnonId';
 

@@ -29,7 +29,7 @@ export const LANGUAGE_FLAGS = {
   'he':'🇮🇱',
   'zh':'🇨🇳'
 };
-export const DEFAULT_LANGUAGE = 'en';
+const DEFAULT_LANGUAGE = 'en';
 export const NAMESPACES = ['common', 'auth', 'canvas', 'report', 'settings', 'landing', 'errors'];
 // Loaded at start-up, before any screen: `common`, and `errors`, which API error messages read through the global
 // i18n.t (util/api) outside any component, so no useTranslation/Suspense ever waits for it (B-034).

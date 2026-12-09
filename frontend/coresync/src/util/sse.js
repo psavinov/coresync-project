@@ -40,12 +40,12 @@ export class SSEParser {
  * defaults to the API address. Local builds against docker compose set REACT_APP_EVENTS_SERVER to the events
  * service (:8001): the compose API runs a small gunicorn thread pool, and long-lived streams would use it up (B-012).
  */
-export function eventsUrl(path) {
+function eventsUrl(path) {
   const base = import.meta.env.REACT_APP_EVENTS_SERVER;
   return base ? `${base}${versionedPath(path)}` : apiUrl(path);
 }
 
-export class StreamError extends Error {
+class StreamError extends Error {
   constructor(message, status = 0) { super(message); this.status = status; }
 }
 

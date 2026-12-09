@@ -25,7 +25,7 @@ async function loadZxcvbn() {
 }
 
 /** The product's own words (B-026): a copy of backend `util/passwords.CONTEXT_WORDS`; keep the two in step. */
-export const CONTEXT_WORDS = [
+const CONTEXT_WORDS = [
   'coresync', 'core', 'sync', 'vgf',
   'value', 'values', 'goal', 'goals', 'action', 'actions', 'habit', 'habits', 'target', 'targets',
   'checkin', 'balance', 'focus', 'today', 'report', 'review', 'password', 'login',
@@ -35,7 +35,7 @@ export const CONTEXT_WORDS = [
   'habitos', 'hábitos', 'equilibrio', 'informe', 'contraseña',
 ];
 
-export const STRENGTH_LABELS = ['Very weak', 'Weak', 'Fair', 'Strong', 'Very strong'];
+const STRENGTH_LABELS = ['Very weak', 'Weak', 'Fair', 'Strong', 'Very strong'];
 export const MIN_ACCEPTED_SCORE = 2;
 
 /** Resolves to { score: 0..4, label, warning } for the password; userInputs are penalised. */

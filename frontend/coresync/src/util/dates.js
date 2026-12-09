@@ -11,7 +11,7 @@ import { DATE_FORMAT } from './dateUtil';
 import { activeLanguage } from '../i18n';
 
 // I-01.12: display formats follow the active language (05/10/2024 · 10.05.2024 · 10/05/2024).
-export const DATE_LOCALES = { en: enUS, ru, es };
+const DATE_LOCALES = { en: enUS, ru, es };
 export const dateLocale = (lang = activeLanguage()) => DATE_LOCALES[lang] || enUS;
 /** First day of the week for calendars: Sunday in English (US), Monday in Russian and Spanish. */
 export const weekStartsOn = (lang = activeLanguage()) => dateLocale(lang).options?.weekStartsOn ?? 0;

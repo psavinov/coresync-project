@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 import i18n from '../i18n';
 
-export const APP_NAME = 'CoreSync';
+const APP_NAME = 'CoreSync';
 
 /**
  * Per-route page names (I-04.03, WCAG 2.4.2) as `common` catalogue keys (I-01.03). Pass the component's `t` so
  * titles follow a language change; without one the current i18n language is used.
  */
-export const ROUTE_TITLES = {
+const ROUTE_TITLES = {
   landing: null, // the landing page is just the product name
   today: 'nav.today',
   values: 'nav.values',

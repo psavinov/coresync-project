@@ -37,7 +37,7 @@ export const networkErrorMessage = () => i18n.t('errors:network');
 export const NETWORK_ERROR_MESSAGE = networkErrorMessage();
 
 // 401s that ask the user to confirm it's them (I-13.04/06), not a dead session: they don't log out.
-export const KEEP_SESSION_CODES = new Set(['REAUTH_REQUIRED', 'REAUTH_FAILED', 'MFA_REQUIRED', 'MFA_INVALID']);
+const KEEP_SESSION_CODES = new Set(['REAUTH_REQUIRED', 'REAUTH_FAILED', 'MFA_REQUIRED', 'MFA_INVALID']);
 let unauthorizedHandler = null;
 
 /** Register a callback invoked when an authenticated request gets a 401. Returns an unregister fn. */
@@ -51,7 +51,7 @@ export function setUnauthorizedHandler(handler) {
 }
 
 // I-07.12: a 403 FEATURE_NOT_AVAILABLE / LIMIT_REACHED means the UI's copy of the entitlements may be stale.
-export const ENTITLEMENT_CODES = new Set(['FEATURE_NOT_AVAILABLE', 'LIMIT_REACHED']);
+const ENTITLEMENT_CODES = new Set(['FEATURE_NOT_AVAILABLE', 'LIMIT_REACHED']);
 let entitlementDeniedHandler = null;
 
 /** Register a callback invoked when an authenticated request is refused by plan. Returns an unregister fn. */
@@ -73,7 +73,7 @@ export const getLastFailedRequestId = () => lastFailedRequestId;
  * versioned already (`/api/…`) and the health checks are left as they are. `{ legacy: true }` sends the old path
  * (only the one-time refresh fallback below uses it, while the server still serves the old paths).
  */
-export const API_PREFIX = '/api/v1';
+const API_PREFIX = '/api/v1';
 
 export function versionedPath(path) {
   return /^\/(api|health)(\/|$)/.test(path) ? path : `${API_PREFIX}${path}`;

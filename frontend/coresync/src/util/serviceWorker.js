@@ -2,7 +2,7 @@
  * Service worker registration (I-04.24): production builds only. The worker caches the app shell and the API reads
  * Today needs, so the installed app opens offline (public/sw.js).
  */
-export function apiOrigin() {
+function apiOrigin() {
   const base = import.meta.env.REACT_APP_CORESYNC_SERVER;
   try { return base ? new URL(base).origin : window.location.origin; } catch (e) { return window.location.origin; }
 }
