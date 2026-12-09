@@ -7,7 +7,7 @@ import socket
 
 from jobs import _db, job
 
-log = logging.getLogger("jobs.reminders")
+log = logging.getLogger(__name__)
 WORKER_ID = f"{socket.gethostname()}:{os.getpid()}"
 
 

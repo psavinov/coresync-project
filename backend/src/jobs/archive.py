@@ -3,7 +3,7 @@ import logging
 
 from jobs import _db, job
 
-log = logging.getLogger("jobs.archive")
+log = logging.getLogger(__name__)
 
 
 @job(queue="default", max_retries=3, time_limit_seconds=300)

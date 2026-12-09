@@ -4,7 +4,7 @@ import logging
 from jobs import _db, job
 from social import matching
 
-log = logging.getLogger("jobs.matching")
+log = logging.getLogger(__name__)
 
 
 def _run(db, ids, members=None):

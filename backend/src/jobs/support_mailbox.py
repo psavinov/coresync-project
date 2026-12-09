@@ -10,7 +10,7 @@ from flask import current_app
 from jobs import _db, job
 from jobs.bounces import connect
 
-log = logging.getLogger("jobs.support_mailbox")
+log = logging.getLogger(__name__)
 
 
 @job(queue="email", max_retries=3, time_limit_seconds=120)

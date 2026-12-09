@@ -4,7 +4,7 @@ import logging
 from jobs import _db, job
 from util import derived_signals
 
-log = logging.getLogger("jobs.derived")
+log = logging.getLogger(__name__)
 
 
 @job(queue="default", max_retries=3, time_limit_seconds=240)

@@ -21,7 +21,7 @@ import dramatiq
 from jobs.runtime import broker  # noqa: F401  (must be configured before actors are defined)
 from util.time_util import utcnow
 
-log = logging.getLogger("jobs")
+log = logging.getLogger(__name__)
 
 JOB_RUNS = "job_runs"
 

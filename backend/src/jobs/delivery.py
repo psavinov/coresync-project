@@ -4,7 +4,7 @@ import logging
 
 from jobs import _db, job
 
-log = logging.getLogger("jobs.delivery")
+log = logging.getLogger(__name__)
 
 
 @job(queue="email", max_retries=1, time_limit_seconds=55)

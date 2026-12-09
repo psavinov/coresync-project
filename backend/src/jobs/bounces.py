@@ -11,7 +11,7 @@ from flask import current_app
 
 from jobs import _db, job
 
-log = logging.getLogger("jobs.bounces")
+log = logging.getLogger(__name__)
 
 
 def connect(config, prefix="bounce_imap"):
