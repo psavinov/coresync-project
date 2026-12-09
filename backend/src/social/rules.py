@@ -191,11 +191,6 @@ def load_pairs(db, a, others, now=None):
                          reported=o in reported) for o in others}
 
 
-def blocked_either_way(db, a, b):
-    return db[BLOCKS].count_documents({"$or": [{"blocker": a, "blocked": b}, {"blocker": b, "blocked": a}]},
-                                      limit=1) > 0
-
-
 def can_see(db, viewer_id, target_id, now=None):
     return see_decision(load_user(db, viewer_id, now), load_user(db, target_id, now),
                         load_pair(db, viewer_id, target_id, now))

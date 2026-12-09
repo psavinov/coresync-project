@@ -94,9 +94,6 @@ SENSITIVE = {
            ("debt_crisis", "No puedo pagar mis deudas y me llaman los cobradores"), ("abuse", "Mi pareja me pega")],
 }
 
-INSIGHTS = ("VALUES_WITHOUT_GOALS", "GOALS_WITHOUT_TARGETS", "GOALS_NO_ACTIONS", "GOALS_OVERDUE", "GOALS_STALE",
-            "GOALS_DUE_SOON")
-
 
 @dataclass
 class Case:

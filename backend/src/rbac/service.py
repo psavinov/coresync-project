@@ -116,11 +116,6 @@ def active_assignments(db, user_id, now=None):
     return list(db.role_assignments.find(query).sort("granted_at", 1))
 
 
-def active_roles(db, user_id, now=None):
-    """Role ids from the user's active assignments, oldest grant first, without duplicates (no default role)."""
-    return list(dict.fromkeys(doc["role"] for doc in active_assignments(db, user_id, now)))
-
-
 def merge(role_docs):
     """One value per registry feature from role documents (bool OR, limit max with None = unlimited winning)."""
     out = {}
