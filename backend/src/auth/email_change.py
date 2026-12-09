@@ -23,6 +23,7 @@ from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from email_delivery.outbox import send_email_later
 from util.http import error, json_body
+from util.logging_setup import security_event
 from util.rate_limit import rate_limit
 from util.time_util import format_email_date, utcnow
 from util.users import find_user_by_email, normalize_email
@@ -45,6 +46,7 @@ def request_email_change(user, new_email):
         "pending_email": new_email,
         "pending_email_requested_at": utcnow(),
     }})
+    security_event("email_change_requested", user["_id"])      # SF-031
     confirm = create_token(user["_id"], "change_email", data={"email": new_email, "old": normalize_email(old_email)})
     cancel = create_token(user["_id"], "cancel_email_change", data={"email": new_email})
     lang = user.get("language") or "en"
@@ -95,6 +97,7 @@ def confirm_email_change():
         })
     except DuplicateKeyError:
         return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")
+    security_event("email_change_confirmed", user["_id"])
     revoke_tokens(user["_id"], "cancel_email_change", db=db)
     revoke_tokens(user["_id"], "verify_email", db=db)        # links for the old address are void
     revoke_tokens(user["_id"], "reset_password", db=db)
@@ -119,6 +122,7 @@ def cancel_email_change_by_link():
     if user is None or user.get("pending_email") != doc["data"].get("email"):
         return error(400, INVALID_LINK, code="INVALID_LINK")
     clear_pending_email(user["_id"])
+    security_event("email_change_reverted", user["_id"], via="link")
     return json.dumps({"cancelled": True})
 
 
@@ -127,4 +131,7 @@ def cancel_email_change_by_link():
 @token_required
 def cancel_email_change(user_id):
     """Signed in: Settings › "Cancel change"."""
-    return json.dumps({"cancelled": clear_pending_email(user_id)})
+    cancelled = clear_pending_email(user_id)
+    if cancelled:
+        security_event("email_change_reverted", user_id, via="settings")
+    return json.dumps({"cancelled": cancelled})

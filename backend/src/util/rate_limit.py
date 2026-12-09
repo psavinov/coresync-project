@@ -130,7 +130,9 @@ def init_rate_limiter(app):
     app.extensions[EXTENSION_KEY] = RedisRateLimiter(client) if client is not None else RateLimiter()
 
 
-def too_many_requests(retry_after):
+def too_many_requests(retry_after, scope=None):
+    from util.logging_setup import security_event      # SF-031: key name only, never the IP or the account
+    security_event("rate_limited", level=logging.WARNING, scope=scope or request.endpoint)
     body, status = error(429, "Too many requests, please try again later.", code="RATE_LIMITED")
     return Response(body, status, content_type="application/json; charset=utf-8",
                     headers={"Retry-After": str(retry_after)})
@@ -185,7 +187,7 @@ def rate_limit(limit, per_seconds, scope):
             if limiter is not None:
                 retry_after = limiter.hit((scope, request.remote_addr), limit, per_seconds)
                 if retry_after:
-                    return too_many_requests(retry_after)
+                    return too_many_requests(retry_after, scope)
             return f(*args, **kwargs)
         return wrapped
     return decorator

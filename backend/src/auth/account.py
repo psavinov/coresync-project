@@ -11,6 +11,7 @@ from decorator.returns_json import returns_json
 from decorator.recent_auth import requires_recent_auth
 from decorator.token_required import token_required
 from util.http import error, json_body
+from util.logging_setup import security_event
 from util.passwords import password_problem, problem_code, verify_password
 from util.rate_limit import rate_limit
 from util.time_util import iso_utc
@@ -47,6 +48,7 @@ def change_password(user_id):
 
     session_id = _current_session_id()
     set_password(user, new, keep_session_id=session_id)
+    security_event("password_changed", user_id)
     # Old access tokens are now invalid; hand this device a fresh one for its session.
     from auth.auth_controller import session_response
     session = get_db().sessions.find_one({"_id": session_id}) if session_id else None
@@ -80,5 +82,6 @@ def revoke_session(user_id, session_id):
     current_id = _current_session_id()
     if not get_db().sessions.find_one({"_id": session_id, "user_id": user_id}, {"_id": 1}):
         return error(404, "Session not found.")
+    security_event("session_revoked", user_id, current=session_id == current_id)
     end_sessions(user_id, [session_id])   # I-08.03 / SF-002: that device's stream closes and its pushes stop
     return json.dumps({"revoked": session_id, "current": session_id == current_id})

@@ -10,6 +10,7 @@ from db.connection import get_db
 from decorator.returns_json import returns_json
 from email_delivery.outbox import send_email_later
 from util.http import error, json_body
+from util.logging_setup import security_event
 from util.passwords import hash_password, password_problem, problem_code
 from util.rate_limit import hit as rate_limit_hit, rate_limit
 from util.time_util import format_email_date, utcnow
@@ -55,6 +56,7 @@ def forgot_password():
     user = find_user_by_email(email) if email else None
     # SF-014: per account, whatever the client IP; past the cap the mail is dropped and the answer stays the same.
     if user is not None and not rate_limit_hit(("forgot_account", user["_id"]), RESET_MAILS_LIMIT, RESET_MAILS_WINDOW):
+        security_event("password_reset_requested", user["_id"])    # SF-031 (existing accounts only; the answer is the same)
         raw = create_token(user["_id"], "reset_password")
         send_email_later("reset_password", user["email"], user.get("language") or "en",
                          {"name": user.get("name") or "", "link": app_link(f"/reset-password?token={raw}")},
@@ -81,6 +83,7 @@ def reset_password():
     if doc is None or user is None or doc["user_id"] != user["_id"]:
         return error(400, INVALID_LINK, code="INVALID_LINK")
     set_password(user, password)
+    security_event("password_reset_completed", user["_id"])
     # Clicking the emailed link also proves the user owns the address.
     get_db().users.update_one({"_id": user["_id"]}, {"$set": {"email_verified": True}})
     return json.dumps({"reset": True})

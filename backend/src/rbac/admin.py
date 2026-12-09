@@ -96,7 +96,7 @@ def admin_required(feature="admin.access", minutes=DEFAULT_MINUTES):
                 return reauth_error(minutes, user["_id"])
             retry_after = rate_limit.hit(("admin", user["_id"]), ADMIN_RATE_LIMIT, 60)
             if retry_after:
-                return rate_limit.too_many_requests(retry_after)
+                return rate_limit.too_many_requests(retry_after, "admin")
             g.current_user = user
             g.auth_claims = claims
             from db.connection import get_db

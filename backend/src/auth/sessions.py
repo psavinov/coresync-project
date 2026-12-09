@@ -258,6 +258,8 @@ def end_sessions(user_id, session_ids):
 
 
 def revoke_all_sessions(user_id):
+    from util.logging_setup import security_event      # SF-031
+    security_event("sessions_revoked_all", user_id)
     _drop_devices([s["_id"] for s in get_db().sessions.find({"user_id": user_id}, {"_id": 1})])
     get_db().sessions.delete_many({"user_id": user_id})
     from notifications.service import publish_control   # I-08.03: open event streams close (I-08.10)

@@ -1,6 +1,7 @@
 import json
 from analytics import track
 from util import reminder_schedule
+from util.logging_setup import security_event
 from util.profiles import ensure_profile
 from util.age import MIN_APP_AGE, may_use_app
 from datetime import datetime
@@ -143,7 +144,7 @@ def update_user(user_id):
             # both the EMAIL_TAKEN oracle and confirmation mails to arbitrary addresses.
             retry_after = rate_limit_hit(("email_change", user_id), EMAIL_CHANGE_LIMIT, EMAIL_CHANGE_WINDOW)
             if retry_after:
-                return too_many_requests(retry_after)
+                return too_many_requests(retry_after, "email_change")
             if is_disposable(email):
                 return error(400, DISPOSABLE_EMAIL, code="DISPOSABLE_EMAIL", fields={"email": DISPOSABLE_EMAIL})
             existing = find_user_by_email(email)
@@ -190,6 +191,7 @@ def delete_user(user_id):
         return not_found("User")
     erase_user_data(get_db(), user_id, current_app.config["secret_key"], current_app.config.get("secret_key_previous"))
     revoke_all_sessions(user_id)
+    security_event("account_deleted", user_id)      # SF-031: the hash outlives the account only in the log stream
 
     return User(**removed).to_json()
 
