@@ -1,41 +1,43 @@
+# SF-026: the same gate as `make check` (hashed Python locks, `npm ci`, gitleaks, pip-audit, Bandit, npm audit),
+# actions pinned by commit SHA (bump with Dependabot / `git ls-remote --tags https://github.com/actions/<name>`),
+# read-only token, no secrets. Dormant until the repository has a remote.
 name: CI
 
 on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  backend:
+  check:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0            # gitleaks scans the history
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version-file: backend/.python-version
-          cache: pip
-          cache-dependency-path: backend/requirements-dev.txt
-      - run: pip install -r requirements-dev.txt
-      - run: ruff check .
-      - run: pytest --cov --cov-config=.coveragerc --cov-fail-under=95
-
-  frontend:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend/coresync
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
-          node-version: 20
+          node-version: 24          # as in frontend/coresync/Dockerfile
           cache: npm
-          cache-dependency-path: frontend/coresync/package-lock.json
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run test:coverage
-      - run: npm run build
+          cache-dependency-path: |
+            frontend/coresync/package-lock.json
+            backend/email-templates/package-lock.json
+      - name: Install from the locks (pip --require-hashes, npm ci)
+        run: |
+          make install
+          cd backend/email-templates && npm ci
+      - name: make check (lockfiles, backend, frontend, security, budget)
+        run: make check
         env:
           REACT_APP_CORESYNC_SERVER: https://api.example.invalid
