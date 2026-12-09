@@ -66,13 +66,14 @@ def new_ref():
 
 
 def create_ticket(db, *, email, subject, body, type="support", source="widget", user=None, name=None,
-                  context=None, attachments=None, now=None):
-    """Store a new ticket and return it. `user` (a user doc) links it to an account."""
+                  context=None, attachments=None, now=None, link_account=True):
+    """Store a new ticket and return it. `user` (a user doc) links it to an account; without it the account with
+    that address is linked, unless `link_account` is False (unverified inbound mail, SF-019)."""
     if type not in TYPES or source not in SOURCES:
         raise ValueError("unknown ticket type or source")
     now = now or utcnow()
     email = normalize_email(email or (user or {}).get("email") or "")
-    if user is None and email:
+    if user is None and email and link_account:
         user = db.users.find_one({"email": email}, {"_id": 1, "name": 1, "email": 1})
     ticket = {
         "_id": new_id(), "ref": new_ref(), "user_id": (user or {}).get("_id"), "email": email,

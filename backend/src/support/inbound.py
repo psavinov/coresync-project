@@ -13,7 +13,13 @@ message to `process_message`:
 * **Append.** The text (quoted history cut off) is added as a user message; a `pending` or `resolved` ticket goes
   back to `open`.
 * **New ticket.** Otherwise `service.create_ticket(source="email", type="support")`, linked to the account with that
-  address if there is one.
+  address if there is one **and the sender is verified** (below).
+* **Sender verification (SF-019).** The From header alone proves nothing. A mail counts as `sender_verified` only
+  when the topmost `Authentication-Results` header was added by *our* receiving server (`SUPPORT_AUTHSERV_ID`; any
+  header below it is ignored, it may have come from the sender) and says `dmarc=pass` for the From domain, or `dkim=pass`
+  with a signing domain aligned to it (no `dmarc=fail`), and the reply address is the From address. Unverified mail
+  never links an account and never writes into a verified ticket; it opens (or continues) a ticket marked
+  `sender_verified: false`. With `SUPPORT_AUTHSERV_ID` unset nothing is verified.
 * **Not tickets.** Auto-replies and bulk mail (Auto-Submitted, Precedence bulk/junk/list, X-Autoreply,
   mailer-daemon / postmaster senders) and our own outgoing addresses are ignored, so two autoresponders can't loop.
   A Message-ID already stored is skipped, so a message that couldn't be deleted is never filed twice.
@@ -93,7 +99,69 @@ def parse(raw):
         "message_id": message_id.group(0) if message_id else None,
         "references": references,
         "automated": _is_automated(msg, from_address),
+        "verified": sender_verified(msg, normalize_email(from_address or ""), _authserv_id())
+        and normalize_email(address or from_address or "") == normalize_email(from_address or ""),
     }
+
+
+def _authserv_id():
+    from flask import current_app, has_app_context
+    return current_app.config.get("support_authserv_id") if has_app_context() else None
+
+
+_COMMENT_RE = re.compile(r"\([^()]*\)")
+
+
+def _auth_results(msg, authserv_id):
+    """Result set ({method: [(result, {prop: value})]}) of the topmost `Authentication-Results` header, if our
+    server added it (its id). Anything below it may have come with the message from the sender, so it's ignored,
+    even with our id: a split result (one header per milter) then only loses verification, never grants it."""
+    if not authserv_id:
+        return []
+    wanted = authserv_id.strip().lower()
+    found = []
+    for header in (msg.get_all("Authentication-Results") or [])[:1]:
+        parts = [p.strip() for p in _COMMENT_RE.sub("", str(header)).split(";")]
+        if not parts or not parts[0] or parts[0].split()[0].lower() != wanted:
+            break
+        results = {}
+        for part in parts[1:]:
+            tokens = part.split()
+            if not tokens or "=" not in tokens[0]:
+                continue
+            method, result = (x.strip().lower() for x in tokens[0].split("=", 1))
+            props = {}
+            for token in tokens[1:]:
+                key, _, value = token.partition("=")
+                if value:
+                    props[key.lower()] = value.strip().strip('"').lower()
+            results.setdefault(method, []).append((result, props))
+        found.append(results)
+    return found
+
+
+def _aligned(domain, from_domain):
+    domain = (domain or "").rsplit("@", 1)[-1].strip(".")
+    return bool(domain) and (domain == from_domain or from_domain.endswith("." + domain)
+                             or domain.endswith("." + from_domain))
+
+
+def sender_verified(msg, from_address, authserv_id):
+    """True when our server's Authentication-Results show the From domain passed DMARC, or an aligned DKIM pass."""
+    from_domain = (from_address or "").rsplit("@", 1)[-1].lower() if "@" in (from_address or "") else ""
+    if not from_domain:
+        return False
+    verified = False
+    for results in _auth_results(msg, authserv_id):
+        for result, props in results.get("dmarc", []):
+            if result == "fail":
+                return False
+            if result == "pass" and props.get("header.from", from_domain) == from_domain:
+                verified = True
+        for result, props in results.get("dkim", []):
+            if result == "pass" and _aligned(props.get("header.d") or props.get("header.i"), from_domain):
+                verified = True
+    return verified
 
 
 def _is_automated(msg, from_address):
@@ -118,14 +186,22 @@ def find_thread(db, mail):
         ours = OUR_REPLY_RE.match(ref)
         query = {"_id": ours.group(1)} if ours else {"messages.message_id": ref}
         ticket = tickets.find_one(query)
-        if ticket and ticket.get("email") == mail["email"]:
+        if _may_write(ticket, mail):
             return ticket
     match = REF_RE.search(mail["subject"])
     if match:
         ticket = tickets.find_one({"ref": match.group(1)})
-        if ticket and ticket.get("email") == mail["email"]:
+        if _may_write(ticket, mail):
             return ticket
     return None
+
+
+def _may_write(ticket, mail):
+    """Same address, and (SF-019) unverified mail only continues tickets that are unverified themselves: never one
+    linked to an account or opened by a verified sender or the signed-in widget."""
+    if not ticket or ticket.get("email") != mail["email"]:
+        return False
+    return mail["verified"] or (ticket.get("user_id") is None and ticket.get("sender_verified") is False)
 
 
 def _body_with_note(mail):
@@ -148,7 +224,7 @@ def process_message(db, raw, now=None):
     ticket = find_thread(db, mail)
     if ticket is not None and ticket.get("status") != "closed":
         message = {"_id": new_id(), "from": "user", "author": None, "body": _body_with_note(mail), "at": now,
-                   "emailed": False, "message_id": mail["message_id"]}
+                   "emailed": False, "message_id": mail["message_id"], "sender_verified": mail["verified"]}
         changes = {"updated_at": now, "last_message_at": now}
         if ticket.get("status") in REOPEN:
             changes["status"] = "open"
@@ -156,10 +232,14 @@ def process_message(db, raw, now=None):
         return "appended"
     subject = REF_RE.sub("", mail["subject"]).strip() or "(no subject)"
     created = create_ticket(db, email=mail["email"], name=mail["name"] or None, subject=subject,
-                            body=_body_with_note(mail), type="support", source="email", now=now)
-    if mail["message_id"]:
-        db[COLLECTION].update_one({"_id": created["_id"], "messages._id": created["messages"][0]["_id"]},
-                                  {"$set": {"messages.$.message_id": mail["message_id"]}})
+                            body=_body_with_note(mail), type="support", source="email", now=now,
+                            link_account=mail["verified"])
+    db[COLLECTION].update_one({"_id": created["_id"], "messages._id": created["messages"][0]["_id"]},
+                              {"$set": {"sender_verified": mail["verified"],
+                                        "messages.$.message_id": mail["message_id"],
+                                        "messages.$.sender_verified": mail["verified"]}})
+    if not mail["verified"]:
+        log.info("support mailbox: sender not verified; ticket %s not linked to an account", created["ref"])
     return "created"
 
 

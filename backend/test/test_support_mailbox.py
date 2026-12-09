@@ -12,9 +12,16 @@ from test_bounces import FakeImap
 API = "/api/v1/admin/tickets"
 
 
+AUTHSERV = "mx.coresync.test"
+PASS = f"{AUTHSERV}; spf=pass smtp.mailfrom=example.com; dkim=pass header.d=example.com; dmarc=pass header.from=example.com"
+
+
 def mail(sender="Carol <carol@example.com>", subject="Can't log in", body="Help, the code never arrives.",
-         message_id="<m1@mail.example.com>", in_reply_to=None, html=None, headers=None, attachment=False):
+         message_id="<m1@mail.example.com>", in_reply_to=None, html=None, headers=None, attachment=False,
+         auth=PASS):
     msg = EmailMessage()
+    if auth:                                 # SF-019: what our receiving server adds on top
+        msg["Authentication-Results"] = auth
     msg["From"], msg["To"], msg["Subject"] = sender, "support@coresync.me", subject
     if message_id:
         msg["Message-ID"] = message_id
@@ -36,7 +43,8 @@ def mail(sender="Carol <carol@example.com>", subject="Can't log in", body="Help,
 
 
 @pytest.fixture
-def ctx(app):
+def ctx(app, monkeypatch):
+    monkeypatch.setitem(app.config, "support_authserv_id", AUTHSERV)
     with app.test_request_context("/"):
         yield
 
@@ -50,6 +58,7 @@ def test_new_mail_opens_a_ticket_linked_to_the_account(db, ctx):
     assert inbound.process_message(db, mail(attachment=True)) == "created"
     [ticket] = tickets(db)
     assert (ticket["source"], ticket["type"], ticket["status"], ticket["user_id"]) == ("email", "support", "open", "c1")
+    assert ticket["sender_verified"] is True and ticket["messages"][0]["sender_verified"] is True
     assert ticket["subject"] == "Can't log in" and ticket["name"] == "Carol"
     message = ticket["messages"][0]
     assert message["message_id"] == "<m1@mail.example.com>"
@@ -128,11 +137,14 @@ def test_duplicate_message_id_is_filed_once(db, ctx):
 
 
 def test_html_only_mail_and_reply_to(db, ctx):
+    insert_user(db, user_id="w1", email="carol@work.example.com")
     raw = mail(body=None, html="<p>Hello<br>team</p><script>x()</script><p>Tom &amp; Jerry</p>",
                headers={"Reply-To": "Carol Work <carol@work.example.com>"})
     assert inbound.process_message(db, raw) == "created"
     ticket = tickets(db)[0]
     assert ticket["email"] == "carol@work.example.com"
+    # SF-019: DMARC vouches for From only, so a different Reply-To isn't verified and links no account.
+    assert ticket["user_id"] is None and ticket["sender_verified"] is False
     assert ticket["messages"][0]["body"] == "Hello\nteam\nTom & Jerry"
 
 
@@ -164,3 +176,58 @@ def test_a_broken_message_does_not_block_the_rest(app, db, monkeypatch):
     monkeypatch.setattr(inbound, "process_message", flaky)
     imap = FakeImap([b"x", b"y"])
     assert inbound.read_mailbox(db, imap) == ["created"] and imap.deleted == {2}
+
+
+# --- SF-019: only mail our server authenticated links an account or writes into a verified ticket ------------------
+
+@pytest.mark.parametrize("auth", [
+    None,                                                                         # no header at all
+    "mx.attacker.example; dmarc=pass header.from=example.com",                    # someone else's server
+    f"{AUTHSERV}; dmarc=fail header.from=example.com; dkim=pass header.d=example.com",
+    f"{AUTHSERV}; spf=pass smtp.mailfrom=example.com; dmarc=none header.from=example.com",   # SPF alone
+    f"{AUTHSERV}; dkim=pass header.d=attacker.example; dmarc=none header.from=example.com",  # unaligned DKIM
+    f"{AUTHSERV}; dmarc=pass header.from=attacker.example",                       # passed for another domain
+])
+def test_spoofed_mail_is_not_linked_to_the_account(db, ctx, auth):
+    insert_user(db, user_id="c1", email="carol@example.com", name="Carol")
+    assert inbound.process_message(db, mail(auth=auth)) == "created"
+    [ticket] = tickets(db)
+    assert ticket["user_id"] is None and ticket["sender_verified"] is False
+    assert ticket["messages"][0]["sender_verified"] is False
+
+
+def test_forged_header_below_ours_is_ignored(db, ctx):
+    """Only the topmost header counts; a sender-supplied copy with our id further down doesn't."""
+    insert_user(db, user_id="c1", email="carol@example.com")
+    raw = mail(auth=f"{AUTHSERV}; dmarc=none header.from=example.com",
+               headers={"Received": "from x by y", "Authentication-Results": PASS})
+    inbound.process_message(db, raw)
+    assert tickets(db)[0]["user_id"] is None
+
+
+def test_aligned_dkim_without_dmarc_policy_is_verified(db, ctx):
+    insert_user(db, user_id="c1", email="carol@example.com")
+    raw = mail(sender="carol@example.com", auth=f"{AUTHSERV} 1; dkim=pass (2048-bit key) header.d=example.com "
+                                                 "header.s=s1; dmarc=none (p=none) header.from=example.com")
+    inbound.process_message(db, raw)
+    assert tickets(db)[0]["user_id"] == "c1"
+
+
+def test_unverified_mail_cannot_write_into_a_verified_ticket(db, ctx):
+    inbound.process_message(db, mail())
+    ref = tickets(db)[0]["ref"]
+    spoof = mail(subject=f"Re: [#{ref}] please delete my account", message_id="<s1@x>",
+                 in_reply_to="<m1@mail.example.com>", auth=None)
+    assert inbound.process_message(db, spoof) == "created"
+    assert len(tickets(db)[0]["messages"]) == 1 and tickets(db)[1]["sender_verified"] is False
+    # ...while an unverified sender can continue its own unverified ticket.
+    again = mail(subject=f"Re: [#{tickets(db)[1]['ref']}]", message_id="<s2@x>", auth=None)
+    assert inbound.process_message(db, again) == "appended"
+    assert tickets(db)[1]["messages"][1]["sender_verified"] is False
+
+
+def test_without_an_authserv_id_nothing_is_verified(app, db):
+    insert_user(db, user_id="c1", email="carol@example.com")
+    with app.test_request_context("/"):
+        inbound.process_message(db, mail())
+    assert tickets(db)[0]["user_id"] is None

@@ -80,6 +80,7 @@ ENV_VARS = {
     "support_imap_user": "SUPPORT_IMAP_USER",
     "support_imap_password": "SUPPORT_IMAP_PASSWORD",
     "support_imap_ssl": "SUPPORT_IMAP_SSL",
+    "support_authserv_id": "SUPPORT_AUTHSERV_ID",   # SF-019: our MTA's Authentication-Results id (unset = no mail verified)
     "email_from": "EMAIL_FROM",
     "smtp_host": "SMTP_HOST",
     "smtp_port": "SMTP_PORT",
