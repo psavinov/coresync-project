@@ -5,7 +5,7 @@
 # The worker has its own target (`--target worker`, image coresync-worker): the API image plus CPU-only torch,
 # transformers and the pinned embeddings model, baked in so nothing is downloaded at runtime (I-03.18).
 
-FROM python:3.12-slim AS build
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /build
 # I-12.16: the exact, hashed dependency set (requirements.lock is generated from requirements.txt by `make lock`).
@@ -21,7 +21,7 @@ COPY src/ /build/src/
 COPY scripts/fetch_embeddings_model.py /build/scripts/
 RUN /opt/venv/bin/python scripts/fetch_embeddings_model.py /opt/models/paraphrase-multilingual-MiniLM-L12-v2
 
-FROM python:3.12-slim AS runtime
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS runtime
 # tzdata: zoneinfo needs the system database for user timezones. `upgrade` picks up Debian security fixes released
 # after the base image (the image scan, I-12.17, gates on fixable CRITICALs).
 RUN apt-get update \

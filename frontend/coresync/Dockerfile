@@ -4,7 +4,7 @@
 #     --build-arg REACT_APP_CORESYNC_SERVER=http://localhost:8000 \
 #     --build-arg REACT_APP_GOOGLE_CLIENT_ID=... frontend/coresync
 
-FROM node:24-alpine AS build
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -29,7 +29,7 @@ RUN npm run build && node scripts/write-nginx-headers.mjs /app/security-headers.
 
 # Mainline nginx, pinned to a minor release, plus Alpine security updates at build time: the image scan
 # (scripts/image-scan.sh, I-12.17) fails on fixable CRITICAL CVEs, and stable 1.30.6 had several (2026-12-02).
-FROM nginxinc/nginx-unprivileged:1.31-alpine AS runtime
+FROM nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e AS runtime
 USER root
 RUN apk upgrade --no-cache
 USER 101

@@ -48,7 +48,7 @@ x-api-env: &api-env
 
 services:
   mongo:
-    image: mongo:7
+    image: mongo:7@sha256:9cd8fe3671ece58fce719a18daf16aab516a971f5f5ba59bed330ae10778c20f
     # Root credentials switch on --auth; the root user exists only for admin work (`docker compose exec mongo …`).
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-root}
@@ -65,7 +65,7 @@ services:
       retries: 20
 
   redis:
-    image: redis:7-alpine
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     # B-028: password required; REDISCLI_AUTH lets `docker compose exec redis redis-cli …` (healthcheck, runbooks) sign in.
     command: ["sh", "-c", "exec redis-server --requirepass \"$$REDISCLI_AUTH\""]
     environment:
@@ -79,7 +79,7 @@ services:
       retries: 20
 
   mailpit:
-    image: axllent/mailpit:latest
+    image: axllent/mailpit:latest@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
     ports: ["${MAILPIT_PORT:-8025}:8025", "${MAILPIT_SMTP_PORT:-1025}:1025"]
 
   # S3-compatible object storage for I-05.11 (`--profile storage`): RustFS (Apache-2.0; MinIO's images are no longer
@@ -87,7 +87,7 @@ services:
   #   STORAGE_BACKEND=s3 STORAGE_ENDPOINT=http://s3:9000 STORAGE_PUBLIC_ENDPOINT=http://localhost:9000
   #   STORAGE_BUCKET=coresync STORAGE_CREATE_BUCKET=true STORAGE_ACCESS_KEY=coresync STORAGE_SECRET_KEY=<below>
   s3:
-    image: rustfs/rustfs:1.0.7
+    image: rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
     profiles: [storage]
     environment:
       RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:-coresync}
@@ -100,7 +100,7 @@ services:
   # (user bounces / password bounces). Set BOUNCE_IMAP_HOST=greenmail BOUNCE_IMAP_PORT=3143 on the worker to use it.
   # Also the support mailbox (I-11.13): user support/support; SUPPORT_IMAP_HOST=greenmail SUPPORT_IMAP_PORT=3143.
   greenmail:
-    image: greenmail/standalone:2.1.2
+    image: greenmail/standalone:2.1.2@sha256:572d22796908375678119a13fabfcdc5416c9003404ab975fe824692fe02ba03
     profiles: [mail]
     environment:
       GREENMAIL_OPTS: -Dgreenmail.setup.test.smtp -Dgreenmail.setup.test.imap -Dgreenmail.hostname=0.0.0.0 -Dgreenmail.users=bounces:bounces,support:support -Dgreenmail.users.login=local_part
@@ -220,7 +220,7 @@ services:
   # Metrics (I-12.13, `--profile monitoring`): Prometheus http://localhost:9090, Grafana http://localhost:3001
   # (dashboard "CoreSync overview", anonymous read access; admin / ${GRAFANA_ADMIN_PASSWORD:-admin} to edit).
   prometheus:
-    image: prom/prometheus:v3.5.0
+    image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
     profiles: [monitoring]
     command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=7d"]
     volumes:
@@ -230,7 +230,7 @@ services:
     depends_on: [api, events, worker]
 
   grafana:
-    image: grafana/grafana-oss:12.1.0
+    image: grafana/grafana-oss:12.1.0@sha256:6ac590e7cabc2fbe8d7b8fc1ce9c9f0582177b334e0df9c927ebd9670469440f
     profiles: [monitoring]
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
@@ -252,7 +252,7 @@ services:
   # Metabase http://localhost:3003 (ad-hoc questions) on MongoDB as coresync_analytics, who can read only the
   # pseudonymous `events` and `metrics_daily` collections.
   umami-db:
-    image: postgres:17-alpine
+    image: postgres:17-alpine@sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0
     profiles: [analytics]
     environment:
       POSTGRES_DB: umami
@@ -266,7 +266,7 @@ services:
       retries: 20
 
   umami:
-    image: ghcr.io/umami-software/umami:3.5.1
+    image: ghcr.io/umami-software/umami:3.5.1@sha256:3a7d6bc4a873db874c0674fd38cddb2507d416dc7beccacd19e2d196d02222a0
     profiles: [analytics]
     environment:
       DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD:-local-umami-db-change-me}@umami-db:5432/umami
@@ -278,7 +278,7 @@ services:
       umami-db: {condition: service_healthy}
 
   metabase-mongo-user:
-    image: mongo:7
+    image: mongo:7@sha256:9cd8fe3671ece58fce719a18daf16aab516a971f5f5ba59bed330ae10778c20f
     profiles: [analytics]
     environment:
       MONGO_ANALYTICS_USERNAME: ${MONGO_ANALYTICS_USERNAME:-coresync_analytics}
@@ -293,7 +293,7 @@ services:
     restart: "no"
 
   metabase:
-    image: metabase/metabase:v0.65.8
+    image: metabase/metabase:v0.65.8@sha256:6ae46d8f7719fd38098cdd79183ded16efe364a74b877dbccad4557396cb32a4
     profiles: [analytics]
     environment:
       MB_DB_FILE: /metabase-data/metabase.db

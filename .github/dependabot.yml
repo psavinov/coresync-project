@@ -1,0 +1,19 @@
+# SF-027: proposes digest, lockfile and action bumps (policy and time frames: docs/security/dependency-updates.md).
+# Dormant until the repository has a GitHub remote; the same bumps can be done by hand with `make lock` / `npm update`.
+version: 2
+updates:
+  - package-ecosystem: docker
+    directories: ["/backend", "/frontend/coresync", "/proxy", "/mail"]
+    schedule: {interval: weekly}
+  - package-ecosystem: docker-compose
+    directory: "/"
+    schedule: {interval: weekly}
+  - package-ecosystem: pip
+    directory: "/backend"
+    schedule: {interval: weekly}
+  - package-ecosystem: npm
+    directories: ["/frontend/coresync", "/backend/email-templates"]
+    schedule: {interval: weekly}
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: {interval: weekly}
