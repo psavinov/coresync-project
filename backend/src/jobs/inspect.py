@@ -51,10 +51,25 @@ def _fresh(message):
                    options=options)
 
 
-class StubInspector:
+class _Inspector:
+    """Retry and discard on top of a broker-specific `_take(failed_id) -> (message, queue)`."""
+
     def __init__(self, broker):
         self.broker = broker
 
+    def retry(self, failed_id):
+        message, queue = self._take(failed_id)
+        if message is None:
+            return None
+        self.broker.enqueue(_fresh(message))
+        return {"actor": message.actor_name, "queue": queue}
+
+    def discard(self, failed_id):
+        message, queue = self._take(failed_id)
+        return None if message is None else {"actor": message.actor_name, "queue": queue}
+
+
+class StubInspector(_Inspector):
     def queue_names(self):
         return sorted({_base(q) for q in self.broker.queues} | set(self.broker.dead_letters_by_queue))
 
@@ -85,21 +100,10 @@ class StubInspector:
                     return proxy._message, _base(name)
         return None, None
 
-    def retry(self, failed_id):
-        message, queue = self._take(failed_id)
-        if message is None:
-            return None
-        self.broker.enqueue(_fresh(message))
-        return {"actor": message.actor_name, "queue": queue}
 
-    def discard(self, failed_id):
-        message, queue = self._take(failed_id)
-        return None if message is None else {"actor": message.actor_name, "queue": queue}
-
-
-class RedisInspector:
+class RedisInspector(_Inspector):
     def __init__(self, broker):
-        self.broker = broker
+        super().__init__(broker)
         self.client = broker.client
         self.ns = broker.namespace
 
@@ -150,17 +154,6 @@ class RedisInspector:
             if removed:                                     # another admin may have taken it meanwhile
                 return Message.decode(data), name
         return None, None
-
-    def retry(self, failed_id):
-        message, queue = self._take(failed_id)
-        if message is None:
-            return None
-        self.broker.enqueue(_fresh(message))
-        return {"actor": message.actor_name, "queue": queue}
-
-    def discard(self, failed_id):
-        message, queue = self._take(failed_id)
-        return None if message is None else {"actor": message.actor_name, "queue": queue}
 
 
 def inspector(broker=None):
