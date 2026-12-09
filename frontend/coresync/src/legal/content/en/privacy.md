@@ -48,11 +48,12 @@ We keep data in the European Economic Area where we can. Google LLC is in the Un
 ## How long we keep it
 
 - **Your account and everything in it:** until you delete it. If you don't sign in for 18 months we email you; after 24 months (and at least 30 days after that email) the account is deleted.
-- **Deleted account:** erased at once from the live database. Encrypted backups expire on their own schedule; if a backup is ever restored, deleted accounts are erased again.
+- **Deleted account:** erased at once from the live database. Encrypted backups are deleted within a year (daily copies after 35 days, monthly copies after 12 months); if a backup is ever restored, deleted accounts are erased again.
 - **Archived values, goals and actions:** 30 days. **Reports beyond your plan's history:** 30 days.
 - **Community:** unanswered invites 14 days; chat messages 90 days after a contact ends (longer only while an abuse report is being handled).
 - **Notifications and email delivery records:** 90 days. **Usage events:** 13 months. **Error reports:** 90 days. **Webhook delivery log:** 30 days. **Change history:** 1 year. **AI drafts:** 24 hours; weekly AI recaps are deleted when you turn AI suggestions off.
-- **Server logs:** up to 30 days. **Security audit records and proof of consent:** as long as needed for security and to defend legal claims.
+- **Support messages:** with your account; messages from people without an account, 1 year after the last message.
+- **Server logs:** up to 30 days. **Staff audit records:** 2 years. **Proof of consent:** as long as needed to defend legal claims.
 
 ## Your rights
 

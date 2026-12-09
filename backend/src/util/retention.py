@@ -16,6 +16,7 @@ DELETE_AFTER = dt.timedelta(days=730)        # 24 months
 NOTICE_PERIOD = dt.timedelta(days=30)        # at least this long between the warning and deletion
 DELIVERIES_KEEP = dt.timedelta(days=90)
 JOB_RUNS_KEEP = dt.timedelta(days=30)
+ORPHAN_TICKETS_KEEP = dt.timedelta(days=365)  # SF-036: tickets without an account, after their last message
 TOUCH_EVERY = dt.timedelta(days=1)
 BATCH = 500
 
@@ -56,7 +57,10 @@ def run(db, now=None, dry_run=False):
             if not dry_run:
                 _warn(db, user, last + DELETE_AFTER if last + DELETE_AFTER > now + NOTICE_PERIOD else now + NOTICE_PERIOD, now)
     purge = {"deliveries": ({"updated_at": {"$lt": now - DELIVERIES_KEEP}}),
-             "job_runs": ({"finished_at": {"$lt": now - JOB_RUNS_KEEP}})}
+             "job_runs": ({"finished_at": {"$lt": now - JOB_RUNS_KEEP}}),
+             # Account-owned tickets go with the account; mail from non-users (or unverified senders) has no account
+             # to follow, so it ends a year after the last message (SF-036).
+             "support_tickets": ({"user_id": None, "last_message_at": {"$lt": now - ORPHAN_TICKETS_KEEP}})}
     for collection, query in purge.items():
         report["purged"][collection] = (db[collection].count_documents(query) if dry_run
                                         else db[collection].delete_many(query).deleted_count)

@@ -71,10 +71,29 @@ def test_operational_records_are_purged(app, db):
                                {"_id": "new", "notification_id": "n2", "channel": "email", "updated_at": ago(5)}])
     db.job_runs.insert_many([{"_id": "j-old", "finished_at": ago(40)}, {"_id": "j-new", "finished_at": ago(1)}])
     with app.app_context():
-        assert retention.run(db, NOW, dry_run=True)["purged"] == {"deliveries": 1, "job_runs": 1}
+        assert retention.run(db, NOW, dry_run=True)["purged"] == {"deliveries": 1, "job_runs": 1, "support_tickets": 0}
         assert db.deliveries.count_documents({}) == 2
         retention.run(db, NOW)
     assert [d["_id"] for d in db.deliveries.find()] == ["new"] and [d["_id"] for d in db.job_runs.find()] == ["j-new"]
+
+
+def test_orphan_support_tickets_expire_a_year_after_the_last_message(app, db):
+    """SF-036: tickets without an account have an end date; account tickets go with the account."""
+    db.support_tickets.insert_many([
+        {"_id": "orphan-old", "ref": "TA0001", "user_id": None, "email": "x@example.org", "last_message_at": ago(400)},
+        {"_id": "orphan-new", "ref": "TA0002", "user_id": None, "email": "y@example.org", "last_message_at": ago(200)},
+        {"_id": "account-old", "ref": "TA0003", "user_id": "u1", "email": "u@example.org", "last_message_at": ago(900)},
+    ])
+    with app.app_context():
+        assert retention.run(db, NOW, dry_run=True)["purged"]["support_tickets"] == 1
+        retention.run(db, NOW)
+    assert sorted(t["_id"] for t in db.support_tickets.find()) == ["account-old", "orphan-new"]
+
+
+def test_audit_log_expires_after_two_years(db):
+    """SF-036: migration 0057 puts a TTL on audit_log.at."""
+    ttl = {i["name"]: i for i in db.audit_log.list_indexes()}["ttl_audit_log"]
+    assert dict(ttl["key"]) == {"at": 1} and ttl["expireAfterSeconds"] == 730 * 86400
 
 
 def test_migration_backfills_last_active(db):
@@ -90,4 +109,4 @@ def test_migration_backfills_last_active(db):
 def test_job_entry_point(app, db):
     from jobs import retention as job
     with app.app_context():
-        assert job.apply_retention.fn(dry_run=True) == {"warned": 0, "deleted": 0, "purged": {"deliveries": 0, "job_runs": 0}}
+        assert job.apply_retention.fn(dry_run=True) == {"warned": 0, "deleted": 0, "purged": {"deliveries": 0, "job_runs": 0, "support_tickets": 0}}

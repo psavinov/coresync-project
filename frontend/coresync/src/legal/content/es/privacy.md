@@ -48,11 +48,12 @@ Siempre que podemos, guardamos los datos en el Espacio Económico Europeo. Googl
 ## Cuánto tiempo los conservamos
 
 - **Tu cuenta y todo su contenido:** hasta que la elimines. Si no inicias sesión en 18 meses te enviamos un email; a los 24 meses (y al menos 30 días después de ese email) la cuenta se elimina.
-- **Cuenta eliminada:** se borra al instante de la base de datos en uso. Las copias de seguridad cifradas caducan según su propio calendario; si alguna vez se restaura una copia, las cuentas eliminadas se vuelven a borrar.
+- **Cuenta eliminada:** se borra al instante de la base de datos en uso. Las copias de seguridad cifradas se borran en menos de un año (las diarias a los 35 días, las mensuales a los 12 meses); si alguna vez se restaura una copia, las cuentas eliminadas se vuelven a borrar.
 - **Valores, objetivos y acciones archivados:** 30 días. **Informes más allá del historial de tu plan:** 30 días.
 - **Comunidad:** invitaciones sin respuesta, 14 días; mensajes de chat, 90 días después de que termine un contacto (más tiempo solo mientras se tramita una denuncia).
 - **Notificaciones y registros de entrega de emails:** 90 días. **Eventos de uso:** 13 meses. **Informes de errores:** 90 días. **Registro de envíos de webhooks:** 30 días. **Historial de cambios:** 1 año. **Borradores de IA:** 24 horas; los resúmenes semanales de IA se eliminan cuando desactivas las sugerencias de IA.
-- **Registros del servidor:** hasta 30 días. **Registros de auditoría de seguridad y prueba del consentimiento:** el tiempo necesario por seguridad y para defendernos de reclamaciones legales.
+- **Mensajes a soporte:** con tu cuenta; los de personas sin cuenta, 1 año después del último mensaje.
+- **Registros del servidor:** hasta 30 días. **Registro de acciones del personal:** 2 años. **Prueba del consentimiento:** el tiempo necesario para defendernos de reclamaciones legales.
 
 ## Tus derechos
 

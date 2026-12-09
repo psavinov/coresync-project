@@ -159,7 +159,7 @@ SUGGESTION_EVENT_INDEXES = [
 
 # 0030: RBAC (I-07.03, plans/07 §7.4). `roles` and `rbac_settings` are keyed by `_id` and need no extra index.
 # A live assignment carries `active: true` (unset on revoke or lapse), so one user can't hold the same role twice
-# at once while revoked history stays. Usage counters go 7 days after their period ends; the audit log is kept.
+# at once while revoked history stays. Usage counters go 7 days after their period ends; the audit log is kept 2 years (0057, SF-036).
 RBAC_INDEXES = [
     ("role_assignments", [("user_id", ASCENDING), ("role", ASCENDING)],
      {"unique": True, "partialFilterExpression": {"active": True}, "name": "uniq_active_user_role"}),
@@ -299,6 +299,12 @@ WEBHOOK_INDEXES = [
     ("webhook_deliveries", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_webhook_deliveries"}),
 ]
 
+# 0057: SF-036: the staff audit log is kept 2 years (`at` is when the entry was written).
+AUDIT_LOG_KEEP_DAYS = 730
+AUDIT_RETENTION_INDEXES = [
+    ("audit_log", [("at", ASCENDING)], {"expireAfterSeconds": AUDIT_LOG_KEEP_DAYS * 86400, "name": "ttl_audit_log"}),
+]
+
 EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notifications"] + REMINDER_SKIP_INDEXES
                     + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
                     + LOGIN_DEVICE_INDEXES + ERROR_EVENT_INDEXES + ANALYTICS_INDEXES + PROFILE_INDEXES
@@ -311,7 +317,8 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + SOCIAL_INDEXES + ALIAS_INDEXES
                     + CANDIDATE_INDEXES + CONTENT_INDEXES
                     + MATCHING_INDEXES + LIST_QUERY_INDEXES + IDEMPOTENCY_INDEXES
-                    + CALENDAR_FEED_INDEXES + DEVICE_INDEXES + AI_CACHE_INDEXES + WEBHOOK_INDEXES)
+                    + CALENDAR_FEED_INDEXES + DEVICE_INDEXES + AI_CACHE_INDEXES + WEBHOOK_INDEXES
+                    + AUDIT_RETENTION_INDEXES)
 
 
 def create_indexes(db, specs):
