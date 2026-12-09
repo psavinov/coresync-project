@@ -6,3 +6,4 @@
 10055	INFO	CSP notices: report-uri is kept next to report-to on purpose (Firefox and older Safari only support report-uri)
 10024	INFO	Sensitive Information in URL: one-click unsubscribe links carry a signed, single-purpose token (RFC 8058)
 90022	OUTOFSCOPE	http://api:8000/api/v1/admin/.*
+40026	IGNORE	DOM XSS (active): launches a browser inside the ZAP container, which crashes the API scan; the API serves JSON only, the SPA is covered by the baseline scan and CSP
