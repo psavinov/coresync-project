@@ -6,10 +6,17 @@ module.exports = {
   root: true,
   extends: ['react-app', 'plugin:jsx-a11y/strict'],
   plugins: ['i18next'],
-  overrides: [{ files: ['src/icons/IconPreview.js'], rules: { 'i18next/no-literal-string': 'off' } }],   // dev-only page
+  overrides: [
+    { files: ['src/icons/IconPreview.js'], rules: { 'i18next/no-literal-string': 'off' } },   // dev-only page
+    // CS-19 ceiling: these were above 25 when it was set; splitting them was dropped (SI-030). Lower, never raise.
+    { files: ['src/util/api/client.js', 'src/canvas/MyCoreSync.js', 'src/canvas/ActionEditor.js', 'src/components/Header.js',
+      'src/canvas/ValueEditor.js', 'src/components/Login.js'], rules: { complexity: ['error', 50] } },
+  ],
   env: { browser: true, es2022: true },
   parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
   rules: {
+    // CS-19: no function grows more complex than the most complex one outside the list above (CanvasShell 24).
+    complexity: ['error', 25],
     // Design tokens only (I-09.08, plans/09 §9.7.4): no raw hex colours in JSX inline styles.
     'no-restricted-syntax': ['error', {
       selector: `JSXAttribute[name.name='style'] Literal[value=${HEX}]`,

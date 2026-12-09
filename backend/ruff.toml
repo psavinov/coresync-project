@@ -2,4 +2,12 @@ line-length = 120
 extend-exclude = ["src/frontend"]
 
 [lint]
-select = ["F", "E9"]
+select = ["F", "E9", "C901"]
+
+# CS-19 ceiling: no function more complex than today's most complex (15, mccabe). Lower, never raise.
+[lint.mccabe]
+max-complexity = 15
+
+[lint.per-file-ignores]
+# The OpenAPI builder's operation() (22) walks every decorator kind in one place; see SI-026.
+"src/api_docs/openapi.py" = ["C901"]
