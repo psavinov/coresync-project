@@ -1,4 +1,6 @@
-import { request, withCallbacks } from './client';
+// @ts-check
+import { withCallbacks } from './client';
+import { apiCall } from './typed';
 
 /**
  * Per-user suggestions (plans/03 §3.5): goal ideas for a value (I-03.08), action ideas for a goal (I-03.09) and the
@@ -16,19 +18,22 @@ export function getGoalIdeasAPICall(userId, valueId, options = {}, token, succes
   return withCallbacks(goalIdeas(userId, valueId, options, token), successCallback, errorCallback);
 }
 
+/** @param {string} userId @param {string} valueId @param {{ lang?: string, limit?: number }} options @param {string} token */
 function goalIdeas(userId, valueId, { lang, limit = 30 } = {}, token) {
-  const params = new URLSearchParams({ value_id: valueId, limit: String(limit) });
-  if (lang) params.set('lang', lang);
-  return request('GET', `/users/${userId}/suggestions/goals?${params}`, { token })
-    .then((data) => ({ items: data?.items || [], ai: data?.ai || null, aiBlocked: data?.ai_blocked || null }));
+  const query = { value_id: valueId, limit: String(limit), lang: lang || undefined };
+  return apiCall('get', '/api/v1/users/{user_id}/suggestions/goals', { path: { user_id: userId }, query, token })
+    .then((/** @type {any} */ data) => ({ items: data?.items || [], ai: data?.ai || null, aiBlocked: data?.ai_blocked || null }));
 }
 
+/**
+ * @param {string} userId @param {string} goalId @param {{ lang?: string, level?: string, limit?: number }} options
+ * @param {string} token @param {(data: any) => void} [successCallback] @param {(error: any) => void} [errorCallback]
+ */
 export function getActionSuggestionsAPICall(userId, goalId, { lang, level, limit = 15 } = {}, token, successCallback, errorCallback) {
-  const params = new URLSearchParams({ goal_id: goalId, limit: String(limit) });
-  if (lang) params.set('lang', lang);
-  if (level) params.set('level', level);
+  const query = { goal_id: goalId, limit: String(limit), lang: lang || undefined, level: level || undefined };
   return withCallbacks(
-    request('GET', `/users/${userId}/suggestions/actions?${params}`, { token }).then((data) => data?.items || []),
+    apiCall('get', '/api/v1/users/{user_id}/suggestions/actions', { path: { user_id: userId }, query, token })
+      .then((/** @type {any} */ data) => data?.items || []),
     successCallback, errorCallback,
   );
 }
@@ -36,7 +41,7 @@ export function getActionSuggestionsAPICall(userId, goalId, { lang, level, limit
 /** Fire-and-forget: ranking signals must never get in the user's way, so failures are ignored. */
 export function sendSuggestionEvents(userId, token, events) {
   if (!userId || !events.length) return Promise.resolve();
-  return request('POST', `/users/${userId}/suggestions/events`, { token, body: { events: events.slice(0, 100) } })
+  return apiCall('post', '/api/v1/users/{user_id}/suggestions/events', { path: { user_id: userId }, token, body: { events: events.slice(0, 100) } })
     .catch(() => {});
 }
 
