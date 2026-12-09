@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import Alert from 'react-bootstrap/Alert';
 import Form from 'react-bootstrap/Form';
 import { useAuth } from '../../context/AuthContext';
 import { FLAGS, useFlag } from '../../context/useFlag';
 import { useEntitlement } from '../../context/useEntitlement';
-import { consentAPICall } from '../../util/api/user.api';
+import useConsentSwitch from '../../privacy/useConsentSwitch';
 import UpgradePrompt from '../common/UpgradePrompt';
 
 /**
@@ -15,22 +15,11 @@ import UpgradePrompt from '../common/UpgradePrompt';
  */
 export default function AiSettings() {
   const { t } = useTranslation('settings');
-  const { profile, setProfile } = useAuth();
+  const { profile } = useAuth();
   const paused = useFlag(FLAGS.AI_KILL_SWITCH, false) === true;
   const perDay = useEntitlement('ai.requests_per_day');
-  const [state, setState] = useState({ saving: false, error: null, saved: false });
+  const [state, onChange] = useConsentSwitch('ai_suggestions', 'ai_opt_in');
   if (!profile) return null;
-
-  const onChange = (event) => {
-    const granted = event.target.checked;
-    setState({ saving: true, error: null, saved: false });
-    consentAPICall(profile._id, profile.token, 'ai_suggestions', granted, 'settings', () => {
-      setProfile({ ...profile, ai_opt_in: granted });
-      setState({ saving: false, error: null, saved: true });
-    }, (error) => setState({
-      saving: false, saved: false, error: error?.message || t('privacy.save_failed'),
-    }));
-  };
 
   return (
     <div className="mb-3">

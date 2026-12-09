@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { legalPath } from '../legal/pages';
 import { openCookieSettings } from '../privacy/cookieConsent';
 import Alert from 'react-bootstrap/Alert';
 import Form from 'react-bootstrap/Form';
 import { useAuth } from '../context/AuthContext';
-import { consentAPICall } from '../util/api/user.api';
+import useConsentSwitch from '../privacy/useConsentSwitch';
 
 /**
  * Settings › Privacy (plans/11 I-14.05). The analytics switch is saved at once as a
@@ -15,20 +15,9 @@ import { consentAPICall } from '../util/api/user.api';
  */
 export default function PrivacySettings() {
   const { t } = useTranslation('settings');
-  const { profile, setProfile } = useAuth();
-  const [state, setState] = useState({ saving: false, error: null, saved: false });
+  const { profile } = useAuth();
+  const [state, onChange] = useConsentSwitch('analytics', 'analytics_consent');
   if (!profile) return null;
-
-  const onChange = (event) => {
-    const granted = event.target.checked;
-    setState({ saving: true, error: null, saved: false });
-    consentAPICall(profile._id, profile.token, 'analytics', granted, 'settings', () => {
-      setProfile({ ...profile, analytics_consent: granted });
-      setState({ saving: false, error: null, saved: true });
-    }, (error) => setState({
-      saving: false, saved: false, error: error?.message || t('privacy.save_failed'),
-    }));
-  };
 
   return (
     <div className="mb-3">
