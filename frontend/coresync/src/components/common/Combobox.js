@@ -24,7 +24,7 @@ export function filterOptions(options, query) {
  * `options`: `[{ id, label, hint? }]`. Extra `inputProps` (aria-describedby, aria-invalid, onBlur…) go on the input.
  */
 export default function Combobox({ id, value, onChange, options, onSelect, onOpen, placeholder, className = 'form-control', inputProps = {} }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');   // what the user typed since the last pick; the prefilled text doesn't filter
   const [active, setActive] = useState(-1);

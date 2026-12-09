@@ -6,7 +6,7 @@ import styles from './Accessibility.module.css';
 
 /** /whats-new (I-14.15): the localized changelog, public. Opening it clears the "What's new" badge. */
 export default function WhatsNew() {
-  const { i18n } = useTranslation();
+  const { i18n } = useTranslation('common');
   const [page, setPage] = useState(null);
   const bodyRef = useRef(null);
 

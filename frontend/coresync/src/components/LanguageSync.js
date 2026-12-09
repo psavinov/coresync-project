@@ -14,7 +14,7 @@ export const LANGUAGE_PATCH_DEBOUNCE_MS = 500;
 export function useLanguageSync() {
   const { profile, updateProfile } = useAuth() || {};
   const toast = useToast();
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const accountLanguage = LANGUAGES.includes(profile?.language) ? profile.language : null;
   const timer = useRef(null);
   const pending = useRef(false);

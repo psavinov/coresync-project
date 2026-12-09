@@ -9,7 +9,7 @@ import styles from './Shell.module.css';
 /** Mobile bottom tab bar (I-04.02): Today · Values · Report · Profile, hidden from the `lg` breakpoint up. */
 export default function BottomTabBar() {
   const { pathname } = useLocation();
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const items = useVisibleNav(APP_NAV);
   const badge = useSocialBadge();
   return (

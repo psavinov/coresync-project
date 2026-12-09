@@ -37,7 +37,7 @@ function CanvasShell({ settings = false, community = false }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { values, goals } = useCanvas();
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const [sidebarOpen, setSidebarOpen] = useState(readSidebarOpen);
   const [addRequest, setAddRequest] = useState(null);
   const reportOpen = pathname === '/app/report';

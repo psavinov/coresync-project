@@ -28,7 +28,7 @@ const FeedbackDialog = lazy(() => import('./support/FeedbackDialog'));
 /** In-app primary nav (I-04.02): Today · Values · Report as real links; needs the router. */
 function AppNavItems({ onNavigate }) {
   const { pathname } = useLocation();
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const items = useVisibleNav(HEADER_NAV);
   const badge = useSocialBadge();
   return items.map((item) => {
@@ -49,7 +49,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   const { scrollToElement, scrollRef, setTargetRef } = useScroll();
   const { profile, initializing, login, signup } = useAuth();
   const inRouter = useInRouterContext();
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { t: tAuth } = useTranslation('auth');
   const [localOpenSettings, setLocalOpenSettings] = useState(false);
   // Under the router /settings shows the dialog (I-04.01); standalone the header keeps it local.

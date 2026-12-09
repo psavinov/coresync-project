@@ -49,7 +49,7 @@ export function bounds(rows, keys, percent) {
 }
 
 function KpiChart({ id, keys, percent = false, rows }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const [lo, hi] = bounds(rows, keys, percent);
   const n = rows.length;
   const x = (i) => PAD.left + (n <= 1 ? (W - PAD.left - PAD.right) / 2 : (i * (W - PAD.left - PAD.right)) / (n - 1));
@@ -124,7 +124,7 @@ function KpiChart({ id, keys, percent = false, rows }) {
  * login), so its error is shown as is.
  */
 export default function AdminKpis() {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { profile } = useAuth();
   const isAdmin = useEntitlement('admin.access');
   const [days, setDays] = useState(30);

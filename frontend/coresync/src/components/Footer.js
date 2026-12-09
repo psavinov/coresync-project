@@ -8,7 +8,7 @@ import styles from './Footer.module.css';
 /** Site footer on the public pages (I-04.23): help, accessibility statement, security policy, legal documents and
  * cookie settings (SF-039). Not on /app or /settings, where the canvas fills the screen (Settings › Social & privacy links them). */
 export default function Footer() {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { pathname } = useLocation();
   if (/^\/(app|settings)(\/|$)/.test(pathname)) return null;
   return (

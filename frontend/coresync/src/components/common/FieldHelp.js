@@ -11,7 +11,7 @@ import styles from './EditorSurface.module.css';
  * `learnMore` (a help page slug, I-14.14) adds a "Learn more" link; it opens in a new tab so the form isn't lost.
  */
 export default function FieldHelp({ id, label, learnMore, children }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const [open, setOpen] = useState(false);
   return (
     <div className={styles.help}>

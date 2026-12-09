@@ -40,7 +40,7 @@ const IconPreview = import.meta.env.DEV ? lazy(() => import('./icons/IconPreview
 /** Everything inside the router: the URL decides between the landing page and the app (plans/04 §4.2). */
 export function AppShell() {
   const location = useLocation();
-  const { t } = useTranslation();   // re-renders on a language change, so titles follow it
+  const { t } = useTranslation('common');   // re-renders on a language change, so titles follow it
   const navigate = useNavigate();
   const openCanvas = /^\/(app|settings)(\/|$)/.test(location.pathname);
   // Components written before the router still call setOpenCanvas(true|false); it now navigates.

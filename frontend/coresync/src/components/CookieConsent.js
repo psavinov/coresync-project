@@ -15,7 +15,7 @@ import styles from './CookieConsent.module.css';
  * or before a choice. A non-modal region, so the page stays usable (and readable) while it's open.
  */
 export default function CookieConsent() {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const consent = useCookieConsent();
   const [open, setOpen] = useState(false);
   const [customize, setCustomize] = useState(false);

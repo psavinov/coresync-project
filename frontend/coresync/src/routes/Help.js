@@ -35,7 +35,7 @@ export function useRouterLinks(ref, content) {
  */
 export default function Help() {
   const { slug = 'index' } = useParams();
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useTranslation('common');
   const [page, setPage] = useState(undefined);   // undefined = loading, null = unknown
   const bodyRef = useRef(null);
 

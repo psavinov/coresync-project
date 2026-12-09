@@ -43,7 +43,7 @@ function readAsDataUrl(file) {
 }
 
 function FeedbackDialog({ initialType = 'feedback', onClose }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { profile } = useAuth();
   const toast = useToast();
   const uid = useId();

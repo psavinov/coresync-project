@@ -14,7 +14,7 @@ function write(key, value) { try { localStorage.setItem(key, value); } catch (e)
  * offered from the third visit, until the user installs or says "Not now" (then never again).
  */
 export default function InstallPrompt() {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const [deferred, setDeferred] = useState(null);
   const [visits] = useState(() => {
     const next = (Number(read(VISITS_KEY)) || 0) + 1;

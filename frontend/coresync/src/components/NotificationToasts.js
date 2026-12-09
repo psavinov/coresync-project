@@ -37,7 +37,7 @@ export function inQuietHours(quiet, now = new Date()) {
  * the user's quiet hours (security alerts always show).
  */
 export default function NotificationToasts() {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { profile } = useAuth();
   const { subscribe } = useNotifications();
   const toast = useToast();

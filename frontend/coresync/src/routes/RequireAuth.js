@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext';
 
 /** Guards /app/* and /settings/* (I-04.01): waits for session restore, else back to the landing page with login open. */
 export default function RequireAuth({ children }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { profile, initializing } = useAuth();
   const location = useLocation();
   if (initializing) {

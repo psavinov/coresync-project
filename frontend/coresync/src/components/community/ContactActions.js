@@ -21,7 +21,7 @@ export const personName = (person) => person?.display_name || (person?.handle ? 
  * `onGone(message)` when the contact leaves the list (removed, blocked, or already gone); `onReported(message)`.
  */
 export default function ContactActions({ contact, onGone, onReported, align = 'end' }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { profile } = useAuth();
   const toast = useToast();
   const confirm = useConfirm();
@@ -76,7 +76,7 @@ export default function ContactActions({ contact, onGone, onReported, align = 'e
 
 /** Report a contact: a reason (required), an optional note, and "Also block" (on by default). */
 export function ReportDialog({ contact, name, onClose, onDone, context = 'contact', refId }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { profile } = useAuth();
   const toast = useToast();
   const [reason, setReason] = useState('');

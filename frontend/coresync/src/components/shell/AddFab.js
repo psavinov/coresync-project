@@ -7,7 +7,7 @@ import styles from './Shell.module.css';
 /** Mobile floating "+" on the Values and Goal screens (I-04.02). `onAdd(kind)` opens the matching editor. */
 export default function AddFab({ onAdd }) {
   const { pathname } = useLocation();
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const target = addTargetFor(pathname);
   if (!target) return null;
   const label = t(target.labelKey);

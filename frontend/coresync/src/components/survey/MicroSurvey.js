@@ -12,7 +12,7 @@ const THANKS_MS = 4000;
  * takes the slot, so it never comes back after a reload. One tap answers; "Not now" dismisses. Failures are silent.
  */
 export default function MicroSurvey({ context }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { profile } = useAuth();
   const userId = profile?._id;
   const tokenRef = useRef(profile?.token);

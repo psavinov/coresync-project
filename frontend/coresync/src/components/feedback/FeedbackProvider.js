@@ -43,7 +43,7 @@ export function errorDetails(error, fallback = i18n.t('toast.generic_error')) {
 let nextId = 0;
 
 function Toast({ toast, onDismiss }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const timer = useRef(null);
   const duration = toast.duration === undefined ? TOAST_DURATION[toast.variant] : toast.duration;
   const start = useCallback(() => {
@@ -79,7 +79,7 @@ function Toast({ toast, onDismiss }) {
 }
 
 function ConfirmDialog({ request, onDone }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const cancelRef = useRef(null);
   const { title, message, confirmLabel = t('action.ok'), cancelLabel = t('action.cancel'), danger = false } = request;
   return (
@@ -100,7 +100,7 @@ function ConfirmDialog({ request, onDone }) {
 }
 
 export default function FeedbackProvider({ children }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const [toasts, setToasts] = useState([]);
   const [request, setRequest] = useState(null);
 

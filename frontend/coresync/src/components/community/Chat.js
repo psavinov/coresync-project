@@ -60,7 +60,7 @@ export function unreadMarker(messages, unread) {
  * with `confirm: true`. Removed/blocked conversations answer 404: the page says so and links back to Contacts.
  */
 export default function Chat({ conversationId }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { profile } = useAuth();
   const toast = useToast();
   const confirm = useConfirm();

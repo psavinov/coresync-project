@@ -63,7 +63,7 @@ export function notificationText(t, item) {
 }
 
 function InboxItem({ item, onOpen, inRouter }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const text = notificationText(t, item);
   return (
     <li>
@@ -83,7 +83,7 @@ function InboxItem({ item, onOpen, inRouter }) {
 
 /** The bell's dropdown (I-08.15): newest notifications grouped Today / Earlier, Mark all read. */
 const InboxPopover = forwardRef(function InboxPopover({ items, loading, unread, onOpen, onMarkAll, inRouter = false, ...popoverProps }, ref) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const groups = groupByDay(items || []);
   return (
     // A non-modal dialog, not react-bootstrap's default role "tooltip": it holds links and a button (B-014).

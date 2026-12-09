@@ -14,7 +14,7 @@ export const SAFETY_TIPS = ['anonymous', 'private_details', 'money', 'meet_publi
  * still closes for this visit. It links to the full guide (help page `community-safety`).
  */
 export function SafetyPanel() {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { profile } = useAuth();
   const [show, setShow] = useState(false);
 
@@ -47,7 +47,7 @@ export function SafetyPanel() {
 
 /** "This is the start of your conversation" note with a link to the guide: for the top of every chat (I-06.22). */
 export function ChatStartNote() {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   return (
     <p className="small text-muted text-center my-3" data-testid="chat-start-note">
       {t('community.safety.chat_start')}{' '}

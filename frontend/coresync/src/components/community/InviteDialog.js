@@ -26,7 +26,7 @@ export function blockedReason(findings = [], t) {
  * `onSent()` after 201; `onGone(message)` when the person can no longer be invited (404 / 409).
  */
 export default function InviteDialog({ card, onClose, onSent, onGone }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { profile } = useAuth();
   const [preset, setPreset] = useState(INVITE_PRESETS[0]);
   const [note, setNote] = useState('');

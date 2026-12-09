@@ -5,7 +5,7 @@ import useOnline from '../../util/useOnline';
 
 /** I-04.24: offline, the app shows the last saved data read-only; say so, and that changes wait for the network. */
 export default function OfflineBanner() {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { profile } = useAuth();
   const online = useOnline();
   if (online && !profile?.offline) return null;

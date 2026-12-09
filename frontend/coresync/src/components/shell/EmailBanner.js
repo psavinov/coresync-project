@@ -9,7 +9,7 @@ import { useAuth } from '../../context/AuthContext';
  * waits for the link sent to the new address (`pending_email`); the banner says where to look.
  */
 export default function EmailBanner() {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { profile } = useAuth();
   const status = profile?.email_status;
   const pending = profile?.pending_email;

@@ -40,7 +40,7 @@ export function QrCode({ value, label }) {
 }
 
 function Dialog({ titleId, title, onClose, children, footer }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   return createPortal(
     <DialogShell className="cs-dialog" onClose={onClose} labelledBy={titleId}>
       <Modal.Dialog centered fullscreen="sm-down">

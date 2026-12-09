@@ -27,7 +27,7 @@ export function sectionFor(pathname) {
  * carry the badge counts (pending invites, unread messages; I-06.17).
  */
 export default function Community() {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { pathname } = useLocation();
   const badge = useSocialBadge();
   const { key: active, conversationId } = sectionFor(pathname);

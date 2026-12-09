@@ -25,7 +25,7 @@ export function FlagLabel({ code, children }) {
  * Switching is instant (no reload) and remembered on this device; I-01.06 also saves it to the account.
  */
 export default function LanguageSelector({ className = '', variant = 'link', onChange }) {
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useTranslation('common');
   const saveChoice = useLanguageSync();   // account sync when signed in (I-01.06)
   // `language`, not `resolvedLanguage`: the latter stays "en" while a translation is still missing.
   const base = String(i18n.language || '').split('-')[0];

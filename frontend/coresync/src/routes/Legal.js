@@ -10,7 +10,7 @@ import styles from './Accessibility.module.css';
  * The version shown is the one sign-up and re-consent record.
  */
 export default function Legal({ doc }) {
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useTranslation('common');
   const [page, setPage] = useState(undefined);   // undefined = loading, null = unknown
   const bodyRef = useRef(null);
 

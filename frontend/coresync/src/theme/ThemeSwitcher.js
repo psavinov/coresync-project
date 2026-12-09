@@ -13,7 +13,7 @@ const OPTIONS = [
 /** Header theme menu (I-09.20): icon button + Light · Dark · System with a checkmark. */
 export default function ThemeSwitcher({ className = '', variant = 'link' }) {
   const { preference, resolved, setPreference, syncError } = useTheme();
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const current = OPTIONS.find((o) => o.value === preference) || OPTIONS[2];
   const name = preference === 'system'
     ? t('theme.label_system', { resolved: t(`theme.${resolved}`).toLowerCase() })

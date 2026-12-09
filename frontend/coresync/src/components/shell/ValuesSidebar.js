@@ -39,7 +39,7 @@ export function goalOutline(goals, valueId) {
  */
 export default function ValuesSidebar({ values, goals = [], activeValueId, activeGoalId, open, onToggle }) {
   const { resolved: theme } = useTheme();
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const [expanded, setExpanded] = useState(() => new Set(activeValueId ? [activeValueId] : []));
   useEffect(() => {
     if (activeValueId) setExpanded((prev) => (prev.has(activeValueId) ? prev : new Set([...prev, activeValueId])));

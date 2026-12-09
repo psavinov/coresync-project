@@ -8,7 +8,7 @@ export const MAIN_ID = 'content';
  * to <main> itself, so the next Tab starts inside the content.
  */
 export default function SkipLink() {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const skip = (event) => {
     const main = document.getElementById(MAIN_ID);
     if (!main) return;

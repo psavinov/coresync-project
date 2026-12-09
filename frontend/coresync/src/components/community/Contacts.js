@@ -20,7 +20,7 @@ export const chatPath = (conversationId) => `/app/community/chat/${encodeURIComp
  * Leaving the list is announced in a polite live region; nothing reloads.
  */
 export default function Contacts() {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { profile } = useAuth();
   const [items, setItems] = useState(null);
   const [unread, setUnread] = useState({});

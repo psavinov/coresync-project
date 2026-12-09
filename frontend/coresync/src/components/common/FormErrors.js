@@ -60,7 +60,7 @@ export function FieldError({ id, children }) {
 
 /** After a failed Save: "Please fix …" with a link to each field. Announced (role=alert). */
 export function ErrorSummary({ problems }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   if (!problems.length) return null;
   const focus = (event, field) => {
     event.preventDefault();
