@@ -77,6 +77,15 @@ describe('SPA security headers and CSP (I-13.02)', () => {
     blocks.filter((b) => b.includes('add_header')).forEach((b) => expect(b).toContain('security-headers.inc'));
   });
 
+  test('nginx hides dotfiles but keeps /.well-known/ public (SF-030)', () => {
+    const conf = readFileSync(resolve(__dirname, '../../../nginx/default.conf'), 'utf8');
+    const rule = conf.match(/location ~ (\S+) \{\s*return 404;/g)?.find((l) => l.includes('well-known'));
+    expect(rule).toBeDefined();
+    const re = new RegExp(rule.match(/location ~ (\S+) /)[1]);
+    ['/.DS_Store', '/img/.DS_Store', '/.git/config', '/.env'].forEach((p) => expect(re.test(p)).toBe(true));
+    ['/.well-known/security.txt', '/assets/index-abc.js', '/security.html'].forEach((p) => expect(re.test(p)).toBe(false));
+  });
+
   test('static pages have no inline styles or scripts', () => {
     const html = readFileSync(resolve(__dirname, '../../../public/security.html'), 'utf8');
     expect(html).not.toMatch(/<style|<script(?![^>]*src=)|style="/);

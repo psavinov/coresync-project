@@ -3,3 +3,5 @@ build
 coverage
 .env*
 Envs.sh
+.DS_Store
+**/.DS_Store
