@@ -7,7 +7,6 @@ import StaffLinks from './StaffLinks';
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import Alert from 'react-bootstrap/Alert';
-import Spinner from 'react-bootstrap/Spinner';
 import { useState } from 'react';
 import clone from 'lodash/clone';
 import { toApiDate, toDate } from '../util/dates';
@@ -18,6 +17,7 @@ import Tab from 'react-bootstrap/Tab';
 import DialogShell from './common/DialogShell';
 import { cancelPendingEmailAPICall } from '../util/api/user.api';
 import Icon from './common/Icon';
+import LoadingOverlay from './common/LoadingOverlay';
 import useReauth from './reauth/useReauth';
 import SocialPrivacySettings from './profile/SocialPrivacySettings';
 import AvatarSetting from './profile/AvatarSetting';
@@ -158,13 +158,7 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
   return (
     <DialogShell className="settings-modal" onClose={loading ? undefined : () => setOpenSettings(false)} labelledBy="settings-title">
       <Modal.Dialog centered={true} fullscreen="sm-down" size="xl">
-      {loading && (
-          <div className="spinner-overlay d-flex">
-            <Spinner animation="border" role="status" className="loading-spinner">
-              <span className="visually-hidden">{t('common:app.loading')}</span>
-            </Spinner>
-          </div>
-        )}
+      {loading && <LoadingOverlay />}
         <Modal.Header closeButton={!loading} closeLabel={t('common:action.close')} onHide={() => setOpenSettings(false)}>
           <Modal.Title as="h2" id="settings-title" className="h4">{profile.name}</Modal.Title>
         </Modal.Header>

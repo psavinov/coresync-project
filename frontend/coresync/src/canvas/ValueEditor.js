@@ -6,14 +6,13 @@ import Form from 'react-bootstrap/Form';
 import Col from 'react-bootstrap/Col';
 import Row from 'react-bootstrap/Row';
 import Button from 'react-bootstrap/Button';
-import Alert from 'react-bootstrap/Alert';
-import Spinner from 'react-bootstrap/Spinner';
 import { useAuth } from "../context/AuthContext";
 import EditorSurface from "../components/common/EditorSurface";
 import FieldHelp from "../components/common/FieldHelp";
 import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/FormErrors";
 import { useTranslation } from "react-i18next";
-import Icon from '../components/common/Icon';
+import LoadingOverlay from '../components/common/LoadingOverlay';
+import DismissibleError from '../components/common/DismissibleError';
 import UpgradePrompt from '../components/common/UpgradePrompt';
 import { useEntitlement } from '../context/useEntitlement';
 
@@ -122,13 +121,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
 
   return (
     <EditorSurface className="value-modal" onClose={loading ? undefined : () => setOpen(false)} labelledBy="value-editor-title">
-      {loading && (
-        <div className="spinner-overlay d-flex">
-          <Spinner animation="border" role="status" className="loading-spinner">
-            <span className="visually-hidden">{t('common:app.loading')}</span>
-          </Spinner>
-        </div>
-      )}
+      {loading && <LoadingOverlay />}
       <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>
         <Modal.Title as="h2" id="value-editor-title" className="h4">{title || t('value.editor.title_new')}</Modal.Title>
       </Modal.Header>
@@ -137,11 +130,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
         {(planError || atLimit) && (
           <UpgradePrompt className="mb-3" error={planError || undefined} feature="values.max" limit={atLimit ? maxValues : undefined} />
         )}
-        {errorMessage && (
-          <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
-              <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
-          </Alert>
-        )}
+        {errorMessage && <DismissibleError message={errorMessage} onClose={() => setErrorMessage('')} />}
         <div className="d-flex justify-content-center">
           <Form className="w-90 " onSubmit={(event) => event.preventDefault()}>
             <Row className="my-3" style={{display: !!selectedValue ? "none" : ""}}>

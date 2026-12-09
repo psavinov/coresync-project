@@ -2,9 +2,7 @@ import { differenceInYears } from 'date-fns';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from 'react-bootstrap/Modal';
-import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
-import Spinner from 'react-bootstrap/Spinner';
 import { formatIsoDay, toApiDate, toDate } from '../util/dates';
 import Form from 'react-bootstrap/Form';
 import BotCheck, { Honeypot } from './common/BotCheck';
@@ -16,6 +14,8 @@ import DialogShell from './common/DialogShell';
 import PasswordStrengthMeter from './common/PasswordStrengthMeter';
 import { clickable } from '../util/a11y';
 import Icon from './common/Icon';
+import LoadingOverlay from './common/LoadingOverlay';
+import DismissibleError from './common/DismissibleError';
 import { useTheme } from '../theme/ThemeContext';
 import { activeLanguage } from '../i18n';
 
@@ -128,22 +128,12 @@ function Signup ({ setOpenSignup, signup }) {
           <Modal.Title as="h2" id="signup-title" className="h4">{t('signup.title')}</Modal.Title>
         </Modal.Header>
         <Modal.Body className="d-flex justify-content-center">
-        {loading && (
-          <div className="spinner-overlay d-flex">
-            <Spinner animation="border" role="status" className="loading-spinner">
-              <span className="visually-hidden">{t('common:app.loading')}</span>
-            </Spinner>
-          </div>
-        )}
+        {loading && <LoadingOverlay />}
           <form onSubmit={(event) => { event.preventDefault(); handleSignup(); }} noValidate>
             <div className="text-center my-1 py-2">
               <span>{t('signup.have_account')}</span> <span className="btn-link" {...clickable(() => setOpenSignup(false, true))}>{t('signup.log_in_link')}</span>
             </div>
-            {errorMessage && (
-            <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
-                <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
-            </Alert>
-            )}
+            {errorMessage && <DismissibleError message={errorMessage} onClose={() => setErrorMessage('')} />}
             {google ? (
               <div className="alert alert-info d-flex align-items-start gap-2" role="status">
                 <Icon name="check" className="mt-1" />

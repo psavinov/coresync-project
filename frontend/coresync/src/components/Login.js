@@ -13,6 +13,7 @@ import DialogShell from './common/DialogShell';
 import { clickable } from '../util/a11y';
 import { ForgotPasswordForm } from './PasswordReset';
 import Icon from './common/Icon';
+import DismissibleError from './common/DismissibleError';
 import { useTheme } from '../theme/ThemeContext';
 
 function Login ({setOpenLogin}) {
@@ -114,11 +115,7 @@ function Login ({setOpenLogin}) {
               <div className="text-center my-1 pb-3">
                 <span>{t('login.no_account')}</span> <span className="btn-link" {...clickable(() => setOpenLogin(false, true))}>{t('login.sign_up_link')}</span>
               </div>
-              {errorMessage && (
-              <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
-                  <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
-              </Alert>
-              )}
+              {errorMessage && <DismissibleError message={errorMessage} onClose={() => setErrorMessage('')} />}
               <label htmlFor="login-email" className="form-label mb-0">{t('login.email')}</label>
               <input id="login-email" data-autofocus type="email" autoComplete="email" className="form-control my-2 login-control" placeholder={t('login.email')} value={email} onChange={(event) => setEmail(event.target.value)} />
               <label htmlFor="login-password" className="form-label mb-0 mt-2">{t('login.password')}</label>

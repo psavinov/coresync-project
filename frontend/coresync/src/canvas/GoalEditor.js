@@ -6,8 +6,6 @@ import Row from 'react-bootstrap/Row';
 import Tab from 'react-bootstrap/Tab';
 import Tabs from 'react-bootstrap/Tabs';
 import Button from 'react-bootstrap/Button';
-import Alert from 'react-bootstrap/Alert';
-import Spinner from 'react-bootstrap/Spinner';
 import { toApiDate, toDate, tomorrow } from "../util/dates";
 import DateField from '../components/common/DateField';
 import { useAuth } from "../context/AuthContext";
@@ -15,7 +13,8 @@ import EditorSurface from "../components/common/EditorSurface";
 import FieldHelp from "../components/common/FieldHelp";
 import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/FormErrors";
 import { useTranslation } from "react-i18next";
-import Icon from '../components/common/Icon';
+import LoadingOverlay from '../components/common/LoadingOverlay';
+import DismissibleError from '../components/common/DismissibleError';
 import GoalInspiration, { goalDraftFrom } from './GoalInspiration';
 import GoalSharpen, { editedSinceDraft } from './GoalSharpen';
 import { trackEvent } from '../analytics/client';
@@ -163,23 +162,13 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
 
   return (
     <EditorSurface className="goal-modal" onClose={loading ? undefined : () => setOpen(false)} labelledBy="goal-editor-title">
-      {loading && (
-        <div className="spinner-overlay d-flex">
-          <Spinner animation="border" role="status" className="loading-spinner">
-            <span className="visually-hidden">{t('common:app.loading')}</span>
-          </Spinner>
-        </div>
-      )}
+      {loading && <LoadingOverlay />}
       <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>
         <Modal.Title as="h2" id="goal-editor-title" className="h4 text-truncate">{title || t('goal.editor.title_new')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <ErrorSummary problems={validation.summary} />
-        {errorMessage && (
-          <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
-              <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
-          </Alert>
-        )}
+        {errorMessage && <DismissibleError message={errorMessage} onClose={() => setErrorMessage('')} />}
         <div className="d-flex justify-content-center">
           <Form className="w-90 " onSubmit={(event) => event.preventDefault()}>
             <Tabs

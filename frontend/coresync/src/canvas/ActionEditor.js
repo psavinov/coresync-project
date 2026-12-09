@@ -2,8 +2,6 @@ import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import Modal from 'react-bootstrap/Modal';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
-import Alert from 'react-bootstrap/Alert';
-import Spinner from 'react-bootstrap/Spinner';
 import { useAuth } from "../context/AuthContext";
 import { useEntitlement } from "../context/useEntitlement";
 import { useGoogleLogin } from '@react-oauth/google';
@@ -18,7 +16,8 @@ import EditorSurface from "../components/common/EditorSurface";
 import FieldHelp from "../components/common/FieldHelp";
 import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/FormErrors";
 import { useTranslation } from "react-i18next";
-import Icon from '../components/common/Icon';
+import LoadingOverlay from '../components/common/LoadingOverlay';
+import DismissibleError from '../components/common/DismissibleError';
 import { useToast } from '../components/feedback/FeedbackProvider';
 import Combobox from '../components/common/Combobox';
 import { activeLanguage } from '../i18n';
@@ -237,23 +236,13 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
 
   return (
     <EditorSurface className="action-editor" onClose={loading ? undefined : () => setOpen(false)} labelledBy="action-editor-title">
-      {loading && (
-        <div className="spinner-overlay d-flex">
-          <Spinner animation="border" role="status" className="loading-spinner">
-            <span className="visually-hidden">{t('common:app.loading')}</span>
-          </Spinner>
-        </div>
-      )}
+      {loading && <LoadingOverlay />}
       <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>
         <Modal.Title as="h2" id="action-editor-title" className="h4 text-truncate">{action ? action.summary : t('action.editor.title_new')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <ErrorSummary problems={validation.summary} />
-        {errorMessage && (
-          <Alert variant="danger" onClose={() => setErrorMessage('')} dismissible>
-              <Icon name="frown" className="me-2" /><b>{errorMessage}</b>
-          </Alert>
-        )}
+        {errorMessage && <DismissibleError message={errorMessage} onClose={() => setErrorMessage('')} />}
         <div className="d-flex justify-content-center">
           <Form className="w-90 " onSubmit={(event) => event.preventDefault()}>
             <Row>
