@@ -123,3 +123,10 @@ def test_main_allows_debugger_on_loopback_in_dev(monkeypatch):
     from conftest import SRC
     started = _run_main(monkeypatch, SRC, DEV_MODE="true", FLASK_DEBUG="true", PORT="9000")
     assert started == {"host": "127.0.0.1", "port": 9000, "debug": True}
+
+
+def test_previous_webhook_key_is_validated():
+    """SF-025: the rotation key gets the same checks as the current one."""
+    with pytest.raises(ConfigError, match="WEBHOOK_ENCRYPTION_KEY_PREVIOUS"):
+        load_config({**PROD, "WEBHOOK_ENCRYPTION_KEY_PREVIOUS": "short"})
+    assert load_config({**PROD, "WEBHOOK_ENCRYPTION_KEY_PREVIOUS": "p" * 40})["webhook_encryption_key_previous"] == "p" * 40

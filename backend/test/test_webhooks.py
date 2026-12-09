@@ -291,3 +291,31 @@ def test_post_uses_the_given_address_and_keeps_the_host_name(monkeypatch):
         server.server_close()
     assert response.status_code == 202 and response.text == "accepted"
     assert seen == {"path": "/hook?x=1", "host": f"rebind.example:{port}", "body": b'{"a":1}'}
+
+
+# --- SF-025: rotating WEBHOOK_ENCRYPTION_KEY keeps every endpoint signing ----------------------------------------
+
+def test_rotating_the_webhook_key_keeps_deliveries_signed(db):
+    from scripts import rotate_webhook_key
+    from util.field_crypto import DecryptionError
+    old, new = "o" * 40, "n" * 40
+    before = {"secret_key": "s" * 40, "webhook_encryption_key": old}
+    during = {"secret_key": "s" * 40, "webhook_encryption_key": new, "webhook_encryption_key_previous": old}
+    after = {"secret_key": "s" * 40, "webhook_encryption_key": new}
+    docs = [service.create(db, "u1", URL, ["goal.achieved"], config=before) for _ in range(2)]
+
+    assert [service.unseal(d, during) for d, _ in docs] == [s for _, s in docs]     # old rows readable mid-rotation
+    lines = []
+    assert rotate_webhook_key.main([], db=db, config=during, out=lines.append) == 0
+    assert "re-wrapped 2, already current 0" in lines[0]
+    stored = list(db.webhooks.find({}))
+    assert sorted(service.unseal(d, after) for d in stored) == sorted(s for _, s in docs)   # old key removed
+    with pytest.raises(DecryptionError):
+        service.unseal(stored[0], before)                                           # really under the new key
+
+    # Receivers keep their secret: a signature made after the rotation verifies with what they were given.
+    header = service.sign(service.unseal(stored[0], after), 1_800_000_000, b"{}")
+    assert any(service.verify(s, header, b"{}", now=1_800_000_000) for _, s in docs)
+    lines.clear()
+    rotate_webhook_key.main([], db=db, config=after, out=lines.append)
+    assert "re-wrapped 0, already current 2" in lines[0]                            # idempotent

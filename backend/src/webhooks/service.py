@@ -62,8 +62,25 @@ def keyring(config=None):
     if config is None:
         from flask import current_app
         config = current_app.config
+    # SF-025: the previous webhook key keeps decrypting while `scripts.rotate_webhook_key` re-wraps the secrets.
     return Keyring([config.get("webhook_encryption_key") or config.get("secret_key"),
-                    config.get("secret_key_previous"), config.get("secret_key")], "webhooks")
+                    config.get("webhook_encryption_key_previous"), config.get("secret_key_previous"),
+                    config.get("secret_key")], "webhooks")
+
+
+def rewrap_secrets(db, ring=None):
+    """Re-wrap every stored signing secret under the current key. Returns {"rewrapped": n, "current": m}.
+    Raises DecryptionError (with nothing half-done for that row) if a secret can't be read with the configured keys."""
+    ring = ring or keyring()
+    counts = {"rewrapped": 0, "current": 0}
+    for doc in db[COLLECTION].find({}, {"secret": 1}):
+        token = ring.rewrap(doc["secret"], f"webhook:{doc['_id']}")
+        if token is None:
+            counts["current"] += 1
+            continue
+        db[COLLECTION].update_one({"_id": doc["_id"], "secret": doc["secret"]}, {"$set": {"secret": token}})
+        counts["rewrapped"] += 1
+    return counts
 
 
 def new_secret():

@@ -46,6 +46,7 @@ ENV_VARS = {
     "app_maintenance_message": "APP_MAINTENANCE_MESSAGE",
     "webhooks_allow_http": "WEBHOOKS_ALLOW_HTTP",         # I-15.13: local development only
     "webhook_encryption_key": "WEBHOOK_ENCRYPTION_KEY",   # I-15.13: seals signing secrets (default: SECRET_KEY)
+    "webhook_encryption_key_previous": "WEBHOOK_ENCRYPTION_KEY_PREVIOUS",   # SF-025: still decrypts while rotating
     "ai_provider": "AI_PROVIDER",                         # I-16.01: rules (default, in-house engine)
     "ai_disabled": "AI_DISABLED",                         # I-16.04: 1 = AI kill switch without a DB write
     "facebook_app_id": "FACEBOOK_APP_ID",
@@ -120,7 +121,7 @@ LOCAL_STORE_PASSWORDS = ("local-mongo-app-change-me", "local-mongo-root-change-m
 LOCAL_DEV_SECRETS = ("local-dev-secret-key-change-me-0123456789abcdef", "local-s3-secret-change-me")
 LOCAL_DEV_SECRET_KEYS = ("secret_key", "secret_key_previous", "mfa_encryption_key", "mfa_encryption_key_previous",
                          "chat_encryption_key", "chat_encryption_key_previous", "webhook_encryption_key",
-                         "storage_secret_key")
+                         "webhook_encryption_key_previous", "storage_secret_key")
 
 
 class ConfigError(RuntimeError):
@@ -226,7 +227,7 @@ def _validate(config):
 
 def _validate_encryption_keys(config):
     for name in ("mfa_encryption_key", "mfa_encryption_key_previous", "chat_encryption_key", "chat_encryption_key_previous",
-                 "webhook_encryption_key"):
+                 "webhook_encryption_key", "webhook_encryption_key_previous"):
         value = config.get(name)
         if value and (len(value) < MIN_SECRET_KEY_LENGTH or value in LEAKED_SECRETS):
             raise ConfigError(f"{name.upper()} must be at least {MIN_SECRET_KEY_LENGTH} characters and not a published value.")
