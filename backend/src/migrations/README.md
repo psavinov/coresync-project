@@ -32,7 +32,7 @@ The import never deletes: removed ids are deactivated. In Docker the `migrate` s
 3. **Idempotent:** running `up` twice must not fail or duplicate data
    (use upserts, `$exists` filters, `create_index` with a fixed name).
 4. **Batch large collections** with `migrations.runner.batched(collection, query)`.
-5. Add a test in `backend/test/test_migrations_versions.py` against a fixture DB
+5. Add a test in `backend/test/test_migrations.py` against a fixture DB
    (mongomock), including a second run that changes nothing.
 
 ## Expand → migrate → contract
