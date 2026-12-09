@@ -118,7 +118,11 @@ services:
       DKIM_SELECTOR: ${DKIM_SELECTOR:-local}
       RELAYHOST: "[mailpit]:1025"
       SMTP_TLS_LEVEL: none
-    ports: ["${POSTFIX_PORT:-2525}:25"]
+      # SF-028: relay only for this compose network; the gateway is trusted here so scripts/check_dkim.sh can send
+      # from the laptop, which is why the port is published on 127.0.0.1 only. Production: explicit app CIDRs.
+      MAIL_MYNETWORKS: "127.0.0.0/8 subnet"
+      MAIL_TRUST_GATEWAY: "1"
+    ports: ["127.0.0.1:${POSTFIX_PORT:-2525}:25"]
     volumes: [dkim-keys:/etc/opendkim/keys]
     depends_on: [mailpit]
 

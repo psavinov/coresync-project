@@ -6,7 +6,9 @@ myorigin = $mydomain
 mydestination =
 inet_interfaces = all
 inet_protocols = ipv4
-# Only the app's containers may send through it (no open relay): the compose network ranges + loopback.
+# Only the app's own hosts may send through it (no open relay, SF-028): loopback plus what MAIL_MYNETWORKS names
+# (entrypoint.sh), never the Docker gateway that NAT'd outside clients come from. No SMTP AUTH: keep it on a private
+# network or tunnel.
 mynetworks = ${MAIL_MYNETWORKS}
 smtpd_relay_restrictions = permit_mynetworks, reject
 smtpd_recipient_restrictions = permit_mynetworks, reject
