@@ -109,19 +109,22 @@ export const CanvasProvider = ({ children }) => {
     if (ok) reload(userId, token);
   }, [confirm, reload]);
 
-  /** Value-related routines */
-  const getValues = useCallback((userId, token, successCallback, errorCallback) => {
-    getValuesAPICall(userId, token,
+  // First load of one list: also marked loaded when it fails, so the page leaves its skeleton (FE-07 shows the error).
+  const load = useCallback((apiCall, store, key) => (userId, token, successCallback, errorCallback) => {
+    apiCall(userId, token,
       (response) => {
-        setValues(sortValues(response));
-        markLoaded('values');
+        store(response);
+        markLoaded(key);
         successCallback(response);
       },
       (error) => {
-        markLoaded('values');
+        markLoaded(key);
         errorCallback(error);
       });
   }, [markLoaded]);
+
+  /** Value-related routines */
+  const getValues = useMemo(() => load(getValuesAPICall, (response) => setValues(sortValues(response)), 'values'), [load]);
 
   const addValue = useCallback((userId, valueData, token, successCallback, errorCallback) => {
     const change = optimisticCreate(setValues, { position: Number.MAX_SAFE_INTEGER, ...valueData }, sortValues);
@@ -156,18 +159,7 @@ export const CanvasProvider = ({ children }) => {
   }, [undoWith, optimisticRemove]);
 
   /** Goal-related routines */
-  const getGoals = useCallback((userId, token, successCallback, errorCallback) => {
-    getGoalsAPICall(userId, token,
-      (response) => {
-        setGoals(response);
-        markLoaded('goals');
-        successCallback(response);
-      },
-      (error) => {
-        markLoaded('goals');
-        errorCallback(error);
-      });
-  }, [markLoaded]);
+  const getGoals = useMemo(() => load(getGoalsAPICall, setGoals, 'goals'), [load]);
 
   const addGoal = useCallback((userId, goalData, token, successCallback, errorCallback) => {
     const change = optimisticCreate(setGoals, goalData);
@@ -196,60 +188,49 @@ export const CanvasProvider = ({ children }) => {
       (error) => { changes.forEach((c) => c.rollback()); errorCallback(error); });
   }, [undoWith, optimisticRemove]);
 
-/** Action-related routines */
-const getActions = useCallback((userId, token, successCallback, errorCallback) => {
-  getActionsAPICall(userId, token,
-    (response) => {
-      setActions(response);
-      markLoaded('actions');
-      successCallback(response);
-    },
-    (error) => {
-      markLoaded('actions');
-      errorCallback(error);
-    });
-}, [markLoaded]);
+  /** Action-related routines */
+  const getActions = useMemo(() => load(getActionsAPICall, setActions, 'actions'), [load]);
 
-const addAction = useCallback((userId, actionData, token, successCallback, errorCallback) => {
-  const change = optimisticCreate(setActions, actionData);
-  addActionAPICall(userId, actionData, token,
-    (response) => { change.commit(response); successCallback(response); },
-    (error) => { change.rollback(); errorCallback(error); });
-}, [optimisticCreate]);
+  const addAction = useCallback((userId, actionData, token, successCallback, errorCallback) => {
+    const change = optimisticCreate(setActions, actionData);
+    addActionAPICall(userId, actionData, token,
+      (response) => { change.commit(response); successCallback(response); },
+      (error) => { change.rollback(); errorCallback(error); });
+  }, [optimisticCreate]);
 
-/**
- * Several new actions in one request (I-03.13). `successCallback(created, undo)`: one `undo(onDone, onError)` removes
- * all of them again (they're brand new, so they're deleted rather than archived).
- */
-const addActions = useCallback((userId, list, token, successCallback, errorCallback) => {
-  addActionsBatchAPICall(userId, list, token,
-    (created) => {
-      setActions((current) => [...current, ...created]);
-      const ids = new Set(created.map((a) => a._id));
-      const undo = (onDone = () => {}, onError = () => {}) => {
-        setActions((current) => current.filter((a) => !ids.has(a._id)));
-        Promise.all(created.map((a) => deleteActionAPICall(userId, a._id, token)))
-          .then(() => onDone(), (error) => reload(userId, token, () => onError(error), onError));
-      };
-      successCallback(created, undo);
-    },
-    errorCallback);
-}, [reload]);
+  /**
+   * Several new actions in one request (I-03.13). `successCallback(created, undo)`: one `undo(onDone, onError)` removes
+   * all of them again (they're brand new, so they're deleted rather than archived).
+   */
+  const addActions = useCallback((userId, list, token, successCallback, errorCallback) => {
+    addActionsBatchAPICall(userId, list, token,
+      (created) => {
+        setActions((current) => [...current, ...created]);
+        const ids = new Set(created.map((a) => a._id));
+        const undo = (onDone = () => {}, onError = () => {}) => {
+          setActions((current) => current.filter((a) => !ids.has(a._id)));
+          Promise.all(created.map((a) => deleteActionAPICall(userId, a._id, token)))
+            .then(() => onDone(), (error) => reload(userId, token, () => onError(error), onError));
+        };
+        successCallback(created, undo);
+      },
+      errorCallback);
+  }, [reload]);
 
-const updateAction = useCallback((userId, actionId, actionData, token, successCallback, errorCallback) => {
-  const { ifMatch, done } = guard(actionsRef.current, actionId);   // I-15.06
-  const change = optimisticUpdate(setActions, actionId, actionData);
-  updateActionAPICall(userId, actionId, token, actionData,
-    (response) => { done(); change.commit(response); successCallback(response); },
-    (error) => { done(); change.rollback(); offerReload(error, userId, token); errorCallback(error); }, { ifMatch });
-}, [optimisticUpdate, offerReload, guard]);
+  const updateAction = useCallback((userId, actionId, actionData, token, successCallback, errorCallback) => {
+    const { ifMatch, done } = guard(actionsRef.current, actionId);   // I-15.06
+    const change = optimisticUpdate(setActions, actionId, actionData);
+    updateActionAPICall(userId, actionId, token, actionData,
+      (response) => { done(); change.commit(response); successCallback(response); },
+      (error) => { done(); change.rollback(); offerReload(error, userId, token); errorCallback(error); }, { ifMatch });
+  }, [optimisticUpdate, offerReload, guard]);
 
-const deleteAction = useCallback((userId, actionId, token, successCallback, errorCallback) => {
-  const change = optimisticRemove(setActions, (item) => item._id !== actionId);
-  archiveActionAPICall(userId, actionId, token,
-    (response) => successCallback(response, undoWith(restoreActionAPICall, userId, actionId, token)),
-    (error) => { change.rollback(); errorCallback(error); });
-}, [undoWith, optimisticRemove]);
+  const deleteAction = useCallback((userId, actionId, token, successCallback, errorCallback) => {
+    const change = optimisticRemove(setActions, (item) => item._id !== actionId);
+    archiveActionAPICall(userId, actionId, token,
+      (response) => successCallback(response, undoWith(restoreActionAPICall, userId, actionId, token)),
+      (error) => { change.rollback(); errorCallback(error); });
+  }, [undoWith, optimisticRemove]);
 
   // I-04.10: optimistic; a failure (e.g. STALE_ORDER from another tab) puts the old order back.
   const reorderValues = useCallback((userId, ids, token, successCallback, errorCallback) => {

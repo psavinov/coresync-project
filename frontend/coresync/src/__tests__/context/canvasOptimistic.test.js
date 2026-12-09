@@ -144,3 +144,35 @@ describe('If-Match on updates (I-15.06)', () => {
     expect(confirmMock).not.toHaveBeenCalled();
   });
 });
+
+describe('first loads (characterization, SI-038)', () => {
+  test('values come back sorted, every list passes the response on; a failed load still counts as loaded', () => {
+    valueApi.getValuesAPICall.mockImplementation((u, t, ok) => ok([
+      { _id: 'v2', title: 'Health', weight: 2, position: 1 }, { _id: 'v1', title: 'Family', weight: 4, position: 0 },
+    ]));
+    goalApi.getGoalsAPICall.mockImplementation((u, t, ok, fail) => fail({ message: 'offline' }));
+    const view = setup();
+    const okValues = vi.fn();
+    const failGoals = vi.fn();
+    act(() => {
+      view.result.current.getValues('u1', 't', okValues, vi.fn());
+      view.result.current.getGoals('u1', 't', vi.fn(), failGoals);
+    });
+    expect(view.result.current.values.map((v) => v._id)).toEqual(['v1', 'v2']);
+    expect(okValues.mock.calls[0][0].map((v) => v._id)).toEqual(['v2', 'v1']);   // the raw response
+    expect(failGoals).toHaveBeenCalledWith({ message: 'offline' });
+    expect(view.result.current.goals).toEqual([]);
+    expect(view.result.current.loaded).toEqual({ values: true, goals: true, actions: false });
+    expect(valueApi.getValuesAPICall.mock.calls[0].slice(0, 2)).toEqual(['u1', 't']);
+  });
+
+  test('the loaders keep their identity across renders (callers list them as effect dependencies)', () => {
+    const view = setup();
+    const first = view.result.current;
+    act(() => first.getValues('u1', 't', () => {}, () => {}));
+    const { getValues, getGoals, getActions } = view.result.current;
+    expect(getValues).toBe(first.getValues);
+    expect(getGoals).toBe(first.getGoals);
+    expect(getActions).toBe(first.getActions);
+  });
+});
