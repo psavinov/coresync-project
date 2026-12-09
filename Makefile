@@ -14,7 +14,7 @@ PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals verify-no-change verify-baseline
+.PHONY: alert-rules-test check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals verify-no-change verify-baseline
 
 check: lockfiles backend frontend security budget
 	@echo "✔ make check passed"
@@ -94,6 +94,12 @@ api-types:
 	@mkdir -p $(API_DIFF_DIR)
 	cd backend/src && ../.venv/bin/python -m scripts.dump_openapi ../.api-diff/current.json
 	cd $(FE) && npm run -s api:types
+
+# SF-033: promtool syntax check + unit tests of the alert rules (monitoring/alerts.yml, alerts.test.yml).
+PROMTOOL_IMAGE := prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+alert-rules-test:
+	docker run --rm -v "$(CURDIR)/monitoring:/m:ro" --entrypoint /bin/promtool $(PROMTOOL_IMAGE) check rules /m/alerts.yml
+	docker run --rm -v "$(CURDIR)/monitoring:/m:ro" --entrypoint /bin/promtool $(PROMTOOL_IMAGE) test rules /m/alerts.test.yml
 
 # Part of `make frontend`: fails when schema.d.ts no longer matches the backend (run `make api-types`).
 api-types-check:

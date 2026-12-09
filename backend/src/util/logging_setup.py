@@ -124,6 +124,9 @@ def security_event(event, user_id=None, level=logging.INFO, **details):
     from flask import current_app
     user = user_hash(user_id, current_app.config["secret_key"]) if user_id and has_request_context() else None
     security_log.log(level, "security %s", event, extra={"event": event, "user": user, "details": details or None})
+    counter = current_app.extensions.get("coresync_security_events")      # SF-033: only when METRICS_ENABLED
+    if counter is not None:
+        counter.labels(event).inc()
 
 
 def init_request_logging(app):

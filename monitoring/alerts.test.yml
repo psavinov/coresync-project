@@ -1,0 +1,67 @@
+# promtool unit tests for alerts.yml (SF-033): a scripted brute-force run fires the alerts; normal traffic doesn't.
+rule_files: [alerts.yml]
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      # 60 failed logins per minute for 10 minutes (credential stuffing)
+      - series: 'coresync_security_events_total{event="login_failed",service="api"}'
+        values: "0+60x10"
+      - series: 'coresync_security_events_total{event="login_throttled",service="api"}'
+        values: "0+3x10"
+      - series: 'coresync_security_events_total{event="admin_denied",service="api"}'
+        values: "0+1x10"
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: LoginFailureBurst
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "Failed logins above 30/min for 5 minutes"
+              runbook: docs/runbooks/security-incident.md
+      - eval_time: 8m
+        alertname: LoginThrottleActive
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "Accounts are being throttled after repeated failures"
+              runbook: docs/runbooks/security-incident.md
+      - eval_time: 8m
+        alertname: StaffAccessDenied
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations:
+              summary: "Repeated denied staff (admin) requests"
+              runbook: docs/runbooks/security-incident.md
+  - interval: 1m
+    input_series:
+      # normal day: a few failures, no throttling, no 5xx
+      - series: 'coresync_security_events_total{event="login_failed",service="api"}'
+        values: "0+1x20"
+      - series: 'coresync_http_request_total{status="200",service="api"}'
+        values: "0+100x20"
+      - series: 'up{job="api",instance="api:8000"}'
+        values: "1x20"
+    alert_rule_test:
+      - {eval_time: 15m, alertname: LoginFailureBurst, exp_alerts: []}
+      - {eval_time: 15m, alertname: ServerErrors, exp_alerts: []}
+      - {eval_time: 15m, alertname: TargetDown, exp_alerts: []}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_http_request_total{status="500",service="api"}'
+        values: "0+20x10"
+      - series: 'coresync_http_request_total{status="200",service="api"}'
+        values: "0+80x10"
+      - series: 'up{job="worker",instance="worker:9191"}'
+        values: "1 1 0x10"
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: ServerErrors
+        exp_alerts:
+          - exp_labels: {severity: critical, service: api}
+            exp_annotations: {summary: "api: more than 5% of requests answer 5xx"}
+      - eval_time: 8m
+        alertname: TargetDown
+        exp_alerts:
+          - exp_labels: {severity: critical, job: worker, instance: "worker:9191"}
+            exp_annotations: {summary: "worker (worker:9191) is not scraped"}

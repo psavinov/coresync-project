@@ -26,6 +26,15 @@ def test_api_exports_red_metrics_per_endpoint(db):
     assert "coresync_app_info{" in body and "/health/live" not in body
 
 
+def test_security_events_are_counted_by_name(db):
+    """SF-033: the alert rules read coresync_security_events_total{event}."""
+    client = metrics_app().test_client()
+    client.post("/auth/login", headers={"Authorization": "Basic bm9ib2R5QGV4YW1wbGUuY29tOnh4eHh4eHh4"})
+    body = client.get("/metrics").get_data(as_text=True)
+    assert 'coresync_security_events_total{event="login_failed"} 1.0' in body
+    assert "nobody" not in body
+
+
 def test_token_protects_the_endpoint(db):
     client = metrics_app(metrics_token="m" * 20).test_client()
     assert client.get("/metrics").status_code == 401
