@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LEGAL_VERSIONS, loadLegalPage } from '../legal/pages';
-import { useRouterLinks } from './Help';
+import { useBuiltPage, useRouterLinks } from './Help';
 import NotFound from './NotFound';
 import styles from './Accessibility.module.css';
 
@@ -11,15 +11,8 @@ import styles from './Accessibility.module.css';
  */
 export default function Legal({ doc }) {
   const { t, i18n } = useTranslation('common');
-  const [page, setPage] = useState(undefined);   // undefined = loading, null = unknown
+  const page = useBuiltPage(loadLegalPage, doc, i18n.language);   // undefined = loading, null = unknown
   const bodyRef = useRef(null);
-
-  useEffect(() => {
-    let live = true;
-    setPage(undefined);
-    loadLegalPage(doc, i18n.language).then((loaded) => { if (live) setPage(loaded || null); }, () => live && setPage(null));
-    return () => { live = false; };
-  }, [doc, i18n.language]);
 
   useRouterLinks(bodyRef, page);
 

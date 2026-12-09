@@ -28,6 +28,18 @@ export function useRouterLinks(ref, content) {
   }, [ref, content, navigate]);
 }
 
+/** A build-time page for `key` in `language`: undefined while it loads, null when there is none or it failed. */
+export function useBuiltPage(load, key, language) {
+  const [page, setPage] = useState(undefined);
+  useEffect(() => {
+    let live = true;
+    setPage(undefined);
+    load(key, language).then((loaded) => { if (live) setPage(loaded || null); }, () => live && setPage(null));
+    return () => { live = false; };
+  }, [load, key, language]);
+  return page;
+}
+
 /**
  * /help and /help/:slug (I-14.14): short localized help pages, public (no login). The HTML is generated at build
  * time from Markdown in the repo and escaped there, so it only holds headings, lists, emphasis, code and links.
@@ -36,15 +48,8 @@ export function useRouterLinks(ref, content) {
 export default function Help() {
   const { slug = 'index' } = useParams();
   const { t, i18n } = useTranslation('common');
-  const [page, setPage] = useState(undefined);   // undefined = loading, null = unknown
+  const page = useBuiltPage(loadHelpPage, slug, i18n.language);   // undefined = loading, null = unknown
   const bodyRef = useRef(null);
-
-  useEffect(() => {
-    let live = true;
-    setPage(undefined);
-    loadHelpPage(slug, i18n.language).then((loaded) => { if (live) setPage(loaded || null); }, () => live && setPage(null));
-    return () => { live = false; };
-  }, [slug, i18n.language]);
 
   useRouterLinks(bodyRef, page);
 
