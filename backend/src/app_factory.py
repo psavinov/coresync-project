@@ -7,6 +7,7 @@ without the circular-import double app.
 import logging
 
 from flask import Flask, Response
+from flask.json.provider import DefaultJSONProvider
 from flask_cors import CORS
 from pydantic import ValidationError
 from werkzeug.exceptions import HTTPException
@@ -22,6 +23,21 @@ from util.metrics import init_metrics
 from util.api_version import add_versioned_routes
 
 log = logging.getLogger(__name__)
+
+# SF-010: an app-level cap, not only nginx's `client_max_body_size`: above the largest legitimate body (10 MiB
+# storage upload, `storage/controller.py`), so no real request changes; bigger ones get 413.
+MAX_CONTENT_LENGTH = 12 * 1024 * 1024
+
+
+class BoundedJSONProvider(DefaultJSONProvider):
+    """SF-010: JSON nested past the interpreter's recursion limit is malformed input (400 from `json_body`), not an
+    unhandled RecursionError (500 and an error-tracking event)."""
+
+    def loads(self, s, **kwargs):
+        try:
+            return super().loads(s, **kwargs)
+        except RecursionError as exc:
+            raise ValueError("JSON nested too deeply") from exc
 
 
 def _json_response(body_and_status, headers=None):
@@ -59,6 +75,8 @@ def register_error_handlers(app):
 def create_app(config_overrides=None, service="api"):
     """`service="api"` (default) or `"events"` (I-08.08: only the SSE blueprint, run under gevent)."""
     app = Flask(__name__)
+    app.json = BoundedJSONProvider(app)
+    app.config["MAX_CONTENT_LENGTH"] = MAX_CONTENT_LENGTH
     app.config.update(load_config())
     if config_overrides:
         app.config.update(config_overrides)
