@@ -1,6 +1,6 @@
 from analytics import track
 from util import reminder_schedule
-from util import reminder_skips
+from util.actions import delete_actions
 import json
 import re
 
@@ -129,11 +129,7 @@ def delete_value(user_id, value_id):
         return not_found("Value")
     record_lifecycle(get_db(), user_id, "value", value_id, "deleted")
 
-    action_ids = [a["_id"] for a in get_db().actions.find({"value_id": value_id, "user_id": user_id}, {"_id": 1})]
-    if action_ids:
-        reminder_skips.delete_many(get_db(), {"action_id": {"$in": action_ids}, "user_id": user_id})
-        reminder_schedule.remove_actions(get_db(), action_ids)
-        get_db().actions.delete_many({"_id": {"$in": action_ids}})
+    delete_actions(get_db(), user_id, {"value_id": value_id})   # BE-14: no orphaned actions/reminders
 
     return Value(**removed).to_json()
 
