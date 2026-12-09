@@ -1,26 +1,35 @@
-import { request, withCallbacks } from './client';
+// @ts-check
+import { withCallbacks } from './client';
+import { apiCall } from './typed';
 
-/** Notification inbox (I-08.04): newest first, `{items, next_cursor}`; `cursor` is the previous page's next_cursor. */
+/**
+ * Notification inbox (I-08.04): newest first, `{items, next_cursor}`; `cursor` is the previous page's next_cursor.
+ * @param {string} userId @param {string} token @param {{ cursor?: string, limit?: number, unread?: boolean }} [options]
+ * @param {(data: any) => void} [successCallback] @param {(error: any) => void} [errorCallback]
+ */
 export function getInboxAPICall(userId, token, { cursor, limit = 20, unread = false } = {}, successCallback, errorCallback) {
-  const params = new URLSearchParams({ limit: String(limit) });
-  if (cursor) params.set('cursor', cursor);
-  if (unread) params.set('unread', 'true');
-  return withCallbacks(request('GET', `/users/${userId}/inbox?${params}`, { token }), successCallback, errorCallback);
+  const query = { limit: String(limit), cursor: cursor || undefined, unread: unread ? 'true' : undefined };
+  return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/inbox', { path: { user_id: userId }, query, token }),
+    successCallback, errorCallback);
 }
 
 export function getUnreadCountAPICall(userId, token, successCallback, errorCallback) {
-  return withCallbacks(request('GET', `/users/${userId}/inbox/unread-count`, { token }), successCallback, errorCallback);
+  return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/inbox/unread-count', { path: { user_id: userId }, token }),
+    successCallback, errorCallback);
 }
 
 export function markReadAPICall(userId, notificationId, token, successCallback, errorCallback) {
-  return withCallbacks(request('POST', `/users/${userId}/inbox/${notificationId}/read`, { token }), successCallback, errorCallback);
+  return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/inbox/{notification_id}/read',
+    { path: { user_id: userId, notification_id: notificationId }, token }), successCallback, errorCallback);
 }
 
 export function markAllReadAPICall(userId, token, successCallback, errorCallback) {
-  return withCallbacks(request('POST', `/users/${userId}/inbox/read-all`, { token }), successCallback, errorCallback);
+  return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/inbox/read-all', { path: { user_id: userId }, token }),
+    successCallback, errorCallback);
 }
 
 /** Notification preferences (I-08.05): per type × channel, quiet hours, morning summary. */
 export function getNotificationPreferencesAPICall(userId, token, successCallback, errorCallback) {
-  return withCallbacks(request('GET', `/users/${userId}/notification-preferences`, { token }), successCallback, errorCallback);
+  return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/notification-preferences', { path: { user_id: userId }, token }),
+    successCallback, errorCallback);
 }
