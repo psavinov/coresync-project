@@ -5,6 +5,7 @@ Without BOUNCE_IMAP_HOST the job does nothing.
 """
 import imaplib
 import logging
+import ssl as ssl_lib
 
 from flask import current_app
 
@@ -20,7 +21,8 @@ def connect(config, prefix="bounce_imap"):
         return None
     ssl = config.get(f"{prefix}_ssl")
     port = int(config.get(f"{prefix}_port") or (993 if ssl else 143))
-    imap = imaplib.IMAP4_SSL(host, port) if ssl else imaplib.IMAP4(host, port)
+    # SF-022: imaplib's default SSL context checks neither the certificate nor the host name; verify both.
+    imap = imaplib.IMAP4_SSL(host, port, ssl_context=ssl_lib.create_default_context()) if ssl else imaplib.IMAP4(host, port)
     imap.login(config.get(f"{prefix}_user") or "", config.get(f"{prefix}_password") or "")
     return imap
 

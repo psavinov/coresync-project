@@ -182,3 +182,22 @@ def test_unsigned_or_tampered_bounces_never_flag_a_user(app, db, ann):
             bounces.process_message(db, dsn("bounces@coresync.me", action="delayed", status="4.2.2"))
         user = db.users.find_one({"_id": "u1"})
         assert user.get("email_status") is None and not user.get("soft_bounces") and "last_bounce" not in user
+
+
+def test_imap_over_ssl_verifies_the_server_certificate(monkeypatch):
+    """SF-022: the bounce/support mailbox login must not go to a server with an unverified certificate."""
+    import ssl
+    seen = {}
+
+    class FakeSSL:
+        def __init__(self, host, port, ssl_context=None):
+            seen.update(host=host, port=port, context=ssl_context)
+
+        def login(self, user, password):
+            seen["login"] = user
+
+    monkeypatch.setattr(bounce_job.imaplib, "IMAP4_SSL", FakeSSL)
+    bounce_job.connect({"bounce_imap_host": "imap.example.com", "bounce_imap_ssl": True, "bounce_imap_user": "b"})
+    ctx = seen["context"]
+    assert seen["port"] == 993 and seen["login"] == "b"
+    assert ctx is not None and ctx.verify_mode == ssl.CERT_REQUIRED and ctx.check_hostname
