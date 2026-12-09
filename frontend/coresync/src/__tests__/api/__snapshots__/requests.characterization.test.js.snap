@@ -1015,6 +1015,9 @@ exports[`API layer requests (characterization) > passkey.api.js › addPasskey 1
     },
     {
       "body": {
+        "credential": {
+          "id": "new-credential",
+        },
         "name": "name-2",
         "state": "s",
       },
@@ -1101,6 +1104,9 @@ exports[`API layer requests (characterization) > passkey.api.js › passkeyLogin
     },
     {
       "body": {
+        "credential": {
+          "id": "existing-credential",
+        },
         "state": "s",
       },
       "credentials": "include",
