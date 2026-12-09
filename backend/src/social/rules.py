@@ -115,6 +115,14 @@ def message_decision(sender, other, pair):
 
 # --- loading facts -----------------------------------------------------------------------------------------------------
 
+def _user_facts(user_id, profile, verdict):
+    social = profile.get("social") or {}
+    return UserFacts(
+        id=user_id, eligible=verdict.eligible, suspended="SOCIAL_SUSPENDED" in verdict.codes,
+        discoverable=bool(social.get("discoverable")), languages=frozenset(profile.get("languages") or ()),
+        country=profile.get("country"), invites_from=social.get("invites_from") or "matches")
+
+
 def load_user(db, user_id, now=None):
     now = now or utcnow()
     user = db.users.find_one({"_id": user_id}, {"date_of_birth": 1, "email_verified": 1, "create_date": 1,
@@ -123,12 +131,7 @@ def load_user(db, user_id, now=None):
     if user is None:
         return UserFacts(id=user_id)
     values = db["values"].count_documents({"user_id": user_id, "archived_at": None})
-    verdict = eligibility_check(user, profile, values, now)
-    social = profile.get("social") or {}
-    return UserFacts(
-        id=user_id, eligible=verdict.eligible, suspended="SOCIAL_SUSPENDED" in verdict.codes,
-        discoverable=bool(social.get("discoverable")), languages=frozenset(profile.get("languages") or ()),
-        country=profile.get("country"), invites_from=social.get("invites_from") or "matches")
+    return _user_facts(user_id, profile, eligibility_check(user, profile, values, now))
 
 
 def load_pair(db, a, b, now=None):
@@ -162,12 +165,7 @@ def load_users(db, user_ids, now=None):
         if user is None:
             out[uid] = UserFacts(id=uid)
             continue
-        verdict = eligibility_check(user, profile, counts.get(uid, 0), now)
-        social = profile.get("social") or {}
-        out[uid] = UserFacts(
-            id=uid, eligible=verdict.eligible, suspended="SOCIAL_SUSPENDED" in verdict.codes,
-            discoverable=bool(social.get("discoverable")), languages=frozenset(profile.get("languages") or ()),
-            country=profile.get("country"), invites_from=social.get("invites_from") or "matches")
+        out[uid] = _user_facts(uid, profile, eligibility_check(user, profile, counts.get(uid, 0), now))
     return out
 
 
