@@ -1,13 +1,14 @@
-import { request } from './client';
+// @ts-check
+import { apiCall } from './typed';
 
-/** City autocomplete (I-05.15): `{items: [{id, name, country, admin1, population}]}`, most populous first. */
+/**
+ * City autocomplete (I-05.15): `{items: [{id, name, country, admin1, population}]}`, most populous first.
+ * @param {string} token @param {string} q @param {{ country?: string, lang?: string }} [options]
+ */
 export function searchPlacesAPICall(token, q, { country, lang } = {}) {
-  const params = new URLSearchParams({ q });
-  if (country) params.set('country', country);
-  if (lang) params.set('lang', lang);
-  return request('GET', `/places?${params}`, { token });
+  return apiCall('get', '/api/v1/places', { query: { q, country: country || undefined, lang: lang || undefined }, token });
 }
 
 export function getPlaceAPICall(token, id, lang) {
-  return request('GET', `/places/${encodeURIComponent(id)}${lang ? `?lang=${lang}` : ''}`, { token });
+  return apiCall('get', '/api/v1/places/{place_id}', { path: { place_id: id }, query: { lang: lang || undefined }, token });
 }
