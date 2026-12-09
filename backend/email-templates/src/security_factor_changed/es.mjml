@@ -1,0 +1,19 @@
+<mjml lang="es">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Hola, {{ name }}:</mj-text>
+        <mj-text>Se acaba de cambiar un ajuste de seguridad de tu cuenta: {{ change }}.</mj-text>
+        <mj-text>Cuándo: {{ time }} · Dispositivo: {{ device }}</mj-text>
+        <mj-text>Si has sido tú, no tienes que hacer nada. Si no, puede que alguien tenga acceso a tu cuenta: cambia tu contraseña ahora y revisa tus métodos de acceso y sesiones.</mj-text>
+        <mj-button href="{{ link }}">Revisar la seguridad</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

@@ -100,8 +100,11 @@ def _public(passkey):
 
 
 def _notify(kind, user_id):
+    """In-app security alert plus an email to the account address (SF-007)."""
     from notifications import producers
+    from auth.security_alerts import factor_changed
     getattr(producers, kind)(user_id)
+    factor_changed(user_id, kind)
 
 
 def _user_handle(db, user):

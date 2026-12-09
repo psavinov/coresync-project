@@ -1,0 +1,13 @@
+Subject: A sign-in method on your CoreSync account changed
+Hi {{ name }},
+
+A security setting on your account was just changed: {{ change }}.
+
+When: {{ time }} · Device: {{ device }}
+
+If this was you, there's nothing to do. If not, someone may have access to your account: change your password now and review your sign-in methods and sessions.
+
+Review security settings: {{ link }}
+
+--
+{{ footer_note }}

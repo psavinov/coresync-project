@@ -1,0 +1,13 @@
+Subject: Ha cambiado un método de acceso de tu cuenta de CoreSync
+Hola, {{ name }}:
+
+Se acaba de cambiar un ajuste de seguridad de tu cuenta: {{ change }}.
+
+Cuándo: {{ time }} · Dispositivo: {{ device }}
+
+Si has sido tú, no tienes que hacer nada. Si no, puede que alguien tenga acceso a tu cuenta: cambia tu contraseña ahora y revisa tus métodos de acceso y sesiones.
+
+Revisar la seguridad: {{ link }}
+
+--
+{{ footer_note }}

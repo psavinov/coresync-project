@@ -1,0 +1,17 @@
+lang: es
+subject: Ha cambiado un método de acceso de tu cuenta de CoreSync
+
+Hola, Ada:
+
+Se acaba de cambiar un ajuste de seguridad de tu cuenta: a passkey was added.
+
+Cuándo: 25 Nov 2026, 18:04 UTC · Dispositivo: Firefox on macOS
+
+Si has sido tú, no tienes que hacer nada. Si no, puede que alguien tenga acceso a tu cuenta: cambia tu contraseña ahora y revisa tus métodos de acceso y sesiones.
+
+Revisar la seguridad: http://localhost:3000/settings/security
+
+--
+Recibes este correo porque tienes una cuenta de CoreSync.
+
+--- html bytes: 11459 ---

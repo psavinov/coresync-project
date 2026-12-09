@@ -19,7 +19,8 @@ and `mfa_pending = {secret, created_at}` during setup. The Fernet key comes from
 SECRET_KEY); the `*_PREVIOUS` keys still decrypt while rotating, and a secret is re-encrypted with the current key
 whenever it's used. Recovery codes are 60-bit random, stored as salted SHA-256.
 
-Enabling, disabling, new recovery codes and using a recovery code each send a security notification.
+Enabling, disabling, new recovery codes and using a recovery code each send an in-app security alert and an email to
+the account address (SF-007).
 """
 import base64
 import datetime
@@ -137,8 +138,11 @@ def status(user):
 
 
 def _notify(kind, user_id):
+    """In-app security alert plus an email to the account address (SF-007)."""
     from notifications import producers
+    from auth.security_alerts import factor_changed
     getattr(producers, kind)(user_id)
+    factor_changed(user_id, kind)
 
 
 def verify_totp(user, code, now=None):

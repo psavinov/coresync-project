@@ -139,3 +139,42 @@ def test_social_logins_also_ask_for_the_second_step(client, db, method):
         db.users.update_one({"_id": "u1"}, {"$set": {"mfa": {"enabled": True, "secret": "x", "recovery": []}}})
         resp = body(client.post("/auth/google", json={"credential": "abc"}))
     assert resp["mfa_required"] and "token" not in resp
+
+
+def _factor_mails(outbox):
+    return [m for m in outbox if "sign-in method" in m["Subject"] or "способ входа" in m["Subject"]]
+
+
+def test_every_factor_change_emails_the_account_address(client, db, user, outbox):
+    """SF-007: MFA on, new recovery codes, a recovery code used and MFA off each email the account address (security
+    category: no opt-out), not only the in-app inbox."""
+    enrol(client)
+    regenerated = body(client.post("/users/u1/mfa/recovery-codes", headers=fresh()))["recovery_codes"]
+    token = body(client.post("/auth/login", headers=BASIC))["mfa_token"]
+    assert client.post("/auth/mfa", json={"mfa_token": token, "recovery_code": regenerated[0]}).status_code == 200
+    assert client.delete("/users/u1/mfa", headers=fresh()).status_code == 200
+    mails = _factor_mails(outbox)
+    assert all(m["To"] == "user@example.com" for m in mails)
+    texts = [m.get_body(("plain",)).get_content() for m in mails]
+    expected = ["two-step verification was turned on", "new recovery codes were created",
+                "a recovery code was used to sign in",
+                "two-step verification was turned off"]
+    assert len(texts) == len(expected)
+    for text, change in zip(texts, expected):
+        assert change in text and "/settings/security" in text
+
+
+def test_factor_change_email_follows_the_account_language(client, db, user, outbox):
+    db.users.update_one({"_id": "u1"}, {"$set": {"language": "ru"}})
+    enrol(client)
+    (mail,) = _factor_mails(outbox)
+    assert mail["Subject"] == "В вашем аккаунте CoreSync изменён способ входа"
+    assert "включена двухэтапная проверка" in mail.get_body(("plain",)).get_content()
+
+
+def test_a_failing_factor_email_never_breaks_the_change(client, db, user, monkeypatch):
+    from auth import security_alerts
+    monkeypatch.setattr(security_alerts, "send_email_later", mock.Mock(side_effect=RuntimeError("smtp down")))
+    enrol(client)
+    assert db.users.find_one({"_id": "u1"})["mfa"]["enabled"]
+    assert db.notifications.find_one({"i18n.code": "MFA_ENABLED"})

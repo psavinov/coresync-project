@@ -26,6 +26,8 @@ SAMPLE_PARAMS = {
                       "support_email": "security@coresync.me"},
     "new_login": {"name": "Ada", "time": "25 Nov 2026, 18:04 (Europe/Madrid)", "device": "Firefox on macOS",
                   "sessions_link": "http://localhost:3000/settings/security"},
+    "security_factor_changed": {"name": "Ada", "change": "a passkey was added", "time": "25 Nov 2026, 18:04 UTC",
+                                "device": "Firefox on macOS", "link": "http://localhost:3000/settings/security"},
     "password_changed": {"name": "Ada", "time": "25 Nov 2026, 18:04 (Europe/Madrid)",
                          "link": "http://localhost:3000/forgot-password"},
     "account_inactive": {"name": "Ada", "date": "26 Dec 2026", "link": "http://localhost:3000/?login=1"},

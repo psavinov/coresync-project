@@ -1,4 +1,5 @@
-"""New-device login alerts (plans/11 I-11.05). Password-changed alerts are sent by set_password().
+"""New-device login alerts (plans/11 I-11.05) and sign-in factor change alerts (SF-007). Password-changed alerts are
+sent by set_password().
 
 A device is identified by a hash of its User-Agent, remembered per user in
 `login_devices` for 180 days. The first device ever (sign-up) is recorded silently;
@@ -6,8 +7,9 @@ a login from a device that isn't known yet emails the user.
 """
 import datetime
 import hashlib
+import logging
 
-from flask import request
+from flask import has_request_context, request
 
 from auth.verification import app_link
 from db.connection import get_db
@@ -57,3 +59,40 @@ def on_login(user_doc):
         }, category="security")
         from notifications import producers   # I-08.18: also in the inbox (the email above stays the guarantee)
         producers.new_login(user_doc["_id"], device_label(ua))
+
+
+# SF-007: every change to a sign-in factor emails the account address (transactional, `security` category: no
+# opt-out), next to the in-app `security.alert`, so a stolen session can't quietly add a passkey or turn MFA off.
+FACTOR_CHANGES = {
+    "mfa_enabled": {"en": "two-step verification was turned on", "ru": "включена двухэтапная проверка",
+                    "es": "se activó la verificación en dos pasos"},
+    "mfa_disabled": {"en": "two-step verification was turned off", "ru": "двухэтапная проверка отключена",
+                     "es": "se desactivó la verificación en dos pasos"},
+    "mfa_recovery_codes_changed": {"en": "new recovery codes were created (the old ones no longer work)",
+                                   "ru": "созданы новые коды восстановления (старые больше не действуют)",
+                                   "es": "se crearon nuevos códigos de recuperación (los anteriores ya no sirven)"},
+    "recovery_code_used": {"en": "a recovery code was used to sign in", "ru": "для входа использован код восстановления",
+                           "es": "se usó un código de recuperación para iniciar sesión"},
+    "passkey_added": {"en": "a passkey was added", "ru": "добавлен ключ доступа", "es": "se añadió una llave de acceso"},
+    "passkey_removed": {"en": "a passkey was removed", "ru": "удалён ключ доступа", "es": "se eliminó una llave de acceso"},
+}
+
+
+def factor_changed(user_id, kind):
+    """Email the account address about a sign-in factor change (`kind` as in FACTOR_CHANGES). Never raises: the
+    change itself has already been made and the in-app alert is still recorded."""
+    try:
+        user = get_db().users.find_one({"_id": user_id}, {"email": 1, "name": 1, "language": 1})
+        if not user or not user.get("email"):
+            return
+        lang = user.get("language") if user.get("language") in ("en", "ru", "es") else "en"
+        ua = request.headers.get("User-Agent", "") if has_request_context() else ""
+        send_email_later("security_factor_changed", user["email"], lang, {
+            "name": user.get("name") or "",
+            "change": FACTOR_CHANGES[kind][lang],
+            "time": _now().strftime("%d %b %Y, %H:%M UTC"),
+            "device": device_label(ua),
+            "link": app_link("/settings/security"),
+        }, category="security")
+    except Exception:
+        logging.getLogger(__name__).exception("could not send the %s security email", kind)

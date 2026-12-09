@@ -151,6 +151,18 @@ def test_enrol_sign_in_rename_and_remove(client, db, ann):
     assert sign_in(client, authenticator, sign_count=2).get_json()["code"] == "PASSKEY_INVALID"
 
 
+def test_adding_and_removing_a_passkey_emails_the_account_address(client, db, ann, outbox):
+    """SF-007: a stolen session can't quietly add its own passkey."""
+    authenticator = SoftAuthenticator()
+    created = enroll(client, ann, authenticator).get_json()
+    assert client.delete(f"/users/u1/passkeys/{created['id']}", headers=ann).status_code == 204
+    mails = [m for m in outbox if "sign-in method" in m["Subject"]]
+    assert [m["To"] for m in mails] == ["ann@example.com", "ann@example.com"]
+    texts = [m.get_body(("plain",)).get_content() for m in mails]
+    assert "a passkey was added" in texts[0] and "a passkey was removed" in texts[1]
+    assert all("Hi Ann," in t for t in texts)
+
+
 def test_passkey_skips_the_totp_step(client, db, ann):
     authenticator = SoftAuthenticator()
     enroll(client, ann, authenticator)
