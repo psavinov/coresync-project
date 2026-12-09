@@ -204,15 +204,33 @@ def _validate(config):
     _validate_app_versions(config)
     dev = config["dev_mode"]
 
+    _validate_encryption_keys(config)
+    if _parse_bool(config.get("webhooks_allow_http", False)) and not dev:
+        raise ConfigError("WEBHOOKS_ALLOW_HTTP is for local development only (DEV_MODE).")
+
+    _validate_secret_key(config, dev)
+
+    if config["metrics_enabled"] and not dev and len(config.get("metrics_token") or "") < 16:
+        raise ConfigError("METRICS_ENABLED outside dev mode requires METRICS_TOKEN (>= 16 characters).")
+
+    if config["debug"] and not dev:
+        raise ConfigError("FLASK_DEBUG may only be enabled together with DEV_MODE.")
+
+    _validate_cors_and_cookies(config, dev)
+    _validate_data_stores(config, dev)
+    _validate_storage(config)
+    _validate_timezone(config)
+
+
+def _validate_encryption_keys(config):
     for name in ("mfa_encryption_key", "mfa_encryption_key_previous", "chat_encryption_key", "chat_encryption_key_previous",
                  "webhook_encryption_key"):
         value = config.get(name)
         if value and (len(value) < MIN_SECRET_KEY_LENGTH or value in LEAKED_SECRETS):
             raise ConfigError(f"{name.upper()} must be at least {MIN_SECRET_KEY_LENGTH} characters and not a published value.")
 
-    if _parse_bool(config.get("webhooks_allow_http", False)) and not dev:
-        raise ConfigError("WEBHOOKS_ALLOW_HTTP is for local development only (DEV_MODE).")
 
+def _validate_secret_key(config, dev):
     previous = config.get("secret_key_previous")
     if previous and (len(previous) < MIN_SECRET_KEY_LENGTH or previous in LEAKED_SECRETS):
         raise ConfigError(f"SECRET_KEY_PREVIOUS must be at least {MIN_SECRET_KEY_LENGTH} characters and not a published value.")
@@ -232,12 +250,8 @@ def _validate(config):
             raise ConfigError(f"SECRET_KEY must be at least {MIN_SECRET_KEY_LENGTH} characters.")
         log.warning("SECRET_KEY is shorter than %s characters.", MIN_SECRET_KEY_LENGTH)
 
-    if config["metrics_enabled"] and not dev and len(config.get("metrics_token") or "") < 16:
-        raise ConfigError("METRICS_ENABLED outside dev mode requires METRICS_TOKEN (>= 16 characters).")
 
-    if config["debug"] and not dev:
-        raise ConfigError("FLASK_DEBUG may only be enabled together with DEV_MODE.")
-
+def _validate_cors_and_cookies(config, dev):
     if config["cors_origins"] == "*":
         # Credentialed CORS (refresh cookie) must never be open to every origin.
         if not dev:
@@ -251,14 +265,16 @@ def _validate(config):
     if not config["cookie_secure"] and not dev:
         log.warning("COOKIE_SECURE is off outside dev mode; the refresh cookie can leak over plain HTTP.")
 
-    _validate_data_stores(config, dev)
 
+def _validate_storage(config):
     backend = (config.get("storage_backend") or "gridfs").lower()
     if backend not in ("gridfs", "s3"):
         raise ConfigError("STORAGE_BACKEND must be gridfs or s3.")
     if backend == "s3" and not config.get("storage_bucket"):
         raise ConfigError("STORAGE_BACKEND=s3 needs STORAGE_BUCKET.")
 
+
+def _validate_timezone(config):
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
     try:
         ZoneInfo(config.setdefault("default_timezone", "UTC"))
