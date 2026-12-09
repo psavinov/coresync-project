@@ -9,7 +9,7 @@ import { useAuth } from '../../context/AuthContext';
 import * as inboxApi from '../../util/api/inbox.api';
 import { clickable } from '../../util/a11y';
 import { getContrastColor, normalizeHex, rgbToHex } from '../../util/colorUtil';
-import { normalizeRepeatRule, RECURRENCE_RULES } from '../../canvas/ActionEditor';
+import { normalizeRepeatRule, RECURRENCE_RULES } from '../../canvas/repeatRules';
 import { EDITABLE_FIELDS } from '../../components/Settings';
 import { PROFILE } from '../../test-utils';
 

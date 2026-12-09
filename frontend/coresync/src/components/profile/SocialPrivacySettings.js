@@ -6,18 +6,13 @@ import { consentAPICall } from '../../util/api/user.api';
 import { getProfileAPICall, previewCardAPICall, socialEligibilityAPICall, updateProfileFieldsAPICall } from '../../util/api/profile.api';
 import CitySetting from './CitySetting';
 import { FlagLabel } from '../LanguageSelector';
-import Avatar from '../common/Avatar';
 import Button from 'react-bootstrap/Button';
 import CommunitySetup from './CommunitySetup';
+import PreviewCard from './PreviewCard';
+import { INTENTS, LIFE_STAGES, MATCH_LANGUAGES, SHOW_FLAGS } from './socialOptions';
 
-export const INTENTS = ['accountability_partner', 'mentor', 'mentee', 'discussion', 'local_meetups', 'just_browsing'];
-export const LIFE_STAGES = ['student', 'early_career', 'established_career', 'career_change', 'parent_young_kids',
-  'entrepreneur', 'retired', 'other'];
-export const MATCH_LANGUAGES = ['en', 'es', 'ru', 'fr', 'de', 'it', 'pt', 'uk', 'pl', 'tr', 'ar', 'he', 'zh'];
-export const SHOW_FLAGS = ['values', 'goals_categories', 'life_stage', 'city', 'age_bracket', 'bio'];
 const INVITES_FROM = ['matches', 'same_country', 'nobody'];
 const SAVE_DELAY_MS = 500;
-const DOT = ' \u00b7 ';
 
 /** Card completeness, shown only in this tab (plans/05 §5.6): what makes a card worth inviting. */
 export function completeness(doc) {
@@ -179,7 +174,7 @@ export default function SocialPrivacySettings() {
       <aside className="flex-shrink-0" style={{ maxWidth: '20rem' }} aria-labelledby="card-preview-title">
         <h3 className="h6" id="card-preview-title">{t('social_profile.preview_title')}</h3>
         <div className="border rounded p-3" data-testid="card-preview">
-          {preview ? <PreviewCard preview={preview} t={t} languageNames={languageNames} seed={profile._id} /> : null}
+          {preview ? <PreviewCard preview={preview} languageNames={languageNames} seed={profile._id} /> : null}
         </div>
         {percent < 100 && (
           <p className="small text-muted mt-2" data-testid="completeness">
@@ -189,36 +184,6 @@ export default function SocialPrivacySettings() {
         )}
       </aside>
     </div>
-  );
-}
-
-export function PreviewCard({ preview, t, languageNames, seed }) {
-  const { card, alias, labels } = preview;
-  const values = (card.top_values || []).map((key) => labels?.top_values?.[key] || key);
-  return (
-    <>
-      <div className="d-flex align-items-center gap-2 mb-2">
-        <Avatar seed={`card-${seed}`} size={36} />
-        <strong>{alias}</strong>
-      </div>
-      {values.length > 0 && <p className="mb-1">{values.join(', ')}</p>}
-      {(card.focus_areas || []).length > 0 && (
-        <p className="mb-1 small">{card.focus_areas.map((c) => t(`canvas:category.${c}`, c)).join(DOT)}</p>
-      )}
-      {(card.intents || []).length > 0 && (
-        <p className="mb-1 small">{card.intents.map((i) => t(`social_profile.intent.${i}`)).join(DOT)}</p>
-      )}
-      {card.life_stage && <p className="mb-1 small">{t(`social_profile.stage.${card.life_stage}`)}</p>}
-      {(card.languages || []).length > 0 && (
-        <p className="mb-1 small">{card.languages.map((code) => languageNames?.of(code) || code).join(', ')}</p>
-      )}
-      {(card.country || card.city_id) && (
-        <p className="mb-1 small">{[labels?.city, card.country].filter(Boolean).join(', ')}</p>
-      )}
-      {preview.city_generalised && <p className="mb-1 small text-muted">{t('social_profile.city_generalised')}</p>}
-      {card.age_bracket && <p className="mb-1 small">{card.age_bracket}</p>}
-      {card.bio && <p className="mb-0 small fst-italic">{card.bio}</p>}
-    </>
   );
 }
 

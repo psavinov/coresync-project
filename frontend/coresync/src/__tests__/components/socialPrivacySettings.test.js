@@ -1,6 +1,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import SocialPrivacySettings, { completeness, MATCH_LANGUAGES } from '../../components/profile/SocialPrivacySettings';
+import SocialPrivacySettings, { completeness } from '../../components/profile/SocialPrivacySettings';
+import { MATCH_LANGUAGES } from '../../components/profile/socialOptions';
 import { LANGUAGE_FLAGS } from '../../i18n';
 import { useAuth } from '../../context/AuthContext';
 import { getProfileAPICall, previewCardAPICall, socialEligibilityAPICall, updateProfileFieldsAPICall } from '../../util/api/profile.api';

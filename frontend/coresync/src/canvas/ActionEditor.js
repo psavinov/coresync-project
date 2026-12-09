@@ -24,6 +24,7 @@ import Combobox from '../components/common/Combobox';
 import { activeLanguage } from '../i18n';
 import { sendSuggestionEvents, suggestionEvents } from '../util/api/suggestions.api';
 import { groupByLevel, REPEAT_WEEKS, useActionSuggestions } from './ActionSuggestions';
+import { normalizeRepeatRule, RECURRENCE_RULES } from './repeatRules';
 
 const addGoogleCalendarEvent = (accessToken, calendarId, event, sendNotification, successCallback, errorCallback) => {
   fetch(`https://www.googleapis.com/calendar/v3/calendars/${calendarId}/events?sendUpdates=${sendNotification ? "all" : "none"}`, {
@@ -67,22 +68,6 @@ const getGoogleCalendars = (accessToken, successCallback, errorCallback) => {
   })
   .catch(() => errorCallback());
 };
-
-// Keys are the backend's canonical rule names (FE-02, backend BE-11).
-export const RECURRENCE_RULES = {
-  daily: { rrule: 'RRULE:FREQ=DAILY' },
-  weekly: { rrule: 'RRULE:FREQ=WEEKLY' },
-  'bi-weekly': { rrule: 'RRULE:FREQ=WEEKLY;INTERVAL=2' },
-  monthly: { rrule: 'RRULE:FREQ=MONTHLY' },
-  yearly: { rrule: 'RRULE:FREQ=YEARLY' },
-};
-
-const RULE_ALIASES = { biweekly: 'bi-weekly', biWeekly: 'bi-weekly', bi_weekly: 'bi-weekly' };
-
-export function normalizeRepeatRule(rule) {
-  const canonical = RULE_ALIASES[rule] || rule;
-  return RECURRENCE_RULES[canonical] ? canonical : 'daily';
-}
 
 const CALENDAR_SCOPE = 'https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/calendar.events';
 

@@ -5,7 +5,8 @@ import Form from 'react-bootstrap/Form';
 import { useAuth } from '../../context/AuthContext';
 import { consentAPICall } from '../../util/api/user.api';
 import { previewCardAPICall, socialEligibilityAPICall, updateProfileFieldsAPICall } from '../../util/api/profile.api';
-import { INTENTS, MATCH_LANGUAGES, PreviewCard } from './SocialPrivacySettings';
+import PreviewCard from './PreviewCard';
+import { INTENTS, MATCH_LANGUAGES } from './socialOptions';
 import { FlagLabel } from '../LanguageSelector';
 
 const STEPS = ['consent', 'about', 'preview'];
@@ -124,7 +125,7 @@ export default function CommunitySetup({ initial = {}, onDone, onCancel }) {
         <>
           <p>{t('community_setup.preview.body')}</p>
           <div className="border rounded p-3 mb-2" data-testid="setup-preview" style={{ maxWidth: '20rem' }}>
-            {preview && <PreviewCard preview={preview} t={t} languageNames={languageNames} seed={profile._id} />}
+            {preview && <PreviewCard preview={preview} languageNames={languageNames} seed={profile._id} />}
           </div>
           <p className="small text-muted">{t('community_setup.preview.later')}</p>
         </>

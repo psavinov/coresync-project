@@ -8,7 +8,7 @@ import { useToast } from '../components/feedback/FeedbackProvider';
 import { activeLanguage } from '../i18n';
 import { toApiDateTime } from '../util/dates';
 import { getActionSuggestionsAPICall, sendSuggestionEvents, suggestionEvents } from '../util/api/suggestions.api';
-import { normalizeRepeatRule } from './ActionEditor';
+import { normalizeRepeatRule } from './repeatRules';
 import styles from './canvas.module.css';
 
 export const PER_LEVEL = 5;
