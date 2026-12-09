@@ -10,7 +10,8 @@
    "deleted": 1,
    "purged": {
     "deliveries": 0,
-    "job_runs": 0
+    "job_runs": 0,
+    "support_tickets": 0
    },
    "warned": 1
   }
