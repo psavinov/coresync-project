@@ -300,6 +300,32 @@ def revoke_user_role(user_id, role):
     return "", 204
 
 
+@bp.route(f"{PREFIX}/users/<user_id>/sessions", methods=["DELETE"])
+@returns_json
+@admin_required()
+def end_user_sessions(user_id):
+    """SF-005 (ASVS V7.4.5): sign a user out everywhere, e.g. after a reported account takeover.
+
+    Bumps `token_version` (every access token, web and native, stops working), deletes every session (refresh
+    tokens, push devices, open event streams) and cancels a pending email change an intruder may have started.
+    Optional `?note=` (≤500 chars) goes into the audit entry."""
+    from auth.email_change import clear_pending_email
+    from auth.sessions import revoke_all_sessions
+    db = get_db()
+    if _target_user(db, user_id) is None:
+        return not_found("User")
+    if user_id == g.current_user["_id"]:
+        return error(409, "Use “Log out everywhere” in your own security settings.", code="OWN_SESSIONS")
+    ended = db.sessions.count_documents({"user_id": user_id})
+    db.users.update_one({"_id": user_id}, {"$inc": {"token_version": 1}})
+    revoke_all_sessions(user_id)
+    clear_pending_email(user_id, db=db)
+    record(db, "user.sessions_end", "user", user_id, None,
+           {"sessions": ended, "note": request.args.get("note", "")[:500] or None})
+    security_event("staff_sessions_ended", user_id, level=logging.WARNING, by=g.current_user["_id"], sessions=ended)
+    return dumps({"ended": ended})
+
+
 @bp.route(f"{PREFIX}/audit", methods=["GET"])
 @returns_json
 @admin_required()

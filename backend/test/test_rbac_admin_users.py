@@ -33,7 +33,7 @@ ENDPOINTS = [
     ("PATCH", f"{API}/roles/free/features", {}), ("DELETE", f"{API}/roles/nope", None),
     ("GET", f"{API}/users/t1/roles", None), ("GET", f"{API}/users/t1/entitlements", None),
     ("POST", f"{API}/users/t1/roles", {"role": "advanced", "note": "comp"}),
-    ("DELETE", f"{API}/users/t1/roles/advanced", None),
+    ("DELETE", f"{API}/users/t1/roles/advanced", None), ("DELETE", f"{API}/users/t1/sessions", None),
     ("GET", f"{API}/audit", None), ("GET", f"{API}/settings", None), ("PUT", f"{API}/settings", {"default_role": "free"}),
     ("GET", f"{API}/errors", None), ("GET", f"{API}/csp-reports", None),
     ("GET", f"{API}/flags", None), ("GET", f"{API}/flags/nope", None), ("POST", f"{API}/flags", {"_id": "f1"}),
@@ -188,3 +188,32 @@ def test_settings(client, db, admin, target):
     assert entitlements("t1", db=db).enabled("reports.compare") is True
     entry = db.audit_log.find_one({"action": "settings.update"})
     assert entry["before"] == {"default_role": "free"} and entry["after"] == {"default_role": "advanced"}
+
+
+# --- SF-005: staff end a user's sessions -----------------------------------------------------------------------------
+
+def test_staff_end_every_session_of_a_user(client, db, admin, target):
+    import datetime as _dt
+    future_ = _dt.datetime(2100, 1, 1)
+    db.sessions.insert_many([{"_id": f"s{i}", "user_id": "t1", "expires_at": future_} for i in range(2)]
+                            + [{"_id": "keep", "user_id": "other", "expires_at": future_}])
+    db.users.update_one({"_id": "t1"}, {"$set": {"pending_email": "intruder@example.com"}})
+    stolen = auth("t1")
+    assert client.patch("/users/t1", headers=stolen, json={"name": "T"}).status_code == 200
+
+    resp = client.delete(f"{API}/users/t1/sessions?note=takeover%20ticket%2042", headers=admin)
+    assert resp.status_code == 200 and body(resp) == {"ended": 2}
+
+    assert db.sessions.count_documents({"user_id": "t1"}) == 0 and db.sessions.find_one({"_id": "keep"})
+    stored = db.users.find_one({"_id": "t1"})
+    assert stored["token_version"] == 1 and "pending_email" not in stored
+    assert client.patch("/users/t1", headers=stolen, json={"name": "T"}).status_code == 401          # old access tokens are dead
+    entry = db.audit_log.find_one({"action": "user.sessions_end"})
+    assert entry["actor"] == "user:admin" and entry["target_id"] == "t1"
+    assert entry["after"] == {"sessions": 2, "note": "takeover ticket 42"}
+
+
+def test_end_sessions_unknown_user_and_own_account(client, db, admin, target):
+    assert client.delete(f"{API}/users/nobody/sessions", headers=admin).status_code == 404
+    own = client.delete(f"{API}/users/admin/sessions", headers=admin)
+    assert own.status_code == 409 and body(own)["code"] == "OWN_SESSIONS"
