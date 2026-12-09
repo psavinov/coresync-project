@@ -1,6 +1,5 @@
 {
   "app": {
-    "name": "CoreSync",
     "description": "Fija metas que encajen con lo que te importa y cúmplelas.",
     "skip_to_content": "Ir al contenido",
     "loading": "Cargando…"
@@ -13,8 +12,6 @@
     "undo": "Deshacer",
     "edit": "Editar",
     "delete": "Eliminar",
-    "add": "Añadir",
-    "back": "Atrás",
     "ok": "Aceptar"
   },
   "nav": {
@@ -27,11 +24,9 @@
     "report": "Informe",
     "profile": "Perfil",
     "settings": "Ajustes",
-    "my_coresync": "Mi CoreSync",
     "app_sections": "Secciones de la app",
     "menu_open": "Abrir menú",
     "menu_close": "Cerrar menú",
-    "breadcrumb": "Ruta de navegación",
     "review": "Repaso semanal",
     "map": "Mapa",
     "community": "Comunidad"
@@ -63,10 +58,7 @@
   },
   "language": {
     "label": "Idioma: {{name}}, {{code}}",
-    "save_failed": "No pudimos guardar tu idioma en tu cuenta. Se aplica en este dispositivo.",
-    "en": "English",
-    "ru": "Русский",
-    "es": "Español"
+    "save_failed": "No pudimos guardar tu idioma en tu cuenta. Se aplica en este dispositivo."
   },
   "sidebar": {
     "label": "Tus valores",
@@ -102,8 +94,7 @@
     "help_hide": "Ocultar ayuda",
     "errors_one": "Corrige este problema:",
     "errors_many": "Corrige estos {{count}} problemas:",
-    "errors_other": "Corrige estos {{count}} problemas:",
-    "optional": "(opcional)"
+    "errors_other": "Corrige estos {{count}} problemas:"
   },
   "fab": {
     "add_value": "Añadir valor",

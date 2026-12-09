@@ -12,19 +12,14 @@
     "card": {
       "goals_one": "{{count}} goal",
       "goals_other": "{{count}} goals",
-      "select": "Select {{title}}",
-      "show_goals": "Show goals for {{title}}",
       "edit": "Edit value",
-      "edit_named": "Edit value {{title}}",
-      "delete": "Delete value",
-      "delete_named": "Delete value {{title}}"
+      "delete": "Delete value"
     },
     "editor": {
       "title_new": "New value",
       "source_catalog": "Choose from the catalogue",
       "source_custom": "Add your own",
       "field": "Value",
-      "catalog_placeholder": "Start typing to find a value…",
       "catalog_help": "Start typing to find a value. Can't find it? Add your own.",
       "custom_placeholder": "Name your value…",
       "custom_help": "One or two words that capture what matters to you.",
@@ -39,7 +34,6 @@
       "duplicate": "You already have a value with this name.",
       "title_required": "Enter a name for your value.",
       "catalog_required": "Choose a value from the catalogue.",
-      "catalog_failed": "We couldn't load the catalogue. Please try again later.",
       "create_failed": "We couldn't create the value. Please try again later.",
       "update_failed": "We couldn't update the value. Please try again later."
     },
@@ -51,8 +45,7 @@
       "no_results": "No values match. Try another word or add your own.",
       "loading": "Loading values…",
       "failed": "We couldn’t load the values. Please try again later.",
-      "owned": "already added",
-      "selected": "selected"
+      "owned": "already added"
     }
   },
   "goal": {
@@ -202,7 +195,6 @@
     }
   },
   "today": {
-    "title": "Today",
     "progress": "{{done}} of {{total}} done today",
     "streak_one": "{{count}}-day streak",
     "streak_other": "{{count}}-day streak",

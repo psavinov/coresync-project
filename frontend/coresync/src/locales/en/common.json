@@ -1,6 +1,5 @@
 {
   "app": {
-    "name": "CoreSync",
     "description": "Set goals that match what matters to you, and follow through.",
     "skip_to_content": "Skip to content",
     "loading": "Loading…"
@@ -13,8 +12,6 @@
     "undo": "Undo",
     "edit": "Edit",
     "delete": "Delete",
-    "add": "Add",
-    "back": "Back",
     "ok": "OK"
   },
   "nav": {
@@ -27,11 +24,9 @@
     "report": "Report",
     "profile": "Profile",
     "settings": "Settings",
-    "my_coresync": "My CoreSync",
     "app_sections": "App sections",
     "menu_open": "Open menu",
     "menu_close": "Close menu",
-    "breadcrumb": "Breadcrumb",
     "review": "Weekly review",
     "map": "Map",
     "community": "Community"
@@ -63,10 +58,7 @@
   },
   "language": {
     "label": "Language: {{name}}, {{code}}",
-    "save_failed": "We couldn't save your language to your account. It applies on this device.",
-    "en": "English",
-    "ru": "Русский",
-    "es": "Español"
+    "save_failed": "We couldn't save your language to your account. It applies on this device."
   },
   "sidebar": {
     "label": "Your values",
@@ -98,8 +90,7 @@
     "learn_more": "Learn more",
     "help_hide": "Hide help",
     "errors_one": "Please fix this problem:",
-    "errors_other": "Please fix these {{count}} problems:",
-    "optional": "(optional)"
+    "errors_other": "Please fix these {{count}} problems:"
   },
   "fab": {
     "add_value": "Add value",

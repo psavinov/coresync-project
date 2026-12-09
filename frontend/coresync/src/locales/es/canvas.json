@@ -14,19 +14,14 @@
       "goals_one": "{{count}} meta",
       "goals_many": "{{count}} metas",
       "goals_other": "{{count}} metas",
-      "select": "Seleccionar {{title}}",
-      "show_goals": "Ver las metas de {{title}}",
       "edit": "Editar valor",
-      "edit_named": "Editar el valor {{title}}",
-      "delete": "Eliminar valor",
-      "delete_named": "Eliminar el valor {{title}}"
+      "delete": "Eliminar valor"
     },
     "editor": {
       "title_new": "Nuevo valor",
       "source_catalog": "Elegir del catálogo",
       "source_custom": "Añadir el tuyo",
       "field": "Valor",
-      "catalog_placeholder": "Empieza a escribir para buscar un valor…",
       "catalog_help": "Empieza a escribir para buscar un valor. ¿No lo encuentras? Añade el tuyo.",
       "custom_placeholder": "Ponle nombre a tu valor…",
       "custom_help": "Una o dos palabras que resuman lo que te importa.",
@@ -41,7 +36,6 @@
       "duplicate": "Ya tienes un valor con este nombre.",
       "title_required": "Ponle un nombre a tu valor.",
       "catalog_required": "Elige un valor del catálogo.",
-      "catalog_failed": "No pudimos cargar el catálogo. Inténtalo más tarde.",
       "create_failed": "No pudimos crear el valor. Inténtalo más tarde.",
       "update_failed": "No pudimos actualizar el valor. Inténtalo más tarde."
     },
@@ -53,8 +47,7 @@
       "no_results": "Ningún valor coincide. Prueba con otra palabra o añade el tuyo.",
       "loading": "Cargando valores…",
       "failed": "No pudimos cargar los valores. Inténtalo más tarde.",
-      "owned": "ya añadido",
-      "selected": "seleccionado"
+      "owned": "ya añadido"
     }
   },
   "goal": {
@@ -208,7 +201,6 @@
     }
   },
   "today": {
-    "title": "Hoy",
     "progress": "{{done}} de {{total}} hechas hoy",
     "streak_one": "Racha de {{count}} día",
     "streak_many": "Racha de {{count}} días",
