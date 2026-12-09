@@ -1,0 +1,25 @@
+/* Cookie notice (SF-039): a card at the bottom edge, above the page, never covering the whole screen. */
+.banner {
+  position: fixed;
+  z-index: 1080;
+  inset-inline: var(--cs-space-3);
+  bottom: calc(var(--cs-space-3) + var(--cs-shell-bottom, 0px));
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--cs-space-3);
+  border: 1px solid var(--cs-border-strong);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface);
+  box-shadow: var(--cs-shadow-lg);
+}
+
+.banner:focus {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-2);
+}

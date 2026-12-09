@@ -43,7 +43,10 @@
     "not_found": "Page not found",
     "accessibility": "Accessibility",
     "welcome": "Welcome",
-    "admin_kpis": "KPI dashboard"
+    "admin_kpis": "KPI dashboard",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "cookies": "Cookie notice"
   },
   "not_found": {
     "title": "Page not found",
@@ -148,7 +151,11 @@
     "label": "Footer",
     "accessibility": "Accessibility",
     "security": "Security",
-    "copyright": "© {{year}} CoreSync"
+    "copyright": "© {{year}} CoreSync",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "cookies": "Cookie notice",
+    "cookie_settings": "Cookie settings"
   },
   "offline": {
     "banner": "You're offline. You're seeing your last saved data. Check-ins are saved on this device and sync later; other changes need a connection."
@@ -453,5 +460,24 @@
     "helpful": "Helpful",
     "not_helpful": "Not helpful",
     "thanks": "Thanks for the feedback."
+  },
+  "legal": {
+    "version": "Version {{version}}"
+  },
+  "cookies": {
+    "title": "Cookies and similar storage",
+    "body": "We use only what the app needs to work. With your permission we also keep an anonymous visit id for usage statistics and load Google Maps on the contact section. Nothing optional is on until you choose.",
+    "learn_more": "Cookie notice",
+    "categories": "Categories",
+    "necessary": "Strictly necessary",
+    "necessary_help": "sign-in, language, theme and this choice; always on",
+    "analytics": "Statistics",
+    "analytics_help": "an anonymous id for this browser session so we can count visits; no name, email or advertising",
+    "media": "External media",
+    "media_help": "the Google Maps map on the contact section; Google receives your IP address and may set its own cookies",
+    "accept_all": "Accept all",
+    "reject_all": "Reject all",
+    "customize": "Choose",
+    "save": "Save choice"
   }
 }

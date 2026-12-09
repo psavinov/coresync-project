@@ -18,7 +18,10 @@
     "twitter": "CoreSync on X (Twitter)",
     "facebook": "CoreSync on Facebook",
     "instagram": "CoreSync on Instagram",
-    "linkedin": "CoreSync on LinkedIn"
+    "linkedin": "CoreSync on LinkedIn",
+    "map_consent": "The map is provided by Google Maps. Loading it sends your IP address to Google, which may set its own cookies.",
+    "map_load": "Load the map",
+    "map_open": "Open in Google Maps"
   },
   "accessibility": {
     "title": "Accessibility statement",

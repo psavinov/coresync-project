@@ -18,7 +18,10 @@
     "twitter": "CoreSync в X (Twitter)",
     "facebook": "CoreSync в Facebook",
     "instagram": "CoreSync в Instagram",
-    "linkedin": "CoreSync в LinkedIn"
+    "linkedin": "CoreSync в LinkedIn",
+    "map_consent": "Карту предоставляет Google Maps. При загрузке ваш IP-адрес передаётся Google, который может установить свои cookie.",
+    "map_load": "Загрузить карту",
+    "map_open": "Открыть в Google Maps"
   },
   "accessibility": {
     "title": "Заявление о доступности",

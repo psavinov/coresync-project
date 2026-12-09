@@ -1,6 +1,7 @@
 import {
   ANON_KEY, ENDPOINT, FLUSH_INTERVAL, MAX_BATCH, anonymousId, flush, resetAnalytics, setAnalyticsContext, trackEvent,
 } from '../../analytics/client';
+import { setCookieConsent } from '../../privacy/cookieConsent';
 
 function sent(call = 0) {
   const [url, init] = global.fetch.mock.calls[call];
@@ -11,6 +12,8 @@ describe('analytics client (I-14.03)', () => {
   beforeEach(() => {
     resetAnalytics();
     sessionStorage.clear();
+    localStorage.clear();
+    setCookieConsent({ analytics: true });
     vi.useFakeTimers();
     global.fetch = vi.fn(() => Promise.resolve({ ok: true }));
   });
@@ -57,6 +60,22 @@ describe('analytics client (I-14.03)', () => {
     expect(() => trackEvent('user_signed_up', { method: 'password' })).toThrow(/server event/);
     expect(() => trackEvent('suggestion_shown', { title: 'x' })).toThrow(/unknown properties/);
     expect(flush()).toBe(false);
+  });
+
+  it('stores nothing without analytics consent: the id lasts one page load (SF-039)', () => {
+    setCookieConsent({ analytics: false });
+    const id = anonymousId();
+    expect(sessionStorage.getItem(ANON_KEY)).toBeNull();
+    expect(anonymousId()).toBe(id);
+    resetAnalytics();
+    expect(anonymousId()).not.toBe(id);
+  });
+
+  it('forgets the stored id when analytics consent is withdrawn', () => {
+    anonymousId();
+    expect(sessionStorage.getItem(ANON_KEY)).not.toBeNull();
+    setCookieConsent({ analytics: false });
+    expect(sessionStorage.getItem(ANON_KEY)).toBeNull();
   });
 
   it('keeps one anonymous id per browser session', () => {

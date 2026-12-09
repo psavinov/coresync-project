@@ -19,6 +19,9 @@ export const ROUTE_TITLES = {
   settings: 'nav.settings',
   accessibility: 'page_title.accessibility',
   help: 'page_title.help',
+  privacy: 'page_title.privacy',
+  terms: 'page_title.terms',
+  cookies: 'page_title.cookies',
   whatsNew: 'page_title.whats_new',
   adminKpis: 'page_title.admin_kpis',
   notFound: 'page_title.not_found',
@@ -40,6 +43,7 @@ export function routeKey(pathname) {
   if (/^\/accessibility\/?$/.test(pathname)) return 'accessibility';
   if (/^\/help(\/[^/]+)?\/?$/.test(pathname)) return 'help';
   if (/^\/whats-new\/?$/.test(pathname)) return 'whatsNew';
+  if (/^\/(privacy|terms|cookies)\/?$/.test(pathname)) return pathname.replace(/\//g, '');
   if (/^\/admin\/kpis\/?$/.test(pathname)) return 'adminKpis';
   if (/^\/(verify-email|confirm-email|cancel-email-change|reset-password|forgot-password)?\/?$/.test(pathname)) return 'landing';
   return 'notFound';

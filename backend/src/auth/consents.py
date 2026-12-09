@@ -46,7 +46,9 @@ bp = Blueprint("consents", __name__)
 COLLECTION = "consents"
 KINDS = ("terms", "privacy", "marketing", "matching_values", "analytics", "ai_suggestions")
 REQUIRED_KINDS = ("terms", "privacy")          # accepting is a condition of using the app
-DEFAULT_VERSIONS = {"terms": "2026-11", "privacy": "2026-11", "marketing": "2026-11",
+# terms/privacy: the published documents (frontend `src/legal/pages.js` LEGAL_VERSIONS, SF-039); bumping one asks every
+# user to accept it again (ReConsent).
+DEFAULT_VERSIONS = {"terms": "2026-12", "privacy": "2026-12", "marketing": "2026-11",
                     "matching_values": "2026-11", "analytics": "2026-11", "ai_suggestions": "2026-12"}
 SOURCES = ("signup", "settings", "reconsent", "migration", "community_setup", "unsubscribe_link", "complaint")
 HISTORY_LIMIT = 200

@@ -99,7 +99,7 @@ def test_versions_come_from_config(client, db, app, headers):
     finally:
         app.config.pop("consent_versions")
     assert db.consents.find_one({"kind": "terms"})["version"] == "2027-01"
-    assert versions["terms"] == "2027-01" and "bogus" not in versions and versions["privacy"] == "2026-11"
+    assert versions["terms"] == "2027-01" and "bogus" not in versions and versions["privacy"] == consents.DEFAULT_VERSIONS["privacy"]
     app.config["consent_versions"] = "not json"
     try:
         assert consents.consent_versions(app.config) == consents.DEFAULT_VERSIONS
@@ -146,7 +146,7 @@ def test_signup_records_terms_privacy_and_marketing(client, db):
     assert set(records) == {"terms", "privacy", "marketing"}
     assert all(r["source"] == "signup" and r["granted"] for r in records.values())
     user = db.users.find_one({"_id": data["_id"]})
-    assert user["accepted_versions"] == {"terms": "2026-11", "privacy": "2026-11"}
+    assert user["accepted_versions"] == {"terms": "2026-12", "privacy": "2026-12"}   # SF-039: published versions
     assert "accepted_versions" not in data           # internal; the client only sees consent_required
 
 
@@ -160,9 +160,17 @@ def test_users_without_versioned_consent_are_asked_once(client, user):
     assert body(client.post("/auth/refresh", headers={"X-CoreSync-Client": "web"}))["consent_required"] == []
 
 
+def test_users_who_accepted_the_unpublished_2026_11_texts_are_asked_once(client, db):
+    """SF-039: terms/privacy 2026-11 were recorded before any document was published; the published 2026-12 versions
+    must be accepted once."""
+    from conftest import insert_user
+    insert_user(db, "old", "old@example.com", accepted_versions={"terms": "2026-11", "privacy": "2026-11"})
+    assert login(client, "old@example.com")["consent_required"] == ["terms", "privacy"]
+
+
 def test_bumping_a_version_prompts_every_user_once(client, db, app):
     from conftest import insert_user
-    current = {"terms": "2026-11", "privacy": "2026-11"}
+    current = {"terms": "2026-12", "privacy": "2026-12"}
     insert_user(db, "a", "a@example.com", accepted_versions=dict(current))
     insert_user(db, "b", "b@example.com", accepted_versions=dict(current))
     assert login(client, "a@example.com")["consent_required"] == []

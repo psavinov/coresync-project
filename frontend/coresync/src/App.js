@@ -19,6 +19,7 @@ import RequireAuth from './routes/RequireAuth';
 import LoginLink from './routes/LoginLink';
 import Skeleton from './components/common/Skeleton';
 import Footer from './components/Footer';
+import CookieConsent from './components/CookieConsent';
 import FeedbackProvider from './components/feedback/FeedbackProvider';
 import SkipLink, { MAIN_ID } from './components/shell/SkipLink';
 import shellStyles from './components/shell/Shell.module.css';
@@ -30,6 +31,7 @@ const CanvasRoute = lazy(() => import('./routes/CanvasRoute'));
 const Accessibility = lazy(() => import('./routes/Accessibility'));
 const Help = lazy(() => import('./routes/Help'));
 const WhatsNew = lazy(() => import('./routes/WhatsNew'));
+const Legal = lazy(() => import('./routes/Legal'));
 const AdminKpis = lazy(() => import('./routes/AdminKpis'));
 const NotFound = lazy(() => import('./routes/NotFound'));
 // Dev-only review page for icons (I-09.11): http://localhost:3000/#icons
@@ -102,12 +104,16 @@ export function AppShell() {
               <Route path="/help" element={<Help />} />
               <Route path="/help/:slug" element={<Help />} />
               <Route path="/whats-new" element={<WhatsNew />} />
+              <Route path="/privacy" element={<Legal doc="privacy" />} />
+              <Route path="/terms" element={<Legal doc="terms" />} />
+              <Route path="/cookies" element={<Legal doc="cookies" />} />
               <Route path="/admin/kpis" element={app(<AdminKpis />)} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </main>
         <Footer />
+        <CookieConsent />
       </ScrollHandler>
     </ScrollProvider>
   );

@@ -43,7 +43,10 @@
     "not_found": "Página no encontrada",
     "accessibility": "Accesibilidad",
     "welcome": "Bienvenida",
-    "admin_kpis": "Panel de KPI"
+    "admin_kpis": "Panel de KPI",
+    "privacy": "Política de privacidad",
+    "terms": "Términos del servicio",
+    "cookies": "Aviso de cookies"
   },
   "not_found": {
     "title": "Página no encontrada",
@@ -153,7 +156,11 @@
     "label": "Pie de página",
     "accessibility": "Accesibilidad",
     "security": "Seguridad",
-    "copyright": "© {{year}} CoreSync"
+    "copyright": "© {{year}} CoreSync",
+    "privacy": "Política de privacidad",
+    "terms": "Términos del servicio",
+    "cookies": "Aviso de cookies",
+    "cookie_settings": "Configuración de cookies"
   },
   "offline": {
     "banner": "Estás sin conexión. Ves tus últimos datos guardados. Los registros se guardan en este dispositivo y se sincronizan después; otros cambios necesitan conexión."
@@ -463,5 +470,24 @@
     "helpful": "Útil",
     "not_helpful": "No útil",
     "thanks": "Gracias por tu opinión."
+  },
+  "legal": {
+    "version": "Versión {{version}}"
+  },
+  "cookies": {
+    "title": "Cookies y almacenamiento similar",
+    "body": "Solo usamos lo necesario para que la app funcione. Con tu permiso también guardamos un identificador anónimo de visita para estadísticas y cargamos Google Maps en la sección de contacto. Nada opcional se activa hasta que elijas.",
+    "learn_more": "Aviso de cookies",
+    "categories": "Categorías",
+    "necessary": "Estrictamente necesarias",
+    "necessary_help": "inicio de sesión, idioma, tema y esta elección; siempre activas",
+    "analytics": "Estadísticas",
+    "analytics_help": "un identificador anónimo para esta sesión del navegador para contar visitas; sin nombre, email ni publicidad",
+    "media": "Contenido externo",
+    "media_help": "el mapa de Google Maps en la sección de contacto; Google recibe tu dirección IP y puede instalar sus propias cookies",
+    "accept_all": "Aceptar todo",
+    "reject_all": "Rechazar todo",
+    "customize": "Elegir",
+    "save": "Guardar elección"
   }
 }

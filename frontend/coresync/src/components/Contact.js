@@ -1,9 +1,34 @@
 import { useTranslation } from 'react-i18next';
 import Icon from './common/Icon';
+import Button from 'react-bootstrap/Button';
 import styles from '../landing/landing.module.css';
+import { getCookieConsent, setCookieConsent, useCookieConsent } from '../privacy/cookieConsent';
 // Social profiles are linked only when configured (FE-16): no fake, unclickable "links".
 // Contact details are data, the same in every language.
 export const CONTACT = { street: 'Example Street', city: 'Example City, 00000', email: 'info@coresync.me' };
+const MAP_EMBED = 'https://www.google.com/maps/embed?pb=example';
+export const MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=Example%20Street%2C%20Example%20City';
+
+/** The Google Maps frame only with the visitor's consent to external media (SF-038/SF-039); until then a placeholder
+ * that loads it on request (which records that consent) and a plain link. */
+function ContactMap() {
+  const { t } = useTranslation('landing');
+  const consent = useCookieConsent();
+  if (consent?.media) {
+    return <iframe title={t('contact.map')} src={MAP_EMBED} width="100%" height="380" style={{ border: 0 }} allowFullScreen></iframe>;
+  }
+  const allow = () => setCookieConsent({ ...(getCookieConsent() || {}), media: true });
+  return (
+    <div className="d-flex flex-column align-items-center justify-content-center gap-2 text-center p-4 border-top border-bottom"
+      style={{ minHeight: 380 }}>
+      <p className="mb-0" style={{ maxWidth: '36rem' }}>{t('contact.map_consent')}</p>
+      <div className="d-flex flex-wrap gap-2 justify-content-center">
+        <Button variant="outline-primary" onClick={allow}>{t('contact.map_load')}</Button>
+        <a className="btn btn-link" href={MAP_LINK} target="_blank" rel="noopener noreferrer">{t('contact.map_open')}</a>
+      </div>
+    </div>
+  );
+}
 
 export const SOCIAL_LINKS = [
   { network: 'twitter', labelKey: 'contact.twitter', url: import.meta.env.REACT_APP_SOCIAL_TWITTER },
@@ -23,7 +48,7 @@ function Contact () {
         </div>
       </div>
 
-      <iframe title={t('contact.map')} src="https://www.google.com/maps/embed?pb=example" width="100%" height="380" style={{border:0}} allowFullScreen={true}></iframe>
+      <ContactMap />
 
       <div className="container mt-5">
         <div className="row">

@@ -11,6 +11,7 @@ import BotCheck, { Honeypot } from './common/BotCheck';
 import { useAuth } from '../context/AuthContext';
 import { GoogleLogin } from '@react-oauth/google';
 import WithGoogle, { googleClientId } from './common/WithGoogle';
+import { legalPath } from '../legal/pages';
 import DialogShell from './common/DialogShell';
 import PasswordStrengthMeter from './common/PasswordStrengthMeter';
 import { clickable } from '../util/a11y';
@@ -201,8 +202,14 @@ function Signup ({ setOpenSignup, signup }) {
               className="mt-3"
               checked={agreeWithTerms}
               label={t('signup.terms')}
+              aria-describedby="terms-documents"
               onChange={(event) => setAgreeWithTerms(event.target.checked)}
             />
+            {/* SF-039: the documents being agreed to, opened next to the form so nothing typed is lost */}
+            <ul id="terms-documents" className="list-inline small ms-5 mb-0">
+              <li className="list-inline-item"><a href={legalPath('terms')} target="_blank" rel="noreferrer">{t('reconsent.terms')}</a></li>
+              <li className="list-inline-item"><a href={legalPath('privacy')} target="_blank" rel="noreferrer">{t('reconsent.privacy')}</a></li>
+            </ul>
 
             <Honeypot value={website} onChange={setWebsite} />
             <BotCheck onChange={setBotCheckPayload} />

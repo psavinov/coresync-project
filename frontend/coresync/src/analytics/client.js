@@ -9,8 +9,10 @@
  * - Queued and sent to `POST /api/v1/events` in batches: every FLUSH_INTERVAL ms,
  *   when MAX_BATCH events are waiting, and when the page is hidden or unloaded
  *   (`fetch` with `keepalive`, so the last batch survives navigation).
- * - The actor is an anonymous id kept in sessionStorage: a new browser session
- *   gets a new id, so there's no stable identifier without consent. Only when the
+ * - The actor is an anonymous id. It's kept in sessionStorage (a new browser
+ *   session gets a new id) only when the visitor allowed analytics storage in
+ *   the cookie choice (SF-039, `privacy/cookieConsent.js`); otherwise it lives
+ *   in memory for one page load and nothing is stored on the device. Only when the
  *   signed-in user turned on analytics consent (Settings › Privacy, I-14.05) does
  *   AuthContext hand over the access token via `setAnalyticsUser`, and batches are
  *   sent with it so the server can attribute them.
@@ -18,6 +20,7 @@
  */
 import { apiUrl } from '../util/api/client';
 import { validateClientEvent } from './events';
+import { hasCookieConsent, onCookieConsentChange } from '../privacy/cookieConsent';
 
 export const ENDPOINT = '/api/v1/events';
 export const MAX_BATCH = 20;          // server accepts up to 50
@@ -41,7 +44,13 @@ function randomId() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 }
 
+function pageId() {
+  if (!context.fallbackId) context.fallbackId = randomId();   // per page load, never stored
+  return context.fallbackId;
+}
+
 export function anonymousId() {
+  if (!hasCookieConsent('analytics')) return pageId();
   try {
     let id = sessionStorage.getItem(ANON_KEY);
     if (!id) {
@@ -50,9 +59,17 @@ export function anonymousId() {
     }
     return id;
   } catch (e) {
-    if (!context.fallbackId) context.fallbackId = randomId();   // storage blocked: per page load
-    return context.fallbackId;
+    return pageId();   // storage blocked
   }
+}
+
+// Withdrawing analytics storage forgets the stored id at once.
+if (typeof window !== 'undefined') {
+  onCookieConsentChange((choice) => {
+    if (choice && !choice.analytics) {
+      try { sessionStorage.removeItem(ANON_KEY); } catch (e) { /* storage blocked */ }
+    }
+  });
 }
 
 /** Locale/theme sent with every batch (set from the app when they change). */

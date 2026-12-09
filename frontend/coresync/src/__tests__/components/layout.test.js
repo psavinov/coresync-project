@@ -1,4 +1,5 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
+import { setCookieConsent } from '../../privacy/cookieConsent';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import Header from '../../components/Header';
@@ -33,12 +34,14 @@ describe('static sections', () => {
   });
 
   test('Contact renders contact info and map', () => {
+    setCookieConsent({ media: true });   // SF-038: the Google Maps frame needs consent to external media
     render(<Contact />);
     expect(screen.getByText('info@coresync.me')).toBeInTheDocument();
     expect(screen.getByTitle('CoreSync location')).toBeInTheDocument();
   });
 
   test('[FE-16] social icons are decorative until a profile URL is configured', () => {
+    setCookieConsent({ media: true });   // map loaded: no consent placeholder (its button and link)
     render(<Contact />);
     expect(screen.queryAllByRole('link')).toHaveLength(0);
     expect(screen.queryAllByRole('button')).toHaveLength(0);

@@ -5,11 +5,12 @@ import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import { useAuth } from '../context/AuthContext';
 import { consentAPICall } from '../util/api/user.api';
+import { legalPath } from '../legal/pages';
 
 /** Legal documents the server can ask the user to (re-)accept (plans/11 I-13.10). */
 export const DOCUMENTS = {
-  terms: { labelKey: 'reconsent.terms', href: '/terms' },
-  privacy: { labelKey: 'reconsent.privacy', href: '/privacy' },
+  terms: { labelKey: 'reconsent.terms', href: legalPath('terms') },
+  privacy: { labelKey: 'reconsent.privacy', href: legalPath('privacy') },
 };
 
 /**

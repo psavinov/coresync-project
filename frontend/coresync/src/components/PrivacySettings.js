@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { legalPath } from '../legal/pages';
+import { openCookieSettings } from '../privacy/cookieConsent';
 import Alert from 'react-bootstrap/Alert';
 import Form from 'react-bootstrap/Form';
 import { useAuth } from '../context/AuthContext';
@@ -45,6 +47,15 @@ export default function PrivacySettings() {
       </Form.Text>
       {state.error && <Alert variant="danger" className="mt-2 mb-0">{state.error}</Alert>}
       {state.saved && <div role="status" className="mt-2 small text-success">{t('privacy.saved')}</div>}
+      {/* SF-039: the documents behind these choices (new tab: settings stay open), and this browser's cookie choice */}
+      <ul className="list-inline small mt-3 mb-0">
+        <li className="list-inline-item"><a href={legalPath('privacy')} target="_blank" rel="noreferrer">{t('common:footer.privacy')}</a></li>
+        <li className="list-inline-item"><a href={legalPath('terms')} target="_blank" rel="noreferrer">{t('common:footer.terms')}</a></li>
+        <li className="list-inline-item"><a href={legalPath('cookies')} target="_blank" rel="noreferrer">{t('common:footer.cookies')}</a></li>
+        <li className="list-inline-item">
+          <button type="button" className="btn btn-link btn-sm p-0 align-baseline" onClick={openCookieSettings}>{t('common:footer.cookie_settings')}</button>
+        </li>
+      </ul>
     </div>
   );
 }

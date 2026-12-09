@@ -18,7 +18,10 @@
     "twitter": "CoreSync en X (Twitter)",
     "facebook": "CoreSync en Facebook",
     "instagram": "CoreSync en Instagram",
-    "linkedin": "CoreSync en LinkedIn"
+    "linkedin": "CoreSync en LinkedIn",
+    "map_consent": "El mapa lo ofrece Google Maps. Al cargarlo, tu dirección IP se envía a Google, que puede instalar sus propias cookies.",
+    "map_load": "Cargar el mapa",
+    "map_open": "Abrir en Google Maps"
   },
   "accessibility": {
     "title": "Declaración de accesibilidad",
