@@ -8,6 +8,7 @@ account is also exported with it: a new user-owned collection only has to be add
   (`_id` = the user);
 * `analytics_events.json`: product analytics events, found the same way erasure finds them (the HMAC actor for each
   salt still stored);
+* `avatar.webp`: the stored profile picture, when the profile has one (SF-021);
 * `README.txt`: what each file is.
 
 Secrets are left out: password and refresh-token hashes, and the ids of e-mail links and remembered devices (they
@@ -16,12 +17,15 @@ are hashes of the secret in the link / cookie). Social data (I-06.24): `social_c
 """
 import io
 import json
+import logging
 import zipfile
 
 from analytics.tracking import SALTS_COLLECTION, actor_for
 from util.account_deletion import OWNED_BY_ID, OWNED_BY_USER_ID
 from util.json_util import custom_json_util
 from util.time_util import utcnow
+
+log = logging.getLogger(__name__)
 
 FORMAT_VERSION = 1
 # Too big to build in a request: hand it to support (and, later, a background job) instead of timing out.
@@ -42,6 +46,7 @@ action_logs.json         your check-ins (done / skipped)
 reports.json             saved report snapshots
 notifications.json       your in-app inbox
 analytics_events.json    product analytics events linked to you (only with analytics consent)
+avatar.webp              your profile picture, when you uploaded one
 social_*.json            community: your contacts (by handle), the messages and invites you sent
 ...                      one file per other collection that holds your data (sessions, consents, reminders, ...)
 
@@ -84,6 +89,20 @@ def collect(db, user_id):
     return files
 
 
+def _avatar_bytes(db, user_id):
+    """The stored avatar image, or None (no picture, object gone, storage unreachable: the rest still exports)."""
+    key = (db.profiles.find_one({"_id": user_id}, {"avatar_key": 1}) or {}).get("avatar_key")
+    if not key:
+        return None
+    from storage import get_storage
+    try:
+        found = get_storage().get(key)
+    except Exception:
+        log.exception("Avatar not included in the data export")
+        return None
+    return found.data if found else None
+
+
 def build_zip(db, user_id, now=None):
     """(file name, ZIP bytes) of the user's data."""
     now = now or utcnow()
@@ -95,4 +114,7 @@ def build_zip(db, user_id, now=None):
         for name, docs in files.items():
             body = docs[0] if name == "account" and docs else docs
             archive.writestr(f"{name}.json", json.dumps(body, default=custom_json_util, ensure_ascii=False, indent=2))
+        picture = _avatar_bytes(db, user_id)
+        if picture:
+            archive.writestr("avatar.webp", picture)
     return f"coresync-data-{now:%Y-%m-%d}.zip", buffer.getvalue()

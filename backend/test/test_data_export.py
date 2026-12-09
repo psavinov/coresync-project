@@ -100,3 +100,21 @@ def test_a_user_with_nothing_still_gets_a_valid_export(client, db, headers):
     insert_user(db, user_id="u3", email="new@example.com")
     files = _zip(client.get("/users/u3/export", headers=auth("u3")))
     assert json.loads(files["values.json"]) == []
+
+
+def test_export_contains_the_stored_avatar_image(client, db, user, headers):
+    """SF-021: the picture is personal data too; it goes into the ZIP as stored."""
+    from storage import get_storage
+    key = "u/u1/avatar/abc.webp"
+    with client.application.app_context():
+        get_storage().put(key, b"RIFF-fake-webp-bytes", "image/webp")
+    db.profiles.update_one({"_id": "u1"}, {"$set": {"avatar_key": key}}, upsert=True)
+    archive = zipfile.ZipFile(io.BytesIO(client.get("/users/u1/export", headers=headers).data))
+    assert archive.read("avatar.webp") == b"RIFF-fake-webp-bytes"
+    assert "avatar.webp" in archive.read("README.txt").decode()
+
+
+def test_export_without_an_avatar_or_with_a_missing_object_still_works(client, db, user, headers):
+    assert "avatar.webp" not in _zip(client.get("/users/u1/export", headers=headers))
+    db.profiles.update_one({"_id": "u1"}, {"$set": {"avatar_key": "u/u1/avatar/gone.webp"}}, upsert=True)
+    assert "avatar.webp" not in _zip(client.get("/users/u1/export", headers=headers))
