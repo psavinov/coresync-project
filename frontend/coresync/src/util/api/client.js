@@ -19,6 +19,11 @@ import i18n, { activeLanguage } from '../../i18n';
 import { fieldErrors, toUserMessage } from './errorMessages';
 
 export class ApiError extends Error {
+  /**
+   * @param {string} message
+   * @param {{ status?: number, error?: any, body?: any, requestId?: string | null, code?: string | null,
+   *   fields?: Record<string, string> }} [options]
+   */
   constructor(message, { status = 0, error = null, body = null, requestId = null, code = null, fields = {} } = {}) {
     super(message);
     this.name = 'ApiError';
