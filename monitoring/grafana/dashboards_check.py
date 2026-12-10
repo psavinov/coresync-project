@@ -50,7 +50,8 @@ def exprs(dash):
 
 def metric_names(expr):
     """Identifiers in an expression that are metric names (not functions, labels, keywords or strings)."""
-    e = re.sub(r'"(?:[^"\\]|\\.)*"', '""', expr)
+    e = re.sub(r"^label_values\((.*),\s*\w+\)$", r"\1", expr.strip())       # variable queries: the label name is not a metric
+    e = re.sub(r'"(?:[^"\\]|\\.)*"', '""', e)
     e = re.sub(r"\{[^}]*\}", "", e)
     e = re.sub(r"\b(by|without|on|ignoring|group_left|group_right)\s*\([^)]*\)", "", e)
     e = re.sub(r"\[[^\]]*\]", "", e)
@@ -85,7 +86,7 @@ def main():
     catalog, recorded = catalog_names(), recorded_names()
     known = catalog | recorded
     uids, used_metrics, all_exprs = {}, set(), []
-    files = sorted(p for d in ("dashboards", "hidden") for p in (ROOT / d).rglob("*.json") if p.name != "coresync-overview.json")
+    files = sorted(p for d in ("dashboards", "hidden") for p in (ROOT / d).rglob("*.json"))
     for path in files:
         rel = path.relative_to(ROOT)
         try:

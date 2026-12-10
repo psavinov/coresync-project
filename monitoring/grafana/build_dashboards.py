@@ -205,7 +205,7 @@ def main(argv):
     existing = {p for d in ("dashboards", "hidden") for p in (ROOT / d).rglob("*.json")}
     if "--check" in argv:
         stale = [str(p.relative_to(ROOT)) for p, text in built.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
-        orphans = [str(p.relative_to(ROOT)) for p in existing - set(built) if p.name != "coresync-overview.json"]
+        orphans = [str(p.relative_to(ROOT)) for p in existing - set(built)]
         for name in stale:
             print(f"✘ {name} is out of date: run `make dashboards`")
         for name in orphans:
@@ -215,8 +215,7 @@ def main(argv):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
     for path in existing - set(built):
-        if path.name != "coresync-overview.json":
-            path.unlink()
+        path.unlink()
     return 0
 
 
