@@ -39,6 +39,16 @@ if [[ "${2:-}" != "--yes" ]]; then
   [[ "$answer" == "$db" ]] || { echo "Aborted."; exit 1; }
 fi
 
+# shellcheck source=scripts/textfile_metrics.sh
+. "$root/scripts/textfile_metrics.sh"      # OB-09: NODE_TEXTFILE_DIR → restore-drill freshness for node_exporter
+restore_failed() {
+  local code=$?
+  textfile_write coresync_restore_drill_failure \
+    "# TYPE coresync_restore_drill_last_failure_timestamp_seconds gauge" \
+    "coresync_restore_drill_last_failure_timestamp_seconds $(date +%s)"
+  return "$code"
+}
+trap restore_failed ERR
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 umask 077
@@ -79,4 +89,9 @@ import os, pymongo
 d = pymongo.MongoClient(os.environ["MONGO_URI"])[os.environ["DATABASE_NAME"]]
 for c in sorted(d.list_collection_names()):
     print(c.ljust(28), d[c].estimated_document_count())'
+textfile_write coresync_restore_drill_success \
+  "# TYPE coresync_restore_drill_last_success_timestamp_seconds gauge" \
+  "coresync_restore_drill_last_success_timestamp_seconds $(date +%s)" \
+  "# TYPE coresync_restore_drill_duration_seconds gauge" \
+  "coresync_restore_drill_duration_seconds $((SECONDS - start))"
 echo "Restored $db in $((SECONDS - start)) s."

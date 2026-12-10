@@ -24,13 +24,25 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 python="${CORESYNC_PYTHON:-$root/backend/.venv/bin/python}"
 tool() { (cd "$root/backend/src" && "$python" -m scripts.backup_tool "$@"); }
 
+# OB-09: node_exporter textfile metrics (NODE_TEXTFILE_DIR): last success + size, or last failure.
+# shellcheck source=scripts/textfile_metrics.sh
+. "$root/scripts/textfile_metrics.sh"
+backup_failed() {
+  local code=$?
+  textfile_write coresync_backup_failure \
+    "# TYPE coresync_backup_last_failure_timestamp_seconds gauge" \
+    "coresync_backup_last_failure_timestamp_seconds $(date +%s)"
+  return "$code"
+}
+trap backup_failed ERR
+
 umask 077
 mkdir -p "$dir"
 dir="$(cd "$dir" && pwd)"
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 file="$dir/coresync-$db-$stamp.archive.gz.gcm"
 work="$(mktemp -d)"
-trap 'rm -rf "$work" "$file.part"' EXIT
+trap 'rm -rf "$work" "$file.part"' EXIT      # the ERR trap above stays: it only writes the failure metric
 q="'"; printf "uri: '%s'\n" "${uri//$q/$q$q}" > "$work/mongo.yaml"     # SF-023: not in argv (YAML-quoted)
 
 mongodump --config="$work/mongo.yaml" --db="$db" --archive --gzip --quiet | tool encrypt > "$file.part"
@@ -40,4 +52,10 @@ mv "$file.part" "$file"
 mongoexport --config="$work/mongo.yaml" --db="$db" --collection=deletion_ledger \
   --out="$dir/coresync-$db-$stamp.ledger.json" --quiet
 tool prune "$dir"
+size="$(wc -c < "$file" | tr -d ' ')"
+textfile_write coresync_backup_success \
+  "# TYPE coresync_backup_last_success_timestamp_seconds gauge" \
+  "coresync_backup_last_success_timestamp_seconds $(date +%s)" \
+  "# TYPE coresync_backup_size_bytes gauge" \
+  "coresync_backup_size_bytes $size"
 echo "$file"
