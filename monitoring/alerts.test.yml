@@ -65,3 +65,27 @@ tests:
         exp_alerts:
           - exp_labels: {severity: critical, job: worker, instance: "worker:9191"}
             exp_annotations: {summary: "worker (worker:9191) is not scraped"}
+  # OB-02: cardinality guards
+  - interval: 1m
+    input_series:
+      - series: 'prometheus_tsdb_head_series{job="prometheus"}'
+        values: "18000x5 26000x25"
+      - series: 'prometheus_target_scrapes_exceeded_sample_limit_total{job="api"}'
+        values: "0x5 0+3x10"
+    alert_rule_test:
+      - {eval_time: 4m, alertname: SeriesGrowth, exp_alerts: []}
+      - eval_time: 25m
+        alertname: SeriesGrowth
+        exp_alerts:
+          - exp_labels: {severity: warning, job: prometheus}
+            exp_annotations:
+              summary: "Prometheus holds more than 25 000 active series: a metric gained an unbounded label"
+              runbook: docs/observability/adding-a-metric.md
+      - {eval_time: 3m, alertname: ScrapeSampleLimit, exp_alerts: []}
+      - eval_time: 9m
+        alertname: ScrapeSampleLimit
+        exp_alerts:
+          - exp_labels: {severity: warning, job: api}
+            exp_annotations:
+              summary: "A scrape target exceeded its sample or target limit and is being dropped"
+              runbook: docs/observability/adding-a-metric.md

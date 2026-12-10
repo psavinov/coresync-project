@@ -20,8 +20,8 @@ def test_api_exports_red_metrics_per_endpoint(db):
     client.get("/health/live")                       # excluded from request metrics
     client.get("/users/u1/values")                   # 401 without a token: still counted
     body = client.get("/metrics").get_data(as_text=True)
-    assert 'coresync_http_request_duration_seconds_count{method="GET",service="api",status="401",' \
-           'url_rule="/users/<user_id>/values"} 1.0' in body
+    assert 'coresync_http_request_duration_seconds_count{method="GET",service="api",status_class="4xx",' \
+           'url_rule="/users/<user_id>/values"} 1.0' in body       # OB-03: canonical route, status class
     assert 'coresync_http_request_total{method="GET",service="api",status="401"} 1.0' in body
     assert "coresync_app_info{" in body and "/health/live" not in body
 

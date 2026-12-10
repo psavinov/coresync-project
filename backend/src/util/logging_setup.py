@@ -118,15 +118,32 @@ access_log = logging.getLogger("coresync.access")
 security_log = logging.getLogger("coresync.security")
 
 
+def _count_auth_attempt(event, details):
+    """OB-03: sign-in trends from the same choke point. A password/Google login that needs MFA counts once, as the
+    MFA step (mfa_totp / mfa_recovery); the first step only logs `login_mfa_required`."""
+    from metrics import count
+    method = details.get("method")
+    if event == "login_succeeded":
+        method = {"totp": "mfa_totp", "recovery_code": "mfa_recovery"}.get(details.get("mfa"), method)
+        count("auth_attempts_total", method=method, outcome="success")
+    elif event == "login_failed":
+        method = {"mfa_code": "mfa_totp", "mfa_recovery": "mfa_recovery"}.get(details.get("reason"), method)
+        count("auth_attempts_total", method=method, outcome="failure")
+    elif event == "login_throttled":
+        count("auth_attempts_total", method=method, outcome="throttled")
+    elif event == "mfa_throttled":
+        count("auth_attempts_total", method="mfa_totp", outcome="throttled")
+
+
 def security_event(event, user_id=None, level=logging.INFO, **details):
     """One structured security log line (ASVS V16.3, B-021): `event` (e.g. `login_failed`), the pseudonymous
     user hash when known and small non-sensitive `details` (method, reason). Never pass emails or secrets."""
     from flask import current_app
     user = user_hash(user_id, current_app.config["secret_key"]) if user_id and has_request_context() else None
     security_log.log(level, "security %s", event, extra={"event": event, "user": user, "details": details or None})
-    counter = current_app.extensions.get("coresync_security_events")      # SF-033: only when METRICS_ENABLED
-    if counter is not None:
-        counter.labels(event).inc()
+    from metrics import count
+    count("security_events_total", event=event)         # SF-033: the alert rules read it (only when METRICS_ENABLED)
+    _count_auth_attempt(event, details)
 
 
 def init_request_logging(app):

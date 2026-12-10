@@ -37,7 +37,7 @@ jobs:
         run: |
           make install
           cd backend/email-templates && npm ci
-      - name: make check (lockfiles, backend, frontend, security, budget)
+      - name: make check (lockfiles, backend, frontend, security, budget, metrics-check)
         run: make check
         env:
           REACT_APP_CORESYNC_SERVER: https://api.example.invalid

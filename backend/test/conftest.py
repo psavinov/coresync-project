@@ -25,6 +25,7 @@ TEST_ENV = {
     "RATELIMIT_ENABLED": "false",  # covered explicitly in test_hardening.py
     "EVENTS_IN_API": "true",       # /events/* on the test app (I-08.09)
     "EMAIL_BACKEND": "memory",     # sent emails land in get_email_sender(APP).outbox
+    "METRICS_STRICT": "true",      # OB-02: a metric call with an unknown name or label raises instead of logging
 }
 os.environ.update(TEST_ENV)
 

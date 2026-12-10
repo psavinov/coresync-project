@@ -61,5 +61,5 @@ def test_producers_never_import_sse_code():
     tree = ast.parse((Path(service.__file__)).read_text())
     imported = {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)} | {
         a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
-    assert imported <= {"logging", "time", "db.connection", "notifications", "notifications.model", "util.pubsub",
+    assert imported <= {"logging", "time", "metrics", "db.connection", "notifications", "notifications.model", "util.pubsub",
                         "util.time_util"}

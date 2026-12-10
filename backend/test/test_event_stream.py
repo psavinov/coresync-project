@@ -143,9 +143,9 @@ def test_too_many_streams_from_one_address_is_429(live, client, monkeypatch):
 def test_sse_metrics_count_connections_frames_latency_and_close_reason(live, client, db):
     """I-08.20: connections by outcome, reconnects, frames by event, publish → frame latency, close reasons."""
     from prometheus_client import CollectorRegistry
-    from events import metrics as sse_metrics
+    import metrics
     registry = CollectorRegistry()
-    live.extensions["coresync_sse_metrics"] = sse_metrics.create(registry)
+    metrics.bind(registry, service="events")        # OB-02: SSE metrics are declared in metrics/definitions.py
     value = lambda name, **labels: registry.get_sample_value(name, labels) or 0   # noqa: E731
     try:
         assert client.get("/events/stream").status_code == 401
@@ -170,7 +170,7 @@ def test_sse_metrics_count_connections_frames_latency_and_close_reason(live, cli
         assert 0 <= value("coresync_sse_delivery_latency_seconds_sum") < 1
         assert value("coresync_sse_streams_closed_total", reason="client_gone") == 2
     finally:
-        live.extensions.pop("coresync_sse_metrics", None)
+        metrics.unbind()
 
 
 def test_per_ip_limit_comes_from_config(live, client, db, monkeypatch):

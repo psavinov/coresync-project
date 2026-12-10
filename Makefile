@@ -1,6 +1,6 @@
 # Local quality gate (I-12.16): `make check` runs what CI runs and exits non-zero on the first failure.
 #   make check          everything below
-#   make backend | frontend | security | budget    one part
+#   make backend | frontend | security | budget | metrics-check    one part
 #   make ai-evals       offline AI eval set vs baseline (I-16.10); `make backend` runs it when backend/src/ai changed
 #   make install        exact dependencies from the lockfiles (npm ci, pinned pip requirements)
 #   make verify-no-change   behaviour safety net for refactors (Simplification CS-02); VISUAL=1 / E2E=1 add Docker suites
@@ -14,9 +14,9 @@ PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: alert-rules-test check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals verify-no-change verify-baseline
+.PHONY: metrics-check metrics-docs alert-rules-test check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals verify-no-change verify-baseline
 
-check: lockfiles backend frontend security budget
+check: lockfiles backend frontend security budget metrics-check
 	@echo "✔ make check passed"
 
 install:
@@ -94,6 +94,15 @@ api-types:
 	@mkdir -p $(API_DIFF_DIR)
 	cd backend/src && ../.venv/bin/python -m scripts.dump_openapi ../.api-diff/current.json
 	cd $(FE) && npm run -s api:types
+
+# OB-02: metric guardrails (closed label lists, no user data in labels, buckets, gauge modes, docs in sync with the code).
+# `make metrics-docs` regenerates the table in docs/observability/metrics.md after a metric was added.
+metrics-check:
+	cd backend && .venv/bin/python -m pytest -q -p no:cacheprovider test/test_metric_cardinality.py
+	cd backend/src && ../.venv/bin/python -m scripts.metrics_catalog --check
+
+metrics-docs:
+	cd backend/src && ../.venv/bin/python -m scripts.metrics_catalog
 
 # SF-033: promtool syntax check + unit tests of the alert rules (monitoring/alerts.yml, alerts.test.yml).
 PROMTOOL_IMAGE := prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
