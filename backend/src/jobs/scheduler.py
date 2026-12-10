@@ -8,6 +8,9 @@ here; they use the `next_run_at` pattern (I-12.09).
 import datetime
 import logging
 import os
+import time
+
+import metrics
 
 from jobs import (analytics, archive, bounces, delivery, derived, digests, enqueue, maintenance, matching, reminders,
                   report_retention,
@@ -46,10 +49,20 @@ PERIODIC_JOBS = [
 
 def tick(actor, fire_key, redis_client=None, lock_seconds=300):
     """Enqueue `actor` for this tick unless another scheduler already did."""
-    if redis_client is not None:
-        if not redis_client.set(f"schedlock:{actor.actor_name}:{fire_key}", "1", nx=True, ex=lock_seconds):
+    try:
+        try:
+            lost = redis_client is not None and not redis_client.set(f"schedlock:{actor.actor_name}:{fire_key}", "1",
+                                                                      nx=True, ex=lock_seconds)
+        except Exception:
+            metrics.count("redis_errors_total", component="lock")
+            raise
+        metrics.set_gauge("scheduler_last_tick_timestamp_seconds", time.time())      # alive, even if a peer won the lock
+        if lost:
             return False
-    enqueue(actor, idempotency_key=f"periodic:{fire_key}")
+        enqueue(actor, idempotency_key=f"periodic:{fire_key}")
+    except Exception:       # OB-04: a Redis outage stops periodic work; count it before JobOverdue fires
+        metrics.count("scheduler_enqueue_failures_total")
+        raise
     return True
 
 
@@ -70,6 +83,10 @@ def build_scheduler(redis_client=None):
 
 def main():
     logging.basicConfig(level=logging.INFO)
+    if metrics.enabled_by_env():            # OB-04: the scheduler serves its own /metrics (no Flask app here)
+        os.environ.setdefault("METRICS_SERVICE", "scheduler")
+        metrics.bind(service="scheduler")
+        metrics.serve(int(os.environ.get("SCHEDULER_METRICS_PORT", "9194")))
     redis_url = os.environ.get("REDIS_URL")
     client = None
     if redis_url:

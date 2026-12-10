@@ -103,6 +103,8 @@ def build_broker(redis_url=None, metrics=False):
     broker.add_middleware(AppContextMiddleware())
     broker.add_middleware(JobLogMiddleware())
     broker.add_middleware(ErrorTrackingMiddleware())   # after AppContext: its app context is still pushed
+    from jobs.observability import JobMetricsMiddleware    # OB-04: last success of the periodic jobs, queue depth
+    broker.add_middleware(JobMetricsMiddleware())
     return broker
 
 
