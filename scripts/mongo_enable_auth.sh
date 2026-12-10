@@ -32,4 +32,8 @@ fi
   mongosh --quiet -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin \
     "${DATABASE_NAME:-coresync}" /docker-entrypoint-initdb.d/10-app-user.js'
 
+"${compose[@]}" exec -T mongo sh -c '
+  mongosh --quiet -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin \
+    admin /docker-entrypoint-initdb.d/20-monitor-user.js'      # OB-05: monitoring-only user for mongodb_exporter
+
 echo "MongoDB auth is on. Restart the stack: ${compose[*]} up -d"

@@ -56,6 +56,9 @@ services:
       MONGO_APP_USERNAME: ${MONGO_APP_USERNAME:-coresync}
       MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:-local-mongo-app-change-me}
       DATABASE_NAME: ${DATABASE_NAME:-coresync}
+      # OB-05: read-only monitoring user (clusterMonitor, no data access) for mongodb_exporter, mongo/initdb/20-monitor-user.js
+      MONGO_MONITOR_USERNAME: ${MONGO_MONITOR_USERNAME:-coresync_monitor}
+      MONGO_MONITOR_PASSWORD: ${MONGO_MONITOR_PASSWORD:-local-mongo-monitor-change-me}
     ports: ["${MONGO_PORT:-27017}:27017"]
     volumes: [mongo-data:/data/db, "./mongo/initdb:/docker-entrypoint-initdb.d:ro"]
     healthcheck:
@@ -226,6 +229,7 @@ services:
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - ./monitoring/blackbox-targets.yml:/etc/prometheus/blackbox-targets.yml:ro
       - prometheus-data:/prometheus
     ports: ["${PROMETHEUS_PORT:-9090}:9090"]
     depends_on: [api, events, worker]
@@ -237,6 +241,86 @@ services:
     volumes: [./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro]
     ports: ["127.0.0.1:${ALERTMANAGER_PORT:-9093}:9093"]
     depends_on: [mailpit]
+
+  # Exporters (OB-05, OB-08, OB-09; `--profile monitoring`): internal only (no published ports), read-only root
+  # filesystem, no capabilities. Scraped by monitoring/prometheus.yml; images pinned by digest (SF-027).
+  # MongoDB server view on the monitoring-only user (clusterMonitor: no access to application data).
+  mongodb-exporter:
+    image: percona/mongodb_exporter:0.47.1@sha256:8ba5d6e25fe7e30912f10b01a9e16e14c6c3af05f36dcaed0659690d70dc1670
+    profiles: [monitoring]
+    environment:
+      MONGODB_URI: mongodb://${MONGO_MONITOR_USERNAME:-coresync_monitor}:${MONGO_MONITOR_PASSWORD:-local-mongo-monitor-change-me}@mongo:27017/?authSource=admin
+    # Only the collectors we use: server status, replica set, database sizes (no per-collection/index stats: series).
+    command: ["--collector.diagnosticdata", "--collector.replicasetstatus", "--collector.dbstats",
+              "--no-collector.collstats", "--no-collector.indexstats", "--no-collector.topmetrics",
+              "--no-collector.currentopmetrics", "--web.listen-address=:9216"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    depends_on:
+      mongo: {condition: service_healthy}
+
+  # Redis memory, clients, evictions, keyspace, queue lengths of the dramatiq keys; command stats stay off.
+  redis-exporter:
+    image: oliver006/redis_exporter:v1.80.1@sha256:bac9872da2b48e6eebbffb11517a5dcda59958eda51e1e4231eeb5dd516b4a5f
+    profiles: [monitoring]
+    environment:
+      REDIS_ADDR: redis://redis:6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-local-redis-change-me}
+    command: ["--check-single-keys=coresync:default,coresync:email,coresync:analytics,coresync:webhooks",
+              "--include-system-metrics=false", "--redis-only-metrics"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    depends_on:
+      redis: {condition: service_healthy}
+
+  # Black-box probes (proxy, SPA, API ready, SMTP/IMAP ports, certificate expiry): targets in monitoring/blackbox-targets.yml.
+  blackbox:
+    image: prom/blackbox-exporter:v0.27.0@sha256:a50c4c0eda297baa1678cd4dc4712a67fdea713b832d43ce7fcc5f9bea05094d
+    profiles: [monitoring]
+    command: ["--config.file=/etc/blackbox/blackbox.yml"]
+    volumes: [./monitoring/blackbox.yml:/etc/blackbox/blackbox.yml:ro]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+
+  # Host metrics, only the collectors we need. Textfile directory: backup.sh / restore.sh write freshness metrics there
+  # (NODE_TEXTFILE_DIR=./build/node-textfile); node_exporter mounts it read-only.
+  node-exporter:
+    image: prom/node-exporter:v1.10.2@sha256:3ac34ce007accad95afed72149e0d2b927b7e42fd1c866149b945b84737c62c3
+    profiles: [monitoring]
+    command: ["--path.rootfs=/host", "--collector.disable-defaults",
+              "--collector.cpu", "--collector.meminfo", "--collector.filesystem", "--collector.loadavg",
+              "--collector.netdev", "--collector.pressure", "--collector.timex", "--collector.textfile",
+              "--collector.textfile.directory=/textfile",
+              "--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)"]
+    volumes:
+      - /:/host:ro
+      - ${NODE_TEXTFILE_DIR:-./build/node-textfile}:/textfile:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+
+  # Container CPU / memory / restarts / OOM kills. Needs read access to the Docker data directory: the trade-off with
+  # the hardening of SF-029 is recorded in plans/…/Observability/Items/OI-004 (read-only mounts, no privileged mode).
+  cadvisor:
+    image: ghcr.io/google/cadvisor:v0.53.0@sha256:c3770bd6fc6c6a9cb2b47143e6b3cc3fdd9d20a8453dffbb7e09a145e7e0c4e4
+    profiles: [monitoring]
+    command: ["--docker_only=true", "--store_container_labels=false", "--housekeeping_interval=15s",
+              "--enable_metrics=cpu,memory,network,disk,oom_event", "--disable_root_cgroup_stats=true"]
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
 
   grafana:
     image: grafana/grafana-oss:12.1.0@sha256:6ac590e7cabc2fbe8d7b8fc1ce9c9f0582177b334e0df9c927ebd9670469440f

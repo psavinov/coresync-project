@@ -10,6 +10,7 @@ import queue
 import threading
 import time
 
+import metrics
 from util.pubsub import get_pubsub
 
 log = logging.getLogger(__name__)
@@ -71,6 +72,7 @@ class StreamRouter:
                 message = self._subscription.get(timeout=0.5)
             except Exception:                  # Redis hiccup: back off, keep the process alive
                 log.warning("pub/sub read failed", exc_info=True)
+                metrics.count("redis_errors_total", component="pubsub")      # OB-05
                 time.sleep(1)
                 continue
             if message:

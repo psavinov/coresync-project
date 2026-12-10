@@ -1,0 +1,19 @@
+# blackbox_exporter modules (OB-08). Targets and their `target` label live in blackbox-targets.yml.
+modules:
+  http_2xx:                     # the proxy/SPA/API answer 2xx within the timeout, with a valid certificate on https
+    prober: http
+    timeout: 5s
+    http:
+      method: GET
+      valid_status_codes: []    # any 2xx
+      follow_redirects: true
+      fail_if_not_ssl: false
+      preferred_ip_protocol: ip4
+  tcp_connect:                  # SMTP / IMAP port reachable
+    prober: tcp
+    timeout: 5s
+  tls_cert:                     # certificate expiry only (probe_ssl_earliest_cert_expiry), no HTTP status check
+    prober: tcp
+    timeout: 5s
+    tcp:
+      tls: true

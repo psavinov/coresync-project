@@ -1,0 +1,7 @@
+# Probe targets for the local `monitoring` stack (OB-08). `target` is a closed list (see prometheus.yml: api_ready,
+# proxy_ready, spa, smtp, imap, tls_cert); `module` picks the blackbox module. Production targets:
+# blackbox-targets.prod.example.yml (OB-20 wires the real host names).
+- targets: ["http://api:8000/health/ready"]
+  labels: {target: api_ready, module: http_2xx}
+- targets: ["mailpit:1025"]
+  labels: {target: smtp, module: tcp_connect}

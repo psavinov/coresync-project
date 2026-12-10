@@ -1,0 +1,13 @@
+# Production probe targets (copy to blackbox-targets.yml and put the real host names in). OB-08.
+- targets: ["https://proxy.example.com/health/ready"]
+  labels: {target: proxy_ready, module: http_2xx}
+- targets: ["https://app.example.com/"]
+  labels: {target: spa, module: http_2xx}
+- targets: ["https://api.example.com/health/ready"]
+  labels: {target: api_ready, module: http_2xx}
+- targets: ["smtp.example.com:587"]
+  labels: {target: smtp, module: tcp_connect}
+- targets: ["imap.example.com:993"]
+  labels: {target: imap, module: tcp_connect}
+- targets: ["app.example.com:443"]          # one entry per public host name
+  labels: {target: tls_cert, module: tls_cert}

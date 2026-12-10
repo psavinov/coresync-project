@@ -34,8 +34,12 @@ def get_db(app=None):
     db = app.extensions.get(EXTENSION_KEY)
     if db is None:
         # Never log the config here, it contains secrets (BE-22).
+        extra = {}
+        if app.config.get("metrics_enabled"):         # OB-05: driver events → command and pool metrics
+            from db.observability import listeners
+            extra["event_listeners"] = listeners()
         client = MongoClient(app.config["mongo_uri"],
-                             serverSelectionTimeoutMS=int(app.config.get("mongo_timeout_ms", 5000)))
+                             serverSelectionTimeoutMS=int(app.config.get("mongo_timeout_ms", 5000)), **extra)
         db = app.extensions[EXTENSION_KEY] = client.get_database(app.config["database_name"])
         prepare_database(app, db)
     return db
