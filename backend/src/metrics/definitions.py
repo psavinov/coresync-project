@@ -27,6 +27,7 @@ class Metric:
     buckets: tuple = ()                           # histograms only
     mode: str = ""                                # gauges: multiprocess_mode (livesum, max, liveall, …)
     task: str = ""                                # OB task that owns it
+    scope: str = "app"                            # "app": created by metrics.bind(); "exporter": business exporter only
 
 
 # --- label value lists (closed; each new value needs a catalog line) --------------------------------------------------
@@ -78,7 +79,7 @@ PERIODIC_JOBS = (
     "sync_weekly_report_schedules", "dispatch_digests", "sync_digest_schedules", "dispatch_morning_summaries",
     "sync_morning_summary_schedules", "apply_retention", "apply_report_retention", "update_suggestion_popularity",
     "refresh_suggestion_embeddings", "aggregate_metrics_daily", "aggregate_metrics_today",
-    "sweep_webhook_deliveries",
+    "sweep_webhook_deliveries", "aggregate_plan_stats",
 )
 MONGO_COMMANDS = ("find", "aggregate", "insert", "update", "delete", "findAndModify", "count", "other")
 MONGO_ERROR_CLASSES = ("timeout", "duplicate_key", "not_primary", "other")
@@ -89,6 +90,7 @@ COLLECTIONS = (
     "content_fingerprints", "conversations", "csp_reports", "deliveries", "digests", "email_tokens", "entity_changes",
     "error_events", "events", "flag_settings", "flags", "goal_templates", "goals", "insight_dismissals", "invites",
     "job_runs", "login_devices", "match_candidates", "messages", "metrics_daily", "notifications", "passkeys",
+    "plan_stats",
     "places", "profiles", "rbac_settings", "reminder_schedule", "reminder_skips", "reports", "role_assignments",
     "roles", "schedules", "sessions", "suggestion_events", "support_tickets", "usage_counters", "users",
     "value_templates", "values", "webauthn_challenges", "worker_heartbeats", "fs.files", "fs.chunks",
@@ -134,6 +136,35 @@ SOCIAL_ACTIONS = ("invite_sent", "invite_accepted", "invite_declined", "match_co
                   "report_filed", "user_blocked", "content_filtered")
 PRIVACY_KINDS = ("export", "erasure")
 PRIVACY_OUTCOMES = ("completed", "failed")
+# OB-12 business exporter (metrics_exporter/, privacy rules: docs/privacy/business-metrics.md). These metrics have
+# scope "exporter": the exporter serves them from its own collector, so app processes never create them.
+FUNNEL_STEPS = ("email_verified", "value_created", "goal_created", "action_created", "check_in_done")
+KPIS = (
+    "north_star_users_7d", "dau", "wau", "mau", "stickiness_ratio", "check_ins_per_wau", "follow_through_rate_7d",
+    "goals_achieved", "signups", "activation_rate", "retention_d1", "retention_d7", "retention_d30",
+    *(f"funnel_{step}_rate" for step in FUNNEL_STEPS),
+    "nps_score", "csat_mean", "ai_acceptance_rate_7d", "ai_helpful_rate_7d",
+)
+ENTITY_KINDS = ("values", "goals", "actions", "check_ins", "users", "reports")
+ENTITY_STATES = ("active", "archived", "open", "achieved", "all", "total", "verified")
+USER_STATES = ("active_30d", "dormant", "unverified", "email_undeliverable")
+LANGUAGES = ("en", "ru", "es")                      # db.model.types.Language (a test keeps them equal)
+SOCIAL_STOCK = ("invites_pending", "connections", "conversations_active")
+TICKET_TYPES = ("feedback", "bug", "feature", "support")    # support.service.TYPES (a test keeps them equal)
+TARGET_LEVELS = ("min", "mid", "max")
+TARGETS_FILLED = ("0", "1", "2", "3")
+GOAL_ISSUES = ("without_actions", "without_targets", "overdue", "due_soon", "stale", "too_many_ongoing")
+INSIGHT_CODES = ("VALUES_WITHOUT_GOALS", "GOALS_WITHOUT_TARGETS", "GOALS_OVERDUE", "GOALS_NO_ACTIONS", "GOALS_STALE",
+                 "GOALS_DUE_SOON", "FOCUS", "WINS")  # report.rules.SEVERITY (a test keeps them equal)
+PLAN_STAGES = ("no_values", "values_only", "goals_no_actions", "active_plan")
+PLAN_KINDS = ("values", "goals", "actions")
+PER_USER_STATS = ("avg", "p50", "p90")
+WEIGHT_BANDS = ("low", "neutral", "high")
+REPEAT_TYPES = ("none", "daily", "weekly", "bi-weekly", "monthly", "yearly")   # none + db.model.types.REPEAT_RULES
+SCORE_STATS = ("avg", "p10", "p50", "p90")
+VALUE_STATUSES = ("none", "aligned", "needs_attention", "over_invested")    # report.engine STATUS_*
+FOLLOW_THROUGH_STATS = ("avg", "p50")
+EXPORTER_QUERIES = ("kpi", "plan_stats", "moderation", "support", "outbox", "sessions", "experiments", "flags")
 
 LATENCY = (0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10)
 DB_LATENCY = (0.001, 0.0025, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5)
@@ -236,6 +267,61 @@ DEFINITIONS = (
     Metric("coresync_privacy_requests_total", COUNTER, "Data export and erasure requests by outcome",
            {"kind": PRIVACY_KINDS, "outcome": PRIVACY_OUTCOMES}, task="OB-11"),
 )
+
+
+def _exporter(name, kind, help, labels=None):
+    return Metric(name, kind, help, labels or {}, mode="max" if kind == GAUGE else "", task="OB-12", scope="exporter")
+
+
+# --- OB-12 business exporter: stocks, daily KPIs, plan structure (k >= 5 enforced by metrics_exporter.privacy) -----
+EXPORTER_DEFINITIONS = (
+    _exporter("coresync_kpi", GAUGE, "Product KPI of the last complete UTC day (metrics_daily; cohort rates pooled over 7 cohort days)",
+              {"kpi": KPIS}),
+    _exporter("coresync_kpi_as_of_timestamp_seconds", GAUGE, "Start of the UTC day coresync_kpi describes"),
+    _exporter("coresync_entities", GAUGE, "Stored records by kind and state (hourly, plan_stats)",
+              {"kind": ENTITY_KINDS, "state": ENTITY_STATES}),
+    _exporter("coresync_users_by_state", GAUGE, "Users by account state (hourly; buckets under 5 users absent)",
+              {"state": USER_STATES}),
+    _exporter("coresync_users_by_language", GAUGE, "Users by interface language (hourly; buckets under 5 users absent)",
+              {"language": LANGUAGES}),
+    _exporter("coresync_social_stock", GAUGE, "Pending invites, active connections, conversations with a message in 30 days (hourly)",
+              {"state": SOCIAL_STOCK}),
+    _exporter("coresync_moderation_reports_open", GAUGE, "Abuse reports open or under review"),
+    _exporter("coresync_moderation_oldest_open_age_seconds", GAUGE, "Age of the oldest open abuse report"),
+    _exporter("coresync_support_tickets_open", GAUGE, "Support tickets waiting for staff (status open) by type",
+              {"type": TICKET_TYPES}),
+    _exporter("coresync_support_tickets_oldest_open_age_seconds", GAUGE, "Age of the oldest open support ticket by type",
+              {"type": TICKET_TYPES}),
+    _exporter("coresync_email_outbox_pending", GAUGE, "Email deliveries not yet sent (pending, sending, failed and retrying)"),
+    _exporter("coresync_email_outbox_oldest_age_seconds", GAUGE, "Age of the oldest email delivery not yet sent"),
+    _exporter("coresync_sessions_active", GAUGE, "Refresh sessions that have not expired"),
+    _exporter("coresync_experiments_running", GAUGE, "Experiments with status running"),
+    _exporter("coresync_flags_enabled", GAUGE, "Feature flags whose master switch is on"),
+    _exporter("coresync_goal_target_fill_ratio", GAUGE, "Share of open goals with the min / mid / max target set",
+              {"level": TARGET_LEVELS}),
+    _exporter("coresync_goals_by_targets_filled", GAUGE, "Open goals by how many of min / mid / max are set",
+              {"filled": TARGETS_FILLED}),
+    _exporter("coresync_goal_issues", GAUGE, "Open goals with a report issue (report.insights definitions)",
+              {"issue": GOAL_ISSUES}),
+    _exporter("coresync_users_with_insight", GAUGE, "Users who currently have the report insight", {"code": INSIGHT_CODES}),
+    _exporter("coresync_users_by_structure", GAUGE, "Users by how far their plan got", {"stage": PLAN_STAGES}),
+    _exporter("coresync_per_user_entities", GAUGE, "Active values / goals / actions per user, over users with at least one",
+              {"kind": PLAN_KINDS, "stat": PER_USER_STATS}),
+    _exporter("coresync_goals_by_weight", GAUGE, "Open goals by weight band (low <= 2, neutral 3, high >= 4)",
+              {"band": WEIGHT_BANDS}),
+    _exporter("coresync_actions_by_repeat", GAUGE, "Active actions by repeat rule", {"type": REPEAT_TYPES}),
+    _exporter("coresync_alignment_score", GAUGE, "Report alignment score (0-100) over users with a report in 35 days",
+              {"stat": SCORE_STATS}),
+    _exporter("coresync_value_status", GAUGE, "Share of (user, value) pairs by report value status", {"status": VALUE_STATUSES}),
+    _exporter("coresync_plan_follow_through_ratio", GAUGE, "Report 28-day follow-through (done / expected) per user",
+              {"stat": FOLLOW_THROUGH_STATS}),
+    _exporter("coresync_plan_stats_as_of_timestamp_seconds", GAUGE, "When the plan_stats document was computed"),
+    _exporter("coresync_exporter_scrape_duration_seconds", GAUGE, "Time the last collection of all exporter queries took"),
+    _exporter("coresync_exporter_last_success_timestamp_seconds", GAUGE, "Unix time of the last collection without a query error"),
+    _exporter("coresync_exporter_query_errors_total", COUNTER, "Exporter queries that failed or timed out",
+              {"query": EXPORTER_QUERIES}),
+)
+DEFINITIONS = DEFINITIONS + EXPORTER_DEFINITIONS
 
 BY_NAME = {m.name: m for m in DEFINITIONS}
 # Metrics created by libraries or other exporters that the catalog also lists (not declared above).

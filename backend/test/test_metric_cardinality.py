@@ -67,7 +67,7 @@ def test_bound_metrics_are_all_created(monkeypatch):
     metrics.bind(registry)
     try:
         for m in d.DEFINITIONS:
-            assert m.name in metrics._state["objects"], m.name
+            assert (m.name in metrics._state["objects"]) == (m.scope == "app"), m.name     # OB-12: exporter scope
     finally:
         metrics.unbind()
 

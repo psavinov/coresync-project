@@ -43,6 +43,7 @@ PERIODIC_JOBS = [
     (suggestions.refresh_suggestion_embeddings, {"minute": 20}),   # I-03.18: hourly; no-op unless embeddings are on
     (analytics.aggregate_metrics_daily, {"hour": 1, "minute": 10}),   # I-14.06: last 32 days
     (analytics.aggregate_metrics_today, {"minute": 5}),             # I-14.06: hourly, today
+    (analytics.aggregate_plan_stats, {"minute": 35}),               # OB-12: hourly, read by the business exporter
     (webhooks.sweep_webhook_deliveries, {"minute": "*"}),         # I-15.13: due retries, missed sends
 ]
 

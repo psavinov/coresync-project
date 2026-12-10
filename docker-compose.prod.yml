@@ -39,6 +39,8 @@ services:
     cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE]
     ports: !reset []
     networks: [data]
+    environment:
+      MONGO_METRICS_PASSWORD: ""        # OB-12: a fresh volume never gets the exporter user with the local password
     mem_limit: 2g
     pids_limit: 512
   redis:
@@ -87,6 +89,32 @@ services:
     ports: !reset []
     mem_limit: 128m
     cpus: 0.5
+  # OB-12 business exporter (`--profile monitoring`): read-only Mongo user whose password is a secret file
+  # (MONGO_METRICS_PASSWORD_SECRET, default secrets/mongo_metrics_password). Compose mounts it with its host mode and
+  # the containers have no capabilities, so: `mkdir -m 700 secrets; openssl rand -hex 24 > …; chmod 644 …` (the
+  # directory keeps other host users out). /metrics needs METRICS_TOKEN; no published port (internal scrape only).
+  metrics-mongo-user:
+    <<: *hardened
+    networks: [data]
+    environment:
+      MONGO_METRICS_PASSWORD: ""
+      MONGO_METRICS_PASSWORD_FILE: /run/secrets/mongo_metrics_password
+    secrets: [mongo_metrics_password]
+    mem_limit: 256m
+  metrics-exporter:                     # no-new-privileges and cap_drop come from the base file
+    logging: *log-rotation
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    pids_limit: 64
+    networks: [default, data]
+    environment:
+      <<: *prod-env
+      MONGO_METRICS_PASSWORD: ""
+      MONGO_METRICS_PASSWORD_FILE: /run/secrets/mongo_metrics_password
+    secrets: [mongo_metrics_password]
+    mem_limit: 128m
+    cpus: 0.25
+
   # The only service that publishes a port (HTTPS on PROXY_PORT).
   proxy:
     <<: *app
@@ -97,3 +125,7 @@ services:
 networks:
   data:
     internal: true
+
+secrets:
+  mongo_metrics_password:
+    file: ${MONGO_METRICS_PASSWORD_SECRET:-./secrets/mongo_metrics_password}

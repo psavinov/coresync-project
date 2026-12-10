@@ -36,4 +36,8 @@ fi
   mongosh --quiet -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin \
     admin /docker-entrypoint-initdb.d/20-monitor-user.js'      # OB-05: monitoring-only user for mongodb_exporter
 
+"${compose[@]}" exec -T mongo sh -c '
+  mongosh --quiet -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin \
+    admin /docker-entrypoint-initdb.d/30-metrics-user.js'      # OB-12: business exporter user (aggregates, views)
+
 echo "MongoDB auth is on. Restart the stack: ${compose[*]} up -d"

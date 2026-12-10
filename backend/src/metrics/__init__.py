@@ -42,6 +42,8 @@ def bind(registry=None, service="api"):
     registry = registry if registry is not None else CollectorRegistry()
     objects = {}
     for metric in DEFINITIONS:
+        if metric.scope != "app":           # OB-12: the business exporter serves its own metrics
+            continue
         labels = tuple(metric.labels)
         if metric.kind == COUNTER:
             obj = Counter(metric.name, metric.help, labels, registry=registry)
@@ -98,7 +100,7 @@ def _resolve(name, labels):
         return None
     full = name if name.startswith(PREFIX) else PREFIX + name
     definition = BY_NAME.get(full)
-    if definition is None:
+    if definition is None or definition.scope != "app":
         _fail(f"unknown metric {full}")
         return None
     labels = dict(labels)

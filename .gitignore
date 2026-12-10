@@ -34,3 +34,6 @@ backups/
 # Image scan reports and SBOMs (scripts/image-scan.sh, I-12.17)
 /build/
 backend/.api-diff/
+
+# OB-12: production secret files (docker-compose.prod.yml `secrets:`), never committed
+/secrets/

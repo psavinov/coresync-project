@@ -243,3 +243,51 @@ def aggregate_recent(db, now=None, days=BACKFILL_DAYS):
 def aggregate_today(db, now=None):
     now = now or utcnow()
     return aggregate(db, now.date(), now.date(), now)
+
+
+# --- derived KPIs for Prometheus (OB-10 §2, OB-12): read existing fields, never stored --------------------------------
+POOL_DAYS = 7               # cohort rates are pooled over this many cohort days (daily beta cohorts are under 5 people)
+
+
+def stickiness(doc):
+    """DAU / MAU of one metrics_daily document, None without MAU."""
+    active = (doc or {}).get("active") or {}
+    return _ratio(active.get("dau") or 0, active.get("mau") or 0)
+
+
+def pooled_cohort(docs, path, days=POOL_DAYS):
+    """(rate, pooled cohort size) over the `days` newest documents whose cohort field `path` is final (not None).
+
+    `docs` are metrics_daily documents, newest first; `path` is a tuple into `cohort`, e.g. ("activated_24h",),
+    ("retained", "d7") or ("funnel_7d", "goal_created"). Rate = Σ reached / Σ cohort size, None when the size is 0."""
+    reached = size = used = 0
+    for doc in docs:
+        if used == days:
+            break
+        node = (doc or {}).get("cohort") or {}
+        for key in path:
+            node = node.get(key) if isinstance(node, dict) else None
+        if node is None:
+            continue
+        reached += node
+        size += (doc.get("cohort") or {}).get("size") or 0
+        used += 1
+    return _ratio(reached, size), size
+
+
+def surveys_7d(docs, days=7):
+    """NPS and CSAT over the answers of the `days` newest documents (newest first): {nps_score, nps_responses,
+    csat_mean, csat_responses}. NPS = % promoters − % detractors; CSAT = mean of all answers."""
+    promoters = detractors = nps = csat = 0
+    csat_sum = 0.0
+    for doc in list(docs)[:days]:
+        surveys = (doc or {}).get("surveys") or {}
+        n, c = surveys.get("nps") or {}, surveys.get("csat") or {}
+        nps += n.get("responses") or 0
+        promoters += n.get("promoters") or 0
+        detractors += n.get("detractors") or 0
+        if c.get("responses") and c.get("mean") is not None:
+            csat += c["responses"]
+            csat_sum += c["mean"] * c["responses"]
+    return {"nps_score": round(100 * (promoters - detractors) / nps, 1) if nps else None, "nps_responses": nps,
+            "csat_mean": round(csat_sum / csat, 2) if csat else None, "csat_responses": csat}

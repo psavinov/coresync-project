@@ -37,6 +37,12 @@ scrape_configs:
       - source_labels: [__name__]
         regex: "mongodb_up|mongodb_ss_(uptime|connections|opcounters|opcountersRepl|asserts|globalLock_.*|mem_.*|network_.*|wt_cache_.*|wt_perf|extra_info_page_faults|metrics_document|metrics_queryExecutor_.*|metrics_cursor_.*|ok|locks_acquireWaitCount|locks_timeAcquiringMicros)|mongodb_dbstats_.*|mongodb_rs_.*|mongodb_mongod_replset_.*|mongodb_exporter_.*|collector_scrape_time_ms|mongodb_version_info"
         action: keep
+  - job_name: business         # OB-12: business exporter (KPIs, stocks, plan statistics); values change at most each 60 s
+    scrape_interval: 60s
+    scrape_timeout: 30s
+    sample_limit: 1000
+    label_limit: 30
+    static_configs: [{targets: ["metrics-exporter:9192"]}]
   - job_name: redis            # OB-05: redis_exporter
     sample_limit: 1000
     label_limit: 30
@@ -76,4 +82,4 @@ scrape_configs:
     sample_limit: 5000
     label_limit: 30
     static_configs: [{targets: ["localhost:9090"]}]
-# Outside dev mode /metrics needs a bearer token: add `authorization: {credentials_file: …}` to api/events.
+# Outside dev mode /metrics needs a bearer token: add `authorization: {credentials_file: …}` to api/events/business.

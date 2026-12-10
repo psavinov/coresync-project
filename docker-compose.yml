@@ -9,7 +9,8 @@
 #        MongoDB localhost:27017 · Redis localhost:6379 · SPA (profile web) http://localhost:8080
 # Day-to-day frontend work still uses `npm start` on :3000 against this API. Full guide: docs/local-development.md.
 # Images are coresync-api / coresync-worker / coresync-web tagged ${IMAGE_TAG:-latest}: deploy or roll back by tag (docs/runbooks/deploy-rollback.md).
-# Profiles: web (SPA image), mail (GreenMail bounce mailbox), monitoring (Prometheus :9090 + Grafana :3001, I-12.13),
+# Profiles: web (SPA image), mail (GreenMail bounce mailbox), monitoring (Prometheus :9090 + Grafana :3001, I-12.13;
+#           exporters incl. the business exporter, OB-05…OB-12),
 #           proxy (HTTPS + HTTP/2 reverse proxy on :8443, I-08.19), postfix (Postfix + OpenDKIM on :2525, I-11.14),
 #           analytics (Umami :3002 + Metabase :3003 on a read-only Mongo user, I-14.16),
 #           storage (S3-compatible object storage on :9000, I-05.11).
@@ -59,6 +60,9 @@ services:
       # OB-05: read-only monitoring user (clusterMonitor, no data access) for mongodb_exporter, mongo/initdb/20-monitor-user.js
       MONGO_MONITOR_USERNAME: ${MONGO_MONITOR_USERNAME:-coresync_monitor}
       MONGO_MONITOR_PASSWORD: ${MONGO_MONITOR_PASSWORD:-local-mongo-monitor-change-me}
+      # OB-12: business exporter user (aggregates and field-limited views only), mongo/initdb/30-metrics-user.js
+      MONGO_METRICS_USERNAME: ${MONGO_METRICS_USERNAME:-coresync_metrics}
+      MONGO_METRICS_PASSWORD: ${MONGO_METRICS_PASSWORD:-local-mongo-metrics-change-me}
     ports: ["${MONGO_PORT:-27017}:27017"]
     volumes: [mongo-data:/data/db, "./mongo/initdb:/docker-entrypoint-initdb.d:ro"]
     healthcheck:
@@ -260,6 +264,42 @@ services:
     mem_limit: 128m
     depends_on:
       mongo: {condition: service_healthy}
+
+  # Business exporter (OB-12): daily KPIs, stocks and plan statistics as gauges, k >= 5 enforced, 60 s cache. Own
+  # read-only Mongo user that sees only metrics_daily, plan_stats and field-limited views (mongo/initdb/30-metrics-user.js,
+  # created or updated by `metrics-mongo-user` on every `up`). Dev mode: no bearer token; production: METRICS_TOKEN.
+  metrics-mongo-user:
+    image: mongo:7@sha256:9cd8fe3671ece58fce719a18daf16aab516a971f5f5ba59bed330ae10778c20f
+    profiles: [monitoring]
+    environment:
+      MONGO_METRICS_USERNAME: ${MONGO_METRICS_USERNAME:-coresync_metrics}
+      MONGO_METRICS_PASSWORD: ${MONGO_METRICS_PASSWORD:-local-mongo-metrics-change-me}
+      DATABASE_NAME: ${DATABASE_NAME:-coresync}
+    command: ["mongosh", "--quiet",
+              "mongodb://${MONGO_ROOT_USERNAME:-root}:${MONGO_ROOT_PASSWORD:-local-mongo-root-change-me}@mongo:27017/admin",
+              "--file", "/initdb/30-metrics-user.js"]
+    volumes: ["./mongo/initdb/30-metrics-user.js:/initdb/30-metrics-user.js:ro"]
+    depends_on:
+      mongo: {condition: service_healthy}
+    restart: "no"
+
+  metrics-exporter:
+    image: coresync-api:${IMAGE_TAG:-latest}
+    profiles: [monitoring]
+    environment:
+      DEV_MODE: "true"
+      PORT: "9192"                      # the image healthcheck probes /health/live on $PORT
+      MONGO_METRICS_URI: mongodb://mongo:27017/?authSource=admin
+      MONGO_METRICS_USERNAME: ${MONGO_METRICS_USERNAME:-coresync_metrics}
+      MONGO_METRICS_PASSWORD: ${MONGO_METRICS_PASSWORD:-local-mongo-metrics-change-me}
+      DATABASE_NAME: ${DATABASE_NAME:-coresync}
+    command: ["python", "-m", "metrics_exporter"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    depends_on:
+      metrics-mongo-user: {condition: service_completed_successfully}
 
   # Redis memory, clients, evictions, keyspace, queue lengths of the dramatiq keys; command stats stay off.
   redis-exporter:
