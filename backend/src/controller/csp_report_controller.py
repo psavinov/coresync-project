@@ -12,6 +12,8 @@ import pymongo
 from api_docs import api_doc
 from flask import Blueprint, request
 
+import metrics
+
 from db.connection import get_db
 from decorator.returns_json import returns_json
 from rbac.admin import admin_required
@@ -48,6 +50,8 @@ def receive_csp_report():
     violations = parse_reports(payload)
     for violation in violations:
         record(db, violation, user_agent)
+        directive = (str(violation.get("directive") or "").split() or ["other"])[0].lower()
+        metrics.count("csp_reports_total", directive=directive)      # OB-08: the directive name only, else "other"
     if violations:
         log.info("CSP violation(s): %s", ", ".join(f"{v['directive']} {v['blocked']}" for v in violations))
     return "", 204

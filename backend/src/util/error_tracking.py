@@ -213,6 +213,8 @@ def record_event(event, fp, db=None):
     if event.get("route") or event.get("job"):
         update["$addToSet"] = {"routes": event.get("route") or f"job:{event['job']}"}
     before = db[COLLECTION].find_one_and_update({"_id": fp}, update, upsert=True)
+    from metrics import count
+    count("frontend_errors_total", source=event["source"])       # OB-08: source only, never message, route or user
     if before is None:
         log.error("New error group %s: %s %s", fp[:12], event.get("type"), message[:200])
         alert_new_error(fp, event["source"], event.get("type"), message, last.get("route") or event.get("route"),

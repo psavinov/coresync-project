@@ -9,7 +9,9 @@ import json
 
 import pymongo
 from flask import Blueprint, request
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+import metrics
 
 from db.connection import get_db
 from decorator.returns_json import returns_json
@@ -40,7 +42,13 @@ class ClientError(BaseModel):
 @rate_limit(30, 60, "client_errors")
 @returns_json
 def report_client_error():
-    payload = ClientError.model_validate(json_body()).model_dump()
+    try:
+        payload = ClientError.model_validate(json_body()).model_dump()
+    except ValidationError as exc:
+        # OB-08: a refused report is visible too (oversize field vs. malformed payload)
+        too_long = any(e["type"] in ("string_too_long", "too_long") for e in exc.errors())
+        metrics.count("frontend_errors_dropped_total", reason="oversize" if too_long else "invalid")
+        raise
     if payload["route"]:
         payload["route"] = payload["route"].split("?", 1)[0].split("#", 1)[0]
     fp = capture_client_error(payload)
