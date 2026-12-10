@@ -250,10 +250,10 @@ services:
     profiles: [monitoring]
     environment:
       MONGODB_URI: mongodb://${MONGO_MONITOR_USERNAME:-coresync_monitor}:${MONGO_MONITOR_PASSWORD:-local-mongo-monitor-change-me}@mongo:27017/?authSource=admin
-    # Only the collectors we use: server status, replica set, database sizes (no per-collection/index stats: series).
+    # Only the collectors we use: server status, replica set, database sizes. The others (collstats, indexstats,
+    # topmetrics, currentopmetrics) are off by default in this exporter version: no per-collection/index series.
     command: ["--collector.diagnosticdata", "--collector.replicasetstatus", "--collector.dbstats",
-              "--no-collector.collstats", "--no-collector.indexstats", "--no-collector.topmetrics",
-              "--no-collector.currentopmetrics", "--web.listen-address=:9216"]
+              "--web.listen-address=:9216"]
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]

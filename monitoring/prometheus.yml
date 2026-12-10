@@ -32,10 +32,18 @@ scrape_configs:
     sample_limit: 3000
     label_limit: 40
     static_configs: [{targets: ["mongodb-exporter:9216"]}]
+    # diagnosticdata expands serverStatus/WiredTiger into ~2 300 names: keep the ones the catalog and alerts need (budget ≤ 700).
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: "mongodb_up|mongodb_ss_(uptime|connections|opcounters|opcountersRepl|asserts|globalLock_.*|mem_.*|network_.*|wt_cache_.*|wt_perf|extra_info_page_faults|metrics_document|metrics_queryExecutor_.*|metrics_cursor_.*|ok|locks_acquireWaitCount|locks_timeAcquiringMicros)|mongodb_dbstats_.*|mongodb_rs_.*|mongodb_mongod_replset_.*|mongodb_exporter_.*|collector_scrape_time_ms|mongodb_version_info"
+        action: keep
   - job_name: redis            # OB-05: redis_exporter
     sample_limit: 1000
     label_limit: 30
     static_configs: [{targets: ["redis-exporter:9121"]}]
+    # Per-command families (latency histograms, percentiles, calls, durations; ≈ 33 commands each) are the bulk: drop them (budget ≤ 200).
+    metric_relabel_configs:
+      - {source_labels: [__name__], regex: "redis_(commands_(latencies_usec_.*|total|rejected_calls_total|failed_calls_total|duration_seconds_total)|latency_percentiles_usec.*|config_client_output_buffer_limit.*)", action: drop}
   - job_name: blackbox         # OB-08: probes; targets (and their closed `target` label) come from a file
     metrics_path: /probe
     sample_limit: 2000
