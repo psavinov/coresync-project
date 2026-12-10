@@ -23,7 +23,9 @@ const VIEWS = {
   metrics_view_experiments: ["experiments", { status: 1 }],
   metrics_view_flags: ["flags", { enabled: 1 }],
 };
-const COLLECTIONS = ["metrics_daily", "plan_stats", ...Object.keys(VIEWS)];
+// OB-13: plan 10 creates the field-limited view `metrics_view_billing` (plan, state, currency, mrr; no customer or invoice
+// ids). The privilege is granted now so that the exporter's `billing` query returns nothing instead of an auth error.
+const COLLECTIONS = ["metrics_daily", "plan_stats", ...Object.keys(VIEWS), "metrics_view_billing"];
 
 if (!password) {
   print(`MONGO_METRICS_PASSWORD(_FILE) not set: MongoDB user ${name} not created`);

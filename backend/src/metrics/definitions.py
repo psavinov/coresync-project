@@ -164,7 +164,13 @@ REPEAT_TYPES = ("none", "daily", "weekly", "bi-weekly", "monthly", "yearly")   #
 SCORE_STATS = ("avg", "p10", "p50", "p90")
 VALUE_STATUSES = ("none", "aligned", "needs_attention", "over_invested")    # report.engine STATUS_*
 FOLLOW_THROUGH_STATS = ("avg", "p50")
-EXPORTER_QUERIES = ("kpi", "plan_stats", "moderation", "support", "outbox", "sessions", "experiments", "flags")
+EXPORTER_QUERIES = ("kpi", "plan_stats", "moderation", "support", "outbox", "sessions", "experiments", "flags", "billing")
+# OB-13 revenue (designed ahead of plan 10: today the backend has no billing code, so the series stay absent).
+BILLING_PLANS = ("free", "plus", "pro", "team")
+SUBSCRIPTION_STATES = ("trialing", "active", "past_due", "canceled")
+CURRENCIES = ("eur", "usd")
+BILLING_EVENTS = ("trial_started", "converted", "renewed", "canceled", "payment_failed", "refunded",
+                  "dunning_recovered", "plan_changed")
 
 LATENCY = (0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10)
 DB_LATENCY = (0.001, 0.0025, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5)
@@ -266,6 +272,9 @@ DEFINITIONS = (
     Metric("coresync_social_actions_total", COUNTER, "Social actions by kind", {"action": SOCIAL_ACTIONS}, task="OB-11"),
     Metric("coresync_privacy_requests_total", COUNTER, "Data export and erasure requests by outcome",
            {"kind": PRIVACY_KINDS, "outcome": PRIVACY_OUTCOMES}, task="OB-11"),
+    # --- OB-13 revenue (incremented by plan 10's webhook handlers after signature verification; none exists yet) ----
+    Metric("coresync_billing_events_total", COUNTER, "Billing lifecycle events by kind (never labelled by amount or customer)",
+           {"event": BILLING_EVENTS}, task="OB-13"),
 )
 
 
@@ -316,6 +325,10 @@ EXPORTER_DEFINITIONS = (
     _exporter("coresync_plan_follow_through_ratio", GAUGE, "Report 28-day follow-through (done / expected) per user",
               {"stat": FOLLOW_THROUGH_STATS}),
     _exporter("coresync_plan_stats_as_of_timestamp_seconds", GAUGE, "When the plan_stats document was computed"),
+    _exporter("coresync_subscriptions", GAUGE, "Subscriptions by plan and state (OB-13; absent until billing exists)",
+              {"plan": BILLING_PLANS, "state": SUBSCRIPTION_STATES}),
+    _exporter("coresync_mrr", GAUGE, "Monthly recurring revenue in minor currency units (OB-13; absent until billing exists)",
+              {"currency": CURRENCIES}),
     _exporter("coresync_exporter_scrape_duration_seconds", GAUGE, "Time the last collection of all exporter queries took"),
     _exporter("coresync_exporter_last_success_timestamp_seconds", GAUGE, "Unix time of the last collection without a query error"),
     _exporter("coresync_exporter_query_errors_total", COUNTER, "Exporter queries that failed or timed out",

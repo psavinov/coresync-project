@@ -289,6 +289,24 @@ def live_db():
     return db
 
 
+def test_billing_query_is_silent_without_the_view(live_db):
+    collector, _ = _collector(live_db)
+    samples = collector.samples()
+    assert not by_name(samples, "coresync_subscriptions") and not by_name(samples, "coresync_mrr")
+    assert collector.errors["billing"] == 0
+
+
+def test_billing_query_counts_subscriptions_and_mrr(live_db):
+    live_db.metrics_view_billing.insert_many([
+        {"plan": "plus", "state": "active", "currency": "eur", "mrr": 500}, {"plan": "plus", "state": "active", "currency": "eur", "mrr": 500},
+        {"plan": "pro", "state": "trialing", "currency": "eur", "mrr": 0}, {"plan": "weird", "state": "active", "currency": "gbp", "mrr": 7}])
+    collector, _ = _collector(live_db)
+    samples = collector.samples()
+    subs = by_name(samples, "coresync_subscriptions")
+    assert subs[(("plan", "plus"), ("state", "active"))] == 2 and subs[(("plan", "other"), ("state", "active"))] == 1
+    assert by_name(samples, "coresync_mrr") == {(("currency", "eur"),): 1000, (("currency", "other"),): 7}
+
+
 def test_live_queries_read_the_views(live_db):
     collector, _ = _collector(live_db)
     samples = collector.samples()

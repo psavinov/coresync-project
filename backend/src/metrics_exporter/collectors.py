@@ -17,6 +17,7 @@ Where each query reads (the exporter's MongoDB user can read nothing else, mongo
 | sessions | view `metrics_view_sessions` on `sessions` | expires_at |
 | experiments | view `metrics_view_experiments` on `experiments` | status |
 | flags | view `metrics_view_flags` on `flags` | enabled |
+| billing | view `metrics_view_billing` (created by plan 10; absent today) | plan, state, currency, mrr |
 
 The views project away `_id` and every identifier or text field, so the user can't read ids, e-mails, messages,
 tokens or allowlists even by mistake. Live queries filter on indexed fields (status, expires_at); experiments and
@@ -48,6 +49,7 @@ SOURCES = {
     "sessions": "metrics_view_sessions",
     "experiments": "metrics_view_experiments",
     "flags": "metrics_view_flags",
+    "billing": "metrics_view_billing",
 }
 MODERATION_OPEN = ("open", "reviewing")                      # social.models.REPORT_STATUSES still to handle
 OUTBOX_PENDING = ("pending", "sending", "failed")            # util.deliveries: not sent yet, still retried
@@ -233,8 +235,28 @@ def flags(db, now):
     return [Sample("coresync_flags_enabled", {}, db[SOURCES["flags"]].count_documents({"enabled": True}))]
 
 
+def billing(db, now):
+    """Subscriptions and MRR from the view plan 10 will create; nothing (not an error) while it doesn't exist.
+
+    A missing view is an empty collection to pymongo, so the stub needs no existence check and no extra privilege.
+    """
+    from metrics.definitions import BILLING_PLANS, CURRENCIES, SUBSCRIPTION_STATES
+    samples = []
+    for row in db[SOURCES["billing"]].aggregate([{"$group": {"_id": {"plan": "$plan", "state": "$state"},
+                                                              "n": {"$sum": 1}}}]):
+        plan, state = row["_id"].get("plan"), row["_id"].get("state")
+        samples.append(Sample("coresync_subscriptions", {"plan": plan if plan in BILLING_PLANS else OTHER,
+                                                         "state": state if state in SUBSCRIPTION_STATES else OTHER}, row["n"]))
+    if samples:
+        for row in db[SOURCES["billing"]].aggregate([{"$match": {"state": "active"}},
+                                                     {"$group": {"_id": "$currency", "mrr": {"$sum": "$mrr"}}}]):
+            samples.append(Sample("coresync_mrr", {"currency": row["_id"] if row["_id"] in CURRENCIES else OTHER},
+                                  row["mrr"] or 0))
+    return samples
+
+
 QUERIES = {"kpi": kpi, "plan_stats": plan_stats, "moderation": moderation, "support": support, "outbox": outbox,
-           "sessions": sessions, "experiments": experiments, "flags": flags}
+           "sessions": sessions, "experiments": experiments, "flags": flags, "billing": billing}
 assert tuple(QUERIES) == EXPORTER_QUERIES
 
 
