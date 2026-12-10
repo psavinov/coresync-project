@@ -3,7 +3,7 @@
 version: 2
 updates:
   - package-ecosystem: docker
-    directories: ["/backend", "/frontend/coresync", "/proxy", "/mail"]
+    directories: ["/backend", "/frontend/coresync", "/proxy", "/mail", "/monitoring/grafana/image"]
     schedule: {interval: weekly}
   - package-ecosystem: docker-compose
     directory: "/"

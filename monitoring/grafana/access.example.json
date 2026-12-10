@@ -1,0 +1,8 @@
+{
+  "admins": ["owner@example.com"],
+  "teams": {
+    "Ops": ["ops-oncall@example.com"],
+    "Security": ["security-lead@example.com"],
+    "Product": ["product-manager@example.com"]
+  }
+}

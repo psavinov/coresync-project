@@ -225,7 +225,8 @@ services:
     depends_on: [api, events]
 
   # Metrics (I-12.13, `--profile monitoring`): Prometheus http://localhost:9090, Grafana http://localhost:3001
-  # (dashboard "CoreSync overview", anonymous read access; admin / ${GRAFANA_ADMIN_PASSWORD:-admin} to edit).
+  # (home "Admin home", anonymous read access; admin / ${GRAFANA_ADMIN_PASSWORD:-admin} to edit). Local only: production
+  # Grafana (no anonymous access, SSO, secrets as files) is in docker-compose.prod.yml, docs/observability/grafana.md.
   prometheus:
     image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
     profiles: [monitoring]
@@ -364,7 +365,8 @@ services:
     mem_limit: 256m
 
   grafana:
-    image: grafana/grafana-oss:12.1.0@sha256:6ac590e7cabc2fbe8d7b8fc1ce9c9f0582177b334e0df9c927ebd9670469440f
+    build: ./monitoring/grafana/image      # OB-19: upstream image + Alpine fixes (Trivy)
+    image: coresync-grafana:${IMAGE_TAG:-latest}
     profiles: [monitoring]
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}

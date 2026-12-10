@@ -5,7 +5,8 @@ FROM nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c68
 USER root
 RUN apk upgrade --no-cache && apk add --no-cache openssl && mkdir -p /certs && chown 101:101 /certs
 COPY 15-local-cert.sh /docker-entrypoint.d/15-local-cert.sh
+COPY 20-grafana-vhost.sh /docker-entrypoint.d/20-grafana-vhost.sh
 COPY default.conf /etc/nginx/conf.d/default.conf
-RUN chmod 0755 /docker-entrypoint.d/15-local-cert.sh
+RUN chmod 0755 /docker-entrypoint.d/15-local-cert.sh /docker-entrypoint.d/20-grafana-vhost.sh
 USER 101
 EXPOSE 8443

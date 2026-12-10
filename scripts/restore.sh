@@ -27,6 +27,9 @@ iter="${BACKUP_PBKDF2_ITER:-200000}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 python="${CORESYNC_PYTHON:-$root/backend/.venv/bin/python}"
 tool() { (cd "$root/backend/src" && "$python" -m scripts.backup_tool "$@"); }
+case "$(basename "$file")" in
+  coresync-grafana-*) echo "A Grafana backup: restore it with scripts/restore_grafana.sh" >&2; exit 1 ;;
+esac
 case "$file" in
   *.gcm) legacy=0 ;;
   *.enc) [[ "${ALLOW_LEGACY_BACKUP:-}" == "1" ]] || { echo "Legacy unauthenticated backup: set ALLOW_LEGACY_BACKUP=1 to restore it." >&2; exit 1; }

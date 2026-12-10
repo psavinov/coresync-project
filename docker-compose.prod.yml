@@ -115,17 +115,123 @@ services:
     mem_limit: 128m
     cpus: 0.25
 
-  # The only service that publishes a port (HTTPS on PROXY_PORT).
+  # The only service that publishes a port (HTTPS on PROXY_PORT). With GRAFANA_HOST set it also serves Grafana on
+  # that host name (OB-19, proxy/20-grafana-vhost.sh; certificate /certs/$GRAFANA_HOST.crt|.key).
   proxy:
     <<: *app
     networks: [default]
+    environment:
+      GRAFANA_HOST: ${GRAFANA_HOST:-}
+      GRAFANA_ALLOW_CIDRS: ${GRAFANA_ALLOW_CIDRS:-}     # optional: VPN/tunnel sources only (OI-003 option b)
     mem_limit: 128m
     cpus: 0.5
+
+  # --- Monitoring (`--profile monitoring`, OB-19) -------------------------------------------------------------------
+  # Same hardening as the app: no published port, read-only root filesystem, no capabilities, limits, log rotation,
+  # health checks. Exporters that read Mongo/Redis join the internal `data` network. Scrape auth, retention and the
+  # production Alertmanager config are OB-20.
+  prometheus:
+    <<: *hardened
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    ports: !reset []
+    pids_limit: 128
+    mem_limit: 1g
+    cpus: 1
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9090/-/healthy"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  alertmanager:
+    <<: *hardened
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    ports: !reset []
+    volumes: [alertmanager-data:/alertmanager]
+    depends_on: !reset []               # Mailpit is local-only; the production relay is OB-20
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 0.25
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9093/-/healthy"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  mongodb-exporter:                       # read-only, no capabilities, no-new-privileges and memory limit come from the base file
+    logging: *log-rotation
+    networks: [default, data]
+    pids_limit: 64
+    cpus: 0.25
+  redis-exporter:
+    logging: *log-rotation
+    networks: [default, data]
+    pids_limit: 64
+    cpus: 0.25
+  blackbox:
+    logging: *log-rotation
+    pids_limit: 64
+    cpus: 0.25
+  node-exporter:
+    logging: *log-rotation
+    pids_limit: 64
+    cpus: 0.25
+  cadvisor:                             # needs no-new-privileges but keeps its default capabilities (OI-004)
+    logging: *log-rotation
+    pids_limit: 128
+    cpus: 0.5
+
+  # Grafana: production config in monitoring/grafana/grafana.prod.ini, secrets as files only (nothing in the
+  # environment, `docker inspect` shows none), start-up guard monitoring/grafana/check-prod.sh. Reached only through the
+  # proxy's GRAFANA_HOST (or an SSH tunnel to the container, OI-003); anonymous access, sign-up and port 3001 are off.
+  #   mkdir -m 700 -p secrets
+  #   openssl rand -base64 24 > secrets/grafana_admin_password      # break-glass admin
+  #   openssl rand -hex 32 > secrets/grafana_secret_key            # signs cookies, encrypts data source secrets
+  #   echo unused > secrets/grafana_google_client_secret             # the OAuth client secret once SSO is set up
+  #   chmod 644 secrets/grafana_*                                    # the directory keeps other host users out
+  grafana:
+    <<: *hardened
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    ports: !reset []
+    entrypoint: ["/bin/sh", "/etc/grafana/check-prod.sh"]
+    environment: !override
+      GRAFANA_DOMAIN: ${GRAFANA_HOST:-}        # required: check-prod.sh refuses to start without it
+      GRAFANA_GOOGLE_CLIENT_ID: ${GRAFANA_GOOGLE_CLIENT_ID:-}
+      GRAFANA_ALLOWED_DOMAINS: ${GRAFANA_ALLOWED_DOMAINS:-}
+      GRAFANA_ROLE_ATTRIBUTE_PATH: ${GRAFANA_ROLE_ATTRIBUTE_PATH:-}
+      GF_AUTH_GOOGLE_ENABLED: ${GRAFANA_GOOGLE_ENABLED:-false}
+      GF_AUTH_DISABLE_LOGIN_FORM: ${GRAFANA_DISABLE_LOGIN_FORM:-false}
+    volumes: !override
+      - ./monitoring/grafana/grafana.prod.ini:/etc/grafana/grafana.ini:ro
+      - ./monitoring/grafana/check-prod.sh:/etc/grafana/check-prod.sh:ro
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    secrets: [grafana_admin_password, grafana_secret_key, grafana_google_client_secret]
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
 
 networks:
   data:
     internal: true
 
+volumes:
+  alertmanager-data:                    # silences and notification log survive a restart
+
 secrets:
   mongo_metrics_password:
     file: ${MONGO_METRICS_PASSWORD_SECRET:-./secrets/mongo_metrics_password}
+  grafana_admin_password:
+    file: ${GRAFANA_ADMIN_PASSWORD_SECRET:-./secrets/grafana_admin_password}
+  grafana_secret_key:
+    file: ${GRAFANA_SECRET_KEY_SECRET:-./secrets/grafana_secret_key}
+  grafana_google_client_secret:
+    file: ${GRAFANA_GOOGLE_CLIENT_SECRET_SECRET:-./secrets/grafana_google_client_secret}
