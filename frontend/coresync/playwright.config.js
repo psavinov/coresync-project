@@ -27,7 +27,7 @@ export default defineConfig({
     // A fresh production build (~5 s) against the E2E API, served by `vite preview`.
     command: `npx vite build --outDir e2e/.build --emptyOutDir --logLevel warn && npx vite preview --outDir e2e/.build --port ${E2E.appPort} --strictPort`,
     url: E2E.app,
-    env: { REACT_APP_CORESYNC_SERVER: E2E.api, REACT_APP_EVENTS_SERVER: E2E.events, REACT_APP_GOOGLE_CLIENT_ID: '', VITE_RELEASE: 'e2e' },
+    env: { REACT_APP_CORESYNC_SERVER: E2E.api, REACT_APP_EVENTS_SERVER: E2E.events, REACT_APP_GOOGLE_CLIENT_ID: '', VITE_RELEASE: 'e2e', VITE_WEB_VITALS_SAMPLE_RATE: '1' },
     reuseExistingServer: false,
     timeout: 120_000,
   },

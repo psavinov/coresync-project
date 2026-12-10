@@ -46,6 +46,7 @@ PUBLIC = {
     "suggestions.get_value": "public value catalogue",
     "errors.report_client_error": "client error beacon (rate-limited, scrubbed)",
     "csp_reports.receive_csp_report": "CSP report beacon (rate-limited)",
+    "telemetry.receive_vitals": "web vitals beacon (OB-22: closed-list schema, rate-limited, no cookie or user read)",
     "analytics.post_events": "consented analytics beacon (rate-limited)",
 }
 

@@ -63,8 +63,8 @@ LIMITERS = (
     "passkey_options", "passkey_register", "passkey_rename", "place", "places", "profile_preview", "profile_update",
     "reauth", "refresh", "report_snapshot", "reset_password", "signup", "social_block", "social_contact_remove",
     "social_eligibility", "social_invite", "social_invite_respond", "social_message", "social_report",
-    "storage_get", "storage_put", "suggestion_events", "support_ticket", "survey", "verify_email",
-    "verify_email_resend", "webhook_redeliver", "webhook_test", "webhook_write",
+    "storage_get", "storage_put", "suggestion_events", "support_ticket", "survey", "telemetry_vitals",
+    "verify_email", "verify_email_resend", "webhook_redeliver", "webhook_test", "webhook_write",
 )
 AUTH_METHODS = ("password", "google", "facebook", "passkey", "mfa_totp", "mfa_recovery", "magic_link")
 AUTH_OUTCOMES = ("success", "failure", "throttled")
@@ -122,6 +122,14 @@ CSP_DIRECTIVES = (
     "style-src-attr", "img-src", "font-src", "connect-src", "media-src", "object-src", "frame-src", "child-src",
     "worker-src", "manifest-src", "base-uri", "form-action", "frame-ancestors", "report-uri",
 )
+# OB-22 web vitals beacon. Route groups = SPA sections (frontend/coresync/src/util/webVitals.js ROUTE_GROUPS; a test
+# keeps them equal). Buckets contain the Core Web Vitals "good" / "poor" thresholds of each metric.
+WEB_VITALS_TIMED = ("LCP", "INP", "TTFB")
+WEB_VITALS_ROUTE_GROUPS = ("landing", "today", "values", "goal", "report", "review", "map", "community", "welcome",
+                           "settings", "info", "admin")
+WEB_VITALS_REJECTED = ("schema", "size", "rate_limited")
+WEB_VITALS_SECONDS = (0.1, 0.2, 0.5, 0.8, 1.8, 2.5, 4, 8)     # INP 0.2/0.5 · TTFB 0.8/1.8 · LCP 2.5/4
+WEB_VITALS_CLS = (0.05, 0.1, 0.15, 0.25, 0.5)                   # CLS 0.1/0.25 (unitless)
 # OB-11: `analytics/events.json` events with source "server" plus the operational events that have no analytics event.
 # `test_domain_event_counters` keeps this list equal to that set; client-side UI events are not counted here.
 DOMAIN_EVENTS = (
@@ -265,6 +273,13 @@ DEFINITIONS = (
            task="OB-08"),
     Metric("coresync_csp_reports_total", COUNTER, "CSP violation reports stored", {"directive": CSP_DIRECTIVES},
            task="OB-08"),
+    # --- OB-22 web vitals beacon (consent-only, POST /api/v1/telemetry/vitals) ------------------------------------
+    Metric("coresync_web_vitals_seconds", HISTOGRAM, "Real-user LCP, INP and TTFB from the SPA beacon, by SPA section",
+           {"metric": WEB_VITALS_TIMED, "route_group": WEB_VITALS_ROUTE_GROUPS}, buckets=WEB_VITALS_SECONDS, task="OB-22"),
+    Metric("coresync_web_vitals_cls", HISTOGRAM, "Real-user cumulative layout shift (unitless) from the SPA beacon, by SPA section",
+           {"route_group": WEB_VITALS_ROUTE_GROUPS}, buckets=WEB_VITALS_CLS, task="OB-22"),
+    Metric("coresync_web_vitals_rejected_total", COUNTER, "Web vitals beacons refused (nothing observed)",
+           {"reason": WEB_VITALS_REJECTED}, task="OB-22"),
     # --- OB-11 live business counters (aggregate only; privacy basis: docs/privacy/business-metrics.md) -------------
     Metric("coresync_domain_events_total", COUNTER, "Server-side domain events by name, counted regardless of analytics consent",
            {"event": DOMAIN_EVENTS}, task="OB-11"),

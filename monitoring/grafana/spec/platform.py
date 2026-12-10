@@ -165,17 +165,42 @@ edge = Dashboard(
         text("Proxy request rate", "Not enabled: nginx proxy metrics are a separate item (OI-007). Until then request rates come from the API (Service health).", w=12, h=8),
     ])
 
+VITALS_P75 = 'histogram_quantile(0.75, sum by ({by}le) (rate(coresync_web_vitals_{name}_bucket{sel}[1h])))'
+
+
+LCP_STEPS = [(None, "green"), (2.5, "orange"), (4, "red")]      # Core Web Vitals thresholds
+
+
+def vitals_p75(name, sel="", by=""):
+    """p75 over 1 h: beacons are sampled and consent-only (OB-22), so a short window would be mostly empty."""
+    return VITALS_P75.format(name=name, sel=sel, by=by)
+
+
 frontend = Dashboard(
     "frontend-health", "Frontend health", "10-platform", runbook="docs/runbooks/api-health.md", annotations=True,
-    description="Browser error reports, CSP violations and web vitals.",
+    description="Browser error reports, CSP violations and real-user web vitals (sampled, only from visitors who allowed analytics).",
     panels=[
         stat("Error reports (1 h)", "sum(increase(coresync_frontend_errors_total[1h])) or vector(0)", "short", [(None, "green"), (20, "orange"), (100, "red")], "Accepted browser and server error reports."),
         stat("CSP reports (1 h)", "sum(increase(coresync_csp_reports_total[1h])) or vector(0)", "short", [(None, "green"), (10, "orange"), (100, "red")], "Content-Security-Policy violation reports."),
         stat("Dropped reports (1 h)", "sum(increase(coresync_frontend_errors_dropped_total[1h])) or vector(0)", "short", "any_warn", "Reports refused: rate limited, oversize or invalid."),
+        stat("LCP p75 (1 h)", vitals_p75("seconds", '{metric="LCP"}'), "s", LCP_STEPS,
+             "Largest contentful paint, 75th percentile of sampled page views; Core Web Vitals: good under 2.5 s, poor over 4 s. No data = no beacons."),
+        stat("INP p75 (1 h)", vitals_p75("seconds", '{metric="INP"}'), "s", [(None, "green"), (0.2, "orange"), (0.5, "red")],
+             "Interaction to next paint, 75th percentile; good under 200 ms, poor over 500 ms."),
+        stat("CLS p75 (1 h)", vitals_p75("cls"), "none", [(None, "green"), (0.1, "orange"), (0.25, "red")],
+             "Cumulative layout shift (unitless), 75th percentile; good under 0.1, poor over 0.25.", decimals=2),
         ts("Errors by source", [("sum by (source) (increase(coresync_frontend_errors_total[$__rate_interval]))", "{{source}}")], "short", stack=True, bars=True),
-        ts("Dropped reports by reason", [("sum by (reason) (increase(coresync_frontend_errors_dropped_total[$__rate_interval]))", "{{reason}}")], "short", stack=True, bars=True),
+        ts("Dropped reports and beacons by reason", [("sum by (reason) (increase(coresync_frontend_errors_dropped_total[$__rate_interval]))", "errors: {{reason}}"),
+                                                     ("sum by (reason) (increase(coresync_web_vitals_rejected_total[$__rate_interval]))", "vitals: {{reason}}")],
+           "short", "Error reports and web-vitals beacons the API refused (schema, size, rate limited).", stack=True, bars=True),
         ts("CSP reports by directive", [("sum by (directive) (increase(coresync_csp_reports_total[$__rate_interval]))", "{{directive}}")], "short", stack=True, bars=True),
-        text("Web vitals", "Not enabled: LCP, INP and CLS p75 by route group arrive with the web-vitals beacon (OB-22), which needs the consent decision of OB-10. This panel is replaced then.", w=12, h=8),
+        ts("LCP p75 by route group", [(vitals_p75("seconds", '{metric="LCP"}', "route_group, "), "{{route_group}}")], "s",
+           "Per SPA section, 1 h window; lines at the 2.5 s 'good' and 4 s 'poor' thresholds.", line=LCP_STEPS),
+        ts("INP and TTFB p75 by route group", [(vitals_p75("seconds", '{metric="INP"}', "route_group, "), "INP {{route_group}}"),
+                                               (vitals_p75("seconds", '{metric="TTFB"}', "route_group, "), "TTFB {{route_group}}")], "s",
+           "Responsiveness (INP, good under 200 ms) and server response as the browser saw it (TTFB, good under 800 ms)."),
+        ts("CLS p75 by route group", [(vitals_p75("cls", "", "route_group, "), "{{route_group}}")], "none",
+           "Layout shift per SPA section; good under 0.1."),
     ])
 
 DASHBOARDS = [service_health, api_endpoints, background_jobs, sse, data_stores, host, edge, frontend]

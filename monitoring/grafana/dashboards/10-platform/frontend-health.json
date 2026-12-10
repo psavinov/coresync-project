@@ -1,7 +1,7 @@
 {
   "uid": "cs-platform-frontend-health",
   "title": "Frontend health",
-  "description": "Browser error reports, CSP violations and web vitals.\n\nRunbook: docs/runbooks/api-health.md",
+  "description": "Browser error reports, CSP violations and real-user web vitals (sampled, only from visitors who allowed analytics).\n\nRunbook: docs/runbooks/api-health.md",
   "tags": [
     "platform"
   ],
@@ -86,7 +86,7 @@
       "gridPos": {
         "x": 0,
         "y": 0,
-        "w": 8,
+        "w": 4,
         "h": 4
       },
       "datasource": {
@@ -150,9 +150,9 @@
       "type": "stat",
       "title": "CSP reports (1 h)",
       "gridPos": {
-        "x": 8,
+        "x": 4,
         "y": 0,
-        "w": 8,
+        "w": 4,
         "h": 4
       },
       "datasource": {
@@ -216,9 +216,9 @@
       "type": "stat",
       "title": "Dropped reports (1 h)",
       "gridPos": {
-        "x": 16,
+        "x": 8,
         "y": 0,
-        "w": 8,
+        "w": 4,
         "h": 4
       },
       "datasource": {
@@ -275,6 +275,205 @@
     },
     {
       "id": 4,
+      "type": "stat",
+      "title": "LCP p75 (1 h)",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.75, sum by (le) (rate(coresync_web_vitals_seconds_bucket{metric=\"LCP\"}[1h])))",
+          "legendFormat": ""
+        }
+      ],
+      "description": "Largest contentful paint, 75th percentile of sampled page views; Core Web Vitals: good under 2.5 s, poor over 4 s. No data = no beacons.",
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 2.5
+              },
+              {
+                "color": "red",
+                "value": 4
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "INP p75 (1 h)",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.75, sum by (le) (rate(coresync_web_vitals_seconds_bucket{metric=\"INP\"}[1h])))",
+          "legendFormat": ""
+        }
+      ],
+      "description": "Interaction to next paint, 75th percentile; good under 200 ms, poor over 500 ms.",
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.2
+              },
+              {
+                "color": "red",
+                "value": 0.5
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "CLS p75 (1 h)",
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.75, sum by (le) (rate(coresync_web_vitals_cls_bucket[1h])))",
+          "legendFormat": ""
+        }
+      ],
+      "description": "Cumulative layout shift (unitless), 75th percentile; good under 0.1, poor over 0.25.",
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.1
+              },
+              {
+                "color": "red",
+                "value": 0.25
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
       "type": "timeseries",
       "title": "Errors by source",
       "gridPos": {
@@ -332,9 +531,9 @@
       }
     },
     {
-      "id": 5,
+      "id": 8,
       "type": "timeseries",
-      "title": "Dropped reports by reason",
+      "title": "Dropped reports and beacons by reason",
       "gridPos": {
         "x": 12,
         "y": 4,
@@ -353,9 +552,19 @@
             "uid": "prometheus"
           },
           "expr": "sum by (reason) (increase(coresync_frontend_errors_dropped_total[$__rate_interval]))",
-          "legendFormat": "{{reason}}"
+          "legendFormat": "errors: {{reason}}"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (reason) (increase(coresync_web_vitals_rejected_total[$__rate_interval]))",
+          "legendFormat": "vitals: {{reason}}"
         }
       ],
+      "description": "Error reports and web-vitals beacons the API refused (schema, size, rate limited).",
       "options": {
         "legend": {
           "displayMode": "list",
@@ -386,11 +595,42 @@
           },
           "min": 0
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0072B2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E69F00"
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
-      "id": 6,
+      "id": 9,
       "type": "timeseries",
       "title": "CSP reports by directive",
       "gridPos": {
@@ -448,18 +688,240 @@
       }
     },
     {
-      "id": 7,
-      "type": "text",
-      "title": "Web vitals",
+      "id": 10,
+      "type": "timeseries",
+      "title": "LCP p75 by route group",
       "gridPos": {
         "x": 12,
         "y": 12,
         "w": 12,
         "h": 8
       },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.75, sum by (route_group, le) (rate(coresync_web_vitals_seconds_bucket{metric=\"LCP\"}[1h])))",
+          "legendFormat": "{{route_group}}"
+        }
+      ],
+      "description": "Per SPA section, 1 h window; lines at the 2.5 s 'good' and 4 s 'poor' thresholds.",
       "options": {
-        "mode": "markdown",
-        "content": "Not enabled: LCP, INP and CLS p75 by route group arrive with the web-vitals beacon (OB-22), which needs the consent decision of OB-10. This panel is replaced then."
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 2.5
+              },
+              {
+                "color": "red",
+                "value": 4
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "thresholdsStyle": {
+              "mode": "line"
+            }
+          },
+          "min": 0
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "INP and TTFB p75 by route group",
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.75, sum by (route_group, le) (rate(coresync_web_vitals_seconds_bucket{metric=\"INP\"}[1h])))",
+          "legendFormat": "INP {{route_group}}"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.75, sum by (route_group, le) (rate(coresync_web_vitals_seconds_bucket{metric=\"TTFB\"}[1h])))",
+          "legendFormat": "TTFB {{route_group}}"
+        }
+      ],
+      "description": "Responsiveness (INP, good under 200 ms) and server response as the browser saw it (TTFB, good under 800 ms).",
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "min": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0072B2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E69F00"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "CLS p75 by route group",
+      "gridPos": {
+        "x": 12,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.75, sum by (route_group, le) (rate(coresync_web_vitals_cls_bucket[1h])))",
+          "legendFormat": "{{route_group}}"
+        }
+      ],
+      "description": "Layout shift per SPA section; good under 0.1.",
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "min": 0
+        },
+        "overrides": []
       }
     }
   ]

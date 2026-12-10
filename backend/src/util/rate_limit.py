@@ -146,6 +146,8 @@ def too_many_requests(retry_after, scope=None):
     count("rate_limit_hits_total", limiter=scope or "other")      # OB-03: per named limiter, never the key or the IP
     if scope == "client_errors":
         count("frontend_errors_dropped_total", reason="rate_limited")      # OB-08
+    elif scope == "telemetry_vitals":
+        count("web_vitals_rejected_total", reason="rate_limited")          # OB-22
     body, status = error(429, "Too many requests, please try again later.", code="RATE_LIMITED")
     return Response(body, status, content_type="application/json; charset=utf-8",
                     headers={"Retry-After": str(retry_after)})

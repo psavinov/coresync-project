@@ -11,6 +11,8 @@ import metrics
 from metrics import definitions as d
 
 SRC = Path(__file__).resolve().parent.parent / "src"
+FRONTEND = SRC.parents[1] / "frontend" / "coresync" / "src"
+UNITLESS_HISTOGRAMS = {"coresync_web_vitals_cls"}     # OB-22: layout shift is a score, not a duration
 
 
 def test_names_follow_the_conventions():
@@ -21,7 +23,7 @@ def test_names_follow_the_conventions():
         assert m.task, f"{m.name} needs the OB task that owns it"
         if m.kind == d.COUNTER:
             assert m.name.endswith("_total"), m.name
-        if m.kind == d.HISTOGRAM:
+        if m.kind == d.HISTOGRAM and m.name not in UNITLESS_HISTOGRAMS:
             assert m.name.endswith("_seconds"), f"{m.name}: histograms are durations in base units"
 
 
@@ -197,3 +199,9 @@ def test_prometheus_jobs_have_sample_and_label_limits():
     for job in config["scrape_configs"]:
         assert job.get("sample_limit"), f"{job['job_name']}: set sample_limit (a noisy target must not flood the TSDB)"
         assert job.get("label_limit"), f"{job['job_name']}: set label_limit"
+
+
+def test_web_vitals_route_groups_equal_the_spa_list():
+    text = (FRONTEND / "util" / "webVitals.js").read_text(encoding="utf-8")
+    block = re.search(r"ROUTE_GROUPS = \[(.*?)\]", text, re.S).group(1)
+    assert tuple(re.findall(r"'([a-z_]+)'", block)) == d.WEB_VITALS_ROUTE_GROUPS

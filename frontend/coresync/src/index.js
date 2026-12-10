@@ -8,6 +8,7 @@ import './styles/vendor.css';           // overrides of library-rendered classes
 import './styles/utilities.css';        // the few app-wide utilities; component styles live in X.module.css (I-09.07)
 import App from './App';
 import { installErrorReporter } from './util/errorReporter';
+import { installWebVitals } from './util/webVitals';
 import { registerServiceWorker } from './util/serviceWorker';
 import { applyStoredMotion } from './util/motion';
 
@@ -15,6 +16,8 @@ applyStoredMotion();   // Settings › Appearance › Reduce motion (I-09.21), b
 
 // Uncaught errors go to /api/v1/client-errors (plans/11 I-12.12); not in `vite` dev.
 if (import.meta.env.PROD) installErrorReporter();
+// Web vitals (OB-22): only with the analytics cookie choice, sampled; the library loads after consent.
+if (import.meta.env.PROD) installWebVitals();
 registerServiceWorker();   // I-04.24: installable, read-only Today offline (production only)
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
