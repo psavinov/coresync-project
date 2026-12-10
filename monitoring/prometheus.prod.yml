@@ -1,0 +1,92 @@
+# Production Prometheus (OB-20), mounted by docker-compose.prod.yml. Same jobs, limits and keep-lists as prometheus.yml (a test
+# keeps them in step); differences: 15 s scrape / 30 s rule evaluation, bearer token (secret file) for every job that
+# serves /metrics outside dev mode, DNS service discovery for the scaled app tiers, blackbox every 30 s. No published port:
+# the UI is reachable only through Grafana, a VPN or an SSH tunnel. Retention (30 d / 8 GB) is in docker-compose.prod.yml.
+# A wrong or missing token makes `up == 0` and fires TargetDown after 2 minutes.
+global:
+  scrape_interval: 15s
+  scrape_timeout: 10s
+  evaluation_interval: 30s
+
+rule_files: [/etc/prometheus/alerts.yml, /etc/prometheus/rules.yml]      # SF-033, OB-14
+alerting:
+  alertmanagers:
+    - static_configs: [{targets: ["alertmanager:9093"]}]
+
+scrape_configs:
+  - job_name: api              # prometheus-flask-exporter registry + metrics/ (util/metrics.py), gunicorn multiprocess
+    sample_limit: 20000
+    label_limit: 30
+    authorization: {credentials_file: /run/secrets/metrics_token}
+    dns_sd_configs: [{names: ["api"], type: A, port: 8000, refresh_interval: 30s}]      # every api replica
+  - job_name: events           # SSE service: request + SSE metrics; every scaled container
+    sample_limit: 5000
+    label_limit: 30
+    authorization: {credentials_file: /run/secrets/metrics_token}
+    dns_sd_configs: [{names: ["events"], type: A, port: 8001, refresh_interval: 30s}]
+  - job_name: worker           # dramatiq Prometheus middleware (jobs/runtime.py) + queue depth, last success (OB-04)
+    sample_limit: 8000
+    label_limit: 30
+    dns_sd_configs: [{names: ["worker"], type: A, port: 9191, refresh_interval: 30s}]
+  - job_name: scheduler        # OB-04: scheduler liveness and enqueue failures (jobs/scheduler.py, :9194)
+    sample_limit: 500
+    label_limit: 30
+    static_configs: [{targets: ["scheduler:9194"]}]
+  - job_name: mongo            # OB-05: mongodb_exporter on the monitoring-only user (clusterMonitor)
+    sample_limit: 3000
+    label_limit: 40
+    static_configs: [{targets: ["mongodb-exporter:9216"]}]
+    # diagnosticdata expands serverStatus/WiredTiger into ~2 300 names: keep the ones the catalog and alerts need (budget ≤ 700).
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: "mongodb_up|mongodb_ss_(uptime|connections|opcounters|opcountersRepl|asserts|globalLock_.*|mem_.*|network_.*|wt_cache_.*|wt_perf|extra_info_page_faults|metrics_document|metrics_queryExecutor_.*|metrics_cursor_.*|ok|locks_acquireWaitCount|locks_timeAcquiringMicros)|mongodb_dbstats_.*|mongodb_rs_.*|mongodb_mongod_replset_.*|mongodb_exporter_.*|collector_scrape_time_ms|mongodb_version_info"
+        action: keep
+  - job_name: business         # OB-12: business exporter (KPIs, stocks, plan statistics); values change at most each 60 s
+    scrape_interval: 60s
+    scrape_timeout: 30s
+    authorization: {credentials_file: /run/secrets/metrics_token}
+    sample_limit: 1000
+    label_limit: 30
+    static_configs: [{targets: ["metrics-exporter:9192"]}]
+  - job_name: redis            # OB-05: redis_exporter
+    sample_limit: 1000
+    label_limit: 30
+    static_configs: [{targets: ["redis-exporter:9121"]}]
+    # Per-command families (latency histograms, percentiles, calls, durations; ≈ 33 commands each) are the bulk: drop them (budget ≤ 200).
+    metric_relabel_configs:
+      - {source_labels: [__name__], regex: "redis_(commands_(latencies_usec_.*|total|rejected_calls_total|failed_calls_total|duration_seconds_total)|latency_percentiles_usec.*|config_client_output_buffer_limit.*|db_keys_expiring)", action: drop}
+  - job_name: blackbox         # OB-08: probes; targets (and their closed `target` label) come from a file
+    metrics_path: /probe
+    scrape_interval: 30s
+    scrape_timeout: 20s
+    sample_limit: 2000
+    label_limit: 30
+    file_sd_configs: [{files: [/etc/prometheus/blackbox-targets.yml]}]
+    relabel_configs:
+      - {source_labels: [target], regex: "(api_ready|proxy_ready|spa|smtp|imap|tls_cert)", action: keep}
+      - {source_labels: [__address__], target_label: __param_target}
+      - {source_labels: [module], target_label: __param_module}
+      - {target_label: __address__, replacement: "blackbox:9115"}
+      - {regex: module, action: labeldrop}
+  - job_name: node             # OB-09: node_exporter, only the collectors we use (compose command)
+    sample_limit: 3000
+    label_limit: 30
+    static_configs: [{targets: ["node-exporter:9100"]}]
+  - job_name: cadvisor         # OB-09: containers; keep-list below (container_* is the biggest family)
+    sample_limit: 8000
+    label_limit: 30
+    static_configs: [{targets: ["cadvisor:8080"]}]
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: "container_(cpu_usage_seconds_total|cpu_cfs_throttled_periods_total|cpu_cfs_periods_total|memory_working_set_bytes|memory_usage_bytes|spec_memory_limit_bytes|memory_failcnt|oom_events_total|network_receive_bytes_total|network_transmit_bytes_total|fs_usage_bytes|fs_limit_bytes|last_seen|start_time_seconds|spec_cpu_quota|spec_cpu_period)"
+        action: keep
+      - {source_labels: [name], regex: "", action: drop}      # the cgroup roots: only named (compose) containers
+  - job_name: alertmanager     # OB-02: notifications sent/failed, so a broken mail relay is visible
+    sample_limit: 1000
+    label_limit: 30
+    static_configs: [{targets: ["alertmanager:9093"]}]
+  - job_name: prometheus
+    sample_limit: 5000
+    label_limit: 30
+    static_configs: [{targets: ["localhost:9090"]}]
+# Grafana's own /metrics is not scraped (it stays internal, grafana.prod.ini).

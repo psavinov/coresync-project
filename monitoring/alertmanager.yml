@@ -30,6 +30,18 @@ route:
       group_interval: 24h
       repeat_interval: 24h
 
+# OB-20: a dead dependency explains the alerts it causes, so one failure sends one mail instead of ten.
+inhibit_rules:
+  - source_matchers: [alertname="MongoDown"]
+    target_matchers: [alertname=~"Mongo(ReplicationLag|SlowCommandsHigh|PoolWaitHigh)|ServerErrors|UnhandledExceptions|JobFailures|JobQueueBacklog|JobOverdue|NoSignUps24h|NoCheckIns6h|KpiStale|ExporterDown"]
+    equal: []
+  - source_matchers: [alertname="RedisDown"]
+    target_matchers: [alertname=~"Redis(MemoryHigh|Evictions|ClientErrors)|RateLimiterFailOpen|JobQueueBacklog|JobOverdue"]
+    equal: []
+  - source_matchers: [alertname="TargetDown", job="api"]     # the API is gone: its error and latency alerts say nothing new
+    target_matchers: [alertname=~"ServerErrors|ApiSaturation|UnauthorizedSurge|AvailabilityFastBurn|AvailabilitySlowBurn|LatencySloBreach"]
+    equal: []
+
 receivers:
   - name: ops
     email_configs:

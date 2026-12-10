@@ -1,0 +1,54 @@
+# Production Alertmanager (OB-20): copy to monitoring/alertmanager.prod.yml (git-ignored), fill in the three `CHANGE-ME`
+# values, and keep the SMTP password in secrets/alertmanager_smtp_password (docker-compose.prod.yml mounts it at
+# /run/secrets/alertmanager_smtp_password). Routing, inhibition and grouping are the same as the local alertmanager.yml;
+# only the receivers differ. Check it with `make alert-rules-test` (amtool check-config on this example).
+global:
+  smtp_smarthost: CHANGE-ME:587                  # the real relay, e.g. smtp.example.com:587
+  smtp_from: CHANGE-ME@example.com
+  smtp_auth_username: CHANGE-ME@example.com
+  smtp_auth_password_file: /run/secrets/alertmanager_smtp_password
+  smtp_require_tls: true
+
+route:
+  receiver: ops
+  group_by: [alertname, service]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    - matchers: [alertname="Watchdog"]           # always firing: pings the external dead-man check every minute (OI-005)
+      receiver: deadman
+      group_wait: 0s
+      group_interval: 1m
+      repeat_interval: 1m
+    - matchers: [severity="critical"]
+      receiver: ops
+      repeat_interval: 1h
+      # continue: true                           # and add `ops-telegram` below to page a phone as well
+    - matchers: [severity="info"]
+      receiver: ops
+      group_by: [severity]
+      group_wait: 5m
+      group_interval: 24h
+      repeat_interval: 24h
+
+inhibit_rules:
+  - source_matchers: [alertname="MongoDown"]
+    target_matchers: [alertname=~"Mongo(ReplicationLag|SlowCommandsHigh|PoolWaitHigh)|ServerErrors|UnhandledExceptions|JobFailures|JobQueueBacklog|JobOverdue|NoSignUps24h|NoCheckIns6h|KpiStale|ExporterDown"]
+    equal: []
+  - source_matchers: [alertname="RedisDown"]
+    target_matchers: [alertname=~"Redis(MemoryHigh|Evictions|ClientErrors)|RateLimiterFailOpen|JobQueueBacklog|JobOverdue"]
+    equal: []
+  - source_matchers: [alertname="TargetDown", job="api"]
+    target_matchers: [alertname=~"ServerErrors|ApiSaturation|UnauthorizedSurge|AvailabilityFastBurn|AvailabilitySlowBurn|LatencySloBreach"]
+    equal: []
+
+receivers:
+  - name: ops
+    email_configs:
+      - to: CHANGE-ME@example.com                # the owner's mailbox
+        send_resolved: true
+  - name: deadman                                # the owner's uptime service (OI-005): a webhook that expects a ping
+    webhook_configs: []                          # e.g. [{url: "https://uptime.example.com/api/push/TOKEN", send_resolved: false}]
+  # - name: ops-telegram                         # optional
+  #   telegram_configs: [{bot_token_file: /run/secrets/telegram_token, chat_id: 0, send_resolved: true}]

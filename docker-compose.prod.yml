@@ -128,10 +128,29 @@ services:
 
   # --- Monitoring (`--profile monitoring`, OB-19) -------------------------------------------------------------------
   # Same hardening as the app: no published port, read-only root filesystem, no capabilities, limits, log rotation,
-  # health checks. Exporters that read Mongo/Redis join the internal `data` network. Scrape auth, retention and the
-  # production Alertmanager config are OB-20.
+  # health checks. Exporters that read Mongo/Redis join the internal `data` network.
+  # OB-20: Prometheus uses monitoring/prometheus.prod.yml (15 s scrape, bearer token from the `metrics_token` secret file
+  # = the METRICS_TOKEN value, DNS discovery of the scaled tiers), keeps 30 days or 8 GB (whichever comes first; the
+  # oldest blocks are dropped, PrometheusDiskLow warns at 90%) and has no lifecycle or admin API. Alertmanager uses
+  # monitoring/alertmanager.prod.yml (copy of alertmanager.prod.yml.example; git-ignored) and the SMTP password secret:
+  #   printf '%s' "$METRICS_TOKEN" > secrets/metrics_token ; openssl rand -hex 24 > secrets/alertmanager_smtp_password
+  #   chmod 644 secrets/metrics_token secrets/alertmanager_smtp_password
   prometheus:
     <<: *hardened
+    command: !override
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=30d
+      - --storage.tsdb.retention.size=8GB
+      - --storage.tsdb.wal-compression
+      - --web.enable-lifecycle=false
+      - --web.enable-admin-api=false
+    volumes: !override
+      - ./monitoring/prometheus.prod.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - ./monitoring/rules.yml:/etc/prometheus/rules.yml:ro
+      - ./monitoring/blackbox-targets.yml:/etc/prometheus/blackbox-targets.yml:ro
+      - prometheus-data:/prometheus
+    secrets: [metrics_token]
     read_only: true
     tmpfs: ["/tmp:size=16m,mode=1777"]
     ports: !reset []
@@ -148,8 +167,11 @@ services:
     read_only: true
     tmpfs: ["/tmp:size=16m,mode=1777"]
     ports: !reset []
-    volumes: [alertmanager-data:/alertmanager]
-    depends_on: !reset []               # Mailpit is local-only; the production relay is OB-20
+    volumes: !override
+      - ${ALERTMANAGER_CONFIG:-./monitoring/alertmanager.prod.yml}:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager-data:/alertmanager
+    secrets: [alertmanager_smtp_password]
+    depends_on: !reset []               # Mailpit is local-only; production uses the relay in alertmanager.prod.yml
     pids_limit: 64
     mem_limit: 128m
     cpus: 0.25
@@ -227,6 +249,10 @@ volumes:
   alertmanager-data:                    # silences and notification log survive a restart
 
 secrets:
+  metrics_token:
+    file: ${METRICS_TOKEN_SECRET:-./secrets/metrics_token}
+  alertmanager_smtp_password:
+    file: ${ALERTMANAGER_SMTP_PASSWORD_SECRET:-./secrets/alertmanager_smtp_password}
   mongo_metrics_password:
     file: ${MONGO_METRICS_PASSWORD_SECRET:-./secrets/mongo_metrics_password}
   grafana_admin_password:

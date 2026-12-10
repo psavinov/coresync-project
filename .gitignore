@@ -37,3 +37,6 @@ backend/.api-diff/
 
 # OB-12: production secret files (docker-compose.prod.yml `secrets:`), never committed
 /secrets/
+
+# OB-20: the real production Alertmanager config (copy of alertmanager.prod.yml.example, holds the mailbox)
+/monitoring/alertmanager.prod.yml

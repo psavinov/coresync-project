@@ -106,10 +106,16 @@ metrics-docs:
 
 # SF-033: promtool syntax check + unit tests of the alert rules (monitoring/alerts.yml, alerts.test.yml).
 PROMTOOL_IMAGE := prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+ALERTMANAGER_IMAGE := prom/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba
 alert-rules-test:
 	docker run --rm -v "$(CURDIR)/monitoring:/m:ro" --entrypoint /bin/promtool $(PROMTOOL_IMAGE) check rules /m/alerts.yml /m/rules.yml
 	docker run --rm -v "$(CURDIR)/monitoring:/m:ro" --entrypoint /bin/promtool $(PROMTOOL_IMAGE) test rules /m/alerts.test.yml
 	docker run --rm -v "$(CURDIR)/monitoring:/m:ro" --entrypoint /bin/promtool $(PROMTOOL_IMAGE) test rules /m/alerts.long.test.yml
+	# OB-20: the production Prometheus config and the Alertmanager example (fake secret files stand in for the real ones)
+	docker run --rm -v "$(CURDIR)/monitoring:/etc/prometheus:ro" --entrypoint /bin/sh $(PROMTOOL_IMAGE) -c \
+	  'mkdir -p /tmp/s && echo token > /tmp/s/t && sed "s#/run/secrets/metrics_token#/tmp/s/t#" /etc/prometheus/prometheus.prod.yml > /tmp/p.yml && promtool check config /tmp/p.yml'
+	docker run --rm -v "$(CURDIR)/monitoring:/m:ro" --entrypoint /bin/sh $(ALERTMANAGER_IMAGE) -c \
+	  'echo pw > /tmp/pw && sed "s#/run/secrets/alertmanager_smtp_password#/tmp/pw#" /m/alertmanager.prod.yml.example > /tmp/am.yml && amtool check-config /m/alertmanager.yml /tmp/am.yml'
 
 # OB-15: Grafana dashboards are code (monitoring/grafana/spec -> dashboards/*/*.json). `make dashboards` regenerates,
 # `make dashboards-check` lints (stale JSON, panel count, units, queries parse via promtool, metrics in the catalog).
