@@ -64,6 +64,15 @@ class RateLimiter:
             self._hits.pop(key, None)
 
 
+def _fail_open(op, exc):
+    """Redis is unreachable: the request goes through unlimited. OB-03: count it so the abuse window is visible."""
+    from metrics import count
+    count("rate_limiter_fail_open_total", op=op)
+    count("redis_errors_total", component="rate_limit")
+    log.warning("Rate limiter unavailable (%s); %s.", exc.__class__.__name__,
+                "not reset" if op == "reset" else "allowing request")
+
+
 class RedisRateLimiter:
     """Same interface as RateLimiter; one sorted set per key, scored by hit time."""
 
@@ -95,7 +104,7 @@ class RedisRateLimiter:
             pipe.zrange(name, 0, 0, withscores=True)
             _, oldest = pipe.execute()
         except Exception as exc:  # fail open on cache outages
-            log.warning("Rate limiter unavailable (%s); allowing request.", exc.__class__.__name__)
+            _fail_open("check", exc)
             return 0
         oldest_score = oldest[0][1] if oldest else now
         return max(1, int(window - (now - oldest_score)) + 1)
@@ -110,7 +119,7 @@ class RedisRateLimiter:
             pipe.zrange(name, 0, 0, withscores=True)
             _, count, oldest = pipe.execute()
         except Exception as exc:  # fail open on cache outages
-            log.warning("Rate limiter unavailable (%s); allowing request.", exc.__class__.__name__)
+            _fail_open("check", exc)
             return 0
         if count < limit:
             return 0
@@ -121,7 +130,7 @@ class RedisRateLimiter:
         try:
             self._redis.delete(self._name(key))
         except Exception as exc:
-            log.warning("Rate limiter unavailable (%s); not reset.", exc.__class__.__name__)
+            _fail_open("reset", exc)
 
 
 def init_rate_limiter(app):
@@ -133,6 +142,10 @@ def init_rate_limiter(app):
 def too_many_requests(retry_after, scope=None):
     from util.logging_setup import security_event      # SF-031: key name only, never the IP or the account
     security_event("rate_limited", level=logging.WARNING, scope=scope or request.endpoint)
+    from metrics import count
+    count("rate_limit_hits_total", limiter=scope or "other")      # OB-03: per named limiter, never the key or the IP
+    if scope == "client_errors":
+        count("frontend_errors_dropped_total", reason="rate_limited")      # OB-08
     body, status = error(429, "Too many requests, please try again later.", code="RATE_LIMITED")
     return Response(body, status, content_type="application/json; charset=utf-8",
                     headers={"Retry-After": str(retry_after)})

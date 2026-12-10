@@ -68,6 +68,8 @@ def register_error_handlers(app):
     @app.errorhandler(Exception)
     def handle_unexpected_error(exc):
         log.exception("Unhandled error")
+        from metrics import count
+        count("http_exceptions_total", exception=type(exc).__name__)     # OB-03: class name only, never the message
         capture_exception(exc)   # error_events + new-group alert (I-12.12)
         return _json_response(error(500, "Something went wrong, please try again later.", code="SERVER_ERROR"))
 

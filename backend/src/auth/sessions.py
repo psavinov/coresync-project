@@ -22,6 +22,7 @@ from flask import after_this_request, current_app, g, request
 from auth.tokens import AuthError
 from db.connection import get_db
 from db.model.base import new_id
+from util.logging_setup import security_event
 from util.time_util import utcnow
 
 log = logging.getLogger(__name__)
@@ -183,6 +184,7 @@ def rotate_session(refresh_token=None):
     else:
         log.warning("Refresh token reuse detected for session %s (user %s); revoking it.",
                     session_id, session["user_id"])
+        security_event("refresh_token_reused", session["user_id"], level=logging.WARNING)   # OB-03: stolen-token signal
         _drop_devices([session_id])
         sessions.delete_one({"_id": session_id})
         clear_cookie()
