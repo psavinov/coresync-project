@@ -1,2 +1,43 @@
 # Accepted Trivy findings for scripts/image-scan.sh (I-12.17). One CVE id per line, each with a comment:
 # why it doesn't affect us, who accepted it and when to review it again. Keep this list empty when possible.
+
+# --- coresync-grafana (monitoring/grafana/image, OB-19 / OI-012) ------------------------------------------------------
+# Inside the upstream grafana binary of grafana-oss 13.0.2 (newest release on 2026-12-10, no build with the fixed Go
+# modules yet). Grafana runs on a private host only, no published port, read-only, no capabilities, no plugin install.
+# Accepted by the owner 2026-12-10. Review 2027-01-09 or on the next Grafana release: bump, rescan, drop what is fixed.
+GHSA-r277-6w6q-xmqw    # critical, github.com/getkin/kin-openapi
+CVE-2026-43871    # high, github.com/apache/thrift
+CVE-2026-48586    # high, github.com/apache/thrift
+CVE-2026-100349    # high, github.com/getkin/kin-openapi
+CVE-2026-100352    # high, github.com/getkin/kin-openapi
+CVE-2026-100354    # high, github.com/getkin/kin-openapi
+CVE-2026-76905    # high, github.com/getkin/kin-openapi
+CVE-2026-77354    # high, github.com/getkin/kin-openapi
+CVE-2026-116587    # high, github.com/go-jose/go-jose/v4
+CVE-2026-21728    # high, github.com/grafana/tempo
+CVE-2026-28377    # high, github.com/grafana/tempo
+CVE-2026-63209    # high, github.com/klauspost/compress
+CVE-2026-137181    # high, github.com/openfga/openfga
+CVE-2026-42151    # high, github.com/prometheus/prometheus
+CVE-2026-56854    # high, golang.org/x/crypto
+CVE-2026-39821    # high, golang.org/x/net
+CVE-2026-46600    # high, golang.org/x/net
+CVE-2026-78661    # high, golang.org/x/net
+CVE-2026-78669    # high, golang.org/x/net
+CVE-2026-56851    # high, golang.org/x/text
+CVE-2026-56852    # high, golang.org/x/text
+CVE-2026-84304    # high, google.golang.org/grpc
+CVE-2026-84445    # high, google.golang.org/grpc
+GHSA-hrxh-6v49-42gf    # high, google.golang.org/grpc
+CVE-2026-111943    # high, stdlib
+CVE-2026-27145    # high, stdlib
+CVE-2026-33818    # high, stdlib
+CVE-2026-39822    # high, stdlib
+CVE-2026-42504    # high, stdlib
+CVE-2026-56853    # high, stdlib
+CVE-2026-56858    # high, stdlib
+CVE-2026-56859    # high, stdlib
+CVE-2026-56860    # high, stdlib
+CVE-2026-56862    # high, stdlib
+CVE-2026-78667    # high, stdlib
+CVE-2026-97031    # high, stdlib
