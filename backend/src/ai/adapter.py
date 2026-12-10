@@ -42,6 +42,10 @@ class ProviderUnavailable(RuntimeError):
     """The back-end can't answer now (timeout, not configured, down): callers fall back to catalogue suggestions."""
 
 
+class ProviderTimeout(ProviderUnavailable):
+    """No answer within the request's time limit (counted separately from a back-end that is down, OB-07)."""
+
+
 _REGISTRY = {}
 
 

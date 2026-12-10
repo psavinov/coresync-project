@@ -15,6 +15,9 @@
 """
 import logging
 import threading
+import time
+
+import metrics
 
 from ai import adapter, cache, context as ctx, moderation, schemas, templates
 from util.time_util import local_now, resolve_timezone, utcnow
@@ -25,7 +28,9 @@ LABEL = "ai_suggestion"
 
 
 class AIUnavailable(RuntimeError):
-    """No valid answer (provider down, timeout, invalid output twice). Fall back; never show raw output."""
+    """No valid answer (provider down, timeout, invalid output twice). Fall back; never show raw output.
+    `reason` (fallback | timeout | invalid_output) only feeds the metrics."""
+    reason = "fallback"
 
 
 class _Sensitive(Exception):
@@ -82,7 +87,7 @@ def call_with_timeout(provider, request):
     worker.start()
     worker.join(request.timeout_seconds)
     if worker.is_alive():
-        raise adapter.ProviderUnavailable(f"{provider.name}: no answer within {request.timeout_seconds:g} s")
+        raise adapter.ProviderTimeout(f"{provider.name}: no answer within {request.timeout_seconds:g} s")
     if "error" in box:
         raise box["error"]
     return box.get("output")
@@ -96,7 +101,13 @@ def ask(provider, use_case, language, context_data, template, timeout=None):
                                   schema=schemas.json_schema(use_case), attempt=attempt, errors=tuple(errors),
                                   timeout_seconds=timeout or adapter.INTERACTIVE_TIMEOUT_SECONDS)
         try:
-            output = schemas.validate(use_case, call_with_timeout(provider, request))
+            started = time.monotonic()
+            try:
+                raw = call_with_timeout(provider, request)
+            finally:                                  # OB-07: no prompt, output or user in any label
+                metrics.observe("ai_provider_duration_seconds", time.monotonic() - started, provider=provider.name)
+            record_usage(provider, _settings())
+            output = schemas.validate(use_case, raw)
             verdict = moderation.check_output(output, context_data)                  # I-16.03
             if verdict and verdict[0] == "crisis":
                 raise _Sensitive(verdict[1])
@@ -108,14 +119,54 @@ def ask(provider, use_case, language, context_data, template, timeout=None):
             log.warning("ai: %s output invalid (attempt %d, provider %s): %s", use_case, attempt, provider.name,
                         exc.errors)
         except adapter.ProviderUnavailable as exc:
-            raise AIUnavailable(str(exc)) from exc
-    raise AIUnavailable(f"{use_case}: no valid output after {MAX_ATTEMPTS} attempts")
+            raise _unavailable(str(exc), "timeout" if isinstance(exc, adapter.ProviderTimeout) else "fallback",
+                               provider) from exc
+    raise _unavailable(f"{use_case}: no valid output after {MAX_ATTEMPTS} attempts", "invalid_output", provider)
+
+
+def _unavailable(message, reason, provider):
+    exc = AIUnavailable(message)
+    exc.reason, exc.provider = reason, provider.name
+    return exc
+
+
+def record_usage(provider, settings=None):
+    """Tokens and cost of the provider's last call, if it reports them (`provider.last_usage`: input_tokens,
+    output_tokens, optional cost_usd). Without cost_usd it is priced from `ai_price_per_mtok`
+    ({provider: {"input": usd, "output": usd}} per million tokens) in settings; the `rules` provider reports nothing."""
+    usage = getattr(provider, "last_usage", None)
+    if not usage:
+        return
+    prices = ((settings or {}).get("ai_price_per_mtok") or {}).get(provider.name) or {}
+    cost = usage.get("cost_usd")
+    priced = 0.0
+    for direction in ("input", "output"):
+        tokens = int(usage.get(f"{direction}_tokens") or 0)
+        if tokens:
+            metrics.count("ai_tokens_total", tokens, provider=provider.name, direction=direction)
+            priced += tokens * float(prices.get(direction) or 0) / 1_000_000
+    cost = priced if cost is None else float(cost)
+    if cost:
+        metrics.count("ai_cost_usd_total", cost, provider=provider.name)
 
 
 def generate(db, user, use_case, request=None, language="en", today=None, now=None, catalogue=None, provider=None,
              timeout=None):
+    """The one entry point; counts every call once in `coresync_ai_requests_total{use_case,provider,outcome}`."""
     if use_case not in schemas.SCHEMAS:
         raise ValueError(f"Unknown AI use case: {use_case}")
+    try:
+        result = _generate(db, user, use_case, request, language, today, now, catalogue, provider, timeout)
+    except AIUnavailable as exc:
+        metrics.count("ai_requests_total", use_case=use_case, provider=getattr(exc, "provider", "other"),
+                      outcome=exc.reason)
+        raise
+    outcome = "moderated" if result.get("kind") == "resources" else ("cache_hit" if result.get("cached") else "ok")
+    metrics.count("ai_requests_total", use_case=use_case, provider=result.get("provider") or "other", outcome=outcome)
+    return result
+
+
+def _generate(db, user, use_case, request, language, today, now, catalogue, provider, timeout):
     settings = _settings()
     language = templates.resolve_lang(language)
     today = today or local_now(resolve_timezone(user)).date()
@@ -124,6 +175,7 @@ def generate(db, user, use_case, request=None, language="en", today=None, now=No
         provider = provider or adapter.get_provider(settings.get("ai_provider") or "rules")
     except adapter.ProviderUnavailable as exc:
         raise AIUnavailable(str(exc)) from exc
+
     context = ctx.build(db, user, today, use_case, language, request=request, catalogue=catalogue)
 
     category = moderation.check_input(context.data)                                   # I-16.03

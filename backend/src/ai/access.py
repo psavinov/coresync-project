@@ -99,7 +99,14 @@ def refund(db, user_id):
 def run(db, user, use_case, request=None, language="en", quota=True, **kwargs):
     """`check` + `service.generate`; fresh drafts keep their quota unit, everything else is refunded."""
     from ai import service
-    check(db, user, quota=quota)
+    try:
+        check(db, user, quota=quota)
+    except Blocked as exc:
+        if exc.reason == "quota":                       # OB-07: counted without the user
+            import metrics
+            metrics.count("ai_requests_total", use_case=use_case,
+                          provider=_settings().get("ai_provider") or "rules", outcome="quota")
+        raise
     try:
         result = service.generate(db, user, use_case, request, language=language, **kwargs)
     except Exception:
