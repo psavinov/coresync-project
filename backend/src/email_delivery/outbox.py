@@ -10,6 +10,8 @@ import logging
 
 from dramatiq.brokers.stub import StubBroker
 
+import metrics
+
 from jobs import enqueue, job
 from jobs import runtime
 
@@ -27,14 +29,22 @@ def _send_now(template, to, lang, params, category, headers=None):
                                     "email_complained_at": 1})
     if bounces.is_undeliverable(user):
         log.info("Not sending %s email: address is undeliverable", template)
+        metrics.count("email_total", category=category, outcome="suppressed_undeliverable")      # OB-06
         return None
     from email_delivery import unsubscribe
     if user and not unsubscribe.wants(user, category):     # I-11.09/I-11.11: opted out or complained
         log.info("Not sending %s email: the user opted out of %s mail", template, category)
+        metrics.count("email_total", category=category, outcome="suppressed_preference")
         return None
     return_path = bounces.verp_address(user["_id"]) if user else None
-    return get_email_sender().send(template, to, lang, params, category=category, return_path=return_path,
-                                   headers=headers)
+    try:
+        sent = get_email_sender().send(template, to, lang, params, category=category, return_path=return_path,
+                                       headers=headers)
+    except Exception:
+        metrics.count("email_total", category=category, outcome="failed")      # the job still retries
+        raise
+    metrics.count("email_total", category=category, outcome="sent")
+    return sent
 
 
 @job(queue="email", max_retries=8)

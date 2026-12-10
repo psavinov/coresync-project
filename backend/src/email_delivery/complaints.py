@@ -11,6 +11,7 @@ import email
 import email.policy
 import logging
 
+import metrics
 from email_delivery.bounces import user_from_verp
 from email_delivery.unsubscribe import UNSUBSCRIBABLE
 from util.time_util import utcnow
@@ -50,6 +51,13 @@ def parse_arf(raw):
 
 def apply_complaint(db, complaint, now=None):
     """Returns "complained", "ignored" (not an abuse report), "unsigned" (no valid VERP) or "unknown_user"."""
+    outcome = _apply_complaint(db, complaint, now)
+    if outcome == "complained":
+        metrics.count("email_bounces_total", kind="complaint")      # OB-06
+    return outcome
+
+
+def _apply_complaint(db, complaint, now=None):
     if complaint["feedback_type"] not in ("abuse", "fraud", "virus", "other"):
         return "ignored"
     if not complaint.get("user_id"):   # B-020: never trust the recipient address alone

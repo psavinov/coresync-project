@@ -19,6 +19,8 @@ import re
 
 from flask import current_app
 
+import metrics
+
 from util.time_util import utcnow
 
 log = logging.getLogger(__name__)
@@ -91,6 +93,13 @@ def parse_dsn(raw):
 
 def apply_bounce(db, bounce, now=None):
     """Update the user the bounce is about. Returns "hard", "soft", "ignored", "unsigned" or "unknown_user"."""
+    outcome = _apply_bounce(db, bounce, now)
+    if outcome in ("hard", "soft"):
+        metrics.count("email_bounces_total", kind=outcome)      # OB-06
+    return outcome
+
+
+def _apply_bounce(db, bounce, now=None):
     now = now or utcnow()
     if not bounce.get("user_id"):   # B-020: never trust the recipient address alone
         log.info("ignoring bounce without a valid VERP signature (action=%s status=%s)",

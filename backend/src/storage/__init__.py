@@ -80,10 +80,44 @@ def make_storage(config):
     raise StorageError(f"unknown STORAGE_BACKEND {backend!r} (use one of {', '.join(BACKENDS)})")
 
 
+class InstrumentedStorage:
+    """OB-06: counts and times every backend call (`coresync_storage_operations_total{op,outcome,backend}`). Keys,
+    prefixes and user ids never reach a label. Delegates everything else untouched."""
+    OPS = {"put": "put", "get": "get", "head": "get", "delete": "delete", "delete_prefix": "delete",
+           "presigned_put": "sign", "presigned_get": "sign"}
+
+    def __init__(self, store):
+        self._store = store
+
+    def __getattr__(self, name):
+        attr = getattr(self._store, name)
+        op = self.OPS.get(name)
+        if op is None or not callable(attr):
+            return attr
+
+        def call(*args, **kwargs):
+            import time
+
+            import metrics
+            backend, started, outcome = self._store.name, time.monotonic(), "ok"
+            try:
+                return attr(*args, **kwargs)
+            except Exception:
+                outcome = "error"
+                raise
+            finally:
+                metrics.count("storage_operations_total", op=op, outcome=outcome, backend=backend)
+                metrics.observe("storage_operation_duration_seconds", time.monotonic() - started, backend=backend)
+        return call
+
+
 def get_storage(app=None):
     """The app's storage backend, built once per app from its config."""
     app = app or current_app
     store = app.extensions.get(EXTENSION_KEY)
     if store is None:
-        store = app.extensions[EXTENSION_KEY] = make_storage(app.config)
+        store = make_storage(app.config)
+        if app.config.get("metrics_enabled"):
+            store = InstrumentedStorage(store)
+        app.extensions[EXTENSION_KEY] = store
     return store

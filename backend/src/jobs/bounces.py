@@ -6,8 +6,11 @@ Without BOUNCE_IMAP_HOST the job does nothing.
 import imaplib
 import logging
 import ssl as ssl_lib
+import time
 
 from flask import current_app
+
+import metrics
 
 from jobs import _db, job
 
@@ -30,12 +33,17 @@ def connect(config, prefix="bounce_imap"):
 @job(queue="email", max_retries=3, time_limit_seconds=120)
 def read_bounce_mailbox():
     from email_delivery.bounces import read_mailbox
-    imap = connect(current_app.config)
-    if imap is None:
-        return []
     try:
-        outcomes = read_mailbox(_db(), imap)
-    finally:
-        imap.logout()
+        imap = connect(current_app.config)
+        if imap is None:
+            return []
+        try:
+            outcomes = read_mailbox(_db(), imap)
+        finally:
+            imap.logout()
+    except Exception:
+        metrics.count("inbound_mail_poll_failures_total", mailbox="bounce")      # OB-06
+        raise
+    metrics.set_gauge("inbound_mail_last_poll_timestamp_seconds", time.time(), mailbox="bounce")
     log.info("bounce mailbox: %s", {o: outcomes.count(o) for o in set(outcomes)})
     return outcomes

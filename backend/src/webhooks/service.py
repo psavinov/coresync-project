@@ -28,6 +28,7 @@ import socket
 import time
 from urllib.parse import urlsplit
 
+import metrics
 from db.model.base import new_id
 from util.field_crypto import Keyring
 from util.time_util import utcnow
@@ -287,6 +288,14 @@ def _post(url, body, headers, address):
         pool.close()
 
 
+def _outcome(code, error):
+    if error and error.startswith("unsafe_url"):
+        return "blocked_ssrf"
+    if code is not None:
+        return "ok" if 200 <= code < 300 else ("http_4xx" if code < 500 else "http_5xx")
+    return "timeout" if error and "timeout" in error.lower() else "other"      # refused, TLS, DNS: "other"
+
+
 def deliver(db, delivery_id, now=None, post=None, resolve=None, config=None):
     """One attempt for a pending delivery. Returns the delivery's new status (or None if there's nothing to do)."""
     delivery = db[DELIVERIES].find_one({"_id": delivery_id})
@@ -299,6 +308,7 @@ def deliver(db, delivery_id, now=None, post=None, resolve=None, config=None):
     hook = db[COLLECTION].find_one({"_id": delivery["webhook_id"]})
     if not hook or not hook.get("active", True) or hook.get("disabled_reason"):
         db[DELIVERIES].update_one({"_id": delivery_id}, {"$set": {"status": "cancelled", "next_attempt_at": None}})
+        metrics.count("webhook_deliveries_total", outcome="disabled")        # OB-06
         return "cancelled"
 
     attempt = {"at": now, "status_code": None, "error": None, "duration_ms": None, "response": None}
@@ -320,6 +330,7 @@ def deliver(db, delivery_id, now=None, post=None, resolve=None, config=None):
     attempt["duration_ms"] = int((time.monotonic() - started) * 1000)
 
     code = attempt["status_code"]
+    metrics.count("webhook_deliveries_total", outcome=_outcome(code, attempt["error"]))     # OB-06: no URL, no hook id
     attempts = len(delivery["attempts"]) + 1
     hook_update = {"last_delivery_at": now}
     if code is not None and 200 <= code < 300:

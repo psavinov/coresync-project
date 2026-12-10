@@ -17,7 +17,10 @@ import email.utils
 import logging
 import smtplib
 import ssl
+import time
 from dataclasses import dataclass, field
+
+import metrics
 
 from flask import current_app
 
@@ -59,7 +62,9 @@ class EmailSender:
 
     def send_message(self, message):
         mime = message.to_mime(self.default_sender)
+        started = time.monotonic()
         self._deliver(mime, message)
+        metrics.observe("email_send_duration_seconds", time.monotonic() - started)      # OB-06
         return mime["Message-ID"]
 
     def send(self, template, to, lang="en", params=None, return_path=None, **kwargs):

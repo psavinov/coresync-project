@@ -41,6 +41,8 @@ def _publish(user_id, message):
         get_pubsub().publish(channel(user_id), message)
         return True
     except Exception:          # Redis down: the inbox still has it; clients catch up via replay / unread-count
+        from metrics import count
+        count("redis_errors_total", component="pubsub")          # OB-05
         log.warning("could not publish %s for a user", message.get("event"), exc_info=True)
         return False
 
@@ -52,6 +54,8 @@ def notify(user_id, type, code, params=None, data=None, priority="normal", dedup
     doc = repository.insert(db, notification)
     if doc is None:
         return None
+    from metrics import count
+    count("notifications_created_total", kind=type)            # OB-06: the closed list is notifications.model.TYPES
     _publish(user_id, {"event": "notification.created", "id": doc["_id"], "data": public(doc)})
     return doc
 
