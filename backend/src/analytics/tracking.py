@@ -16,6 +16,8 @@
 * The document is built in the request (hash, timestamp) and written by the
   `record_analytics_event` job, so requests aren't slowed; without Redis it's
   written inline. Each event has its own `_id`, so a retried job never duplicates it.
+* Every call also increments `coresync_domain_events_total{event}` (OB-11): the name only, no props or ids, counted
+  with or without consent (docs/privacy/business-metrics.md). Unknown names count as `other`.
 * `events` rows expire after 13 months (TTL index on `ts`).
 * A schema violation is a programming error: it raises in dev mode and tests,
   and is logged (never raised) in production. Recording never breaks a request.
@@ -31,6 +33,7 @@ import uuid
 from flask import current_app, g, has_app_context, has_request_context
 
 from analytics.events import EventSchemaError, validate_event
+from metrics import count as count_metric
 from util.time_util import utcnow
 
 log = logging.getLogger(__name__)
@@ -146,6 +149,8 @@ def dispatch(events):
 def track(name, props=None, *, user_id=None, anonymous_id=None, locale=None, theme=None):
     """Record a server-side analytics event. Returns the event id, or None if it wasn't recorded."""
     strict = has_app_context() and (current_app.config.get("dev_mode") or current_app.testing)
+    # OB-11: operational total, only the event name; independent of consent and of whether the event is stored.
+    count_metric("domain_events_total", event=name)
     try:
         event = build_event(name, props, user_id=user_id, anonymous_id=anonymous_id, locale=locale, theme=theme)
     except EventSchemaError:

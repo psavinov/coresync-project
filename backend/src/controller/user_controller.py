@@ -16,6 +16,7 @@ from pymongo.errors import DuplicateKeyError
 from auth.sessions import create_session, revoke_all_sessions
 from auth.tokens import issue_token
 from db.connection import get_db
+from metrics import count
 from db.model.user import User, UserUpdate
 from decorator.returns_json import returns_json
 from decorator.recent_auth import recent_auth_error, requires_recent_auth
@@ -189,9 +190,16 @@ def delete_user(user_id):
     removed = get_db().users.find_one_and_delete({"_id": user_id})
     if removed is None:
         return not_found("User")
-    erase_user_data(get_db(), user_id, current_app.config["secret_key"], current_app.config.get("secret_key_previous"))
+    try:
+        erase_user_data(get_db(), user_id, current_app.config["secret_key"],
+                        current_app.config.get("secret_key_previous"))
+    except Exception:
+        count("privacy_requests_total", kind="erasure", outcome="failed")   # OB-11
+        raise
     revoke_all_sessions(user_id)
     security_event("account_deleted", user_id)      # SF-031: the hash outlives the account only in the log stream
+    count("domain_events_total", event="account_deleted")               # OB-11
+    count("privacy_requests_total", kind="erasure", outcome="completed")
 
     return User(**removed).to_json()
 
@@ -240,8 +248,14 @@ def export_user_data(user_id):
     try:
         filename, payload = data_export.build_zip(get_db(), user_id)
     except data_export.ExportTooLarge:
+        count("privacy_requests_total", kind="export", outcome="failed")    # OB-11
         return error(413, "Your data is too large to download here. Please write to info@coresync.me.",
                      code="EXPORT_TOO_LARGE")
+    except Exception:
+        count("privacy_requests_total", kind="export", outcome="failed")
+        raise
+    count("privacy_requests_total", kind="export", outcome="completed")
+    count("domain_events_total", event="data_exported")
     return Response(payload, mimetype="application/zip", headers={
         "Content-Disposition": f'attachment; filename="{filename}"',
         "Cache-Control": "no-store",

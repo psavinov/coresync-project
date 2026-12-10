@@ -14,6 +14,7 @@ from flask import Blueprint, g, request
 
 from analytics import track
 from db.connection import get_db
+from metrics import count
 from db.model.action_log import ActionLog
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
@@ -70,6 +71,7 @@ def check_in(user_id, action_id):
                      params={"date": day.isoformat()})
     log, created = record_check_in(get_db(), user_id, action, day.isoformat(), body.get("status"), body.get("note"))
     track("check_in_recorded", {"action_id": action_id, "status": log["status"]}, user_id=user_id)
+    count("check_ins_total", status=log["status"])                     # OB-11
     if log["status"] == "done":                                        # I-15.13: once per action and day
         webhooks.emit(get_db(), user_id, "action.completed",
                       {"action_id": action_id, "goal_id": action.get("goal_id"), "value_id": action.get("value_id"),

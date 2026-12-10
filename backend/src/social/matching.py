@@ -25,6 +25,7 @@ import logging
 from pymongo import DeleteMany, InsertOne, UpdateMany
 from pymongo.errors import BulkWriteError
 
+from metrics import count
 from social import MATCH_CANDIDATES
 from social.aliases import alias_key
 from social.candidates import CandidateIndex, candidate_ids
@@ -280,4 +281,5 @@ def recompute_for(db, user_id, now=None, cache=None):
             ops.append(DeleteMany({"_id": {"$in": [r["_id"] for r in weakest]}}))
     if ops:
         _tolerate_duplicates(lambda: db[MATCH_CANDIDATES].bulk_write(ops, ordered=False))
+    count("social_actions_total", action="match_computed")              # OB-11
     return len(top)

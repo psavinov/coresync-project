@@ -24,6 +24,7 @@ import secrets
 from flask import current_app
 
 from db.model.base import new_id
+from metrics import count
 from util.time_util import utcnow
 from util.users import normalize_email
 
@@ -85,6 +86,7 @@ def create_ticket(db, *, email, subject, body, type="support", source="widget", 
         "attachments": list(attachments or []), "created_at": now, "updated_at": now, "last_message_at": now,
     }
     db[COLLECTION].insert_one(ticket)
+    count("domain_events_total", event="support_ticket_opened")        # OB-11
     return ticket
 
 

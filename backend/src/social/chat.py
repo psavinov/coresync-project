@@ -45,6 +45,7 @@ from flask import Blueprint, g, request
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
 from db.connection import get_db
+from metrics import count
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from rbac.decorators import Denied, require_enabled
@@ -188,6 +189,7 @@ def send_message(conversation_id):
         spam = spam_check(db, me, body.body, other)
         verdict = spam if spam.blocked else verdict
     if verdict.blocked:
+        count("social_actions_total", action="content_filtered")       # OB-11
         return error(422, "This message can't be sent.", code="CONTENT_BLOCKED", findings=list(verdict.reasons),
                      fields=[{"field": "body", "rule": "content"}])
     if verdict.action == "warn" and not body.confirm:
@@ -205,6 +207,7 @@ def send_message(conversation_id):
                  "last_message_preview_enc": ring.encrypt(body.body[:PREVIEW], preview_aad(conversation["_id"]))},
         "$unset": {"last_message_preview": ""}})
     record_sent(db, me, body.body, other, now)
+    count("social_actions_total", action="message_sent")                # OB-11
     if not had_unread:
         _notify_message(db, me, other, conversation["_id"], doc["_id"])
     for user in (other, me):                                  # me: my other tabs and devices

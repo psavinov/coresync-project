@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from typing import Annotated, Literal, Optional
 
 from db.connection import get_db
+from metrics import count
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from social import refs
@@ -55,6 +56,8 @@ def create_report():
         return error(404, "Person not found.", code="NOT_FOUND")
     report, created, _ = file_report(get_db(), me, target, body.context, body.reason, body.note, body.ref_id,
                                      config=current_app.config)
+    if created:
+        count("social_actions_total", action="report_filed")            # OB-11
     return json.dumps({"id": report["_id"], "status": report["status"]}), (201 if created else 200)
 
 
@@ -93,6 +96,8 @@ def create_block():
     if target is None or target == me or db.users.count_documents({"_id": target}, limit=1) == 0:
         return error(404, "Person not found.", code="NOT_FOUND")
     row, created = block(db, me, target)
+    if created:
+        count("social_actions_total", action="user_blocked")            # OB-11
     return json.dumps(_block_item(db, row, _language())), (201 if created else 200)
 
 

@@ -28,6 +28,7 @@ from pydantic import BaseModel, ConfigDict, StringConstraints, model_validator
 from pymongo.errors import DuplicateKeyError
 
 from db.connection import get_db
+from metrics import count
 from db.serializers import anonymous_card, contact_view
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
@@ -88,6 +89,8 @@ def send_invite(db, sender, recipient, preset_id=None, message=None, now=None):
         record_sent(db, sender, message, recipient, now)
     purge_pair(db, sender, recipient)
     notify(recipient, "invite.received", "INVITE_RECEIVED", {}, data={"invite_id": doc["_id"]}, db=db)
+    count("domain_events_total", event="invite_sent")                  # OB-11
+    count("social_actions_total", action="invite_sent")
     return doc
 
 
@@ -116,6 +119,7 @@ def create_invite():
         if not verdict.blocked:
             verdict = spam_check(db, me, body.message, target)
         if verdict.blocked:
+            count("social_actions_total", action="content_filtered")   # OB-11
             return error(422, "This message can't be sent.", code="CONTENT_BLOCKED", findings=list(verdict.reasons),
                          fields=[{"field": "message", "rule": "content"}])
     try:
@@ -252,6 +256,8 @@ def accept(db, doc, now=None):
     purge_pair(db, doc["from_user"], doc["to_user"])
     notify(doc["from_user"], "invite.accepted", "INVITE_ACCEPTED", {},
            data={"invite_id": doc["_id"], "contact_id": contact["_id"]}, db=db)
+    count("domain_events_total", event="invite_accepted")              # OB-11
+    count("social_actions_total", action="invite_accepted")
     return {"_id": contact["_id"], "conversation_id": conversation_id}
 
 
@@ -267,6 +273,7 @@ def decline_invite(invite_id):
                                              {"$set": {"status": "declined", "responded_at": now}}).modified_count == 0:
         return error(404, "Invite not found.", code="NOT_FOUND")
     start_cooldown(db, doc["from_user"], me, "declined", now)
+    count("social_actions_total", action="invite_declined")             # OB-11
     return "", 204
 
 

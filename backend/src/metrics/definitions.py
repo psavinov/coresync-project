@@ -120,6 +120,20 @@ CSP_DIRECTIVES = (
     "style-src-attr", "img-src", "font-src", "connect-src", "media-src", "object-src", "frame-src", "child-src",
     "worker-src", "manifest-src", "base-uri", "form-action", "frame-ancestors", "report-uri",
 )
+# OB-11: `analytics/events.json` events with source "server" plus the operational events that have no analytics event.
+# `test_domain_event_counters` keeps this list equal to that set; client-side UI events are not counted here.
+DOMAIN_EVENTS = (
+    "user_signed_up", "user_logged_in", "email_verified", "value_created", "goal_created", "goal_achieved",
+    "action_created", "check_in_recorded", "report_generated", "data_imported", "invite_sent", "invite_accepted",
+    "subscription_started", "subscription_canceled", "survey_answered", "survey_dismissed", "experiment_exposed",
+    "account_deleted", "data_exported", "support_ticket_opened",
+)
+OPERATIONAL_EVENTS = ("account_deleted", "data_exported", "support_ticket_opened")
+CHECK_IN_STATUSES = ("done", "skipped")
+SOCIAL_ACTIONS = ("invite_sent", "invite_accepted", "invite_declined", "match_computed", "message_sent",
+                  "report_filed", "user_blocked", "content_filtered")
+PRIVACY_KINDS = ("export", "erasure")
+PRIVACY_OUTCOMES = ("completed", "failed")
 
 LATENCY = (0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10)
 DB_LATENCY = (0.001, 0.0025, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5)
@@ -214,6 +228,13 @@ DEFINITIONS = (
            task="OB-08"),
     Metric("coresync_csp_reports_total", COUNTER, "CSP violation reports stored", {"directive": CSP_DIRECTIVES},
            task="OB-08"),
+    # --- OB-11 live business counters (aggregate only; privacy basis: docs/privacy/business-metrics.md) -------------
+    Metric("coresync_domain_events_total", COUNTER, "Server-side domain events by name, counted regardless of analytics consent",
+           {"event": DOMAIN_EVENTS}, task="OB-11"),
+    Metric("coresync_check_ins_total", COUNTER, "Check-ins recorded by status", {"status": CHECK_IN_STATUSES}, task="OB-11"),
+    Metric("coresync_social_actions_total", COUNTER, "Social actions by kind", {"action": SOCIAL_ACTIONS}, task="OB-11"),
+    Metric("coresync_privacy_requests_total", COUNTER, "Data export and erasure requests by outcome",
+           {"kind": PRIVACY_KINDS, "outcome": PRIVACY_OUTCOMES}, task="OB-11"),
 )
 
 BY_NAME = {m.name: m for m in DEFINITIONS}
