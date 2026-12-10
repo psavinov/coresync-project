@@ -14,7 +14,7 @@ PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: metrics-check metrics-docs alert-rules-test check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals verify-no-change verify-baseline
+.PHONY: dashboards dashboards-check metrics-check metrics-docs alert-rules-test check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals verify-no-change verify-baseline
 
 check: lockfiles backend frontend security budget metrics-check
 	@echo "✔ make check passed"
@@ -110,6 +110,14 @@ alert-rules-test:
 	docker run --rm -v "$(CURDIR)/monitoring:/m:ro" --entrypoint /bin/promtool $(PROMTOOL_IMAGE) check rules /m/alerts.yml /m/rules.yml
 	docker run --rm -v "$(CURDIR)/monitoring:/m:ro" --entrypoint /bin/promtool $(PROMTOOL_IMAGE) test rules /m/alerts.test.yml
 	docker run --rm -v "$(CURDIR)/monitoring:/m:ro" --entrypoint /bin/promtool $(PROMTOOL_IMAGE) test rules /m/alerts.long.test.yml
+
+# OB-15: Grafana dashboards are code (monitoring/grafana/spec -> dashboards/*/*.json). `make dashboards` regenerates,
+# `make dashboards-check` lints (stale JSON, panel count, units, queries parse via promtool, metrics in the catalog).
+dashboards:
+	python3 monitoring/grafana/build_dashboards.py
+
+dashboards-check:
+	python3 monitoring/grafana/dashboards_check.py
 
 # Part of `make frontend`: fails when schema.d.ts no longer matches the backend (run `make api-types`).
 api-types-check:

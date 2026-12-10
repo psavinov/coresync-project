@@ -1,7 +1,12 @@
+# OB-15: dashboards are code (monitoring/grafana/spec -> dashboards/<NN-folder>/*.json). Folders follow the directory
+# names; nothing can be edited or deleted in the UI (explore there, then export into the spec and `make dashboards`).
 apiVersion: 1
 providers:
   - name: CoreSync
-    folder: CoreSync
     type: file
-    allowUiUpdates: true
-    options: {path: /var/lib/grafana/dashboards}
+    allowUiUpdates: false
+    disableDeletion: true
+    updateIntervalSeconds: 60
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: true

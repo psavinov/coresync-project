@@ -6,4 +6,13 @@ datasources:
     access: proxy
     url: http://prometheus:9090
     isDefault: true
-    jsonData: {timeInterval: 10s}
+    editable: false
+    jsonData: {timeInterval: 15s}
+  # OB-15: read-only, for the firing-alert views; Alertmanager's own alerts stay the single source of truth
+  - name: Alertmanager
+    uid: alertmanager
+    type: alertmanager
+    access: proxy
+    url: http://alertmanager:9093
+    editable: false
+    jsonData: {implementation: prometheus, handleGrafanaManagedAlerts: false}
