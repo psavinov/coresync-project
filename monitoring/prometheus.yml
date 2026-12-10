@@ -43,7 +43,7 @@ scrape_configs:
     static_configs: [{targets: ["redis-exporter:9121"]}]
     # Per-command families (latency histograms, percentiles, calls, durations; ≈ 33 commands each) are the bulk: drop them (budget ≤ 200).
     metric_relabel_configs:
-      - {source_labels: [__name__], regex: "redis_(commands_(latencies_usec_.*|total|rejected_calls_total|failed_calls_total|duration_seconds_total)|latency_percentiles_usec.*|config_client_output_buffer_limit.*)", action: drop}
+      - {source_labels: [__name__], regex: "redis_(commands_(latencies_usec_.*|total|rejected_calls_total|failed_calls_total|duration_seconds_total)|latency_percentiles_usec.*|config_client_output_buffer_limit.*|db_keys_expiring)", action: drop}
   - job_name: blackbox         # OB-08: probes; targets (and their closed `target` label) come from a file
     metrics_path: /probe
     sample_limit: 2000
