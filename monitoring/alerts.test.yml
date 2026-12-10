@@ -59,12 +59,12 @@ tests:
         alertname: ServerErrors
         exp_alerts:
           - exp_labels: {severity: critical, service: api}
-            exp_annotations: {summary: "api: more than 5% of requests answer 5xx"}
+            exp_annotations: {summary: "api: more than 5% of requests answer 5xx", runbook: docs/runbooks/api-health.md}
       - eval_time: 8m
         alertname: TargetDown
         exp_alerts:
           - exp_labels: {severity: critical, job: worker, instance: "worker:9191"}
-            exp_annotations: {summary: "worker (worker:9191) is not scraped"}
+            exp_annotations: {summary: "worker (worker:9191) is not scraped", runbook: docs/runbooks/edge-host.md}
   # OB-02: cardinality guards
   - interval: 1m
     input_series:
@@ -557,7 +557,7 @@ tests:
         alertname: AlertmanagerDown
         exp_alerts:
           - exp_labels: {instance: 'alertmanager:9093', job: alertmanager, severity: critical}
-            exp_annotations: {runbook: docs/observability/alerts.md, summary: 'Alertmanager is not scraped: alerts will not reach the mailbox'}
+            exp_annotations: {runbook: docs/observability/prometheus-production.md, summary: 'Alertmanager is not scraped: alerts will not reach the mailbox'}
   - interval: 1m
     input_series:
       - series: 'alertmanager_notifications_failed_total{integration="email"}'
@@ -567,7 +567,7 @@ tests:
         alertname: AlertmanagerNotificationsFailing
         exp_alerts:
           - exp_labels: {integration: email, severity: warning}
-            exp_annotations: {runbook: docs/observability/alerts.md, summary: 'Alertmanager failed to send email notifications: alerts fire but never arrive'}
+            exp_annotations: {runbook: docs/observability/prometheus-production.md, summary: 'Alertmanager failed to send email notifications: alerts fire but never arrive'}
   - interval: 1m
     input_series:
       - series: 'prometheus_rule_evaluation_failures_total'
@@ -577,7 +577,7 @@ tests:
         alertname: PrometheusRuleFailures
         exp_alerts:
           - exp_labels: {severity: warning}
-            exp_annotations: {runbook: docs/observability/alerts.md, summary: Prometheus failed to evaluate alert or recording rules}
+            exp_annotations: {runbook: docs/observability/prometheus-production.md, summary: Prometheus failed to evaluate alert or recording rules}
   - interval: 1m
     input_series:
       - series: 'prometheus_notifications_dropped_total'
@@ -587,7 +587,7 @@ tests:
         alertname: PrometheusNotificationsDropped
         exp_alerts:
           - exp_labels: {severity: warning}
-            exp_annotations: {runbook: docs/observability/alerts.md, summary: Prometheus dropped notifications to Alertmanager}
+            exp_annotations: {runbook: docs/observability/prometheus-production.md, summary: Prometheus dropped notifications to Alertmanager}
   - interval: 1m
     input_series:
       - series: 'up{job="worker",instance="worker:9191"}'
@@ -597,7 +597,7 @@ tests:
         alertname: ScrapeFailing
         exp_alerts:
           - exp_labels: {instance: 'worker:9191', job: worker, severity: warning}
-            exp_annotations: {runbook: docs/observability/alerts.md, summary: 'worker (worker:9191) fails more than 10% of its scrapes'}
+            exp_annotations: {runbook: docs/observability/prometheus-production.md, summary: 'worker (worker:9191) fails more than 10% of its scrapes'}
   - interval: 1m
     input_series:
       - series: 'prometheus_tsdb_storage_blocks_bytes'
@@ -607,7 +607,7 @@ tests:
         alertname: PrometheusDiskLow
         exp_alerts:
           - exp_labels: {severity: warning}
-            exp_annotations: {runbook: docs/observability/alerts.md, summary: 'The Prometheus TSDB is above 90% of its 8 GB size limit: oldest data is about to be dropped'}
+            exp_annotations: {runbook: docs/observability/prometheus-production.md, summary: 'The Prometheus TSDB is above 90% of its 8 GB size limit: oldest data is about to be dropped'}
   - interval: 1m
     input_series:
       - series: 'coresync:http_errors:ratio_rate1h{service="api"}'
