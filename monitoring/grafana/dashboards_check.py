@@ -55,6 +55,7 @@ def metric_names(expr):
     e = re.sub(r"\{[^}]*\}", "", e)
     e = re.sub(r"\b(by|without|on|ignoring|group_left|group_right)\s*\([^)]*\)", "", e)
     e = re.sub(r"\[[^\]]*\]", "", e)
+    e = re.sub(r"\boffset\s+\d+[smhdwy]", "", e)
     e = e.replace("$__rate_interval", "").replace("$__interval", "").replace("$__range", "")
     names = set()
     for m in re.finditer(r"[A-Za-z_:][A-Za-z0-9_:]*", e):
