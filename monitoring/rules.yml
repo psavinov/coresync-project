@@ -1,0 +1,20 @@
+# Recording rules (OB-14): the expensive ratios the SLO alerts and the dashboards use. Loaded by monitoring/prometheus.yml,
+# checked with `make alert-rules-test`. Naming: level:metric:operation.
+groups:
+  - name: coresync-recording
+    interval: 30s
+    rules:
+      # 5xx share of requests per service over several windows (burn-rate alerts, Service health, Alerts and SLOs dashboards)
+      - {record: "coresync:http_errors:ratio_rate5m", expr: 'sum by (service) (rate(coresync_http_request_total{status=~"5.."}[5m])) / sum by (service) (rate(coresync_http_request_total[5m]))'}
+      - {record: "coresync:http_errors:ratio_rate30m", expr: 'sum by (service) (rate(coresync_http_request_total{status=~"5.."}[30m])) / sum by (service) (rate(coresync_http_request_total[30m]))'}
+      - {record: "coresync:http_errors:ratio_rate1h", expr: 'sum by (service) (rate(coresync_http_request_total{status=~"5.."}[1h])) / sum by (service) (rate(coresync_http_request_total[1h]))'}
+      - {record: "coresync:http_errors:ratio_rate6h", expr: 'sum by (service) (rate(coresync_http_request_total{status=~"5.."}[6h])) / sum by (service) (rate(coresync_http_request_total[6h]))'}
+      - {record: "coresync:http_requests:rate5m", expr: 'sum by (service) (rate(coresync_http_request_total[5m]))'}
+      - {record: "coresync:http_request_duration_seconds:p95_5m", expr: 'histogram_quantile(0.95, sum by (service, le) (rate(coresync_http_request_duration_seconds_bucket[5m])))'}
+      - {record: "coresync:http_request_duration_seconds:p99_5m", expr: 'histogram_quantile(0.99, sum by (service, le) (rate(coresync_http_request_duration_seconds_bucket[5m])))'}
+      # per-route p95 (API endpoints dashboard: avoids a histogram query over a long range on every refresh)
+      - {record: "coresync:http_route_duration_seconds:p95_5m", expr: 'histogram_quantile(0.95, sum by (service, url_rule, le) (rate(coresync_http_request_duration_seconds_bucket[5m])))'}
+      # periodic job freshness: seconds since the last success (Background jobs dashboard; JobOverdue uses the raw gauge)
+      - {record: "coresync:job_last_success_age_seconds", expr: 'time() - max by (exported_job) (coresync_job_last_success_timestamp_seconds)'}
+      # availability over the beta window (Alerts and SLOs: error budget remaining = 1 - this / 0.005)
+      - {record: "coresync:http_errors:ratio_avg30d", expr: 'avg_over_time(coresync:http_errors:ratio_rate1h{service="api"}[30d])'}

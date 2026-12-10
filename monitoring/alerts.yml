@@ -86,3 +86,424 @@ groups:
         annotations:
           summary: "A scrape target exceeded its sample or target limit and is being dropped"
           runbook: docs/observability/adding-a-metric.md
+  # --- OB-14: alerts for the metrics added in OB-03…OB-12. Thresholds and reasons: docs/observability/alerts.md ---------
+  # Note: the app's own `job` label (periodic job name) is renamed `exported_job` by Prometheus (it clashes with the scrape job).
+  - name: coresync-api
+    rules:
+      - alert: ApiSaturation                       # every gunicorn thread busy: requests queue up
+        expr: sum(coresync_http_requests_in_flight{service="api"}) / max(coresync_gunicorn_workers{service="api"}) > 0.8
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "API workers are more than 80% busy for 10 minutes"
+          runbook: docs/runbooks/api-health.md
+      - alert: GunicornWorkerTimeouts
+        expr: sum by (service) (increase(coresync_gunicorn_worker_aborts_total[15m])) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.service }}: a gunicorn worker was killed after a timeout"
+          runbook: docs/runbooks/api-health.md
+      - alert: RateLimiterFailOpen                 # Redis unreachable: limits are OFF
+        expr: sum(increase(coresync_rate_limiter_fail_open_total[5m])) > 0
+        labels: {severity: critical}
+        annotations:
+          summary: "Rate limiters are failing open (Redis unreachable): limits are not enforced"
+          runbook: docs/runbooks/redis.md
+      - alert: UnhandledExceptions
+        expr: sum by (exception) (increase(coresync_http_exceptions_total[10m])) > 10
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 10 unhandled {{ $labels.exception }} exceptions in 10 minutes"
+          runbook: docs/runbooks/api-health.md
+      - alert: RefreshTokenReuse                   # a stolen refresh token was replayed
+        expr: sum(increase(coresync_security_events_total{event="refresh_token_reused"}[15m])) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "A refresh token was reused"
+          runbook: docs/runbooks/security-incident.md
+      - alert: RefreshTokenReuseBurst
+        expr: sum(increase(coresync_security_events_total{event="refresh_token_reused"}[15m])) > 5
+        labels: {severity: critical}
+        annotations:
+          summary: "More than 5 refresh-token reuses in 15 minutes"
+          runbook: docs/runbooks/security-incident.md
+      - alert: SseDeliveryLatencyHigh
+        expr: histogram_quantile(0.95, sum by (le) (rate(coresync_sse_delivery_latency_seconds_bucket[5m]))) > 1
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "p95 SSE delivery latency above 1 s for 10 minutes"
+          runbook: docs/runbooks/api-health.md
+      - alert: SseConnectionsRejected
+        expr: sum(increase(coresync_sse_connections_total{outcome="rejected"}[10m])) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "The events service is rejecting SSE connections (per-user or global limit)"
+          runbook: docs/runbooks/api-health.md
+  - name: coresync-jobs
+    rules:
+      - alert: JobQueueBacklog
+        expr: max by (queue) (coresync_jobs_queue_depth{state="ready"}) > 500
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Queue {{ $labels.queue }} has more than 500 ready jobs for 10 minutes"
+          runbook: docs/runbooks/job-backlog.md
+      - alert: JobDeadLetters
+        expr: delta(max by (queue) (coresync_jobs_queue_depth{state="dead"})[15m:1m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Queue {{ $labels.queue }} got new dead-lettered jobs"
+          runbook: docs/runbooks/job-backlog.md
+      # JobOverdue: three missed runs (3 h grace for the daily jobs). One rule per interval class (docs/observability/metrics.md).
+      - alert: JobOverdue
+        expr: |
+          (time() - max by (exported_job) (coresync_job_last_success_timestamp_seconds{exported_job=~"worker_heartbeat|read_bounce_mailbox|read_support_mailbox|dispatch_weekly_reports|dispatch_digests"}) > 900)
+          or (time() - max by (exported_job) (coresync_job_last_success_timestamp_seconds{exported_job=~"recompute_due_profiles|recompute_due_matches|send_due_reminders|route_notifications|dispatch_morning_summaries|sweep_webhook_deliveries"}) > 300)
+          or (time() - max by (exported_job) (coresync_job_last_success_timestamp_seconds{exported_job="expire_social_invites"}) > 2700)
+          or (time() - max by (exported_job) (coresync_job_last_success_timestamp_seconds{exported_job=~"refresh_suggestion_embeddings|aggregate_metrics_today|aggregate_plan_stats"}) > 10800)
+          or (time() - max by (exported_job) (coresync_job_last_success_timestamp_seconds{exported_job=~"purge_archived|recompute_all_profiles|recompute_active_matches|purge_social_messages|sync_weekly_report_schedules|sync_digest_schedules|sync_morning_summary_schedules|apply_retention|apply_report_retention|update_suggestion_popularity|aggregate_metrics_daily"}) > 97200)
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Periodic job {{ $labels.exported_job }} has not succeeded for three runs"
+          runbook: docs/runbooks/job-backlog.md
+      - alert: WorkerHeartbeatMissing
+        expr: time() - max(coresync_worker_heartbeat_timestamp_seconds) > 900
+        labels: {severity: critical}
+        annotations:
+          summary: "No worker heartbeat for 15 minutes: jobs are not being processed"
+          runbook: docs/runbooks/job-backlog.md
+      - alert: SchedulerStopped
+        expr: time() - max(coresync_scheduler_last_tick_timestamp_seconds) > 180
+        labels: {severity: critical}
+        annotations:
+          summary: "The scheduler has not ticked for 3 minutes: periodic jobs are not enqueued"
+          runbook: docs/runbooks/job-backlog.md
+      - alert: SchedulerEnqueueFailures
+        expr: sum(increase(coresync_scheduler_enqueue_failures_total[10m])) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "The scheduler could not enqueue periodic ticks"
+          runbook: docs/runbooks/job-backlog.md
+  - name: coresync-datastores
+    rules:
+      - alert: MongoDown
+        expr: mongodb_up == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "MongoDB is not answering the exporter"
+          runbook: docs/runbooks/mongo.md
+      - alert: MongoReplicationLag                 # series exist only for a replica set
+        expr: max(mongodb_mongod_replset_member_replication_lag) > 10
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "A MongoDB secondary lags the primary by more than 10 seconds"
+          runbook: docs/runbooks/mongo.md
+      - alert: MongoSlowCommandsHigh
+        expr: sum(rate(coresync_mongo_slow_commands_total[5m])) > 1
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 1 MongoDB command per second takes over 100 ms"
+          runbook: docs/runbooks/index-failure.md
+      - alert: MongoPoolWaitHigh
+        expr: histogram_quantile(0.95, sum by (le) (rate(coresync_mongo_pool_checkout_wait_seconds_bucket[5m]))) > 0.1
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "p95 wait for a MongoDB pool connection above 100 ms"
+          runbook: docs/runbooks/mongo.md
+      - alert: RedisDown
+        expr: redis_up == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "Redis is not answering the exporter"
+          runbook: docs/runbooks/redis.md
+      - alert: RedisMemoryHigh                     # maxmemory with noeviction: at 100% writes fail
+        expr: redis_memory_used_bytes / (redis_memory_max_bytes > 0) > 0.8
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Redis uses more than 80% of maxmemory"
+          runbook: docs/runbooks/redis.md
+      - alert: RedisEvictions
+        expr: increase(redis_evicted_keys_total[10m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Redis evicted keys (queues or sessions may lose data)"
+          runbook: docs/runbooks/redis.md
+      - alert: RedisClientErrors
+        expr: sum by (component) (increase(coresync_redis_errors_total[5m])) > 5
+        labels: {severity: warning}
+        annotations:
+          summary: "The app saw more than 5 Redis errors in 5 minutes ({{ $labels.component }})"
+          runbook: docs/runbooks/redis.md
+  - name: coresync-delivery
+    rules:
+      - alert: EmailHardBounceRatio                # a spike means our DNS/relay is wrong, not that users have dead mailboxes
+        expr: |
+          sum(increase(coresync_email_bounces_total{kind="hard"}[1h])) / sum(increase(coresync_email_total{outcome="sent"}[1h])) > 0.05
+            and sum(increase(coresync_email_total{outcome="sent"}[1h])) >= 20
+        labels: {severity: critical}
+        annotations:
+          summary: "More than 5% of the emails sent in the last hour hard-bounced"
+          runbook: docs/runbooks/mass-bounce.md
+      - alert: EmailComplaintRatio
+        expr: |
+          sum(increase(coresync_email_bounces_total{kind="complaint"}[24h])) / sum(increase(coresync_email_total{outcome="sent"}[24h])) > 0.003
+            and sum(increase(coresync_email_total{outcome="sent"}[24h])) >= 100
+        labels: {severity: warning}
+        annotations:
+          summary: "Spam complaints above 0.3% of the emails sent in 24 hours"
+          runbook: docs/runbooks/mass-bounce.md
+      - alert: EmailOutboxStuck
+        expr: coresync_email_outbox_oldest_age_seconds > 1800
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "The oldest unsent email is older than 30 minutes"
+          runbook: docs/runbooks/job-backlog.md
+      - alert: InboundMailStale
+        expr: time() - max by (mailbox) (coresync_inbound_mail_last_poll_timestamp_seconds) > 1800
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "The {{ $labels.mailbox }} mailbox was not read for 30 minutes"
+          runbook: docs/runbooks/mass-bounce.md
+      - alert: WebhookFailureRatio
+        expr: |
+          sum(increase(coresync_webhook_deliveries_total{outcome=~"http_4xx|http_5xx|timeout"}[30m])) / sum(increase(coresync_webhook_deliveries_total{outcome!="disabled"}[30m])) > 0.5
+            and sum(increase(coresync_webhook_deliveries_total{outcome!="disabled"}[30m])) >= 10
+        labels: {severity: warning}
+        annotations:
+          summary: "More than half of the outgoing webhook deliveries failed in 30 minutes"
+          runbook: docs/runbooks/job-backlog.md
+      - alert: PushFailureRatio
+        expr: |
+          sum(increase(coresync_push_total{outcome="failed"}[30m])) / sum(increase(coresync_push_total[30m])) > 0.3
+            and sum(increase(coresync_push_total[30m])) >= 10
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 30% of the push notifications failed in 30 minutes"
+          runbook: docs/runbooks/job-backlog.md
+      - alert: StorageErrors
+        expr: sum by (backend) (increase(coresync_storage_operations_total{outcome="error"}[10m])) > 5
+        labels: {severity: warning}
+        annotations:
+          summary: "Object storage ({{ $labels.backend }}) failed more than 5 operations in 10 minutes"
+          runbook: docs/runbooks/job-backlog.md
+  - name: coresync-ai
+    rules:
+      - alert: AiFallbackRatioHigh
+        expr: |
+          sum(increase(coresync_ai_requests_total{outcome=~"fallback|timeout|invalid_output"}[1h])) / sum(increase(coresync_ai_requests_total{outcome!="cache_hit"}[1h])) > 0.5
+            and sum(increase(coresync_ai_requests_total{outcome!="cache_hit"}[1h])) >= 10
+        labels: {severity: warning}
+        annotations:
+          summary: "More than half of the AI coach requests fell back, timed out or returned invalid output"
+          runbook: docs/runbooks/ai-cost.md
+      - alert: AiCostBudgetBurn                    # placeholder cap: USD 10 a day until BR-13 sets the real one
+        expr: sum(increase(coresync_ai_cost_usd_total[24h])) > 10
+        labels: {severity: warning}
+        annotations:
+          summary: "AI provider cost above USD 10 in the last 24 hours"
+          runbook: docs/runbooks/ai-cost.md
+      - alert: AiProviderSlow
+        expr: histogram_quantile(0.95, sum by (le, provider) (rate(coresync_ai_provider_duration_seconds_bucket{provider!="rules"}[10m]))) > 8
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "p95 latency of AI provider {{ $labels.provider }} above 8 s"
+          runbook: docs/runbooks/ai-cost.md
+  - name: coresync-edge-host
+    rules:
+      - alert: ProbeFailing
+        expr: probe_success == 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "Probe {{ $labels.target }} has been failing for 5 minutes"
+          runbook: docs/runbooks/edge-host.md
+      - alert: TlsCertExpiringSoon
+        expr: (probe_ssl_earliest_cert_expiry - time()) / 86400 < 14
+        for: 1h
+        labels: {severity: warning}
+        annotations:
+          summary: "The TLS certificate of {{ $labels.target }} expires in less than 14 days"
+          runbook: docs/runbooks/tls-cert.md
+      - alert: DiskFillingUp
+        expr: predict_linear(node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs"}[6h], 4 * 86400) < 0 and node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs"} > 0
+        for: 1h
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.mountpoint }} will be full within 4 days at the current growth"
+          runbook: docs/runbooks/edge-host.md
+      - alert: InodesLow
+        expr: node_filesystem_files_free{fstype!~"tmpfs|overlay|squashfs"} / (node_filesystem_files{fstype!~"tmpfs|overlay|squashfs"} > 0) < 0.1
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.mountpoint }} has less than 10% free inodes"
+          runbook: docs/runbooks/edge-host.md
+      - alert: ContainerRestarting
+        expr: changes(container_start_time_seconds{name!=""}[30m]) >= 3
+        labels: {severity: warning}
+        annotations:
+          summary: "Container {{ $labels.name }} restarted 3 times in 30 minutes"
+          runbook: docs/runbooks/edge-host.md
+      - alert: ContainerOomKilled
+        expr: increase(container_oom_events_total{name!=""}[10m]) > 0
+        labels: {severity: critical}
+        annotations:
+          summary: "Container {{ $labels.name }} was killed for running out of memory"
+          runbook: docs/runbooks/edge-host.md
+      - alert: HostMemoryHigh
+        expr: 1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes > 0.9
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "The host uses more than 90% of its memory"
+          runbook: docs/runbooks/edge-host.md
+      - alert: ClockSkew                           # breaks TOTP and JWT validation
+        expr: abs(node_timex_offset_seconds) > 0.5 or node_timex_sync_status == 0
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "The host clock is off by more than 0.5 s or not synchronised"
+          runbook: docs/runbooks/edge-host.md
+      - alert: BackupStale
+        expr: time() - coresync_backup_last_success_timestamp_seconds > 26 * 3600
+        labels: {severity: critical}
+        annotations:
+          summary: "The last successful backup is older than 26 hours"
+          runbook: docs/runbooks/backup-restore.md
+      - alert: RestoreDrillOverdue
+        expr: time() - coresync_restore_drill_last_success_timestamp_seconds > 35 * 86400
+        labels: {severity: warning}
+        annotations:
+          summary: "No successful restore drill for 35 days"
+          runbook: docs/runbooks/backup-restore.md
+  - name: coresync-compliance
+    rules:
+      # Export and erasure run inside the request (OI-011), so nothing is ever "pending": a failed one is what needs a person.
+      - alert: PrivacyRequestFailed
+        expr: sum by (kind) (increase(coresync_privacy_requests_total{outcome="failed"}[1h])) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "A data {{ $labels.kind }} request failed: handle it by hand within the 30-day deadline"
+          runbook: docs/runbooks/privacy-requests.md
+      - alert: SupportTicketUnanswered
+        expr: max(coresync_support_tickets_oldest_open_age_seconds) > 3 * 86400
+        for: 1h
+        labels: {severity: warning}
+        annotations:
+          summary: "A support ticket has waited more than 3 days"
+          runbook: docs/runbooks/support-tickets.md
+      - alert: ModerationBacklog
+        expr: coresync_moderation_oldest_open_age_seconds > 2 * 86400 or coresync_moderation_reports_open > 20
+        for: 1h
+        labels: {severity: warning}
+        annotations:
+          summary: "Abuse reports are waiting for moderation (oldest above 2 days or more than 20 open)"
+          runbook: docs/runbooks/moderation.md
+  - name: coresync-business-sanity               # info/warning only: a quiet product is not an outage
+    rules:
+      - alert: NoSignUps24h
+        expr: sum(increase(coresync_domain_events_total{event="user_signed_up"}[24h])) == 0 and on() min_over_time(up{job="api"}[24h]) == 1
+        labels: {severity: info}
+        annotations:
+          summary: "No sign-ups in the last 24 hours"
+          runbook: docs/observability/alerts.md
+      - alert: NoCheckIns6h                        # waking hours only (07:00–21:00 UTC)
+        expr: sum(increase(coresync_check_ins_total[6h])) == 0 and on() (hour() >= 7 and hour() < 21) and on() min_over_time(up{job="api"}[6h]) == 1
+        labels: {severity: info}
+        annotations:
+          summary: "No check-ins in the last 6 hours"
+          runbook: docs/observability/alerts.md
+      - alert: KpiStale                            # KPIs describe the last complete UTC day, aggregated at 01:10: 25–49 h old by design
+        expr: time() - coresync_kpi_as_of_timestamp_seconds > 51 * 3600
+        labels: {severity: warning}
+        annotations:
+          summary: "The daily KPIs are more than 51 hours old: aggregate_metrics_daily or the exporter stopped"
+          runbook: docs/runbooks/job-backlog.md
+      - alert: ExporterDown
+        expr: up{job="business"} == 0 or time() - coresync_exporter_last_success_timestamp_seconds > 600
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "The business exporter is down or its queries keep failing"
+          runbook: docs/runbooks/mongo.md
+  - name: coresync-meta
+    rules:
+      - alert: Watchdog                            # always firing: an external dead-man check (OI-005) pages when it stops
+        expr: vector(1)
+        labels: {severity: none}
+        annotations:
+          summary: "Alerting pipeline heartbeat (always firing)"
+          runbook: docs/observability/alerts.md
+      - alert: AlertmanagerDown
+        expr: up{job="alertmanager"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "Alertmanager is not scraped: alerts will not reach the mailbox"
+          runbook: docs/observability/alerts.md
+      - alert: AlertmanagerNotificationsFailing
+        expr: sum by (integration) (increase(alertmanager_notifications_failed_total[15m])) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Alertmanager failed to send {{ $labels.integration }} notifications: alerts fire but never arrive"
+          runbook: docs/observability/alerts.md
+      - alert: PrometheusRuleFailures
+        expr: sum(increase(prometheus_rule_evaluation_failures_total[10m])) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Prometheus failed to evaluate alert or recording rules"
+          runbook: docs/observability/alerts.md
+      - alert: PrometheusNotificationsDropped
+        expr: sum(increase(prometheus_notifications_dropped_total[10m])) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Prometheus dropped notifications to Alertmanager"
+          runbook: docs/observability/alerts.md
+      - alert: ScrapeFailing                       # flapping target; TargetDown covers a target that is gone
+        expr: avg_over_time(up[15m]) < 0.9 and avg_over_time(up[15m]) > 0
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.job }} ({{ $labels.instance }}) fails more than 10% of its scrapes"
+          runbook: docs/observability/alerts.md
+      - alert: PrometheusDiskLow                   # retention.size is 8 GB (OB-20): TSDB blocks above 90% of it
+        expr: prometheus_tsdb_storage_blocks_bytes / (8 * 1024 * 1024 * 1024) > 0.9
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "The Prometheus TSDB is above 90% of its 8 GB size limit: oldest data is about to be dropped"
+          runbook: docs/observability/alerts.md
+  - name: coresync-slo
+    rules:
+      # Availability SLO 99.5% (beta): multi-window burn rate on the recording rules in rules.yml. 14.4x of the budget
+      # (0.5%) burns 2% of a 30-day budget in 1 h; 6x burns 5% in 6 h.
+      - alert: AvailabilityFastBurn
+        expr: coresync:http_errors:ratio_rate1h{service="api"} > 14.4 * 0.005 and coresync:http_errors:ratio_rate5m{service="api"} > 14.4 * 0.005
+        labels: {severity: critical}
+        annotations:
+          summary: "The API burns its 30-day error budget 14x too fast (5xx ratio above 7.2%)"
+          runbook: docs/observability/alerts.md
+      - alert: AvailabilitySlowBurn
+        expr: coresync:http_errors:ratio_rate6h{service="api"} > 6 * 0.005 and coresync:http_errors:ratio_rate30m{service="api"} > 6 * 0.005
+        labels: {severity: warning}
+        annotations:
+          summary: "The API burns its 30-day error budget 6x too fast (5xx ratio above 3%)"
+          runbook: docs/observability/alerts.md
+      - alert: LatencySloBreach                    # p95 < 300 ms (docs/performance-baseline.md)
+        expr: coresync:http_request_duration_seconds:p95_5m{service="api"} > 0.3
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "API p95 latency above 300 ms for 15 minutes"
+          runbook: docs/observability/alerts.md

@@ -233,6 +233,7 @@ services:
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - ./monitoring/rules.yml:/etc/prometheus/rules.yml:ro
       - ./monitoring/blackbox-targets.yml:/etc/prometheus/blackbox-targets.yml:ro
       - prometheus-data:/prometheus
     ports: ["${PROMETHEUS_PORT:-9090}:9090"]

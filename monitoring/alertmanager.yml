@@ -1,6 +1,8 @@
 # Local Alertmanager for the compose `monitoring` profile (SF-033): mails go to Mailpit (http://localhost:8025).
 # Production: copy this file, point `smtp_*` at the real relay (credentials via `smtp_auth_password_file`, never in git)
 # and `to` at the on-call mailbox, then mount it over /etc/alertmanager/alertmanager.yml (docker-compose.prod.yml).
+# OB-14 severity routing (single operator, so no quiet hours): critical → mail at once, repeated every hour
+# (+ optional Telegram receiver below); warning → mail; info → one daily digest; Watchdog → the dead-man receiver.
 global:
   smtp_smarthost: mailpit:1025
   smtp_from: alerts@coresync.local
@@ -13,8 +15,19 @@ route:
   group_interval: 5m
   repeat_interval: 4h
   routes:
-    - matchers: [severity="info"]
+    - matchers: [alertname="Watchdog"]       # always firing; production points this at the external dead-man check (OI-005)
+      receiver: deadman
+      group_wait: 0s
+      group_interval: 1m
+      repeat_interval: 1m
+    - matchers: [severity="critical"]
+      receiver: ops                           # add `ops-telegram` here with `continue: true` to page a phone as well
+      repeat_interval: 1h
+    - matchers: [severity="info"]            # digest: one mail a day with everything that happened
       receiver: ops
+      group_by: [severity]
+      group_wait: 5m
+      group_interval: 24h
       repeat_interval: 24h
 
 receivers:
@@ -22,3 +35,7 @@ receivers:
     email_configs:
       - to: ops@coresync.local
         send_resolved: true
+  - name: deadman                             # locally nothing listens; production: `webhook_configs` to the uptime service
+    webhook_configs: []
+  # - name: ops-telegram                      # optional, uncomment and fill; the bot token goes in a secret file:
+  #   telegram_configs: [{bot_token_file: /run/secrets/telegram_token, chat_id: 0}]

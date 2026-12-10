@@ -107,8 +107,9 @@ metrics-docs:
 # SF-033: promtool syntax check + unit tests of the alert rules (monitoring/alerts.yml, alerts.test.yml).
 PROMTOOL_IMAGE := prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
 alert-rules-test:
-	docker run --rm -v "$(CURDIR)/monitoring:/m:ro" --entrypoint /bin/promtool $(PROMTOOL_IMAGE) check rules /m/alerts.yml
+	docker run --rm -v "$(CURDIR)/monitoring:/m:ro" --entrypoint /bin/promtool $(PROMTOOL_IMAGE) check rules /m/alerts.yml /m/rules.yml
 	docker run --rm -v "$(CURDIR)/monitoring:/m:ro" --entrypoint /bin/promtool $(PROMTOOL_IMAGE) test rules /m/alerts.test.yml
+	docker run --rm -v "$(CURDIR)/monitoring:/m:ro" --entrypoint /bin/promtool $(PROMTOOL_IMAGE) test rules /m/alerts.long.test.yml
 
 # Part of `make frontend`: fails when schema.d.ts no longer matches the backend (run `make api-types`).
 api-types-check:

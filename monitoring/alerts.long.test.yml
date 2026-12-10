@@ -1,0 +1,80 @@
+# promtool unit tests for the alerts with 24 h+ windows (OB-14); a coarser evaluation interval keeps them fast.
+rule_files: [alerts.yml, rules.yml]
+evaluation_interval: 10m
+tests:
+  - interval: 10m
+    input_series:
+      - series: 'coresync_email_bounces_total{kind="complaint"}'
+        values: "0+1x200"
+      - series: 'coresync_email_total{category="security",outcome="sent"}'
+        values: "0+10x200"
+    alert_rule_test:
+      - eval_time: 25h
+        alertname: EmailComplaintRatio
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/mass-bounce.md, summary: Spam complaints above 0.3% of the emails sent in 24 hours}
+  - interval: 10m
+    input_series:
+      - series: 'coresync_ai_cost_usd_total{provider="anthropic"}'
+        values: "0+1x200"
+    alert_rule_test:
+      - eval_time: 25h
+        alertname: AiCostBudgetBurn
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/ai-cost.md, summary: AI provider cost above USD 10 in the last 24 hours}
+  - interval: 10m
+    input_series:
+      - series: 'coresync_backup_last_success_timestamp_seconds'
+        values: "0x170"
+    alert_rule_test:
+      - eval_time: 27h
+        alertname: BackupStale
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {runbook: docs/runbooks/backup-restore.md, summary: The last successful backup is older than 26 hours}
+  - interval: 10m
+    input_series:
+      - series: 'coresync_restore_drill_last_success_timestamp_seconds'
+        values: "0x5300"
+    alert_rule_test:
+      - eval_time: 36d
+        alertname: RestoreDrillOverdue
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/backup-restore.md, summary: No successful restore drill for 35 days}
+  - interval: 10m
+    input_series:
+      - series: 'coresync_domain_events_total{event="user_signed_up"}'
+        values: "0x170"
+      - series: 'up{job="api",instance="api:8000"}'
+        values: "1x170"
+    alert_rule_test:
+      - eval_time: 25h
+        alertname: NoSignUps24h
+        exp_alerts:
+          - exp_labels: {severity: info}
+            exp_annotations: {runbook: docs/observability/alerts.md, summary: No sign-ups in the last 24 hours}
+  - interval: 10m
+    input_series:
+      - series: 'coresync_check_ins_total{status="done"}'
+        values: "0x100"
+      - series: 'up{job="api",instance="api:8000"}'
+        values: "1x100"
+    alert_rule_test:
+      - eval_time: 12h
+        alertname: NoCheckIns6h
+        exp_alerts:
+          - exp_labels: {severity: info}
+            exp_annotations: {runbook: docs/observability/alerts.md, summary: No check-ins in the last 6 hours}
+  - interval: 10m
+    input_series:
+      - series: 'coresync_kpi_as_of_timestamp_seconds'
+        values: "0x400"
+    alert_rule_test:
+      - eval_time: 52h
+        alertname: KpiStale
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/job-backlog.md, summary: 'The daily KPIs are more than 51 hours old: aggregate_metrics_daily or the exporter stopped'}

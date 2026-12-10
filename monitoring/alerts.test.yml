@@ -1,5 +1,5 @@
 # promtool unit tests for alerts.yml (SF-033): a scripted brute-force run fires the alerts; normal traffic doesn't.
-rule_files: [alerts.yml]
+rule_files: [alerts.yml, rules.yml]
 evaluation_interval: 1m
 tests:
   - interval: 1m
@@ -89,3 +89,628 @@ tests:
             exp_annotations:
               summary: "A scrape target exceeded its sample or target limit and is being dropped"
               runbook: docs/observability/adding-a-metric.md
+
+  # --- OB-14: one firing case per new alert (the input series are the minimum that makes the expression true) ---
+  - interval: 1m
+    input_series:
+      - series: 'coresync_http_requests_in_flight{service="api"}'
+        values: "9x30"
+      - series: 'coresync_gunicorn_workers{service="api"}'
+        values: "10x30"
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: ApiSaturation
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/api-health.md, summary: API workers are more than 80% busy for 10 minutes}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_gunicorn_worker_aborts_total{service="api"}'
+        values: "0 0 0 1 1 1 1 1 1 1x20"
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: GunicornWorkerTimeouts
+        exp_alerts:
+          - exp_labels: {service: api, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/api-health.md, summary: 'api: a gunicorn worker was killed after a timeout'}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_rate_limiter_fail_open_total{op="check"}'
+        values: "0+1x30"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: RateLimiterFailOpen
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {runbook: docs/runbooks/redis.md, summary: 'Rate limiters are failing open (Redis unreachable): limits are not enforced'}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_http_exceptions_total{service="api",exception="KeyError"}'
+        values: "0+2x30"
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: UnhandledExceptions
+        exp_alerts:
+          - exp_labels: {exception: KeyError, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/api-health.md, summary: More than 10 unhandled KeyError exceptions in 10 minutes}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_security_events_total{event="refresh_token_reused"}'
+        values: "0+1x40"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: RefreshTokenReuse
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/security-incident.md, summary: A refresh token was reused}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_security_events_total{event="refresh_token_reused"}'
+        values: "0+1x40"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: RefreshTokenReuseBurst
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {runbook: docs/runbooks/security-incident.md, summary: More than 5 refresh-token reuses in 15 minutes}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_sse_delivery_latency_seconds_bucket{le="1"}'
+        values: "0x40"
+      - series: 'coresync_sse_delivery_latency_seconds_bucket{le="2.5"}'
+        values: "0+10x40"
+      - series: 'coresync_sse_delivery_latency_seconds_bucket{le="+Inf"}'
+        values: "0+10x40"
+    alert_rule_test:
+      - eval_time: 25m
+        alertname: SseDeliveryLatencyHigh
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/api-health.md, summary: p95 SSE delivery latency above 1 s for 10 minutes}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_sse_connections_total{outcome="rejected"}'
+        values: "0+1x30"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: SseConnectionsRejected
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/api-health.md, summary: The events service is rejecting SSE connections (per-user or global limit)}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_jobs_queue_depth{queue="email",state="ready"}'
+        values: "600x30"
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: JobQueueBacklog
+        exp_alerts:
+          - exp_labels: {queue: email, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/job-backlog.md, summary: Queue email has more than 500 ready jobs for 10 minutes}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_jobs_queue_depth{queue="default",state="dead"}'
+        values: "0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1"
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: JobDeadLetters
+        exp_alerts:
+          - exp_labels: {queue: default, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/job-backlog.md, summary: Queue default got new dead-lettered jobs}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_job_last_success_timestamp_seconds{exported_job="send_due_reminders"}'
+        values: "0x30"
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: JobOverdue
+        exp_alerts:
+          - exp_labels: {exported_job: send_due_reminders, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/job-backlog.md, summary: Periodic job send_due_reminders has not succeeded for three runs}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_worker_heartbeat_timestamp_seconds'
+        values: "0x30"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: WorkerHeartbeatMissing
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {runbook: docs/runbooks/job-backlog.md, summary: 'No worker heartbeat for 15 minutes: jobs are not being processed'}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_scheduler_last_tick_timestamp_seconds'
+        values: "0x30"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: SchedulerStopped
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {runbook: docs/runbooks/job-backlog.md, summary: 'The scheduler has not ticked for 3 minutes: periodic jobs are not enqueued'}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_scheduler_enqueue_failures_total'
+        values: "0+1x30"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: SchedulerEnqueueFailures
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/job-backlog.md, summary: The scheduler could not enqueue periodic ticks}
+  - interval: 1m
+    input_series:
+      - series: 'mongodb_up{job="mongo",instance="mongodb-exporter:9216"}'
+        values: "0x30"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: MongoDown
+        exp_alerts:
+          - exp_labels: {instance: 'mongodb-exporter:9216', job: mongo, severity: critical}
+            exp_annotations: {runbook: docs/runbooks/mongo.md, summary: MongoDB is not answering the exporter}
+  - interval: 1m
+    input_series:
+      - series: 'mongodb_mongod_replset_member_replication_lag{name="b"}'
+        values: "20x30"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: MongoReplicationLag
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/mongo.md, summary: A MongoDB secondary lags the primary by more than 10 seconds}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_mongo_slow_commands_total{collection="users"}'
+        values: "0+120x40"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: MongoSlowCommandsHigh
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/index-failure.md, summary: More than 1 MongoDB command per second takes over 100 ms}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_mongo_pool_checkout_wait_seconds_bucket{le="0.1"}'
+        values: "0x40"
+      - series: 'coresync_mongo_pool_checkout_wait_seconds_bucket{le="0.25"}'
+        values: "0+10x40"
+      - series: 'coresync_mongo_pool_checkout_wait_seconds_bucket{le="+Inf"}'
+        values: "0+10x40"
+    alert_rule_test:
+      - eval_time: 25m
+        alertname: MongoPoolWaitHigh
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/mongo.md, summary: p95 wait for a MongoDB pool connection above 100 ms}
+  - interval: 1m
+    input_series:
+      - series: 'redis_up{job="redis",instance="redis-exporter:9121"}'
+        values: "0x30"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: RedisDown
+        exp_alerts:
+          - exp_labels: {instance: 'redis-exporter:9121', job: redis, severity: critical}
+            exp_annotations: {runbook: docs/runbooks/redis.md, summary: Redis is not answering the exporter}
+  - interval: 1m
+    input_series:
+      - series: 'redis_memory_used_bytes'
+        values: "90x30"
+      - series: 'redis_memory_max_bytes'
+        values: "100x30"
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: RedisMemoryHigh
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/redis.md, summary: Redis uses more than 80% of maxmemory}
+  - interval: 1m
+    input_series:
+      - series: 'redis_evicted_keys_total'
+        values: "0+1x30"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: RedisEvictions
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/redis.md, summary: Redis evicted keys (queues or sessions may lose data)}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_redis_errors_total{component="broker"}'
+        values: "0+3x30"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: RedisClientErrors
+        exp_alerts:
+          - exp_labels: {component: broker, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/redis.md, summary: The app saw more than 5 Redis errors in 5 minutes (broker)}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_email_bounces_total{kind="hard"}'
+        values: "0+1x80"
+      - series: 'coresync_email_total{category="security",outcome="sent"}'
+        values: "0+10x80"
+    alert_rule_test:
+      - eval_time: 70m
+        alertname: EmailHardBounceRatio
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {runbook: docs/runbooks/mass-bounce.md, summary: More than 5% of the emails sent in the last hour hard-bounced}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_email_outbox_oldest_age_seconds'
+        values: "2000x30"
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: EmailOutboxStuck
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/job-backlog.md, summary: The oldest unsent email is older than 30 minutes}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_inbound_mail_last_poll_timestamp_seconds{mailbox="bounce"}'
+        values: "0x60"
+    alert_rule_test:
+      - eval_time: 40m
+        alertname: InboundMailStale
+        exp_alerts:
+          - exp_labels: {mailbox: bounce, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/mass-bounce.md, summary: The bounce mailbox was not read for 30 minutes}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_webhook_deliveries_total{outcome="timeout"}'
+        values: "0+1x60"
+      - series: 'coresync_webhook_deliveries_total{outcome="ok"}'
+        values: "0x60"
+    alert_rule_test:
+      - eval_time: 40m
+        alertname: WebhookFailureRatio
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/job-backlog.md, summary: More than half of the outgoing webhook deliveries failed in 30 minutes}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_push_total{outcome="failed"}'
+        values: "0+1x60"
+      - series: 'coresync_push_total{outcome="sent"}'
+        values: "0x60"
+    alert_rule_test:
+      - eval_time: 40m
+        alertname: PushFailureRatio
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/job-backlog.md, summary: More than 30% of the push notifications failed in 30 minutes}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_storage_operations_total{op="put",outcome="error",backend="s3"}'
+        values: "0+1x30"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: StorageErrors
+        exp_alerts:
+          - exp_labels: {backend: s3, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/job-backlog.md, summary: Object storage (s3) failed more than 5 operations in 10 minutes}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_ai_requests_total{use_case="goal_sharpening",provider="anthropic",outcome="fallback"}'
+        values: "0+1x80"
+      - series: 'coresync_ai_requests_total{use_case="goal_sharpening",provider="anthropic",outcome="ok"}'
+        values: "0x80"
+    alert_rule_test:
+      - eval_time: 70m
+        alertname: AiFallbackRatioHigh
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/ai-cost.md, summary: 'More than half of the AI coach requests fell back, timed out or returned invalid output'}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_ai_provider_duration_seconds_bucket{le="5",provider="anthropic"}'
+        values: "0x40"
+      - series: 'coresync_ai_provider_duration_seconds_bucket{le="10",provider="anthropic"}'
+        values: "0+10x40"
+      - series: 'coresync_ai_provider_duration_seconds_bucket{le="+Inf",provider="anthropic"}'
+        values: "0+10x40"
+    alert_rule_test:
+      - eval_time: 25m
+        alertname: AiProviderSlow
+        exp_alerts:
+          - exp_labels: {provider: anthropic, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/ai-cost.md, summary: p95 latency of AI provider anthropic above 8 s}
+  - interval: 1m
+    input_series:
+      - series: 'probe_success{job="blackbox",target="api_ready",instance="api:8000"}'
+        values: "0x30"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: ProbeFailing
+        exp_alerts:
+          - exp_labels: {instance: 'api:8000', job: blackbox, severity: critical, target: api_ready}
+            exp_annotations: {runbook: docs/runbooks/edge-host.md, summary: Probe api_ready has been failing for 5 minutes}
+  - interval: 1m
+    input_series:
+      - series: 'probe_ssl_earliest_cert_expiry{target="tls_cert"}'
+        values: "432000x80"
+    alert_rule_test:
+      - eval_time: 70m
+        alertname: TlsCertExpiringSoon
+        exp_alerts:
+          - exp_labels: {severity: warning, target: tls_cert}
+            exp_annotations: {runbook: docs/runbooks/tls-cert.md, summary: The TLS certificate of tls_cert expires in less than 14 days}
+  - interval: 1m
+    input_series:
+      - series: 'node_filesystem_avail_bytes{device="sda1",fstype="ext4",mountpoint="/"}'
+        values: "1000000000-2000000x420"
+    alert_rule_test:
+      - eval_time: 400m
+        alertname: DiskFillingUp
+        exp_alerts:
+          - exp_labels: {device: sda1, fstype: ext4, mountpoint: /, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/edge-host.md, summary: / will be full within 4 days at the current growth}
+  - interval: 1m
+    input_series:
+      - series: 'node_filesystem_files_free{device="sda1",fstype="ext4",mountpoint="/"}'
+        values: "5x30"
+      - series: 'node_filesystem_files{device="sda1",fstype="ext4",mountpoint="/"}'
+        values: "100x30"
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: InodesLow
+        exp_alerts:
+          - exp_labels: {device: sda1, fstype: ext4, mountpoint: /, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/edge-host.md, summary: / has less than 10% free inodes}
+  - interval: 1m
+    input_series:
+      - series: 'container_start_time_seconds{name="api"}'
+        values: "1 2 3 4 5 5 5 5 5 5"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: ContainerRestarting
+        exp_alerts:
+          - exp_labels: {name: api, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/edge-host.md, summary: Container api restarted 3 times in 30 minutes}
+  - interval: 1m
+    input_series:
+      - series: 'container_oom_events_total{name="worker"}'
+        values: "0 0 0 1 1 1 1 1 1 1"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: ContainerOomKilled
+        exp_alerts:
+          - exp_labels: {name: worker, severity: critical}
+            exp_annotations: {runbook: docs/runbooks/edge-host.md, summary: Container worker was killed for running out of memory}
+  - interval: 1m
+    input_series:
+      - series: 'node_memory_MemAvailable_bytes'
+        values: "5x30"
+      - series: 'node_memory_MemTotal_bytes'
+        values: "100x30"
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: HostMemoryHigh
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/edge-host.md, summary: The host uses more than 90% of its memory}
+  - interval: 1m
+    input_series:
+      - series: 'node_timex_offset_seconds'
+        values: "1x30"
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: ClockSkew
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/edge-host.md, summary: The host clock is off by more than 0.5 s or not synchronised}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_privacy_requests_total{kind="erasure",outcome="failed"}'
+        values: "0 0 0 1 1 1 1 1 1 1 1 1"
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: PrivacyRequestFailed
+        exp_alerts:
+          - exp_labels: {kind: erasure, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/privacy-requests.md, summary: 'A data erasure request failed: handle it by hand within the 30-day deadline'}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_support_tickets_oldest_open_age_seconds{type="bug"}'
+        values: "300000x100"
+    alert_rule_test:
+      - eval_time: 90m
+        alertname: SupportTicketUnanswered
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/support-tickets.md, summary: A support ticket has waited more than 3 days}
+  - interval: 1m
+    input_series:
+      - series: 'coresync_moderation_reports_open'
+        values: "25x100"
+      - series: 'coresync_moderation_oldest_open_age_seconds'
+        values: "3600x100"
+    alert_rule_test:
+      - eval_time: 90m
+        alertname: ModerationBacklog
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/moderation.md, summary: Abuse reports are waiting for moderation (oldest above 2 days or more than 20 open)}
+  - interval: 1m
+    input_series:
+      - series: 'up{job="business",instance="metrics-exporter:9192"}'
+        values: "0x30"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: ExporterDown
+        exp_alerts:
+          - exp_labels: {instance: 'metrics-exporter:9192', job: business, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/mongo.md, summary: The business exporter is down or its queries keep failing}
+  - interval: 1m
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: Watchdog
+        exp_alerts:
+          - exp_labels: {severity: none}
+            exp_annotations: {runbook: docs/observability/alerts.md, summary: Alerting pipeline heartbeat (always firing)}
+  - interval: 1m
+    input_series:
+      - series: 'up{job="alertmanager",instance="alertmanager:9093"}'
+        values: "0x30"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: AlertmanagerDown
+        exp_alerts:
+          - exp_labels: {instance: 'alertmanager:9093', job: alertmanager, severity: critical}
+            exp_annotations: {runbook: docs/observability/alerts.md, summary: 'Alertmanager is not scraped: alerts will not reach the mailbox'}
+  - interval: 1m
+    input_series:
+      - series: 'alertmanager_notifications_failed_total{integration="email"}'
+        values: "0+1x30"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: AlertmanagerNotificationsFailing
+        exp_alerts:
+          - exp_labels: {integration: email, severity: warning}
+            exp_annotations: {runbook: docs/observability/alerts.md, summary: 'Alertmanager failed to send email notifications: alerts fire but never arrive'}
+  - interval: 1m
+    input_series:
+      - series: 'prometheus_rule_evaluation_failures_total'
+        values: "0+1x30"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: PrometheusRuleFailures
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/observability/alerts.md, summary: Prometheus failed to evaluate alert or recording rules}
+  - interval: 1m
+    input_series:
+      - series: 'prometheus_notifications_dropped_total'
+        values: "0+1x30"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: PrometheusNotificationsDropped
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/observability/alerts.md, summary: Prometheus dropped notifications to Alertmanager}
+  - interval: 1m
+    input_series:
+      - series: 'up{job="worker",instance="worker:9191"}'
+        values: "1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: ScrapeFailing
+        exp_alerts:
+          - exp_labels: {instance: 'worker:9191', job: worker, severity: warning}
+            exp_annotations: {runbook: docs/observability/alerts.md, summary: 'worker (worker:9191) fails more than 10% of its scrapes'}
+  - interval: 1m
+    input_series:
+      - series: 'prometheus_tsdb_storage_blocks_bytes'
+        values: "9500000000x40"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: PrometheusDiskLow
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/observability/alerts.md, summary: 'The Prometheus TSDB is above 90% of its 8 GB size limit: oldest data is about to be dropped'}
+  - interval: 1m
+    input_series:
+      - series: 'coresync:http_errors:ratio_rate1h{service="api"}'
+        values: "0.2x30"
+      - series: 'coresync:http_errors:ratio_rate5m{service="api"}'
+        values: "0.2x30"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: AvailabilityFastBurn
+        exp_alerts:
+          - exp_labels: {service: api, severity: critical}
+            exp_annotations: {runbook: docs/observability/alerts.md, summary: The API burns its 30-day error budget 14x too fast (5xx ratio above 7.2%)}
+  - interval: 1m
+    input_series:
+      - series: 'coresync:http_errors:ratio_rate6h{service="api"}'
+        values: "0.04x30"
+      - series: 'coresync:http_errors:ratio_rate30m{service="api"}'
+        values: "0.04x30"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: AvailabilitySlowBurn
+        exp_alerts:
+          - exp_labels: {service: api, severity: warning}
+            exp_annotations: {runbook: docs/observability/alerts.md, summary: The API burns its 30-day error budget 6x too fast (5xx ratio above 3%)}
+  - interval: 1m
+    input_series:
+      - series: 'coresync:http_request_duration_seconds:p95_5m{service="api"}'
+        values: "0.5x40"
+    alert_rule_test:
+      - eval_time: 25m
+        alertname: LatencySloBreach
+        exp_alerts:
+          - exp_labels: {service: api, severity: warning}
+            exp_annotations: {runbook: docs/observability/alerts.md, summary: API p95 latency above 300 ms for 15 minutes}
+  # healthy system: none of these fire
+  - interval: 1m
+    input_series:
+      - series: 'coresync_http_requests_in_flight{service="api"}'
+        values: "1x120"
+      - series: 'coresync_gunicorn_workers{service="api"}'
+        values: "10x120"
+      - series: 'coresync_rate_limiter_fail_open_total{op="check"}'
+        values: "0x120"
+      - series: 'coresync_jobs_queue_depth{queue="email",state="ready"}'
+        values: "3x120"
+      - series: 'coresync_job_last_success_timestamp_seconds{exported_job="send_due_reminders"}'
+        values: "0+60x120"
+      - series: 'coresync_worker_heartbeat_timestamp_seconds'
+        values: "0+60x120"
+      - series: 'coresync_scheduler_last_tick_timestamp_seconds'
+        values: "0+60x120"
+      - series: 'mongodb_up'
+        values: "1x120"
+      - series: 'redis_up'
+        values: "1x120"
+      - series: 'redis_memory_used_bytes'
+        values: "10x120"
+      - series: 'redis_memory_max_bytes'
+        values: "100x120"
+      - series: 'coresync_email_bounces_total{kind="hard"}'
+        values: "0x120"
+      - series: 'coresync_email_total{category="security",outcome="sent"}'
+        values: "0+10x120"
+      - series: 'probe_success{target="api_ready"}'
+        values: "1x120"
+      - series: 'coresync_backup_last_success_timestamp_seconds'
+        values: "0+60x120"
+      - series: 'coresync_kpi_as_of_timestamp_seconds'
+        values: "0+60x120"
+      - series: 'coresync:http_errors:ratio_rate1h{service="api"}'
+        values: "0.001x120"
+      - series: 'coresync:http_errors:ratio_rate5m{service="api"}'
+        values: "0.001x120"
+      - series: 'coresync:http_request_duration_seconds:p95_5m{service="api"}'
+        values: "0.05x120"
+      - series: 'container_oom_events_total{name="api"}'
+        values: "0x120"
+    alert_rule_test:
+      - {eval_time: 100m, alertname: ApiSaturation, exp_alerts: []}
+      - {eval_time: 100m, alertname: RateLimiterFailOpen, exp_alerts: []}
+      - {eval_time: 100m, alertname: JobQueueBacklog, exp_alerts: []}
+      - {eval_time: 100m, alertname: JobOverdue, exp_alerts: []}
+      - {eval_time: 100m, alertname: WorkerHeartbeatMissing, exp_alerts: []}
+      - {eval_time: 100m, alertname: SchedulerStopped, exp_alerts: []}
+      - {eval_time: 100m, alertname: MongoDown, exp_alerts: []}
+      - {eval_time: 100m, alertname: RedisDown, exp_alerts: []}
+      - {eval_time: 100m, alertname: RedisMemoryHigh, exp_alerts: []}
+      - {eval_time: 100m, alertname: EmailHardBounceRatio, exp_alerts: []}
+      - {eval_time: 100m, alertname: ProbeFailing, exp_alerts: []}
+      - {eval_time: 100m, alertname: BackupStale, exp_alerts: []}
+      - {eval_time: 100m, alertname: KpiStale, exp_alerts: []}
+      - {eval_time: 100m, alertname: AvailabilityFastBurn, exp_alerts: []}
+      - {eval_time: 100m, alertname: LatencySloBreach, exp_alerts: []}
+      - {eval_time: 100m, alertname: ContainerOomKilled, exp_alerts: []}
+  # recording rules (rules.yml)
+  - interval: 30s
+    input_series:
+      - series: 'coresync_http_request_total{service="api",status="500"}'
+        values: "0+1x40"
+      - series: 'coresync_http_request_total{service="api",status="200"}'
+        values: "0+19x40"
+    promql_expr_test:
+      - expr: coresync:http_errors:ratio_rate5m
+        eval_time: 15m
+        exp_samples:
+          - {labels: 'coresync:http_errors:ratio_rate5m{service="api"}', value: 0.05}
