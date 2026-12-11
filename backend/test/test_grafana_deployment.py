@@ -196,8 +196,11 @@ def test_prod_grafana_has_no_port_no_secret_in_env_and_runs_the_guard(prod):
     assert "/api/health" in " ".join(grafana["healthcheck"]["test"])
     for name in ("prometheus", "alertmanager"):
         assert _untag(prod["services"][name]["ports"]) == [], name
-    published = [n for n, s in prod["services"].items() if s.get("ports") and _untag(s["ports"]) != []]
-    assert published == [], published          # only the proxy (base file) publishes a port
+    published = {n: _untag(s["ports"]) for n, s in prod["services"].items() if s.get("ports") and _untag(s["ports"]) != []}
+    # Only the proxy publishes to the network (443 from the base file, 80 here for ACME + redirect); the analytics
+    # UIs (Umami, Metabase) are reachable through an SSH tunnel only: bound to the host's loopback.
+    exposed = {n: p for n, p in published.items() if n != "proxy" and not all(str(x).startswith("127.0.0.1:") for x in p)}
+    assert exposed == {}, exposed
 
 
 def test_prod_ini_locks_grafana_down(ini):
