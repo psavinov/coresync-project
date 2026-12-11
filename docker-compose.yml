@@ -29,7 +29,7 @@ x-api-env: &api-env
   # Mailpit by default; APP_SMTP_HOST=postfix APP_SMTP_PORT=25 sends through our own signing server (I-11.14).
   SMTP_HOST: ${APP_SMTP_HOST:-mailpit}
   SMTP_PORT: ${APP_SMTP_PORT:-1025}
-  SMTP_SECURITY: none
+  SMTP_SECURITY: ${APP_SMTP_SECURITY:-none}
   CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:8080}
   GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
   DEFAULT_TIMEZONE: ${DEFAULT_TIMEZONE:-Europe/Madrid}

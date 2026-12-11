@@ -1,8 +1,16 @@
 # Production hardening override (SF-029, SF-033). Use together with the base file:
 #   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
-# (add `--profile proxy` / `--profile web` as the deployment needs). Needs real MONGO_ROOT_PASSWORD, MONGO_APP_PASSWORD,
-# REDIS_PASSWORD and SECRET_KEY (the API refuses the committed local values outside dev mode, SF-024); see
-# docs/deployment-options.md and docs/runbooks/deploy-rollback.md.
+# (add `--profile proxy --profile web` for the single-host edge, `--profile postfix` for our own mail server,
+# `--profile monitoring`, `--profile analytics` as the deployment needs). Needs real MONGO_ROOT_PASSWORD,
+# MONGO_APP_PASSWORD, REDIS_PASSWORD and SECRET_KEY (the API refuses the committed local values outside dev mode,
+# SF-024) and the app env file below; see docs/runbooks/production-host.md, docs/deployment-options.md (§0.2, option E)
+# and docs/runbooks/deploy-rollback.md.
+#
+# Settings read from the shell or the project `.env` (Compose interpolation):
+#   APP_HOST (coresync.me), API_HOST (api.coresync.me)  host names: proxy vhosts, SPA build, CORS and email links
+#   PROXY_PORT / PROXY_HTTP_PORT                         host ports of the proxy (443 / 80 in production)
+#   APP_SMTP_HOST/PORT/SECURITY (postfix/25/none)        how the app sends mail (a relay: e.g. host:587 + starttls)
+#   APP_ENV_FILE (./secrets/app.env)                     every other app setting, see below
 #
 #   * DEV_MODE off; no service publishes a host port except the proxy (other tiers put their own edge in front of api/events)
 #   * mongo and redis sit on an `internal` network: reachable from the app services only, no route out
@@ -30,6 +38,26 @@ x-prod-env: &prod-env
   DEV_MODE: "false"
   # Outside dev mode /metrics needs a bearer token (config validation); the scraper sends the same value.
   METRICS_TOKEN: ${METRICS_TOKEN:?set METRICS_TOKEN (>= 16 characters, e.g. openssl rand -hex 24)}
+  # Behind the proxy: client IPs from X-Forwarded-For (per-IP rate limits, audit logs). Without it every request
+  # would come from the proxy's address and all users would share one rate-limit bucket.
+  TRUST_PROXY: "true"
+  CORS_ORIGINS: ${CORS_ORIGINS:-https://${APP_HOST:-coresync.me}}
+  APP_BASE_URL: ${APP_BASE_URL:-https://${APP_HOST:-coresync.me}}
+  API_BASE_URL: ${API_BASE_URL:-https://${API_HOST:-api.coresync.me}}
+  # Our Postfix on the compose network by default (`--profile postfix`); Mailpit doesn't run in production.
+  SMTP_HOST: ${APP_SMTP_HOST:-postfix}
+  SMTP_PORT: ${APP_SMTP_PORT:-25}
+  SMTP_SECURITY: ${APP_SMTP_SECURITY:-none}
+  ERROR_ALERT_EMAIL: ${ERROR_ALERT_EMAIL:-}   # empty = no new-error emails (the local default is a .local address)
+
+# Every other app setting (P1 of docs/deployment-options.md §0.2) comes from one env file, never committed (mode 0600):
+# MFA_/CHAT_/WEBHOOK_ENCRYPTION_KEY, COOKIE_DOMAIN, WEBAUTHN_RP_ID/ORIGINS, EMAIL_FROM, SMTP_USERNAME/PASSWORD,
+# BOUNCE_IMAP_*, SUPPORT_IMAP_*, SUPPORT_AUTHSERV_ID, STORAGE_*, ADMIN_IP_ALLOWLIST, APP_VERSION, … Template with every
+# variable: backend/.env.example. Variables already set in `environment` (the base file and x-prod-env above) win over
+# this file: set those through Compose interpolation instead. Empty values are ignored by the app.
+x-app-env-file: &app-env-file
+  - path: ${APP_ENV_FILE:-./secrets/app.env}
+    required: true
 
 services:
   # Data stores: no published ports, internal network only. The entrypoints chown their volume and drop to the
@@ -43,13 +71,27 @@ services:
       MONGO_METRICS_PASSWORD: ""        # OB-12: a fresh volume never gets the exporter user with the local password
     mem_limit: 2g
     pids_limit: 512
+    restart: unless-stopped
+  # Redis is the Dramatiq broker: queued jobs must survive a crash (AOF, fsync every second), and when full it must
+  # refuse writes rather than evict queued jobs or be OOM-killed (maxmemory below the container limit, noeviction;
+  # RedisMemoryHigh warns at 80 %, docs/runbooks/redis.md). REDIS_MAXMEMORY stays ~20 % under mem_limit.
+  # Started through the image's docker-entrypoint.sh with `redis-server` first, so it chowns /data and drops to the
+  # redis user: root without DAC_OVERRIDE (capabilities dropped) can't write the redis-owned data directory.
   redis:
     <<: *hardened
     cap_add: [CHOWN, SETUID, SETGID]
     ports: !reset []
     networks: [data]
+    command: !override
+      - sh
+      - -c
+      - >-
+        exec docker-entrypoint.sh redis-server --requirepass "$$REDISCLI_AUTH"
+        --appendonly yes --appendfsync everysec
+        --maxmemory ${REDIS_MAXMEMORY:-400mb} --maxmemory-policy noeviction
     mem_limit: 512m
     pids_limit: 128
+    restart: unless-stopped
 
   # Dev-only helpers stay out of a production stack.
   mailpit:
@@ -58,37 +100,54 @@ services:
   migrate:
     <<: *app
     environment: *prod-env
+    env_file: *app-env-file
     mem_limit: 512m
   api:
     <<: *app
     environment: *prod-env
+    env_file: *app-env-file
     ports: !reset []
     mem_limit: 1g
     cpus: 2
+    restart: unless-stopped
   events:
     <<: *app
     environment: *prod-env
+    env_file: *app-env-file
     ports: !reset []
     mem_limit: 512m
     cpus: 1
+    restart: unless-stopped
   # The worker image carries torch and the embeddings model (~1.5 GB); it needs more room.
   worker:
     <<: *app
     environment: *prod-env
+    env_file: *app-env-file
     mem_limit: 3g
     cpus: 2
+    restart: unless-stopped
   scheduler:
     <<: *app
     environment: *prod-env
+    env_file: *app-env-file
     mem_limit: 256m
     cpus: 0.5
+    restart: unless-stopped
 
+  # The SPA is built for the production API host (P3): Vite inlines these at build time, and the CSP's connect-src
+  # is derived from them. The base file's localhost values are for the local stack only.
   web:
     <<: *app
+    build:
+      args:
+        REACT_APP_CORESYNC_SERVER: https://${API_HOST:-api.coresync.me}
+        REACT_APP_EVENTS_SERVER: https://${API_HOST:-api.coresync.me}
+        VITE_RELEASE: ${VITE_RELEASE:-${IMAGE_TAG:-latest}}
     networks: [default]
     ports: !reset []
     mem_limit: 128m
     cpus: 0.5
+    restart: unless-stopped
   # OB-12 business exporter (`--profile monitoring`): read-only Mongo user whose password is a secret file
   # (MONGO_METRICS_PASSWORD_SECRET, default secrets/mongo_metrics_password). Compose mounts it with its host mode and
   # the containers have no capabilities, so: `mkdir -m 700 secrets; openssl rand -hex 24 > …; chmod 644 …` (the
@@ -114,17 +173,83 @@ services:
     secrets: [mongo_metrics_password]
     mem_limit: 128m
     cpus: 0.25
+    restart: unless-stopped
 
-  # The only service that publishes a port (HTTPS on PROXY_PORT). With GRAFANA_HOST set it also serves Grafana on
-  # that host name (OB-19, proxy/20-grafana-vhost.sh; certificate /certs/$GRAFANA_HOST.crt|.key).
+  # The only service that publishes ports: HTTPS on PROXY_PORT (443 in production) and HTTP on PROXY_HTTP_PORT (80:
+  # ACME challenges and the redirect to https). proxy/18-app-vhosts.sh serves APP_HOST -> web (the SPA) and
+  # API_HOST -> api / events with the certificate /certs/$TLS_CERT_NAME.crt|.key, which the certbot service below
+  # issues and renews (P2). With GRAFANA_HOST set it also serves Grafana on that host name (OB-19,
+  # proxy/20-grafana-vhost.sh; certificate /certs/$GRAFANA_HOST.crt|.key, or put it in CERTBOT_EXTRA_DOMAINS).
+  # A load balancer in front: TCP passthrough keeps SSE intact, but nginx then sees the LB's address as the client
+  # (use the PROXY protocol or end TLS at the LB and set its X-Forwarded-For).
   proxy:
     <<: *app
     networks: [default]
     environment:
+      APP_HOST: ${APP_HOST:-coresync.me}
+      API_HOST: ${API_HOST:-api.coresync.me}
+      TLS_CERT_NAME: ${TLS_CERT_NAME:-site}
+      PROXY_RELOAD_HOURS: ${PROXY_RELOAD_HOURS:-12}    # picks up renewed certificates
       GRAFANA_HOST: ${GRAFANA_HOST:-}
       GRAFANA_ALLOW_CIDRS: ${GRAFANA_ALLOW_CIDRS:-}     # optional: VPN/tunnel sources only (OI-003 option b)
+    ports: ["${PROXY_HTTP_PORT:-8080}:8080"]
+    volumes: ["acme-webroot:/var/www/acme:ro"]
     mem_limit: 128m
     cpus: 0.5
+    restart: unless-stopped
+
+  # Let's Encrypt (`--profile proxy`, P2): HTTP-01 through the proxy's webroot. First certificate:
+  #   docker compose -f docker-compose.yml -f docker-compose.prod.yml run --rm certbot issue   (CERTBOT_STAGING=1 to try)
+  #   docker compose -f docker-compose.yml -f docker-compose.prod.yml exec proxy nginx -s reload
+  # Afterwards the service renews twice a day and copies the result to the proxy's /certs (proxy/certbot.sh).
+  certbot:
+    <<: *hardened
+    image: certbot/certbot:v5.2.2@sha256:5255405f241cd64b121f36ef0172711420816bbbd9c029674de53e5ed953182d
+    profiles: [proxy]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]   # writes into the proxy's /certs and hands the files to its user 101
+    entrypoint: ["/bin/sh", "/usr/local/bin/coresync-certbot"]
+    command: ["renew-loop"]
+    environment:
+      APP_HOST: ${APP_HOST:-coresync.me}
+      API_HOST: ${API_HOST:-api.coresync.me}
+      CERTBOT_EXTRA_DOMAINS: ${CERTBOT_EXTRA_DOMAINS:-}
+      CERTBOT_EMAIL: ${CERTBOT_EMAIL:-}
+      CERTBOT_STAGING: ${CERTBOT_STAGING:-0}
+      TLS_CERT_NAME: ${TLS_CERT_NAME:-site}
+    volumes:
+      - ./proxy/certbot.sh:/usr/local/bin/coresync-certbot:ro
+      - letsencrypt:/etc/letsencrypt
+      - acme-webroot:/var/www/acme
+      - proxy-certs:/certs
+    networks: [default]
+    pids_limit: 64
+    mem_limit: 256m
+    cpus: 0.25
+    restart: unless-stopped
+
+  # Our own outgoing mail server (`--profile postfix`, I-11.14, P4): direct delivery, opportunistic TLS, relaying and
+  # DKIM signing only for this compose network (SF-028), port 25 not published (outbound only; the host must be
+  # allowed to send on 25 and its PTR must equal MAIL_HOSTNAME). The DKIM key lives in the dkim-keys volume: put the
+  # real one there as <DKIM_SELECTOR>.private, or let the first start generate it and publish keys/<selector>.txt
+  # as <selector>._domainkey.<MAIL_DOMAIN> TXT. A relay instead: leave this profile off and set APP_SMTP_*.
+  postfix:
+    <<: *hardened
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID, NET_BIND_SERVICE, KILL]
+    depends_on: !reset []
+    ports: !reset []
+    environment:
+      MAIL_DOMAIN: ${MAIL_DOMAIN:-coresync.me}
+      MAIL_HOSTNAME: ${MAIL_HOSTNAME:-}              # empty = mail.$MAIL_DOMAIN
+      DKIM_SELECTOR: ${DKIM_SELECTOR:-mail}
+      RELAYHOST: ${MAIL_RELAYHOST:-}                 # empty = deliver directly
+      SMTP_TLS_LEVEL: ${MAIL_SMTP_TLS_LEVEL:-may}
+      MAIL_MYNETWORKS: ${MAIL_MYNETWORKS:-subnet}     # several hosts: the app machines' private CIDRs instead
+      MAIL_TRUST_GATEWAY: "0"
+    networks: [default]
+    pids_limit: 256
+    mem_limit: 128m
+    cpus: 0.5
+    restart: unless-stopped
 
   # --- Monitoring (`--profile monitoring`, OB-19) -------------------------------------------------------------------
   # Same hardening as the app: no published port, read-only root filesystem, no capabilities, limits, log rotation,
@@ -162,6 +287,7 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
+    restart: unless-stopped
   alertmanager:
     <<: *hardened
     read_only: true
@@ -180,28 +306,34 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
+    restart: unless-stopped
   mongodb-exporter:                       # read-only, no capabilities, no-new-privileges and memory limit come from the base file
     logging: *log-rotation
     networks: [default, data]
     pids_limit: 64
     cpus: 0.25
+    restart: unless-stopped
   redis-exporter:
     logging: *log-rotation
     networks: [default, data]
     pids_limit: 64
     cpus: 0.25
+    restart: unless-stopped
   blackbox:
     logging: *log-rotation
     pids_limit: 64
     cpus: 0.25
+    restart: unless-stopped
   node-exporter:
     logging: *log-rotation
     pids_limit: 64
     cpus: 0.25
+    restart: unless-stopped
   cadvisor:                             # needs no-new-privileges but keeps its default capabilities (OI-004)
     logging: *log-rotation
     pids_limit: 128
     cpus: 0.5
+    restart: unless-stopped
 
   # Grafana: production config in monitoring/grafana/grafana.prod.ini, secrets as files only (nothing in the
   # environment, `docker inspect` shows none), start-up guard monitoring/grafana/check-prod.sh. Reached only through the
@@ -240,13 +372,59 @@ services:
       timeout: 5s
       retries: 3
       start_period: 30s
+    restart: unless-stopped
+
+  # --- Analytics tools (`--profile analytics`, I-14.16, P6) ---------------------------------------------------------
+  # Staff-only: published on the host's loopback only, reached through an SSH tunnel
+  # (ssh -L 3002:127.0.0.1:3002 -L 3003:127.0.0.1:3003 <host>). Umami's database sits on the internal network. Both
+  # refuse to start with the committed local secrets: set UMAMI_DB_PASSWORD, UMAMI_APP_SECRET, MONGO_ANALYTICS_PASSWORD
+  # and METABASE_SESSION_SECRET (e.g. openssl rand -hex 24).
+  umami-db:
+    <<: *hardened
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE, FOWNER]
+    networks: [analytics]
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 0.5
+    restart: unless-stopped
+  umami:
+    <<: *hardened
+    entrypoint: ["/bin/sh", "-c", 'case "$$DATABASE_URL $$APP_SECRET" in *local-umami-*) echo "umami: set UMAMI_DB_PASSWORD and UMAMI_APP_SECRET" >&2; exit 1;; esac; exec docker-entrypoint.sh "$$@"', "umami"]
+    command: ["sh", "scripts/start-docker.sh"]
+    ports: !override ["127.0.0.1:${UMAMI_PORT:-3002}:3000"]
+    networks: [default, analytics]
+    pids_limit: 256
+    mem_limit: 512m
+    cpus: 0.5
+    restart: unless-stopped
+  metabase-mongo-user:
+    <<: *hardened
+    entrypoint: ["/bin/sh", "-c", 'case "$$MONGO_ANALYTICS_PASSWORD" in ""|local-*) echo "metabase-mongo-user: set MONGO_ANALYTICS_PASSWORD" >&2; exit 1;; esac; exec "$$@"', "metabase-mongo-user"]
+    networks: [data]
+    mem_limit: 256m
+  metabase:
+    <<: *hardened
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE, FOWNER]
+    entrypoint: ["/bin/sh", "-c", 'if [ "$${#MB_SESSION_SECRET_KEY}" -lt 16 ]; then echo "metabase: set METABASE_SESSION_SECRET (>= 16 characters)" >&2; exit 1; fi; exec /app/run_metabase.sh "$$@"', "metabase"]
+    environment:
+      MB_SESSION_SECRET_KEY: ${METABASE_SESSION_SECRET:-}   # signs sessions in the H2 app database (back it up: metabase-data)
+    ports: !override ["127.0.0.1:${METABASE_PORT:-3003}:3000"]
+    networks: [default, data]
+    pids_limit: 512
+    mem_limit: 1536m
+    cpus: 1
+    restart: unless-stopped
 
 networks:
   data:
     internal: true
+  analytics:
+    internal: true
 
 volumes:
   alertmanager-data:                    # silences and notification log survive a restart
+  acme-webroot:                         # certbot writes HTTP-01 challenges, the proxy serves them on port 80
+  letsencrypt:                          # certbot account, certificates and renewal settings
 
 secrets:
   metrics_token:
