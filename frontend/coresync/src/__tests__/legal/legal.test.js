@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { renderMarkdown } from '../../../scripts/markdown.mjs';
 import { HELP_PAGES } from '../../help/pages';
@@ -86,6 +86,39 @@ describe('cookie consent (SF-039)', () => {
     expect(screen.getByLabelText(/^External media/)).toBeChecked();
     fireEvent.click(screen.getByRole('button', { name: 'Accept all' }));
     expect(getCookieConsent()).toMatchObject({ analytics: true, media: true });
+  });
+
+  it('B-043: "Cookie settings" from inside a dialog opens a modal dialog above it; Escape returns focus', () => {
+    setCookieConsent({ analytics: false, media: false });
+    render(
+      <MemoryRouter>
+        <div className="modal show settings-modal" role="dialog" aria-modal="true" aria-label="Settings">
+          <button type="button" onClick={openCookieSettings}>Cookie settings</button>
+        </div>
+        <CookieConsent />
+      </MemoryRouter>,
+    );
+    const opener = screen.getByRole('button', { name: 'Cookie settings' });
+    opener.focus();
+    fireEvent.click(opener);
+    const dialog = screen.getByRole('dialog', { name: 'Cookies and similar storage' });
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(dialog.parentElement.parentElement).toBe(document.body);          // portalled, after the settings dialog
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    fireEvent.click(within(dialog).getByLabelText(/^External media/));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save choice' }));
+    expect(getCookieConsent()).toMatchObject({ media: true });
+    expect(screen.queryByRole('dialog', { name: 'Cookies and similar storage' })).toBeNull();
+    fireEvent.click(opener);
+    fireEvent.keyDown(screen.getByRole('dialog', { name: 'Cookies and similar storage' }), { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: 'Cookies and similar storage' })).toBeNull();
+    expect(document.activeElement).toBe(opener);
+  });
+
+  it('the first-visit notice stays a non-modal region', () => {
+    renderBanner();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByRole('region', { name: 'Cookies and similar storage' })).toBeInTheDocument();
   });
 
   it('asks again when the cookie notice version changes', () => {

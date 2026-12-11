@@ -31,3 +31,32 @@
   flex-wrap: wrap;
   gap: var(--cs-space-2);
 }
+
+/* B-043: "Cookie settings" opened on purpose (footer, Settings › Social & privacy) is a modal dialog above every other
+   layer, the Settings dialog (1055) and editor surfaces (1050) included, so it can never be covered by what opened it. */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1070;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--cs-space-3);
+  padding-bottom: calc(var(--cs-space-3) + var(--cs-shell-bottom, 0px));
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--cs-overlay);
+}
+
+.banner.dialog {
+  position: relative;
+  inset: auto;
+  bottom: auto;
+  z-index: 1;
+  width: 100%;
+  max-height: calc(100vh - 2 * var(--cs-space-3));
+  overflow-y: auto;
+}

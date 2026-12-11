@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import { legalPath } from '../legal/pages';
+import { useDialogFocus } from './common/DialogShell';
 import {
   COOKIE_CATEGORIES, OPEN_SETTINGS_EVENT, getCookieConsent, setCookieConsent, useCookieConsent,
 } from '../privacy/cookieConsent';
@@ -12,13 +14,16 @@ import styles from './CookieConsent.module.css';
 /**
  * Cookie notice and choice (SF-039, LSSI art. 22.2). Shown until the visitor chooses, and again from "Cookie
  * settings" in the footer or the cookie notice. Accept and Reject have equal weight; nothing optional is on by default
- * or before a choice. A non-modal region, so the page stays usable (and readable) while it's open.
+ * or before a choice. The first-visit notice is a non-modal region, so the page stays usable (and readable) while it's
+ * open. B-043: "Cookie settings" asked for explicitly (footer, Settings › Social & privacy) opens the same choices as a
+ * modal dialog above every other layer, so a dialog it was opened from can't cover it.
  */
 export default function CookieConsent() {
   const { t } = useTranslation('common');
   const consent = useCookieConsent();
   const [open, setOpen] = useState(false);
   const [customize, setCustomize] = useState(false);
+  const [asDialog, setAsDialog] = useState(false);
   const [draft, setDraft] = useState({});
   const regionRef = useRef(null);
 
@@ -27,8 +32,8 @@ export default function CookieConsent() {
       const current = getCookieConsent() || {};
       setDraft(Object.fromEntries(COOKIE_CATEGORIES.map((c) => [c, current[c] === true])));
       setCustomize(true);
+      setAsDialog(true);
       setOpen(true);
-      setTimeout(() => regionRef.current?.focus(), 0);
     };
     window.addEventListener(OPEN_SETTINGS_EVENT, show);
     return () => window.removeEventListener(OPEN_SETTINGS_EVENT, show);
@@ -40,11 +45,13 @@ export default function CookieConsent() {
     setCookieConsent(choice);
     setOpen(false);
     setCustomize(false);
+    setAsDialog(false);
   };
+  const close = () => { setOpen(false); setCustomize(false); setAsDialog(false); };
   const all = (value) => Object.fromEntries(COOKIE_CATEGORIES.map((c) => [c, value]));
 
-  return (
-    <section ref={regionRef} tabIndex={-1} className={`${styles.banner} d-print-none`} aria-labelledby="cookie-title">
+  const content = (
+    <>
       <h2 id="cookie-title" className="h6 mb-1">{t('cookies.title')}</h2>
       <p className="small mb-2">
         {t('cookies.body')} <Link to={legalPath('cookies')}>{t('cookies.learn_more')}</Link>
@@ -69,6 +76,29 @@ export default function CookieConsent() {
           ? <Button size="sm" variant="outline-primary" onClick={() => choose(draft)}>{t('cookies.save')}</Button>
           : <Button size="sm" variant="outline-primary" onClick={() => { setDraft(all(false)); setCustomize(true); }}>{t('cookies.customize')}</Button>}
       </div>
+    </>
+  );
+
+  if (asDialog) return <CookieDialog onClose={close}>{content}</CookieDialog>;
+  return (
+    <section ref={regionRef} tabIndex={-1} className={`${styles.banner} d-print-none`} aria-labelledby="cookie-title">
+      {content}
     </section>
+  );
+}
+
+/** B-043: the explicit "Cookie settings" view: a modal dialog over everything (Escape / backdrop close it unchanged). */
+function CookieDialog({ onClose, children }) {
+  const { ref, onKeyDown } = useDialogFocus(onClose);
+  return createPortal(
+    <div className={`${styles.layer} d-print-none`}>
+      <div className={styles.backdrop} aria-hidden="true" onClick={onClose} />
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
+      <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="cookie-title"
+        className={`${styles.banner} ${styles.dialog}`} onKeyDown={onKeyDown}>
+        {children}
+      </div>
+    </div>,
+    document.body,
   );
 }
