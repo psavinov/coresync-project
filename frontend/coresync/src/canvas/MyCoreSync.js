@@ -36,7 +36,7 @@ export function catalogueEntryFor(value, catalogue) {
  * the floating "+" asks for (`addRequest`: a value, a goal of the open value, or a sub-goal of the open goal).
  */
 const MyCoreSync = memo(function MyCoreSync({
-  routeValueId, routeGoalId, reportOpen, reportHistory = false, review = false, map = false, addRequest, grid = false, tree = false, today = false, onAdd,
+  routeValueId, routeGoalId, reportOpen, reportHistory = false, review = false, map = false, addRequest, onAddHandled, grid = false, tree = false, today = false, onAdd,
   welcome = false,
 }) {
   const { profile } = useAuth();
@@ -68,11 +68,13 @@ const MyCoreSync = memo(function MyCoreSync({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [getValues, getGoals, getActions, userId]);
 
-  // Only a new request opens an editor; without an open value it falls back to adding a value.
+  // Only a new request opens an editor; without an open value it falls back to adding a value. The request is
+  // consumed at once (B-042): a remount (e.g. /settings → /settings/profile) must not replay an old "+" tap.
   useEffect(() => {
     if (!addRequest) return;
     const kind = addRequest.kind === 'child' && !routeGoal ? 'goal' : addRequest.kind;
     setAdding({ kind: selectedValue ? kind : 'value' });
+    onAddHandled?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [addRequest]);
 

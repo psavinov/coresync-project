@@ -106,6 +106,23 @@ describe('routes (I-04.01)', () => {
     expect(document.querySelector('.settings-modal')).not.toBeNull();
   });
 
+  test('B-042: Settings from the profile menu opens only Settings, even after "Add value" was used and closed', async () => {
+    signedIn();
+    visit('/app/values');
+    render(<App />);
+    expect((await screen.findAllByRole('link', { name: 'Health' }))[0]).toBeInTheDocument();
+    userEvent.click(screen.getAllByRole('button', { name: 'Add value' })[0]);
+    await waitFor(() => expect(document.querySelector('.value-modal')).not.toBeNull());
+    userEvent.click(document.querySelector('.value-modal .btn-close'));
+    await waitFor(() => expect(document.querySelector('.value-modal')).toBeNull());
+    const toggles = document.querySelectorAll('header .dropdown-toggle');
+    userEvent.click(toggles[toggles.length - 1]);
+    userEvent.click(await screen.findByText('Settings', { selector: 'span' }));
+    await waitFor(() => expect(window.location.pathname).toBe('/settings/profile'));
+    expect(document.querySelector('.settings-modal')).not.toBeNull();
+    expect(document.querySelector('.value-modal')).toBeNull();
+  });
+
   test('unknown paths render the 404 page', async () => {
     visit('/nope');
     render(<App />);

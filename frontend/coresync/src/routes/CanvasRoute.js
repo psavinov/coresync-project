@@ -53,6 +53,7 @@ function CanvasShell({ settings = false, community = false }) {
   const toggleSidebar = useCallback((open) => { setSidebarOpen(open); storeSidebarOpen(open); }, []);
   // A fresh object each tap, so tapping "+" twice opens the editor twice.
   const onAdd = useCallback((kind) => setAddRequest({ kind }), []);
+  const onAddHandled = useCallback(() => setAddRequest(null), []);   // B-042: never replayed on a remount
 
   const routeGoal = goalId ? goals.find((goal) => goal._id === goalId) : null;
   const activeValueId = valueId || routeGoal?.value_id || null;
@@ -91,6 +92,7 @@ function CanvasShell({ settings = false, community = false }) {
         map={pathname === '/app/map'}
         welcome={routeKey(pathname) === 'welcome'}
         addRequest={addRequest}
+        onAddHandled={onAddHandled}
         grid={routeKey(pathname) === 'values'}
         tree={routeKey(pathname) === 'value'}
         today={routeKey(pathname) === 'today'}
