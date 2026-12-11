@@ -13,6 +13,12 @@ import { INTENTS, LIFE_STAGES, MATCH_LANGUAGES, SHOW_FLAGS } from './socialOptio
 
 const INVITES_FROM = ['matches', 'same_country', 'nobody'];
 const SAVE_DELAY_MS = 500;
+export const BIO_MAX = 160;                       // = the API's limit (db/model/profile.py)
+// B-044: each "Add: …" item of the completeness hint moves focus to its field.
+const FIELD_TARGETS = {
+  intents: '[data-field="intents"] input', languages: '[data-field="languages"] input', life_stage: '#life-stage',
+  city: '[data-field="city"] input', bio: '#profile-bio',
+};
 
 /** Card completeness, shown only in this tab (plans/05 §5.6): what makes a card worth inviting. */
 export function completeness(doc) {
@@ -41,6 +47,8 @@ export default function SocialPrivacySettings() {
   const [eligibility, setEligibility] = useState(null);
   const [status, setStatus] = useState('');
   const [setup, setSetup] = useState(false);
+  const [bio, setBio] = useState(null);           // the draft while typing; saved on blur (B-044)
+  const [bioError, setBioError] = useState('');
   const pending = useRef({});
   const timer = useRef(null);
   const languageNames = useMemo(() => {
@@ -63,9 +71,12 @@ export default function SocialPrivacySettings() {
     const patch = pending.current;
     pending.current = {};
     updateProfileFieldsAPICall(profile._id, profile.token, patch)
-      .then((saved) => { setDoc(saved); setStatus(t('social_profile.saved')); refreshPreview(); })
+      .then((saved) => { setDoc(saved); setBio(null); setBioError(''); setStatus(t('social_profile.saved')); refreshPreview(); })
       .catch((error) => {
-        setStatus(error?.message || t('save_failed'));
+        const fields = error?.body?.fields || [];
+        if (fields.some((f) => f.field === 'bio')) {
+          setBioError(t(fields.some((f) => f.rule === 'content') ? 'social_profile.bio_rejected' : 'social_profile.bio_too_long', { max: BIO_MAX }));
+        } else setStatus(error?.message || t('save_failed'));
         getProfileAPICall(profile._id, profile.token).then(setDoc).catch(() => {});
         if (error?.body?.reasons) setEligibility({ eligible: false, reasons: error.body.reasons });
       });
@@ -101,6 +112,16 @@ export default function SocialPrivacySettings() {
   const toggle = (list, item) => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item]);
   const blocking = (eligibility?.reasons || []).filter((r) => r.code !== 'MATCHING_CONSENT_MISSING');
   const { percent, missing } = completeness(doc);
+  const bioDraft = bio ?? doc.bio ?? '';
+  const saveBio = () => {
+    if (bio === null || bio.trim() === (doc.bio || '')) return;
+    change({ bio: bio.trim() || null });
+  };
+  const goTo = (field) => {
+    const target = document.querySelector(FIELD_TARGETS[field]);
+    target?.scrollIntoView?.({ block: 'center' });
+    target?.focus();
+  };
 
   return (
     <div className="d-flex flex-column flex-lg-row gap-4">
@@ -124,7 +145,21 @@ export default function SocialPrivacySettings() {
           </ul>
         )}
 
-        <Form.Group as="fieldset" className="mt-3">
+        <Form.Group className="mt-3" controlId="profile-bio">
+          <Form.Label>{t('social_profile.bio_label')}</Form.Label>
+          <Form.Control as="textarea" rows={2} maxLength={BIO_MAX} value={bioDraft} isInvalid={Boolean(bioError)}
+            placeholder={t('social_profile.bio_placeholder')} aria-describedby="profile-bio-help profile-bio-count"
+            onChange={(event) => { setBio(event.target.value); setBioError(''); }} onBlur={saveBio} />
+          <div className="d-flex gap-2">
+            <Form.Text id="profile-bio-help" className="flex-grow-1" muted>{t('social_profile.bio_help')}</Form.Text>
+            <Form.Text id="profile-bio-count" muted aria-live="polite">
+              {t('social_profile.bio_count', { count: bioDraft.length, max: BIO_MAX })}
+            </Form.Text>
+          </div>
+          {bioError && <Form.Control.Feedback type="invalid" className="d-block" role="alert">{bioError}</Form.Control.Feedback>}
+        </Form.Group>
+
+        <Form.Group as="fieldset" className="mt-3" data-field="intents">
           <Form.Label as="legend" className="h6">{t('social_profile.intents')}</Form.Label>
           {INTENTS.map((intent) => (
             <Form.Check key={intent} id={`intent-${intent}`} label={t(`social_profile.intent.${intent}`)}
@@ -141,7 +176,7 @@ export default function SocialPrivacySettings() {
           </Form.Select>
         </Form.Group>
 
-        <Form.Group as="fieldset" className="mt-3">
+        <Form.Group as="fieldset" className="mt-3" data-field="languages">
           <Form.Label as="legend" className="h6">{t('social_profile.languages')}</Form.Label>
           <div className="d-flex flex-wrap gap-3">
             {MATCH_LANGUAGES.map((code) => (
@@ -152,7 +187,7 @@ export default function SocialPrivacySettings() {
           </div>
         </Form.Group>
 
-        <div className="mt-3"><CitySetting profileDoc={doc} onSaved={(saved) => { setDoc(saved); refreshPreview(); }} /></div>
+        <div className="mt-3" data-field="city"><CitySetting profileDoc={doc} onSaved={(saved) => { setDoc(saved); refreshPreview(); }} /></div>
 
         <Form.Group as="fieldset" className="mt-2">
           <Form.Label as="legend" className="h6">{t('social_profile.show_title')}</Form.Label>
@@ -179,7 +214,14 @@ export default function SocialPrivacySettings() {
         {percent < 100 && (
           <p className="small text-muted mt-2" data-testid="completeness">
             {t('social_profile.completeness', { percent })}{' '}
-            {missing.map((field) => t(`social_profile.missing.${field}`)).join(', ')}
+            {missing.map((field, index) => (
+              <span key={field}>
+                {index > 0 && ', '}
+                <button type="button" className="btn btn-link btn-sm p-0 align-baseline" onClick={() => goTo(field)}>
+                  {t(`social_profile.missing.${field}`)}
+                </button>
+              </span>
+            ))}
           </p>
         )}
       </aside>

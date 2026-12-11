@@ -24,6 +24,7 @@ from util.time_util import utcnow
 from places import display_name
 from social.aliases import alias_key, discoverable_city_counts, render_alias
 from social.matching import purge_user
+from social.content_filter import check_text
 from social.eligibility import social_eligibility
 from suggestions.repository import resolve_lang
 from util.age import MIN_SOCIAL_AGE, may_use_social
@@ -35,6 +36,7 @@ HANDLE_CHANGE_DAYS = 30
 HANDLE_TAKEN = "That handle is taken. Please choose another one."
 HANDLE_TOO_SOON = "You can change your handle once every 30 days."
 SOCIAL_AGE_RESTRICTED = "Community features are for people aged 18 and over."
+BIO_REJECTED = "Your bio can't include offensive words or contact details (email, phone, links, handles)."
 
 
 def _merge(base, patch):
@@ -69,6 +71,12 @@ def get_profile(user_id):
 @token_required
 def update_profile(user_id):
     patch = ProfilePatch(**json_body()).model_dump(exclude_unset=True)
+    if "bio" in patch:                             # B-044: shown to strangers on the card, so it meets invite rules
+        patch["bio"] = (patch["bio"] or "").strip() or None
+        verdict = check_text(patch["bio"], kind="invite") if patch["bio"] else None
+        if verdict and verdict.action == "block":
+            return error(400, BIO_REJECTED, code="VALIDATION_ERROR",
+                         fields=[{"field": "bio", "rule": "content", "params": {"reasons": list(verdict.reasons)}}])
     current = _load(user_id)
     if current is None:
         return not_found("User")

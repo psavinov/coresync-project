@@ -41,6 +41,19 @@ def test_patch_merges_nested_fields_and_validates(client, db, headers):
     assert db.profiles.find_one({"_id": "u1"})["derived"]["streak_days"] == 0
 
 
+def test_bio_is_trimmed_cleared_and_filtered_like_an_invite(client, db, headers):
+    """B-044: the bio is shown to strangers on the card, so it follows the invite rules."""
+    setup_profile(db)
+    resp = client.patch("/users/u1/profile", headers=headers, json={"bio": "  Runner, dad, learning Spanish  "})
+    assert resp.status_code == 200 and body(resp)["bio"] == "Runner, dad, learning Spanish"
+    for bad in ("Write me at ann@example.com", "you f@ggot"):
+        resp = client.patch("/users/u1/profile", headers=headers, json={"bio": bad})
+        assert resp.status_code == 400 and body(resp)["fields"][0]["field"] == "bio", bad
+    assert db.profiles.find_one({"_id": "u1"})["bio"] == "Runner, dad, learning Spanish"
+    resp = client.patch("/users/u1/profile", headers=headers, json={"bio": "   "})
+    assert resp.status_code == 200 and body(resp)["bio"] is None
+
+
 def test_handle_rules(client, db, headers, other_user):
     setup_profile(db)
     setup_profile(db, "u2", handle="taken")

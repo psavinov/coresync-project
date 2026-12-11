@@ -161,6 +161,12 @@
       "too_few_values": "Añade al menos {{need}} valores (tienes {{have}}).",
       "social_suspended": "Las funciones de comunidad están suspendidas para tu cuenta."
     },
+    "bio_label": "Biografía breve",
+    "bio_placeholder": "P. ej.: Corro por las mañanas, dos peques en casa, aprendo inglés",
+    "bio_help": "Una o dos líneas sobre ti; se ven en tu tarjeta si «Biografía» está activada abajo. Sin datos de contacto.",
+    "bio_count": "{{count}}/{{max}}",
+    "bio_rejected": "Tu biografía no puede incluir insultos ni datos de contacto (correo, teléfono, enlaces, usuarios).",
+    "bio_too_long": "Máximo {{max}} caracteres.",
     "intents": "¿Qué buscas?",
     "intent": {
       "accountability_partner": "Un compañero de compromiso",

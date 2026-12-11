@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import SocialPrivacySettings, { completeness } from '../../components/profile/SocialPrivacySettings';
 import { MATCH_LANGUAGES } from '../../components/profile/socialOptions';
@@ -83,6 +83,32 @@ describe('Settings › Social & privacy (I-05.17)', () => {
     userEvent.click(await screen.findByLabelText('Show me in “People like you”'));
     await act(async () => { vi.advanceTimersByTime(600); });
     expect(updateProfileFieldsAPICall).toHaveBeenCalledWith('u1', 't', { social: { discoverable: true } });
+  });
+
+  test('B-044: a bio field with a counter, saved on blur; "a short bio" in the hint jumps to it', async () => {
+    render(<SocialPrivacySettings />);
+    const hint = await screen.findByTestId('completeness');
+    userEvent.click(within(hint).getByRole('button', { name: 'a short bio' }));
+    const field = screen.getByLabelText('Short bio');
+    expect(field).toHaveFocus();
+    expect(field).toHaveAttribute('maxLength', '160');
+    userEvent.type(field, 'Morning runner');
+    expect(screen.getByText('14/160')).toBeInTheDocument();
+    expect(updateProfileFieldsAPICall).not.toHaveBeenCalled();
+    field.blur();
+    await act(async () => { vi.advanceTimersByTime(600); });
+    expect(updateProfileFieldsAPICall).toHaveBeenCalledWith('u1', 't', { bio: 'Morning runner' });
+  });
+
+  test('B-044: a bio the server rejects shows a field error, not a generic one', async () => {
+    updateProfileFieldsAPICall.mockRejectedValueOnce(Object.assign(new Error('x'),
+      { body: { fields: [{ field: 'bio', rule: 'content', params: { reasons: ['CONTACT_EMAIL'] } }] } }));
+    render(<SocialPrivacySettings />);
+    const field = await screen.findByLabelText('Short bio');
+    userEvent.type(field, 'mail me a@b.co');
+    field.blur();
+    await act(async () => { vi.advanceTimersByTime(600); });
+    expect(await screen.findByRole('alert')).toHaveTextContent(/contact details/);
   });
 
   test('completeness hint', async () => {

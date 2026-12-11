@@ -161,6 +161,12 @@
       "too_few_values": "Add at least {{need}} values (you have {{have}}).",
       "social_suspended": "Community features are suspended for your account."
     },
+    "bio_label": "Short bio",
+    "bio_placeholder": "E.g. Morning runner, parent of two, learning Spanish",
+    "bio_help": "One or two lines about you, shown on your card when “Bio” is on below. No contact details.",
+    "bio_count": "{{count}}/{{max}}",
+    "bio_rejected": "Your bio can’t include offensive words or contact details (email, phone, links, handles).",
+    "bio_too_long": "Keep your bio to {{max}} characters.",
     "intents": "What are you looking for?",
     "intent": {
       "accountability_partner": "An accountability partner",
