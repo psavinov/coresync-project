@@ -1,4 +1,4 @@
-/* Marketing pages: hero, about, contact (I-09.07). Lazy-loaded with the landing route once I-04.01 lands. */
+/* Marketing pages: hero, about, pricing, contact (I-09.07, B-045). Lazy-loaded with the landing route once I-04.01 lands. */
 
 /* Responsive AVIF/WebP hero (I-09.14): sm is a 750×1000 portrait crop for phones; the JPEG is the fallback
    for browsers without image-set(). Regenerate with scripts/build-images.sh. */
@@ -114,6 +114,7 @@
 /* B-002: section tops land below the fixed header (70 px when scrolled) when navigated to. */
 .main,
 .about,
+.pricing,
 .contact {
   scroll-margin-top: 70px;
 }
@@ -160,8 +161,67 @@
   margin-bottom: 0;
 }
 
-.contact {
+.pricing {
   background: var(--cs-bg);
+  padding: 80px 0 40px 0;
+}
+
+/* B-045: plan cards on a light shadow, equal height in a row. */
+.pricing .plan-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: var(--cs-surface);
+  color: var(--cs-text);
+  border-radius: 12px;
+  box-shadow: var(--cs-shadow-md);
+}
+
+.pricing .plan-name {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.pricing .plan-price {
+  margin-bottom: 8px;
+}
+
+.pricing .plan-amount {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--cs-primary);
+}
+
+.pricing .plan-period {
+  margin-inline-start: 6px;
+  color: var(--cs-text-muted);
+}
+
+.pricing .plan-summary {
+  color: var(--cs-text-muted);
+}
+
+.pricing .plan-features {
+  padding-inline-start: 1.2rem;
+  margin-bottom: 0;
+}
+
+.pricing .plan-features li {
+  margin-bottom: 6px;
+  line-height: 22px;
+}
+
+.pricing .pricing-note {
+  text-align: center;
+  color: var(--cs-text-muted);
+  margin: 32px 0 0 0;
+  font-size: 14px;
+}
+
+.contact {
+  background: var(--cs-surface);
   padding: 80px 0 40px 0;
 }
 

@@ -120,7 +120,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
     }
   }), [live]);
 
-  // B-002: a link with #about / #contact opens at that section, once.
+  // B-002: a link with #about / #pricing / #contact opens at that section, once.
   useEffect(() => {
     const hash = window.location.hash.replace(/^#/, '');
     if (hash) scrollToElement(hash);
@@ -215,6 +215,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
               <>
                 {navItem("main", t('nav.home'))}
                 {navItem("about", t('nav.about'))}
+                {navItem("pricing", t('nav.pricing'))}
                 {navItem("contact", t('nav.contact'))}
               </>
             )}

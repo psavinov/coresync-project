@@ -11,6 +11,46 @@
     "p2": "CoreSync te ayuda a poner nombre a tus valores, fijar metas que los sirvan y planificar pequeñas acciones que te hagan avanzar.",
     "p3": "Ves con claridad a qué dedicas tu tiempo y recibes un informe que te muestra qué cambiar."
   },
+  "pricing": {
+    "title": "Precios",
+    "intro": "Empieza gratis. Mejora tu plan cuando quieras más espacio para crecer.",
+    "per_month": "/ mes",
+    "note": "Precios en dólares estadounidenses. Los planes de pago aún no están a la venta: empieza gratis hoy y te avisaremos cuando estén disponibles.",
+    "plans": {
+      "free": {
+        "name": "Gratis",
+        "summary": "Todo lo necesario para definir tus valores y cumplir tus metas.",
+        "features": {
+          "f1": "Hasta 10 valores, con metas y acciones ilimitadas",
+          "f2": "Registro diario, rachas y recordatorios",
+          "f3": "Tu informe de alineación, con 30 días de historial",
+          "f4": "Ideas de metas y descubrimiento de la comunidad"
+        }
+      },
+      "advanced": {
+        "name": "Avanzado",
+        "summary": "Para avanzar con constancia, semana tras semana.",
+        "features": {
+          "f1": "Todo lo del plan Gratis",
+          "f2": "Hasta 25 valores y un año de historial de informes",
+          "f3": "Un informe semanal automático y comparación de informes",
+          "f4": "Ideas de acciones y chat con tus compañeros de compromiso",
+          "f5": "3 borradores con IA al día"
+        }
+      },
+      "premium": {
+        "name": "Premium",
+        "summary": "Sin límites, y con tu coach personal de IA.",
+        "features": {
+          "f1": "Todo lo del plan Avanzado",
+          "f2": "Valores e historial de informes ilimitados",
+          "f3": "Coach de IA: hasta 20 borradores al día",
+          "f4": "Contactos ilimitados y 30 invitaciones a la semana",
+          "f5": "Webhooks e integraciones"
+        }
+      }
+    }
+  },
   "contact": {
     "title": "Contacto",
     "intro": "¿Preguntas, ideas o comentarios? ¡Escríbenos!",

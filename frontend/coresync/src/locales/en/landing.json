@@ -11,6 +11,46 @@
     "p2": "CoreSync helps you name your values, set goals that serve them and plan small actions that move you forward.",
     "p3": "You get a clear picture of where your time goes, and a report that shows what to change."
   },
+  "pricing": {
+    "title": "Pricing",
+    "intro": "Start free. Upgrade when you want more room to grow.",
+    "per_month": "/ month",
+    "note": "Prices in US dollars. Paid plans aren't on sale yet: start free today and we'll let you know when they open.",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "summary": "Everything you need to name your values and follow through.",
+        "features": {
+          "f1": "Up to 10 values, with unlimited goals and actions",
+          "f2": "Daily check-ins, streaks and reminders",
+          "f3": "Your alignment report, with 30 days of history",
+          "f4": "Goal ideas and community discovery"
+        }
+      },
+      "advanced": {
+        "name": "Advanced",
+        "summary": "For steady progress, week after week.",
+        "features": {
+          "f1": "Everything in Free",
+          "f2": "Up to 25 values and a year of report history",
+          "f3": "An automatic weekly report and report comparisons",
+          "f4": "Action ideas and chat with your accountability partners",
+          "f5": "3 AI drafts a day"
+        }
+      },
+      "premium": {
+        "name": "Premium",
+        "summary": "No limits, plus your personal AI coach.",
+        "features": {
+          "f1": "Everything in Advanced",
+          "f2": "Unlimited values and report history",
+          "f3": "AI coach: up to 20 drafts a day",
+          "f4": "Unlimited contacts and 30 invites a week",
+          "f5": "Webhooks and integrations"
+        }
+      }
+    }
+  },
   "contact": {
     "title": "Contact",
     "intro": "Questions, ideas or feedback? Get in touch!",

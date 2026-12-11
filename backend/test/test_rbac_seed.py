@@ -98,3 +98,16 @@ def test_cli(empty):
     lines.clear()
     seed_roles.main([], db=db, out=lines.append)
     assert lines[0] == "created: -"
+
+
+def test_plan_prices_migration_updates_seed_owned_descriptions_only(seeded):
+    """B-045: paid tiers show the deck's prices; migration 0058 rewrites old descriptions but keeps admin edits."""
+    import importlib
+    db = seeded
+    assert ROLE_MATRIX["advanced"]["description"] == "Paid tier ($2.99 a month)."
+    assert ROLE_MATRIX["premium"]["description"] == "Paid tier ($7.99 a month)."
+    db.roles.update_one({"_id": "advanced"}, {"$set": {"description": "Paid tier ($0.99)."}})
+    db.roles.update_one({"_id": "premium"}, {"$set": {"description": "Our own text", "updated_by": "admin-1"}})
+    importlib.import_module("migrations.versions.0058_plan_prices").up(db)
+    assert db.roles.find_one({"_id": "advanced"})["description"] == "Paid tier ($2.99 a month)."
+    assert db.roles.find_one({"_id": "premium"})["description"] == "Our own text"

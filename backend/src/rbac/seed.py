@@ -58,12 +58,12 @@ ROLE_MATRIX = {
         "features": _tier(10, 4, 30, 50, 1, 3, paid=False, ai=False, goals_shown=5),
     },
     "advanced": {
-        "name": "Advanced", "description": "Paid tier ($0.99).", "assignable_by_billing": True, "rank": 1,
+        "name": "Advanced", "description": "Paid tier ($2.99 a month).", "assignable_by_billing": True, "rank": 1,
         "features": _tier(25, 52, 365, 200, 10, 50, paid=True, ai=False, match_pages=5,
                       ai_requests=3),                           # a trial taste of AI drafts
     },
     "premium": {
-        "name": "Premium", "description": "Paid tier ($2.99).", "assignable_by_billing": True, "rank": 2,
+        "name": "Premium", "description": "Paid tier ($7.99 a month).", "assignable_by_billing": True, "rank": 2,
         "features": _tier(UNLIMITED, UNLIMITED, UNLIMITED, 1000, 30, UNLIMITED, paid=True, ai=True, match_pages=10,
                       ai_requests=20),
     },
