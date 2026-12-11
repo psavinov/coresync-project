@@ -6994,6 +6994,29 @@
        }
       },
       "description": "Internal Server Error: `SERVER_ERROR`"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "PLACES_NOT_IMPORTED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Service Unavailable: `PLACES_NOT_IMPORTED`"
      }
     },
     "security": [
@@ -7020,6 +7043,9 @@
      ],
      "500": [
       "SERVER_ERROR"
+     ],
+     "503": [
+      "PLACES_NOT_IMPORTED"
      ]
     }
    }

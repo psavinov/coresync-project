@@ -57,6 +57,14 @@ def test_prefix_population_order_country_and_language(client, imported, headers)
     assert search(client, headers, q="Мала")[0]["name"] == "Малага"                    # the account language (ru)
     assert search(client, headers, q="zzz") == []
     assert search(client, headers, q=".*") == []                                        # regex is escaped
+    assert search(client, headers, q="Madri", lang="en")[0]["name"] == "Madrid"        # B-040: partial word
+
+
+def test_search_without_import_says_unavailable_not_no_match(client, headers, caplog):
+    """B-040: an empty `places` collection is a setup gap, so it must not read as "No matching city"."""
+    res = client.get("/places", headers=headers, query_string={"q": "Madri"})
+    assert res.status_code == 503 and res.get_json()["code"] == "PLACES_NOT_IMPORTED"
+    assert "import GeoNames" in caplog.text
 
 
 def test_validation_and_auth(client, imported, headers):

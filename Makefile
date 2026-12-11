@@ -3,6 +3,7 @@
 #   make backend | frontend | security | budget | metrics-check    one part
 #   make ai-evals       offline AI eval set vs baseline (I-16.10); `make backend` runs it when backend/src/ai changed
 #   make install        exact dependencies from the lockfiles (npm ci, pinned pip requirements)
+#   make places         download GeoNames cities15000 and import them into the running compose stack (B-040)
 #   make verify-no-change   behaviour safety net for refactors (Simplification CS-02); VISUAL=1 / E2E=1 add Docker suites
 # gitleaks runs from PATH or, failing that, Docker; SKIP_GITLEAKS=1 skips it (e.g. offline).
 
@@ -14,7 +15,7 @@ PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: dashboards dashboards-check metrics-check metrics-docs alert-rules-test check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals verify-no-change verify-baseline
+.PHONY: dashboards dashboards-check metrics-check metrics-docs alert-rules-test check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals verify-no-change verify-baseline places
 
 check: lockfiles backend frontend security budget metrics-check
 	@echo "✔ make check passed"
@@ -180,6 +181,24 @@ verify-no-change:
 	@if [ "$${VISUAL:-}" = 1 ]; then cd $(FE) && npm run -s test:visual; else echo "visual screenshots skipped (VISUAL=1 runs them; needs Docker)"; fi
 	@if [ "$${E2E:-}" = 1 ]; then $(MAKE) --no-print-directory e2e; else echo "E2E skipped (E2E=1 runs it; needs Docker)"; fi
 	@echo "✔ verify-no-change passed"
+
+# B-040: city search (I-05.15) needs the GeoNames import; without it `GET /places` answers 503 PLACES_NOT_IMPORTED.
+# Downloads once into build/geonames/ (CC BY 4.0, credit "GeoNames"); ALT_NAMES=1 adds alternateNamesV2 (~400 MB) for
+# display names in en/ru/es. API_CONTAINER picks the container (default: the compose api service).
+GEONAMES_DIR := build/geonames
+GEONAMES_URL := https://download.geonames.org/export/dump
+API_CONTAINER ?= $(shell docker compose ps -q api 2>/dev/null)
+places:
+	@[ -n "$(API_CONTAINER)" ] || { echo "✘ api container not running: docker compose up -d"; exit 1; }
+	@mkdir -p $(GEONAMES_DIR)
+	@[ -s $(GEONAMES_DIR)/cities15000.zip ] || curl -fL --retry 2 -o $(GEONAMES_DIR)/cities15000.zip $(GEONAMES_URL)/cities15000.zip
+	@if [ "$${ALT_NAMES:-}" = 1 ]; then [ -s $(GEONAMES_DIR)/alternateNamesV2.zip ] \
+	  || curl -fL --retry 2 -o $(GEONAMES_DIR)/alternateNamesV2.zip $(GEONAMES_URL)/alternateNamesV2.zip; fi
+	docker cp $(GEONAMES_DIR)/cities15000.zip $(API_CONTAINER):/tmp/cities15000.zip
+	@if [ "$${ALT_NAMES:-}" = 1 ]; then docker cp $(GEONAMES_DIR)/alternateNamesV2.zip $(API_CONTAINER):/tmp/alternateNamesV2.zip; fi
+	docker exec $(API_CONTAINER) python -m places.importer --cities /tmp/cities15000.zip \
+	  $$([ "$${ALT_NAMES:-}" = 1 ] && echo --alternate-names /tmp/alternateNamesV2.zip)
+	@docker exec -u 0 $(API_CONTAINER) rm -f /tmp/cities15000.zip /tmp/alternateNamesV2.zip
 
 verify-baseline:
 	cd backend && API_CONTRACT=record UPDATE_SNAPSHOTS=1 .venv/bin/python -m pytest -q -p no:cacheprovider

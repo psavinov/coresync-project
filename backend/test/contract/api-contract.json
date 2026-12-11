@@ -1970,6 +1970,15 @@
    "shapes": [
     "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
    ]
+  },
+  "503": {
+   "codes": [
+    "PLACES_NOT_IMPORTED"
+   ],
+   "headers": "h1",
+   "shapes": [
+    "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
+   ]
   }
  },
  "GET /places/<place_id>": {

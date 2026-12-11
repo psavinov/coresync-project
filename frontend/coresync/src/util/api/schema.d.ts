@@ -5521,6 +5521,18 @@ export interface operations {
                     };
                 };
             };
+            /** @description Service Unavailable: `PLACES_NOT_IMPORTED` */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "PLACES_NOT_IMPORTED";
+                    };
+                };
+            };
         };
     };
     places_get_place_get: {
