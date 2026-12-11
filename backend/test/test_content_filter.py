@@ -81,8 +81,9 @@ def test_lists_load_for_every_language():
     assert langs == {"en", "ru", "es"} and len(lists["word"]) > 30
 
 
-def test_same_text_to_many_is_spam(app_ctx, db):
+def test_same_text_to_many_is_spam(app_ctx, db, mongo_clock):
     now = dt.datetime(2026, 12, 4, 12)
+    mongo_clock(now)                      # fingerprints have a TTL: check it against `now`, not the real calendar
     text = "Hey! Want to be accountability partners?"
     for i in range(4):
         assert spam_check(db, "s1", text, f"r{i}", now) == FilterResult()

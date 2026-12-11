@@ -162,6 +162,17 @@ def app():
 
 
 @pytest.fixture
+def mongo_clock(monkeypatch):
+    """Pin mongomock's clock (`mongomock.utcnow`, which TTL indexes are checked against) to a fixed moment.
+
+    Tests that write TTL-indexed rows stamped with a fixed date (e.g. `NOW = 2026-12-04`) otherwise see them vanish
+    once the real calendar passes date + TTL. Call it with the test's "now": `mongo_clock(NOW)`."""
+    def pin(when):
+        monkeypatch.setattr(mongomock, "utcnow", lambda: when)
+    return pin
+
+
+@pytest.fixture
 def db(monkeypatch):
     """Fresh in-memory database for every app created during the test.
 

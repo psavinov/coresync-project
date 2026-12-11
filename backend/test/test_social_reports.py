@@ -10,6 +10,7 @@ from social.refs import make_ref
 from social.reports import file_report
 from social.rules import can_invite, can_see
 from util.profiles import ensure_profile
+from util.time_util import utcnow
 
 NOW = dt.datetime(2026, 12, 4, 12)
 
@@ -28,7 +29,8 @@ def member(db, uid, verified=True):
 def people(db):
     for uid in ("bad", "r1", "r2", "r3", "fresh", "u9"):
         member(db, uid)
-    db.users.update_one({"_id": "fresh"}, {"$set": {"create_date": NOW}})          # not independent: too new
+    # Not independent: too new. Relative to the real clock, which the report endpoint reads (not the fixed NOW).
+    db.users.update_one({"_id": "fresh"}, {"$set": {"create_date": utcnow()}})
 
 
 def ref(app, viewer, target, kind="candidate"):

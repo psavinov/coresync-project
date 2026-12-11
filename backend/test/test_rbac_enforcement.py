@@ -128,9 +128,10 @@ def test_period_bounds():
         usage.period_bounds("year", wed)
 
 
-def test_counter_resets_with_the_period_and_expires(db):
+def test_counter_resets_with_the_period_and_expires(db, mongo_clock):
     feature = "suggestions.requests_per_day"
     day1 = datetime.datetime(2026, 12, 2, 23, 59)
+    mongo_clock(day1)                     # counters have a TTL on expires_at: check it against day1, not the real calendar
     assert usage.consume(db, "u1", feature, 1, now=day1)[0] is True
     assert usage.consume(db, "u1", feature, 1, now=day1)[0] is False
     assert usage.consume(db, "u1", feature, 1, now=day1 + datetime.timedelta(minutes=2))[0] is True

@@ -15,6 +15,12 @@ from util.profiles import ensure_profile
 NOW = dt.datetime(2026, 12, 4, 12)
 VALUES = ["family", "health", "growth", "career", "fun"]
 
+@pytest.fixture(autouse=True)
+def _fixed_mongo_clock(mongo_clock):
+    """TTL indexes on rows stamped with the fixed dates below are checked against this, not the real calendar."""
+    mongo_clock(NOW)
+
+
 
 def member(db, uid, values=VALUES[:3], languages=("en",), discoverable=True, intents=("discussion",)):
     insert_user(db, user_id=uid, email=f"{uid}@x.io", date_of_birth=dt.datetime(1990, 1, 1), email_verified=True,
