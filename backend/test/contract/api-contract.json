@@ -360,6 +360,15 @@
    "shapes": [
     "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
    ]
+  },
+  "500": {
+   "codes": [
+    "SERVER_ERROR"
+   ],
+   "headers": "h1",
+   "shapes": [
+    "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
+   ]
   }
  },
  "DELETE /users/<user_id>/actions/<action_id>": {
@@ -3870,6 +3879,7 @@
     "{\"<key>\": {\"[]\": []}, \"avatar_url\": \"null\", \"bio\": \"null\", \"city_id\": \"null\", \"country\": \"null\", \"created_at\": \"str\", \"derived\": {\"age_bracket\": \"str\", \"focus_areas\": {\"[]\": []}, \"goals_achieved\": \"number\", \"streak_days\": \"number\", \"top_values\": {\"[]\": []}}, \"display_name\": \"str\", \"handle\": \"str\", \"handle_changed_at\": \"null\", \"id\": \"str\", \"intents\": {\"[]\": []}, \"languages\": {\"[]\": []}, \"life_stage\": \"null\", \"notify\": {\"email_digest\": \"str\", \"invites\": \"bool\", \"messages\": \"bool\"}, \"pronouns\": \"null\", \"social\": {\"<key>\": {\"at\": \"null\", \"granted\": \"bool\", \"version\": \"null\"}, \"discoverable\": \"bool\", \"invites_from\": \"str\", \"safety_tips_seen\": \"bool\", \"show\": {\"age_bracket\": \"bool\", \"bio\": \"bool\", \"city\": \"bool\", \"goals_categories\": \"bool\", \"life_stage\": \"bool\", \"values\": \"bool\"}}, \"updated_at\": \"str\"}",
     "{\"<key>\": {\"[]\": []}, \"avatar_url\": \"null\", \"bio\": \"null\", \"city_id\": \"null\", \"country\": \"str\", \"created_at\": \"str\", \"derived\": {\"age_bracket\": \"str\", \"focus_areas\": {\"[]\": []}, \"goals_achieved\": \"number\", \"streak_days\": \"number\", \"top_values\": {\"[]\": [\"str\"]}}, \"display_name\": \"str\", \"handle\": \"str\", \"handle_changed_at\": \"null\", \"id\": \"str\", \"intents\": {\"[]\": [\"str\"]}, \"languages\": {\"[]\": [\"str\"]}, \"life_stage\": \"null\", \"notify\": {\"email_digest\": \"str\", \"invites\": \"bool\", \"messages\": \"bool\"}, \"pronouns\": \"null\", \"social\": {\"<key>\": {\"at\": \"null\", \"granted\": \"bool\", \"version\": \"null\"}, \"discoverable\": \"bool\", \"invites_from\": \"str\", \"safety_tips_seen\": \"bool\", \"show\": {\"age_bracket\": \"bool\", \"bio\": \"bool\", \"city\": \"bool\", \"goals_categories\": \"bool\", \"life_stage\": \"bool\", \"values\": \"bool\"}}, \"updated_at\": \"str\"}",
     "{\"<key>\": {\"[]\": []}, \"avatar_url\": \"null\", \"bio\": \"null\", \"city_id\": \"str\", \"country\": \"str\", \"created_at\": \"str\", \"derived\": {\"age_bracket\": \"null\", \"focus_areas\": {\"[]\": []}, \"goals_achieved\": \"number\", \"streak_days\": \"number\", \"top_values\": {\"[]\": []}}, \"display_name\": \"str\", \"handle\": \"str\", \"handle_changed_at\": \"null\", \"id\": \"str\", \"intents\": {\"[]\": []}, \"languages\": {\"[]\": []}, \"life_stage\": \"null\", \"notify\": {\"email_digest\": \"str\", \"invites\": \"bool\", \"messages\": \"bool\"}, \"pronouns\": \"null\", \"social\": {\"<key>\": {\"at\": \"null\", \"granted\": \"bool\", \"version\": \"null\"}, \"discoverable\": \"bool\", \"invites_from\": \"str\", \"safety_tips_seen\": \"bool\", \"show\": {\"age_bracket\": \"bool\", \"bio\": \"bool\", \"city\": \"bool\", \"goals_categories\": \"bool\", \"life_stage\": \"bool\", \"values\": \"bool\"}}, \"updated_at\": \"str\"}",
+    "{\"<key>\": {\"[]\": []}, \"avatar_url\": \"null\", \"bio\": \"str\", \"city_id\": \"null\", \"country\": \"null\", \"created_at\": \"str\", \"derived\": {\"age_bracket\": \"null\", \"focus_areas\": {\"[]\": []}, \"goals_achieved\": \"number\", \"streak_days\": \"number\", \"top_values\": {\"[]\": []}}, \"display_name\": \"str\", \"handle\": \"str\", \"handle_changed_at\": \"null\", \"id\": \"str\", \"intents\": {\"[]\": []}, \"languages\": {\"[]\": []}, \"life_stage\": \"null\", \"notify\": {\"email_digest\": \"str\", \"invites\": \"bool\", \"messages\": \"bool\"}, \"pronouns\": \"null\", \"social\": {\"<key>\": {\"at\": \"null\", \"granted\": \"bool\", \"version\": \"null\"}, \"discoverable\": \"bool\", \"invites_from\": \"str\", \"safety_tips_seen\": \"bool\", \"show\": {\"age_bracket\": \"bool\", \"bio\": \"bool\", \"city\": \"bool\", \"goals_categories\": \"bool\", \"life_stage\": \"bool\", \"values\": \"bool\"}}, \"updated_at\": \"str\"}",
     "{\"<key>\": {\"[]\": []}, \"avatar_url\": \"null\", \"bio\": \"str\", \"city_id\": \"null\", \"country\": \"null\", \"created_at\": \"str\", \"derived\": {\"age_bracket\": \"str\", \"focus_areas\": {\"[]\": []}, \"goals_achieved\": \"number\", \"streak_days\": \"number\", \"top_values\": {\"[]\": []}}, \"display_name\": \"str\", \"handle\": \"str\", \"handle_changed_at\": \"null\", \"id\": \"str\", \"intents\": {\"[]\": []}, \"languages\": {\"[]\": []}, \"life_stage\": \"null\", \"notify\": {\"email_digest\": \"str\", \"invites\": \"bool\", \"messages\": \"bool\"}, \"pronouns\": \"null\", \"social\": {\"<key>\": {\"at\": \"null\", \"granted\": \"bool\", \"version\": \"null\"}, \"discoverable\": \"bool\", \"invites_from\": \"str\", \"safety_tips_seen\": \"bool\", \"show\": {\"age_bracket\": \"bool\", \"bio\": \"bool\", \"city\": \"bool\", \"goals_categories\": \"bool\", \"life_stage\": \"bool\", \"values\": \"bool\"}}, \"updated_at\": \"str\"}",
     "{\"<key>\": {\"[]\": []}, \"avatar_url\": \"null\", \"bio\": \"str\", \"city_id\": \"null\", \"country\": \"str\", \"created_at\": \"str\", \"derived\": {\"age_bracket\": \"null\", \"focus_areas\": {\"[]\": []}, \"goals_achieved\": \"number\", \"streak_days\": \"number\", \"top_values\": {\"[]\": []}}, \"display_name\": \"str\", \"handle\": \"str\", \"handle_changed_at\": \"null\", \"id\": \"str\", \"intents\": {\"[]\": [\"str\"]}, \"languages\": {\"[]\": [\"str\"]}, \"life_stage\": \"null\", \"notify\": {\"email_digest\": \"str\", \"invites\": \"bool\", \"messages\": \"bool\"}, \"pronouns\": \"str\", \"social\": {\"<key>\": {\"at\": \"null\", \"granted\": \"bool\", \"version\": \"null\"}, \"discoverable\": \"bool\", \"invites_from\": \"str\", \"safety_tips_seen\": \"bool\", \"show\": {\"age_bracket\": \"bool\", \"bio\": \"bool\", \"city\": \"bool\", \"goals_categories\": \"bool\", \"life_stage\": \"bool\", \"values\": \"bool\"}}, \"updated_at\": \"str\"}"
    ]
@@ -3882,6 +3892,7 @@
    "shapes": [
     "{\"code\": \"str\", \"error\": \"str\", \"fields\": {\"[]\": [{\"field\": \"str\", \"params\": {\"allowed\": \"str\"}, \"rule\": \"str\"}]}, \"message\": \"str\", \"request_id\": \"str\"}",
     "{\"code\": \"str\", \"error\": \"str\", \"fields\": {\"[]\": [{\"field\": \"str\", \"params\": {\"max\": \"number\"}, \"rule\": \"str\"}]}, \"message\": \"str\", \"request_id\": \"str\"}",
+    "{\"code\": \"str\", \"error\": \"str\", \"fields\": {\"[]\": [{\"field\": \"str\", \"params\": {\"reasons\": {\"[]\": [\"str\"]}}, \"rule\": \"str\"}]}, \"message\": \"str\", \"request_id\": \"str\"}",
     "{\"code\": \"str\", \"error\": \"str\", \"fields\": {\"[]\": [{\"field\": \"str\", \"params\": {}, \"rule\": \"str\"}]}, \"message\": \"str\", \"request_id\": \"str\"}",
     "{\"code\": \"str\", \"error\": \"str\", \"fields\": {\"[]\": [{\"field\": \"str\", \"rule\": \"str\"}]}, \"message\": \"str\", \"request_id\": \"str\"}"
    ]
@@ -5001,6 +5012,7 @@
    "headers": "h1",
    "shapes": [
     "{\"code\": \"str\", \"error\": \"str\", \"fields\": {\"[]\": [{\"field\": \"str\", \"params\": {\"max\": \"number\"}, \"rule\": \"str\"}]}, \"message\": \"str\", \"request_id\": \"str\"}",
+    "{\"code\": \"str\", \"error\": \"str\", \"fields\": {\"[]\": [{\"field\": \"str\", \"params\": {}, \"rule\": \"str\"}]}, \"message\": \"str\", \"request_id\": \"str\"}",
     "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
    ]
   },
@@ -5471,6 +5483,23 @@
     "PAYLOAD_TOO_LARGE"
    ],
    "headers": "h1",
+   "shapes": [
+    "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
+   ]
+  }
+ },
+ "POST /telemetry/vitals": {
+  "204": {
+   "headers": "h28",
+   "shapes": [
+    "\"null\""
+   ]
+  },
+  "400": {
+   "codes": [
+    "INVALID_BEACON"
+   ],
+   "headers": "h28",
    "shapes": [
     "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
    ]
@@ -6716,7 +6745,7 @@
  },
  "POST /users/<user_id>/values": {
   "200": {
-   "headers": "h28",
+   "headers": "h29",
    "shapes": [
     "{\"_id\": \"str\", \"archived_at\": \"null\", \"color\": \"str\", \"create_date\": \"str\", \"custom\": \"bool\", \"last_modified_date\": \"str\", \"position\": \"number\", \"template_key\": \"null\", \"title\": \"str\", \"user_id\": \"str\", \"version\": \"number\", \"weight\": \"number\"}",
     "{\"_id\": \"str\", \"archived_at\": \"null\", \"color\": \"str\", \"create_date\": \"str\", \"custom\": \"bool\", \"last_modified_date\": \"str\", \"position\": \"number\", \"template_key\": \"str\", \"title\": \"str\", \"user_id\": \"str\", \"version\": \"number\", \"weight\": \"number\"}"
@@ -6730,7 +6759,7 @@
     "UNKNOWN_TEMPLATE",
     "VALIDATION_ERROR"
    ],
-   "headers": "h28",
+   "headers": "h29",
    "shapes": [
     "{\"code\": \"str\", \"error\": \"str\", \"fields\": {\"[]\": [{\"field\": \"str\", \"params\": {\"max\": \"number\", \"min\": \"number\"}, \"rule\": \"str\"}, {\"field\": \"str\", \"params\": {\"max\": \"number\"}, \"rule\": \"str\"}, {\"field\": \"str\", \"params\": {}, \"rule\": \"str\"}]}, \"message\": \"str\", \"request_id\": \"str\"}",
     "{\"code\": \"str\", \"error\": \"str\", \"fields\": {\"[]\": [{\"field\": \"str\", \"params\": {\"max\": \"number\", \"min\": \"number\"}, \"rule\": \"str\"}]}, \"message\": \"str\", \"request_id\": \"str\"}",
@@ -6765,7 +6794,7 @@
    "codes": [
     "IDEMPOTENCY_IN_PROGRESS"
    ],
-   "headers": "h29",
+   "headers": "h30",
    "shapes": [
     "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
    ]
@@ -7690,10 +7719,9 @@
    "access-control-expose-headers",
    "cache-control: no-store",
    "content-security-policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
-   "content-type: application/json; charset=utf-8",
+   "content-type: application/json",
    "cross-origin-opener-policy: same-origin",
    "cross-origin-resource-policy: same-site",
-   "idempotent-replayed",
    "permissions-policy: geolocation=(), camera=(), microphone=(), payment=(), usb=()",
    "referrer-policy: strict-origin-when-cross-origin",
    "x-content-type-options: nosniff",
@@ -7708,9 +7736,9 @@
    "content-type: application/json; charset=utf-8",
    "cross-origin-opener-policy: same-origin",
    "cross-origin-resource-policy: same-site",
+   "idempotent-replayed",
    "permissions-policy: geolocation=(), camera=(), microphone=(), payment=(), usb=()",
    "referrer-policy: strict-origin-when-cross-origin",
-   "retry-after: 1",
    "x-content-type-options: nosniff",
    "x-frame-options: DENY"
   ],
@@ -7726,6 +7754,21 @@
    "cross-origin-resource-policy: same-site",
    "permissions-policy: geolocation=(), camera=(), microphone=(), payment=(), usb=()",
    "referrer-policy: strict-origin-when-cross-origin",
+   "x-content-type-options: nosniff",
+   "x-frame-options: DENY"
+  ],
+  "h30": [
+   "access-control-allow-credentials: true",
+   "access-control-allow-origin",
+   "access-control-expose-headers",
+   "cache-control: no-store",
+   "content-security-policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+   "content-type: application/json; charset=utf-8",
+   "cross-origin-opener-policy: same-origin",
+   "cross-origin-resource-policy: same-site",
+   "permissions-policy: geolocation=(), camera=(), microphone=(), payment=(), usb=()",
+   "referrer-policy: strict-origin-when-cross-origin",
+   "retry-after: 1",
    "x-content-type-options: nosniff",
    "x-frame-options: DENY"
   ],

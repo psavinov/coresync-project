@@ -10987,6 +10987,123 @@
     }
    }
   },
+  "/api/v1/telemetry/vitals": {
+   "post": {
+    "operationId": "telemetry_receive_vitals_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "description": "{route_group, metrics: {LCP, INP, CLS, TTFB}}",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "INVALID_BEACON",
+              "VALIDATION_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Bad Request: `INVALID_BEACON`, `VALIDATION_ERROR`"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "RATE_LIMITED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Too Many Requests: `RATE_LIMITED`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "summary": "Receive the SPA's web vitals for one page view (anonymous, consent-gated in the SPA)",
+    "tags": [
+     "telemetry"
+    ],
+    "x-error-codes": {
+     "400": [
+      "INVALID_BEACON",
+      "VALIDATION_ERROR"
+     ],
+     "429": [
+      "RATE_LIMITED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
   "/api/v1/users": {
    "post": {
     "operationId": "user_create_user_post",
