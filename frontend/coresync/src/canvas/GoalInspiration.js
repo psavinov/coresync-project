@@ -101,13 +101,19 @@ export default function GoalInspiration({ valueId, onPick, pickedId = null }) {
 
   return (
     <div className="mb-3">
-      <button type="button" className="btn btn-sm btn-outline-secondary" aria-expanded={open}
+      <button type="button" className={`btn btn-sm btn-outline-secondary ${styles.disclosure}`} aria-expanded={open}
         aria-controls="goal-inspiration-list" onClick={() => setOpen((value) => !value)}>
         <Icon name="sparkles" className="me-1" />{t('suggest.goal.toggle')}
+        <Icon name="chevron-down" className={`ms-1 ${styles.disclosureChevron}`} />
       </button>
       {open && (
-        <div id="goal-inspiration-list" className="mt-2">
-          <p className="small text-muted mb-2">{t('suggest.goal.intro')}</p>
+        <div id="goal-inspiration-list" className={styles.disclosurePanel}>
+          <div className="d-flex align-items-start gap-2 mb-2">
+            <p className="small text-muted m-0 flex-grow-1">{t('suggest.goal.intro')}</p>
+            <button type="button" className="btn btn-sm btn-link p-0 text-nowrap" onClick={() => setOpen(false)}>
+              {t('suggest.hide')}
+            </button>
+          </div>
           <ul className={`list-unstyled m-0 ${styles.ideaList}`}>
             {shownItems.map((item) => (
               <li key={item.id} className={styles.idea}>

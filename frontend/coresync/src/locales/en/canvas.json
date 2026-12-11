@@ -280,6 +280,7 @@
     },
     "not_relevant_for": "Not relevant: {{title}}",
     "show_more": "Show more",
+    "hide": "Hide ideas",
     "action": {
       "toggle_one": "Suggested actions ({{count}})",
       "toggle_other": "Suggested actions ({{count}})",

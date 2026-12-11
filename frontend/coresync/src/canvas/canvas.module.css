@@ -107,6 +107,36 @@
   background: var(--cs-surface-2);
 }
 
+/* B-041: the "Need inspiration?" / "Suggested actions" disclosure shows its state: a chevron that flips, a tinted
+   "pressed" look while open, and the open panel framed under it with its own "Hide ideas" link. */
+.disclosure[aria-expanded="true"] {
+  background: var(--cs-primary-subtle);
+  border-color: var(--cs-primary);
+  color: var(--cs-primary-hover);
+}
+
+.disclosure-chevron {
+  transition: transform 0.15s ease;
+}
+
+.disclosure[aria-expanded="true"] .disclosure-chevron {
+  transform: rotate(180deg);
+}
+
+.disclosure-panel {
+  margin-top: var(--cs-space-1);
+  padding: var(--cs-space-2);
+  border: 1px solid var(--cs-primary);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-chevron {
+    transition: none;
+  }
+}
+
 /* Print (I-02.15): the scrolling canvas becomes normal flow so every page prints, without the photo overlay. */
 @media print {
   .canvas {

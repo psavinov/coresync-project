@@ -119,12 +119,16 @@ export function LevelSuggestions({ level, goal, items, onRemove, addActions }) {
 
   return (
     <div>
-      <button type="button" className="btn btn-sm btn-link p-0" aria-expanded={open} aria-controls={listId}
-        onClick={() => setOpen((value) => !value)}>
+      <button type="button" className={`btn btn-sm btn-outline-secondary ${styles.disclosure}`} aria-expanded={open}
+        aria-controls={listId} onClick={() => setOpen((value) => !value)}>
         <Icon name="sparkles" className="me-1" />{t('suggest.action.toggle', { count: items.length })}
+        <Icon name="chevron-down" className={`ms-1 ${styles.disclosureChevron}`} />
       </button>
       {open && (
-        <div id={listId}>
+        <div id={listId} className={styles.disclosurePanel}>
+          <div className="text-end">
+            <button type="button" className="btn btn-sm btn-link p-0" onClick={() => setOpen(false)}>{t('suggest.hide')}</button>
+          </div>
           <ul className="list-unstyled m-0">
             {items.map((item) => (
               <li key={item.id} className={styles.idea}>

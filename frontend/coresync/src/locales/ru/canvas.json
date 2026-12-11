@@ -302,6 +302,7 @@
     },
     "not_relevant_for": "Не подходит: {{title}}",
     "show_more": "Показать ещё",
+    "hide": "Скрыть идеи",
     "action": {
       "toggle_one": "Предложенные действия ({{count}})",
       "toggle_few": "Предложенные действия ({{count}})",

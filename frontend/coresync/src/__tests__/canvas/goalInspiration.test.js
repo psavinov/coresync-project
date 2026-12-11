@@ -69,6 +69,22 @@ describe('"Need inspiration?" panel in the goal editor (I-03.12)', () => {
     expect(await axeViolations(list)).toEqual([]);
   });
 
+  test('B-041: the open toggle looks pressed and a "Hide ideas" link in the panel closes it', () => {
+    renderEditor();
+    const toggle = screen.getByRole('button', { name: 'Need inspiration?' });
+    expect(toggle.className).toMatch(/disclosure/);
+    userEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    const panel = document.getElementById('goal-inspiration-list');
+    expect(panel.className).toMatch(/disclosure-panel|disclosurePanel/);
+    userEvent.click(within(panel).getByRole('button', { name: 'Hide ideas' }));
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(document.getElementById('goal-inspiration-list')).toBeNull();
+    userEvent.click(toggle);
+    userEvent.click(toggle);                                              // the toggle itself closes it too
+    expect(document.getElementById('goal-inspiration-list')).toBeNull();
+  });
+
   test('one click fills title, targets, importance and the deadline; saving stores template_id and reports it', () => {
     const props = renderEditor();
     props.addGoal.mockImplementation((u, data, t, ok) => ok({ _id: 'new', ...data }));

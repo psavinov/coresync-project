@@ -287,6 +287,7 @@
     },
     "not_relevant_for": "No me sirve: {{title}}",
     "show_more": "Mostrar más",
+    "hide": "Ocultar ideas",
     "action": {
       "toggle_one": "Acciones sugeridas ({{count}})",
       "toggle_other": "Acciones sugeridas ({{count}})",
