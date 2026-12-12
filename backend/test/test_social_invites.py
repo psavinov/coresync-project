@@ -12,6 +12,7 @@ from social.invites import PRESETS
 from social.matching import recompute_for
 from social.models import Block, Cooldown
 from social.refs import make_ref
+from social.rules import can_invite
 from util.profiles import ensure_profile
 
 VALUES = ["family", "health", "growth"]
@@ -234,6 +235,19 @@ def test_withdraw_and_who_may_respond(client, app, people):
     assert client.post(f"/social/invites/{invite_id}/accept", headers=auth("them")).status_code == 404
 
 
+def test_withdrawn_invite_puts_the_pair_back_in_both_discover_lists(client, app, people):
+    """B-049: sending purges the pair from both lists; withdrawing frees it, so both see each other again at once."""
+    db = people
+    invite_id = send(client, app, "them").get_json()["id"]
+    assert db.match_candidates.count_documents({"user_id": "me", "candidate_id": "them"}) == 0
+    assert client.post(f"/social/invites/{invite_id}/withdraw", headers=auth("me")).status_code == 204
+    assert db.match_candidates.count_documents({"user_id": "me", "candidate_id": "them"}) == 1
+    assert db.match_candidates.count_documents({"user_id": "them", "candidate_id": "me"}) == 1
+    cards = client.get("/social/matches", headers=auth("me")).get_json()["items"]
+    assert len(cards) == db.match_candidates.count_documents({"user_id": "me"})
+    assert can_invite(db, "me", "them")          # and may be invited again (the weekly limit still counts it)
+
+
 def test_withdrawing_a_declined_invite_looks_the_same_and_keeps_the_cooldown(client, app, people):
     db = people
     invite_id = send(client, app, "them").get_json()["id"]
@@ -242,6 +256,7 @@ def test_withdrawing_a_declined_invite_looks_the_same_and_keeps_the_cooldown(cli
     assert db.invites.find_one({"_id": invite_id})["status"] == "declined"
     assert client.get("/social/invites?box=sent", headers=auth("me")).get_json()["items"] == []
     assert db.cooldowns.count_documents({"pair_key": pair_key("me", "them")}) == 1
+    assert db.match_candidates.count_documents({"user_id": "me", "candidate_id": "them"}) == 0   # still cooling down
 
 
 def test_expired_invites_cant_be_accepted(client, app, people):

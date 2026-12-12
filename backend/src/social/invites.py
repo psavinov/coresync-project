@@ -20,6 +20,7 @@ the recipient, so both boxes keep showing the names each side knew.
 """
 import datetime as dt
 import json
+import logging
 import uuid
 from typing import Annotated, Optional
 
@@ -39,7 +40,7 @@ from social.aliases import alias_key, discoverable_city_counts, render_alias
 from social.content_filter import check_text, record_sent, spam_check
 from social.discover import _gate
 from social.eligibility import social_eligibility
-from social.matching import purge_pair
+from social.matching import purge_pair, recompute_for
 from social.cooldowns import start_cooldown
 from social.models import INVITE_MESSAGE_MAX, Contact, Conversation, Invite
 from social.rules import can_invite
@@ -48,6 +49,8 @@ from util.http import error, json_body
 from util.rate_limit import rate_limit
 from util.time_util import iso_utc, utcnow
 from util.idempotency import idempotent
+
+log = logging.getLogger(__name__)
 
 bp = Blueprint("social_invites", __name__)
 PRESETS = ("accountability", "health_goals", "career_goals", "share_values", "mentor", "say_hello")
@@ -290,7 +293,15 @@ def withdraw_invite(invite_id):
         return error(404, "Invite not found.", code="NOT_FOUND")
     # Declined and blocked invites look pending to the sender, so withdrawing them must look the same: the stored
     # status only changes for a really pending invite (a decline's cooldown stays).
-    db[INVITES].update_one({"_id": doc["_id"], "status": "pending"}, {"$set": {"status": "withdrawn", "responded_at": now}})
+    withdrawn = db[INVITES].update_one({"_id": doc["_id"], "status": "pending"},
+                                       {"$set": {"status": "withdrawn", "responded_at": now}}).modified_count
     db[INVITES].update_one({"_id": doc["_id"], "status": {"$in": ["declined", "blocked"]}},
                            {"$set": {"withdrawn_at": now}})
+    if withdrawn:
+        # B-049: sending purged the pair from both lists (purge_pair); a withdrawn invite frees the pair, so rebuild
+        # the sender's list now (it also re-adds the sender to the recipient's list) instead of waiting for the night.
+        try:
+            recompute_for(db, me, now=now)
+        except Exception:                    # the withdraw itself succeeded; the nightly run catches up
+            log.exception("match list recompute after a withdrawn invite failed")
     return "", 204
