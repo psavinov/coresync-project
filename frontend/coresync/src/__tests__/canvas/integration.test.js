@@ -56,7 +56,7 @@ test('anonymous visitor sees the landing page', () => {
   render(<App />);
   expect(screen.getByText('Welcome to CoreSync')).toBeInTheDocument();
   expect(screen.getByText('Get started')).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'What it is all about' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Live by what matters most' })).toBeInTheDocument();
   expect(screen.queryByText('Add ▾')).toBeNull();
 });
 

@@ -6,10 +6,26 @@
     "cta": "Get started"
   },
   "about": {
-    "title": "What it is all about",
-    "p1": "Life is busy, and it's easy to lose sight of what really matters to you.",
-    "p2": "CoreSync helps you name your values, set goals that serve them and plan small actions that move you forward.",
-    "p3": "You get a clear picture of where your time goes, and a report that shows what to change."
+    "title": "Live by what matters most",
+    "lead": "CoreSync is a goal app that starts with your values. It connects what you care about to your goals and daily actions, then shows you honestly where your effort goes.",
+    "steps": {
+      "values": {
+        "title": "Name your values",
+        "text": "Pick what matters most to you, like family, health or growth, from our library or in your own words."
+      },
+      "goals": {
+        "title": "Set goals that serve them",
+        "text": "Link each goal to a value and give it a minimum, a target and a stretch level, so even a hard week counts."
+      },
+      "actions": {
+        "title": "Act a little every day",
+        "text": "Plan small actions and check in within seconds. Reminders and accountability partners keep you going."
+      },
+      "report": {
+        "title": "See where your effort goes",
+        "text": "Your report shows whether your time matches your values, and what to change next."
+      }
+    }
   },
   "pricing": {
     "title": "Pricing",

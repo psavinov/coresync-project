@@ -136,10 +136,15 @@ describe('§1.2 wording fixes have keys with the proposed text (I-01.02)', () =>
     bodies.forEach(([, text]) => expect(text.split(/(?<=[.!?])\s+/).length).toBeLessThanOrEqual(2));
   });
 
-  test('row #33: About is three short paragraphs (problem → how CoreSync helps → what you get)', () => {
+  test('row #33 (reworked by B-046): About is a short pitch and four short steps (values → goals → actions → report)', () => {
     const about = CATALOGUE.landing.about;
-    expect(Object.keys(about)).toEqual(['title', 'p1', 'p2', 'p3']);
-    ['p1', 'p2', 'p3'].forEach((p) => expect(about[p].length).toBeLessThan(140));
+    expect(Object.keys(about)).toEqual(['title', 'lead', 'steps']);
+    expect(about.lead.length).toBeLessThan(200);
+    expect(Object.keys(about.steps)).toEqual(['values', 'goals', 'actions', 'report']);
+    Object.values(about.steps).forEach((step) => {
+      expect(step.title.length).toBeLessThan(40);
+      expect(step.text.length).toBeLessThan(140);
+    });
   });
 
   test('row #34 (quotes) is covered by quotes.json above, 16, 24, 25, 28, 29 and 30 are retired (I-04.27, I-02.25, I-05.19, I-05.21); every row 1–35 is accounted for', () => {

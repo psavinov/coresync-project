@@ -1,4 +1,4 @@
-/* Marketing pages: hero, about, pricing, contact (I-09.07, B-045). Lazy-loaded with the landing route once I-04.01 lands. */
+/* Marketing pages: hero, about, pricing, contact (I-09.07, B-045, B-046). Lazy-loaded with the landing route once I-04.01 lands. */
 
 /* Responsive AVIF/WebP hero (I-09.14): sm is a 750×1000 portrait crop for phones; the JPEG is the fallback
    for browsers without image-set(). Regenerate with scripts/build-images.sh. */
@@ -137,10 +137,6 @@
   background-image: image-set(url(/img/about-dark.webp) type("image/webp"), url(/img/about-dark.png) type("image/png"));
 }
 
-.about .about-container .content {
-  background: var(--cs-surface);
-}
-
 .about .about-container .title {
   color: var(--cs-text);
   font-weight: 700;
@@ -155,10 +151,48 @@
 
 .about .about-container p {
   line-height: 26px;
+  margin: 0;
 }
 
-.about .about-container p:last-child {
-  margin-bottom: 0;
+/* B-046: a one-line pitch, then the product in four numbered steps, each with an icon in a tinted circle. */
+.about .about-lead {
+  font-size: 18px;
+  color: var(--cs-text-muted);
+}
+
+.about .about-steps {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+  display: grid;
+  gap: 20px;
+}
+
+.about .about-step {
+  display: flex;
+  gap: 16px;
+}
+
+.about .about-step-icon {
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cs-primary-subtle);
+}
+
+.about .about-step-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--cs-text);
+  margin: 2px 0 4px;
+}
+
+.about .about-step-icon,
+.about .about-step-number {
+  color: var(--cs-primary);
 }
 
 .pricing {

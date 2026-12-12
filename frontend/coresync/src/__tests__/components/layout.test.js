@@ -30,7 +30,7 @@ const withScroll = (ui) => render(<ScrollProvider>{ui}</ScrollProvider>, FEEDBAC
 describe('static sections', () => {
   test('About renders its copy', () => {
     render(<About />);
-    expect(screen.getByRole('heading', { name: 'What it is all about' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Live by what matters most' })).toBeInTheDocument();
   });
 
   test('Contact renders contact info and map', () => {

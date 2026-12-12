@@ -6,10 +6,26 @@
     "cta": "Empezar"
   },
   "about": {
-    "title": "De qué se trata",
-    "p1": "La vida va rápido y es fácil perder de vista lo que de verdad te importa.",
-    "p2": "CoreSync te ayuda a poner nombre a tus valores, fijar metas que los sirvan y planificar pequeñas acciones que te hagan avanzar.",
-    "p3": "Ves con claridad a qué dedicas tu tiempo y recibes un informe que te muestra qué cambiar."
+    "title": "Vive según lo que más te importa",
+    "lead": "CoreSync es una app de metas que empieza por tus valores. Conecta lo que te importa con tus metas y tus acciones diarias, y te muestra con honestidad a dónde va tu esfuerzo.",
+    "steps": {
+      "values": {
+        "title": "Nombra tus valores",
+        "text": "Elige lo que más te importa, como la familia, la salud o el crecimiento, de nuestra biblioteca o con tus propias palabras."
+      },
+      "goals": {
+        "title": "Fija metas que los sirvan",
+        "text": "Vincula cada meta a un valor y dale un nivel mínimo, uno objetivo y uno de reto, para que incluso una semana difícil cuente."
+      },
+      "actions": {
+        "title": "Avanza un poco cada día",
+        "text": "Planifica pequeñas acciones y registra tu día en segundos. Los recordatorios y tus compañeros de compromiso te ayudan a seguir."
+      },
+      "report": {
+        "title": "Mira a dónde va tu esfuerzo",
+        "text": "Tu informe muestra si tu tiempo coincide con tus valores y qué cambiar a continuación."
+      }
+    }
   },
   "pricing": {
     "title": "Precios",
