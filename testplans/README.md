@@ -1,0 +1,99 @@
+# CoreSync test plans
+
+Manual test plans for every feature of CoreSync, written for testers who don't read code. Each file covers one area;
+each case checks **one** thing.
+
+## Where to test
+
+| What | Where (local stack) |
+|------|---------------------|
+| The app | http://localhost:8080 (Docker `web` service), or http://localhost:3000 when the dev server runs (`npm start`) |
+| Emails (verification, reset, reminders, digests) | Mailpit: http://localhost:8025 — every email the app sends lands here |
+| API docs (admin cases only) | http://localhost:8000/api/v1/docs |
+
+## Test accounts
+
+Passwords are kept outside these documents — ask the test lead.
+
+| Account | Plan / role | Use it for |
+|---------|-------------|------------|
+| **free@coresync.me** ("Free") | Free plan | Everything a new, non-paying user can do; limits and upgrade prompts |
+| **advanced@coresync.me** ("Advanced") | Advanced plan ($2.99 a month) | Paid features: compare reports, suggested actions, chat, 3 AI drafts a day |
+| **premium@coresync.me** ("Premium") | Premium plan ($7.99 a month) | Everything, no value limit, 20 AI drafts a day, AI goal ideas, webhooks |
+| **admin@coresync.me** ("Admin") | Admin (staff) + Free plan | KPI dashboard, staff-only pages and checks |
+| **A new account** | Free plan | Sign-up, email verification, onboarding: create it during the test (use a fresh address such as `tester+<date>@example.com`; all mail goes to Mailpit) |
+
+The four fixed accounts are already email-verified and older than 7 days, so community features are available to
+them. When a case says "a new account", sign up a fresh one.
+
+## Before the first test run: give each fixed account some data
+
+The fixed accounts start empty, so their first login opens the setup wizard. Once per account (Free, Advanced,
+Premium, Admin):
+
+1. Log in and complete the wizard (04-onboarding): pick **3–5 values**, a goal for each, and 2–3 first steps.
+2. On one goal, fill all three targets (Minimum, Target, Stretch) and set a deadline 2 weeks ahead.
+3. Add one repeating daily action and check it in on Today.
+4. Finish one weekly review (10-report-and-review, REP-020 – REP-024) so a saved report exists.
+
+Cases marked "Before you start: account has data" assume this was done.
+
+## Plan limits at a glance
+
+| Feature | Free | Advanced | Premium |
+|---------|------|----------|---------|
+| Values | up to 10 | up to 25 | unlimited |
+| Saved reports kept | 4, last 30 days | 52, last 365 days | unlimited |
+| Compare two reports | no | yes | yes |
+| Automatic weekly report | no | yes | yes |
+| Suggested actions on a goal | no | yes | yes |
+| Goal ideas per request | 5 | unlimited | unlimited |
+| Suggestion requests per day | 50 | 200 | 1000 |
+| AI drafts per day ("Improve with AI", "Explain") | 0 (none) | 3 | 20 |
+| AI goal ideas, webhooks | no | no | yes |
+| Community: see people / invite | yes | yes | yes |
+| Community: chat with contacts | no | yes | yes |
+| Invites per week | 1 | 10 | 30 |
+| Contacts | up to 3 | up to 50 | unlimited |
+| "People like you" pages per day | 3 | 5 | 10 |
+
+## How to read a case
+
+```
+### VAL-003 · Short title of the one thing being checked
+- User: which account
+- Before you start: what must already be true
+- Steps: numbered actions
+- Expected: what you should see; anything else is a bug
+```
+
+- "Pass" only if **every** line under *Expected* is true.
+- Note the browser, screen size, language and account in every bug report. Use **Help & feedback › Report a bug**
+  in the app (see `17-help-feedback-surveys.md`) or the team tracker.
+- Unless a case says otherwise, use a desktop browser window at least 1280 px wide, English, light theme.
+
+## Files
+
+| File | Area |
+|------|------|
+| [01-public-pages.md](01-public-pages.md) | Landing page (incl. Pricing), header/footer, legal pages, cookies, help center, what's new, 404 |
+| [02-sign-up-and-verification.md](02-sign-up-and-verification.md) | Sign-up with email or Google, bot check, email verification |
+| [03-log-in-and-sessions.md](03-log-in-and-sessions.md) | Log in/out, forgot/reset password, two-step login, passkey login, re-consent |
+| [04-onboarding.md](04-onboarding.md) | First-run setup wizard |
+| [05-today.md](05-today.md) | Today page: check-ins, streak, next steps, offline check-ins |
+| [06-values.md](06-values.md) | Values grid, catalogue, custom values, colours, order, sidebar |
+| [07-goals.md](07-goals.md) | Goal tree, goal editor, targets, deadlines, sub-goals, inspiration, AI goal drafts |
+| [08-actions-and-reminders.md](08-actions-and-reminders.md) | Actions, repeats, Google Calendar, suggested actions, targets ladder, reminders |
+| [09-map.md](09-map.md) | Map of values and goals |
+| [10-report-and-review.md](10-report-and-review.md) | Report, explanations, PDF, weekly review, history, compare, AI weekly recap |
+| [11-settings-profile.md](11-settings-profile.md) | Settings › Profile: name, email change, date of birth, news, picture |
+| [12-settings-social-privacy.md](12-settings-social-privacy.md) | Settings › Social & privacy: community card, bio, city, consents, AI opt-in |
+| [13-settings-account-security.md](13-settings-account-security.md) | Settings › Account: password, two-step, passkeys, sessions, calendar link, import, export, delete |
+| [14-settings-language-appearance.md](14-settings-language-appearance.md) | Language, theme, reduce motion |
+| [15-community.md](15-community.md) | People like you, invites, contacts, chat, report and block |
+| [16-notifications.md](16-notifications.md) | Bell inbox, live toasts, emails |
+| [17-help-feedback-surveys.md](17-help-feedback-surveys.md) | Feedback/bug/feature dialog, NPS and review surveys |
+| [18-plans-and-limits.md](18-plans-and-limits.md) | What each plan allows, upgrade prompts |
+| [19-admin.md](19-admin.md) | Staff-only pages and admin checks |
+| [20-accessibility-mobile-pwa.md](20-accessibility-mobile-pwa.md) | Keyboard, screen reader basics, mobile layout, install, offline |
+| [21-security-privacy.md](21-security-privacy.md) | Cross-cutting security and privacy checks |

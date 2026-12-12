@@ -1,0 +1,69 @@
+# 04 · First-run setup wizard
+
+Shown at `/app/welcome` to an account with no values that hasn't finished or skipped the wizard.
+
+### ONB-001 · Wizard opens after sign-up
+- User: a new account
+- Steps: 1. Sign up (SIGN-001).
+- Expected: "Welcome to CoreSync" with "Step 1 of 5: Welcome" and a progress bar. Buttons "Let's start" and "Skip
+  setup".
+
+### ONB-002 · Pick values
+- User: a new account
+- Steps: 1. "Let's start". 2. Pick 3 values from the list (use "Search values" to find one).
+- Expected: "What matters most to you?" with "Pick 3 to 5 values". The counter reads "3 picked (3–5)". "Next" is
+  enabled.
+
+### ONB-003 · Too few values
+- User: a new account
+- Steps: 1. At the values step pick only 1 value. 2. Click "Next".
+- Expected: "Pick at least 3 values." You stay on the step.
+
+### ONB-004 · Too many values
+- User: a new account
+- Steps: 1. Try to pick a 6th value.
+- Expected: "You can pick up to 5 values for now." The 6th isn't added.
+
+### ONB-005 · Set importance
+- User: a new account
+- Steps: 1. Continue to "How important is each one?". 2. Set each value from 1 to 5.
+- Expected: Each value has a control labelled "Importance of <value>: <number>"; changes are kept when you go Back
+  and Next.
+
+### ONB-006 · Pick a goal per value
+- User: a new account
+- Steps: 1. Continue to "Pick a goal for each value". 2. For one value pick a suggested goal, for one write "My own
+  goal", for one choose "Not now".
+- Expected: Each choice is accepted. "My own goal" shows a text field "Your goal for <value>".
+
+### ONB-007 · Choose first steps
+- User: a new account
+- Steps: 1. Continue to "Choose your first steps". 2. Tick two suggested actions. 3. "Finish".
+- Expected: "You're all set! Here's your Today page." You land on Today and the picked actions are there.
+
+### ONB-008 · Values, goals and actions were created
+- User: the account from ONB-007
+- Steps: 1. Open Values.
+- Expected: The 3 values with the importance you chose; each has the goal you picked (none for "Not now"); the goals
+  have the actions you ticked.
+
+### ONB-009 · Skip setup
+- User: a new account
+- Steps: 1. On the first step click "Skip setup".
+- Expected: You land on Today with "Start by adding the values that matter to you." and an "Add a value" button. Reloading
+  doesn't bring the wizard back.
+
+### ONB-010 · Wizard isn't forced again after finishing
+- User: the account from ONB-007
+- Steps: 1. Log out and log in again. 2. Click "Today" in the navigation.
+- Expected: You land on Today, not on the wizard.
+
+### ONB-011 · Back keeps earlier answers
+- User: a new account
+- Steps: 1. Go to step 4. 2. Click Back twice, then Next twice.
+- Expected: Values and importance picked earlier are still selected.
+
+### ONB-012 · Wizard in another language
+- User: a new account with the app in Русский
+- Steps: 1. Sign up and go through the wizard.
+- Expected: All texts, value names and suggested goals/actions are in Russian.

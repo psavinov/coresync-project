@@ -1,0 +1,83 @@
+# 05 · Today page
+
+`/app` — what's due today, check-ins, streak and the next step. "Before you start: account has data" means the data
+setup from the README was done.
+
+### TOD-001 · Today shows what's due
+- User: Free (account has data)
+- Steps: 1. Click "Today" in the navigation.
+- Expected: A "Due today" list with today's actions, each with "Done" and "Skip". A line "<n> of <m> done today".
+
+### TOD-002 · Mark an action done
+- User: Free (has an action due today)
+- Steps: 1. Click "Done" on an action.
+- Expected: A message "Done: <action>" with "Undo". The progress line goes up by one. The action shows as done.
+
+### TOD-003 · Undo a check-in
+- User: Free
+- Steps: 1. Do TOD-002. 2. Click "Undo" in the message.
+- Expected: "Restored." The action is open again; the progress line goes back down.
+
+### TOD-004 · Skip an action
+- User: Free
+- Steps: 1. Click "Skip" on a due action.
+- Expected: "Skipped: <action>". It no longer counts as missed.
+
+### TOD-005 · Streak starts with the first check-in
+- User: a new account with one action due today
+- Steps: 1. Before checking in, read the streak line. 2. Mark the action done.
+- Expected: Before: "Check in today to start a streak". After: "1-day streak".
+
+### TOD-006 · Nothing due today
+- User: a new account with values but no action for today
+- Steps: 1. Open Today.
+- Expected: "Nothing is due today." and, per value, "Plan an action for <value>" links that open the goal or action
+  editor.
+
+### TOD-007 · No values yet
+- User: a new account that skipped setup
+- Steps: 1. Open Today.
+- Expected: "Start by adding the values that matter to you." The "Add a value" button opens the "New value" editor.
+
+### TOD-008 · Due in the next 14 days
+- User: Free with a goal whose deadline is in 10 days
+- Steps: 1. Open Today.
+- Expected: A "Due in the next 14 days" section lists the goal with "due <date>".
+
+### TOD-009 · Next step and report link
+- User: Free (account has data)
+- Steps: 1. Look at the "Next step" card. 2. Click "Open report".
+- Expected: The card shows one suggested improvement from the report. "Open report" opens `/app/report`.
+
+### TOD-010 · Hide an insight for 30 days
+- User: Free
+- Steps: 1. On the Next step card click "Hide for 30 days".
+- Expected: "Hidden for 30 days." The card shows the next insight, or disappears. Reload: the hidden one stays hidden.
+
+### TOD-011 · Weekly review entry point
+- User: Free
+- Steps: 1. Find "Weekly review" on Today. 2. Click "Start the weekly review".
+- Expected: The weekly review opens (`/app/review`), see 10-report-and-review.
+
+### TOD-012 · Swipe to check in (phone)
+- User: Free on a phone or a 390 px wide window with touch emulation
+- Steps: 1. Swipe an action right. 2. Swipe another left.
+- Expected: The hint "Swipe right for Done, left for Skip" is shown. Right = Done, left = Skip, with the same messages
+  as TOD-002/TOD-004.
+
+### TOD-013 · Check in while offline
+- User: Free
+- Steps: 1. In DevTools set Network to "Offline". 2. Click "Done" on an action.
+- Expected: "Saved on this device: <action>. It syncs when you're back online." A line "1 check-in saved on this
+  device". An offline banner is visible.
+
+### TOD-014 · Offline check-ins sync when back online
+- User: Free (after TOD-013)
+- Steps: 1. Set Network back to "Online".
+- Expected: "Syncing 1 check-in…", then "1 offline check-in synced." Reload: the action is still done.
+
+### TOD-015 · Check-in failure message
+- User: Free
+- Steps: 1. Stop the API (ask the developer) or block `/api/v1/` requests in DevTools. 2. Click "Done".
+- Expected: "We couldn't save that check-in. Please try again." (or the offline flow of TOD-013). Nothing is lost
+  silently.
