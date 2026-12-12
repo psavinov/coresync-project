@@ -181,4 +181,42 @@ describe('Community route (I-06.20)', () => {
     expect((await screen.findAllByRole('link', { name: 'Community' }))[0]).toHaveAttribute('aria-current', 'page');
     expect(document.title).toMatch(/^Community/);
   });
+
+  test('B-047: Community sits in the canvas frame, clear of the header and sidebar, and the sidebar lists the values', async () => {
+    withFlags({ social: true }, { [`${API}/social/matches`]: { items: [], labels: {}, next_cursor: null } });
+    signedIn();
+    visit('/app/community');
+    render(<App />);
+    await screen.findByRole('heading', { name: 'People like you' });
+    const page = screen.getByTestId('community-page');
+    expect(page.className).toMatch(/canvas/);
+    expect(page.firstElementChild.className).toMatch(/canvasContainer|canvas-container/);
+    expect(await screen.findByRole('link', { name: /Health/ })).toBeInTheDocument();
+    expect(screen.queryByText('No values yet')).not.toBeInTheDocument();
+  });
+});
+
+describe('log in from the landing page (B-047)', () => {
+  test('a successful login opens the app, whose header has the app nav incl. Community', async () => {
+    fetch.mockImplementation(((base) => (url) => {
+      if (url === `${API}/auth/login`) return jsonResponse(PROFILE);
+      if (url === `${API}/me/entitlements`) return jsonResponse({ features: {}, roles: ['premium'], flags: { social: true } });
+      return base(url);
+    })(fetch.getMockImplementation()));
+    visit('/');
+    render(<App />);
+    userEvent.click((await screen.findAllByText('Log in'))[0]);
+    userEvent.type(await screen.findByPlaceholderText('Email'), 'ada@example.com');
+    userEvent.type(screen.getByPlaceholderText('Password'), 'pw{enter}');
+    await waitFor(() => expect(window.location.pathname).toBe('/app'));
+    expect((await screen.findAllByRole('link', { name: 'Community' }))[0]).toBeInTheDocument();
+  });
+
+  test('a session restored on page load stays on the landing page', async () => {
+    signedIn();
+    visit('/');
+    render(<App />);
+    expect(await screen.findByText('Keep improving')).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
+  });
 });

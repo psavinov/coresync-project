@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useCallback, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { CanvasProvider, useCanvas } from '../context/CanvasContext';
 import MyCoreSync from '../canvas/MyCoreSync';
@@ -11,9 +11,11 @@ import OfflineBanner from '../components/shell/OfflineBanner';
 import InstallPrompt from '../components/shell/InstallPrompt';
 import MicroSurvey from '../components/survey/MicroSurvey';
 import shellStyles from '../components/shell/Shell.module.css';
+import canvasStyles from '../canvas/canvas.module.css';
 import { documentTitle, pageHeading, routeKey, useDocumentTitle } from './routeTitles';
 import { useTranslation } from 'react-i18next';
 import { FLAGS, useFlag } from '../context/useFlag';
+import { useAuth } from '../context/AuthContext';
 
 const Community = lazy(() => import('../components/community/Community'));
 
@@ -36,7 +38,8 @@ function CanvasShell({ settings = false, community = false }) {
   const { valueId, goalId } = useParams();
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { values, goals } = useCanvas();
+  const { values, goals, getValues, getGoals } = useCanvas();
+  const { profile } = useAuth();
   const { t } = useTranslation('common');
   const [sidebarOpen, setSidebarOpen] = useState(readSidebarOpen);
   const [addRequest, setAddRequest] = useState(null);
@@ -44,6 +47,14 @@ function CanvasShell({ settings = false, community = false }) {
   const mapOn = useFlag(FLAGS.CANVAS_MAP, true) !== false;
   const reportV2 = useFlag(FLAGS.REPORT_V2, true) !== false;
   const social = useFlag(FLAGS.SOCIAL, null);   // null while flags load: don't redirect a deep link yet
+  // B-047: Community doesn't mount the canvas, which loads the lists; load them here for the values sidebar.
+  const userId = profile?._id;
+  useEffect(() => {
+    if (!community || !userId || !profile?.token) return;
+    getValues(userId, profile.token, () => {}, () => {});
+    getGoals(userId, profile.token, () => {}, () => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [community, userId, getValues, getGoals]);
 
   const closeSettings = useCallback(() => navigate('/app'), [navigate]);
   // I-05.16: /settings/<tab> deep links; old or unknown tab names are rewritten to the canonical one.
@@ -80,9 +91,14 @@ function CanvasShell({ settings = false, community = false }) {
       <InstallPrompt />
       {pathname !== '/app/review' && !community && <MicroSurvey context="app" />}
       {community ? (
-        <div className="container py-3">
-          {social === true && <Suspense fallback={null}><Community /></Suspense>}
-        </div>
+        // B-047: the canvas's own frame, so Community keeps clear of the fixed header, the sidebar and the tab bar.
+        <section className={canvasStyles.canvas} data-testid="community-page">
+          <div className={canvasStyles.canvasContainer}>
+            <div className="container py-3 text-start">
+              {social === true && <Suspense fallback={null}><Community /></Suspense>}
+            </div>
+          </div>
+        </section>
       ) : <MyCoreSync
         routeValueId={valueId}
         routeGoalId={goalId}

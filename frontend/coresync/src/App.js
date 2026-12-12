@@ -1,10 +1,10 @@
-import { lazy, Suspense, useCallback } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import './i18n';   // translation layer first (I-01.03)
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import Header from './components/Header';
 import { ScrollProvider } from './context/ScrollContext';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { NotificationsProvider } from './context/NotificationsContext';
 import NotificationToasts from './components/NotificationToasts';
 import ScrollHandler from './util/ScrollHandler';
@@ -50,6 +50,16 @@ export function AppShell() {
     if (!open && inApp) navigate('/');
   }, [navigate]);
   const openSettings = useCallback(() => navigate('/settings'), [navigate]);
+  // B-047: logging in on the landing page opens the app (Today), where the app nav (incl. Community) lives.
+  // Only a sign-in during this visit: a restored session on page load stays wherever the URL says.
+  const { profile, initializing } = useAuth();
+  const signedIn = initializing ? null : Boolean(profile);
+  const wasSignedIn = useRef(null);
+  useEffect(() => {
+    if (signedIn === null) return;
+    if (wasSignedIn.current === false && signedIn && window.location.pathname === '/') navigate('/app');
+    wasSignedIn.current = signedIn;
+  }, [signedIn, navigate]);
   // B-035: Home · About · Contact are landing sections; from /help, /accessibility, 404… go back to the landing first.
   const goToLanding = useCallback(() => navigate('/'), [navigate]);
   // Value and goal pages name the item, so CanvasRoute titles those once the data is in (I-04.03).

@@ -115,7 +115,8 @@ export async function logIn(page, user) {
   await dialog.getByLabel('Email').fill(user.email);
   await dialog.getByLabel('Password', { exact: true }).fill(user.password);
   await dialog.getByRole('button', { name: 'Log in' }).click();
-  // Logging in stays on the landing page; the header shows the profile menu instead of "Log in".
+  // B-047: logging in on the landing page opens the app; the header shows the profile menu instead of "Log in".
+  await expect(page).toHaveURL(/\/app(\/|$)/);
   await expect(page.getByRole('banner').getByRole('button', { name: user.name })).toBeVisible();
   await answerCookieNotice(page);
 }

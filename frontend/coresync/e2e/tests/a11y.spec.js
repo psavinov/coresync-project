@@ -44,6 +44,8 @@ for (const theme of ['light', 'dark']) {
       token: user.token, body: { date: new Date().toISOString().slice(0, 10), status: 'done' },
     });
     await logIn(page, user);
+    await page.goto('/');   // B-047: login opens the app; the signed-in landing page is still scanned
+    await settled(page);
     await expectNoA11yViolations(page, testInfo, `${theme}-landing-signed-in`);
 
     for (const [name, path] of [
