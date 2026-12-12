@@ -149,3 +149,14 @@ describe('small helpers', () => {
     expect(EDITABLE_FIELDS).not.toContain('_id');
   });
 });
+
+describe('B-048: every DialogShell is displayed', () => {
+  test('a dialog without its own class still shows (Bootstrap hides a bare .modal)', () => {
+    const style = document.createElement('style');
+    style.textContent = '.modal { display: none; } .d-block { display: block !important; }';   // Bootstrap's rules
+    document.head.appendChild(style);
+    render(<DialogShell onClose={() => {}} labelledBy="t"><h2 id="t">Title</h2></DialogShell>);
+    expect(getComputedStyle(screen.getByRole('dialog')).display).toBe('block');
+    style.remove();
+  });
+});

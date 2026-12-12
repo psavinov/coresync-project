@@ -81,6 +81,8 @@ describe('Community › Discover (I-06.20)', () => {
     renderDiscover();
     userEvent.click(await screen.findByRole('button', { name: 'Invite Calm Heron' }));
     const dialog = screen.getByRole('dialog', { name: 'Invite Calm Heron' });
+    // B-048: Bootstrap hides a bare `.modal`; the dialog must carry a class that displays it.
+    expect(dialog).toHaveClass('modal', 'd-block');
     expect(within(dialog).getByLabelText(en.community.invite_presets.accountability)).toBeChecked();
     userEvent.click(within(dialog).getByRole('button', { name: 'Send invite' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());

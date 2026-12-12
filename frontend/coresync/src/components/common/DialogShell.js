@@ -94,6 +94,8 @@ export function useStepFocus(key) {
 /**
  * Accessible wrapper for the app's static modal dialogs (FE-16): role=dialog, aria-modal, plus useDialogFocus.
  * Multi-step dialogs pass `focusKey` (the current step) so each step's `data-autofocus` field gets focus (B-033).
+ * Always displayed (`d-block`, B-048): Bootstrap hides a bare `.modal`, so a dialog without a class that shows it
+ * (the invite and report dialogs) used to open invisibly.
  * Editors use EditorSurface instead (I-04.11).
  */
 function DialogShell({ className = '', onClose, labelledBy, focusKey, children }) {
@@ -103,7 +105,7 @@ function DialogShell({ className = '', onClose, labelledBy, focusKey, children }
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <div
       ref={ref}
-      className={`modal show ${className}`}
+      className={`modal show d-block ${className}`}
       tabIndex="-1"
       role="dialog"
       aria-modal="true"

@@ -58,7 +58,7 @@ export default function InviteDialog({ card, onClose, onSent, onGone }) {
   };
 
   return (
-    <DialogShell onClose={onClose} labelledBy="invite-title">
+    <DialogShell className="cs-dialog" onClose={onClose} labelledBy="invite-title">
       <Modal.Dialog centered fullscreen="sm-down">
         <Form onSubmit={submit} noValidate>
           <Modal.Header closeButton closeLabel={t('action.close')} onHide={onClose}>

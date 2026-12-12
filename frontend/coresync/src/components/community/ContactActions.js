@@ -107,7 +107,7 @@ export function ReportDialog({ contact, name, onClose, onDone, context = 'contac
   };
 
   return (
-    <DialogShell onClose={onClose} labelledBy="report-title">
+    <DialogShell className="cs-dialog" onClose={onClose} labelledBy="report-title">
       <Modal.Dialog centered fullscreen="sm-down">
         <Form onSubmit={submit} noValidate>
           <Modal.Header closeButton closeLabel={t('action.close')} onHide={onClose}>
