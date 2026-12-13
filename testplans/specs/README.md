@@ -1,0 +1,44 @@
+# Test-plan specs
+
+Playwright specs for the manual test plans in `testplans/01–21`. Each test title starts with the case IDs it covers, e.g. `COM-006..009/011 · Invite, …`. Results of the first run are in [`../RUN-2026-12-13.md`](../RUN-2026-12-13.md).
+
+## Run
+
+```bash
+make e2e-up                       # or start the coresync-e2e compose project: API :18000, events :18001, Mailpit :18025
+testplans/specs/run.sh            # all plans
+testplans/specs/run.sh tests/15-community.spec.mjs -g "COM-006"
+W=1 testplans/specs/run.sh tests/18-19.spec.mjs   # admin/limit tests change shared settings: run them alone
+```
+
+`run.sh` links `frontend/coresync/node_modules` and runs Playwright with `playwright.config.mjs`. The config builds the SPA and serves it with `vite preview` on :3100, with the E2E API URLs in the CSP. An already running preview is reused, so start it with the same `REACT_APP_*` variables. Reports go to `.report/` (HTML) and `results.json`.
+
+## How it works
+
+- **`fx.mjs`** holds the fixtures. It re-exports `frontend/coresync/e2e/helpers.js` and adds:
+  - `persona({plan, verified, aged, data, …})`: a user created through the API. `data` seeds the values Health, Family and Growth, each with a goal and an action.
+  - `member(plan, {values})` and `rematch(users)`: Community-ready users (catalogue values, consent, discoverable). `rematch` then recomputes their signals and matches.
+  - `admin()`: an admin with two-step on, logged in with a TOTP code.
+  - `apiLogin`, `inbox` and `totp`.
+  - `py(code)`: runs Python inside `coresync-e2e-api-1` and **asserts the database is `coresync_e2e`**. The specs never touch any other database.
+- **`global-setup.mjs`**:
+  - Turns on the dark `social` flag. Teardown turns it off again.
+  - Imports the sample GeoNames cities.
+  - Generates the upload fixtures into `files/`. `fixtures/small.jpg` is the one committed image.
+- **Tools:**
+  - `why.sh <pattern>` prints the error and snapshot lines of failed tests.
+  - `node explore.mjs <script.mjs>` runs an exploration script `(page, fx, snap, ctx, browser)` and prints aria snapshots.
+
+## Notes
+
+- **Expected failures:** some tests fail on purpose until open bugs are fixed. Examples are B-054, B-056 to B-059, B-064, B-071 to B-081 (see `plans/2026-Improvements/Bugs/Known-Bugs.md`). A failing test whose title matches an open bug's "Found" case is a known failure.
+- **Throttling is off on the E2E stack.** AUTH-005 (login slowdown) needs the dev stack.
+- **AI isn't served on the E2E stack.** GOAL-022/025/026, PLN-010/011 and ADM-014 can't be fully verified there.
+- **Manual only:**
+  - Google sign-in and Calendar.
+  - PWA install (PWA-001 checks only the manifest) and PWA-003.
+  - Screen readers (A11Y-005) and the full keyboard journey (A11Y-002).
+  - How emails look in mail clients (NOT-012).
+  - Random surveys (SUR-001/002/004).
+  - A week-long idle session (SEC-003).
+  - HTTPS/HSTS on staging (SEC-014).
