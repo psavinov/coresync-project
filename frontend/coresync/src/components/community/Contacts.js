@@ -52,7 +52,8 @@ export default function Contacts() {
   };
 
   return (
-    <section aria-labelledby="contacts-title">
+    // B-051: overflow-visible beats the global `section { overflow: hidden }` (base.css), which clipped the ⋯ menu.
+    <section aria-labelledby="contacts-title" className="overflow-visible">
       <h2 className="h4" id="contacts-title">{t('community.contacts.title')}</h2>
       <div className="visually-hidden" aria-live="polite" role="status">{announcement}</div>
       {failed && (

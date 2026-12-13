@@ -260,7 +260,7 @@ export default function Chat({ conversationId }) {
 
   const person = contact.person || {};
   return (
-    <section aria-labelledby="chat-title" className="d-flex flex-column gap-2">
+    <section aria-labelledby="chat-title" className="d-flex flex-column gap-2 overflow-visible">
       <div className="d-flex align-items-center gap-2">
         <Link to={CONTACTS_PATH} className="small">{t('community.chat.back')}</Link>
       </div>

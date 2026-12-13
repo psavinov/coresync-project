@@ -67,6 +67,13 @@ afterEach(() => {
 });
 
 describe('Community › Contacts (I-06.22)', () => {
+  test('[B-051] the contacts section doesn\'t clip the ⋯ menu (global `section { overflow: hidden }`)', async () => {
+    getContactsAPICall.mockResolvedValue({ items: [CONTACTS[0]] });
+    renderAt('/app/community/contacts');
+    await screen.findByRole('article', { name: /Ana/ });
+    expect(screen.getByRole('region', { name: en.community.contacts.title })).toHaveClass('overflow-visible');
+  });
+
   test('lists contacts with name, handle, last message and unread count; no axe violations', async () => {
     const { container } = renderAt('/app/community/contacts');
     const ana = await screen.findByRole('article', { name: /Ana/ });
