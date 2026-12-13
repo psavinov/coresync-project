@@ -7,7 +7,7 @@ import FeedbackProvider from '../../components/feedback/FeedbackProvider';
 import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationsContext';
 import {
-  blockPersonAPICall, getContactsAPICall, getConversationsAPICall, getMessagesAPICall, getSocialBadgeAPICall,
+  blockPersonAPICall, getContactsAPICall, getInvitesAPICall, respondInviteAPICall, getConversationsAPICall, getMessagesAPICall, getSocialBadgeAPICall,
   markConversationReadAPICall, pollMessagesAPICall, removeContactAPICall, reportPersonAPICall, sendMessageAPICall,
 } from '../../util/api/social.api';
 import { BADGE_POLL_MS, resetSocialBadge } from '../../context/useSocialBadge';
@@ -230,6 +230,26 @@ describe('Community badge (I-06.17)', () => {
     await act(async () => { vi.advanceTimersByTime(BADGE_POLL_MS); });
     expect(getSocialBadgeAPICall).toHaveBeenLastCalledWith('t', '"b1"');
     expect(screen.getByRole('link', { name: 'Invites 2 new invites' })).toBeInTheDocument();
+  });
+
+  test('answering an invite updates the Invites count at once, and drops the badge at zero (B-050)', async () => {
+    useAuth.mockReturnValue({ profile: { _id: 'u1', token: 't' }, entitlements: { flags: { social: true } } });
+    getInvitesAPICall.mockResolvedValue({ items: [
+      { id: 'i1', from: { card_id: 'uref-1', alias: 'Calm Heron', languages: [], intents: [] } },
+      { id: 'i2', from: { card_id: 'uref-2', alias: 'Bright Otter', languages: [], intents: [] } },
+    ] });
+    respondInviteAPICall.mockResolvedValue({ contact_id: 'c1', person: { display_name: 'Max', handle: 'max_k' } });
+    getSocialBadgeAPICall
+      .mockResolvedValueOnce({ notModified: false, etag: '"b2"', data: { invites: 2, messages: 0, total: 2 } })
+      .mockResolvedValueOnce({ notModified: false, etag: '"b1"', data: { invites: 1, messages: 0, total: 1 } })
+      .mockResolvedValueOnce({ notModified: false, etag: '"b0"', data: { invites: 0, messages: 0, total: 0 } });
+    renderAt('/app/community/invites');
+    expect(await screen.findByRole('link', { name: 'Invites 2 new invites' })).toBeInTheDocument();
+    userEvent.click(await screen.findByRole('button', { name: 'Accept the invite from Calm Heron' }));
+    expect(await screen.findByRole('link', { name: 'Invites 1 new invite' })).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Decline the invite from Bright Otter' }));
+    await waitFor(() => expect(screen.getByRole('link', { name: 'Invites' })).toBeInTheDocument());
+    expect(screen.queryByTestId('count-badge')).not.toBeInTheDocument();
   });
 
   test('no polling while the social flag is off', async () => {

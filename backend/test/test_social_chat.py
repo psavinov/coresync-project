@@ -118,6 +118,16 @@ def test_badge_counts_invites_and_unread_messages_with_etag(client, app, chat):
     assert client.get("/social/badge").status_code == 401
 
 
+def test_cors_preflight_allows_if_none_match_for_conditional_polls(app):
+    """B-050: the SPA polls the badge/chat with `If-None-Match`; without it in the CORS allow-list the browser blocks
+    every poll after the first, so counts never change until a reload."""
+    with app.test_client() as c:
+        pre = c.options("/api/v1/social/badge", headers={
+            "Origin": "http://localhost:3000", "Access-Control-Request-Method": "GET",
+            "Access-Control-Request-Headers": "authorization,if-none-match,x-coresync-client"})
+        assert "if-none-match" in pre.headers.get("Access-Control-Allow-Headers", "").lower()
+
+
 def test_message_received_notifies_once_per_unread_batch(client, chat):
     db, cid, _ = chat
     notes = lambda: list(db.notifications.find({"user_id": "me", "type": "message.received"}))  # noqa: E731
