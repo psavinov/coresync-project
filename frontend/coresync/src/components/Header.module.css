@@ -163,19 +163,13 @@
   max-height: fit-content;
 }
 
-.navbar-mobile>ul.top-nav>li {
-  padding: 0;
-}
-
-.navbar-mobile :global(.lnk):hover:before,
-.navbar-mobile li:hover>:global(.lnk):before,
-.navbar-mobile :global(.active):before {
-  visibility: hidden;
+.navbar-mobile.nav>ul.top-nav>li {
+  padding: 0 20px;   /* B-053: the one inset every row shares (links, language, theme, log in / profile) */
 }
 
 .navbar-mobile :global(.lnk),
 .navbar-mobile :global(.lnk):focus {
-  padding: 10px 20px;
+  padding: 10px 0;
   font-size: 15px;
   color: var(--cs-text);
 }
@@ -184,7 +178,8 @@
    text the same blue as its highlight (unreadable in the light theme). */
 .navbar-mobile :global(.lnk):hover,
 .navbar-mobile :global(.lnk.active),
-.navbar-mobile li:hover>:global(.lnk) {
+.navbar-mobile li:hover>:global(.lnk),
+.navbar-mobile .auth-item :global(.dropdown-toggle):hover {
   color: var(--cs-primary);
 }
 
@@ -254,11 +249,6 @@
   line-height: 1;
 }
 
-
-.navbar-mobile .theme-item :global(.cs-theme-toggle) {
-  color: var(--cs-text);
-}
-
 /* Log in / Sign up / profile menu items keep their own button spacing (I-04.21: they are <li>s now). */
 .nav > ul > li.auth-item {
   padding-left: 0;
@@ -285,30 +275,13 @@
   text-decoration: none;
 }
 
-
-.navbar-mobile .lang-item :global(.cs-language-toggle) {
-  color: var(--cs-text);
-}
-
-/* B-053: one left edge in the mobile sheet. Every row (language, page links, theme, log in / profile) starts its
-   content 20px in from the sheet's edge, like the page links (`.lnk` padding 10px 20px). The li padding must out-specify
-   `.navbar-mobile>ul.top-nav>li { padding: 0 }`; the toggles drop the centred 44px box they use in the header bar. */
-.navbar-mobile > ul.top-nav > li.lang-item,
-.navbar-mobile > ul.top-nav > li.theme-item {
-  padding: 0 20px;
-}
-
+/* B-053: in the mobile sheet the toggles sit on the rows' shared inset (`li` padding above): left-aligned, without
+   the centred 44px header box, the profile's button padding, or the header's light colours. */
 .navbar-mobile .lang-item :global(.cs-language-toggle),
-.navbar-mobile .theme-item :global(.cs-theme-toggle) {
+.navbar-mobile .theme-item :global(.cs-theme-toggle),
+.navbar-mobile .auth-item :global(.dropdown-toggle) {
   justify-content: flex-start;
   min-width: 0;
-}
-
-.navbar-mobile .auth-item :global(.dropdown-toggle) {
-  padding: 10px 20px;
+  padding: 10px 0;
   color: var(--cs-text);
-}
-
-.navbar-mobile .auth-item :global(.dropdown-toggle):hover {
-  color: var(--cs-primary);
 }

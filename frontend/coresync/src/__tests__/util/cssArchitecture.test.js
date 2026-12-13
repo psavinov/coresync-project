@@ -53,9 +53,10 @@ describe('CSS architecture (I-09.07)', () => {
     // A bare `.active` would also recolour `.dropdown-item.active` (blue on blue in the light theme).
     expect(css).not.toMatch(/\.navbar-mobile :global\(\.active\),/);
     expect(css).toMatch(/\.navbar-mobile :global\(\.lnk\.active\)/);
-    // The language/theme rows out-specify `.navbar-mobile>ul.top-nav>li { padding: 0 }`.
-    expect(css).toMatch(/\.navbar-mobile > ul\.top-nav > li\.lang-item,\s*\.navbar-mobile > ul\.top-nav > li\.theme-item \{\s*padding: 0 20px;/);
-    expect(css).toMatch(/\.navbar-mobile \.auth-item :global\(\.dropdown-toggle\) \{\s*padding: 10px 20px;/);
+    // One inset for every row, on the li; the toggles sit on it, left-aligned.
+    expect(css).toMatch(/\.navbar-mobile\.nav>ul\.top-nav>li \{\s*padding: 0 20px;/);
+    expect(css).toMatch(/\.navbar-mobile :global\(\.lnk\):focus \{\s*padding: 10px 0;/);
+    expect(css).toMatch(/\.navbar-mobile \.auth-item :global\(\.dropdown-toggle\) \{\s*justify-content: flex-start;\s*min-width: 0;\s*padding: 10px 0;/);
     // The profile toggle's 24px offset is for the desktop bar only.
     expect(read('src/components/ProfileBar.js')).toMatch(/className=\{`ms-lg-4 /);
   });
