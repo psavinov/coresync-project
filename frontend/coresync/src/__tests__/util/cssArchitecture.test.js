@@ -48,6 +48,18 @@ describe('CSS architecture (I-09.07)', () => {
     expect(css).toMatch(/\.menuOpen \{\s*z-index: 10;/);
   });
 
+  test('[B-053] mobile menu: one left edge for every row; the chosen language stays readable', () => {
+    const css = read('src/components/Header.module.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    // A bare `.active` would also recolour `.dropdown-item.active` (blue on blue in the light theme).
+    expect(css).not.toMatch(/\.navbar-mobile :global\(\.active\),/);
+    expect(css).toMatch(/\.navbar-mobile :global\(\.lnk\.active\)/);
+    // The language/theme rows out-specify `.navbar-mobile>ul.top-nav>li { padding: 0 }`.
+    expect(css).toMatch(/\.navbar-mobile > ul\.top-nav > li\.lang-item,\s*\.navbar-mobile > ul\.top-nav > li\.theme-item \{\s*padding: 0 20px;/);
+    expect(css).toMatch(/\.navbar-mobile \.auth-item :global\(\.dropdown-toggle\) \{\s*padding: 10px 20px;/);
+    // The profile toggle's 24px offset is for the desktop bar only.
+    expect(read('src/components/ProfileBar.js')).toMatch(/className=\{`ms-lg-4 /);
+  });
+
   test('[B-003] adjacent buttons are 8 px apart, except where the container already spaces them', () => {
     const css = read('src/styles/utilities.css').replace(/\/\*[\s\S]*?\*\//g, '');
     expect(css).toMatch(/:where\(\.btn\) \+ :where\(\.btn\) \{\s*margin-inline-start: var\(--cs-space-2\);/);

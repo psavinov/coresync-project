@@ -180,8 +180,10 @@
   color: var(--cs-text);
 }
 
+/* B-053: only the page links: a bare `.active` also hit the chosen language's `.dropdown-item.active`, painting its
+   text the same blue as its highlight (unreadable in the light theme). */
 .navbar-mobile :global(.lnk):hover,
-.navbar-mobile :global(.active),
+.navbar-mobile :global(.lnk.active),
 .navbar-mobile li:hover>:global(.lnk) {
   color: var(--cs-primary);
 }
@@ -252,9 +254,6 @@
   line-height: 1;
 }
 
-.navbar-mobile .theme-item {
-  padding: 10px 20px;
-}
 
 .navbar-mobile .theme-item :global(.cs-theme-toggle) {
   color: var(--cs-text);
@@ -286,10 +285,30 @@
   text-decoration: none;
 }
 
-.navbar-mobile .lang-item {
-  padding: 10px 20px;
-}
 
 .navbar-mobile .lang-item :global(.cs-language-toggle) {
   color: var(--cs-text);
+}
+
+/* B-053: one left edge in the mobile sheet. Every row (language, page links, theme, log in / profile) starts its
+   content 20px in from the sheet's edge, like the page links (`.lnk` padding 10px 20px). The li padding must out-specify
+   `.navbar-mobile>ul.top-nav>li { padding: 0 }`; the toggles drop the centred 44px box they use in the header bar. */
+.navbar-mobile > ul.top-nav > li.lang-item,
+.navbar-mobile > ul.top-nav > li.theme-item {
+  padding: 0 20px;
+}
+
+.navbar-mobile .lang-item :global(.cs-language-toggle),
+.navbar-mobile .theme-item :global(.cs-theme-toggle) {
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.navbar-mobile .auth-item :global(.dropdown-toggle) {
+  padding: 10px 20px;
+  color: var(--cs-text);
+}
+
+.navbar-mobile .auth-item :global(.dropdown-toggle):hover {
+  color: var(--cs-primary);
 }
