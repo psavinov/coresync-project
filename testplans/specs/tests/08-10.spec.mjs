@@ -101,7 +101,7 @@ test('ACT-010/011 · Ladder', async ({ page }) => {
   await expect(level(page, 'Target')).toContainText('No actions at this level.');
   await expect(level(page, 'Minimum').getByRole('img', { name: /last 4 weeks/ })).toBeVisible();
   await main(page).getByRole('button', { name: 'Mark Minimum reached' }).click();
-  await expect(level(page, 'Minimum')).toContainText('Minimum reached');
+  await expect(main(page).getByRole('button', { name: 'Minimum reached', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('ACT-012..014 · Reminder email, skip today, stop', async ({ page }) => {
@@ -261,7 +261,8 @@ test('REP-014/034 · Free: no Explain, compare locked', async ({ page }) => {
 });
 
 test('REP-020..025 · Weekly review end to end', async ({ page }) => {
-  const u = await persona({ data: true });
+  // not aged: a 30-day-old account is offered the NPS survey on Today first, and one survey a quarter hides the CSAT
+  const u = await persona({ data: true, aged: false });
   await api('PATCH', `/users/${u.id}/goals/${u.seed[0].goal._id}`, { token: u.token, body: { deadline: `${isoDay(-2)}T00:00:00` } });
   await openApp(page, u);
   await page.goto('/app/report');

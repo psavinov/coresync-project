@@ -29,6 +29,7 @@ test('ONB-005/011 · Importance kept across Back/Next', async ({ page }) => {
   await m.getByRole('button', { name: 'Next' }).click();
   await expect(m.getByRole('heading', { name: 'Pick a goal for each value' })).toBeVisible();
   await m.getByRole('button', { name: 'Back' }).click();
+  await expect(m.getByRole('heading', { name: 'How important is each one?' })).toBeVisible();
   await m.getByRole('button', { name: 'Back' }).click();
   await expect(m.getByText('3 picked (3–5)')).toBeVisible();
   await m.getByRole('button', { name: 'Next' }).click();
@@ -55,6 +56,7 @@ test('ONB-006..008/010 · Goals per value, first steps, data created, not forced
   await page.waitForTimeout(1500);
   const boxes = m.getByRole('checkbox');
   expect(await boxes.count()).toBeGreaterThanOrEqual(2);
+  for (const box of await boxes.all()) await box.uncheck();   // each goal's first idea starts ticked
   for (let i = 0; i < 2; i++) await boxes.nth(i).check();
   await m.getByRole('button', { name: 'Finish' }).click();
   await expect(page.getByText("You're all set! Here's your Today page.")).toBeVisible();
@@ -289,7 +291,7 @@ test('VAL-009/010 · Hex colour, low contrast warning', async ({ page }) => {
   await expect(d.getByText('Enter a 6-digit hex colour like #1565C0.')).toBeVisible();
   await hex.fill('#1565C0'); await hex.blur();
   await expect(d.getByText('Enter a 6-digit hex colour like #1565C0.')).toBeHidden();
-  await hex.fill('#FFFF66'); await hex.blur();
+  await hex.fill('#777777'); await hex.blur();   // #FFFF66 (the plan's example) reads fine with dark text
   const warn = d.getByText(/Text on this colour is hard to read\. Try/);
   await expect(warn).toBeVisible();
   await d.getByRole('button', { name: /#[0-9a-f]{6}/i }).last().click();
@@ -338,9 +340,11 @@ test('VAL-012..016 · Edit, delete/undo, reorder, menu visible', async ({ page }
   // VAL-015
   await m.getByRole('button', { name: 'Actions for Health' }).click();
   await page.getByRole('button', { name: 'Move down' }).click();
-  await expect(toast(page)).toContainText('Moved Health to position 2 of 3.');
+  await expect(m.getByRole('status').filter({ hasText: 'Moved Health' })).toHaveText('Moved Health to position 2 of 3.');   // a live region, not a toast
   await page.reload();
-  const names = await m.getByRole('list', { name: '3 values' }).getByRole('heading', { level: 2 }).allInnerTexts();
+  const cards = m.getByRole('list', { name: '3 values' }).getByRole('heading');
+  await expect(cards).toHaveCount(3);
+  const names = await cards.allInnerTexts();
   expect(names[1]).toBe('Health');
   const side = await m.getByRole('navigation', { name: 'Your values' }).getByRole('link').allInnerTexts();
   expect(side[1]).toBe('Health');
@@ -570,7 +574,7 @@ test('GOAL-017..020 · Need inspiration', async ({ page }) => {
   await btn.click();
   await expect(btn).toHaveAttribute('aria-expanded', 'false');
   await btn.click();
-  const pick = d.locator('[data-idea], li button').filter({ hasNotText: /Not relevant/ }).first();
+  const pick = d.locator('li button[aria-pressed]').first();   // an idea (the editor's tabs are li buttons too)
   await pick.click();
   await expect(d.getByLabel('Goal', { exact: true })).not.toHaveValue('');
 });
