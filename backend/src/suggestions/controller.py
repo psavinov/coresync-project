@@ -112,11 +112,19 @@ def custom_value_drafts(value, items, lang):
         return None, None
 
 
+def _wizard_goal(user_id):
+    """B-054: the first-run wizard's last step ("Choose your first steps") offers action ideas on every plan, but
+    only for the goals that wizard created (`goal_ids` is stored when it leaves the goals step), and only while it
+    is still open: finishing or skipping it ends the exception."""
+    state = (g.current_user or {}).get("onboarding") or {}
+    return state.get("status") == "in_progress" and request.args.get("goal_id") in (state.get("goal_ids") or [])
+
+
 @bp.route("/users/<user_id>/suggestions/actions", methods=["GET"])
 @bp.route("/api/v1/users/<user_id>/suggestions/actions", methods=["GET"])
 @returns_json
 @token_required
-@requires_feature("suggestions.actions")               # I-07.14: paid tiers
+@requires_feature("suggestions.actions", unless=_wizard_goal)   # I-07.14: paid tiers; the setup wizard on any plan
 @uses_quota("suggestions.requests_per_day")
 def action_suggestions(user_id):
     """Concrete actions for one of the user's goals, the requested target level first (I-03.09)."""

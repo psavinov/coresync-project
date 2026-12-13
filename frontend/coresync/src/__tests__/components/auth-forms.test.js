@@ -1,10 +1,11 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Login from '../../components/Login';
 import Signup, { googleIdentity } from '../../components/Signup';
 import { useAuth } from '../../context/AuthContext';
 import { PROFILE } from '../../test-utils';
 import * as googleOAuth from '@react-oauth/google'; // mocked in setupTests.js
+import { MIN_FILL_MS, botCheckReadyAt } from '../../components/common/BotCheck';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 
@@ -269,7 +270,18 @@ describe('Signup', () => {
     userEvent.type(screen.getByLabelText('Confirm password'), 'pw123456');
     userEvent.click(screen.getByLabelText('I agree to the Terms and Conditions and the Privacy Policy'));
     userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
-    expect(screen.getByText("One moment, we're checking you're not a bot.")).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent("One moment, we're checking you're not a bot.");
     expect(signup).not.toHaveBeenCalled();
+    userEvent.click(screen.getByText('I am not a robot'));   // B-060: sent by itself once the check passes
+    return waitFor(() => expect(signup).toHaveBeenCalledWith(expect.objectContaining({ altcha: 'altcha-payload' }),
+      expect.any(Function), expect.any(Function)));
+  });
+
+  test('[B-060] a solution with an issued time waits the server minimum, then sends once without a second click', () => {
+    const salt = 'abc?expires=2000000000&issued=1999999400&';
+    const payload = btoa(JSON.stringify({ algorithm: 'SHA-256', challenge: 'x', number: 1, salt, signature: 's' }));
+    expect(botCheckReadyAt(payload, 1000)).toBe(1000 + MIN_FILL_MS + 250);
+    expect(botCheckReadyAt('altcha-payload', 1000)).toBe(1000);
+    expect(botCheckReadyAt(btoa(JSON.stringify({ salt: 'abc' })), 1000)).toBe(1000);
   });
 });

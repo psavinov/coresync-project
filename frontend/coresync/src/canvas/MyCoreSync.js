@@ -116,7 +116,8 @@ const MyCoreSync = memo(function MyCoreSync({
 
         {welcome && (
           <OnboardingWizard values={values} goals={goals} loaded={loaded.values && loaded.goals}
-            addValue={addValue} updateValue={updateValue} addGoal={addGoal} addActions={addActions} />
+            addValue={addValue} updateValue={updateValue} deleteValue={deleteValue} addGoal={addGoal} deleteGoal={deleteGoal}
+            addActions={addActions} />
         )}
 
         {!routedValueId && today && !startWizard && loaded.values && loaded.goals && (

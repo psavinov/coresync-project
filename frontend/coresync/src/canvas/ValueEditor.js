@@ -15,6 +15,7 @@ import LoadingOverlay from '../components/common/LoadingOverlay';
 import DismissibleError from '../components/common/DismissibleError';
 import UpgradePrompt from '../components/common/UpgradePrompt';
 import { useEntitlement } from '../context/useEntitlement';
+import { VALUE_PALETTE } from '../styles/palette';
 
 function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelectedValue, updateValue}) {
   const { profile } = useAuth();
@@ -22,7 +23,11 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
   const { t } = useTranslation('canvas');
   const [isCustom, setIsCustom] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [color, setColor] = useState(selectedValue?.color || '#ffffff');
+  // B-058: a new value starts on the first palette colour (a catalogue pick switches to its suggested colour
+  // until the user picks one), never an invisible white.
+  const [color, setColor] = useState(selectedValue?.color || VALUE_PALETTE[0].hex);
+  const [colorChosen, setColorChosen] = useState(!!selectedValue);
+  const chooseColor = (next) => { setColorChosen(true); setColor(next); };
   const [weight, setWeight] = useState(selectedValue?.weight || 1);
   const [errorMessage, setErrorMessage] = useState("");
   const [serverErrors, setServerErrors] = useState({});
@@ -44,7 +49,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
     const valueObject = selectedValue ? {
       color,
       weight: parseInt(weight),
-      title: selectedValue.title,
+      title: title.trim(),   // B-057: values can be renamed (the duplicate check below still applies)
       custom: selectedValue.custom
     } : {
       title: title.trim(),
@@ -102,8 +107,9 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
   useEffect(() => {
     if (selectedDefaultValue.length) {
       setTitle(selectedDefaultValue[0].title);
+      if (!colorChosen && selectedDefaultValue[0].suggested_color) setColor(selectedDefaultValue[0].suggested_color);
     }
-  }, [selectedDefaultValue]);
+  }, [selectedDefaultValue]);   // eslint-disable-line react-hooks/exhaustive-deps -- only when the pick changes
 
   // I-04.12: inline validation. The title field is the catalogue search or the custom title input.
   const titleField = (selectedValue || isCustom) ? 'customTitle' : 'defaultValuesInput';
@@ -173,7 +179,6 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
                     placeholder={t('value.editor.custom_placeholder')}
                     value={title}
                     onChange={(event) => setTitle(event.target.value)}
-                    readOnly={!!selectedValue}
                     data-autofocus={selectedValue ? undefined : true}
                   />
                   <FieldError id={validation.errorId('customTitle')}>{validation.messageFor('customTitle')}</FieldError>
@@ -184,7 +189,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
             <Row className="my-3">
               <Col className="text-justify">
                 <Form.Label id="colorLabel">{t('value.editor.colour')}</Form.Label>
-                <ColorPicker value={color} onChange={setColor} />
+                <ColorPicker value={color} onChange={chooseColor} />
 
                 <FieldHelp id="colorHelpBlock">{t('value.editor.colour_help')}</FieldHelp>
               </Col>

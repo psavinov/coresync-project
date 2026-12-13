@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { addMonths, addYears } from 'date-fns';
 import AiResult from '../components/ai/AiResult';
@@ -41,16 +41,20 @@ export function suggestionFromAiDraft(draft) {
 /**
  * Goal ideas for one value (I-03.08). Loads up to 30 once per value; `items` is null while loading and [] when
  * there are none (or the request failed: suggestions are a bonus, never an error). `ai` is the AI answer for a
- * custom value the catalogue barely covers (I-16.07), else null.
+ * custom value the catalogue barely covers (I-16.07), else null. `status.failed` tells a failed request from an
+ * empty answer, and `status.retry()` asks again (B-055: the setup wizard offers "Try again" instead of "Not now").
  */
 export function useGoalSuggestions(valueId, limit = 30) {
   const { profile } = useAuth();
   const [items, setItems] = useState(null);
   const [ai, setAi] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const userId = profile?._id;
   const token = profile?.token;
   useEffect(() => {
     setAi(null);
+    setFailed(false);
     if (!userId || !valueId || String(valueId).startsWith('pending-')) { setItems([]); return undefined; }
     let alive = true;
     setItems(null);
@@ -60,10 +64,11 @@ export function useGoalSuggestions(valueId, limit = 30) {
         setItems(Array.isArray(data?.items) ? data.items : []);
         setAi(data?.ai || null);
       },
-      () => { if (alive) setItems([]); });
+      () => { if (alive) { setFailed(true); setItems([]); } });
     return () => { alive = false; };
-  }, [userId, token, valueId, limit]);
-  return [items, setItems, ai];
+  }, [userId, token, valueId, limit, attempt]);
+  const retry = useCallback(() => setAttempt((n) => n + 1), []);
+  return [items, setItems, ai, { failed, retry }];
 }
 
 /**

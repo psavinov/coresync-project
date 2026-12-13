@@ -1,11 +1,11 @@
 import { differenceInYears } from 'date-fns';
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from 'react-bootstrap/Modal';
 import Button from 'react-bootstrap/Button';
 import { formatIsoDay, toApiDate, toDate } from '../util/dates';
 import Form from 'react-bootstrap/Form';
-import BotCheck, { Honeypot } from './common/BotCheck';
+import BotCheck, { Honeypot, botCheckReadyAt } from './common/BotCheck';
 import { useAuth } from '../context/AuthContext';
 import { GoogleLogin } from '@react-oauth/google';
 import WithGoogle, { googleClientId } from './common/WithGoogle';
@@ -47,6 +47,12 @@ function Signup ({ setOpenSignup, signup }) {
   const [subscribeToNews, setSubscribeToNews] = useState(false);
   const [agreeWithTerms, setAgreeWithTerms] = useState(false);
   const [botCheckPayload, setBotCheckPayload] = useState('');
+  const [botCheckReady, setBotCheckReady] = useState(0);   // B-060: when the server will accept the solution
+  const [queued, setQueued] = useState(false);              // submitted before that: sent as soon as it is
+  const onBotCheck = useCallback((payload) => {
+    setBotCheckPayload(payload);
+    setBotCheckReady(payload ? botCheckReadyAt(payload) : 0);
+  }, []);
   const [website, setWebsite] = useState('');
   // I-04.14: a Google ID token replaces name, email and password; the server reads them from the token.
   const [googleCredential, setGoogleCredential] = useState(null);
@@ -94,11 +100,13 @@ function Signup ({ setOpenSignup, signup }) {
       return;
     }
 
-    if (!botCheckPayload) {
-      setErrorMessage(t('validation.bot_check_pending'));
+    if (!botCheckPayload || Date.now() < botCheckReady) {
+      setErrorMessage('');
+      setQueued(true);   // B-060: say "one moment" and send it once the check is done, no second click
       return;
     }
 
+    setQueued(false);
     setLoading(true);
 
     signup({
@@ -121,6 +129,14 @@ function Signup ({ setOpenSignup, signup }) {
     });
   };
 
+  const latestSignup = useRef(handleSignup);
+  latestSignup.current = handleSignup;
+  useEffect(() => {
+    if (!queued || !botCheckPayload) return undefined;
+    const timer = setTimeout(() => latestSignup.current(), Math.max(0, botCheckReady - Date.now()));
+    return () => clearTimeout(timer);
+  }, [queued, botCheckPayload, botCheckReady]);
+
   return (
     <DialogShell className="login-modal" onClose={loading ? undefined : () => setOpenSignup(false)} labelledBy="signup-title">
       <Modal.Dialog centered={true} fullscreen="sm-down">
@@ -134,6 +150,7 @@ function Signup ({ setOpenSignup, signup }) {
               <span>{t('signup.have_account')}</span> <span className="btn-link" {...clickable(() => setOpenSignup(false, true))}>{t('signup.log_in_link')}</span>
             </div>
             {errorMessage && <DismissibleError message={errorMessage} onClose={() => setErrorMessage('')} />}
+            {queued && !errorMessage && <p className="small text-muted text-center" role="status">{t('validation.bot_check_pending')}</p>}
             {google ? (
               <div className="alert alert-info d-flex align-items-start gap-2" role="status">
                 <Icon name="check" className="mt-1" />
@@ -202,7 +219,7 @@ function Signup ({ setOpenSignup, signup }) {
             </ul>
 
             <Honeypot value={website} onChange={setWebsite} />
-            <BotCheck onChange={setBotCheckPayload} />
+            <BotCheck onChange={onBotCheck} />
           </form>
         </Modal.Body>
         <Modal.Footer>

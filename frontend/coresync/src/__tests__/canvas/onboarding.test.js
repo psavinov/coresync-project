@@ -18,8 +18,9 @@ vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../../analytics/client', async (importOriginal) => ({ ...(await importOriginal()), trackEvent: vi.fn() }));
 vi.mock('../../util/api/value.api', async (importOriginal) => ({
   ...(await importOriginal()), getValueCatalogueAPICall: vi.fn(), addValueAPICall: vi.fn(), updateValueAPICall: vi.fn(),
+  archiveValueAPICall: vi.fn(),
 }));
-vi.mock('../../util/api/goal.api', async (importOriginal) => ({ ...(await importOriginal()), addGoalAPICall: vi.fn() }));
+vi.mock('../../util/api/goal.api', async (importOriginal) => ({ ...(await importOriginal()), addGoalAPICall: vi.fn(), archiveGoalAPICall: vi.fn() }));
 vi.mock('../../util/api/action.api', async (importOriginal) => ({ ...(await importOriginal()), addActionsBatchAPICall: vi.fn() }));
 vi.mock('../../util/api/user.api', async (importOriginal) => ({ ...(await importOriginal()), saveOnboardingAPICall: vi.fn() }));
 vi.mock('../../util/api/suggestions.api', async (importOriginal) => ({
@@ -41,7 +42,8 @@ const setProfile = vi.fn((next) => { profile = next; });
 function Wizard() {
   const canvas = useCanvas();
   return <OnboardingWizard values={canvas.values} goals={canvas.goals} loaded addValue={canvas.addValue}
-    updateValue={canvas.updateValue} addGoal={canvas.addGoal} addActions={canvas.addActions} />;
+    updateValue={canvas.updateValue} deleteValue={canvas.deleteValue} addGoal={canvas.addGoal} deleteGoal={canvas.deleteGoal}
+    addActions={canvas.addActions} />;
 }
 
 const renderWizard = () => render(
@@ -62,7 +64,7 @@ const heading = () => screen.getByRole('heading', { level: 2 });
 
 beforeEach(() => {
   profile = { ...PROFILE, onboarding: null };
-  useAuth.mockImplementation(() => ({ profile, setProfile }));
+  useAuth.mockImplementation(() => ({ profile, setProfile, entitlements: { features: { 'suggestions.actions': false } } }));
   valueApi.getValueCatalogueAPICall.mockImplementation((lang, q, ok) => ok(CATALOGUE));
   const server = {};
   valueApi.addValueAPICall.mockImplementation((u, data, t, ok) => {
@@ -71,6 +73,8 @@ beforeEach(() => {
   });
   valueApi.updateValueAPICall.mockImplementation((u, id, t, data, ok) => ok({ ...server[id], ...data }));
   goalApi.addGoalAPICall.mockImplementation((u, data, t, ok) => ok({ ...data, _id: `g-${data.value_id}` }));
+  valueApi.archiveValueAPICall.mockImplementation((u, id, t, ok) => ok({}));
+  goalApi.archiveGoalAPICall.mockImplementation((u, id, t, ok) => ok({}));
   actionApi.addActionsBatchAPICall.mockImplementation((u, list, t, ok) => ok(list.map((a, i) => ({ ...a, _id: `a${i}` }))));
   userApi.saveOnboardingAPICall.mockImplementation((u, t, state, ok) => ok({ onboarding: state }));
   suggestionsApi.getGoalIdeasAPICall.mockImplementation((u, valueId, o, t, ok) => ok({ items: valueId === 'v-family' ? [DINNER] : [], ai: null }));
@@ -163,6 +167,97 @@ describe('onboarding wizard (I-04.17)', () => {
     expect(saves().at(-1)).toMatchObject({ status: 'done' });
     expect(analytics.trackEvent).toHaveBeenCalledWith('onboarding_completed', { values: 3, goals: 2, actions: 1 });
     expect(await screen.findByText("You're all set! Here's your Today page.")).toBeInTheDocument();
+  });
+
+  const toGoals = async () => {
+    renderWizard();
+    userEvent.click(screen.getByRole('button', { name: "Let's start" }));
+    await screen.findByRole('button', { name: 'Family' });
+    for (const name of ['Family', 'Health', 'Growth']) userEvent.click(screen.getByRole('button', { name }));
+    userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await screen.findByRole('heading', { name: 'How important is each one?' });
+    userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await screen.findByRole('heading', { name: 'Pick a goal for each value' });
+  };
+
+  test('B-054: first steps are offered on Free (the plan has no action ideas elsewhere)', async () => {
+    await toGoals();
+    await waitFor(() => expect(within(screen.getByRole('group', { name: 'Family' })).getByLabelText('Have a weekly family dinner')).toBeChecked());
+    userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    const dinner = await screen.findByRole('group', { name: 'Have a weekly family dinner' });
+    expect(await within(dinner).findByLabelText('Plan the menu together')).toBeInTheDocument();
+    expect(suggestionsApi.getActionSuggestionsAPICall).toHaveBeenCalledWith('u1', 'g-v-family', expect.anything(), expect.anything(),
+      expect.any(Function), expect.any(Function));
+  });
+
+  test('B-055: a failed goal-ideas request offers Try again, never a silent "Not now"', async () => {
+    let fails = true;
+    suggestionsApi.getGoalIdeasAPICall.mockImplementation((u, valueId, o, t, ok, fail) => {
+      if (valueId === 'v-family' && fails) { fails = false; fail(new Error('limit')); return; }
+      ok({ items: valueId === 'v-family' ? [DINNER] : [], ai: null });
+    });
+    await toGoals();
+    const family = screen.getByRole('group', { name: 'Family' });
+    expect(await within(family).findByText("We couldn't load ideas for this value.")).toBeInTheDocument();
+    expect(within(family).getByLabelText('Not now')).not.toBeChecked();
+    userEvent.click(within(family).getByRole('button', { name: 'Try again' }));
+    await waitFor(() => expect(within(family).getByLabelText('Have a weekly family dinner')).toBeChecked());
+  });
+
+  test('B-056: Back keeps picks and importance, and Next does not make them twice', async () => {
+    await toGoals();
+    await waitFor(() => expect(within(screen.getByRole('group', { name: 'Family' })).getByLabelText('Have a weekly family dinner')).toBeChecked());
+    userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await screen.findByRole('heading', { name: 'Choose your first steps' });
+    userEvent.click(screen.getByRole('button', { name: 'Back' }));
+    await screen.findByRole('heading', { name: 'Pick a goal for each value' });
+    expect(await within(screen.getByRole('group', { name: 'Family' })).findByLabelText('Have a weekly family dinner')).toBeChecked();
+    userEvent.click(screen.getByRole('button', { name: 'Back' }));
+    await screen.findByRole('heading', { name: 'How important is each one?' });
+    fireEvent.change(screen.getByLabelText('Importance of Family: 3'), { target: { value: '5' } });
+    userEvent.click(screen.getByRole('button', { name: 'Back' }));
+    await screen.findByRole('heading', { name: 'What matters most to you?' });
+    expect(screen.getByText('3 picked (3–5)')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Family' })).toHaveAttribute('aria-pressed', 'true');
+    userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(await screen.findByLabelText('Importance of Family: 5')).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await screen.findByRole('heading', { name: 'Pick a goal for each value' });
+    userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await screen.findByRole('heading', { name: 'Choose your first steps' });
+    expect(valueApi.addValueAPICall).toHaveBeenCalledTimes(3);
+    expect(goalApi.addGoalAPICall).toHaveBeenCalledTimes(1);
+    expect(goalApi.archiveGoalAPICall).not.toHaveBeenCalled();
+    expect(valueApi.archiveValueAPICall).not.toHaveBeenCalled();
+  });
+
+  test('B-056: a value dropped after going Back is archived; a changed goal replaces the old one', async () => {
+    await toGoals();
+    const family = screen.getByRole('group', { name: 'Family' });
+    await waitFor(() => expect(within(family).getByLabelText('Have a weekly family dinner')).toBeChecked());
+    userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await screen.findByRole('heading', { name: 'Choose your first steps' });
+    userEvent.click(screen.getByRole('button', { name: 'Back' }));
+    const again = await screen.findByRole('group', { name: 'Family' });
+    await within(again).findByLabelText('Have a weekly family dinner');
+    userEvent.click(within(again).getByLabelText('My own goal'));
+    userEvent.type(within(again).getByLabelText('Your goal for Family'), 'Call mum');
+    goalApi.addGoalAPICall.mockImplementation((u, data, t, ok) => ok({ ...data, _id: 'g-own' }));
+    userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await screen.findByRole('heading', { name: 'Choose your first steps' });
+    expect(goalApi.archiveGoalAPICall.mock.calls.map((c) => c[1])).toEqual(['g-v-family']);
+    expect(saves().at(-1)).toMatchObject({ step: 4, goal_ids: ['g-own'] });
+    for (const name of ['Pick a goal for each value', 'How important is each one?', 'What matters most to you?']) {
+      userEvent.click(screen.getByRole('button', { name: 'Back' }));
+      await screen.findByRole('heading', { name });
+    }
+    userEvent.click(await screen.findByRole('button', { name: 'Growth' }));
+    userEvent.click(screen.getByRole('button', { name: 'Courage' }));
+    userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await screen.findByRole('heading', { name: 'How important is each one?' });
+    expect(valueApi.archiveValueAPICall.mock.calls.map((c) => c[1])).toEqual(['v-growth']);
+    expect(valueApi.addValueAPICall.mock.calls.map((c) => c[1].template_key)).toEqual(['family', 'health', 'growth', 'courage']);
+    expect(saves().at(-1)).toMatchObject({ step: 2, value_ids: ['v-family', 'v-health', 'v-courage'] });
   });
 
   test('Skip setup ends it at once, without a celebration', async () => {

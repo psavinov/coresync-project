@@ -74,17 +74,20 @@ def require_enabled(feature):
         raise Denied(feature_error(feature, hint(user_id, feature)))
 
 
-def requires_feature(feature):
+def requires_feature(feature, unless=None):
+    """403 FEATURE_NOT_AVAILABLE unless the user's plan has `feature`. `unless(*args, **kwargs)` (the view's
+    arguments) may grant a narrow exception, e.g. the first-run wizard's action ideas on Free (B-054)."""
     if spec(feature)["type"] != "bool":
         raise ValueError(f"{feature} is a limit; use check_limit")
 
     def wrap(f):
         @wraps(f)
         def decorated(*args, **kwargs):
-            try:
-                require_enabled(feature)
-            except Denied as exc:
-                return exc.response
+            if unless is None or not unless(*args, **kwargs):
+                try:
+                    require_enabled(feature)
+                except Denied as exc:
+                    return exc.response
             return f(*args, **kwargs)
         return decorated
     return wrap

@@ -14,6 +14,8 @@ import ActionEditor from './ActionEditor';
 import { normalizeRepeatRule } from './repeatRules';
 import GoalEditor from './GoalEditor';
 import { LevelSuggestions, groupByLevel, useActionSuggestions } from './ActionSuggestions';
+import UpgradePrompt from '../components/common/UpgradePrompt';
+import { useEntitlement } from '../context/useEntitlement';
 import styles from './GoalDetail.module.css';
 
 export const LEVELS = ['min', 'mid', 'max'];
@@ -128,6 +130,8 @@ const GoalDetail = memo(function GoalDetail({
   // I-03.13: action ideas for this goal, grouped by rung.
   const [ideas, setIdeas] = useActionSuggestions(addActions ? goal._id : null);
   const ideasByLevel = useMemo(() => groupByLevel(ideas || []), [ideas]);
+  // B-059: on a plan without action ideas, say where they are instead of leaving them out silently.
+  const ideasLocked = useEntitlement('suggestions.actions') === false;
   const removeIdeas = (gone) => {
     const ids = new Set(gone.map((item) => item.id));
     setIdeas((list) => (list || []).filter((item) => !ids.has(item.id)));
@@ -281,6 +285,7 @@ const GoalDetail = memo(function GoalDetail({
           );
         })}
       </ol>
+      {addActions && ideasLocked && <UpgradePrompt className="mb-3" feature="suggestions.actions" />}
 
       <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
         <h3 className="h6 m-0 me-auto">{t('detail.sub_goals')}</h3>

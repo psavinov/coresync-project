@@ -176,3 +176,65 @@ def test_counters_correct_under_parallel_requests_on_mongo():
     finally:
         db.usage_counters.delete_many({"user_id": user_id})
         client.close()
+
+
+class _LosesFirstUpsert:
+    """Wraps a collection: the first find_one_and_update raises DuplicateKeyError after a rival inserted the doc."""
+
+    def __init__(self, real, rival_doc):
+        self.real, self.rival_doc, self.raised = real, rival_doc, False
+
+    def find_one_and_update(self, *args, **kwargs):
+        if not self.raised:
+            from pymongo.errors import DuplicateKeyError
+            self.raised = True
+            self.real.insert_one(dict(self.rival_doc))
+            raise DuplicateKeyError("E11000 duplicate key error (simulated race)")
+        return self.real.find_one_and_update(*args, **kwargs)
+
+    def __getattr__(self, name):
+        return getattr(self.real, name)
+
+
+class _DbWith:
+    def __init__(self, db, name, coll):
+        self.db, self.name, self.coll = db, name, coll
+
+    def __getitem__(self, name):
+        return self.coll if name == self.name else self.db[name]
+
+    def __getattr__(self, name):
+        return self.coll if name == self.name else getattr(self.db, name)
+
+
+def test_lost_creation_race_is_not_a_full_quota(db):
+    """B-055: two first requests of the day race to create the counter; the loser must still be allowed."""
+    feature, now = "suggestions.requests_per_day", utcnow()
+    start, _ = usage.period_bounds(usage._period(feature), now)
+    rival = {"_id": usage._key("u-first", feature, start), "user_id": "u-first", "feature": feature,
+             "period_start": start, "count": 1}
+    racing = _DbWith(db, usage.COLLECTION, _LosesFirstUpsert(db[usage.COLLECTION], rival))
+    allowed, count, _ = usage.consume(racing, "u-first", feature, 50, now=now)
+    assert allowed is True and count == 2
+
+
+def test_full_quota_still_refused_after_collision(db):
+    feature, now = "suggestions.requests_per_day", utcnow()
+    for _ in range(3):
+        assert usage.consume(db, "u-full", feature, 3, now=now)[0] is True
+    assert usage.consume(db, "u-full", feature, 3, now=now)[0] is False
+
+
+@pytest.mark.skipif(not MONGO_TEST_URI, reason="set MONGO_TEST_URI (database in the path) to race on a real Mongo")
+def test_parallel_first_requests_all_allowed_on_mongo():
+    """B-055 on a real server: 16 simultaneous first requests under a limit of 50 all succeed."""
+    import pymongo
+    client = pymongo.MongoClient(MONGO_TEST_URI, serverSelectionTimeoutMS=3000)
+    db = client.get_default_database()
+    user_id = f"first-{uuid.uuid4().hex}"
+    try:
+        results, count = _race(db, user_id, limit=50, workers=16, attempts=1)
+        assert results.count(True) == 16 and count == 16
+    finally:
+        db.usage_counters.delete_many({"user_id": user_id})
+        client.close()

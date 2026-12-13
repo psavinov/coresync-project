@@ -63,16 +63,23 @@ function Stepper({ step }) {
 /** One value's goal choice: up to five ideas, the user's own goal, or nothing for now. */
 function GoalChoice({ value, pick, onChange }) {
   const { t } = useTranslation('canvas');
-  const [ideas] = useGoalSuggestions(value._id, GOAL_IDEAS);
+  const [ideas, , , { failed, retry }] = useGoalSuggestions(value._id, GOAL_IDEAS);
   useEffect(() => {
-    if (pick === undefined && ideas) onChange(ideas.length ? { kind: 'idea', idea: ideas[0] } : { kind: NONE });
-  }, [ideas, pick, onChange]);
+    // B-055: a failed request is not "no ideas": leave the choice open (Try again), never preset "Not now"
+    if (pick === undefined && ideas && !failed) onChange(ideas.length ? { kind: 'idea', idea: ideas[0] } : { kind: NONE });
+  }, [ideas, failed, pick, onChange]);
   const name = `goal-${value._id}`;
   const current = pick?.kind === 'idea' ? pick.idea.id : pick?.kind;
   return (
     <fieldset className="mb-3">
       <legend className="h6">{value.title}</legend>
       {ideas === null && <p className="small text-muted" role="status">{t('onboarding.loading')}</p>}
+      {failed && (
+        <p className="small" role="alert">
+          {t('onboarding.goals.failed')}{' '}
+          <Button variant="link" size="sm" className="p-0 align-baseline" onClick={retry}>{t('onboarding.goals.retry')}</Button>
+        </p>
+      )}
       {(ideas || []).map((idea) => (
         <Form.Check key={idea.id} type="radio" id={`${name}-${idea.id}`} name={name} label={idea.title}
           checked={current === idea.id} onChange={() => onChange({ kind: 'idea', idea })} />
@@ -92,7 +99,7 @@ function GoalChoice({ value, pick, onChange }) {
 /** One goal's suggested actions as checkboxes; the first minimum-level one starts ticked. */
 function ActionChoice({ goal, chosen, onChange }) {
   const { t } = useTranslation('canvas');
-  const [ideas] = useActionSuggestions(goal._id);
+  const [ideas] = useActionSuggestions(goal._id, { wizard: true });   // B-054: on every plan
   const shown = useMemo(() => {
     const list = ideas || [];
     return [...list.filter((i) => i.target_level === 'min'), ...list.filter((i) => i.target_level !== 'min')].slice(0, ACTION_IDEAS);
@@ -121,7 +128,7 @@ function ActionChoice({ goal, chosen, onChange }) {
  * celebration. Each step saves what it made right away and stores the step on the user (`PUT …/onboarding`), so a
  * reload resumes where it stopped; "Skip setup" ends it at any point.
  */
-export default function OnboardingWizard({ values, goals, loaded, addValue, updateValue, addGoal, addActions }) {
+export default function OnboardingWizard({ values, goals, loaded, addValue, updateValue, deleteValue, addGoal, deleteGoal, addActions }) {
   const { t } = useTranslation('canvas');
   const { profile, setProfile } = useAuth();
   const toast = useToast();
@@ -160,6 +167,19 @@ export default function OnboardingWizard({ values, goals, loaded, addValue, upda
 
   const fail = (error) => { setBusy(false); setProblem(error?.message || t('onboarding.failed')); };
 
+  /** B-056: one step back; what the wizard made stays, and the next "Next" reuses it instead of making it again. */
+  const back = () => {
+    if (step === 2 && !picked.length) {
+      setPicked(myValues.map((v) => ({ template_key: v.template_key, title: v.title, suggested_color: v.color })));
+    }
+    return advance(step - 1);
+  };
+
+  /** Archive what the wizard made earlier but the user has now dropped (going Back and changing a pick). */
+  const dropThen = (remove, ids, next) => (remove && ids.length
+    ? Promise.all(ids.map((id) => call(remove, userId, id, token).catch(() => {}))).then(next)
+    : next());
+
   const finish = (status, counts = null) => {
     setBusy(true);
     save({ status, step, value_ids: valueIds, goal_ids: goalIds }).catch(() => {}).then(() => {
@@ -185,9 +205,12 @@ export default function OnboardingWizard({ values, goals, loaded, addValue, upda
   const nextFromValues = () => {
     if (picked.length < MIN_VALUES) { setProblem(t('onboarding.values.too_few', { min: MIN_VALUES })); return; }
     setBusy(true);
-    Promise.all(picked.map((entry) => call(addValue, userId, {
-      title: entry.title, color: entry.suggested_color || '#ffffff', weight: 3, custom: false, template_key: entry.template_key,
-    }, token)))
+    const made = new Map(myValues.map((v) => [v.template_key, v]));
+    const kept = new Set(picked.map((entry) => entry.template_key));
+    dropThen(deleteValue, myValues.filter((v) => !kept.has(v.template_key)).map((v) => v._id),
+      () => Promise.all(picked.map((entry) => made.get(entry.template_key) || call(addValue, userId, {
+        title: entry.title, color: entry.suggested_color || '#ffffff', weight: 3, custom: false, template_key: entry.template_key,
+      }, token))))
       .then((created) => {
         const ids = created.map((v) => v._id);
         setValueIds(ids);
@@ -206,8 +229,16 @@ export default function OnboardingWizard({ values, goals, loaded, addValue, upda
   const nextFromGoals = () => {
     const chosen = myValues.map((value) => [value, goalPicks[value._id]])
       .filter(([, pick]) => pick && (pick.kind === 'idea' || (pick.kind === OWN && pick.title.trim())));
+    const same = (goal, pick) => (pick.kind === OWN ? !goal.template_id && goal.title === pick.title.trim()
+      : goal.template_id === pick.idea.id);
+    const reuse = new Map();
+    chosen.forEach(([value, pick]) => {
+      const goal = myGoals.find((g) => g.value_id === value._id && same(g, pick));
+      if (goal) reuse.set(value._id, goal);
+    });
     setBusy(true);
-    Promise.all(chosen.map(([value, pick]) => call(addGoal, userId, goalBodyFor(value, pick), token)))
+    dropThen(deleteGoal, myGoals.filter((g) => ![...reuse.values()].includes(g)).map((g) => g._id),
+      () => Promise.all(chosen.map(([value, pick]) => reuse.get(value._id) || call(addGoal, userId, goalBodyFor(value, pick), token))))
       .then((created) => {
         const ids = created.map((g) => g._id);
         setGoalIds(ids);
@@ -225,7 +256,8 @@ export default function OnboardingWizard({ values, goals, loaded, addValue, upda
       }), fail);
   };
 
-  const ownedKeys = values.map((v) => v.template_key).filter(Boolean);
+  const others = values.filter((v) => !valueIds.includes(v._id));   // the wizard's own values stay pickable on Back
+  const ownedKeys = others.map((v) => v.template_key).filter(Boolean);
   const waiting = step >= 2 && !loaded;
 
   return (
@@ -239,7 +271,7 @@ export default function OnboardingWizard({ values, goals, loaded, addValue, upda
         <>
           <p className="small" role="status">{t('onboarding.values.count', { count: picked.length, min: MIN_VALUES, max: MAX_VALUES })}</p>
           <ValueCatalogue inputId="onboarding-search" selectedKeys={picked.map((p) => p.template_key)} onSelect={togglePick}
-            ownedKeys={ownedKeys} ownedTitles={values.map((v) => v.title)}
+            ownedKeys={ownedKeys} ownedTitles={others.map((v) => v.title)}
             inputProps={{ 'aria-label': t('onboarding.values.search') }} />
         </>
       )}
@@ -263,6 +295,7 @@ export default function OnboardingWizard({ values, goals, loaded, addValue, upda
       {waiting && <p className="text-muted" role="status">{t('onboarding.loading')}</p>}
 
       <div className="d-flex flex-wrap gap-2 mt-3">
+        {step > 0 && <Button variant="outline-secondary" onClick={back} disabled={busy}>{t('onboarding.back')}</Button>}
         {step === 0 && <Button onClick={() => advance(1)}>{t('onboarding.start')}</Button>}
         {step === 1 && <Button onClick={nextFromValues} disabled={busy}>{t('onboarding.next')}</Button>}
         {step === 2 && <Button onClick={nextFromImportance} disabled={busy || waiting}>{t('onboarding.next')}</Button>}

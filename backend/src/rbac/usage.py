@@ -66,11 +66,16 @@ def increment(db, user_id, feature, amount=1, now=None):
     return int(doc["count"])
 
 
+UPSERT_ATTEMPTS = 3   # a lost creation race retries; a third collision in a row means the quota is full
+
+
 def consume(db, user_id, feature, limit, amount=1, now=None):
     """Use `amount` of the quota if it fits under `limit` (None = unlimited). Returns (allowed, count, resets_at).
 
     Atomic: the update only matches while `count <= limit - amount`; when the document exists but is full, the
-    upsert's insert collides on `_id` and we report the limit as reached.
+    upsert's insert collides on `_id` and we report the limit as reached. The same collision also happens when
+    parallel first requests of a period race to create the document (B-055): the loser retries, and the document
+    now exists, so its update matches unless the quota really is full.
     """
     start, end = period_bounds(_period(feature), now)
     if limit is None:
@@ -78,13 +83,17 @@ def consume(db, user_id, feature, limit, amount=1, now=None):
     if amount > limit:
         return False, usage(db, user_id, feature, now), end
     key = _key(user_id, feature, start)
-    try:
-        doc = db[COLLECTION].find_one_and_update(
-            {"_id": key, "count": {"$lte": limit - amount}},
-            {"$inc": {"count": amount},
-             "$setOnInsert": {"user_id": user_id, "feature": feature, "period_start": start,
-                              "expires_at": end + KEEP_AFTER_PERIOD}},
-            upsert=True, return_document=ReturnDocument.AFTER)
-    except DuplicateKeyError:
-        return False, usage(db, user_id, feature, now), end
-    return True, int(doc["count"]), end
+    for attempt in range(UPSERT_ATTEMPTS):
+        try:
+            doc = db[COLLECTION].find_one_and_update(
+                {"_id": key, "count": {"$lte": limit - amount}},
+                {"$inc": {"count": amount},
+                 "$setOnInsert": {"user_id": user_id, "feature": feature, "period_start": start,
+                                  "expires_at": end + KEEP_AFTER_PERIOD}},
+                upsert=True, return_document=ReturnDocument.AFTER)
+            return True, int(doc["count"]), end
+        except DuplicateKeyError:
+            # Full, or a parallel request created the document first: full only if it's there and over the limit.
+            if db[COLLECTION].count_documents({"_id": key, "count": {"$gt": limit - amount}}, limit=1):
+                break
+    return False, usage(db, user_id, feature, now), end

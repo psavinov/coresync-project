@@ -52,13 +52,17 @@ export function groupByLevel(items, perLevel = PER_LEVEL) {
   return groups;
 }
 
-/** Action ideas for a goal (I-03.09), loaded once per goal; null while loading, [] when none or on failure. */
-export function useActionSuggestions(goalId) {
+/**
+ * Action ideas for a goal (I-03.09), loaded once per goal; null while loading, [] when none or on failure.
+ * `wizard`: the first-run wizard asks on every plan; the server allows it for the goals that wizard created (B-054).
+ */
+export function useActionSuggestions(goalId, { wizard = false } = {}) {
   const { profile } = useAuth();
   const [items, setItems] = useState(null);
   const userId = profile?._id;
   const token = profile?.token;
-  const allowed = useEntitlement('suggestions.actions') !== false;   // I-07.14: paid tiers; no request otherwise
+  const entitled = useEntitlement('suggestions.actions') !== false;   // I-07.14: paid tiers; no request otherwise
+  const allowed = wizard || entitled;
   useEffect(() => {
     if (!allowed || !userId || !goalId || String(goalId).startsWith('pending-')) { setItems([]); return undefined; }
     let alive = true;

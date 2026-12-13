@@ -42,6 +42,25 @@ export default function BotCheck({ onChange }) {
   );
 }
 
+/** The server refuses a solution in the first seconds after its challenge was issued (bot_protection.py). */
+export const MIN_FILL_MS = 3000;
+const MARGIN_MS = 250;
+
+/**
+ * B-060: when a solution received now may be sent. A challenge that carries its `issued` time was issued before it
+ * was solved, so waiting MIN_FILL_MS from the moment the solution arrived is always enough (whatever the clock
+ * difference to the server). A payload without one (tests, other providers) can be sent at once.
+ */
+export function botCheckReadyAt(payload, receivedAt = Date.now()) {
+  try {
+    const { salt } = JSON.parse(atob(payload));
+    const issued = new URLSearchParams(String(salt).split('?')[1] || '').get('issued');
+    return issued ? receivedAt + MIN_FILL_MS + MARGIN_MS : receivedAt;
+  } catch {
+    return receivedAt;
+  }
+}
+
 /** Hidden field people never see or fill in; bots that fill every input reveal themselves. */
 export function Honeypot({ value, onChange }) {
   const { t } = useTranslation('auth');

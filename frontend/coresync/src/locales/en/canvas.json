@@ -330,7 +330,9 @@
       "body": "Start with one goal per value. You can edit it, or add more, any time.",
       "own": "My own goal",
       "own_label": "Your goal for {{value}}",
-      "none": "Not now"
+      "none": "Not now",
+      "failed": "We couldn't load ideas for this value.",
+      "retry": "Try again"
     },
     "actions": {
       "title": "Choose your first steps",
@@ -339,6 +341,7 @@
       "no_goals": "No goals yet: you can add them, and their actions, from the Values page."
     },
     "start": "Let's start",
+    "back": "Back",
     "next": "Next",
     "finish": "Finish",
     "skip": "Skip setup",

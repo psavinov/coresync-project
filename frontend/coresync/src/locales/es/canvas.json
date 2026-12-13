@@ -337,7 +337,9 @@
       "body": "Empieza con una meta por valor. Puedes editarla o añadir más cuando quieras.",
       "own": "Mi propia meta",
       "own_label": "Tu meta para {{value}}",
-      "none": "Ahora no"
+      "none": "Ahora no",
+      "failed": "No pudimos cargar ideas para este valor.",
+      "retry": "Reintentar"
     },
     "actions": {
       "title": "Elige tus primeros pasos",
@@ -346,6 +348,7 @@
       "no_goals": "Aún no hay metas: puedes añadirlas, y sus acciones, desde la página Valores."
     },
     "start": "Empezar",
+    "back": "Atrás",
     "next": "Siguiente",
     "finish": "Terminar",
     "skip": "Saltar la configuración",

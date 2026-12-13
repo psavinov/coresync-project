@@ -114,6 +114,18 @@ def test_action_ideas_are_a_paid_feature(client, db, planning, headers, stubs):
     assert client.get("/users/u1/suggestions/actions?goal_id=g1", headers=headers).status_code == 200
 
 
+def test_setup_wizard_gets_action_ideas_on_free(client, db, planning, headers, stubs):
+    """B-054: while the first-run wizard is open, Free gets action ideas for the goals it created, and only those."""
+    db.users.update_one({"_id": "u1"}, {"$set": {"onboarding": {"status": "in_progress", "step": 4,
+                                                                 "value_ids": ["v1"], "goal_ids": ["g1"]}}})
+    assert client.get("/users/u1/suggestions/actions?goal_id=g1", headers=headers).status_code == 200
+    assert code(client.get("/users/u1/suggestions/actions?goal_id=g2", headers=headers)) == \
+        (403, "FEATURE_NOT_AVAILABLE", "suggestions.actions")
+    db.users.update_one({"_id": "u1"}, {"$set": {"onboarding.status": "done"}})
+    assert code(client.get("/users/u1/suggestions/actions?goal_id=g1", headers=headers)) == \
+        (403, "FEATURE_NOT_AVAILABLE", "suggestions.actions")
+
+
 def test_requests_per_day(client, db, planning, user, stubs):
     set_feature(db, "free", "suggestions.requests_per_day", {"limit": 2})
     headers = auth(user["_id"])

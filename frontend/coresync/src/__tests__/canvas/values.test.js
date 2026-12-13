@@ -52,9 +52,22 @@ describe('ValueEditor', () => {
     userEvent.click(await screen.findByRole('button', { name: 'Health' }));
     expect(screen.getByRole('button', { name: 'Health' })).toHaveAttribute('aria-pressed', 'true');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
-    expect(props.addValue).toHaveBeenCalledWith('u1', expect.objectContaining({ title: 'Health', custom: false, weight: 1, color: '#ffffff', template_key: 'health' }), 'jwt-token', expect.any(Function), expect.any(Function));
+    expect(props.addValue).toHaveBeenCalledWith('u1', expect.objectContaining({ title: 'Health', custom: false, weight: 1, color: '#E5533D', template_key: 'health' }), 'jwt-token', expect.any(Function), expect.any(Function));
     expect(props.setSelectedValue).toHaveBeenCalledWith(expect.objectContaining({ _id: 'new' }));
     expect(props.setOpen).toHaveBeenCalledWith(false);
+  });
+
+  test('B-058: a catalogue pick takes its suggested colour unless the user chose one; never white', async () => {
+    valueApi.getValueCatalogueAPICall.mockImplementation((lang, q, ok) => ok(CATALOGUE.map((e) => ({ ...e, suggested_color: '#2A9D8F' }))));
+    const props = renderEditor();
+    props.addValue.mockImplementation((u, data, t, ok, fail) => fail({ message: 'not now' }));   // stays open
+    userEvent.click(await screen.findByRole('button', { name: 'Health' }));
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(props.addValue.mock.calls[0][1].color).toBe('#2A9D8F');
+    userEvent.click(screen.getByRole('radio', { name: 'Amber' }));
+    userEvent.click(screen.getByRole('button', { name: 'Family' }));
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(props.addValue.mock.calls[1][1]).toMatchObject({ title: 'Family', color: '#F2A900' });
   });
 
   test('catalogue search (debounced) asks the API in the UI language', async () => {
@@ -120,13 +133,28 @@ describe('ValueEditor', () => {
     expect(screen.getByRole('radio', { name: 'Coral' })).toBeChecked();
   });
 
-  test('edit mode updates weight/color but keeps the title', () => {
+  test('edit mode saves weight/color and the title as it is', () => {
     const props = renderEditor({ selectedValue: VALUE });
     props.updateValue.mockImplementation((u, id, data, t, ok) => ok({ ...VALUE, ...data }));
-    expect(screen.getByDisplayValue('Family')).toHaveAttribute('readonly');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(props.updateValue).toHaveBeenCalledWith('u1', 'v1', { color: '#ff0000', weight: 4, title: 'Family', custom: false }, 'jwt-token', expect.any(Function), expect.any(Function));
     expect(props.setOpen).toHaveBeenCalledWith(false);
+  });
+
+  test('B-057: a value can be renamed; the duplicate check still applies', () => {
+    const props = renderEditor({ selectedValue: VALUE, currentValues: [VALUE, { ...VALUE, _id: 'v2', title: 'Health' }] });
+    props.updateValue.mockImplementation((u, id, data, t, ok) => ok({ ...VALUE, ...data }));
+    const name = screen.getByDisplayValue('Family');
+    expect(name).not.toHaveAttribute('readonly');
+    userEvent.clear(name);
+    userEvent.type(name, 'Health');
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(props.updateValue).not.toHaveBeenCalled();
+    expect(screen.getAllByText(/You already have a value with this name/).length).toBeGreaterThan(0);
+    userEvent.clear(name);
+    userEvent.type(name, '  Kin ');
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(props.updateValue).toHaveBeenCalledWith('u1', 'v1', expect.objectContaining({ title: 'Kin' }), 'jwt-token', expect.any(Function), expect.any(Function));
   });
 
   test('shows fallback errors on create and update', () => {
@@ -156,7 +184,7 @@ describe('ValueEditor', () => {
 describe('ValueEditor focus (B-033)', () => {
   const props = { setOpen: vi.fn(), currentValues: [], addValue: vi.fn(), updateValue: vi.fn(), setSelectedValue: vi.fn() };
 
-  test('new: the catalogue search; edit: the dialog (the title is read-only)', () => {
+  test('new: the catalogue search; edit: the dialog', () => {
     const { unmount } = render(<ValueEditor {...props} />);
     expect(document.getElementById('defaultValuesInput')).toHaveFocus();
     unmount();
