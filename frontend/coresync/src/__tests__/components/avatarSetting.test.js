@@ -29,7 +29,9 @@ describe('profile picture (I-05.12)', () => {
     const { container } = render(<AvatarSetting />);
     expect(screen.getByRole('button', { name: 'Upload a picture' })).toBeInTheDocument();
     userEvent.upload(container.querySelector('input[type=file]'), file());
-    expect(screen.getByRole('img', { name: 'Preview of your new picture' })).toHaveAttribute('src', 'blob:preview');
+    // B-052: a data: URL (the CSP's img-src has data:, not blob:, so a blob: preview showed as a broken image).
+    expect(await screen.findByRole('img', { name: 'Preview of your new picture' })).toHaveAttribute('src', expect.stringMatching(/^data:image\/jpeg;base64,/));
+    expect(URL.createObjectURL).not.toHaveBeenCalled();
     userEvent.click(screen.getByRole('button', { name: 'Save picture' }));
     await waitFor(() => expect(setProfile).toHaveBeenCalledWith({ ...PROFILE, avatar_url: 'http://api.test/api/v1/avatars/tok' }));
     const [first, put, confirm] = fetch.mock.calls;

@@ -25,11 +25,15 @@ export default function AvatarSetting() {
   const [status, setStatus] = useState({ text: '', error: false });
   const [busy, setBusy] = useState(false);
 
+  // B-052: a data: URL, not URL.createObjectURL: the CSP's img-src allows data: but not blob:, so a blob: preview
+  // showed as a broken image until the picture was saved.
   useEffect(() => {
     if (!file) { setPreview(null); return undefined; }
-    const url = URL.createObjectURL(file);
-    setPreview(url);
-    return () => URL.revokeObjectURL(url);
+    let current = true;
+    const reader = new FileReader();
+    reader.onload = () => { if (current) setPreview(String(reader.result)); };
+    reader.readAsDataURL(file);
+    return () => { current = false; reader.abort(); };
   }, [file]);
 
   const reset = () => { setFile(null); if (input.current) input.current.value = ''; };
