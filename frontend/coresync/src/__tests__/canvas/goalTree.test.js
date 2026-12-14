@@ -21,7 +21,7 @@ function renderTree(props = {}) {
 describe('GoalTree (I-04.08)', () => {
   test('nested goals with links, action counts and status chips', () => {
     renderTree();
-    expect(screen.getByRole('heading', { name: 'Goals for Family' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Family' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Weekly dinner' })).toHaveAttribute('href', '/app/goals/g1');
     const dinner = screen.getByRole('link', { name: 'Weekly dinner' }).closest('li');
     expect(within(dinner.firstChild).getByText('2 actions')).toBeInTheDocument();
@@ -81,7 +81,7 @@ describe('GoalTree (I-04.08)', () => {
     const { container } = renderTree();
     const header = container.querySelector('.header');
     const card = container.querySelector('.card');
-    expect(header).toContainElement(screen.getByRole('heading', { level: 2 }));
+    expect(header).toContainElement(screen.getByRole('heading', { level: 1 }));
     expect(header).toContainElement(screen.getByRole('button', { name: /Add a goal/ }));
     expect(header).toHaveTextContent(/\d+ goals?/);
     expect(card).toContainElement(screen.getByLabelText('Hide achieved goals'));

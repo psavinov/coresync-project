@@ -8,6 +8,7 @@ import styles from './MapView.module.css';
 import EmptyState from '../components/common/EmptyState';
 import Hint from '../hints/Hint';
 import { useHints } from '../hints/HintsProvider';
+import PageHeader from '../components/layout/PageHeader';
 
 export const NODE_W = 180;
 export const NODE_H = 44;
@@ -93,20 +94,20 @@ const MapView = memo(function MapView({ values, goals }) {
 
   return (
     <section aria-labelledby="map-title" className={styles.page}>
-      <Link to="/app/values" className="d-inline-block mb-2">
-        <Icon name="chevron-left" className="me-1" />{t('map.back')}
-      </Link>
-      <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
-        <h2 id="map-title" className="h5 m-0 me-auto">{t('map.title')}</h2>
-        <div className="d-none d-lg-flex gap-1" role="group" aria-label={t('map.zoom')}>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => zoom(1 / 1.25)} aria-label={t('map.zoom_out')}><Icon name="trend-flat" /></button>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setView({ scale: 1, x: 24, y: 24 })}>{t('map.reset')}</button>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => zoom(1.25)} aria-label={t('map.zoom_in')}><Icon name="plus" /></button>
-        </div>
-        <button type="button" className="btn btn-ghost btn-sm ms-2" onClick={close} title={t('map.close_hint')}>
-          <Icon name="close" className="me-1" />{t('map.close')}
-        </button>
-      </div>
+      <PageHeader id="map-title" className="px-0 pt-0" title={t('map.title')} purpose={t('common:page_purpose.map')}
+        back={{ to: '/app/values', label: t('map.back') }}
+        actions={(
+          <>
+            <div className="d-none d-lg-flex gap-1" role="group" aria-label={t('map.zoom')}>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => zoom(1 / 1.25)} aria-label={t('map.zoom_out')}><Icon name="trend-flat" /></button>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => setView({ scale: 1, x: 24, y: 24 })}>{t('map.reset')}</button>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => zoom(1.25)} aria-label={t('map.zoom_in')}><Icon name="plus" /></button>
+            </div>
+            <button type="button" className="btn btn-ghost btn-sm ms-2" onClick={close} title={t('map.close_hint')}>
+              <Icon name="close" className="me-1" />{t('map.close')}
+            </button>
+          </>
+        )} />
       <Hint id="map.overview" when={layout.nodes.length > 0} className="d-none d-lg-block" />
       <p className="d-lg-none">
         {t('map.small_screen')} <Link to="/app/values">{t('map.open_values')}</Link>

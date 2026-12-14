@@ -18,6 +18,7 @@ import UpgradePrompt from '../components/common/UpgradePrompt';
 import { useEntitlement } from '../context/useEntitlement';
 import styles from './GoalDetail.module.css';
 import TargetBar from '../components/progress/TargetBar';
+import PageHeader from '../components/layout/PageHeader';
 
 export const LEVELS = ['min', 'mid', 'max'];
 const WEEKS = 4;
@@ -213,31 +214,36 @@ const GoalDetail = memo(function GoalDetail({
 
   return (
     <section aria-labelledby="goal-detail-title" className="p-3">
-      {value && (
-        <Link to={`/app/values/${value._id}`} className="d-inline-block mb-2">
-          <Icon name="chevron-left" className="me-1" />{t('detail.back', { title: value.title })}
-        </Link>
-      )}
-      <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
-        <h2 id="goal-detail-title" className="h5 m-0 me-auto">
-          {goal.achieved && <Icon name="check" className="me-1 text-success" />}{goal.title}
-        </h2>
-        <Button size="sm" variant="ghost" onClick={() => setEditor({ kind: 'goal' })}>
-          <Icon name="edit" className="me-1" />{t('goal.card.edit')}
-        </Button>
-        <Button size="sm" variant="ghost" aria-pressed={!!goal.achieved} onClick={toggleAchieved}>
-          <Icon name={goal.achieved ? 'uncheck' : 'check'} className="me-1" />
-          {goal.achieved ? t('goal.card.unachieve') : t('goal.card.achieve')}
-        </Button>
-        <Button size="sm" variant="ghost-danger" onClick={removeGoal}>
-          <Icon name="trash" className="me-1" />{t('goal.card.delete')}
-        </Button>
-      </div>
+      {/* DS-15 (F10): one header; Edit is the main action, achieve beside it, Delete moves into the ⋯ menu. */}
+      <PageHeader id="goal-detail-title" className="px-0 pt-0"
+        title={<>{goal.achieved && <Icon name="check" className="me-1 text-success" />}{goal.title}</>}
+        back={value ? { to: `/app/values/${value._id}`, label: t('detail.back', { title: value.title }) } : undefined}
+        actions={(
+          <>
+            <Button size="sm" variant="secondary" onClick={() => setEditor({ kind: 'goal' })}>
+              <Icon name="edit" className="me-1" />{t('goal.card.edit')}
+            </Button>
+            <Button size="sm" variant="ghost" aria-pressed={!!goal.achieved} onClick={toggleAchieved}>
+              <Icon name={goal.achieved ? 'uncheck' : 'check'} className="me-1" />
+              {goal.achieved ? t('goal.card.unachieve') : t('goal.card.achieve')}
+            </Button>
+            <Dropdown align="end">
+              <Dropdown.Toggle variant="ghost" size="sm" className="btn-icon" bsPrefix="btn" aria-label={t('detail.more', { title: goal.title })}>
+                <Icon name="more" />
+              </Dropdown.Toggle>
+              <Dropdown.Menu>
+                <Dropdown.Item as="button" className="text-danger" onClick={removeGoal}>
+                  <Icon name="trash" className="me-1" />{t('goal.card.delete')}
+                </Dropdown.Item>
+              </Dropdown.Menu>
+            </Dropdown>
+          </>
+        )} />
       <p className={deadline.key === 'overdue' && !goal.achieved ? 'text-danger' : 'text-muted'}>
         <Icon name="calendar" className="me-1" />
         {t(`ladder.deadline.${deadline.key}`, { count: deadline.days })}
       </p>
-      <h3 className="h6">{t('ladder.title')}</h3>
+      <h2 className="h6">{t('ladder.title')}</h2>
       <TargetBar reached={goal.reached || null} />
       <ol className={styles.ladder}>
         {LEVELS.map((level, index) => {
@@ -291,7 +297,7 @@ const GoalDetail = memo(function GoalDetail({
       {addActions && ideasLocked && <UpgradePrompt className="mb-3" feature="suggestions.actions" />}
 
       <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
-        <h3 className="h6 m-0 me-auto">{t('detail.sub_goals')}</h3>
+        <h2 className="h6 m-0 me-auto">{t('detail.sub_goals')}</h2>
         <Button size="sm" variant="ghost" onClick={() => setEditor({ kind: 'sub' })}>
           <Icon name="sub-goal" className="me-1" />{t('goal.card.add_sub_goal')}
         </Button>

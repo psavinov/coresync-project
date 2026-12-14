@@ -306,8 +306,12 @@
 
 .toolbar {
   display: flex;
-  justify-content: flex-end;
-  gap: var(--cs-space-2);
+  flex-wrap: wrap;
+  gap: var(--cs-space-1) var(--cs-space-2);
+}
+
+.toolbar :global(.btn) {
+  white-space: nowrap;
 }
 
 /* Print / Save as PDF (I-02.15): one column, no buttons, cards never split across pages; colours are light

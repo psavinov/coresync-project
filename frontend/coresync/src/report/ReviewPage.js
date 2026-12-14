@@ -10,6 +10,7 @@ import { createReportSnapshotAPICall } from '../util/api/report.api';
 import { formatDisplayDate, toDate } from '../util/dates';
 import { loadReview as load, reviewKey } from './reviewState';
 import styles from './ReportPage.module.css';
+import PageHeader from '../components/layout/PageHeader';
 
 export { reviewKey };
 
@@ -85,10 +86,15 @@ const ReviewPage = memo(function ReviewPage({ goals = [], values = [], updateGoa
   };
 
   const restart = () => setState({ step: 0, kept: [], focus: [], finished: false });
+  const header = (
+    <PageHeader className={`${styles.wide} px-0`} title={t('common:nav.review')} purpose={t('common:page_purpose.review')}
+      back={{ to: '/app/report', label: t('common:nav.report') }} />
+  );
 
   if (state.finished) {
     return (
       <div className={styles.page}>
+        {header}
         <section className={`${styles.card} ${styles.wide}`} aria-labelledby="review-done">
           <h2 id="review-done" className={styles.cardTitle} tabIndex={-1} ref={headingRef}>
             <Icon name="check" className="me-1 text-success" />{t('review.done_title')}
@@ -114,6 +120,7 @@ const ReviewPage = memo(function ReviewPage({ goals = [], values = [], updateGoa
   const step = STEPS[state.step];
   return (
     <div className={styles.page}>
+      {header}
       <section className={`${styles.card} ${styles.wide}`} aria-labelledby="review-step">
         <nav aria-label={t('review.steps')}>
           <ol className={styles.stepper}>

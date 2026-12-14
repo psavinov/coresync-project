@@ -1,12 +1,11 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
 import { listReportSnapshotsAPICall } from '../util/api/report.api';
 import { formatDisplayDate } from '../util/dates';
 import styles from './ReportPage.module.css';
 import EmptyState from '../components/common/EmptyState';
+import PageHeader from '../components/layout/PageHeader';
 
 const HISTORY_LIMIT = 52;                       // a year of weekly reports
 const W = 640;
@@ -99,12 +98,10 @@ const ReportHistory = memo(function ReportHistory({ values = [] }) {
 
   return (
     <div className={styles.page}>
-      <div className={`${styles.wide} d-flex flex-wrap align-items-center gap-2`}>
-        <Link to="/app/report"><Icon name="chevron-left" className="me-1" />{t('history.back')}</Link>
-      </div>
+      <PageHeader id="history-title" className={`${styles.wide} px-0`} title={t('history.title')}
+        purpose={t('common:page_purpose.history')} back={{ to: '/app/report', label: t('history.back') }} />
       <section aria-labelledby="history-title" className={`${styles.card} ${styles.wide}`}>
         <div className="d-flex flex-wrap align-items-end gap-2 mb-2">
-          <h2 id="history-title" className={`${styles.cardTitle} me-auto mb-0`}>{t('history.title')}</h2>
           {values.length > 0 && (
             <label className="form-label mb-0" htmlFor="history-value">{t('history.show')}
               <select id="history-value" className="form-select form-select-sm" value={valueId}

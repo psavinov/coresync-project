@@ -16,6 +16,7 @@ import { documentTitle, pageHeading, routeKey, useDocumentTitle } from './routeT
 import { useTranslation } from 'react-i18next';
 import { FLAGS, useFlag } from '../context/useFlag';
 import { useAuth } from '../context/AuthContext';
+import { PageHeadingLevel } from '../components/layout/PageHeader';
 
 const Community = lazy(() => import('../components/community/Community'));
 
@@ -31,6 +32,17 @@ export default function CanvasRoute(props) {
     <CanvasProvider>
       <CanvasShell {...props} />
     </CanvasProvider>
+  );
+}
+
+/** DS-15: pages show their own h1 in a PageHeader; under the Settings dialog they drop to h2 and the route keeps
+ *  a hidden h1 here. */
+function PageLevel({ settings, heading, children }) {
+  return (
+    <PageHeadingLevel.Provider value={settings ? 2 : 1}>
+      {settings && <h1 className="visually-hidden">{heading}</h1>}
+      {children}
+    </PageHeadingLevel.Provider>
   );
 }
 
@@ -87,8 +99,8 @@ function CanvasShell({ settings = false, community = false }) {
   }
 
   return (
+    <PageLevel settings={settings} heading={heading}>
     <div className={`${shellStyles.shell} ${sidebarOpen ? shellStyles.shellSidebarOpen : ''}`}>
-      <h1 className="visually-hidden">{heading}</h1>
       <ValuesSidebar values={values} goals={goals} activeValueId={activeValueId} activeGoalId={goalId} open={sidebarOpen} onToggle={toggleSidebar} />
       <EmailBanner />
       <OfflineBanner />
@@ -123,5 +135,6 @@ function CanvasShell({ settings = false, community = false }) {
       {settings && <Settings tab={settingsTab} sectionLinked={!locationState?.settingsList} onTabChange={openSettingsTab}
         setOpenSettings={(open) => { if (!open) closeSettings(); }} />}
     </div>
+    </PageLevel>
   );
 }

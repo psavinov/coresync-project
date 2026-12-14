@@ -522,5 +522,16 @@
         "body": "Desactívalos aquí; puedes recuperarlos cuando quieras."
       }
     }
+  },
+  "page_purpose": {
+    "today": "Lo que toca hoy y cómo va tu semana.",
+    "values": "Lo que te importa, lo más importante primero.",
+    "value": "Las metas de este valor y cómo van.",
+    "map": "Valores, metas y acciones en una sola imagen.",
+    "report": "Cómo encaja tu esfuerzo con lo que te importa.",
+    "review": "Repasa la semana y planifica la siguiente.",
+    "history": "Cómo han cambiado tus informes con el tiempo.",
+    "community": "Las personas con las que compartes el camino.",
+    "welcome": "Paso {{n}} de {{total}}"
   }
 }

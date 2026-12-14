@@ -240,7 +240,8 @@
     "action_menu": "Options for \"{{summary}}\"",
     "move_to": "Move to {{level}}",
     "moved": "Moved \"{{summary}}\" to {{level}}.",
-    "move_failed": "We couldn't move the action. Please try again."
+    "move_failed": "We couldn't move the action. Please try again.",
+    "more": "More for \"{{title}}\""
   },
   "reminder": {
     "pause": "Skip today's reminder",

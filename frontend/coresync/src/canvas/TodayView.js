@@ -23,6 +23,7 @@ import Notice from '../components/common/Notice';
 import ProgressRing from '../components/progress/ProgressRing';
 import Hint from '../hints/Hint';
 import { useBannerSlot, useHints } from '../hints/HintsProvider';
+import PageHeader from '../components/layout/PageHeader';
 
 const STREAK_LOOKBACK_DAYS = 60;
 const DUE_SOON_DAYS = 14;
@@ -193,6 +194,7 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
 
   return (
     <div className={styles.today}>
+      <PageHeader title={t('common:nav.today')} purpose={t('common:page_purpose.today')} />
       <div className={styles.stats} aria-live="polite">
         {total > 0 && (
           <span className="d-inline-flex align-items-center gap-2">

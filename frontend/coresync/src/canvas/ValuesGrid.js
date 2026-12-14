@@ -16,6 +16,7 @@ import { FLAGS, useFlag } from '../context/useFlag';
 import EmptyState from '../components/common/EmptyState';
 import Hint from '../hints/Hint';
 import { useHints, useVisitCount } from '../hints/HintsProvider';
+import PageHeader from '../components/layout/PageHeader';
 
 const MAX_IMPORTANCE = 5;
 
@@ -134,21 +135,34 @@ const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, delete
     end: () => { setDragFrom(null); setDragOver(null); },
   };
 
+  // DS-15: page header with the one primary (desktop; phones use the floating +); the map link is secondary.
+  const header = (
+    <PageHeader title={t('common:nav.values')} purpose={t('common:page_purpose.values')}
+      actions={values.length > 0 && (
+        <>
+          {mapOn && <Link className="btn btn-ghost btn-sm d-none d-lg-inline-flex" to="/app/map">{t('map.link')}</Link>}
+          <Button variant="primary" size="sm" className="d-none d-lg-inline-flex" onClick={onAddValue}>
+            <Icon name="plus" className="me-1" />{t('value.empty_cta')}
+          </Button>
+        </>
+      )} />
+  );
+
   if (!values.length) {
     return (
-      <EmptyState illustration="values"
-        action={<Button variant="primary" onClick={onAddValue}><Icon name="plus" className="me-1" />{t('value.empty_cta')}</Button>}>
-        {t('value.empty')}
-      </EmptyState>
+      <>
+        {header}
+        <EmptyState illustration="values"
+          action={<Button variant="primary" onClick={onAddValue}><Icon name="plus" className="me-1" />{t('value.empty_cta')}</Button>}>
+          {t('value.empty')}
+        </EmptyState>
+      </>
     );
   }
 
   return (
     <>
-      <div className="d-flex justify-content-end gap-2 px-3 pt-3">
-        {mapOn && <Link className="btn btn-ghost btn-sm d-none d-lg-inline-block" to="/app/map">{t('map.link')}</Link>}
-        <Button variant="primary" size="sm" onClick={onAddValue}><Icon name="plus" className="me-1" />{t('value.empty_cta')}</Button>
-      </div>
+      {header}
       <Hint id="values.reorder" when={values.length >= 2 && valuesVisits >= 2} className="px-3" />
       <ul className={styles.grid} aria-label={t('value.count', { count: values.length })}>
         {values.map((value, index) => (

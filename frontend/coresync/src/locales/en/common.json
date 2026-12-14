@@ -512,5 +512,16 @@
         "body": "Turn them off here; you can bring them back any time."
       }
     }
+  },
+  "page_purpose": {
+    "today": "What's due today, and how your week is going.",
+    "values": "What matters to you, most important first.",
+    "value": "Goals for this value and how they're going.",
+    "map": "Values, goals and actions in one picture.",
+    "report": "How your effort lines up with what matters to you.",
+    "review": "Look back at the week and plan the next one.",
+    "history": "How your reports changed over time.",
+    "community": "People you share the journey with.",
+    "welcome": "Step {{n}} of {{total}}"
   }
 }

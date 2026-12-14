@@ -7,6 +7,7 @@ import Icon from '../components/common/Icon';
 import { toDate } from '../util/dates';
 import styles from './GoalTree.module.css';
 import EmptyState from '../components/common/EmptyState';
+import PageHeader from '../components/layout/PageHeader';
 
 const STATUS_ICON = { achieved: 'check', overdue: 'warning', on_track: 'flag' };
 
@@ -79,19 +80,23 @@ const GoalTree = memo(function GoalTree({ value, goals, actions, onAddGoal }) {
   const parents = visible.filter((goal) => childrenOf(goal._id).length);
 
   return (
-    <section aria-labelledby="goal-tree-title" className={styles.page}>
-      {/* B-006: a header (title, count, actions) clearly apart from the goals card below */}
-      <div className={`${styles.header} d-flex flex-wrap align-items-center gap-2`}>
-        <h2 id="goal-tree-title" className="h5 m-0">{t('tree.title', { title: value.title })}</h2>
-        <span className={`${styles.count} me-auto`}>{t('goal.count', { count: goals.length })}</span>
-        {parents.length > 0 && (
+    <section aria-label={t('tree.title', { title: value.title })} className={styles.page}>
+      {/* B-006 / DS-15: the page header (value, goal count, the one primary) clearly apart from the goals card below */}
+      <PageHeader title={value.title} purpose={t('goal.count', { count: goals.length })}
+        back={{ to: '/app/values', label: t('common:nav.values') }}
+        actions={(
           <>
-            <Button size="sm" variant="ghost" onClick={() => setExpanded(new Set(goals.map((g) => g._id)))}>{t('tree.expand_all')}</Button>
-            <Button size="sm" variant="ghost" onClick={() => setExpanded(new Set())}>{t('tree.collapse_all')}</Button>
+            {parents.length > 0 && (
+              <>
+                <Button size="sm" variant="ghost" onClick={() => setExpanded(new Set(goals.map((g) => g._id)))}>{t('tree.expand_all')}</Button>
+                <Button size="sm" variant="ghost" onClick={() => setExpanded(new Set())}>{t('tree.collapse_all')}</Button>
+              </>
+            )}
+            <Button size="sm" variant="primary" className="d-none d-lg-inline-flex" onClick={onAddGoal}>
+              <Icon name="plus" className="me-1" />{t('tree.add_goal')}
+            </Button>
           </>
-        )}
-        <Button size="sm" variant="primary" onClick={onAddGoal}><Icon name="plus" className="me-1" />{t('tree.add_goal')}</Button>
-      </div>
+        )} />
       <div className={styles.card}>
       <Form.Check type="switch" id="hide-achieved-switch" className={styles.filter} checked={hideAchieved}
         label={t('goal.hide_achieved')} onChange={(event) => setHideAchieved(event.target.checked)} />

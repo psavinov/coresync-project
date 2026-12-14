@@ -26,6 +26,7 @@ import { insightText } from './insightText';
 import styles from './ReportPage.module.css';
 import { FLAGS, useFlag } from '../context/useFlag';
 import ScoreDial from '../components/progress/ScoreDial';
+import PageHeader from '../components/layout/PageHeader';
 
 const WHOLE_INSIGHT = '_';
 const FOLLOW_THROUGH_DAYS = 28;
@@ -115,14 +116,15 @@ function NextSteps({ insights, onHide }) {
       <h2 id="report-next" className={styles.cardTitle}>{t('page.next_steps')}</h2>
       {insights.length ? (
         <ol className={styles.steps}>
-          {insights.map((insight) => {
+          {/* DS-15 (F14): one primary per screen: the top step; the rest are secondary */}
+          {insights.map((insight, index) => {
             const text = insightText(t, insight);
             const cta = insightCta(insight);
             return (
               <li key={insight.code} className={styles.step}>
                 <span className={styles.stepText}>{text}</span>
                 <span className={`${styles.stepButtons} cs-gap`}>
-                  <Link className="btn btn-secondary btn-sm" to={cta.to}>{t(cta.labelKey)}</Link>
+                  <Link className={`btn ${index === 0 ? 'btn-primary' : 'btn-secondary'} btn-sm`} to={cta.to}>{t(cta.labelKey)}</Link>
                   <button type="button" className="btn btn-ghost btn-sm" aria-label={t('page.hide_named', { text })}
                     onClick={() => onHide(insight)}>{t('page.hide')}</button>
                 </span>
@@ -228,21 +230,25 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
   }
   return (
     <div className={styles.page} ref={pageRef}>
-      <div className={`${styles.toolbar} ${styles.wide} cs-gap`}>
-        {reportV2 && (
-          <>
-            <Link className="btn btn-ghost btn-sm" to="/app/review">
-              <Icon name="calendar-check" className="me-1" />{t('review.link')}
-            </Link>
-            <Link className="btn btn-ghost btn-sm" to="/app/report/history">
-              <Icon name="report" className="me-1" />{t('history.link')}
-            </Link>
-          </>
-        )}
-        <button type="button" className="btn btn-ghost btn-sm" onClick={print}>
-          <Icon name="file-pdf" className="me-1" />{t('pdf.save')}
-        </button>
-      </div>
+      {/* DS-15: page header; the report's links are secondary (the next-step rows carry the one primary) */}
+      <PageHeader className={`${styles.wide} px-0`} title={t('common:nav.report')} purpose={t('common:page_purpose.report')}
+        actions={(
+          <div className={`${styles.toolbar} cs-gap`}>
+            {reportV2 && (
+              <>
+                <Link className="btn btn-ghost btn-sm" to="/app/review">
+                  <Icon name="calendar-check" className="me-1" />{t('review.link')}
+                </Link>
+                <Link className="btn btn-ghost btn-sm" to="/app/report/history">
+                  <Icon name="report" className="me-1" />{t('history.link')}
+                </Link>
+              </>
+            )}
+            <button type="button" className="btn btn-ghost btn-sm" onClick={print}>
+              <Icon name="file-pdf" className="me-1" />{t('pdf.save')}
+            </button>
+          </div>
+        )} />
       <div className={styles.main}>
         <SummaryCard report={report} previous={previous} />
         <WeeklyAiSummary />

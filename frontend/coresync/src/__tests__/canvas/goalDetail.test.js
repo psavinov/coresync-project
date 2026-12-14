@@ -133,7 +133,9 @@ describe('GoalDetail (I-04.09)', () => {
     const undo = vi.fn();
     const { deleteGoal } = renderDetail();
     deleteGoal.mockImplementation((u, id, tk, ok) => ok({}, undo));
-    userEvent.click(screen.getByRole('button', { name: 'Delete goal' }));
+    // DS-15 (F10): Delete lives in the ⋯ menu
+    userEvent.click(screen.getByRole('button', { name: /^More for/ }));
+    userEvent.click(await screen.findByRole('button', { name: 'Delete goal' }));
     expect(deleteGoal).toHaveBeenCalledWith('u1', 'g1', PROFILE.token, expect.any(Function), expect.any(Function));
     expect(await screen.findByText('value page')).toBeInTheDocument();
     userEvent.click(screen.getByRole('button', { name: 'Undo' }));

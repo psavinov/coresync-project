@@ -33,6 +33,11 @@
   overscroll-behavior: contain;
 }
 
+/* DS-15: editors are one column, at most 640 px wide, even when the sheet is wider (768 px tablets). */
+.surface:not(.wide) :global(.modal-body) {
+  padding-inline: max(var(--cs-space-3), calc((100% - 640px) / 2));
+}
+
 /* The primary button stays reachable: the footer never scrolls away. */
 .surface :global(.modal-footer) {
   flex: none;

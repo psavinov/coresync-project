@@ -7,6 +7,7 @@ import CountBadge from './CountBadge';
 import Discover from './Discover';
 import Invites from './Invites';
 import Hint from '../../hints/Hint';
+import PageHeader from '../layout/PageHeader';
 
 export const SECTIONS = [
   { key: 'discover', to: '/app/community' },
@@ -38,6 +39,7 @@ export default function Community() {
   };
   return (
     <>
+      <PageHeader className="px-0 pt-0" title={t('nav.community')} purpose={t('page_purpose.community')} />
       <nav aria-label={t('community.sections')} className="mb-3">
         <ul className="nav nav-tabs">   {/* DS-14: page sections are underline tabs */}
           {SECTIONS.map((section) => {

@@ -12,6 +12,7 @@ import { toApiDate } from '../util/dates';
 import ValueCatalogue from './ValueCatalogue';
 import { goalDraftFrom, useGoalSuggestions } from './GoalInspiration';
 import { actionFromSuggestion, useActionSuggestions } from './ActionSuggestions';
+import PageHeader from '../components/layout/PageHeader';
 
 export const STEPS = ['intro', 'values', 'importance', 'goals', 'actions'];
 export const MIN_VALUES = 3;
@@ -46,17 +47,24 @@ export function goalBodyFor(value, pick) {
 
 function Stepper({ step }) {
   const { t } = useTranslation('canvas');
+  // DS-15 (F4): "Step 2 of 5" and a segmented bar show where you are; the named list keeps aria-current for AT.
   return (
-    <ol className="d-flex flex-wrap gap-3 list-unstyled small mb-3" aria-label={t('onboarding.progress')}>
-      {STEPS.map((key, index) => (
-        <li key={key} aria-current={index === step ? 'step' : undefined}
-          className={index === step ? 'fw-semibold' : 'text-muted'}>
-          {index < step && <Icon name="checkmark" className="me-1" />}
-          <span className="visually-hidden">{t('onboarding.step_of', { n: index + 1, total: STEPS.length })} </span>
-          {t(`onboarding.steps.${key}`)}
-        </li>
-      ))}
-    </ol>
+    <div className="mb-3">
+      <p className="small text-muted mb-1" aria-hidden="true">{t('common:page_purpose.welcome', { n: step + 1, total: STEPS.length })}</p>
+      <div className="cs-steps mb-2" aria-hidden="true">
+        {STEPS.map((key, index) => <span key={key} className={index <= step ? 'cs-steps-on' : ''} />)}
+      </div>
+      <ol className="d-flex flex-wrap gap-3 list-unstyled small mb-0" aria-label={t('onboarding.progress')}>
+        {STEPS.map((key, index) => (
+          <li key={key} aria-current={index === step ? 'step' : undefined}
+            className={index === step ? 'fw-semibold text-primary' : 'text-muted'}>
+            {index < step && <Icon name="checkmark" className="me-1" />}
+            <span className="visually-hidden">{t('onboarding.step_of', { n: index + 1, total: STEPS.length })} </span>
+            {t(`onboarding.steps.${key}`)}
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -261,7 +269,8 @@ export default function OnboardingWizard({ values, goals, loaded, addValue, upda
   const waiting = step >= 2 && !loaded;
 
   return (
-    <section aria-labelledby="onboarding-title" className="p-3" style={{ maxWidth: '44rem' }}>
+    <section aria-labelledby="onboarding-title" className="p-3 cs-has-sticky-actions" style={{ maxWidth: '44rem' }}>
+      <PageHeader className="px-0 pt-0" title={t('common:page_title.welcome')} />
       <Stepper step={step} />
       <h2 id="onboarding-title" ref={heading} tabIndex={-1} className="h4">{t(`onboarding.${STEPS[step]}.title`)}</h2>
       <p className="text-muted">{t(`onboarding.${STEPS[step]}.body`, { min: MIN_VALUES, max: MAX_VALUES })}</p>
@@ -294,7 +303,8 @@ export default function OnboardingWizard({ values, goals, loaded, addValue, upda
       )) : <p>{t('onboarding.actions.no_goals')}</p>)}
       {waiting && <p className="text-muted" role="status">{t('onboarding.loading')}</p>}
 
-      <div className="d-flex flex-wrap gap-2 mt-3">
+      {/* DS-15 (F5): the step's buttons stay in view while a long list scrolls */}
+      <div className="cs-sticky-actions d-flex flex-wrap gap-2 mt-3">
         {step > 0 && <Button variant="ghost" onClick={back} disabled={busy}>{t('onboarding.back')}</Button>}
         {step === 0 && <Button onClick={() => advance(1)}>{t('onboarding.start')}</Button>}
         {step === 1 && <Button onClick={nextFromValues} disabled={busy}>{t('onboarding.next')}</Button>}

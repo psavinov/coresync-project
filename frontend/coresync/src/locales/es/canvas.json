@@ -247,7 +247,8 @@
     "action_menu": "Opciones de «{{summary}}»",
     "move_to": "Mover al nivel «{{level}}»",
     "moved": "«{{summary}}» se movió al nivel «{{level}}».",
-    "move_failed": "No pudimos mover la acción. Inténtalo de nuevo."
+    "move_failed": "No pudimos mover la acción. Inténtalo de nuevo.",
+    "more": "Más opciones para «{{title}}»"
   },
   "reminder": {
     "pause": "Saltar el aviso de hoy",

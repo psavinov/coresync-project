@@ -683,3 +683,38 @@
 .react-colorful__pointer {
   border-color: var(--cs-surface);
 }
+
+/* DS-15: wizard progress (segments) and a footer row that sticks above the tab bar / cookie notice. */
+.cs-steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--cs-space-1);
+  max-width: 24rem;
+}
+
+.cs-steps > span {
+  height: 0.375rem;
+  border-radius: var(--cs-radius-pill);
+  background: var(--cs-surface-2);
+}
+
+.cs-steps > .cs-steps-on {
+  background: var(--cs-primary);
+}
+
+@media (max-width: 991.98px) {
+  .cs-has-sticky-actions :is(input, select, textarea, button, a, label) {
+    scroll-margin-bottom: 6rem;   /* controls scrolled to or focused stop above the sticky row */
+  }
+
+  /* Phones and tablets only: on desktop a sticky row would sit over the choices (axe target-size). */
+  .cs-sticky-actions {
+    position: sticky;
+    bottom: calc(var(--cs-shell-bottom, 0px) + var(--cs-cookie-space, 0px));
+    z-index: 2;
+    padding-block: var(--cs-space-2);
+    border-top: 1px solid var(--cs-border);
+    background: var(--cs-bg);
+  }
+}
