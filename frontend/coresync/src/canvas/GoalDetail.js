@@ -8,7 +8,7 @@ import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
 import { useConfirm, useToast } from '../components/feedback/FeedbackProvider';
 import { getActionLogsAPICall } from '../util/api/actionLog.api';
-import { formatDisplayDateTime, formatIsoDay, toDate } from '../util/dates';
+import { actionTimes, formatDisplayDateTime, formatIsoDay, toDate } from '../util/dates';
 import { setNotificationModeAPICall } from '../util/api/notification.api';
 import ActionEditor from './ActionEditor';
 import { normalizeRepeatRule } from './repeatRules';
@@ -67,7 +67,8 @@ export function weeklyDone(logs, actionId, today = new Date()) {
 function Schedule({ action }) {
   const { t } = useTranslation('canvas');
   if (!action.repeat) return <>{formatDisplayDateTime(action.start_date)}</>;
-  return <>{t(`action.repeat.${normalizeRepeatRule(action.repeat_rule)}`)}</>;
+  const times = actionTimes(action);   // B-069
+  return <>{t(`action.repeat.${normalizeRepeatRule(action.repeat_rule)}`)}{times && ` · ${times}`}</>;
 }
 
 /** Per-action menu: edit, delete (with Undo), and the reminder controls that left the bell in I-08.15. */

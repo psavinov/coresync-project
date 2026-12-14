@@ -65,7 +65,7 @@ describe('GoalDetail (I-04.09)', () => {
     expect(within(steps[0]).getByRole('button', { name: 'Minimum reached' })).toHaveAttribute('aria-pressed', 'true');
     expect(within(steps[1]).getByRole('button', { name: 'Mark Target reached' })).toHaveAttribute('aria-pressed', 'false');
     expect(within(steps[0]).getByText('Call mom')).toBeInTheDocument();
-    expect(within(steps[0]).getByText('Weekly')).toBeInTheDocument();
+    expect(within(steps[0]).getByText('Weekly · 09:00–10:00')).toBeInTheDocument();   // B-069: with its times
     expect(within(steps[1]).getByText('No actions at this level.')).toBeInTheDocument();
     expect(await within(steps[0]).findByRole('img', { name: /last 4 weeks \(oldest first\): 0, 0, 1, 1/ })).toBeInTheDocument();
     expect(fetch.mock.calls[0][0]).toBe(`http://api.test/api/v1/users/u1/action-logs?from=${day(27)}&to=${day(0)}`);

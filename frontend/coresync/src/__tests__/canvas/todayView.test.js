@@ -53,7 +53,7 @@ describe('TodayView (I-04.15)', () => {
     renderToday();
     expect(await screen.findByRole('heading', { level: 3, name: 'Family' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Health' })).toBeInTheDocument();
-    expect(screen.getByText('Weekly dinner')).toBeInTheDocument();          // the action's goal
+    expect(screen.getByText('09:00 · Weekly dinner')).toBeInTheDocument();  // B-069: its time, then its goal
     expect(await screen.findByText('2-day streak')).toBeInTheDocument();
     expect(screen.getByText('0 of 2 done today')).toBeInTheDocument();
     expect(await screen.findByText('1 goal is past its deadline.')).toBeInTheDocument();

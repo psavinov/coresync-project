@@ -1,4 +1,5 @@
 import {
+  actionTimes,
   atTime, formatDisplayDate, formatDisplayDateTime, formatIsoDay, plusHours, timeOf, toApiDate, toApiDateTime,
   toDate, toOffsetIso, toUtcBasic, tomorrow,
 } from '../../util/dates';
@@ -56,4 +57,12 @@ describe('util/dates (date-fns, FE-19)', () => {
     expect(toUtcBasic(d)).toBe(d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''));
     expect(toUtcBasic(d)).toMatch(/^\d{8}T\d{6}Z$/);
   });
+});
+
+test('[B-069] actionTimes: start–end for a repeating action, start for a one-off, nothing without a start', () => {
+  expect(actionTimes({ repeat: true, start_date: '2026-12-01T07:00:00', end_date: '2026-12-11T07:30:00' })).toBe('07:00–07:30');
+  expect(actionTimes({ repeat: false, start_date: '2026-12-01T07:00:00', end_date: '2026-12-01T08:00:00' })).toBe('07:00');
+  expect(actionTimes({ repeat: true, start_date: '2026-12-01T07:00:00', end_date: '2026-12-11T07:00:00' })).toBe('07:00');
+  expect(actionTimes({ repeat: true })).toBe('');
+  expect(actionTimes(null)).toBe('');
 });

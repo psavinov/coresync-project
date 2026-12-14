@@ -70,7 +70,7 @@ test('ACT-006 · Start and end time', async ({ page }) => {
   await d.getByLabel('End time').fill('07:30');
   await d.getByRole('button', { name: 'Save' }).click();
   await expect(d).toHaveCount(0);
-  await expect(level(page, 'Minimum').getByRole('listitem').filter({ hasText: 'Morning stretch' })).toContainText(/07:00|7:00/);
+  await expect(level(page, 'Minimum').getByRole('listitem').filter({ hasText: 'Morning stretch' })).toContainText('07:00–07:30');
 });
 
 test('ACT-007..009 · Edit, move, delete+undo', async ({ page }) => {

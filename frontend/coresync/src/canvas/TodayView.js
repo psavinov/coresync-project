@@ -14,7 +14,7 @@ import useOnline from '../util/useOnline';
 import { useCheckInQueue } from '../util/offlineQueue';
 import { getNotificationsAPICall } from '../util/api/notification.api';
 import { dismissInsightAPICall, getReportV2APICall, restoreInsightAPICall } from '../util/api/report.api';
-import { formatDisplayDate, formatIsoDay, toDate } from '../util/dates';
+import { actionTimes, formatDisplayDate, formatIsoDay, toDate } from '../util/dates';
 import { insightText } from '../report/insightText';
 import { shouldPromptReview } from '../report/reviewState';
 import styles from './TodayView.module.css';
@@ -23,6 +23,7 @@ import { FLAGS, useFlag } from '../context/useFlag';
 const STREAK_LOOKBACK_DAYS = 60;
 const DUE_SOON_DAYS = 14;
 const SWIPE_PX = 80;
+const DOT = ' \u00b7 ';
 // B-066: touch screens get the swipe hint as visible text, once above the list (a `title` tooltip never shows there).
 const coarsePointer = () => typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
 
@@ -67,7 +68,8 @@ function DueAction({ action, goalTitle, onCheckIn }) {
     <li className={styles.item} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <span className={styles.summary}>
         {action.summary}
-        {goalTitle && <small className="d-block text-muted">{goalTitle}</small>}
+        {/* B-069: the time it's planned for, then its goal */}
+        <small className="d-block text-muted">{[actionTimes(action), goalTitle].filter(Boolean).join(DOT)}</small>
       </span>
       <span className={`${styles.buttons} cs-gap`}>
         <Button variant="success" aria-label={t('today.done_named', { summary: action.summary })}

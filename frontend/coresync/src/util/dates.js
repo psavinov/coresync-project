@@ -62,6 +62,19 @@ export function timeOf(value) {
   return format(toDate(value) || new Date(), 'HH:mm');
 }
 
+/**
+ * B-069: when an action happens, as shown in lists: "07:00–07:30" for a repeating action (its start and end time),
+ * "07:00" for a one-off (its end is just start + 1 h) or when both times are the same; '' without a start.
+ */
+export function actionTimes(action) {
+  const start = toDate(action?.start_date);
+  if (!start) return '';
+  const from = format(start, 'HH:mm');
+  const end = action.repeat ? toDate(action.end_date) : null;
+  const to = end ? format(end, 'HH:mm') : from;
+  return to === from ? from : `${from}–${to}`;
+}
+
 /** Same day as `value`, at the "HH:mm" time (seconds/ms zeroed). Never mutates `value`. */
 export function atTime(value, time) {
   const [hours, minutes] = String(time || '00:00').split(':').map((part) => parseInt(part, 10) || 0);
