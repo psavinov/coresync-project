@@ -39,6 +39,13 @@ describe('MapView (I-04.25)', () => {
     expect(edges.map((e) => `${e.from.id}>${e.to.id}`).sort()).toEqual(['g1>g2', 'v1>g1', 'v1>g3', 'v2>g4']);
   });
 
+  test('[B-070] nodes, and so the Tab order, go value first, then its goals and sub-goals, then the next value', () => {
+    expect(layoutMap(VALUES, GOALS).nodes.map((n) => n.id)).toEqual(['v1', 'g1', 'g2', 'g3', 'v2', 'g4']);
+    renderMap();
+    const links = screen.getAllByRole('link').filter((a) => /^(Value|Goal): /.test(a.getAttribute('aria-label') || a.textContent));
+    expect(links.map((a) => a.getAttribute('aria-label') || a.textContent)[0]).toMatch(/^Value: /);
+  });
+
   test('every node is a link to its page; clicking navigates', () => {
     renderMap();
     expect(screen.getByRole('group', { name: 'Map of your values and goals, 6 items' })).toBeInTheDocument();

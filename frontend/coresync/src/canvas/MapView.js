@@ -23,12 +23,14 @@ export function layoutMap(values, goals) {
   let row = 0;
   const childrenOf = (valueId, parentId) => goals.filter((g) => g.value_id === valueId
     && (parentId ? g.parent_goal_id === parentId : !g.parent_goal_id || !goals.some((p) => p._id === g.parent_goal_id)));
+  // B-070: nodes are listed parent first (value, its goals, their sub-goals…), the order the links are tabbed through;
+  // a parent's y is known only after its children are placed.
   const place = (item, kind, depth, valueId) => {
+    const node = { id: item._id, kind, title: item.title, x: depth * COL, y: 0, valueId, achieved: !!item.achieved };
+    nodes.push(node);
     const kids = kind === 'value' ? childrenOf(item._id, null) : childrenOf(valueId, item._id);
     const placed = kids.map((kid) => place(kid, 'goal', depth + 1, valueId));
-    const y = placed.length ? (placed[0].y + placed[placed.length - 1].y) / 2 : (row++) * ROW;
-    const node = { id: item._id, kind, title: item.title, x: depth * COL, y, valueId, achieved: !!item.achieved };
-    nodes.push(node);
+    node.y = placed.length ? (placed[0].y + placed[placed.length - 1].y) / 2 : (row++) * ROW;
     placed.forEach((child) => edges.push({ from: node, to: child }));
     return node;
   };
