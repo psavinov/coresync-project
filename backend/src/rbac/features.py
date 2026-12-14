@@ -50,6 +50,23 @@ FEATURES = {
 }
 
 
+# B-079: English names for the on/off features, used in the 403 message API clients see ("Webhooks: available on
+# Premium."). The same names as the web app's `errors:plan.features`, which localizes them from `feature` itself.
+LABELS = {
+    "reports.enabled": "Reports",
+    "reports.auto_weekly": "The automatic weekly report",
+    "reports.compare": "Comparing reports",
+    "suggestions.values": "Value ideas",
+    "suggestions.goals": "Goal ideas",
+    "suggestions.actions": "Action ideas",
+    "suggestions.ai": "AI suggestions",
+    "social.enabled": "Sharing with friends",
+    "social.chat": "Chat",
+    "actions.google_calendar": "Google Calendar export",
+    "integrations.webhooks": "Webhooks",
+}
+
+
 class FeatureError(ValueError):
     pass
 

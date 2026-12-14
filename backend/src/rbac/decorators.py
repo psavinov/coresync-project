@@ -26,7 +26,7 @@ from functools import wraps
 from flask import g
 
 from rbac import usage as counters
-from rbac.features import spec
+from rbac.features import LABELS, spec
 from rbac.service import entitlements
 from rbac.upgrades import hint
 from util.http import error
@@ -42,9 +42,19 @@ class Denied(Exception):
         self.response = response
 
 
+def feature_message(feature, upgrade=None):
+    """B-079: "Webhooks: available on Premium." / "Webhooks: not included in your plan." (generic without a label)."""
+    label = LABELS.get(feature)
+    if not label:
+        return "This feature isn't available on your plan."
+    if upgrade and upgrade.get("plan_name"):
+        return f"{label}: available on {upgrade['plan_name']}."
+    return f"{label}: not included in your plan."
+
+
 def feature_error(feature, upgrade=None):
     """403 body; `upgrade` = {plan, plan_name} of the smallest plan that has it (I-07.13), or null."""
-    return error(403, "This feature isn't available on your plan.", code="FEATURE_NOT_AVAILABLE", feature=feature,
+    return error(403, feature_message(feature, upgrade), code="FEATURE_NOT_AVAILABLE", feature=feature,
                  upgrade=upgrade)
 
 

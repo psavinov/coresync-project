@@ -73,7 +73,7 @@ def test_requires_feature(client, db, user, headers):
     assert res.status_code == 403
     body = {k: v for k, v in res.get_json().items() if k != "request_id"}
     assert body == {"code": "FEATURE_NOT_AVAILABLE", "feature": "social.chat",
-                              "message": "This feature isn't available on your plan.", "error": "Forbidden",
+                              "message": "Chat: available on Advanced.", "error": "Forbidden",   # B-079
                               "upgrade": {"plan": "advanced", "plan_name": "Advanced"}}            # I-07.13
     grant(db, user["_id"], "advanced", granted_by="t")
     assert client.post("/_probe/chat", headers=auth(user["_id"])).status_code == 200   # next request after grant
@@ -238,3 +238,15 @@ def test_parallel_first_requests_all_allowed_on_mongo():
     finally:
         db.usage_counters.delete_many({"user_id": user_id})
         client.close()
+
+
+def test_feature_message_names_the_feature_and_plan():
+    """B-079: the 403 text names what is missing and where to get it; the code and fields stay the same."""
+    from rbac.decorators import feature_message
+    from rbac.features import FEATURES, LABELS
+    assert feature_message("integrations.webhooks", {"plan": "premium", "plan_name": "Premium"}) == \
+        "Webhooks: available on Premium."
+    assert feature_message("integrations.webhooks", None) == "Webhooks: not included in your plan."
+    assert feature_message("admin.access", None) == "This feature isn't available on your plan."
+    assert set(LABELS) <= set(FEATURES)
+    assert {k for k, v in FEATURES.items() if v["type"] == "bool" and not k.endswith(".access")} <= set(LABELS)
