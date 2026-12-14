@@ -72,9 +72,10 @@ export default function CookieConsent() {
       <div className={styles.actions}>
         <Button size="sm" variant="primary" onClick={() => choose(all(false))}>{t('cookies.reject_all')}</Button>
         <Button size="sm" variant="primary" onClick={() => choose(all(true))}>{t('cookies.accept_all')}</Button>
+        {/* B-065: same weight for all three choices (no nudge towards any of them) */}
         {customize
-          ? <Button size="sm" variant="outline-primary" onClick={() => choose(draft)}>{t('cookies.save')}</Button>
-          : <Button size="sm" variant="outline-primary" onClick={() => { setDraft(all(false)); setCustomize(true); }}>{t('cookies.customize')}</Button>}
+          ? <Button size="sm" variant="primary" onClick={() => choose(draft)}>{t('cookies.save')}</Button>
+          : <Button size="sm" variant="primary" onClick={() => { setDraft(all(false)); setCustomize(true); }}>{t('cookies.customize')}</Button>}
       </div>
     </>
   );

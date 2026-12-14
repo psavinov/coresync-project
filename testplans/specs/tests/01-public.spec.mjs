@@ -97,6 +97,19 @@ test('PUB-009 · Footer links', async ({ page }) => {
   }
 });
 
+test('PUB-010b · Footer items share one style and the page inset (B-065)', async ({ page }) => {
+  for (const width of [1280, 375]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: 'Footer' });
+    const look = (el) => el.evaluate((e) => { const s = getComputedStyle(e); return [s.fontSize, s.textDecorationLine, s.color].join(' '); });
+    const link = nav.getByRole('link', { name: 'Help' });
+    expect(await look(nav.getByRole('button', { name: 'Cookie settings' })), `width ${width}`).toBe(await look(link));
+    const x = (await link.boundingBox()).x;
+    expect(x, `first footer link inset at ${width}px`).toBeGreaterThanOrEqual(width >= 1200 ? 60 : 12);
+  }
+});
+
 test('PUB-010 · Cookie banner on first visit', async ({ page }) => {
   await page.goto('/');
   const c = cookie(page);
