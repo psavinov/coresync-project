@@ -50,8 +50,8 @@
 ### SUR-001 · NPS survey
 - User: Free (active for some days; the survey is shown occasionally)
 - Steps: 1. When "How likely are you to recommend CoreSync to a friend?" appears, pick 9.
-- Expected: A 0–10 scale labelled "Not at all likely" … "Extremely likely"; after picking: "Thank you for your
-  feedback!" It doesn't reappear soon.
+- Expected: A 0–10 scale labelled "Not at all likely" … "Extremely likely", fully visible below the top bar and
+  clear of the values sidebar (B-093); after picking: "Thank you for your feedback!" It doesn't reappear soon.
 
 ### SUR-002 · Dismiss a survey
 - User: Free

@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { expect, persona, openApp, api, apiLogin, inbox, waitForEmail, firstLink, grantRole, PASSWORD, py } from '../fx.mjs';
+import { expect, persona, openApp, logIn, api, apiLogin, inbox, waitForEmail, firstLink, grantRole, PASSWORD, py } from '../fx.mjs';
 
 const F = new URL('../files/', import.meta.url).pathname;
 const main = (page) => page.getByRole('main');
@@ -269,4 +269,20 @@ test('TIP-005 · A tip fits at 375 px in Russian and Spanish', async ({ browser 
     }
     await ctx.close();
   }
+});
+
+test('SUR-001 · NPS survey is fully visible and answers (B-093)', async ({ page }) => {
+  const u = await persona({ aged: true });
+  await logIn(page, u);   // no reload after: once shown, the survey is gone for a quarter
+  const q = page.getByText('How likely are you to recommend CoreSync to a friend?');
+  await expect(q).toBeVisible({ timeout: 10_000 });
+  const panel = page.getByRole('region').filter({ has: q });
+  const box = await panel.boundingBox();
+  const header = await page.locator('#header').boundingBox();
+  const sidebar = await page.locator('#values-sidebar').boundingBox();
+  expect(box.y).toBeGreaterThanOrEqual(header.y + header.height);
+  if (sidebar) expect(box.x).toBeGreaterThanOrEqual(sidebar.x + sidebar.width);
+  await expect(panel.getByText('Not at all likely')).toBeVisible();
+  await panel.getByRole('button', { name: '9 out of 10' }).click();
+  await expect(page.getByText('Thank you for your feedback!')).toBeVisible();
 });

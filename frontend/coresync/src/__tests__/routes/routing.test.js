@@ -85,6 +85,18 @@ describe('routes (I-04.01)', () => {
     expect((await screen.findAllByText(GOAL.title)).length).toBeGreaterThan(0);
   });
 
+  test('B-091: a deleted goal or an unknown value says it is gone, with a way back', async () => {
+    signedIn();
+    visit('/app/goals/gone');
+    const { unmount } = render(<App />);
+    expect(await screen.findByText('We couldn’t find that. It may have been deleted.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to Values' })).toHaveAttribute('href', '/app/values');
+    unmount();
+    visit('/app/values/nope');
+    render(<App />);
+    expect(await screen.findByText('We couldn’t find that. It may have been deleted.')).toBeInTheDocument();
+  });
+
   test('opening goals from the grid pushes /app/values/:id', async () => {
     signedIn();
     visit('/app/values');

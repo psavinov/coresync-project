@@ -27,7 +27,7 @@ test('TZ-001 · Today is the local day (Pacific/Auckland)', async ({ browser }) 
   await ctx.close();
 });
 
-test('TZ-002 · The account remembers the browser time zone (fails until B-090)', async ({ browser }) => {
+test('TZ-002 · The account remembers the browser time zone', async ({ browser }) => {
   const u = await persona();
   let { ctx, page } = await zoned(browser, 'America/New_York');
   await openApp(page, u);
@@ -39,7 +39,7 @@ test('TZ-002 · The account remembers the browser time zone (fails until B-090)'
   await ctx.close();
 });
 
-test('TZ-003 · A reminder fires at the local time (fails until B-090)', async ({ browser }) => {
+test('TZ-003 · A reminder fires at the local time', async ({ browser }) => {
   const tz = 'America/New_York';
   const u = await persona({ data: true });
   const { ctx, page } = await zoned(browser, tz);
@@ -142,7 +142,7 @@ test('ERR-004 · Too many requests', async ({ page }) => {
   await expect(page.getByText('Too many attempts. Please wait a moment and try again.').first()).toBeVisible();
 });
 
-test('ERR-005 · Link to a deleted goal (fails until B-091)', async ({ page }) => {
+test('ERR-005 · Link to a deleted goal', async ({ page }) => {
   const u = await persona({ data: true });
   const g = u.seed[0].goal;
   await api('POST', `/users/${u.id}/goals/${g._id}/archive`, { token: u.token });   // what "Delete goal" does
@@ -152,7 +152,7 @@ test('ERR-005 · Link to a deleted goal (fails until B-091)', async ({ page }) =
   await expect(main(page).getByRole('link', { name: /Values|Back/ }).first()).toBeVisible();
 });
 
-test('ERR-006 · Bouncing email banner (fails until B-092)', async ({ page }) => {
+test('ERR-006 · Bouncing email banner', async ({ page }) => {
   const u = await persona();
   py(`db.users.update_one({'_id': ${JSON.stringify(u.id)}}, {'$set': {'email_status': 'undeliverable'}})`);
   await openApp(page, u);

@@ -68,3 +68,10 @@ Shown at `/app/welcome` to an account with no values that hasn't finished or ski
 - User: a new account with the app in Русский
 - Steps: 1. Sign up and go through the wizard.
 - Expected: All texts, value names and suggested goals/actions are in Russian.
+
+### ONB-013 · Long goal step scrolls to Next
+- User: New account
+- Before you start: A laptop-sized window (1280 × 720).
+- Steps: 1. Pick 4 values that all have suggested goals (e.g. Health, Family, Knowledge, Learning). 2. Next, Next.
+  3. On "Pick a goal for each value", scroll down with the mouse wheel or trackpad.
+- Expected: The page scrolls; Next and Back can be reached and clicked without using Tab (B-094).

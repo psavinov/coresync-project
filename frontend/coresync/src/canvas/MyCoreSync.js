@@ -16,6 +16,9 @@ import { useNavigate } from 'react-router-dom';
 import Alert from 'react-bootstrap/Alert';
 import Icon from '../components/common/Icon';
 import Skeleton from '../components/common/Skeleton';
+import EmptyState from '../components/common/EmptyState';
+import ShellBanners from '../components/shell/ShellBanners';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import styles from './canvas.module.css';
 
@@ -97,6 +100,7 @@ const MyCoreSync = memo(function MyCoreSync({
   return (
     <section id="canvas" className={styles.canvas}>
       <div className={styles.canvasContainer}>   {/* visible at once: it is the page (I-04.26) */}
+        <ShellBanners survey={!review} />
         {loadError && (
           <Alert variant="danger" className="m-3" onClose={() => setLoadError("")} dismissible>
             <Icon name="frown" className="me-2" />{loadError}
@@ -129,6 +133,14 @@ const MyCoreSync = memo(function MyCoreSync({
             onAddGoal={() => onAdd && onAdd('goal')} />
         )}
 
+        {/* B-091: a value or goal that's gone (deleted, or a mistyped link) says so instead of an empty page */}
+        {isGone({ tree, selectedValue, routeGoalId, routeGoal, loaded }) && (
+          <EmptyState illustration="goals" role="status"
+            action={<Link to="/app/values" className="btn btn-secondary">{t('detail.back', { title: t('common:nav.values') })}</Link>}>
+            {t('errors:NOT_FOUND')}
+          </EmptyState>
+        )}
+
         {routeGoal && !tree && (
           <GoalDetail key={routeGoal._id} goal={routeGoal} value={selectedValue} goals={filteredGoals}
             actions={actions.filter((action) => action.goal_id === routeGoal._id)}
@@ -155,5 +167,12 @@ const MyCoreSync = memo(function MyCoreSync({
     </section>
   )
 });
+
+/** B-091: the routed value or goal isn't there once loading is done (deleted, or a mistyped link). */
+function isGone({ tree, selectedValue, routeGoalId, routeGoal, loaded }) {
+  if (!loaded.goals) return false;
+  if (tree) return !selectedValue && loaded.values;
+  return !!routeGoalId && !routeGoal;
+}
 
 export default MyCoreSync;

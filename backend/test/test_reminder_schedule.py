@@ -96,3 +96,23 @@ def test_resync_and_migration_backfill(db):
         assert [r["_id"] for r in db.reminder_schedule.find()] == ["a1"]
         assert resync_user(db, "u1", NY) == 1
     assert db.reminder_schedule.find_one({"_id": "a1"})["tz"] == "America/New_York"
+
+
+@freeze_time("2024-01-10 12:00:00")
+def test_account_follows_the_browser_time_zone(client, db, headers):
+    """B-090: the X-Timezone header is saved on the account and the reminders move with it."""
+    db.values.insert_one(value_doc())
+    db.goals.insert_one(goal_doc())
+    ny = {**headers, "X-Timezone": "America/New_York"}
+    payload = {"goal_id": "g1", "summary": "Call", "type": "min", "notify": True, "repeat": False,
+               "start_date": "2024-01-11T10:00:00", "end_date": "2024-01-11T11:00:00"}
+    aid = client.post("/users/u1/actions", headers=ny, json=payload).get_json()["_id"]
+    assert db.users.find_one({"_id": "u1"})["timezone"] == "America/New_York"
+    row = db.reminder_schedule.find_one({"_id": aid})
+    assert row["tz"] == "America/New_York" and row["next_fire_at"] == dt.datetime(2024, 1, 11, 15, 0)
+    client.get("/users/u1/actions", headers={**headers, "X-Timezone": "Asia/Tokyo"})   # travel
+    row = db.reminder_schedule.find_one({"_id": aid})
+    assert db.users.find_one({"_id": "u1"})["timezone"] == "Asia/Tokyo"
+    assert row["tz"] == "Asia/Tokyo" and row["next_fire_at"] == dt.datetime(2024, 1, 11, 1, 0)
+    client.get("/users/u1/actions", headers={**headers, "X-Timezone": "Not/AZone"})    # ignored
+    assert db.users.find_one({"_id": "u1"})["timezone"] == "Asia/Tokyo"

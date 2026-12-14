@@ -25,6 +25,13 @@
   text-align: center;
 }
 
+/* B-094: a page never shrinks to the window, the container scrolls instead. A <section> page (onboarding) gets
+   `overflow: hidden` from base.css, which lets a flex item shrink below its content: its end, with the step's
+   buttons, was clipped and couldn't be scrolled to. */
+.canvas-container > * {
+  flex-shrink: 0;
+}
+
 .canvas-container {
   border-top: 1px solid var(--cs-border);
   padding: 2vh;

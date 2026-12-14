@@ -6,10 +6,7 @@ import Settings, { resolveSettingsTab } from '../components/Settings';
 import ValuesSidebar, { readSidebarOpen, storeSidebarOpen } from '../components/shell/ValuesSidebar';
 import BottomTabBar from '../components/shell/BottomTabBar';
 import AddFab from '../components/shell/AddFab';
-import EmailBanner from '../components/shell/EmailBanner';
-import OfflineBanner from '../components/shell/OfflineBanner';
-import InstallPrompt from '../components/shell/InstallPrompt';
-import MicroSurvey from '../components/survey/MicroSurvey';
+import ShellBanners from '../components/shell/ShellBanners';
 import shellStyles from '../components/shell/Shell.module.css';
 import canvasStyles from '../canvas/canvas.module.css';
 import { documentTitle, pageHeading, routeKey, useDocumentTitle } from './routeTitles';
@@ -102,14 +99,11 @@ function CanvasShell({ settings = false, community = false }) {
     <PageLevel settings={settings} heading={heading}>
     <div className={`${shellStyles.shell} ${sidebarOpen ? shellStyles.shellSidebarOpen : ''}`}>
       <ValuesSidebar values={values} goals={goals} activeValueId={activeValueId} activeGoalId={goalId} open={sidebarOpen} onToggle={toggleSidebar} />
-      <EmailBanner />
-      <OfflineBanner />
-      <InstallPrompt />
-      {pathname !== '/app/review' && !community && <MicroSurvey context="app" />}
       {community ? (
         // B-047: the canvas's own frame, so Community keeps clear of the fixed header, the sidebar and the tab bar.
         <section className={canvasStyles.canvas} data-testid="community-page">
           <div className={canvasStyles.canvasContainer}>
+            <ShellBanners survey={false} />
             <div className="container py-3 text-start">
               {social === true && <Suspense fallback={null}><Community /></Suspense>}
             </div>

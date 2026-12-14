@@ -6,6 +6,7 @@ from flask import g
 from auth.tokens import AuthError, authenticate
 from util.http import error
 from util.logging_setup import security_event
+from util.user_timezone import remember_timezone
 
 
 def token_required(f):
@@ -23,6 +24,7 @@ def token_required(f):
 
         g.current_user = user
         g.auth_claims = claims     # for recent_auth_error() (I-13.06)
+        remember_timezone(user)    # B-090: reminders and jobs use the zone saved on the account
         return f(*args, **kwargs)
 
     return decorated

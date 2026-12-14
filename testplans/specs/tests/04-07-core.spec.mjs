@@ -749,3 +749,31 @@ test('GOAL-030 · Goal editor remembers More options; summary names what is insi
   d = dlg(page);
   await expect(d.getByLabel('Set a deadline')).toBeVisible();
 });
+
+test('ONB-013 · Long goal step scrolls to Next with the wheel (B-094)', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  const u = await persona({ onboarding: null, aged: false });
+  await logIn(page, u);
+  await page.goto('/app');
+  const m = main(page);
+  await m.getByRole('button', { name: "Let's start" }).click();
+  const search = m.getByLabel('Search values');
+  for (const n of ['Health', 'Family', 'Knowledge', 'Learning']) {
+    await search.fill(n);
+    await m.getByRole('button', { name: n, exact: true }).click();
+  }
+  await search.fill('');
+  await expect(m.getByText('4 picked (3–5)')).toBeVisible();
+  await m.getByRole('button', { name: 'Next' }).click();
+  await expect(m.getByRole('heading', { name: 'How important is each one?' })).toBeVisible();
+  await m.getByRole('button', { name: 'Next' }).click();
+  await expect(m.getByRole('heading', { name: 'Pick a goal for each value' })).toBeVisible();
+  await expect(m.getByRole('group', { name: 'Learning' }).getByRole('radio').first()).toBeAttached({ timeout: 10_000 });
+  const next = m.getByRole('button', { name: 'Next' });
+  await page.mouse.move(700, 400);
+  for (let i = 0; i < 15; i++) await page.mouse.wheel(0, 400);
+  await page.waitForTimeout(300);
+  const box = await next.boundingBox();
+  expect(box.y + box.height, 'Next is on screen after scrolling').toBeLessThanOrEqual(720);
+  expect(box.y).toBeGreaterThanOrEqual(0);
+});
