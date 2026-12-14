@@ -86,7 +86,7 @@
 .dot {
   width: 10px;
   height: 10px;
-  border-radius: 50%;
+  border-radius: var(--cs-radius-round);
   border: 2px solid var(--value-color);
 }
 

@@ -1,7 +1,7 @@
 /* Header + navigation (I-09.07: was legacy/style.css). `.navbar` stays Bootstrap's class; `.nav` scopes ours. */
 .header {
   height: 90px;
-  transition: all 0.5s;
+  transition: all var(--cs-duration-slow) var(--cs-ease);
   z-index: 997;
   background: var(--cs-overlay-strong);
 }
@@ -18,7 +18,7 @@
 .header.header-scrolled {
   background: var(--cs-overlay-strong);
   height: 70px;
-  transition: all 0.5s;
+  transition: all var(--cs-duration-slow) var(--cs-ease);
 }
 
 /* Layout Bootstrap's .navbar partial gave us; the partial isn't imported (CSS budget, I-04.02). */
@@ -59,7 +59,7 @@
   font-size: 14px;
   padding: 0 4px;
   white-space: nowrap;
-  transition: 0.3s;
+  transition: var(--cs-duration-base) var(--cs-ease);
   font-weight: 500;
   position: relative;
 }
@@ -82,7 +82,7 @@
   background-color: var(--cs-primary);
   visibility: hidden;
   transform: scaleX(0);
-  transition: all 0.3s ease-in-out 0s;
+  transition: all var(--cs-duration-base) var(--cs-ease-in-out);
 }
 
 .nav>ul>li>span:global(.active):before,
@@ -116,7 +116,7 @@
   cursor: pointer;
   display: none;
   line-height: 0;
-  transition: 0.5s;
+  transition: var(--cs-duration-slow) var(--cs-ease);
 }
 
 @media (max-width: 991px) {
@@ -139,7 +139,7 @@
   left: 0;
   bottom: 0;
   background: var(--cs-overlay-strong);
-  transition: 0.3s;
+  transition: var(--cs-duration-base) var(--cs-ease);
   z-index: 999;
 }
 
@@ -159,7 +159,7 @@
   padding: 10px 0;
   background-color: var(--cs-surface);
   overflow-y: auto;
-  transition: 0.3s;
+  transition: var(--cs-duration-base) var(--cs-ease);
   max-height: fit-content;
 }
 
@@ -188,8 +188,8 @@
   font-size: 14px;
   display: inline-block;
   padding: 5px 10px;
-  border-radius: 50px;
-  transition: 0.5s;
+  border-radius: var(--cs-radius-pill);
+  transition: var(--cs-duration-slow) var(--cs-ease);
   margin: 10px;
   border: 2px solid var(--cs-white);
   color: var(--cs-white);

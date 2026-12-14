@@ -111,25 +111,47 @@
   --cs-heading-weight: 650;         /* Inter Variable: between semibold and bold */
   --cs-heading-tracking: -0.015em;  /* only for headings >= 24 px */
 
-  /* Spacing (4px grid) */
-  --cs-space-1: 0.25rem;
-  --cs-space-2: 0.5rem;
-  --cs-space-3: 0.75rem;
-  --cs-space-4: 1rem;
-  --cs-space-5: 1.5rem;
-  --cs-space-6: 2rem;
-  --cs-space-7: 3rem;
+  /* Spacing (4 px grid; DS-08): inside components 2–4, related blocks 4–5, sections 6–7 */
+  --cs-space-1: 0.25rem;            /* 4 */
+  --cs-space-2: 0.5rem;             /* 8 */
+  --cs-space-3: 0.75rem;            /* 12 */
+  --cs-space-4: 1rem;               /* 16 */
+  --cs-space-5: 1.5rem;             /* 24 */
+  --cs-space-6: 2rem;               /* 32 */
+  --cs-space-7: 3rem;               /* 48 */
+  --cs-space-8: 4rem;               /* 64 */
 
-  /* Radius */
-  --cs-radius-sm: 4px;
-  --cs-radius-md: 8px;
-  --cs-radius-lg: 12px;
-  --cs-radius-pill: 999px;
+  /* Layout (DS-08): page gutter per breakpoint (media queries below), container widths, notch-safe insets */
+  --cs-gutter: 1rem;
+  --cs-container-app: 70rem;        /* 1120 px */
+  --cs-container-marketing: 75rem;  /* 1200 px */
+  --cs-safe-top: env(safe-area-inset-top, 0px);
+  --cs-safe-right: env(safe-area-inset-right, 0px);
+  --cs-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --cs-safe-left: env(safe-area-inset-left, 0px);
 
-  /* Shadows */
-  --cs-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
-  --cs-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.12);
-  --cs-shadow-lg: 0 0 30px rgba(15, 23, 42, 0.16);
+  /* Radius: one per component type, never mixed in one component (DS-08) */
+  --cs-radius-sm: 6px;              /* small chips, inner parts of inputs */
+  --cs-radius-md: 10px;             /* buttons, inputs, menus */
+  --cs-radius-lg: 12px;             /* cards */
+  --cs-radius-xl: 16px;             /* dialogs, sheets */
+  --cs-radius-pill: 999px;          /* chips, badges */
+  --cs-radius-round: 50%;           /* avatars, dots */
+
+  /* Elevation: hairline first; shadows only for raised (1), menus/popovers (2), dialogs (3) */
+  --cs-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06), 0 2px 8px rgba(16, 24, 40, 0.06);
+  --cs-shadow-md: 0 4px 16px rgba(16, 24, 40, 0.1);
+  --cs-shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.16);
+  --cs-ring-strong: 0 0 0 1px var(--cs-border-strong);   /* 1 px outline drawn as a shadow (avatars) */
+
+  /* Motion: state 120, enter 200, sheet/dialog 280 ms; reduced motion turns them off (base.css) */
+  --cs-duration-fast: 120ms;
+  --cs-duration-base: 200ms;
+  --cs-duration-slow: 280ms;
+  --cs-duration-reveal: 600ms;      /* landing scroll reveal only */
+  --cs-duration-loop: 1.4s;         /* the loader / skeleton pulse: the only loop */
+  --cs-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --cs-ease-in-out: ease-in-out;
 
   /* Bootstrap: body text, background and links follow the tokens */
   --bs-body-color: var(--cs-text);
@@ -138,6 +160,15 @@
   --bs-link-color-rgb: 21, 101, 192;
   --bs-link-hover-color: var(--cs-primary-hover);
   --bs-link-hover-color-rgb: 13, 79, 158;
+}
+
+/* Page gutter: 16 / 24 / 32 px (DS-08). */
+@media (min-width: 768px) {
+  :root { --cs-gutter: 1.5rem; }
+}
+
+@media (min-width: 1024px) {
+  :root { --cs-gutter: 2rem; }
 }
 
 /* Small screens: the top of the scale steps down (DS-07); body and small text stay. */

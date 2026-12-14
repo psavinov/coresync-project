@@ -82,8 +82,8 @@
   font-size: 14px;
   display: inline-block;
   padding: 5px 10px;
-  border-radius: 50px;
-  transition: 0.5s;
+  border-radius: var(--cs-radius-pill);
+  transition: var(--cs-duration-base) var(--cs-ease);
   margin: 10px;
   border: 2px solid var(--cs-white);
   color: var(--cs-white);
@@ -174,7 +174,7 @@
 .about .about-step-icon {
   flex: 0 0 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: var(--cs-radius-round);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -206,7 +206,7 @@
   padding: 24px;
   background: var(--cs-surface);
   color: var(--cs-text);
-  border-radius: 12px;
+  border-radius: var(--cs-radius-lg);
   box-shadow: var(--cs-shadow-md);
 }
 
@@ -284,11 +284,11 @@
   background: var(--cs-surface-inverse);
   color: var(--cs-white);
   line-height: 1;
-  border-radius: 50%;
+  border-radius: var(--cs-radius-round);
   text-align: center;
   width: 36px;
   height: 36px;
-  transition: 0.3s;
+  transition: var(--cs-duration-base) var(--cs-ease);
   display: inline-flex;
   align-items: center;
   justify-content: center;

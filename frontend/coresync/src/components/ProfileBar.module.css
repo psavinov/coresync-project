@@ -23,7 +23,7 @@
   width: 0.5rem;
   height: 0.5rem;
   margin-left: 0.25rem;
-  border-radius: 50%;
+  border-radius: var(--cs-radius-round);
   background: var(--cs-accent);
   vertical-align: super;
 }

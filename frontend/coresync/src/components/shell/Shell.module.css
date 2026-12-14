@@ -111,9 +111,9 @@
   flex: none;
   width: 14px;
   height: 14px;
-  border-radius: 50%;
+  border-radius: var(--cs-radius-round);
   background: var(--value-fill);
-  box-shadow: 0 0 0 1px var(--cs-border-strong);
+  box-shadow: var(--cs-ring-strong);
 }
 
 .sidebar-label {
@@ -267,7 +267,7 @@
   min-height: 56px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--cs-radius-round);
   background: var(--cs-primary);
   color: var(--cs-on-primary);
   font-size: 1.75rem;

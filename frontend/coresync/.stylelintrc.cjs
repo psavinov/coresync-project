@@ -19,5 +19,17 @@ module.exports = {
     // base: reduced motion / theme switching; vendor: beating Bootstrap utilities; utilities: utility semantics.
     { files: ['src/styles/base.css', 'src/styles/vendor.css', 'src/styles/utilities.css'], rules: { 'declaration-no-important': null } },
     { files: ['**/*.scss'], customSyntax: 'postcss-scss' },
+    // DS-08: component styles take radius, shadow and motion from tokens (0, none and inherit stay allowed).
+    {
+      files: ['src/**/*.module.css'],
+      rules: {
+        'declaration-property-value-disallowed-list': [{
+          '/.*/': ['/var\\(\\s*--cs-(core|dawn|sync|ink)-\\d/'],
+          '/^border(-[a-z]+)*-radius$/': ['/\\d(px|rem|em|%)/'],
+          'box-shadow': ['/\\d(px|rem|em)/'],
+          '/^(transition|animation)(-duration|-delay)?$/': ['/(^|[\\s,])[\\d.]+m?s\\b/'],
+        }, { message: 'Use the tokens: --cs-radius-*, --cs-shadow-* / --cs-ring-*, --cs-duration-* (DS-08); no primitive ramps' }],
+      },
+    },
   ],
 };
