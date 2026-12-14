@@ -20,14 +20,19 @@ class FakeStripe:
 
     def __init__(self):
         self.calls, self.objects, self.subscriptions = [], {}, []
-        self.fail = None
+        self.fail, self.deleted_customers, self.next_customer = None, set(), "cus_1"
 
     def __call__(self, method, path, params=None, *, idempotency_key=None, config=None, session=None):
         self.calls.append((method, path, params or {}))
         if self.fail:
             raise stripe_api.StripeError(self.fail, status=500)
         if method == "POST" and path == "/v1/customers":
-            return {"id": "cus_1"}
+            return {"id": self.next_customer}
+        if method == "GET" and path.startswith("/v1/customers/") and path.count("/") == 3:
+            customer_id = path.rsplit("/", 1)[1]
+            if customer_id in self.deleted_customers:
+                raise stripe_api.StripeError(f"No such customer: '{customer_id}'", status=404, code="resource_missing")
+            return {"id": customer_id}
         if method == "POST" and path == "/v1/checkout/sessions":
             return {"id": "cs_1", "url": "https://checkout.stripe.com/c/pay/cs_1"}
         if method == "POST" and path == "/v1/billing_portal/sessions":
@@ -152,6 +157,7 @@ def test_checkout_creates_customer_and_session(client, stripe, headers, db):
     assert params["mode"] == "subscription" and params["customer"] == "cus_1" and params["client_reference_id"] == "u1"
     assert params["line_items"] == [{"price": "price_premium_month", "quantity": 1}]
     assert params["automatic_tax"] == {"enabled": True}       # E-10.03: Stripe Tax from the billing address
+    assert params["managed_payments"] == {"enabled": False}   # B-099: we're the seller, not Stripe
     assert params["subscription_data"]["trial_period_days"] == 14
     assert params["subscription_data"]["metadata"]["user_id"] == "u1"
     assert params["subscription_data"]["metadata"]["withdrawal_refund"] == "proportional"     # asked to start now
@@ -475,3 +481,16 @@ def test_compose_stripe_listen_forwards_every_handled_event():
     events = re.search(r"--events ([a-z_.,]+)", compose).group(1).split(",")
     assert sorted(events) == sorted(service.HANDLED_EVENTS)
     assert "--forward-to http://api:8000/api/v1/billing/webhook" in compose
+
+
+def test_checkout_replaces_a_customer_deleted_in_stripe(client, stripe, headers, db):
+    """B-099: the stored Stripe customer was deleted (dashboard, test clock): checkout makes a new one, trial kept."""
+    customer(db)
+    db[service.CUSTOMERS].update_one({"_id": "u1"}, {"$set": {"trial_used": True}})
+    stripe.deleted_customers.add("cus_1")
+    stripe.next_customer = "cus_2"
+    assert checkout(client, headers).status_code == 200
+    assert stripe.posted("/v1/checkout/sessions")[-1]["customer"] == "cus_2"
+    doc = db[service.CUSTOMERS].find_one({"_id": "u1"})
+    assert doc["stripe_customer_id"] == "cus_2" and doc["replaced_customer_ids"] == ["cus_1"] and doc["trial_used"]
+    assert "trial_period_days" not in stripe.posted("/v1/checkout/sessions")[-1]["subscription_data"]

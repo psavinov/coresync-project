@@ -98,19 +98,39 @@ def _settings(db):
 
 # ---------------------------------------------------------------- customers and sessions
 
+def _customer_exists(customer_id, config):
+    try:
+        customer = stripe_api.call("GET", f"/v1/customers/{customer_id}", config=config)
+    except stripe_api.StripeError as exc:
+        if exc.status == 404:
+            return False
+        raise
+    return not customer.get("deleted")
+
+
 def ensure_customer(db, user, config=None):
-    """The user's Stripe customer id, creating the customer on first use."""
+    """The user's Stripe customer id, creating the customer on first use, or again when the stored one was deleted
+    in Stripe (B-099: from the dashboard, or with a test clock); the trial already used stays used."""
     doc = db[CUSTOMERS].find_one({"_id": user["_id"]})
+    stale = None
     if doc and doc.get("stripe_customer_id"):
-        return doc["stripe_customer_id"]
+        if _customer_exists(doc["stripe_customer_id"], config):
+            return doc["stripe_customer_id"]
+        stale = doc["stripe_customer_id"]
+        log.warning("billing: Stripe customer %s of user %s is gone; creating a new one", stale, user["_id"])
     customer = stripe_api.call("POST", "/v1/customers", {
         "email": user.get("email"), "name": user.get("name") or None,
         "preferred_locales": [user["language"]] if user.get("language") in ("en", "es", "ru") else None,
         "metadata": {"user_id": user["_id"]},
-    }, idempotency_key=f"coresync-customer-{user['_id']}", config=config)
-    db[CUSTOMERS].update_one({"_id": user["_id"]}, {"$setOnInsert": {
-        "stripe_customer_id": customer["id"], "email": user.get("email"), "trial_used": False,
-        "created_at": utcnow()}}, upsert=True)
+    }, idempotency_key=f"coresync-customer-{user['_id']}" + (f"-after-{stale}" if stale else ""), config=config)
+    if stale:
+        db[CUSTOMERS].update_one({"_id": user["_id"], "stripe_customer_id": stale}, {
+            "$set": {"stripe_customer_id": customer["id"], "updated_at": utcnow()},
+            "$addToSet": {"replaced_customer_ids": stale}})
+    else:
+        db[CUSTOMERS].update_one({"_id": user["_id"]}, {"$setOnInsert": {
+            "stripe_customer_id": customer["id"], "email": user.get("email"), "trial_used": False,
+            "created_at": utcnow()}}, upsert=True)
     return db[CUSTOMERS].find_one({"_id": user["_id"]})["stripe_customer_id"]
 
 
@@ -159,6 +179,9 @@ def create_checkout(db, user, plan, interval, *, app_url, currency=None, coupon=
         "line_items": [line_item],
         "subscription_data": subscription_data,
         "automatic_tax": {"enabled": True},                 # E-10.03: Stripe Tax, from the billing address
+        # B-099: we are the seller (Spanish autónomo, Stripe Tax). Newer Stripe accounts default Checkout to Managed
+        # Payments (Stripe as merchant of record), which also refuses custom_text: switched off explicitly.
+        "managed_payments": {"enabled": False},
         "billing_address_collection": "required",           # the address is the evidence of where the customer is
         "customer_update": {"address": "auto", "name": "auto"},
         "locale": user.get("language") if user.get("language") in ("en", "es", "ru") else "auto",
