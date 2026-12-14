@@ -76,4 +76,9 @@ describe('Bootstrap runtime variables follow the tokens in both themes (DS-04/05
       expect(block).toContain('--bs-code-color: var(--cs-text);');
     }
   });
+  test('text-bg-* helpers take the on-colour tokens, so Night badges keep contrast (DS-25 a11y run)', () => {
+    const vendor = readFileSync(resolve(__dirname, '../../styles/vendor.css'), 'utf8');
+    expect(vendor).toMatch(/\.text-bg-primary,\s*\.text-bg-success,\s*\.text-bg-danger,\s*\.text-bg-info {\s*color: var\(--cs-on-primary\) !important;/);
+    expect(vendor).toMatch(/\.text-bg-warning {\s*color: var\(--cs-on-accent\) !important;/);
+  });
 });

@@ -51,9 +51,9 @@ IMAGES = [
     ('D5', 'dark', 'File:Milky Way Lake Mountains (Unsplash).jpg', (0.68, 0.45)),
 ]
 SIZES = {'lg': (2400, 1350), 'md': (1600, 1000), 'sm': (750, 1000)}
-# Text regions (fractions of the crop) the landing layout puts text in (DS-17): left column on wide crops, lower
-# two thirds on the portrait phone crop.
-REGIONS = {'lg': (0.04, 0.25, 0.55, 0.7), 'md': (0.04, 0.22, 0.6, 0.72), 'sm': (0.0, 0.35, 1.0, 0.95)}
+# Text regions (fractions of the crop) where the landing hero puts its centred text block; the scrim (DS-25) is a
+# vertical band at full strength over 28–72 % of the height, so these stay inside it.
+REGIONS = {'lg': (0.15, 0.3, 0.85, 0.7), 'md': (0.1, 0.3, 0.9, 0.7), 'sm': (0.0, 0.3, 1.0, 0.7)}
 THEME = {  # page colour (scrim), weakest text colour on the hero
     'light': {'scrim': (246, 247, 249), 'text': (75, 85, 101)},    # --cs-bg / --cs-text-muted
     'dark': {'scrim': (11, 17, 28), 'text': (203, 213, 225)},      # --cs-bg / --cs-text-inverse-muted

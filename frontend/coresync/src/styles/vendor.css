@@ -201,6 +201,19 @@
   color: var(--cs-on-accent);
 }
 
+/* Bootstrap's text-bg-* helpers fix the text colour at build time (white); Night fills are light, so take the on-colour
+   tokens instead (the pairs are in contrast.js). */
+.text-bg-primary,
+.text-bg-success,
+.text-bg-danger,
+.text-bg-info {
+  color: var(--cs-on-primary) !important;
+}
+
+.text-bg-warning {
+  color: var(--cs-on-accent) !important;
+}
+
 /* Third-party widgets follow the tokens in both themes (I-09.22). */
 .react-colorful__pointer {
   border-color: var(--cs-surface);

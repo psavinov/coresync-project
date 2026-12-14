@@ -7,18 +7,14 @@ const ROOT = resolve(__dirname, '../../..');
 const CSS = readFileSync(resolve(ROOT, 'src/landing/landing.module.css'), 'utf8');
 const file = (name) => resolve(ROOT, 'public/img/hero', name);
 
-describe('optimised landing images (I-09.14)', () => {
+describe('landing images (I-09.14, DS-25)', () => {
   test('every image the CSS references exists', () => {
-    const urls = [...CSS.matchAll(/url\((\/img\/[^)]+)\)/g)].map(([, url]) => url);
-    expect(urls.length).toBeGreaterThan(5);
-    urls.forEach((url) => expect(existsSync(resolve(ROOT, `public${url}`))).toBe(true));
+    [...CSS.matchAll(/url\((\/img\/[^)]+)\)/g)].forEach(([, url]) => expect(existsSync(resolve(ROOT, `public${url}`))).toBe(true));
   });
 
-  test('the hero offers AVIF and WebP via image-set, with a phone-sized portrait variant', () => {
-    for (const size of HERO_SIZES) {
-      expect(CSS).toContain(`url(/img/hero/D1-${size}.avif) type("image/avif"), url(/img/hero/D1-${size}.webp) type("image/webp")`);
-    }
-    expect(CSS).toMatch(/@media \(max-width: 767px\) {\s*\.main {\s*background-image: image-set\(url\(\/img\/hero\/D1-sm\.avif\)/);
+  test('the hero is no CSS background any more: <Hero> renders one <picture> per theme (only that image downloads)', () => {
+    expect(CSS).not.toMatch(/background-image:[^;]*\/img\/hero/);
+    expect(CSS).not.toMatch(/hero-bg/);
   });
 });
 

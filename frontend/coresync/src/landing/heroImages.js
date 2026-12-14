@@ -6,16 +6,16 @@
 export const HERO_SIZES = ['sm', 'md', 'lg'];
 
 export const HERO_IMAGES = [
-  { id: 'L1', theme: 'light', focal: [0.32, 0.6], scrim: 0.81, worst: {"lg": "#B26737", "md": "#9F7E73", "sm": "#5B3821"} },
-  { id: 'L2', theme: 'light', focal: [0.78, 0.62], scrim: 0.85, worst: {"lg": "#625A53", "md": "#4A423C", "sm": "#181815"} },
-  { id: 'L3', theme: 'light', focal: [0.45, 0.66], scrim: 0.83, worst: {"lg": "#2E2E2E", "md": "#2F2F2D", "sm": "#313230"} },
-  { id: 'L4', theme: 'light', focal: [0.56, 0.66], scrim: 0.82, worst: {"lg": "#455C7C", "md": "#485F7F", "sm": "#09365B"} },
-  { id: 'L5', theme: 'light', focal: [0.6, 0.7], scrim: 0.85, worst: {"lg": "#242C46", "md": "#262E49", "sm": "#1D1210"} },
-  { id: 'D1', theme: 'dark', focal: [0.6, 0.5], scrim: 0.65, worst: {"lg": "#FCBC89", "md": "#FBBD83", "sm": "#A37E7D"} },
-  { id: 'D2', theme: 'dark', focal: [0.45, 0.55], scrim: 0.63, worst: {"lg": "#C0C0C0", "md": "#C1C1C1", "sm": "#C0C1C0"} },
-  { id: 'D3', theme: 'dark', focal: [0.45, 0.66], scrim: 0.69, worst: {"lg": "#F7D9CE", "md": "#F5D7CB", "sm": "#F3D6CC"} },
-  { id: 'D4', theme: 'dark', focal: [0.7, 0.75], scrim: 0.29, worst: {"lg": "#67747F", "md": "#66737D", "sm": "#646B73"} },
-  { id: 'D5', theme: 'dark', focal: [0.68, 0.45], scrim: 0.36, worst: {"lg": "#6A4E3E", "md": "#705443", "sm": "#947569"} },
+  { id: 'L1', theme: 'light', focal: [0.32, 0.6], scrim: 0.71, worst: {"lg": "#AF6536", "md": "#8B7C78", "sm": "#C09D8C"} },
+  { id: 'L2', theme: 'light', focal: [0.78, 0.62], scrim: 0.85, worst: {"lg": "#1B1A17", "md": "#1D1A14", "sm": "#191814"} },
+  { id: 'L3', theme: 'light', focal: [0.45, 0.66], scrim: 0.83, worst: {"lg": "#30302F", "md": "#31312F", "sm": "#323231"} },
+  { id: 'L4', theme: 'light', focal: [0.56, 0.66], scrim: 0.77, worst: {"lg": "#3C587B", "md": "#4B6283", "sm": "#476080"} },
+  { id: 'L5', theme: 'light', focal: [0.6, 0.7], scrim: 0.82, worst: {"lg": "#2A324B", "md": "#2A334C", "sm": "#2D3750"} },
+  { id: 'D1', theme: 'dark', focal: [0.6, 0.5], scrim: 0.63, worst: {"lg": "#F1B38A", "md": "#F1B389", "sm": "#F4B389"} },
+  { id: 'D2', theme: 'dark', focal: [0.45, 0.55], scrim: 0.63, worst: {"lg": "#C1C1C1", "md": "#C0C0C0", "sm": "#C1C1C1"} },
+  { id: 'D3', theme: 'dark', focal: [0.45, 0.66], scrim: 0.69, worst: {"lg": "#F8D7CA", "md": "#F4D5C9", "sm": "#F5D8CC"} },
+  { id: 'D4', theme: 'dark', focal: [0.7, 0.75], scrim: 0.27, worst: {"lg": "#A85A54", "md": "#64717B", "sm": "#616B76"} },
+  { id: 'D5', theme: 'dark', focal: [0.68, 0.45], scrim: 0.39, worst: {"lg": "#977965", "md": "#8C7773", "sm": "#987B71"} },
 ];
 
 export const heroImagesFor = (theme) => HERO_IMAGES.filter((image) => image.theme === theme);

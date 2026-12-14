@@ -15,6 +15,7 @@ import { clickable } from '../util/a11y';
 import Icon from './common/Icon';
 import Logo from './common/Logo';
 import ThemeSwitcher from '../theme/ThemeSwitcher';
+import { useTheme } from '../theme/ThemeContext';
 import LanguageSelector from './LanguageSelector';
 import styles from './Header.module.css';
 import { HEADER_NAV, useVisibleNav } from './shell/navItems';
@@ -137,7 +138,9 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   // re-highlight the sections passed on the way (targetRef).
   // Transparent only over the landing hero photo; everywhere else (app pages, accessibility, 404) the header is a solid
   // band, so its white text stays readable on light pages (found with B-001: the old canvas scrim used to hide this).
-  const overHero = !openCanvas && activeSection === 'main' && routeKey(window.location.pathname) === 'landing';
+  // DS-25: only over a Night photo; Daylight photos are pale, so the header keeps its solid band there (DS-17 restyles it).
+  const { resolved } = useTheme();
+  const overHero = resolved === 'dark' && !openCanvas && activeSection === 'main' && routeKey(window.location.pathname) === 'landing';
   const scrollTimer = useRef(null);
   const scrollToRef = useCallback((section) => {
     if (openCanvas) {

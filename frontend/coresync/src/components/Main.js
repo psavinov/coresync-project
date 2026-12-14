@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import Signup from './Signup';
 import Login from './Login';
 import styles from '../landing/landing.module.css';
+import Hero from '../landing/Hero';
 
 function Main ({ setOpenCanvas }) {
   const { profile, initializing, signup, login } = useAuth();
@@ -13,6 +14,7 @@ function Main ({ setOpenCanvas }) {
 
   return (
     <section id="main" className={styles.main}>
+      <Hero />
       {/* I-04.26: above the fold, so no scroll-in reveal (an invisible hero delays the largest paint) */}
       <div className={styles.mainContainer}>
         <h1>{t('hero.title')}</h1>

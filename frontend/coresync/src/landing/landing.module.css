@@ -1,38 +1,56 @@
 /* Marketing pages: hero, about, pricing, contact (I-09.07, B-045, B-046). Lazy-loaded with the landing route once I-04.01 lands. */
 
-/* Responsive AVIF/WebP hero (I-09.14): sm is a 750×1000 portrait crop for phones; the JPEG is the fallback
-   for browsers without image-set(). Regenerate with scripts/build-images.sh. */
+/* Landing hero (DS-25): <Hero> renders one <picture> per theme, picked at random per session (src/landing/heroPicker.js);
+   only that image is downloaded. Text colours follow the theme: Daylight photos are pale under a light scrim, Night
+   photos dark under a dark one; the scrim strength per image comes from the manifest (DS-16) so text keeps 4.5:1. */
 .main {
   position: relative;
   width: 100%;
   height: 100vh;
-  background-position: center;
-  background-size: cover;
-  /* DS-16: Night image D1 is the static fallback; DS-25 picks one per theme at random (src/landing/heroImages.js). */
-  background-image: url(/img/hero/D1-md.jpg);
-  background-image: image-set(url(/img/hero/D1-lg.avif) type("image/avif"), url(/img/hero/D1-lg.webp) type("image/webp"));
+  min-height: 30rem;
+  overflow: hidden;
+  background: var(--cs-bg);
+  --hero-text: var(--cs-text);
+  --hero-muted: var(--cs-text-muted);
 }
 
-@media (max-width: 1280px) {
-  .main {
-    background-image: image-set(url(/img/hero/D1-md.avif) type("image/avif"), url(/img/hero/D1-md.webp) type("image/webp"));
-  }
+:global([data-bs-theme="dark"]) .main {
+  --hero-text: var(--cs-white);
+  --hero-muted: var(--cs-text-inverse-muted);
 }
 
-@media (max-width: 767px) {
-  .main {
-    background-image: image-set(url(/img/hero/D1-sm.avif) type("image/avif"), url(/img/hero/D1-sm.webp) type("image/webp"));
-  }
-}
-
-.main:before {
-  content: "";
-  background: var(--cs-overlay);
+.hero,
+.hero-layer,
+.hero-layer img,
+.hero-scrim {
   position: absolute;
-  bottom: 0;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0;
+}
+
+.hero-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-layer {
+  opacity: 0;
+  transition: opacity var(--cs-duration-base) var(--cs-ease);
+}
+
+.hero-visible {
+  opacity: 1;
+}
+
+/* Full strength over the band the text sits in (28–72 % of the height), softer toward the edges. */
+.hero-scrim {
+  background: linear-gradient(to bottom, var(--hero-scrim-0), var(--hero-scrim) 28%, var(--hero-scrim) 72%, var(--hero-scrim-0) 115%);
+}
+
+@media print {
+  .hero {
+    display: none;
+  }
 }
 
 .main .main-container {
@@ -54,7 +72,7 @@
   font-weight: 700;
   line-height: 56px;
   letter-spacing: var(--cs-heading-tracking);
-  color: var(--cs-white);
+  color: var(--hero-text);
 }
 
 @media (max-width: 768px) {
@@ -65,7 +83,7 @@
 }
 
 .main h2 {
-  color: var(--cs-text-inverse-muted);
+  color: var(--hero-muted);
   margin-bottom: 50px;
   font-size: 24px;
 }
@@ -86,13 +104,14 @@
   border-radius: var(--cs-radius-pill);
   transition: var(--cs-duration-base) var(--cs-ease);
   margin: 10px;
-  border: 2px solid var(--cs-white);
-  color: var(--cs-white);
+  border: 2px solid var(--hero-text);
+  color: var(--hero-text);
 }
 
 .main .btn-get-started:hover {
   background: var(--cs-primary);
   border: 2px solid var(--cs-primary);
+  color: var(--cs-on-primary);
 }
 
 .section-header .section-title {

@@ -15,7 +15,8 @@ describe('landing page scrolling (B-002)', () => {
   test('a header link scrolls once to the top of its section', async () => {
     render(<App />);
     await screen.findByText('Welcome to CoreSync');
-    expect(document.getElementById('header').className).toMatch(/header-transparent/);   // over the hero photo
+    // Daylight (the default here): solid band over the pale hero; Night: transparent over the dark photo (DS-25).
+    expect(document.getElementById('header').className).not.toMatch(/header-transparent/);
     const nav = within(screen.getByRole('navigation', { name: 'Main' }));
     fireEvent.click(nav.getByText('About'));
     const calls = Element.prototype.scrollIntoView.mock.calls;
