@@ -2522,6 +2522,11 @@ export interface components {
              */
             currency?: ("eur" | "usd") | null;
             /**
+             * Immediate Start
+             * @default false
+             */
+            immediate_start?: boolean;
+            /**
              * Interval
              * @enum {string}
              */
@@ -2531,11 +2536,6 @@ export interface components {
              * @enum {string}
              */
             plan: "advanced" | "premium";
-            /**
-             * Withdrawal Waiver
-             * @default false
-             */
-            withdrawal_waiver?: boolean;
         };
         /** ClientError */
         ClientError: {
@@ -5095,7 +5095,7 @@ export interface operations {
                     "application/json": Record<string, never> | unknown[];
                 };
             };
-            /** @description Bad Request: `BAD_REQUEST`, `VALIDATION_ERROR`, `WITHDRAWAL_CONSENT_REQUIRED` */
+            /** @description Bad Request: `BAD_REQUEST`, `VALIDATION_ERROR` */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -5103,7 +5103,7 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Error"] & {
                         /** @enum {unknown} */
-                        code?: "BAD_REQUEST" | "VALIDATION_ERROR" | "WITHDRAWAL_CONSENT_REQUIRED";
+                        code?: "BAD_REQUEST" | "VALIDATION_ERROR";
                     };
                 };
             };

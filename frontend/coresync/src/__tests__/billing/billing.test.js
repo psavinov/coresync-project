@@ -81,21 +81,33 @@ describe('pricing page (E-10.11)', () => {
     expect(await axeViolations(container)).toEqual([]);
   });
 
-  test('choosing a plan asks for the withdrawal waiver, then goes to Stripe Checkout', async () => {
+  test('choosing a plan goes to Stripe Checkout; starting within the withdrawal period is optional (B-097)', async () => {
     renderAt(<PricingPage />, '/pricing?currency=usd');
     fireEvent.click(await screen.findByRole('button', { name: 'Choose Advanced' }));
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByText('$2.99')).toBeInTheDocument();
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Continue to payment' }));
-    expect(within(dialog).getByRole('alert')).toHaveTextContent('Tick the box');
-    expect(createCheckoutAPICall).not.toHaveBeenCalled();
-    fireEvent.click(within(dialog).getByLabelText('I want my plan to start right away.'));
+    const box = within(dialog).getByLabelText(/Start my plan within the 14-day withdrawal period/);
+    expect(box).not.toBeChecked();
+    expect(within(dialog).getByText(/full refund/)).toBeInTheDocument();
+    expect(within(dialog).queryByText(/lose the 14-day right/)).toBeNull();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Continue to payment' }));      // unticked: no error
+    await waitFor(() => expect(redirect.to).toHaveBeenCalledWith('https://checkout.stripe.com/c/pay/cs_1'));
+    expect(within(dialog).queryByRole('alert')).toBeNull();
+    expect(createCheckoutAPICall).toHaveBeenLastCalledWith({ plan: 'advanced', interval: 'month', currency: 'usd',
+      immediate_start: false }, PROFILE.token);
+  });
+
+  test('ticking the box and a discount code are sent along', async () => {
+    renderAt(<PricingPage />, '/pricing?currency=usd');
+    fireEvent.click(await screen.findByRole('button', { name: 'Choose Advanced' }));
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.click(within(dialog).getByLabelText(/Start my plan within the 14-day withdrawal period/));
     fireEvent.click(within(dialog).getByRole('button', { name: 'Have a discount code?' }));
     fireEvent.change(within(dialog).getByLabelText('Discount code'), { target: { value: ' STUDENT ' } });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Continue to payment' }));
-    await waitFor(() => expect(redirect.to).toHaveBeenCalledWith('https://checkout.stripe.com/c/pay/cs_1'));
-    expect(createCheckoutAPICall).toHaveBeenCalledWith({ plan: 'advanced', interval: 'month', currency: 'usd',
-      withdrawal_waiver: true, coupon: 'STUDENT' }, PROFILE.token);
+    await waitFor(() => expect(redirect.to).toHaveBeenCalled());
+    expect(createCheckoutAPICall).toHaveBeenLastCalledWith({ plan: 'advanced', interval: 'month', currency: 'usd',
+      immediate_start: true, coupon: 'STUDENT' }, PROFILE.token);
   });
 
   test('an upgrade link opens the preselected plan; errors show in the dialog', async () => {
@@ -104,7 +116,6 @@ describe('pricing page (E-10.11)', () => {
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByRole('heading', { name: 'Upgrade to Premium' })).toBeInTheDocument();
     expect(within(dialog).getByText(/Free for the first 14 days/)).toBeInTheDocument();
-    fireEvent.click(within(dialog).getByLabelText('I want my plan to start right away.'));
     fireEvent.click(within(dialog).getByRole('button', { name: 'Continue to payment' }));
     expect(await within(dialog).findByRole('alert')).toHaveTextContent('Payments aren’t available right now.');
     expect(redirect.to).not.toHaveBeenCalled();

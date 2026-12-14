@@ -131,7 +131,8 @@ def _promotion_code(code, config):
     return data[0]["id"]
 
 
-def create_checkout(db, user, plan, interval, *, app_url, currency=None, coupon=None, config=None, now=None):
+def create_checkout(db, user, plan, interval, *, app_url, currency=None, coupon=None, immediate_start=False,
+                    config=None, now=None):
     """A Stripe Checkout Session for a new subscription; returns {"url", "id"}."""
     now = now or utcnow()
     existing = current_subscription(db, user["_id"])
@@ -142,8 +143,12 @@ def create_checkout(db, user, plan, interval, *, app_url, currency=None, coupon=
     customer_id = ensure_customer(db, user, config)
     customer_doc = db[CUSTOMERS].find_one({"_id": user["_id"]}) or {}
     line_item = {"price": price["price_id"], "quantity": 1}
-    subscription_data = {"metadata": {"user_id": user["_id"], "plan": plan,
-                                      "withdrawal_waiver_at": now.replace(microsecond=0).isoformat() + "Z"}}
+    # B-097: what a withdrawal within 14 days of buying costs: the days used if the buyer asked to start now
+    # (consent recorded with its time), nothing otherwise. Refunds are made from the Stripe dashboard (docs/billing.md).
+    metadata = {"user_id": user["_id"], "plan": plan, "withdrawal_refund": "proportional" if immediate_start else "full"}
+    if immediate_start:
+        metadata["immediate_start_requested_at"] = now.replace(microsecond=0).isoformat() + "Z"
+    subscription_data = {"metadata": metadata}
     trial_days = doc.get("trial_days") or 0
     if trial_days and not customer_doc.get("trial_used"):
         subscription_data["trial_period_days"] = trial_days   # with a card: converts to paid unless cancelled

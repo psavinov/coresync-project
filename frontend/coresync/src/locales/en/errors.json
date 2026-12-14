@@ -141,7 +141,6 @@
   },
   "AI_OPT_IN_REQUIRED": "Turn on AI suggestions in Settings to use this.",
   "AI_UNAVAILABLE": "No AI suggestion is available right now. Please try again later.",
-  "WITHDRAWAL_CONSENT_REQUIRED": "Agree that your plan starts right away to continue.",
   "ALREADY_SUBSCRIBED": "You already have a subscription. Change it from Manage billing.",
   "COUPON_INVALID": "That discount code isn't valid.",
   "BILLING_UNAVAILABLE": "Payments aren't available right now. Please try again later.",

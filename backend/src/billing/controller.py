@@ -27,8 +27,10 @@ class CheckoutRequest(BaseModel):
     interval: Literal["month", "year"]
     currency: Optional[Literal["eur", "usd"]] = None
     coupon: Optional[Coupon] = None
-    # E-10.06: the EU right of withdrawal ends once the plan starts; the buyer agrees to that before paying.
-    withdrawal_waiver: bool = False
+    # E-10.06 / B-097: optional. The 14-day right of withdrawal can't be waived for a subscription (a digital service:
+    # Directive 2011/83 art. 14(3), 16(a); CJEU, Sky Österreich, 2026). Asking for the plan to start during that period
+    # means a withdrawal within it is charged for the days used; without the request it's refunded in full.
+    immediate_start: bool = False
 
 
 def _app_url():
@@ -71,14 +73,12 @@ def checkout_session():
     """A Stripe Checkout page for a new subscription: `{url}` to redirect to. The plan starts only when Stripe's
     webhook confirms it, never from the redirect back."""
     data = CheckoutRequest(**json_body())
-    if not data.withdrawal_waiver:
-        return error(400, "Agree that the plan starts right away (and the 14-day withdrawal right ends).",
-                     code="WITHDRAWAL_CONSENT_REQUIRED")
     if not stripe_api.configured():
         return _unavailable()
     try:
         session = service.create_checkout(get_db(), g.current_user, data.plan, data.interval, app_url=_app_url(),
-                                          currency=data.currency, coupon=data.coupon)
+                                          currency=data.currency, coupon=data.coupon,
+                                          immediate_start=data.immediate_start)
     except service.BillingError as exc:
         return _billing_error(exc)
     except stripe_api.StripeError:

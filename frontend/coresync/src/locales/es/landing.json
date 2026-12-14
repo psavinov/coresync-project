@@ -137,14 +137,13 @@
       "title": "Mejorar a {{plan}}",
       "trial": "Gratis los primeros {{days}} días. Te avisaremos antes de que termine la prueba; si cancelas antes, no se te cobrará.",
       "next": "Introducirás tus datos de pago en la página segura de Stripe. Tu plan empieza en cuanto se confirme el pago.",
-      "waiver": "Quiero que mi plan empiece ya.",
-      "waiver_help": "Si empieza ahora, pierdes el derecho de desistimiento de 14 días de esta compra. Puedes cancelar la renovación en cualquier momento.",
-      "waiver_required": "Marca la casilla para aceptar que tu plan empiece ya.",
       "coupon": "Código de descuento",
       "coupon_help": "También puedes introducirlo en la página de pago.",
       "have_coupon": "¿Tienes un código de descuento?",
       "continue": "Continuar al pago",
-      "failed": "No se pudo abrir el pago. Inténtalo de nuevo."
+      "failed": "No se pudo abrir el pago. Inténtalo de nuevo.",
+      "immediate": "Empezar mi plan dentro del plazo de desistimiento de 14 días (opcional)",
+      "immediate_help": "En ambos casos puedes desistir en los 14 días siguientes a la compra. Marcada, pagas los días usados; sin marcar, se te reembolsa todo."
     },
     "success": {
       "waiting": "Confirmando tu pago…",

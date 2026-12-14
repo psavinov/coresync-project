@@ -18,7 +18,7 @@ export const redirect = { to: (url) => window.location.assign(url) };
 export default function CheckoutDialog({ plan, interval, currency, amount, onClose }) {
   const { t, i18n } = useTranslation('landing');
   const { profile } = useAuth();
-  const [waiver, setWaiver] = useState(false);
+  const [immediate, setImmediate] = useState(false);   // B-097: optional
   const [coupon, setCoupon] = useState('');
   const [showCoupon, setShowCoupon] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -27,13 +27,9 @@ export default function CheckoutDialog({ plan, interval, currency, amount, onClo
 
   const submit = (event) => {
     event.preventDefault();
-    if (!waiver) {
-      setError(t('billing.checkout.waiver_required'));
-      return;
-    }
     setBusy(true);
     setError('');
-    createCheckoutAPICall({ plan: plan.id, interval, currency, withdrawal_waiver: true,
+    createCheckoutAPICall({ plan: plan.id, interval, currency, immediate_start: immediate,
       ...(coupon.trim() ? { coupon: coupon.trim() } : {}) }, profile.token)
       .then(({ url }) => redirect.to(url))
       .catch((err) => { setBusy(false); setError(err?.message || t('billing.checkout.failed')); });
@@ -55,11 +51,11 @@ export default function CheckoutDialog({ plan, interval, currency, amount, onClo
           </p>
           {plan.trial_days > 0 && <p className="mb-2">{t('billing.checkout.trial', { days: plan.trial_days })}</p>}
           <p className="text-muted small">{t('billing.checkout.next')}</p>
-          <Form.Check id="checkout-waiver" className="mb-3">
-            <Form.Check.Input type="checkbox" checked={waiver} onChange={(e) => { setWaiver(e.target.checked); setError(''); }}
-              aria-describedby="checkout-waiver-help" />
-            <Form.Check.Label>{t('billing.checkout.waiver')}</Form.Check.Label>
-            <Form.Text id="checkout-waiver-help" className="d-block" muted>{t('billing.checkout.waiver_help')}</Form.Text>
+          <Form.Check id="checkout-immediate" className="mb-3">
+            <Form.Check.Input type="checkbox" checked={immediate} onChange={(e) => setImmediate(e.target.checked)}
+              aria-describedby="checkout-immediate-help" />
+            <Form.Check.Label>{t('billing.checkout.immediate')}</Form.Check.Label>
+            <Form.Text id="checkout-immediate-help" className="d-block" muted>{t('billing.checkout.immediate_help')}</Form.Text>
           </Form.Check>
           {showCoupon ? (
             <Form.Group controlId="checkout-coupon">

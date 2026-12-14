@@ -137,14 +137,13 @@
       "title": "Upgrade to {{plan}}",
       "trial": "Free for the first {{days}} days. We'll remind you before the trial ends; cancel before then and you won't be charged.",
       "next": "You'll enter your payment details on Stripe's secure page. Your plan starts as soon as the payment is confirmed.",
-      "waiver": "I want my plan to start right away.",
-      "waiver_help": "By starting now you lose the 14-day right of withdrawal for this purchase. You can still cancel the renewal at any time.",
-      "waiver_required": "Tick the box to agree that your plan starts right away.",
       "coupon": "Discount code",
       "coupon_help": "You can also enter it on the payment page.",
       "have_coupon": "Have a discount code?",
       "continue": "Continue to payment",
-      "failed": "Checkout couldn't be opened. Please try again."
+      "failed": "Checkout couldn't be opened. Please try again.",
+      "immediate": "Start my plan within the 14-day withdrawal period (optional)",
+      "immediate_help": "You can withdraw within 14 days of buying either way. Ticked, you pay for the days used; unticked, you get a full refund."
     },
     "success": {
       "waiting": "Confirming your payment…",

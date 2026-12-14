@@ -140,7 +140,7 @@ def test_plans_unavailable_without_stripe(client, db):
 
 def checkout(client, headers, **body):
     return client.post("/billing/checkout-session", headers=headers,
-                       json={"plan": "premium", "interval": "month", "withdrawal_waiver": True, **body})
+                       json={"plan": "premium", "interval": "month", "immediate_start": True, **body})
 
 
 def test_checkout_creates_customer_and_session(client, stripe, headers, db):
@@ -154,6 +154,8 @@ def test_checkout_creates_customer_and_session(client, stripe, headers, db):
     assert params["automatic_tax"] == {"enabled": True}       # E-10.03: Stripe Tax from the billing address
     assert params["subscription_data"]["trial_period_days"] == 14
     assert params["subscription_data"]["metadata"]["user_id"] == "u1"
+    assert params["subscription_data"]["metadata"]["withdrawal_refund"] == "proportional"     # asked to start now
+    assert params["subscription_data"]["metadata"]["immediate_start_requested_at"].endswith("Z")
     assert params["billing_address_collection"] == "required" and params["currency"] == "usd"
     assert params["allow_promotion_codes"] is True
     assert "/billing/success?session_id={CHECKOUT_SESSION_ID}" in params["success_url"]
@@ -173,10 +175,12 @@ def test_checkout_no_second_trial_and_coupon(client, stripe, headers, db):
 
 
 def test_checkout_rules(client, stripe, headers, db):
-    response = checkout(client, headers, withdrawal_waiver=False)
-    assert response.status_code == 400 and response.get_json()["code"] == "WITHDRAWAL_CONSENT_REQUIRED"
+    # B-097: starting right away is optional; it only decides what a withdrawal within 14 days costs.
+    response = checkout(client, headers, immediate_start=False)
+    assert response.status_code == 200
+    metadata = stripe.posted("/v1/checkout/sessions")[-1]["subscription_data"]["metadata"]
+    assert metadata["withdrawal_refund"] == "full" and "immediate_start_requested_at" not in metadata
     assert checkout(client, headers, plan="admin").status_code == 400
-    customer(db)
     service.sync_subscription(db, subscription(), now=NOW)
     response = checkout(client, headers)
     assert response.status_code == 409 and response.get_json()["code"] == "ALREADY_SUBSCRIBED"
