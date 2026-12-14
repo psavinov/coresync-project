@@ -504,6 +504,9 @@ test('APP-003 · Reduce motion per device', async ({ page }) => {
   await settings(page, 'appearance');
   await panel(page).getByLabel('Reduce motion').click();
   await page.waitForTimeout(500);
-  const dur = await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior);
-  expect(dur).not.toBe('smooth');
+  const scroll = () => page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior);
+  expect(await scroll()).toBe('auto');
+  await panel(page).getByLabel('Reduce motion').click();   // off again: Bootstrap's smooth scrolling is back (B-074)
+  await page.waitForTimeout(500);
+  expect(await scroll()).toBe('smooth');
 });
