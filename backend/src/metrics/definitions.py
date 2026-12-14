@@ -63,7 +63,7 @@ LIMITERS = (
     "passkey_options", "passkey_register", "passkey_rename", "place", "places", "profile_preview", "profile_update",
     "reauth", "refresh", "report_snapshot", "reset_check", "reset_password", "signup", "social_block", "social_contact_remove",
     "social_eligibility", "social_invite", "social_invite_respond", "social_message", "social_report",
-    "storage_get", "storage_put", "suggestion_events", "support_ticket", "survey", "telemetry_vitals",
+    "storage_get", "storage_put", "suggestion_events", "support_ticket", "survey", "telemetry_vitals", "ui_hints",
     "verify_email", "verify_email_resend", "webhook_redeliver", "webhook_test", "webhook_write",
 )
 AUTH_METHODS = ("password", "google", "facebook", "passkey", "mfa_totp", "mfa_recovery", "magic_link")

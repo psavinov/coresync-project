@@ -6,6 +6,8 @@ import { useTheme } from '../theme/ThemeContext';
 import { valueColorVars } from '../theme/valuePalette';
 import styles from './MapView.module.css';
 import EmptyState from '../components/common/EmptyState';
+import Hint from '../hints/Hint';
+import { useHints } from '../hints/HintsProvider';
 
 export const NODE_W = 180;
 export const NODE_H = 44;
@@ -53,6 +55,7 @@ const MapView = memo(function MapView({ values, goals }) {
   const { t } = useTranslation('canvas');
   const { resolved: theme } = useTheme();
   const navigate = useNavigate();
+  const { done: hintDone } = useHints();
   const layout = useMemo(() => layoutMap(values, goals), [values, goals]);
   const [view, setView] = useState({ scale: 1, x: 24, y: 24 });
   const drag = useRef(null);
@@ -104,6 +107,7 @@ const MapView = memo(function MapView({ values, goals }) {
           <Icon name="close" className="me-1" />{t('map.close')}
         </button>
       </div>
+      <Hint id="map.overview" when={layout.nodes.length > 0} className="d-none d-lg-block" />
       <p className="d-lg-none">
         {t('map.small_screen')} <Link to="/app/values">{t('map.open_values')}</Link>
       </p>
@@ -123,7 +127,7 @@ const MapView = memo(function MapView({ values, goals }) {
               ))}
               {layout.nodes.map((node) => (
                 <a key={node.id} href={href(node)} className={styles.node} style={colorOf.get(node.valueId)}
-                  onClick={(event) => { event.preventDefault(); navigate(href(node)); }}
+                  onClick={(event) => { event.preventDefault(); hintDone('map.overview'); navigate(href(node)); }}
                   aria-label={node.kind === 'value' ? t('map.value_node', { title: node.title }) : t('map.goal_node', { title: node.title })}>
                   <rect x={node.x} y={node.y} width={NODE_W} height={NODE_H} rx="8"
                     className={node.kind === 'value' ? styles.valueRect : styles.goalRect} />

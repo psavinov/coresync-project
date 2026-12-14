@@ -28,6 +28,10 @@
     "ai_draft_dismissed": {"source": "client", "props": {"use_case": ["goal_sharpening", "custom_value_ideas", "report_explanation", "weekly_summary"]}},
     "ai_draft_rated": {"source": "client", "props": {"use_case": ["goal_sharpening", "custom_value_ideas", "report_explanation", "weekly_summary"], "rating": ["up", "down"]}},
     "report_viewed": {"source": "client", "props": {"section": ["summary", "values", "health", "focus", "wins", "history"]}},
+    "hint_shown": {"source": "client", "props": {"hint": ["values.reorder", "goal.targets", "today.swipe", "map.overview", "community.privacy", "settings.tips"]}},
+    "hint_dismissed": {"source": "client", "props": {"hint": ["values.reorder", "goal.targets", "today.swipe", "map.overview", "community.privacy", "settings.tips"]}},
+    "hint_done": {"source": "client", "props": {"hint": ["values.reorder", "goal.targets", "today.swipe", "map.overview", "community.privacy", "settings.tips"]}},
+    "hints_turned_off": {"source": "client", "props": {}},
     "theme_changed": {"source": "client", "props": {"theme": ["light", "dark", "system"]}},
     "language_changed": {"source": "client", "props": {"language": ["en", "ru", "es"]}}
   }

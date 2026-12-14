@@ -1,0 +1,62 @@
+/* Contextual tip callout (DS-20, UX-Hints.md §4): a surface card with a Core stripe, in place next to its anchor
+   (a plain surface so the tinted "Got it" button reads as a button). */
+.slot:empty {
+  display: none;
+}
+
+.hint {
+  display: flex;
+  gap: var(--cs-space-2);
+  margin-block: var(--cs-space-2);
+  padding: var(--cs-space-3);
+  border: 1px solid var(--cs-border);
+  border-inline-start: var(--cs-stripe) solid var(--cs-primary);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface);
+  box-shadow: var(--cs-shadow-sm);
+  color: var(--cs-text);
+  font-size: var(--cs-text-sm);
+  animation: hint-in var(--cs-duration-slow) var(--cs-ease);
+}
+
+.icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--cs-primary);
+  font-size: 1.125rem;
+}
+
+.body {
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 var(--cs-space-1);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-2);
+  margin-top: var(--cs-space-2);
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .hint {
+    border-color: CanvasText;
+  }
+}

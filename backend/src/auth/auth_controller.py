@@ -22,6 +22,7 @@ from util.http import error, json_body
 from util.logging_setup import security_event
 from util.passwords import MAX_LENGTH, hash_password, needs_rehash, verify_password
 from util.rate_limit import FailureThrottle, rate_limit
+from util.ui_hints import ui_hints_json
 from util.users import find_user_by_email, normalize_email
 
 log = logging.getLogger(__name__)
@@ -55,6 +56,7 @@ def session_response(user_doc, session=None, mfa=False):
     return user_json_with_flags(user, user_doc)
 
 
+
 def favourite_value_color(user_id):
     """Colour of the user's most important value (highest weight, then their own order), or None without values.
     The generated default avatar (I-05.13) is drawn in it."""
@@ -86,6 +88,7 @@ def user_json_with_flags(user, user_doc):
         "undeliverable", "unverified_fix") else None
     data["pending_email"] = user_doc.get("pending_email")   # B-018: waiting for the confirmation link
     data["onboarding"] = onboarding_json(user_doc.get("onboarding"))   # I-04.17: first-login wizard
+    data["ui_hints"] = ui_hints_json(user_doc.get("ui_hints"))         # DS-20: contextual tips
     data["avatar_color"] = favourite_value_color(user_doc["_id"])          # I-05.13: generated default avatar
     data["avatar_url"] = profile_avatar_url(get_db().profiles.find_one({"_id": user_doc["_id"]}, {"avatar_key": 1}))  # I-05.12
     return json.dumps(data)

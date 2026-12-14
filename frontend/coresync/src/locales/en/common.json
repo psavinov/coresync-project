@@ -472,5 +472,45 @@
     "reject_all": "Reject all",
     "customize": "Choose",
     "save": "Save choice"
+  },
+  "hints": {
+    "got_it": "Got it",
+    "turn_off": "Turn off tips",
+    "values": {
+      "reorder": {
+        "title": "Put first things first.",
+        "body": "Drag a card, or use ⋯ › Move up, to order your values by priority."
+      }
+    },
+    "goal": {
+      "targets": {
+        "title": "Three levels.",
+        "body": "Minimum is your floor, Target is the plan, Stretch is a great week. Start with a minimum."
+      }
+    },
+    "today": {
+      "swipe": {
+        "title": "Swipe to check in.",
+        "body": "Right for Done, left for Skip."
+      }
+    },
+    "map": {
+      "overview": {
+        "title": "The whole picture.",
+        "body": "Values, goals and actions in one map; select any item to edit it."
+      }
+    },
+    "community": {
+      "privacy": {
+        "title": "You decide what's shared.",
+        "body": "People only see your alias and the values you choose."
+      }
+    },
+    "settings": {
+      "tips": {
+        "title": "Tips are optional.",
+        "body": "Turn them off here; you can bring them back any time."
+      }
+    }
   }
 }

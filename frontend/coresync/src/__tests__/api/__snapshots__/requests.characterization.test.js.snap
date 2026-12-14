@@ -2883,6 +2883,36 @@ exports[`API layer requests (characterization) > user.api.js › saveOnboardingA
 }
 `;
 
+exports[`API layer requests (characterization) > user.api.js › saveUiHintsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value2",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "PUT",
+      "url": "http://api.test/api/v1/users/id-0/ui-hints",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "id",
+    "token",
+    "body",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
 exports[`API layer requests (characterization) > user.api.js › setupMfaAPICall 1`] = `
 {
   "calls": [

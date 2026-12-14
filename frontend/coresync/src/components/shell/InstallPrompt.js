@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Notice from '../common/Notice';
+import { useBannerSlot } from '../../hints/HintsProvider';
 
 export const VISITS_KEY = 'coresync.visits';
 export const DISMISSED_KEY = 'coresync.installDismissed';
@@ -30,7 +31,9 @@ export default function InstallPrompt() {
     return () => { window.removeEventListener('beforeinstallprompt', onPrompt); window.removeEventListener('appinstalled', onInstalled); };
   }, []);
 
-  if (!deferred || visits < MIN_VISITS || read(DISMISSED_KEY)) return null;
+  // DS-20: one non-critical banner at a time (shared slot with the survey and Today's prompts).
+  const granted = useBannerSlot('install', !!deferred && visits >= MIN_VISITS && !read(DISMISSED_KEY));
+  if (!granted) return null;
   const install = async () => {
     deferred.prompt();
     const choice = await deferred.userChoice.catch(() => null);

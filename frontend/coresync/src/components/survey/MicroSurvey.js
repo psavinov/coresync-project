@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import { getSurveyAPICall, postSurveyAPICall } from '../../util/api/survey.api';
 import Notice from '../common/Notice';
+import { useBannerSlot } from '../../hints/HintsProvider';
 
 export const SCALES = { nps: [0, 10], csat: [1, 5] };
 const THANKS_MS = 4000;
@@ -41,7 +42,9 @@ export default function MicroSurvey({ context }) {
     return () => clearTimeout(timer);
   }, [state]);
 
-  if (state === 'hidden' || !survey) return null;
+  // DS-20: the survey has the first claim on the shared banner slot (its "thanks" keeps it until it closes).
+  const granted = useBannerSlot('survey', state !== 'hidden' && !!survey);
+  if (!granted) return null;
   const send = (action, score) => {
     setSending(true);
     postSurveyAPICall(userId, { ...survey, action, ...(score === undefined ? {} : { score }) }, tokenRef.current,

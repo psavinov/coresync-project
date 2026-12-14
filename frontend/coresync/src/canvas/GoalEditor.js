@@ -21,6 +21,8 @@ import { trackEvent } from '../analytics/client';
 import { activeLanguage } from '../i18n';
 import { sendSuggestionEvents } from '../util/api/suggestions.api';
 import AppButton from '../components/common/Button';
+import Hint from '../hints/Hint';
+import { useHints } from '../hints/HintsProvider';
 
 // DI-005: a new value or goal starts in the middle of the 1–5 scale (as onboarding does), not at "matters a little".
 const DEFAULT_WEIGHT = 3;
@@ -73,12 +75,14 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
     if (draft.deadline) setDeadline(draft.deadline);
   };
 
+  const { done: hintDone } = useHints();
   const handleSave = () => {
     if (!validation.validate()) {
       setSection('details');   // the title lives on the first tab
       return;
     }
     setLoading(true);
+    if (min || mid || max) hintDone('goal.targets');   // DS-20: a goal saved with a level retires the tip
 
     const goalObject = {
       title: title.trim(),
@@ -236,6 +240,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                 </Row>
               </Tab>
               <Tab eventKey="measurements" title={t('goal.editor.tab_targets')}>
+                <Hint id="goal.targets" className="mt-3" />
                 <Row className="my-3">
                   <Col className="text-justify">
                   <Form.Label htmlFor="min">{t('target.min')}</Form.Label>

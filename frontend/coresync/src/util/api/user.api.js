@@ -123,6 +123,11 @@ export function saveOnboardingAPICall(id, token, state, successCallback, errorCa
   return withCallbacks(apiCall('put', '/api/v1/users/{user_id}/onboarding', { path: { user_id: id }, token, body: state }), successCallback, errorCallback);
 }
 
+/** Contextual tips (DS-20): exactly one of `{dismiss: id}`, `{off: bool}`, `{reset: true}`; resolves to `{ui_hints}`. */
+export function saveUiHintsAPICall(id, token, body, successCallback, errorCallback) {
+  return withCallbacks(apiCall('put', '/api/v1/users/{user_id}/ui-hints', { path: { user_id: id }, token, body }), successCallback, errorCallback);
+}
+
 /** Confirm it's you (I-13.06): `{password}` or `{credential}` (Google), plus `{code}` / `{recovery_code}` with MFA.
  * Answers with a session response carrying a token with a fresh `auth_time`. */
 export function reauthAPICall(token, body, successCallback, errorCallback) {

@@ -22,6 +22,7 @@ import EmptyState from '../components/common/EmptyState';
 import Illustration, { ILLUSTRATIONS } from '../illustrations/Illustration';
 import Loader from '../components/common/Loader';
 import OrbitDivider from '../components/common/OrbitDivider';
+import { HintCallout } from '../hints/Hint';
 
 /**
  * Design gallery (DS-09): every token, component and state on one page, in the active theme, so DS-10…DS-14 change
@@ -288,7 +289,7 @@ export default function DesignGallery() {
       <Section id="chips" title="Chips and badges"><Chips /></Section>
       <Section id="feedback" title="Alerts, toasts, loading, empty states"><Feedback /></Section>
       <Section id="overlays" title="Dialogs, menus, tabs"><Overlays /></Section>
-      <Section id="hints" title="Hints"><p className="text-muted">The hint callout and inline tip arrive with DS-20.</p></Section>
+      <Section id="hints" title="Hints"><HintCallout id="map.overview" onDismiss={() => {}} onTurnOff={() => {}} /></Section>
       <Section id="imagery" title="Illustrations, loader, divider">
         <div className={styles.row}>
           {ILLUSTRATIONS.map((name) => <figure key={name} className="m-0 text-center"><Illustration name={name} /><figcaption><code>{name}</code></figcaption></figure>)}

@@ -34,7 +34,7 @@ export default defineConfig({
   webServer: {
     command: `npx vite build --outDir e2e/.build-audit --emptyOutDir --logLevel warn && npx vite preview --outDir e2e/.build-audit --port ${E2E.appPort} --strictPort`,
     url: E2E.app,
-    env: { REACT_APP_CORESYNC_SERVER: E2E.api, REACT_APP_EVENTS_SERVER: E2E.events, REACT_APP_GOOGLE_CLIENT_ID: '', VITE_RELEASE: 'e2e' },
+    env: { REACT_APP_CORESYNC_SERVER: E2E.api, REACT_APP_EVENTS_SERVER: E2E.events, REACT_APP_GOOGLE_CLIENT_ID: '', VITE_RELEASE: 'e2e', VITE_HINTS: 'off' },
     reuseExistingServer: false,
     timeout: 120_000,
   },

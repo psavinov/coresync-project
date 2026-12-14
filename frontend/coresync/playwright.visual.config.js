@@ -42,7 +42,7 @@ export default defineConfig({
     url: E2E.app,
     env: { REACT_APP_CORESYNC_SERVER: E2E.api, REACT_APP_EVENTS_SERVER: E2E.events, REACT_APP_GOOGLE_CLIENT_ID: '',
       VITE_RELEASE: 'e2e', VITE_PSEUDO: '1', VITE_DESIGN_GALLERY: '1',
-      VITE_HERO_FIXED: 'L1', VITE_HERO_PIN: '1' },   // DS-25: snapshots show index 0 (L1 / D1) unless ?hero= pins another
+      VITE_HERO_FIXED: 'L1', VITE_HERO_PIN: '1', VITE_HINTS: 'off' },   // DS-20: no tips in snapshots   // DS-25: snapshots show index 0 (L1 / D1) unless ?hero= pins another
     reuseExistingServer: false,
     timeout: 120_000,
   },

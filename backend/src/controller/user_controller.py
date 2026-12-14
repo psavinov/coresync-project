@@ -32,6 +32,7 @@ from auth.consents import record_consent, record_signup_consents
 from util.rate_limit import hit as rate_limit_hit, rate_limit, too_many_requests
 from util.bot_protection import FAILURE_MESSAGE, check_human
 from util.users import find_user_by_email, normalize_email
+from util.ui_hints import HINT_IDS, MAX_DISMISSED, ui_hints_json
 from flask import current_app
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
@@ -236,6 +237,37 @@ def save_onboarding(user_id):
         state["finished_at"] = now
     get_db().users.update_one({"_id": user_id}, {"$set": {"onboarding": state}})
     return json.dumps({"onboarding": onboarding_json(state)})
+
+
+@bp.route("/users/<user_id>/ui-hints", methods=["PUT"])
+@bp.route("/api/v1/users/<user_id>/ui-hints", methods=["PUT"])
+@rate_limit(30, 60, "ui_hints")
+@returns_json
+@token_required
+def save_ui_hints(user_id):
+    """DS-20: contextual tips. Exactly one of `dismiss` (a tip id: never show it again, on any device), `off`
+    (true / false: all tips off or on) or `reset: true` (show every tip again, and turn tips back on)."""
+    body = json_body()
+    keys = [k for k in ("dismiss", "off", "reset") if k in body]
+    if len(keys) != 1:
+        return error(400, "Send exactly one of: dismiss, off, reset.", code="BAD_REQUEST")
+    users = get_db().users
+    if keys == ["dismiss"]:
+        hint = body["dismiss"]
+        if hint not in HINT_IDS:
+            return error(400, f"dismiss must be one of: {', '.join(HINT_IDS)}.", code="BAD_REQUEST")
+        users.update_one({"_id": user_id, "ui_hints.dismissed": {"$not": {"$size": MAX_DISMISSED}}},
+                         {"$addToSet": {"ui_hints.dismissed": hint}})
+    elif keys == ["off"]:
+        if not isinstance(body["off"], bool):
+            return error(400, "off must be true or false.", code="BAD_REQUEST")
+        users.update_one({"_id": user_id}, {"$set": {"ui_hints.off": body["off"]}})
+    else:
+        if body["reset"] is not True:
+            return error(400, "reset must be true.", code="BAD_REQUEST")
+        users.update_one({"_id": user_id}, {"$set": {"ui_hints": {"off": False, "dismissed": []}}})
+    doc = users.find_one({"_id": user_id}, {"ui_hints": 1}) or {}
+    return json.dumps({"ui_hints": ui_hints_json(doc.get("ui_hints"))})
 
 
 @bp.route("/users/<user_id>/export", methods=["GET"])

@@ -14,6 +14,8 @@ import { formatPercent } from '../util/numbers';
 import styles from './ValuesGrid.module.css';
 import { FLAGS, useFlag } from '../context/useFlag';
 import EmptyState from '../components/common/EmptyState';
+import Hint from '../hints/Hint';
+import { useHints, useVisitCount } from '../hints/HintsProvider';
 
 const MAX_IMPORTANCE = 5;
 
@@ -104,6 +106,9 @@ const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, delete
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId, valuesKey]);
 
+  const { done: hintDone } = useHints();
+  const valuesVisits = useVisitCount('values');
+
   const handleDelete = useCallback((value) => {
     deleteValue(userId, value._id, token, (response, undo) => toast.undoable(t('value.deleted', { title: value.title }), undo),
       (error) => toast.error(error, t('value.delete_failed')));
@@ -113,6 +118,7 @@ const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, delete
   // new position is announced. The order is saved for the account, so every device shows the same.
   const move = (from, to) => {
     if (!reorderValues || from === to || to < 0 || to >= values.length) return;
+    hintDone('values.reorder');   // DS-20: the tip retires once they reorder
     const ids = moveId(values.map((v) => v._id), from, to);
     const moved = values[from];
     reorderValues(userId, ids, token,
@@ -143,6 +149,7 @@ const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, delete
         {mapOn && <Link className="btn btn-ghost btn-sm d-none d-lg-inline-block" to="/app/map">{t('map.link')}</Link>}
         <Button variant="primary" size="sm" onClick={onAddValue}><Icon name="plus" className="me-1" />{t('value.empty_cta')}</Button>
       </div>
+      <Hint id="values.reorder" when={values.length >= 2 && valuesVisits >= 2} className="px-3" />
       <ul className={styles.grid} aria-label={t('value.count', { count: values.length })}>
         {values.map((value, index) => (
           <ValueGridCard key={value._id} value={value} index={index} count={values.length} onMove={move} drag={drag}

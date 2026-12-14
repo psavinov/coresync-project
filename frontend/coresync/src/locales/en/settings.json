@@ -139,7 +139,11 @@
     "help": "System follows your device's light or dark setting.",
     "reduce_motion": "Reduce motion",
     "reduce_motion_help": "Turns off animations and smooth scrolling on this device.",
-    "reduce_motion_os": "Your device already asks for less motion, so animations stay off."
+    "reduce_motion_os": "Your device already asks for less motion, so animations stay off.",
+    "tips": "Show tips",
+    "tips_help": "Short tips appear the first time a feature is useful. Each shows only until you dismiss it.",
+    "tips_reset": "Show all tips again",
+    "tips_reset_done": "All tips will show again."
   },
   "city": {
     "label": "City",

@@ -21,6 +21,8 @@ import styles from './TodayView.module.css';
 import { FLAGS, useFlag } from '../context/useFlag';
 import Notice from '../components/common/Notice';
 import ProgressRing from '../components/progress/ProgressRing';
+import Hint from '../hints/Hint';
+import { useBannerSlot, useHints } from '../hints/HintsProvider';
 
 const STREAK_LOOKBACK_DAYS = 60;
 const DUE_SOON_DAYS = 14;
@@ -140,7 +142,12 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
     }, (error) => toast.error(error, t('today.check_in_failed')));
   }, [queue, unqueue, today, toast, t]);
 
+  const { done: hintDone } = useHints();
+  // DS-20: the review prompt and the insight share the one non-critical banner slot (survey and install too).
+  const reviewSlot = useBannerSlot('review', !!reportV2 && shouldPromptReview(userId));
+  const insightSlot = useBannerSlot('insight', !!insight);
   const checkIn = useCallback((action, status) => {
+    hintDone('today.swipe');
     if (offline) { queueCheckIn(action, status); return; }
     setDue((prev) => prev.filter((item) => item._id !== action._id));
     const log = { action_id: action._id, occurrence_date: today, status };
@@ -154,7 +161,7 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
       if (error?.status === 0) { queueCheckIn(action, status); return; }   // the connection dropped: keep it for later
       toast.error(error, t('today.check_in_failed'));
     });
-  }, [offline, queueCheckIn, userId, today, load, toast, t]);
+  }, [offline, queueCheckIn, userId, today, load, toast, t, hintDone]);
 
   // I-02.16: "I know, it's intentional" hides the insight for 30 days (Undo restores it).
   const dismissInsight = () => {
@@ -205,14 +212,14 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
         )}
       </div>
 
-      {reportV2 && shouldPromptReview(userId) && (
+      {reviewSlot && (
         <Notice variant="neutral" icon="calendar" role="complementary" aria-label={t('today.review_label')}
           actions={<Link to="/app/review" className="alert-link">{t('today.review_start')}</Link>}>
           {t('today.review_prompt')}
         </Notice>
       )}
 
-      {insight && (
+      {insightSlot && (
         <Notice variant="info" icon="sparkles" role="complementary" aria-label={t('today.focus')}
           onDismiss={dismissInsight} dismissLabel={t('today.dismiss_insight')}
           actions={<Link to="/app/report" className="alert-link">{t('today.open_report')}</Link>}>
@@ -237,7 +244,8 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
             </div>
           )
         )}
-        {groups.length > 0 && coarsePointer() && <p className="small text-muted mb-2">{t('today.swipe_hint')}</p>}
+        {/* DS-20: the swipe explanation is a tip now (touch screens, until the first check-in); B-066's text moved there. */}
+        <Hint id="today.swipe" when={groups.length > 0 && coarsePointer()} />
         {groups.map(({ value, actions }) => (
           <div key={value._id} className={styles.group} style={valueColorVars(value.color, theme)}>
             <h3 className={styles.groupTitle}>{value.title}</h3>

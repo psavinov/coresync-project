@@ -9,6 +9,7 @@ import { ACTION, GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
 import { axeViolations } from '../../test-utils/axe';
 import { formatIsoDay } from '../../util/dates';
 import { clearCheckInQueue } from '../../util/offlineQueue';
+import { HintsProvider } from '../../hints/HintsProvider';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 let liveListener = () => {};
@@ -79,25 +80,32 @@ describe('TodayView (I-04.15)', () => {
     expect(JSON.parse(done[1].body).status).toBe('done');
   });
 
-  test('[B-066] the swipe hint is visible text once on touch screens, hidden with a mouse; items keep their own names', async () => {
+  test('[B-066 → DS-20] the swipe explanation is a tip on touch screens only (after the 2 s delay); items keep their names', async () => {
     const original = window.matchMedia;
     const pointer = (coarse) => { window.matchMedia = vi.fn((q) => ({ matches: coarse && q === '(pointer: coarse)', media: q,
       addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })); };
+    const withHints = () => render(<MemoryRouter><HintsProvider><FeedbackProvider>
+      <TodayView values={[VALUE, HEALTH]} goals={[GOAL]} onAddValue={vi.fn()} />
+    </FeedbackProvider></HintsProvider></MemoryRouter>);
     try {
-      routes();
+      localStorage.clear(); sessionStorage.clear();
+      routes({ [`${API}/users/u1/report`]: { insights: { top: [] } } });   // no insight banner: tips wait for banners
       pointer(true);
-      const { unmount } = renderToday();
-      expect(await screen.findAllByText('Swipe right for Done, left for Skip')).toHaveLength(1);
+      const { unmount } = withHints();
+      const tip = await screen.findByRole('note', { name: 'Swipe to check in.' }, { timeout: 4000 });
+      expect(tip).toHaveTextContent('Right for Done, left for Skip.');
       screen.getAllByRole('listitem').forEach((li) => expect(li).not.toHaveAttribute('title'));
       unmount();
+      sessionStorage.clear();
       pointer(false);
-      renderToday();
+      withHints();
       await screen.findByText('Run 5k');
-      expect(screen.queryByText('Swipe right for Done, left for Skip')).toBeNull();
+      await new Promise((resolve) => { setTimeout(resolve, 2600); });
+      expect(screen.queryByRole('note')).toBeNull();
     } finally {
       window.matchMedia = original;
     }
-  });
+  }, 10000);
 
   test('nothing due suggests planning for the most important value; no values suggests adding one', async () => {
     routes({ [`${API}/users/u1/actions/due-today`]: [], [`${API}/users/u1/report`]: { insights: { top: [] } } });

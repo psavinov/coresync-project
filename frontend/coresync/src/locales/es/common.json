@@ -482,5 +482,45 @@
     "reject_all": "Rechazar todo",
     "customize": "Elegir",
     "save": "Guardar elección"
+  },
+  "hints": {
+    "got_it": "Entendido",
+    "turn_off": "Desactivar consejos",
+    "values": {
+      "reorder": {
+        "title": "Lo primero, primero.",
+        "body": "Arrastra una tarjeta o usa ⋯ › Subir para ordenar tus valores por prioridad."
+      }
+    },
+    "goal": {
+      "targets": {
+        "title": "Tres niveles.",
+        "body": "Mínimo es tu base, Esperado es el plan y Máximo es una gran semana. Empieza por el mínimo."
+      }
+    },
+    "today": {
+      "swipe": {
+        "title": "Desliza para registrar.",
+        "body": "A la derecha para Hecho, a la izquierda para Saltar."
+      }
+    },
+    "map": {
+      "overview": {
+        "title": "La imagen completa.",
+        "body": "Valores, metas y acciones en un mapa; selecciona cualquiera para editarlo."
+      }
+    },
+    "community": {
+      "privacy": {
+        "title": "Tú decides qué compartes.",
+        "body": "Los demás solo ven tu alias y los valores que elijas."
+      }
+    },
+    "settings": {
+      "tips": {
+        "title": "Los consejos son opcionales.",
+        "body": "Desactívalos aquí; puedes recuperarlos cuando quieras."
+      }
+    }
   }
 }

@@ -24,6 +24,7 @@ import FeedbackProvider from './components/feedback/FeedbackProvider';
 import SkipLink, { MAIN_ID } from './components/shell/SkipLink';
 import shellStyles from './components/shell/Shell.module.css';
 import { documentTitle, routeKey, useDocumentTitle } from './routes/routeTitles';
+import { HintsProvider } from './hints/HintsProvider';
 
 // Route components load on demand (I-04.01): the landing page doesn't download the canvas and vice versa.
 const Landing = lazy(() => import('./routes/Landing'));
@@ -83,6 +84,7 @@ export function AppShell() {
   const landing = <Landing setOpenCanvas={setOpenCanvas} />;
 
   return (
+    <HintsProvider>
     <ScrollProvider>
       <ScrollHandler>
         <SkipLink />
@@ -139,6 +141,7 @@ export function AppShell() {
         <CookieConsent />
       </ScrollHandler>
     </ScrollProvider>
+    </HintsProvider>
   );
 }
 

@@ -6,6 +6,7 @@ import Contacts from './Contacts';
 import CountBadge from './CountBadge';
 import Discover from './Discover';
 import Invites from './Invites';
+import Hint from '../../hints/Hint';
 
 export const SECTIONS = [
   { key: 'discover', to: '/app/community' },
@@ -53,6 +54,7 @@ export default function Community() {
           })}
         </ul>
       </nav>
+      <Hint id="community.privacy" />
       {conversationId ? <Chat key={conversationId} conversationId={conversationId} />
         : active === 'invites' ? <Invites />
           : active === 'contacts' ? <Contacts /> : <Discover />}

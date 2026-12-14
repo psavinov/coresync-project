@@ -7,7 +7,7 @@ import StaffLinks from './StaffLinks';
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import Alert from 'react-bootstrap/Alert';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import clone from 'lodash/clone';
 import { toApiDate, toDate } from '../util/dates';
 import DateField from './common/DateField';
@@ -29,6 +29,8 @@ import { SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
 import { useTheme } from '../theme/ThemeContext';
 import { osPrefersReducedMotion, setReduceMotion, storedReduceMotion } from '../util/motion';
 import AppButton from './common/Button';
+import Hint from '../hints/Hint';
+import { useHints } from '../hints/HintsProvider';
 
 // Only these fields are sent on save (FE-11); token, _id, source, dates are server-owned.
 // I-05.21: gender and age range are no longer collected; I-05.19: the free-text location became the city picker.
@@ -81,6 +83,32 @@ function ThemeMock({ theme }) {
   );
 }
 
+/** DS-20: contextual tips on / off (instant, so a switch) and "Show all tips again". */
+function TipsSetting() {
+  const { t } = useTranslation('settings');
+  const { off, setOff, reset, dismissedCount } = useHints();
+  const [resetDone, setResetDone] = useState(false);
+  return (
+    <div className="mt-4">
+      <Form.Check type="switch" id="settings-tips" label={t('appearance.tips')} checked={!off}
+        aria-describedby="tips-help" onChange={(event) => { setOff(!event.target.checked); setResetDone(false); }} />
+      <Form.Text id="tips-help" className="fw-light helper-text" muted>{t('appearance.tips_help')}</Form.Text>
+      <Hint id="settings.tips" when={dismissedCount >= 3} />
+      <div className="d-flex align-items-center gap-2 mt-2">
+        <Button size="sm" variant="ghost" onClick={() => { reset(); setResetDone(true); }}>{t('appearance.tips_reset')}</Button>
+        {resetDone && <span className="small text-muted" role="status">{t('appearance.tips_reset_done')}</span>}
+      </div>
+    </div>
+  );
+}
+
+/** Opening the privacy settings retires the community privacy tip (DS-20). */
+function RetirePrivacyTip() {
+  const { done } = useHints();
+  useEffect(() => { done('community.privacy'); }, [done]);
+  return null;
+}
+
 function AppearanceTab() {
   const { t } = useTranslation('settings');
   const { preference, setPreference, syncError } = useTheme();
@@ -116,6 +144,7 @@ function AppearanceTab() {
       <Form.Text id="reduce-motion-help" className="fw-light helper-text" muted>
         {osReduce ? t('appearance.reduce_motion_os') : t('appearance.reduce_motion_help')}
       </Form.Text>
+      <TipsSetting />
     </>
   );
 }
@@ -237,6 +266,7 @@ function Settings ({setOpenSettings, tab, onTabChange, sectionLinked = false}) {
 
                   </Tab.Pane>
                   <Tab.Pane eventKey="social" mountOnEnter>
+                    <RetirePrivacyTip />
                     <SocialPrivacySettings />
                     <div className="mt-4"><PrivacySettings /></div>
                     <div className="mt-4"><AiSettings /></div>

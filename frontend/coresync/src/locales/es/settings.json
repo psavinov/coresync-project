@@ -139,7 +139,11 @@
     "help": "«Sistema» sigue el modo claro u oscuro de tu dispositivo.",
     "reduce_motion": "Reducir el movimiento",
     "reduce_motion_help": "Desactiva las animaciones y el desplazamiento suave en este dispositivo.",
-    "reduce_motion_os": "Tu dispositivo ya pide menos movimiento, así que las animaciones siguen desactivadas."
+    "reduce_motion_os": "Tu dispositivo ya pide menos movimiento, así que las animaciones siguen desactivadas.",
+    "tips": "Mostrar consejos",
+    "tips_help": "Aparecen consejos breves la primera vez que una función es útil. Cada uno se muestra hasta que lo descartas.",
+    "tips_reset": "Volver a mostrar todos los consejos",
+    "tips_reset_done": "Todos los consejos volverán a mostrarse."
   },
   "city": {
     "label": "Ciudad",
