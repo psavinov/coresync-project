@@ -120,14 +120,15 @@ test('ADM-001/003/004/005 · Staff link, KPI dashboard, period, CSV', async ({ p
   test.info().annotations.push({ type: 'periods', description: (await period.getByRole('option').allInnerTexts()).join(', ') });
   const name30 = await m.getByRole('img').first().getAttribute('aria-label') || await m.getByRole('img').first().evaluate((e) => e.getAttribute('aria-label') || e.textContent);
   const covered = await page.evaluate(() => { const b = [...document.querySelectorAll('main button')].find((x) => x.textContent.includes('Download CSV')).getBoundingClientRect(); return document.getElementById('header').getBoundingClientRect().bottom > b.top; });
-  test.info().annotations.push({ type: 'header covers controls', description: String(covered) });
+  expect(covered, 'the fixed header covers the controls (B-080)').toBe(false);
+  await expect(page.locator('#header').getByRole('link', { name: 'Today' })).toBeVisible();   // app nav, not the landing's
   await period.selectOption({ label: 'Last 90 days' });
   await expect.poll(async () => m.getByRole('img').first().evaluate((e) => e.getAttribute('aria-label') || e.textContent)).not.toBe(name30);
   await m.getByText('Show the numbers').first().click();
   await expect(m).toContainText('(so far)');
   const seen = [];
   page.on('response', (r) => { if (/metrics/.test(r.url())) seen.push(`${r.status()} ${r.url().replace(/.*v1/, '')}`); });
-  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 15_000 }).catch(async (e) => { throw new Error(`no download; responses: ${seen.join(' | ')}; messages: ${await page.getByRole('region', { name: 'Messages' }).innerText()}`); }), (async () => { await m.getByRole('button', { name: 'Download CSV' }).focus(); await page.keyboard.press('Enter'); })()]);  // the fixed header covers the button (bug)
+  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 15_000 }).catch(async (e) => { throw new Error(`no download; responses: ${seen.join(' | ')}; messages: ${await page.getByRole('region', { name: 'Messages' }).innerText()}`); }), m.getByRole('button', { name: 'Download CSV' }).click()]);
   const csv = Buffer.concat(await (await dl.createReadStream()).toArray()).toString();
   const lines = csv.trim().split('\n');
   expect(lines[0]).toMatch(/date/i);

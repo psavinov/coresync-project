@@ -17,7 +17,9 @@ const LINE = [{ stroke: 'var(--cs-chart-1)' }, { stroke: 'var(--cs-chart-2)', st
 const swatch = (i) => ({ display: 'inline-block', width: '1.25rem', borderTop: `2px ${['solid', 'dashed', 'dotted'][i]} var(--cs-chart-${i + 1})` });
 const GRID = { stroke: 'var(--cs-border)' };
 const AXIS = { fill: 'var(--cs-text-muted)', fontSize: 12 };
-const PAGE = 'container-lg d-grid gap-3 py-3';
+const PAGE = 'container-lg d-grid gap-3 pb-3';
+// B-080: clear of the fixed 90 px header (Header.module.css), like the Help and Accessibility pages.
+const PAGE_STYLE = { paddingTop: 'calc(90px + var(--cs-space-3))' };
 const CARD = 'border rounded-3 p-3';
 
 /** The §14.1 KPIs as charts: [id, series keys, percent?]. Column meanings: backend analytics/dashboard.py. */
@@ -144,10 +146,10 @@ export default function AdminKpis() {
     (error) => setProblem(error.message));
 
   if (isAdmin === false) {
-    return <div className={PAGE}><h1 className="h2">{t('admin_kpis.title')}</h1><p role="alert">{t('admin_kpis.forbidden')}</p></div>;
+    return <div className={PAGE} style={PAGE_STYLE}><h1 className="h2">{t('admin_kpis.title')}</h1><p role="alert">{t('admin_kpis.forbidden')}</p></div>;
   }
   return (
-    <div className={PAGE}>
+    <div className={PAGE} style={PAGE_STYLE}>
       <div className="d-flex flex-wrap align-items-end gap-2">
         <h1 className="h2 me-auto mb-0">{t('admin_kpis.title')}</h1>
         <label className="form-label mb-0" htmlFor="kpi-range">{t('admin_kpis.range')}

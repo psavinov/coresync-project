@@ -37,15 +37,18 @@ const NotFound = lazy(() => import('./routes/NotFound'));
 // Dev-only review page for icons (I-09.11): http://localhost:3000/#icons
 const IconPreview = import.meta.env.DEV ? lazy(() => import('./icons/IconPreview')) : null;
 
+// Signed-in app pages: the header shows the app nav there (B-080: admin pages too).
+const IN_APP = /^\/(app|settings|admin)(\/|$)/;
+
 /** Everything inside the router: the URL decides between the landing page and the app (plans/04 §4.2). */
 export function AppShell() {
   const location = useLocation();
   const { t } = useTranslation('common');   // re-renders on a language change, so titles follow it
   const navigate = useNavigate();
-  const openCanvas = /^\/(app|settings)(\/|$)/.test(location.pathname);
+  const openCanvas = IN_APP.test(location.pathname);
   // Components written before the router still call setOpenCanvas(true|false); it now navigates.
   const setOpenCanvas = useCallback((open) => {
-    const inApp = /^\/(app|settings)(\/|$)/.test(window.location.pathname);
+    const inApp = IN_APP.test(window.location.pathname);
     if (open && !inApp) navigate('/app');
     if (!open && inApp) navigate('/');
   }, [navigate]);
