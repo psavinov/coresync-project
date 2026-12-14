@@ -18,6 +18,9 @@ import { useEntitlement } from '../context/useEntitlement';
 import { VALUE_PALETTE } from '../styles/palette';
 import AppButton from '../components/common/Button';
 
+// DI-005: a new value or goal starts in the middle of the 1–5 scale (as onboarding does), not at "matters a little".
+const DEFAULT_WEIGHT = 3;
+
 function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelectedValue, updateValue}) {
   const { profile } = useAuth();
 
@@ -29,7 +32,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
   const [color, setColor] = useState(selectedValue?.color || VALUE_PALETTE[0].hex);
   const [colorChosen, setColorChosen] = useState(!!selectedValue);
   const chooseColor = (next) => { setColorChosen(true); setColor(next); };
-  const [weight, setWeight] = useState(selectedValue?.weight || 1);
+  const [weight, setWeight] = useState(selectedValue?.weight || DEFAULT_WEIGHT);
   const [errorMessage, setErrorMessage] = useState("");
   const [serverErrors, setServerErrors] = useState({});
   const [planError, setPlanError] = useState(null);

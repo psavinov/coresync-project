@@ -41,6 +41,7 @@ describe('GoalEditor', () => {
     userEvent.type(screen.getByPlaceholderText('Describe your goal…'), 'Child');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(props.addGoal.mock.calls[0][1].parent_goal_id).toBe('g1');
+    expect(props.addGoal.mock.calls[0][1].weight).toBe(3);   // DI-005: untouched slider = middle of the scale
   });
 
   test('deadline switch adds a deadline (defaults to tomorrow)', () => {

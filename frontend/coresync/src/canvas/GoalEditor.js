@@ -22,11 +22,14 @@ import { activeLanguage } from '../i18n';
 import { sendSuggestionEvents } from '../util/api/suggestions.api';
 import AppButton from '../components/common/Button';
 
+// DI-005: a new value or goal starts in the middle of the 1–5 scale (as onboarding does), not at "matters a little".
+const DEFAULT_WEIGHT = 3;
+
 function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSelectedGoal, updateGoal, parentGoalId, initialSection = 'details'}) {
   const { profile } = useAuth();
 
   const [loading, setLoading] = useState(false);
-  const [weight, setWeight] = useState(selectedGoal?.weight || 1);
+  const [weight, setWeight] = useState(selectedGoal?.weight || DEFAULT_WEIGHT);
   const [errorMessage, setErrorMessage] = useState("");
   const [serverErrors, setServerErrors] = useState({});
   // Field-level problems go next to the inputs; anything else goes to the alert at the top.

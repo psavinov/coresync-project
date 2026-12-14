@@ -52,7 +52,7 @@ describe('ValueEditor', () => {
     userEvent.click(await screen.findByRole('button', { name: 'Health' }));
     expect(screen.getByRole('button', { name: 'Health' })).toHaveAttribute('aria-pressed', 'true');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
-    expect(props.addValue).toHaveBeenCalledWith('u1', expect.objectContaining({ title: 'Health', custom: false, weight: 1, color: '#E5533D', template_key: 'health' }), 'jwt-token', expect.any(Function), expect.any(Function));
+    expect(props.addValue).toHaveBeenCalledWith('u1', expect.objectContaining({ title: 'Health', custom: false, weight: 3, color: '#E5533D', template_key: 'health' }), 'jwt-token', expect.any(Function), expect.any(Function));
     expect(props.setSelectedValue).toHaveBeenCalledWith(expect.objectContaining({ _id: 'new' }));
     expect(props.setOpen).toHaveBeenCalledWith(false);
   });
