@@ -17,15 +17,16 @@ $border-color: #DCE1E8;  // --cs-border
 $input-border-color: #6B7587;     // --cs-border-strong (>= 3:1 for form controls, WCAG 1.4.11)
 $border-radius: 0.5rem;
 $enable-shadows: false;
+$enable-rfs: false;        // DS-07: fixed rem type scale (base.css), no viewport-scaled headings
 $enable-negative-margins: false;
 $enable-cssgrid: false;
 $grid-row-columns: 2;     // DS-03: only row-cols-2 is used (default 6)
 $font-family-sans-serif: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $font-size-base: 1rem;
 $line-height-base: 1.5;
-$headings-line-height: 1.2;
-$headings-font-weight: 600;
-$h1-font-size: 2.25rem;
+$headings-line-height: 1.25;
+$headings-font-weight: 650;
+$h1-font-size: 2.375rem;
 $h2-font-size: 1.875rem;
 $h3-font-size: 1.5rem;
 $h4-font-size: 1.25rem;

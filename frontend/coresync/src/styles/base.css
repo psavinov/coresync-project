@@ -34,10 +34,27 @@ p {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--cs-font-sans);
-  font-weight: 400;
+  font-weight: var(--cs-heading-weight);
   line-height: var(--cs-leading-heading);
   margin: 0 0 20px 0;
   padding: 0;
+}
+
+/* Type scale v2 (DS-07): fixed rem steps instead of Bootstrap's viewport-scaled (RFS) sizes; large headings tighter. */
+h1, .h1 { font-size: var(--cs-h1); letter-spacing: var(--cs-heading-tracking); }
+h2, .h2 { font-size: var(--cs-h2); letter-spacing: var(--cs-heading-tracking); }
+h3, .h3 { font-size: var(--cs-h3); letter-spacing: var(--cs-heading-tracking); }
+h4, .h4 { font-size: var(--cs-text-lg); }
+h5, .h5 { font-size: var(--cs-text-md); }
+h6, .h6 { font-size: var(--cs-text-base); }
+
+/* Overline: the only all-caps style, for tiny section labels (sidebar headings). */
+.cs-overline {
+  font-size: var(--cs-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cs-text-muted);
 }
 
 code {
@@ -83,7 +100,8 @@ section {
 /* Scores, counts and dates line up in columns. */
 .tabular-nums,
 .progress-bar,
-.badge {
+.badge,
+table {
   font-variant-numeric: tabular-nums;
 }
 

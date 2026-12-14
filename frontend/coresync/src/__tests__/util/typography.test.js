@@ -34,15 +34,33 @@ describe('typography (I-09.09)', () => {
     expect(read('src/styles/bootstrap.scss')).toMatch(/\$font-family-sans-serif:\s*"Inter Variable"/);
   });
 
-  test('type scale: 1.25 ratio steps, 1.5 body / 1.2 heading line height', () => {
+  test('type scale v2 (DS-07): rem steps, 1.5 body / 1.25 heading line height, 650 headings', () => {
     const tokens = read('src/styles/tokens.css');
     const rem = (name) => parseFloat(tokens.match(new RegExp(`--cs-text-${name}:\\s*([\\d.]+)rem`))[1]);
-    expect(['sm', 'base', 'md', 'lg', 'xl', '2xl', '3xl'].map(rem)).toEqual([0.875, 1, 1.125, 1.25, 1.5, 1.875, 2.25]);
+    expect(['xs', 'sm', 'base', 'md', 'lg', 'xl', '2xl', '3xl', 'display'].map(rem))
+      .toEqual([0.8125, 0.875, 1, 1.125, 1.25, 1.5, 1.875, 2.375, 3]);
     expect(tokens).toMatch(/--cs-leading-body:\s*1\.5/);
-    expect(tokens).toMatch(/--cs-leading-heading:\s*1\.2/);
+    expect(tokens).toMatch(/--cs-leading-heading:\s*1\.25/);
+    expect(tokens).toMatch(/--cs-heading-weight:\s*650/);
     const scss = read('src/styles/bootstrap.scss');
-    expect(scss).toMatch(/\$h1-font-size:\s*2\.25rem/);
+    expect(scss).toMatch(/\$h1-font-size:\s*2\.375rem/);
     expect(scss).toMatch(/\$h6-font-size:\s*1rem/);
+    expect(scss).toMatch(/\$enable-rfs:\s*false/);
+  });
+
+  test('below 640 px the top of the scale steps down; body text never does', () => {
+    const tokens = read('src/styles/tokens.css');
+    const small = tokens.match(/@media \(max-width: 639\.98px\)\s*{\s*:root\s*{([^}]*)}/)[1];
+    expect(small).toMatch(/--cs-h1:\s*1\.875rem/);
+    expect(small).toMatch(/--cs-h2:\s*1\.5rem/);
+    expect(small).toMatch(/--cs-display:\s*2\.25rem/);
+    expect(small).not.toMatch(/--cs-text-(base|sm)/);
+    expect(read('src/styles/base.css')).toMatch(/h1, \.h1 {\s*font-size: var\(--cs-h1\)/);
+  });
+
+  test('sentence case everywhere: all-caps only for the overline style (DS-02 D5)', () => {
+    const offenders = APP_CSS.filter((file) => /text-transform:\s*uppercase/.test(read(file).replace(/\.cs-overline\s*{[^}]*}|\.sidebar-heading\s*{[^}]*}/g, '')));
+    expect(offenders).toEqual([]);
   });
 
   test('scores use tabular numbers', () => {

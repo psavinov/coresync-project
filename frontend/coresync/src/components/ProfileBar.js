@@ -26,16 +26,16 @@ function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings, onFeedba
   const { unseen } = useWhatsNew();   // I-14.15: a dot until the new release notes are opened
 
   return (
-    <Dropdown className="mobile-personal-menu personal-menu text-uppercase" align="end">
+    <Dropdown className="mobile-personal-menu personal-menu" align="end">
       <Dropdown.Toggle variant="" id="dropdown-basic" className={`ms-lg-4 ${styles.profileBar} border-0`}>
         <Avatar seed={profile._id} color={profile.avatar_color} imageUrl={profile.avatar_url} size={24} className="align-middle" />
         <div className="d-inline ms-1">{profile.name}</div>
         {unseen && <span className={styles.newDot} role="img" aria-label={t('common:whats_new.badge')} />}
       </Dropdown.Toggle>
       <Dropdown.Menu className="p-2" popperConfig={POPPER_CONFIG}>
-        <Dropdown.Item className={`text-uppercase ${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => setOpenCanvas(true), true)}><span><Icon name="sparkles" className="me-2" />{t('profile_menu.my_coresync')}</span></Dropdown.Item>
-        <Dropdown.Item {...(inRouter ? { as: Link, to: WHATS_NEW_PATH } : { href: WHATS_NEW_PATH })} className={`text-uppercase ${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => {}, true)}><span><Icon name="sparkles" className="me-2" />{t('common:whats_new.menu')}{unseen && <span className={`${styles.newDot} ms-2`} aria-hidden="true" />}</span></Dropdown.Item>
-        <Dropdown.Item className={`text-uppercase ${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => setOpenSettings(true))}><span><Icon name="settings" className="me-2" />{t('profile_menu.settings')}</span></Dropdown.Item>
+        <Dropdown.Item className={`${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => setOpenCanvas(true), true)}><span><Icon name="sparkles" className="me-2" />{t('profile_menu.my_coresync')}</span></Dropdown.Item>
+        <Dropdown.Item {...(inRouter ? { as: Link, to: WHATS_NEW_PATH } : { href: WHATS_NEW_PATH })} className={`${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => {}, true)}><span><Icon name="sparkles" className="me-2" />{t('common:whats_new.menu')}{unseen && <span className={`${styles.newDot} ms-2`} aria-hidden="true" />}</span></Dropdown.Item>
+        <Dropdown.Item className={`${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => setOpenSettings(true))}><span><Icon name="settings" className="me-2" />{t('profile_menu.settings')}</span></Dropdown.Item>
         <Dropdown.Divider />
         <Dropdown.Header>{t('common:support.menu')}</Dropdown.Header>
         <Dropdown.Item {...(inRouter ? { as: Link, to: helpPath() } : { href: helpPath() })} className={`${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => {}, true)}><span><Icon name="help" className="me-2" />{t('common:support.help_center')}</span></Dropdown.Item>
@@ -43,8 +43,8 @@ function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings, onFeedba
           <Dropdown.Item key={type} className={`${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => onFeedback(type), true)}><span><Icon name={icon} className="me-2" />{t(`common:support.menu_item.${type}`)}</span></Dropdown.Item>
         ))}
         <Dropdown.Divider />
-        <Dropdown.Item className={`text-uppercase ${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => logout(() => setOpenCanvas(false)), true)}><span><Icon name="logout" className="me-2" />{t('profile_menu.log_out')}</span></Dropdown.Item>
-        <Dropdown.Item className={`text-uppercase ${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => logout(() => setOpenCanvas(false), { everywhere: true }), true)}><span><Icon name="devices" className="me-2" />{t('profile_menu.log_out_everywhere')}</span></Dropdown.Item>
+        <Dropdown.Item className={`${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => logout(() => setOpenCanvas(false)), true)}><span><Icon name="logout" className="me-2" />{t('profile_menu.log_out')}</span></Dropdown.Item>
+        <Dropdown.Item className={`${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => logout(() => setOpenCanvas(false), { everywhere: true }), true)}><span><Icon name="devices" className="me-2" />{t('profile_menu.log_out_everywhere')}</span></Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
   );

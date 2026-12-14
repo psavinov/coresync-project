@@ -91,16 +91,25 @@
   /* Typography: Inter Variable self-hosted (fonts.css) with Cyrillic; system fonts as fallback */
   --cs-font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --cs-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  /* Scale: 16px base, ratio 1.25 (rem) */
-  --cs-text-sm: 0.875rem;
-  --cs-text-base: 1rem;
-  --cs-text-md: 1.125rem;
-  --cs-text-lg: 1.25rem;
-  --cs-text-xl: 1.5rem;
-  --cs-text-2xl: 1.875rem;
-  --cs-text-3xl: 2.25rem;
+  /* Type scale v2 (DS-07, Design-System.md §3): rem, so the user's font size and 200 % zoom apply */
+  --cs-text-xs: 0.8125rem;          /* caption */
+  --cs-text-sm: 0.875rem;           /* small */
+  --cs-text-base: 1rem;             /* body; never smaller for body text and inputs */
+  --cs-text-md: 1.125rem;           /* lead, h5 */
+  --cs-text-lg: 1.25rem;            /* h4 */
+  --cs-text-xl: 1.5rem;             /* h3 */
+  --cs-text-2xl: 1.875rem;          /* h2 */
+  --cs-text-3xl: 2.375rem;          /* h1 */
+  --cs-text-display: 3rem;          /* landing hero only */
+  --cs-h1: var(--cs-text-3xl);      /* responsive heading sizes: step down below 640 px (media query below) */
+  --cs-h2: var(--cs-text-2xl);
+  --cs-h3: var(--cs-text-xl);
+  --cs-display: var(--cs-text-display);
   --cs-leading-body: 1.5;
-  --cs-leading-heading: 1.2;
+  --cs-leading-heading: 1.25;
+  --cs-leading-display: 1.1;
+  --cs-heading-weight: 650;         /* Inter Variable: between semibold and bold */
+  --cs-heading-tracking: -0.015em;  /* only for headings >= 24 px */
 
   /* Spacing (4px grid) */
   --cs-space-1: 0.25rem;
@@ -129,6 +138,15 @@
   --bs-link-color-rgb: 21, 101, 192;
   --bs-link-hover-color: var(--cs-primary-hover);
   --bs-link-hover-color-rgb: 13, 79, 158;
+}
+
+/* Small screens: the top of the scale steps down (DS-07); body and small text stay. */
+@media (max-width: 639.98px) {
+  :root {
+    --cs-h1: 1.875rem;
+    --cs-h2: 1.5rem;
+    --cs-display: 2.25rem;
+  }
 }
 
 @media screen {

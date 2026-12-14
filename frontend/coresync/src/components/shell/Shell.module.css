@@ -67,10 +67,10 @@
 
 .sidebar-heading {
   margin: var(--cs-space-2) var(--cs-space-2) var(--cs-space-1);
-  font-size: var(--cs-text-sm);
+  font-size: var(--cs-text-xs);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: uppercase;      /* overline: the one all-caps style (DS-07) */
+  letter-spacing: 0.06em;
   color: var(--cs-text-muted);
 }
 

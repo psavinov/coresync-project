@@ -52,7 +52,7 @@
   font-size: 48px;
   font-weight: 700;
   line-height: 56px;
-  text-transform: uppercase;
+  letter-spacing: var(--cs-heading-tracking);
   color: var(--cs-white);
 }
 
@@ -78,10 +78,8 @@
 }
 
 .main .btn-get-started {
-  text-transform: uppercase;
-  font-weight: 500;
-  font-size: 12px;
-  letter-spacing: 1px;
+  font-weight: 600;
+  font-size: 14px;
   display: inline-block;
   padding: 5px 10px;
   border-radius: 50px;
@@ -99,9 +97,9 @@
 .section-header .section-title {
   font-size: 32px;
   color: var(--cs-text);
-  text-transform: uppercase;
   text-align: center;
   font-weight: 700;
+  letter-spacing: var(--cs-heading-tracking);
   margin-bottom: 5px;
 }
 

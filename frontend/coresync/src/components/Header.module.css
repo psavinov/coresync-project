@@ -60,9 +60,8 @@
   padding: 0 4px;
   white-space: nowrap;
   transition: 0.3s;
-  letter-spacing: 0.4px;
+  font-weight: 500;
   position: relative;
-  text-transform: uppercase;
 }
 
 .nav :global(.lnk) :global(.cs-icon),
@@ -185,10 +184,8 @@
 }
 
 .btn-top {
-  text-transform: uppercase;
-  font-weight: 500;
-  font-size: 12px;
-  letter-spacing: 1px;
+  font-weight: 600;
+  font-size: 14px;
   display: inline-block;
   padding: 5px 10px;
   border-radius: 50px;
