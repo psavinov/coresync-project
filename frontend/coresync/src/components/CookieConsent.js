@@ -39,6 +39,26 @@ export default function CookieConsent() {
     return () => window.removeEventListener(OPEN_SETTINGS_EVENT, show);
   }, []);
 
+  const showBanner = !(consent && !open) && !asDialog;
+  // DI-007: while the non-modal notice is up, publish its footprint so pages pad their bottom by it (base.css, canvas)
+  // and the floating "+" sits above it; nothing on the page stays unreachable underneath.
+  useEffect(() => {
+    const root = document.documentElement;
+    const el = regionRef.current;
+    if (!showBanner || !el) { root.style.removeProperty('--cs-cookie-space'); return undefined; }
+    // The notice's height plus its gap below and above (2 × --cs-space-3); the tab bar is reserved separately.
+    const update = () => root.style.setProperty('--cs-cookie-space', `${Math.ceil(el.offsetHeight) + 24}px`);
+    update();
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : null;
+    observer?.observe(el);
+    window.addEventListener('resize', update);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', update);
+      root.style.removeProperty('--cs-cookie-space');
+    };
+  }, [showBanner, customize]);
+
   if (consent && !open) return null;
 
   const choose = (choice) => {

@@ -19,6 +19,8 @@ body {
   line-height: var(--cs-leading-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* DI-007: room under the page for the cookie notice while it's up (CookieConsent sets the variable). */
+  padding-bottom: var(--cs-cookie-space, 0px);
 }
 
 /* Element defaults (the only place element margins/fonts are set; plans/09 §9.6). */

@@ -28,6 +28,7 @@
 .canvas-container {
   border-top: 1px solid var(--cs-border);
   padding: 2vh;
+  padding-bottom: calc(2vh + var(--cs-cookie-space, 0px));   /* DI-007: the last button scrolls clear of the cookie notice */
 }
 
 /* Value catalogue grid (I-03.11). */

@@ -258,7 +258,7 @@
 .fab {
   position: fixed;
   right: var(--cs-space-4);
-  bottom: calc(var(--cs-shell-bottom) + var(--cs-space-4));
+  bottom: calc(var(--cs-shell-bottom) + var(--cs-space-4) + var(--cs-cookie-space, 0px));   /* DI-007 */
   z-index: 996;
   display: inline-flex;
   align-items: center;
