@@ -16,6 +16,7 @@ import { clickable } from '../util/a11y';
 import Icon from './common/Icon';
 import LoadingOverlay from './common/LoadingOverlay';
 import DismissibleError from './common/DismissibleError';
+import { ErrorSummary, FieldError, useFieldErrors } from './common/FormErrors';
 import { useTheme } from '../theme/ThemeContext';
 import { activeLanguage } from '../i18n';
 
@@ -64,39 +65,25 @@ function Signup ({ setOpenSignup, signup }) {
   const [errorMessage, setErrorMessage] = useState('');
 
 
+  // B-061: every problem is shown next to its field (aria-invalid) and listed in a summary that links to it.
+  const problems = [];
+  if (!google) {
+    if (!name.trim()) problems.push({ field: 'name', message: t('validation.name_required') });
+    if (!EMAIL_PATTERN.test(email.trim())) problems.push({ field: 'email', message: t('validation.email_invalid') });
+    if (password.length < MIN_PASSWORD_LENGTH) problems.push({ field: 'password', message: t('validation.password_min', { min: MIN_PASSWORD_LENGTH }) });
+    else if (password !== confirmPassword) problems.push({ field: 'confirmPassword', message: t('validation.password_mismatch') });
+  }
+  // I-13.11: 16+ only (the server checks too).
+  if (!toDate(dateOfBirth)) problems.push({ field: 'dob', message: t('validation.dob_required') });
+  else if (differenceInYears(new Date(), toDate(dateOfBirth)) < MIN_AGE) problems.push({ field: 'dob', message: t('validation.age_restricted', { age: MIN_AGE }) });
+  if (!agreeWithTerms) problems.push({ field: 'terms-switch', message: t('validation.terms_required') });
+  const validation = useFieldErrors(problems);
+  const invalidClass = (field) => (validation.invalid(field) ? ' is-invalid' : '');
+
   const handleSignup = () => {
-    if (!google && !name.trim()) {
-      setErrorMessage(t('validation.name_required'));
-      return;
-    }
-
-    if (!google && !EMAIL_PATTERN.test(email.trim())) {
-      setErrorMessage(t('validation.email_invalid'));
-      return;
-    }
-
-    if (!google && password.length < MIN_PASSWORD_LENGTH) {
-      setErrorMessage(t('validation.password_min', { min: MIN_PASSWORD_LENGTH }));
-      return;
-    }
-
-    if (!google && password !== confirmPassword) {
-      setErrorMessage(t('validation.password_mismatch'));
-      return;
-    }
-
-    // I-13.11: 16+ only (the server checks too).
-    if (!toDate(dateOfBirth)) {
-      setErrorMessage(t('validation.dob_required'));
-      return;
-    }
-    if (differenceInYears(new Date(), toDate(dateOfBirth)) < MIN_AGE) {
-      setErrorMessage(t('validation.age_restricted', { age: MIN_AGE }));
-      return;
-    }
-
-    if (!agreeWithTerms) {
-      setErrorMessage(t('validation.terms_required'));
+    if (!validation.validate()) {
+      setErrorMessage('');
+      setQueued(false);
       return;
     }
 
@@ -149,6 +136,7 @@ function Signup ({ setOpenSignup, signup }) {
             <div className="text-center my-1 py-2">
               <span>{t('signup.have_account')}</span> <span className="btn-link" {...clickable(() => setOpenSignup(false, true))}>{t('signup.log_in_link')}</span>
             </div>
+            <ErrorSummary problems={validation.summary} />
             {errorMessage && <DismissibleError message={errorMessage} onClose={() => setErrorMessage('')} />}
             {queued && !errorMessage && <p className="small text-muted text-center" role="status">{t('validation.bot_check_pending')}</p>}
             {google ? (
@@ -178,21 +166,27 @@ function Signup ({ setOpenSignup, signup }) {
                 )}
                 {googleClientId() && <p className="text-center text-muted small my-2">{t('signup.or_email')}</p>}
                 <label htmlFor="name" className="form-label">{t('signup.name')}</label>
-                <input id="name" type="text" className="form-control my-2 login-control" placeholder={t('signup.name')} value={name} onChange={(event) => setName(event.target.value)} data-autofocus />
+                <input id="name" type="text" className={`form-control my-2 login-control${invalidClass('name')}`} placeholder={t('signup.name')} value={name} onChange={(event) => setName(event.target.value)} data-autofocus {...validation.fieldProps('name')} />
+                <FieldError id={validation.errorId('name')}>{validation.messageFor('name')}</FieldError>
                 <label htmlFor="email" className="form-label">{t('signup.email')}</label>
-                <input id="email" type="email" className="form-control my-2 login-control" placeholder={t('signup.email')} value={email} onChange={(event) => setEmail(event.target.value)} />
+                <input id="email" type="email" className={`form-control my-2 login-control${invalidClass('email')}`} placeholder={t('signup.email')} value={email} onChange={(event) => setEmail(event.target.value)} {...validation.fieldProps('email')} />
+                <FieldError id={validation.errorId('email')}>{validation.messageFor('email')}</FieldError>
                 <label htmlFor="password" className="form-label">{t('signup.password')}</label>
-                <input id="password" type="password" autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} className="form-control my-2 login-control" placeholder={t('signup.password')} aria-describedby="password-strength" value={password} onChange={(event) => setPassword(event.target.value)} />
+                <input id="password" type="password" autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} className={`form-control my-2 login-control${invalidClass('password')}`} placeholder={t('signup.password')} value={password} onChange={(event) => setPassword(event.target.value)} {...validation.fieldProps('password', 'password-strength')} />
+                <FieldError id={validation.errorId('password')}>{validation.messageFor('password')}</FieldError>
                 <PasswordStrengthMeter password={password} userInputs={[name, email]} />
                 <label htmlFor="confirmPassword" className="form-label">{t('signup.password_confirm')}</label>
-                <input id="confirmPassword" type="password" autoComplete="new-password" className="form-control my-2 login-control" placeholder={t('signup.password_confirm')} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} />
+                <input id="confirmPassword" type="password" autoComplete="new-password" className={`form-control my-2 login-control${invalidClass('confirmPassword')}`} placeholder={t('signup.password_confirm')} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} {...validation.fieldProps('confirmPassword')} />
+                <FieldError id={validation.errorId('confirmPassword')}>{validation.messageFor('confirmPassword')}</FieldError>
               </>
             )}
             <label htmlFor="dob" className="form-label">{t('signup.dob')}</label>
             {/* Native date field (I-13.11): keyboard-, screen-reader- and phone-friendly; autofill knows "bday". */}
-            <input id="dob" type="date" autoComplete="bday" required className="form-control mb-2"
+            <input id="dob" type="date" autoComplete="bday" required className={`form-control mb-2${invalidClass('dob')}`}
               max={formatIsoDay(new Date())} value={dateOfBirth ? formatIsoDay(dateOfBirth) : ''}
-              onChange={(event) => setDateOfBirth(event.target.value ? toApiDate(toDate(event.target.value)) || '' : '')} />
+              onChange={(event) => setDateOfBirth(event.target.value ? toApiDate(toDate(event.target.value)) || '' : '')}
+              {...validation.fieldProps('dob')} />
+            <FieldError id={validation.errorId('dob')}>{validation.messageFor('dob')}</FieldError>
 
             <Form.Check // prettier-ignore
               type="switch"
@@ -209,9 +203,11 @@ function Signup ({ setOpenSignup, signup }) {
               className="mt-3"
               checked={agreeWithTerms}
               label={t('signup.terms')}
-              aria-describedby="terms-documents"
+              isInvalid={validation.invalid('terms-switch')}
               onChange={(event) => setAgreeWithTerms(event.target.checked)}
+              {...validation.fieldProps('terms-switch', 'terms-documents')}
             />
+            <FieldError id={validation.errorId('terms-switch')}>{validation.messageFor('terms-switch')}</FieldError>
             {/* SF-039: the documents being agreed to, opened next to the form so nothing typed is lost */}
             <ul id="terms-documents" className="list-inline small ms-5 mb-0">
               <li className="list-inline-item"><a href={legalPath('terms')} target="_blank" rel="noreferrer">{t('reconsent.terms')}</a></li>

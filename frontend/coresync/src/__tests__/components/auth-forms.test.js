@@ -136,11 +136,21 @@ describe('Signup', () => {
     userEvent.click(screen.getByText('I am not a robot'));
   };
 
+  // B-061: a problem is shown under its field (aria-invalid, described by the message) and linked from the summary.
+  const expectFieldError = (label, message) => {
+    const field = screen.getByLabelText(label);
+    expect(field).toHaveAttribute('aria-invalid', 'true');
+    expect(field.getAttribute('aria-describedby')).toContain(`${field.id}-error`);
+    expect(document.getElementById(`${field.id}-error`)).toHaveTextContent(message);
+    expect(screen.getByRole('link', { name: message })).toHaveAttribute('href', `#${field.id}`);
+  };
+  const TERMS = 'I agree to the Terms and Conditions and the Privacy Policy';
+
   test('rejects mismatching passwords', () => {
     const { signup } = renderSignup();
     fill({ confirm: 'other' });
     userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
-    expect(screen.getByText("The passwords don't match.")).toBeInTheDocument();
+    expectFieldError('Confirm password', "The passwords don't match.");
     expect(signup).not.toHaveBeenCalled();
   });
 
@@ -148,7 +158,7 @@ describe('Signup', () => {
     const { signup } = renderSignup();
     fill({ terms: false });
     userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
-    expect(screen.getByText('Please agree to the Terms and Conditions.')).toBeInTheDocument();
+    expectFieldError(TERMS, 'Please agree to the Terms and Conditions.');
     expect(signup).not.toHaveBeenCalled();
   });
 
@@ -190,7 +200,7 @@ describe('Signup', () => {
     fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '1990-06-15' } });
     userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
     expect(signup).not.toHaveBeenCalled();            // terms and bot check are still required
-    expect(screen.getByText('Please agree to the Terms and Conditions.')).toBeInTheDocument();
+    expectFieldError(TERMS, 'Please agree to the Terms and Conditions.');
     userEvent.click(screen.getByLabelText('I agree to the Terms and Conditions and the Privacy Policy'));
     userEvent.click(screen.getByText('I am not a robot'));
     userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
@@ -221,7 +231,7 @@ describe('Signup', () => {
     const { signup } = renderSignup();
     fill({ dob: null });
     userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
-    expect(screen.getByText('Please enter your date of birth.')).toBeInTheDocument();
+    expectFieldError('Date of birth', 'Please enter your date of birth.');
     expect(signup).not.toHaveBeenCalled();
     const sixteenTomorrow = new Date();
     sixteenTomorrow.setFullYear(sixteenTomorrow.getFullYear() - 16);
@@ -229,7 +239,7 @@ describe('Signup', () => {
     const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: iso(sixteenTomorrow) } });
     userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
-    expect(screen.getByText(/CoreSync is for people aged 16 and over/)).toBeInTheDocument();
+    expect(document.getElementById('dob-error')).toHaveTextContent(/CoreSync is for people aged 16 and over/);
     expect(signup).not.toHaveBeenCalled();
     fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '1990-06-15' } });
     userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
@@ -244,10 +254,10 @@ describe('Signup', () => {
   });
 
   test.each([
-    [{ email: 'not-an-email' }, 'Enter a valid email address.'],
-    [{ password: 'short', confirm: 'short' }, 'Use at least 8 characters.'],
-    [{ name: '' }, 'Enter your name.'],
-  ])('client-side validation %#', (override, message) => {
+    [{ email: 'not-an-email' }, 'Enter a valid email address.', 'Email'],
+    [{ password: 'short', confirm: 'short' }, 'Use at least 8 characters.', 'Password'],
+    [{ name: '' }, 'Enter your name.', 'Name'],
+  ])('client-side validation %#', (override, message, label) => {
     const { signup } = renderSignup();
     const values = { name: 'Ada', email: 'ada@example.com', password: 'pw123456', confirm: 'pw123456', ...override };
     if (values.name) userEvent.type(screen.getByLabelText('Name'), values.name);
@@ -257,8 +267,24 @@ describe('Signup', () => {
     userEvent.click(screen.getByLabelText('I agree to the Terms and Conditions and the Privacy Policy'));
     userEvent.click(screen.getByText('I am not a robot'));
     userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
-    expect(screen.getByText(message)).toBeInTheDocument();
+    expectFieldError(label, message);
     expect(signup).not.toHaveBeenCalled();
+  });
+
+  test('[B-061] all problems are listed at once, each next to its field; fixing one clears it', () => {
+    const { signup } = renderSignup();
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
+    expect(signup).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent('Please fix these 5 problems:');
+    expectFieldError('Name', 'Enter your name.');
+    expectFieldError('Email', 'Enter a valid email address.');
+    expectFieldError('Password', 'Use at least 8 characters.');
+    expectFieldError('Date of birth', 'Please enter your date of birth.');
+    expectFieldError(TERMS, 'Please agree to the Terms and Conditions.');
+    expect(screen.getByLabelText('Name')).toHaveFocus();
+    userEvent.type(screen.getByLabelText('Name'), 'Ada');
+    expect(screen.getByLabelText('Name')).not.toHaveAttribute('aria-invalid');
+    expect(screen.queryByRole('link', { name: 'Enter your name.' })).toBeNull();
   });
 
   test('[FE-10/I-13.08] Signup cannot be submitted before the bot check passes', () => {
