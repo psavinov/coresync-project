@@ -177,9 +177,12 @@ test('TOD-012 · Swipe on phone', async ({ browser }) => {
   const u = await persona({ data: true });
   await openApp(page, u);
   await page.setViewportSize({ width: 390, height: 844 });
-  const item = main(page).getByRole('listitem', { name: 'Swipe right for Done, left for Skip' }).first();
+  // B-066: the hint is shown once as text on touch screens; items are no longer named by it.
+  const item = main(page).getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Mark .* done$/ }) }).first();
   await expect(item).toBeVisible();
-  await expect(main(page).getByText('Swipe right for Done, left for Skip').first()).toBeVisible();
+  await expect(main(page).getByText('Swipe right for Done, left for Skip')).toHaveCount(1);
+  await expect(main(page).getByText('Swipe right for Done, left for Skip')).toBeVisible();
+  await expect(main(page).getByRole('listitem', { name: 'Swipe right for Done, left for Skip' })).toHaveCount(0);
   const b = await item.boundingBox();
   const swipe = async (dx) => {
     const cdp = await ctx.newCDPSession(page);

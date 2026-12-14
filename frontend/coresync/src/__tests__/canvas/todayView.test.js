@@ -79,6 +79,26 @@ describe('TodayView (I-04.15)', () => {
     expect(JSON.parse(done[1].body).status).toBe('done');
   });
 
+  test('[B-066] the swipe hint is visible text once on touch screens, hidden with a mouse; items keep their own names', async () => {
+    const original = window.matchMedia;
+    const pointer = (coarse) => { window.matchMedia = vi.fn((q) => ({ matches: coarse && q === '(pointer: coarse)', media: q,
+      addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })); };
+    try {
+      routes();
+      pointer(true);
+      const { unmount } = renderToday();
+      expect(await screen.findAllByText('Swipe right for Done, left for Skip')).toHaveLength(1);
+      screen.getAllByRole('listitem').forEach((li) => expect(li).not.toHaveAttribute('title'));
+      unmount();
+      pointer(false);
+      renderToday();
+      await screen.findByText('Run 5k');
+      expect(screen.queryByText('Swipe right for Done, left for Skip')).toBeNull();
+    } finally {
+      window.matchMedia = original;
+    }
+  });
+
   test('nothing due suggests planning for the most important value; no values suggests adding one', async () => {
     routes({ [`${API}/users/u1/actions/due-today`]: [], [`${API}/users/u1/report`]: { insights: { top: [] } } });
     const { unmount } = renderToday();

@@ -23,6 +23,8 @@ import { FLAGS, useFlag } from '../context/useFlag';
 const STREAK_LOOKBACK_DAYS = 60;
 const DUE_SOON_DAYS = 14;
 const SWIPE_PX = 80;
+// B-066: touch screens get the swipe hint as visible text, once above the list (a `title` tooltip never shows there).
+const coarsePointer = () => typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
 
 /** Consecutive days with at least one done check-in, ending today (or yesterday, if today has none yet). */
 export function streakDays(logs, today = new Date()) {
@@ -62,7 +64,7 @@ function DueAction({ action, goalTitle, onCheckIn }) {
   return (
     // Swiping is a touch shortcut; the Done / Skip buttons are the accessible way (and work one-handed).
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
-    <li className={styles.item} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} title={t('today.swipe_hint')}>
+    <li className={styles.item} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <span className={styles.summary}>
         {action.summary}
         {goalTitle && <small className="d-block text-muted">{goalTitle}</small>}
@@ -228,6 +230,7 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
             </div>
           )
         )}
+        {groups.length > 0 && coarsePointer() && <p className="small text-muted mb-2">{t('today.swipe_hint')}</p>}
         {groups.map(({ value, actions }) => (
           <div key={value._id} className={styles.group} style={valueColorVars(value.color, theme)}>
             <h3 className={styles.groupTitle}>{value.title}</h3>
