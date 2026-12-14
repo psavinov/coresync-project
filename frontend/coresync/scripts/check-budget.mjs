@@ -70,11 +70,19 @@ export function check(result, budget = BUDGET) {
 
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
 
+/** Free room under each budget (DS-03), e.g. "headroom: CSS 4.1 KB · fonts 29.2 KB · initial JS 65.6 KB"; negative when over. */
+export function headroom(result, budget = BUDGET) {
+  const free = (used, limit) => kb(limit - used);
+  return `headroom: CSS ${free(result.cssGzip, budget.cssGzip)} · fonts ${free(result.fontsPerPage, budget.fontsPerPage)} · `
+    + `initial JS ${free(result.initialJsGzip, budget.initialJsGzip)}`;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const result = measure(resolve(process.argv[2] || 'build'));
   console.log(`CSS ${kb(result.cssGzip)} gzip (budget ${kb(BUDGET.cssGzip)}; vendor widgets ${kb(result.vendorCssGzip)}) · fonts per page ${kb(result.fontsPerPage)} `
     + `(budget ${kb(BUDGET.fontsPerPage)}; ${kb(result.fontsTotal)} shipped in total) · initial JS ${kb(result.initialJsGzip)} gzip `
     + `(budget ${kb(BUDGET.initialJsGzip)})`);
+  console.log(headroom(result));
   const problems = check(result);
   if (problems.length) {
     console.error(`Budget exceeded:\n  - ${problems.join('\n  - ')}`);

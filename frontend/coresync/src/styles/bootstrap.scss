@@ -19,6 +19,7 @@ $border-radius: 0.5rem;
 $enable-shadows: false;
 $enable-negative-margins: false;
 $enable-cssgrid: false;
+$grid-row-columns: 2;     // DS-03: only row-cols-2 is used (default 6)
 $font-family-sans-serif: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $font-size-base: 1rem;
 $line-height-base: 1.5;
@@ -57,6 +58,14 @@ $utilities: map-get-multiple($utilities, (
   "font-family", "font-size", "font-weight", "text-align", "text-decoration",
   "text-transform", "white-space", "word-wrap"
 ));
+// DS-03: responsive variants (-sm/-md/-lg/-xl/-xxl) only for the families the app uses at a breakpoint
+// (d-lg-*, flex-lg-row, order-lg-*, ms-lg-*, pe-lg-*); the rest were ~4 KB gzip of unused classes.
+$responsive-utilities: ("display", "flex-direction", "order", "margin-start", "padding-end");
+@each $key, $utility in $utilities {
+  @if map-get($utility, responsive) and not index($responsive-utilities, $key) {
+    $utilities: map-merge($utilities, ($key: map-merge($utility, (responsive: false))));
+  }
+}
 
 @import "bootstrap/scss/root";
 @import "bootstrap/scss/reboot";
@@ -77,5 +86,41 @@ $utilities: map-get-multiple($utilities, (
 @import "bootstrap/scss/popover";
 @import "bootstrap/scss/spinners";
 @import "bootstrap/scss/alert";
-@import "bootstrap/scss/helpers";
-@import "bootstrap/scss/utilities/api";
+// Helpers: only the ones in use (DS-03): text-bg-* badges, fixed-top header, text-truncate, visually-hidden.
+// Not imported: clearfix, colored-links, focus-ring, icon-link, ratio, stacks, stretched-link, vr.
+@import "bootstrap/scss/helpers/color-bg";
+@import "bootstrap/scss/helpers/position";
+@import "bootstrap/scss/helpers/text-truncation";
+@import "bootstrap/scss/helpers/visually-hidden";
+// Bootstrap's utilities/api.scss (5.3.9) with one change (DS-03): responsive utilities are generated only for the
+// breakpoints in $utility-breakpoints, not for all six (the app uses -lg- only). Re-check on a Bootstrap update.
+$utility-breakpoints: ("xs", "lg");
+@each $breakpoint in $utility-breakpoints {
+  @include media-breakpoint-up($breakpoint) {
+    $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+    @each $key, $utility in $utilities {
+      @if type-of($utility) == "map" and (map-get($utility, responsive) or $infix == "") {
+        @include generate-utility($utility, $infix);
+      }
+    }
+  }
+}
+@media (min-width: $rfs-mq-value) {
+  @each $breakpoint in $utility-breakpoints {
+    $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+    @if (map-get($grid-breakpoints, $breakpoint) < $rfs-breakpoint) {
+      @each $key, $utility in $utilities {
+        @if type-of($utility) == "map" and map-get($utility, rfs) and (map-get($utility, responsive) or $infix == "") {
+          @include generate-utility($utility, $infix, true);
+        }
+      }
+    }
+  }
+}
+@media print {
+  @each $key, $utility in $utilities {
+    @if type-of($utility) == "map" and map-get($utility, print) == true {
+      @include generate-utility($utility, "-print");
+    }
+  }
+}

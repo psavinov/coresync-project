@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
-import { BUDGET, check, initialJs, measure } from '../../../scripts/check-budget.mjs';
+import { BUDGET, check, headroom, initialJs, measure } from '../../../scripts/check-budget.mjs';
 
 let dir;
 const asset = (name, content) => writeFileSync(join(dir, 'assets', name), content);
@@ -22,6 +22,11 @@ describe('CSS / font budget gate (I-09.24)', () => {
     const result = measure(dir);
     expect(result.fontsPerPage).toBe(67 * 1024);
     expect(check(result)).toEqual([]);
+  });
+
+  test('reports the free room under each budget (DS-03)', () => {
+    const line = headroom({ cssGzip: 30 * 1024, fontsPerPage: 100 * 1024, initialJsGzip: 260 * 1024 });
+    expect(line).toBe('headroom: CSS 5.0 KB · fonts 20.0 KB · initial JS -10.0 KB');
   });
 
   test('fails when CSS gzip is over 35 KB', () => {
