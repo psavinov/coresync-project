@@ -64,3 +64,9 @@
 - Steps: 1. Open the site over `http://`. 2. Check response headers in DevTools.
 - Expected: Redirect to `https://`; headers include Strict-Transport-Security, Content-Security-Policy,
   X-Content-Type-Options and Referrer-Policy. No console errors about blocked content.
+
+### SEC-015 · Deleted items are gone for good after 30 days
+- User: Free (account has data)
+- Before you start: delete a goal (don't undo)
+- Steps: 1. Wait until 30 days after the deletion and the nightly clean-up has run (an admin can run it sooner).
+- Expected: The goal and its actions are removed from the database; before day 30 they are only hidden.

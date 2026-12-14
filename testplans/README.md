@@ -97,3 +97,6 @@ Cases marked "Before you start: account has data" assume this was done.
 | [19-admin.md](19-admin.md) | Staff-only pages and admin checks |
 | [20-accessibility-mobile-pwa.md](20-accessibility-mobile-pwa.md) | Keyboard, screen reader basics, mobile layout, install, offline |
 | [21-security-privacy.md](21-security-privacy.md) | Cross-cutting security and privacy checks |
+| [22-time-zones-and-dates.md](22-time-zones-and-dates.md) | Local day, account time zone, reminder times, late check-ins, date formats |
+| [23-errors-and-recovery.md](23-errors-and-recovery.md) | Server/network errors, edit conflicts, rate limits, deleted links, bouncing email |
+| [24-native-app-api.md](24-native-app-api.md) | Token login/refresh for the iOS/Android apps, push device registry |

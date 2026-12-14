@@ -280,3 +280,18 @@ test('SEC-014 · Security headers (local preview subset)', async ({ page }) => {
     expect(ah['x-content-type-options']).toBe('nosniff');
   }
 });
+
+test('SEC-015 · Deleted items are purged after 30 days, not before', async () => {
+  const u = await persona({ data: true });
+  const [old, recent] = [u.seed[0].goal, u.seed[1].goal];
+  for (const g of [old, recent]) await api('POST', `/users/${u.id}/goals/${g._id}/archive`, { token: u.token });   // what "Delete goal" does
+  const ids = JSON.stringify([old._id, recent._id]);
+  const out = py(`db.goals.update_one({'_id': ${JSON.stringify(old._id)}}, {'$set': {'archived_at': datetime.datetime.now(datetime.UTC).replace(tzinfo=None) - datetime.timedelta(days=31)}})
+db.actions.update_many({'goal_id': ${JSON.stringify(old._id)}}, {'$set': {'archived_at': datetime.datetime.now(datetime.UTC).replace(tzinfo=None) - datetime.timedelta(days=31)}})
+from util.archive import purge_archived
+purge_archived(db)
+print(json.dumps({'goals': [g['_id'] for g in db.goals.find({'_id': {'$in': ${ids}}})], 'old_actions': db.actions.count_documents({'goal_id': ${JSON.stringify(old._id)}})}))`);
+  const left = JSON.parse(out.split('\n').pop());
+  expect(left.goals).toEqual([recent._id]);
+  expect(left.old_actions).toBe(0);
+});

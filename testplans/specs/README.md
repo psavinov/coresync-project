@@ -31,8 +31,9 @@ W=1 testplans/specs/run.sh tests/18-19.spec.mjs   # admin/limit tests change sha
 
 ## Notes
 
-- **Expected failures:** none. The bugs from the first run (B-054 to B-086) are fixed. A new failure is either a bug
-  or the plan drifting from the app: check the plan case against the app before filing.
+- **Expected failures:** tests whose title says "fails until B-NNN" fail on purpose until that bug is fixed (see
+  `plans/2026-Improvements/Bugs/Known-Bugs.md`). Any other failure is either a bug or the plan drifting from the app:
+  check the plan case against the app before filing.
 - **Account age:** `persona({ aged: true })` (the default) also moves the onboarding finish date 30 days back, because
   Today shows insights only 7 days after onboarding. Use `aged: false` for a brand-new account.
 - **"More options":** editors keep optional fields (colour, importance, deadline, reminders) folded, and remember
@@ -46,4 +47,5 @@ W=1 testplans/specs/run.sh tests/18-19.spec.mjs   # admin/limit tests change sha
   - How emails look in mail clients (NOT-012).
   - Random surveys (SUR-001/002/004).
   - A week-long idle session (SEC-003).
+  - A check-in across midnight (TZ-004): the server's clock can't be moved from a test.
   - HTTPS/HSTS on staging (SEC-014).
