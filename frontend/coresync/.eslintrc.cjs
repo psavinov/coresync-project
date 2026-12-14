@@ -7,7 +7,7 @@ module.exports = {
   extends: ['react-app', 'plugin:jsx-a11y/strict'],
   plugins: ['i18next'],
   overrides: [
-    { files: ['src/icons/IconPreview.js'], rules: { 'i18next/no-literal-string': 'off' } },   // dev-only page
+    { files: ['src/icons/IconPreview.js', 'src/design/DesignGallery.js'], rules: { 'i18next/no-literal-string': 'off' } },   // dev-only pages
     // CS-19 ceiling: these were above 25 when it was set; splitting them was dropped (SI-030). Lower, never raise.
     { files: ['src/util/api/client.js', 'src/canvas/MyCoreSync.js', 'src/canvas/ActionEditor.js', 'src/components/Header.js',
       'src/canvas/ValueEditor.js', 'src/components/Login.js'], rules: { complexity: ['error', 50] } },

@@ -2,13 +2,14 @@
 // built with VITE_PSEUDO=1 so the pseudo-locale en-XA can be chosen. One project per language × viewport × theme
 // (I-09.23): light projects keep the plain `<lang>-<width>` name, dark ones get a `-dark` suffix.
 //   npm run test:layout          overflow check at 375 px (en-XA, ru, es; light only)
-//   npm run test:visual          screenshots + axe colour contrast (en, ru, es × 375, 1280 × light, dark)
+//   npm run test:visual          screenshots + axe colour contrast (en, ru, es × 375, 768, 1280 × light, dark)
+//                                 + the design gallery (/dev/design, DS-09: en × 375, 768, 1280 × light, dark)
 //   npm run test:visual:update   accept intentional changes (rewrites e2e/visual/__screenshots__)
 import { defineConfig, devices } from '@playwright/test';
 import { E2E } from './e2e/config.js';
 
 const LANGS = ['en', 'ru', 'es', 'en-XA'];
-const WIDTHS = { 375: { width: 375, height: 812 }, 1280: { width: 1280, height: 900 } };
+const WIDTHS = { 375: { width: 375, height: 812 }, 768: { width: 768, height: 1024 }, 1280: { width: 1280, height: 900 } };
 const THEMES = ['light', 'dark'];
 
 export default defineConfig({
@@ -40,7 +41,7 @@ export default defineConfig({
     command: `npx vite build --outDir e2e/.build-visual --emptyOutDir --logLevel warn && npx vite preview --outDir e2e/.build-visual --port ${E2E.appPort} --strictPort`,
     url: E2E.app,
     env: { REACT_APP_CORESYNC_SERVER: E2E.api, REACT_APP_EVENTS_SERVER: E2E.events, REACT_APP_GOOGLE_CLIENT_ID: '',
-      VITE_RELEASE: 'e2e', VITE_PSEUDO: '1' },
+      VITE_RELEASE: 'e2e', VITE_PSEUDO: '1', VITE_DESIGN_GALLERY: '1' },
     reuseExistingServer: false,
     timeout: 120_000,
   },

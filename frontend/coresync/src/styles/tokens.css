@@ -158,9 +158,23 @@
   --bs-body-color: var(--cs-text);
   --bs-body-bg: var(--cs-surface);
   --bs-link-color: var(--cs-primary);
-  --bs-link-color-rgb: 21, 101, 192;
+  --bs-link-color-rgb: 26, 95, 208;
   --bs-link-hover-color: var(--cs-primary-hover);
-  --bs-link-hover-color-rgb: 13, 79, 158;
+  --bs-link-hover-color-rgb: 20, 76, 168;
+  --bs-code-color: var(--cs-text);   /* DS-09: Bootstrap's pink code text was 4.2:1 */
+  /* Alerts follow the tokens (DS-05): tinted bg, status-coloured text, neutral hairline */
+  --bs-info-bg-subtle: var(--cs-info-bg);
+  --bs-info-text-emphasis: var(--cs-info);
+  --bs-info-border-subtle: var(--cs-border);
+  --bs-success-bg-subtle: var(--cs-success-bg);
+  --bs-success-text-emphasis: var(--cs-success);
+  --bs-success-border-subtle: var(--cs-border);
+  --bs-danger-bg-subtle: var(--cs-danger-bg);
+  --bs-danger-text-emphasis: var(--cs-danger);
+  --bs-danger-border-subtle: var(--cs-border);
+  --bs-warning-bg-subtle: var(--cs-warning-bg);
+  --bs-warning-text-emphasis: var(--cs-warning-text);
+  --bs-warning-border-subtle: var(--cs-border);
 }
 
 /* Page gutter: 16 / 24 / 32 px (DS-08). */
@@ -269,7 +283,13 @@
     --bs-danger: var(--cs-danger);
     --bs-info: var(--cs-info);
     --bs-warning: var(--cs-accent);
+    /* Utilities (.text-danger, .bg-success…) read the rgb triplets: without them Night kept the light colours (DS-09) */
+    --bs-success-rgb: 74, 222, 128;
+    --bs-danger-rgb: 255, 123, 114;
+    --bs-info-rgb: 138, 180, 255;
+    --bs-warning-rgb: 255, 177, 92;
     --bs-focus-ring-color: rgba(110, 168, 255, 0.5);
+    --bs-code-color: var(--cs-text);
     --bs-info-bg-subtle: var(--cs-info-bg);
     --bs-info-text-emphasis: var(--cs-info);
     --bs-info-border-subtle: var(--cs-border);

@@ -36,6 +36,9 @@ const AdminKpis = lazy(() => import('./routes/AdminKpis'));
 const NotFound = lazy(() => import('./routes/NotFound'));
 // Dev-only review page for icons (I-09.11): http://localhost:3000/#icons
 const IconPreview = import.meta.env.DEV ? lazy(() => import('./icons/IconPreview')) : null;
+// Design gallery (DS-09): /dev/design on the dev server and in builds made with VITE_DESIGN_GALLERY=1 (visual suite).
+const DesignGallery = import.meta.env.DEV || import.meta.env.VITE_DESIGN_GALLERY === '1'
+  ? lazy(() => import('./design/DesignGallery')) : null;
 
 // Signed-in app pages: the header shows the app nav there (B-080: admin pages too).
 const IN_APP = /^\/(app|settings|admin)(\/|$)/;
@@ -121,6 +124,7 @@ export function AppShell() {
               <Route path="/terms" element={<Legal doc="terms" />} />
               <Route path="/cookies" element={<Legal doc="cookies" />} />
               <Route path="/admin/kpis" element={app(<AdminKpis />)} />
+              {DesignGallery && <Route path="/dev/design" element={<DesignGallery />} />}
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

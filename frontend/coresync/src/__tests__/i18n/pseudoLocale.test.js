@@ -37,6 +37,8 @@ describe('pseudo-locale en-XA (I-01.18)', () => {
     expect(pseudoLeaks(dir)).toEqual([]);
     writeFileSync(join(dir, 'assets', 'bad.js'), 'function pseudoLocalize(){}');
     expect(pseudoLeaks(dir)).toEqual(['bad.js']);
+    writeFileSync(join(dir, 'assets', 'gallery.js'), 'className:"cs-design-gallery"');   // DS-09
+    expect(pseudoLeaks(dir)).toEqual(['bad.js', 'gallery.js']);
     rmSync(dir, { recursive: true, force: true });
   });
 });

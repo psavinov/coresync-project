@@ -50,8 +50,8 @@
     "e2e:reset": "node e2e/stack.mjs reset",
     "e2e:report": "playwright show-report e2e/.report",
     "test:layout": "playwright test -c playwright.visual.config.js layout",
-    "test:visual": "playwright test -c playwright.visual.config.js screens",
-    "test:visual:update": "playwright test -c playwright.visual.config.js screens --update-snapshots",
+    "test:visual": "playwright test -c playwright.visual.config.js screens gallery",
+    "test:visual:update": "playwright test -c playwright.visual.config.js screens gallery --update-snapshots",
     "design:audit": "playwright test -c playwright.audit.config.js",
     "typecheck": "tsc -p tsconfig.json",
     "api:types": "openapi-typescript ../../backend/.api-diff/current.json --default-non-nullable false -o src/util/api/schema.d.ts"
