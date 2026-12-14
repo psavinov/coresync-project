@@ -13,6 +13,7 @@ const THEMES = ['light', 'dark'];
 
 export default defineConfig({
   testDir: './e2e/visual',
+  testIgnore: 'audit.spec.js',   // design audit screenshots: playwright.audit.config.js
   outputDir: './e2e/.results-visual',
   snapshotPathTemplate: '{testDir}/__screenshots__/{projectName}/{arg}{ext}',
   globalSetup: './e2e/global-setup.js',

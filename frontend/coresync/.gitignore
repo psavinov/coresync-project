@@ -33,3 +33,6 @@ i18n-*.csv
 /e2e/.build-visual
 /e2e/.results-visual
 /e2e/.report-visual
+/e2e/.build-audit
+/e2e/.results-audit
+/e2e/.audit
