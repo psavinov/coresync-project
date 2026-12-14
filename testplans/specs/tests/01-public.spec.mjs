@@ -339,3 +339,24 @@ test('PUB-031 · How it works in three steps', async ({ page }) => {
   await page.waitForTimeout(1000);
   expect(await horizontalOverflow(page)).toEqual([]);
 });
+
+test('PUB-032 · Top bar over the hero photo, light and dark (B-095)', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const header = page.locator('#header');
+  const look = () => header.evaluate((el) => { const cs = getComputedStyle(el); return { bg: cs.backgroundColor, img: cs.backgroundImage, fg: cs.color }; });
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('/');
+    await expect(header).toBeVisible();
+    await expect.poll(async () => (await look()).bg).toBe('rgba(0, 0, 0, 0)');      // no solid band over the photo
+    const over = await look();
+    if (scheme === 'light') {
+      expect(over.img).toContain('gradient');                                      // the soft fade behind dark text
+      expect(over.fg).not.toBe('rgb(255, 255, 255)');
+    } else {
+      expect(over.fg).toBe('rgb(255, 255, 255)');
+    }
+    await page.mouse.wheel(0, 1500);
+    await expect.poll(async () => (await look()).bg).not.toBe('rgba(0, 0, 0, 0)');   // solid once past the photo
+  }
+});

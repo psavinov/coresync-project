@@ -144,9 +144,11 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   // re-highlight the sections passed on the way (targetRef).
   // Transparent only over the landing hero photo; everywhere else (app pages, accessibility, 404) the header is a solid
   // band, so its white text stays readable on light pages (found with B-001: the old canvas scrim used to hide this).
-  // DS-25: only over a Night photo; Daylight photos are pale, so the header keeps its solid band there (DS-17 restyles it).
+  // B-095: over the hero in both themes. Night: white text on the dark photo. Daylight: theme text over a soft fade of
+  // the page colour (the pale photos have dark patches), instead of the solid band that covered the photo's top.
   const { resolved } = useTheme();
-  const overHero = resolved === 'dark' && !openCanvas && activeSection === 'main' && routeKey(window.location.pathname) === 'landing';
+  const overHero = !openCanvas && activeSection === 'main' && routeKey(window.location.pathname) === 'landing';
+  const heroClass = overHero ? (resolved === 'dark' ? styles.headerTransparent : styles.headerOverLight) : '';
   const scrollTimer = useRef(null);
   const scrollToRef = useCallback((section) => {
     if (openCanvas) {
@@ -206,7 +208,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   );
 
   return (
-    <header id="header" className={`${styles.header} fixed-top d-flex d-print-none align-items-center ${overHero ? styles.headerTransparent : ''} ${(!openCanvas && activeSection !== "main") ? styles.headerRaised : ""}`}>
+    <header id="header" className={`${styles.header} fixed-top d-flex d-print-none align-items-center ${heroClass} ${(!openCanvas && activeSection !== "main") ? styles.headerRaised : ""}`}>
       <div className="container d-flex justify-content-between align-items-center">
 
         <div id="logo" className={styles.logo}>

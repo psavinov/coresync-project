@@ -1,6 +1,7 @@
 /* Header + navigation (I-09.07: was legacy/style.css). `.navbar` stays Bootstrap's class; `.nav` scopes ours.
    DS-14 (decision D8): a surface-coloured header with a hairline in both themes instead of the dark navy band; text
-   and icons take --hdr-fg. Over the Night hero photo it goes transparent with white text. */
+   and icons take --hdr-fg. Over the Night hero photo it goes transparent with white text; over a Daylight one it
+   keeps the theme's text over a fade of the page colour (B-095). */
 .header {
   --hdr-fg: var(--cs-text);
   --hdr-hover: var(--cs-surface-2);
@@ -28,6 +29,15 @@
   --hdr-fg: var(--cs-white);
   --hdr-hover: color-mix(in srgb, var(--cs-white) 14%, transparent);
   background: transparent;
+  border-bottom-color: transparent;
+}
+
+/* B-095: over a Daylight hero photo. A fade of the page colour keeps the dark text readable on the photo's darker
+   patches without the solid band that hid the top of the photo. */
+.header.header-over-light {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--cs-bg) 88%, transparent) 0%,
+    color-mix(in srgb, var(--cs-bg) 70%, transparent) 60%, transparent 100%);
+  background-origin: border-box;   /* else the transparent border repeats the fade's opaque top: a light line */
   border-bottom-color: transparent;
 }
 

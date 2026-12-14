@@ -184,3 +184,10 @@ otherwise.
   report icon. Beside the
   steps (below them on a phone) a small drawing of a dot with orbits. Same in the dark theme, nothing cut off at
   375 px.
+
+### PUB-032 · Top bar over the hero photo, light and dark
+- User: Visitor
+- Steps: 1. Open the landing page in the light theme, then in the dark theme. 2. Scroll down past the photo.
+- Expected: Over the photo the top bar has no solid band in either theme: dark text on a soft light fade in light,
+  white text in dark; the photo shows behind it, with no line at its edge. Past the photo it becomes a solid bar
+  again (B-095).
