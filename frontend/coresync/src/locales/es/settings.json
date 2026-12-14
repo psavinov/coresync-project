@@ -46,7 +46,8 @@
     "appearance": "Apariencia",
     "notifications": "Notificaciones",
     "label": "Secciones de ajustes",
-    "all": "Todos los ajustes"
+    "all": "Todos los ajustes",
+    "subscription": "Suscripción"
   },
   "general": {
     "name": "Nombre",
@@ -369,5 +370,36 @@
     "morning": "Resumen matutino",
     "morning_help": "Una notificación cada mañana con las acciones del día, en lugar de un recordatorio por acción.",
     "morning_time": "Hora"
+  },
+  "subscription": {
+    "title": "Suscripción",
+    "loading": "Cargando tu suscripción…",
+    "load_failed": "No se pudo cargar tu suscripción. Inténtalo más tarde.",
+    "free": "Gratis",
+    "per_month": "al mes",
+    "per_year": "al año",
+    "trial_ends": "Prueba gratuita hasta el {{date}}; después el plan continúa como de pago.",
+    "trial_ends_cancel": "Prueba gratuita hasta el {{date}}; no continuará después.",
+    "past_due_until": "Tu plan sigue activo hasta el {{date}} mientras reintentamos el pago.",
+    "ends_on": "Cancelado: tu plan termina el {{date}}. Puedes reanudarlo en Gestionar facturación.",
+    "renews_on": "Se renueva el {{date}}.",
+    "activating": "Estamos activando tu plan; puede tardar un minuto.",
+    "ended": "Tu plan de pago ha terminado.",
+    "manage": "Gestionar facturación",
+    "see_plans": "Ver planes",
+    "compare": "Comparar planes",
+    "portal_help": "Gestionar facturación abre la página segura de Stripe: cambia tu tarjeta o tu plan, consulta facturas, cancela o reanuda.",
+    "portal_failed": "No se pudo abrir la facturación. Inténtalo de nuevo.",
+    "past_due": "Tu último pago no se completó. Actualiza tu método de pago antes del {{date}} para mantener tu plan.",
+    "status": {
+      "active": "Activa",
+      "trialing": "Prueba gratuita",
+      "past_due": "Pago pendiente",
+      "canceled": "Cancelada",
+      "unpaid": "Impagada",
+      "incomplete": "Incompleta",
+      "incomplete_expired": "Caducada",
+      "paused": "En pausa"
+    }
   }
 }

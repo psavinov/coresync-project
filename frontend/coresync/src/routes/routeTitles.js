@@ -18,6 +18,8 @@ const ROUTE_TITLES = {
   welcome: 'page_title.welcome',
   settings: 'nav.settings',
   accessibility: 'page_title.accessibility',
+  pricing: 'page_title.pricing',
+  checkoutSuccess: 'page_title.checkout_success',
   help: 'page_title.help',
   privacy: 'page_title.privacy',
   terms: 'page_title.terms',
@@ -41,6 +43,8 @@ export function routeKey(pathname) {
   if (/^\/app\/welcome\/?$/.test(pathname)) return 'welcome';
   if (/^\/settings(\/|$)/.test(pathname)) return 'settings';
   if (/^\/accessibility\/?$/.test(pathname)) return 'accessibility';
+  if (/^\/pricing\/?$/.test(pathname)) return 'pricing';
+  if (/^\/billing\/success\/?$/.test(pathname)) return 'checkoutSuccess';
   if (/^\/help(\/[^/]+)?\/?$/.test(pathname)) return 'help';
   if (/^\/whats-new\/?$/.test(pathname)) return 'whatsNew';
   if (/^\/(privacy|terms|cookies)\/?$/.test(pathname)) return pathname.replace(/\//g, '');

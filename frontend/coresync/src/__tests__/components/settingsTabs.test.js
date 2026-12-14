@@ -26,7 +26,7 @@ describe('settings tabs as routes (I-05.16)', () => {
   beforeEach(() => useAuth.mockReturnValue({ profile: PROFILE, updateProfile: vi.fn(), setProfile: vi.fn() }));
 
   test('tab names, aliases for old links, unknown → profile', () => {
-    expect(SETTINGS_TABS).toEqual(['profile', 'social', 'account', 'notifications', 'language', 'appearance']);
+    expect(SETTINGS_TABS).toEqual(['profile', 'social', 'account', 'subscription', 'notifications', 'language', 'appearance']);
     expect(resolveSettingsTab('security')).toBe('account');
     expect(resolveSettingsTab('privacy')).toBe('social');
     expect(resolveSettingsTab('general')).toBe('profile');

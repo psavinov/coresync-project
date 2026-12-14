@@ -1,0 +1,15 @@
+lang: es
+subject: No pudimos cobrar tu pago de CoreSync
+
+Hola, Ada:
+
+No pudimos cobrar €7.99 por tu plan Premium.
+
+Volveremos a intentarlo el 17 Jan 2027. Mientras tanto tu plan sigue activo, como mucho hasta el 17 Jan 2027. Actualiza tu tarjeta para mantenerlo.
+
+Actualizar método de pago: http://localhost:3000/settings/subscription
+
+--
+Recibes este correo porque tienes una cuenta de CoreSync.
+
+--- html bytes: 10913 ---

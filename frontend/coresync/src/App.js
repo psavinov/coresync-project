@@ -34,6 +34,8 @@ const Help = lazy(() => import('./routes/Help'));
 const WhatsNew = lazy(() => import('./routes/WhatsNew'));
 const Legal = lazy(() => import('./routes/Legal'));
 const AdminKpis = lazy(() => import('./routes/AdminKpis'));
+const PricingPage = lazy(() => import('./billing/PricingPage'));
+const CheckoutSuccess = lazy(() => import('./billing/CheckoutSuccess'));
 const NotFound = lazy(() => import('./routes/NotFound'));
 // Dev-only review page for icons (I-09.11): http://localhost:3000/#icons
 const IconPreview = import.meta.env.DEV ? lazy(() => import('./icons/IconPreview')) : null;
@@ -124,6 +126,8 @@ export function AppShell() {
               <Route path="/app/community/contacts" element={app(<CanvasRoute community />)} />
               <Route path="/app/community/chat/:conversationId" element={app(<CanvasRoute community />)} />
               <Route path="/settings/*" element={app(<CanvasRoute settings />)} />
+              <Route path="/pricing" element={<PricingPage />} />
+              <Route path="/billing/success" element={app(<CheckoutSuccess />)} />
               <Route path="/accessibility" element={<Accessibility />} />
               <Route path="/help" element={<Help />} />
               <Route path="/help/:slug" element={<Help />} />

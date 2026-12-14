@@ -1,0 +1,11 @@
+Subject: No pudimos cobrar tu pago de CoreSync
+Hola, {{ name }}:
+
+No pudimos cobrar {{ amount }} por tu plan {{ plan }}.
+
+Volveremos a intentarlo{% if retry_date %} el {{ retry_date }}{% endif %}. Mientras tanto tu plan sigue activo{% if grace_date %}, como mucho hasta el {{ grace_date }}{% endif %}. Actualiza tu tarjeta para mantenerlo.
+
+Actualizar método de pago: {{ link }}
+
+--
+{{ footer_note }}

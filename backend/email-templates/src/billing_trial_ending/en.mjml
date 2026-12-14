@@ -1,0 +1,18 @@
+<mjml lang="en">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Hi {{ name }},</mj-text>
+        <mj-text>Your free {{ plan }} trial ends on {{ trial_end }}.</mj-text>
+        <mj-text>After that it continues as a paid plan{% if amount %} at {{ amount }}{% endif %} on the card you added. Nothing to do if you want to keep it; to stop, cancel before then in Settings › Subscription.</mj-text>
+        <mj-button href="{{ link }}">Manage subscription</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

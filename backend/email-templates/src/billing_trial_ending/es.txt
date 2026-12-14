@@ -1,0 +1,11 @@
+Subject: Tu prueba de CoreSync {{ plan }} termina pronto
+Hola, {{ name }}:
+
+Tu prueba gratuita del plan {{ plan }} termina el {{ trial_end }}.
+
+Después continúa como plan de pago{% if amount %} ({{ amount }}){% endif %} con la tarjeta que añadiste. Si quieres seguir, no tienes que hacer nada; para pararlo, cancélalo antes en Ajustes › Suscripción.
+
+Gestionar suscripción: {{ link }}
+
+--
+{{ footer_note }}

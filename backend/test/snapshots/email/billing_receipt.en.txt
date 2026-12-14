@@ -1,0 +1,16 @@
+lang: en
+subject: Your CoreSync receipt
+
+Hi Ada,
+
+Thanks for your payment of €7.99 for the Premium plan.
+
+Your plan renews on 14 Feb 2027. You can cancel or change it any time in Settings › Subscription.
+
+View invoice: https://invoice.stripe.com/i/sample
+Manage subscription: http://localhost:3000/settings/subscription
+
+--
+You received this email because you have a CoreSync account.
+
+--- html bytes: 11304 ---

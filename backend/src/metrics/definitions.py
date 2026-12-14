@@ -55,7 +55,7 @@ EXCEPTIONS = (
 )
 LIMITERS = (
     "admin", "ai", "app_config", "auth_token", "auth_token_revoke", "avatar_confirm", "avatar_delete", "avatar_get",
-    "avatar_upload", "calendar_feed", "challenge", "change_password", "check_ins", "client_errors", "client_events",
+    "avatar_upload", "billing_checkout", "billing_plans", "billing_portal", "billing_webhook", "calendar_feed", "challenge", "change_password", "check_ins", "client_errors", "client_events",
     "consents", "csp_reports", "data_export", "delete_account", "device_register", "email_change",
     "email_change_cancel", "email_change_confirm", "experiment_exposure", "forgot_account", "forgot_password",
     "google", "import_commit", "import_preview", "login", "login_account", "mfa", "mfa_disable", "mfa_enable",
@@ -69,7 +69,7 @@ LIMITERS = (
 AUTH_METHODS = ("password", "google", "facebook", "passkey", "mfa_totp", "mfa_recovery", "magic_link")
 AUTH_OUTCOMES = ("success", "failure", "throttled")
 FAIL_OPEN_OPS = ("check", "reset")
-QUEUES = ("default", "email", "analytics", "webhooks")
+QUEUES = ("default", "email", "analytics", "webhooks", "billing")
 QUEUE_STATES = ("ready", "delayed", "dead")
 # Periodic jobs = actor names in jobs/scheduler.py PERIODIC_JOBS (a test keeps this list complete).
 PERIODIC_JOBS = (
@@ -79,13 +79,13 @@ PERIODIC_JOBS = (
     "sync_weekly_report_schedules", "dispatch_digests", "sync_digest_schedules", "dispatch_morning_summaries",
     "sync_morning_summary_schedules", "apply_retention", "apply_report_retention", "update_suggestion_popularity",
     "refresh_suggestion_embeddings", "aggregate_metrics_daily", "aggregate_metrics_today",
-    "sweep_webhook_deliveries", "aggregate_plan_stats",
+    "sweep_webhook_deliveries", "aggregate_plan_stats", "sweep_billing_events", "reconcile_billing",
 )
 MONGO_COMMANDS = ("find", "aggregate", "insert", "update", "delete", "findAndModify", "count", "other")
 MONGO_ERROR_CLASSES = ("timeout", "duplicate_key", "not_primary", "other")
 COLLECTIONS = (
     "abuse_reports", "ai_cache", "blocks", "calendar_feeds", "contacts", "cooldowns", "devices", "idempotency_keys",
-    "webhook_deliveries", "webhooks",
+    "webhook_deliveries", "webhooks", "billing_customers", "subscriptions", "billing_events",
     "action_logs", "action_templates", "actions", "altcha_used", "analytics_salts", "audit_log", "consents",
     "content_fingerprints", "conversations", "csp_reports", "deliveries", "digests", "email_tokens", "entity_changes",
     "error_events", "events", "flag_settings", "flags", "goal_templates", "goals", "insight_dismissals", "invites",

@@ -1,0 +1,69 @@
+.page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--cs-space-5) var(--cs-space-3);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-3);
+  align-items: center;
+  margin: var(--cs-space-4) 0;
+}
+
+.currency {
+  width: auto;
+  margin-left: auto;
+}
+
+.save {
+  color: var(--cs-dawn-text);
+  font-size: var(--cs-text-sm);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--cs-space-4);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface-2);
+}
+
+.isCurrent {
+  border-color: var(--bs-primary);
+  border-width: 2px;
+}
+
+.price {
+  margin: 0;
+}
+
+.amount {
+  font-size: var(--cs-text-2xl, 1.75rem);
+  font-weight: 700;
+}
+
+.trial {
+  color: var(--cs-dawn-text);
+  font-size: var(--cs-text-sm);
+}
+
+.action {
+  margin-top: auto;
+}
+
+.current {
+  font-weight: 600;
+}
+
+.yes {
+  color: var(--bs-success-text-emphasis);
+}
+
+.table td,
+.table th[scope="col"] {
+  text-align: center;
+}

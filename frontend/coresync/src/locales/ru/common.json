@@ -42,7 +42,9 @@
     "admin_kpis": "Панель KPI",
     "privacy": "Политика конфиденциальности",
     "terms": "Условия использования",
-    "cookies": "Уведомление о cookie"
+    "cookies": "Уведомление о cookie",
+    "pricing": "Тарифы и цены",
+    "checkout_success": "Оплата"
   },
   "not_found": {
     "title": "Страница не найдена",

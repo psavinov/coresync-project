@@ -1,0 +1,18 @@
+<mjml lang="es">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Hola, {{ name }}:</mj-text>
+        <mj-text>No pudimos cobrar {{ amount }} por tu plan {{ plan }}.</mj-text>
+        <mj-text>Volveremos a intentarlo{% if retry_date %} el {{ retry_date }}{% endif %}. Mientras tanto tu plan sigue activo{% if grace_date %}, como mucho hasta el {{ grace_date }}{% endif %}. Actualiza tu tarjeta para mantenerlo.</mj-text>
+        <mj-button href="{{ link }}">Actualizar método de pago</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

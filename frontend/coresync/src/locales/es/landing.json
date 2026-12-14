@@ -31,7 +31,7 @@
     "title": "Precios",
     "intro": "Empieza gratis. Mejora tu plan cuando quieras más espacio para crecer.",
     "per_month": "/ mes",
-    "note": "Precios en dólares estadounidenses. Los planes de pago aún no están a la venta: empieza gratis hoy y te avisaremos cuando estén disponibles.",
+    "note": "Los precios incluyen el IVA cuando corresponde.",
     "plans": {
       "free": {
         "name": "Gratis",
@@ -65,7 +65,8 @@
           "f5": "Webhooks e integraciones"
         }
       }
-    }
+    },
+    "compare": "Comparar planes y precios"
   },
   "contact": {
     "title": "Contacto",
@@ -102,5 +103,58 @@
     "feedback": "Si algo es difícil o imposible de usar, dinos qué intentaste hacer y en qué dispositivo. Respondemos en un plazo de 5 días laborables.",
     "feedback_email": "Escribir a {{email}}",
     "enforcement": "Si nuestra respuesta no te ayuda, puedes contactar con la autoridad de accesibilidad de tu país."
+  },
+  "billing": {
+    "title": "Planes y precios",
+    "intro": "Empieza gratis. Mejora tu plan cuando quieras más espacio para crecer; cancela cuando quieras.",
+    "loading": "Cargando planes…",
+    "load_failed": "No se pudieron cargar los planes. Inténtalo más tarde.",
+    "not_available": "Los planes de pago aún no están a la venta. Empieza gratis hoy.",
+    "cancelled": "Se canceló el pago: no se te ha cobrado nada.",
+    "interval_label": "Periodo de facturación",
+    "monthly": "Mensual",
+    "yearly": "Anual",
+    "yearly_saving": "2 meses gratis",
+    "currency_label": "Moneda",
+    "per_month": "/ mes",
+    "per_year": "/ año",
+    "per_month_equivalent": "Equivale a {{price}} al mes",
+    "trial": "Prueba gratis de {{days}} días",
+    "start_free": "Empezar gratis",
+    "your_plan": "Tu plan",
+    "manage": "Gestionar facturación",
+    "switch": "Cambiar a {{plan}}",
+    "choose": "Elegir {{plan}}",
+    "try": "Prueba {{plan}} gratis {{days}} días",
+    "compare": "Comparar planes",
+    "feature": "Función",
+    "included": "Incluido",
+    "not_included": "No incluido",
+    "unlimited": "Ilimitado",
+    "vat_included": "IVA incluido cuando corresponde",
+    "footnote": "Los precios incluyen IVA para clientes de la UE. Los planes se renuevan automáticamente hasta que los canceles; cancelar lleva dos clics en Ajustes › Suscripción y mantienes el plan hasta el final del periodo pagado.",
+    "checkout": {
+      "title": "Mejorar a {{plan}}",
+      "trial": "Gratis los primeros {{days}} días. Te avisaremos antes de que termine la prueba; si cancelas antes, no se te cobrará.",
+      "next": "Introducirás tus datos de pago en la página segura de Stripe. Tu plan empieza en cuanto se confirme el pago.",
+      "waiver": "Quiero que mi plan empiece ya.",
+      "waiver_help": "Si empieza ahora, pierdes el derecho de desistimiento de 14 días de esta compra. Puedes cancelar la renovación en cualquier momento.",
+      "waiver_required": "Marca la casilla para aceptar que tu plan empiece ya.",
+      "coupon": "Código de descuento",
+      "coupon_help": "También puedes introducirlo en la página de pago.",
+      "have_coupon": "¿Tienes un código de descuento?",
+      "continue": "Continuar al pago",
+      "failed": "No se pudo abrir el pago. Inténtalo de nuevo."
+    },
+    "success": {
+      "waiting": "Confirmando tu pago…",
+      "title": "¡Bienvenido a {{plan}}!",
+      "body": "Tu plan está activo. Todo lo que incluye ya está listo.",
+      "trial": "Tu prueba gratuita ha empezado. Te avisaremos antes de que termine.",
+      "continue": "Ir a CoreSync",
+      "slow": "Hemos recibido tu pago y estamos activando tu plan. Puede tardar un minuto; lo verás en Ajustes › Suscripción.",
+      "check_settings": "Abrir Ajustes › Suscripción"
+    },
+    "dash": "—"
   }
 }

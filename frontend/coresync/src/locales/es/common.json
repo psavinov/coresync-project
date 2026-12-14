@@ -42,7 +42,9 @@
     "admin_kpis": "Panel de KPI",
     "privacy": "Política de privacidad",
     "terms": "Términos del servicio",
-    "cookies": "Aviso de cookies"
+    "cookies": "Aviso de cookies",
+    "pricing": "Planes y precios",
+    "checkout_success": "Pago"
   },
   "not_found": {
     "title": "Página no encontrada",

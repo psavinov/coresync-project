@@ -46,7 +46,8 @@
     "appearance": "Appearance",
     "notifications": "Notifications",
     "label": "Settings sections",
-    "all": "All settings"
+    "all": "All settings",
+    "subscription": "Subscription"
   },
   "general": {
     "name": "Name",
@@ -369,5 +370,36 @@
     "morning": "Morning summary",
     "morning_help": "One notification each morning with the actions due that day, instead of a reminder for each action.",
     "morning_time": "Time"
+  },
+  "subscription": {
+    "title": "Subscription",
+    "loading": "Loading your subscription…",
+    "load_failed": "Your subscription couldn't be loaded. Please try again later.",
+    "free": "Free",
+    "per_month": "a month",
+    "per_year": "a year",
+    "trial_ends": "Free trial until {{date}}; then the plan continues as paid.",
+    "trial_ends_cancel": "Free trial until {{date}}; it won't continue after that.",
+    "past_due_until": "Your plan stays on until {{date}} while we retry the payment.",
+    "ends_on": "Cancelled: your plan ends on {{date}}. You can resume it in Manage billing.",
+    "renews_on": "Renews on {{date}}.",
+    "activating": "Your plan is being activated; this can take a minute.",
+    "ended": "Your paid plan has ended.",
+    "manage": "Manage billing",
+    "see_plans": "See plans",
+    "compare": "Compare plans",
+    "portal_help": "Manage billing opens Stripe's secure page: change your card or plan, see invoices, cancel or resume.",
+    "portal_failed": "Billing couldn't be opened. Please try again.",
+    "past_due": "Your last payment didn't go through. Update your payment method by {{date}} to keep your plan.",
+    "status": {
+      "active": "Active",
+      "trialing": "Free trial",
+      "past_due": "Payment due",
+      "canceled": "Cancelled",
+      "unpaid": "Unpaid",
+      "incomplete": "Incomplete",
+      "incomplete_expired": "Expired",
+      "paused": "Paused"
+    }
   }
 }

@@ -304,6 +304,14 @@ AUDIT_LOG_KEEP_DAYS = 730
 AUDIT_RETENTION_INDEXES = [
     ("audit_log", [("at", ASCENDING)], {"expireAfterSeconds": AUDIT_LOG_KEEP_DAYS * 86400, "name": "ttl_audit_log"}),
 ]
+# 0059: billing (plan 10). One customer per Stripe id; subscriptions by user; webhook events kept a year.
+BILLING_INDEXES = [
+    ("billing_customers", [("stripe_customer_id", ASCENDING)], {"name": "stripe_customer", "unique": True}),
+    ("subscriptions", [("user_id", ASCENDING), ("updated_at", DESCENDING)], {"name": "user_latest"}),
+    ("subscriptions", [("status", ASCENDING)], {"name": "status"}),
+    ("billing_events", [("processed_at", ASCENDING), ("received_at", ASCENDING)], {"name": "pending"}),
+    ("billing_events", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_billing_events"}),
+]
 
 EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notifications"] + REMINDER_SKIP_INDEXES
                     + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
@@ -318,7 +326,7 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + CANDIDATE_INDEXES + CONTENT_INDEXES
                     + MATCHING_INDEXES + LIST_QUERY_INDEXES + IDEMPOTENCY_INDEXES
                     + CALENDAR_FEED_INDEXES + DEVICE_INDEXES + AI_CACHE_INDEXES + WEBHOOK_INDEXES
-                    + AUDIT_RETENTION_INDEXES)
+                    + AUDIT_RETENTION_INDEXES + BILLING_INDEXES)
 
 
 def create_indexes(db, specs):

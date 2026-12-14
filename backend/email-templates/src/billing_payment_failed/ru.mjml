@@ -1,0 +1,18 @@
+<mjml lang="ru">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Здравствуйте, {{ name }}!</mj-text>
+        <mj-text>Не получилось списать {{ amount }} за тариф {{ plan }}.</mj-text>
+        <mj-text>Мы попробуем ещё раз{% if retry_date %} {{ retry_date }}{% endif %}. Пока тариф остаётся включённым{% if grace_date %}, самое позднее до {{ grace_date }}{% endif %}. Обновите карту, чтобы его сохранить.</mj-text>
+        <mj-button href="{{ link }}">Обновить способ оплаты</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

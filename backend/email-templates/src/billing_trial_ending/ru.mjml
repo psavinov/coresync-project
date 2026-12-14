@@ -1,0 +1,18 @@
+<mjml lang="ru">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Здравствуйте, {{ name }}!</mj-text>
+        <mj-text>Бесплатный пробный период тарифа {{ plan }} закончится {{ trial_end }}.</mj-text>
+        <mj-text>После этого тариф станет платным{% if amount %} ({{ amount }}){% endif %} с оплатой с добавленной карты. Чтобы продолжить, ничего делать не нужно; чтобы остановить, отмените до этой даты: Настройки › Подписка.</mj-text>
+        <mj-button href="{{ link }}">Управление подпиской</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

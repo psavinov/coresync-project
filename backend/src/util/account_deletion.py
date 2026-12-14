@@ -21,9 +21,11 @@ OWNED_BY_USER_ID = (
     "reminder_schedule", "deliveries", "consents", "sessions", "email_tokens", "login_devices", "schedules",
     "reports", "insight_dismissals", "digests", "suggestion_events", "role_assignments", "usage_counters",
     "support_tickets", "passkeys", "webauthn_challenges", "content_fingerprints", "idempotency_keys",
-    "calendar_feeds", "devices", "ai_cache", "webhooks", "webhook_deliveries",
+    "calendar_feeds", "devices", "ai_cache", "webhooks", "webhook_deliveries", "subscriptions",
 )
-OWNED_BY_ID = ("profiles", "notification_preferences")
+# billing_customers: plan 10; the subscription is cancelled at Stripe first (billing.service.cancel_for_deletion),
+# invoices stay in Stripe as tax records.
+OWNED_BY_ID = ("profiles", "notification_preferences", "billing_customers")
 
 
 def erase_user_data(db, user_id, secret_key, previous_secret_key=None, reason="request"):
@@ -31,6 +33,7 @@ def erase_user_data(db, user_id, secret_key, previous_secret_key=None, reason="r
     (I-12.14) first, so a restored backup can't bring the account back."""
     from util import deletion_ledger
     deletion_ledger.record(db, user_id, reason)
+    _cancel_billing(db, user_id)
     counts = {name: db[name].delete_many({"user_id": user_id}).deleted_count for name in OWNED_BY_USER_ID}
     for name in OWNED_BY_ID:
         counts[name] = db[name].delete_many({"_id": user_id}).deleted_count
@@ -43,6 +46,18 @@ def erase_user_data(db, user_id, secret_key, previous_secret_key=None, reason="r
     from social.erasure import erase_social
     counts.update(erase_social(db, user_id))              # plan 06: invites, contacts, chats, blocks, …
     return counts
+
+
+def _cancel_billing(db, user_id):
+    """Best effort for erasures that didn't cancel first (retention): never leave a running charge unnoticed."""
+    if not db.billing_customers.count_documents({"_id": user_id}, limit=1):
+        return
+    from billing.service import cancel_for_deletion
+    try:
+        cancel_for_deletion(db, user_id)
+    except Exception:
+        logging.getLogger(__name__).exception("could not cancel the Stripe subscription of an erased user: cancel it "
+                                              "in the Stripe dashboard")
 
 
 def _erase_objects(user_id):

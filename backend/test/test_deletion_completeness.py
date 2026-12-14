@@ -49,6 +49,9 @@ NOT_USER_DATA = {
     "conversations": "social: erased by social.erasure (participants)",
     "messages": "social: erased by social.erasure (via the user's conversations)",
     "abuse_reports": "social: erased by social.erasure (filed); reports about the user are unlinked",
+    "billing_events": "plan 10: Stripe event ids and types for webhook idempotency, no user id or payload; TTL 1 year",
+    "plans_catalog": "plan 10: products and prices synced from Stripe, no user",
+    "billing_settings": "plan 10: Stripe tax rate and portal configuration ids, no user",
 }
 CLASSIFIED = set(OWNED_BY_USER_ID) | set(OWNED_BY_ID) | {"users"} | set(NOT_USER_DATA)
 

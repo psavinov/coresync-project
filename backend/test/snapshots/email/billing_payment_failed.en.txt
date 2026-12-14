@@ -1,0 +1,15 @@
+lang: en
+subject: Your CoreSync payment didn't go through
+
+Hi Ada,
+
+We couldn't take the €7.99 payment for your Premium plan.
+
+We'll try again on 17 Jan 2027. Your plan stays on meanwhile, until 17 Jan 2027 at the latest. Update your card to keep it.
+
+Update payment method: http://localhost:3000/settings/subscription
+
+--
+You received this email because you have a CoreSync account.
+
+--- html bytes: 10910 ---

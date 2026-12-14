@@ -130,7 +130,8 @@
       "social_match_pages_per_day": "Páginas de sugerencias al día",
       "ai_requests_per_day": "Borradores de IA al día"
     },
-    "generic_feature": "Esta función"
+    "generic_feature": "Esta función",
+    "upgrade_to": "Mejorar a {{plan}}"
   },
   "PRECONDITION_FAILED": "Este elemento se cambió en otro dispositivo. Recarga para ver la versión más reciente.",
   "conflict": {
@@ -139,5 +140,12 @@
     "reload": "Recargar"
   },
   "AI_OPT_IN_REQUIRED": "Activa las sugerencias de IA en Ajustes para usar esto.",
-  "AI_UNAVAILABLE": "No hay ninguna sugerencia de IA disponible ahora. Inténtalo más tarde."
+  "AI_UNAVAILABLE": "No hay ninguna sugerencia de IA disponible ahora. Inténtalo más tarde.",
+  "WITHDRAWAL_CONSENT_REQUIRED": "Acepta que tu plan empiece ya para continuar.",
+  "ALREADY_SUBSCRIBED": "Ya tienes una suscripción. Cámbiala desde Gestionar facturación.",
+  "COUPON_INVALID": "Ese código de descuento no es válido.",
+  "BILLING_UNAVAILABLE": "Los pagos no están disponibles ahora mismo. Inténtalo más tarde.",
+  "NO_BILLING_ACCOUNT": "Aún no hay una cuenta de facturación: elige primero un plan.",
+  "PLAN_NOT_AVAILABLE": "Ese plan no está disponible ahora mismo.",
+  "INVALID_SIGNATURE": "Firma no válida."
 }

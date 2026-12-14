@@ -1,0 +1,11 @@
+Subject: Your CoreSync payment didn't go through
+Hi {{ name }},
+
+We couldn't take the {{ amount }} payment for your {{ plan }} plan.
+
+We'll try again{% if retry_date %} on {{ retry_date }}{% endif %}. Your plan stays on meanwhile{% if grace_date %}, until {{ grace_date }} at the latest{% endif %}. Update your card to keep it.
+
+Update payment method: {{ link }}
+
+--
+{{ footer_note }}

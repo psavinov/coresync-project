@@ -37,6 +37,13 @@ SAMPLE_PARAMS = {
                      "settings_link": "http://localhost:3000/settings/notifications"},
     "support_reply": {"name": "Ada", "ticket_subject": "Can't add a goal", "ticket_ref": "T7K2Q9",
                       "reply": "Thanks for the report!\nIt's fixed in today's release.", "link": "http://localhost:3000/help"},
+    "billing_payment_failed": {"name": "Ada", "plan": "Premium", "amount": "€7.99", "retry_date": "17 Jan 2027",
+                               "grace_date": "17 Jan 2027", "link": "http://localhost:3000/settings/subscription"},
+    "billing_receipt": {"name": "Ada", "plan": "Premium", "amount": "€7.99", "renewal_date": "14 Feb 2027",
+                        "invoice_link": "https://invoice.stripe.com/i/sample",
+                        "link": "http://localhost:3000/settings/subscription"},
+    "billing_trial_ending": {"name": "Ada", "plan": "Premium", "trial_end": "28 Dec 2026", "amount": "€7.99",
+                             "link": "http://localhost:3000/settings/subscription"},
 }
 
 

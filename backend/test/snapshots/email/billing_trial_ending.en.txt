@@ -1,0 +1,15 @@
+lang: en
+subject: Your CoreSync Premium trial ends soon
+
+Hi Ada,
+
+Your free Premium trial ends on 28 Dec 2026.
+
+After that it continues as a paid plan at €7.99 on the card you added. Nothing to do if you want to keep it; to stop, cancel before then in Settings › Subscription.
+
+Manage subscription: http://localhost:3000/settings/subscription
+
+--
+You received this email because you have a CoreSync account.
+
+--- html bytes: 10924 ---

@@ -59,11 +59,11 @@ describe('plan messages (I-07.13)', () => {
 });
 
 describe('<UpgradePrompt>', () => {
-  test('feature hint from the entitlements, with a link to the plans page', async () => {
+  test('feature hint from the entitlements, with a link to that plan\'s checkout (E-10.12)', async () => {
     const { container } = render(<UpgradePrompt feature="reports.compare" />);
     const note = screen.getByRole('note');
     expect(note).toHaveTextContent('Comparing reports: available on Advanced.');
-    expect(screen.getByRole('link', { name: 'See what each plan includes' })).toHaveAttribute('href', '/help/plans');
+    expect(screen.getByRole('link', { name: 'Upgrade to Advanced' })).toHaveAttribute('href', '/pricing?plan=advanced');
     expect(await axeViolations(container)).toEqual([]);
   });
 
@@ -73,6 +73,7 @@ describe('<UpgradePrompt>', () => {
     unmount();
     const r2 = render(<UpgradePrompt error={{ code: 'FEATURE_NOT_AVAILABLE', feature: 'social.chat', upgrade: null }} />);
     expect(screen.getByRole('note')).toHaveTextContent('Chat: not included in your plan.');
+    expect(screen.getByRole('link', { name: 'See what each plan includes' })).toHaveAttribute('href', '/help/plans');
     r2.unmount();
     useAuth.mockReturnValue({ profile: PROFILE, entitlements: null });
     render(<UpgradePrompt feature="suggestions.ai" />);

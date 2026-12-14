@@ -500,6 +500,97 @@ exports[`API layer requests (characterization) > avatar.api.js › uploadAvatar 
 }
 `;
 
+exports[`API layer requests (characterization) > billing.api.js › createCheckoutAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "field": "value0",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/billing/checkout-session",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "body",
+    "token",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > billing.api.js › createPortalAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/billing/portal-session",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "token",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > billing.api.js › getPlansAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/billing/plans",
+    },
+  ],
+  "outcome": "object",
+  "params": [],
+}
+`;
+
+exports[`API layer requests (characterization) > billing.api.js › getSubscriptionAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/subscription",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+  ],
+}
+`;
+
 exports[`API layer requests (characterization) > calendar.api.js › createCalendarFeedAPICall 1`] = `
 {
   "calls": [

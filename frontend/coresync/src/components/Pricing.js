@@ -1,15 +1,17 @@
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import Reveal from './common/Reveal';
+import { preferredCurrency } from '../billing/money';
 import styles from '../landing/landing.module.css';
 
-/** Monthly list prices in US dollars (B-045). The same numbers as the investor deck and the 2027 P&L; billing
- * isn't live yet, so they are shown, not charged. */
+/** Monthly list prices (B-045), VAT included: the same numbers in EUR and USD (plan 10, billing/catalog.py). The
+ * full comparison, yearly prices and checkout live on /pricing. */
 export const PLAN_PRICES = { free: 0, advanced: 2.99, premium: 7.99 };
 export const PLANS = ['free', 'advanced', 'premium'];
 
-export function formatPrice(amount, language) {
+export function formatPrice(amount, language, currency = preferredCurrency()) {
   return new Intl.NumberFormat(language || 'en', {
-    style: 'currency', currency: 'USD', minimumFractionDigits: amount % 1 ? 2 : 0, maximumFractionDigits: 2,
+    style: 'currency', currency: currency.toUpperCase(), minimumFractionDigits: amount % 1 ? 2 : 0, maximumFractionDigits: 2,
   }).format(amount);
 }
 
@@ -39,7 +41,7 @@ function Pricing () {
             </Reveal>
           ))}
         </div>
-        <p className={styles.pricingNote}>{t('pricing.note')}</p>
+        <p className={styles.pricingNote}>{t('pricing.note')} <Link to="/pricing">{t('pricing.compare')}</Link></p>
       </div>
     </section>
   );

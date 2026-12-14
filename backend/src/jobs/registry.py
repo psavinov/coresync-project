@@ -17,3 +17,4 @@ from jobs import report_retention  # noqa: F401
 from jobs import suggestions  # noqa: F401
 from jobs import webhooks  # noqa: F401
 from jobs import ai  # noqa: F401
+from jobs import billing  # noqa: F401

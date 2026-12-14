@@ -1,0 +1,19 @@
+<mjml lang="en">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-include path="../_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#F8FAFC">
+    <mj-include path="../_partials/header.mjml" />
+    <mj-section background-color="#FFFFFF" border-radius="16px" padding="24px">
+      <mj-column>
+        <mj-text>Hi {{ name }},</mj-text>
+        <mj-text>Thanks for your payment of {{ amount }} for the {{ plan }} plan.</mj-text>
+        <mj-text>{% if renewal_date %}Your plan renews on {{ renewal_date }}. {% endif %}You can cancel or change it any time in Settings › Subscription.</mj-text>
+        {% if invoice_link %}<mj-button href="{{ invoice_link }}">View invoice</mj-button>{% endif %}
+        <mj-text><a href="{{ link }}">Manage subscription</a></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../_partials/footer.mjml" />
+  </mj-body>
+</mjml>

@@ -1,0 +1,11 @@
+Subject: Your CoreSync {{ plan }} trial ends soon
+Hi {{ name }},
+
+Your free {{ plan }} trial ends on {{ trial_end }}.
+
+After that it continues as a paid plan{% if amount %} at {{ amount }}{% endif %} on the card you added. Nothing to do if you want to keep it; to stop, cancel before then in Settings › Subscription.
+
+Manage subscription: {{ link }}
+
+--
+{{ footer_note }}

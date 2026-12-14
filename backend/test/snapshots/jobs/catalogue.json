@@ -91,6 +91,13 @@
    "queue": "default",
    "time_limit": 120000
   },
+  "process_billing_event": {
+   "max_backoff": 300000,
+   "max_retries": 8,
+   "min_backoff": 1000,
+   "queue": "billing",
+   "time_limit": 60000
+  },
   "purge_archived": {
    "max_backoff": 300000,
    "max_retries": 3,
@@ -153,6 +160,13 @@
    "min_backoff": 1000,
    "queue": "default",
    "time_limit": 1800000
+  },
+  "reconcile_billing": {
+   "max_backoff": 300000,
+   "max_retries": 2,
+   "min_backoff": 1000,
+   "queue": "billing",
+   "time_limit": 600000
   },
   "record_analytics_event": {
    "max_backoff": 300000,
@@ -222,6 +236,13 @@
    "max_retries": 1,
    "min_backoff": 1000,
    "queue": "email",
+   "time_limit": 240000
+  },
+  "sweep_billing_events": {
+   "max_backoff": 300000,
+   "max_retries": 0,
+   "min_backoff": 1000,
+   "queue": "billing",
    "time_limit": 240000
   },
   "sweep_webhook_deliveries": {
@@ -433,6 +454,19 @@
    "sweep_webhook_deliveries",
    {
     "minute": "*"
+   }
+  ],
+  [
+   "sweep_billing_events",
+   {
+    "minute": "*/5"
+   }
+  ],
+  [
+   "reconcile_billing",
+   {
+    "hour": 5,
+    "minute": 10
    }
   ]
  ]

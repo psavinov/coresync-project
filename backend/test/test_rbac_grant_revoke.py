@@ -136,7 +136,8 @@ def test_only_the_assignments_module_writes_role_assignments():
     callers = {p.relative_to(SRC).as_posix() for p in SRC.rglob("*.py")
                if re.search(r"from rbac\.assignments import [^\n]*\bgrant\b|assignments\.grant\(", p.read_text())}
     # The admin API (I-07.10) grants too, but only to a caller who already holds admin.access: never the first admin.
-    assert callers <= {"scripts/grant_role.py", "rbac/admin_controller.py"}, callers
+    # Billing (plan 10) grants with source="billing", which grant() limits to assignable_by_billing, non-staff roles.
+    assert callers <= {"scripts/grant_role.py", "rbac/admin_controller.py", "billing/service.py"}, callers
     admin_api = (SRC / "rbac/admin_controller.py").read_text()
     grant_route = admin_api[admin_api.index('def grant_user_role'):]
     assert admin_api.rfind("@admin_required()", 0, admin_api.index("def grant_user_role")) > \

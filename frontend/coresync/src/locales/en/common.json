@@ -42,7 +42,9 @@
     "admin_kpis": "KPI dashboard",
     "privacy": "Privacy policy",
     "terms": "Terms of service",
-    "cookies": "Cookie notice"
+    "cookies": "Cookie notice",
+    "pricing": "Plans and pricing",
+    "checkout_success": "Payment"
   },
   "not_found": {
     "title": "Page not found",

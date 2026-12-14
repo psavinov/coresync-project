@@ -46,6 +46,10 @@ x-api-env: &api-env
   METRICS_ENABLED: ${METRICS_ENABLED:-true}
   # I-03.18: the API asks the worker to map custom values by meaning; only the worker image has the model.
   SUGGESTIONS_EMBEDDINGS: ${SUGGESTIONS_EMBEDDINGS:-on}
+  # Plan 10 (billing): a Stripe sandbox key (sk_test_…) and the `stripe listen` signing secret, from the project .env;
+  # empty = billing off (503 BILLING_UNAVAILABLE). docs/billing.md.
+  STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+  STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
 
 services:
   mongo:

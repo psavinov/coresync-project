@@ -49,6 +49,8 @@ PUBLIC = {
     "csp_reports.receive_csp_report": "CSP report beacon (rate-limited)",
     "telemetry.receive_vitals": "web vitals beacon (OB-22: closed-list schema, rate-limited, no cookie or user read)",
     "analytics.post_events": "consented analytics beacon (rate-limited)",
+    "billing.list_plans": "public plan list for the pricing page (plan 10)",
+    "billing.stripe_webhook": "Stripe webhook: Stripe-Signature HMAC with STRIPE_WEBHOOK_SECRET (plan 10)",
 }
 
 ADMIN_FEATURE = "admin.access"

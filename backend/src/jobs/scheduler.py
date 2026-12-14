@@ -12,7 +12,7 @@ import time
 
 import metrics
 
-from jobs import (analytics, archive, bounces, delivery, derived, digests, enqueue, maintenance, matching, reminders,
+from jobs import (analytics, archive, billing, bounces, delivery, derived, digests, enqueue, maintenance, matching, reminders,
                   report_retention,
                   retention, suggestions, support_mailbox, webhooks, weekly_reports)
 
@@ -45,6 +45,8 @@ PERIODIC_JOBS = [
     (analytics.aggregate_metrics_today, {"minute": 5}),             # I-14.06: hourly, today
     (analytics.aggregate_plan_stats, {"minute": 35}),               # OB-12: hourly, read by the business exporter
     (webhooks.sweep_webhook_deliveries, {"minute": "*"}),         # I-15.13: due retries, missed sends
+    (billing.sweep_billing_events, {"minute": "*/5"}),            # plan 10: Stripe events whose job never finished
+    (billing.reconcile_billing, {"hour": 5, "minute": 10}),        # E-10.10: Stripe subscriptions vs roles
 ]
 
 

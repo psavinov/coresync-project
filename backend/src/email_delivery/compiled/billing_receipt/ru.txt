@@ -1,0 +1,12 @@
+Subject: Квитанция CoreSync
+Здравствуйте, {{ name }}!
+
+Спасибо за оплату тарифа {{ plan }}: {{ amount }}.
+
+{% if renewal_date %}Тариф продлится {{ renewal_date }}. {% endif %}Отменить или сменить его можно в любой момент: Настройки › Подписка.
+
+{% if invoice_link %}Открыть счёт: {{ invoice_link }}{% endif %}
+Управление подпиской: {{ link }}
+
+--
+{{ footer_note }}

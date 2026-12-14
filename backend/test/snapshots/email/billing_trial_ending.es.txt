@@ -1,0 +1,15 @@
+lang: es
+subject: Tu prueba de CoreSync Premium termina pronto
+
+Hola, Ada:
+
+Tu prueba gratuita del plan Premium termina el 28 Dec 2026.
+
+Después continúa como plan de pago (€7.99) con la tarjeta que añadiste. Si quieres seguir, no tienes que hacer nada; para pararlo, cancélalo antes en Ajustes › Suscripción.
+
+Gestionar suscripción: http://localhost:3000/settings/subscription
+
+--
+Recibes este correo porque tienes una cuenta de CoreSync.
+
+--- html bytes: 10963 ---

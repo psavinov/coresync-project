@@ -31,7 +31,7 @@
     "title": "Pricing",
     "intro": "Start free. Upgrade when you want more room to grow.",
     "per_month": "/ month",
-    "note": "Prices in US dollars. Paid plans aren't on sale yet: start free today and we'll let you know when they open.",
+    "note": "Prices include VAT where it applies.",
     "plans": {
       "free": {
         "name": "Free",
@@ -65,7 +65,8 @@
           "f5": "Webhooks and integrations"
         }
       }
-    }
+    },
+    "compare": "Compare plans and pricing"
   },
   "contact": {
     "title": "Contact",
@@ -102,5 +103,58 @@
     "feedback": "If something is hard or impossible to use, please tell us what you tried and on which device. We answer within 5 working days.",
     "feedback_email": "Email {{email}}",
     "enforcement": "If our answer doesn't help, you can contact the accessibility authority in your country."
+  },
+  "billing": {
+    "title": "Plans and pricing",
+    "intro": "Start free. Upgrade when you want more room to grow; cancel any time.",
+    "loading": "Loading plans…",
+    "load_failed": "The plans couldn't be loaded. Please try again later.",
+    "not_available": "Paid plans aren't on sale yet. Start free today.",
+    "cancelled": "Checkout was cancelled: you haven't been charged.",
+    "interval_label": "Billing period",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "yearly_saving": "2 months free",
+    "currency_label": "Currency",
+    "per_month": "/ month",
+    "per_year": "/ year",
+    "per_month_equivalent": "That's {{price}} a month",
+    "trial": "{{days}}-day free trial",
+    "start_free": "Start free",
+    "your_plan": "Your plan",
+    "manage": "Manage billing",
+    "switch": "Switch to {{plan}}",
+    "choose": "Choose {{plan}}",
+    "try": "Try {{plan}} free for {{days}} days",
+    "compare": "Compare plans",
+    "feature": "Feature",
+    "included": "Included",
+    "not_included": "Not included",
+    "unlimited": "Unlimited",
+    "vat_included": "VAT included where it applies",
+    "footnote": "Prices include VAT for customers in the EU. Plans renew automatically until you cancel; cancelling takes two clicks in Settings › Subscription and keeps your plan until the end of the period you paid for.",
+    "checkout": {
+      "title": "Upgrade to {{plan}}",
+      "trial": "Free for the first {{days}} days. We'll remind you before the trial ends; cancel before then and you won't be charged.",
+      "next": "You'll enter your payment details on Stripe's secure page. Your plan starts as soon as the payment is confirmed.",
+      "waiver": "I want my plan to start right away.",
+      "waiver_help": "By starting now you lose the 14-day right of withdrawal for this purchase. You can still cancel the renewal at any time.",
+      "waiver_required": "Tick the box to agree that your plan starts right away.",
+      "coupon": "Discount code",
+      "coupon_help": "You can also enter it on the payment page.",
+      "have_coupon": "Have a discount code?",
+      "continue": "Continue to payment",
+      "failed": "Checkout couldn't be opened. Please try again."
+    },
+    "success": {
+      "waiting": "Confirming your payment…",
+      "title": "Welcome to {{plan}}!",
+      "body": "Your plan is active. Everything it includes is ready to use.",
+      "trial": "Your free trial has started. We'll remind you before it ends.",
+      "continue": "Go to CoreSync",
+      "slow": "We've got your payment and are activating your plan. This can take a minute; you'll see it in Settings › Subscription.",
+      "check_settings": "Open Settings › Subscription"
+    },
+    "dash": "—"
   }
 }

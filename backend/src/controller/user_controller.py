@@ -1,4 +1,5 @@
 import json
+import logging
 from analytics import track
 from util import reminder_schedule
 from util.logging_setup import security_event
@@ -185,6 +186,17 @@ def delete_user(user_id):
     elif not isinstance(body.get("confirm_email"), str) or not user.get("email") \
             or normalize_email(body["confirm_email"]) != normalize_email(user["email"]):
         return error(400, "Type your account email to confirm.", code="CONFIRMATION_MISMATCH")
+
+    # E-10.16: a running subscription is cancelled at Stripe before anything is deleted; if Stripe can't be reached
+    # the deletion stops here (the user retries) rather than leaving a charge behind.
+    from billing.service import cancel_for_deletion
+    from billing.stripe_api import StripeError
+    try:
+        cancel_for_deletion(get_db(), user_id)
+    except StripeError:
+        logging.getLogger(__name__).exception("billing: subscription not cancelled; account deletion stopped")
+        return error(503, "We couldn't cancel your subscription just now, so your account wasn't deleted. Please try "
+                          "again in a few minutes.", code="BILLING_UNAVAILABLE")
 
     # BE-08: remove the account first so a failure part-way never leaves a user
     # without data; then cascade to everything the user owns (idempotent).

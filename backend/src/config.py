@@ -106,6 +106,11 @@ ENV_VARS = {
     "metrics_enabled": "METRICS_ENABLED",     # I-12.13: GET /metrics (Prometheus)
     "metrics_token": "METRICS_TOKEN",         # bearer token for /metrics; required outside dev mode
     "api_docs": "API_DOCS",                   # I-15.02: Redoc page + staff spec (dev/staging only); default = dev mode
+    # Plan 10 (billing): Stripe secret key (sk_test_… / rk_… locally), webhook signing secret (whsec_…), pinned API
+    # version. Billing endpoints answer 503 BILLING_UNAVAILABLE while the key is unset.
+    "stripe_secret_key": "STRIPE_SECRET_KEY",
+    "stripe_webhook_secret": "STRIPE_WEBHOOK_SECRET",
+    "stripe_api_version": "STRIPE_API_VERSION",
 }
 BOOL_KEYS = {"webhooks_allow_http", "dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure", "bounce_imap_ssl", "support_imap_ssl", "storage_create_bucket",
              "events_in_api", "metrics_enabled", "api_docs"}
@@ -221,6 +226,21 @@ def _validate(config):
     _validate_data_stores(config, dev)
     _validate_storage(config)
     _validate_timezone(config)
+    _validate_stripe(config, dev)
+
+
+def _validate_stripe(config, dev):
+    """Plan 10: a Stripe key looks like one; outside dev mode it needs the webhook secret, and a live key needs a
+    non-dev deployment (a laptop never charges real cards)."""
+    key = config.get("stripe_secret_key") or ""
+    if not key:
+        return
+    if not key.startswith(("sk_", "rk_")):
+        raise ConfigError("STRIPE_SECRET_KEY must be a Stripe secret (sk_…) or restricted (rk_…) key.")
+    if not dev and not (config.get("stripe_webhook_secret") or "").startswith("whsec_"):
+        raise ConfigError("STRIPE_SECRET_KEY outside dev mode requires STRIPE_WEBHOOK_SECRET (whsec_…).")
+    if dev and key.startswith(("sk_live_", "rk_live_")):
+        raise ConfigError("A live Stripe key isn't accepted in dev mode: use the sandbox's test key.")
 
 
 def _validate_encryption_keys(config):

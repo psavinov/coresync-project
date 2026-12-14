@@ -1,0 +1,12 @@
+Subject: Tu recibo de CoreSync
+Hola, {{ name }}:
+
+Gracias por tu pago de {{ amount }} por el plan {{ plan }}.
+
+{% if renewal_date %}Tu plan se renueva el {{ renewal_date }}. {% endif %}Puedes cancelarlo o cambiarlo cuando quieras en Ajustes › Suscripción.
+
+{% if invoice_link %}Ver factura: {{ invoice_link }}{% endif %}
+Gestionar suscripción: {{ link }}
+
+--
+{{ footer_note }}
