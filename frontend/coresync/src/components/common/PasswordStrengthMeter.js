@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import ProgressBar from 'react-bootstrap/ProgressBar';
 import { estimatePasswordStrength, MIN_ACCEPTED_SCORE } from '../../util/passwordStrength';
 
-const VARIANTS = ['danger', 'danger', 'warning', 'success', 'success'];
+const TONES = ['danger', 'danger', 'warning', 'success', 'success'];
 
 /** Live, accessible strength hint for a new password (plans/11 I-13.07). */
 export default function PasswordStrengthMeter({ password, userInputs = [], id = 'password-strength' }) {
@@ -27,12 +26,10 @@ export default function PasswordStrengthMeter({ password, userInputs = [], id = 
   const tooWeak = strength.score < MIN_ACCEPTED_SCORE;
   return (
     <div id={id} className="mb-2" aria-live="polite">
-      <ProgressBar
-        now={(strength.score + 1) * 20}
-        variant={VARIANTS[strength.score]}
-        style={{ height: 6 }}
-        aria-hidden="true"
-      />
+      {/* DS-12: own bar; the text below is the accessible equivalent */}
+      <div className="cs-meter" data-tone={TONES[strength.score]} aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((step) => <span key={step} className={step <= strength.score ? 'cs-meter-on' : ''} />)}
+      </div>
       <small className={tooWeak ? 'text-danger' : 'text-muted'}>
         {t('password_strength.label', { label: t(`password_strength.${strength.score}`) })}
         {tooWeak ? ` ${t('password_strength.too_weak')}` : ''}

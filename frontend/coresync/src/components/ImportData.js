@@ -1,18 +1,18 @@
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import Badge from 'react-bootstrap/Badge';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Table from 'react-bootstrap/Table';
 import { useAuth } from '../context/AuthContext';
 import { toUserMessage } from '../util/api/errorMessages';
 import { IMPORT_TEMPLATES, importTemplateUrl, previewImportAPICall, runImportAPICall } from '../util/api/import.api';
+import Chip from './common/Chip';
 
 const MAX_BYTES = 1_000_000;
 const SEPARATOR = ' · ';
 const PATH = ' › ';
 const NONE = '—';
-const STATUS_VARIANT = { new: 'success', existing: 'secondary', invalid: 'danger' };
+const STATUS_TONE = { new: 'success', existing: 'neutral', invalid: 'danger' };
 
 function readText(file) {
   if (typeof file.text === 'function') return file.text();
@@ -111,7 +111,7 @@ export default function ImportData() {
                         <ul className="mb-0 ps-3 text-danger">{row.errors.map((e) => <li key={`${e.field}-${e.code}`}>{errorText(e)}</li>)}</ul>
                       )}
                     </td>
-                    <td><Badge bg={STATUS_VARIANT[row.status]}>{t(`import.status.${row.status}`)}</Badge></td>
+                    <td><Chip variant="status" tone={STATUS_TONE[row.status]}>{t(`import.status.${row.status}`)}</Chip></td>
                   </tr>
                 ))}
               </tbody>

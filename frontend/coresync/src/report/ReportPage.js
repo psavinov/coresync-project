@@ -25,6 +25,7 @@ import { formatPercent } from '../util/numbers';
 import { insightText } from './insightText';
 import styles from './ReportPage.module.css';
 import { FLAGS, useFlag } from '../context/useFlag';
+import ScoreDial from '../components/progress/ScoreDial';
 
 const WHOLE_INSIGHT = '_';
 const FOLLOW_THROUGH_DAYS = 28;
@@ -75,9 +76,12 @@ function SummaryCard({ report, previous }) {
           <h3 className={styles.metricName}>{t('page.score')}</h3>
           {typeof score === 'number' ? (
             <>
-              <p className={styles.number} aria-label={t('page.score_value', { score })}>
-                {score}<span className={styles.unit} aria-hidden="true">/100</span>
-              </p>
+              <div className="d-flex align-items-center gap-3">
+                <ScoreDial score={score} size={72} />
+                <p className={styles.number} aria-label={t('page.score_value', { score })}>
+                  {score}<span className={styles.unit} aria-hidden="true">/100</span>
+                </p>
+              </div>
               <p className={`${styles.trend} ${trend ? styles[trend.key] : ''}`}>
                 {trend ? (
                   <><Icon name={TREND_ICON[trend.key]} className="me-1" />

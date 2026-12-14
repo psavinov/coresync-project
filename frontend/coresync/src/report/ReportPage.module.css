@@ -120,7 +120,7 @@
 
 .valueCard {
   padding: var(--cs-space-2) var(--cs-space-3);
-  border-inline-start: 6px solid var(--value-color);
+  border-inline-start: var(--cs-stripe) solid var(--value-color);
   border-radius: var(--cs-radius-md);
   background: var(--cs-surface-2);
   break-inside: avoid;

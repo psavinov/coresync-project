@@ -1,7 +1,7 @@
 /* Values grid (I-04.07): a responsive card grid that replaces the absolutely positioned canvas on /app/values. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));   /* DS-12: 1 col at 375, 2 at 768 */
   gap: var(--cs-space-3);
   padding: var(--cs-space-3);
   margin: 0;
@@ -14,19 +14,30 @@
   flex-direction: column;
   gap: var(--cs-space-2);
   min-height: 9rem;
-  padding: var(--cs-space-3) var(--cs-space-3) var(--cs-space-3) calc(var(--cs-space-3) + 6px);
+  padding: var(--cs-space-3) var(--cs-space-3) var(--cs-space-3) calc(var(--cs-space-3) + var(--cs-stripe));
   border: 1px solid var(--cs-border);
   border-radius: var(--cs-radius-lg);
   background: var(--cs-surface);
   color: var(--cs-text);
   /* No overflow: hidden (B-011): it clipped the "…" menu. The stripe rounds its own corners instead. */
+  transition: box-shadow var(--cs-duration-fast) var(--cs-ease), border-color var(--cs-duration-fast) var(--cs-ease);
+}
+
+/* DS-12 interactive card: hover lifts by elevation 1 (Daylight) / a lighter surface tone (Night). */
+.card:hover {
+  border-color: var(--cs-border-strong);
+  box-shadow: var(--cs-shadow-sm);
+}
+
+:global([data-bs-theme="dark"]) .card:hover {
+  background: var(--cs-surface-2);
 }
 
 .card::before {
   content: "";
   position: absolute;
   inset: -1px auto -1px -1px;   /* over the border, so it meets the rounded edge */
-  width: 7px;
+  width: calc(var(--cs-stripe) + 1px);   /* + the border it covers */
   border-radius: var(--cs-radius-lg) 0 0 var(--cs-radius-lg);
   background: var(--value-color);
 }

@@ -15,7 +15,7 @@
 .group {
   margin-bottom: var(--cs-space-3);
   padding-left: var(--cs-space-3);
-  border-left: 6px solid var(--value-color);
+  border-inline-start: var(--cs-stripe) solid var(--value-color);
 }
 
 .groupTitle {

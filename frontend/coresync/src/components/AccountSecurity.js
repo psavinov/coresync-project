@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
-import ListGroup from 'react-bootstrap/ListGroup';
 import Modal from 'react-bootstrap/Modal';
 import DialogShell from './common/DialogShell';
 import { useAuth } from '../context/AuthContext';
@@ -16,6 +15,7 @@ import TwoStepVerification from './TwoStepVerification';
 import Passkeys from './Passkeys';
 import CalendarFeed from './CalendarFeed';
 import ImportData from './ImportData';
+import Chip from './common/Chip';
 
 /** Settings › Security: change password (I-05.07) and active sessions (I-05.08). */
 
@@ -142,21 +142,21 @@ export function SessionsList() {
       {error && <Alert variant="danger" role="alert">{error}</Alert>}
       {sessions === null && !error && <p>{t('common:app.loading')}</p>}
       {sessions && (
-        <ListGroup className="cs-sessions-list">
+        <ul className="cs-list cs-sessions-list">
           {sessions.map((s) => (
-            <ListGroup.Item key={s.id} className="d-flex justify-content-between align-items-center">
+            <li key={s.id}>
               <span>
                 <strong>{describeAgent(s.user_agent, t)}</strong>
-                {s.current && <span className="badge text-bg-success ms-2">{t('security.this_device')}</span>}
+                {s.current && <Chip variant="status" tone="success" className="ms-2">{t('security.this_device')}</Chip>}
                 <br />
                 <small className="text-muted">{t('security.last_active', { date: formatDisplayDate(s.last_used_at) })}</small>
               </span>
               <Button size="sm" variant="ghost-danger" onClick={() => revoke(s)}>
                 {t('security.log_out')}
               </Button>
-            </ListGroup.Item>
+            </li>
           ))}
-        </ListGroup>
+        </ul>
       )}
     </section>
   );

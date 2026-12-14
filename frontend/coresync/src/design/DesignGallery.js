@@ -1,19 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import Alert from 'react-bootstrap/Alert';
-import Badge from 'react-bootstrap/Badge';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Nav from 'react-bootstrap/Nav';
-import ProgressBar from 'react-bootstrap/ProgressBar';
 import Spinner from 'react-bootstrap/Spinner';
 import Icon, { ICONS } from '../components/common/Icon';
-import { ColorDot } from '../components/common/ColorPicker';
 import Skeleton from '../components/common/Skeleton';
 import FieldHelp from '../components/common/FieldHelp';
 import { FieldError } from '../components/common/FormErrors';
 import { contrastRatio } from '../styles/contrast';
 import { VALUE_PALETTE } from '../styles/palette';
-import { valueColorVars } from '../theme/valuePalette';
+import { accentFor, valueColorVars } from '../theme/valuePalette';
+import { useTheme } from '../theme/ThemeContext';
+import Chip from '../components/common/Chip';
+import TargetBar from '../components/progress/TargetBar';
+import ProgressRing from '../components/progress/ProgressRing';
+import ScoreDial from '../components/progress/ScoreDial';
 import styles from './DesignGallery.module.css';
 import Notice from '../components/common/Notice';
 import EmptyState from '../components/common/EmptyState';
@@ -173,19 +175,23 @@ function Cards() {
         <article key={name} className={styles.card} style={valueColorVars(hex)}>
           <h3 className="h5">{name}</h3>
           <p className="small text-muted mb-2">{i + 1} goal{i ? 's' : ''} · this week {i + 1} of 4 done</p>
-          <ProgressBar now={(i + 1) * 25} aria-label={`${name} progress`} />
+          <TargetBar reached={['min', 'mid', 'max', null][i]} label={`${name}: ${['Minimum', 'Target', 'Stretch', 'no'][i]} reached`} />
         </article>
       ))}
+      <div className={styles.row} aria-label="Progress">
+        <ProgressRing done={2} total={5} label="2 of 5 done" /><ProgressRing done={5} total={5} label="5 of 5 done" />
+        <ScoreDial score={72} /><span>72/100</span>
+      </div>
     </div>
   );
 }
 
 function Chips() {
+  const { resolved: theme } = useTheme();
   return (
     <div className={styles.row}>
-      {VALUE_PALETTE.map(({ name, hex }) => <span key={name} className={styles.chip}><ColorDot color={hex} /> {name}</span>)}
-      <Badge bg="primary">Primary</Badge><Badge bg="success">Done</Badge><Badge bg="danger">Overdue</Badge>
-      <Badge bg="secondary" pill>12</Badge>
+      {VALUE_PALETTE.map(({ name, hex }) => <Chip key={name} variant="value" color={accentFor(hex, theme)}>{name}</Chip>)}
+      <Chip>Neutral</Chip><Chip variant="value" color="var(--cs-chart-2)">Health</Chip><Chip variant="status" tone="success">Done</Chip><Chip variant="status" tone="danger">Overdue</Chip><Chip variant="count">12</Chip>
     </div>
   );
 }

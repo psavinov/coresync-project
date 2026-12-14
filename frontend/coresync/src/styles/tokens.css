@@ -137,6 +137,7 @@
   --cs-radius-lg: 12px;             /* cards */
   --cs-radius-xl: 16px;             /* dialogs, sheets */
   --cs-radius-pill: 999px;          /* chips, badges */
+  --cs-stripe: 4px;                 /* value stripe on cards and rows (DS-12) */
   --cs-radius-round: 50%;           /* avatars, dots */
 
   /* Elevation: hairline first; shadows only for raised (1), menus/popovers (2), dialogs (3) */

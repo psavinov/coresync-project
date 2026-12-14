@@ -189,6 +189,83 @@
   box-shadow: 0 0 0 100rem var(--cs-primary-subtle) inset, var(--cs-focus-ring);
 }
 
+/* Chips (DS-12): pill; neutral, value (dot + name), status (icon + text on the tone's tint), count. Tone text on its
+   tint is in the contrast check. */
+.cs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cs-space-1);
+  max-width: 100%;
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--cs-radius-pill);
+  background: var(--cs-surface-2);
+  color: var(--cs-text);
+  font-size: var(--cs-text-sm);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.cs-chip-dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--cs-radius-round);
+  background: var(--value-color, var(--cs-text-muted));
+}
+
+.cs-chip-count {
+  min-width: 1.5rem;
+  justify-content: center;
+  padding-inline: 0.375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-tone-success { background: var(--cs-success-bg); color: var(--cs-success); }
+.cs-tone-danger { background: var(--cs-danger-bg); color: var(--cs-danger); }
+.cs-tone-warning { background: var(--cs-warning-bg); color: var(--cs-warning-text); }
+.cs-tone-info { background: var(--cs-info-bg); color: var(--cs-info); }
+
+/* Plain list of rows in a hairline card (replaces Bootstrap ListGroup). */
+.cs-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-lg);
+  background: var(--cs-surface);
+}
+
+.cs-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cs-space-2);
+  padding: var(--cs-space-2) var(--cs-space-3);
+}
+
+.cs-list > li + li {
+  border-top: 1px solid var(--cs-border);
+}
+
+/* Segmented strength meter (password); colour from the tone, text next to it carries the meaning. */
+.cs-meter {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  margin-bottom: var(--cs-space-1);
+}
+
+.cs-meter > span {
+  height: 0.375rem;
+  border-radius: var(--cs-radius-pill);
+  background: var(--cs-surface-2);
+}
+
+.cs-meter[data-tone="danger"] > .cs-meter-on { background: var(--cs-danger); }
+.cs-meter[data-tone="warning"] > .cs-meter-on { background: var(--cs-warning-text); }
+.cs-meter[data-tone="success"] > .cs-meter-on { background: var(--cs-success); }
+
 /* Alerts and notices (DS-13): soft tint, body-colour text, the status colour only on the icon and links. Covers
    react-bootstrap <Alert> and <Notice> alike. Pairs (status / text on each tint) are in contrast.js. */
 .alert {

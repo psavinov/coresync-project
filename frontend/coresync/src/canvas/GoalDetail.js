@@ -17,6 +17,7 @@ import { LevelSuggestions, groupByLevel, useActionSuggestions } from './ActionSu
 import UpgradePrompt from '../components/common/UpgradePrompt';
 import { useEntitlement } from '../context/useEntitlement';
 import styles from './GoalDetail.module.css';
+import TargetBar from '../components/progress/TargetBar';
 
 export const LEVELS = ['min', 'mid', 'max'];
 const WEEKS = 4;
@@ -237,6 +238,7 @@ const GoalDetail = memo(function GoalDetail({
         {t(`ladder.deadline.${deadline.key}`, { count: deadline.days })}
       </p>
       <h3 className="h6">{t('ladder.title')}</h3>
+      <TargetBar reached={goal.reached || null} />
       <ol className={styles.ladder}>
         {LEVELS.map((level, index) => {
           const reached = index <= reachedIndex;

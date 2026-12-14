@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
+import combo from '../common/Combobox.module.css';   // DS-12: same popup as the combobox
 import { getPlaceAPICall, searchPlacesAPICall } from '../../util/api/places.api';
 
 const MIN_CHARS = 2;
@@ -94,17 +95,16 @@ export default function CityPicker({ token, value, onChange, disabled = false })
         onBlur={() => setTimeout(() => setOpen(false), 150)}
       />
       {showList && (
-        <div id={listId} role="listbox" aria-label={t('city.label')} className="list-group position-absolute w-100 shadow-sm"
-          style={{ zIndex: 10, maxHeight: '16rem', overflowY: 'auto' }}>
-          {items.length === 0 && <div className="list-group-item text-muted" role="presentation">{t('city.none')}</div>}
+        <div id={listId} role="listbox" aria-label={t('city.label')} className={combo.listbox}>
+          {items.length === 0 && <div className={`${combo.note}`} role="presentation">{t('city.none')}</div>}
           {items.map((place, index) => (
             <div key={place.id} id={`${listId}-${index}`} role="option" aria-selected={index === active} tabIndex={-1}
-              className={`list-group-item list-group-item-action ${index === active ? 'active' : ''}`}
+              className={combo.option}
               onMouseDown={(event) => { event.preventDefault(); choose(place); }}>
               {label(place)}
             </div>
           ))}
-          <div className="list-group-item small text-muted" role="presentation">{t('city.credit')}</div>
+          <div className={`${combo.note} small`} role="presentation">{t('city.credit')}</div>
         </div>
       )}
       <Form.Text id={`${ids}-city-help`} className="fw-light helper-text" muted>{t('city.help')}</Form.Text>

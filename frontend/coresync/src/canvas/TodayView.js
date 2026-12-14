@@ -20,6 +20,7 @@ import { shouldPromptReview } from '../report/reviewState';
 import styles from './TodayView.module.css';
 import { FLAGS, useFlag } from '../context/useFlag';
 import Notice from '../components/common/Notice';
+import ProgressRing from '../components/progress/ProgressRing';
 
 const STREAK_LOOKBACK_DAYS = 60;
 const DUE_SOON_DAYS = 14;
@@ -186,7 +187,12 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
   return (
     <div className={styles.today}>
       <div className={styles.stats} aria-live="polite">
-        {total > 0 && <strong>{t('today.progress', { done: doneToday, total })}</strong>}
+        {total > 0 && (
+          <span className="d-inline-flex align-items-center gap-2">
+            <ProgressRing done={doneToday} total={total} />
+            <strong>{t('today.progress', { done: doneToday, total })}</strong>
+          </span>
+        )}
         <span>
           <Icon name="flag" className="me-1" />
           {streak ? t('today.streak', { count: streak }) : t('today.streak_none')}
