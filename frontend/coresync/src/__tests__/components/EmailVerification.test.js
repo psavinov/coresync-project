@@ -37,6 +37,32 @@ describe('VerifyEmailLanding (I-05.05)', () => {
     fetch.mockReturnValue(jsonResponse({ error: 'Bad Request', message: 'This link is invalid or has expired.' }, { ok: false, status: 400 }));
     render(<VerifyEmailLanding />);
     expect(await screen.findByText('This link is invalid or has expired.')).toBeInTheDocument();
+    expect(screen.getByText('Log in to get a new one.')).toBeInTheDocument();
+  });
+
+  const badLink = () => {
+    window.history.replaceState(null, '', '/verify-email?token=used');
+    fetch.mockReturnValueOnce(jsonResponse({ error: 'Bad Request', code: 'INVALID_LINK', message: 'x' }, { ok: false, status: 400 }));
+  };
+
+  test('[B-062] signed in and unconfirmed: a bad link offers "Resend link", which sends a new one', async () => {
+    useAuth.mockReturnValue({ profile: { ...PROFILE, email_verified: false }, setProfile: vi.fn() });
+    badLink();
+    render(<VerifyEmailLanding />);
+    expect(await screen.findByText('This link is invalid or has expired.')).toBeInTheDocument();
+    fetch.mockReturnValueOnce(jsonResponse({ email_verified: false, sent: true }));
+    userEvent.click(screen.getByRole('button', { name: 'Resend link' }));
+    expect(await screen.findByText('Sent! Check your inbox.')).toBeInTheDocument();
+    expect(fetch.mock.calls[1][0]).toBe('http://api.test/api/v1/auth/verify-email/resend');
+  });
+
+  test('[B-062] signed in and already confirmed: the old link says so instead of "invalid"', async () => {
+    useAuth.mockReturnValue({ profile: { ...PROFILE, email_verified: true }, setProfile: vi.fn() });
+    badLink();
+    render(<VerifyEmailLanding />);
+    expect(await screen.findByText('Your email address is already confirmed.')).toBeInTheDocument();
+    expect(screen.queryByText('This link is invalid or has expired.')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Resend link' })).toBeNull();
   });
 });
 

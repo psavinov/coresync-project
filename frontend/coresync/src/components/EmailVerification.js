@@ -50,7 +50,7 @@ export function VerifyEmailLanding() {
     window.history.replaceState(null, '', '/');
     LINKS[path][0](emailToken,
       (data) => setResult({ ok: true, path, data }),
-      (error) => setResult({ ok: false, message: error?.message }));
+      (error) => setResult({ ok: false, path, message: error?.message }));
   }, []);
 
   const applied = useRef(false);
@@ -62,30 +62,35 @@ export function VerifyEmailLanding() {
   }, [result, profile, setProfile]);
 
   if (!result) return null;
+  // B-062: a used or broken confirmation link: already confirmed → say so; unconfirmed → a new link from here.
+  const verifyFailed = !result.ok && result.path === VERIFY_PATH;
+  if (verifyFailed && profile?.email_verified) {
+    return (
+      <Alert variant="info" dismissible onClose={() => setResult(null)} className="mt-2 mb-0" style={NOTICE_STYLE} role="status">
+        {t('verify.already_confirmed')}
+      </Alert>
+    );
+  }
   return (
-    <Alert variant={result.ok ? 'success' : 'danger'} dismissible onClose={() => setResult(null)} className="mt-2 mb-0" style={NOTICE_STYLE} role="status">
-      {result.ok ? t(LINKS[result.path][1]) : (result.message || t('verify.invalid'))}
+    <Alert variant={result.ok ? 'success' : 'danger'} dismissible onClose={() => setResult(null)}
+      className="mt-2 mb-0 d-flex flex-wrap align-items-center gap-2" style={NOTICE_STYLE} role="status">
+      <span>{result.ok ? t(LINKS[result.path][1]) : (verifyFailed ? t('verify.invalid') : (result.message || t('verify.invalid')))}</span>
+      {verifyFailed && (profile ? <ResendLink /> : <span>{t('verify.invalid_log_in')}</span>)}
     </Alert>
   );
 }
 
-/** Reminder shown to logged-in users whose address isn't confirmed yet, with a resend button. */
-export function EmailVerificationBanner() {
+/** "Resend link" for a signed-in user whose address isn't confirmed, with its own sent / failed status. */
+function ResendLink() {
   const { t } = useTranslation('auth');
   const { profile } = useAuth();
   const [state, setState] = useState('idle');   // idle | sending | sent | error
-  const [hidden, setHidden] = useState(false);
-
-  if (!profile || profile.email_verified !== false || hidden) return null;
-
   const resend = () => {
     setState('sending');
     resendVerificationAPICall(profile.token, () => setState('sent'), () => setState('error'));
   };
-
   return (
-    <Alert variant="warning" dismissible onClose={() => setHidden(true)} className="mt-2 mb-0 d-flex flex-wrap align-items-center gap-2" style={NOTICE_STYLE}>
-      <span><Trans t={t} i18nKey="verify.pending" values={{ email: profile.email }} components={{ strong: <strong /> }} /></span>
+    <>
       {state === 'sent' && <span role="status">{t('verify.resent')}</span>}
       {state === 'error' && <span role="alert">{t('verify.resend_failed')}</span>}
       {state !== 'sent' && (
@@ -93,6 +98,22 @@ export function EmailVerificationBanner() {
           {state === 'sending' ? t('verify.sending') : t('verify.resend')}
         </Button>
       )}
+    </>
+  );
+}
+
+/** Reminder shown to logged-in users whose address isn't confirmed yet, with a resend button. */
+export function EmailVerificationBanner() {
+  const { t } = useTranslation('auth');
+  const { profile } = useAuth();
+  const [hidden, setHidden] = useState(false);
+
+  if (!profile || profile.email_verified !== false || hidden) return null;
+
+  return (
+    <Alert variant="warning" dismissible onClose={() => setHidden(true)} className="mt-2 mb-0 d-flex flex-wrap align-items-center gap-2" style={NOTICE_STYLE}>
+      <span><Trans t={t} i18nKey="verify.pending" values={{ email: profile.email }} components={{ strong: <strong /> }} /></span>
+      <ResendLink />
     </Alert>
   );
 }

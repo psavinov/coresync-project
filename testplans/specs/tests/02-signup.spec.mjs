@@ -36,16 +36,24 @@ test('SIGN-001..003 · Sign up, verification email, confirm', async ({ page }) =
   const link = firstLink(mail.text, '/verify-email');
   await page.goto(link);
   await expect(page.getByText('Thanks! Your email address is confirmed.')).toBeVisible();
-  // SIGN-004 · used link
+  // SIGN-004 · used link, already confirmed (B-062): says so rather than "invalid"
   await page.goto(link);
-  await expect(page.getByText('This link is invalid or has expired.')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Resend link' })).toBeVisible();
+  await expect(page.getByText('Your email address is already confirmed.')).toBeVisible();
 });
 
-test('SIGN-004b · Broken link', async ({ page }) => {
+test('SIGN-004b · Broken link: signed out → log in; signed in and unconfirmed → Resend link', async ({ page }) => {
   await page.goto('/verify-email?token=broken123');
   await expect(page.getByText('This link is invalid or has expired.')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Resend link' })).toBeVisible();
+  await expect(page.getByText('Log in to get a new one.')).toBeVisible();
+  const d = await openSignup(page);
+  const email = await fill(d);
+  await submit(page, d);
+  await expect(page).toHaveURL(/\/app/, { timeout: 15_000 });
+  await waitForEmail(email, { subject: /Confirm/ });
+  await page.goto('/verify-email?token=broken123');
+  const notice = page.getByRole('status').filter({ hasText: 'This link is invalid or has expired.' });
+  await notice.getByRole('button', { name: 'Resend link' }).click();
+  await expect(notice).toContainText('Sent! Check your inbox.');
 });
 
 test('SIGN-005 · Resend verification link', async ({ page }) => {
