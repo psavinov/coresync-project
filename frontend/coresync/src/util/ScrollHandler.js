@@ -11,7 +11,7 @@ const ScrollHandler = ({children}) => {
         return;
       }
 
-      const navBarLinks = document.querySelectorAll('#navbar .scrollto');
+      const navBarLinks = document.querySelectorAll('#navbar .cs-section-link');
 
       const position = window.scrollY + 200;
       navBarLinks.forEach((navBarLink) => {

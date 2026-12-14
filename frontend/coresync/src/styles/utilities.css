@@ -1,13 +1,13 @@
 /* App-wide utility classes (plans/09 §9.6). Keep this list short; component styles go in X.module.css. */
 
-span.lnk:hover,
-span.lnk:active,
-span.lnk:focus {
+span.cs-nav-item:hover,
+span.cs-nav-item:active,
+span.cs-nav-item:focus {
   color: var(--cs-primary);
   text-decoration: none;
 }
 
-span.lnk:hover {
+span.cs-nav-item:hover {
   cursor: pointer;
 }
 

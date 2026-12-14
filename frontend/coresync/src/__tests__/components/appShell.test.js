@@ -180,16 +180,16 @@ describe('touch targets are at least 44 × 44 px (I-04.02)', () => {
     ['src/components/shell/Shell.module.css', '.fab'],
     ['src/components/shell/Shell.module.css', '.sidebar-toggle'],
     ['src/components/shell/Shell.module.css', '.sidebar-link'],
-    ['src/components/Header.module.css', '.nav :global(.lnk):not(.btn-top)'],
+    ['src/components/Header.module.css', '.nav :global(.cs-nav-item):not(.btn-top)'],
     ['src/components/Header.module.css', '.btn-top'],
-    ['src/components/Header.module.css', '.mobile-nav-toggle'],
+    ['src/components/Header.module.css', '.menu-toggle'],
     ['src/components/Header.module.css', '.notifications-icon:global(.btn)'],
     ['src/components/Header.module.css', '.theme-item :global(.cs-theme-toggle)'],
     ['src/components/ProfileBar.module.css', '.profile-bar'],
   ])('%s %s', (file, selector) => {
     const { w, h } = size(rule(css(file), selector));
     // Header text links and the Log in / Sign up buttons are as wide as their label; only their height needs a floor.
-    if (!selector.includes('lnk') && selector !== '.btn-top') expect(w).toBeGreaterThanOrEqual(44);
+    if (!selector.includes('cs-nav-item') && selector !== '.btn-top') expect(w).toBeGreaterThanOrEqual(44);
     expect(h).toBeGreaterThanOrEqual(44);
   });
 });

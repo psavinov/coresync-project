@@ -18,7 +18,7 @@ function Pricing () {
   return (
     <section id="pricing" className={styles.pricing} aria-labelledby="pricing-title">
       <div className="container">
-        <div className={styles.sectionHeader}>
+        <div className={styles.sectionIntro}>
           <h2 id="pricing-title" className={styles.sectionTitle}>{t('pricing.title')}</h2>
           <p className={styles.sectionDescription}>{t('pricing.intro')}</p>
         </div>

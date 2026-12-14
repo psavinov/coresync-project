@@ -187,7 +187,7 @@ describe('ScrollHandler', () => {
     render(
       <ScrollProvider>
         <ScrollHandler>
-          <nav id="navbar"><span className="scrollto" data-hash="about">About</span></nav>
+          <nav id="navbar"><span className="cs-section-link" data-hash="about">About</span></nav>
           <section id="about">About</section>
           <Probe onRef={(r) => refs.push(r)} />
         </ScrollHandler>

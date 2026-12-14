@@ -44,7 +44,7 @@ describe('axe: screens and dialogs (I-04.21)', () => {
 
   test('login and sign-up dialogs', async () => {
     await open('/', false);
-    userEvent.click(await screen.findByText('Log in'));
+    userEvent.click((await screen.findAllByText('Log in'))[0]);   // header (DS-17: the hero has one too)
     await screen.findByText('Log in to CoreSync');
     expect(await axeViolations()).toEqual([]);
     userEvent.click(screen.getByText('Close'));

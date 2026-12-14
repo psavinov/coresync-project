@@ -37,7 +37,7 @@ function AppNavItems({ onNavigate }) {
     const count = item.key === 'community' ? badge.total : 0;
     return (
       <li key={item.key}>
-        <Link to={item.to} className={`lnk nav-link ${active ? "active" : ""}`} aria-current={active ? "page" : undefined}
+        <Link to={item.to} className={`cs-nav-item nav-link ${active ? "active" : ""}`} aria-current={active ? "page" : undefined}
           onClick={onNavigate}>{t(item.labelKey)}
           <CountBadge count={count} label={t('community.badge.total', { count })} className="ms-1" />
         </Link>
@@ -197,7 +197,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   const navItem = (section, label) => (
     <li>
       <span
-        className={`lnk nav-link scrollto ${!openCanvas && activeSection === section ? "active" : ""}`}
+        className={`cs-nav-item nav-link cs-section-link ${!openCanvas && activeSection === section ? "active" : ""}`}
         data-hash={section}
         aria-current={!openCanvas && activeSection === section ? "page" : undefined}
         {...clickable(() => handleMenuClick(() => scrollToRef(section), true))}
@@ -206,7 +206,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   );
 
   return (
-    <header id="header" className={`${styles.header} fixed-top d-flex d-print-none align-items-center ${overHero ? styles.headerTransparent : ''} ${(!openCanvas && activeSection !== "main") ? styles.headerScrolled : ""}`}>
+    <header id="header" className={`${styles.header} fixed-top d-flex d-print-none align-items-center ${overHero ? styles.headerTransparent : ''} ${(!openCanvas && activeSection !== "main") ? styles.headerRaised : ""}`}>
       <div className="container d-flex justify-content-between align-items-center">
 
         <div id="logo" className={styles.logo}>
@@ -214,7 +214,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
           <Logo variant="mono" /></a>
         </div>
 
-        <nav id="navbar" className={`${styles.topNav} ${styles.nav} navbar ${mobileNavBar ? styles.navbarMobile : ""}`} aria-label={t('nav.label')}>
+        <nav id="navbar" className={`${styles.topNav} ${styles.nav} navbar ${mobileNavBar ? styles.navOpen : ""}`} aria-label={t('nav.label')}>
           <ul className={styles.topNav}>
             {/* First in the DOM so it tops the mobile menu; CSS order puts it before theme and log-in on desktop (I-01.04). */}
             <li className={styles.langItem}><LanguageSelector /></li>
@@ -232,8 +232,8 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
 
             {!profile && !initializing && (
               <>
-                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ${styles.btnTopGhost} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenLogin(true), true))}>{tAuth('login.open')}</span></li>
-                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn btn-primary ${styles.btnTop} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenSignup(true), true))}>{tAuth('signup.open')}</span></li>
+                <li className={styles.authItem}><span className={`cs-nav-item ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ${styles.btnTopGhost} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenLogin(true), true))}>{tAuth('login.open')}</span></li>
+                <li className={styles.authItem}><span className={`cs-nav-item ${mobileNavBar ? "nav-link" : `btn btn-primary ${styles.btnTop} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenSignup(true), true))}>{tAuth('signup.open')}</span></li>
               </>
             )}
 
@@ -245,7 +245,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
 
           <Icon
             name={mobileNavBar ? "close" : "menu"}
-            className={styles.mobileNavToggle}
+            className={styles.menuToggle}
             aria-expanded={mobileNavBar}
             {...clickable(() => setMobileNavBar((prev) => !prev), mobileNavBar ? t('nav.menu_close') : t('nav.menu_open'))}
           />

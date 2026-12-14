@@ -42,7 +42,7 @@ function Contact () {
   return (
     <section id="contact" className={styles.contact}>
       <div className="container">
-        <div className={styles.sectionHeader}>
+        <div className={styles.sectionIntro}>
           <h2 className={styles.sectionTitle}>{t('contact.title')}</h2>
           <p className={styles.sectionDescription}>{t('contact.intro')}</p>
         </div>
@@ -51,30 +51,27 @@ function Contact () {
       <ContactMap />
 
       <div className="container mt-5">
-        <div className="row">
-            <div className={`${styles.info} justify-content-center d-flex align-items-center flex-column`}>
-              <div>
-                <Icon name="location" />
-                <p>{CONTACT.street}<br />{CONTACT.city}</p>
-              </div>
-
-              <div>
-                <Icon name="email" />
-                <p>{CONTACT.email}</p>
-              </div>
-            </div>
-
-            <div className={`${styles.socialLinks} d-flex justify-content-center`}>
-              {SOCIAL_LINKS.map(({ network, labelKey, url }) => (url ? (
-                <a key={network} className={`lnk ${network} mx-1`} href={url} target="_blank" rel="noopener noreferrer" aria-label={t(labelKey)}>
-                  <Icon name={network} />
-                </a>
-              ) : (
-                <span key={network} className={`${network} mx-1`} aria-hidden="true"><Icon name={network} /></span>
-              )))}
-            </div>
-
+        {/* DS-17: address and email as two small cards; the social row styles links and placeholders alike */}
+        <div className={styles.contactCards}>
+          <div className={styles.contactCard}>
+            <Icon name="location" className={styles.contactIcon} />
+            <p>{CONTACT.street}<br />{CONTACT.city}</p>
           </div>
+          <div className={styles.contactCard}>
+            <Icon name="email" className={styles.contactIcon} />
+            <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+          </div>
+        </div>
+
+        <div className={styles.socialLinks}>
+          {SOCIAL_LINKS.map(({ network, labelKey, url }) => (url ? (
+            <a key={network} className={styles.social} href={url} target="_blank" rel="noopener noreferrer" aria-label={t(labelKey)}>
+              <Icon name={network} />
+            </a>
+          ) : (
+            <span key={network} className={styles.social} aria-hidden="true"><Icon name={network} /></span>
+          )))}
+        </div>
       </div>
     </section>
   );

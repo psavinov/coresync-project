@@ -8,7 +8,7 @@ import Hero from '../landing/Hero';
 
 function Main ({ setOpenCanvas }) {
   const { profile, initializing, signup, login } = useAuth();
-  const { t } = useTranslation('landing');
+  const { t } = useTranslation(['landing', 'auth']);
   const [openSignup, setOpenSignup] = useState(false);
   const [openLogin, setOpenLogin] = useState(false);
 
@@ -19,9 +19,17 @@ function Main ({ setOpenCanvas }) {
       <div className={styles.mainContainer}>
         <h1>{t('hero.title')}</h1>
         <h2>{t('hero.subtitle')}</h2>
-        <button type="button" className="btn btn-primary btn-lg" disabled={initializing} onClick={profile ? () => setOpenCanvas(true) : () => setOpenSignup(true)}>
-          <span>{profile ? t('hero.cta_signed_in') : t('hero.cta')}</span>
-        </button>
+        {/* DS-17 / D7: the page's one Dawn element; a quiet "Log in" beside it so phones see both above the fold (F6) */}
+        <div className={styles.heroActions}>
+          <button type="button" className="btn btn-dawn btn-lg" disabled={initializing} onClick={profile ? () => setOpenCanvas(true) : () => setOpenSignup(true)}>
+            {profile ? t('hero.cta_signed_in') : t('hero.cta')}
+          </button>
+          {!profile && (
+            <button type="button" className={`btn btn-link btn-lg ${styles.heroLogin}`} disabled={initializing} onClick={() => setOpenLogin(true)}>
+              {t('auth:login.open')}
+            </button>
+          )}
+        </div>
       </div>
 
       {(!profile && openSignup) && (

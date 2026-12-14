@@ -67,24 +67,17 @@
 }
 
 .main h1 {
-  margin: 30px 0 10px 0;
-  font-size: 48px;
+  margin: 30px var(--cs-space-3) 10px;
+  font-size: var(--cs-display);
   font-weight: 700;
-  line-height: 56px;
+  line-height: var(--cs-leading-display);
   letter-spacing: var(--cs-heading-tracking);
   color: var(--hero-text);
 }
 
-@media (max-width: 768px) {
-  .main h1 {
-    font-size: 28px;
-    line-height: 36px;
-  }
-}
-
 .main h2 {
   color: var(--hero-muted);
-  margin-bottom: 50px;
+  margin: 0 var(--cs-space-3) 50px;
   font-size: 24px;
 }
 
@@ -96,7 +89,7 @@
   }
 }
 
-.section-header .section-title {
+.section-intro .section-title {
   font-size: 32px;
   color: var(--cs-text);
   text-align: center;
@@ -105,7 +98,7 @@
   margin-bottom: 5px;
 }
 
-.section-header .section-description {
+.section-intro .section-description {
   text-align: center;
   padding-bottom: 40px;
   color: var(--cs-text-muted);
@@ -124,17 +117,16 @@
   padding: 80px 0;
 }
 
-/* Transparent figure (scripts/recolor-about.py): original colours on the light section, shades of white on dark. */
-.about .about-container .background {
-  min-height: 300px;
-  background: url(/img/about-light.png) center top no-repeat;
-  background-image: image-set(url(/img/about-light.webp) type("image/webp"), url(/img/about-light.png) type("image/png"));
-  margin-bottom: 10px;
+/* DS-17: core-and-orbit art beside the steps (the template's figure is gone). */
+.about .about-art {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--cs-space-3);
 }
 
-:global([data-bs-theme="dark"]) .about .about-container .background {
-  background-image: url(/img/about-dark.png);
-  background-image: image-set(url(/img/about-dark.webp) type("image/webp"), url(/img/about-dark.png) type("image/png"));
+.about .about-art :global(svg) {
+  width: min(100%, 18rem);
+  height: auto;
 }
 
 .about .about-container .title {
@@ -259,48 +251,76 @@
   padding: 80px 0 40px 0;
 }
 
-.contact .info {
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--cs-space-3);
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.contact-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cs-space-3);
+  padding: var(--cs-space-3) var(--cs-space-4);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-lg);
+  background: var(--cs-bg);
   color: var(--cs-text);
 }
 
-.contact .info :global(.cs-icon) {
-  font-size: 32px;
-  color: var(--cs-primary);
-  float: left;
-  line-height: 0;
+.contact-card p {
+  margin: 0;
 }
 
-.contact .info p {
-  padding: 0 0 10px 50px;
-  margin-bottom: 20px;
-  line-height: 22px;
-  font-size: 14px;
+.contact-icon {
+  flex: none;
+  font-size: 1.5rem;
+  color: var(--cs-primary);
 }
 
 .contact .social-links {
-  padding: 20px 0;
+  display: flex;
+  justify-content: center;
+  gap: var(--cs-space-2);
+  padding: var(--cs-space-4) 0;
 }
 
-.contact .social-links span {
-  font-size: 18px;
-  background: var(--cs-surface-inverse);
-  color: var(--cs-white);
-  line-height: 1;
-  border-radius: var(--cs-radius-round);
-  text-align: center;
-  width: 36px;
-  height: 36px;
-  transition: var(--cs-duration-base) var(--cs-ease);
+.contact .social {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--cs-radius-round);
+  background: var(--cs-surface-2);
+  color: var(--cs-text);
+  font-size: 1.125rem;
+  transition: background var(--cs-duration-base) var(--cs-ease), color var(--cs-duration-base) var(--cs-ease);
 }
 
-.contact .social-links span :global(.cs-icon) {
-  line-height: 0;
-}
-
-.contact .social-links span:hover {
+.contact a.social:hover {
   background: var(--cs-primary);
-  color: var(--cs-white);
+  color: var(--cs-on-primary);
+}
+
+/* DS-17: hero actions (Dawn CTA + Log in) and the report line closing "How it works". */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--cs-space-2) var(--cs-space-3);
+}
+
+.hero-login {
+  color: var(--hero-text);
+}
+
+.about .about-after {
+  margin-top: var(--cs-space-4);
+  padding-top: var(--cs-space-3);
+  border-top: 1px solid var(--cs-border);
+  color: var(--cs-text-muted);
 }

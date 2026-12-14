@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Main from '../../components/Main';
 import Signup from '../../components/Signup';
@@ -18,7 +18,7 @@ beforeEach(() => {
 test('Main: login modal can switch back to signup and close', () => {
   render(<Main setOpenCanvas={vi.fn()} />);
   userEvent.click(screen.getByText('Get started'));
-  userEvent.click(screen.getByText('Log in'));
+  userEvent.click(within(screen.getByRole('dialog')).getByText('Log in'));   // DS-17: the hero has its own Log in
   userEvent.click(screen.getByText('Sign up'));
   expect(screen.getByText('Create your account')).toBeInTheDocument();
   userEvent.click(screen.getByText('Close'));

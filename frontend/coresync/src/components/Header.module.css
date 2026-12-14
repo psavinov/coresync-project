@@ -31,7 +31,7 @@
   border-bottom-color: transparent;
 }
 
-.header.header-scrolled {
+.header.header-raised {
   background: var(--cs-surface);
   box-shadow: var(--cs-shadow-sm);
   height: 70px;
@@ -66,8 +66,8 @@
 }
 
 /* Nav links only: the Log in / Sign up buttons (.btn-top) take the button styles (DS-10). */
-.nav :global(.lnk):not(.btn-top),
-.nav :global(.lnk):not(.btn-top):focus {
+.nav :global(.cs-nav-item):not(.btn-top),
+.nav :global(.cs-nav-item):not(.btn-top):focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -82,15 +82,15 @@
   position: relative;
 }
 
-.nav :global(.lnk) :global(.cs-icon),
-.nav :global(.lnk):focus :global(.cs-icon) {
+.nav :global(.cs-nav-item) :global(.cs-icon),
+.nav :global(.cs-nav-item):focus :global(.cs-icon) {
   font-size: 12px;
   line-height: 0;
   margin-left: 5px;
 }
 
-/* B-083: the underline is for nav links only; the Log in / Sign up buttons (also .lnk) get no pseudo-element. */
-.nav>ul>li>:global(.lnk):not(.btn-top):before {
+/* B-083: the underline is for nav links only; the Log in / Sign up buttons (also .cs-nav-item) get no pseudo-element. */
+.nav>ul>li>:global(.cs-nav-item):not(.btn-top):before {
   content: "";
   position: absolute;
   width: 100%;
@@ -104,27 +104,27 @@
 }
 
 .nav>ul>li>span:global(.active):before,
-.nav>ul>li>:global(.lnk):hover:before,
-.nav>ul>li:hover>:global(.lnk):before {
+.nav>ul>li>:global(.cs-nav-item):hover:before,
+.nav>ul>li:hover>:global(.cs-nav-item):before {
   visibility: visible;
   transform: scaleX(1);
 }
 
 /* No underline in the mobile sheet; out-specifies the hover rule above without !important. */
-.navbar-mobile.nav>ul>li>:global(.lnk):before,
-.navbar-mobile.nav>ul>li>:global(.lnk):hover:before,
-.navbar-mobile.nav>ul>li:hover>:global(.lnk):before {
+.nav-open.nav>ul>li>:global(.cs-nav-item):before,
+.nav-open.nav>ul>li>:global(.cs-nav-item):hover:before,
+.nav-open.nav>ul>li:hover>:global(.cs-nav-item):before {
   visibility: hidden;
 }
 
-.nav :global(.lnk):hover,
+.nav :global(.cs-nav-item):hover,
 .nav :global(.active),
 .nav :global(.active):focus,
-.nav li:hover>:global(.lnk) {
+.nav li:hover>:global(.cs-nav-item) {
   color: var(--hdr-fg);
 }
 
-.mobile-nav-toggle {
+.menu-toggle {
   color: var(--hdr-fg);
   font-size: 28px;
   width: 44px;
@@ -138,7 +138,7 @@
 }
 
 @media (max-width: 991px) {
-  .mobile-nav-toggle {
+  .menu-toggle {
     display: block;
   }
 }
@@ -149,7 +149,7 @@
   }
 }
 
-.navbar-mobile {
+.nav-open {
   position: fixed;
   overflow: hidden;
   top: 0;
@@ -161,13 +161,13 @@
   z-index: 999;
 }
 
-.navbar-mobile .mobile-nav-toggle {
+.nav-open .menu-toggle {
   position: absolute;
   top: 15px;
   right: 15px;
 }
 
-.navbar-mobile ul.top-nav {
+.nav-open ul.top-nav {
   display: block;
   position: absolute;
   top: 55px;
@@ -181,12 +181,12 @@
   max-height: fit-content;
 }
 
-.navbar-mobile.nav>ul.top-nav>li {
+.nav-open.nav>ul.top-nav>li {
   padding: 0 20px;   /* B-053: the one inset every row shares (links, language, theme, log in / profile) */
 }
 
-.navbar-mobile :global(.lnk),
-.navbar-mobile :global(.lnk):focus {
+.nav-open :global(.cs-nav-item),
+.nav-open :global(.cs-nav-item):focus {
   padding: 10px 0;
   font-size: 15px;
   color: var(--cs-text);
@@ -194,10 +194,10 @@
 
 /* B-053: only the page links: a bare `.active` also hit the chosen language's `.dropdown-item.active`, painting its
    text the same blue as its highlight (unreadable in the light theme). */
-.navbar-mobile :global(.lnk):hover,
-.navbar-mobile :global(.lnk.active),
-.navbar-mobile li:hover>:global(.lnk),
-.navbar-mobile .auth-item :global(.dropdown-toggle):hover {
+.nav-open :global(.cs-nav-item):hover,
+.nav-open :global(.cs-nav-item.active),
+.nav-open li:hover>:global(.cs-nav-item),
+.nav-open .auth-item :global(.dropdown-toggle):hover {
   color: var(--cs-primary);
 }
 
@@ -292,9 +292,9 @@
 
 /* B-053: in the mobile sheet the toggles sit on the rows' shared inset (`li` padding above): left-aligned, without
    the centred 44px header box, the profile's button padding, or the header's light colours. */
-.navbar-mobile .lang-item :global(.cs-language-toggle),
-.navbar-mobile .theme-item :global(.cs-theme-toggle),
-.navbar-mobile .auth-item :global(.dropdown-toggle) {
+.nav-open .lang-item :global(.cs-language-toggle),
+.nav-open .theme-item :global(.cs-theme-toggle),
+.nav-open .auth-item :global(.dropdown-toggle) {
   justify-content: flex-start;
   min-width: 0;
   padding: 10px 0;

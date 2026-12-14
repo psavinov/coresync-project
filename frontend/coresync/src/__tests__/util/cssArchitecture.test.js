@@ -51,12 +51,12 @@ describe('CSS architecture (I-09.07)', () => {
   test('[B-053] mobile menu: one left edge for every row; the chosen language stays readable', () => {
     const css = read('src/components/Header.module.css').replace(/\/\*[\s\S]*?\*\//g, '');
     // A bare `.active` would also recolour `.dropdown-item.active` (blue on blue in the light theme).
-    expect(css).not.toMatch(/\.navbar-mobile :global\(\.active\),/);
-    expect(css).toMatch(/\.navbar-mobile :global\(\.lnk\.active\)/);
+    expect(css).not.toMatch(/\.nav-open :global\(\.active\),/);
+    expect(css).toMatch(/\.nav-open :global\(\.cs-nav-item\.active\)/);
     // One inset for every row, on the li; the toggles sit on it, left-aligned.
-    expect(css).toMatch(/\.navbar-mobile\.nav>ul\.top-nav>li \{\s*padding: 0 20px;/);
-    expect(css).toMatch(/\.navbar-mobile :global\(\.lnk\):focus \{\s*padding: 10px 0;/);
-    expect(css).toMatch(/\.navbar-mobile \.auth-item :global\(\.dropdown-toggle\) \{\s*justify-content: flex-start;\s*min-width: 0;\s*padding: 10px 0;/);
+    expect(css).toMatch(/\.nav-open\.nav>ul\.top-nav>li \{\s*padding: 0 20px;/);
+    expect(css).toMatch(/\.nav-open :global\(\.cs-nav-item\):focus \{\s*padding: 10px 0;/);
+    expect(css).toMatch(/\.nav-open \.auth-item :global\(\.dropdown-toggle\) \{\s*justify-content: flex-start;\s*min-width: 0;\s*padding: 10px 0;/);
     // The profile toggle's 24px offset is for the desktop bar only.
     expect(read('src/components/ProfileBar.js')).toMatch(/className=\{`ms-lg-4 /);
   });

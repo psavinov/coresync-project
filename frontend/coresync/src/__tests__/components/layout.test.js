@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import { setCookieConsent } from '../../privacy/cookieConsent';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
@@ -43,7 +43,10 @@ describe('static sections', () => {
   test('[FE-16] social icons are decorative until a profile URL is configured', () => {
     setCookieConsent({ media: true });   // map loaded: no consent placeholder (its button and link)
     render(<Contact />);
-    expect(screen.queryAllByRole('link')).toHaveLength(0);
+    // DS-17: the email address is a mailto link; no social links
+    const links = screen.queryAllByRole('link');
+    expect(links).toHaveLength(1);
+    expect(links[0].getAttribute('href')).toMatch(/^mailto:/);
     expect(screen.queryAllByRole('button')).toHaveLength(0);
   });
 
@@ -69,7 +72,7 @@ describe('Main', () => {
   test('signup modal can switch to login', () => {
     render(<Main setOpenCanvas={vi.fn()} />);
     userEvent.click(screen.getByText('Get started'));
-    userEvent.click(screen.getByText('Log in'));
+    userEvent.click(within(screen.getByRole('dialog')).getByText('Log in'));   // DS-17: the hero has its own Log in
     expect(screen.getByText('Log in to CoreSync')).toBeInTheDocument();
   });
 
@@ -166,27 +169,27 @@ describe('Header', () => {
 
   test('mobile toggle switches the nav mode', () => {
     const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-    userEvent.click(container.querySelector('.mobile-nav-toggle'));
-    expect(container.querySelector('#navbar')).toHaveClass('navbar-mobile');
+    userEvent.click(container.querySelector('.menu-toggle'));
+    expect(container.querySelector('#navbar')).toHaveClass('nav-open');
   });
 
   test('DI-006: Log in from the phone menu closes the menu', () => {
     inboxApi.getUnreadCountAPICall.mockImplementation(() => {});
     const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-    const toggle = container.querySelector('.mobile-nav-toggle');
+    const toggle = container.querySelector('.menu-toggle');
     userEvent.click(toggle);
     userEvent.click(screen.getByText('Log in'));
-    expect(container.querySelector('#navbar')).not.toHaveClass('navbar-mobile');
+    expect(container.querySelector('#navbar')).not.toHaveClass('nav-open');
   });
 
   test('DI-006: a menu left open is closed when the login lands', () => {
     inboxApi.getUnreadCountAPICall.mockImplementation(() => {});
     const { container, rerender } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
-    userEvent.click(container.querySelector('.mobile-nav-toggle'));
-    expect(container.querySelector('#navbar')).toHaveClass('navbar-mobile');
+    userEvent.click(container.querySelector('.menu-toggle'));
+    expect(container.querySelector('#navbar')).toHaveClass('nav-open');
     auth = { ...auth, profile: PROFILE };
     rerender(<ScrollProvider><Header setOpenCanvas={vi.fn()} openCanvas /></ScrollProvider>);
-    expect(container.querySelector('#navbar')).not.toHaveClass('navbar-mobile');
+    expect(container.querySelector('#navbar')).not.toHaveClass('nav-open');
   });
 
   describe('logged in', () => {

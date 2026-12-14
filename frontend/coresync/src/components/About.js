@@ -1,14 +1,14 @@
 import { useTranslation } from 'react-i18next';
 import Reveal from './common/Reveal';
 import Icon from './common/Icon';
+import Illustration from '../illustrations/Illustration';
 import styles from '../landing/landing.module.css';
 
-/** The four steps of the product, in order (B-046): values → goals → daily actions → report. */
+/** How it works in three steps (DS-17): values → goals → today, with the domain icons; the report closes the list. */
 export const ABOUT_STEPS = [
-  { key: 'values', icon: 'heart' },
-  { key: 'goals', icon: 'goals' },
-  { key: 'actions', icon: 'calendar-check' },
-  { key: 'report', icon: 'report' },
+  { key: 'values', icon: 'value' },
+  { key: 'goals', icon: 'goal' },
+  { key: 'actions', icon: 'today' },
 ];
 
 function About () {
@@ -34,9 +34,15 @@ function About () {
                 </li>
               ))}
             </ol>
+            <p className={styles.aboutAfter}>
+              <Icon name="report" className="me-2" /><strong>{t('about.steps.report.title')}.</strong> {t('about.steps.report.text')}
+            </p>
           </div>
 
-          <Reveal className={`col-lg-5 ${styles.background} order-lg-2 order-1`} effect="fade-left" delay={100} />
+          {/* DS-17: the core-and-orbit art replaces the template's figure */}
+          <Reveal className={`col-lg-5 ${styles.aboutArt} order-lg-2 order-1`} effect="fade-left" delay={100}>
+            <Illustration name="values" />
+          </Reveal>
         </div>
 
       </Reveal>
