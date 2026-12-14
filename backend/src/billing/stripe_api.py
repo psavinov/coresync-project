@@ -128,6 +128,20 @@ def list_all(path, params=None, *, config=None, limit=100):
         params["starting_after"] = data[-1]["id"]
 
 
+def webhook_secret(config):
+    """STRIPE_WEBHOOK_SECRET, else the one `stripe listen` wrote to STRIPE_WEBHOOK_SECRET_FILE (local compose)."""
+    if config.get("stripe_webhook_secret"):
+        return config["stripe_webhook_secret"]
+    path = config.get("stripe_webhook_secret_file")
+    if not path:
+        return None
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return fh.read().strip() or None
+    except OSError:
+        return None
+
+
 def verify_signature(payload, header, secret, *, tolerance=SIGNATURE_TOLERANCE_SECONDS, now=None):
     """Raise SignatureError unless `header` (Stripe-Signature) signs the raw `payload` bytes with `secret`."""
     if not secret:

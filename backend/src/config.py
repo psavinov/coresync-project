@@ -110,6 +110,9 @@ ENV_VARS = {
     # version. Billing endpoints answer 503 BILLING_UNAVAILABLE while the key is unset.
     "stripe_secret_key": "STRIPE_SECRET_KEY",
     "stripe_webhook_secret": "STRIPE_WEBHOOK_SECRET",
+    # Local docker compose: the stripe-listen service writes its signing secret here (used when the variable above
+    # is unset), so a sandbox key is all .env needs.
+    "stripe_webhook_secret_file": "STRIPE_WEBHOOK_SECRET_FILE",
     "stripe_api_version": "STRIPE_API_VERSION",
 }
 BOOL_KEYS = {"webhooks_allow_http", "dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure", "bounce_imap_ssl", "support_imap_ssl", "storage_create_bucket",

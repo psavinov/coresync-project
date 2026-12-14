@@ -21,6 +21,7 @@ Russian, Spanish.
 
 ```sh
 docker compose up -d --build                     # mongo, redis, mailpit, migrate, api, events, worker, scheduler
+                                                 # (+ stripe-sync, stripe-listen with STRIPE_SECRET_KEY in .env: docs/billing.md)
 curl -s localhost:8000/health/ready
 cd frontend/coresync && npm ci
 REACT_APP_CORESYNC_SERVER=http://localhost:8000 REACT_APP_EVENTS_SERVER=http://localhost:8001 npm start   # :3000

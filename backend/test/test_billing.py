@@ -452,3 +452,22 @@ def test_renewal_extends_the_role_only_once_the_invoice_is_paid(stripe, db, user
     assert role_of(db)["expires_at"] == paid_until
     service.sync_subscription(db, {**rolled, "latest_invoice": {**renewal, "status": "paid"}}, now=NOW)
     assert role_of(db)["expires_at"] == dt.datetime(2027, 2, 17, 12, 0)
+
+
+def test_webhook_secret_from_the_stripe_listen_file(tmp_path):
+    """Local compose: stripe-listen writes its signing secret to a shared file; the variable still wins."""
+    path = tmp_path / "webhook_secret"
+    assert stripe_api.webhook_secret({"stripe_webhook_secret_file": str(path)}) is None
+    path.write_text("whsec_from_file\n")
+    assert stripe_api.webhook_secret({"stripe_webhook_secret_file": str(path)}) == "whsec_from_file"
+    assert stripe_api.webhook_secret({"stripe_webhook_secret": "whsec_env",
+                                      "stripe_webhook_secret_file": str(path)}) == "whsec_env"
+
+
+def test_compose_stripe_listen_forwards_every_handled_event():
+    import pathlib
+    import re
+    compose = (pathlib.Path(__file__).resolve().parents[2] / "docker-compose.yml").read_text()
+    events = re.search(r"--events ([a-z_.,]+)", compose).group(1).split(",")
+    assert sorted(events) == sorted(service.HANDLED_EVENTS)
+    assert "--forward-to http://api:8000/api/v1/billing/webhook" in compose

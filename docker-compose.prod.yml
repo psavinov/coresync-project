@@ -96,6 +96,11 @@ services:
   # Dev-only helpers stay out of a production stack.
   mailpit:
     profiles: [local-only]
+  # Plan 10: production uses a Stripe webhook endpoint (scripts.stripe_sync --webhook-url) and runs the sync by hand.
+  stripe-sync:
+    profiles: [local-only]
+  stripe-listen:
+    profiles: [local-only]
 
   migrate:
     <<: *app

@@ -124,7 +124,7 @@ def stripe_webhook():
     payload = request.get_data(cache=False)
     try:
         stripe_api.verify_signature(payload, request.headers.get("Stripe-Signature"),
-                                    current_app.config.get("stripe_webhook_secret"))
+                                    stripe_api.webhook_secret(current_app.config))
     except stripe_api.SignatureError as exc:
         log.warning("billing: rejected webhook: %s", exc)
         return error(400, "Invalid signature.", code="INVALID_SIGNATURE")
