@@ -12,13 +12,13 @@ describe('base styles (I-09.04)', () => {
   test('one global :focus-visible ring from the focus token', () => {
     expect(BASE).toMatch(/:focus-visible\s*{[^}]*box-shadow:\s*var\(--cs-focus-ring\)/);
     expect(BASE).toMatch(/:focus-visible\s*{[^}]*outline:\s*2px solid transparent/);   // survives forced-colors
-    expect(TOKENS).toMatch(/--cs-focus-ring:\s*0 0 0 1px #FFFFFF, 0 0 0 4px #0A94F5/);
+    expect(TOKENS).toMatch(/--cs-focus-ring:\s*0 0 0 2px #FFFFFF, 0 0 0 4px #3B82F0/);   // DS-04: Core 500
   });
 
   test('the ring edge is >= 3:1 against page and surface backgrounds', () => {
     const tokens = parseTokens(read('src/styles/tokens.css'));
-    expect(contrastRatio('#0A94F5', tokens['cs-surface'])).toBeGreaterThanOrEqual(3);
-    expect(contrastRatio('#0A94F5', tokens['cs-bg'])).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(tokens['cs-focus'], tokens['cs-surface'])).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(tokens['cs-focus'], tokens['cs-bg'])).toBeGreaterThanOrEqual(3);
   });
 
   test.each(APP_CSS)('no outline removal without a :focus-visible replacement in %s', (file) => {

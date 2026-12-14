@@ -52,7 +52,7 @@ const UI = 3;          // WCAG 1.4.11 component boundaries
 /** Foreground/background token pairs the UI actually uses, with the minimum ratio. */
 export const PAIRS = [
   ...['cs-text', 'cs-text-muted', 'cs-primary', 'cs-primary-hover', 'cs-navy', 'cs-accent-text', 'cs-success',
-    'cs-warning-text', 'cs-danger', 'cs-info'].flatMap((fg) => [
+    'cs-warning-text', 'cs-danger', 'cs-info', 'cs-dawn-text', 'cs-sync-text'].flatMap((fg) => [
     { fg, bg: 'cs-surface', min: TEXT },
     { fg, bg: 'cs-bg', min: TEXT },
   ]),
@@ -62,6 +62,12 @@ export const PAIRS = [
   ...['cs-primary', 'cs-primary-hover', 'cs-navy', 'cs-success', 'cs-danger', 'cs-info']
     .map((bg) => ({ fg: 'cs-on-primary', bg, min: TEXT })),
   { fg: 'cs-on-accent', bg: 'cs-accent', min: TEXT },
+  { fg: 'cs-on-accent', bg: 'cs-dawn', min: TEXT },          // Dawn-filled CTA (DS-02 D7)
+  { fg: 'cs-primary', bg: 'cs-surface-2', min: TEXT },
+  { fg: 'cs-focus', bg: 'cs-surface', min: UI },           // focus ring (DS-04)
+  { fg: 'cs-focus', bg: 'cs-bg', min: UI },
+  { fg: 'cs-sync', bg: 'cs-surface', min: UI },            // score dial, alignment ring
+  { fg: 'cs-dawn-text', bg: 'cs-surface-2', min: TEXT },
   { fg: 'cs-text-inverse', bg: 'cs-surface-inverse', min: TEXT },
   { fg: 'cs-text-inverse-muted', bg: 'cs-surface-inverse', min: TEXT },
   { fg: 'cs-link-inverse', bg: 'cs-surface-inverse', min: TEXT },

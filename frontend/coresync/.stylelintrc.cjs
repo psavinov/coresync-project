@@ -10,10 +10,12 @@ module.exports = {
     'selector-max-id': 0,
     'declaration-block-no-duplicate-properties': [true, { ignore: ['consecutive-duplicates-with-different-values'] }],
     'block-no-empty': true,
+    // DS-04: the Core / Dawn / Sync / Ink primitive ramps are internal to tokens.css; use the semantic tokens.
+    'declaration-property-value-disallowed-list': [{ '/.*/': ['/var\\(\\s*--cs-(core|dawn|sync|ink)-\\d/'] }, { message: 'Use a semantic token, not a primitive ramp (--cs-core-*, --cs-dawn-*, --cs-sync-*, --cs-ink-*)' }],
   },
   overrides: [
     // The token sheet is where hex values live; bootstrap.scss mirrors them for Sass (a test keeps them in sync).
-    { files: ['src/styles/tokens.css', 'src/styles/bootstrap.scss'], rules: { 'color-no-hex': null } },
+    { files: ['src/styles/tokens.css', 'src/styles/bootstrap.scss'], rules: { 'color-no-hex': null, 'declaration-property-value-disallowed-list': null } },
     // base: reduced motion / theme switching; vendor: beating Bootstrap utilities; utilities: utility semantics.
     { files: ['src/styles/base.css', 'src/styles/vendor.css', 'src/styles/utilities.css'], rules: { 'declaration-no-important': null } },
     { files: ['**/*.scss'], customSyntax: 'postcss-scss' },

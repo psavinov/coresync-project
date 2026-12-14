@@ -54,7 +54,7 @@ describe('no-FOUC theme head script (I-09.18)', () => {
 
   test('color-scheme and per-scheme theme-color metas', () => {
     expect(HTML).toContain('<meta name="color-scheme" content="light dark" />');
-    expect(HTML).toContain('<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />');
+    expect(HTML).toContain('<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)" />');
     expect(HTML).toContain('<meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)" />');
   });
 });

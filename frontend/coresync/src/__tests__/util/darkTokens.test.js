@@ -26,8 +26,10 @@ describe('dark tokens: CoreSync Night (I-09.16)', () => {
   });
 
   test('every light colour token has its own dark value (except fixed white)', () => {
-    const colourTokens = [...CSS.slice(0, CSS.indexOf('[data-bs-theme="dark"]')).matchAll(/--(cs-[a-z0-9-]+):\s*(#|rgba?\(|0 )/g)]
-      .map(([, name]) => name).filter((name) => name !== 'cs-white');
+    // Up to the real dark block (the header comment also mentions the selector); primitive ramps are theme-free (DS-04).
+    const colourTokens = [...CSS.slice(0, CSS.indexOf('@media screen')).matchAll(/--(cs-[a-z0-9-]+):\s*(#|rgba?\(|0 )/g)]
+      .map(([, name]) => name).filter((name) => name !== 'cs-white' && !/^cs-(core|dawn|sync|ink)-\d/.test(name));
+    expect(colourTokens.length).toBeGreaterThan(30);
     const missing = colourTokens.filter((name) => !new RegExp(`--${name}:`).test(darkBlock));
     expect(missing).toEqual([]);
   });
@@ -37,7 +39,7 @@ describe('dark tokens: CoreSync Night (I-09.16)', () => {
       'cs-bg': '#0F172A', 'cs-surface': '#1E293B', 'cs-surface-2': '#273449', 'cs-text': '#E2E8F0',
       'cs-text-muted': '#94A3B8', 'cs-primary': '#5AA9FF', 'cs-on-primary': '#0F172A', 'cs-border-strong': '#64748B',
     });
-    expect(light['cs-bg']).toBe('#F8FAFC');          // the light theme is untouched by the dark block
+    expect(light['cs-bg']).toBe('#F6F7F9');          // the light theme is untouched by the dark block
     expect(darkBlock).toMatch(/color-scheme:\s*dark/);
   });
 

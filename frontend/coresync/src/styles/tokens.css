@@ -1,5 +1,5 @@
 /*
- * CoreSync design tokens, light theme (plans/09 §9.3, plans/11 I-09.01).
+ * CoreSync design tokens, light theme "Daylight" (plans/09 §9.3, I-09.01; v2 "Calm core, warm dawn" DS-04).
  *
  * Every colour in the app comes from here. Text tokens are >= 4.5:1 on the
  * backgrounds they're used on; `npm run check:contrast` (and a unit test) verify
@@ -8,48 +8,70 @@
  * "CoreSync Night" (I-09.16, plans/09 §9.7.2) redefines the same names under
  * [data-bs-theme="dark"]; the contrast check runs on both themes.
  */
+/*
+ * Primitive ramps (DS-04, docs: plans Design-System.md §2.1): Core blue, Dawn amber, Sync teal, Ink neutral.
+ * INTERNAL: only this file may use them (stylelint); components use the semantic tokens below.
+ */
+:root {
+  --cs-core-50: #EEF5FF; --cs-core-100: #E9F1FE; --cs-core-200: #C6DBFC; --cs-core-300: #9BC1FA; --cs-core-400: #6EA8FF; --cs-core-500: #3B82F0;
+  --cs-core-600: #1A5FD0; --cs-core-700: #144CA8; --cs-core-800: #103B82; --cs-core-900: #0D2D63; --cs-core-950: #081B3D;
+  --cs-dawn-50: #FFF6EB; --cs-dawn-100: #FFEACF; --cs-dawn-200: #FFD39E; --cs-dawn-300: #FFB15C; --cs-dawn-400: #F59E3B; --cs-dawn-500: #E57F12;
+  --cs-dawn-600: #A84D0A; --cs-dawn-700: #8A4B06; --cs-dawn-800: #6B3608; --cs-dawn-900: #4F2808; --cs-dawn-950: #2E1704;
+  --cs-sync-50: #EBFBF7; --cs-sync-100: #CDF5EB; --cs-sync-200: #9DE9D8; --cs-sync-300: #5FD6C0; --cs-sync-400: #3FD0BC; --cs-sync-500: #14A391;
+  --cs-sync-600: #0B7A6E; --cs-sync-700: #0C6159; --cs-sync-800: #0E4D48; --cs-sync-900: #0F3D3A; --cs-sync-950: #082624;
+  --cs-ink-50: #F6F7F9; --cs-ink-100: #EDF0F4; --cs-ink-200: #DCE1E8; --cs-ink-300: #BFC7D2; --cs-ink-400: #9AA5B6; --cs-ink-500: #6B7587;
+  --cs-ink-600: #4B5565; --cs-ink-700: #2E3747; --cs-ink-800: #1C2638; --cs-ink-900: #141C2B; --cs-ink-950: #0B111C;
+}
+
 :root,
 [data-bs-theme="light"] {   /* also on a subtree: forces light, e.g. the PDF export */
-  /* Brand */
-  --cs-brand-azure: #0A94F5;        /* decorative only: logo, illustrations, focus glow (3.2:1) */
-  --cs-primary: #1565C0;            /* buttons, links, active nav; white text on it 5.75:1 */
-  --cs-primary-hover: #0D4F9E;
-  --cs-primary-subtle: #E3F0FD;     /* tinted backgrounds behind primary text */
-  --cs-navy: #00508A;               /* heading accents, header background */
-  --cs-on-primary: #FFFFFF;         /* text/icons on primary, navy, danger, success */
+  /* Brand (DS-04: values are the Core / Dawn / Sync / Ink ramps above) */
+  --cs-brand-azure: #0A94F5;        /* logo azure: decorative only (logo, illustrations) */
+  --cs-primary: #1A5FD0;            /* Core 600: buttons, links, active nav; white text on it 5.9:1 */
+  --cs-primary-hover: #144CA8;      /* Core 700 */
+  --cs-primary-subtle: #E9F1FE;     /* Core 100: selected rows, tinted chips; primary text on it 5.1:1 */
+  --cs-navy: #103B82;               /* Core 800: header background until DS-14, heading accents */
+  --cs-on-primary: #FFFFFF;         /* text/icons on primary, navy, danger, success, info */
 
-  /* Accent (the logo star) */
-  --cs-accent: #F59E0B;             /* decorative: achievement star, streaks; dark text on it */
-  --cs-accent-text: #B45309;        /* accent-coloured text on white */
-  --cs-on-accent: #1E293B;          /* text/icons on the accent */
+  /* Dawn: today, streaks, stretch, the one highlight per screen */
+  --cs-dawn: #F59E3B;               /* Dawn 400, decorative fill; --cs-on-accent text on it 7.7:1 */
+  --cs-dawn-text: #A84D0A;          /* Dawn 600 as text: 5.6:1 on surface, 4.9:1 on surface-2 */
+  /* Sync: alignment ("in balance", report score) */
+  --cs-sync: #14A391;               /* Sync 500, decorative fill / dial */
+  --cs-sync-text: #0B7A6E;          /* Sync 600 as text: 5.2:1 on surface */
+
+  /* Accent: aliases of Dawn kept until DS-24 removes them */
+  --cs-accent: #F59E3B;
+  --cs-accent-text: #A84D0A;
+  --cs-on-accent: #18202E;          /* text/icons on Dawn */
 
   /* Status (always with an icon + text, WCAG 1.4.1) */
-  --cs-success: #15803D;
-  --cs-warning-text: #92400E;
-  --cs-warning-bg: #FEF3C7;
-  --cs-danger: #C62828;
-  --cs-info: #0F766E;
+  --cs-success: #167A3E;
+  --cs-warning-text: #8A4B06;
+  --cs-warning-bg: #FFF4E0;
+  --cs-danger: #C2302B;
+  --cs-info: #2F5FB8;
 
   /* Text */
-  --cs-text: #1E293B;
-  --cs-text-muted: #475569;
+  --cs-text: #18202E;
+  --cs-text-muted: #4B5565;         /* Ink 600 */
   --cs-text-inverse: #FFFFFF;       /* on --cs-surface-inverse and photo overlays */
   --cs-text-inverse-muted: #CBD5E1;
   --cs-link-inverse: #93C5FD;       /* links / accents on --cs-surface-inverse and the header (I-09.23) */
 
   /* Surfaces and borders */
-  --cs-bg: #F8FAFC;
+  --cs-bg: #F6F7F9;                 /* Ink 50 */
   --cs-surface: #FFFFFF;
-  --cs-surface-2: #F1F5F9;          /* raised / hover surface */
-  --cs-surface-inverse: #1E293B;    /* footer, back-to-top, dark bands */
-  --cs-border: #CBD5E1;             /* decorative dividers only (1.48:1) */
-  --cs-border-strong: #64748B;      /* form-control and component boundaries (>= 3:1) */
+  --cs-surface-2: #EDF0F4;          /* Ink 100: raised / hover surface */
+  --cs-surface-inverse: #141C2B;    /* Ink 900: footer, back-to-top, dark bands */
+  --cs-border: #DCE1E8;             /* Ink 200: decorative dividers only */
+  --cs-border-strong: #6B7587;      /* Ink 500: form-control and component boundaries (>= 3:1) */
   --cs-white: #FFFFFF;
-  --cs-overlay: rgba(15, 23, 42, 0.7);         /* photo / modal scrims; white text >= 4.5:1 even over a white photo (I-04.20) */
-  --cs-overlay-strong: rgba(15, 23, 42, 0.9);
+  --cs-overlay: rgba(11, 17, 28, 0.7);         /* photo / modal scrims; white text >= 4.5:1 even over a white photo (I-04.20) */
+  --cs-overlay-strong: rgba(11, 17, 28, 0.9);
 
   /* Chart series (plans/02 charts): colour-blind-friendly order, each >= 3:1 on the surface */
-  --cs-chart-1: #1565C0;
+  --cs-chart-1: #1A5FD0;
   --cs-chart-2: #C2410C;
   --cs-chart-3: #047857;
   --cs-chart-4: #A21CAF;
@@ -58,8 +80,9 @@
   --cs-chart-7: #4338CA;
   --cs-chart-8: #BE123C;
 
-  /* Focus: 1px white inner ring + 3px azure glow, visible on light and coloured cards */
-  --cs-focus-ring: 0 0 0 1px #FFFFFF, 0 0 0 4px #0A94F5;
+  /* Focus: 2px surface gap + 2px Core 500 ring (3.7:1 on white), visible on light and coloured cards */
+  --cs-focus: #3B82F0;
+  --cs-focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px #3B82F0;
 
   /* Typography: Inter Variable self-hosted (fonts.css) with Cyrillic; system fonts as fallback */
   --cs-font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -116,6 +139,11 @@
     --cs-navy: #93C5FD;               /* in dark mode a light brand blue for accents and borders */
     --cs-on-primary: #0F172A;
 
+    --cs-dawn: #FFB15C;               /* DS-04 counterparts; DS-05 retunes Night */
+    --cs-dawn-text: #FFB15C;
+    --cs-sync: #3FD0BC;
+    --cs-sync-text: #3FD0BC;
+    --cs-focus: #38A3FF;
     --cs-accent: #FBBF24;
     --cs-accent-text: #FBBF24;
     --cs-on-accent: #0F172A;

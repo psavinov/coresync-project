@@ -15,7 +15,7 @@ import { THEME_STORAGE_KEY } from './headScript';
 export const THEME_PREFERENCES = ['light', 'dark', 'system'];
 export const PATCH_DEBOUNCE_MS = 500;
 const DARK_QUERY = '(prefers-color-scheme: dark)';
-const THEME_COLORS = { light: '#F8FAFC', dark: '#0F172A' };   // --cs-bg of each theme, for the browser chrome
+const THEME_COLORS = { light: '#F6F7F9', dark: '#0F172A' };   // --cs-bg of each theme, for the browser chrome
 
 const valid = (value) => (THEME_PREFERENCES.includes(value) ? value : null);
 

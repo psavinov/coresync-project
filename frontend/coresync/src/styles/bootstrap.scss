@@ -4,17 +4,17 @@
 // I-09.16 through Bootstrap's colour modes (data-bs-theme).
 
 // 1. Brand: must come before the Bootstrap variables
-$primary: #1565C0;       // --cs-primary
-$success: #15803D;       // --cs-success
-$danger: #C62828;        // --cs-danger
-$info: #0F766E;          // --cs-info
-$warning: #F59E0B;       // --cs-accent (decorative; text uses --cs-warning-text)
-$body-color: #1E293B;    // --cs-text
-$body-secondary-color: #475569;   // --cs-text-muted
-$link-color: #1565C0;
-$link-hover-color: #0D4F9E;   // --cs-primary-hover
-$border-color: #CBD5E1;  // --cs-border
-$input-border-color: #64748B;     // --cs-border-strong (>= 3:1 for form controls, WCAG 1.4.11)
+$primary: #1A5FD0;       // --cs-primary
+$success: #167A3E;       // --cs-success
+$danger: #C2302B;        // --cs-danger
+$info: #2F5FB8;          // --cs-info
+$warning: #F59E3B;       // --cs-accent (decorative; text uses --cs-warning-text)
+$body-color: #18202E;    // --cs-text
+$body-secondary-color: #4B5565;   // --cs-text-muted
+$link-color: #1A5FD0;
+$link-hover-color: #144CA8;   // --cs-primary-hover
+$border-color: #DCE1E8;  // --cs-border
+$input-border-color: #6B7587;     // --cs-border-strong (>= 3:1 for form controls, WCAG 1.4.11)
 $border-radius: 0.5rem;
 $enable-shadows: false;
 $enable-negative-margins: false;
