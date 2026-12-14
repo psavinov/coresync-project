@@ -55,6 +55,32 @@ describe('Settings › Social & privacy (I-05.17)', () => {
     expect(await screen.findByText('Saved.')).toBeInTheDocument();
   });
 
+  test('[B-082] a change not yet saved is sent at once when the settings close or the page goes away', async () => {
+    const { unmount } = render(<SocialPrivacySettings />);
+    userEvent.click(await screen.findByLabelText('An accountability partner'));
+    expect(updateProfileFieldsAPICall).not.toHaveBeenCalled();
+    unmount();                                                     // closed within the 0.5 s pause
+    expect(updateProfileFieldsAPICall).toHaveBeenCalledTimes(1);
+    expect(updateProfileFieldsAPICall).toHaveBeenCalledWith('u1', 't', { intents: ['mentor', 'accountability_partner'] }, { keepalive: true });
+    await act(async () => { vi.advanceTimersByTime(600); });
+    expect(updateProfileFieldsAPICall).toHaveBeenCalledTimes(1);    // the timer doesn't send it again
+
+    updateProfileFieldsAPICall.mockClear();
+    render(<SocialPrivacySettings />);
+    userEvent.click(await screen.findByLabelText('Age bracket'));
+    act(() => { window.dispatchEvent(new Event('pagehide')); });  // reload or closed tab
+    expect(updateProfileFieldsAPICall).toHaveBeenCalledWith('u1', 't', { social: { show: { age_bracket: true } } }, { keepalive: true });
+    act(() => { window.dispatchEvent(new Event('pagehide')); });  // nothing pending: no extra request
+    expect(updateProfileFieldsAPICall).toHaveBeenCalledTimes(1);
+  });
+
+  test('[B-082] leaving with nothing pending sends nothing', async () => {
+    const { unmount } = render(<SocialPrivacySettings />);
+    await screen.findByLabelText('An accountability partner');
+    unmount();
+    expect(updateProfileFieldsAPICall).not.toHaveBeenCalled();
+  });
+
   test('chat languages show decorative flags, include Hebrew, and save the code', async () => {
     render(<SocialPrivacySettings />);
     const hebrew = await screen.findByRole('checkbox', { name: 'Hebrew' });     // accessible name: no flag

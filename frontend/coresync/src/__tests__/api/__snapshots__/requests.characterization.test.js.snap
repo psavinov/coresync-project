@@ -1333,6 +1333,7 @@ exports[`API layer requests (characterization) > profile.api.js › updateProfil
     "userId",
     "token",
     "patch",
+    "{}",
   ],
 }
 `;

@@ -82,6 +82,22 @@ export default function SocialPrivacySettings() {
       });
   }, [profile._id, profile.token, refreshPreview, t]);
 
+  // B-082: a change still waiting for the autosave is sent when the settings close (unmount) or the page goes away
+  // (reload, closed tab: `pagehide`, with keepalive so the browser completes the request).
+  const leaveRef = useRef(null);
+  leaveRef.current = () => {
+    clearTimeout(timer.current);
+    const patch = pending.current;
+    if (!Object.keys(patch).length) return;
+    pending.current = {};
+    updateProfileFieldsAPICall(profile._id, profile.token, patch, { keepalive: true }).catch(() => {});
+  };
+  useEffect(() => {
+    const leave = () => leaveRef.current();
+    window.addEventListener('pagehide', leave);
+    return () => { window.removeEventListener('pagehide', leave); leave(); };
+  }, []);
+
   const change = (patch) => {
     setDoc((current) => merge(current, patch));
     pending.current = merge(pending.current, patch);

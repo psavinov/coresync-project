@@ -121,11 +121,11 @@ const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
  *
  * @param {string} method @param {string} path
  * @param {{ token?: string, body?: any, authorization?: string, blob?: boolean, etag?: string | null, legacy?: boolean,
- *   idempotent?: boolean, idempotencyKey?: string, ifMatch?: string }} [options]
+ *   idempotent?: boolean, idempotencyKey?: string, ifMatch?: string, keepalive?: boolean }} [options]
  * @returns {Promise<any>}
  */
 export async function request(method, path, {
-  token, body, authorization, blob = false, etag, legacy = false, idempotent = false, idempotencyKey, ifMatch,
+  token, body, authorization, blob = false, etag, legacy = false, idempotent = false, idempotencyKey, ifMatch, keepalive = false,
 } = {}) {
   const conditional = etag !== undefined;
   const headers = { Accept: 'application/json', 'X-CoreSync-Client': 'web' };
@@ -150,6 +150,7 @@ export async function request(method, path, {
         credentials: 'include',
         body: body === undefined ? undefined : JSON.stringify(body),
         ...(conditional ? { cache: 'no-store' } : {}),
+        ...(keepalive ? { keepalive: true } : {}),   // B-082: finishes even while the page unloads
       });
       break;
     } catch (cause) {

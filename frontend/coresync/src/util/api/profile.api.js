@@ -9,8 +9,8 @@ export function getProfileAPICall(userId, token) {
 }
 
 /** Partial update; answers the whole profile. */
-export function updateProfileFieldsAPICall(userId, token, patch) {
-  return apiCall('patch', PROFILE, { path: { user_id: userId }, token, body: patch });
+export function updateProfileFieldsAPICall(userId, token, patch, { keepalive = false } = {}) {
+  return apiCall('patch', PROFILE, { path: { user_id: userId }, token, body: patch, ...(keepalive ? { keepalive } : {}) });
 }
 
 /** "How others see you" (I-05.17): the anonymous card with an unsaved draft applied. */

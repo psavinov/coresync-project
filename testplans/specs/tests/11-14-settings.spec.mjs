@@ -206,11 +206,10 @@ test('SOC-011..014/022/024 · Completeness links, looking for, life stage, langu
   const txt = await card.innerText();
   expect(txt).not.toContain(u.name);
   expect(txt).not.toContain(u.email);
-  // Let the 0.5 s autosave go out before reloading: a reload inside that window drops the change (B-082).
-  await page.waitForTimeout(2000);
-  await expect(panel(page).getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
+  // B-082: reload at once, inside the 0.5 s autosave pause: the pending change is still sent (keepalive on pagehide).
   await page.reload();
   await expect(panel(page).getByRole('combobox', { name: 'Life stage' })).toHaveValue(/early/i);
+  await expect(panel(page).getByRole('checkbox', { name: 'Life stage' })).not.toBeChecked();   // the last change survived
 });
 
 test('SOC-015..018/020 · City search', async ({ page }) => {
