@@ -57,3 +57,29 @@ test('Turn off tips hides the tip at once; Settings shows the switch off and can
   await expect.poll(async () => uiHints(user))
     .toEqual({ off: false, dismissed: [] });
 });
+
+// DS-21: the per-session budget holds across the core flow; three screens with a tip, at most two tips shown.
+test('a new user sees at most 2 tips in one session of the core flow', async ({ page }) => {
+  const user = await createUser({ tag: 'hintbudget' });
+  const seeded = await seedValueGoalAction(user);
+  await openApp(page, user);
+  const seen = new Set();
+  const look = async () => {
+    await page.waitForTimeout(3000);   // past the 2 s delay
+    // tips are the notes with "Got it" (other notes on a page aren't tips)
+    for (const note of await page.getByRole('note').filter({ has: page.getByRole('button', { name: 'Got it' }) }).all()) {
+      if (await note.isVisible()) seen.add((await note.innerText()).split('\n')[0]);
+    }
+  };
+  await page.goto('/app/map');
+  await look();
+  await page.goto(`/app/goals/${seeded.goal._id}?edit=targets`);
+  await look();
+  await page.keyboard.press('Escape');
+  await page.goto('/settings/appearance');
+  await look();
+  const session = await page.evaluate(() => JSON.parse(sessionStorage.getItem('coresync.hintSession') || '{"shown":[]}'));
+  expect(session.shown.length).toBeLessThanOrEqual(2);
+  expect(seen.size).toBeGreaterThan(0);
+  expect(seen.size).toBeLessThanOrEqual(2);
+});

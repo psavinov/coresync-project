@@ -6,15 +6,20 @@
  * `<Hint when>`), the copy keys (`hints:<id>.title|body`) and what retires it (`retire`, the screen calls
  * `done(id)` when that happens).
  */
+/** The help page slug for a tip, or null. */
+export const hintHelp = (id) => HINTS.find((hint) => hint.id === id)?.help || null;
+
 export const HINTS = [
   {
     id: 'values.reorder',
+    help: 'values',   // DS-21: help page linked from the tip
     anchor: 'Values grid, above the cards',
     trigger: '≥ 2 values, second visit to Values',
     retire: 'reordered once',
   },
   {
     id: 'goal.targets',
+    help: 'targets',   // DS-21: help page linked from the tip
     anchor: 'Goal editor › Targets',
     trigger: 'first goal editor opened',
     retire: 'first goal saved with ≥ 1 level',
@@ -33,6 +38,7 @@ export const HINTS = [
   },
   {
     id: 'community.privacy',
+    help: 'community-safety',   // DS-21: help page linked from the tip
     anchor: 'Community, above the sections',
     trigger: 'first open',
     retire: 'privacy settings opened or the tip dismissed',

@@ -75,3 +75,19 @@ test('app screens', async ({ page }, testInfo) => {
   await settled(page);
   await check(page, testInfo, 'goal-editor');
 });
+
+// DS-21: every tip (the gallery's Hints section) in the long languages at 375 px.
+test('tips', async ({ page }, testInfo) => {
+  await useDeviceLanguage(page, testInfo.project.metadata.lang);
+  await page.goto('/dev/design');
+  const section = page.locator('[data-gallery-section="hints"]');
+  await expect(section.getByRole('note')).toHaveCount(6);
+  await page.evaluate(() => document.fonts.ready);
+  const out = await section.evaluate((root) => {
+    const vw = document.documentElement.clientWidth;
+    return [...root.querySelectorAll('*')].filter((el) => el.getBoundingClientRect().right > vw + 1)
+      .map((el) => `${el.tagName.toLowerCase()} "${(el.textContent || '').trim().slice(0, 40)}"`);
+  });
+  await section.screenshot({ path: testInfo.outputPath('tips.png') });
+  expect(out, 'tips: elements past the right edge').toEqual([]);
+});

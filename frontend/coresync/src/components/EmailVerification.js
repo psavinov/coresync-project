@@ -3,6 +3,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import Notice from './common/Notice';
 import Button from 'react-bootstrap/Button';
 import { useAuth } from '../context/AuthContext';
+import { useBannerSlot } from '../hints/HintsProvider';
 import {
   cancelEmailChangeByLinkAPICall, confirmEmailChangeAPICall, resendVerificationAPICall, verifyEmailAPICall,
 } from '../util/api/user.api';
@@ -101,16 +102,28 @@ function ResendLink() {
   );
 }
 
-/** Reminder shown to logged-in users whose address isn't confirmed yet, with a resend button. */
+const VERIFY_HIDDEN = 'coresync.verifyHidden';
+const hiddenThisSession = () => { try { return sessionStorage.getItem(VERIFY_HIDDEN) === '1'; } catch { return false; } };
+
+/**
+ * Reminder shown to logged-in users whose address isn't confirmed yet, with a resend button. DS-21: it takes the
+ * shared banner slot first (one non-critical banner at a time) and a dismiss lasts for the browser session (F3).
+ */
 export function EmailVerificationBanner() {
   const { t } = useTranslation('auth');
   const { profile } = useAuth();
-  const [hidden, setHidden] = useState(false);
+  const [hidden, setHidden] = useState(hiddenThisSession);
+  const wants = !!profile && profile.email_verified === false && !hidden;
+  const slot = useBannerSlot('verify', wants);
+  const hide = () => {
+    try { sessionStorage.setItem(VERIFY_HIDDEN, '1'); } catch { /* private mode: hidden on this page only */ }
+    setHidden(true);
+  };
 
-  if (!profile || profile.email_verified !== false || hidden) return null;
+  if (!slot) return null;
 
   return (
-    <Notice variant="warning" icon="email" onDismiss={() => setHidden(true)} className="mt-2 mb-0" style={NOTICE_STYLE}
+    <Notice variant="warning" icon="email" onDismiss={hide} className="mt-2 mb-0" style={NOTICE_STYLE}
       actions={<ResendLink />}>
       <Trans t={t} i18nKey="verify.pending" values={{ email: profile.email }} components={{ strong: <strong /> }} />
     </Notice>

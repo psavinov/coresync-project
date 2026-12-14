@@ -3,7 +3,8 @@ import { MemoryRouter } from 'react-router-dom';
 import { HINTS, HINT_IDS } from '../../hints/registry';
 import { BANNER_PRIORITY, bannerWinner, DELAY_MS, mayShow } from '../../hints/rules';
 import { HintsProvider, useBannerSlot, useHints } from '../../hints/HintsProvider';
-import Hint from '../../hints/Hint';
+import Hint, { HintCallout } from '../../hints/Hint';
+import { HELP_PAGES } from '../../help/pages';
 import { useAuth } from '../../context/AuthContext';
 import { saveUiHintsAPICall } from '../../util/api/user.api';
 import { trackEvent } from '../../analytics/client';
@@ -34,7 +35,8 @@ describe('tip rules (UX-Hints §4)', () => {
   });
 
   test('banners share one slot, by priority', () => {
-    expect(BANNER_PRIORITY).toEqual(['survey', 'review', 'insight', 'install']);
+    expect(BANNER_PRIORITY).toEqual(['verify', 'survey', 'review', 'insight', 'install']);   // DS-21
+    expect(bannerWinner(new Set(['survey', 'verify']))).toBe('verify');
     expect(bannerWinner(new Set(['install', 'review']))).toBe('review');
     expect(bannerWinner(new Set())).toBeNull();
   });
@@ -52,6 +54,15 @@ describe('catalogue and copy', () => {
       }
       expect(locale.hints.got_it && locale.hints.turn_off).toBeTruthy();
     }
+  });
+
+  test('DS-21: at most 8 tips; help links point at real help pages', () => {
+    expect(HINTS.length).toBeLessThanOrEqual(8);
+    const linked = HINTS.filter((hint) => hint.help);
+    expect(linked.map((hint) => hint.id)).toEqual(['values.reorder', 'goal.targets', 'community.privacy']);
+    linked.forEach((hint) => expect(HELP_PAGES).toContain(hint.help));
+    render(<HintCallout id="goal.targets" onDismiss={() => {}} onTurnOff={() => {}} />);
+    expect(screen.getByRole('link', { name: 'Learn more' })).toHaveAttribute('href', '/help/targets');
   });
 });
 

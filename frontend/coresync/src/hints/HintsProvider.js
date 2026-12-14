@@ -19,6 +19,7 @@ import { bannerWinner, mayShow } from './rules';
 const LOCAL_KEY = 'coresync.hints';
 const SHOWS_KEY = 'coresync.hintShows';
 const SESSION_KEY = 'coresync.hintSession';
+const QUIET_BANNERS = ['verify'];
 const VISITS_KEY = 'coresync.visits';
 const DEFAULT_PREFS = { off: false, dismissed: [] };
 // Screenshot builds (visual, audit) turn tips off so snapshots don't depend on the 2 s timer.
@@ -61,7 +62,9 @@ export function HintsProvider({ children }) {
 
   // Mutable mirrors, so hint timers read the latest state without re-subscribing.
   const live = useRef({});
-  live.current = { prefs, visible, banner: winner !== null, profile };
+  // DS-21: the email-confirm line takes the banner slot first but is a status line, not an interruption: tips still
+  // show under it (otherwise an unverified account would never see one).
+  live.current = { prefs, visible, banner: winner !== null && !QUIET_BANNERS.includes(winner), profile };
   const navAt = useRef(Date.now());
   useEffect(() => { navAt.current = Date.now(); }, [pathname]);
 
