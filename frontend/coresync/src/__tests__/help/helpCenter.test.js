@@ -19,6 +19,17 @@ function sourceFiles(dir) {
 }
 
 describe('help content', () => {
+  // B-064: the Plans article follows the landing Pricing cards (names, prices) and the role seed (AI drafts a day).
+  it.each(HELP_LANGS)('Plans (%s) names each plan with its price and AI drafts, like the Pricing cards', (lang) => {
+    const article = readFileSync(join(CONTENT, lang, 'plans.md'), 'utf8');
+    const cards = JSON.parse(readFileSync(join(SRC, 'locales', lang, 'landing.json'), 'utf8')).pricing.plans;
+    ['free', 'advanced', 'premium'].forEach((plan) => expect(article).toMatch(new RegExp(`^## ${cards[plan].name}:`, 'm')));
+    expect(article).toMatch(/2[.,]99/);
+    expect(article).toMatch(/7[.,]99/);
+    expect(article).toMatch(/\b3\b/);
+    expect(article).toMatch(/\b20\b/);
+  });
+
   it('has every page in every language, with a title and only links that resolve', () => {
     HELP_LANGS.forEach((lang) => {
       expect(readdirSync(join(CONTENT, lang)).sort()).toEqual(HELP_PAGES.map((slug) => `${slug}.md`).sort());

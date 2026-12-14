@@ -2,34 +2,41 @@
 
 CoreSync tiene tres planes. Todo lo que creas sigue siendo tuyo en cualquier plan: si pasas a un plan menor, no se borra nada de inmediato.
 
-## Gratis
+## Gratis: 0 $
 
 - Hasta **10 valores**, con metas y acciones ilimitadas.
+- Registro diario, rachas y recordatorios.
 - Tu informe, el último cambio de puntuación y una revisión semanal cuando quieras.
 - Historial de informes: los **últimos 4 informes**, de hasta 30 días.
-- Ideas de valores y metas (5 ideas de metas cada vez).
-- Exportación a Google Calendar.
+- Ideas de valores y metas (5 ideas de metas a la vez).
+- Comunidad: descubre personas con valores parecidos, 3 contactos y 1 invitación a la semana.
 
-## Avanzado
+## Avanzado: 2,99 $ al mes
 
-Todo lo de Gratis, y además:
+Todo lo del plan Gratis, y además:
 
 - Hasta **25 valores**.
 - Un **informe semanal automático** cada domingo por la tarde.
-- **Comparar** dos informes cualesquiera.
-- **Ideas de acciones** para cada objetivo de una meta.
+- **Compara** dos informes cualesquiera.
 - Historial de informes de un año (hasta 52 informes).
+- **Ideas de acciones** para cada objetivo de una meta.
+- **Chat** con tus contactos; hasta 50 contactos y 10 invitaciones a la semana.
+- **Borradores con IA**: hasta 3 al día (activa «Recibir sugerencias de IA» en Ajustes › Comunidad y privacidad).
 
-## Premium
+## Premium: 7,99 $ al mes
 
-Todo lo de Avanzado, y además:
+Todo lo del plan Avanzado, y además:
 
 - Valores e historial de informes **ilimitados**.
-- Funciones de IA a medida que lleguen.
+- **Coach de IA**: hasta 20 borradores al día.
+- **Contactos ilimitados** y 30 invitaciones a la semana.
+- **Webhooks** e integraciones.
+
+En cualquier plan puedes añadir tus acciones a Google Calendar o suscribirte a tu enlace privado de calendario (Ajustes › Cuenta).
 
 ## Cambiar de plan
 
 - Al pasar a un plan menor, los valores que superan el nuevo límite se quedan y puedes seguir editándolos; solo no podrás añadir nuevos hasta estar por debajo del límite.
 - Los informes que superan el historial del plan menor se ocultan y se borran a los 30 días. Si vuelves en esos 30 días, reaparecen.
 
-Los planes de pago aún no están a la venta. Si quieres acceso anticipado, escríbenos a info@coresync.me.
+Precios en dólares estadounidenses. Los planes de pago aún no están a la venta. Si quieres acceso anticipado, escríbenos a info@coresync.me.

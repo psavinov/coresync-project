@@ -8,7 +8,7 @@ import { useCallback, useEffect, useState } from 'react';
  * who saw an older release get a dot on "What's new" until they open the page. First-time visitors don't: the
  * first check stores the current release as seen.
  */
-export const LATEST_RELEASE = '2026-12-03';
+export const LATEST_RELEASE = '2026-12-14';
 export const WHATS_NEW_PATH = '/whats-new';
 export const SEEN_KEY = 'cs-whats-new-seen';
 const LANGS = ['en', 'ru', 'es'];
