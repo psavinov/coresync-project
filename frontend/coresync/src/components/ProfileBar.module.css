@@ -1,11 +1,11 @@
 .profile-bar {
-  color: var(--cs-link-inverse);   /* the header is dark in both themes (I-09.23) */
+  color: var(--hdr-fg, var(--cs-text));   /* DS-14: the header's text colour (surface header; white over the Night hero) */
   min-height: 44px;
   min-width: 44px;
 }
 
 .profile-bar:hover {
-  color: var(--cs-text-inverse);
+  color: var(--cs-primary);
   cursor: pointer;
 }
 

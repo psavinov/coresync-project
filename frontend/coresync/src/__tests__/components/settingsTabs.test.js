@@ -76,3 +76,25 @@ describe('settings tabs as routes (I-05.16)', () => {
     expect(onTabChange).toHaveBeenCalledWith('appearance');
   });
 });
+
+describe('settings section nav (DS-14)', () => {
+  beforeEach(() => useAuth.mockReturnValue({ profile: PROFILE, updateProfile: vi.fn(), setProfile: vi.fn() }));
+  const shell = (container) => container.querySelector('.cs-settings');
+
+  test('sections are a labelled vertical tab list; phones start on the list, a pick opens the detail, back returns', () => {
+    const { container } = render(<MemoryRouter><Settings setOpenSettings={vi.fn()} /></MemoryRouter>);
+    expect(screen.getByRole('tablist', { name: 'Settings sections' })).toHaveClass('cs-section-nav');
+    expect(screen.getAllByRole('tab')).toHaveLength(SETTINGS_TABS.length);
+    expect(shell(container)).toHaveClass('is-list');
+    userEvent.click(screen.getByRole('tab', { name: 'Appearance' }));
+    expect(shell(container)).toHaveClass('is-detail');
+    userEvent.click(screen.getByRole('button', { name: 'All settings' }));
+    expect(shell(container)).toHaveClass('is-list');
+  });
+
+  test('a linked section (/settings/<tab>) opens straight on its detail', () => {
+    const { container } = render(<MemoryRouter><Settings tab="account" sectionLinked setOpenSettings={vi.fn()} /></MemoryRouter>);
+    expect(shell(container)).toHaveClass('is-detail');
+    expect(screen.getByRole('tab', { name: 'Account' })).toHaveAttribute('aria-selected', 'true');
+  });
+});

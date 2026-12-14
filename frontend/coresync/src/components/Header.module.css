@@ -1,9 +1,22 @@
-/* Header + navigation (I-09.07: was legacy/style.css). `.navbar` stays Bootstrap's class; `.nav` scopes ours. */
+/* Header + navigation (I-09.07: was legacy/style.css). `.navbar` stays Bootstrap's class; `.nav` scopes ours.
+   DS-14 (decision D8): a surface-coloured header with a hairline in both themes instead of the dark navy band; text
+   and icons take --hdr-fg. Over the Night hero photo it goes transparent with white text. */
 .header {
+  --hdr-fg: var(--cs-text);
+  --hdr-hover: var(--cs-surface-2);
   height: 90px;
   transition: all var(--cs-duration-slow) var(--cs-ease);
   z-index: 997;
-  background: var(--cs-overlay-strong);
+  background: var(--cs-surface);
+  border-bottom: 1px solid var(--cs-border);
+  color: var(--hdr-fg);
+}
+
+.header .logo-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--hdr-fg);
 }
 
 .header .logo :global(.cs-logo) {
@@ -12,11 +25,15 @@
 }
 
 .header.header-transparent {
+  --hdr-fg: var(--cs-white);
+  --hdr-hover: color-mix(in srgb, var(--cs-white) 14%, transparent);
   background: transparent;
+  border-bottom-color: transparent;
 }
 
 .header.header-scrolled {
-  background: var(--cs-overlay-strong);
+  background: var(--cs-surface);
+  box-shadow: var(--cs-shadow-sm);
   height: 70px;
   transition: all var(--cs-duration-slow) var(--cs-ease);
 }
@@ -56,7 +73,7 @@
   justify-content: space-between;
   min-height: 44px;
   text-decoration: none;
-  color: var(--cs-white);
+  color: var(--hdr-fg);
   font-size: 14px;
   padding: 0 4px;
   white-space: nowrap;
@@ -104,11 +121,11 @@
 .nav :global(.active),
 .nav :global(.active):focus,
 .nav li:hover>:global(.lnk) {
-  color: var(--cs-white);
+  color: var(--hdr-fg);
 }
 
 .mobile-nav-toggle {
-  color: var(--cs-white);
+  color: var(--hdr-fg);
   font-size: 28px;
   width: 44px;
   height: 44px;
@@ -184,24 +201,24 @@
   color: var(--cs-primary);
 }
 
-/* Header auth buttons (DS-10): Log in is a ghost button on the dark header band, Sign up the primary action. */
+/* Header auth buttons (DS-10): Log in is a ghost button in the header's text colour, Sign up the primary action. */
 .btn-top {
   --bs-btn-font-size: var(--cs-text-sm);
   min-height: 44px;
 }
 
 .btn-top-ghost {
-  --bs-btn-color: var(--cs-white);
-  --bs-btn-hover-color: var(--cs-white);
-  --bs-btn-hover-bg: color-mix(in srgb, var(--cs-white) 14%, transparent);
-  --bs-btn-active-color: var(--cs-white);
-  --bs-btn-active-bg: color-mix(in srgb, var(--cs-white) 20%, transparent);
-  --bs-btn-border-color: color-mix(in srgb, var(--cs-white) 40%, transparent);
-  --bs-btn-hover-border-color: var(--cs-white);
+  --bs-btn-color: var(--hdr-fg);
+  --bs-btn-hover-color: var(--hdr-fg);
+  --bs-btn-hover-bg: var(--hdr-hover);
+  --bs-btn-active-color: var(--hdr-fg);
+  --bs-btn-active-bg: var(--hdr-hover);
+  --bs-btn-border-color: var(--cs-border-strong);
+  --bs-btn-hover-border-color: var(--hdr-fg);
 }
 
 .notifications-icon {
-  color: var(--cs-white);
+  color: var(--hdr-fg);
   cursor: pointer;
 }
 
@@ -214,7 +231,7 @@
   justify-content: center;
   width: 1.1rem;
   height: 1.1rem;
-  color: var(--cs-white);
+  color: var(--cs-on-primary);   /* on the danger dot */
 }
 
 .popover-notifications {
@@ -225,7 +242,7 @@
 .notifications-icon:global(.btn),
 .notifications-icon:global(.btn):hover,
 .notifications-icon:global(.btn):focus {
-  color: var(--cs-white);
+  color: var(--hdr-fg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -235,9 +252,9 @@
   text-decoration: none;
 }
 
-/* Theme menu (I-09.20): white on the dark header, text colour inside the mobile sheet. */
+/* Theme menu (I-09.20): header text colour; text colour inside the mobile sheet. */
 .theme-item :global(.cs-theme-toggle) {
-  color: var(--cs-white);
+  color: var(--hdr-fg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -268,7 +285,7 @@
   align-items: center;
   min-width: 44px;
   min-height: 44px;
-  color: var(--cs-white);
+  color: var(--hdr-fg);
   font-size: 0.875rem;
   text-decoration: none;
 }

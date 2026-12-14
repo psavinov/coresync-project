@@ -36,7 +36,7 @@ export default function CanvasRoute(props) {
 
 function CanvasShell({ settings = false, community = false }) {
   const { valueId, goalId } = useParams();
-  const { pathname, search } = useLocation();
+  const { pathname, search, state: locationState } = useLocation();
   const navigate = useNavigate();
   const { values, goals, getValues, getGoals } = useCanvas();
   const { profile } = useAuth();
@@ -76,7 +76,10 @@ function CanvasShell({ settings = false, community = false }) {
 
   // I-14.09 kill switches: a flag turned off sends its pages back to the old path.
   // B-081: an old tab name keeps its query (e.g. ?setup=mfa) on the way to the new one.
-  if (settings && settingsTabRaw !== settingsTab) return <Navigate to={`/settings/${settingsTab}${search}`} replace />;
+  // DS-14: a bare /settings remembers it was bare, so phones open on the section list rather than Profile.
+  if (settings && settingsTabRaw !== settingsTab) {
+    return <Navigate to={`/settings/${settingsTab}${search}`} replace state={settingsTabRaw ? undefined : { settingsList: true }} />;
+  }
   if (!mapOn && pathname === '/app/map') return <Navigate to="/app/values" replace />;
   if (community && social !== null && social !== true) return <Navigate to="/app" replace />;
   if (!reportV2 && (pathname === '/app/review' || pathname === '/app/report/history')) {
@@ -117,7 +120,7 @@ function CanvasShell({ settings = false, community = false }) {
       />}
       {!community && <AddFab onAdd={onAdd} />}
       <BottomTabBar />
-      {settings && <Settings tab={settingsTab} onTabChange={openSettingsTab}
+      {settings && <Settings tab={settingsTab} sectionLinked={!locationState?.settingsList} onTabChange={openSettingsTab}
         setOpenSettings={(open) => { if (!open) closeSettings(); }} />}
     </div>
   );

@@ -38,7 +38,7 @@ export default function Community() {
   return (
     <>
       <nav aria-label={t('community.sections')} className="mb-3">
-        <ul className="nav nav-pills">
+        <ul className="nav nav-tabs">   {/* DS-14: page sections are underline tabs */}
           {SECTIONS.map((section) => {
             const count = section.count ? badge[section.count] : 0;
             return (

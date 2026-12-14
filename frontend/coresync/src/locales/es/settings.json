@@ -44,7 +44,9 @@
     "account": "Cuenta",
     "language": "Idioma",
     "appearance": "Apariencia",
-    "notifications": "Notificaciones"
+    "notifications": "Notificaciones",
+    "label": "Secciones de ajustes",
+    "all": "Todos los ajustes"
   },
   "general": {
     "name": "Nombre",

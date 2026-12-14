@@ -210,7 +210,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
       <div className="container d-flex justify-content-between align-items-center">
 
         <div id="logo" className={styles.logo}>
-          <a href="/" className="text-white">
+          <a href="/" className={styles.logoLink}>
           <Logo variant="mono" /></a>
         </div>
 

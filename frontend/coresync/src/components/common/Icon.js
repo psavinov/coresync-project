@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  Bell, BellOff, Ellipsis, Calendar, CalendarCheck, CalendarPlus, ChevronDown, ChevronLeft, ChevronUp, CircleAlert, CircleCheck,
+  Bell, BellOff, Ellipsis, Calendar, CalendarCheck, CalendarPlus, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleAlert, CircleCheck,
   Check, CircleHelp, CirclePause, CircleUser, CircleX, FileDown, FileText, Flag, Frown, GitBranchPlus, Heart, Info, Mail, MapPin,
   Globe, KeyRound, LogOut, Menu, Monitor, Moon, Network, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Settings, Smartphone, Smile, Sparkles, SquareArrowOutUpRight, Sun, Trash2, TriangleAlert, X, createLucideIcon,
   Activity, Briefcase, Coins, HeartHandshake, PartyPopper, Sprout, Tag, Users, Minus, TrendingDown, TrendingUp,
@@ -38,6 +38,7 @@ export const ICONS = {
   checkmark: Check,
   'chevron-down': ChevronDown,
   'chevron-left': ChevronLeft,
+  'chevron-right': ChevronRight,
   'chevron-up': ChevronUp,
   close: X,
   devices: Smartphone,

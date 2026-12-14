@@ -46,7 +46,9 @@
     "account": "Аккаунт",
     "language": "Язык",
     "appearance": "Оформление",
-    "notifications": "Уведомления"
+    "notifications": "Уведомления",
+    "label": "Разделы настроек",
+    "all": "Все настройки"
   },
   "general": {
     "name": "Имя",

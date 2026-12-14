@@ -44,7 +44,9 @@
     "account": "Account",
     "language": "Language",
     "appearance": "Appearance",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "label": "Settings sections",
+    "all": "All settings"
   },
   "general": {
     "name": "Name",

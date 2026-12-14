@@ -60,6 +60,7 @@ test('app pages (seeded account)', async ({ page }, testInfo) => {
     ['today', '/app'], ['values', '/app/values'], ['value', `/app/values/${value._id}`], ['goal', `/app/goals/${goal._id}`],
     ['goal-editor', `/app/goals/${goal._id}?edit=targets`], ['map', '/app/map'], ['report', '/app/report'],
     ['report-history', '/app/report/history'], ['review', '/app/review'], ['community', '/app/community'],
+    ['settings', '/settings'],   // DS-14: the section list on phones
     ...['profile', 'social', 'account', 'notifications', 'language', 'appearance'].map((tab) => [`settings-${tab}`, `/settings/${tab}`]),
   ];
   for (const [name, url] of screens) {

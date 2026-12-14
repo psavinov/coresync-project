@@ -35,7 +35,7 @@
 
 /* B-009: one fixed height for every tab; long tab content scrolls inside the tab area, never resizes the dialog. */
 .settings-modal .modal-content {
-  border: 2px solid var(--cs-navy);
+  border: 1px solid var(--cs-border);   /* DS-14: hairline like every dialog (was a 2 px navy frame) */
   height: min(45rem, calc(100vh - 3.5rem));
 }
 
@@ -56,6 +56,159 @@
   min-height: 0;
   overflow-y: auto;
   padding-inline: 2px;   /* keeps focus rings visible inside the scroll area */
+}
+
+/* Settings sections (DS-14, Design-System §5.3): a left section nav from 576 px; on phones a list → one section. */
+.cs-settings {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: var(--cs-space-4);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.cs-section-nav {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 2px;
+  align-self: start;
+}
+
+.cs-section-nav .nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: var(--cs-space-2) var(--cs-space-3);
+  border-radius: var(--cs-radius-md);
+  color: var(--cs-text);
+  font-weight: 500;
+}
+
+.cs-section-nav .nav-link:hover {
+  background: var(--cs-surface-2);
+}
+
+.cs-section-nav .nav-link.active {
+  background: var(--cs-primary-subtle);
+  color: var(--cs-primary);
+  box-shadow: inset 3px 0 0 var(--cs-primary);
+}
+
+.cs-section-detail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.cs-settings .cs-section-chevron,
+.cs-settings .cs-section-back {
+  display: none;
+}
+
+@media (max-width: 575.98px) {
+  .cs-settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-modal.is-list .cs-section-save,   /* nothing to save on the list */
+  .cs-settings.is-list .cs-section-detail,
+  .cs-settings.is-detail .cs-section-nav {
+    display: none;
+  }
+
+  .cs-section-nav .nav-link {
+    min-height: 48px;
+    border-radius: 0;
+    border-bottom: 1px solid var(--cs-border);
+  }
+
+  .cs-section-nav .nav-link.active {
+    background: none;
+    color: var(--cs-text);
+    box-shadow: none;
+  }
+
+  .cs-settings .cs-section-chevron {
+    display: inline-block;
+    color: var(--cs-text-muted);
+  }
+
+  .cs-settings .cs-section-back {
+    display: inline-flex;
+    align-self: flex-start;
+    margin-bottom: var(--cs-space-2);
+  }
+}
+
+/* Tabs (DS-14): underline tabs for pages; pills are the segmented control (filters, ≤ 4 options). */
+.nav-tabs {
+  --bs-nav-tabs-border-width: 0;
+  gap: var(--cs-space-1);
+  border-bottom: 1px solid var(--cs-border);
+}
+
+.nav-tabs .nav-link {
+  min-height: 44px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--cs-text-muted);
+  font-weight: 500;
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--cs-text);
+}
+
+.nav-tabs .nav-link.active {
+  border-bottom-color: var(--cs-primary);
+  background: none;
+  color: var(--cs-text);
+}
+
+.nav-pills:not(.cs-section-nav) {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface-2);
+}
+
+.nav-pills:not(.cs-section-nav) .nav-link {
+  min-height: 36px;
+  padding: var(--cs-space-1) var(--cs-space-3);
+  border-radius: calc(var(--cs-radius-md) - 3px);
+  color: var(--cs-text-muted);
+  font-weight: 500;
+}
+
+.nav-pills:not(.cs-section-nav) .nav-link.active {
+  background: var(--cs-surface);
+  color: var(--cs-text);
+  box-shadow: var(--cs-shadow-sm);
+}
+
+/* Menus, popovers, tooltips (DS-14): elevation 2, 10 px radius. Dialog footers stay put while the body scrolls. */
+.dropdown-menu,
+.popover {
+  --bs-dropdown-border-radius: var(--cs-radius-md);
+  --bs-popover-border-radius: var(--cs-radius-md);
+  border-color: var(--cs-border);
+  box-shadow: var(--cs-shadow-md);
+}
+
+.tooltip {
+  --bs-tooltip-border-radius: var(--cs-radius-md);
+}
+
+.modal-footer {
+  gap: var(--cs-space-2);
+}
+
+.modal-footer > * {
+  margin: 0;
 }
 
 /* Settings › Security: title + one-line description on the left, the action button on the right. */

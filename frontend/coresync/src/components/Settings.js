@@ -12,7 +12,7 @@ import clone from 'lodash/clone';
 import { toApiDate, toDate } from '../util/dates';
 import DateField from './common/DateField';
 import Form from 'react-bootstrap/Form';
-import Tabs from 'react-bootstrap/Tabs';
+import Nav from 'react-bootstrap/Nav';
 import Tab from 'react-bootstrap/Tab';
 import DialogShell from './common/DialogShell';
 import { cancelPendingEmailAPICall } from '../util/api/user.api';
@@ -120,7 +120,7 @@ function AppearanceTab() {
   );
 }
 
-function Settings ({setOpenSettings, tab, onTabChange}) {
+function Settings ({setOpenSettings, tab, onTabChange, sectionLinked = false}) {
   const { profile, updateProfile, setProfile } = useAuth();
   const { t } = useTranslation('settings');
   const [loading, setLoading] = useState(false);
@@ -131,6 +131,8 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
   const [localSection, setLocalSection] = useState('profile');
   const section = resolveSettingsTab(tab ?? localSection);
   const setSection = onTabChange || setLocalSection;
+  // Phones show the section list first unless a section was linked to (/settings/<tab>).
+  const [mobileView, setMobileView] = useState(sectionLinked ? 'detail' : 'list');
   const { guarded, reauthDialog } = useReauth();   // I-13.06: an email change needs a recent login
 
   // B-071: an empty name is caught here, next to the field, instead of as a server error in a toast.
@@ -140,6 +142,7 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
   const handleSave = () => {
     if (!validation.validate()) {
       setSection('profile');
+      setMobileView('detail');
       return;
     }
     setLoading(true);
@@ -167,7 +170,7 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
 
 
   return (
-    <DialogShell className="settings-modal" onClose={loading ? undefined : () => setOpenSettings(false)} labelledBy="settings-title">
+    <DialogShell className={`settings-modal ${mobileView === 'list' ? 'is-list' : ''}`} onClose={loading ? undefined : () => setOpenSettings(false)} labelledBy="settings-title">
       <Modal.Dialog centered={true} fullscreen="sm-down" size="xl">
       {loading && <LoadingOverlay />}
         <Modal.Header closeButton={!loading} closeLabel={t('common:action.close')} onHide={() => setOpenSettings(false)}>
@@ -186,15 +189,25 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
               </Alert>
               )}
 
-              <Tabs
-                id="settings-tabs"
-                activeKey={section}
-                onSelect={(selectedSection) => setSection(selectedSection)}
-                className="mb-3 d-flex justify-content-center w-100"
-                variant="pills"
-                justify
-                >
-                  <Tab eventKey="profile" title={t('tabs.profile')}>
+              {/* DS-14: section nav on the left (≥ 576 px); on phones a list of sections, then one section with a back link. */}
+              <Tab.Container id="settings-tabs" activeKey={section}
+                onSelect={(selectedSection) => { setSection(selectedSection); setMobileView('detail'); }}>
+              <div className={`cs-settings ${mobileView === 'list' ? 'is-list' : 'is-detail'}`}>
+                <Nav className="cs-section-nav" aria-label={t('tabs.label')}>
+                  {SETTINGS_TABS.map((key) => (
+                    <Nav.Item key={key}>
+                      <Nav.Link eventKey={key}>
+                        {t(`tabs.${key}`)}<Icon name="chevron-right" className="cs-section-chevron" />
+                      </Nav.Link>
+                    </Nav.Item>
+                  ))}
+                </Nav>
+                <div className="cs-section-detail">
+                  <button type="button" className="btn btn-ghost btn-sm cs-section-back" onClick={() => setMobileView('list')}>
+                    <Icon name="chevron-left" />{t('tabs.all')}
+                  </button>
+                  <Tab.Content>
+                  <Tab.Pane eventKey="profile">
                     <AvatarSetting />
                     <div className="mb-3">
                         <label htmlFor="username" className="form-label">{t('general.name')}</label>
@@ -222,13 +235,13 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
                         </Form.Text>
                       </div>
 
-                  </Tab>
-                  <Tab eventKey="social" title={t('tabs.social')} mountOnEnter>
+                  </Tab.Pane>
+                  <Tab.Pane eventKey="social" mountOnEnter>
                     <SocialPrivacySettings />
                     <div className="mt-4"><PrivacySettings /></div>
                     <div className="mt-4"><AiSettings /></div>
-                  </Tab>
-                  <Tab eventKey="account" title={t('tabs.account')} mountOnEnter>
+                  </Tab.Pane>
+                  <Tab.Pane eventKey="account" mountOnEnter>
                       <div className="mb-3">
                         <label htmlFor="email" className="form-label">{t('general.email')}</label>
                         <input id="email" type="email" className="form-control" placeholder={t('general.email')} value={updatedProfile.email || ''} onChange={(event) => setUpdatedProfile({
@@ -264,21 +277,24 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
                     </div>
                     <AccountSecurity />
                     <StaffLinks />
-                  </Tab>
-                  <Tab eventKey="notifications" title={t('tabs.notifications')} mountOnEnter>
+                  </Tab.Pane>
+                  <Tab.Pane eventKey="notifications" mountOnEnter>
                     <NotificationSettings />
-                  </Tab>
-                  <Tab eventKey="language" title={t('tabs.language')} mountOnEnter>
+                  </Tab.Pane>
+                  <Tab.Pane eventKey="language" mountOnEnter>
                     <LanguageTab />
-                  </Tab>
-                  <Tab eventKey="appearance" title={t('tabs.appearance')} mountOnEnter>
+                  </Tab.Pane>
+                  <Tab.Pane eventKey="appearance" mountOnEnter>
                     <AppearanceTab />
-                  </Tab>
-              </Tabs>
+                  </Tab.Pane>
+                  </Tab.Content>
+                </div>
+              </div>
+              </Tab.Container>
         </Modal.Body>
         <Modal.Footer>
           <Button variant="ghost" onClick={() => setOpenSettings(false)} disabled={loading}>{t('common:action.close')}</Button>
-          {SAVED_TABS.has(section) && <AppButton variant="primary" onClick={handleSave} loading={loading}>{t('common:action.save')}</AppButton>}
+          {SAVED_TABS.has(section) && <AppButton variant="primary" className="cs-section-save" onClick={handleSave} loading={loading}>{t('common:action.save')}</AppButton>}
         </Modal.Footer>
       </Modal.Dialog>
       {reauthDialog}

@@ -247,6 +247,14 @@
   font-weight: 600;
 }
 
+/* DS-14: the active tab's icon sits on a tinted pill, so the state doesn't rely on colour alone. */
+.tab.tab-active :global(.cs-icon) {
+  box-sizing: content-box;
+  padding: 2px 14px;
+  border-radius: var(--cs-radius-pill);
+  background: var(--cs-primary-subtle);
+}
+
 .tab-label {
   max-width: 100%;
   overflow: hidden;
