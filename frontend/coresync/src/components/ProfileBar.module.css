@@ -24,6 +24,6 @@
   height: 0.5rem;
   margin-left: 0.25rem;
   border-radius: var(--cs-radius-round);
-  background: var(--cs-accent);
+  background: var(--cs-dawn);
   vertical-align: super;
 }

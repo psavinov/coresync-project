@@ -12,7 +12,7 @@
 .icon {
   flex: none;
   margin-top: 0.15em;
-  color: var(--cs-accent);
+  color: var(--cs-dawn-text);
 }
 
 .text {

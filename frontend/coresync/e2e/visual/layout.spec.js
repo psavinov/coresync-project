@@ -91,3 +91,19 @@ test('tips', async ({ page }, testInfo) => {
   await section.screenshot({ path: testInfo.outputPath('tips.png') });
   expect(out, 'tips: elements past the right edge').toEqual([]);
 });
+
+// DS-24: WCAG 1.4.10 reflow at 320 px and 200 % zoom of a 1280 × 900 window (= 640 × 450 CSS px) on the core screens,
+// in the longest language (en-XA) only.
+test('reflow 320 px and 200 % zoom', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.metadata.lang !== 'en-XA', 'once, in the longest language');
+  const seeded = await signedInAs(page, 'en-XA', 'reflow');
+  const core = appScreens(seeded).filter(([name]) => ['today', 'values', 'goal', 'report'].includes(name));
+  for (const [label, size] of [['320', { width: 320, height: 640 }], ['zoom200', { width: 640, height: 450 }]]) {
+    await page.setViewportSize(size);
+    for (const [name, path] of core) {
+      await page.goto(path);
+      await settled(page);
+      await check(page, testInfo, `${label}-${name}`);
+    }
+  }
+});

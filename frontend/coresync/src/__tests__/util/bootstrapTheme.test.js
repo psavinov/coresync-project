@@ -9,7 +9,7 @@ const TOKENS = parseTokens(read('src/styles/tokens.css'));
 
 // Sass variables are compile-time, so their hex values must mirror tokens.css.
 const MIRRORS = {
-  primary: 'cs-primary', success: 'cs-success', danger: 'cs-danger', info: 'cs-info', warning: 'cs-accent',
+  primary: 'cs-primary', success: 'cs-success', danger: 'cs-danger', info: 'cs-info', warning: 'cs-dawn',
   'body-color': 'cs-text', 'body-secondary-color': 'cs-text-muted', 'link-hover-color': 'cs-primary-hover',
   'border-color': 'cs-border', 'input-border-color': 'cs-border-strong',
 };
@@ -64,7 +64,7 @@ describe('Bootstrap runtime variables follow the tokens in both themes (DS-04/05
 
   test('Night status utilities (.text-danger, .bg-success…) get the Night colours', () => {
     const night = parseThemes(CSS).dark;
-    for (const [bs, cs] of [['primary', 'cs-primary'], ['success', 'cs-success'], ['danger', 'cs-danger'], ['info', 'cs-info'], ['warning', 'cs-accent']]) {
+    for (const [bs, cs] of [['primary', 'cs-primary'], ['success', 'cs-success'], ['danger', 'cs-danger'], ['info', 'cs-info'], ['warning', 'cs-dawn']]) {
       expect(dark).toContain(`--bs-${bs}-rgb: ${rgb(night[cs])};`);
     }
   });

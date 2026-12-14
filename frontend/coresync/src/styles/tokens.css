@@ -30,19 +30,16 @@
   --cs-primary: #1A5FD0;            /* Core 600: buttons, links, active nav; white text on it 5.9:1 */
   --cs-primary-hover: #144CA8;      /* Core 700 */
   --cs-primary-subtle: #E9F1FE;     /* Core 100: selected rows, tinted chips; primary text on it 5.1:1 */
-  --cs-navy: #103B82;               /* Core 800: header background until DS-14, heading accents */
   --cs-on-primary: #FFFFFF;         /* text/icons on primary, navy, danger, success, info */
 
   /* Dawn: today, streaks, stretch, the one highlight per screen */
   --cs-dawn: #F59E3B;               /* Dawn 400, decorative fill; --cs-on-accent text on it 7.7:1 */
+  --cs-dawn-hover: #FFB15C;         /* Dawn 300: the Dawn CTA hover/active fill (DS-17) */
   --cs-dawn-text: #A84D0A;          /* Dawn 600 as text: 5.6:1 on surface, 4.9:1 on surface-2 */
   /* Sync: alignment ("in balance", report score) */
   --cs-sync: #14A391;               /* Sync 500, decorative fill / dial */
   --cs-sync-text: #0B7A6E;          /* Sync 600 as text: 5.2:1 on surface */
 
-  /* Accent: aliases of Dawn kept until DS-24 removes them */
-  --cs-accent: #F59E3B;
-  --cs-accent-text: #A84D0A;
   --cs-on-accent: #18202E;          /* text/icons on Dawn */
 
   /* Status (always with an icon + text, WCAG 1.4.1) */
@@ -207,17 +204,15 @@
     --cs-primary: #6EA8FF;            /* Core 400; dark text on it 7.8:1, 7.1:1 on surface */
     --cs-primary-hover: #9BC1FA;      /* Core 300 */
     --cs-primary-subtle: #0D2D63;     /* Core 900; text 11.1:1, primary 5.5:1 on it */
-    --cs-navy: #9BC1FA;               /* a light Core for accents and borders */
     --cs-on-primary: #0B111C;
 
     --cs-dawn: #FFB15C;               /* Dawn 300 */
+    --cs-dawn-hover: #FFD39E;         /* Dawn 200 */
     --cs-dawn-text: #FFB15C;
     --cs-sync: #3FD0BC;               /* Sync 400 */
     --cs-sync-text: #3FD0BC;
     --cs-focus: #6EA8FF;
 
-    --cs-accent: #FFB15C;
-    --cs-accent-text: #FFB15C;
     --cs-on-accent: #0B111C;
 
     --cs-success: #4ADE80;
@@ -283,7 +278,7 @@
     --bs-success: var(--cs-success);
     --bs-danger: var(--cs-danger);
     --bs-info: var(--cs-info);
-    --bs-warning: var(--cs-accent);
+    --bs-warning: var(--cs-dawn);
     /* Utilities (.text-danger, .bg-success…) read the rgb triplets: without them Night kept the light colours (DS-09) */
     --bs-success-rgb: 74, 222, 128;
     --bs-danger-rgb: 255, 123, 114;

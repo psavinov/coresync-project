@@ -51,7 +51,7 @@ const UI = 3;          // WCAG 1.4.11 component boundaries
 
 /** Foreground/background token pairs the UI actually uses, with the minimum ratio. */
 export const PAIRS = [
-  ...['cs-text', 'cs-text-muted', 'cs-primary', 'cs-primary-hover', 'cs-navy', 'cs-accent-text', 'cs-success',
+  ...['cs-text', 'cs-text-muted', 'cs-primary', 'cs-primary-hover', 'cs-success',
     'cs-warning-text', 'cs-danger', 'cs-info', 'cs-dawn-text', 'cs-sync-text'].flatMap((fg) => [
     { fg, bg: 'cs-surface', min: TEXT },
     { fg, bg: 'cs-bg', min: TEXT },
@@ -63,10 +63,10 @@ export const PAIRS = [
   { fg: 'cs-primary', bg: 'cs-bg', min: TEXT },
   { fg: 'cs-primary', bg: 'cs-primary-subtle', min: TEXT },
   { fg: 'cs-text', bg: 'cs-primary-subtle', min: TEXT },
-  ...['cs-primary', 'cs-primary-hover', 'cs-navy', 'cs-success', 'cs-danger', 'cs-info']
+  ...['cs-primary', 'cs-primary-hover', 'cs-success', 'cs-danger', 'cs-info']
     .map((bg) => ({ fg: 'cs-on-primary', bg, min: TEXT })),
-  { fg: 'cs-on-accent', bg: 'cs-accent', min: TEXT },
   { fg: 'cs-on-accent', bg: 'cs-dawn', min: TEXT },          // Dawn-filled CTA (DS-02 D7)
+  { fg: 'cs-on-accent', bg: 'cs-dawn-hover', min: TEXT },    // its hover (DS-17)
   { fg: 'cs-primary', bg: 'cs-surface-2', min: TEXT },
   { fg: 'cs-focus', bg: 'cs-surface', min: UI },           // focus ring (DS-04)
   { fg: 'cs-focus', bg: 'cs-bg', min: UI },

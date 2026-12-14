@@ -31,5 +31,16 @@ module.exports = {
         }, { message: 'Use the tokens: --cs-radius-*, --cs-shadow-* / --cs-ring-*, --cs-duration-* (DS-08); no primitive ramps' }],
       },
     },
+    // DS-24: the global sheets take motion from tokens too (0 and the 0.01ms reduced-motion reset stay allowed);
+    // their radius/shadow rules theme Bootstrap internals (inset stripes, autofill fills) and stay as they are.
+    {
+      files: ['src/styles/base.css', 'src/styles/vendor.css', 'src/styles/utilities.css'],
+      rules: {
+        'declaration-property-value-disallowed-list': [{
+          '/.*/': ['/var\\(\\s*--cs-(core|dawn|sync|ink)-\\d/'],
+          '/^(transition|animation)(-duration|-delay)?$/': ['/(^|[\\s,])(?!0(\\.01)?m?s\\b)[\\d.]+m?s\\b/'],
+        }, { message: 'Use the tokens: --cs-duration-* (DS-24); no primitive ramps' }],
+      },
+    },
   ],
 };
