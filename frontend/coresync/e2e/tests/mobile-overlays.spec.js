@@ -34,3 +34,16 @@ test('phone: log in from the menu, then onboarding with the cookie notice up', a
   await next.click();
   await expect(main.getByRole('heading', { name: 'How important is each one?' })).toBeVisible();
 });
+
+test('DI-004: /?login=1 opens the login dialog once; a reload after closing it shows none', async ({ page }) => {
+  await page.goto('/?login=1');
+  const dialog = page.getByRole('dialog', { name: 'Log in to CoreSync' });
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  await dialog.getByRole('button', { name: 'Close' }).first().click();
+  await expect(dialog).toBeHidden();
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+  await page.waitForTimeout(500);
+  await expect(dialog).toHaveCount(0);
+});

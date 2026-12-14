@@ -39,6 +39,17 @@ describe('routes (I-04.01)', () => {
     expect(window.location.pathname + window.location.search).toBe('/');
   });
 
+  test('DI-004: the login request is used once, so a reload after closing the dialog shows no dialog', async () => {
+    visit('/?login=1');
+    const { unmount } = render(<App />);
+    expect(await screen.findByText('Log in to CoreSync')).toBeInTheDocument();
+    await waitFor(() => expect(window.history.state?.usr?.login).toBeUndefined());
+    unmount();
+    render(<App />);   // the reload: same history entry
+    await screen.findByRole('heading', { level: 1 });
+    expect(screen.queryByText('Log in to CoreSync')).not.toBeInTheDocument();
+  });
+
   test('/?login=1 when already signed in goes to the app (B-015)', async () => {
     signedIn();
     visit('/?login=1');

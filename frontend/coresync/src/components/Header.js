@@ -46,7 +46,7 @@ function AppNavItems({ onNavigate }) {
   });
 }
 
-const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, onOpenSettings, loginRequested, goToLanding }) {
+const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, onOpenSettings, loginRequested, onLoginRequestHandled, goToLanding }) {
   const { scrollToElement, scrollRef, setTargetRef } = useScroll();
   const { profile, initializing, login, signup } = useAuth();
   const inRouter = useInRouterContext();
@@ -95,8 +95,10 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
 
   // A guarded route sent an anonymous visitor here: offer the login dialog.
   useEffect(() => {
-    if (loginRequested && !profile && !initializing) setOpenLogin(true);
-  }, [loginRequested, profile, initializing]);
+    if (!loginRequested || profile || initializing) return;
+    setOpenLogin(true);
+    onLoginRequestHandled?.();
+  }, [loginRequested, profile, initializing, onLoginRequestHandled]);
 
   // Initial count when no live provider has one yet (the provider keeps it current over SSE / polling).
   useEffect(() => {

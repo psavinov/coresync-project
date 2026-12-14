@@ -68,6 +68,12 @@ export function AppShell() {
   }, [signedIn, navigate]);
   // B-035: Home · About · Contact are landing sections; from /help, /accessibility, 404… go back to the landing first.
   const goToLanding = useCallback(() => navigate('/'), [navigate]);
+  // DI-004: the login request (`state.login`, from /?login=1 or a guarded route) is used once: when the dialog opens it's
+  // dropped from the history entry, so a reload or Back doesn't open the dialog again.
+  const clearLoginRequest = useCallback(() => {
+    const { login, ...rest } = location.state || {};   // eslint-disable-line no-unused-vars
+    navigate(`${location.pathname}${location.search}${location.hash}`, { replace: true, state: Object.keys(rest).length ? rest : null });
+  }, [navigate, location.pathname, location.search, location.hash, location.state]);
   // Value and goal pages name the item, so CanvasRoute titles those once the data is in (I-04.03).
   const titledHere = !['value', 'goal'].includes(routeKey(location.pathname));
   useDocumentTitle(titledHere ? documentTitle(location.pathname, {}, t) : null);
@@ -82,7 +88,7 @@ export function AppShell() {
         <SkipLink />
         <LoginLink />
         <Header setOpenCanvas={setOpenCanvas} openCanvas={openCanvas} onOpenSettings={openSettings} goToLanding={goToLanding}
-          loginRequested={!!location.state?.login} />
+          loginRequested={!!location.state?.login} onLoginRequestHandled={clearLoginRequest} />
         <PasswordResetLanding />
         <ReConsent />
         <NotificationToasts />
