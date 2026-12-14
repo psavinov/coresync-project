@@ -126,6 +126,21 @@ def test_grant_inspect_and_revoke(client, db, admin, target):
     assert client.delete(f"{API}/users/t1/roles/premium", headers=admin).status_code == 404
 
 
+def test_plan_change_notifies_the_user_once_per_change(client, db, admin, target):
+    """B-078: grant and revoke of a tier each leave one "Your plan changed to <plan>"; no-ops and staff roles don't."""
+    changes = lambda: [n["i18n"]["params"] for n in db.notifications.find(                    # noqa: E731
+        {"user_id": "t1", "i18n.code": "ROLE_CHANGED"}).sort("created_at", 1)]
+    assert client.post(f"{API}/users/t1/roles", headers=admin, json={"role": "advanced", "note": "comp"}).status_code == 201
+    assert changes() == [{"old": "Free", "new": "Advanced"}]
+    assert client.post(f"{API}/users/t1/roles", headers=admin, json={"role": "advanced", "note": "again"}).status_code == 200
+    assert client.post(f"{API}/users/t1/roles", headers=admin, json={"role": "moderator", "note": "mod"}).status_code == 201
+    assert len(changes()) == 1                                                  # same plan: nothing new
+    assert client.delete(f"{API}/users/t1/roles/advanced?note=ended", headers=admin).status_code == 204
+    assert changes() == [{"old": "Free", "new": "Advanced"}, {"old": "Advanced", "new": "Free"}]
+    assert client.delete(f"{API}/users/t1/roles/moderator", headers=admin).status_code == 204
+    assert len(changes()) == 2
+
+
 def test_grant_validation(client, db, admin, target):
     post = lambda payload, uid="t1": client.post(f"{API}/users/{uid}/roles", headers=admin, json=payload)  # noqa: E731
     assert post({"role": "premium"}).status_code == 400                                    # note required

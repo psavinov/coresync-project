@@ -27,6 +27,7 @@ from rbac.admin import actor, admin_required, record
 from rbac.assignments import ADMIN_ROLE, LastAdmin, NotAllowed, UnknownRole, grant, revoke
 from rbac.models import STAFF_ROLES, Role
 from rbac.service import bump_global_version, compute, forget, settings
+from notifications import producers
 from util.http import dumps, error, json_body, not_found
 from util.logging_setup import security_event
 from util.time_util import utcnow
@@ -247,6 +248,19 @@ def user_entitlements(user_id):
                   "valid_until": valid_until})
 
 
+def _plan(db, user_id):
+    """(role id, display name) of the user's effective plan, from fresh entitlements."""
+    from rbac.me_controller import plan_of
+    return plan_of(db, compute(db, user_id)[0])
+
+
+def _notify_plan_change(db, user_id, before):
+    """B-078: "Your plan changed to <plan>" when a grant or revoke changed the effective plan (staff roles don't)."""
+    after = _plan(db, user_id)
+    if after[0] != before[0]:
+        producers.role_changed(user_id, before[1], after[1], db=db)
+
+
 @bp.route(f"{PREFIX}/users/<user_id>/roles", methods=["POST"])
 @returns_json
 @admin_required()
@@ -265,6 +279,7 @@ def grant_user_role(user_id):
             return error(400, "`expires_at` must be in the future.", code="INVALID_DATE", params={"field": "expires_at"})
     if body.role in STAFF_ROLES and not target.get("email_verified"):
         return error(409, "Staff roles need a verified email address.", code="EMAIL_NOT_VERIFIED")
+    before = _plan(db, user_id)
     try:
         doc, outcome = grant(db, user_id, body.role, granted_by=actor(g.current_user), source="manual",
                              expires_at=expires_at, note=body.note, ip=request.remote_addr, secret=_secret())
@@ -273,6 +288,7 @@ def grant_user_role(user_id):
     except NotAllowed as exc:
         return error(409, str(exc), code="NOT_ALLOWED")
     forget(user_id)
+    _notify_plan_change(db, user_id, before)
     if body.role in STAFF_ROLES:
         security_event("staff_role_granted", user_id, level=logging.WARNING, role=body.role,
                        by=g.current_user["_id"])
@@ -289,6 +305,7 @@ def revoke_user_role(user_id, role):
     if role == ADMIN_ROLE and user_id == g.current_user["_id"]:
         return error(409, "You can't remove your own admin role.", code="OWN_ADMIN_ROLE")
     note = request.args.get("note", "")[:500]
+    before = _plan(db, user_id)
     try:
         outcome = revoke(db, user_id, role, revoked_by=actor(g.current_user), note=note, ip=request.remote_addr,
                          secret=_secret())
@@ -297,6 +314,7 @@ def revoke_user_role(user_id, role):
     if outcome == "not_assigned":
         return error(404, "The user doesn't hold this role.", code="NOT_FOUND", params={"entity": "assignment"})
     forget(user_id)
+    _notify_plan_change(db, user_id, before)
     return "", 204
 
 
