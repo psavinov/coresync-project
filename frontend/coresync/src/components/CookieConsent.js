@@ -59,10 +59,10 @@ export default function CookieConsent() {
       {customize && (
         <fieldset className="mb-2">
           <legend className="visually-hidden">{t('cookies.categories')}</legend>
-          <Form.Check type="switch" id="cookie-necessary" checked disabled className="small"
+          <Form.Check type="checkbox" id="cookie-necessary" checked disabled className="small"
             label={`${t('cookies.necessary')}: ${t('cookies.necessary_help')}`} />
           {COOKIE_CATEGORIES.map((category) => (
-            <Form.Check key={category} type="switch" id={`cookie-${category}`} className="small"
+            <Form.Check key={category} type="checkbox" id={`cookie-${category}`} className="small"
               checked={draft[category] === true}
               onChange={(event) => setDraft({ ...draft, [category]: event.target.checked })}
               label={`${t(`cookies.${category}`)}: ${t(`cookies.${category}_help`)}`} />

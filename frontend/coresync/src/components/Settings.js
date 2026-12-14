@@ -248,7 +248,7 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
 
                       <div className="mb-3">
                         <Form.Check // prettier-ignore
-                          type="switch"
+                          type="checkbox"
                           id="custom-switch"
                           className="mt-3"
                           checked={!!updatedProfile.subscribed_to_news}

@@ -270,7 +270,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
             <Row>
               <Col className="text-justify">
                 <Form.Check // prettier-ignore
-                  type="switch"
+                  type="checkbox"
                   id="repeat-switch"
                   className={`mt-3 ${!repeat ? "mb-3" : ""}`}
                   checked={repeat}
@@ -338,7 +338,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
             <Row className="text-justify mt-2 mb-2">
               <Col>
                 <Form.Check // prettier-ignore
-                  type="switch"
+                  type="checkbox"
                   id="gcal-switch"
                   className=""
                   checked={addToGoogleCalendar}
@@ -368,7 +368,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
             <Row>
               <Col className="text-justify">
                 <Form.Check // prettier-ignore
-                  type="switch"
+                  type="checkbox"
                   id="notify-switch"
                   className="mt-2"
                   checked={sendNotification}

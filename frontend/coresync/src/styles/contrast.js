@@ -77,6 +77,8 @@ export const PAIRS = [
   { fg: 'cs-link-inverse', bg: 'cs-surface-inverse', min: TEXT },
   { fg: 'cs-border-strong', bg: 'cs-surface', min: UI },
   { fg: 'cs-border-strong', bg: 'cs-bg', min: UI },
+  { fg: 'cs-border-strong', bg: 'cs-surface-2', min: UI },  // form controls filled in Night (DS-11)
+  { fg: 'cs-danger', bg: 'cs-surface-2', min: TEXT },       // field errors on filled panels
   { fg: 'cs-brand-azure', bg: 'cs-surface', min: UI },     // focus glow
   { fg: 'cs-text', bg: 'cs-surface-2', min: TEXT },
   ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ fg: `cs-chart-${n}`, bg: 'cs-surface', min: UI })),

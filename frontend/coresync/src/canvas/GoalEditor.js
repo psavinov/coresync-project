@@ -215,7 +215,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                 <Row className="my-2">
                   <Col className="text-justify">
                     <Form.Check // prettier-ignore
-                      type="switch"
+                      type="checkbox"
                       aria-describedby="dealinetHelpBlock"
                       id="custom-switch"
                       className="mt-3"

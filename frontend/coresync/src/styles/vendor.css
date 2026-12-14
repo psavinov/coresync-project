@@ -92,6 +92,103 @@
   width: auto;
 }
 
+/* Form controls (DS-11): 40 px controls, Border-strong outline (>= 3:1 on surface and surface-2 in both themes), a
+   subtle fill in Night, label above / help and error below, error colour from the tokens, token autofill. */
+[data-bs-theme] {
+  --bs-form-invalid-color: var(--cs-danger);
+  --bs-form-invalid-border-color: var(--cs-danger);
+  --bs-form-valid-color: var(--cs-success);
+  --bs-form-valid-border-color: var(--cs-success);
+}
+
+.form-control,
+.form-select {
+  min-height: 2.5rem;
+  border-color: var(--cs-border-strong);
+  border-radius: var(--cs-radius-md);
+  background-color: var(--cs-surface);
+  color: var(--cs-text);
+}
+
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select {
+  background-color: var(--cs-surface-2);
+}
+
+.form-control-sm,
+.form-select-sm {
+  min-height: 2rem;
+}
+
+.form-control:hover:not(:disabled, :focus),
+.form-select:hover:not(:disabled, :focus) {
+  border-color: var(--cs-text-muted);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--cs-focus);
+}
+
+.form-control::placeholder {
+  color: var(--cs-text-muted);
+  opacity: 1;
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  background-color: var(--cs-surface-2);
+  opacity: 0.7;
+}
+
+.form-control[aria-invalid="true"],
+.form-select[aria-invalid="true"] {
+  border-color: var(--cs-danger);
+}
+
+.form-label {
+  margin-bottom: var(--cs-space-1);
+  font-weight: 600;
+}
+
+.form-check-input {
+  border-color: var(--cs-border-strong);
+  background-color: var(--cs-surface);
+}
+
+.form-check-input:checked {
+  border-color: var(--cs-primary);
+  background-color: var(--cs-primary);
+}
+
+.invalid-feedback {
+  gap: var(--cs-space-1);
+  align-items: flex-start;
+  font-size: var(--cs-text-sm);
+}
+
+.invalid-feedback.d-block {
+  display: flex !important;
+}
+
+.invalid-feedback .cs-icon {
+  flex: none;
+  margin-top: 0.2em;
+}
+
+/* Browser autofill paints its own yellow/blue; keep our surface and text in both themes. */
+.form-control:-webkit-autofill,
+.form-control:-webkit-autofill:hover,
+.form-control:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--cs-text);
+  caret-color: var(--cs-text);
+  box-shadow: 0 0 0 100rem var(--cs-primary-subtle) inset;
+}
+
+.form-control:-webkit-autofill:focus {
+  box-shadow: 0 0 0 100rem var(--cs-primary-subtle) inset, var(--cs-focus-ring);
+}
+
 /* Alerts and notices (DS-13): soft tint, body-colour text, the status colour only on the icon and links. Covers
    react-bootstrap <Alert> and <Notice> alike. Pairs (status / text on each tint) are in contrast.js. */
 .alert {

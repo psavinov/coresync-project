@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Alert from 'react-bootstrap/Alert';
 import { useTranslation } from 'react-i18next';
+import Icon from './Icon';
 
 /**
  * Inline validation (I-04.12, WCAG 1.3.1 / 3.3.1 / 4.1.3).
@@ -62,7 +63,7 @@ export function useFieldErrors(problems) {
 /** The message under one field; `id` is what the field's aria-describedby points to. */
 export function FieldError({ id, children }) {
   if (!children) return null;
-  return <div id={id} className="invalid-feedback d-block">{children}</div>;
+  return <div id={id} className="invalid-feedback d-block"><Icon name="alert" /><span>{children}</span></div>;
 }
 
 /** After a failed Save: "Please fix …" with a link to each field. Announced (role=alert). */

@@ -187,7 +187,7 @@ function Signup ({ setOpenSignup, signup }) {
             <FieldError id={validation.errorId('dob')}>{validation.messageFor('dob')}</FieldError>
 
             <Form.Check // prettier-ignore
-              type="switch"
+              type="checkbox"
               id="subscribe-switch"
               className="mt-3"
               checked={subscribeToNews}
@@ -196,7 +196,7 @@ function Signup ({ setOpenSignup, signup }) {
             />
 
             <Form.Check // prettier-ignore
-              type="switch"
+              type="checkbox"
               id="terms-switch"
               className="mt-3"
               checked={agreeWithTerms}

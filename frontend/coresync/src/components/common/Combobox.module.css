@@ -11,9 +11,10 @@
   margin: 2px 0 0;
   padding: 0;
   overflow-y: auto;
-  border: 1px solid var(--cs-border-strong);
-  border-radius: var(--cs-radius-sm);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-md);   /* DS-11: popover = elevation 2, radius 10 */
   background: var(--cs-surface);
+  box-shadow: var(--cs-shadow-md);
 }
 
 .option {
