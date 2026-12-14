@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { addDays, subDays } from 'date-fns';
-import TodayView, { dueSoonGoals, streakDays } from '../../canvas/TodayView';
+import TodayView, { dueSoonGoals, insightsAllowed, streakDays } from '../../canvas/TodayView';
 import { useAuth } from '../../context/AuthContext';
 import FeedbackProvider from '../../components/feedback/FeedbackProvider';
 import { ACTION, GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
@@ -176,7 +176,7 @@ describe('TodayView (I-04.15)', () => {
 });
 
 test('the top insight can be hidden for 30 days and restored (I-02.16)', async () => {
-  routes();
+  routes({ logs: [{ action_id: 'x', occurrence_date: iso(subDays(NOW, 1)), status: 'done' }] });   // DS-23: after a check-in
   const base = fetch.getMockImplementation();
   fetch.mockImplementation((url, init) => {
     if (url.includes('/insights/')) return jsonResponse({ code: 'GOALS_OVERDUE', entity_id: '_' });
@@ -201,4 +201,13 @@ test('a reminder arriving now shows up without a reload (I-08.17)', async () => 
   expect(await screen.findByText('Call mom')).toBeInTheDocument();
   act(() => { liveListener({ event: 'notification.created', data: { type: 'report.ready', id: '01S' } }); });
   expect(fetch.mock.calls.filter(([url]) => url.endsWith('/actions/due-today'))).toHaveLength(2);
+});
+
+test('DS-23 (F9): no insight before the first check-in or in the first 7 days after onboarding', () => {
+  const now = new Date(2024, 4, 10);
+  const log = [{ status: 'done' }];
+  expect(insightsAllowed({}, [], now)).toBe(false);
+  expect(insightsAllowed({}, log, now)).toBe(true);
+  expect(insightsAllowed({ onboarding: { finished_at: '2024-05-06T10:00:00' } }, log, now)).toBe(false);
+  expect(insightsAllowed({ onboarding: { finished_at: '2024-05-03T10:00:00' } }, log, now)).toBe(true);
 });

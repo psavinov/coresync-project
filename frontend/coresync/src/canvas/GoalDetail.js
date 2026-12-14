@@ -249,6 +249,19 @@ const GoalDetail = memo(function GoalDetail({
         {LEVELS.map((level, index) => {
           const reached = index <= reachedIndex;
           const levelActions = actions.filter((action) => action.type === level);
+          // DS-23 (F10): an empty level (no target, no actions, not reached) is just its name and one link.
+          if (!goal[level] && !levelActions.length && !reached) {
+            return (
+              <li key={level} className={`${styles.step} ${styles.stepEmpty}`}>
+                <p className={styles.stepName}>{t(`target.${level}`)}</p>
+                <Button size="sm" variant="link" className="align-self-start p-0"
+                  aria-label={t('ladder.add_target_for', { level: t(`target.${level}`) })}
+                  onClick={() => setEditor({ kind: 'goal', section: 'measurements' })}>
+                  <Icon name="plus" className="me-1" />{t('ladder.add_target')}
+                </Button>
+              </li>
+            );
+          }
           return (
             <li key={level} className={`${styles.step} ${reached ? styles.stepReached : ''}`}>
               <p className={styles.stepName}>

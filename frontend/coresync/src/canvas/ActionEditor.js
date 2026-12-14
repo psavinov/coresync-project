@@ -25,6 +25,7 @@ import { groupByLevel, REPEAT_WEEKS, useActionSuggestions } from './ActionSugges
 import { normalizeRepeatRule, RECURRENCE_RULES } from './repeatRules';
 import { addGoogleCalendarEvent, getGoogleCalendars } from '../util/googleCalendar';
 import AppButton from '../components/common/Button';
+import MoreOptions from "../components/common/MoreOptions";
 
 const CALENDAR_SCOPE = 'https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/calendar.events';
 
@@ -48,6 +49,14 @@ function GoogleTokenRequest({ onToken, onError }) {
   return null;
 }
 
+/** The next full hour from `now` (14:20 → 15:00; 23:30 → 00:00 tomorrow). */
+export function nextFullHour(now = new Date()) {
+  const next = new Date(now);
+  next.setMinutes(0, 0, 0);
+  next.setHours(next.getHours() + 1);
+  return next;
+}
+
 function ActionEditor({value, goal, setOpen, type, addAction, updateAction, action }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
@@ -61,11 +70,12 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
   const [sendNotification, setSendNotification] = useState(action ? action.notify : false);
   const [repeat, setRepeat] = useState(action ? action.repeat : false);
   const [repeatRule, setRepeatRule] = useState(action?.repeat_rule ? normalizeRepeatRule(action.repeat_rule) : 'daily');
-  const [startDate, setStartDate] = useState(action ? toDate(action.start_date) : new Date());
+  // DS-23 (F12): a new action starts at the next full hour, not "now".
+  const [startDate, setStartDate] = useState(() => (action ? toDate(action.start_date) : nextFullHour()));
   const [endDate, setEndDate] = useState(action ? toDate(action.end_date) : null);
   const [summary, setSummary] = useState(action ? action.summary : goal[type]);
   const [startTime, setStartTime] = useState(timeOf(startDate));
-  const [endTime, setEndTime] = useState(timeOf(endDate));
+  const [endTime, setEndTime] = useState(timeOf(endDate || startDate));
   const [addToGoogleCalendar, setAddToGoogleCalendar] = useState(action ? action.google : false);
 
   // I-03.13 / I-04.18: a new action's summary suggests ideas for this level (the others when it has none).
@@ -245,6 +255,27 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
         {errorMessage && <DismissibleError message={errorMessage} onClose={() => setErrorMessage('')} />}
         <div className="d-flex justify-content-center">
           <Form className="w-90 " onSubmit={(event) => event.preventDefault()}>
+            {/* DS-23: what you'll do first (the one field you type), then when; reminder and calendar wait under More options */}
+            <Row>
+                <Col className="text-justify">
+                  <label htmlFor="summary" className="form-label">{t('action.editor.summary')}</label>
+                  <Combobox
+                    id="summary"
+                    className={`form-control ${validation.invalid('summary') ? 'is-invalid' : ''}`}
+                    inputProps={{ ...validation.fieldProps('summary', 'summaryHelpBlock'), 'data-autofocus': true }}
+                    placeholder={t('action.editor.summary_placeholder')}
+                    value={summary}
+                    onChange={setSummary}
+                    options={options}
+                    onSelect={applyIdea}
+                    onOpen={reportShown}
+                  />
+                  <FieldError id={validation.errorId('summary')}>{validation.messageFor('summary')}</FieldError>
+                  <FieldHelp id="summaryHelpBlock" learnMore="actions">
+                    {t('action.editor.summary_help')}{options.length > 0 && ` ${t('suggest.action.combobox_help', { count: options.length })}`}
+                  </FieldHelp>
+                </Col>
+            </Row>
             <Row>
               <Col className="text-justify mt-3 row pe-0">
                 <label htmlFor="startDate" className="form-label">{repeat ? t('action.editor.start_date') : t('action.editor.date')}</label>
@@ -311,75 +342,56 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                 )}
               </Col>
             </Row>
-            <Row>
-                <Col className="text-justify">
-                  <label htmlFor="summary" className="form-label">{t('action.editor.summary')}</label>
-                  <Combobox
-                    id="summary"
-                    className={`form-control ${validation.invalid('summary') ? 'is-invalid' : ''}`}
-                    inputProps={{ ...validation.fieldProps('summary', 'summaryHelpBlock'), 'data-autofocus': true }}
-                    placeholder={t('action.editor.summary_placeholder')}
-                    value={summary}
-                    onChange={setSummary}
-                    options={options}
-                    onSelect={applyIdea}
-                    onOpen={reportShown}
-                  />
-                  <FieldError id={validation.errorId('summary')}>{validation.messageFor('summary')}</FieldError>
-                  <FieldHelp id="summaryHelpBlock" learnMore="actions">
-                    {t('action.editor.summary_help')}{options.length > 0 && ` ${t('suggest.action.combobox_help', { count: options.length })}`}
-                  </FieldHelp>
-                </Col>
-            </Row>
-            {googleEnabled && !action && addToGoogleCalendar && !accessToken && (
-              <WithGoogle><GoogleTokenRequest onToken={onGoogleToken} onError={onGoogleError} /></WithGoogle>
-            )}
-            {googleEnabled && (
-            <Row className="text-justify mt-2 mb-2">
-              <Col>
-                <Form.Check // prettier-ignore
-                  type="checkbox"
-                  id="gcal-switch"
-                  className=""
-                  checked={addToGoogleCalendar}
-                  label={t('action.editor.google')}
-                  onChange={(event) => setAddToGoogleCalendar(event.target.checked)}
-                  disabled={!!action}
-                />
-              </Col>
-            </Row>
-            )}
-
-
-            {addToGoogleCalendar && accessToken && googleCalendars.length > 0 && (
-              <Row>
+            <MoreOptions name="action-editor" summary={t(sendNotification ? 'action.editor.more_on' : 'action.editor.more_off')}>
+              {googleEnabled && !action && addToGoogleCalendar && !accessToken && (
+                <WithGoogle><GoogleTokenRequest onToken={onGoogleToken} onError={onGoogleError} /></WithGoogle>
+              )}
+              {googleEnabled && (
+              <Row className="text-justify mt-2 mb-2">
                 <Col>
-                  <Form.Label htmlFor="google-calendar" className="mb-1">{t('action.editor.google_calendar')}</Form.Label>
-                  <Form.Select id="google-calendar" onChange={(event) => setCalendarId(event.target.value)}>
-                    <option value="">{t('action.editor.google_calendar_placeholder')}</option>
-                    {googleCalendars.map((calendar) => (
-                      <option key={calendar.id} value={calendar.id}>{calendar.name}</option>
-                    ))}
-                  </Form.Select>
+                  <Form.Check // prettier-ignore
+                    type="checkbox"
+                    id="gcal-switch"
+                    className=""
+                    checked={addToGoogleCalendar}
+                    label={t('action.editor.google')}
+                    onChange={(event) => setAddToGoogleCalendar(event.target.checked)}
+                    disabled={!!action}
+                  />
                 </Col>
               </Row>
-            )}
+              )}
 
-            <Row>
-              <Col className="text-justify">
-                <Form.Check // prettier-ignore
-                  type="checkbox"
-                  id="notify-switch"
-                  className="mt-2"
-                  checked={sendNotification}
-                  label={t('action.editor.notify')}
-                  aria-describedby="notify-help"
-                  onChange={(event) => setSendNotification(event.target.checked)}
-                />
-                {/* B-068: reminder emails are opt-in (Settings › Notifications); say so where the reminder is set */}
-                <Form.Text id="notify-help" className="fw-light helper-text" muted>{t('action.editor.notify_help')}</Form.Text>
-              </Col>
-            </Row>
+              {addToGoogleCalendar && accessToken && googleCalendars.length > 0 && (
+                <Row>
+                  <Col>
+                    <Form.Label htmlFor="google-calendar" className="mb-1">{t('action.editor.google_calendar')}</Form.Label>
+                    <Form.Select id="google-calendar" onChange={(event) => setCalendarId(event.target.value)}>
+                      <option value="">{t('action.editor.google_calendar_placeholder')}</option>
+                      {googleCalendars.map((calendar) => (
+                        <option key={calendar.id} value={calendar.id}>{calendar.name}</option>
+                      ))}
+                    </Form.Select>
+                  </Col>
+                </Row>
+              )}
+
+              <Row>
+                <Col className="text-justify">
+                  <Form.Check // prettier-ignore
+                    type="checkbox"
+                    id="notify-switch"
+                    className="mt-2"
+                    checked={sendNotification}
+                    label={t('action.editor.notify')}
+                    aria-describedby="notify-help"
+                    onChange={(event) => setSendNotification(event.target.checked)}
+                  />
+                  {/* B-068: reminder emails are opt-in (Settings › Notifications); say so where the reminder is set */}
+                  <Form.Text id="notify-help" className="fw-light helper-text" muted>{t('action.editor.notify_help')}</Form.Text>
+                </Col>
+              </Row>
+            </MoreOptions>
           </Form>
         </div>
       </Modal.Body>

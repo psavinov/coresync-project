@@ -533,5 +533,9 @@
     "history": "Cómo han cambiado tus informes con el tiempo.",
     "community": "Las personas con las que compartes el camino.",
     "welcome": "Paso {{n}} de {{total}}"
+  },
+  "more_options": {
+    "show": "Más opciones",
+    "hide": "Menos opciones"
   }
 }

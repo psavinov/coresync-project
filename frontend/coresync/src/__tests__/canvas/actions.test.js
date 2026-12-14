@@ -88,11 +88,12 @@ describe('ActionEditor', () => {
     userEvent.click(screen.getByLabelText('Repeat this action'));
     userEvent.selectOptions(screen.getByLabelText('Repeat'), 'weekly');
     setDay('endDate', '20');
+    userEvent.click(screen.getByRole('button', { name: /More options/ }));   // DS-23: reminders are optional
     userEvent.click(screen.getByLabelText('Notify me'));
     save();
     expect(props.addAction).toHaveBeenCalledWith('u1', {
       goal_id: 'g1', value_id: 'v1', summary: 'once a month', repeat: true, type: 'min',
-      notify: true, google: false, start_date: '2024-05-10T08:00:00', end_date: '2024-05-20T08:00:00',
+      notify: true, google: false, start_date: '2024-05-10T09:00:00', end_date: '2024-05-20T09:00:00',   // DS-23: next full hour
       repeat_rule: 'weekly',
     }, 'jwt-token', expect.any(Function), expect.any(Function));
     expect(props.setOpen).toHaveBeenCalledWith(false);
@@ -104,7 +105,7 @@ describe('ActionEditor', () => {
     userEvent.click(screen.getByLabelText('Repeat this action'));
     setDay('endDate', '25');
     save();
-    expect(props.addAction.mock.calls[0][1].start_date).toBe('2024-05-15T08:00:00');
+    expect(props.addAction.mock.calls[0][1].start_date).toBe('2024-05-15T09:00:00');
     expect(props.addAction.mock.calls[0][1].repeat_rule).toBe('daily');
   });
 
@@ -190,14 +191,14 @@ describe('ActionEditor', () => {
     userEvent.click(screen.getByLabelText('Repeat this action'));
     userEvent.selectOptions(screen.getByLabelText('Repeat'), 'weekly');
     setDay('endDate', '20');
-    fireEvent.change(screen.getByLabelText('End time'), { target: { value: '09:30' } });
+    fireEvent.change(screen.getByLabelText('End time'), { target: { value: '10:30' } });
     userEvent.click(screen.getByLabelText('Add to my Google Calendar'));
     await act(async () => { trigger.options.onSuccess({ access_token: 'gat' }); await flushMicrotasks(); });
     userEvent.selectOptions(screen.getByLabelText('Google Calendar'), 'c1');
     await act(async () => { save(); await flushMicrotasks(); });
 
     const event = JSON.parse(fetch.mock.calls[1][1].body);
-    const until = new Date(2024, 4, 20, 9, 30).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const until = new Date(2024, 4, 20, 10, 30).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     expect(event.recurrence).toEqual([`RRULE:FREQ=WEEKLY;UNTIL=${until}`]);
     expect(new Date(event.end.dateTime) - new Date(event.start.dateTime)).toBe(90 * 60 * 1000);
   });

@@ -27,7 +27,6 @@ test('value → goal → action → check-in → report', async ({ page }) => {
   await dialog.getByRole('button', { name: 'Hide help' }).click();
   await expect(goalHelp).toBeHidden();
   await dialog.getByLabel('Goal', { exact: true }).fill('Run a 5k race');
-  await dialog.getByRole('tab', { name: 'Targets' }).click();
   await dialog.getByLabel('Minimum').fill('One run a week');
   await dialog.getByRole('button', { name: 'Save' }).click();
   await expect(dialog).toHaveCount(0);

@@ -52,3 +52,9 @@
   background: var(--cs-success);
   color: var(--cs-white);
 }
+
+/* DS-23 (F10): an empty level is quiet: no border fill, just the name and "Add a target". */
+.step-empty {
+  border-style: dashed;
+  background: transparent;
+}

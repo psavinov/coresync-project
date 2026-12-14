@@ -64,6 +64,7 @@ describe('ValueEditor', () => {
     userEvent.click(await screen.findByRole('button', { name: 'Health' }));
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(props.addValue.mock.calls[0][1].color).toBe('#2A9D8F');
+    userEvent.click(screen.getByRole('button', { name: /More options/ }));   // DS-23: colour is an optional field
     userEvent.click(screen.getByRole('radio', { name: 'Amber' }));
     userEvent.click(screen.getByRole('button', { name: 'Family' }));
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
@@ -128,6 +129,7 @@ describe('ValueEditor', () => {
 
   test('colour is chosen from the swatch picker (I-09.03)', () => {
     render(<ValueEditor setOpen={vi.fn()} currentValues={[]} addValue={vi.fn()} setSelectedValue={vi.fn()} />);
+    userEvent.click(screen.getByRole('button', { name: /More options/ }));
     expect(within(screen.getByRole('radiogroup', { name: 'Colour' })).getAllByRole('radio')).toHaveLength(12);
     userEvent.click(screen.getByRole('radio', { name: 'Coral' }));
     expect(screen.getByRole('radio', { name: 'Coral' })).toBeChecked();

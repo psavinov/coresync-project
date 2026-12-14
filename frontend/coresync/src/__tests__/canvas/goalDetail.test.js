@@ -209,4 +209,11 @@ describe('GoalDetail (I-04.09)', () => {
     await waitFor(() => expect(fetch).toHaveBeenCalled());
     expect(await axeViolations(container)).toEqual([]);
   });
+
+  test('DS-23 (F10): an empty level is its name and one "Add a target" link that opens the targets', async () => {
+    renderDetail({ ...GOAL, max: '' }, vi.fn(), { actions: [] });
+    expect(screen.queryByRole('button', { name: 'Mark Stretch reached' })).toBeNull();
+    userEvent.click(screen.getByRole('button', { name: 'Add a target for Stretch' }));
+    expect(await screen.findByLabelText('Stretch')).toBeVisible();
+  });
 });

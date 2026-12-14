@@ -523,5 +523,9 @@
     "history": "How your reports changed over time.",
     "community": "People you share the journey with.",
     "welcome": "Step {{n}} of {{total}}"
+  },
+  "more_options": {
+    "show": "More options",
+    "hide": "Fewer options"
   }
 }

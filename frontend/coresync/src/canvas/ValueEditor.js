@@ -17,9 +17,16 @@ import UpgradePrompt from '../components/common/UpgradePrompt';
 import { useEntitlement } from '../context/useEntitlement';
 import { VALUE_PALETTE } from '../styles/palette';
 import AppButton from '../components/common/Button';
+import MoreOptions from "../components/common/MoreOptions";
 
 // DI-005: a new value or goal starts in the middle of the 1–5 scale (as onboarding does), not at "matters a little".
 const DEFAULT_WEIGHT = 3;
+
+/** The first palette colour not taken by an existing value (the first one when all are taken). */
+export function freeColor(values = []) {
+  const used = new Set((values || []).map((value) => (value.color || '').toLowerCase()));
+  return (VALUE_PALETTE.find((entry) => !used.has(entry.hex.toLowerCase())) || VALUE_PALETTE[0]).hex;
+}
 
 function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelectedValue, updateValue}) {
   const { profile } = useAuth();
@@ -29,7 +36,8 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
   const [loading, setLoading] = useState(false);
   // B-058: a new value starts on the first palette colour (a catalogue pick switches to its suggested colour
   // until the user picks one), never an invisible white.
-  const [color, setColor] = useState(selectedValue?.color || VALUE_PALETTE[0].hex);
+  // DS-23: a new value gets the first palette colour no other value uses yet.
+  const [color, setColor] = useState(() => selectedValue?.color || freeColor(currentValues));
   const [colorChosen, setColorChosen] = useState(!!selectedValue);
   const chooseColor = (next) => { setColorChosen(true); setColor(next); };
   const [weight, setWeight] = useState(selectedValue?.weight || DEFAULT_WEIGHT);
@@ -190,22 +198,26 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
                 </Col>
               )}
             </Row>
-            <Row className="my-3">
-              <Col className="text-justify">
-                <Form.Label id="colorLabel">{t('value.editor.colour')}</Form.Label>
-                <ColorPicker value={color} onChange={chooseColor} />
+            {/* DS-23: only the value is required; colour (auto-picked) and importance (3) wait under More options */}
+            <MoreOptions name="value-editor" forceOpen={validation.invalid('value-weight')}
+              summary={t('value.editor.more_summary', { weight })}>
+              <Row className="my-3">
+                <Col className="text-justify">
+                  <Form.Label id="colorLabel">{t('value.editor.colour')}</Form.Label>
+                  <ColorPicker value={color} onChange={chooseColor} />
 
-                <FieldHelp id="colorHelpBlock">{t('value.editor.colour_help')}</FieldHelp>
-              </Col>
-            </Row>
-            <Row className="my-3">
-              <Col className="text-justify">
-                <Form.Label htmlFor="value-weight">{t('importance.label', { value: weight })}</Form.Label>
-                <Form.Range id="value-weight" {...validation.fieldProps('value-weight', 'weightHelpBlock')} min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
-                    <FieldError id={validation.errorId('value-weight')}>{validation.messageFor('value-weight')}</FieldError>
-                <FieldHelp id="weightHelpBlock" learnMore="values">{t('importance.help')}</FieldHelp>
-              </Col>
-            </Row>
+                  <FieldHelp id="colorHelpBlock">{t('value.editor.colour_help')}</FieldHelp>
+                </Col>
+              </Row>
+              <Row className="my-3">
+                <Col className="text-justify">
+                  <Form.Label htmlFor="value-weight">{t('importance.label', { value: weight })}</Form.Label>
+                  <Form.Range id="value-weight" {...validation.fieldProps('value-weight', 'weightHelpBlock')} min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
+                      <FieldError id={validation.errorId('value-weight')}>{validation.messageFor('value-weight')}</FieldError>
+                  <FieldHelp id="weightHelpBlock" learnMore="values">{t('importance.help')}</FieldHelp>
+                </Col>
+              </Row>
+            </MoreOptions>
           </Form>
         </div>
 

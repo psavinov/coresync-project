@@ -35,7 +35,8 @@
       "title_required": "Enter a name for your value.",
       "catalog_required": "Choose a value from the catalogue.",
       "create_failed": "We couldn't create the value. Please try again later.",
-      "update_failed": "We couldn't update the value. Please try again later."
+      "update_failed": "We couldn't update the value. Please try again later.",
+      "more_summary": "Colour and importance ({{weight}} of 5)"
     },
     "deleted": "Deleted '{{title}}' and its goals.",
     "delete_failed": "We couldn't delete the value. Please try again.",
@@ -83,7 +84,8 @@
       "duplicate": "You already have a goal with this name.",
       "title_required": "Describe your goal.",
       "create_failed": "We couldn't create the goal. Please try again later.",
-      "update_failed": "We couldn't update the goal. Please try again later."
+      "update_failed": "We couldn't update the goal. Please try again later.",
+      "more_summary": "Importance ({{weight}} of 5) and deadline"
     },
     "deleted": "Deleted '{{title}}'.",
     "delete_failed": "We couldn't delete the goal. Please try again.",
@@ -101,7 +103,8 @@
     "max_placeholder": "Your best-case result…",
     "min_help": "The least you'd be happy with.",
     "mid_help": "What success looks like.",
-    "max_help": "Your best-case result."
+    "max_help": "Your best-case result.",
+    "add_levels": "Add Target and Stretch"
   },
   "action": {
     "editor": {
@@ -130,7 +133,9 @@
       "google_added": "Action added to your Google Calendar.",
       "google_partial": "Action saved, but we couldn't add it to your Google Calendar.",
       "google_list_failed": "We couldn't load your Google calendars. Please try again later.",
-      "notify_help": "Reminders appear in the app. For email reminders, see Settings › Notifications."
+      "notify_help": "Reminders appear in the app. For email reminders, see Settings › Notifications.",
+      "more_on": "Reminder on",
+      "more_off": "Reminder off"
     },
     "repeat": {
       "daily": "Daily",
@@ -193,7 +198,9 @@
       "due_in_other": "Due in {{count}} days",
       "overdue_one": "Overdue by {{count}} day",
       "overdue_other": "Overdue by {{count}} days"
-    }
+    },
+    "add_target": "Add a target",
+    "add_target_for": "Add a target for {{level}}"
   },
   "today": {
     "progress": "{{done}} of {{total}} done today",

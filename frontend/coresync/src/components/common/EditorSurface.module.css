@@ -127,3 +127,38 @@
 .help-toggle:hover {
   color: var(--cs-primary);
 }
+
+/* MoreOptions (DS-23): a full-width, 44 px toggle between the required fields and the optional ones. */
+.more {
+  margin-top: var(--cs-space-3);
+  border-top: 1px solid var(--cs-border);
+}
+
+.more-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--cs-space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--cs-space-2) 0;
+  border: 0;
+  background: transparent;
+  color: var(--cs-text);
+  font-weight: 600;
+  text-align: start;
+}
+
+.more-toggle:hover {
+  color: var(--cs-primary);
+}
+
+.more-summary {
+  color: var(--cs-text-muted);
+  font-weight: 400;
+  font-size: var(--cs-text-sm);
+}
+
+.more-body[hidden] {
+  display: none;
+}

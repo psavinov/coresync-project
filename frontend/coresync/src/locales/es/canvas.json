@@ -37,7 +37,8 @@
       "title_required": "Ponle un nombre a tu valor.",
       "catalog_required": "Elige un valor del catálogo.",
       "create_failed": "No pudimos crear el valor. Inténtalo más tarde.",
-      "update_failed": "No pudimos actualizar el valor. Inténtalo más tarde."
+      "update_failed": "No pudimos actualizar el valor. Inténtalo más tarde.",
+      "more_summary": "Color e importancia ({{weight}} de 5)"
     },
     "deleted": "Se eliminó «{{title}}» y sus metas.",
     "delete_failed": "No pudimos eliminar el valor. Inténtalo de nuevo.",
@@ -86,7 +87,8 @@
       "duplicate": "Ya tienes una meta con este nombre.",
       "title_required": "Describe tu meta.",
       "create_failed": "No pudimos crear la meta. Inténtalo más tarde.",
-      "update_failed": "No pudimos actualizar la meta. Inténtalo más tarde."
+      "update_failed": "No pudimos actualizar la meta. Inténtalo más tarde.",
+      "more_summary": "Importancia ({{weight}} de 5) y fecha límite"
     },
     "deleted": "Se eliminó «{{title}}».",
     "delete_failed": "No pudimos eliminar la meta. Inténtalo de nuevo.",
@@ -104,7 +106,8 @@
     "max_placeholder": "Tu mejor resultado posible…",
     "min_help": "Lo mínimo que ya contaría como un logro.",
     "mid_help": "Cómo se ve el éxito.",
-    "max_help": "Tu mejor resultado posible."
+    "max_help": "Tu mejor resultado posible.",
+    "add_levels": "Añadir Esperado y Máximo"
   },
   "action": {
     "editor": {
@@ -133,7 +136,9 @@
       "google_added": "Acción añadida a tu Google Calendar.",
       "google_partial": "La acción se guardó, pero no pudimos añadirla a tu Google Calendar.",
       "google_list_failed": "No pudimos cargar tus calendarios de Google. Inténtalo más tarde.",
-      "notify_help": "Los recordatorios aparecen en la app. Para recibirlos por correo, ve a Ajustes › Notificaciones."
+      "notify_help": "Los recordatorios aparecen en la app. Para recibirlos por correo, ve a Ajustes › Notificaciones.",
+      "more_on": "Recordatorio activado",
+      "more_off": "Recordatorio desactivado"
     },
     "repeat": {
       "daily": "Diario",
@@ -199,7 +204,9 @@
       "overdue_one": "Vencida hace {{count}} día",
       "overdue_many": "Vencida hace {{count}} días",
       "overdue_other": "Vencida hace {{count}} días"
-    }
+    },
+    "add_target": "Añadir un criterio",
+    "add_target_for": "Añadir un criterio para {{level}}"
   },
   "today": {
     "progress": "{{done}} de {{total}} hechas hoy",

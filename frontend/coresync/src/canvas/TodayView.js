@@ -26,6 +26,7 @@ import { useBannerSlot, useHints } from '../hints/HintsProvider';
 import PageHeader from '../components/layout/PageHeader';
 
 const STREAK_LOOKBACK_DAYS = 60;
+const INSIGHT_QUIET_DAYS = 7;   // DS-23 (F9)
 const DUE_SOON_DAYS = 14;
 const SWIPE_PX = 80;
 const DOT = ' \u00b7 ';
@@ -146,7 +147,7 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
   const { done: hintDone } = useHints();
   // DS-20: the review prompt and the insight share the one non-critical banner slot (survey and install too).
   const reviewSlot = useBannerSlot('review', !!reportV2 && shouldPromptReview(userId));
-  const insightSlot = useBannerSlot('insight', !!insight);
+  const insightSlot = useBannerSlot('insight', !!insight && insightsAllowed(profile, logs));
   const checkIn = useCallback((action, status) => {
     hintDone('today.swipe');
     if (offline) { queueCheckIn(action, status); return; }
@@ -278,5 +279,15 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
     </div>
   );
 });
+
+/**
+ * DS-23 (F9): no insight before the first check-in or in the first 7 days after onboarding: a new user hasn't
+ * done anything yet for the report to comment on.
+ */
+export function insightsAllowed(profile, logs, now = new Date()) {
+  if (!logs?.length) return false;
+  const finished = profile?.onboarding?.finished_at;
+  return !finished || differenceInCalendarDays(now, new Date(finished)) >= INSIGHT_QUIET_DAYS;
+}
 
 export default TodayView;

@@ -22,9 +22,10 @@ describe('GoalEditor', () => {
     const props = renderEditor();
     props.addGoal.mockImplementation((u, data, t, ok) => ok({ _id: 'new', ...data }));
     userEvent.type(screen.getByPlaceholderText('Describe your goal…'), 'Read more');
+    userEvent.click(screen.getByRole('button', { name: /More options/ }));   // DS-23
     fireEvent.change(document.querySelector('input[type=range]'), { target: { value: '4' } });
-    userEvent.click(screen.getByText('Targets'));
     userEvent.type(screen.getByPlaceholderText("The least you'd be happy with…"), '1 book');
+    userEvent.click(screen.getByRole('button', { name: 'Add Target and Stretch' }));
     userEvent.type(screen.getByPlaceholderText('What success looks like…'), '2 books');
     userEvent.type(screen.getByPlaceholderText('Your best-case result…'), '4 books');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));

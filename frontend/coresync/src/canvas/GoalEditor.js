@@ -3,8 +3,6 @@ import Modal from 'react-bootstrap/Modal';
 import Form from 'react-bootstrap/Form';
 import Col from 'react-bootstrap/Col';
 import Row from 'react-bootstrap/Row';
-import Tab from 'react-bootstrap/Tab';
-import Tabs from 'react-bootstrap/Tabs';
 import Button from 'react-bootstrap/Button';
 import { toApiDate, toDate, tomorrow } from "../util/dates";
 import DateField from '../components/common/DateField';
@@ -23,9 +21,22 @@ import { sendSuggestionEvents } from '../util/api/suggestions.api';
 import AppButton from '../components/common/Button';
 import Hint from '../hints/Hint';
 import { useHints } from '../hints/HintsProvider';
+import MoreOptions from "../components/common/MoreOptions";
+import Icon from '../components/common/Icon';
 
 // DI-005: a new value or goal starts in the middle of the 1–5 scale (as onboarding does), not at "matters a little".
 const DEFAULT_WEIGHT = 3;
+
+/** DS-23: Target and Stretch appear on request (or when filled); Minimum is always there. */
+function MoreLevels({ open, onOpen, children }) {
+  const { t } = useTranslation('canvas');
+  if (open) return children;
+  return (
+    <button type="button" className="btn btn-link px-0" onClick={onOpen}>
+      <Icon name="plus" className="me-1" />{t('target.add_levels')}
+    </button>
+  );
+}
 
 function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSelectedGoal, updateGoal, parentGoalId, initialSection = 'details'}) {
   const { profile } = useAuth();
@@ -40,7 +51,9 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
     else setErrorMessage(error?.message || fallback);
   };
   const { t } = useTranslation('canvas');
-  const [section, setSection] = useState(initialSection);
+  // DS-23 (F11): targets sit on the same form; opened "on targets" the levels show and Minimum gets focus.
+  const onTargets = initialSection === 'measurements';
+  const [levelsOpen, setLevelsOpen] = useState(onTargets);
   const [hasDeadline, setHasDeadline] = useState(!!selectedGoal?.deadline || false);
   // Kept as a Date; only formatted for display (FE-03: no parsing of locale strings).
   const [deadline, setDeadline] = useState(toDate(selectedGoal?.deadline));
@@ -77,10 +90,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
 
   const { done: hintDone } = useHints();
   const handleSave = () => {
-    if (!validation.validate()) {
-      setSection('details');   // the title lives on the first tab
-      return;
-    }
+    if (!validation.validate()) return;
     setLoading(true);
     if (min || mid || max) hintDone('goal.targets');   // DS-20: a goal saved with a level retires the tip
 
@@ -179,15 +189,6 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
         {errorMessage && <DismissibleError message={errorMessage} onClose={() => setErrorMessage('')} />}
         <div className="d-flex justify-content-center">
           <Form className="w-90 " onSubmit={(event) => event.preventDefault()}>
-            <Tabs
-              id="goal-tabs"
-              activeKey={section}
-              onSelect={(selectedSection) => setSection(selectedSection)}
-              className="mb-3"
-              justify
-              variant="pills"
-            >
-              <Tab eventKey="details" title={t('goal.editor.tab_details')}>
                {!selectedGoal && value?._id && (
                  <GoalInspiration valueId={value._id} pickedId={templateId} onPick={applySuggestion} />
                )}
@@ -202,7 +203,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                       placeholder={t('goal.editor.placeholder')}
                       value={title}
                       onChange={(event) => setTitle(event.target.value)}
-                      data-autofocus
+                      data-autofocus={onTargets ? undefined : true}
                     />
                     <FieldError id={validation.errorId('customTitle')}>{validation.messageFor('customTitle')}</FieldError>
                     <FieldHelp id="customTitleHelpBlock" learnMore="goals">{t('goal.editor.help')}</FieldHelp>
@@ -211,36 +212,9 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                     )}
                 </Col>
                </Row>
-               <Row className="my-2">
-                  <Col className="text-justify">
-                    <Form.Label htmlFor="goal-weight">{t('importance.label', { value: weight })}</Form.Label>
-                    <Form.Range id="goal-weight" {...validation.fieldProps('goal-weight', 'weightHelpBlock')} min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
-                    <FieldError id={validation.errorId('goal-weight')}>{validation.messageFor('goal-weight')}</FieldError>
-                    <FieldHelp id="weightHelpBlock">{t('importance.help')}</FieldHelp>
-                  </Col>
-                </Row>
-                <Row className="my-2">
-                  <Col className="text-justify">
-                    <Form.Check // prettier-ignore
-                      type="checkbox"
-                      aria-describedby="dealinetHelpBlock"
-                      id="custom-switch"
-                      className="mt-3"
-                      checked={hasDeadline}
-                      label={t('goal.editor.deadline_toggle')}
-                      onChange={(event) => setHasDeadline(event.target.checked)}
-                    />
-                    <FieldHelp id="dealinetHelpBlock" learnMore="goals">{t('goal.editor.deadline_help')}</FieldHelp>
-
-                    {hasDeadline && (
-                      <DateField id="goal-deadline" className="form-control mt-2" aria-label={t('goal.editor.deadline')}
-                        value={deadline || tomorrow()} min={tomorrow()} onChange={(date) => setDeadline(date)} />
-                    )}
-                  </Col>
-                </Row>
-              </Tab>
-              <Tab eventKey="measurements" title={t('goal.editor.tab_targets')}>
-                <Hint id="goal.targets" className="mt-3" />
+            <section aria-labelledby="goal-targets-title" className="mt-3">
+              <h3 id="goal-targets-title" className="h6 mb-1">{t('goal.editor.tab_targets')}</h3>
+              <Hint id="goal.targets" className="mt-2" />
                 <Row className="my-3">
                   <Col className="text-justify">
                   <Form.Label htmlFor="min">{t('target.min')}</Form.Label>
@@ -253,11 +227,12 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                       value={min}
                       onChange={(event) => setMin(event.target.value)}
                       style={{resize: "none"}}
-                      data-autofocus   // B-033: opened on Targets, the title's pane is hidden: the first target
+                      data-autofocus={onTargets ? true : undefined}   // B-033: opened on Targets, the first target
                     />
                     <FieldHelp id="minHelpBlock" learnMore="targets">{t('target.min_help')}</FieldHelp>
                   </Col>
                 </Row>
+              <MoreLevels open={[levelsOpen, mid, max].some(Boolean)} onOpen={() => setLevelsOpen(true)}>
                 <Row className="my-3">
                   <Col className="text-justify">
                     <Form.Label htmlFor="mid">{t('target.mid')}</Form.Label>
@@ -290,8 +265,38 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                     <FieldHelp id="maxHelpBlock" learnMore="targets">{t('target.max_help')}</FieldHelp>
                   </Col>
                 </Row>
-              </Tab>
-            </Tabs>
+              </MoreLevels>
+            </section>
+            <MoreOptions name="goal-editor" forceOpen={validation.invalid('goal-weight')}
+              summary={t('goal.editor.more_summary', { weight })}>
+               <Row className="my-2">
+                  <Col className="text-justify">
+                    <Form.Label htmlFor="goal-weight">{t('importance.label', { value: weight })}</Form.Label>
+                    <Form.Range id="goal-weight" {...validation.fieldProps('goal-weight', 'weightHelpBlock')} min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
+                    <FieldError id={validation.errorId('goal-weight')}>{validation.messageFor('goal-weight')}</FieldError>
+                    <FieldHelp id="weightHelpBlock">{t('importance.help')}</FieldHelp>
+                  </Col>
+                </Row>
+                <Row className="my-2">
+                  <Col className="text-justify">
+                    <Form.Check // prettier-ignore
+                      type="checkbox"
+                      aria-describedby="dealinetHelpBlock"
+                      id="custom-switch"
+                      className="mt-3"
+                      checked={hasDeadline}
+                      label={t('goal.editor.deadline_toggle')}
+                      onChange={(event) => setHasDeadline(event.target.checked)}
+                    />
+                    <FieldHelp id="dealinetHelpBlock" learnMore="goals">{t('goal.editor.deadline_help')}</FieldHelp>
+
+                    {hasDeadline && (
+                      <DateField id="goal-deadline" className="form-control mt-2" aria-label={t('goal.editor.deadline')}
+                        value={deadline || tomorrow()} min={tomorrow()} onChange={(date) => setDeadline(date)} />
+                    )}
+                  </Col>
+                </Row>
+            </MoreOptions>
           </Form>
         </div>
 
