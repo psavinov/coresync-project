@@ -35,7 +35,7 @@ test('value → goal → action → check-in → report', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Run a 5k race' })).toBeVisible();
 
   await main.getByRole('button', { name: 'Add action for Minimum' }).click();
-  await dialog.getByLabel('Summary').fill('Go for a run');
+  await dialog.getByLabel('What will you do?').fill('Go for a run');
   await dialog.getByLabel('Repeat this action').check();
   await dialog.getByLabel('End date').fill(isoDay(28));
   await dialog.getByRole('button', { name: 'Save' }).click();

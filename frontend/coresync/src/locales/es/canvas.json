@@ -116,8 +116,8 @@
       "repeat": "Repetir",
       "end_date": "Fecha de fin",
       "end_time": "Hora de fin",
-      "summary": "Descripción",
-      "summary_placeholder": "¿Qué vas a hacer?",
+      "summary": "¿Qué vas a hacer?",
+      "summary_placeholder": "Por ejemplo: Salir a correr 20 minutos",
       "summary_help": "Una descripción breve. Empieza con tu criterio; añade los detalles que necesites.",
       "notify": "Avisarme",
       "google": "Añadir a mi Google Calendar",
@@ -133,7 +133,7 @@
       "google_added": "Acción añadida a tu Google Calendar.",
       "google_partial": "La acción se guardó, pero no pudimos añadirla a tu Google Calendar.",
       "google_list_failed": "No pudimos cargar tus calendarios de Google. Inténtalo más tarde.",
-      "notify_help": "Los recordatorios aparecen en la app. Para recibirlos también por correo, activa los correos de recordatorios en Ajustes › Notificaciones."
+      "notify_help": "Los recordatorios aparecen en la app. Para recibirlos por correo, ve a Ajustes › Notificaciones."
     },
     "repeat": {
       "daily": "Diario",
@@ -224,7 +224,7 @@
     "focus": "Siguiente paso",
     "open_report": "Abrir informe",
     "swipe_hint": "Desliza a la derecha para Hecho, a la izquierda para Saltar",
-    "dismiss_insight": "Ocultar 30 días",
+    "dismiss_insight": "Ocultar",
     "insight_dismissed": "Oculto durante 30 días.",
     "review_label": "Revisión semanal",
     "review_prompt": "Es domingo: dedica cinco minutos a repasar tu semana y elegir el foco de la próxima.",
@@ -237,7 +237,8 @@
     "synced_one": "{{count}} registro sin conexión sincronizado.",
     "synced_other": "{{count}} registros sin conexión sincronizados.",
     "sync_dropped_one": "No se pudo guardar {{count}} registro sin conexión (puede que la acción haya cambiado).",
-    "sync_dropped_other": "No se pudieron guardar {{count}} registros sin conexión (puede que las acciones hayan cambiado)."
+    "sync_dropped_other": "No se pudieron guardar {{count}} registros sin conexión (puede que las acciones hayan cambiado).",
+    "skip_ok": "¿Hoy no puedes con alguna? Sáltala: un salto honesto mantiene tu informe preciso."
   },
   "detail": {
     "back": "Volver a {{title}}",

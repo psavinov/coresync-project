@@ -110,11 +110,11 @@
   "save_failed": "We couldn't update your profile. Please try again later.",
   "passkeys": {
     "title": "Passkeys",
-    "info": "Sign in with your fingerprint, face or screen lock instead of a password. Passkeys can't be phished.",
+    "info": "Log in with your fingerprint, face or screen lock instead of a password. Passkeys can't be phished.",
     "unsupported": "This browser doesn't support passkeys.",
     "add": "Add a passkey",
     "default_name": "Passkey",
-    "added": "Passkey added. You can now sign in with it.",
+    "added": "Passkey added. You can now log in with it.",
     "add_failed": "We couldn't add the passkey.",
     "name_label": "Passkey name",
     "rename": "Rename",
@@ -123,7 +123,7 @@
     "remove": "Remove",
     "remove_named": "Remove {{name}}",
     "remove_title": "Remove passkey",
-    "remove_confirm": "Remove “{{name}}”? You won't be able to sign in with it any more.",
+    "remove_confirm": "Remove “{{name}}”? You won't be able to log in with it any more.",
     "remove_failed": "We couldn't remove the passkey.",
     "added_on": "Added {{date}}",
     "last_used": "last used {{date}}",
@@ -132,7 +132,7 @@
   },
   "language_tab": {
     "label": "Language of the app",
-    "help": "Saved to your account, so every device you sign in on uses it."
+    "help": "Saved to your account, so every device you log in on uses it."
   },
   "appearance": {
     "label": "Theme",
@@ -285,8 +285,8 @@
     "failed": "We couldn't update the calendar link."
   },
   "import": {
-    "title": "Import goals and habits",
-    "info": "Bring values, goals and habits from a CSV or JSON file (up to 1 MB, 500 rows), for example from Loop Habit Tracker. You'll see what would be added before anything is saved; items you already have are skipped.",
+    "title": "Import values, goals and actions",
+    "info": "Bring values, goals and actions (habits) from a CSV or JSON file (up to 1 MB, 500 rows), for example from Loop Habit Tracker. You'll see what would be added before anything is saved; items you already have are skipped.",
     "templates": "Templates:",
     "choose": "Choose a file",
     "working": "Reading the file…",

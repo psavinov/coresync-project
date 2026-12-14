@@ -140,7 +140,7 @@ describe('action ideas in the action dialog (I-03.13 via I-04.18)', () => {
     const addAction = vi.fn((u, data, t, ok) => ok({ _id: 'a9', ...data }));
     render(<ActionEditor value={VALUE} goal={GOAL} type="min" setOpen={vi.fn()} addAction={addAction} updateAction={vi.fn()} />, FEEDBACK);
     expect(screen.getByText(/There is 1 suggestion: type, or press the down arrow\./)).toBeInTheDocument();
-    const box = screen.getByRole('combobox', { name: 'Summary' });
+    const box = screen.getByRole('combobox', { name: 'What will you do?' });
     box.focus();
     fireEvent.keyDown(box, { key: 'ArrowDown' });
     expect(screen.getByRole('option', { name: /Call grandma/ })).toHaveTextContent('Weekly');

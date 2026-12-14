@@ -246,6 +246,8 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
         )}
         {/* DS-20: the swipe explanation is a tip now (touch screens, until the first check-in); B-066's text moved there. */}
         <Hint id="today.swipe" when={groups.length > 0 && coarsePointer()} />
+        {/* DS-22 (F19): skipping is fine; said once, before the first check-in ever, in place of a tip. */}
+        {groups.length > 0 && logs.length === 0 && <p className="small text-muted mb-2">{t('today.skip_ok')}</p>}
         {groups.map(({ value, actions }) => (
           <div key={value._id} className={styles.group} style={valueColorVars(value.color, theme)}>
             <h3 className={styles.groupTitle}>{value.title}</h3>

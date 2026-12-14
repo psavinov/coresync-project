@@ -87,8 +87,8 @@
     "follow_through_none": "No check-ins were expected yet.",
     "next_steps": "Next steps",
     "next_none": "Nothing to fix right now. Nice work!",
-    "hide": "Hide for 30 days",
-    "hide_named": "Hide for 30 days: \"{{text}}\"",
+    "hide": "Hide",
+    "hide_named": "Hide \"{{text}}\"",
     "hidden": "Hidden for 30 days.",
     "hide_failed": "We couldn't hide that. Please try again."
   },
@@ -237,7 +237,7 @@
       "none": "No overdue goals. Great!"
     },
     "missed": {
-      "title": "Missed actions",
+      "title": "Not checked in yet",
       "intro": "Actions from the last {{days}} days without a check-in. Mark what you did; skip the rest.",
       "done": "Done",
       "skip": "Skip",
@@ -245,7 +245,7 @@
       "skip_named": "Skip \"{{summary}}\" on {{date}}",
       "skip_all_one": "Skip {{count}} action",
       "skip_all_other": "Skip all {{count}}",
-      "none": "Nothing missed. Well done!",
+      "none": "Everything is checked in. Well done!",
       "item": "{{summary}} · {{date}}"
     },
     "focus": {

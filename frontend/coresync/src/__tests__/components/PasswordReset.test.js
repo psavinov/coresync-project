@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import DialogShell from '../../components/common/DialogShell';
 import userEvent from '@testing-library/user-event';
 import { ForgotPasswordForm, PasswordResetLanding } from '../../components/PasswordReset';
+import { MemoryRouter } from 'react-router-dom';
 import { jsonResponse } from '../../test-utils';
 
 describe('ForgotPasswordForm (I-05.06)', () => {
@@ -21,14 +22,14 @@ describe('PasswordResetLanding (I-05.06)', () => {
   afterEach(() => window.history.replaceState(null, '', '/'));
 
   test('nothing on other paths', () => {
-    const { container } = render(<PasswordResetLanding />);
+    const { container } = render(<MemoryRouter><PasswordResetLanding /></MemoryRouter>);
     expect(container).toBeEmptyDOMElement();
   });
 
   test('resets the password with the link token', async () => {
     window.history.replaceState(null, '', '/reset-password?token=tok123');
     fetch.mockReturnValueOnce(jsonResponse({ valid: true })).mockReturnValue(jsonResponse({ reset: true }));
-    render(<PasswordResetLanding />);
+    render(<MemoryRouter><PasswordResetLanding /></MemoryRouter>);
     expect(window.location.pathname).toBe('/');
     userEvent.type(await screen.findByLabelText('New password'), 'brand-New-passphrase-7');
     userEvent.type(screen.getByLabelText('Confirm new password'), 'brand-New-passphrase-7');
@@ -42,7 +43,7 @@ describe('PasswordResetLanding (I-05.06)', () => {
   test('validates locally and shows server errors', async () => {
     window.history.replaceState(null, '', '/reset-password?token=t');
     fetch.mockReturnValueOnce(jsonResponse({ valid: true }));
-    render(<PasswordResetLanding />);
+    render(<MemoryRouter><PasswordResetLanding /></MemoryRouter>);
     userEvent.type(await screen.findByLabelText('New password'), 'brand-New-passphrase-7');
     userEvent.type(screen.getByLabelText('Confirm new password'), 'different-passphrase-7');
     userEvent.click(screen.getByRole('button', { name: 'Save new password' }));
@@ -58,7 +59,7 @@ describe('PasswordResetLanding (I-05.06)', () => {
   test('[B-063] a used or broken link says so on open and offers a new one', async () => {
     window.history.replaceState(null, '', '/reset-password?token=used');
     fetch.mockReturnValueOnce(jsonResponse({ error: 'Bad Request', code: 'INVALID_LINK', message: 'x' }, { ok: false, status: 400 }));
-    render(<PasswordResetLanding />);
+    render(<MemoryRouter><PasswordResetLanding /></MemoryRouter>);
     expect(screen.getByRole('status')).toHaveTextContent('Checking your link…');
     expect(await screen.findByRole('alert')).toBeInTheDocument();
     expect(screen.queryByLabelText('New password')).toBeNull();
@@ -71,13 +72,13 @@ describe('PasswordResetLanding (I-05.06)', () => {
   test('if the link check itself fails (offline), the form still shows', async () => {
     window.history.replaceState(null, '', '/reset-password?token=t');
     fetch.mockReturnValueOnce(jsonResponse({ error: 'Service Unavailable' }, { ok: false, status: 503 }));
-    render(<PasswordResetLanding />);
+    render(<MemoryRouter><PasswordResetLanding /></MemoryRouter>);
     expect(await screen.findByLabelText('New password')).toBeInTheDocument();
   });
 
   test('forgot-password link opens the request form', () => {
     window.history.replaceState(null, '', '/forgot-password');
-    render(<PasswordResetLanding />);
+    render(<MemoryRouter><PasswordResetLanding /></MemoryRouter>);
     expect(screen.getByRole('button', { name: 'Send link' })).toBeInTheDocument();
   });
 });
@@ -102,10 +103,10 @@ describe('focus in the reset dialogs (B-033)', () => {
     expect(screen.getByRole('button', { name: 'Back to log in' })).toHaveFocus();
   });
 
-  test('reset link: new password on open and after an error, OK when done', async () => {
+  test('reset link: new password on open and after an error, Log in when done (DS-22)', async () => {
     window.history.replaceState(null, '', '/reset-password?token=t');
     fetch.mockReturnValueOnce(jsonResponse({ valid: true })).mockReturnValue(jsonResponse({ reset: true }));
-    render(<PasswordResetLanding />);
+    render(<MemoryRouter><PasswordResetLanding /></MemoryRouter>);
     await waitFor(() => expect(screen.getByLabelText('New password')).toHaveFocus());
     userEvent.type(screen.getByLabelText('New password'), 'short');
     userEvent.click(screen.getByRole('button', { name: 'Save new password' }));
@@ -116,6 +117,6 @@ describe('focus in the reset dialogs (B-033)', () => {
     userEvent.type(screen.getByLabelText('Confirm new password'), 'brand-New-passphrase-7');
     userEvent.click(screen.getByRole('button', { name: 'Save new password' }));
     expect(await screen.findByText(/Your password was changed/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'OK' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Log in' })).toHaveFocus();
   });
 });

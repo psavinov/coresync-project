@@ -140,7 +140,7 @@ test('[FE-07] a failed values request is surfaced to the user', async () => {
     : jsonResponse(url.endsWith('/auth/refresh') ? PROFILE : [])));
   render(<App />);
   userEvent.click(await screen.findByText('Keep improving'));
-  expect(await screen.findByText('Request failed (HTTP 500).')).toBeInTheDocument();
+  expect(await screen.findByText('Something went wrong (error 500). Please try again.')).toBeInTheDocument();
 });
 
 test('deleting a value archives it; Undo restores it with its goals (I-04.06)', async () => {

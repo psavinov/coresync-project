@@ -19,7 +19,7 @@ test('sign up, confirm the email from Mailpit, banner goes away', async ({ page 
   await page.waitForTimeout(Math.max(0, 3_300 - (Date.now() - opened)));
   await dialog.getByRole('button', { name: 'Sign up' }).click();
 
-  const banner = page.getByRole('status').filter({ hasText: 'Please confirm your email address' });   // DS-13: polite, it persists
+  const banner = page.getByRole('status').filter({ hasText: 'Confirm your email' });   // DS-13: polite, it persists (DS-22 copy)
   await expect(banner).toContainText(email);
 
   const mail = await waitForEmail(email, { subject: /Confirm your email/ });

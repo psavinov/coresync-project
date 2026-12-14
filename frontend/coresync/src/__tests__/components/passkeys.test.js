@@ -65,7 +65,7 @@ describe('sign in with a passkey (I-13.20)', () => {
 
   test('hidden when the browser has no WebAuthn', () => {
     render(<Login setOpenLogin={vi.fn()} />);
-    expect(screen.queryByRole('button', { name: 'Sign in with a passkey' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Use a passkey' })).toBeNull();
   });
 
   test('signs in and closes; a cancelled browser dialog shows nothing; a failure explains', () => {
@@ -73,15 +73,15 @@ describe('sign in with a passkey (I-13.20)', () => {
     const setOpenLogin = vi.fn();
     auth.loginWithPasskey.mockImplementationOnce((ok) => ok({ _id: 'u1', token: 't' }));
     render(<Login setOpenLogin={setOpenLogin} />);
-    userEvent.click(screen.getByRole('button', { name: 'Sign in with a passkey' }));
+    userEvent.click(screen.getByRole('button', { name: 'Use a passkey' }));
     expect(setOpenLogin).toHaveBeenCalledWith(false);
 
     auth.loginWithPasskey.mockImplementationOnce((ok, err) => err({ name: 'NotAllowedError', message: 'cancelled' }));
-    userEvent.click(screen.getByRole('button', { name: 'Sign in with a passkey' }));
+    userEvent.click(screen.getByRole('button', { name: 'Use a passkey' }));
     expect(screen.queryByRole('alert')).toBeNull();
 
     auth.loginWithPasskey.mockImplementationOnce((ok, err) => err({ code: 'PASSKEY_INVALID' }));
-    userEvent.click(screen.getByRole('button', { name: 'Sign in with a passkey' }));
+    userEvent.click(screen.getByRole('button', { name: 'Use a passkey' }));
     expect(screen.getByText(/couldn't sign you in with a passkey/)).toBeInTheDocument();
   });
 });

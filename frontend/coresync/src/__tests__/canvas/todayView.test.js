@@ -183,7 +183,7 @@ test('the top insight can be hidden for 30 days and restored (I-02.16)', async (
     return base(url, init);
   });
   renderToday();
-  userEvent.click(await screen.findByRole('button', { name: 'Hide for 30 days' }));
+  userEvent.click(await screen.findByRole('button', { name: 'Hide' }));
   expect(screen.queryByText('1 goal is past its deadline.')).toBeNull();
   const put = fetch.mock.calls.find(([url]) => url.endsWith('/insights/GOALS_OVERDUE/_/dismiss'));
   expect(put[1].method).toBe('PUT');

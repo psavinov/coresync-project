@@ -183,8 +183,9 @@ function Signup ({ setOpenSignup, signup }) {
             <input id="dob" type="date" autoComplete="bday" required className={`form-control mb-2${invalidClass('dob')}`}
               max={formatIsoDay(new Date())} value={dateOfBirth ? formatIsoDay(dateOfBirth) : ''}
               onChange={(event) => setDateOfBirth(event.target.value ? toApiDate(toDate(event.target.value)) || '' : '')}
-              {...validation.fieldProps('dob')} />
+              {...validation.fieldProps('dob', 'dob-help')} />
             <FieldError id={validation.errorId('dob')}>{validation.messageFor('dob')}</FieldError>
+            <Form.Text id="dob-help" className="d-block fw-light helper-text mb-2" muted>{t('signup.dob_help')}</Form.Text>
 
             <Form.Check // prettier-ignore
               type="checkbox"

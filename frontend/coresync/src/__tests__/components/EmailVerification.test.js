@@ -108,7 +108,7 @@ describe('EmailVerificationBanner (I-05.05)', () => {
     useAuth.mockReturnValue({ profile: { ...PROFILE, email_verified: false } });
     fetch.mockReturnValue(jsonResponse({ email_verified: false, sent: true }));
     render(<EmailVerificationBanner />);
-    expect(screen.getByText(/We sent a link to/)).toBeInTheDocument();
+    expect(screen.getByText(/for the link/)).toBeInTheDocument();
     userEvent.click(screen.getByRole('button', { name: 'Resend link' }));
     expect(await screen.findByText('Sent! Check your inbox.')).toBeInTheDocument();
     expect(fetch.mock.calls[0][0]).toBe('http://api.test/api/v1/auth/verify-email/resend');

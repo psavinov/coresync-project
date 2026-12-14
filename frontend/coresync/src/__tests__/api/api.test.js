@@ -119,7 +119,7 @@ describe('loginAPICall', () => {
 describe('API client (FE-07)', () => {
   test('HTTP errors with a non-JSON body report the status code', async () => {
     fetch.mockReturnValue(Promise.resolve({ ok: false, status: 500, json: () => Promise.reject(new SyntaxError('Unexpected token <')) }));
-    await expect(request('GET', '/x')).rejects.toMatchObject({ status: 500, message: 'Request failed (HTTP 500).' });
+    await expect(request('GET', '/x')).rejects.toMatchObject({ status: 500, message: 'Something went wrong (error 500). Please try again.' });
   });
 
   test('server errors carry the request id as an Error ID (I-12.11)', async () => {
@@ -142,7 +142,7 @@ describe('API client (FE-07)', () => {
       ok: false, status: 503, headers: { get: (h) => (h === 'X-Request-ID' ? 'hdr1' : null) },
       json: () => Promise.reject(new SyntaxError('html')),
     }));
-    await expect(request('GET', '/x')).rejects.toMatchObject({ requestId: 'hdr1', message: 'Request failed (HTTP 503). (Error ID: hdr1)' });
+    await expect(request('GET', '/x')).rejects.toMatchObject({ requestId: 'hdr1', message: 'Something went wrong (error 503). Please try again. (Error ID: hdr1)' });
   });
 
   test('non-2xx responses never resolve', async () => {

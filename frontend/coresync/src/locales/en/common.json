@@ -12,7 +12,7 @@
     "undo": "Undo",
     "edit": "Edit",
     "delete": "Delete",
-    "ok": "OK"
+    "continue": "Continue"
   },
   "nav": {
     "label": "Main",
@@ -122,7 +122,7 @@
       "mfa_enabled": "Two-step verification was turned on",
       "mfa_disabled": "Two-step verification was turned off",
       "mfa_recovery_codes_changed": "New recovery codes were created",
-      "recovery_code_used": "A recovery code was used to sign in",
+      "recovery_code_used": "A recovery code was used to log in",
       "passkey_added": "A passkey was added to your account",
       "passkey_removed": "A passkey was removed from your account",
       "morning_summary_one": "Today you have {{count}} action",
@@ -463,7 +463,7 @@
     "learn_more": "Cookie notice",
     "categories": "Categories",
     "necessary": "Strictly necessary",
-    "necessary_help": "sign-in, language, theme and this choice; always on",
+    "necessary_help": "login, language, theme and this choice; always on",
     "analytics": "Statistics",
     "analytics_help": "an anonymous id for this browser session so we can count visits; no name, email or advertising",
     "media": "External media",

@@ -81,7 +81,7 @@ function Toast({ toast, onDismiss }) {
 function ConfirmDialog({ request, onDone }) {
   const { t } = useTranslation('common');
   const cancelRef = useRef(null);
-  const { title, message, confirmLabel = t('action.ok'), cancelLabel = t('action.cancel'), danger = false } = request;
+  const { title, message, confirmLabel = t('action.continue'), cancelLabel = t('action.cancel'), danger = false } = request;
   return (
     <Modal show centered onHide={() => onDone(false)} aria-labelledby="confirm-title"
       aria-describedby={message ? 'confirm-message' : undefined} className="confirm-dialog"

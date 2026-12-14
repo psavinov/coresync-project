@@ -113,8 +113,8 @@
       "repeat": "Repeat",
       "end_date": "End date",
       "end_time": "End time",
-      "summary": "Summary",
-      "summary_placeholder": "What will you do?",
+      "summary": "What will you do?",
+      "summary_placeholder": "For example: Go for a 20-minute run",
       "summary_help": "A short description. It starts with your target; add any details you need.",
       "notify": "Notify me",
       "google": "Add to my Google Calendar",
@@ -130,7 +130,7 @@
       "google_added": "Action added to your Google Calendar.",
       "google_partial": "Action saved, but we couldn't add it to your Google Calendar.",
       "google_list_failed": "We couldn't load your Google calendars. Please try again later.",
-      "notify_help": "Reminders appear in the app. To get them by email too, turn on reminder emails in Settings › Notifications."
+      "notify_help": "Reminders appear in the app. For email reminders, see Settings › Notifications."
     },
     "repeat": {
       "daily": "Daily",
@@ -217,7 +217,7 @@
     "focus": "Next step",
     "open_report": "Open report",
     "swipe_hint": "Swipe right for Done, left for Skip",
-    "dismiss_insight": "Hide for 30 days",
+    "dismiss_insight": "Hide",
     "insight_dismissed": "Hidden for 30 days.",
     "review_label": "Weekly review",
     "review_prompt": "It's Sunday: take five minutes to look back on your week and pick next week's focus.",
@@ -230,7 +230,8 @@
     "synced_one": "{{count}} offline check-in synced.",
     "synced_other": "{{count}} offline check-ins synced.",
     "sync_dropped_one": "{{count}} offline check-in couldn't be saved (the action may have changed).",
-    "sync_dropped_other": "{{count}} offline check-ins couldn't be saved (the actions may have changed)."
+    "sync_dropped_other": "{{count}} offline check-ins couldn't be saved (the actions may have changed).",
+    "skip_ok": "Can't do one today? Skip it: an honest skip keeps your report accurate."
   },
   "detail": {
     "back": "Back to {{title}}",

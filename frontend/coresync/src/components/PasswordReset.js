@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
@@ -99,7 +100,7 @@ function ResetPasswordForm({ resetToken, onDone, onRequestNew }) {
     return (
       <div className="text-center" ref={stepRef}>
         <Alert variant="success" role="status">{t('reset.done')}</Alert>
-        <Button variant="primary" onClick={onDone} data-autofocus>{t('common:action.ok')}</Button>
+        <Button variant="primary" onClick={onDone} data-autofocus>{t('reset.log_in')}</Button>
       </div>
     );
   }
@@ -127,6 +128,7 @@ export function PasswordResetLanding() {
   const { t } = useTranslation('auth');
   const [mode, setMode] = useState(null);       // null | { kind: 'reset', token } | { kind: 'forgot' }
   const handled = useRef(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (handled.current) return;
@@ -144,6 +146,8 @@ export function PasswordResetLanding() {
 
   if (!mode) return null;
   const close = () => setMode(null);
+  // DS-22: "Log in" after a reset does what it says: closes this and opens the login dialog (App's login request).
+  const logIn = () => { setMode(null); navigate('/', { replace: true, state: { login: true } }); };
   const title = mode.kind === 'reset' ? t('reset.subtitle') : t('reset.title');
   return (
     <DialogShell onClose={close} labelledBy="reset-title">
@@ -153,7 +157,7 @@ export function PasswordResetLanding() {
         </Modal.Header>
         <Modal.Body>
           {mode.kind === 'reset'
-            ? <ResetPasswordForm resetToken={mode.token} onDone={close} onRequestNew={() => setMode({ kind: 'forgot' })} />
+            ? <ResetPasswordForm resetToken={mode.token} onDone={logIn} onRequestNew={() => setMode({ kind: 'forgot' })} />
             : <ForgotPasswordForm />}
         </Modal.Body>
       </Modal.Dialog>

@@ -101,8 +101,8 @@
     "follow_through_none": "Aún no había registros previstos.",
     "next_steps": "Próximos pasos",
     "next_none": "No hay nada que corregir ahora mismo. ¡Buen trabajo!",
-    "hide": "Ocultar 30 días",
-    "hide_named": "Ocultar 30 días: «{{text}}»",
+    "hide": "Ocultar",
+    "hide_named": "Ocultar \"{{text}}\"",
     "hidden": "Oculto durante 30 días.",
     "hide_failed": "No pudimos ocultarlo. Inténtalo de nuevo."
   },
@@ -260,7 +260,7 @@
       "none": "No hay metas vencidas. ¡Genial!"
     },
     "missed": {
-      "title": "Acciones pendientes",
+      "title": "Sin registrar todavía",
       "intro": "Acciones de los últimos {{days}} días sin registrar. Marca lo que hiciste y salta el resto.",
       "done": "Hecho",
       "skip": "Saltar",
@@ -269,7 +269,7 @@
       "skip_all_one": "Saltar {{count}} acción",
       "skip_all_many": "Saltar las {{count}}",
       "skip_all_other": "Saltar las {{count}}",
-      "none": "No se te pasó nada. ¡Bien hecho!",
+      "none": "Todo está registrado. ¡Bien hecho!",
       "item": "{{summary}} · {{date}}"
     },
     "focus": {

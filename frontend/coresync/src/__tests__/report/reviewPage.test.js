@@ -60,14 +60,14 @@ describe('ReviewPage (I-02.22)', () => {
     renderReview();
     next();
     expect(logApi.getMissedOccurrencesAPICall).toHaveBeenCalledWith('u1', 7, PROFILE.token, expect.any(Function), expect.any(Function));
-    const heading = screen.getByRole('heading', { level: 2, name: 'Missed actions' });
+    const heading = screen.getByRole('heading', { level: 2, name: 'Not checked in yet' });
     await waitFor(() => expect(heading).toHaveFocus());
     userEvent.click(screen.getByRole('button', { name: /^Mark "Walk" on .* as done$/ }));
     expect(logApi.checkInAPICall).toHaveBeenCalledWith('u1', 'a1', '2026-11-20', 'done', PROFILE.token, expect.any(Function), expect.any(Function));
     expect(screen.queryByText(/^Walk ·/)).toBeNull();
     userEvent.click(screen.getByRole('button', { name: 'Skip 1 action' }));
     expect(logApi.checkInAPICall).toHaveBeenLastCalledWith('u1', 'a2', '2026-11-21', 'skipped', PROFILE.token, expect.any(Function), expect.any(Function));
-    expect(screen.getByText('Nothing missed. Well done!')).toBeInTheDocument();
+    expect(screen.getByText('Everything is checked in. Well done!')).toBeInTheDocument();
   });
 
   test('step 3 picks at most 3 focus goals; finishing saves a review snapshot', async () => {

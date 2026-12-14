@@ -285,8 +285,8 @@
     "failed": "No pudimos actualizar el enlace de calendario."
   },
   "import": {
-    "title": "Importar metas y hábitos",
-    "info": "Trae valores, metas y hábitos desde un archivo CSV o JSON (hasta 1 MB, 500 filas), por ejemplo de Loop Habit Tracker. Verás qué se añadiría antes de guardar nada; lo que ya tienes se omite.",
+    "title": "Importar valores, metas y acciones",
+    "info": "Trae valores, metas y acciones (hábitos) desde un archivo CSV o JSON (hasta 1 MB, 500 filas), por ejemplo de Loop Habit Tracker. Verás qué se añadiría antes de guardar nada; lo que ya tienes se omite.",
     "templates": "Plantillas:",
     "choose": "Elige un archivo",
     "working": "Leyendo el archivo…",
