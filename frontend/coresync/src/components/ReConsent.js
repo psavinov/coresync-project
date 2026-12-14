@@ -60,7 +60,7 @@ export default function ReConsent() {
         {state.error && <Alert variant="danger" className="mb-0">{state.error}</Alert>}
       </Modal.Body>
       <Modal.Footer>
-        <Button variant="outline-secondary" onClick={() => logout()} disabled={state.busy}>{t('reconsent.log_out')}</Button>
+        <Button variant="ghost" onClick={() => logout()} disabled={state.busy}>{t('reconsent.log_out')}</Button>
         <Button variant="primary" onClick={accept} disabled={state.busy}>
           {state.busy ? t('reconsent.saving') : t('reconsent.accept')}
         </Button>

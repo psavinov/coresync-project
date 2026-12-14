@@ -89,7 +89,7 @@ export default function Combobox({ id, value, onChange, options, onSelect, onOpe
           onKeyDown={onKeyDown}
           onBlur={(event) => { setOpen(false); setActive(-1); inputProps.onBlur?.(event); }}
         />
-        <button type="button" tabIndex={-1} className="btn btn-outline-secondary" aria-label={t('combobox.toggle')}
+        <button type="button" tabIndex={-1} className="btn btn-ghost" aria-label={t('combobox.toggle')}
           aria-expanded={expanded} aria-controls={listId}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => { setQuery(''); setOpen((value) => !value); inputRef.current?.focus(); }}>

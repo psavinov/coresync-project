@@ -106,7 +106,7 @@ export default function GoalInspiration({ valueId, onPick, pickedId = null }) {
 
   return (
     <div className="mb-3">
-      <button type="button" className={`btn btn-sm btn-outline-secondary ${styles.disclosure}`} aria-expanded={open}
+      <button type="button" className={`btn btn-sm btn-ghost ${styles.disclosure}`} aria-expanded={open}
         aria-controls="goal-inspiration-list" onClick={() => setOpen((value) => !value)}>
         <Icon name="sparkles" className="me-1" />{t('suggest.goal.toggle')}
         <Icon name="chevron-down" className={`ms-1 ${styles.disclosureChevron}`} />
@@ -129,7 +129,7 @@ export default function GoalInspiration({ valueId, onPick, pickedId = null }) {
                     <small className="text-muted d-block">{t('suggest.goal.range', { min: item.min, max: item.max })}</small>
                   )}
                 </button>
-                <button type="button" className="btn btn-sm btn-link text-muted"
+                <button type="button" className="btn btn-sm btn-ghost"
                   aria-label={t('suggest.not_relevant_for', { title: item.title })} onClick={() => dismiss(item)}>
                   <Icon name="close" />
                 </button>

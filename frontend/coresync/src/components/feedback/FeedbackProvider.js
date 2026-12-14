@@ -92,7 +92,7 @@ function ConfirmDialog({ request, onDone }) {
       </Modal.Header>
       {message && <Modal.Body><p id="confirm-message" className="mb-0">{message}</p></Modal.Body>}
       <Modal.Footer>
-        <Button ref={cancelRef} variant="outline-secondary" onClick={() => onDone(false)}>{cancelLabel}</Button>
+        <Button ref={cancelRef} variant="ghost" onClick={() => onDone(false)}>{cancelLabel}</Button>
         <Button variant={danger ? 'danger' : 'primary'} onClick={() => onDone(true)}>{confirmLabel}</Button>
       </Modal.Footer>
     </Modal>

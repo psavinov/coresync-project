@@ -76,7 +76,7 @@ function ActionMenu({ action, onEdit, onDelete, onPause, onStop, onMove }) {
   const { t } = useTranslation('canvas');
   return (
     <Dropdown align="end" className="d-inline-block ms-auto">
-      <Dropdown.Toggle variant="light" size="sm" aria-label={t('detail.action_menu', { summary: action.summary })}>
+      <Dropdown.Toggle variant="ghost" size="sm" aria-label={t('detail.action_menu', { summary: action.summary })}>
         <Icon name="more" />
       </Dropdown.Toggle>
       <Dropdown.Menu>
@@ -221,14 +221,14 @@ const GoalDetail = memo(function GoalDetail({
         <h2 id="goal-detail-title" className="h5 m-0 me-auto">
           {goal.achieved && <Icon name="check" className="me-1 text-success" />}{goal.title}
         </h2>
-        <Button size="sm" variant="outline-secondary" onClick={() => setEditor({ kind: 'goal' })}>
+        <Button size="sm" variant="ghost" onClick={() => setEditor({ kind: 'goal' })}>
           <Icon name="edit" className="me-1" />{t('goal.card.edit')}
         </Button>
-        <Button size="sm" variant="outline-secondary" aria-pressed={!!goal.achieved} onClick={toggleAchieved}>
+        <Button size="sm" variant="ghost" aria-pressed={!!goal.achieved} onClick={toggleAchieved}>
           <Icon name={goal.achieved ? 'uncheck' : 'check'} className="me-1" />
           {goal.achieved ? t('goal.card.unachieve') : t('goal.card.achieve')}
         </Button>
-        <Button size="sm" variant="outline-danger" onClick={removeGoal}>
+        <Button size="sm" variant="ghost-danger" onClick={removeGoal}>
           <Icon name="trash" className="me-1" />{t('goal.card.delete')}
         </Button>
       </div>
@@ -247,7 +247,7 @@ const GoalDetail = memo(function GoalDetail({
                 {reached && <Icon name="check" className="me-1" />}{t(`target.${level}`)}
               </p>
               <p className={styles.stepText}>{goal[level] || t('ladder.no_target')}</p>
-              <button type="button" className={`btn btn-sm ${reached ? 'btn-success' : 'btn-outline-secondary'}`}
+              <button type="button" className={`btn btn-sm ${reached ? 'btn-success' : 'btn-ghost'}`}
                 aria-pressed={reached} disabled={saving}
                 onClick={() => climb(level)}>
                 {t(reached ? 'ladder.reached' : 'ladder.mark', { level: t(`target.${level}`) })}
@@ -290,7 +290,7 @@ const GoalDetail = memo(function GoalDetail({
 
       <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
         <h3 className="h6 m-0 me-auto">{t('detail.sub_goals')}</h3>
-        <Button size="sm" variant="outline-secondary" onClick={() => setEditor({ kind: 'sub' })}>
+        <Button size="sm" variant="ghost" onClick={() => setEditor({ kind: 'sub' })}>
           <Icon name="sub-goal" className="me-1" />{t('goal.card.add_sub_goal')}
         </Button>
       </div>

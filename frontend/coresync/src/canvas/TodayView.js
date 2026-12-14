@@ -74,7 +74,7 @@ function DueAction({ action, goalTitle, onCheckIn }) {
       <span className={`${styles.buttons} cs-gap`}>
         <Button variant="success" aria-label={t('today.done_named', { summary: action.summary })}
           onClick={() => onCheckIn(action, 'done')}><Icon name="checkmark" className="me-1" />{t('today.done')}</Button>
-        <Button variant="outline-secondary" aria-label={t('today.skip_named', { summary: action.summary })}
+        <Button variant="ghost" aria-label={t('today.skip_named', { summary: action.summary })}
           onClick={() => onCheckIn(action, 'skipped')}>{t('today.skip')}</Button>
       </span>
     </li>

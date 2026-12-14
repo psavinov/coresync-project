@@ -82,7 +82,7 @@ export default function Passkeys() {
           <p className="mb-0 small text-muted">{t('passkeys.info')}</p>
           {!supported && <p className="mb-0 small text-muted">{t('passkeys.unsupported')}</p>}
         </div>
-        <Button size="sm" variant="outline-primary" className="flex-shrink-0" disabled={!supported || busy || items === null}
+        <Button size="sm" variant="secondary" className="flex-shrink-0" disabled={!supported || busy || items === null}
           onClick={add}>{t('passkeys.add')}</Button>
       </div>
       {items?.length > 0 && (
@@ -95,7 +95,7 @@ export default function Passkeys() {
                   <input id={`passkey-name-${passkey.id}`} className="form-control form-control-sm" maxLength={60}
                     value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} />
                   <Button size="sm" type="submit" disabled={!editing.name.trim()}>{t('common:action.save')}</Button>
-                  <Button size="sm" variant="outline-secondary" onClick={() => setEditing(null)}>{t('common:action.cancel')}</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setEditing(null)}>{t('common:action.cancel')}</Button>
                 </form>
               ) : (
                 <>
@@ -110,10 +110,10 @@ export default function Passkeys() {
                     </div>
                   </div>
                   <div className="d-flex gap-2">
-                    <Button size="sm" variant="outline-secondary" disabled={busy}
+                    <Button size="sm" variant="ghost" disabled={busy}
                       aria-label={t('passkeys.rename_named', { name: passkey.name })}
                       onClick={() => setEditing({ id: passkey.id, name: passkey.name })}>{t('passkeys.rename')}</Button>
-                    <Button size="sm" variant="outline-danger" disabled={busy}
+                    <Button size="sm" variant="ghost-danger" disabled={busy}
                       aria-label={t('passkeys.remove_named', { name: passkey.name })}
                       onClick={() => remove(passkey)}>{t('passkeys.remove')}</Button>
                   </div>

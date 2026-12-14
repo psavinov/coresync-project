@@ -295,13 +295,13 @@ export default function OnboardingWizard({ values, goals, loaded, addValue, upda
       {waiting && <p className="text-muted" role="status">{t('onboarding.loading')}</p>}
 
       <div className="d-flex flex-wrap gap-2 mt-3">
-        {step > 0 && <Button variant="outline-secondary" onClick={back} disabled={busy}>{t('onboarding.back')}</Button>}
+        {step > 0 && <Button variant="ghost" onClick={back} disabled={busy}>{t('onboarding.back')}</Button>}
         {step === 0 && <Button onClick={() => advance(1)}>{t('onboarding.start')}</Button>}
         {step === 1 && <Button onClick={nextFromValues} disabled={busy}>{t('onboarding.next')}</Button>}
         {step === 2 && <Button onClick={nextFromImportance} disabled={busy || waiting}>{t('onboarding.next')}</Button>}
         {step === 3 && <Button onClick={nextFromGoals} disabled={busy || waiting}>{t('onboarding.next')}</Button>}
         {step === 4 && <Button onClick={finishFromActions} disabled={busy || waiting}>{t('onboarding.finish')}</Button>}
-        <Button variant="link" onClick={() => finish('skipped')} disabled={busy}>{t('onboarding.skip')}</Button>
+        <Button variant="ghost" onClick={() => finish('skipped')} disabled={busy}>{t('onboarding.skip')}</Button>
       </div>
     </section>
   );

@@ -123,7 +123,7 @@ export function LevelSuggestions({ level, goal, items, onRemove, addActions }) {
 
   return (
     <div>
-      <button type="button" className={`btn btn-sm btn-outline-secondary ${styles.disclosure}`} aria-expanded={open}
+      <button type="button" className={`btn btn-sm btn-ghost ${styles.disclosure}`} aria-expanded={open}
         aria-controls={listId} onClick={() => setOpen((value) => !value)}>
         <Icon name="sparkles" className="me-1" />{t('suggest.action.toggle', { count: items.length })}
         <Icon name="chevron-down" className={`ms-1 ${styles.disclosureChevron}`} />
@@ -142,11 +142,11 @@ export function LevelSuggestions({ level, goal, items, onRemove, addActions }) {
                     {item.repeat_rule ? t(`action.repeat.${normalizeRepeatRule(item.repeat_rule)}`) : t('suggest.action.once')}
                   </small>
                 </span>
-                <button type="button" className="btn btn-sm btn-outline-primary" disabled={busy}
+                <button type="button" className="btn btn-sm btn-secondary" disabled={busy}
                   aria-label={t('suggest.action.add_item', { summary: item.summary })} onClick={() => add([item])}>
                   <Icon name="plus" />
                 </button>
-                <button type="button" className="btn btn-sm btn-link text-muted"
+                <button type="button" className="btn btn-sm btn-ghost"
                   aria-label={t('suggest.not_relevant_for', { title: item.summary })} onClick={() => dismiss(item)}>
                   <Icon name="close" />
                 </button>
@@ -154,7 +154,7 @@ export function LevelSuggestions({ level, goal, items, onRemove, addActions }) {
             ))}
           </ul>
           {bulk.length > 1 && (
-            <button type="button" className="btn btn-sm btn-outline-primary mt-1" disabled={busy} onClick={() => add(bulk)}>
+            <button type="button" className="btn btn-sm btn-secondary mt-1" disabled={busy} onClick={() => add(bulk)}>
               {t('suggest.action.add_all_min', { count: bulk.length })}
             </button>
           )}

@@ -33,7 +33,7 @@ export function ForgotPasswordForm({ onBack }) {
     return (
       <div className="text-center" ref={stepRef}>
         <Alert variant="success" role="status">{message || t('forgot.sent')}</Alert>
-        {onBack && <Button variant="link" onClick={onBack} data-autofocus>{t('forgot.back')}</Button>}
+        {onBack && <Button variant="ghost" onClick={onBack} data-autofocus>{t('forgot.back')}</Button>}
       </div>
     );
   }
@@ -45,7 +45,7 @@ export function ForgotPasswordForm({ onBack }) {
       <input id="forgot-email" data-autofocus type="email" autoComplete="email" className="form-control my-2" value={email}
         onChange={(event) => setEmail(event.target.value)} />
       <div className="d-flex justify-content-between mt-3">
-        {onBack && <Button variant="link" onClick={onBack}>{t('forgot.back')}</Button>}
+        {onBack && <Button variant="ghost" onClick={onBack}>{t('forgot.back')}</Button>}
         <Button type="submit" variant="primary" disabled={state === 'sending' || !email.trim()}>
           {state === 'sending' ? t('forgot.sending') : t('forgot.submit')}
         </Button>

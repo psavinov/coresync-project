@@ -157,7 +157,7 @@ export default function AdminKpis() {
             {RANGES.map((n) => <option key={n} value={n}>{t('admin_kpis.days', { count: n })}</option>)}
           </select>
         </label>
-        <button type="button" className="btn btn-outline-secondary btn-sm" onClick={download} disabled={!data}>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={download} disabled={!data}>
           {t('admin_kpis.csv')}
         </button>
       </div>

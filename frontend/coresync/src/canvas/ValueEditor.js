@@ -16,6 +16,7 @@ import DismissibleError from '../components/common/DismissibleError';
 import UpgradePrompt from '../components/common/UpgradePrompt';
 import { useEntitlement } from '../context/useEntitlement';
 import { VALUE_PALETTE } from '../styles/palette';
+import AppButton from '../components/common/Button';
 
 function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelectedValue, updateValue}) {
   const { profile } = useAuth();
@@ -207,8 +208,8 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
 
       </Modal.Body>
       <Modal.Footer>
-        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>{t('common:action.close')}</Button>
-        <Button variant="primary" onClick={handleSave} disabled={loading}>{t('common:action.save')}</Button>
+        <Button variant="ghost" onClick={() => setOpen(false)} disabled={loading}>{t('common:action.close')}</Button>
+        <AppButton variant="primary" onClick={handleSave} loading={loading}>{t('common:action.save')}</AppButton>
       </Modal.Footer>
     </EditorSurface>
   );

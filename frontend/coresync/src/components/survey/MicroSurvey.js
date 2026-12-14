@@ -59,7 +59,7 @@ export default function MicroSurvey({ context }) {
       <p id={questionId} className="mb-2 fw-semibold">{t(`survey.${survey.survey}.question`)}</p>
       <div className="d-flex flex-wrap gap-1" role="group" aria-labelledby={questionId}>
         {scores.map((score) => (
-          <button key={score} type="button" className="btn btn-outline-primary btn-sm" disabled={sending}
+          <button key={score} type="button" className="btn btn-secondary btn-sm" disabled={sending}
             aria-label={t('survey.score_label', { score, max })} onClick={() => send('answered', score)}>{score}</button>
         ))}
       </div>

@@ -24,9 +24,20 @@ async function expectContrast(page, testInfo, name) {
   expect.soft(found, `colour contrast on ${name} (${testInfo.project.name})`).toEqual([]);
 }
 
+// DS-10: one primary action per screen. Exceptions: the landing page (header Sign up + hero Get started share one
+// action, and the pricing cards each have their own); listed here so a new one is a decision, not an accident.
+const PRIMARY_EXCEPTIONS = new Set(['landing']);
+
+async function expectOnePrimary(page, testInfo, name) {
+  if (PRIMARY_EXCEPTIONS.has(name)) return;
+  const count = await page.locator('.btn-primary:visible').count();
+  expect.soft(count, `primary buttons on ${name} (${testInfo.project.name})`).toBeLessThanOrEqual(1);
+}
+
 async function check(page, testInfo, name) {
   await expect.soft(page).toHaveScreenshot(`${name}.png`, { fullPage: name === 'landing', mask: unstable(page) });
   await expectContrast(page, testInfo, name);
+  await expectOnePrimary(page, testInfo, name);
 }
 
 test('landing', async ({ page }, testInfo) => {

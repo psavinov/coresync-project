@@ -90,7 +90,7 @@ export default function InviteDialog({ card, onClose, onSent, onGone }) {
               : <div className="text-danger small mt-3" role="alert">{error.message}</div>)}
           </Modal.Body>
           <Modal.Footer>
-            <Button variant="outline-secondary" onClick={onClose} disabled={busy}>{t('action.cancel')}</Button>
+            <Button variant="ghost" onClick={onClose} disabled={busy}>{t('action.cancel')}</Button>
             <Button type="submit" disabled={busy}>{t('community.invite.send')}</Button>
           </Modal.Footer>
         </Form>

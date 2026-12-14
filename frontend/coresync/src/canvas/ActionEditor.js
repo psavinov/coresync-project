@@ -24,6 +24,7 @@ import { sendSuggestionEvents, suggestionEvents } from '../util/api/suggestions.
 import { groupByLevel, REPEAT_WEEKS, useActionSuggestions } from './ActionSuggestions';
 import { normalizeRepeatRule, RECURRENCE_RULES } from './repeatRules';
 import { addGoogleCalendarEvent, getGoogleCalendars } from '../util/googleCalendar';
+import AppButton from '../components/common/Button';
 
 const CALENDAR_SCOPE = 'https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/calendar.events';
 
@@ -383,8 +384,8 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
         </div>
       </Modal.Body>
       <Modal.Footer>
-        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>{t('common:action.close')}</Button>
-        <Button variant="primary" onClick={handleSave} disabled={loading}>{t('common:action.save')}</Button>
+        <Button variant="ghost" onClick={() => setOpen(false)} disabled={loading}>{t('common:action.close')}</Button>
+        <AppButton variant="primary" onClick={handleSave} loading={loading}>{t('common:action.save')}</AppButton>
       </Modal.Footer>
     </EditorSurface>
   );

@@ -48,8 +48,9 @@
   padding: 10px 0 10px 24px;
 }
 
-.nav :global(.lnk),
-.nav :global(.lnk):focus {
+/* Nav links only: the Log in / Sign up buttons (.btn-top) take the button styles (DS-10). */
+.nav :global(.lnk):not(.btn-top),
+.nav :global(.lnk):not(.btn-top):focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -183,21 +184,20 @@
   color: var(--cs-primary);
 }
 
+/* Header auth buttons (DS-10): Log in is a ghost button on the dark header band, Sign up the primary action. */
 .btn-top {
-  font-weight: 600;
-  font-size: 14px;
-  display: inline-block;
-  padding: 5px 10px;
-  border-radius: var(--cs-radius-pill);
-  transition: var(--cs-duration-slow) var(--cs-ease);
-  margin: 10px;
-  border: 2px solid var(--cs-white);
-  color: var(--cs-white);
+  --bs-btn-font-size: var(--cs-text-sm);
+  min-height: 44px;
 }
 
-.btn-top:hover {
-  background: var(--cs-primary);
-  border: 2px solid var(--cs-primary);
+.btn-top-ghost {
+  --bs-btn-color: var(--cs-white);
+  --bs-btn-hover-color: var(--cs-white);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--cs-white) 14%, transparent);
+  --bs-btn-active-color: var(--cs-white);
+  --bs-btn-active-bg: color-mix(in srgb, var(--cs-white) 20%, transparent);
+  --bs-btn-border-color: color-mix(in srgb, var(--cs-white) 40%, transparent);
+  --bs-btn-hover-border-color: var(--cs-white);
 }
 
 .notifications-icon {

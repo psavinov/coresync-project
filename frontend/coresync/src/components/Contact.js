@@ -23,7 +23,7 @@ function ContactMap() {
       style={{ minHeight: 380 }}>
       <p className="mb-0" style={{ maxWidth: '36rem' }}>{t('contact.map_consent')}</p>
       <div className="d-flex flex-wrap gap-2 justify-content-center">
-        <Button variant="outline-primary" onClick={allow}>{t('contact.map_load')}</Button>
+        <Button variant="secondary" onClick={allow}>{t('contact.map_load')}</Button>
         <a className="btn btn-link" href={MAP_LINK} target="_blank" rel="noopener noreferrer">{t('contact.map_open')}</a>
       </div>
     </div>

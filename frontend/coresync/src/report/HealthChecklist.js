@@ -56,13 +56,13 @@ const HealthChecklist = memo(function HealthChecklist({ problems = [], goals = [
                   <Link to={`/app/goals/${row.goal._id}`}>{row.goal.title}</Link>: {text}
                 </span>
                 <span className={`${styles.stepButtons} cs-gap`}>
-                  <Link className="btn btn-primary btn-sm" to={`/app/goals/${row.goal._id}${fix.search}`}
+                  <Link className="btn btn-secondary btn-sm" to={`/app/goals/${row.goal._id}${fix.search}`}
                     aria-label={`${t(fix.labelKey)}: ${row.goal.title}`}>{t(fix.labelKey)}</Link>
                   {row.code === 'GOALS_OVERDUE' && (
-                    <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => onAchieve(row.goal)}
+                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => onAchieve(row.goal)}
                       aria-label={`${t('checklist.achieve')}: ${row.goal.title}`}>{t('checklist.achieve')}</button>
                   )}
-                  <button type="button" className="btn btn-link btn-sm" onClick={() => onHide(row.code, row.goal._id)}
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => onHide(row.code, row.goal._id)}
                     aria-label={t('page.hide_named', { text: `${row.goal.title}: ${text}` })}>{t('page.hide')}</button>
                 </span>
               </li>

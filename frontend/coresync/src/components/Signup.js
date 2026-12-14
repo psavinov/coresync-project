@@ -19,6 +19,7 @@ import DismissibleError from './common/DismissibleError';
 import { ErrorSummary, FieldError, useFieldErrors } from './common/FormErrors';
 import { useTheme } from '../theme/ThemeContext';
 import { activeLanguage } from '../i18n';
+import AppButton from './common/Button';
 
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -219,8 +220,8 @@ function Signup ({ setOpenSignup, signup }) {
           </form>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={() => setOpenSignup(false)} disabled={loading}>{t('common:action.close')}</Button>
-          <Button variant="primary" onClick={handleSignup} disabled={loading}>{t('signup.submit')}</Button>
+          <Button variant="ghost" onClick={() => setOpenSignup(false)} disabled={loading}>{t('common:action.close')}</Button>
+          <AppButton variant="primary" onClick={handleSignup} loading={loading}>{t('signup.submit')}</AppButton>
         </Modal.Footer>
       </Modal.Dialog>
     </DialogShell>

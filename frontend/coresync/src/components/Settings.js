@@ -28,6 +28,7 @@ import { FieldError, useFieldErrors } from './common/FormErrors';
 import { SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
 import { useTheme } from '../theme/ThemeContext';
 import { osPrefersReducedMotion, setReduceMotion, storedReduceMotion } from '../util/motion';
+import AppButton from './common/Button';
 
 // Only these fields are sent on save (FE-11); token, _id, source, dates are server-owned.
 // I-05.21: gender and age range are no longer collected; I-05.19: the free-text location became the city picker.
@@ -240,7 +241,7 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
                         {profile.pending_email && (
                           <div className="d-flex flex-wrap align-items-center gap-2 mt-1" role="status">
                             <span>{t('general.email_pending', { email: profile.pending_email })}</span>
-                            <Button size="sm" variant="outline-secondary" onClick={cancelEmailChange}>{t('general.cancel_email_change')}</Button>
+                            <Button size="sm" variant="ghost" onClick={cancelEmailChange}>{t('general.cancel_email_change')}</Button>
                           </div>
                         )}
                       </div>
@@ -276,8 +277,8 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
               </Tabs>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={() => setOpenSettings(false)} disabled={loading}>{t('common:action.close')}</Button>
-          {SAVED_TABS.has(section) && <Button variant="primary" onClick={handleSave} disabled={loading}>{t('common:action.save')}</Button>}
+          <Button variant="ghost" onClick={() => setOpenSettings(false)} disabled={loading}>{t('common:action.close')}</Button>
+          {SAVED_TABS.has(section) && <AppButton variant="primary" onClick={handleSave} loading={loading}>{t('common:action.save')}</AppButton>}
         </Modal.Footer>
       </Modal.Dialog>
       {reauthDialog}

@@ -85,8 +85,8 @@ const GoalTree = memo(function GoalTree({ value, goals, actions, onAddGoal }) {
         <span className={`${styles.count} me-auto`}>{t('goal.count', { count: goals.length })}</span>
         {parents.length > 0 && (
           <>
-            <Button size="sm" variant="outline-secondary" onClick={() => setExpanded(new Set(goals.map((g) => g._id)))}>{t('tree.expand_all')}</Button>
-            <Button size="sm" variant="outline-secondary" onClick={() => setExpanded(new Set())}>{t('tree.collapse_all')}</Button>
+            <Button size="sm" variant="ghost" onClick={() => setExpanded(new Set(goals.map((g) => g._id)))}>{t('tree.expand_all')}</Button>
+            <Button size="sm" variant="ghost" onClick={() => setExpanded(new Set())}>{t('tree.collapse_all')}</Button>
           </>
         )}
         <Button size="sm" variant="primary" onClick={onAddGoal}><Icon name="plus" className="me-1" />{t('tree.add_goal')}</Button>

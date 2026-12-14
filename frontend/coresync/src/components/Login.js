@@ -126,7 +126,7 @@ function Login ({setOpenLogin}) {
               <button type="submit" hidden aria-hidden="true" tabIndex={-1} />
 
               {canUsePasskey && (
-                <Button variant="outline-primary" className="w-100 mt-3" disabled={loading} onClick={handlePasskey}>
+                <Button variant="secondary" className="w-100 mt-3" disabled={loading} onClick={handlePasskey}>
                   <Icon name="key" className="me-2" />{t('login.passkey')}
                 </Button>
               )}
@@ -162,7 +162,7 @@ function Login ({setOpenLogin}) {
         </Modal.Body>
         {!forgot && (
         <Modal.Footer>
-          <Button variant="secondary" onClick={close} disabled={loading}>{t('common:action.close')}</Button>
+          <Button variant="ghost" onClick={close} disabled={loading}>{t('common:action.close')}</Button>
           <Button variant="primary" onClick={mfa ? submitCode : handleLogin} disabled={loading || (mfa && !code.trim())}>
             {mfa ? t('mfa.login_submit', { ns: 'settings' }) : t('login.submit')}
           </Button>

@@ -73,7 +73,7 @@ export default function Invites() {
         {failed && (
           <div role="alert">
             <p>{t('community.invites.error')}</p>
-            <Button variant="outline-primary" onClick={() => load(box)}>{t('community.discover.retry')}</Button>
+            <Button variant="secondary" onClick={() => load(box)}>{t('community.discover.retry')}</Button>
           </div>
         )}
         {!failed && items === null && <p role="status" className="text-muted">{t('community.invites.loading')}</p>}
@@ -154,11 +154,11 @@ function ReceivedInvite({ item, t, languageNames, onDone }) {
         <Button size="sm" onClick={accept} disabled={busy} aria-label={t('community.invites.accept_label', { alias: card.alias })}>
           {t('community.invites.accept')}
         </Button>
-        <Button size="sm" variant="outline-secondary" onClick={decline} disabled={busy}
+        <Button size="sm" variant="ghost" onClick={decline} disabled={busy}
           aria-label={t('community.invites.decline_label', { alias: card.alias })}>{t('community.invites.decline')}</Button>
-        <Button size="sm" variant="outline-danger" onClick={block} disabled={busy}
+        <Button size="sm" variant="ghost-danger" onClick={block} disabled={busy}
           aria-label={t('community.invites.block_label', { alias: card.alias })}>{t('community.invites.block')}</Button>
-        <Button size="sm" variant="outline-danger" onClick={() => setReporting(true)} disabled={busy}
+        <Button size="sm" variant="ghost-danger" onClick={() => setReporting(true)} disabled={busy}
           aria-label={t('community.report.action_label', { name: card.alias })}>{t('community.report.action')}</Button>
       </div>
       {reporting && (
@@ -200,7 +200,7 @@ function SentInvite({ item, t, onDone }) {
       </p>
       <InviteMessage item={item} t={t} />
       {item.status === 'no_response' && (
-        <Button size="sm" variant="outline-secondary" className="mt-2" onClick={withdraw} disabled={busy}
+        <Button size="sm" variant="ghost" className="mt-2" onClick={withdraw} disabled={busy}
           aria-label={t('community.invites.withdraw_label', { alias: item.to.alias })}>{t('community.invites.withdraw')}</Button>
       )}
     </article>

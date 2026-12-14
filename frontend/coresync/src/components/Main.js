@@ -19,7 +19,7 @@ function Main ({ setOpenCanvas }) {
       <div className={styles.mainContainer}>
         <h1>{t('hero.title')}</h1>
         <h2>{t('hero.subtitle')}</h2>
-        <button type="button" className={`lnk btn ${styles.btnGetStarted}`} disabled={initializing} onClick={profile ? () => setOpenCanvas(true) : () => setOpenSignup(true)}>
+        <button type="button" className="btn btn-primary btn-lg" disabled={initializing} onClick={profile ? () => setOpenCanvas(true) : () => setOpenSignup(true)}>
           <span>{profile ? t('hero.cta_signed_in') : t('hero.cta')}</span>
         </button>
       </div>

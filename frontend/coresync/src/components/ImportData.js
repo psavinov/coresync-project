@@ -121,7 +121,7 @@ export default function ImportData() {
             <Button size="sm" variant="primary" onClick={confirm} disabled={!adds || state.status === 'working'}>
               {t('import.confirm', { count: adds })}
             </Button>
-            <Button size="sm" variant="outline-secondary" onClick={() => { reset(); setState({ status: 'idle', message: '' }); }}>
+            <Button size="sm" variant="ghost" onClick={() => { reset(); setState({ status: 'idle', message: '' }); }}>
               {t('import.cancel')}
             </Button>
           </div>

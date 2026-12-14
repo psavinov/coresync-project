@@ -92,7 +92,7 @@ export default function Discover() {
     return (
       <div role="alert">
         <p>{t('community.discover.error')}</p>
-        <Button variant="outline-primary" onClick={() => { setState('loading'); load(null); }}>{t('community.discover.retry')}</Button>
+        <Button variant="secondary" onClick={() => { setState('loading'); load(null); }}>{t('community.discover.retry')}</Button>
       </div>
     );
   }
@@ -119,7 +119,7 @@ export default function Discover() {
       )}
       {denial?.code === 'LIMIT_REACHED' && <UpgradePrompt error={denial.body} className="mt-3" />}
       {cursor && denial?.code !== 'LIMIT_REACHED' && (
-        <Button variant="outline-primary" onClick={more} disabled={loadingMore}>{t('community.discover.more')}</Button>
+        <Button variant="secondary" onClick={more} disabled={loadingMore}>{t('community.discover.more')}</Button>
       )}
       {inviting && (
         <InviteDialog card={inviting} onClose={() => setInviting(null)}
@@ -187,12 +187,12 @@ export function MatchCard({ card, labels, t, languageNames, headingRef, onInvite
         <Button size="sm" onClick={onInvite} aria-label={t('community.discover.invite_label', { alias: card.alias })}>
           {t('community.discover.invite')}
         </Button>
-        <Button size="sm" variant="outline-secondary" onClick={onDismiss}
+        <Button size="sm" variant="ghost" onClick={onDismiss}
           aria-label={t('community.discover.dismiss_label', { alias: card.alias })}>
           {t('community.discover.dismiss')}
         </Button>
         {onReport && (
-          <Button size="sm" variant="outline-danger" onClick={onReport}
+          <Button size="sm" variant="ghost-danger" onClick={onReport}
             aria-label={t('community.report.action_label', { name: card.alias })}>
             {t('community.report.action')}
           </Button>

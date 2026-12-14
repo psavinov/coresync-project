@@ -72,7 +72,7 @@ export default function CityPicker({ token, value, onChange, disabled = false })
       {value && selectedName && (
         <div className="d-flex align-items-center gap-2 mb-2" data-testid="city-current">
           <span>{t('city.current', { city: selectedName })}</span>
-          <Button size="sm" variant="outline-secondary" onClick={() => onChange(null)} disabled={disabled}>
+          <Button size="sm" variant="ghost" onClick={() => onChange(null)} disabled={disabled}>
             {t('city.clear')}
           </Button>
         </div>

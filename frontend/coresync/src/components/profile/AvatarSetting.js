@@ -80,15 +80,15 @@ export default function AvatarSetting() {
         {file ? (
           <>
             <Button size="sm" onClick={save} disabled={busy}>{t('avatar.save')}</Button>
-            <Button size="sm" variant="outline-secondary" onClick={reset} disabled={busy}>{t('avatar.cancel')}</Button>
+            <Button size="sm" variant="ghost" onClick={reset} disabled={busy}>{t('avatar.cancel')}</Button>
           </>
         ) : (
           <>
-            <Button size="sm" variant="outline-primary" onClick={() => input.current?.click()} disabled={busy}>
+            <Button size="sm" variant="secondary" onClick={() => input.current?.click()} disabled={busy}>
               {profile.avatar_url ? t('avatar.change') : t('avatar.upload')}
             </Button>
             {profile.avatar_url && (
-              <Button size="sm" variant="outline-danger" onClick={remove} disabled={busy}>{t('avatar.remove')}</Button>
+              <Button size="sm" variant="ghost-danger" onClick={remove} disabled={busy}>{t('avatar.remove')}</Button>
             )}
           </>
         )}

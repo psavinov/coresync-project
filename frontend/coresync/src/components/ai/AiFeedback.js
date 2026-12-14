@@ -21,10 +21,10 @@ export default function AiFeedback({ useCase }) {
   return (
     <div className="d-flex align-items-center gap-1 small text-body-secondary mt-2" role="group" aria-label={t('ai.feedback')}>
       <span>{t('ai.feedback')}</span>
-      <button type="button" className="btn btn-sm btn-link p-1" aria-pressed={rating === 'up'} onClick={() => rate('up')}>
+      <button type="button" className="btn btn-sm btn-ghost btn-icon" aria-pressed={rating === 'up'} onClick={() => rate('up')}>
         <Icon name="smile" label={t('ai.helpful')} />
       </button>
-      <button type="button" className="btn btn-sm btn-link p-1" aria-pressed={rating === 'down'} onClick={() => rate('down')}>
+      <button type="button" className="btn btn-sm btn-ghost btn-icon" aria-pressed={rating === 'down'} onClick={() => rate('down')}>
         <Icon name="frown" label={t('ai.not_helpful')} />
       </button>
       {rating && <span role="status">{t('ai.thanks')}</span>}

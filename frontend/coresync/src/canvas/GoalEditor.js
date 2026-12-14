@@ -20,6 +20,7 @@ import GoalSharpen, { editedSinceDraft } from './GoalSharpen';
 import { trackEvent } from '../analytics/client';
 import { activeLanguage } from '../i18n';
 import { sendSuggestionEvents } from '../util/api/suggestions.api';
+import AppButton from '../components/common/Button';
 
 function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSelectedGoal, updateGoal, parentGoalId, initialSection = 'details'}) {
   const { profile } = useAuth();
@@ -288,8 +289,8 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
 
       </Modal.Body>
       <Modal.Footer>
-        <Button variant="secondary" onClick={() => setOpen(false)} disabled={loading}>{t('common:action.close')}</Button>
-        <Button variant="primary" onClick={handleSave} disabled={loading}>{t('common:action.save')}</Button>
+        <Button variant="ghost" onClick={() => setOpen(false)} disabled={loading}>{t('common:action.close')}</Button>
+        <AppButton variant="primary" onClick={handleSave} loading={loading}>{t('common:action.save')}</AppButton>
       </Modal.Footer>
     </EditorSurface>
   );

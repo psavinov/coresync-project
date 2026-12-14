@@ -52,7 +52,7 @@ export default function ContactActions({ contact, onGone, onReported, align = 'e
   return (
     <>
       <Dropdown align={align}>
-        <Dropdown.Toggle variant="outline-secondary" size="sm" id={`contact-actions-${contact.id}`}
+        <Dropdown.Toggle variant="ghost" size="sm" id={`contact-actions-${contact.id}`}
           aria-label={t('community.contacts.actions_label', { name })}>
           <Icon name="more" />
         </Dropdown.Toggle>
@@ -140,7 +140,7 @@ export function ReportDialog({ contact, targetRef = contact?.user_ref, name, onC
               label={t('community.report.also_block', { name })} onChange={(e) => setAlsoBlock(e.target.checked)} />
           </Modal.Body>
           <Modal.Footer>
-            <Button variant="outline-secondary" onClick={onClose} disabled={busy}>{t('action.cancel')}</Button>
+            <Button variant="ghost" onClick={onClose} disabled={busy}>{t('action.cancel')}</Button>
             <Button type="submit" variant="danger" disabled={busy}>{t('community.report.send')}</Button>
           </Modal.Footer>
         </Form>

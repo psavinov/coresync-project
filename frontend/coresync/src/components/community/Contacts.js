@@ -59,7 +59,7 @@ export default function Contacts() {
       {failed && (
         <div role="alert">
           <p>{t('community.contacts.error')}</p>
-          <Button variant="outline-primary" onClick={load}>{t('community.discover.retry')}</Button>
+          <Button variant="secondary" onClick={load}>{t('community.discover.retry')}</Button>
         </div>
       )}
       {!failed && items === null && <p role="status" className="text-muted">{t('community.contacts.loading')}</p>}

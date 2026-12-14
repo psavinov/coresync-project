@@ -118,8 +118,8 @@ function NextSteps({ insights, onHide }) {
               <li key={insight.code} className={styles.step}>
                 <span className={styles.stepText}>{text}</span>
                 <span className={`${styles.stepButtons} cs-gap`}>
-                  <Link className="btn btn-primary btn-sm" to={cta.to}>{t(cta.labelKey)}</Link>
-                  <button type="button" className="btn btn-link btn-sm" aria-label={t('page.hide_named', { text })}
+                  <Link className="btn btn-secondary btn-sm" to={cta.to}>{t(cta.labelKey)}</Link>
+                  <button type="button" className="btn btn-ghost btn-sm" aria-label={t('page.hide_named', { text })}
                     onClick={() => onHide(insight)}>{t('page.hide')}</button>
                 </span>
               </li>
@@ -227,15 +227,15 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
       <div className={`${styles.toolbar} ${styles.wide} cs-gap`}>
         {reportV2 && (
           <>
-            <Link className="btn btn-outline-secondary btn-sm" to="/app/review">
+            <Link className="btn btn-ghost btn-sm" to="/app/review">
               <Icon name="calendar-check" className="me-1" />{t('review.link')}
             </Link>
-            <Link className="btn btn-outline-secondary btn-sm" to="/app/report/history">
+            <Link className="btn btn-ghost btn-sm" to="/app/report/history">
               <Icon name="report" className="me-1" />{t('history.link')}
             </Link>
           </>
         )}
-        <button type="button" className="btn btn-outline-secondary btn-sm" onClick={print}>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={print}>
           <Icon name="file-pdf" className="me-1" />{t('pdf.save')}
         </button>
       </div>

@@ -43,7 +43,7 @@ export default function InstallPrompt() {
       <Icon name="devices" />
       <span className="flex-grow-1">{t('install.body')}</span>
       <button type="button" className="btn btn-primary btn-sm" onClick={install}>{t('install.install')}</button>
-      <button type="button" className="btn btn-link btn-sm" onClick={later}>{t('install.later')}</button>
+      <button type="button" className="btn btn-ghost btn-sm" onClick={later}>{t('install.later')}</button>
     </div>
   );
 }

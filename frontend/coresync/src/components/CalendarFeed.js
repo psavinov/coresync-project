@@ -57,7 +57,7 @@ export default function CalendarFeed() {
           <p className="mb-0 small text-muted">{t('calendar_feed.info')}</p>
         </div>
         {feed && !feed.enabled && (
-          <Button size="sm" variant="outline-primary" className="flex-shrink-0" disabled={busy} onClick={create}>
+          <Button size="sm" variant="secondary" className="flex-shrink-0" disabled={busy} onClick={create}>
             {t('calendar_feed.create')}
           </Button>
         )}
@@ -68,15 +68,15 @@ export default function CalendarFeed() {
           <div className="d-flex gap-2">
             <input id="calendar-feed-url" className="form-control form-control-sm" readOnly value={feed.url}
               onFocus={(e) => e.target.select()} />
-            <Button size="sm" variant="outline-secondary" className="flex-shrink-0" onClick={copy}>
+            <Button size="sm" variant="ghost" className="flex-shrink-0" onClick={copy}>
               {copied ? t('calendar_feed.copied') : t('calendar_feed.copy')}
             </Button>
           </div>
           <p className="small text-muted mt-1 mb-2">{t('calendar_feed.status', { privacy: t('calendar_feed.private'), fetched: lastFetched })}</p>
           <div className="cs-setting-actions d-flex flex-wrap gap-2 justify-content-end">
-            <Button size="sm" variant="outline-secondary" href={webcalUrl(feed.url)}>{t('calendar_feed.open')}</Button>
-            <Button size="sm" variant="outline-secondary" disabled={busy} onClick={regenerate}>{t('calendar_feed.regenerate')}</Button>
-            <Button size="sm" variant="outline-danger" disabled={busy} onClick={revoke}>{t('calendar_feed.revoke')}</Button>
+            <Button size="sm" variant="ghost" href={webcalUrl(feed.url)}>{t('calendar_feed.open')}</Button>
+            <Button size="sm" variant="ghost" disabled={busy} onClick={regenerate}>{t('calendar_feed.regenerate')}</Button>
+            <Button size="sm" variant="ghost-danger" disabled={busy} onClick={revoke}>{t('calendar_feed.revoke')}</Button>
           </div>
         </div>
       )}

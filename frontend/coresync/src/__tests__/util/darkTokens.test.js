@@ -49,8 +49,9 @@ describe('dark tokens: CoreSync Night (I-09.16)', () => {
       expect(darkBlock).toContain(v);
     }
     const vendor = read('src/styles/vendor.css');
-    expect(vendor).toMatch(/\[data-bs-theme="dark"\] \.btn-primary {[^}]*--bs-btn-bg: var\(--cs-primary\)/);
-    expect(vendor).toMatch(/\[data-bs-theme="dark"\] \.btn-primary {[^}]*--bs-btn-color: var\(--cs-on-primary\)/);
+    // DS-10: one token-driven rule per variant serves both themes.
+    expect(vendor).toMatch(/\.btn-primary { --cs-btn-fill: var\(--cs-primary\);/);
+    expect(vendor).toMatch(/\.btn-primary,\s*\.btn-danger,[^{]*{[^}]*--bs-btn-color: var\(--cs-on-primary\)[^}]*--bs-btn-bg: var\(--cs-btn-fill\)/);
   });
 
   test('page and panel surfaces use surface tokens, not fixed white', () => {

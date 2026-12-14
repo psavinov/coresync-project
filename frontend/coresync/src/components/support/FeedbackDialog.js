@@ -118,7 +118,7 @@ function FeedbackDialog({ initialType = 'feedback', onClose }) {
             </p>
           </Modal.Body>
           <Modal.Footer>
-            <Button variant="outline-secondary" onClick={onClose}>{t('action.cancel')}</Button>
+            <Button variant="ghost" onClick={onClose}>{t('action.cancel')}</Button>
             <Button type="submit" variant="primary" aria-busy={sending || undefined}>
               {sending ? t('support.sending') : t('support.send')}
             </Button>

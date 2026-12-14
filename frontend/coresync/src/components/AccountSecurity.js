@@ -76,7 +76,7 @@ export function ChangePasswordDialog({ onClose }) {
               <Button variant="primary" onClick={onClose}>{t('common:action.close')}</Button>
             ) : (
               <>
-                <Button variant="secondary" onClick={close} disabled={saving}>{t('common:action.cancel')}</Button>
+                <Button variant="ghost" onClick={close} disabled={saving}>{t('common:action.cancel')}</Button>
                 <Button type="submit" disabled={saving || !current || !next}>
                   {saving ? t('security.saving') : t('security.change_password')}
                 </Button>
@@ -100,7 +100,7 @@ export function PasswordSection() {
         <h3 id="password-section-title" className="h6 mb-1">{t('security.password')}</h3>
         <p className="mb-0 small text-muted">{t('security.password_info')}</p>
       </div>
-      <Button size="sm" variant="outline-primary" className="flex-shrink-0" onClick={() => setOpen(true)}>{t('security.change_password')}</Button>
+      <Button size="sm" variant="secondary" className="flex-shrink-0" onClick={() => setOpen(true)}>{t('security.change_password')}</Button>
       {open && <ChangePasswordDialog onClose={() => setOpen(false)} />}
     </section>
   );
@@ -151,7 +151,7 @@ export function SessionsList() {
                 <br />
                 <small className="text-muted">{t('security.last_active', { date: formatDisplayDate(s.last_used_at) })}</small>
               </span>
-              <Button size="sm" variant="outline-danger" onClick={() => revoke(s)}>
+              <Button size="sm" variant="ghost-danger" onClick={() => revoke(s)}>
                 {t('security.log_out')}
               </Button>
             </ListGroup.Item>
@@ -192,7 +192,7 @@ export function ExportData() {
         <p className="mb-0 small text-muted">{t('security.export_info')}</p>
         <p className={`mb-0 small ${state.status === 'error' ? 'text-danger' : 'text-muted'}`} role="status">{state.message}</p>
       </div>
-      <Button size="sm" variant="outline-secondary" className="flex-shrink-0" disabled={state.status === 'working'} onClick={download}>
+      <Button size="sm" variant="ghost" className="flex-shrink-0" disabled={state.status === 'working'} onClick={download}>
         {state.status === 'working' ? t('security.export_working') : t('security.export')}
       </Button>
     </section>
@@ -226,7 +226,7 @@ export function DeleteAccount() {
         <h3 id="delete-account-title" className="h6 mb-1">{t('security.delete_account')}</h3>
         <p className="mb-0 small text-muted">{t('security.delete_account_info')}</p>
       </div>
-      <Button size="sm" variant="outline-danger" className="flex-shrink-0" onClick={() => setOpen(true)}>{t('security.delete_account')}</Button>
+      <Button size="sm" variant="ghost-danger" className="flex-shrink-0" onClick={() => setOpen(true)}>{t('security.delete_account')}</Button>
       {open && createPortal(
         <DialogShell className="cs-dialog" onClose={close} labelledBy="delete-account-dialog-title"
           focusKey={state.status === 'deleting' ? null : state.status}>
@@ -246,7 +246,7 @@ export function DeleteAccount() {
                   value={secret} onChange={(e) => setSecret(e.target.value)} />
               </Modal.Body>
               <Modal.Footer>
-                <Button variant="secondary" onClick={close} disabled={state.status === 'deleting'}>{t('common:action.cancel')}</Button>
+                <Button variant="ghost" onClick={close} disabled={state.status === 'deleting'}>{t('common:action.cancel')}</Button>
                 <Button type="submit" variant="danger" disabled={state.status === 'deleting' || !secret}>
                   {state.status === 'deleting' ? t('security.deleting') : t('security.delete_forever')}
                 </Button>

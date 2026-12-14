@@ -56,7 +56,7 @@ export default function GoalSharpen({ valueId, title, onUse, onPickIdea }) {
   return (
     <div className="mt-2">
       {!result && (
-        <button type="button" className="btn btn-sm btn-outline-secondary" onClick={improve}
+        <button type="button" className="btn btn-sm btn-ghost" onClick={improve}
           disabled={state.busy || !title.trim()}>
           <Icon name="sparkles" className="me-1" />{state.busy ? t('sharpen.busy') : t('sharpen.action')}
         </button>
@@ -80,7 +80,7 @@ export default function GoalSharpen({ valueId, title, onUse, onPickIdea }) {
               {out.note && <p className="small text-muted mb-2">{out.note}</p>}
               <div className="d-flex gap-2">
                 <button type="button" className="btn btn-sm btn-primary" onClick={use}>{t('sharpen.use')}</button>
-                <button type="button" className="btn btn-sm btn-link" onClick={dismiss}>{t('sharpen.dismiss')}</button>
+                <button type="button" className="btn btn-sm btn-ghost" onClick={dismiss}>{t('sharpen.dismiss')}</button>
               </div>
             </div>
           )}

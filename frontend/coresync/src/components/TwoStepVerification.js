@@ -79,8 +79,8 @@ function RecoveryCodes({ codes, onDone }) {
         {codes.map((code) => <li key={code} className="col">{code}</li>)}
       </ul>
       <div className="d-flex gap-2">
-        <Button size="sm" variant="outline-secondary" onClick={copy}>{copied ? t('mfa.copied') : t('mfa.copy')}</Button>
-        <Button size="sm" variant="outline-secondary" onClick={download}>{t('mfa.download')}</Button>
+        <Button size="sm" variant="ghost" onClick={copy}>{copied ? t('mfa.copied') : t('mfa.copy')}</Button>
+        <Button size="sm" variant="ghost" onClick={download}>{t('mfa.download')}</Button>
       </div>
     </Dialog>
   );
@@ -158,9 +158,9 @@ export default function TwoStepVerification() {
         {state.status === 'error' && !setup && <p className="mb-0 small text-danger" role="alert">{state.message}</p>}
       </div>
       <div className="cs-setting-actions d-flex flex-wrap gap-2 flex-shrink-0">
-        {!enabled && <Button size="sm" variant="outline-primary" disabled={busy || !status} onClick={start}>{t('mfa.turn_on')}</Button>}
-        {enabled && <Button size="sm" variant="outline-secondary" disabled={busy} onClick={regenerate}>{t('mfa.new_codes')}</Button>}
-        {enabled && <Button size="sm" variant="outline-danger" disabled={busy} onClick={turnOff}>{t('mfa.turn_off')}</Button>}
+        {!enabled && <Button size="sm" variant="secondary" disabled={busy || !status} onClick={start}>{t('mfa.turn_on')}</Button>}
+        {enabled && <Button size="sm" variant="ghost" disabled={busy} onClick={regenerate}>{t('mfa.new_codes')}</Button>}
+        {enabled && <Button size="sm" variant="ghost-danger" disabled={busy} onClick={turnOff}>{t('mfa.turn_off')}</Button>}
       </div>
 
       {setup && (
@@ -168,7 +168,7 @@ export default function TwoStepVerification() {
           focusKey={busy ? null : state.status}
           footer={(
             <>
-              <Button variant="secondary" onClick={() => setSetup(null)} disabled={busy}>{t('common:action.cancel')}</Button>
+              <Button variant="ghost" onClick={() => setSetup(null)} disabled={busy}>{t('common:action.cancel')}</Button>
               <Button onClick={verify} disabled={busy || code.trim().length < 6}>{t('mfa.verify')}</Button>
             </>
           )}>

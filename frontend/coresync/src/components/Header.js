@@ -226,8 +226,8 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
 
             {!profile && !initializing && (
               <>
-                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenLogin(true)))}>{tAuth('login.open')}</span></li>
-                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ms-1`}`} {...clickable(() => handleMenuClick(() => setOpenSignup(true)))}>{tAuth('signup.open')}</span></li>
+                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ${styles.btnTopGhost} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenLogin(true)))}>{tAuth('login.open')}</span></li>
+                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn btn-primary ${styles.btnTop} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenSignup(true)))}>{tAuth('signup.open')}</span></li>
               </>
             )}
 

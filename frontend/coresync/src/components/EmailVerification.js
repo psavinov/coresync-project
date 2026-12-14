@@ -94,7 +94,7 @@ function ResendLink() {
       {state === 'sent' && <span role="status">{t('verify.resent')}</span>}
       {state === 'error' && <span role="alert">{t('verify.resend_failed')}</span>}
       {state !== 'sent' && (
-        <Button size="sm" variant="outline-secondary" onClick={resend} disabled={state === 'sending'}>
+        <Button size="sm" variant="ghost" onClick={resend} disabled={state === 'sending'}>
           {state === 'sending' ? t('verify.sending') : t('verify.resend')}
         </Button>
       )}

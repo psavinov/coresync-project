@@ -100,7 +100,7 @@ const ValueCards = memo(function ValueCards({ values, byValue = {}, weekly = {} 
                     <Sparkline counts={counts} />
                   </span>
                   {status.cta && (
-                    <Link className="btn btn-outline-primary btn-sm"
+                    <Link className="btn btn-secondary btn-sm"
                       to={status.key === 'over' ? '/app/values' : `/app/values/${value._id}`}
                       aria-label={`${t(status.cta)}: ${value.title}`}>{t(status.cta)}</Link>
                   )}

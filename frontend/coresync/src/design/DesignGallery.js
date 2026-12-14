@@ -39,7 +39,7 @@ const TYPE = [['display', 'Display: spend your days on what matters'], ['h1', 'H
   ['h3', 'Heading 3'], ['h4', 'Heading 4'], ['h5', 'Heading 5'], ['lead', 'Lead paragraph for page purpose lines.'],
   ['body', 'Body text, 16 px, line height 1.5. Values, goals and actions.'], ['small', 'Small text for secondary details.'],
   ['caption', 'Caption 13 px'], ['overline', 'Overline label']];
-const BUTTONS = ['primary', 'secondary', 'outline-primary', 'outline-secondary', 'outline-danger', 'danger', 'success', 'link'];
+const BUTTONS = ['primary', 'secondary', 'ghost', 'ghost-danger', 'danger', 'success', 'link'];
 
 function useTokens(ref, names, theme) {
   const [values, setValues] = useState({});
@@ -117,7 +117,7 @@ function Buttons() {
       <div className={styles.row}>
         <Button size="sm">Small</Button><Button>Medium</Button><Button size="lg">Large</Button>
         <Button><Icon name="plus" className="me-2" />With icon</Button>
-        <Button variant="outline-secondary" aria-label="More actions"><Icon name="more" /></Button>
+        <Button variant="ghost" aria-label="More actions"><Icon name="more" /></Button>
         <Button disabled><Spinner animation="border" size="sm" className="me-2" aria-hidden="true" />Saving…</Button>
       </div>
     </>
@@ -214,7 +214,7 @@ function Overlays() {
       <div className="modal-content" role="dialog" aria-label="Dialog example">
         <div className="modal-header"><h3 className="modal-title h5">Dialog title</h3><button type="button" className="btn-close" aria-label="Close" /></div>
         <div className="modal-body">Dialog body with one column of fields.</div>
-        <div className="modal-footer"><Button variant="outline-secondary">Cancel</Button><Button>Save</Button></div>
+        <div className="modal-footer"><Button variant="ghost">Cancel</Button><Button>Save</Button></div>
       </div>
       <ul className={`dropdown-menu show ${styles.staticMenu}`} aria-label="Menu example">
         <li><button type="button" className="dropdown-item">Open</button></li>
@@ -255,7 +255,7 @@ export default function DesignGallery() {
         <p className="text-muted">Every token and component state of the CoreSync design system (DS-09).</p>
         <div className={styles.row} role="group" aria-label="Theme">
           {[[null, 'App theme'], ['light', 'Daylight'], ['dark', 'Night']].map(([value, label]) => (
-            <Button key={label} size="sm" variant={theme === value ? 'primary' : 'outline-secondary'} aria-pressed={theme === value} onClick={() => setTheme(value)}>{label}</Button>
+            <Button key={label} size="sm" variant={theme === value ? 'primary' : 'ghost'} aria-pressed={theme === value} onClick={() => setTheme(value)}>{label}</Button>
           ))}
         </div>
       </header>

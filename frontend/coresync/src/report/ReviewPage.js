@@ -103,7 +103,7 @@ const ReviewPage = memo(function ReviewPage({ goals = [], values = [], updateGoa
           )}
           <div className="d-flex flex-wrap gap-2 mt-2">
             <Link className="btn btn-primary btn-sm" to="/app/report">{t('review.open_report')}</Link>
-            <button type="button" className="btn btn-link btn-sm" onClick={restart}>{t('review.again')}</button>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={restart}>{t('review.again')}</button>
           </div>
           <MicroSurvey context="weekly_review" />
         </section>
@@ -139,11 +139,11 @@ const ReviewPage = memo(function ReviewPage({ goals = [], values = [], updateGoa
                   <Link to={`/app/goals/${goal._id}`}>{goal.title}</Link>: {t('review.overdue.since', { date: formatDisplayDate(goal.deadline) })}
                 </span>
                 <span className={`${styles.stepButtons} cs-gap`}>
-                  <button type="button" className="btn btn-primary btn-sm" onClick={() => achieve(goal)}
+                  <button type="button" className="btn btn-secondary btn-sm" onClick={() => achieve(goal)}
                     aria-label={`${t('checklist.achieve')}: ${goal.title}`}>{t('checklist.achieve')}</button>
-                  <Link className="btn btn-outline-secondary btn-sm" to={`/app/goals/${goal._id}?edit=deadline`}
+                  <Link className="btn btn-ghost btn-sm" to={`/app/goals/${goal._id}?edit=deadline`}
                     aria-label={`${t('cta.update_deadline')}: ${goal.title}`}>{t('cta.update_deadline')}</Link>
-                  <button type="button" className="btn btn-link btn-sm" onClick={() => update({ kept: [...state.kept, goal._id] })}
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => update({ kept: [...state.kept, goal._id] })}
                     aria-label={`${t('review.overdue.keep')}: ${goal.title}`}>{t('review.overdue.keep')}</button>
                 </span>
               </li>
@@ -160,13 +160,13 @@ const ReviewPage = memo(function ReviewPage({ goals = [], values = [], updateGoa
                   <span className={`${styles.stepButtons} cs-gap`}>
                     <button type="button" className="btn btn-success btn-sm" onClick={() => checkIn([item], 'done')}
                       aria-label={t('review.missed.done_named', { summary: item.summary, date: formatDisplayDate(item.date) })}>{t('review.missed.done')}</button>
-                    <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => checkIn([item], 'skipped')}
+                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => checkIn([item], 'skipped')}
                       aria-label={t('review.missed.skip_named', { summary: item.summary, date: formatDisplayDate(item.date) })}>{t('review.missed.skip')}</button>
                   </span>
                 </li>
               ))}
             </ul>
-            <button type="button" className="btn btn-outline-secondary btn-sm mt-2" onClick={() => checkIn(missed, 'skipped')}>
+            <button type="button" className="btn btn-ghost btn-sm mt-2" onClick={() => checkIn(missed, 'skipped')}>
               {t('review.missed.skip_all', { count: missed.length })}
             </button>
           </>
@@ -191,7 +191,7 @@ const ReviewPage = memo(function ReviewPage({ goals = [], values = [], updateGoa
         ) : <p>{t('review.focus.none')}</p>)}
 
         <div className="d-flex flex-wrap gap-2 mt-3">
-          {state.step > 0 && <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => go(state.step - 1)}>{t('review.back')}</button>}
+          {state.step > 0 && <button type="button" className="btn btn-ghost btn-sm" onClick={() => go(state.step - 1)}>{t('review.back')}</button>}
           {state.step < STEPS.length - 1 ? (
             <button type="button" className="btn btn-primary btn-sm" onClick={() => go(state.step + 1)}>{t('review.next')}</button>
           ) : (

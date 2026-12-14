@@ -259,7 +259,7 @@ export default function Chat({ conversationId }) {
     return (
       <div role="alert">
         <p>{t('community.chat.error')}</p>
-        <Button variant="outline-primary" onClick={load}>{t('community.discover.retry')}</Button>
+        <Button variant="secondary" onClick={load}>{t('community.discover.retry')}</Button>
       </div>
     );
   }
@@ -286,7 +286,7 @@ export default function Chat({ conversationId }) {
         <span id="chat-history-label" className="visually-hidden">{t('community.chat.history', { name })}</span>
         {olderCursor ? (
           <div className="text-center my-2">
-            <Button size="sm" variant="outline-secondary" onClick={loadOlder} disabled={loadingOlder}>
+            <Button size="sm" variant="ghost" onClick={loadOlder} disabled={loadingOlder}>
               {t('community.chat.older')}
             </Button>
           </div>

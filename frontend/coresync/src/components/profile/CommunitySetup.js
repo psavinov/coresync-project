@@ -133,8 +133,8 @@ export default function CommunitySetup({ initial = {}, onDone, onCancel }) {
 
       {error && <div className="text-danger small mb-2" role="alert">{error}</div>}
       <div className="d-flex flex-wrap gap-2 mt-3">
-        <Button variant="link" className="me-auto px-0" onClick={onCancel} disabled={busy}>{t('community_setup.cancel')}</Button>
-        {step > 0 && <Button variant="outline-secondary" onClick={() => setStep(step - 1)} disabled={busy}>{t('community_setup.back')}</Button>}
+        <Button variant="ghost" className="me-auto" onClick={onCancel} disabled={busy}>{t('community_setup.cancel')}</Button>
+        {step > 0 && <Button variant="ghost" onClick={() => setStep(step - 1)} disabled={busy}>{t('community_setup.back')}</Button>}
         {step < STEPS.length - 1
           ? <Button onClick={() => setStep(step + 1)} disabled={!canNext}>{t('community_setup.next')}</Button>
           : <Button onClick={join} disabled={busy}>{t('community_setup.join')}</Button>}

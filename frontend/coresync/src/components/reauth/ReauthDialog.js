@@ -76,7 +76,7 @@ export default function ReauthDialog({ onDone, onCancel }) {
             )}
           </Modal.Body>
           <Modal.Footer>
-            <Button variant="secondary" onClick={cancel} disabled={busy}>{t('common:action.cancel')}</Button>
+            <Button variant="ghost" onClick={cancel} disabled={busy}>{t('common:action.cancel')}</Button>
             {usesPassword && (
               <Button type="submit" disabled={busy || !password || (needsCode && !code.trim())}>
                 {busy ? t('reauth.checking') : t('reauth.confirm')}
