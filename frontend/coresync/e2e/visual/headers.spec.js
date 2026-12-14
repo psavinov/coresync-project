@@ -4,6 +4,7 @@
 import { test, expect } from '@playwright/test';
 import { settled, signedInAs } from './screens.js';
 
+// eslint-disable-next-line no-empty-pattern -- Playwright needs the fixtures argument destructured
 test.beforeEach(({}, testInfo) => {
   test.skip(testInfo.project.metadata.lang !== 'en' || testInfo.project.metadata.theme !== 'light',
     'alignment is the same in every language and theme');
