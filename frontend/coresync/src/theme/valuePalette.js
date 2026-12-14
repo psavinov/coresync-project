@@ -2,13 +2,14 @@ import { contrastRatio } from '../styles/contrast';
 import { normalizeHex } from '../util/colorUtil';
 
 /**
- * Value colours in both themes (I-09.17, plans/09 §9.7.3).
+ * Value colours in both themes (I-09.17, plans/09 §9.7.3; DS-06: accents >= 3:1 on surface, page and surface-2).
+ * The 12 stored swatch colours are unchanged on purpose, so existing values keep their colour.
  *
  * The user picks one colour, stored once. Stripes, dots, borders, icons and chart series use its per-theme
  * *accent*, which reaches >= 3:1 against the theme surface. Fills with text on them keep the stored colour
  * and pick the text colour with the higher contrast (colorUtil.getContrastColor).
  */
-export const THEME_SURFACES = { light: '#FFFFFF', dark: '#1E293B' };   // --cs-surface per theme
+export const THEME_SURFACES = { light: '#FFFFFF', dark: '#141C2B' };   // --cs-surface per theme
 export const MIN_ACCENT_CONTRAST = 3;
 
 /** Palette colour → accent per theme (§9.7.3). Keys are upper-case hex. */
@@ -17,8 +18,8 @@ export const PALETTE_ACCENTS = {
   '#F2A900': { light: '#B7791F', dark: '#F2A900' },   // Amber
   '#FFD166': { light: '#A07A00', dark: '#FFD166' },   // Sun
   '#8BC34A': { light: '#5A8F29', dark: '#8BC34A' },   // Lime
-  '#1F9D6B': { light: '#1F9D6B', dark: '#34C38F' },   // Emerald
-  '#0E9AA7': { light: '#0E9AA7', dark: '#22C3D0' },   // Teal
+  '#1F9D6B': { light: '#1A8C5F', dark: '#34C38F' },   // Emerald
+  '#0E9AA7': { light: '#0B8A96', dark: '#22C3D0' },   // Teal
   '#38A3FF': { light: '#1F7FD6', dark: '#38A3FF' },   // Sky
   '#1565C0': { light: '#1565C0', dark: '#5AA9FF' },   // Azure
   '#4F46E5': { light: '#4F46E5', dark: '#8B85FF' },   // Indigo
@@ -65,7 +66,7 @@ export function oklchToHex({ l: L, c, h }) {
 export function accentFor(color, theme = 'light') {
   const hex = normalizeHex(color)?.toUpperCase();
   const mode = theme === 'dark' ? 'dark' : 'light';
-  if (!hex) return mode === 'dark' ? '#94A3B8' : '#64748B';
+  if (!hex) return mode === 'dark' ? '#9AA5B6' : '#6B7587';   // --cs-text-muted / --cs-border-strong tones
   if (PALETTE_ACCENTS[hex]) return PALETTE_ACCENTS[hex][mode];
   const surface = THEME_SURFACES[mode];
   if (contrastRatio(hex, surface) >= MIN_ACCENT_CONTRAST) return hex;

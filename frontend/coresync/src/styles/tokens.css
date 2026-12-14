@@ -74,15 +74,16 @@
   --cs-overlay: rgba(11, 17, 28, 0.7);         /* photo / modal scrims; white text >= 4.5:1 even over a white photo (I-04.20) */
   --cs-overlay-strong: rgba(11, 17, 28, 0.9);
 
-  /* Chart series (plans/02 charts): colour-blind-friendly order, each >= 3:1 on the surface */
+  /* Chart series (DS-06): Core, vermillion, Sync, magenta, olive, ink, indigo, rose; each >= 3:1 on every
+     surface and no two series closer than ΔE(OKLab) 0.028 under deuteranopia/protanopia/tritanopia simulation */
   --cs-chart-1: #1A5FD0;
   --cs-chart-2: #C2410C;
-  --cs-chart-3: #047857;
+  --cs-chart-3: #0B7A6E;
   --cs-chart-4: #A21CAF;
-  --cs-chart-5: #B45309;
-  --cs-chart-6: #0E7490;
+  --cs-chart-5: #7A6400;
+  --cs-chart-6: #4B5565;
   --cs-chart-7: #4338CA;
-  --cs-chart-8: #BE123C;
+  --cs-chart-8: #B4235A;
 
   /* Focus: 2px surface gap + 2px Core 500 ring (3.7:1 on white), visible on light and coloured cards */
   --cs-focus: #3B82F0;
@@ -230,15 +231,15 @@
 
     --cs-focus-ring: 0 0 0 2px #0B111C, 0 0 0 4px #6EA8FF;
 
-    /* Chart series: same hues, lighter (DS-06 retunes) */
+    /* Chart series: same order, lighter (DS-06) */
     --cs-chart-1: #6EA8FF;
     --cs-chart-2: #FB923C;
-    --cs-chart-3: #34D399;
+    --cs-chart-3: #3FD0BC;
     --cs-chart-4: #E879F9;
-    --cs-chart-5: #FBBF24;
-    --cs-chart-6: #22D3EE;
+    --cs-chart-5: #D9C24A;
+    --cs-chart-6: #9AA5B6;
     --cs-chart-7: #A5B4FC;
-    --cs-chart-8: #FB7185;
+    --cs-chart-8: #F06292;
 
     /* Elevation comes from the surface tone; shadows only separate floating layers. */
     --cs-shadow-sm: none;

@@ -22,7 +22,7 @@ describe('generated avatar (I-05.13)', () => {
     const { container, rerender } = render(<Avatar seed="u1" color="#1F9D6B" label="Ann" />);
     const first = container.innerHTML;
     expect(screen.getByRole('img', { name: 'Ann' })).toBeInTheDocument();
-    expect(container.querySelector('rect').getAttribute('fill')).toBe('#1F9D6B');
+    expect(container.querySelector('rect').getAttribute('fill')).toBe('#1A8C5F');
     rerender(<Avatar seed="u1" color="#1F9D6B" label="Ann" />);
     expect(container.innerHTML).toBe(first);
     rerender(<Avatar seed="u1" color="#1F9D6B" label="Ann" imageUrl="https://img.test/a.webp" />);

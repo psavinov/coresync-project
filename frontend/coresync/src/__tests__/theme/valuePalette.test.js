@@ -36,6 +36,17 @@ describe('value accents per theme (I-09.17)', () => {
     }
   });
 
+  test('palette accents reach 3:1 on every surface of their theme: page, surface and surface-2 (DS-06)', () => {
+    const SURFACES = { light: ['#FFFFFF', '#F6F7F9', '#EDF0F4'], dark: ['#141C2B', '#1C2638', '#0B111C'] };
+    for (const accents of Object.values(PALETTE_ACCENTS)) {
+      for (const theme of ['light', 'dark']) {
+        for (const bg of SURFACES[theme]) {
+          expect(contrastRatio(accents[theme], bg)).toBeGreaterThanOrEqual(MIN_ACCENT_CONTRAST);
+        }
+      }
+    }
+  });
+
   test('property: 500 random colours reach >= 3:1 in both themes and keep a similar hue', () => {
     const random = mulberry32(42);
     for (let i = 0; i < 500; i += 1) {
@@ -57,8 +68,8 @@ describe('value accents per theme (I-09.17)', () => {
     expect(accentFor('#000080', 'light')).toBe('#000080');
     expect(contrastRatio(accentFor('#FFFFFF', 'light'), THEME_SURFACES.light)).toBeGreaterThanOrEqual(3);
     expect(contrastRatio(accentFor('#000000', 'dark'), THEME_SURFACES.dark)).toBeGreaterThanOrEqual(3);
-    expect(accentFor('not-a-colour', 'dark')).toBe('#94A3B8');
-    expect(accentFor(undefined)).toBe('#64748B');
+    expect(accentFor('not-a-colour', 'dark')).toBe('#9AA5B6');
+    expect(accentFor(undefined)).toBe('#6B7587');
   });
 
   test('valueColorVars exposes accent and stored fill as CSS variables', () => {
