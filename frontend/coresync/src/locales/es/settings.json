@@ -67,7 +67,9 @@
     "save_failed": "No se pudo guardar. Inténtalo de nuevo.",
     "ai_opt_in": "Recibir sugerencias de IA",
     "ai_opt_in_help": "Desactivado por defecto. Activado: CoreSync redacta ideas de metas, explicaciones del informe y un resumen semanal a partir de tus valores, metas, acciones y registros. Nunca usa tu nombre, correo, fecha de nacimiento ni ubicación, y funciona en nuestros propios servidores: nada se envía a una empresa de IA externa. Cada borrador lleva la etiqueta «Sugerencia de IA» y nada cambia hasta que lo aceptes. Al desactivarlo también se borran los borradores guardados.",
-    "ai_paused": "Las sugerencias de IA están en pausa para todos ahora mismo. Tu elección se mantiene."
+    "ai_paused": "Las sugerencias de IA están en pausa para todos ahora mismo. Tu elección se mantiene.",
+    "ai_per_day_one": "Hasta {{count}} borrador de IA al día con tu plan.",
+    "ai_per_day_other": "Hasta {{count}} borradores de IA al día con tu plan."
   },
   "security": {
     "password": "Contraseña",

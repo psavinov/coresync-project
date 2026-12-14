@@ -67,7 +67,9 @@
     "save_failed": "Could not save. Please try again.",
     "ai_opt_in": "Get AI suggestions",
     "ai_opt_in_help": "Off by default. On: CoreSync drafts goal ideas, report explanations and a weekly recap from your values, goals, actions and check-ins. It never uses your name, email, birthday or location, and it runs on our own servers: nothing goes to an outside AI company. Every draft is labelled “AI suggestion” and nothing changes until you accept it. Turning this off also deletes saved drafts.",
-    "ai_paused": "AI suggestions are paused for everyone right now. Your choice is kept."
+    "ai_paused": "AI suggestions are paused for everyone right now. Your choice is kept.",
+    "ai_per_day_one": "Up to {{count}} AI draft per day on your plan.",
+    "ai_per_day_other": "Up to {{count}} AI drafts per day on your plan."
   },
   "security": {
     "password": "Password",

@@ -49,6 +49,22 @@ describe('AI opt-in (I-16.05)', () => {
     expect(screen.getByText(/paused for everyone/)).toBeInTheDocument();
   });
 
+  test('[B-073] paid plans see their daily allowance; Free shows only the upgrade note', () => {
+    const as = (n) => useAuth.mockReturnValue({ profile: PROFILE, setProfile: vi.fn(),
+      entitlements: { features: { 'ai.requests_per_day': n }, flags: {}, upgrades: {} } });
+    as(3);
+    const { unmount } = render(<AiSettings />);
+    expect(screen.getByText('Up to 3 AI drafts per day on your plan.')).toBeInTheDocument();
+    unmount();
+    as(1);
+    const second = render(<AiSettings />);
+    expect(screen.getByText('Up to 1 AI draft per day on your plan.')).toBeInTheDocument();
+    second.unmount();
+    as(0);
+    render(<AiSettings />);
+    expect(screen.queryByText(/per day on your plan\.$/)).toBeNull();
+  });
+
   test('renders nothing when logged out', () => {
     useAuth.mockReturnValue({ profile: null, setProfile: vi.fn() });
     const { container } = render(<AiSettings />);

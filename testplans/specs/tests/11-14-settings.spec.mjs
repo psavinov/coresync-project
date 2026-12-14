@@ -249,7 +249,7 @@ test('SOC-026 · AI opt-in (Advanced)', async ({ page }) => {
   await settings(page, 'social', { plan: 'advanced', data: true });
   await panel(page).getByLabel('Get AI suggestions').click();
   await expect(page.getByText('Saved.').first()).toBeVisible();
-  await expect(panel(page)).toContainText(/3/);
+  await expect(panel(page).getByText('Up to 3 AI drafts per day on your plan.')).toBeVisible();   // B-073
 });
 
 test('SOC-028/029 · Cookie settings on top of Settings; legal links', async ({ page }) => {

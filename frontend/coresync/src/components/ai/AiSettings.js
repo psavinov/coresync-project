@@ -37,6 +37,10 @@ export default function AiSettings() {
         {t('privacy.ai_opt_in_help')}
       </Form.Text>
       {perDay === 0 && <UpgradePrompt feature="ai.requests_per_day" limit={0} className="mt-2" />}
+      {/* B-073: paid plans see their daily allowance too */}
+      {Number.isFinite(perDay) && perDay > 0 && (
+        <p className="small text-body-secondary mt-2 mb-0">{t('privacy.ai_per_day', { count: perDay })}</p>
+      )}
       {paused && <p className="small text-body-secondary mt-2 mb-0">{t('privacy.ai_paused')}</p>}
       {state.error && <Alert variant="danger" className="mt-2 mb-0">{state.error}</Alert>}
       {state.saved && <div role="status" className="mt-2 small text-success">{t('privacy.saved')}</div>}
