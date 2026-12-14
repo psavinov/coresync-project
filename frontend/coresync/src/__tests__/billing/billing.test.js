@@ -7,7 +7,6 @@ import SubscriptionSettings, { renewalKey } from '../../billing/SubscriptionSett
 import CheckoutSuccess, { POLL_LIMIT_MS } from '../../billing/CheckoutSuccess';
 import { redirect } from '../../billing/CheckoutDialog';
 import { formatMoney, preferredCurrency, priceOf } from '../../billing/money';
-import UpgradeButton from '../../billing/UpgradeButton';
 import { useUpgrade } from '../../billing/useUpgrade';
 import { PROFILE } from '../../test-utils';
 import { axeViolations } from '../../test-utils/axe';
@@ -203,19 +202,16 @@ describe('ways to upgrade (plan 10)', () => {
     return <span data-testid="probe">{upgrade ? `${upgrade.free}:${upgrade.to}:${upgrade.planName}` : 'none'}</span>;
   }
 
-  test('free users get an Upgrade button to the plans page; paying users and visitors do not', () => {
-    const { unmount } = renderAt(<><UpgradeButton className="btn" /><Probe /></>, '/app');
-    expect(screen.getByRole('link', { name: 'Upgrade' })).toHaveAttribute('href', '/pricing');
+  test('free users are pointed to the plans page, paying users to their subscription, visitors nowhere', () => {
+    const { unmount } = renderAt(<Probe />, '/app');
     expect(screen.getByTestId('probe')).toHaveTextContent('true:/pricing:Free');
     unmount();
     signedIn({ plan: 'premium', plan_name: 'Premium', roles: ['premium'] });
-    const second = renderAt(<><UpgradeButton /><Probe /></>, '/app');
-    expect(screen.queryByTestId('header-upgrade')).toBeNull();
+    const second = renderAt(<Probe />, '/app');
     expect(screen.getByTestId('probe')).toHaveTextContent('false:/settings/subscription:Premium');
     second.unmount();
     useAuth.mockReturnValue({ profile: null, entitlements: null });
-    render(<><UpgradeButton /><Probe /></>);
-    expect(screen.queryByTestId('header-upgrade')).toBeNull();
+    render(<Probe />);
     expect(screen.getByTestId('probe')).toHaveTextContent('none');
   });
 });
