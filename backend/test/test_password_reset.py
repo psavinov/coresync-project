@@ -61,3 +61,16 @@ def test_new_forgot_request_invalidates_previous_link(client, db, user, outbox):
     first, second = link_token(outbox[0]), link_token(outbox[1])
     assert client.post("/auth/reset", json={"token": first, "password": "brand-New-passphrase-7"}).status_code == 400
     assert client.post("/auth/reset", json={"token": second, "password": "brand-New-passphrase-7"}).status_code == 200
+
+
+def test_check_reset_link_is_read_only_and_says_when_a_link_is_used_or_broken(client, db, user, outbox):
+    """B-063: the dialog asks before showing the form."""
+    client.post("/auth/forgot", json={"email": "user@example.com"})
+    token = link_token(outbox[0])
+    for _ in range(2):                                                       # checking doesn't consume it
+        resp = client.post("/auth/reset/check", json={"token": token})
+        assert resp.status_code == 200 and body(resp) == {"valid": True}
+    assert client.post("/auth/reset", json={"token": token, "password": "brand-New-passphrase-7"}).status_code == 200
+    for payload in ({"token": token}, {"token": "x" * 40}, {"token": 12}, {}):
+        resp = client.post("/auth/reset/check", json=payload)
+        assert resp.status_code == 400 and body(resp)["code"] == "INVALID_LINK"

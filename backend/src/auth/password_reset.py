@@ -64,6 +64,18 @@ def forgot_password():
     return SENT
 
 
+@bp.route("/auth/reset/check", methods=["POST"])
+@rate_limit(20, 600, "reset_check")
+@returns_json
+def check_reset_link():
+    """B-063: is this reset link still usable? Read-only (the token isn't consumed); the dialog asks before showing
+    the form, so a used or broken link says so at once. The token travels in the body, never in a URL."""
+    doc = peek_token(json_body().get("token"), "reset_password")
+    if doc is None or get_db().users.count_documents({"_id": doc["user_id"]}, limit=1) == 0:
+        return error(400, INVALID_LINK, code="INVALID_LINK")
+    return json.dumps({"valid": True})
+
+
 @bp.route("/auth/reset", methods=["POST"])
 @rate_limit(10, 600, "reset_password")
 @returns_json

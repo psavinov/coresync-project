@@ -5076,6 +5076,126 @@
     }
    }
   },
+  "/api/v1/auth/reset/check": {
+   "post": {
+    "operationId": "password_reset_check_reset_link_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "properties": {
+         "token": {}
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "BAD_REQUEST",
+              "INVALID_LINK"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Bad Request: `BAD_REQUEST`, `INVALID_LINK`"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "RATE_LIMITED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Too Many Requests: `RATE_LIMITED`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "summary": "B-063: is this reset link still usable? Read-only (the token isn't consumed); the dialog asks before showing the form, so a used or broken link says so at once. The token travels in the body, never in",
+    "tags": [
+     "password_reset"
+    ],
+    "x-error-codes": {
+     "400": [
+      "BAD_REQUEST",
+      "INVALID_LINK"
+     ],
+     "429": [
+      "RATE_LIMITED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
   "/api/v1/auth/token": {
    "post": {
     "description": "Body: `client` (ios | android) and `grant_type` (password with HTTP Basic, mfa, google, refresh_token). Answers the session plus `refresh_token` / `refresh_expires_at`. A reused refresh token revokes the session. See docs/api/mobile-auth.md.",

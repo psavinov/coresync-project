@@ -5,7 +5,7 @@ import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import DialogShell, { useStepFocus } from './common/DialogShell';
 import PasswordStrengthMeter from './common/PasswordStrengthMeter';
-import { forgotPasswordAPICall, resetPasswordAPICall } from '../util/api/user.api';
+import { checkResetLinkAPICall, forgotPasswordAPICall, resetPasswordAPICall } from '../util/api/user.api';
 
 export const RESET_PATH = '/reset-password';
 export const FORGOT_PATH = '/forgot-password';
@@ -54,13 +54,25 @@ export function ForgotPasswordForm({ onBack }) {
   );
 }
 
-function ResetPasswordForm({ resetToken, onDone }) {
+function ResetPasswordForm({ resetToken, onDone, onRequestNew }) {
   const { t } = useTranslation('auth');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
-  const [state, setState] = useState('idle');
+  const [state, setState] = useState('checking');   // checking | invalid | idle | saving | error | done
   const [message, setMessage] = useState('');
-  const stepRef = useStepFocus(state === 'saving' ? null : state);   // B-033: password field after an error, OK when done
+  const stepRef = useStepFocus(['saving', 'checking'].includes(state) ? null : state);   // B-033: field after an error, OK when done
+
+  // B-063: a used, expired or broken link says so at once instead of after typing a new password twice.
+  useEffect(() => {
+    checkResetLinkAPICall(resetToken, () => setState('idle'), (error) => {
+      if (error?.code === 'INVALID_LINK' || error?.status === 400) {
+        setState('invalid');
+        setMessage(error?.message || t('reset.invalid'));
+      } else {
+        setState('idle');   // can't tell (offline, 5xx): show the form; saving answers for the link anyway
+      }
+    });
+  }, [resetToken, t]);
 
   const submit = (event) => {
     event?.preventDefault();
@@ -72,6 +84,17 @@ function ResetPasswordForm({ resetToken, onDone }) {
       (error) => { setState('error'); setMessage(error?.message || t('reset.failed')); });
   };
 
+  if (state === 'checking') return <p role="status" className="text-muted">{t('reset.checking')}</p>;
+  if (state === 'invalid') {
+    return (
+      <div ref={stepRef}>
+        <Alert variant="danger" role="alert">{message}</Alert>
+        <div className="d-flex justify-content-end">
+          <Button variant="primary" onClick={onRequestNew} data-autofocus>{t('reset.request_new')}</Button>
+        </div>
+      </div>
+    );
+  }
   if (state === 'done') {
     return (
       <div className="text-center" ref={stepRef}>
@@ -129,7 +152,9 @@ export function PasswordResetLanding() {
           <Modal.Title as="h2" id="reset-title" className="h4">{title}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          {mode.kind === 'reset' ? <ResetPasswordForm resetToken={mode.token} onDone={close} /> : <ForgotPasswordForm />}
+          {mode.kind === 'reset'
+            ? <ResetPasswordForm resetToken={mode.token} onDone={close} onRequestNew={() => setMode({ kind: 'forgot' })} />
+            : <ForgotPasswordForm />}
         </Modal.Body>
       </Modal.Dialog>
     </DialogShell>

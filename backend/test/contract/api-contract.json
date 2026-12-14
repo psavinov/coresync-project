@@ -2179,6 +2179,7 @@
    "headers": "h1",
    "shapes": [
     "{\"items\": {\"[]\": []}, \"labels\": {\"values\": {}}, \"next_cursor\": \"null\"}",
+    "{\"items\": {\"[]\": [{\"alias\": \"str\", \"bio\": \"null\", \"card_id\": \"str\", \"focus_areas\": {\"[]\": []}, \"goals_achieved\": \"number\", \"intents\": {\"[]\": []}, \"languages\": {\"[]\": [\"str\"]}, \"life_stage\": \"null\", \"member_since\": \"str\", \"streak_days\": \"number\", \"top_values\": {\"[]\": [\"str\"]}, \"why\": {\"badge\": \"str\", \"parts\": {\"[]\": [{\"keys\": {\"[]\": [\"str\"]}, \"kind\": \"str\"}]}}}]}, \"labels\": {\"values\": {}}, \"next_cursor\": \"null\"}",
     "{\"items\": {\"[]\": [{\"alias\": \"str\", \"bio\": \"str\", \"card_id\": \"str\", \"focus_areas\": {\"[]\": []}, \"goals_achieved\": \"number\", \"intents\": {\"[]\": [\"str\"]}, \"languages\": {\"[]\": [\"str\"]}, \"life_stage\": \"null\", \"member_since\": \"str\", \"streak_days\": \"number\", \"top_values\": {\"[]\": [\"str\"]}, \"why\": {\"badge\": \"str\", \"parts\": {\"[]\": [{\"keys\": {\"[]\": [\"str\"]}, \"kind\": \"str\"}]}}}, {\"alias\": \"str\", \"bio\": \"str\", \"card_id\": \"str\", \"focus_areas\": {\"[]\": []}, \"goals_achieved\": \"number\", \"intents\": {\"[]\": [\"str\"]}, \"languages\": {\"[]\": [\"str\"]}, \"life_stage\": \"null\", \"member_since\": \"str\", \"streak_days\": \"number\", \"why\": {\"badge\": \"str\", \"parts\": {\"[]\": [{\"keys\": {\"[]\": [\"str\"]}, \"kind\": \"str\"}]}}}]}, \"labels\": {\"values\": {\"family\": \"str\", \"growth\": \"str\", \"health\": \"str\"}}, \"next_cursor\": \"null\"}",
     "{\"items\": {\"[]\": [{\"alias\": \"str\", \"bio\": \"str\", \"card_id\": \"str\", \"focus_areas\": {\"[]\": []}, \"goals_achieved\": \"number\", \"intents\": {\"[]\": [\"str\"]}, \"languages\": {\"[]\": [\"str\"]}, \"life_stage\": \"null\", \"member_since\": \"str\", \"streak_days\": \"number\", \"top_values\": {\"[]\": [\"str\"]}, \"why\": {\"badge\": \"str\", \"parts\": {\"[]\": [{\"keys\": {\"[]\": [\"str\"]}, \"kind\": \"str\"}]}}}, {\"alias\": \"str\", \"bio\": \"str\", \"card_id\": \"str\", \"focus_areas\": {\"[]\": []}, \"goals_achieved\": \"number\", \"intents\": {\"[]\": [\"str\"]}, \"languages\": {\"[]\": [\"str\"]}, \"life_stage\": \"null\", \"member_since\": \"str\", \"streak_days\": \"number\", \"why\": {\"badge\": \"str\", \"parts\": {\"[]\": [{\"keys\": {\"[]\": [\"str\"]}, \"kind\": \"str\"}]}}}]}, \"labels\": {\"values\": {}}, \"next_cursor\": \"str\"}",
     "{\"items\": {\"[]\": [{\"alias\": \"str\", \"bio\": \"str\", \"card_id\": \"str\", \"focus_areas\": {\"[]\": []}, \"goals_achieved\": \"number\", \"intents\": {\"[]\": [\"str\"]}, \"languages\": {\"[]\": [\"str\"]}, \"life_stage\": \"null\", \"member_since\": \"str\", \"streak_days\": \"number\", \"why\": {\"badge\": \"str\", \"parts\": {\"[]\": [{\"keys\": {\"[]\": [\"str\"]}, \"kind\": \"str\"}]}}}]}, \"labels\": {\"values\": {}}, \"next_cursor\": \"null\"}"
@@ -3311,6 +3312,14 @@
   }
  },
  "OPTIONS /auth/refresh": {
+  "200": {
+   "headers": "h24",
+   "shapes": [
+    "\"<text/html>\""
+   ]
+  }
+ },
+ "OPTIONS /social/badge": {
   "200": {
    "headers": "h24",
    "shapes": [
@@ -4487,6 +4496,7 @@
   "200": {
    "headers": "h1",
    "shapes": [
+    "{\"assignment\": {\"active\": \"bool\", \"expires_at\": \"null\", \"granted_at\": \"str\", \"granted_by\": \"str\", \"id\": \"str\", \"note\": \"str\", \"revoked_at\": \"null\", \"revoked_by\": \"null\", \"role\": \"str\", \"source\": \"str\"}, \"outcome\": \"str\"}",
     "{\"assignment\": {\"active\": \"bool\", \"expires_at\": \"str\", \"granted_at\": \"str\", \"granted_by\": \"str\", \"id\": \"str\", \"note\": \"str\", \"revoked_at\": \"null\", \"revoked_by\": \"null\", \"role\": \"str\", \"source\": \"str\"}, \"outcome\": \"str\"}"
    ]
   },
@@ -4911,6 +4921,23 @@
     "INVALID_LINK",
     "PASSWORD_BREACHED",
     "PASSWORD_REQUIRED"
+   ],
+   "headers": "h1",
+   "shapes": [
+    "{\"code\": \"str\", \"error\": \"str\", \"message\": \"str\", \"request_id\": \"str\"}"
+   ]
+  }
+ },
+ "POST /auth/reset/check": {
+  "200": {
+   "headers": "h1",
+   "shapes": [
+    "{\"valid\": \"bool\"}"
+   ]
+  },
+  "400": {
+   "codes": [
+    "INVALID_LINK"
    ],
    "headers": "h1",
    "shapes": [

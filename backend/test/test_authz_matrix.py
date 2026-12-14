@@ -31,6 +31,7 @@ PUBLIC = {
     "passkeys.login": "passkey login",
     "password_reset.forgot_password": "password recovery",
     "password_reset.reset_password": "password recovery (one-time token in body)",
+    "password_reset.check_reset_link": "password recovery: read-only check of the one-time token in body (B-063)",
     "verification.verify_email": "one-time token in body",
     "email_change.confirm_email_change": "one-time token in body",
     "email_change.cancel_email_change_by_link": "one-time token in body",

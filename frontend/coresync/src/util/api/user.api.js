@@ -81,6 +81,11 @@ export function forgotPasswordAPICall(email, successCallback, errorCallback) {
 }
 
 /** Sets a new password with the token from the emailed link. */
+/** B-063: whether a reset link is still usable, before the form is shown (read-only; token in the body). */
+export function checkResetLinkAPICall(resetToken, successCallback, errorCallback) {
+  return withCallbacks(apiCall('post', '/api/v1/auth/reset/check', { body: { token: resetToken } }), successCallback, errorCallback);
+}
+
 export function resetPasswordAPICall(resetToken, password, successCallback, errorCallback) {
   return withCallbacks(apiCall('post', '/api/v1/auth/reset', { body: { token: resetToken, password } }), successCallback, errorCallback);
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import DialogShell from '../../components/common/DialogShell';
 import userEvent from '@testing-library/user-event';
 import { ForgotPasswordForm, PasswordResetLanding } from '../../components/PasswordReset';
@@ -27,29 +27,52 @@ describe('PasswordResetLanding (I-05.06)', () => {
 
   test('resets the password with the link token', async () => {
     window.history.replaceState(null, '', '/reset-password?token=tok123');
-    fetch.mockReturnValue(jsonResponse({ reset: true }));
+    fetch.mockReturnValueOnce(jsonResponse({ valid: true })).mockReturnValue(jsonResponse({ reset: true }));
     render(<PasswordResetLanding />);
     expect(window.location.pathname).toBe('/');
-    userEvent.type(screen.getByLabelText('New password'), 'brand-New-passphrase-7');
+    userEvent.type(await screen.findByLabelText('New password'), 'brand-New-passphrase-7');
     userEvent.type(screen.getByLabelText('Confirm new password'), 'brand-New-passphrase-7');
     userEvent.click(screen.getByRole('button', { name: 'Save new password' }));
     expect(await screen.findByText(/Your password was changed/)).toBeInTheDocument();
-    expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ token: 'tok123', password: 'brand-New-passphrase-7' });
+    expect(fetch.mock.calls[0][0]).toBe('http://api.test/api/v1/auth/reset/check');
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ token: 'tok123' });
+    expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({ token: 'tok123', password: 'brand-New-passphrase-7' });
   });
 
   test('validates locally and shows server errors', async () => {
     window.history.replaceState(null, '', '/reset-password?token=t');
+    fetch.mockReturnValueOnce(jsonResponse({ valid: true }));
     render(<PasswordResetLanding />);
-    userEvent.type(screen.getByLabelText('New password'), 'brand-New-passphrase-7');
+    userEvent.type(await screen.findByLabelText('New password'), 'brand-New-passphrase-7');
     userEvent.type(screen.getByLabelText('Confirm new password'), 'different-passphrase-7');
     userEvent.click(screen.getByRole('button', { name: 'Save new password' }));
     expect(screen.getByText("The passwords don't match.")).toBeInTheDocument();
-    expect(fetch).not.toHaveBeenCalled();
+    expect(fetch).toHaveBeenCalledTimes(1);   // only the link check
     fetch.mockReturnValue(jsonResponse({ error: 'Bad Request', message: 'This link is invalid or has expired.' }, { ok: false, status: 400 }));
     userEvent.clear(screen.getByLabelText('Confirm new password'));
     userEvent.type(screen.getByLabelText('Confirm new password'), 'brand-New-passphrase-7');
     userEvent.click(screen.getByRole('button', { name: 'Save new password' }));
     expect(await screen.findByText('This link is invalid or has expired.')).toBeInTheDocument();
+  });
+
+  test('[B-063] a used or broken link says so on open and offers a new one', async () => {
+    window.history.replaceState(null, '', '/reset-password?token=used');
+    fetch.mockReturnValueOnce(jsonResponse({ error: 'Bad Request', code: 'INVALID_LINK', message: 'x' }, { ok: false, status: 400 }));
+    render(<PasswordResetLanding />);
+    expect(screen.getByRole('status')).toHaveTextContent('Checking your link…');
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(screen.queryByLabelText('New password')).toBeNull();
+    const again = screen.getByRole('button', { name: 'Request a new link' });
+    await waitFor(() => expect(again).toHaveFocus());
+    userEvent.click(again);
+    expect(screen.getByLabelText('Email')).toBeInTheDocument();          // the "forgot password" form
+  });
+
+  test('if the link check itself fails (offline), the form still shows', async () => {
+    window.history.replaceState(null, '', '/reset-password?token=t');
+    fetch.mockReturnValueOnce(jsonResponse({ error: 'Service Unavailable' }, { ok: false, status: 503 }));
+    render(<PasswordResetLanding />);
+    expect(await screen.findByLabelText('New password')).toBeInTheDocument();
   });
 
   test('forgot-password link opens the request form', () => {
@@ -81,9 +104,9 @@ describe('focus in the reset dialogs (B-033)', () => {
 
   test('reset link: new password on open and after an error, OK when done', async () => {
     window.history.replaceState(null, '', '/reset-password?token=t');
-    fetch.mockReturnValue(jsonResponse({ reset: true }));
+    fetch.mockReturnValueOnce(jsonResponse({ valid: true })).mockReturnValue(jsonResponse({ reset: true }));
     render(<PasswordResetLanding />);
-    expect(screen.getByLabelText('New password')).toHaveFocus();
+    await waitFor(() => expect(screen.getByLabelText('New password')).toHaveFocus());
     userEvent.type(screen.getByLabelText('New password'), 'short');
     userEvent.click(screen.getByRole('button', { name: 'Save new password' }));
     expect(screen.getByRole('alert')).toBeInTheDocument();
