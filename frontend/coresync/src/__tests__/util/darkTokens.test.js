@@ -34,10 +34,10 @@ describe('dark tokens: CoreSync Night (I-09.16)', () => {
     expect(missing).toEqual([]);
   });
 
-  test('dark values follow §9.7.2', () => {
+  test('dark values follow Night v2 (DS-05, Design-System.md §2.2)', () => {
     expect(dark).toMatchObject({
-      'cs-bg': '#0F172A', 'cs-surface': '#1E293B', 'cs-surface-2': '#273449', 'cs-text': '#E2E8F0',
-      'cs-text-muted': '#94A3B8', 'cs-primary': '#5AA9FF', 'cs-on-primary': '#0F172A', 'cs-border-strong': '#64748B',
+      'cs-bg': '#0B111C', 'cs-surface': '#141C2B', 'cs-surface-2': '#1C2638', 'cs-text': '#E6EAF0',
+      'cs-text-muted': '#9AA5B6', 'cs-primary': '#6EA8FF', 'cs-on-primary': '#0B111C', 'cs-border-strong': '#667185',
     });
     expect(light['cs-bg']).toBe('#F6F7F9');          // the light theme is untouched by the dark block
     expect(darkBlock).toMatch(/color-scheme:\s*dark/);

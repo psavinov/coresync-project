@@ -57,6 +57,10 @@ export const PAIRS = [
     { fg, bg: 'cs-bg', min: TEXT },
   ]),
   { fg: 'cs-warning-text', bg: 'cs-warning-bg', min: TEXT },
+  ...[['cs-info', 'cs-info-bg'], ['cs-success', 'cs-success-bg'], ['cs-danger', 'cs-danger-bg']]
+    .flatMap(([fg, bg]) => [{ fg, bg, min: TEXT }, { fg: 'cs-text', bg, min: TEXT }]),   // alerts (DS-05)
+  { fg: 'cs-text', bg: 'cs-warning-bg', min: TEXT },
+  { fg: 'cs-primary', bg: 'cs-bg', min: TEXT },
   { fg: 'cs-primary', bg: 'cs-primary-subtle', min: TEXT },
   { fg: 'cs-text', bg: 'cs-primary-subtle', min: TEXT },
   ...['cs-primary', 'cs-primary-hover', 'cs-navy', 'cs-success', 'cs-danger', 'cs-info']

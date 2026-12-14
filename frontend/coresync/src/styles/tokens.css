@@ -51,6 +51,10 @@
   --cs-warning-bg: #FFF4E0;
   --cs-danger: #C2302B;
   --cs-info: #2F5FB8;
+  /* Tinted backgrounds for alerts/banners (DS-05): status text and body text >= 4.5:1 on them */
+  --cs-info-bg: #EEF2F9;
+  --cs-success-bg: #ECF4F0;
+  --cs-danger-bg: #FAEEEE;
 
   /* Text */
   --cs-text: #18202E;
@@ -128,52 +132,57 @@
 }
 
 @media screen {
-  /* CoreSync Night: deep navy surfaces, softened text, lighter brand blue with dark text on it. */
+  /* CoreSync Night (I-09.16, v2 DS-05). */
   [data-bs-theme="dark"] {
+    /* CoreSync Night v2 (DS-05, Design-System.md §2.2): Ink 950 → 900 → 800 surfaces get lighter as they rise,
+       Core 400 primary with dark text, shadows nearly gone (elevation by surface tone). */
     color-scheme: dark;
 
     --cs-brand-azure: #38A3FF;
-    --cs-primary: #5AA9FF;            /* dark text on it (--cs-on-primary) 7.3:1 */
-    --cs-primary-hover: #8CC4FF;
-    --cs-primary-subtle: #172E4D;
-    --cs-navy: #93C5FD;               /* in dark mode a light brand blue for accents and borders */
-    --cs-on-primary: #0F172A;
+    --cs-primary: #6EA8FF;            /* Core 400; dark text on it 7.8:1, 7.1:1 on surface */
+    --cs-primary-hover: #9BC1FA;      /* Core 300 */
+    --cs-primary-subtle: #0D2D63;     /* Core 900; text 11.1:1, primary 5.5:1 on it */
+    --cs-navy: #9BC1FA;               /* a light Core for accents and borders */
+    --cs-on-primary: #0B111C;
 
-    --cs-dawn: #FFB15C;               /* DS-04 counterparts; DS-05 retunes Night */
+    --cs-dawn: #FFB15C;               /* Dawn 300 */
     --cs-dawn-text: #FFB15C;
-    --cs-sync: #3FD0BC;
+    --cs-sync: #3FD0BC;               /* Sync 400 */
     --cs-sync-text: #3FD0BC;
-    --cs-focus: #38A3FF;
-    --cs-accent: #FBBF24;
-    --cs-accent-text: #FBBF24;
-    --cs-on-accent: #0F172A;
+    --cs-focus: #6EA8FF;
+
+    --cs-accent: #FFB15C;
+    --cs-accent-text: #FFB15C;
+    --cs-on-accent: #0B111C;
 
     --cs-success: #4ADE80;
     --cs-warning-text: #FBBF24;
-    --cs-warning-bg: #3B2A06;
-    --cs-danger: #F87171;
-    --cs-info: #2DD4BF;
+    --cs-warning-bg: #30302A;         /* 12 % amber over surface: no more muddy brown (DS-01 §3) */
+    --cs-danger: #FF7B72;
+    --cs-info: #8AB4FF;
+    --cs-info-bg: #222E44;
+    --cs-success-bg: #1A3335;
+    --cs-danger-bg: #302734;
 
-    --cs-text: #E2E8F0;
-    --cs-text-muted: #94A3B8;
+    --cs-text: #E6EAF0;
+    --cs-text-muted: #9AA5B6;         /* Ink 400 */
     --cs-text-inverse: #FFFFFF;       /* still on photo overlays and the darkest bands */
     --cs-text-inverse-muted: #CBD5E1;
     --cs-link-inverse: #93C5FD;
 
-    --cs-bg: #0F172A;
-    --cs-surface: #1E293B;
-    --cs-surface-2: #273449;
-    --cs-surface-inverse: #020617;
-    --cs-border: #334155;
-    --cs-border-strong: #64748B;      /* 3.07:1 on surface, 3.75:1 on bg */
-    --cs-overlay: rgba(2, 6, 23, 0.7);
-    --cs-overlay-strong: rgba(2, 6, 23, 0.92);
+    --cs-bg: #0B111C;                 /* Ink 950 */
+    --cs-surface: #141C2B;            /* Ink 900 */
+    --cs-surface-2: #1C2638;          /* Ink 800: raised, hover, inputs */
+    --cs-surface-inverse: #060A12;
+    --cs-border: #263044;
+    --cs-border-strong: #667185;      /* 3.47:1 on surface, 3.84:1 on bg */
+    --cs-overlay: rgba(6, 10, 18, 0.7);
+    --cs-overlay-strong: rgba(6, 10, 18, 0.92);
 
-    --cs-focus-ring: 0 0 0 1px #0F172A, 0 0 0 4px #38A3FF;
+    --cs-focus-ring: 0 0 0 2px #0B111C, 0 0 0 4px #6EA8FF;
 
-  
-    /* Chart series: same hues, lighter */
-    --cs-chart-1: #5AA9FF;
+    /* Chart series: same hues, lighter (DS-06 retunes) */
+    --cs-chart-1: #6EA8FF;
     --cs-chart-2: #FB923C;
     --cs-chart-3: #34D399;
     --cs-chart-4: #E879F9;
@@ -182,35 +191,47 @@
     --cs-chart-7: #A5B4FC;
     --cs-chart-8: #FB7185;
 
-    /* Elevation comes mostly from the lighter surface; shadows are faint. */
-    --cs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --cs-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
-    --cs-shadow-lg: 0 0 30px rgba(0, 0, 0, 0.45);
+    /* Elevation comes from the surface tone; shadows only separate floating layers. */
+    --cs-shadow-sm: none;
+    --cs-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --cs-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
 
     /* Bootstrap colour mode: react-bootstrap components (dropdowns, modals, tooltips, alerts, forms) follow. */
     --bs-body-color: var(--cs-text);
-    --bs-body-color-rgb: 226, 232, 240;
+    --bs-body-color-rgb: 230, 234, 240;
     --bs-body-bg: var(--cs-bg);
-    --bs-body-bg-rgb: 15, 23, 42;
+    --bs-body-bg-rgb: 11, 17, 28;
     --bs-emphasis-color: #FFFFFF;
     --bs-secondary-color: var(--cs-text-muted);
     --bs-secondary-bg: var(--cs-surface);
     --bs-tertiary-bg: var(--cs-surface-2);
     --bs-border-color: var(--cs-border);
-    --bs-border-color-translucent: rgba(148, 163, 184, 0.2);
+    --bs-border-color-translucent: rgba(154, 165, 182, 0.18);
     --bs-primary: var(--cs-primary);
-    --bs-primary-rgb: 90, 169, 255;
+    --bs-primary-rgb: 110, 168, 255;
     --bs-primary-text-emphasis: var(--cs-primary-hover);
     --bs-primary-bg-subtle: var(--cs-primary-subtle);
     --bs-link-color: var(--cs-primary);
-    --bs-link-color-rgb: 90, 169, 255;
+    --bs-link-color-rgb: 110, 168, 255;
     --bs-link-hover-color: var(--cs-primary-hover);
-    --bs-link-hover-color-rgb: 140, 196, 255;
+    --bs-link-hover-color-rgb: 155, 193, 250;
     --bs-success: var(--cs-success);
     --bs-danger: var(--cs-danger);
     --bs-info: var(--cs-info);
     --bs-warning: var(--cs-accent);
-    --bs-focus-ring-color: rgba(56, 163, 255, 0.5);
+    --bs-focus-ring-color: rgba(110, 168, 255, 0.5);
+    --bs-info-bg-subtle: var(--cs-info-bg);
+    --bs-info-text-emphasis: var(--cs-info);
+    --bs-info-border-subtle: var(--cs-border);
+    --bs-success-bg-subtle: var(--cs-success-bg);
+    --bs-success-text-emphasis: var(--cs-success);
+    --bs-success-border-subtle: var(--cs-border);
+    --bs-danger-bg-subtle: var(--cs-danger-bg);
+    --bs-danger-text-emphasis: var(--cs-danger);
+    --bs-danger-border-subtle: var(--cs-border);
+    --bs-warning-bg-subtle: var(--cs-warning-bg);
+    --bs-warning-text-emphasis: var(--cs-warning-text);
+    --bs-warning-border-subtle: var(--cs-border);
   }
 }
 

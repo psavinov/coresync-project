@@ -33,7 +33,7 @@
   "start_url": "/app",
   "display": "standalone",
   "theme_color": "#00508A",
-  "background_color": "#FFFFFF",
+  "background_color": "#F6F7F9",
   "id": "/",
   "scope": "/",
   "description": "Set goals that match what matters to you, and follow through.",

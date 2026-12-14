@@ -106,7 +106,7 @@ describe('ThemeProvider (I-09.20, resolution rules §9.7.6)', () => {
     document.head.insertAdjacentHTML('beforeend', '<meta name="theme-color" content="#F6F7F9">');
     renderTheme();
     userEvent.click(screen.getByText('set-dark'));
-    expect(document.querySelector('meta[name="theme-color"]').getAttribute('content')).toBe('#0F172A');
+    expect(document.querySelector('meta[name="theme-color"]').getAttribute('content')).toBe('#0B111C');
     document.querySelector('meta[name="theme-color"]').remove();
   });
 
