@@ -13,6 +13,7 @@ import { getFollowThroughAPICall } from '../util/api/actionLog.api';
 import { formatPercent } from '../util/numbers';
 import styles from './ValuesGrid.module.css';
 import { FLAGS, useFlag } from '../context/useFlag';
+import EmptyState from '../components/common/EmptyState';
 
 const MAX_IMPORTANCE = 5;
 
@@ -129,10 +130,10 @@ const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, delete
 
   if (!values.length) {
     return (
-      <div className={styles.empty}>
-        <p>{t('value.empty')}</p>
-        <Button variant="primary" onClick={onAddValue}><Icon name="plus" className="me-1" />{t('value.empty_cta')}</Button>
-      </div>
+      <EmptyState illustration="values"
+        action={<Button variant="primary" onClick={onAddValue}><Icon name="plus" className="me-1" />{t('value.empty_cta')}</Button>}>
+        {t('value.empty')}
+      </EmptyState>
     );
   }
 

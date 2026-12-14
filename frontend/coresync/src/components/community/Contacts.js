@@ -9,6 +9,7 @@ import { refreshSocialBadge } from '../../context/useSocialBadge';
 import { getContactsAPICall, getConversationsAPICall } from '../../util/api/social.api';
 import ContactActions, { personName } from './ContactActions';
 import CountBadge from './CountBadge';
+import EmptyState from '../common/EmptyState';
 
 const DOT = ' · ';
 
@@ -63,7 +64,12 @@ export default function Contacts() {
         </div>
       )}
       {!failed && items === null && <p role="status" className="text-muted">{t('community.contacts.loading')}</p>}
-      {!failed && items?.length === 0 && <p data-testid="contacts-empty">{t('community.contacts.empty')}</p>}
+      {!failed && items?.length === 0 && (
+        <EmptyState illustration="community" data-testid="contacts-empty"
+          action={<Link className="btn btn-secondary" to="/app/community">{t('community.section.discover')}</Link>}>
+          {t('community.contacts.empty')}
+        </EmptyState>
+      )}
       {!failed && items?.length > 0 && (
         <ul className="list-unstyled d-grid gap-2">
           {items.map((item) => (

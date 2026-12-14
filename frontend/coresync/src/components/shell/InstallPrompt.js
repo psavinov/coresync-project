@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import Icon from '../common/Icon';
+import Notice from '../common/Notice';
 
 export const VISITS_KEY = 'coresync.visits';
 export const DISMISSED_KEY = 'coresync.installDismissed';
@@ -39,11 +39,13 @@ export default function InstallPrompt() {
   };
   const later = () => { write(DISMISSED_KEY, '1'); setDeferred(null); };
   return (
-    <div className="alert alert-light border d-flex flex-wrap align-items-center gap-2 m-2 d-print-none" role="region" aria-label={t('install.label')}>
-      <Icon name="devices" />
-      <span className="flex-grow-1">{t('install.body')}</span>
-      <button type="button" className="btn btn-primary btn-sm" onClick={install}>{t('install.install')}</button>
-      <button type="button" className="btn btn-ghost btn-sm" onClick={later}>{t('install.later')}</button>
-    </div>
+    <Notice variant="neutral" banner icon="devices" role="region" aria-label={t('install.label')} actions={(
+      <>
+        <button type="button" className="btn btn-primary btn-sm" onClick={install}>{t('install.install')}</button>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={later}>{t('install.later')}</button>
+      </>
+    )}>
+      {t('install.body')}
+    </Notice>
   );
 }

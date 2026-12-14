@@ -6,6 +6,7 @@ import Form from 'react-bootstrap/Form';
 import Icon from '../components/common/Icon';
 import { toDate } from '../util/dates';
 import styles from './GoalTree.module.css';
+import EmptyState from '../components/common/EmptyState';
 
 const STATUS_ICON = { achieved: 'check', overdue: 'warning', on_track: 'flag' };
 
@@ -102,7 +103,10 @@ const GoalTree = memo(function GoalTree({ value, goals, actions, onAddGoal }) {
           ))}
         </ul>
       ) : (
-        <p className={`${styles.empty} text-muted`}>{goals.length ? t('tree.all_hidden') : t('goal.empty')}</p>
+        // The toolbar's "Add goal" is the one action (DS-13), so the empty state doesn't repeat it.
+        <EmptyState illustration={goals.length ? undefined : 'goals'} compact={goals.length > 0}>
+          {goals.length ? t('tree.all_hidden') : t('goal.empty')}
+        </EmptyState>
       )}
       </div>
     </section>

@@ -8,6 +8,7 @@ import { previewCardAPICall, socialEligibilityAPICall, updateProfileFieldsAPICal
 import PreviewCard from './PreviewCard';
 import { INTENTS, MATCH_LANGUAGES } from './socialOptions';
 import { FlagLabel } from '../LanguageSelector';
+import Notice from '../common/Notice';
 
 const STEPS = ['consent', 'about', 'preview'];
 // Reasons the setup can't get past; consent is what step 1 itself asks for.
@@ -85,9 +86,9 @@ export default function CommunitySetup({ initial = {}, onDone, onCancel }) {
         <>
           <p>{t('community_setup.consent.body')}</p>
           {hardStop.length > 0 ? (
-            <div className="alert alert-warning" role="alert">
+            <Notice variant="warning" role="alert">
               {hardStop.map((r) => <p key={r.code} className="mb-1">{t(`social_profile.reason.${r.code.toLowerCase()}`, r.params)}</p>)}
-            </div>
+            </Notice>
           ) : reasons.length > 0 ? (
             <ul className="small text-muted" aria-label={t('social_profile.not_yet')}>
               {reasons.map((r) => <li key={r.code}>{t(`social_profile.reason.${r.code.toLowerCase()}`, r.params)}</li>)}

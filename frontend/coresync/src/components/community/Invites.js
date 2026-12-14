@@ -9,6 +9,8 @@ import { refreshSocialBadge } from '../../context/useSocialBadge';
 import { blockPersonAPICall, getInvitesAPICall, respondInviteAPICall } from '../../util/api/social.api';
 import { CardDetails } from './Discover';
 import { ReportDialog } from './ContactActions';
+import EmptyState from '../common/EmptyState';
+import { Link } from 'react-router-dom';
 
 export const BOXES = ['received', 'sent'];
 
@@ -77,7 +79,12 @@ export default function Invites() {
           </div>
         )}
         {!failed && items === null && <p role="status" className="text-muted">{t('community.invites.loading')}</p>}
-        {!failed && items?.length === 0 && <p data-testid="invites-empty">{t(`community.invites.empty_${box}`)}</p>}
+        {!failed && items?.length === 0 && (
+          <EmptyState illustration="community" data-testid="invites-empty"
+            action={<Link className="btn btn-secondary" to="/app/community">{t('community.section.discover')}</Link>}>
+            {t(`community.invites.empty_${box}`)}
+          </EmptyState>
+        )}
         {!failed && items?.length > 0 && (
           <ul className="list-unstyled d-grid gap-3">
             {items.map((item) => (

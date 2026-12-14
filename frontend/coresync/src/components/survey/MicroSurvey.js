@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import { getSurveyAPICall, postSurveyAPICall } from '../../util/api/survey.api';
+import Notice from '../common/Notice';
 
 export const SCALES = { nps: [0, 10], csat: [1, 5] };
 const THANKS_MS = 4000;
@@ -49,13 +50,13 @@ export default function MicroSurvey({ context }) {
   };
 
   if (state === 'thanks') {
-    return <div className="alert alert-success m-2 d-print-none" role="status">{t('survey.thanks')}</div>;
+    return <Notice variant="success" banner>{t('survey.thanks')}</Notice>;
   }
   const [min, max] = SCALES[survey.survey];
   const scores = Array.from({ length: max - min + 1 }, (_, i) => min + i);
   const questionId = `survey-${survey.survey}-question`;
   return (
-    <section className="alert alert-light border m-2 d-print-none" aria-labelledby={questionId}>
+    <Notice variant="neutral" banner icon="help" role="region" aria-labelledby={questionId}>
       <p id={questionId} className="mb-2 fw-semibold">{t(`survey.${survey.survey}.question`)}</p>
       <div className="d-flex flex-wrap gap-1" role="group" aria-labelledby={questionId}>
         {scores.map((score) => (
@@ -69,6 +70,6 @@ export default function MicroSurvey({ context }) {
       <button type="button" className="btn btn-link btn-sm px-0 mt-1" disabled={sending} onClick={() => send('dismissed')}>
         {t('survey.not_now')}
       </button>
-    </section>
+    </Notice>
   );
 }

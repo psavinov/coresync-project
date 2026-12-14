@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import Alert from 'react-bootstrap/Alert';
+import Notice from './common/Notice';
 import { useAuth } from '../context/AuthContext';
 
 const NOTICE_STYLE = { pointerEvents: 'auto', maxWidth: 720, width: 'calc(100% - 2rem)' };
@@ -17,10 +17,9 @@ export default function StaffMfaBanner() {
   const [hidden, setHidden] = useState(false);
   if (hidden || !auth?.entitlements?.staff_mfa_required || auth.profile?.mfa_enabled) return null;
   return (
-    <Alert variant="warning" dismissible onClose={() => setHidden(true)}
-      className="mt-2 mb-0 d-flex flex-wrap align-items-center gap-2" style={NOTICE_STYLE}>
-      <span>{t('staff_mfa.banner')}</span>
-      <Link to="/settings/account?setup=mfa" className="btn btn-sm btn-ghost">{t('staff_mfa.action')}</Link>
-    </Alert>
+    <Notice variant="warning" role="alert" onDismiss={() => setHidden(true)} className="mt-2 mb-0" style={NOTICE_STYLE}
+      actions={<Link to="/settings/account?setup=mfa" className="btn btn-sm btn-ghost">{t('staff_mfa.action')}</Link>}>
+      {t('staff_mfa.banner')}
+    </Notice>
   );
 }

@@ -9,6 +9,7 @@ import { toDate } from '../util/dates';
 import { formatPercent } from '../util/numbers';
 import ExplainValue from './ExplainValue';
 import styles from './ReportPage.module.css';
+import EmptyState from '../components/common/EmptyState';
 
 export const SPARK_WEEKS = 8;
 
@@ -69,6 +70,7 @@ function Bar({ label, share, className }) {
  */
 const ValueCards = memo(function ValueCards({ values, byValue = {}, weekly = {} }) {
   const { t } = useTranslation('report');
+  const { t: tc } = useTranslation('canvas');
   const { resolved: theme } = useTheme();
   const rows = values.filter((value) => byValue[value._id])
     .sort((a, b) => (b.weight || 0) - (a.weight || 0) || a.title.localeCompare(b.title));
@@ -109,7 +111,11 @@ const ValueCards = memo(function ValueCards({ values, byValue = {}, weekly = {} 
             );
           })}
         </ul>
-      ) : <p className="m-0">{t('values.empty')}</p>}
+      ) : (
+        <EmptyState illustration="values" action={<Link className="btn btn-secondary" to="/app/values">{tc('value.empty_cta')}</Link>}>
+          {t('values.empty')}
+        </EmptyState>
+      )}
     </section>
   );
 });

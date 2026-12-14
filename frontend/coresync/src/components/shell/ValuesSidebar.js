@@ -5,6 +5,7 @@ import { useTheme } from '../../theme/ThemeContext';
 import { valueColorVars } from '../../theme/valuePalette';
 import styles from './Shell.module.css';
 import { useTranslation } from 'react-i18next';
+import EmptyState from '../common/EmptyState';
 
 export const SIDEBAR_KEY = 'coresync.sidebar';
 /** Rail and expanded widths in px; CanvasRoute reserves this much of the canvas on desktop. */
@@ -103,7 +104,7 @@ export default function ValuesSidebar({ values, goals = [], activeValueId, activ
           );
         })}
       </ul>
-      {open && !values.length && <p className={styles.sidebarEmpty}>{t('sidebar.empty')}</p>}
+      {open && !values.length && <EmptyState compact className={styles.sidebarEmpty}>{t('sidebar.empty')}</EmptyState>}
     </nav>
   );
 }

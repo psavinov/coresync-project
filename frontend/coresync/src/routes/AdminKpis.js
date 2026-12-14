@@ -6,6 +6,7 @@ import { useEntitlement } from '../context/useEntitlement';
 import { saveFile } from '../components/AccountSecurity';
 import { adminMetricsAPICall, adminMetricsCsvAPICall } from '../util/api/user.api';
 import { formatDisplayDate } from '../util/dates';
+import Notice from '../components/common/Notice';
 
 const W = 640;
 const H = 200;
@@ -163,9 +164,9 @@ export default function AdminKpis() {
       </div>
       <p className="mb-0">{t('admin_kpis.intro')}</p>
       {problem && (
-        <p role="alert" className="alert alert-warning mb-0">
+        <Notice variant="warning" role="alert" className="mb-0">
           {problem} <Link to="/settings/security">{t('admin_kpis.security_link')}</Link>
-        </p>
+        </Notice>
       )}
       {!data && !problem && <p role="status">{t('admin_kpis.loading')}</p>}
       {data && data.items.length === 0 && <p>{t('admin_kpis.empty')}</p>}

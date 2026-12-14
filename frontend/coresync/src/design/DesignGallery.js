@@ -15,6 +15,8 @@ import { contrastRatio } from '../styles/contrast';
 import { VALUE_PALETTE } from '../styles/palette';
 import { valueColorVars } from '../theme/valuePalette';
 import styles from './DesignGallery.module.css';
+import Notice from '../components/common/Notice';
+import EmptyState from '../components/common/EmptyState';
 
 /**
  * Design gallery (DS-09): every token, component and state on one page, in the active theme, so DS-10…DS-14 change
@@ -193,8 +195,13 @@ function Feedback() {
     <>
       {[['info', 'Heads up: reminders appear in the app.'], ['success', 'Saved. Your report is up to date.'],
         ['warning', 'Please confirm your email address.'], ['danger', "We couldn't save the goal. Please try again."]].map(([v, text]) => (
-        <Alert key={v} variant={v} dismissible onClose={() => {}}><strong className="text-capitalize">{v}.</strong> {text}</Alert>
+        <Notice key={v} variant={v} role="note" onDismiss={() => {}} title={v[0].toUpperCase() + v.slice(1)}>{text}</Notice>
       ))}
+      <Notice variant="neutral" banner role="note" icon="devices"
+        actions={<><Button size="sm">Install</Button><Button size="sm" variant="ghost">Not now</Button></>}>
+        Install CoreSync on this device for quick check-ins.
+      </Notice>
+      <Alert variant="danger">A react-bootstrap Alert (form errors) gets the same tint.</Alert>
       <div className={styles.row}>
         <div className={styles.toast} role="status"><Icon name="check" className="me-2" />Done: Go for a run <Button variant="link" size="sm">Undo</Button></div>
         <Spinner animation="border" role="status"><span className="visually-hidden">Loading…</span></Spinner>
@@ -202,7 +209,7 @@ function Feedback() {
       <h3 className="h5 mt-4">Skeleton and empty state</h3>
       <div className={styles.cards}>
         <div><Skeleton kind="list" label="Loading the list" count={2} /></div>
-        <div className={styles.empty}><Icon name="sparkles" size={32} /><p className="mb-2">No goals yet. Add one to plan your first steps.</p><Button>Add a goal</Button></div>
+        <EmptyState illustration="goals" action={<Button>Add a goal</Button>}>No goals yet. Add one to plan your first steps.</EmptyState>
       </div>
     </>
   );

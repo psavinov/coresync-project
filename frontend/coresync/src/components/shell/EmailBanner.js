@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import Icon from '../common/Icon';
 import { useAuth } from '../../context/AuthContext';
+import Notice from '../common/Notice';
 
 /**
  * I-11.12: when emails to the user bounce (`email_status: "undeliverable"`) ask them to fix the address; after a
@@ -19,10 +19,9 @@ export default function EmailBanner() {
   else if (status === 'undeliverable') message = t('email_banner.undeliverable', { email: profile.email });
   else message = t('email_banner.unverified', { email: profile.email });
   return (
-    <div className="alert alert-warning d-flex flex-wrap align-items-center gap-2 m-2 d-print-none" role="status">
-      <Icon name="email" />
-      <span className="flex-grow-1">{message}</span>
-      {!pending && <Link to="/settings" className="alert-link">{t('email_banner.fix')}</Link>}
-    </div>
+    <Notice variant="warning" banner icon="email"
+      actions={!pending && <Link to="/settings" className="alert-link">{t('email_banner.fix')}</Link>}>
+      {message}
+    </Notice>
   );
 }

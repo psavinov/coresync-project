@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import Alert from 'react-bootstrap/Alert';
+import Notice from './common/Notice';
 import Button from 'react-bootstrap/Button';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -66,17 +66,16 @@ export function VerifyEmailLanding() {
   const verifyFailed = !result.ok && result.path === VERIFY_PATH;
   if (verifyFailed && profile?.email_verified) {
     return (
-      <Alert variant="info" dismissible onClose={() => setResult(null)} className="mt-2 mb-0" style={NOTICE_STYLE} role="status">
+      <Notice variant="info" onDismiss={() => setResult(null)} className="mt-2 mb-0" style={NOTICE_STYLE}>
         {t('verify.already_confirmed')}
-      </Alert>
+      </Notice>
     );
   }
   return (
-    <Alert variant={result.ok ? 'success' : 'danger'} dismissible onClose={() => setResult(null)}
-      className="mt-2 mb-0 d-flex flex-wrap align-items-center gap-2" style={NOTICE_STYLE} role="status">
-      <span>{result.ok ? t(LINKS[result.path][1]) : (verifyFailed ? t('verify.invalid') : (result.message || t('verify.invalid')))}</span>
-      {verifyFailed && (profile ? <ResendLink /> : <span>{t('verify.invalid_log_in')}</span>)}
-    </Alert>
+    <Notice variant={result.ok ? 'success' : 'danger'} role="status" onDismiss={() => setResult(null)} className="mt-2 mb-0"
+      style={NOTICE_STYLE} actions={verifyFailed && (profile ? <ResendLink /> : <span>{t('verify.invalid_log_in')}</span>)}>
+      {result.ok ? t(LINKS[result.path][1]) : (verifyFailed ? t('verify.invalid') : (result.message || t('verify.invalid')))}
+    </Notice>
   );
 }
 
@@ -111,9 +110,9 @@ export function EmailVerificationBanner() {
   if (!profile || profile.email_verified !== false || hidden) return null;
 
   return (
-    <Alert variant="warning" dismissible onClose={() => setHidden(true)} className="mt-2 mb-0 d-flex flex-wrap align-items-center gap-2" style={NOTICE_STYLE}>
-      <span><Trans t={t} i18nKey="verify.pending" values={{ email: profile.email }} components={{ strong: <strong /> }} /></span>
-      <ResendLink />
-    </Alert>
+    <Notice variant="warning" icon="email" onDismiss={() => setHidden(true)} className="mt-2 mb-0" style={NOTICE_STYLE}
+      actions={<ResendLink />}>
+      <Trans t={t} i18nKey="verify.pending" values={{ email: profile.email }} components={{ strong: <strong /> }} />
+    </Notice>
   );
 }

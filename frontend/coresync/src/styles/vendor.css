@@ -28,7 +28,7 @@
 }
 
 .alert-link:hover {
-  color: var(--cs-warning-text);
+  color: var(--bs-alert-link-color);
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
@@ -90,6 +90,62 @@
 .social-login > div {
   margin: auto;
   width: auto;
+}
+
+/* Alerts and notices (DS-13): soft tint, body-colour text, the status colour only on the icon and links. Covers
+   react-bootstrap <Alert> and <Notice> alike. Pairs (status / text on each tint) are in contrast.js. */
+.alert {
+  --bs-alert-padding-x: var(--cs-space-4);
+  --bs-alert-padding-y: var(--cs-space-3);
+  --bs-alert-border-color: transparent;
+  --bs-alert-border-radius: var(--cs-radius-md);
+  --bs-alert-color: var(--cs-text);
+}
+
+.alert-info { --bs-alert-bg: var(--cs-info-bg); --bs-alert-link-color: var(--cs-info); --cs-notice-accent: var(--cs-info); }
+.alert-success { --bs-alert-bg: var(--cs-success-bg); --bs-alert-link-color: var(--cs-success); --cs-notice-accent: var(--cs-success); }
+.alert-danger { --bs-alert-bg: var(--cs-danger-bg); --bs-alert-link-color: var(--cs-danger); --cs-notice-accent: var(--cs-danger); }
+.alert-warning { --bs-alert-bg: var(--cs-warning-bg); --bs-alert-link-color: var(--cs-warning-text); --cs-notice-accent: var(--cs-warning-text); }
+.alert-secondary,
+.alert-light { --bs-alert-bg: var(--cs-surface-2); --bs-alert-link-color: var(--cs-primary); --cs-notice-accent: var(--cs-text-muted); }
+
+.cs-notice {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--cs-space-2) var(--cs-space-3);
+}
+
+.cs-notice-icon {
+  flex: none;
+  margin-top: 0.15em;
+  font-size: 1.125rem;
+  color: var(--cs-notice-accent);
+}
+
+.cs-notice-body {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.cs-notice-title {
+  display: block;
+}
+
+.cs-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cs-space-2);
+}
+
+.cs-notice-close {
+  --bs-btn-color: var(--cs-text-muted);
+  margin: -0.25rem -0.5rem -0.25rem 0;
+}
+
+.cs-notice-banner {
+  margin: var(--cs-space-2);
 }
 
 /* Buttons (DS-10): primary · secondary (tinted) · ghost · danger · ghost-danger · link; sm 32 / md 40 / lg 48 px;

@@ -5,6 +5,7 @@ import Icon from '../components/common/Icon';
 import { useTheme } from '../theme/ThemeContext';
 import { valueColorVars } from '../theme/valuePalette';
 import styles from './MapView.module.css';
+import EmptyState from '../components/common/EmptyState';
 
 export const NODE_W = 180;
 export const NODE_H = 44;
@@ -107,7 +108,10 @@ const MapView = memo(function MapView({ values, goals }) {
         {t('map.small_screen')} <Link to="/app/values">{t('map.open_values')}</Link>
       </p>
       {layout.nodes.length === 0 ? (
-        <p className="d-none d-lg-block">{t('map.empty')} <Link to="/app/values">{t('map.open_values')}</Link></p>
+        <EmptyState illustration="values" className="d-none d-lg-flex"
+          action={<Link className="btn btn-secondary" to="/app/values">{t('map.open_values')}</Link>}>
+          {t('map.empty')}
+        </EmptyState>
       ) : (
         <div className={`${styles.frame} d-none d-lg-block`}>
           <svg className={styles.svg} role="group" aria-label={t('map.label', { count: layout.nodes.length })}

@@ -10,6 +10,7 @@ import { dismissMatchAPICall, getMatchesAPICall } from '../../util/api/social.ap
 import InviteDialog from './InviteDialog';
 import { ReportDialog } from './ContactActions';
 import { SafetyPanel } from './SafetyTips';
+import EmptyState from '../common/EmptyState';
 
 const DOT = ' · ';
 // Not set up yet: the fix is the same for both (Settings › Social & privacy).
@@ -105,7 +106,7 @@ export default function Discover() {
       <SafetyPanel />
       <div className="visually-hidden" aria-live="polite" role="status">{announcement}</div>
       {items.length === 0 ? (
-        <p data-testid="discover-empty">{t('community.discover.empty')}</p>
+        <EmptyState illustration="community" data-testid="discover-empty">{t('community.discover.empty')}</EmptyState>
       ) : (
         <ul className="list-unstyled d-grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(17rem, 1fr))' }}>
           {items.map((card) => (

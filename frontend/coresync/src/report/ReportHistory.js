@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import { listReportSnapshotsAPICall } from '../util/api/report.api';
 import { formatDisplayDate } from '../util/dates';
 import styles from './ReportPage.module.css';
+import EmptyState from '../components/common/EmptyState';
 
 const HISTORY_LIMIT = 52;                       // a year of weekly reports
 const W = 640;
@@ -116,7 +117,7 @@ const ReportHistory = memo(function ReportHistory({ values = [] }) {
         </div>
 
         {points.length < 2 ? (
-          <p className="m-0">{t('history.empty')}</p>
+          <EmptyState compact>{t('history.empty')}</EmptyState>
         ) : (
           <figure className={`m-0 ${styles.chart}`}>
             <ul className={styles.legend} aria-hidden="true">

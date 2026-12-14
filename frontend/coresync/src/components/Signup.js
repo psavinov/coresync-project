@@ -13,13 +13,13 @@ import { legalPath } from '../legal/pages';
 import DialogShell from './common/DialogShell';
 import PasswordStrengthMeter from './common/PasswordStrengthMeter';
 import { clickable } from '../util/a11y';
-import Icon from './common/Icon';
 import LoadingOverlay from './common/LoadingOverlay';
 import DismissibleError from './common/DismissibleError';
 import { ErrorSummary, FieldError, useFieldErrors } from './common/FormErrors';
 import { useTheme } from '../theme/ThemeContext';
 import { activeLanguage } from '../i18n';
 import AppButton from './common/Button';
+import Notice from './common/Notice';
 
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -141,15 +141,12 @@ function Signup ({ setOpenSignup, signup }) {
             {errorMessage && <DismissibleError message={errorMessage} onClose={() => setErrorMessage('')} />}
             {queued && !errorMessage && <p className="small text-muted text-center" role="status">{t('validation.bot_check_pending')}</p>}
             {google ? (
-              <div className="alert alert-info d-flex align-items-start gap-2" role="status">
-                <Icon name="check" className="mt-1" />
-                <div>
-                  <div>{googleUser.email
-                    ? t('signup.google_as', { who: googleUser.name ? `${googleUser.name} (${googleUser.email})` : googleUser.email })
-                    : t('signup.google_generic')}</div>
-                  <button type="button" className="btn btn-link p-0" onClick={() => setGoogleCredential(null)}>{t('signup.google_undo')}</button>
-                </div>
-              </div>
+              <Notice variant="info" icon="check">
+                <div>{googleUser.email
+                  ? t('signup.google_as', { who: googleUser.name ? `${googleUser.name} (${googleUser.email})` : googleUser.email })
+                  : t('signup.google_generic')}</div>
+                <button type="button" className="btn btn-link p-0" onClick={() => setGoogleCredential(null)}>{t('signup.google_undo')}</button>
+              </Notice>
             ) : (
               <>
                 {googleClientId() && (

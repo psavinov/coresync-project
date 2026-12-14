@@ -19,6 +19,7 @@ import { insightText } from '../report/insightText';
 import { shouldPromptReview } from '../report/reviewState';
 import styles from './TodayView.module.css';
 import { FLAGS, useFlag } from '../context/useFlag';
+import Notice from '../components/common/Notice';
 
 const STREAK_LOOKBACK_DAYS = 60;
 const DUE_SOON_DAYS = 14;
@@ -199,20 +200,18 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
       </div>
 
       {reportV2 && shouldPromptReview(userId) && (
-        <aside className="alert alert-secondary d-flex flex-wrap align-items-center gap-2" aria-label={t('today.review_label')}>
-          <Icon name="calendar" />
-          <span className="flex-grow-1">{t('today.review_prompt')}</span>
-          <Link to="/app/review" className="alert-link">{t('today.review_start')}</Link>
-        </aside>
+        <Notice variant="neutral" icon="calendar" role="complementary" aria-label={t('today.review_label')}
+          actions={<Link to="/app/review" className="alert-link">{t('today.review_start')}</Link>}>
+          {t('today.review_prompt')}
+        </Notice>
       )}
 
       {insight && (
-        <aside className="alert alert-info d-flex flex-wrap align-items-center gap-2" aria-label={t('today.focus')}>
-          <Icon name="sparkles" />
-          <span className="flex-grow-1">{insightText(tr, insight)}</span>
-          <Link to="/app/report" className="alert-link">{t('today.open_report')}</Link>
-          <Button variant="link" size="sm" className="p-0" onClick={dismissInsight}>{t('today.dismiss_insight')}</Button>
-        </aside>
+        <Notice variant="info" icon="sparkles" role="complementary" aria-label={t('today.focus')}
+          onDismiss={dismissInsight} dismissLabel={t('today.dismiss_insight')}
+          actions={<Link to="/app/report" className="alert-link">{t('today.open_report')}</Link>}>
+          {insightText(tr, insight)}
+        </Notice>
       )}
 
       <section aria-labelledby="today-due-title">

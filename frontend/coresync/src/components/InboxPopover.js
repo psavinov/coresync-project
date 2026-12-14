@@ -5,6 +5,7 @@ import Popover from 'react-bootstrap/Popover';
 import Icon from './common/Icon';
 import { activeLanguage } from '../i18n';
 import styles from './Header.module.css';
+import EmptyState from './common/EmptyState';
 
 const GROUPS = ['today', 'earlier'];
 const ICON = {
@@ -97,7 +98,7 @@ const InboxPopover = forwardRef(function InboxPopover({ items, loading, unread, 
       </Popover.Header>
       <Popover.Body>
         {loading && !items?.length && <p className="text-center m-auto">{t('app.loading')}</p>}
-        {!loading && !items?.length && <p className="text-center m-auto">{t('inbox.empty')}</p>}
+        {!loading && !items?.length && <EmptyState compact className="m-auto">{t('inbox.empty')}</EmptyState>}
         {GROUPS.filter((key) => groups[key].length).map((key) => (
           <section key={key} aria-label={t(`inbox.${key}`)}>
             <h3 className="h6 text-muted mt-2">{t(`inbox.${key}`)}</h3>
