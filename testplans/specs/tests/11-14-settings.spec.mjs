@@ -195,13 +195,20 @@ test('SOC-011..014/022/024 · Completeness links, looking for, life stage, langu
   await panel(page).getByRole('checkbox', { name: 'English' }).check();
   await panel(page).getByRole('checkbox', { name: 'Spanish' }).check();
   await expect(card).toContainText(/English/);
-  const flagImgs = await panel(page).getByRole('group', { name: 'Languages you can chat in' }).locator('img, svg, [class*=flag]').count();
-  expect(flagImgs, 'each language has a small flag').toBeGreaterThanOrEqual(13);
+  // Flags are decorative emoji next to each name (aria-hidden), so the accessible names stay "English", "Spanish"…
+  const group = panel(page).getByRole('group', { name: 'Languages you can chat in' });
+  const flags = await group.locator('label span[aria-hidden="true"]').allInnerTexts();
+  expect(flags.filter((f) => /\p{Regional_Indicator}{2}/u.test(f)).length, 'each language has a small flag').toBe(await group.getByRole('checkbox').count());
+  expect(await group.getByRole('checkbox').count()).toBeGreaterThanOrEqual(13);
+  await group.screenshot({ path: '.results/soc-014-chat-languages.png' });
   await panel(page).getByRole('checkbox', { name: 'Life stage' }).uncheck();
   await expect(card).not.toContainText('Early career');
   const txt = await card.innerText();
   expect(txt).not.toContain(u.name);
   expect(txt).not.toContain(u.email);
+  // Let the 0.5 s autosave go out before reloading: a reload inside that window drops the change (B-082).
+  await page.waitForTimeout(2000);
+  await expect(panel(page).getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
   await page.reload();
   await expect(panel(page).getByRole('combobox', { name: 'Life stage' })).toHaveValue(/early/i);
 });
