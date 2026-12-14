@@ -6,21 +6,22 @@
   position: relative;
   width: 100%;
   height: 100vh;
-  background-position: top center;
+  background-position: center;
   background-size: cover;
-  background-image: url(/img/hero-bg.jpg);
-  background-image: image-set(url(/img/hero-bg-lg.avif) type("image/avif"), url(/img/hero-bg-lg.webp) type("image/webp"));
+  /* DS-16: Night image D1 is the static fallback; DS-25 picks one per theme at random (src/landing/heroImages.js). */
+  background-image: url(/img/hero/D1-md.jpg);
+  background-image: image-set(url(/img/hero/D1-lg.avif) type("image/avif"), url(/img/hero/D1-lg.webp) type("image/webp"));
 }
 
 @media (max-width: 1280px) {
   .main {
-    background-image: image-set(url(/img/hero-bg-md.avif) type("image/avif"), url(/img/hero-bg-md.webp) type("image/webp"));
+    background-image: image-set(url(/img/hero/D1-md.avif) type("image/avif"), url(/img/hero/D1-md.webp) type("image/webp"));
   }
 }
 
 @media (max-width: 767px) {
   .main {
-    background-image: image-set(url(/img/hero-bg-sm.avif) type("image/avif"), url(/img/hero-bg-sm.webp) type("image/webp"));
+    background-image: image-set(url(/img/hero/D1-sm.avif) type("image/avif"), url(/img/hero/D1-sm.webp) type("image/webp"));
   }
 }
 

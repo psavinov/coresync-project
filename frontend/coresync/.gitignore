@@ -36,3 +36,4 @@ i18n-*.csv
 /e2e/.build-audit
 /e2e/.results-audit
 /e2e/.audit
+/assets-src/hero/.cache

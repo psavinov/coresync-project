@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""About-section figure (public/img/about-img_2.jpg, logo figure on white) -> transparent versions per theme:
+"""About-section figure (assets-src/about/about-img_2.jpg, not served; logo figure on white) -> transparent versions per theme:
   about-light.{png,webp}  original colours, white background removed (light theme: white section)
   about-dark.{png,webp}   shades of white by the original lightness (dark theme), so overlapping parts stay distinct
 Needs Pillow + numpy. Run from anywhere; outputs are committed. Called by build-images.sh."""
@@ -9,7 +9,8 @@ import numpy as np
 from PIL import Image
 
 IMG = Path(__file__).resolve().parent.parent / "public" / "img"
-src = np.asarray(Image.open(IMG / "about-img_2.jpg").convert("RGB")).astype(np.float32)
+SRC = Path(__file__).resolve().parent.parent / "assets-src" / "about" / "about-img_2.jpg"
+src = np.asarray(Image.open(SRC).convert("RGB")).astype(np.float32)
 
 # Alpha from the distance to white: 0 on the background, 1 on the figure's solid colours.
 alpha = np.clip((255 - src.min(axis=2) - 6) / 194, 0, 1)
