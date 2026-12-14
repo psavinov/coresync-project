@@ -20,7 +20,8 @@ const LOCAL_KEY = 'coresync.hints';
 const SHOWS_KEY = 'coresync.hintShows';
 const SESSION_KEY = 'coresync.hintSession';
 const QUIET_BANNERS = ['verify'];
-const VISITS_KEY = 'coresync.visits';
+// B-087: its own key; 'coresync.visits' is the install prompt's plain counter (components/shell/InstallPrompt.js).
+export const VISITS_KEY = 'coresync.hintVisits';
 const DEFAULT_PREFS = { off: false, dismissed: [] };
 // Screenshot builds (visual, audit) turn tips off so snapshots don't depend on the 2 s timer.
 const DISABLED = import.meta.env.VITE_HINTS === 'off';

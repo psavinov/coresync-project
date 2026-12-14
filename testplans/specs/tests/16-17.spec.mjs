@@ -178,13 +178,13 @@ const tipNote = (page) => page.getByRole('note').filter({ has: page.getByRole('b
 // The Values tip shows from the second browser session that opens Values: count one earlier session.
 async function valuesTwice(page) {
   await page.evaluate(() => {
-    localStorage.setItem('coresync.visits', JSON.stringify({ values: 1 }));
-    sessionStorage.removeItem('coresync.visits');   // this session hasn't counted its Values visit yet
+    localStorage.setItem('coresync.hintVisits', JSON.stringify({ values: 1 }));
+    sessionStorage.removeItem('coresync.hintVisits');   // this session hasn't counted its Values visit yet
   });
   await page.goto('/app/values');
 }
 
-test('TIP-001 · Values tip on the second visit, Learn more, Got it for good (fails until B-087)', async ({ page }) => {
+test('TIP-001 · Values tip on the second visit, Learn more, Got it for good', async ({ page }) => {
   const u = await persona({ data: true, aged: false });
   await openApp(page, u);
   await valuesTwice(page);

@@ -2,7 +2,8 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { HINTS, HINT_IDS } from '../../hints/registry';
 import { BANNER_PRIORITY, bannerWinner, DELAY_MS, mayShow } from '../../hints/rules';
-import { HintsProvider, useBannerSlot, useHints } from '../../hints/HintsProvider';
+import { HintsProvider, useBannerSlot, useHints, useVisitCount, VISITS_KEY as HINT_VISITS } from '../../hints/HintsProvider';
+import { VISITS_KEY as INSTALL_VISITS } from '../../components/shell/InstallPrompt';
 import Hint, { HintCallout } from '../../hints/Hint';
 import { HELP_PAGES } from '../../help/pages';
 import { useAuth } from '../../context/AuthContext';
@@ -168,5 +169,24 @@ describe('<Hint> with the provider', () => {
     fireEvent.click(screen.getByRole('button', { name: 'reset' }));
     expect(saveUiHintsAPICall).toHaveBeenCalledWith('u1', 't', { reset: true }, expect.any(Function), expect.any(Function));
     expect(profile.ui_hints).toEqual({ off: false, dismissed: [] });
+  });
+});
+
+// B-087: the tips' per-session visit count and the install prompt's counter used the same localStorage key.
+describe('visit counts (B-087)', () => {
+  function Count() { return <span>{useVisitCount('values')}</span>; }
+
+  test('the tips keep their own key, so the install counter does not reset them', () => {
+    expect(HINT_VISITS).not.toBe(INSTALL_VISITS);
+    localStorage.clear(); sessionStorage.clear();
+    localStorage.setItem(INSTALL_VISITS, '5');   // what the install prompt writes on every load
+    const first = render(<Count />);
+    expect(first.container.textContent).toBe('1');
+    first.unmount();
+    sessionStorage.clear();                       // a new browser session
+    localStorage.setItem(INSTALL_VISITS, '6');
+    const second = render(<Count />);
+    expect(second.container.textContent).toBe('2');
+    expect(localStorage.getItem(INSTALL_VISITS)).toBe('6');
   });
 });
