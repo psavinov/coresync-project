@@ -61,6 +61,10 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   const [feedbackType, setFeedbackType] = useState(null);
 
   const [mobileNavBar, setMobileNavBar] = useState(false);
+  // DI-006: the menu sheet never outlives a change of who is signed in or of the page underneath (logging in from the
+  // phone menu used to leave it open over the app).
+  const profileId = profile?._id ?? profile?.id ?? null;
+  useEffect(() => { setMobileNavBar(false); }, [profileId, openCanvas]);
   const [activeSection, setActiveSection] = useState(window.location.hash.replace(/^#/, '') || sectionToOpen || 'main');
   const [openLogin, setOpenLogin] = useState(false);
   const [openSignup, setOpenSignup] = useState(false);
@@ -226,8 +230,8 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
 
             {!profile && !initializing && (
               <>
-                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ${styles.btnTopGhost} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenLogin(true)))}>{tAuth('login.open')}</span></li>
-                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn btn-primary ${styles.btnTop} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenSignup(true)))}>{tAuth('signup.open')}</span></li>
+                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn ${styles.btnTop} ${styles.btnTopGhost} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenLogin(true), true))}>{tAuth('login.open')}</span></li>
+                <li className={styles.authItem}><span className={`lnk ${mobileNavBar ? "nav-link" : `btn btn-primary ${styles.btnTop} ms-2`}`} {...clickable(() => handleMenuClick(() => setOpenSignup(true), true))}>{tAuth('signup.open')}</span></li>
               </>
             )}
 

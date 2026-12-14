@@ -170,6 +170,25 @@ describe('Header', () => {
     expect(container.querySelector('#navbar')).toHaveClass('navbar-mobile');
   });
 
+  test('DI-006: Log in from the phone menu closes the menu', () => {
+    inboxApi.getUnreadCountAPICall.mockImplementation(() => {});
+    const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+    const toggle = container.querySelector('.mobile-nav-toggle');
+    userEvent.click(toggle);
+    userEvent.click(screen.getByText('Log in'));
+    expect(container.querySelector('#navbar')).not.toHaveClass('navbar-mobile');
+  });
+
+  test('DI-006: a menu left open is closed when the login lands', () => {
+    inboxApi.getUnreadCountAPICall.mockImplementation(() => {});
+    const { container, rerender } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+    userEvent.click(container.querySelector('.mobile-nav-toggle'));
+    expect(container.querySelector('#navbar')).toHaveClass('navbar-mobile');
+    auth = { ...auth, profile: PROFILE };
+    rerender(<ScrollProvider><Header setOpenCanvas={vi.fn()} openCanvas /></ScrollProvider>);
+    expect(container.querySelector('#navbar')).not.toHaveClass('navbar-mobile');
+  });
+
   describe('logged in', () => {
     const NOW = new Date();
     const ITEMS = [
