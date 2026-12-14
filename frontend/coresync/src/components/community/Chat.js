@@ -145,6 +145,9 @@ export default function Chat({ conversationId }) {
       setMessages((now) => mergeMessages(now, incoming));
       if (fresh.length) {
         const last = fresh[fresh.length - 1];
+        // B-077: they're marked read at once, so the unread count can't place the marker: it goes above the first
+        // message that arrived while the chat was open, and stays until the user replies or reopens the chat.
+        setMarker((current) => current || fresh[0].id);
         setAnnouncement(fresh.length === 1
           ? t('community.chat.new_message', { name, body: last.body })
           : t('community.chat.new_messages', { name, count: fresh.length, body: last.body }));

@@ -157,6 +157,30 @@ describe('Community › Chat (I-06.22)', () => {
     expect(screen.getAllByTestId('chat-message')).toHaveLength(4);
   });
 
+  test('[B-077] a message that arrives while the chat is open gets the "New messages" marker until the user replies', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    getConversationsAPICall.mockResolvedValue({ ...CONVERSATIONS, data: { items: [{ id: 'conv1', unread: 0 }], unread_total: 0 } });
+    renderAt('/app/community/chat/conv1');
+    await screen.findByTestId('chat-messages');
+    expect(screen.queryByTestId('chat-unread-marker')).toBeNull();
+    pollMessagesAPICall.mockResolvedValueOnce({ notModified: false, etag: '"q"', data: { items: [
+      { id: '01J00000000000000000000005', mine: false, body: 'Are you there?', created_at: '2026-12-04T09:05:00Z' },
+    ] } });
+    await act(async () => { vi.advanceTimersByTime(CHAT_POLL_MS); });
+    const marker = await screen.findByTestId('chat-unread-marker');
+    expect(marker.nextElementSibling).toHaveTextContent('Are you there?');
+    pollMessagesAPICall.mockResolvedValueOnce({ notModified: false, etag: '"r"', data: { items: [
+      { id: '01J00000000000000000000006', mine: false, body: 'Hello?', created_at: '2026-12-04T09:06:00Z' },
+    ] } });
+    await act(async () => { vi.advanceTimersByTime(CHAT_POLL_MS); });
+    await screen.findByText('Hello?');
+    expect(screen.getAllByTestId('chat-unread-marker')).toHaveLength(1);   // stays above the first one
+    expect(screen.getByTestId('chat-unread-marker').nextElementSibling).toHaveTextContent('Are you there?');
+    sendMessageAPICall.mockResolvedValueOnce({ id: '01J00000000000000000000007', mine: true, body: 'Yes', created_at: '2026-12-04T09:07:00Z' });
+    userEvent.type(screen.getByLabelText('Message to Ana'), 'Yes{enter}');
+    await waitFor(() => expect(screen.queryByTestId('chat-unread-marker')).toBeNull());
+  });
+
   test('live stream (I-06.26): a chat.message ping fetches at once and the poll slows to 30 s', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     const listeners = new Set();
