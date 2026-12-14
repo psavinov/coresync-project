@@ -5,6 +5,7 @@ import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Avatar from '../common/Avatar';
 import UpgradePrompt from '../common/UpgradePrompt';
+import { useEntitlement } from '../../context/useEntitlement';
 import { useConfirm, useToast } from '../feedback/FeedbackProvider';
 import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationsContext';
@@ -75,6 +76,8 @@ export default function Chat({ conversationId }) {
   const [draft, setDraft] = useState('');
   const [draftError, setDraftError] = useState('');
   const [planError, setPlanError] = useState(null);
+  // B-076: without chat on the plan the composer is replaced by the upgrade note (unknown entitlements: the server decides).
+  const canChat = useEntitlement('social.chat') !== false;
   const [sending, setSending] = useState(false);
   const [loadingOlder, setLoadingOlder] = useState(false);
   const tokenRef = useRef(profile.token);
@@ -292,6 +295,7 @@ export default function Chat({ conversationId }) {
           ))}
         </ol>
       </div>
+      {!canChat ? <div className="border-top pt-2"><UpgradePrompt feature="social.chat" /></div> : (
       <Form onSubmit={(event) => { event.preventDefault(); if (!sending) send(); }} noValidate className="border-top pt-2">
         <Form.Group controlId="chat-composer">
           <Form.Label className="visually-hidden">{t('community.chat.composer_label', { name })}</Form.Label>
@@ -306,6 +310,7 @@ export default function Chat({ conversationId }) {
           <Button type="submit" disabled={sending}>{t('community.chat.send')}</Button>
         </div>
       </Form>
+      )}
     </section>
   );
 }

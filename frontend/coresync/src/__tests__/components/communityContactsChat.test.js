@@ -202,6 +202,16 @@ describe('Community › Chat (I-06.22)', () => {
     expect(box).toHaveValue('bad words');
   });
 
+  test('[B-076] without chat on the plan the thread shows the upgrade note instead of the composer', async () => {
+    useAuth.mockReturnValue({ profile: { _id: 'u1', token: 't' }, entitlements: { features: { 'social.chat': false },
+      upgrades: { 'social.chat': { plan: 'advanced', plan_name: 'Advanced' } } } });
+    renderAt('/app/community/chat/conv1');
+    expect(await screen.findByRole('note')).toHaveTextContent('Chat: available on Advanced.');
+    expect(screen.queryByLabelText('Message to Ana')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Send' })).toBeNull();
+    expect(screen.getByTestId('chat-messages')).toBeInTheDocument();   // the history is still readable
+  });
+
   test('a closed (removed/blocked) conversation says so and links back to Contacts', async () => {
     getMessagesAPICall.mockRejectedValueOnce(Object.assign(new Error('nf'), { status: 404 }));
     renderAt('/app/community/chat/conv1', <Chat conversationId="conv1" />);
