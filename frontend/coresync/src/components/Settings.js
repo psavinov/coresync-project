@@ -24,6 +24,7 @@ import AvatarSetting from './profile/AvatarSetting';
 import { FlagLabel, LANGUAGE_NAMES } from './LanguageSelector';
 import { useLanguageSync } from './LanguageSync';
 import NotificationSettings from './NotificationSettings';
+import { FieldError, useFieldErrors } from './common/FormErrors';
 import { SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
 import { useTheme } from '../theme/ThemeContext';
 import { osPrefersReducedMotion, setReduceMotion, storedReduceMotion } from '../util/motion';
@@ -131,7 +132,15 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
   const setSection = onTabChange || setLocalSection;
   const { guarded, reauthDialog } = useReauth();   // I-13.06: an email change needs a recent login
 
+  // B-071: an empty name is caught here, next to the field, instead of as a server error in a toast.
+  const problems = (updatedProfile.name || '').trim() ? [] : [{ field: 'username', message: t('general.name_required') }];
+  const validation = useFieldErrors(problems);
+
   const handleSave = () => {
+    if (!validation.validate()) {
+      setSection('profile');
+      return;
+    }
     setLoading(true);
     const update = Object.fromEntries(EDITABLE_FIELDS.map((field) => [field, updatedProfile[field] ?? null]));
     guarded((token, ok, fail) => updateProfile(profile._id, token, update, ok, fail), (saved) => {
@@ -188,10 +197,12 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
                     <AvatarSetting />
                     <div className="mb-3">
                         <label htmlFor="username" className="form-label">{t('general.name')}</label>
-                        <input id="username" type="text" className="form-control" placeholder={t('general.name')} value={updatedProfile.name || ''} onChange={(event) => setUpdatedProfile({
+                        <input id="username" type="text" className={`form-control${validation.invalid('username') ? ' is-invalid' : ''}`}
+                          placeholder={t('general.name')} value={updatedProfile.name || ''} onChange={(event) => setUpdatedProfile({
                           ...updatedProfile,
                           name: event.target.value
-                        })} />
+                        })} {...validation.fieldProps('username', 'nameHelpBlock')} />
+                        <FieldError id={validation.errorId('username')}>{validation.messageFor('username')}</FieldError>
                         <Form.Text className="fw-light helper-text" id="nameHelpBlock" muted>
                           {t('general.name_help')}
                         </Form.Text>

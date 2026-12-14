@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Settings, { resolveSettingsTab, SETTINGS_TABS } from '../../components/Settings';
@@ -50,6 +50,23 @@ describe('settings tabs as routes (I-05.16)', () => {
         appearance: 'Appearance' }[tab]);
     expect(find()).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Save' }) === null).toBe(['social', 'notifications', 'language', 'appearance'].includes(tab));
+  });
+
+  test('[B-071] an empty Name is shown next to the field and not sent; from the Account tab it goes back to Profile', async () => {
+    const updateProfile = vi.fn();
+    const onTabChange = vi.fn();
+    useAuth.mockReturnValue({ profile: { ...PROFILE, name: '' }, updateProfile, setProfile: vi.fn() });
+    render(<Settings tab="profile" onTabChange={onTabChange} setOpenSettings={vi.fn()} />);
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    const name = screen.getByLabelText('Name');
+    expect(name).toHaveAttribute('aria-invalid', 'true');
+    expect(document.getElementById('username-error')).toHaveTextContent('Enter your name.');
+    expect(updateProfile).not.toHaveBeenCalled();
+    await waitFor(() => expect(name).toHaveFocus());
+    expect(onTabChange).toHaveBeenCalledWith('profile');
+    userEvent.type(name, 'Ada');
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(updateProfile).toHaveBeenCalled();
   });
 
   test('choosing a tab reports it to the router', () => {

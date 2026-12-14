@@ -8,7 +8,9 @@ import i18n from '../../i18n';
 export function fieldMessage({ field, rule, params = {} }) {
   const leaf = String(field || 'body').split('.').pop();
   const name = i18n.t(`errors:field.${leaf}`, { defaultValue: leaf });
-  const key = i18n.exists(`errors:validation.${rule}`) ? rule : 'other';
+  // B-071: "at least 1 character" is just "required" (and reads better in every language)
+  const effective = rule === 'min_length' && Number(params.min) === 1 ? 'required' : rule;
+  const key = i18n.exists(`errors:validation.${effective}`) ? effective : 'other';
   return i18n.t(`errors:validation.${key}`, { ...params, field: name });
 }
 

@@ -32,6 +32,9 @@ describe('API error → user message (I-01.11)', () => {
     expect(toUserMessage(RANGE)).toBe('Importance must be between 1 and 5.');
     expect(fieldMessage({ field: 'title', rule: 'max_length', params: { max: 200 } })).toBe('Title must be at most 200 characters.');
     expect(fieldMessage({ field: 'deep.unknown_field', rule: 'weird_rule' })).toBe('unknown_field isn’t valid.');
+    // B-071: "at least 1 characters" reads as "required"
+    expect(fieldMessage({ field: 'name', rule: 'min_length', params: { min: 1 } })).toBe(fieldMessage({ field: 'name', rule: 'required' }));
+    expect(fieldMessage({ field: 'name', rule: 'min_length', params: { min: 1 } })).not.toMatch(/1 characters/);
     expect(fieldErrors(RANGE)).toEqual({ weight: 'Importance must be between 1 and 5.' });
     expect(fieldErrors({ code: 'EMAIL_TAKEN' })).toEqual({});
   });

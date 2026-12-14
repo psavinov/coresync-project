@@ -57,7 +57,8 @@
     "dob": "Fecha de nacimiento",
     "dob_help": "Nos ayuda a que tu informe sea más preciso.",
     "news": "Quiero recibir novedades de CoreSync",
-    "news_help": "Solo novedades importantes, nunca spam."
+    "news_help": "Solo novedades importantes, nunca spam.",
+    "name_required": "Escribe tu nombre."
   },
   "privacy": {
     "analytics": "Usar mi actividad para mejorar CoreSync",
