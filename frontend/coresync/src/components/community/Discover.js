@@ -8,6 +8,7 @@ import { useToast } from '../feedback/FeedbackProvider';
 import { useAuth } from '../../context/AuthContext';
 import { dismissMatchAPICall, getMatchesAPICall } from '../../util/api/social.api';
 import InviteDialog from './InviteDialog';
+import { ReportDialog } from './ContactActions';
 import { SafetyPanel } from './SafetyTips';
 
 const DOT = ' · ';
@@ -16,7 +17,7 @@ const SETUP_CODES = new Set(['MATCHING_CONSENT_MISSING', 'NOT_DISCOVERABLE']);
 
 /**
  * Community › Discover (I-06.20, plans/06 §6.7): anonymous cards from `GET /social/matches` with "Why you match"
- * chips, Invite (preset picker, I-06.11) and Not interested (30-day dismiss). Cards are an `<ul>` of `<article>`s,
+ * chips, Invite (preset picker, I-06.11), Not interested (30-day dismiss) and Report (B-075: also dismisses the card). Cards are an `<ul>` of `<article>`s,
  * each titled by its alias (h2), so screen readers can jump card to card by heading. When a card leaves the list,
  * focus moves to the next card (or the list heading), and a polite live region says what happened.
  */
@@ -31,6 +32,7 @@ export default function Discover() {
   const [denial, setDenial] = useState(null);
   const [loadingMore, setLoadingMore] = useState(false);
   const [inviting, setInviting] = useState(null);
+  const [reporting, setReporting] = useState(null);
   const [announcement, setAnnouncement] = useState('');
   const listHeading = useRef(null);
   const cardRefs = useRef({});
@@ -110,7 +112,7 @@ export default function Discover() {
             <li key={card.card_id}>
               <MatchCard card={card} labels={labels} t={t} languageNames={languageNames}
                 headingRef={(el) => { cardRefs.current[card.card_id] = el; }}
-                onInvite={() => setInviting(card)} onDismiss={() => dismiss(card)} />
+                onInvite={() => setInviting(card)} onDismiss={() => dismiss(card)} onReport={() => setReporting(card)} />
             </li>
           ))}
         </ul>
@@ -124,6 +126,14 @@ export default function Discover() {
           onSent={() => { const card = inviting; setInviting(null); toast.success(t('community.invite.sent', { alias: card.alias }));
             remove(card, t('community.invite.sent', { alias: card.alias })); }}
           onGone={(message) => { const card = inviting; setInviting(null); toast.info(message); remove(card, message); }} />
+      )}
+      {reporting && (
+        <ReportDialog targetRef={reporting.card_id} name={reporting.alias} context="card" onClose={() => setReporting(null)}
+          // Not interested as well, so the card stays away even when the person isn't blocked.
+          afterReport={() => dismissMatchAPICall(profile.token, reporting.card_id).catch((failure) => {
+            if (failure?.status !== 404) throw failure;
+          })}
+          onDone={(message) => { const card = reporting; setReporting(null); remove(card, message); }} />
       )}
     </section>
   );
@@ -155,7 +165,7 @@ function Denied({ denial, t }) {
   );
 }
 
-export function MatchCard({ card, labels, t, languageNames, headingRef, onInvite, onDismiss }) {
+export function MatchCard({ card, labels, t, languageNames, headingRef, onInvite, onDismiss, onReport }) {
   const titleId = `card-${card.card_id.slice(-12)}`;
   const chips = whyChips(card, labels, t);
   return (
@@ -181,6 +191,12 @@ export function MatchCard({ card, labels, t, languageNames, headingRef, onInvite
           aria-label={t('community.discover.dismiss_label', { alias: card.alias })}>
           {t('community.discover.dismiss')}
         </Button>
+        {onReport && (
+          <Button size="sm" variant="outline-danger" onClick={onReport}
+            aria-label={t('community.report.action_label', { name: card.alias })}>
+            {t('community.report.action')}
+          </Button>
+        )}
       </div>
     </article>
   );

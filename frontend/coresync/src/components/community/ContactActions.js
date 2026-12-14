@@ -74,8 +74,13 @@ export default function ContactActions({ contact, onGone, onReported, align = 'e
   );
 }
 
-/** Report a contact: a reason (required), an optional note, and "Also block" (on by default). */
-export function ReportDialog({ contact, name, onClose, onDone, context = 'contact', refId }) {
+/**
+ * Report a person: a reason (required), an optional note, and "Also block" (on by default).
+ * `targetRef` is the person's ref (a contact's `user_ref`, or a card's/invite's `card_id`, B-075); `afterReport`
+ * runs once the report is filed and before `onDone`, e.g. to decline the reported invite.
+ */
+export function ReportDialog({ contact, targetRef = contact?.user_ref, name, onClose, onDone, context = 'contact', refId,
+  afterReport }) {
   const { t } = useTranslation('common');
   const { profile } = useAuth();
   const toast = useToast();
@@ -93,8 +98,9 @@ export function ReportDialog({ contact, name, onClose, onDone, context = 'contac
     }
     setBusy(true);
     try {
-      await reportPersonAPICall(profile.token, { targetRef: contact.user_ref, context, reason, note, refId });
-      if (alsoBlock) await blockPersonAPICall(profile.token, contact.user_ref);
+      await reportPersonAPICall(profile.token, { targetRef, context, reason, note, refId });
+      if (afterReport) await afterReport();
+      if (alsoBlock) await blockPersonAPICall(profile.token, targetRef);
       const message = t(alsoBlock ? 'community.report.done_blocked' : 'community.report.done', { name });
       toast.success(message);
       onDone(message, alsoBlock);

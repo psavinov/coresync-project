@@ -405,6 +405,7 @@
     },
     "report": {
       "action": "Denunciar",
+      "action_label": "Denunciar a {{name}}",
       "title": "Denunciar a {{name}}",
       "intro": "Las denuncias llegan a nuestros moderadores. {{name}} no sabrá quién le denunció.",
       "reason_legend": "¿Qué ocurre?",

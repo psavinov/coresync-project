@@ -5,7 +5,7 @@ import Invites from '../../components/community/Invites';
 import Community from '../../components/community/Community';
 import FeedbackProvider from '../../components/feedback/FeedbackProvider';
 import { useAuth } from '../../context/AuthContext';
-import { blockPersonAPICall, getInvitesAPICall, getMatchesAPICall, respondInviteAPICall } from '../../util/api/social.api';
+import { blockPersonAPICall, getInvitesAPICall, getMatchesAPICall, reportPersonAPICall, respondInviteAPICall } from '../../util/api/social.api';
 import { axeViolations } from '../../test-utils/axe';
 import en from '../../locales/en/common.json';
 
@@ -15,7 +15,7 @@ vi.mock('../../util/api/profile.api', () => ({
 }));
 vi.mock('../../util/api/social.api', () => ({
   getInvitesAPICall: vi.fn(), respondInviteAPICall: vi.fn(), blockPersonAPICall: vi.fn(),
-  getMatchesAPICall: vi.fn(), dismissMatchAPICall: vi.fn(), sendInviteAPICall: vi.fn(),
+  getMatchesAPICall: vi.fn(), dismissMatchAPICall: vi.fn(), sendInviteAPICall: vi.fn(), reportPersonAPICall: vi.fn(),
 }));
 
 const RECEIVED = [
@@ -43,6 +43,23 @@ beforeEach(() => {
 });
 
 describe('Community › Invites (I-06.21)', () => {
+  test('[B-075] Report on a received invite: filed against the invite, which is declined and leaves the box', async () => {
+    reportPersonAPICall.mockResolvedValue({ id: 'r1', status: 'open' });
+    renderInvites();
+    userEvent.click(await screen.findByRole('button', { name: 'Report Calm Heron' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Report Calm Heron' });
+    userEvent.click(within(dialog).getByLabelText('Harassment or bullying'));
+    userEvent.type(within(dialog).getByLabelText('Anything else we should know? (optional)'), 'Rude note');
+    userEvent.click(within(dialog).getByLabelText('Also block Calm Heron'));      // off: report only
+    userEvent.click(within(dialog).getByRole('button', { name: 'Send report' }));
+    await waitFor(() => expect(screen.queryByRole('article', { name: 'Calm Heron' })).not.toBeInTheDocument());
+    expect(reportPersonAPICall).toHaveBeenCalledWith('t', { targetRef: 'uref-1', context: 'invite', reason: 'harassment',
+      note: 'Rude note', refId: 'i1' });
+    expect(respondInviteAPICall).toHaveBeenCalledWith('t', 'i1', 'decline');
+    expect(blockPersonAPICall).not.toHaveBeenCalled();
+    expect(screen.getByRole('article', { name: 'Bright Otter' })).toBeInTheDocument();
+  });
+
   test('received: anonymous sender cards with preset and note; no axe violations', async () => {
     const { container } = renderInvites();
     const first = await screen.findByRole('article', { name: 'Calm Heron' });

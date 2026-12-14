@@ -226,20 +226,31 @@ test('COM-025 · Chat not on Free', async ({ page, browser }) => {
   await expect(main(page).getByRole('textbox')).toHaveCount(0);
 });
 
-test('COM-026 · Report a person (from contacts; cards/invites have no Report)', async ({ page, browser }) => {
+test('COM-026 · Report on a card', async ({ page }) => {
   const [a, p] = await group(8, ['advanced', 'premium']);
   await community(page, a);
   const { card, alias } = await cardFor(page, a, p);
   expect(await card.getByRole('button', { name: /Report/ }).count(), 'Report on a card').toBeGreaterThan(0);
 });
 
-test('COM-026b · Report from a contact', async ({ page, browser }) => {
+test('COM-026b · Report from a received invite', async ({ page, browser }) => {
   const [a, p] = await group(10, ['advanced', 'premium']);
   await community(page, a);
   await sendInvite(page, a, p);
   const pp = await (await browser.newContext({ baseURL: 'http://localhost:3100' })).newPage();
   await community(pp, p, 'invites');
-  expect(await main(pp).getByRole('button', { name: /Report/ }).count(), 'Report on a received invite').toBeGreaterThan(0);
+  // B-075: report straight from the received invite; it is declined, leaves the box and reaches moderation.
+  const invite = main(pp).getByRole('article').first();
+  const alias = (await invite.getByRole('heading', { level: 3 }).innerText()).trim();
+  await invite.getByRole('button', { name: `Report ${alias}` }).click();
+  const d = pp.getByRole('dialog', { name: `Report ${alias}` });
+  await d.getByRole('radio', { name: 'Harassment or bullying' }).check();
+  await d.getByRole('checkbox', { name: `Also block ${alias}` }).uncheck();
+  await d.getByRole('button', { name: 'Send report' }).click();
+  await expect(main(pp).getByRole('article', { name: alias })).toHaveCount(0);
+  const row = JSON.parse(py(`r = db.abuse_reports.find_one({'reporter': ${JSON.stringify(p.id)}, 'target_user': ${JSON.stringify(a.id)}})\nprint(json.dumps(r and {'context': r['context'], 'reason': r['reason'], 'ref': bool(r.get('ref_id'))}))`));
+  expect(row).toEqual({ context: 'invite', reason: 'harassment', ref: true });
+  expect(py(`print(db.invites.find_one({'to_user': ${JSON.stringify(p.id)}, 'from_user': ${JSON.stringify(a.id)}})['status'])`)).toBe('declined');
 });
 
 test('COM-026c · Report dialog', async ({ page, browser }) => {

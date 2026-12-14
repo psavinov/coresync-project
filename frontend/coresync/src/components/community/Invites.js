@@ -8,12 +8,13 @@ import { useAuth } from '../../context/AuthContext';
 import { refreshSocialBadge } from '../../context/useSocialBadge';
 import { blockPersonAPICall, getInvitesAPICall, respondInviteAPICall } from '../../util/api/social.api';
 import { CardDetails } from './Discover';
+import { ReportDialog } from './ContactActions';
 
 export const BOXES = ['received', 'sent'];
 
 /**
  * Community › Invites (I-06.21, plans/06 §6.7): Received / Sent tabs (WAI-ARIA tabs, arrow keys move between them).
- * Received: the sender's anonymous card, their message, Accept / Decline / Block. Sent: the alias you invited and
+ * Received: the sender's anonymous card, their message, Accept / Decline / Block / Report (B-075: reporting also declines). Sent: the alias you invited and
  * "No response yet" / "Expired" / "Accepted" (then the revealed name and handle), with Withdraw while waiting.
  * Every action updates the list in place (no reload) and is announced in a polite live region.
  */
@@ -110,6 +111,7 @@ function ReceivedInvite({ item, t, languageNames, onDone }) {
   const confirm = useConfirm();
   const [busy, setBusy] = useState(false);
   const [limit, setLimit] = useState(null);
+  const [reporting, setReporting] = useState(false);
   const card = item.from;
   const titleId = `invite-${item.id}`;
 
@@ -156,7 +158,18 @@ function ReceivedInvite({ item, t, languageNames, onDone }) {
           aria-label={t('community.invites.decline_label', { alias: card.alias })}>{t('community.invites.decline')}</Button>
         <Button size="sm" variant="outline-danger" onClick={block} disabled={busy}
           aria-label={t('community.invites.block_label', { alias: card.alias })}>{t('community.invites.block')}</Button>
+        <Button size="sm" variant="outline-danger" onClick={() => setReporting(true)} disabled={busy}
+          aria-label={t('community.report.action_label', { name: card.alias })}>{t('community.report.action')}</Button>
       </div>
+      {reporting && (
+        <ReportDialog targetRef={card.card_id} name={card.alias} context="invite" refId={item.id}
+          onClose={() => setReporting(false)}
+          // A reported invite is declined (silently, as ever): it leaves the box whether or not the person is blocked.
+          afterReport={() => respondInviteAPICall(profile.token, item.id, 'decline').catch((failure) => {
+            if (failure?.status !== 404) throw failure;
+          })}
+          onDone={(message) => { setReporting(false); onDone(without, message); }} />
+      )}
     </article>
   );
 }

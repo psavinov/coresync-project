@@ -5,7 +5,7 @@ import Discover, { whyChips } from '../../components/community/Discover';
 import { blockedReason, INVITE_PRESETS } from '../../components/community/InviteDialog';
 import FeedbackProvider from '../../components/feedback/FeedbackProvider';
 import { useAuth } from '../../context/AuthContext';
-import { dismissMatchAPICall, getMatchesAPICall, sendInviteAPICall } from '../../util/api/social.api';
+import { blockPersonAPICall, dismissMatchAPICall, getMatchesAPICall, reportPersonAPICall, sendInviteAPICall } from '../../util/api/social.api';
 import { axeViolations } from '../../test-utils/axe';
 import { getProfileAPICall, updateProfileFieldsAPICall } from '../../util/api/profile.api';
 import { ChatStartNote, SAFETY_TIPS } from '../../components/community/SafetyTips';
@@ -18,6 +18,7 @@ vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../../util/api/profile.api', () => ({ getProfileAPICall: vi.fn(), updateProfileFieldsAPICall: vi.fn() }));
 vi.mock('../../util/api/social.api', () => ({
   getMatchesAPICall: vi.fn(), dismissMatchAPICall: vi.fn(), sendInviteAPICall: vi.fn(),
+  reportPersonAPICall: vi.fn(), blockPersonAPICall: vi.fn(),
 }));
 
 const card = (id, alias, extra = {}) => ({
@@ -75,6 +76,21 @@ describe('Community › Discover (I-06.20)', () => {
     expect(dismissMatchAPICall).toHaveBeenCalledWith('t', 'ref-1');
     expect(screen.getAllByText("Calm Heron won't be suggested for 30 days.").length).toBeGreaterThan(0);
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Bright Otter' })).toHaveFocus());
+  });
+
+  test('[B-075] Report on a card: reason, note, Also block; reported as a card, dismissed, blocked, card leaves', async () => {
+    reportPersonAPICall.mockResolvedValue({ id: 'r1', status: 'open' });
+    blockPersonAPICall.mockResolvedValue({});
+    renderDiscover();
+    userEvent.click(await screen.findByRole('button', { name: 'Report Calm Heron' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Report Calm Heron' });
+    userEvent.click(within(dialog).getByLabelText('Spam or advertising'));
+    userEvent.click(within(dialog).getByRole('button', { name: 'Send report' }));
+    await waitFor(() => expect(screen.queryByRole('article', { name: 'Calm Heron' })).not.toBeInTheDocument());
+    expect(reportPersonAPICall).toHaveBeenCalledWith('t', expect.objectContaining({ targetRef: 'ref-1', context: 'card', reason: 'spam' }));
+    expect(dismissMatchAPICall).toHaveBeenCalledWith('t', 'ref-1');
+    expect(blockPersonAPICall).toHaveBeenCalledWith('t', 'ref-1');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   test('invite in two taps: a preset is preselected; the card leaves the list', async () => {

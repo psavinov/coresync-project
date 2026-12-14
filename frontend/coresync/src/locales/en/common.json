@@ -396,6 +396,7 @@
     },
     "report": {
       "action": "Report",
+      "action_label": "Report {{name}}",
       "title": "Report {{name}}",
       "intro": "Reports go to our moderators. {{name}} won't be told who reported them.",
       "reason_legend": "What's wrong?",
