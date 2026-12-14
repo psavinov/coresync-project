@@ -39,7 +39,7 @@ export default function Community() {
   };
   return (
     <>
-      <PageHeader className="px-0 pt-0" title={t('nav.community')} purpose={t('page_purpose.community')} />
+      <PageHeader centered className="px-0 pt-0" title={t('nav.community')} purpose={t('page_purpose.community')} />
       <nav aria-label={t('community.sections')} className="mb-3">
         <ul className="nav nav-tabs">   {/* DS-14: page sections are underline tabs */}
           {SECTIONS.map((section) => {

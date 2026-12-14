@@ -45,7 +45,7 @@ export default function UpgradePrompt({ feature, limit, error, className = '' })
         </p>
         {plan && (
           <PlanLink inRouter={inRouter} to={`/pricing?plan=${encodeURIComponent(plan)}`}
-            className={`btn btn-primary btn-sm ${styles.cta}`}>
+            className={`btn btn-dawn btn-sm ${styles.cta}`}>
             {t('plan.upgrade_to', { plan: t(`plan.names.${plan}`, { defaultValue: plan }) })}
           </PlanLink>
         )}

@@ -137,7 +137,7 @@ const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, delete
 
   // DS-15: page header with the one primary (desktop; phones use the floating +); the map link is secondary.
   const header = (
-    <PageHeader title={t('common:nav.values')} purpose={t('common:page_purpose.values')}
+    <PageHeader centered title={t('common:nav.values')} purpose={t('common:page_purpose.values')}
       actions={values.length > 0 && (
         <>
           {mapOn && <Link className="btn btn-ghost btn-sm d-none d-lg-inline-flex" to="/app/map">{t('map.link')}</Link>}

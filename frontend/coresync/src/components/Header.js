@@ -245,7 +245,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
             {/* Plan 10: free users always see the way to a paid plan. */}
             {profile && upgrade?.free && (
               <li className={styles.authItem}>
-                <UpgradeButton className={`cs-nav-item ${mobileNavBar ? "nav-link" : `btn btn-primary ${styles.btnTop} ms-2`}`}
+                <UpgradeButton className={`cs-nav-item ${mobileNavBar ? "nav-link" : `btn btn-dawn ${styles.btnTop} ms-2`}`}
                   onClick={() => handleMenuClick(() => {}, true)} />
               </li>
             )}

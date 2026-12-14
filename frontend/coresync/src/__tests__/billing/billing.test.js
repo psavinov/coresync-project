@@ -233,7 +233,7 @@ describe('upgrade wherever a plan limits something (plan 10)', () => {
     const { unmount } = renderAt(<HistoryPlanNote />, '/app/report/history');
     expect(screen.getByRole('note')).toHaveTextContent('The automatic weekly report: available on Advanced.');
     expect(screen.getByRole('link', { name: 'Upgrade to Advanced' })).toHaveAttribute('href', '/pricing?plan=advanced');
-    expect(screen.getByRole('link', { name: 'Upgrade to Advanced' })).toHaveClass('btn', 'btn-primary');
+    expect(screen.getByRole('link', { name: 'Upgrade to Advanced' })).toHaveClass('btn', 'btn-dawn');
     unmount();
     signedIn({ plan: 'advanced', plan_name: 'Advanced', features: { 'reports.auto_weekly': true, 'reports.history.max_snapshots': 52 },
       upgrades: { 'reports.history.max_snapshots': { plan: 'premium', plan_name: 'Premium', limit: null } } });

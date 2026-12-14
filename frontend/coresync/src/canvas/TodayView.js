@@ -195,7 +195,7 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
 
   return (
     <div className={styles.today}>
-      <PageHeader title={t('common:nav.today')} purpose={t('common:page_purpose.today')} />
+      <PageHeader centered title={t('common:nav.today')} purpose={t('common:page_purpose.today')} />
       <div className={styles.stats} aria-live="polite">
         {total > 0 && (
           <span className="d-inline-flex align-items-center gap-2">
