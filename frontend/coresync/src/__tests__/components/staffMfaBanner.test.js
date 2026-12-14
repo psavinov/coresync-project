@@ -14,7 +14,7 @@ test('staff without two-step verification are asked to turn it on (I-13.05)', as
   useAuth.mockReturnValue({ profile: { ...PROFILE, mfa_enabled: false }, entitlements: { staff_mfa_required: true } });
   const { container } = renderBanner();
   expect(screen.getByText('Your staff role needs two-step verification before you can use staff tools.')).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Turn it on' })).toHaveAttribute('href', '/settings/security');
+  expect(screen.getByRole('link', { name: 'Turn it on' })).toHaveAttribute('href', '/settings/account?setup=mfa')   // B-081: opens the setup;
   expect(await axeViolations(container)).toEqual([]);
   userEvent.click(screen.getByRole('button', { name: /close/i }));
   expect(screen.queryByRole('link', { name: 'Turn it on' })).toBeNull();

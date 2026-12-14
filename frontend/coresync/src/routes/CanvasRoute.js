@@ -36,7 +36,7 @@ export default function CanvasRoute(props) {
 
 function CanvasShell({ settings = false, community = false }) {
   const { valueId, goalId } = useParams();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const { values, goals, getValues, getGoals } = useCanvas();
   const { profile } = useAuth();
@@ -75,7 +75,8 @@ function CanvasShell({ settings = false, community = false }) {
   useDocumentTitle(detail ? documentTitle(pathname, items, t) : null);
 
   // I-14.09 kill switches: a flag turned off sends its pages back to the old path.
-  if (settings && settingsTabRaw !== settingsTab) return <Navigate to={`/settings/${settingsTab}`} replace />;
+  // B-081: an old tab name keeps its query (e.g. ?setup=mfa) on the way to the new one.
+  if (settings && settingsTabRaw !== settingsTab) return <Navigate to={`/settings/${settingsTab}${search}`} replace />;
   if (!mapOn && pathname === '/app/map') return <Navigate to="/app/values" replace />;
   if (community && social !== null && social !== true) return <Navigate to="/app" replace />;
   if (!reportV2 && (pathname === '/app/review' || pathname === '/app/report/history')) {

@@ -156,7 +156,14 @@ test('ADM-002 · Two-step reminder for staff', async ({ page }) => {
   const b = page.getByRole('button', { name: 'Turn it on' }).or(page.getByRole('link', { name: 'Turn it on' })).first();
   await expect(b).toBeVisible();
   await b.click();
-  await expect(page.getByRole('dialog', { name: 'Set up two-step verification' }).or(page.getByRole('dialog', { name: "Confirm it's you" })).first()).toBeVisible();
+  // B-081: the link opens the setup itself (or the re-auth step before it), not just the Account tab
+  const setupOrReauth = () => page.getByRole('dialog', { name: 'Set up two-step verification' }).or(page.getByRole('dialog', { name: "Confirm it's you" })).first();
+  await expect(setupOrReauth()).toBeVisible();
+  await expect(page).toHaveURL(/\/settings\/account$/);
+  // an old link (/settings/security) keeps its query through the redirect
+  await page.goto('/settings/security?setup=mfa');
+  await expect(setupOrReauth()).toBeVisible();
+  await expect(page).toHaveURL(/\/settings\/account$/);
 });
 
 test('ADM-011 · Last admin protection (message check)', async () => {

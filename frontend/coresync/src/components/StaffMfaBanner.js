@@ -20,7 +20,7 @@ export default function StaffMfaBanner() {
     <Alert variant="warning" dismissible onClose={() => setHidden(true)}
       className="mt-2 mb-0 d-flex flex-wrap align-items-center gap-2" style={NOTICE_STYLE}>
       <span>{t('staff_mfa.banner')}</span>
-      <Link to="/settings/security" className="btn btn-sm btn-outline-secondary">{t('staff_mfa.action')}</Link>
+      <Link to="/settings/account?setup=mfa" className="btn btn-sm btn-outline-secondary">{t('staff_mfa.action')}</Link>
     </Alert>
   );
 }

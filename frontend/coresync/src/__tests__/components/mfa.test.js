@@ -91,6 +91,28 @@ describe('Settings › Two-step verification (I-13.04)', () => {
     expect(within(setup).getByLabelText('6-digit code')).toHaveFocus();
   });
 
+  test('[B-081] ?setup=mfa (the staff banner link) opens the setup at once and is removed from the URL', async () => {
+    window.history.replaceState(null, '', '/settings/account?setup=mfa');
+    fetch.mockReturnValueOnce(jsonResponse({ enabled: false, recovery_codes_left: 0 }))
+      .mockReturnValueOnce(jsonResponse({ secret: 'JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP', otpauth_uri: 'otpauth://totp/CoreSync:ada?secret=JBSWY3DPEHPK3PXP' }));
+    try {
+      render(<TwoStepVerification />, FEEDBACK);
+      expect(await screen.findByRole('dialog', { name: 'Set up two-step verification' })).toBeInTheDocument();
+      expect(window.location.search).toBe('');
+      expect(window.location.pathname).toBe('/settings/account');
+    } finally {
+      window.history.replaceState(null, '', '/');
+    }
+  });
+
+  test('[B-081] without ?setup=mfa nothing starts on its own', async () => {
+    fetch.mockReturnValueOnce(jsonResponse({ enabled: false, recovery_codes_left: 0 }));
+    render(<TwoStepVerification />, FEEDBACK);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Turn on' })).toBeEnabled());
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
   test('turning off asks for confirmation', async () => {
     useAuth.mockReturnValue({ profile: { ...PROFILE, mfa_enabled: true }, setProfile });
     fetch.mockReturnValueOnce(jsonResponse({ enabled: true, recovery_codes_left: 9 }))

@@ -119,6 +119,18 @@ export default function TwoStepVerification() {
   const markProfile = (enabled) => setProfile({ ...profile, mfa_enabled: enabled });
 
   const start = () => run((token, ok, err) => setupMfaAPICall(userId, token, ok, err), (data) => { setCode(''); setSetup(data); });
+
+  // B-081: `?setup=mfa` (the staff banner's "Turn it on") starts the setup once the status is known, as the button does.
+  const enabledNow = status?.enabled;
+  useEffect(() => {
+    if (enabledNow !== false || typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('setup') !== 'mfa') return;
+    url.searchParams.delete('setup');
+    window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+    start();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabledNow]);
   const verify = (event) => {
     event?.preventDefault();
     run((token, ok, err) => enableMfaAPICall(userId, token, code.trim(), ok, err), (data) => {
