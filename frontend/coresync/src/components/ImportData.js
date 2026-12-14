@@ -4,9 +4,11 @@ import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Table from 'react-bootstrap/Table';
 import { useAuth } from '../context/AuthContext';
+import { useEntitlement } from '../context/useEntitlement';
 import { toUserMessage } from '../util/api/errorMessages';
 import { IMPORT_TEMPLATES, importTemplateUrl, previewImportAPICall, runImportAPICall } from '../util/api/import.api';
 import Chip from './common/Chip';
+import UpgradePrompt from './common/UpgradePrompt';
 
 const MAX_BYTES = 1_000_000;
 const SEPARATOR = ' · ';
@@ -66,6 +68,7 @@ export default function ImportData() {
     }, (error) => setState({ status: 'error', message: toUserMessage(error, t('import.failed')) }));
   };
 
+  const maxValues = useEntitlement('values.max');
   const summary = result?.summary;
   const adds = summary ? summary.values + summary.goals + summary.actions : 0;
   const errorText = (e) => t(`import.error.${String(e.code).toLowerCase()}`, { field: t(`import.field.${e.field}`, e.field) });
@@ -95,6 +98,9 @@ export default function ImportData() {
         <div className="mt-3" aria-live="polite">
           <p className="mb-2"><strong>{fileName}</strong>: {t('import.summary', summary)}</p>
           {summary.invalid > 0 && <p className="small text-danger mb-2">{t('import.invalid', { count: summary.invalid })}</p>}
+          {result.rows.some((row) => row.errors.some((e) => e.code === 'VALUES_LIMIT')) && (
+            <UpgradePrompt feature="values.max" limit={maxValues} className="mb-2" />
+          )}
           <div style={{ maxHeight: '20rem', overflowY: 'auto' }}>
             <Table size="sm" className="small mb-2">
               <caption className="visually-hidden">{t('import.table_caption')}</caption>

@@ -6,6 +6,8 @@ import { formatDisplayDate } from '../util/dates';
 import styles from './ReportPage.module.css';
 import EmptyState from '../components/common/EmptyState';
 import PageHeader from '../components/layout/PageHeader';
+import UpgradePrompt from '../components/common/UpgradePrompt';
+import { useEntitlement } from '../context/useEntitlement';
 
 const HISTORY_LIMIT = 52;                       // a year of weekly reports
 const W = 640;
@@ -100,6 +102,7 @@ const ReportHistory = memo(function ReportHistory({ values = [] }) {
     <div className={styles.page}>
       <PageHeader id="history-title" className={`${styles.wide} px-0`} title={t('history.title')}
         purpose={t('common:page_purpose.history')} back={{ to: '/app/report', label: t('history.back') }} />
+      <HistoryPlanNote className={`${styles.wide} mb-3`} />
       <section aria-labelledby="history-title" className={`${styles.card} ${styles.wide}`}>
         <div className="d-flex flex-wrap align-items-end gap-2 mb-2">
           {values.length > 0 && (
@@ -190,3 +193,18 @@ const ReportHistory = memo(function ReportHistory({ values = [] }) {
 });
 
 export default ReportHistory;
+
+/**
+ * Plan 10: what the plan holds back on this page. Without the automatic weekly report nothing is saved on its own;
+ * otherwise the number of saved reports kept. Nothing on a plan without limits.
+ */
+export function HistoryPlanNote({ className }) {
+  const autoWeekly = useEntitlement('reports.auto_weekly');
+  const kept = useEntitlement('reports.history.max_snapshots');
+  const upgrades = useAuth()?.entitlements?.upgrades || {};
+  if (autoWeekly === false) return <UpgradePrompt feature="reports.auto_weekly" className={className} />;
+  if (typeof kept === 'number' && upgrades['reports.history.max_snapshots']) {
+    return <UpgradePrompt feature="reports.history.max_snapshots" limit={kept} className={className} />;
+  }
+  return null;
+}

@@ -14,8 +14,8 @@ import styles from './UpgradePrompt.module.css';
  *   <UpgradePrompt feature="values.max" limit={10} />        // limit reached: "Values: up to 10 on your plan. …"
  *   <UpgradePrompt error={apiError.body} />                   // FEATURE_NOT_AVAILABLE / LIMIT_REACHED from the API
  */
-function PlanLink({ inRouter, to, children }) {
-  return inRouter ? <Link to={to}>{children}</Link> : <a href={to}>{children}</a>;
+function PlanLink({ inRouter, to, className, children }) {
+  return inRouter ? <Link to={to} className={className}>{children}</Link> : <a href={to} className={className}>{children}</a>;
 }
 
 export default function UpgradePrompt({ feature, limit, error, className = '' }) {
@@ -38,14 +38,18 @@ export default function UpgradePrompt({ feature, limit, error, className = '' })
   return (
     <div className={`${styles.prompt} ${className}`} role="note">
       <Icon name="sparkles" className={styles.icon} />
-      <p className={styles.text}>
-        {text}{' '}
-        {plan
-          ? <PlanLink inRouter={inRouter} to={`/pricing?plan=${encodeURIComponent(plan)}`}>
-              {t('plan.upgrade_to', { plan: t(`plan.names.${plan}`, { defaultValue: plan }) })}
-            </PlanLink>
-          : <a href={helpPath('plans')} target="_blank" rel="noreferrer">{t('plan.see_plans')}</a>}
-      </p>
+      <div className={styles.body}>
+        <p className={styles.text}>
+          {text}
+          {!plan && <>{' '}<a href={helpPath('plans')} target="_blank" rel="noreferrer">{t('plan.see_plans')}</a></>}
+        </p>
+        {plan && (
+          <PlanLink inRouter={inRouter} to={`/pricing?plan=${encodeURIComponent(plan)}`}
+            className={`btn btn-primary btn-sm ${styles.cta}`}>
+            {t('plan.upgrade_to', { plan: t(`plan.names.${plan}`, { defaultValue: plan }) })}
+          </PlanLink>
+        )}
+      </div>
     </div>
   );
 }

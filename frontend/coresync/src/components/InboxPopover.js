@@ -24,7 +24,7 @@ export function linkFor(notification) {
     case 'report.ready': return '/app/report';
     case 'insight.new': return '/app/report';          // I-16.09: the weekly AI recap is on the report
     case 'security.alert': return '/settings/security';
-    case 'system.notice': return '/settings';
+    case 'system.notice': return notification.i18n?.code === 'ROLE_CHANGED' ? '/settings/subscription' : '/settings';
     case 'invite.received': return '/app/community/invites';
     case 'invite.accepted': return '/app/community/contacts';
     case 'message.received': return notification.data?.conversation_id

@@ -48,6 +48,18 @@ describe('ImportData (I-15.14)', () => {
     expect(screen.queryByRole('table')).toBeNull();
   });
 
+  test('over the values limit: the rows say so and an upgrade button shows (plan 10)', async () => {
+    useAuth.mockReturnValue({ profile: PROFILE, entitlements: { features: { 'values.max': 10 },
+      upgrades: { 'values.max': { plan: 'advanced', plan_name: 'Advanced', limit: 25 } } } });
+    const row = { row: '5', value: 'Art', goal: '', action: '', status: 'invalid', creates: [],
+      errors: [{ field: 'value', code: 'VALUES_LIMIT' }] };
+    fetch.mockReturnValueOnce(jsonResponse({ ...PREVIEW, rows: [...PREVIEW.rows, row] }));
+    render(<ImportData />);
+    pick();
+    expect(await screen.findByRole('note')).toHaveTextContent('Values: up to 10 on your plan. Advanced: up to 25.');
+    expect(screen.getByRole('link', { name: 'Upgrade to Advanced' })).toHaveAttribute('href', '/pricing?plan=advanced');
+  });
+
   test('nothing new: confirm is disabled; cancel clears the preview', async () => {
     fetch.mockReturnValueOnce(jsonResponse({ ...PREVIEW, summary: { ...PREVIEW.summary, values: 0, goals: 0, actions: 0 } }));
     render(<ImportData />);

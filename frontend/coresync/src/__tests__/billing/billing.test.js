@@ -219,3 +219,36 @@ describe('ways to upgrade (plan 10)', () => {
     expect(screen.getByTestId('probe')).toHaveTextContent('none');
   });
 });
+
+describe('upgrade wherever a plan limits something (plan 10)', () => {
+  const UPGRADES = {
+    'reports.auto_weekly': { plan: 'advanced', plan_name: 'Advanced' },
+    'reports.history.max_snapshots': { plan: 'advanced', plan_name: 'Advanced', limit: 52 },
+  };
+
+  test('report history: free shows the weekly report upgrade as a button; Advanced the saved-report limit', async () => {
+    const { HistoryPlanNote } = await import('../../report/ReportHistory');
+    signedIn({ plan: 'free', plan_name: 'Free', features: { 'reports.auto_weekly': false, 'reports.history.max_snapshots': 4 },
+      upgrades: UPGRADES });
+    const { unmount } = renderAt(<HistoryPlanNote />, '/app/report/history');
+    expect(screen.getByRole('note')).toHaveTextContent('The automatic weekly report: available on Advanced.');
+    expect(screen.getByRole('link', { name: 'Upgrade to Advanced' })).toHaveAttribute('href', '/pricing?plan=advanced');
+    expect(screen.getByRole('link', { name: 'Upgrade to Advanced' })).toHaveClass('btn', 'btn-primary');
+    unmount();
+    signedIn({ plan: 'advanced', plan_name: 'Advanced', features: { 'reports.auto_weekly': true, 'reports.history.max_snapshots': 52 },
+      upgrades: { 'reports.history.max_snapshots': { plan: 'premium', plan_name: 'Premium', limit: null } } });
+    const second = renderAt(<HistoryPlanNote />, '/app/report/history');
+    expect(screen.getByRole('note')).toHaveTextContent('Saved reports: up to 52 on your plan. Premium: no limit.');
+    second.unmount();
+    signedIn({ plan: 'premium', plan_name: 'Premium', features: { 'reports.auto_weekly': true, 'reports.history.max_snapshots': null },
+      upgrades: {} });
+    renderAt(<HistoryPlanNote />, '/app/report/history');
+    expect(screen.queryByRole('note')).toBeNull();
+  });
+
+  test('a plan change in the inbox opens Settings › Subscription', async () => {
+    const { linkFor } = await import('../../components/InboxPopover');
+    expect(linkFor({ type: 'system.notice', i18n: { code: 'ROLE_CHANGED' } })).toBe('/settings/subscription');
+    expect(linkFor({ type: 'system.notice', i18n: { code: 'OTHER' } })).toBe('/settings');
+  });
+});

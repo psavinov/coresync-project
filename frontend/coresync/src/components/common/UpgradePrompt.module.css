@@ -19,3 +19,14 @@
   margin: 0;
   font-size: var(--cs-text-sm);
 }
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cs-space-2);
+}
+
+.cta {
+  white-space: nowrap;
+}
