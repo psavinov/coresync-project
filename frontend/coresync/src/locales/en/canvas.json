@@ -129,7 +129,8 @@
       "update_failed": "We couldn't update the action. Please try again later.",
       "google_added": "Action added to your Google Calendar.",
       "google_partial": "Action saved, but we couldn't add it to your Google Calendar.",
-      "google_list_failed": "We couldn't load your Google calendars. Please try again later."
+      "google_list_failed": "We couldn't load your Google calendars. Please try again later.",
+      "notify_help": "Reminders appear in the app. To get them by email too, turn on reminder emails in Settings › Notifications."
     },
     "repeat": {
       "daily": "Daily",

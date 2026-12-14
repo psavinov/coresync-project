@@ -43,7 +43,8 @@
     "social": "Social & privacy",
     "account": "Account",
     "language": "Language",
-    "appearance": "Appearance"
+    "appearance": "Appearance",
+    "notifications": "Notifications"
   },
   "general": {
     "name": "Name",
@@ -324,5 +325,40 @@
       "action_without_goal": "An action needs a goal on the same row.",
       "values_limit": "Your plan's limit on values is reached."
     }
+  },
+  "notifications": {
+    "loading": "Loading your notification settings…",
+    "load_failed": "We couldn't load your notification settings. Please try again.",
+    "intro": "Choose what reaches you in the app and by email. Emails are off until you turn them on.",
+    "table_caption": "Notifications by type",
+    "type": "Notification",
+    "in_app": "In the app",
+    "email": "Email",
+    "in_app_label": "{{name}} in the app",
+    "email_label": "{{name}} by email",
+    "locked": "Always on, for your account's safety.",
+    "email_modes": {
+      "off": "Off",
+      "instant": "At once",
+      "daily": "Daily digest",
+      "weekly": "Weekly digest"
+    },
+    "types": {
+      "reminder_due": "Action reminders",
+      "report_ready": "Your report is ready",
+      "insight_new": "New insights",
+      "invite_received": "Invites you receive",
+      "invite_accepted": "Accepted invites",
+      "message_received": "Chat messages",
+      "system_notice": "Plan and service notices",
+      "security_alert": "Security alerts"
+    },
+    "quiet": "Quiet hours",
+    "quiet_help": "Emails sent at once wait until quiet hours end. Everything still arrives in your inbox.",
+    "quiet_start": "From",
+    "quiet_end": "Until",
+    "morning": "Morning summary",
+    "morning_help": "One notification each morning with the actions due that day, instead of a reminder for each action.",
+    "morning_time": "Time"
   }
 }

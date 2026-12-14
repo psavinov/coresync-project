@@ -8,6 +8,7 @@ vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../../components/AccountSecurity', () => ({ default: () => <div>security panel</div> }));
 vi.mock('../../components/PrivacySettings', () => ({ default: () => <div>privacy panel</div> }));
 vi.mock('../../components/profile/SocialPrivacySettings', () => ({ default: () => <div>social panel</div> }));
+vi.mock('../../components/NotificationSettings', () => ({ default: () => <div>notifications panel</div> }));
 
 const PROFILE = { _id: 'u1', name: 'Ada', email: 'ada@example.com', token: 't' };
 
@@ -25,7 +26,7 @@ describe('settings tabs as routes (I-05.16)', () => {
   beforeEach(() => useAuth.mockReturnValue({ profile: PROFILE, updateProfile: vi.fn(), setProfile: vi.fn() }));
 
   test('tab names, aliases for old links, unknown → profile', () => {
-    expect(SETTINGS_TABS).toEqual(['profile', 'social', 'account', 'language', 'appearance']);
+    expect(SETTINGS_TABS).toEqual(['profile', 'social', 'account', 'notifications', 'language', 'appearance']);
     expect(resolveSettingsTab('security')).toBe('account');
     expect(resolveSettingsTab('privacy')).toBe('social');
     expect(resolveSettingsTab('general')).toBe('profile');
@@ -37,6 +38,7 @@ describe('settings tabs as routes (I-05.16)', () => {
     ['profile', () => screen.getByLabelText('Name')],
     ['social', () => screen.getByText('privacy panel')],
     ['account', () => screen.getByText('security panel')],
+    ['notifications', () => screen.getByText('notifications panel')],
     ['language', () => screen.getByRole('radio', { name: 'Español' })],   // flag is aria-hidden
     ['appearance', () => screen.getByLabelText('Dark')],
   ])('a deep link to /settings/%s opens that tab', (tab, find) => {
@@ -44,9 +46,10 @@ describe('settings tabs as routes (I-05.16)', () => {
       <Route path="/settings/:tab" element={<Routed tab={tab} />} />
     </Routes></MemoryRouter>);
     expect(screen.getByRole('tab', { selected: true })).toHaveTextContent(
-      { profile: 'Profile', social: 'Social & privacy', account: 'Account', language: 'Language', appearance: 'Appearance' }[tab]);
+      { profile: 'Profile', social: 'Social & privacy', account: 'Account', notifications: 'Notifications', language: 'Language',
+        appearance: 'Appearance' }[tab]);
     expect(find()).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Save' }) === null).toBe(['social', 'language', 'appearance'].includes(tab));
+    expect(screen.queryByRole('button', { name: 'Save' }) === null).toBe(['social', 'notifications', 'language', 'appearance'].includes(tab));
   });
 
   test('choosing a tab reports it to the router', () => {

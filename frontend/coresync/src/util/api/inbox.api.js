@@ -33,3 +33,9 @@ export function getNotificationPreferencesAPICall(userId, token, successCallback
   return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/notification-preferences', { path: { user_id: userId }, token }),
     successCallback, errorCallback);
 }
+
+/** Change some of them (B-068): `{types: {<type>: {in_app?, email?}}, quiet_hours?, morning_summary?}`. */
+export function updateNotificationPreferencesAPICall(userId, token, patch, successCallback, errorCallback) {
+  return withCallbacks(apiCall('patch', '/api/v1/users/{user_id}/notification-preferences',
+    { path: { user_id: userId }, body: patch, token }), successCallback, errorCallback);
+}

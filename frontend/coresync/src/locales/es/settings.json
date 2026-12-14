@@ -43,7 +43,8 @@
     "social": "Comunidad y privacidad",
     "account": "Cuenta",
     "language": "Idioma",
-    "appearance": "Apariencia"
+    "appearance": "Apariencia",
+    "notifications": "Notificaciones"
   },
   "general": {
     "name": "Nombre",
@@ -324,5 +325,40 @@
       "action_without_goal": "Una acción necesita una meta en la misma fila.",
       "values_limit": "Has llegado al límite de valores de tu plan."
     }
+  },
+  "notifications": {
+    "loading": "Cargando tus ajustes de notificaciones…",
+    "load_failed": "No pudimos cargar tus ajustes de notificaciones. Inténtalo de nuevo.",
+    "intro": "Elige qué te llega en la app y por correo. Los correos están desactivados hasta que los actives.",
+    "table_caption": "Notificaciones por tipo",
+    "type": "Notificación",
+    "in_app": "En la app",
+    "email": "Correo",
+    "in_app_label": "{{name}} en la app",
+    "email_label": "{{name}} por correo",
+    "locked": "Siempre activado, por la seguridad de tu cuenta.",
+    "email_modes": {
+      "off": "Desactivado",
+      "instant": "Al momento",
+      "daily": "Resumen diario",
+      "weekly": "Resumen semanal"
+    },
+    "types": {
+      "reminder_due": "Recordatorios de acciones",
+      "report_ready": "Tu informe está listo",
+      "insight_new": "Nuevas observaciones",
+      "invite_received": "Invitaciones recibidas",
+      "invite_accepted": "Invitaciones aceptadas",
+      "message_received": "Mensajes del chat",
+      "system_notice": "Avisos del plan y del servicio",
+      "security_alert": "Alertas de seguridad"
+    },
+    "quiet": "Horas de silencio",
+    "quiet_help": "Los correos «al momento» esperan a que terminen las horas de silencio. Todo sigue llegando a tu bandeja.",
+    "quiet_start": "Desde",
+    "quiet_end": "Hasta",
+    "morning": "Resumen matutino",
+    "morning_help": "Una notificación cada mañana con las acciones del día, en lugar de un recordatorio por acción.",
+    "morning_time": "Hora"
   }
 }

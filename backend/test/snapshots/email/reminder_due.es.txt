@@ -7,9 +7,9 @@ Un recordatorio para hoy: Call mom
 
 Abrir Hoy: http://localhost:3000/app
 
-Recibes estos correos porque tienes activados los recordatorios por correo. Cambiar la configuración de notificaciones: http://localhost:3000/settings
+Recibes estos correos porque tienes activados los recordatorios por correo. Cambiar la configuración de notificaciones: http://localhost:3000/settings/notifications
 
 --
 Recibes este correo porque tienes una cuenta de CoreSync.
 
---- html bytes: 10896 ---
+--- html bytes: 10910 ---

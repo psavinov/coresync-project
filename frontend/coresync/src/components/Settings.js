@@ -23,6 +23,7 @@ import SocialPrivacySettings from './profile/SocialPrivacySettings';
 import AvatarSetting from './profile/AvatarSetting';
 import { FlagLabel, LANGUAGE_NAMES } from './LanguageSelector';
 import { useLanguageSync } from './LanguageSync';
+import NotificationSettings from './NotificationSettings';
 import { SELECTABLE_LANGUAGES, setLanguage } from '../i18n';
 import { useTheme } from '../theme/ThemeContext';
 import { osPrefersReducedMotion, setReduceMotion, storedReduceMotion } from '../util/motion';
@@ -35,9 +36,9 @@ export const EDITABLE_FIELDS = ['name', 'email', 'date_of_birth', 'subscribed_to
  * Settings tabs (I-05.16, plans/05 §5.6): each is a route, /settings/<tab>, so a tab can be linked to directly.
  * Older links keep working: general → profile, privacy → social, security → account.
  */
-export const SETTINGS_TABS = ['profile', 'social', 'account', 'language', 'appearance'];
+export const SETTINGS_TABS = ['profile', 'social', 'account', 'notifications', 'language', 'appearance'];
 const TAB_ALIASES = { general: 'profile', privacy: 'social', security: 'account' };
-const SAVED_TABS = new Set(['profile', 'account']);   // social, language and appearance save as you go
+const SAVED_TABS = new Set(['profile', 'account']);   // the other tabs save as you go
 const THEMES = [['light', 'sun'], ['dark', 'moon'], ['system', 'monitor']];
 
 export function resolveSettingsTab(tab) {
@@ -251,6 +252,9 @@ function Settings ({setOpenSettings, tab, onTabChange}) {
                     </div>
                     <AccountSecurity />
                     <StaffLinks />
+                  </Tab>
+                  <Tab eventKey="notifications" title={t('tabs.notifications')} mountOnEnter>
+                    <NotificationSettings />
                   </Tab>
                   <Tab eventKey="language" title={t('tabs.language')} mountOnEnter>
                     <LanguageTab />

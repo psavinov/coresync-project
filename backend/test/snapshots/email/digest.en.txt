@@ -10,9 +10,9 @@ Here's what happened in CoreSync this week:
 
 Open CoreSync: http://localhost:3000/app
 
-You get this summary because digest emails are on. Change notification settings: http://localhost:3000/settings
+You get this summary because digest emails are on. Change notification settings: http://localhost:3000/settings/notifications
 
 --
 You received this email because you have a CoreSync account.
 
---- html bytes: 11315 ---
+--- html bytes: 11329 ---

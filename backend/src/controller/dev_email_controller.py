@@ -32,9 +32,9 @@ SAMPLE_PARAMS = {
                          "link": "http://localhost:3000/forgot-password"},
     "account_inactive": {"name": "Ada", "date": "26 Dec 2026", "link": "http://localhost:3000/?login=1"},
     "digest": {"name": "Ada", "period": "this week", "lines": ["Reminder: Call mom", "Your weekly report is ready"],
-               "link": "http://localhost:3000/app", "settings_link": "http://localhost:3000/settings"},
+               "link": "http://localhost:3000/app", "settings_link": "http://localhost:3000/settings/notifications"},
     "reminder_due": {"name": "Ada", "summary": "Call mom", "link": "http://localhost:3000/app",
-                     "settings_link": "http://localhost:3000/settings"},
+                     "settings_link": "http://localhost:3000/settings/notifications"},
     "support_reply": {"name": "Ada", "ticket_subject": "Can't add a goal", "ticket_ref": "T7K2Q9",
                       "reply": "Thanks for the report!\nIt's fixed in today's release.", "link": "http://localhost:3000/help"},
 }

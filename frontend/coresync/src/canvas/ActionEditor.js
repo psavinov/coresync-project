@@ -372,8 +372,11 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                   className="mt-2"
                   checked={sendNotification}
                   label={t('action.editor.notify')}
+                  aria-describedby="notify-help"
                   onChange={(event) => setSendNotification(event.target.checked)}
                 />
+                {/* B-068: reminder emails are opt-in (Settings › Notifications); say so where the reminder is set */}
+                <Form.Text id="notify-help" className="fw-light helper-text" muted>{t('action.editor.notify_help')}</Form.Text>
               </Col>
             </Row>
           </Form>

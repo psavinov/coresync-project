@@ -105,9 +105,16 @@ test('ACT-010/011 · Ladder', async ({ page }) => {
 });
 
 test('ACT-012..014 · Reminder email, skip today, stop', async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(480_000);
   const u = await goalPage(page);
+  // B-068: reminder emails are opt-in, in Settings › Notifications.
+  await page.goto('/settings/notifications');
+  const s = page.getByRole('dialog');
+  await s.getByLabel('Action reminders by email').selectOption('instant');
+  await expect(s.getByRole('status')).toHaveText('Saved.');
+  await page.goto(`/app/goals/${u.seed[0].goal._id}`);
   const d = await openAdd(page);
+  await expect(d.getByText('turn on reminder emails in Settings › Notifications')).toBeVisible();
   await d.getByLabel('Summary').fill('Remind me');
   const t = new Date(Date.now() + 2 * 60_000);
   const hhmm = t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
@@ -115,7 +122,8 @@ test('ACT-012..014 · Reminder email, skip today, stop', async ({ page }) => {
   await d.getByLabel('Notify me').check();
   await d.getByRole('button', { name: 'Save' }).click();
   await expect(d).toHaveCount(0);
-  await waitForEmail(u.email, { subject: /Remind me/, timeout: 200_000 });
+  const mail = await waitForEmail(u.email, { subject: /reminder/i, timeout: 400_000 });   // due ≤3 min + 2 min presence window + router tick
+  expect(mail.text).toContain('Remind me');
   expect(JSON.stringify(await inbox(u))).toMatch(/REMINDER|Remind me/);
   await main(page).getByRole('button', { name: 'Options for "Remind me"' }).click();
   await page.getByRole('button', { name: "Skip today's reminder" }).click();

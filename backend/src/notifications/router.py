@@ -86,7 +86,7 @@ def _send_email(db, notification, user):
     from email_delivery.sender import get_email_sender
     from auth.verification import app_link
     params = {"name": user.get("name") or "", "summary": notification["i18n"]["params"].get("summary", ""),
-              "link": app_link("/app"), "settings_link": app_link("/settings")}
+              "link": app_link("/app"), "settings_link": app_link("/settings/notifications")}
     category = email_category(notification["type"])
     return get_email_sender().send(
         notification["type"].replace(".", "_"), user["email"], user.get("language") or "en", params,

@@ -126,7 +126,7 @@ def send_digest(db, user_id, frequency, run_at, now=None):
     provider_id = get_email_sender().send(
         "digest", user["email"], lang,
         {"name": user.get("name") or "", "period": PERIOD[lang][frequency], "lines": lines,
-         "link": app_link("/app"), "settings_link": app_link("/settings")},
+         "link": app_link("/app"), "settings_link": app_link("/settings/notifications")},
         category="digest", headers=unsubscribe.headers(user_id, "digest"),
         return_path=bounces.verp_address(user_id))
     for n in items:

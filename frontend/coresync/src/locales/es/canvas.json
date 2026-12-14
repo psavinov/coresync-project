@@ -132,7 +132,8 @@
       "update_failed": "No pudimos actualizar la acción. Inténtalo más tarde.",
       "google_added": "Acción añadida a tu Google Calendar.",
       "google_partial": "La acción se guardó, pero no pudimos añadirla a tu Google Calendar.",
-      "google_list_failed": "No pudimos cargar tus calendarios de Google. Inténtalo más tarde."
+      "google_list_failed": "No pudimos cargar tus calendarios de Google. Inténtalo más tarde.",
+      "notify_help": "Los recordatorios aparecen en la app. Para recibirlos también por correo, activa los correos de recordatorios en Ajustes › Notificaciones."
     },
     "repeat": {
       "daily": "Diario",
