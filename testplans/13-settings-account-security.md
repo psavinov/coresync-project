@@ -55,7 +55,7 @@ account** for anything that changes the password or deletes the account.
 - User: a new account, in Chrome (DevTools › More tools › WebAuthn › add a virtual authenticator if you have no
   fingerprint reader)
 - Steps: 1. Passkeys › "Add a passkey". 2. Confirm on the device.
-- Expected: "Passkey added. You can now sign in with it." Listed with "Added <date>", "not used yet". Inbox: "A passkey
+- Expected: "Passkey added. You can now log in with it." Listed with "Added <date>", "not used yet". Inbox: "A passkey
   was added to your account".
 
 ### ACC-021 · Rename a passkey
@@ -66,7 +66,7 @@ account** for anything that changes the password or deletes the account.
 ### ACC-022 · Remove a passkey
 - User: the account from ACC-020
 - Steps: 1. "Remove" › confirm.
-- Expected: Removed; it can no longer sign in. Inbox: "A passkey was removed from your account".
+- Expected: Removed; it can no longer be used to log in. Inbox: "A passkey was removed from your account".
 
 ### ACC-023 · Browser without passkeys
 - User: any, in a browser without WebAuthn
@@ -106,7 +106,7 @@ account** for anything that changes the password or deletes the account.
 
 ### ACC-050 · Import: templates
 - User: Free
-- Steps: 1. "Import goals and habits" › download a template.
+- Steps: 1. "Import values, goals and actions" › download a template.
 - Expected: A CSV/spreadsheet template with columns value, value weight, goal, goal weight, minimum, target, stretch,
   deadline, action, repeat, level.
 

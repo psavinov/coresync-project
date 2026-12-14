@@ -31,7 +31,12 @@ W=1 testplans/specs/run.sh tests/18-19.spec.mjs   # admin/limit tests change sha
 
 ## Notes
 
-- **Expected failures:** some tests fail on purpose until open bugs are fixed. Examples are B-054, B-056 to B-059, B-064, B-071 to B-081 (see `plans/2026-Improvements/Bugs/Known-Bugs.md`). A failing test whose title matches an open bug's "Found" case is a known failure.
+- **Expected failures:** none. The bugs from the first run (B-054 to B-086) are fixed. A new failure is either a bug
+  or the plan drifting from the app: check the plan case against the app before filing.
+- **Account age:** `persona({ aged: true })` (the default) also moves the onboarding finish date 30 days back, because
+  Today shows insights only 7 days after onboarding. Use `aged: false` for a brand-new account.
+- **"More options":** editors keep optional fields (colour, importance, deadline, reminders) folded, and remember
+  the choice per user. `openMore(dialog)` opens the section if it's closed.
 - **Throttling is off on the E2E stack.** AUTH-005 (login slowdown) needs the dev stack.
 - **AI isn't served on the E2E stack.** GOAL-022/025/026, PLN-010/011 and ADM-014 can't be fully verified there.
 - **Manual only:**

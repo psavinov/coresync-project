@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { expect, persona, logIn, openApp, api, isoDay, seedValueGoalAction } from '../fx.mjs';
+import { expect, persona, logIn, openApp, api, isoDay, seedValueGoalAction, openMore } from '../fx.mjs';
 
 const main = (page) => page.getByRole('main');
 const dlg = (page) => page.getByRole('dialog');
@@ -151,12 +151,17 @@ test('TOD-008 · Due in next 14 days', async ({ page }) => {
   await expect(r).toContainText(/due /);
 });
 
-test('TOD-009/010/011 · Next step, hide, weekly review link', async ({ page }) => {
+test('TOD-009/010 · Next step, hide', async ({ page }) => {
   const u = await persona({ data: true });
   await openApp(page, u);
+  // DS-23: insights wait for the first check-in
+  await expect(main(page).getByRole('complementary', { name: 'Next step' })).toHaveCount(0);
+  await main(page).getByRole('button', { name: 'Mark Health action done' }).click();
+  await expect(toast(page)).toContainText('Done: Health action');
+  await page.reload();
   const card = main(page).getByRole('complementary', { name: 'Next step' });
   const first = await card.innerText();
-  await card.getByRole('button', { name: 'Hide for 30 days' }).click();
+  await card.getByRole('button', { name: /^Hide/ }).click();
   await expect(toast(page)).toContainText('Hidden for 30 days.');
   await page.reload();
   await expect(main(page).getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
@@ -167,6 +172,14 @@ test('TOD-009/010/011 · Next step, hide, weekly review link', async ({ page }) 
     await expect(page).toHaveURL(/\/app\/report$/);
     await page.goBack();
   }
+});
+
+test('TOD-011 · Weekly review entry point (Sundays)', async ({ page }) => {
+  const u = await persona({ data: true });
+  const now = new Date();
+  const sunday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ((7 - now.getDay()) % 7), 12);
+  await page.clock.setFixedTime(sunday);
+  await openApp(page, u);
   await main(page).getByRole('link', { name: 'Start the weekly review' }).click();
   await expect(page).toHaveURL(/\/app\/review/);
 });
@@ -180,9 +193,10 @@ test('TOD-012 · Swipe on phone', async ({ browser }) => {
   // B-066: the hint is shown once as text on touch screens; items are no longer named by it.
   const item = main(page).getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Mark .* done$/ }) }).first();
   await expect(item).toBeVisible();
-  await expect(main(page).getByText('Swipe right for Done, left for Skip')).toHaveCount(1);
-  await expect(main(page).getByText('Swipe right for Done, left for Skip')).toBeVisible();
-  await expect(main(page).getByRole('listitem', { name: 'Swipe right for Done, left for Skip' })).toHaveCount(0);
+  // DS-21: explained by the "Swipe to check in." tip (TOD-017)
+  await expect(page.getByText('Swipe to check in.')).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText('Right for Done, left for Skip.')).toBeVisible();
+  await expect(main(page).getByRole('listitem', { name: /Swipe/ })).toHaveCount(0);
   const b = await item.boundingBox();
   const swipe = async (dx) => {
     const cdp = await ctx.newCDPSession(page);
@@ -243,8 +257,10 @@ test('VAL-003..005 · Catalogue add, already added, no match', async ({ page }) 
   const d = page.getByRole('dialog');
   await d.getByRole('searchbox', { name: 'Value' }).fill('fam');
   await d.getByRole('button', { name: 'Family', exact: true }).click();
+  await openMore(d);
   const s = d.getByRole('slider', { name: /^Importance/ });
   await s.focus();
+  await page.keyboard.press('Home');
   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
   await expect(d.getByRole('slider', { name: /^Importance/ })).toHaveAccessibleName('Importance: 4');
   await d.getByRole('button', { name: 'Save' }).click();
@@ -262,6 +278,7 @@ async function ownValue(page, name, { colour = 'Indigo' } = {}) {
   const d = page.getByRole('dialog');
   await d.locator('label[for="value-source-custom"]').click();
   await d.getByRole('textbox', { name: 'Value' }).or(d.getByRole('searchbox', { name: 'Value' })).first().fill(name);
+  await openMore(d);
   if (colour) await d.getByRole('radio', { name: colour }).click({ force: true });
   return d;
 }
@@ -360,7 +377,7 @@ test('VAL-017..019 · Open value, sidebar, collapse', async ({ page }) => {
   const m = main(page);
   await m.getByRole('list', { name: '3 values' }).getByRole('link', { name: 'Health' }).click();
   await expect(page).toHaveURL(/\/app\/values\/.+/);
-  await expect(m.getByRole('heading', { name: 'Goals for Health' })).toBeVisible();
+  await expect(m.getByRole('heading', { level: 1, name: 'Health' })).toBeVisible();
   const nav = m.getByRole('navigation', { name: 'Your values' });
   await nav.getByRole('button', { name: 'Show goals of Family' }).click();
   await nav.getByRole('link', { name: 'Family goal' }).click();
@@ -424,7 +441,7 @@ async function valuePage(page, opts = {}) {
   const u = await persona({ data: true, ...opts });
   await openApp(page, u);
   await page.goto(`/app/values/${u.seed[0].value._id}`);
-  await expect(main(page).getByRole('heading', { name: 'Goals for Health' })).toBeVisible();
+  await expect(main(page).getByRole('heading', { level: 1, name: 'Health' })).toBeVisible();
   return u;
 }
 async function newGoal(page, title) {
@@ -447,8 +464,9 @@ test('GOAL-001/002 · Tree with status; empty tree', async ({ page }) => {
 test('GOAL-003..005 · Create, required, duplicate', async ({ page }) => {
   await valuePage(page);
   let d = await newGoal(page, 'Run a 10k');
-  await expect(d.getByRole('tab', { name: 'Details' })).toBeVisible();
-  await expect(d.getByRole('tab', { name: 'Targets' })).toBeVisible();
+  // DS-23: one form, no tabs; Minimum is always shown
+  await expect(d.getByRole('tab')).toHaveCount(0);
+  await expect(d.getByLabel('Minimum')).toBeVisible();
   await d.getByRole('button', { name: 'Save' }).click();
   await expect(d).toHaveCount(0);
   await expect(main(page).getByRole('link', { name: 'Run a 10k' }).first()).toBeVisible();
@@ -465,15 +483,13 @@ test('GOAL-006..008 · Deadline, overdue, targets', async ({ page }) => {
   await main(page).getByRole('link', { name: 'Health goal' }).first().click();
   await main(page).getByRole('button', { name: 'Edit goal' }).click();
   const d = page.getByRole('dialog');
+  await openMore(d);
   await d.getByLabel('Set a deadline').check();
   await d.getByRole('button', { name: 'More about this field' }).last().click();
   await expect(d.getByText(/A deadline turns a wish into a plan/)).toBeVisible();
   await d.getByLabel(/Deadline/).last().fill(isoDay(21));
-  await d.getByRole('tab', { name: 'Targets' }).click();
-  for (const h of ['The least you\'d be happy with.', 'What success looks like.', 'Your best-case result.']) {
-    // hints may be behind "More about this field"
-  }
   await d.getByLabel('Minimum').fill('5k in 35 min');
+  await d.getByRole('button', { name: 'Add Target and Stretch' }).click();
   await d.getByLabel('Target', { exact: true }).fill('10k in 60 min');
   await d.getByLabel('Stretch').fill('10k in 50 min');
   const helps = d.getByRole('button', { name: 'More about this field' });
@@ -512,7 +528,8 @@ test('GOAL-009..011 · Edit goal name everywhere, delete+undo, sub-goal', async 
   await expect(main(page).getByRole('button', { name: /(Show|Hide) sub-goals of Renamed goal/ })).toBeVisible();
   // delete
   await page.goto(`/app/goals/${u.seed[0].goal._id}`);
-  await main(page).getByRole('button', { name: 'Delete goal' }).click();
+  await main(page).getByRole('button', { name: 'More for "Renamed goal"' }).click();
+  await page.getByRole('menuitem', { name: 'Delete goal' }).or(page.getByRole('button', { name: 'Delete goal' })).first().click();
   const c = page.getByRole('dialog').getByRole('button', { name: /Delete/ });
   if (await c.isVisible().catch(() => false)) await c.click();
   await expect(toast(page)).toContainText("Deleted 'Renamed goal'.");
@@ -577,7 +594,7 @@ test('GOAL-017..020 · Need inspiration', async ({ page }) => {
   await btn.click();
   await expect(btn).toHaveAttribute('aria-expanded', 'false');
   await btn.click();
-  const pick = d.locator('li button[aria-pressed]').first();   // an idea (the editor's tabs are li buttons too)
+  const pick = d.locator('li button[aria-pressed]').first();   // an idea
   await pick.click();
   await expect(d.getByLabel('Goal', { exact: true })).not.toHaveValue('');
 });
@@ -586,4 +603,149 @@ test('GOAL-025 · No Improve with AI on Free', async ({ page }) => {
   const u = await valuePage(page);
   await newGoal(page, 'get fit');
   await expect(page.getByRole('dialog').getByRole('button', { name: 'Improve with AI' })).toHaveCount(0);
+});
+
+// ---------------- DS-15 / DS-21 / DS-23 additions ----------------
+test('ONB-001 · Wizard header, step count and bar; buttons sticky only on a phone', async ({ page }) => {
+  const u = await persona({ onboarding: null });
+  await logIn(page, u);
+  await page.goto('/app');
+  const m = main(page);
+  await expect(m.getByRole('heading', { level: 1, name: 'Welcome' })).toBeVisible();
+  await expect(m.getByText('Step 1 of 5', { exact: true })).toBeVisible();
+  await expect(m.locator('.cs-steps > span')).toHaveCount(5);
+  await expect(m.locator('.cs-steps > span.cs-steps-on')).toHaveCount(1);
+  await expect(m.getByRole('list', { name: /steps|progress/i }).getByRole('listitem').first()).toHaveAttribute('aria-current', 'step');
+  await expect(m.getByRole('button', { name: "Let's start" })).toBeVisible();
+  await expect(m.getByRole('button', { name: 'Skip setup' })).toBeVisible();
+  const pos = async () => m.locator('.cs-sticky-actions').first().evaluate((el) => getComputedStyle(el).position);
+  expect(await pos()).not.toBe('sticky');
+  await page.setViewportSize({ width: 375, height: 700 });
+  expect(await pos()).toBe('sticky');
+});
+
+test('TOD-016 · Today page header', async ({ page }) => {
+  await openApp(page, await persona({ data: true }));
+  await expect(main(page).getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
+  await expect(main(page).getByText("What's due today, and how your week is going.")).toBeVisible();
+});
+
+test('TOD-017 · Swipe tip: touch only, gone after the first check-in', async ({ browser, page }) => {
+  const u = await persona({ data: true });
+  await openApp(page, u);   // desktop, mouse
+  await page.waitForTimeout(3000);
+  await expect(page.getByText('Swipe to check in.')).toHaveCount(0);
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, hasTouch: true, baseURL: 'http://localhost:3100', serviceWorkers: 'block' });
+  const phone = await ctx.newPage();
+  await openApp(phone, u);   // the header "Log in" is desktop-only
+  await phone.setViewportSize({ width: 390, height: 844 });
+  await phone.reload();
+  const tip = phone.getByRole('note', { name: 'Swipe to check in.' });
+  await expect(tip).toBeVisible({ timeout: 10_000 });
+  await expect(tip.getByRole('button', { name: 'Got it' })).toBeVisible();
+  await expect(tip.getByRole('button', { name: 'Turn off tips' })).toBeVisible();
+  await main(phone).getByRole('button', { name: 'Mark Health action done' }).click();
+  await expect(tip).toBeHidden();
+  await phone.reload();
+  await phone.waitForTimeout(3000);
+  await expect(phone.getByRole('note', { name: 'Swipe to check in.' })).toHaveCount(0);
+  await ctx.close();
+});
+
+test('TOD-018 · No insight right after onboarding, even after a check-in', async ({ page }) => {
+  const u = await persona({ data: true, aged: false });   // onboarding finished just now
+  await openApp(page, u);
+  await expect(main(page).getByRole('complementary', { name: 'Next step' })).toHaveCount(0);
+  await main(page).getByRole('button', { name: 'Mark Health action done' }).click();
+  await expect(toast(page)).toContainText('Done: Health action');
+  await page.reload();
+  await expect(main(page).getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
+  await page.waitForTimeout(1500);
+  await expect(main(page).getByRole('complementary', { name: 'Next step' })).toHaveCount(0);
+});
+
+test('VAL-024 · Colour and importance under More options, remembered', async ({ page }) => {
+  await openApp(page, await persona());
+  await page.goto('/app/values');
+  await main(page).getByRole('button', { name: 'Add a value' }).first().click();
+  let d = dlg(page);
+  const toggle = d.getByRole('button', { name: /^More options/ });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toContainText('Colour and importance (3 of 5)');
+  await expect(d.getByRole('slider', { name: /^Importance/ })).toBeHidden();
+  await toggle.click();
+  await expect(d.getByRole('button', { name: /^Fewer options/ })).toHaveAttribute('aria-expanded', 'true');
+  await expect(d.getByRole('slider', { name: /^Importance/ })).toBeVisible();
+  await d.getByRole('button', { name: 'Close' }).first().click();
+  await main(page).getByRole('button', { name: 'Add a value' }).first().click();
+  d = dlg(page);
+  await expect(d.getByRole('button', { name: /^Fewer options/ })).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('VAL-025 · A new value gets an unused colour', async ({ page }) => {
+  const u = await persona({ data: true });
+  await openApp(page, u);
+  await page.goto('/app/values');
+  await main(page).getByRole('button', { name: 'Add a value' }).first().click();
+  const d = dlg(page);
+  await d.locator('label[for="value-source-custom"]').click();
+  await d.getByRole('textbox', { name: 'Value' }).or(d.getByRole('searchbox', { name: 'Value' })).first().fill('Music');
+  await d.getByRole('button', { name: 'Save' }).click();
+  await expect(d).toHaveCount(0);
+  const values = await api('GET', `/users/${u.id}/values`, { token: u.token });
+  const list = Array.isArray(values) ? values : values.items || values.values;
+  const music = list.find((v) => v.title === 'Music');
+  const others = list.filter((v) => v.title !== 'Music').map((v) => v.color.toLowerCase());
+  expect(others).not.toContain(music.color.toLowerCase());
+});
+
+test('VAL-026 · Values header: Add in the header on desktop, + button on a phone', async ({ page }) => {
+  await openApp(page, await persona({ data: true }));
+  await page.goto('/app/values');
+  const m = main(page);
+  await expect(m.getByRole('heading', { level: 1, name: 'Values' })).toBeVisible();
+  await expect(m.getByText('What matters to you, most important first.')).toBeVisible();
+  await expect(m.getByRole('button', { name: 'Add a value' }).first()).toBeVisible();
+  await page.setViewportSize({ width: 375, height: 800 });
+  await expect(m.locator('header').first().getByRole('button', { name: 'Add a value' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Add value', exact: true })).toBeVisible();   // the floating +
+});
+
+test('GOAL-028 · Goal page header: one secondary Edit, Delete in the ⋯ menu', async ({ page }) => {
+  const u = await valuePage(page);
+  await page.goto(`/app/goals/${u.seed[0].goal._id}`);
+  const m = main(page);
+  await expect(m.getByRole('link', { name: 'Back to Health' })).toBeVisible();
+  await expect(m.getByRole('heading', { level: 1, name: 'Health goal' })).toBeVisible();
+  await expect(m.getByRole('button', { name: 'Edit goal' })).not.toHaveClass(/btn-primary/);
+  await expect(m.getByRole('button', { name: 'Delete goal' })).toHaveCount(0);
+  await expect(m.locator('header').first().locator('.btn-primary')).toHaveCount(0);
+  await m.getByRole('button', { name: 'More for "Health goal"' }).click();
+  await expect(page.getByRole('menuitem', { name: 'Delete goal' }).or(page.getByRole('button', { name: 'Delete goal' })).first()).toBeVisible();
+});
+
+test('GOAL-029 · Empty target level: name and "Add a target" only', async ({ page }) => {
+  const u = await valuePage(page);
+  await page.goto(`/app/goals/${u.seed[0].goal._id}`);
+  const m = main(page);
+  await expect(m.getByText('No target set yet.')).toHaveCount(0);
+  await m.getByRole('button', { name: 'Add a target for Target' }).click();
+  const d = dlg(page);
+  await expect(d.getByLabel('Target', { exact: true })).toBeVisible();
+  await expect(d.getByLabel('Stretch')).toBeVisible();
+});
+
+test('GOAL-030 · Goal editor remembers More options; summary names what is inside', async ({ page }) => {
+  const u = await valuePage(page);
+  await page.goto(`/app/goals/${u.seed[0].goal._id}`);
+  await main(page).getByRole('button', { name: 'Edit goal' }).click();
+  let d = dlg(page);
+  const toggle = d.getByRole('button', { name: /^More options/ });
+  await expect(toggle).toContainText(/Importance \(\d of 5\) and deadline/);
+  await toggle.click();
+  await d.getByRole('button', { name: 'Close' }).first().click();
+  await page.goto(`/app/goals/${u.seed[1].goal._id}`);
+  await main(page).getByRole('button', { name: 'Edit goal' }).click();
+  d = dlg(page);
+  await expect(d.getByLabel('Set a deadline')).toBeVisible();
 });

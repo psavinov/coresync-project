@@ -222,10 +222,10 @@ def complete_login():
     body = json_body()
     claims = _decode_challenge(body.get("mfa_token"))
     if claims is None:
-        return error(401, "The sign-in step expired. Please log in again.", code="MFA_EXPIRED")
+        return error(401, "The login step expired. Please log in again.", code="MFA_EXPIRED")
     user = get_db().users.find_one({"_id": claims["sub"]})
     if user is None or claims.get("ver", 0) != user.get("token_version", 0) or not is_enabled(user):
-        return error(401, "The sign-in step expired. Please log in again.", code="MFA_EXPIRED")
+        return error(401, "The login step expired. Please log in again.", code="MFA_EXPIRED")
 
     retry_after = MFA_THROTTLE.check(user["_id"])
     if retry_after:

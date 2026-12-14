@@ -14,6 +14,7 @@ async function fill(d, { name = 'Sign Tester', email = uniqueEmail('sign'), pw =
   if (pw) await d.getByLabel('Password', { exact: true }).fill(pw);
   await d.getByLabel('Confirm password').fill(pw2 ?? pw ?? '');
   if (dob) await d.getByLabel('Date of birth').fill(dob);
+  if (dob) await d.getByLabel('Date of birth').blur();   // an age message appears on blur and moves the boxes below
   if (terms) await d.getByLabel(/I agree to the Terms/).check();
   return email;
 }
@@ -30,7 +31,7 @@ test('SIGN-001..003 · Sign up, verification email, confirm', async ({ page }) =
   await submit(page, d);
   await expect(page).toHaveURL(/\/app\/welcome/, { timeout: 15_000 });
   await expect(page.getByRole('heading', { name: 'Welcome to CoreSync' })).toBeVisible();
-  await expect(page.getByRole('alert').filter({ hasText: 'Please confirm your email address' })).toBeVisible();
+  await expect(page.getByText(/Confirm your email: check/)).toBeVisible();   // DS-21/22 wording, in the banner slot
   const mail = await waitForEmail(email, { subject: /Confirm/ });
   expect(mail.text).toMatch(/verify-email/);
   const link = firstLink(mail.text, '/verify-email');
@@ -62,7 +63,7 @@ test('SIGN-005 · Resend verification link', async ({ page }) => {
   await submit(page, d);
   await expect(page).toHaveURL(/\/app/, { timeout: 15_000 });
   await waitForEmail(email, { subject: /Confirm/ });
-  await page.getByRole('alert').filter({ hasText: 'Please confirm' }).getByRole('button', { name: 'Resend link' }).click();
+  await page.getByRole('button', { name: 'Resend link' }).click();
   await expect(page.getByText('Sent! Check your inbox.')).toBeVisible();
   await expect.poll(async () => {
     const r = await fetch(`${E2E.mailpit}/api/v1/search?query=${encodeURIComponent(`to:"${email}"`)}`);

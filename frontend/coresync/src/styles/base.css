@@ -29,6 +29,12 @@ a {
   text-decoration: none;
 }
 
+/* Links inside running text are underlined, so colour isn't the only cue (WCAG 1.4.1; axe link-in-text-block). */
+p a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 p {
   padding: 0;
   margin: 0 0 30px 0;
@@ -167,6 +173,9 @@ table {
 
 @media (max-width: 768px) {
   [data-reveal] { transition-delay: 0ms; }
+
+  /* A sideways start would widen the page past a phone screen until it reveals: rise instead. */
+  [data-reveal="fade-left"]:not(.is-revealed) { transform: translateY(1.5rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

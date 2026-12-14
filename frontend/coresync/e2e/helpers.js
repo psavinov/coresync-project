@@ -30,8 +30,8 @@ export async function api(method, path, { body, token } = {}) {
 
 /** Solve an ALTCHA challenge the way the widget does; resolves once the minimum fill time has passed. */
 export async function solveAltcha() {
-  const started = Date.now();
   const ch = await api('GET', '/auth/challenge');
+  const started = Date.now();   // after the response: the server stamps "issued" while the request is in flight
   let number = -1;
   for (let i = 0; i <= ch.maxnumber; i += 1) {
     if (createHash('sha256').update(`${ch.salt}${i}`).digest('hex') === ch.challenge) { number = i; break; }

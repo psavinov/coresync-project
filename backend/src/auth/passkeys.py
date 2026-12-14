@@ -246,7 +246,7 @@ def authentication_options():
     return json.dumps({"state": state, "options": json.loads(options_to_json(options))})
 
 
-INVALID_LOGIN = "That passkey didn't work. Try again or sign in with your password."
+INVALID_LOGIN = "That passkey didn't work. Try again or log in with your password."
 
 
 @bp.route("/auth/passkey", methods=["POST"])
@@ -259,7 +259,7 @@ def login():
     db, body = get_db(), json_body()
     challenge = _take_challenge(db, body.get("state"), "login")
     if challenge is None:
-        return error(401, "The sign-in step expired. Please try again.", code="PASSKEY_EXPIRED")
+        return error(401, "The login step expired. Please try again.", code="PASSKEY_EXPIRED")
     credential = body.get("credential")
     try:
         credential_id = base64url_to_bytes(credential["rawId"] if isinstance(credential, dict) else "")

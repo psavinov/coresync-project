@@ -215,6 +215,7 @@ test('PUB-019 · What\'s new', async ({ page }) => {
   await page.goto('/');
   await reject(page);
   await page.getByRole('contentinfo').getByRole('link', { name: 'What’s new', exact: true }).click();
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 }).first()).toBeVisible();   // lazy route
   const times = await page.getByRole('main').getByRole('heading', { level: 2 }).evaluateAll((hs) => hs.map((h) => (h.textContent.match(/\d{4}-\d\d-\d\d/) || [''])[0]));
   expect(times.length).toBeGreaterThan(1);
   expect([...times].sort().reverse()).toEqual(times);
@@ -309,4 +310,32 @@ test('PUB-029 · Pricing in Spanish and Russian', async ({ page }) => {
     await expect(sec).toContainText(price);
     await expect(sec).toContainText(per);
   }
+});
+
+// ---------------- DS-17 landing ----------------
+test('PUB-030 · Hero Log in opens the login dialog; both hero buttons above the fold on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/');
+  await reject(page);
+  const hero = page.getByRole('main');
+  await expect(hero.getByRole('button', { name: 'Get started' }).or(hero.getByRole('link', { name: 'Get started' })).first()).toBeInViewport();
+  const login = hero.getByRole('button', { name: 'Log in' }).or(hero.getByRole('link', { name: 'Log in' })).first();
+  await expect(login).toBeInViewport();
+  await login.click();
+  await expect(page.getByRole('dialog', { name: 'Log in to CoreSync' })).toBeVisible();
+});
+
+test('PUB-031 · How it works in three steps', async ({ page }) => {
+  await page.goto('/');
+  await reject(page);
+  const about = page.getByRole('region', { name: 'Live by what matters most' });
+  for (const s of ['Name your values', 'Set goals that serve them', 'Act a little every day', 'See where your effort goes']) {
+    await expect(about.getByText(s).first()).toBeVisible();
+  }
+  await expect(about.getByRole('listitem')).toHaveCount(3);
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.reload();   // load at phone width: a resize would catch the entrance animation mid-way
+  await page.locator('#about').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1000);
+  expect(await horizontalOverflow(page)).toEqual([]);
 });

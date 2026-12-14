@@ -68,7 +68,7 @@ FACTOR_CHANGES = {
     "mfa_recovery_codes_changed": {"en": "new recovery codes were created (the old ones no longer work)",
                                    "ru": "созданы новые коды восстановления (старые больше не действуют)",
                                    "es": "se crearon nuevos códigos de recuperación (los anteriores ya no sirven)"},
-    "recovery_code_used": {"en": "a recovery code was used to sign in", "ru": "для входа использован код восстановления",
+    "recovery_code_used": {"en": "a recovery code was used to log in", "ru": "для входа использован код восстановления",
                            "es": "se usó un código de recuperación para iniciar sesión"},
     "passkey_added": {"en": "a passkey was added", "ru": "добавлен ключ доступа", "es": "se añadió una llave de acceso"},
     "passkey_removed": {"en": "a passkey was removed", "ru": "удалён ключ доступа", "es": "se eliminó una llave de acceso"},

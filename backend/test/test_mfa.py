@@ -137,7 +137,7 @@ def test_social_logins_also_ask_for_the_second_step(client, db, method):
 
 
 def _factor_mails(outbox):
-    return [m for m in outbox if "sign-in method" in m["Subject"] or "способ входа" in m["Subject"]]
+    return [m for m in outbox if "login method" in m["Subject"] or "способ входа" in m["Subject"]]
 
 
 def test_every_factor_change_emails_the_account_address(client, db, user, outbox):
@@ -152,7 +152,7 @@ def test_every_factor_change_emails_the_account_address(client, db, user, outbox
     assert all(m["To"] == "user@example.com" for m in mails)
     texts = [m.get_body(("plain",)).get_content() for m in mails]
     expected = ["two-step verification was turned on", "new recovery codes were created",
-                "a recovery code was used to sign in",
+                "a recovery code was used to log in",
                 "two-step verification was turned off"]
     assert len(texts) == len(expected)
     for text, change in zip(texts, expected):

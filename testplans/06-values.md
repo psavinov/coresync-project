@@ -16,7 +16,7 @@
 ### VAL-003 · Add a value from the catalogue
 - User: Free
 - Steps: 1. "Add a value" (or the "+" button). 2. Keep "Choose from the catalogue". 3. Type "fam" and pick "Family".
-  4. Set importance 4. 5. Save.
+  4. Open "More options" and set importance 4. 5. Save.
 - Expected: "New value" editor; the search shows matching values. After saving, a "Family" card appears with
   "Importance 4 of 5".
 
@@ -32,7 +32,7 @@
 
 ### VAL-006 · Add your own value
 - User: Free
-- Steps: 1. Add a value › "Add your own". 2. Name it "Music". 3. Pick a colour. 4. Save.
+- Steps: 1. Add a value › "Add your own". 2. Name it "Music". 3. Open "More options" and pick a colour. 4. Save.
 - Expected: A "Music" card in the chosen colour.
 
 ### VAL-007 · Own value needs a name
@@ -47,7 +47,7 @@
 
 ### VAL-009 · Custom colour with hex code
 - User: Free
-- Steps: 1. In the editor choose "Custom colour". 2. Type `#123` then `#1565C0`.
+- Steps: 1. In the editor open "More options" › "Custom colour". 2. Type `#123` then `#1565C0`.
 - Expected: `#123` gives "Enter a 6-digit hex colour like #1565C0."; `#1565C0` is accepted and the preview updates.
 
 ### VAL-010 · Low-contrast colour warning
@@ -62,7 +62,8 @@
 
 ### VAL-012 · Edit a value
 - User: Free
-- Steps: 1. On a card open the "…" menu › "Edit value". 2. Change the name and importance. 3. Save.
+- Steps: 1. On a card open the "…" menu › "Edit value". 2. Change the name; open "More options" and change the
+  importance. 3. Save.
 - Expected: The editor shows the current name, colour and importance. The card updates at once.
 
 ### VAL-013 · Delete a value
@@ -121,3 +122,20 @@
 - User: Free
 - Steps: 1. On Values click "Add a value", then close the editor. 2. Profile menu › Settings.
 - Expected: Only the Settings dialog opens. No "New value" editor appears.
+
+### VAL-024 · Colour and importance under "More options"
+- User: Free
+- Steps: 1. Add a value. 2. Look below the name. 3. Click "More options". 4. Close the editor and add another value.
+- Expected: Closed, the toggle reads "More options" with the line "Colour and importance (3 of 5)". Opened, it shows
+  the colour and importance controls and reads "Fewer options". The next editor opens the same way you left it.
+
+### VAL-025 · New value gets an unused colour
+- User: Free with 2 values
+- Steps: 1. Add your own value "Music" without opening "More options". 2. Save.
+- Expected: "Music" gets a palette colour that none of your other values use.
+
+### VAL-026 · Page header
+- User: Free
+- Steps: 1. Open Values at 1280 px, then at 375 px.
+- Expected: The title "Values" with "What matters to you, most important first." On a desktop an "Add a value" button
+  sits in the header; on a phone it's the round "+" button ("Add value") at the bottom instead.

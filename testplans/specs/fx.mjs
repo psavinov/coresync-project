@@ -46,7 +46,9 @@ export function verify(user) {
   py(`db.users.update_one({'_id': ${JSON.stringify(user.id)}}, {'$set': {'email_verified': True}})`);
 }
 export function age(user, days = 30) {
-  py(`db.users.update_one({'_id': ${JSON.stringify(user.id)}}, {'$set': {'create_date': datetime.datetime.now(datetime.UTC).replace(tzinfo=None) - datetime.timedelta(days=${days})}})`);
+  const then = `datetime.datetime.now(datetime.UTC).replace(tzinfo=None) - datetime.timedelta(days=${days})`;
+  py(`db.users.update_one({'_id': ${JSON.stringify(user.id)}}, {'$set': {'create_date': ${then}}})
+db.users.update_one({'_id': ${JSON.stringify(user.id)}, 'onboarding.finished_at': {'$exists': True}}, {'$set': {'onboarding.finished_at': ${then}}})`);
 }
 export function grantRole(user, role) {
   py(`from rbac.assignments import grant\ngrant(db, ${JSON.stringify(user.id)}, ${JSON.stringify(role)}, granted_by='e2e-triage', note='triage')`);
@@ -144,4 +146,10 @@ export async function member(plan = 'advanced', opts = {}) {
 export function rematch(users) {
   const ids = JSON.stringify(users.map((u) => u.id));
   return py(`from app_factory import create_app\nfrom util import derived_signals\nfrom social import matching\nctx = create_app().app_context(); ctx.push()\nfor i in ${ids}: derived_signals.recompute(db, i)\nfor i in ${ids}: matching.recompute_for(db, i)\nprint({i: db.match_candidates.count_documents({'user_id': i}) for i in ${ids}})`);
+}
+
+/** DS-23: open an editor's "More options" section if it is closed (its state is remembered per user). */
+export async function openMore(scope) {
+  const toggle = scope.getByRole('button', { name: /^More options/ });
+  if (await toggle.count()) await toggle.click();
 }

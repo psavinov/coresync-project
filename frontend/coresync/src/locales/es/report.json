@@ -188,7 +188,7 @@
     "rule_stale": "Una meta con acciones pero sin registros en {{days}} días se considera estancada.",
     "rule_due_soon": "Las fechas límite de los próximos {{days}} días cuentan como próximas.",
     "rule_ongoing": "Se avisa cuando un valor tiene más de {{count}} metas sin fecha límite.",
-    "rule_hide": "«Ocultar 30 días» oculta un elemento durante {{days}} días.",
+    "rule_hide": "«Ocultar» oculta un elemento durante {{days}} días.",
     "version": "Versión del cálculo {{version}}."
   },
   "why_title": "Por qué ha cambiado",

@@ -170,7 +170,7 @@
     "rule_stale": "A goal with actions but no check-ins for {{days}} days counts as stale.",
     "rule_due_soon": "Deadlines in the next {{days}} days count as due soon.",
     "rule_ongoing": "More than {{count}} ongoing goals (no deadline) on one value is flagged.",
-    "rule_hide": "\"Hide for 30 days\" hides an item for {{days}} days.",
+    "rule_hide": "\"Hide\" hides an item for {{days}} days.",
     "version": "Calculation version {{version}}."
   },
   "why_title": "Why it changed",

@@ -43,7 +43,7 @@ The bell in the header (inbox), live pop-up messages, and emails (Mailpit).
 - Steps: 1. Trigger each event at least once.
 - Expected: The inbox uses these texts: "Reminder: <action>", "Your weekly report is ready", "Your plan changed to
   <plan>", "New login from <device>", "Your password was changed", "Your email address was changed", "Two-step
-  verification was turned on/off", "New recovery codes were created", "A recovery code was used to sign in", "A
+  verification was turned on/off", "New recovery codes were created", "A recovery code was used to log in", "A
   passkey was added/removed", "Today you have <n> actions", "Your community features are available again.", "Someone
   from the community sent you an invite", "<name> sent you a message", "Your AI weekly recap is ready".
 

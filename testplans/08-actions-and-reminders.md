@@ -4,12 +4,12 @@ Actions live on a goal's page (`/app/goals/<id>`), at a target level: Minimum, T
 
 ### ACT-001 · Add a one-off action
 - User: Free (goal with targets)
-- Steps: 1. Goal page › "Add action for Minimum". 2. Summary "Buy running shoes", Date tomorrow. 3. Save.
+- Steps: 1. Goal page › "Add action for Minimum". 2. "What will you do?" "Buy running shoes", Date tomorrow. 3. Save.
 - Expected: "New action" editor. The action is listed under Minimum. Tomorrow it appears on Today.
 
-### ACT-002 · Summary and date are required
+### ACT-002 · "What will you do?" and date are required
 - User: Free
-- Steps: 1. Add action with an empty Summary and no date › Save.
+- Steps: 1. Add action with an empty "What will you do?" and no date › Save.
 - Expected: "Describe the action." and "Choose a date." in the summary and next to the fields.
 
 ### ACT-003 · Repeating action
@@ -56,12 +56,12 @@ Actions live on a goal's page (`/app/goals/<id>`), at a target level: Minimum, T
 ### ACT-011 · Ladder information
 - User: Free (account has data)
 - Steps: 1. Open a goal page.
-- Expected: Each level shows its target text (or "No target set yet."), its actions (or "No actions at this
-  level."), and the weekly check-in counts for the last 4 weeks.
+- Expected: Each level with a target shows its text, its actions (or "No actions at this level.") and the weekly
+  check-in counts for the last 4 weeks. A level without a target shows only "Add a target" (see GOAL-029).
 
 ### ACT-012 · "Notify me" reminder email
 - User: Free
-- Steps: 1. Add an action for today, 10 minutes from now, with "Notify me" ticked. 2. Wait.
+- Steps: 1. Add an action for today, 10 minutes from now, with "More options" › "Notify me" ticked. 2. Wait.
 - Expected: Around the start time the inbox shows "Reminder: <action>" and Mailpit has a reminder email.
 
 ### ACT-013 · Skip today's reminder
@@ -77,13 +77,13 @@ Actions live on a goal's page (`/app/goals/<id>`), at a target level: Minimum, T
 
 ### ACT-015 · Add to Google Calendar
 - User: a Google-connected account (any plan)
-- Steps: 1. Add action › tick "Add to my Google Calendar" › choose a calendar › Save.
+- Steps: 1. Add action › "More options" › tick "Add to my Google Calendar" › choose a calendar › Save.
 - Expected: The Google consent pop-up appears the first time. "Action added to your Google Calendar." The event is in
   that calendar.
 
 ### ACT-016 · Google Calendar list fails
 - User: any account, with Google blocked in DevTools
-- Steps: 1. Tick "Add to my Google Calendar".
+- Steps: 1. "More options" › tick "Add to my Google Calendar".
 - Expected: "We couldn't load your Google calendars. Please try again later." Saving the action still works without
   the calendar.
 
@@ -109,7 +109,13 @@ Actions live on a goal's page (`/app/goals/<id>`), at a target level: Minimum, T
 - Expected: No suggested-actions list; instead a note "Action ideas: available on Advanced." with a link to the
   plans.
 
-### ACT-021 · Summary suggestions while typing
+### ACT-021 · Action suggestions while typing
 - User: Advanced
-- Steps: 1. In the action editor click into Summary.
+- Steps: 1. In the action editor click into "What will you do?".
 - Expected: "There are <n> suggestions: type, or press the down arrow." Arrow keys move through them; Enter picks one.
+
+### ACT-022 · New action defaults
+- User: Free
+- Steps: 1. At 08:20 (any time not on the hour) add an action. 2. Look at date and times.
+- Expected: "What will you do?" is the first field. Date is today, Start time 09:00 (the next full hour), End time 10:00.
+  "More options" shows "Reminder on" or "Reminder off".

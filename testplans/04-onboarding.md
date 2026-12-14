@@ -5,8 +5,9 @@ Shown at `/app/welcome` to an account with no values that hasn't finished or ski
 ### ONB-001 · Wizard opens after sign-up
 - User: a new account
 - Steps: 1. Sign up (SIGN-001).
-- Expected: "Welcome to CoreSync" with "Step 1 of 5: Welcome" and a progress bar. Buttons "Let's start" and "Skip
-  setup".
+- Expected: The page title "Welcome", then "Step 1 of 5" above a 5-part progress bar (first part filled) and the
+  step names (Welcome highlighted). "Welcome to CoreSync" with buttons "Let's start" and "Skip setup". On a phone the
+  buttons stay at the bottom of the screen while you scroll; on a desktop they sit under the step.
 
 ### ONB-002 · Pick values
 - User: a new account

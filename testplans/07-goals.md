@@ -14,8 +14,9 @@ A value's goal tree (`/app/values/<id>`), the goal editor and the goal page (`/a
 
 ### GOAL-003 · Create a goal
 - User: Free
-- Steps: 1. "Add a goal". 2. Goal: "Run a 10k". 3. Importance 4. 4. Save.
-- Expected: "New goal" editor with tabs "Details" and "Targets". The goal appears in the tree.
+- Steps: 1. "Add a goal". 2. Goal: "Run a 10k". 3. "More options" › Importance 4. 4. Save.
+- Expected: "New goal" editor on one page (no tabs): Goal, Targets (Minimum), then "More options". The goal appears in
+  the tree.
 
 ### GOAL-004 · Goal needs a description
 - User: Free
@@ -29,7 +30,7 @@ A value's goal tree (`/app/values/<id>`), the goal editor and the goal page (`/a
 
 ### GOAL-006 · Deadline
 - User: Free
-- Steps: 1. Edit a goal › tick "Set a deadline" › pick a date 3 weeks ahead › Save.
+- Steps: 1. Edit a goal › "More options" › tick "Set a deadline" › pick a date 3 weeks ahead › Save.
 - Expected: The help reads "A deadline turns a wish into a plan…". The goal page shows "Due in 21 days".
 
 ### GOAL-007 · Overdue goal
@@ -39,8 +40,8 @@ A value's goal tree (`/app/values/<id>`), the goal editor and the goal page (`/a
 
 ### GOAL-008 · Targets: minimum, target, stretch
 - User: Free
-- Steps: 1. Edit a goal › "Targets" tab. 2. Fill Minimum "5k in 35 min", Target "10k in 60 min", Stretch "10k in 50
-  min". 3. Save.
+- Steps: 1. Edit a goal. 2. Under Targets fill Minimum "5k in 35 min". 3. Click "Add Target and Stretch". 4. Fill
+  Target "10k in 60 min", Stretch "10k in 50 min". 5. Save.
 - Expected: Field hints read "The least you'd be happy with.", "What success looks like.", "Your best-case result.".
   The goal page's "Targets" ladder shows all three.
 
@@ -51,7 +52,7 @@ A value's goal tree (`/app/values/<id>`), the goal editor and the goal page (`/a
 
 ### GOAL-010 · Delete a goal
 - User: Free
-- Steps: 1. Goal card › "Delete goal" › confirm.
+- Steps: 1. Goal card › "Delete goal" › confirm (on the goal page: the "⋯" menu next to "Edit goal" › "Delete goal").
 - Expected: "Deleted '<goal>'." with Undo. Its actions disappear from Today.
 
 ### GOAL-011 · Sub-goal
@@ -145,3 +146,20 @@ A value's goal tree (`/app/values/<id>`), the goal editor and the goal page (`/a
 - User: Premium with AI on
 - Steps: 1. Get an AI draft. 2. Click "Helpful".
 - Expected: "Thanks for the feedback." The buttons can't be clicked again for this draft.
+
+### GOAL-028 · Goal page header and actions
+- User: Free (account has data)
+- Steps: 1. Open a goal page.
+- Expected: "‹ Back to <value>", the goal title, then one outlined "Edit goal" button, a plain "Mark as achieved" and a
+  "⋯" menu (with "Delete goal"). No filled blue button in the header. Sections are "Targets" and similar headings.
+
+### GOAL-029 · Empty target level
+- User: Free with a goal that has only Minimum filled
+- Steps: 1. Open the goal page. 2. Click "Add a target" on the Target level.
+- Expected: Target and Stretch levels show only their name and "Add a target" in a dashed box (no "No target set
+  yet.", no empty actions list). The click opens the goal editor with the target fields shown.
+
+### GOAL-030 · Editor remembers "More options"
+- User: Free
+- Steps: 1. Edit a goal and open "More options". 2. Close. 3. Edit another goal.
+- Expected: "More options" is open again. Closed, it reads "Importance (<n> of 5) and deadline".

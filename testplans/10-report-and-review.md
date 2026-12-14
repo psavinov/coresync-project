@@ -26,7 +26,7 @@
 
 ### REP-005 · Hide a next step for 30 days
 - User: Free
-- Steps: 1. Click "Hide for 30 days" on a next step.
+- Steps: 1. Click "Hide" on a next step.
 - Expected: "Hidden for 30 days." It's gone after reload too.
 
 ### REP-006 · Your values: importance vs effort
@@ -92,7 +92,7 @@
 
 ### REP-022 · Review: missed actions
 - User: Free with an action missed yesterday
-- Steps: 1. Step 2 "Missed actions". 2. Mark one "Done", skip another, then "Skip all <n>".
+- Steps: 1. Step 2 "Not checked in yet". 2. Mark one "Done", skip another, then "Skip all <n>".
 - Expected: Each line reads "<action> · <date>". Done/Skip update at once. Without misses: "Nothing missed. Well
   done!".
 
@@ -153,3 +153,10 @@
 - Steps: 1. Open Report.
 - Expected: "Your week" with what went well, what slipped and "Suggestion: …", marked "AI suggestion". The inbox shows
   "Your AI weekly recap is ready".
+
+### REP-037 · Report header and one main button
+- User: Free (account has data)
+- Steps: 1. Open Report at 1280 px and 375 px.
+- Expected: The title "Report" with "How your effort lines up with what matters to you." and the links "Weekly
+  review", "History" and "Save as PDF" in the header, nothing wrapping. Under "Next steps" only the first step's
+  button is filled blue; the others are outlined.

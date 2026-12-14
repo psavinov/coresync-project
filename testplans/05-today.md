@@ -51,19 +51,19 @@ setup from the README was done.
 
 ### TOD-010 · Hide an insight for 30 days
 - User: Free
-- Steps: 1. On the Next step card click "Hide for 30 days".
+- Steps: 1. On the Next step card click "Hide".
 - Expected: "Hidden for 30 days." The card shows the next insight, or disappears. Reload: the hidden one stays hidden.
 
 ### TOD-011 · Weekly review entry point
-- User: Free
+- User: Free, on a Sunday (the prompt shows only on Sundays, until the week's review is finished)
 - Steps: 1. Find "Weekly review" on Today. 2. Click "Start the weekly review".
 - Expected: The weekly review opens (`/app/review`), see 10-report-and-review.
 
 ### TOD-012 · Swipe to check in (phone)
 - User: Free on a phone or a 390 px wide window with touch emulation
 - Steps: 1. Swipe an action right. 2. Swipe another left.
-- Expected: The hint "Swipe right for Done, left for Skip" is shown. Right = Done, left = Skip, with the same messages
-  as TOD-002/TOD-004.
+- Expected: Right = Done, left = Skip, with the same messages as TOD-002/TOD-004. (The "Swipe to check in." tip that
+  explains it is covered by TOD-017.)
 
 ### TOD-013 · Check in while offline
 - User: Free
@@ -81,3 +81,21 @@ setup from the README was done.
 - Steps: 1. Stop the API (ask the developer) or block `/api/v1/` requests in DevTools. 2. Click "Done".
 - Expected: "We couldn't save that check-in. Please try again." (or the offline flow of TOD-013). Nothing is lost
   silently.
+
+### TOD-016 · Page header
+- User: Free
+- Steps: 1. Open Today.
+- Expected: The page starts with the title "Today" and the line "What's due today, and how your week is going."
+
+### TOD-017 · Swipe tip on a touch screen
+- User: a new account with one action due today, on a phone or a 390 px window with touch emulation, tips on
+- Steps: 1. Open Today and wait 2 seconds. 2. Check in an action (button or swipe).
+- Expected: A tip "Swipe to check in." / "Right for Done, left for Skip." with "Got it" and "Turn off tips" appears
+  above the list. After the check-in it disappears and doesn't come back. On a desktop with a mouse it never shows.
+
+### TOD-018 · No insight for a brand-new account
+- User: a new account that just finished onboarding, no check-ins yet
+- Steps: 1. Open Today. 2. Check in an action. 3. Reload.
+- Expected: No "Next step" insight card in either case: insights wait for the first check-in and the first 7 days
+  after onboarding. (The fixed accounts are older than 7 days and have check-ins, so TOD-009 shows the card there.)
+

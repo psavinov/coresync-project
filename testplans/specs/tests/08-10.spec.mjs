@@ -1,10 +1,11 @@
 import { test } from '@playwright/test';
-import { expect, persona, openApp, api, isoDay, inbox, waitForEmail, py } from '../fx.mjs';
+import { expect, persona, openApp, api, isoDay, inbox, waitForEmail, py, openMore } from '../fx.mjs';
 
 const main = (page) => page.getByRole('main');
 const toast = (page) => page.getByRole('region', { name: 'Messages' });
-async function goalPage(page, opts = {}) {
+async function goalPage(page, { mid, ...opts } = {}) {
   const u = await persona({ data: true, ...opts });
+  if (mid) await api('PATCH', `/users/${u.id}/goals/${u.seed[0].goal._id}`, { token: u.token, body: { mid } });
   await openApp(page, u);
   await page.goto(`/app/goals/${u.seed[0].goal._id}`);
   await expect(page.getByRole('heading', { level: 1, name: 'Health goal' })).toBeVisible();
@@ -23,7 +24,7 @@ test('ACT-001 · One-off action', async ({ page }) => {
   await goalPage(page);
   const d = await openAdd(page);
   await expect(d.getByRole('heading', { name: 'New action' })).toBeVisible();
-  await d.getByLabel('Summary').fill('Buy running shoes');
+  await d.getByLabel('What will you do?').fill('Buy running shoes');
   await d.getByLabel('Date', { exact: true }).fill(isoDay(1));
   await d.getByRole('button', { name: 'Save' }).click();
   await expect(d).toHaveCount(0);
@@ -33,7 +34,7 @@ test('ACT-001 · One-off action', async ({ page }) => {
 test('ACT-002 · Summary and date required', async ({ page }) => {
   await goalPage(page);
   const d = await openAdd(page);
-  await d.getByLabel('Summary').fill('');
+  await d.getByLabel('What will you do?').fill('');
   await d.getByLabel('Date', { exact: true }).fill('');
   await d.getByRole('button', { name: 'Save' }).click();
   await expect(d.getByText('Describe the action.')).toHaveCount(2);
@@ -41,16 +42,16 @@ test('ACT-002 · Summary and date required', async ({ page }) => {
 });
 
 test('ACT-003..005 · Repeat options and end date', async ({ page }) => {
-  await goalPage(page);
+  await goalPage(page, { mid: '2 runs a week' });
   let d = await openAdd(page, 'Target');
-  await d.getByLabel('Summary').fill('No end');
+  await d.getByLabel('What will you do?').fill('No end');
   await d.getByLabel('Repeat this action').check();
   await d.getByRole('button', { name: 'Save' }).click();
   await expect(d.getByText('Choose an end date for the repeating action.').first()).toBeVisible();
   await d.getByRole('button', { name: 'Close' }).first().click();
   for (const opt of ['Weekly', 'Every 2 weeks', 'Monthly', 'Yearly']) {
     d = await openAdd(page, 'Target');
-    await d.getByLabel('Summary').fill(`Rep ${opt}`);
+    await d.getByLabel('What will you do?').fill(`Rep ${opt}`);
     await d.getByLabel('Repeat this action').check();
     await d.getByRole('combobox', { name: 'Repeat' }).selectOption({ label: opt });
     await d.getByLabel('End date').fill(isoDay(60));
@@ -63,7 +64,7 @@ test('ACT-003..005 · Repeat options and end date', async ({ page }) => {
 test('ACT-006 · Start and end time', async ({ page }) => {
   await goalPage(page);
   const d = await openAdd(page);
-  await d.getByLabel('Summary').fill('Morning stretch');
+  await d.getByLabel('What will you do?').fill('Morning stretch');
   await d.getByLabel('Start time').fill('07:00');
   await d.getByLabel('Repeat this action').check();
   await d.getByLabel('End date').fill(isoDay(10));
@@ -74,12 +75,12 @@ test('ACT-006 · Start and end time', async ({ page }) => {
 });
 
 test('ACT-007..009 · Edit, move, delete+undo', async ({ page }) => {
-  await goalPage(page);
+  await goalPage(page, { mid: '2 runs a week' });
   const opts = () => main(page).getByRole('button', { name: 'Options for "Health action"' });
   await opts().click();
   await page.getByRole('button', { name: 'Edit', exact: true }).click();
   const d = page.getByRole('dialog');
-  await d.getByLabel('Summary').fill('Health action 2');
+  await d.getByLabel('What will you do?').fill('Health action 2');
   await d.getByRole('button', { name: 'Save' }).click();
   await expect(level(page, 'Minimum')).toContainText('Health action 2');
   await main(page).getByRole('button', { name: 'Options for "Health action 2"' }).click();
@@ -97,8 +98,10 @@ test('ACT-007..009 · Edit, move, delete+undo', async ({ page }) => {
 
 test('ACT-010/011 · Ladder', async ({ page }) => {
   await goalPage(page);
-  await expect(level(page, 'Target')).toContainText('No target set yet.');
-  await expect(level(page, 'Target')).toContainText('No actions at this level.');
+  // DS-23: an empty level is only its name and "Add a target" (GOAL-029)
+  await expect(main(page).getByRole('button', { name: 'Add a target for Target' })).toBeVisible();
+  await expect(main(page).getByText('No target set yet.')).toHaveCount(0);
+  await expect(main(page).getByRole('button', { name: 'Mark Target reached' })).toHaveCount(0);
   await expect(level(page, 'Minimum').getByRole('img', { name: /last 4 weeks/ })).toBeVisible();
   await main(page).getByRole('button', { name: 'Mark Minimum reached' }).click();
   await expect(main(page).getByRole('button', { name: 'Minimum reached', exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -114,8 +117,9 @@ test('ACT-012..014 · Reminder email, skip today, stop', async ({ page }) => {
   await expect(s.getByRole('status')).toHaveText('Saved.');
   await page.goto(`/app/goals/${u.seed[0].goal._id}`);
   const d = await openAdd(page);
-  await expect(d.getByText('turn on reminder emails in Settings › Notifications')).toBeVisible();
-  await d.getByLabel('Summary').fill('Remind me');
+  await openMore(d);
+  await expect(d.getByText('For email reminders, see Settings › Notifications.')).toBeVisible();
+  await d.getByLabel('What will you do?').fill('Remind me');
   const t = new Date(Date.now() + 2 * 60_000);
   const hhmm = t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
   await d.getByLabel('Start time').fill(hhmm);
@@ -241,7 +245,7 @@ test('REP-005 · Hide next step', async ({ page }) => {
   await page.goto('/app/report');
   const ns = main(page).getByRole('region', { name: 'Next steps' });
   const first = (await ns.getByRole('listitem').first().innerText()).split('\n')[0];
-  await ns.getByRole('button', { name: /^Hide for 30 days/ }).first().click();
+  await ns.getByRole('button', { name: /^Hide/ }).first().click();
   await expect(toast(page)).toContainText('Hidden for 30 days.');
   await page.reload();
   await expect(main(page).getByRole('region', { name: 'Next steps' })).not.toContainText(first);
@@ -281,7 +285,7 @@ test('REP-020..025 · Weekly review end to end', async ({ page }) => {
   await expect(step).toContainText(/due /);
   await step.getByRole('button', { name: /Keep for now/ }).first().click();
   await main(page).getByRole('button', { name: 'Next', exact: true }).last().click();
-  await expect(main(page).getByRole('heading', { name: 'Missed actions' })).toBeVisible();
+  await expect(main(page).getByRole('heading', { name: 'Not checked in yet' })).toBeVisible();
   await main(page).getByRole('button', { name: 'Next', exact: true }).last().click();
   await expect(main(page).getByText(/Pick up to \d+ goals to focus on next week\./)).toBeVisible();
   const max = Number((await main(page).getByText(/Pick up to \d+ goals/).innerText()).match(/\d+/)[0]);
@@ -312,4 +316,37 @@ test('REP-030/032/033 · History and compare (Advanced)', async ({ page }) => {
   await from.selectOption({ index: 1 });
   await to.selectOption({ index: 1 });
   await expect(main(page).getByText('Choose two different reports.')).toBeVisible();
+});
+
+// ---------------- DS-15 / DS-23 additions ----------------
+test('ACT-022 · New action defaults: summary first, next full hour, reminder summary', async ({ page }) => {
+  await goalPage(page);
+  const d = await openAdd(page);
+  const first = d.locator('input, textarea, select').filter({ visible: true }).first();
+  await expect(first).toHaveAccessibleName('What will you do?');
+  await expect(d.getByLabel('Date', { exact: true })).toHaveValue(/^\d{4}-\d\d-\d\d$/);
+  const start = await d.getByLabel('Start time').inputValue();
+  expect(start).toMatch(/^\d\d:00$/);
+  const end = await d.getByLabel('End time').inputValue().catch(() => '');
+  if (end) expect(Number(end.slice(0, 2))).toBe((Number(start.slice(0, 2)) + 1) % 24);
+  await expect(d.getByRole('button', { name: /^More options/ }).or(d.getByRole('button', { name: /^Fewer options/ }))).toBeVisible();
+  const toggle = d.getByRole('button', { name: /^More options/ });
+  if (await toggle.count()) await expect(toggle).toContainText(/Reminder (on|off)/);
+});
+
+test('REP-037 · Report header; one filled next-step button', async ({ page }) => {
+  await openApp(page, await persona({ data: true }));
+  await page.goto('/app/report');
+  const head = main(page).locator('header').first();
+  await expect(head.getByRole('heading', { level: 1, name: 'Report' })).toBeVisible();
+  await expect(head).toContainText('How your effort lines up with what matters to you.');
+  for (const n of ['Weekly review', 'History', 'Save as PDF']) await expect(head.getByRole('link', { name: n }).or(head.getByRole('button', { name: n })).first()).toBeVisible();
+  const ns = main(page).getByRole('region', { name: 'Next steps' });
+  if (await ns.count()) expect(await ns.locator('.btn-primary').count()).toBeLessThanOrEqual(1);
+  await page.setViewportSize({ width: 375, height: 800 });
+  for (const n of ['Weekly review', 'History']) {
+    const el = head.getByRole('link', { name: n }).or(head.getByRole('button', { name: n })).first();
+    const box = await el.boundingBox();
+    expect(box.height).toBeLessThan(50);   // one line, no wrapping
+  }
 });

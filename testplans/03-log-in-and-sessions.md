@@ -88,16 +88,16 @@
 - User: as AUTH-015
 - Steps: 1. On the code screen click "Use a recovery code instead". 2. Enter one saved recovery code.
 - Expected: You are logged in. Settings › Account shows one recovery code fewer. The inbox shows "A recovery code was
-  used to sign in".
+  used to log in".
 
 ### AUTH-018 · A recovery code can't be reused
 - User: as AUTH-017
 - Steps: 1. Log out and log in again with the same recovery code.
 - Expected: The code is refused.
 
-### AUTH-019 · Sign in with a passkey
+### AUTH-019 · Log in with a passkey
 - User: a new account with a passkey added (see ACC-020)
-- Steps: 1. Login dialog › "Sign in with a passkey". 2. Confirm with the device (fingerprint, PIN or Chrome's
+- Steps: 1. Login dialog › "Use a passkey". 2. Confirm with the device (fingerprint, PIN or Chrome's
   virtual authenticator).
 - Expected: You are logged in without typing a password.
 

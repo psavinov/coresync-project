@@ -26,9 +26,10 @@ test('PRO-001..003 · Open, tab URLs, close', async ({ page }) => {
   await page.getByRole('banner').getByRole('button', { name: u.name }).click();
   await page.getByRole('banner').getByRole('button', { name: 'Settings' }).click();
   await expect(page).toHaveURL(/\/settings\/profile$/);
+  await expect(dlg(page).getByRole('tab')).toHaveCount(6);   // allInnerTexts doesn't wait for the tab list
   const tabs = await dlg(page).getByRole('tab').allInnerTexts();
-  expect(tabs.map((t) => t.trim())).toEqual(['Profile', 'Social & privacy', 'Account', 'Language', 'Appearance']);
-  for (const [t, slug] of [['Social & privacy', 'social'], ['Account', 'account'], ['Language', 'language'], ['Appearance', 'appearance']]) {
+  expect(tabs.map((t) => t.trim())).toEqual(['Profile', 'Social & privacy', 'Account', 'Notifications', 'Language', 'Appearance']);
+  for (const [t, slug] of [['Social & privacy', 'social'], ['Account', 'account'], ['Notifications', 'notifications'], ['Language', 'language'], ['Appearance', 'appearance']]) {
     await dlg(page).getByRole('tab', { name: t }).click();
     await expect(page).toHaveURL(new RegExp(`/settings/${slug}`));
   }
@@ -342,7 +343,7 @@ test('ACC-020..022 · Passkey add/rename/remove (virtual authenticator)', async 
   const sec = panel(page).getByRole('region', { name: 'Passkeys' });
   await sec.getByRole('button', { name: 'Add a passkey' }).click();
   await confirmItsYou(page);
-  await expect(page.getByText('Passkey added. You can now sign in with it.')).toBeVisible();
+  await expect(page.getByText('Passkey added. You can now log in with it.')).toBeVisible();
   await sec.getByRole('button', { name: 'Save' }).click();
   await expect(sec).toContainText(/Added /);
   await expect(sec).toContainText(/not used yet/);
@@ -355,7 +356,7 @@ test('ACC-020..022 · Passkey add/rename/remove (virtual authenticator)', async 
   await page.context().clearCookies();
   await page.goto('/');
   await page.getByRole('banner').getByRole('button', { name: 'Log in' }).click();
-  await page.getByRole('dialog', { name: 'Log in to CoreSync' }).getByRole('button', { name: 'Sign in with a passkey' }).click();
+  await page.getByRole('dialog', { name: 'Log in to CoreSync' }).getByRole('button', { name: 'Use a passkey' }).click();
   await expect(page).toHaveURL(/\/app/);
   await page.goto('/settings/account');
   await panel(page).getByRole('region', { name: 'Passkeys' }).getByRole('button', { name: /Remove/ }).click();
@@ -405,7 +406,7 @@ test('ACC-040..043 · Calendar link', async ({ page }) => {
 
 test('ACC-050..055 · Import', async ({ page }) => {
   const u = await settings(page, 'account');
-  const sec = panel(page).getByRole('region', { name: 'Import goals and habits' });
+  const sec = panel(page).getByRole('region', { name: 'Import values, goals and actions' });
   const tpl = await (await fetch(await sec.getByRole('link', { name: 'coresync.csv' }).getAttribute('href'))).text();
   const header = tpl.split('\n')[0].toLowerCase();
   const cols = tpl.split('\n')[0];

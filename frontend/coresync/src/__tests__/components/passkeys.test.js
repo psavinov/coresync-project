@@ -82,7 +82,7 @@ describe('sign in with a passkey (I-13.20)', () => {
 
     auth.loginWithPasskey.mockImplementationOnce((ok, err) => err({ code: 'PASSKEY_INVALID' }));
     userEvent.click(screen.getByRole('button', { name: 'Use a passkey' }));
-    expect(screen.getByText(/couldn't sign you in with a passkey/)).toBeInTheDocument();
+    expect(screen.getByText(/couldn't log you in with a passkey/)).toBeInTheDocument();
   });
 });
 

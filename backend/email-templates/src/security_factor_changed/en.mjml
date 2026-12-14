@@ -10,7 +10,7 @@
         <mj-text>Hi {{ name }},</mj-text>
         <mj-text>A security setting on your account was just changed: {{ change }}.</mj-text>
         <mj-text>When: {{ time }} · Device: {{ device }}</mj-text>
-        <mj-text>If this was you, there's nothing to do. If not, someone may have access to your account: change your password now and review your sign-in methods and sessions.</mj-text>
+        <mj-text>If this was you, there's nothing to do. If not, someone may have access to your account: change your password now and review your login methods and sessions.</mj-text>
         <mj-button href="{{ link }}">Review security settings</mj-button>
       </mj-column>
     </mj-section>

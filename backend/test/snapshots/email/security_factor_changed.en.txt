@@ -1,5 +1,5 @@
 lang: en
-subject: A sign-in method on your CoreSync account changed
+subject: A login method on your CoreSync account changed
 
 Hi Ada,
 
@@ -7,11 +7,11 @@ A security setting on your account was just changed: a passkey was added.
 
 When: 25 Nov 2026, 18:04 UTC · Device: Firefox on macOS
 
-If this was you, there's nothing to do. If not, someone may have access to your account: change your password now and review your sign-in methods and sessions.
+If this was you, there's nothing to do. If not, someone may have access to your account: change your password now and review your login methods and sessions.
 
 Review security settings: http://localhost:3000/settings/security
 
 --
 You received this email because you have a CoreSync account.
 
---- html bytes: 11435 ---
+--- html bytes: 11429 ---

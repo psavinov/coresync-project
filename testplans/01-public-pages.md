@@ -7,7 +7,8 @@ otherwise.
 - User: nobody (logged out)
 - Steps: 1. Open the app's home page.
 - Expected: The page shows "Welcome to CoreSync", the subtitle "Set goals that match what matters to you, and follow
-  through." and a "Get started" button. No error messages, no blank areas.
+  through.", an orange "Get started" button and a "Log in" button next to it. No error messages, no blank areas.
+  On a phone (375 px wide) both buttons are visible without scrolling.
 
 ### PUB-002 · "Get started" opens sign-up
 - User: nobody
@@ -17,13 +18,14 @@ otherwise.
 ### PUB-003 · Header "About" scrolls to the About section
 - User: nobody
 - Steps: 1. On the home page click "About" in the header.
-- Expected: The page scrolls smoothly to "What it is all about". "About" looks selected in the header.
+- Expected: The page scrolls smoothly to "Live by what matters most". "About" looks selected in the header.
 
 ### PUB-004 · Header "Contact" scrolls to the Contact section
 - User: nobody
 - Steps: 1. Click "Contact" in the header.
-- Expected: The page scrolls to "Contact" with the intro "Questions, ideas or feedback? Get in touch!" and social links
-  (X, Facebook, Instagram, LinkedIn).
+- Expected: The page scrolls to "Contact" with the intro "Questions, ideas or feedback? Get in touch!", two small cards
+  (the address, and the email address as a link that opens your mail app) and social icons (X, Facebook, Instagram,
+  LinkedIn).
 
 ### PUB-005 · "Home" returns to the top
 - User: nobody
@@ -33,7 +35,7 @@ otherwise.
 ### PUB-006 · Header links work from other pages
 - User: nobody
 - Steps: 1. Open the Help center (footer › Help). 2. Click "About" in the header.
-- Expected: The landing page opens and scrolls to "What it is all about".
+- Expected: The landing page opens and scrolls to "Live by what matters most".
 
 ### PUB-007 · Google Maps is not loaded without consent
 - User: nobody
@@ -145,7 +147,7 @@ otherwise.
 - User: nobody
 - Steps: 1. On the home page look at the header links. 2. Click "Pricing".
 - Expected: The header shows Home, About, Pricing, Contact in that order. The page scrolls to "Pricing", which sits
-  between "What it is all about" and "Contact". "Pricing" looks selected in the header.
+  between "Live by what matters most" and "Contact". "Pricing" looks selected in the header.
 
 ### PUB-027 · Pricing shows three plan cards with monthly prices
 - User: nobody
@@ -168,3 +170,17 @@ otherwise.
 - Expected: The header link and title read "Precios" (Spanish) and "Тарифы" (Russian). Prices are formatted for the
   language ("2,99 US$", "2,99 $") with "/ mes" or "/ месяц". All text is translated. Cards and text stay readable in
   dark mode.
+
+### PUB-030 · Hero "Log in" opens the login dialog
+- User: nobody
+- Steps: 1. On the home page click "Log in" under the headline (not the one in the header).
+- Expected: The "Log in to CoreSync" dialog opens.
+
+### PUB-031 · "How it works" in three steps
+- User: nobody
+- Steps: 1. Scroll to "Live by what matters most".
+- Expected: A one-line pitch, then three numbered steps with icons: "1. Name your values", "2. Set goals that serve
+  them", "3. Act a little every day", and below them "See where your effort goes" (your report shows whether your time matches your values) with a
+  report icon. Beside the
+  steps (below them on a phone) a small drawing of a dot with orbits. Same in the dark theme, nothing cut off at
+  375 px.

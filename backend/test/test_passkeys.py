@@ -156,7 +156,7 @@ def test_adding_and_removing_a_passkey_emails_the_account_address(client, db, an
     authenticator = SoftAuthenticator()
     created = enroll(client, ann, authenticator).get_json()
     assert client.delete(f"/users/u1/passkeys/{created['id']}", headers=ann).status_code == 204
-    mails = [m for m in outbox if "sign-in method" in m["Subject"]]
+    mails = [m for m in outbox if "login method" in m["Subject"]]
     assert [m["To"] for m in mails] == ["ann@example.com", "ann@example.com"]
     texts = [m.get_body(("plain",)).get_content() for m in mails]
     assert "a passkey was added" in texts[0] and "a passkey was removed" in texts[1]

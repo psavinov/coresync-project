@@ -2,6 +2,7 @@ import { test } from '@playwright/test';
 import { expect, persona, openApp, api, apiLogin, inbox, waitForEmail, firstLink, grantRole, PASSWORD, py } from '../fx.mjs';
 
 const F = new URL('../files/', import.meta.url).pathname;
+const main = (page) => page.getByRole('main');
 const bell = (page) => page.getByRole('banner').getByRole('button', { name: /^Notifications/ });
 const box = (page) => page.getByRole('dialog', { name: 'Notifications' });
 async function uaLogin(u, ua) {
@@ -170,3 +171,102 @@ test('FB-009 · Help center keeps you logged in', async ({ page }) => {
   await expect(page.getByRole('banner').getByRole('button', { name: u.name })).toBeVisible();
 });
 
+
+// ---------------- DS-21 tips ----------------
+// Fresh accounts: a 30-day-old one is offered the NPS survey, and a banner in the slot holds tips back.
+const tipNote = (page) => page.getByRole('note').filter({ has: page.getByRole('button', { name: 'Got it' }) });
+// The Values tip shows from the second browser session that opens Values: count one earlier session.
+async function valuesTwice(page) {
+  await page.evaluate(() => {
+    localStorage.setItem('coresync.visits', JSON.stringify({ values: 1 }));
+    sessionStorage.removeItem('coresync.visits');   // this session hasn't counted its Values visit yet
+  });
+  await page.goto('/app/values');
+}
+
+test('TIP-001 · Values tip on the second visit, Learn more, Got it for good (fails until B-087)', async ({ page }) => {
+  const u = await persona({ data: true, aged: false });
+  await openApp(page, u);
+  await valuesTwice(page);
+  const tip = page.getByRole('note', { name: 'Put first things first.' });
+  await expect(tip).toBeVisible({ timeout: 10_000 });
+  await expect(tip.getByRole('link', { name: 'Learn more' })).toHaveAttribute('href', /\/help\/values/);
+  await expect(tip.getByRole('button', { name: 'Turn off tips' })).toBeVisible();
+  await tip.getByRole('button', { name: 'Got it' }).click();
+  await expect(tip).toBeHidden();
+  await page.reload();
+  await page.waitForTimeout(3000);
+  await expect(page.getByRole('note', { name: 'Put first things first.' })).toHaveCount(0);
+});
+
+test('TIP-002 · At most two tips in one session', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const u = await persona({ data: true, aged: false });
+  await openApp(page, u);
+  const seen = new Set();
+  const look = async () => {
+    await page.waitForTimeout(3000);
+    for (const n of await tipNote(page).all()) if (await n.isVisible()) seen.add((await n.innerText()).split('\n')[0]);
+  };
+  await valuesTwice(page); await look();
+  await page.goto(`/app/goals/${u.seed[0].goal._id}?edit=targets`); await look();
+  await page.keyboard.press('Escape');
+  await page.goto('/app/map'); await look();
+  await page.goto('/app/community'); await look();
+  expect(seen.size).toBeGreaterThan(0);
+  expect(seen.size).toBeLessThanOrEqual(2);
+});
+
+test('TIP-003 · Turn off tips, then bring them back', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const u = await persona({ data: true, aged: false });
+  await openApp(page, u);
+  await page.goto('/app/map');   // the Map tip shows on the first open
+  const tip = tipNote(page).first();
+  await expect(tip).toBeVisible({ timeout: 10_000 });
+  await tip.getByRole('button', { name: 'Turn off tips' }).click();
+  await expect(tipNote(page)).toHaveCount(0);
+  await page.goto('/settings/appearance');
+  const sw = page.getByRole('dialog').getByLabel('Show tips');
+  await expect(sw).not.toBeChecked();
+  await page.getByRole('dialog').getByRole('button', { name: 'Show all tips again' }).click();
+  await expect(page.getByText('All tips will show again.')).toBeVisible();
+  await expect(sw).toBeChecked();
+});
+
+test('TIP-004 · Confirm-email banner first in the slot, tips still show; × hides it for the session', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const u = await persona({ data: true, verified: false, aged: false });
+  await openApp(page, u);
+  await page.goto('/app/map');
+  await expect(page.getByText(/Confirm your email: check/)).toBeVisible();
+  await expect(tipNote(page).first()).toBeVisible({ timeout: 10_000 });
+  const notice = page.locator('[class*="notice"], .alert').filter({ hasText: 'Confirm your email' }).first();
+  await notice.getByRole('button', { name: /Dismiss|Close|Hide/ }).first().click();
+  await expect(page.getByText(/Confirm your email: check/)).toHaveCount(0);
+  await page.reload();
+  await expect(main(page).getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByText(/Confirm your email: check/)).toHaveCount(0);
+});
+
+test('TIP-005 · A tip fits at 375 px in Russian and Spanish', async ({ browser }) => {
+  for (const language of ['ru', 'es']) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, baseURL: 'http://localhost:3100', serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    const u = await persona({ data: true, aged: false });
+    await openApp(page, u);   // log in in English (the header "Log in" is desktop-only), then switch
+    await api('PATCH', `/users/${u.id}`, { token: u.token, body: { language } });
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(`/app/goals/${u.seed[0].goal._id}?edit=targets`);   // the Targets tip: first goal editor
+    const tip = page.getByRole('dialog').getByRole('note').first();   // localized buttons: find it by role
+    await expect(tip).toBeVisible({ timeout: 10_000 });
+    const box = await tip.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(376);
+    for (const b of await tip.locator('a, button').all()) {
+      const r = await b.boundingBox();
+      expect(r.x + r.width).toBeLessThanOrEqual(376);
+    }
+    await ctx.close();
+  }
+});
