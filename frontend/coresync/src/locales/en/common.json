@@ -529,5 +529,11 @@
   "more_options": {
     "show": "More options",
     "hide": "Fewer options"
+  },
+  "upgrade": {
+    "cta": "Upgrade",
+    "menu": "Upgrade plan",
+    "manage": "Manage subscription",
+    "plan_label": "{{plan}} plan"
   }
 }

@@ -7,6 +7,8 @@ import SubscriptionSettings, { renewalKey } from '../../billing/SubscriptionSett
 import CheckoutSuccess, { POLL_LIMIT_MS } from '../../billing/CheckoutSuccess';
 import { redirect } from '../../billing/CheckoutDialog';
 import { formatMoney, preferredCurrency, priceOf } from '../../billing/money';
+import UpgradeButton from '../../billing/UpgradeButton';
+import { useUpgrade } from '../../billing/useUpgrade';
 import { PROFILE } from '../../test-utils';
 import { axeViolations } from '../../test-utils/axe';
 
@@ -157,14 +159,16 @@ describe('Settings › Subscription (E-10.13)', () => {
     renderAt(<SubscriptionSettings />, '/settings/subscription');
     expect(await screen.findByText('Your paid plan has ended.')).toBeInTheDocument();
     expect(screen.getByText('Cancelled')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'See plans' })).toHaveAttribute('href', '/pricing');
+    expect(screen.getByRole('link', { name: 'Upgrade your plan' })).toHaveAttribute('href', '/pricing');
     fireEvent.click(screen.getByRole('button', { name: 'Manage billing' }));
     await waitFor(() => expect(redirect.to).toHaveBeenCalledWith('https://billing.stripe.com/p/session/1'));
   });
 
-  test('no subscription: the free plan and a link to the plans, no portal', async () => {
+  test('no subscription: the free plan, an upgrade pitch and button, no portal', async () => {
     renderAt(<SubscriptionSettings />, '/settings/subscription');
     expect(await screen.findByText('Free')).toBeInTheDocument();
+    expect(screen.getByTestId('upgrade-pitch')).toHaveTextContent(/14-day free trial/);
+    expect(screen.getByRole('link', { name: 'Upgrade your plan' })).toHaveAttribute('href', '/pricing');
     expect(screen.queryByRole('button', { name: 'Manage billing' })).toBeNull();
     expect(renewalKey({ status: 'trialing', cancel_at_period_end: true })).toBe('subscription.trial_ends_cancel');
   });
@@ -190,5 +194,28 @@ describe('after checkout (E-10.14)', () => {
     await act(async () => { await vi.advanceTimersByTimeAsync(POLL_LIMIT_MS + 1500); });
     expect(screen.getByText(/We've got your payment/)).toBeInTheDocument();
     expect(refreshEntitlements).not.toHaveBeenCalled();
+  });
+});
+
+describe('ways to upgrade (plan 10)', () => {
+  function Probe() {
+    const upgrade = useUpgrade();
+    return <span data-testid="probe">{upgrade ? `${upgrade.free}:${upgrade.to}:${upgrade.planName}` : 'none'}</span>;
+  }
+
+  test('free users get an Upgrade button to the plans page; paying users and visitors do not', () => {
+    const { unmount } = renderAt(<><UpgradeButton className="btn" /><Probe /></>, '/app');
+    expect(screen.getByRole('link', { name: 'Upgrade' })).toHaveAttribute('href', '/pricing');
+    expect(screen.getByTestId('probe')).toHaveTextContent('true:/pricing:Free');
+    unmount();
+    signedIn({ plan: 'premium', plan_name: 'Premium', roles: ['premium'] });
+    const second = renderAt(<><UpgradeButton /><Probe /></>, '/app');
+    expect(screen.queryByTestId('header-upgrade')).toBeNull();
+    expect(screen.getByTestId('probe')).toHaveTextContent('false:/settings/subscription:Premium');
+    second.unmount();
+    useAuth.mockReturnValue({ profile: null, entitlements: null });
+    render(<><UpgradeButton /><Probe /></>);
+    expect(screen.queryByTestId('header-upgrade')).toBeNull();
+    expect(screen.getByTestId('probe')).toHaveTextContent('none');
   });
 });

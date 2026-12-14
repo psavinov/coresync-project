@@ -386,7 +386,6 @@
     "activating": "Your plan is being activated; this can take a minute.",
     "ended": "Your paid plan has ended.",
     "manage": "Manage billing",
-    "see_plans": "See plans",
     "compare": "Compare plans",
     "portal_help": "Manage billing opens Stripe's secure page: change your card or plan, see invoices, cancel or resume.",
     "portal_failed": "Billing couldn't be opened. Please try again.",
@@ -400,6 +399,8 @@
       "incomplete": "Incomplete",
       "incomplete_expired": "Expired",
       "paused": "Paused"
-    }
+    },
+    "upgrade": "Upgrade your plan",
+    "upgrade_pitch": "Advanced and Premium give you more values, report comparisons and AI help. Premium starts with a 14-day free trial."
   }
 }

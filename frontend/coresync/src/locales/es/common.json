@@ -539,5 +539,11 @@
   "more_options": {
     "show": "Más opciones",
     "hide": "Menos opciones"
+  },
+  "upgrade": {
+    "cta": "Mejorar plan",
+    "menu": "Mejorar plan",
+    "manage": "Gestionar suscripción",
+    "plan_label": "Plan {{plan}}"
   }
 }

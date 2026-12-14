@@ -6,6 +6,7 @@ import Icon from './common/Icon';
 import Avatar from './common/Avatar';
 import { useWhatsNew, WHATS_NEW_PATH } from '../whatsnew';
 import { helpPath } from '../help/pages';
+import { useUpgrade } from '../billing/useUpgrade';
 import styles from './ProfileBar.module.css';
 
 // B-007: default (absolute) positioning, so the first open is placed like every later one — the old
@@ -24,6 +25,7 @@ function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings, onFeedba
   const { t } = useTranslation('auth');
   const inRouter = useInRouterContext();   // Header also renders outside the router (landing tests)
   const { unseen } = useWhatsNew();   // I-14.15: a dot until the new release notes are opened
+  const upgrade = useUpgrade();
 
   return (
     <Dropdown className="mobile-personal-menu personal-menu" align="end">
@@ -33,6 +35,17 @@ function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings, onFeedba
         {unseen && <span className={styles.newDot} role="img" aria-label={t('common:whats_new.badge')} />}
       </Dropdown.Toggle>
       <Dropdown.Menu className="p-2" popperConfig={POPPER_CONFIG}>
+        {upgrade && (
+          <>
+            <Dropdown.Header>{t('common:upgrade.plan_label', { plan: upgrade.planName })}</Dropdown.Header>
+            <Dropdown.Item {...(inRouter ? { as: Link, to: upgrade.to } : { href: upgrade.to })} data-testid="menu-plan"
+              className={`${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => {}, true)}>
+              <span><Icon name={upgrade.free ? 'sparkles' : 'settings'} className="me-2" />
+                {t(upgrade.free ? 'common:upgrade.menu' : 'common:upgrade.manage')}</span>
+            </Dropdown.Item>
+            <Dropdown.Divider />
+          </>
+        )}
         <Dropdown.Item className={`${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => setOpenCanvas(true), true)}><span><Icon name="sparkles" className="me-2" />{t('profile_menu.my_coresync')}</span></Dropdown.Item>
         <Dropdown.Item {...(inRouter ? { as: Link, to: WHATS_NEW_PATH } : { href: WHATS_NEW_PATH })} className={`${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => {}, true)}><span><Icon name="sparkles" className="me-2" />{t('common:whats_new.menu')}{unseen && <span className={`${styles.newDot} ms-2`} aria-hidden="true" />}</span></Dropdown.Item>
         <Dropdown.Item className={`${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => setOpenSettings(true))}><span><Icon name="settings" className="me-2" />{t('profile_menu.settings')}</span></Dropdown.Item>

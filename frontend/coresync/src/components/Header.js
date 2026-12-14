@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState, useCallback, memo, useRef } from 'react';
 import { Link, useInRouterContext, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useUpgrade } from '../billing/useUpgrade';
+import UpgradeButton from '../billing/UpgradeButton';
 import { useScroll } from '../context/ScrollContext';
 import { useAuth } from '../context/AuthContext';
 import Login from './Login';
@@ -50,6 +52,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   const { scrollToElement, scrollRef, setTargetRef } = useScroll();
   const { profile, initializing, login, signup } = useAuth();
   const inRouter = useInRouterContext();
+  const upgrade = useUpgrade();
   const { t } = useTranslation('common');
   const { t: tAuth } = useTranslation('auth');
   const [localOpenSettings, setLocalOpenSettings] = useState(false);
@@ -239,6 +242,13 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
               </>
             )}
 
+            {/* Plan 10: free users always see the way to a paid plan. */}
+            {profile && upgrade?.free && (
+              <li className={styles.authItem}>
+                <UpgradeButton className={`cs-nav-item ${mobileNavBar ? "nav-link" : `btn btn-primary ${styles.btnTop} ms-2`}`}
+                  onClick={() => handleMenuClick(() => {}, true)} />
+              </li>
+            )}
             {profile && <li className={styles.authItem}><ProfileBar setOpenCanvas={setOpenCanvas} handleMenuClick={handleMenuClick} setOpenSettings={setOpenSettings} onFeedback={setFeedbackType} /></li>}
           </ul>
           {/* Dialogs live outside the list: a <ul> may only contain <li> (I-04.21). */}

@@ -57,12 +57,13 @@ export default function SubscriptionSettings() {
       <h3 id="subscription-title" className="h5">{t('subscription.title')}</h3>
       {error && <Alert variant="danger" role="alert">{error}</Alert>}
       <Details sub={sub} fallbackName={plan?.plan_name || t('subscription.free')} />
+      {!current && <p className="mt-2 mb-0" data-testid="upgrade-pitch">{t('subscription.upgrade_pitch')}</p>}
       <div className="d-flex flex-wrap gap-2 mt-3">
         {sub.has_billing_account && (
           <Button variant={current ? 'primary' : 'secondary'} onClick={manage} loading={busy}>{t('subscription.manage')}</Button>
         )}
         <Link className={`btn ${current ? 'btn-ghost' : 'btn-primary'}`} to="/pricing">
-          {t(current ? 'subscription.compare' : 'subscription.see_plans')}
+          {t(current ? 'subscription.compare' : 'subscription.upgrade')}
         </Link>
       </div>
       <p className="text-muted small mt-3">{t('subscription.portal_help')}</p>

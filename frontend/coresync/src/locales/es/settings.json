@@ -386,7 +386,6 @@
     "activating": "Estamos activando tu plan; puede tardar un minuto.",
     "ended": "Tu plan de pago ha terminado.",
     "manage": "Gestionar facturación",
-    "see_plans": "Ver planes",
     "compare": "Comparar planes",
     "portal_help": "Gestionar facturación abre la página segura de Stripe: cambia tu tarjeta o tu plan, consulta facturas, cancela o reanuda.",
     "portal_failed": "No se pudo abrir la facturación. Inténtalo de nuevo.",
@@ -400,6 +399,8 @@
       "incomplete": "Incompleta",
       "incomplete_expired": "Caducada",
       "paused": "En pausa"
-    }
+    },
+    "upgrade": "Mejora tu plan",
+    "upgrade_pitch": "Advanced y Premium te dan más valores, comparación de informes y ayuda con IA. Premium empieza con 14 días de prueba gratis."
   }
 }
