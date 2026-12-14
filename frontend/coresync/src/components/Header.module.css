@@ -72,7 +72,8 @@
   margin-left: 5px;
 }
 
-.nav>ul>li>:global(.lnk):before {
+/* B-083: the underline is for nav links only; the Log in / Sign up buttons (also .lnk) get no pseudo-element. */
+.nav>ul>li>:global(.lnk):not(.btn-top):before {
   content: "";
   position: absolute;
   width: 100%;
