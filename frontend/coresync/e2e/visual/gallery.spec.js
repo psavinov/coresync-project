@@ -3,7 +3,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const SECTIONS = ['colours', 'type', 'shape', 'buttons', 'forms', 'cards', 'chips', 'feedback', 'overlays', 'icons'];
+const SECTIONS = ['colours', 'type', 'shape', 'buttons', 'forms', 'cards', 'chips', 'feedback', 'overlays', 'imagery', 'icons'];
 
 test.beforeEach(({}, testInfo) => {
   test.skip(testInfo.project.metadata.lang !== 'en', 'the gallery has no translated text');

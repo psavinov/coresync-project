@@ -1,0 +1,32 @@
+.divider {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--cs-space-4);
+}
+
+.divider svg {
+  width: min(15rem, 60%);
+  height: auto;
+}
+
+.arc {
+  fill: none;
+  stroke: var(--cs-border-strong);
+  stroke-width: 1.25;
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
+}
+
+.core {
+  fill: var(--cs-primary);
+}
+
+@media (forced-colors: active) {
+  .arc {
+    stroke: CanvasText;
+  }
+
+  .core {
+    fill: CanvasText;
+  }
+}

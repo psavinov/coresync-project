@@ -2,7 +2,7 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Alert from 'react-bootstrap/Alert';
-import Spinner from 'react-bootstrap/Spinner';
+import Loader from '../components/common/Loader';
 import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
 import { useEntitlement } from '../context/useEntitlement';
@@ -222,7 +222,7 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
   if (!report) {
     return (
       <div className="p-4" role="status">
-        <Spinner animation="border" size="sm" className="me-2" aria-hidden="true" />{t('loading')}
+        <Loader size={20} className="me-2" />{t('loading')}
       </div>
     );
   }

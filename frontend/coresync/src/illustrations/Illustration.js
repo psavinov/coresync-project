@@ -1,56 +1,72 @@
 import React from 'react';
 import styles from './Illustration.module.css';
 
-const STAR = 'M0 -9l2.2 6.8L9 0l-6.8 2.2L0 9l-2.2-6.8L-9 0l6.8-2.2z';   // the logo's 4-point star
-const star = (x, y, scale = 1, key = 's') => <path key={key} className={styles.star} transform={`translate(${x} ${y}) scale(${scale})`} d={STAR} />;
+/*
+ * Empty-state art (DS-18): the core-and-orbit motif. Each drawing has a Core-blue centre, thin orbits, the subject
+ * in muted line, and exactly one Dawn element (the "highlight" of the screen). 160×120, tokens only, so it follows
+ * the theme; forced-colours mode maps every part to system colours (Illustration.module.css).
+ */
+const core = (cx, cy, r = 7) => <circle className={styles.core} cx={cx} cy={cy} r={r} />;
 
-/** 160×120 line drawings for empty screens (plans/09 §9.5). Shapes only; a designer can replace them 1:1. */
 const ART = {
+  // Values: one core, the things that matter circling it; the Dawn dot is the value you're about to add.
   values: () => (
     <>
-      <circle className={styles.backdrop} cx="80" cy="62" r="48" />
-      <path className={styles.accent} d="M80 92s-26-15-26-34a14 14 0 0 1 26-7 14 14 0 0 1 26 7c0 19-26 34-26 34z" />
-      <circle className={styles.dot} cx="80" cy="60" r="5" />
-      {star(124, 26, 1, 'a')}{star(36, 30, 0.6, 'b')}
-      <path className={styles.line} d="M28 104h104" />
+      <circle className={styles.backdrop} cx="80" cy="62" r="50" />
+      <ellipse className={styles.orbit} cx="80" cy="62" rx="58" ry="22" transform="rotate(-16 80 62)" />
+      <ellipse className={styles.orbit} cx="80" cy="62" rx="34" ry="12" transform="rotate(-16 80 62)" />
+      {core(80, 62, 9)}
+      <circle className={styles.planet} cx="47" cy="74" r="6" />
+      <circle className={styles.planet} cx="111" cy="52" r="4.5" />
+      <circle className={styles.dawn} cx="132" cy="38" r="6" />
     </>
   ),
+  // Goals: rings of a target (minimum · target · stretch), a path from outside to the core; Dawn marks the stretch ring.
   goals: () => (
     <>
-      <circle className={styles.backdrop} cx="76" cy="64" r="48" />
-      <circle className={styles.line} cx="76" cy="66" r="30" />
-      <circle className={styles.line} cx="76" cy="66" r="16" />
-      <circle className={styles.dot} cx="76" cy="66" r="4" />
-      <path className={styles.accent} d="M76 66l38-38M104 28h10v10" />
-      {star(128, 18, 0.8)}
+      <circle className={styles.backdrop} cx="80" cy="62" r="50" />
+      <circle className={styles.orbit} cx="80" cy="62" r="40" />
+      <circle className={styles.orbit} cx="80" cy="62" r="25" />
+      {core(80, 62)}
+      <path className={styles.accent} d="M22 108Q40 70 72 66" />
+      <path className={styles.accent} d="M64 60l9 6-8 7" />
+      <circle className={styles.dawn} cx="108" cy="33" r="5.5" />
     </>
   ),
+  // Today: the Dawn sun rising over the horizon, its orbit above; the core is today's check-in.
   today: () => (
     <>
-      <circle className={styles.backdrop} cx="80" cy="66" r="46" />
-      <path className={styles.line} d="M22 92h116" />
-      <path className={styles.accent} d="M54 92a26 26 0 0 1 52 0M80 50V38M52 62l-8-8M108 62l8-8" />
-      <rect className={styles.line} x="62" y="100" width="36" height="14" rx="5" />
-      <path className={styles.accent} d="M72 107l5 4 10-8" />
+      <circle className={styles.backdrop} cx="80" cy="60" r="50" />
+      <path className={styles.dawn} d="M56 84a24 24 0 0 1 48 0z" />
+      <path className={styles.orbit} d="M30 84a50 50 0 0 1 100 0" />
+      <path className={styles.line} d="M18 84h124" />
+      <path className={styles.line} d="M48 98h64" />
+      {core(46, 41, 6)}
+      <path className={styles.onCore} d="M43.4 41l1.9 1.8 3.4-3.6" />
     </>
   ),
+  // Report: a page with a score dial (orbit arc around the core); Dawn is the highlight dot on the arc.
   report: () => (
     <>
-      <circle className={styles.backdrop} cx="80" cy="62" r="48" />
-      <rect className={styles.line} x="50" y="22" width="60" height="80" rx="6" />
-      <path className={styles.line} d="M62 38h36M62 48h24" />
-      <path className={styles.accent} d="M64 88V76M80 88V64M96 88V70" />
-      {star(118, 24, 0.8)}
+      <circle className={styles.backdrop} cx="80" cy="62" r="50" />
+      <rect className={styles.line} x="48" y="18" width="64" height="88" rx="8" />
+      <path className={styles.line} d="M60 34h40M60 44h24" />
+      <path className={styles.orbit} d="M65.9 89.1a20 20 0 1 1 28.2 0" />
+      <path className={styles.accent} d="M65.9 89.1a20 20 0 0 1 18.6-33.6" />
+      {core(80, 75, 5)}
+      <circle className={styles.dawn} cx="84.5" cy="55.5" r="4.5" />
     </>
   ),
+  // Community: two cores, their orbits overlapping; the shared Dawn point is where you meet.
   community: () => (
     <>
-      <circle className={styles.backdrop} cx="80" cy="64" r="48" />
-      <circle className={styles.line} cx="56" cy="50" r="12" />
-      <circle className={styles.line} cx="104" cy="50" r="12" />
-      <path className={styles.line} d="M36 96a20 20 0 0 1 40 0M84 96a20 20 0 0 1 40 0" />
-      <path className={styles.accent} d="M68 62q12 10 24 0" />
-      {star(80, 76, 0.9)}
+      <circle className={styles.backdrop} cx="80" cy="62" r="50" />
+      <circle className={styles.orbit} cx="60" cy="62" r="28" />
+      <circle className={styles.orbit} cx="100" cy="62" r="28" />
+      {core(60, 62)}
+      {core(100, 62)}
+      <circle className={styles.dawn} cx="80" cy="42.4" r="5.5" />
+      <path className={styles.line} d="M44 104h72" />
     </>
   ),
 };

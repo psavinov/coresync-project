@@ -38,6 +38,8 @@ span.lnk:hover {
 }
 
 .loading-spinner {
+  --loader-color: var(--cs-white);   /* on the dark scrim (DS-18 loader) */
+  --loader-track: color-mix(in srgb, var(--cs-white) 60%, transparent);
   margin: auto;
   color: var(--cs-white);
 }

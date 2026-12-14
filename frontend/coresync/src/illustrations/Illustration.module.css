@@ -1,4 +1,5 @@
-/* Empty-state line art (I-09.15): every colour is a token, so dark mode needs nothing extra. */
+/* Empty-state art (I-09.15, DS-18): every colour is a token, so dark mode needs nothing extra. Core-and-orbit motif:
+   Core-blue centre and accents, muted orbits and lines, one Dawn element. */
 .art {
   display: block;
   width: 10rem;
@@ -16,6 +17,12 @@
   stroke: none;
 }
 
+.orbit {
+  stroke: var(--cs-border-strong);
+  stroke-width: 1.75;
+  stroke-dasharray: 2 5;
+}
+
 .line {
   stroke: var(--cs-text-muted);
 }
@@ -24,12 +31,45 @@
   stroke: var(--cs-primary);
 }
 
-.star {
-  fill: var(--cs-accent);
+.core {
+  fill: var(--cs-primary);
   stroke: none;
 }
 
-.dot {
-  fill: var(--cs-primary);
+.on-core {
+  stroke: var(--cs-on-primary);
+  stroke-width: 1.75;
+}
+
+.planet {
+  fill: var(--cs-surface);
+  stroke: var(--cs-primary);
+  stroke-width: 2;
+}
+
+.dawn {
+  fill: var(--cs-dawn);
   stroke: none;
+}
+
+@media (forced-colors: active) {
+  .backdrop {
+    fill: none;
+  }
+
+  .orbit,
+  .line,
+  .accent,
+  .planet {
+    stroke: CanvasText;
+  }
+
+  .core,
+  .dawn {
+    fill: Highlight;
+  }
+
+  .on-core {
+    stroke: HighlightText;
+  }
 }

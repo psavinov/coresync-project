@@ -1,0 +1,50 @@
+/* Loader (DS-18): core-and-orbit. The orbit is decoration; the core and dot are primary. */
+.loader {
+  display: inline-flex;
+  width: var(--loader-size);
+  height: var(--loader-size);
+}
+
+.orbit {
+  fill: none;
+  stroke: var(--loader-track, var(--cs-border-strong));
+  stroke-width: 1.5;
+  stroke-dasharray: 2 4;
+}
+
+.core,
+.dot {
+  fill: var(--loader-color, var(--cs-primary));   /* overlays set white */
+}
+
+.spin {
+  transform-origin: 20px 20px;
+  animation: orbit calc(var(--cs-duration-slow) * 4) linear infinite;   /* one turn ≈ 1.1 s */
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+
+  .orbit {
+    stroke-dasharray: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .orbit {
+    stroke: CanvasText;
+  }
+
+  .core,
+  .dot {
+    fill: Highlight;
+  }
+}
