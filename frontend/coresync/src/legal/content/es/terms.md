@@ -42,6 +42,10 @@ Si las activas, las sugerencias de IA son borradores. Pueden ser incorrectas o n
 
 El plan gratuito no tiene coste. Si se ofrecen planes de pago, el precio, lo que incluyen, el periodo de facturación y cómo cancelar se mostrarán antes de la compra, junto con las condiciones de venta adicionales que haya. Si pasas a un plan menor, nada de lo que creaste se elimina de inmediato; consulta [Planes](/help/plans).
 
+## Beta privada
+
+Mientras CoreSync está en beta privada (acceso por invitación), es gratuito: no se cobra nada y los planes de pago se muestran como «Próximamente». Las funciones de la beta pueden cambiar, fallar o retirarse con poco aviso, por lo que durante la beta CoreSync se ofrece tal como está; nada de este apartado limita tus derechos como consumidor según la ley. Tus datos no se borran al terminar la beta: tu cuenta y todo lo que contiene se mantienen salvo que los elimines. Si nos envías comentarios o ideas, podemos usarlos para mejorar CoreSync sin deberte nada por ello; nunca publicamos tu nombre ni lo que escribiste sin preguntarte. Puedes hablar de CoreSync libremente, pero no publiques los códigos de invitación.
+
 ## Disponibilidad y cambios
 
 Trabajamos para que CoreSync esté disponible y tus datos seguros, pero no podemos garantizar que el servicio funcione siempre sin interrupciones ni errores. Podemos cambiar o retirar funciones; si un cambio te afecta de forma importante, te avisaremos con antelación cuando sea posible. Exporta tus datos cuando quieras con «Descargar mis datos».

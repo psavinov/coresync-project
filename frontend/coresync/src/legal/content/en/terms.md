@@ -42,6 +42,10 @@ If you turn them on, AI suggestions are drafts. They can be wrong or not fit you
 
 The free plan has no charge. If paid plans are offered, the price, what is included, the billing period and how to cancel are shown before you buy, together with any additional conditions of sale. If you move to a smaller plan, nothing you created is deleted at once; see [Plans](/help/plans).
 
+## Private beta
+
+While CoreSync is in private beta (access by invitation), it is free: no payment is taken, and paid plans are shown as "Coming soon". Beta features can change, misbehave or be removed at short notice, so CoreSync is offered as it is during the beta; nothing in this section limits your rights as a consumer under the law. Your data is not reset when the beta ends: your account and everything in it stay unless you delete them. If you send us feedback or ideas, we may use them to improve CoreSync without owing you anything for it; we never publish your name or what you wrote without asking. You're free to talk about CoreSync, but please don't post invite codes publicly.
+
 ## Availability and changes
 
 We work to keep CoreSync available and your data safe, but we can't promise the service will always be uninterrupted or error-free. We may change or stop features; if a change significantly affects you, we tell you in advance where possible. Export your data any time with Download my data.
