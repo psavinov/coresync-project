@@ -120,7 +120,7 @@ export function ReportDialog({ contact, targetRef = contact?.user_ref, name, onC
             <Modal.Title as="h2" id="report-title" className="h4">{t('community.report.title', { name })}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            <p className="small text-muted">{t('community.report.intro')}</p>
+            <p className="small text-muted">{t('community.report.intro', { name })}</p>
             <Form.Group as="fieldset" aria-describedby={reasonError ? 'report-reason-error' : undefined}>
               <Form.Label as="legend" className="h6">{t('community.report.reason_legend')}</Form.Label>
               {REPORT_REASONS.map((id, index) => (

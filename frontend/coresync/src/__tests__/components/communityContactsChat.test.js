@@ -103,6 +103,8 @@ describe('Community › Contacts (I-06.22)', () => {
     userEvent.click(await screen.findByRole('button', { name: 'More actions for Ana' }));
     userEvent.click(await screen.findByRole('button', { name: 'Report' }));
     const dialog = await screen.findByRole('dialog', { name: 'Report Ana' });
+    // B-118: the intro names the person (it showed a raw {{name}})
+    expect(within(dialog).getByText("Reports go to our moderators. Ana won't be told who reported them.")).toBeInTheDocument();
     userEvent.click(within(dialog).getByRole('button', { name: 'Send report' }));
     expect(await within(dialog).findByText('Choose a reason.')).toBeInTheDocument();
     expect(reportPersonAPICall).not.toHaveBeenCalled();
