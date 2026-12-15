@@ -21,6 +21,7 @@ log = logging.getLogger("jobs.scheduler")
 PERIODIC_JOBS = [
     (maintenance.worker_heartbeat, {"minute": "*/5"}),
     (archive.purge_archived, {"hour": 3, "minute": 30}),   # I-04.05: daily, 30 days after archiving
+    (maintenance.check_consistency, {"hour": 4, "minute": 50}),   # BR-03: broken references → error group
     (bounces.read_bounce_mailbox, {"minute": "*/5"}),       # I-11.10: no-op without BOUNCE_IMAP_HOST
     (support_mailbox.read_support_mailbox, {"minute": "*/5"}),   # I-11.13: no-op without SUPPORT_IMAP_HOST
     (derived.recompute_due_profiles, {"minute": "*"}),              # I-05.20: debounced after edits

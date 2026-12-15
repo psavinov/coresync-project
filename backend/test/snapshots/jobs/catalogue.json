@@ -35,6 +35,13 @@
    "queue": "default",
    "time_limit": 600000
   },
+  "check_consistency": {
+   "max_backoff": 300000,
+   "max_retries": 0,
+   "min_backoff": 1000,
+   "queue": "default",
+   "time_limit": 600000
+  },
   "create_weekly_ai_summary": {
    "max_backoff": 300000,
    "max_retries": 2,
@@ -300,6 +307,13 @@
    {
     "hour": 3,
     "minute": 30
+   }
+  ],
+  [
+   "check_consistency",
+   {
+    "hour": 4,
+    "minute": 50
    }
   ],
   [

@@ -73,7 +73,7 @@ QUEUES = ("default", "email", "analytics", "webhooks", "billing")
 QUEUE_STATES = ("ready", "delayed", "dead")
 # Periodic jobs = actor names in jobs/scheduler.py PERIODIC_JOBS (a test keeps this list complete).
 PERIODIC_JOBS = (
-    "worker_heartbeat", "purge_archived", "read_bounce_mailbox", "read_support_mailbox", "recompute_due_profiles",
+    "worker_heartbeat", "purge_archived", "check_consistency", "read_bounce_mailbox", "read_support_mailbox", "recompute_due_profiles",
     "recompute_all_profiles", "recompute_due_matches", "recompute_active_matches", "expire_social_invites",
     "purge_social_messages", "send_due_reminders", "route_notifications", "dispatch_weekly_reports",
     "sync_weekly_report_schedules", "dispatch_digests", "sync_digest_schedules", "dispatch_morning_summaries",
