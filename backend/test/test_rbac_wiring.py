@@ -7,16 +7,8 @@ from freezegun import freeze_time
 from conftest import auth, default_role, set_feature
 from helpers import goal_doc, value_doc
 from rbac import seed
-from rbac.service import bump_global_version
 from report import weekly
 from suggestions import personal
-
-
-def set_feature(db, role, key, value):
-    features = db.roles.find_one({"_id": role})["features"]
-    features[key] = value
-    db.roles.update_one({"_id": role}, {"$set": {"features": features}})
-    bump_global_version(db)
 
 
 def code(res):
