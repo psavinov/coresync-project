@@ -229,7 +229,7 @@
   min-height: 64px;
   padding: var(--cs-space-1) 2px;
   color: var(--cs-text-muted);
-  font-size: var(--cs-text-sm);
+  font-size: 0.75rem;   /* B-109: 12 px, the platforms' tab-bar size; at 14 px "Community" (bold, active) needed 79 px */
   line-height: 1.2;
   text-decoration: none;
 }
@@ -255,9 +255,14 @@
   background: var(--cs-primary-subtle);
 }
 
+/* B-109: one line. Every label fits from 360 px wide (5 tabs); narrower, or with enlarged text, the ellipsis is the
+   fallback (DS-24 wrapped instead, which made the bar uneven and split words). */
 .tab-label {
+  display: block;
   max-width: 100%;
-  overflow-wrap: anywhere;   /* DS-24: at 320 px a long label wraps to a second line rather than running off */
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   text-align: center;
 }
 

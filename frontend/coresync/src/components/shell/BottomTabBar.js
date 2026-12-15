@@ -21,7 +21,7 @@ export default function BottomTabBar() {
             <li key={item.key} className={styles.tabItem}>
               <Link to={item.to} className={`${styles.tab} position-relative ${active ? styles.tabActive : ''}`} aria-current={active ? 'page' : undefined}>
                 <Icon name={item.icon} />
-                <span className={styles.tabLabel}>{t(item.labelKey)}</span>
+                <span className={styles.tabLabel}>{t(item.tabLabelKey || item.labelKey)}</span>
                 {item.key === 'community' && (
                   <CountBadge count={badge.total} label={t('community.badge.total', { count: badge.total })}
                     className="position-absolute top-0 start-50 ms-2" />

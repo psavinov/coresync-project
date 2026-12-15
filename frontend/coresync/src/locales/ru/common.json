@@ -30,7 +30,8 @@
     "menu_close": "Закрыть меню",
     "review": "Обзор недели",
     "map": "Карта",
-    "community": "Сообщество"
+    "community": "Сообщество",
+    "community_tab": "Люди"
   },
   "page_title": {
     "help": "Справка",

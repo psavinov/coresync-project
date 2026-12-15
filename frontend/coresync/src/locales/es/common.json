@@ -30,7 +30,8 @@
     "menu_close": "Cerrar menú",
     "review": "Repaso semanal",
     "map": "Mapa",
-    "community": "Comunidad"
+    "community": "Comunidad",
+    "community_tab": "Comunidad"
   },
   "page_title": {
     "help": "Ayuda",
