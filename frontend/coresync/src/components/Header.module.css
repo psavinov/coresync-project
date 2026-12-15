@@ -282,17 +282,6 @@
   padding-left: 0;
 }
 
-/* Language menu (I-01.04): first in the DOM (top of the mobile sheet), shown after the page links on desktop,
-   before the theme menu and the log-in / profile controls. */
-.nav > ul > li.lang-item,
-.nav > ul > li.theme-item {
-  order: 1;
-}
-
-.nav > ul > li.auth-item {
-  order: 2;
-}
-
 .lang-item :global(.cs-language-toggle) {
   display: inline-flex;
   align-items: center;

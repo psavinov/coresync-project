@@ -226,8 +226,6 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
 
         <nav id="navbar" className={`${styles.topNav} ${styles.nav} navbar ${mobileNavBar ? styles.navOpen : ""}`} aria-label={t('nav.label')}>
           <ul className={styles.topNav}>
-            {/* First in the DOM so it tops the mobile menu; CSS order puts it before theme and log-in on desktop (I-01.04). */}
-            <li className={styles.langItem}><LanguageSelector /></li>
             {inRouter && openCanvas && profile ? (
               <AppNavItems onNavigate={() => setMobileNavBar(false)} />
             ) : (
@@ -238,6 +236,9 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
                 {navItem("contact", t('nav.contact'))}
               </>
             )}
+            {/* B-108: language next to the theme, after the page links: one order for the desktop bar, the mobile sheet and
+                the keyboard (it used to top the mobile sheet while CSS `order` moved it on desktop only). */}
+            <li className={styles.langItem}><LanguageSelector /></li>
             <li className={styles.themeItem}><ThemeSwitcher /></li>
 
             {!profile && !initializing && (

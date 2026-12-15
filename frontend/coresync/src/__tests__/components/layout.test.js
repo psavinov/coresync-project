@@ -167,6 +167,16 @@ describe('Header', () => {
     expect(setOpenCanvas).toHaveBeenCalledWith(false);
   });
 
+  test('[B-108] one item order for desktop and the mobile sheet: page links, language, theme, log-in / profile', () => {
+    const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+    const order = () => [...container.querySelectorAll('#navbar > ul > li')]
+      .map((li) => li.className.match(/(lang|theme|auth)-item/)?.[1] || 'link');
+    const expected = ['link', 'link', 'link', 'link', 'lang', 'theme', 'auth', 'auth'];
+    expect(order()).toEqual(expected);
+    userEvent.click(container.querySelector('.menu-toggle'));
+    expect(order()).toEqual(expected);
+  });
+
   test('mobile toggle switches the nav mode', () => {
     const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
     userEvent.click(container.querySelector('.menu-toggle'));
