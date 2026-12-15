@@ -87,6 +87,7 @@ export default function Chat({ conversationId }) {
   messagesRef.current = messages;
   const etag = useRef(null);
   const scroller = useRef(null);
+  const section = useRef(null);
   const stickToBottom = useRef(true);
   const name = personName(contact?.person);
   const dateFormat = useMemo(() => new Intl.DateTimeFormat(activeLanguage(), { dateStyle: 'medium', timeStyle: 'short' }), []);
@@ -183,6 +184,21 @@ export default function Chat({ conversationId }) {
     const el = scroller.current;
     if (el && stickToBottom.current) el.scrollTop = el.scrollHeight;
   }, [messages]);
+  // B-113: on opening, the history box scrolled to its end but the page didn't: on a phone the box's bottom (the latest
+  // messages) and the composer were below the screen. Bring the end of the chat into view once, above the tab bar
+  // (scroll-margin-bottom on the section).
+  useLayoutEffect(() => {
+    if (state === 'ready') section.current?.scrollIntoView?.({ block: 'end' });
+  }, [state]);
+  // B-113: content that grows after that scroll (web fonts, wrapping) kept the end out of view; stay at the bottom
+  // while the reader hasn't scrolled up.
+  useEffect(() => {
+    const el = scroller.current;
+    if (state !== 'ready' || !el || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => { if (stickToBottom.current) el.scrollTop = el.scrollHeight; });
+    [...el.children].forEach((child) => observer.observe(child));
+    return () => observer.disconnect();
+  }, [state]);
   const onScroll = () => {
     const el = scroller.current;
     if (el) stickToBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
@@ -267,7 +283,8 @@ export default function Chat({ conversationId }) {
 
   const person = contact.person || {};
   return (
-    <section aria-labelledby="chat-title" className="d-flex flex-column gap-2 overflow-visible">
+    <section ref={section} aria-labelledby="chat-title" className="d-flex flex-column gap-2 overflow-visible"
+      style={{ scrollMarginBottom: 'calc(var(--cs-shell-bottom, 0px) + var(--cs-space-3))' }}>
       <div className="d-flex align-items-center gap-2">
         <Link to={CONTACTS_PATH} className="small">{t('community.chat.back')}</Link>
       </div>

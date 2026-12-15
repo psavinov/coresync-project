@@ -140,6 +140,22 @@ describe('Community › Chat (I-06.22)', () => {
     expect(await axeViolations(container)).toEqual([]);
   });
 
+  test('[B-113] opening a chat brings its end (latest messages, composer) into view above the tab bar', async () => {
+    const scrollIntoView = vi.fn();
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scrollIntoView;
+    try {
+      renderAt('/app/community/chat/conv1');
+      const heading = await screen.findByRole('heading', { name: /Ana/, level: 2 });
+      const section = heading.closest('section');
+      expect(scrollIntoView).toHaveBeenCalledWith({ block: 'end' });
+      expect(scrollIntoView.mock.contexts).toContain(section);
+      expect(section.style.scrollMarginBottom).toMatch(/--cs-shell-bottom/);
+    } finally {
+      Element.prototype.scrollIntoView = original;
+    }
+  });
+
   test('polls every 5 s with the ETag and announces new messages politely', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     renderAt('/app/community/chat/conv1');
