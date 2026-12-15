@@ -40,6 +40,7 @@ x-api-env: &api-env
   ADMIN_IP_ALLOWLIST: ${ADMIN_IP_ALLOWLIST:-}   # I-07.09: optional IPs/CIDRs for /api/v1/admin/*
   # Links in emails; the E2E stack (I-12.15, frontend/coresync/e2e/e2e.env) points them at its own SPA port.
   APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
+  APP_VERSION: ${VITE_RELEASE:-local}   # BR-04: GET /version and /health/live; same value as the SPA's build
   API_BASE_URL: ${API_BASE_URL:-http://localhost:8000}
   RATELIMIT_ENABLED: ${RATELIMIT_ENABLED:-true}
   # GET /metrics on api/events, :9191 on the worker (I-12.13); scraped by the `monitoring` profile.

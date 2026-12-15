@@ -15,6 +15,7 @@ PUBLIC = {
     "ping": "liveness",
     "health.live": "liveness probe",
     "health.ready": "readiness probe",
+    "health.version": "running build, for testers' reports and deploy checks (BR-04)",
     "events.events_health": "events liveness",
     "app_config.app_config": "public client config",
     "api_docs.docs": "API docs, on only when api_docs is enabled",

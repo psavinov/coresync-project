@@ -6,7 +6,7 @@ from helpers import body
 def test_live_needs_no_dependencies(client):
     resp = client.get("/health/live")
     assert resp.status_code == 200
-    assert body(resp) == {"status": "ok"}
+    assert body(resp) == {"status": "ok", "version": "dev"}
 
 
 def test_ready_ok_when_mongo_answers(client, db):
@@ -61,3 +61,11 @@ def test_ready_503_while_migrations_pending(client, db, monkeypatch):
     resp = client.get("/health/ready")
     assert resp.status_code == 503
     assert body(resp)["checks"]["migrations"] == "error"
+
+
+def test_version_names_the_running_build(client, app):
+    """BR-04: a tester's report and a deploy can be matched to the running build."""
+    assert body(client.get("/version")) == {"version": "dev"}
+    app.config["app_version"] = "2026.12.15-1"
+    assert body(client.get("/version")) == {"version": "2026.12.15-1"}
+    assert body(client.get("/health/live"))["version"] == "2026.12.15-1"

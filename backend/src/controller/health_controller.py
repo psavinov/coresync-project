@@ -11,7 +11,7 @@ migrations) only adds a function here.
 import json
 import logging
 
-from flask import Blueprint
+from flask import Blueprint, current_app
 
 from db.connection import get_db
 from decorator.returns_json import returns_json
@@ -56,10 +56,22 @@ def run_checks(checks):
     return results
 
 
+def release():
+    """The running build (APP_VERSION, set at deploy time; "dev" when unset). BR-04: testers' reports name it."""
+    return str(current_app.config.get("app_version") or "dev")
+
+
 @bp.route("/health/live", methods=["GET"])
 @returns_json
 def live():
-    return json.dumps({"status": "ok"})
+    return json.dumps({"status": "ok", "version": release()})
+
+
+@bp.route("/version", methods=["GET"])
+@returns_json
+def version():
+    """Public: the API build, to match a tester's report or a deploy against what's running."""
+    return json.dumps({"version": release()})
 
 
 @bp.route("/health/ready", methods=["GET"])
