@@ -86,9 +86,9 @@ def test_reauth_for_google_accounts_checks_the_same_email(client, db):
                             "expires_at": datetime.datetime.utcnow() + datetime.timedelta(days=1)})
     headers = {**auth("u1", sid="s1"), **CSRF}
     target = "google.oauth2.id_token.verify_oauth2_token"
-    with mock.patch(target, return_value={"email": "other@example.com", "email_verified": True}):
+    with mock.patch(target, return_value={"sub": "g-1", "email": "other@example.com", "email_verified": True}):
         assert client.post("/auth/reauth", json={"credential": "x"}, headers=headers).status_code == 401
-    with mock.patch(target, return_value={"email": "User@Example.com", "email_verified": True}):
+    with mock.patch(target, return_value={"sub": "g-1", "email": "User@Example.com", "email_verified": True}):
         assert client.post("/auth/reauth", json={"credential": "x"}, headers=headers).status_code == 200
     assert db.sessions.find_one({"_id": "s1"})["reauth_at"]
 

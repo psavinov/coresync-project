@@ -163,7 +163,7 @@ GOOGLE_SIGNUP = {"date_of_birth": "1990-06-01T00:00:00", "google_credential": "i
 @pytest.fixture
 def google_verified():
     with mock.patch.object(user_controller.id_token, "verify_oauth2_token",
-                           return_value={"email": "Ada@Example.com", "email_verified": True, "name": "Ada L"}) as verify:
+                           return_value={"sub": "g-1", "email": "Ada@Example.com", "email_verified": True, "name": "Ada L"}) as verify:
         yield verify
 
 
@@ -191,7 +191,7 @@ def test_google_signup_rejects_bad_or_unverified_tokens(client, db, captcha_ok):
     with mock.patch.object(user_controller.id_token, "verify_oauth2_token", side_effect=ValueError("bad")):
         assert client.post("/users", json=dict(GOOGLE_SIGNUP)).status_code == 401
     with mock.patch.object(user_controller.id_token, "verify_oauth2_token",
-                           return_value={"email": "x@example.com", "email_verified": False}):
+                           return_value={"sub": "g-1", "email": "x@example.com", "email_verified": False}):
         assert client.post("/users", json=dict(GOOGLE_SIGNUP)).status_code == 401
     assert client.post("/users", json={**GOOGLE_SIGNUP, "google_credential": ""}).status_code == 400
     assert db.users.count_documents({}) == 0

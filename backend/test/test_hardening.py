@@ -146,7 +146,7 @@ def test_token_with_stale_version_is_revoked(client, db):
 
 def _google(email="user@example.com", verified=True):
     return mock.patch.object(auth_controller.id_token, "verify_oauth2_token",
-                             return_value={"email": email, "email_verified": verified})
+                             return_value={"sub": "g-1", "email": email, "email_verified": verified})
 
 
 def test_google_takeover_revokes_unverified_password_and_sessions(client, db):

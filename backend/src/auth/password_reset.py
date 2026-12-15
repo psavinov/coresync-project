@@ -96,6 +96,8 @@ def reset_password():
         return error(400, INVALID_LINK, code="INVALID_LINK")
     set_password(user, password)
     security_event("password_reset_completed", user["_id"])
+    from util.google_auth import unbind_google_account
+    unbind_google_account(get_db(), user["_id"])      # SF-046: the address is proven; the next Google login binds anew
     # Clicking the emailed link also proves the user owns the address.
     get_db().users.update_one({"_id": user["_id"]}, {"$set": {"email_verified": True}})
     return json.dumps({"reset": True})

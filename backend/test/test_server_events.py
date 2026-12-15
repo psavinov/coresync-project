@@ -42,7 +42,7 @@ def test_user_logged_in_password(client, db, user):
 
 def test_user_logged_in_google(client, db, user):
     with mock.patch("auth.auth_controller.id_token.verify_oauth2_token",
-                    return_value={"email": "user@example.com", "email_verified": True}):
+                    return_value={"sub": "g-1", "email": "user@example.com", "email_verified": True}):
         client.post("/auth/google", json={"credential": "id-token"})
     assert [e["props"] for e in events(db, "user_logged_in")] == [{"method": "google"}]
 

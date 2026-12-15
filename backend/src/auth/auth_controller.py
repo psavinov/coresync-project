@@ -23,7 +23,7 @@ from util.passwords import MAX_LENGTH, hash_password, needs_rehash, verify_passw
 from util.rate_limit import FailureThrottle, rate_limit
 from util.ui_hints import ui_hints_json
 from util.users import find_user_by_email, normalize_email
-from util.google_auth import verify_google_id_token
+from util.google_auth import bind_google_account, verify_google_id_token
 
 log = logging.getLogger(__name__)
 
@@ -33,6 +33,8 @@ bp = Blueprint("auth", __name__)
 _DUMMY_HASH = hash_password("timing-equaliser")
 # B-019: failed logins per account across all IPs (the per-IP limit is on the route). Known and
 # unknown emails are counted alike, so a 429 reveals nothing about which accounts exist.
+GOOGLE_ACCOUNT_MISMATCH = ("This Google account isn't the one linked to your CoreSync account. Log in another way, or "
+                           "reset your password from the email link to link this Google account.")
 LOGIN_ACCOUNT_THROTTLE = FailureThrottle("login_account", limit=20, per_seconds=15 * 60)
 
 
@@ -218,6 +220,9 @@ def google():
     user = find_user_by_email(google_user.get("email"))
     if not user:
         return error(404, "User not found. Please sign up first.", "Not Found.", code="USER_NOT_FOUND")
+    if not bind_google_account(get_db(), user, google_user):     # SF-046: same address, another Google account
+        security_event("login_failed", user["_id"], level=logging.WARNING, method="google", reason="google_sub_mismatch")
+        return error(401, GOOGLE_ACCOUNT_MISMATCH, code="GOOGLE_ACCOUNT_MISMATCH")
 
     update = {"$set": {"source": "google", "email_verified": True}}
     if not user.get("email_verified") and user.get("password"):

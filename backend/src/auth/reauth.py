@@ -23,19 +23,20 @@ from util.passwords import MAX_LENGTH, verify_password
 from util.rate_limit import FailureThrottle, rate_limit
 from util.time_util import utcnow
 from util.users import normalize_email
-from util.google_auth import verify_google_id_token
+from util.google_auth import bind_google_account, verify_google_id_token
 
 bp = Blueprint("reauth", __name__)
 
 REAUTH_THROTTLE = FailureThrottle("reauth", limit=5, per_seconds=15 * 60)
 
 
-def _google_matches(credential, email):
+def _google_matches(credential, user):
     try:
         info = verify_google_id_token(credential, current_app.config["google_client_id"])
     except ValueError:
         return False
-    return bool(info.get("email_verified")) and normalize_email(info.get("email")) == normalize_email(email)
+    return (bool(info.get("email_verified")) and normalize_email(info.get("email")) == normalize_email(user.get("email"))
+            and bind_google_account(get_db(), user, info))        # SF-046: the bound Google account only
 
 
 @bp.route("/auth/reauth", methods=["POST"])
@@ -64,7 +65,7 @@ def reauth():
         ok = isinstance(password, str) and len(password) <= MAX_LENGTH and verify_password(password, user["password"])
         failure = ("WRONG_PASSWORD", "Your current password is incorrect.")
     else:
-        ok = isinstance(credential, str) and bool(credential) and _google_matches(credential, user.get("email"))
+        ok = isinstance(credential, str) and bool(credential) and _google_matches(credential, user)
         failure = ("REAUTH_FAILED", "We couldn't confirm it's you. Please try again.")
     if ok and mfa.is_enabled(user):
         code, recovery = body.get("code"), body.get("recovery_code")

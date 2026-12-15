@@ -30,6 +30,7 @@
   "INVALID_GOOGLE_CREDENTIAL": "El inicio de sesión con Google no funcionó. Inténtalo de nuevo.",
   "GOOGLE_CREDENTIAL_REQUIRED": "El inicio de sesión con Google no funcionó. Inténtalo de nuevo.",
   "GOOGLE_EMAIL_UNVERIFIED": "El correo de tu cuenta de Google aún no está verificado. Verifícalo en Google y vuelve a intentarlo.",
+  "GOOGLE_ACCOUNT_MISMATCH": "Esta cuenta de Google no es la vinculada a tu cuenta de CoreSync. Inicia sesión de otra forma o restablece tu contraseña con el enlace del correo para vincular esta cuenta de Google.",
   "INVALID_FACEBOOK_TOKEN": "El inicio de sesión con Facebook no funcionó. Inténtalo de nuevo.",
   "FACEBOOK_TOKEN_REQUIRED": "El inicio de sesión con Facebook no funcionó. Inténtalo de nuevo.",
   "FACEBOOK_UNAVAILABLE": "El inicio de sesión con Facebook no está disponible ahora.",

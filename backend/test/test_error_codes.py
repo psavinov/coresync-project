@@ -72,7 +72,7 @@ def test_auth_error_codes(client, user):
     with mock.patch("auth.auth_controller.id_token.verify_oauth2_token", side_effect=ValueError("bad")):
         assert code(client.post("/auth/google", json={"credential": "x"})) == "INVALID_GOOGLE_CREDENTIAL"
     with mock.patch("auth.auth_controller.id_token.verify_oauth2_token",
-                    return_value={"email": "ghost@example.com", "email_verified": True}):
+                    return_value={"sub": "g-1", "email": "ghost@example.com", "email_verified": True}):
         assert code(client.post("/auth/google", json={"credential": "x"})) == "USER_NOT_FOUND"
 
 

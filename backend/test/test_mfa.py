@@ -130,7 +130,7 @@ def test_export_shows_status_not_secrets(client, db, user):
 def test_social_logins_also_ask_for_the_second_step(client, db, method):
     insert_user(db, email_verified=True)
     with mock.patch("auth.auth_controller.id_token.verify_oauth2_token",
-                    return_value={"email": "user@example.com", "email_verified": True}):
+                    return_value={"sub": "g-1", "email": "user@example.com", "email_verified": True}):
         db.users.update_one({"_id": "u1"}, {"$set": {"mfa": {"enabled": True, "secret": "x", "recovery": []}}})
         resp = body(client.post("/auth/google", json={"credential": "abc"}))
     assert resp["mfa_required"] and "token" not in resp

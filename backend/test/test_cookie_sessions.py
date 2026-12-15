@@ -211,7 +211,7 @@ def test_google_takeover_revokes_existing_sessions(client, app, db):
     attacker = app.test_client()
     login(attacker)
     with mock.patch.object(auth_controller.id_token, "verify_oauth2_token",
-                           return_value={"email": "user@example.com", "email_verified": True}):
+                           return_value={"sub": "g-1", "email": "user@example.com", "email_verified": True}):
         assert client.post("/auth/google", json={"credential": "c"}).status_code == 200
     assert attacker.post("/auth/refresh", headers=CSRF).status_code == 401
     assert db.sessions.count_documents({"user_id": "u1"}) == 1  # only the Google session

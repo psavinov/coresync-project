@@ -93,7 +93,8 @@ def confirm_email_change():
     try:
         db.users.update_one({"_id": user["_id"]}, {
             "$set": {"email": new_email, "email_verified": True, "soft_bounces": 0},
-            "$unset": {"pending_email": "", "pending_email_requested_at": "", "email_status": ""},
+            # SF-046: the Google account was bound to the old address; the new one binds at its first Google login
+            "$unset": {"pending_email": "", "pending_email_requested_at": "", "email_status": "", "google_sub": ""},
         })
     except DuplicateKeyError:
         return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")

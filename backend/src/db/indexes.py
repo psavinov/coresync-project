@@ -312,6 +312,10 @@ BILLING_INDEXES = [
     ("billing_events", [("processed_at", ASCENDING), ("received_at", ASCENDING)], {"name": "pending"}),
     ("billing_events", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_billing_events"}),
 ]
+# 0062: SF-046: one CoreSync account per Google account (`sub`); accounts never signed in with Google have none.
+GOOGLE_SUB_INDEXES = [
+    ("users", [("google_sub", ASCENDING)], {"name": "uniq_google_sub", "unique": True, "sparse": True}),
+]
 
 EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notifications"] + REMINDER_SKIP_INDEXES
                     + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
@@ -326,7 +330,7 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + CANDIDATE_INDEXES + CONTENT_INDEXES
                     + MATCHING_INDEXES + LIST_QUERY_INDEXES + IDEMPOTENCY_INDEXES
                     + CALENDAR_FEED_INDEXES + DEVICE_INDEXES + AI_CACHE_INDEXES + WEBHOOK_INDEXES
-                    + AUDIT_RETENTION_INDEXES + BILLING_INDEXES)
+                    + AUDIT_RETENTION_INDEXES + BILLING_INDEXES + GOOGLE_SUB_INDEXES)
 
 
 def create_indexes(db, specs):

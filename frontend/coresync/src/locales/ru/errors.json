@@ -30,6 +30,7 @@
   "INVALID_GOOGLE_CREDENTIAL": "Вход через Google не сработал. Попробуйте ещё раз.",
   "GOOGLE_CREDENTIAL_REQUIRED": "Вход через Google не сработал. Попробуйте ещё раз.",
   "GOOGLE_EMAIL_UNVERIFIED": "Почта вашего аккаунта Google ещё не подтверждена. Подтвердите её в Google и попробуйте снова.",
+  "GOOGLE_ACCOUNT_MISMATCH": "Этот аккаунт Google не связан с вашим аккаунтом CoreSync. Войдите другим способом или сбросьте пароль по ссылке из письма, чтобы связать этот аккаунт Google.",
   "INVALID_FACEBOOK_TOKEN": "Вход через Facebook не сработал. Попробуйте ещё раз.",
   "FACEBOOK_TOKEN_REQUIRED": "Вход через Facebook не сработал. Попробуйте ещё раз.",
   "FACEBOOK_UNAVAILABLE": "Вход через Facebook сейчас недоступен.",

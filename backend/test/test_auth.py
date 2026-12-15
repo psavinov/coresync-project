@@ -52,7 +52,7 @@ def test_login_email_is_case_insensitive(client, user):
 @pytest.fixture
 def google_ok():
     with mock.patch.object(auth_controller.id_token, "verify_oauth2_token",
-                           return_value={"email": "user@example.com", "email_verified": True}) as verify:
+                           return_value={"sub": "g-1", "email": "user@example.com", "email_verified": True}) as verify:
         yield verify
 
 
@@ -82,7 +82,7 @@ def test_google_login_invalid_credential_401(client, user):
 
 def test_google_login_requires_verified_email(client, user):
     with mock.patch.object(auth_controller.id_token, "verify_oauth2_token",
-                           return_value={"email": "user@example.com", "email_verified": False}):
+                           return_value={"sub": "g-1", "email": "user@example.com", "email_verified": False}):
         assert client.post("/auth/google", json={"credential": "x"}).status_code == 401
 
 

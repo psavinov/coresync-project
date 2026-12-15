@@ -147,6 +147,7 @@ def create_user():
     user = User(**user_json)
     user_bson = user.to_bson()
     user_bson["_id"] = user.id
+    user_bson.update(_google_binding(google_user))
     problem = _insert_new_user(body, user_bson)
     if problem:
         return problem
@@ -343,6 +344,11 @@ def export_user_data(user_id):
         "Content-Disposition": f'attachment; filename="{filename}"',
         "Cache-Control": "no-store",
     })
+
+
+def _google_binding(google_user):
+    """SF-046: a Google sign-up is bound to that Google account (`sub`) from the start."""
+    return {"google_sub": google_user["sub"]} if google_user else {}
 
 
 def verify_google_signup(credential):

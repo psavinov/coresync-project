@@ -30,6 +30,7 @@
   "INVALID_GOOGLE_CREDENTIAL": "Google login didn’t work. Please try again.",
   "GOOGLE_CREDENTIAL_REQUIRED": "Google login didn’t work. Please try again.",
   "GOOGLE_EMAIL_UNVERIFIED": "Your Google account email isn’t verified yet. Verify it with Google, then try again.",
+  "GOOGLE_ACCOUNT_MISMATCH": "This Google account isn’t the one linked to your CoreSync account. Log in another way, or reset your password from the email link to link this Google account.",
   "INVALID_FACEBOOK_TOKEN": "Facebook login didn’t work. Please try again.",
   "FACEBOOK_TOKEN_REQUIRED": "Facebook login didn’t work. Please try again.",
   "FACEBOOK_UNAVAILABLE": "Facebook login isn’t available right now.",
