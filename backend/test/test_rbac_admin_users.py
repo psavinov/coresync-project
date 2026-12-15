@@ -34,6 +34,8 @@ ENDPOINTS = [
     ("GET", f"{API}/users/t1/roles", None), ("GET", f"{API}/users/t1/entitlements", None),
     ("POST", f"{API}/users/t1/roles", {"role": "advanced", "note": "comp"}),
     ("DELETE", f"{API}/users/t1/roles/advanced", None), ("DELETE", f"{API}/users/t1/sessions", None),
+    ("GET", f"{API}/accounts", None), ("POST", f"{API}/users/t1/verification-email", {}),   # BI-014
+    ("DELETE", f"{API}/users/t1/mfa", None),
     ("GET", f"{API}/audit", None), ("GET", f"{API}/settings", None), ("PUT", f"{API}/settings", {"default_role": "free"}),
     ("GET", f"{API}/errors", None), ("GET", f"{API}/csp-reports", None),
     ("GET", f"{API}/flags", None), ("GET", f"{API}/flags/nope", None), ("POST", f"{API}/flags", {"_id": "f1"}),

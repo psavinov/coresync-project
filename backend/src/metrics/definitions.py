@@ -38,7 +38,7 @@ SECURITY_EVENTS = (
     "mfa_throttled", "passkey_added", "passkey_register_failed", "passkey_removed", "password_changed",
     "password_reset_completed", "password_reset_requested", "rate_limited", "reauth_failed", "reauth_required",
     "reauth_succeeded", "refresh_token_reused", "session_revoked", "sessions_revoked_all", "staff_role_granted",
-    "staff_sessions_ended",
+    "staff_mfa_reset", "staff_sessions_ended",
 )
 SSE_OUTCOMES = ("opened", "unauthorized", "rejected")
 SSE_EVENTS = (        # frame types: notifications.service CONTROL_EVENTS + the ones events/blueprint.py writes itself
