@@ -40,7 +40,8 @@
           "f1": "Up to 10 values, with unlimited goals and actions",
           "f2": "Daily check-ins, streaks and reminders",
           "f3": "Your alignment report, with 30 days of history",
-          "f4": "Goal ideas and community discovery"
+          "f4": "Goal and action ideas, community and chat",
+          "f5": "3 AI drafts a day"
         }
       },
       "advanced": {
@@ -50,8 +51,8 @@
           "f1": "Everything in Free",
           "f2": "Up to 25 values and a year of report history",
           "f3": "An automatic weekly report and report comparisons",
-          "f4": "Action ideas and chat with your accountability partners",
-          "f5": "3 AI drafts a day"
+          "f4": "Up to 50 contacts and 10 invites a week",
+          "f5": "10 AI drafts a day"
         }
       },
       "premium": {
@@ -60,7 +61,7 @@
         "features": {
           "f1": "Everything in Advanced",
           "f2": "Unlimited values and report history",
-          "f3": "AI coach: up to 20 drafts a day",
+          "f3": "AI coach: up to 30 drafts a day",
           "f4": "Unlimited contacts and 30 invites a week",
           "f5": "Webhooks and integrations"
         }
@@ -110,6 +111,7 @@
     "loading": "Loading plans…",
     "load_failed": "The plans couldn't be loaded. Please try again later.",
     "not_available": "Paid plans aren't on sale yet. Start free today.",
+    "coming_soon": "Coming soon!",
     "cancelled": "Checkout was cancelled: you haven't been charged.",
     "interval_label": "Billing period",
     "monthly": "Monthly",

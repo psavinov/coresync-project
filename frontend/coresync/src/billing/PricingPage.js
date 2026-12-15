@@ -38,7 +38,9 @@ function Cell({ grant }) {
 /**
  * /pricing (E-10.11): Free, Advanced and Premium side by side with a monthly / yearly switch, VAT-inclusive prices
  * from `GET /billing/plans`, and a comparison table built from each plan's features. `?plan=<id>&interval=year`
- * opens the checkout for that plan (upgrade prompts link here, E-10.12).
+ * opens the checkout for that plan (upgrade prompts link here, E-10.12). While paid plans can't be bought
+ * (BILLING_ENABLED off for the beta, or Stripe not set up) they keep their prices but get a dashed border and
+ * "Coming soon!" instead of any button, in the card and in the comparison table.
  */
 export default function PricingPage() {
   const { t, i18n } = useTranslation('landing');
@@ -92,12 +94,18 @@ export default function PricingPage() {
 
   const columns = [{ id: data.free.id, name: data.free.name, features: data.free.features, free: true }, ...data.plans];
   const currentPlan = current?.plan || (profile ? data.free.id : null);
+  const soon = !data.available;
+  const isSoon = (plan) => soon && !plan.free;
   const planName = (plan) => t(`pricing.plans.${plan.id}.name`, { defaultValue: plan.name });
 
   const action = (plan) => {
     if (plan.free) {
       if (!profile) return <Button variant="secondary" onClick={() => navigate('/', { state: { login: true } })}>{t('billing.start_free')}</Button>;
       return currentPlan === plan.id ? <span className={styles.current}>{t('billing.your_plan')}</span> : null;
+    }
+    if (soon) {
+      return currentPlan === plan.id ? <span className={styles.current}>{t('billing.your_plan')}</span>
+        : <p className={styles.soonText}>{t('billing.coming_soon')}</p>;
     }
     if (currentPlan === plan.id && subscribed) {
       return <Button variant="secondary" onClick={manage} loading={portalBusy}>{t('billing.manage')}</Button>;
@@ -107,7 +115,7 @@ export default function PricingPage() {
     }
     if (currentPlan === plan.id) return <span className={styles.current}>{t('billing.your_plan')}</span>;
     return (
-      <Button variant="primary" onClick={() => choose(plan)} softDisabled={!data.available}>
+      <Button variant="primary" onClick={() => choose(plan)}>
         {plan.trial_days > 0 ? t('billing.try', { plan: planName(plan), days: plan.trial_days }) : t('billing.choose', { plan: planName(plan) })}
       </Button>
     );
@@ -142,7 +150,7 @@ export default function PricingPage() {
           const monthly = !plan.free && interval === 'year' && amount !== null ? Math.round(amount / 12) : null;
           return (
             <div key={plan.id} className="col-md-4">
-              <section className={`${styles.card} ${currentPlan === plan.id ? styles.isCurrent : ''}`}
+              <section className={`${styles.card} ${currentPlan === plan.id ? styles.isCurrent : ''} ${isSoon(plan) && currentPlan !== plan.id ? styles.soon : ''}`}
                 aria-labelledby={`plan-card-${plan.id}`} data-testid={`pricing-${plan.id}`}>
                 <h2 id={`plan-card-${plan.id}`} className="h4">{planName(plan)}</h2>
                 <p className={styles.price}>
@@ -168,14 +176,23 @@ export default function PricingPage() {
           <thead>
             <tr>
               <th scope="col">{t('billing.feature')}</th>
-              {columns.map((plan) => <th key={plan.id} scope="col">{planName(plan)}</th>)}
+              {columns.map((plan) => (
+                <th key={plan.id} scope="col" className={isSoon(plan) ? `${styles.soonCol} ${styles.soonHead}` : undefined}>
+                  {planName(plan)}
+                  {isSoon(plan) && <span className={styles.soonText}>{t('billing.coming_soon')}</span>}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
-            {FEATURE_ROWS.map((key) => (
+            {FEATURE_ROWS.map((key, row) => (
               <tr key={key}>
                 <th scope="row">{featureName(key)}</th>
-                {columns.map((plan) => <td key={plan.id}><Cell grant={plan.features?.[key]} /></td>)}
+                {columns.map((plan) => (
+                  <td key={plan.id} className={isSoon(plan) ? `${styles.soonCol} ${row === FEATURE_ROWS.length - 1 ? styles.soonFoot : ''}` : undefined}>
+                    <Cell grant={plan.features?.[key]} />
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>

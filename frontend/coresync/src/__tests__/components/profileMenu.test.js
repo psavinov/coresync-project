@@ -23,3 +23,28 @@ describe('profile menu position (B-007)', () => {
     expect(screen.getByText('Settings')).toBeInTheDocument();
   });
 });
+
+vi.mock('../../billing/useSalesOpen', () => ({ useSalesOpen: vi.fn(() => false) }));
+
+describe('plan line (plan 10, beta flag)', () => {
+  const open = () => {
+    render(<ProfileBar setOpenCanvas={vi.fn()} handleMenuClick={(fn) => fn()} setOpenSettings={vi.fn()} />, { wrapper: MemoryRouter });
+    userEvent.click(screen.getByRole('button', { name: new RegExp(PROFILE.name) }));
+  };
+
+  test('beta: Free sees its plan but no "Upgrade plan"; a paid plan still gets "Manage subscription"', async () => {
+    useAuth.mockReturnValue({ profile: PROFILE, logout: vi.fn(), entitlements: { plan: 'free', plan_name: 'Free' } });
+    open();
+    expect(screen.getByText('Free plan')).toBeInTheDocument();
+    expect(screen.queryByText('Upgrade plan')).toBeNull();
+  });
+
+  test('on sale: Free gets "Upgrade plan" to /pricing', async () => {
+    const { useSalesOpen } = await import('../../billing/useSalesOpen');
+    useSalesOpen.mockReturnValueOnce(true);
+    useAuth.mockReturnValue({ profile: PROFILE, logout: vi.fn(), entitlements: { plan: 'free', plan_name: 'Free' } });
+    open();
+    expect(screen.getByTestId('menu-plan')).toHaveAttribute('href', '/pricing');
+    expect(screen.getByText('Upgrade plan')).toBeInTheDocument();
+  });
+});

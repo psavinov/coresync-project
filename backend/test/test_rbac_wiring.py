@@ -4,7 +4,7 @@ import datetime as dt
 import pytest
 from freezegun import freeze_time
 
-from conftest import auth, default_role
+from conftest import auth, default_role, set_feature
 from helpers import goal_doc, value_doc
 from rbac import seed
 from rbac.service import bump_global_version
@@ -107,15 +107,17 @@ def test_goal_ideas_can_be_switched_off(client, db, planning, headers, stubs):
         (403, "FEATURE_NOT_AVAILABLE", "suggestions.goals")
 
 
-def test_action_ideas_are_a_paid_feature(client, db, planning, headers, stubs):
+def test_action_ideas_are_on_every_plan_but_still_gated(client, db, planning, headers, stubs):
+    assert client.get("/users/u1/suggestions/actions?goal_id=g1", headers=headers).status_code == 200   # beta: Free
+    set_feature(db, "free", "suggestions.actions", {"enabled": False})
     assert code(client.get("/users/u1/suggestions/actions?goal_id=g1", headers=headers)) == \
         (403, "FEATURE_NOT_AVAILABLE", "suggestions.actions")
-    default_role(db, "advanced")
-    assert client.get("/users/u1/suggestions/actions?goal_id=g1", headers=headers).status_code == 200
 
 
-def test_setup_wizard_gets_action_ideas_on_free(client, db, planning, headers, stubs):
-    """B-054: while the first-run wizard is open, Free gets action ideas for the goals it created, and only those."""
+def test_setup_wizard_gets_action_ideas_without_the_feature(client, db, planning, headers, stubs):
+    """B-054: while the first-run wizard is open, a plan without action ideas gets them for the goals it created, and
+    only those."""
+    set_feature(db, "free", "suggestions.actions", {"enabled": False})
     db.users.update_one({"_id": "u1"}, {"$set": {"onboarding": {"status": "in_progress", "step": 4,
                                                                  "value_ids": ["v1"], "goal_ids": ["g1"]}}})
     assert client.get("/users/u1/suggestions/actions?goal_id=g1", headers=headers).status_code == 200

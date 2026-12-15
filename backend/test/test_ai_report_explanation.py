@@ -6,7 +6,7 @@ import pytest
 from ai_fixtures import seed
 
 from ai import context as ctx
-from conftest import auth, default_role, insert_user
+from conftest import auth, default_role, insert_user, set_limit
 from util.time_util import local_now, resolve_timezone
 
 URL = "/api/v1/users/u1/ai/report-explanation"
@@ -74,6 +74,7 @@ def test_gates_and_errors(client, db, ada):
 def test_free_plan_and_unavailable(client, db, ada, monkeypatch):
     from ai import service
     default_role(db, "free")
+    set_limit(db, "free", "ai.requests_per_day", 0)
     resp = post(client)
     assert resp.status_code == 403 and resp.get_json()["code"] == "LIMIT_REACHED"
     default_role(db, "premium")

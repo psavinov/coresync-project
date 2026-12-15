@@ -68,20 +68,27 @@ def _id(value):
 # ---------------------------------------------------------------- catalogue
 
 def catalog_plans(db):
-    """Synced plans, smallest first, with the role's rank and features (the comparison table)."""
+    """Every plan we sell, smallest first, with the role's rank and features (the comparison table). Prices come from
+    `catalog.PLANS` (what `stripe_sync` puts into Stripe), so the plans page lists them even before the sync or while
+    billing is off (the beta); `catalog_synced` says whether they can be bought."""
     roles = {doc["_id"]: doc for doc in db.roles.find({}, {"name": 1, "rank": 1, "features": 1})}
     plans = []
-    for doc in db[CATALOG].find({"active": True}):
-        role = roles.get(doc.get("role")) or {}
+    for plan_id, spec in catalog.PLANS.items():
+        role = roles.get(spec["role"]) or {}
         plans.append({
-            "id": doc["_id"], "role": doc.get("role"), "name": role.get("name") or doc["_id"],
-            "rank": role.get("rank") or 0, "trial_days": doc.get("trial_days") or 0,
-            "prices": {interval: {"amounts": price.get("amounts") or {}, "lookup_key": price.get("lookup_key")}
-                       for interval, price in (doc.get("prices") or {}).items()},
+            "id": plan_id, "role": spec["role"], "name": role.get("name") or plan_id,
+            "rank": role.get("rank") or 0, "trial_days": spec.get("trial_days") or 0,
+            "prices": {interval: {"amounts": dict(amounts), "lookup_key": catalog.lookup_key(plan_id, interval)}
+                       for interval, amounts in spec["prices"].items()},
             "features": role.get("features") or {},
         })
     plans.sort(key=lambda plan: (plan["rank"], plan["id"]))
     return plans
+
+
+def catalog_synced(db):
+    """The catalogue is in Stripe (`scripts.stripe_sync` ran): every plan has its prices there."""
+    return db[CATALOG].count_documents({"active": True}) >= len(catalog.PLANS)
 
 
 def _price(db, plan, interval):

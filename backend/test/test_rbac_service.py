@@ -39,7 +39,7 @@ def test_merge_semantics():
 def test_default_role_when_nothing_is_assigned(db, user):
     ent = entitlements(user["_id"], db=db)
     assert ent.roles == ("free",) and ent.assigned == ()
-    assert ent.limit("values.max") == 10 and ent.enabled("social.chat") is False
+    assert ent.limit("values.max") == 10 and ent.enabled("reports.compare") is False and ent.enabled("social.chat") is True
 
 
 def test_assigned_roles_merge_with_the_default(db, user):

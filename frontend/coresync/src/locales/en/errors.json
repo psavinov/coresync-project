@@ -144,6 +144,7 @@
   "ALREADY_SUBSCRIBED": "You already have a subscription. Change it from Manage billing.",
   "COUPON_INVALID": "That discount code isn't valid.",
   "BILLING_UNAVAILABLE": "Payments aren't available right now. Please try again later.",
+  "BILLING_DISABLED": "Paid plans aren't on sale yet.",
   "NO_BILLING_ACCOUNT": "There's no billing account yet: choose a plan first.",
   "PLAN_NOT_AVAILABLE": "That plan isn't available right now.",
   "INVALID_SIGNATURE": "Invalid signature."

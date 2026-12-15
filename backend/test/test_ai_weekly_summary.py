@@ -7,7 +7,7 @@ from ai_fixtures import seed
 from freezegun import freeze_time
 
 from ai import access, weekly as ai_weekly
-from conftest import auth, default_role, insert_user
+from conftest import auth, default_role, insert_user, set_limit
 from flags.service import bump_version
 from report import weekly
 from util.pubsub import InProcessPubSub, set_pubsub
@@ -70,8 +70,9 @@ def test_only_active_opted_in_users_on_a_plan_with_ai(db, ctx, queued):
 
     db.users.update_one({"_id": "u1"}, {"$set": {"ai_opt_in": True}})
     default_role(db, "free")
+    set_limit(db, "free", "ai.requests_per_day", 0)
     assert ai_weekly.create_summary(db, "u1", doc["_id"]) == "not_in_plan"
-    default_role(db, "advanced")                                                # 3 drafts a day: included
+    default_role(db, "advanced")                                                # 10 drafts a day: included
 
     db.sessions.update_one({"_id": "s1"}, {"$set": {"last_used_at": dt.datetime(2026, 10, 1)}})
     assert ai_weekly.create_summary(db, "u1", doc["_id"]) == "inactive"

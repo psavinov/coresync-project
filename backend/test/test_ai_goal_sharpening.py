@@ -8,7 +8,7 @@ from ai_fixtures import seed
 from test_suggestions_personal import RAW
 
 from ai import adapter
-from conftest import auth, default_role
+from conftest import auth, default_role, set_limit
 from rbac import usage
 from suggestions import repository
 from suggestions.importer import run_import
@@ -82,6 +82,7 @@ def test_gates(client, db, ada):
     assert post(client).get_json()["code"] == "AI_OPT_IN_REQUIRED"
     db.users.update_one({"_id": "u1"}, {"$set": {"ai_opt_in": True}})
     default_role(db, "free")
+    set_limit(db, "free", "ai.requests_per_day", 0)
     assert post(client).get_json()["code"] == "LIMIT_REACHED"
 
 

@@ -144,6 +144,7 @@
   "ALREADY_SUBSCRIBED": "Ya tienes una suscripción. Cámbiala desde Gestionar facturación.",
   "COUPON_INVALID": "Ese código de descuento no es válido.",
   "BILLING_UNAVAILABLE": "Los pagos no están disponibles ahora mismo. Inténtalo más tarde.",
+  "BILLING_DISABLED": "Los planes de pago aún no están a la venta.",
   "NO_BILLING_ACCOUNT": "Aún no hay una cuenta de facturación: elige primero un plan.",
   "PLAN_NOT_AVAILABLE": "Ese plan no está disponible ahora mismo.",
   "INVALID_SIGNATURE": "Firma no válida."

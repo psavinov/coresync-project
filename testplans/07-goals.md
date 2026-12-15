@@ -131,16 +131,16 @@ A value's goal tree (`/app/values/<id>`), the goal editor and the goal page (`/a
 - Steps: 1. Open the goal editor.
 - Expected: No "Improve with AI" button.
 
-### GOAL-025 · "Improve with AI" not on Free
+### GOAL-025 · "Improve with AI" on Free too
 - User: Free with "Get AI suggestions" on
 - Steps: 1. Open the goal editor.
-- Expected: No "Improve with AI" button (Free has 0 AI drafts a day).
+- Expected: An "Improve with AI" button (Free has 3 AI drafts a day).
 
-### GOAL-026 · AI daily quota (Advanced)
-- User: Advanced with AI on
+### GOAL-026 · AI daily quota (Free 3)
+- User: Free with AI on
 - Steps: 1. Use "Improve with AI" on 4 different goal texts.
 - Expected: The first 3 work. The 4th shows "AI drafts per day: you've used all 3 for now. More from <time>." with a
-  link to the plans.
+  link to the plans (no upgrade button during the beta). Advanced stops after 10, Premium after 30.
 
 ### GOAL-027 · Rate an AI draft
 - User: Premium with AI on

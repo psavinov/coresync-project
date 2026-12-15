@@ -11,6 +11,7 @@ import { formatDisplayDate } from '../util/dates';
 import { createPortalAPICall, getSubscriptionAPICall } from '../util/api/billing.api';
 import { redirect } from './CheckoutDialog';
 import { formatMoney } from './money';
+import { useSalesOpen } from './useSalesOpen';
 
 const TONES = { active: 'success', trialing: 'info', past_due: 'warning', unpaid: 'danger' };
 const CURRENT = ['active', 'trialing', 'past_due'];
@@ -32,6 +33,7 @@ export default function SubscriptionSettings() {
   const { t } = useTranslation('settings');
   const { profile } = useAuth();
   const plan = usePlan();
+  const open = useSalesOpen();   // beta: no upgrade or billing buttons while paid plans aren't on sale
   const [sub, setSub] = useState(null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -57,16 +59,16 @@ export default function SubscriptionSettings() {
       <h3 id="subscription-title" className="h5">{t('subscription.title')}</h3>
       {error && <Alert variant="danger" role="alert">{error}</Alert>}
       <Details sub={sub} fallbackName={plan?.plan_name || t('subscription.free')} />
-      {!current && <p className="mt-2 mb-0" data-testid="upgrade-pitch">{t('subscription.upgrade_pitch')}</p>}
+      {!current && <p className="mt-2 mb-0" data-testid="upgrade-pitch">{t(open ? 'subscription.upgrade_pitch' : 'subscription.upgrade_pitch_soon')}</p>}
       <div className="d-flex flex-wrap gap-2 mt-3">
-        {sub.has_billing_account && (
+        {open && sub.has_billing_account && (
           <Button variant={current ? 'primary' : 'secondary'} onClick={manage} loading={busy}>{t('subscription.manage')}</Button>
         )}
-        <Link className={`btn ${current ? 'btn-ghost' : 'btn-primary'}`} to="/pricing">
-          {t(current ? 'subscription.compare' : 'subscription.upgrade')}
+        <Link className={`btn ${current || !open ? 'btn-ghost' : 'btn-primary'}`} to="/pricing">
+          {t(current || !open ? 'subscription.compare' : 'subscription.upgrade')}
         </Link>
       </div>
-      <p className="text-muted small mt-3">{t('subscription.portal_help')}</p>
+      {open && <p className="text-muted small mt-3">{t('subscription.portal_help')}</p>}
     </section>
   );
 }

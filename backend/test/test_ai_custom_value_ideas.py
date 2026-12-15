@@ -4,7 +4,7 @@ import pytest
 from test_suggestions_personal import add_goal, add_value, catalogue, suggest  # noqa: F401  (fixture)
 
 from ai import adapter, schemas, service, templates
-from conftest import default_role
+from conftest import default_role, set_limit
 from rbac import usage
 
 
@@ -74,7 +74,8 @@ def test_blocked_or_unavailable_ai_still_returns_the_catalogue(client, catalogue
     assert resp.status_code == 200
     assert resp.get_json()["ai"] is None and resp.get_json()["ai_blocked"] == "AI_OPT_IN_REQUIRED"
     db.users.update_one({"_id": "u1"}, {"$set": {"ai_opt_in": True}})
-    assert suggest(client, "v1").get_json()["ai_blocked"] == "LIMIT_REACHED"   # free plan: 0 AI drafts a day
+    set_limit(db, "free", "ai.requests_per_day", 0)
+    assert suggest(client, "v1").get_json()["ai_blocked"] == "LIMIT_REACHED"   # a plan with 0 AI drafts a day
     default_role(db, "premium")
 
     def down(*a, **k):

@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import UpgradePrompt from '../../components/common/UpgradePrompt';
 import { useAuth } from '../../context/AuthContext';
+import { useSalesOpen } from '../../billing/useSalesOpen';
 import i18n from '../../i18n';
 import { ApiError, request } from '../../util/api/client';
 import { planMessage, toUserMessage } from '../../util/api/errorMessages';
@@ -8,6 +9,7 @@ import { jsonResponse, PROFILE } from '../../test-utils';
 import { axeViolations } from '../../test-utils/axe';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+vi.mock('../../billing/useSalesOpen', () => ({ useSalesOpen: vi.fn(() => true) }));
 
 const UPGRADES = {
   'reports.compare': { plan: 'advanced', plan_name: 'Advanced' },
@@ -65,6 +67,14 @@ describe('<UpgradePrompt>', () => {
     expect(note).toHaveTextContent('Comparing reports: available on Advanced.');
     expect(screen.getByRole('link', { name: 'Upgrade to Advanced' })).toHaveAttribute('href', '/pricing?plan=advanced');
     expect(await axeViolations(container)).toEqual([]);
+  });
+
+  test('beta (paid plans not on sale): no upgrade button, the plan comparison link instead', () => {
+    useSalesOpen.mockReturnValueOnce(false);
+    render(<UpgradePrompt feature="reports.compare" />);
+    expect(screen.getByRole('note')).toHaveTextContent('Comparing reports: available on Advanced.');
+    expect(screen.queryByRole('link', { name: 'Upgrade to Advanced' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'See what each plan includes' })).toHaveAttribute('target', '_blank');
   });
 
   test('a limit, a 403 body, and a feature no plan offers', () => {

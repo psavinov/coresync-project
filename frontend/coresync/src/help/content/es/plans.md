@@ -8,8 +8,9 @@ CoreSync tiene tres planes. Todo lo que creas sigue siendo tuyo en cualquier pla
 - Registro diario, rachas y recordatorios.
 - Tu informe, el último cambio de puntuación y una revisión semanal cuando quieras.
 - Historial de informes: los **últimos 4 informes**, de hasta 30 días.
-- Ideas de valores y metas (5 ideas de metas a la vez).
-- Comunidad: descubre personas con valores parecidos, 3 contactos y 1 invitación a la semana.
+- Ideas de valores, metas y **acciones** (5 ideas de metas a la vez).
+- Comunidad: descubre personas con valores parecidos y **chatea** con tus contactos; 3 contactos y 1 invitación a la semana.
+- **Borradores con IA**: hasta 3 al día (activa «Recibir sugerencias de IA» en Ajustes › Comunidad y privacidad).
 
 ## Avanzado: 2,99 $ al mes
 
@@ -19,16 +20,15 @@ Todo lo del plan Gratis, y además:
 - Un **informe semanal automático** cada domingo por la tarde.
 - **Compara** dos informes cualesquiera.
 - Historial de informes de un año (hasta 52 informes).
-- **Ideas de acciones** para cada objetivo de una meta.
-- **Chat** con tus contactos; hasta 50 contactos y 10 invitaciones a la semana.
-- **Borradores con IA**: hasta 3 al día (activa «Recibir sugerencias de IA» en Ajustes › Comunidad y privacidad).
+- Hasta 50 contactos y 10 invitaciones a la semana.
+- **Borradores con IA**: hasta 10 al día.
 
 ## Premium: 7,99 $ al mes
 
 Todo lo del plan Avanzado, y además:
 
 - Valores e historial de informes **ilimitados**.
-- **Coach de IA**: hasta 20 borradores al día.
+- **Coach de IA**: hasta 30 borradores al día.
 - **Contactos ilimitados** y 30 invitaciones a la semana.
 - **Webhooks** e integraciones.
 
@@ -39,4 +39,4 @@ En cualquier plan puedes añadir tus acciones a Google Calendar o suscribirte a 
 - Al pasar a un plan menor, los valores que superan el nuevo límite se quedan y puedes seguir editándolos; solo no podrás añadir nuevos hasta estar por debajo del límite.
 - Los informes que superan el historial del plan menor se ocultan y se borran a los 30 días. Si vuelves en esos 30 días, reaparecen.
 
-Precios en dólares estadounidenses. Los planes de pago aún no están a la venta. Si quieres acceso anticipado, escríbenos a info@coresync.me.
+Precios en dólares estadounidenses. Los planes de pago llegarán pronto: durante la beta todo el mundo usa el plan Gratis. Si quieres acceso anticipado, escríbenos a info@coresync.me.

@@ -26,10 +26,10 @@ test('PRO-001..003 · Open, tab URLs, close', async ({ page }) => {
   await page.getByRole('banner').getByRole('button', { name: u.name }).click();
   await page.getByRole('banner').getByRole('button', { name: 'Settings' }).click();
   await expect(page).toHaveURL(/\/settings\/profile$/);
-  await expect(dlg(page).getByRole('tab')).toHaveCount(6);   // allInnerTexts doesn't wait for the tab list
+  await expect(dlg(page).getByRole('tab')).toHaveCount(7);   // allInnerTexts doesn't wait for the tab list
   const tabs = await dlg(page).getByRole('tab').allInnerTexts();
-  expect(tabs.map((t) => t.trim())).toEqual(['Profile', 'Social & privacy', 'Account', 'Notifications', 'Language', 'Appearance']);
-  for (const [t, slug] of [['Social & privacy', 'social'], ['Account', 'account'], ['Notifications', 'notifications'], ['Language', 'language'], ['Appearance', 'appearance']]) {
+  expect(tabs.map((t) => t.trim())).toEqual(['Profile', 'Social & privacy', 'Account', 'Subscription', 'Notifications', 'Language', 'Appearance']);
+  for (const [t, slug] of [['Social & privacy', 'social'], ['Account', 'account'], ['Subscription', 'subscription'], ['Notifications', 'notifications'], ['Language', 'language'], ['Appearance', 'appearance']]) {
     await dlg(page).getByRole('tab', { name: t }).click();
     await expect(page).toHaveURL(new RegExp(`/settings/${slug}`));
   }
@@ -249,7 +249,7 @@ test('SOC-026 · AI opt-in (Advanced)', async ({ page }) => {
   await settings(page, 'social', { plan: 'advanced', data: true });
   await panel(page).getByLabel('Get AI suggestions').click();
   await expect(page.getByText('Saved.').first()).toBeVisible();
-  await expect(panel(page).getByText('Up to 3 AI drafts per day on your plan.')).toBeVisible();   // B-073
+  await expect(panel(page).getByText('Up to 10 AI drafts per day on your plan.')).toBeVisible();   // B-073
 });
 
 test('SOC-028/029 · Cookie settings on top of Settings; legal links', async ({ page }) => {

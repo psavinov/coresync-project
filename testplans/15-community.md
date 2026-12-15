@@ -139,10 +139,10 @@ the background — allow ~10 minutes after changing your card, or ask the develo
 - Steps: 1. Scroll up › "Show earlier messages".
 - Expected: Older messages load above, keeping your place.
 
-### COM-025 · Chat not on Free
+### COM-025 · Chat on Free
 - User: Free (has a contact)
-- Steps: 1. Open the contact.
-- Expected: No composer; "Chat: available on Advanced." with a plans link.
+- Steps: 1. Open the contact. 2. Send "Hi!".
+- Expected: The composer is there; the message appears as "You: Hi!". No "Chat: available on Advanced." note.
 
 ### COM-026 · Report a person
 - User: Advanced

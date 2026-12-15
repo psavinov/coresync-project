@@ -7,7 +7,7 @@ from ai_fixtures import TODAY, seed
 from flask import g
 
 from ai import access, service
-from conftest import default_role
+from conftest import default_role, set_limit
 from flags.service import bump_version
 from rbac import usage
 from rbac.seed import ROLE_MATRIX
@@ -36,17 +36,18 @@ def kill(db, on=True):
 def test_role_matrix_quotas():
     limits = {role: ROLE_MATRIX[role]["features"]["ai.requests_per_day"]["limit"]
               for role in ("free", "advanced", "premium")}
-    assert limits == {"free": 0, "advanced": 3, "premium": 20}
+    assert limits == {"free": 3, "advanced": 10, "premium": 30}
 
 
 def test_migration_seeds_the_kill_switch_off(db):
     flag = db.flags.find_one({"_id": access.KILL_SWITCH})
     assert flag["enabled"] is False and flag["rollout"] == 100
     assert not access.seed_flag(db)                                         # idempotent
-    assert db.roles.find_one({"_id": "premium"})["features"]["ai.requests_per_day"] == {"limit": 20}
+    assert db.roles.find_one({"_id": "premium"})["features"]["ai.requests_per_day"] == {"limit": 30}
 
 
 def test_free_plan_gets_limit_reached_with_upgrade_hint(db, ctx):
+    set_limit(db, "free", access.QUOTA, 0)                                  # a plan without AI drafts
     with pytest.raises(access.Blocked) as exc:
         explain(db, ctx)
     body, status = exc.value.response
@@ -55,12 +56,12 @@ def test_free_plan_gets_limit_reached_with_upgrade_hint(db, ctx):
     assert body["limit"] == 0 and body["upgrade"]["plan"] == "advanced"
 
 
-def test_advanced_gets_three_fresh_drafts_a_day(db, ctx):
+def test_advanced_gets_ten_fresh_drafts_a_day(db, ctx):
     default_role(db, "advanced")
-    for n in range(3):
+    for n in range(10):
         db.ai_cache.delete_many({})                                         # fresh draft each time
         assert explain(db, ctx)["cached"] is False
-    assert usage.usage(db, "u1", access.QUOTA) == 3
+    assert usage.usage(db, "u1", access.QUOTA) == 10
     db.ai_cache.delete_many({})
     with pytest.raises(access.Blocked) as exc:
         explain(db, ctx)

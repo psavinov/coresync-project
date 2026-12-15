@@ -7,7 +7,7 @@ the other tabs save as you go.
 - User: Free
 - Steps: 1. Profile menu (top right) › Settings.
 - Expected: Only the Settings dialog opens, on "Profile", with tabs Profile, Social & privacy, Account,
-  Notifications, Language, Appearance. The address is `/settings/profile`.
+  Subscription, Notifications, Language, Appearance. The address is `/settings/profile`.
 
 ### PRO-002 · Tabs have their own address
 - User: Free

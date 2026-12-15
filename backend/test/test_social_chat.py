@@ -3,7 +3,7 @@ import datetime as dt
 
 import pytest
 
-from conftest import auth, default_role
+from conftest import auth, default_role, set_feature
 from test_social_invites import people, send  # noqa: F401  (fixture + helper)
 
 
@@ -96,10 +96,12 @@ def test_filters_warn_early_contact_details_and_block_slurs(client, chat):
     assert res.status_code == 400
 
 
-def test_chat_is_a_paid_feature(client, chat):
+def test_chat_is_on_every_plan_and_still_gated(client, chat):
     db, cid, _ = chat
     default_role(db, "free")
-    res = post(client, cid, "hi")
+    assert post(client, cid, "hi").status_code == 201                                     # beta: Free chats
+    set_feature(db, "free", "social.chat", {"enabled": False})
+    res = post(client, cid, "hi again")
     assert res.status_code == 403 and res.get_json()["code"] == "FEATURE_NOT_AVAILABLE"
     assert client.get(f"/social/conversations/{cid}/messages", headers=auth("me")).status_code == 200
 

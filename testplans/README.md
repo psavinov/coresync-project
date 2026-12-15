@@ -18,8 +18,8 @@ Passwords are kept outside these documents — ask the test lead.
 | Account | Plan / role | Use it for |
 |---------|-------------|------------|
 | **free@coresync.me** ("Free") | Free plan | Everything a new, non-paying user can do; limits and upgrade prompts |
-| **advanced@coresync.me** ("Advanced") | Advanced plan ($2.99 a month) | Paid features: compare reports, suggested actions, chat, 3 AI drafts a day |
-| **premium@coresync.me** ("Premium") | Premium plan ($7.99 a month) | Everything, no value limit, 20 AI drafts a day, AI goal ideas, webhooks |
+| **advanced@coresync.me** ("Advanced") | Advanced plan ($2.99 a month) | Paid features: compare reports, automatic weekly report, 10 AI drafts a day |
+| **premium@coresync.me** ("Premium") | Premium plan ($7.99 a month) | Everything, no value limit, 30 AI drafts a day, AI goal ideas, webhooks |
 | **admin@coresync.me** ("Admin") | Admin (staff) + Free plan | KPI dashboard, staff-only pages and checks |
 | **A new account** | Free plan | Sign-up, email verification, onboarding: create it during the test (use a fresh address such as `tester+<date>@example.com`; all mail goes to Mailpit) |
 
@@ -46,16 +46,20 @@ Cases marked "Before you start: account has data" assume this was done.
 | Saved reports kept | 4, last 30 days | 52, last 365 days | unlimited |
 | Compare two reports | no | yes | yes |
 | Automatic weekly report | no | yes | yes |
-| Suggested actions on a goal | no | yes | yes |
+| Suggested actions on a goal | yes | yes | yes |
 | Goal ideas per request | 5 | unlimited | unlimited |
 | Suggestion requests per day | 50 | 200 | 1000 |
-| AI drafts per day ("Improve with AI", "Explain") | 0 (none) | 3 | 20 |
+| AI drafts per day ("Improve with AI", "Explain") | 3 | 10 | 30 |
 | AI goal ideas, webhooks | no | no | yes |
 | Community: see people / invite | yes | yes | yes |
-| Community: chat with contacts | no | yes | yes |
+| Community: chat with contacts | yes | yes | yes |
 | Invites per week | 1 | 10 | 30 |
 | Contacts | up to 3 | up to 50 | unlimited |
 | "People like you" pages per day | 3 | 5 | 10 |
+
+**Beta (BILLING_ENABLED off, the default):** paid plans can't be bought. Prices and plans are still shown, with a
+dashed border and "Coming soon!"; there is no upgrade button anywhere (plan 25, section J). The Advanced and Premium
+test accounts get their plan from an admin.
 
 ## How to read a case
 

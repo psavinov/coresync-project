@@ -152,23 +152,24 @@ otherwise.
 ### PUB-027 · Pricing shows three plan cards with monthly prices
 - User: nobody
 - Steps: 1. Scroll to the Pricing section.
-- Expected: Three cards side by side on a computer (stacked on a phone), each with a light shadow: **Free $0 / month**,
-  **Advanced $2.99 / month**, **Premium $7.99 / month**. Each card has a one-line summary and a short list of what the
-  plan includes. Below the cards: "Prices in US dollars. Paid plans aren't on sale yet…".
+- Expected: Three cards side by side on a computer (stacked on a phone), each with a light shadow: **Free €0 / month**,
+  **Advanced €2.99 / month**, **Premium €7.99 / month** (in $ for a browser set to English (United States)). Each card has a one-line summary and a short list of what the
+  plan includes. During the beta the Advanced and Premium cards have a dashed blue border and "Coming soon!" at the
+  bottom; Free doesn't. Below the cards: "Prices include VAT where it applies." and a link to compare plans.
 
 ### PUB-028 · Plan cards match what each plan really includes
 - User: nobody, then free@, advanced@ and premium@coresync.me
 - Steps: 1. Read each card's list. 2. Compare with "Plans and limits" in the README and with what each test user can do.
-- Expected: Free: up to 10 values, check-ins and reminders, report with 30 days of history, goal ideas and community
-  discovery. Advanced: 25 values, a year of history, automatic weekly report and comparisons, action ideas and chat,
-  3 AI drafts a day. Premium: unlimited values and history, AI coach (20 drafts a day), unlimited contacts and
-  30 invites a week, webhooks. Nothing on a card is missing from the plan.
+- Expected: Free: up to 10 values, check-ins and reminders, report with 30 days of history, goal and action ideas,
+  community and chat, 3 AI drafts a day. Advanced: 25 values, a year of history, automatic weekly report and
+  comparisons, 50 contacts and 10 invites a week, 10 AI drafts a day. Premium: unlimited values and history, AI coach
+  (30 drafts a day), unlimited contacts and 30 invites a week, webhooks. Nothing on a card is missing from the plan.
 
 ### PUB-029 · Pricing in Spanish and Russian, light and dark
 - User: nobody
 - Steps: 1. Switch the language to Español, then to Русский. 2. Switch the theme to dark.
 - Expected: The header link and title read "Precios" (Spanish) and "Тарифы" (Russian). Prices are formatted for the
-  language ("2,99 US$", "2,99 $") with "/ mes" or "/ месяц". All text is translated. Cards and text stay readable in
+  language ("2,99 €" in both) with "/ mes" or "/ месяц". All text is translated. Cards and text stay readable in
   dark mode.
 
 ### PUB-030 · Hero "Log in" opens the login dialog

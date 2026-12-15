@@ -31,6 +31,17 @@ describe('landing Pricing section (B-045)', () => {
     expect(screen.getAllByText('/ month')).toHaveLength(3);
   });
 
+  test('beta: paid plans are marked "Coming soon!" (billing off on the API), Free is not', async () => {
+    render(<App />);
+    await screen.findByText('Welcome to CoreSync');
+    for (const id of ['advanced', 'premium']) {
+      expect(within(screen.getByTestId(`plan-${id}`)).getByText('Coming soon!')).toBeInTheDocument();
+    }
+    expect(within(screen.getByTestId('plan-free')).queryByText('Coming soon!')).toBeNull();
+    expect(within(screen.getByTestId('plan-free')).getByText('Goal and action ideas, community and chat')).toBeInTheDocument();
+    expect(within(screen.getByTestId('plan-advanced')).getByText('10 AI drafts a day')).toBeInTheDocument();
+  });
+
   test('the header has a Pricing link that scrolls to the section', async () => {
     render(<App />);
     await screen.findByText('Welcome to CoreSync');

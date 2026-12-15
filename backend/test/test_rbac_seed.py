@@ -58,14 +58,14 @@ def test_running_twice_is_a_no_op(seeded):
 
 
 def test_admin_edits_survive_and_only_new_features_are_added(seeded):
-    edited = {k: v for k, v in features(seeded, "free").items() if k != "social.chat"}
+    edited = {k: v for k, v in features(seeded, "free").items() if k != "reports.compare"}
     edited["values.max"] = {"limit": 12}
     seeded.roles.update_one({"_id": "free"}, {"$set": {"features": edited, "name": "Basic", "updated_by": "admin:u1"}})
     report = seed(seeded)
     assert report["updated"] == ["free"]
     doc = seeded.roles.find_one({"_id": "free"})
     assert doc["name"] == "Basic" and doc["features"]["values.max"] == {"limit": 12}        # kept
-    assert doc["features"]["social.chat"] == {"enabled": False}                              # missing → added
+    assert doc["features"]["reports.compare"] == {"enabled": False}                              # missing → added
     assert doc["updated_by"] == "admin:u1" and doc["version"] == 2
     assert seeded.rbac_settings.find_one()["version"] == 2                                    # caches invalidated
     assert seed(seeded)["updated"] == []

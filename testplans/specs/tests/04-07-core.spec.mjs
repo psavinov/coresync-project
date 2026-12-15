@@ -599,10 +599,15 @@ test('GOAL-017..020 · Need inspiration', async ({ page }) => {
   await expect(d.getByLabel('Goal', { exact: true })).not.toHaveValue('');
 });
 
-test('GOAL-025 · No Improve with AI on Free', async ({ page }) => {
+test('GOAL-025 · Improve with AI on Free (3 drafts a day), only after opting in', async ({ page }) => {
   const u = await valuePage(page);
   await newGoal(page, 'get fit');
-  await expect(page.getByRole('dialog').getByRole('button', { name: 'Improve with AI' })).toHaveCount(0);
+  await expect(page.getByRole('dialog').getByRole('button', { name: 'Improve with AI' })).toHaveCount(0);   // not opted in
+  expect((await api('GET', '/me/entitlements', { token: u.token })).features['ai.requests_per_day']).toBe(3);
+  await api('POST', `/users/${u.id}/consents`, { token: u.token, body: { kind: 'ai_suggestions', granted: true, source: 'settings' } });
+  await page.reload();
+  await newGoal(page, 'get fit');
+  await expect(page.getByRole('dialog').getByRole('button', { name: 'Improve with AI' })).toBeVisible();
 });
 
 // ---------------- DS-15 / DS-21 / DS-23 additions ----------------

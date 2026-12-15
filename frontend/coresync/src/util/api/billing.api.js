@@ -8,7 +8,7 @@ import { apiCall } from './typed';
  * @typedef {{ amounts: Record<string, number>, lookup_key?: string }} PlanPrice
  * @typedef {{ id: string, role: string, name: string, rank: number, trial_days: number,
  *   prices: Record<string, PlanPrice>, features: Record<string, { enabled?: boolean, limit?: number | null }> }} Plan
- * @typedef {{ available: boolean, primary_currency: string, currencies: string[], intervals: string[],
+ * @typedef {{ enabled?: boolean, available: boolean, primary_currency: string, currencies: string[], intervals: string[],
  *   vat_included: boolean, free: { id: string, name: string, features: Plan['features'] }, plans: Plan[] }} PlansResponse
  * @typedef {{ status: string, plan: string | null, plan_name?: string, interval?: string, currency?: string,
  *   amount?: number, current_period_end?: string | null, cancel_at_period_end?: boolean, cancel_at?: string | null,

@@ -394,7 +394,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Plans for the pricing page: prices per interval and currency (minor units, VAT included) and each plan's features; `free` is the default role. `available` is false until Stripe is configured and synce */
+        /** Plans for the pricing page: prices per interval and currency (minor units, VAT included) and each plan's features; `free` is the default role. `enabled` is BILLING_ENABLED; `available` (plans can be b */
         get: operations["billing_list_plans_get"];
         put?: never;
         post?: never;
@@ -5155,7 +5155,7 @@ export interface operations {
                     };
                 };
             };
-            /** @description Service Unavailable: `BILLING_UNAVAILABLE` */
+            /** @description Service Unavailable: `BILLING_DISABLED`, `BILLING_UNAVAILABLE` */
             503: {
                 headers: {
                     [name: string]: unknown;
@@ -5163,7 +5163,7 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Error"] & {
                         /** @enum {unknown} */
-                        code?: "BILLING_UNAVAILABLE";
+                        code?: "BILLING_DISABLED" | "BILLING_UNAVAILABLE";
                     };
                 };
             };
@@ -5279,7 +5279,7 @@ export interface operations {
                     };
                 };
             };
-            /** @description Service Unavailable: `BILLING_UNAVAILABLE` */
+            /** @description Service Unavailable: `BILLING_DISABLED`, `BILLING_UNAVAILABLE` */
             503: {
                 headers: {
                     [name: string]: unknown;
@@ -5287,7 +5287,7 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Error"] & {
                         /** @enum {unknown} */
-                        code?: "BILLING_UNAVAILABLE";
+                        code?: "BILLING_DISABLED" | "BILLING_UNAVAILABLE";
                     };
                 };
             };

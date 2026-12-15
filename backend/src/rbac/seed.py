@@ -28,11 +28,11 @@ def _off(*keys):
 
 
 def _tier(values_max, snapshots, age_days, requests, invites, contacts, *, paid, ai, goals_shown=UNLIMITED,
-          match_pages=3, ai_requests=0):
+          match_pages=3, ai_requests=3):
     features = {
         **_on("reports.enabled", "suggestions.values", "suggestions.goals", "social.enabled",
-              "actions.google_calendar"),
-        **(_on if paid else _off)("reports.auto_weekly", "reports.compare", "suggestions.actions", "social.chat"),
+              "actions.google_calendar", "suggestions.actions", "social.chat"),   # beta (2026-12-15): on every plan
+        **(_on if paid else _off)("reports.auto_weekly", "reports.compare"),
         **(_on if ai else _off)("suggestions.ai", "integrations.webhooks"),
         **_off("moderation.access", "admin.access"),
     }
@@ -60,12 +60,12 @@ ROLE_MATRIX = {
     "advanced": {
         "name": "Advanced", "description": "Paid tier ($2.99 a month).", "assignable_by_billing": True, "rank": 1,
         "features": _tier(25, 52, 365, 200, 10, 50, paid=True, ai=False, match_pages=5,
-                      ai_requests=3),                           # a trial taste of AI drafts
+                      ai_requests=10),
     },
     "premium": {
         "name": "Premium", "description": "Paid tier ($7.99 a month).", "assignable_by_billing": True, "rank": 2,
         "features": _tier(UNLIMITED, UNLIMITED, UNLIMITED, 1000, 30, UNLIMITED, paid=True, ai=True, match_pages=10,
-                      ai_requests=20),
+                      ai_requests=30),
     },
     "moderator": {
         "name": "Moderator", "description": "Staff: moderation tools.", "assignable_by_billing": False,

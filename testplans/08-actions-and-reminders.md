@@ -87,8 +87,8 @@ Actions live on a goal's page (`/app/goals/<id>`), at a target level: Minimum, T
 - Expected: "We couldn't load your Google calendars. Please try again later." Saving the action still works without
   the calendar.
 
-### ACT-017 · Suggested actions (paid)
-- User: Advanced (goal from a catalogue value, e.g. Health)
+### ACT-017 · Suggested actions
+- User: Free (every plan has them) (goal from a catalogue value, e.g. Health)
 - Steps: 1. Goal page › click "Suggested actions (<n>)".
 - Expected: The list opens in a framed panel with a "Hide ideas" link; the button looks pressed and its arrow flips.
   Each idea shows its repeat ("Once", "Weekly"…) and a "+" button.
@@ -103,11 +103,10 @@ Actions live on a goal's page (`/app/goals/<id>`), at a target level: Minimum, T
 - Steps: 1. At the Minimum level click "Add all <n> minimum actions".
 - Expected: "Added <n> actions." Undo removes them all ("Removed again.").
 
-### ACT-020 · Suggested actions not on Free
+### ACT-020 · Suggested actions on Free
 - User: Free
-- Steps: 1. Open a goal page.
-- Expected: No suggested-actions list; instead a note "Action ideas: available on Advanced." with a link to the
-  plans.
+- Steps: 1. Open a goal page of a catalogue value.
+- Expected: "Suggested actions (<n>)" like ACT-017; no "Action ideas: available on Advanced." note.
 
 ### ACT-021 · Action suggestions while typing
 - User: Advanced

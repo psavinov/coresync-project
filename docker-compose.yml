@@ -49,6 +49,9 @@ x-api-env: &api-env
   # Plan 10 (billing): a Stripe sandbox key (sk_test_…) from the project .env; empty = billing off (503
   # BILLING_UNAVAILABLE). With the key, stripe-sync puts the catalogue into Stripe and stripe-listen forwards webhooks,
   # handing its signing secret over in the stripe-webhook volume (STRIPE_WEBHOOK_SECRET overrides it). docs/billing.md.
+  # Selling paid plans (beta: off). Off, the plans and prices still show ("Coming soon!"), upgrade buttons are hidden,
+  # and checkout / Manage billing answer 503 BILLING_DISABLED. Set BILLING_ENABLED=true in .env to sell (docs/billing.md).
+  BILLING_ENABLED: ${BILLING_ENABLED:-false}
   STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
   STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
   STRIPE_WEBHOOK_SECRET_FILE: /run/stripe/webhook_secret

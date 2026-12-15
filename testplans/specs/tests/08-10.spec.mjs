@@ -163,9 +163,14 @@ test('ACT-017..019 · Suggested actions (Advanced)', async ({ page }) => {
   await expect(toast(page)).toContainText('Removed again.');
 });
 
-test('ACT-020 · Free: action ideas note', async ({ page }) => {
-  await goalPage(page);
-  await expect(main(page).getByText('Action ideas: available on Advanced.')).toBeVisible();
+test('ACT-020 · Free gets suggested actions too', async ({ page }) => {
+  const u = await persona({ data: false });
+  const v = await api('POST', `/users/${u.id}/values`, { token: u.token, body: { title: 'Health', weight: 4, color: '#2e7d32', custom: false, template_key: 'health' } });
+  const g = await api('POST', `/users/${u.id}/goals`, { token: u.token, body: { title: 'Exercise regularly', weight: 4, value_id: v._id, min: 'Twice a week' } });
+  await openApp(page, u);
+  await page.goto(`/app/goals/${g._id}`);
+  await expect(main(page).getByRole('button', { name: /^Suggested actions \(\d+\)/ }).first()).toBeVisible();
+  await expect(main(page).getByText('Action ideas: available on Advanced.')).toHaveCount(0);
 });
 
 // ---------------- 09 map ----------------

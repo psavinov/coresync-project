@@ -292,7 +292,8 @@ test('PUB-027 · Pricing three cards', async ({ page }) => {
   await reject(page);
   await banner(page).getByRole('button', { name: 'Pricing', exact: true }).click();
   const sec = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Pricing', exact: true }) }).first();
-  for (const t of [/Free/, /\$0/, /Advanced/, /\$2\.99/, /Premium/, /\$7\.99/, /Prices in US dollars\. Paid plans aren.t on sale yet/]) await expect(sec).toContainText(t);
+  for (const t of [/Free/, /€0/, /Advanced/, /€2\.99/, /Premium/, /€7\.99/, /Prices include VAT where it applies\./]) await expect(sec).toContainText(t);
+  await expect(sec.getByText('Coming soon!')).toHaveCount(2);   // beta: BIL-091
   const cards = sec.getByRole('listitem').filter({ hasText: /\/ month/ });
   const boxes = await sec.locator(':scope h3').evaluateAll((hs) => hs.map((h) => h.getBoundingClientRect().top));
   expect(new Set(boxes.map(Math.round)).size, 'cards side by side').toBeLessThanOrEqual(1);
@@ -301,7 +302,7 @@ test('PUB-027 · Pricing three cards', async ({ page }) => {
 test('PUB-029 · Pricing in Spanish and Russian', async ({ page }) => {
   await page.goto('/');
   await reject(page);
-  for (const [label, title, price, per] of [['Español', 'Precios', '2,99 US$', '/ mes'], ['Русский', 'Тарифы', '2,99 $', '/ месяц']]) {
+  for (const [label, title, price, per] of [['Español', 'Precios', '2,99 €', '/ mes'], ['Русский', 'Тарифы', '2,99 €', '/ месяц']]) {
     await banner(page).getByRole('button', { name: /^(Language|Idioma|Язык)/ }).click();
     await page.getByRole('menuitemradio', { name: label }).click();
     await expect(banner(page).getByRole('button', { name: title })).toBeVisible();

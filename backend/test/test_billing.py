@@ -57,6 +57,7 @@ def stripe(monkeypatch, db):
     monkeypatch.setattr(stripe_api, "call", fake)
     monkeypatch.setitem(APP.config, "stripe_secret_key", "sk_test_fake")
     monkeypatch.setitem(APP.config, "stripe_webhook_secret", WHSEC)
+    monkeypatch.setitem(APP.config, "billing_enabled", True)
     for plan, spec in catalog.PLANS.items():
         db[service.CATALOG].insert_one({
             "_id": plan, "role": spec["role"], "trial_days": spec["trial_days"], "active": True,
@@ -127,7 +128,7 @@ def test_lookup_keys_round_trip():
 
 def test_plans_list_prices_features_and_free(client, stripe):
     body = client.get("/billing/plans").get_json()
-    assert body["available"] is True and body["primary_currency"] == "eur" and body["vat_included"] is True
+    assert body["enabled"] is True and body["available"] is True and body["primary_currency"] == "eur" and body["vat_included"] is True
     assert [p["id"] for p in body["plans"]] == ["advanced", "premium"]
     premium = body["plans"][1]
     assert premium["prices"]["year"]["amounts"] == {"eur": 7999, "usd": 7999}
@@ -138,6 +139,16 @@ def test_plans_list_prices_features_and_free(client, stripe):
 
 def test_plans_unavailable_without_stripe(client, db):
     assert client.get("/billing/plans").get_json()["available"] is False
+
+
+def test_plans_listed_before_the_stripe_sync(client, db, monkeypatch):
+    """Beta: no catalogue in Stripe yet; the plans page still shows the prices from catalog.py (not available)."""
+    monkeypatch.setitem(APP.config, "billing_enabled", True)
+    monkeypatch.setitem(APP.config, "stripe_secret_key", "sk_test_fake")
+    body = client.get("/billing/plans").get_json()
+    assert body["available"] is False
+    assert [(p["id"], p["prices"]["month"]["amounts"]["eur"]) for p in body["plans"]] == [("advanced", 299), ("premium", 799)]
+    assert body["plans"][1]["trial_days"] == 14 and body["plans"][0]["features"]["reports.compare"] == {"enabled": True}
 
 
 # ---------------------------------------------------------------- checkout and portal
@@ -193,7 +204,28 @@ def test_checkout_rules(client, stripe, headers, db):
     assert client.post("/billing/checkout-session", json={}).status_code == 401
 
 
+def test_billing_disabled_lists_prices_but_sells_nothing(client, stripe, headers, db, monkeypatch):
+    """Beta: BILLING_ENABLED off. Prices still listed (not available), checkout and portal refused, Stripe untouched;
+    subscriptions and webhooks keep working so an existing subscription still ends correctly."""
+    monkeypatch.setitem(APP.config, "billing_enabled", False)
+    body = client.get("/billing/plans").get_json()
+    assert body["enabled"] is False and body["available"] is False and len(body["plans"]) == 2
+    customer(db)
+    for response in (checkout(client, headers), client.post("/billing/portal-session", headers=headers)):
+        assert response.status_code == 503 and response.get_json()["code"] == "BILLING_DISABLED"
+    assert checkout(client, headers, plan="gold").get_json()["code"] == "BILLING_DISABLED"   # flag first
+    assert stripe.calls == []
+    assert client.get("/users/u1/subscription", headers=headers).status_code == 200
+
+
+def test_billing_is_off_by_default():
+    from config import load_config
+    assert load_config({"DEV_MODE": "true"})["billing_enabled"] is False
+    assert load_config({"DEV_MODE": "true", "BILLING_ENABLED": "true"})["billing_enabled"] is True
+
+
 def test_checkout_unavailable(client, db, headers, monkeypatch):
+    monkeypatch.setitem(APP.config, "billing_enabled", True)
     monkeypatch.setitem(APP.config, "stripe_secret_key", None)
     response = checkout(client, headers)
     assert response.status_code == 503 and response.get_json()["code"] == "BILLING_UNAVAILABLE"

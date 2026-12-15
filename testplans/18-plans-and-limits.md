@@ -11,7 +11,8 @@ explain it in plain words and link to "See what each plan includes" — never a 
 ### PLN-002 · Upgrade prompt wording
 - User: Free
 - Steps: 1. Find any locked feature (Compare reports, Suggested actions, Chat).
-- Expected: "<Feature>: available on Advanced." and a "See what each plan includes" link that opens the Plans article
+- Expected: "<Feature>: available on Advanced." During the beta (paid plans not on sale) a "See what each plan
+  includes" link, no upgrade button; once on sale, an "Upgrade to Advanced" button instead (BIL-018). The link opens the Plans article
   in a new tab.
 
 ### PLN-003 · Values limit (Free 10 / Advanced 25 / Premium none)
@@ -33,7 +34,7 @@ explain it in plain words and link to "See what each plan includes" — never a 
 - Steps: See REP-035.
 - Expected: Only Advanced and Premium get it.
 
-### PLN-007 · Suggested actions (Advanced+)
+### PLN-007 · Suggested actions (every plan)
 - Users: Free, Advanced
 - Steps: See ACT-017, ACT-020.
 
@@ -48,17 +49,17 @@ explain it in plain words and link to "See what each plan includes" — never a 
   the limit for the test).
 - Expected: After the limit: "Suggestion requests per day: you've used all 50 for now. More from <time>."
 
-### PLN-010 · AI drafts per day (Free 0 / Advanced 3 / Premium 20)
+### PLN-010 · AI drafts per day (Free 3 / Advanced 10 / Premium 30)
 - Users: Free, Advanced, Premium (AI on)
-- Steps: See GOAL-025, GOAL-026; for Premium repeat 21 times.
-- Expected: Free has no AI buttons; Advanced stops after 3; Premium after 20.
+- Steps: See GOAL-025, GOAL-026; for Advanced repeat 11 times, for Premium 31 times.
+- Expected: Free stops after 3; Advanced after 10; Premium after 30.
 
 ### PLN-011 · AI goal ideas (Premium)
 - Users: Advanced, Premium
 - Steps: See GOAL-022.
 - Expected: Only Premium gets the "AI goal ideas" list.
 
-### PLN-012 · Chat (Advanced+)
+### PLN-012 · Chat (every plan)
 - Users: Free, Advanced
 - Steps: See COM-020, COM-025.
 

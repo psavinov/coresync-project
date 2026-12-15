@@ -109,6 +109,9 @@ ENV_VARS = {
     # Plan 10 (billing): Stripe secret key (sk_test_… / rk_… locally), webhook signing secret (whsec_…), pinned API
     # version. Billing endpoints answer 503 BILLING_UNAVAILABLE while the key is unset.
     "stripe_secret_key": "STRIPE_SECRET_KEY",
+    # Selling paid plans at all (beta: off, the default). Off: prices still listed, checkout and the customer portal
+    # answer 503 BILLING_DISABLED, the SPA hides every upgrade button and shows "Coming soon!".
+    "billing_enabled": "BILLING_ENABLED",
     "stripe_webhook_secret": "STRIPE_WEBHOOK_SECRET",
     # Local docker compose: the stripe-listen service writes its signing secret here (used when the variable above
     # is unset), so a sandbox key is all .env needs.
@@ -116,7 +119,7 @@ ENV_VARS = {
     "stripe_api_version": "STRIPE_API_VERSION",
 }
 BOOL_KEYS = {"webhooks_allow_http", "dev_mode", "debug", "trust_proxy", "RATELIMIT_ENABLED", "cookie_secure", "bounce_imap_ssl", "support_imap_ssl", "storage_create_bucket",
-             "events_in_api", "metrics_enabled", "api_docs"}
+             "events_in_api", "metrics_enabled", "api_docs", "billing_enabled"}
 SAMESITE_VALUES = {"Lax", "Strict", "None"}
 MIN_SECRET_KEY_LENGTH = 32
 # Values that were committed to the repository and must never be accepted again.

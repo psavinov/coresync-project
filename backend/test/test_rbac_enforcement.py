@@ -26,7 +26,7 @@ STORE = {"count": 0}
 @bp.route("/_probe/chat", methods=["POST"])
 @returns_json
 @token_required
-@requires_feature("social.chat")
+@requires_feature("reports.compare")
 def chat():
     return json.dumps({"ok": True})
 
@@ -72,8 +72,8 @@ def test_requires_feature(client, db, user, headers):
     res = client.post("/_probe/chat", headers=headers)
     assert res.status_code == 403
     body = {k: v for k, v in res.get_json().items() if k != "request_id"}
-    assert body == {"code": "FEATURE_NOT_AVAILABLE", "feature": "social.chat",
-                              "message": "Chat: available on Advanced.", "error": "Forbidden",   # B-079
+    assert body == {"code": "FEATURE_NOT_AVAILABLE", "feature": "reports.compare",
+                              "message": "Comparing reports: available on Advanced.", "error": "Forbidden",   # B-079
                               "upgrade": {"plan": "advanced", "plan_name": "Advanced"}}            # I-07.13
     grant(db, user["_id"], "advanced", granted_by="t")
     assert client.post("/_probe/chat", headers=auth(user["_id"])).status_code == 200   # next request after grant

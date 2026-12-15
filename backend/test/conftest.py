@@ -271,6 +271,20 @@ def default_role(db, role):
     bump_global_version(db)
 
 
+def set_limit(db, role, key, limit):
+    """Change one limit of a stored role (e.g. a plan without AI drafts, now that every built-in plan has some)."""
+    set_feature(db, role, key, {"limit": limit})
+
+
+def set_feature(db, role, key, grant):
+    """Change one feature grant of a stored role, e.g. `{"enabled": False}` to test a gate no built-in plan closes."""
+    from rbac.service import bump_global_version
+    features = db.roles.find_one({"_id": role})["features"]
+    features[key] = grant
+    db.roles.update_one({"_id": role}, {"$set": {"features": features}})
+    bump_global_version(db)
+
+
 def make_admin(db, user_id="admin", email="admin@example.com"):
     """A verified user with two-step verification holding the `admin` role (I-07.09, I-13.05); returns auth headers
     for a fresh login that passed the second factor."""

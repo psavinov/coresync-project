@@ -212,7 +212,7 @@ test('COM-017/018/020..023 · Contacts and chat', async ({ page, browser }) => {
   await expect(page.getByText(`${p.name} was removed from your contacts.`)).toBeVisible();
 });
 
-test('COM-025 · Chat not on Free', async ({ page, browser }) => {
+test('COM-025 · Chat on Free', async ({ page, browser }) => {
   const [f, a] = await group(7, ['free', 'advanced']);
   const pa = await (await browser.newContext({ baseURL: 'http://localhost:3100' })).newPage();
   await community(pa, a);
@@ -222,8 +222,11 @@ test('COM-025 · Chat not on Free', async ({ page, browser }) => {
   await page.goto('/app/community/contacts');
   await main(page).getByRole('article').filter({ hasText: a.name }).first().getByRole('link').first().click();
   await expect(main(page).getByRole('region', { name: `Conversation with ${a.name}` })).toBeVisible();
-  await expect(main(page)).toContainText('Chat: available on Advanced.');
-  await expect(main(page).getByRole('textbox')).toHaveCount(0);
+  await expect(main(page)).not.toContainText('Chat: available on Advanced.');
+  const box = main(page).getByRole('textbox').first();
+  await box.fill('Hi!');
+  await box.press('Enter');
+  await expect(main(page)).toContainText('Hi!');
 });
 
 test('COM-026 · Report on a card', async ({ page }) => {

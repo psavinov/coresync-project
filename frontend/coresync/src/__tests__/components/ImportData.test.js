@@ -7,6 +7,7 @@ import { jsonResponse, PROFILE } from '../../test-utils';
 import { axeViolations } from '../../test-utils/axe';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+vi.mock('../../billing/useSalesOpen', () => ({ useSalesOpen: vi.fn(() => true) }));
 
 const PREVIEW = {
   format: 'coresync_csv',

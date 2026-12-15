@@ -20,7 +20,7 @@ must not turn links into anchors. At rest the body and the conversation preview 
 Who may do what: a participant of an **open** conversation reads and marks read; anyone else, and everyone once the
 contact was removed or blocked (the conversation is `closed`, history hidden), gets 404, so a block can't be told
 apart from a removal. Sending also needs `social.rules.can_message` (active contact, not blocked, sender not
-suspended → 403 SOCIAL_SUSPENDED), the `social.chat` plan feature (paid plans, per the RBAC matrix; free users can
+suspended → 403 SOCIAL_SUSPENDED), the `social.chat` plan feature (every plan since the beta, per the RBAC matrix; without it a user can
 still read and mark read), at most 20 messages a minute, and the content filter: slurs → 422
 CONTENT_BLOCKED; in the sender's first 3 messages of a conversation, links / emails / phone numbers → 422
 CONTENT_WARNING with `findings` unless the client resends with `confirm: true`; the same text to 5 people in a day

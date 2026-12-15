@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useInRouterContext } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useSalesOpen } from '../../billing/useSalesOpen';
 import { helpPath } from '../../help/pages';
 import { featureName, planMessage, upgradeSentence } from '../../util/api/errorMessages';
 import Icon from './Icon';
@@ -22,6 +23,7 @@ export default function UpgradePrompt({ feature, limit, error, className = '' })
   const { t } = useTranslation('errors');
   const upgrades = useAuth()?.entitlements?.upgrades || {};
   const inRouter = useInRouterContext();
+  const salesOpen = useSalesOpen();
   let text;
   if (error) {
     text = planMessage(error);
@@ -33,8 +35,9 @@ export default function UpgradePrompt({ feature, limit, error, className = '' })
       : t('plan.feature_off', { feature: featureName(feature) });
   }
   if (!text) return null;
-  // E-10.12: the plan that unlocks it opens its checkout on /pricing; without a hint, the plan comparison.
-  const plan = (error && error.upgrade?.plan) || upgrades[feature]?.plan;
+  // E-10.12: the plan that unlocks it opens its checkout on /pricing; without a hint, or while paid plans aren't on
+  // sale (beta), the plan comparison.
+  const plan = salesOpen ? ((error && error.upgrade?.plan) || upgrades[feature]?.plan) : null;
   return (
     <div className={`${styles.prompt} ${className}`} role="note">
       <Icon name="sparkles" className={styles.icon} />

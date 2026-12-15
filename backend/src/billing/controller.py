@@ -37,6 +37,15 @@ def _app_url():
     return current_app.config.get("app_base_url", "http://localhost:3000").rstrip("/")
 
 
+def enabled():
+    """BILLING_ENABLED: whether paid plans are sold at all (beta: off)."""
+    return bool(current_app.config.get("billing_enabled"))
+
+
+def _disabled():
+    return error(503, "Paid plans aren't on sale yet.", code="BILLING_DISABLED")
+
+
 def _unavailable():
     return error(503, "Payments aren't available right now. Please try again later.", code="BILLING_UNAVAILABLE")
 
@@ -50,13 +59,14 @@ def _billing_error(exc):
 @returns_json
 def list_plans():
     """Plans for the pricing page: prices per interval and currency (minor units, VAT included) and each plan's
-    features; `free` is the default role. `available` is false until Stripe is configured and synced."""
+    features; `free` is the default role. `enabled` is BILLING_ENABLED; `available` (plans can be bought) also needs
+    Stripe configured and synced. Prices are listed either way ("Coming soon!" while not available)."""
     db = get_db()
     plans = service.catalog_plans(db)
     default_role = rbac_settings(db)["default_role"]
     free = db.roles.find_one({"_id": default_role}, {"name": 1, "features": 1}) or {}
     body = {
-        "available": bool(plans) and stripe_api.configured(),
+        "enabled": enabled(), "available": enabled() and service.catalog_synced(db) and stripe_api.configured(),
         "primary_currency": catalog.PRIMARY_CURRENCY, "currencies": list(catalog.CURRENCIES),
         "intervals": list(catalog.INTERVALS), "vat_included": True,
         "free": {"id": default_role, "name": free.get("name") or default_role, "features": free.get("features") or {}},
@@ -72,6 +82,8 @@ def list_plans():
 def checkout_session():
     """A Stripe Checkout page for a new subscription: `{url}` to redirect to. The plan starts only when Stripe's
     webhook confirms it, never from the redirect back."""
+    if not enabled():
+        return _disabled()
     data = CheckoutRequest(**json_body())
     if not stripe_api.configured():
         return _unavailable()
@@ -93,6 +105,8 @@ def checkout_session():
 @token_required
 def portal_session():
     """A Stripe Customer Portal page: payment method, invoices, plan change, cancel or resume. `{url}`."""
+    if not enabled():
+        return _disabled()
     if not stripe_api.configured():
         return _unavailable()
     try:

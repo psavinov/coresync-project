@@ -8,10 +8,12 @@ import CheckoutSuccess, { POLL_LIMIT_MS } from '../../billing/CheckoutSuccess';
 import { redirect } from '../../billing/CheckoutDialog';
 import { formatMoney, preferredCurrency, priceOf } from '../../billing/money';
 import { useUpgrade } from '../../billing/useUpgrade';
+import { useSalesOpen } from '../../billing/useSalesOpen';
 import { PROFILE } from '../../test-utils';
 import { axeViolations } from '../../test-utils/axe';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+vi.mock('../../billing/useSalesOpen', () => ({ useSalesOpen: vi.fn(() => true) }));
 vi.mock('../../util/api/billing.api', () => ({
   getPlansAPICall: vi.fn(), createCheckoutAPICall: vi.fn(), createPortalAPICall: vi.fn(), getSubscriptionAPICall: vi.fn(),
 }));
@@ -135,13 +137,22 @@ describe('pricing page (E-10.11)', () => {
     expect(screen.getByRole('button', { name: 'Try Premium free for 14 days' })).toBeInTheDocument();
   });
 
-  test('not on sale yet, and a cancelled checkout', async () => {
-    getPlansAPICall.mockResolvedValue({ ...PLANS, available: false });
-    renderAt(<PricingPage />, '/pricing?checkout=cancelled');
+  test('not on sale yet (beta): prices stay, paid plans say "Coming soon!" with no button; a cancelled checkout', async () => {
+    getPlansAPICall.mockResolvedValue({ ...PLANS, enabled: false, available: false });
+    const { container } = renderAt(<PricingPage />, '/pricing?checkout=cancelled&plan=advanced&currency=eur');
     expect(await screen.findByText("Paid plans aren't on sale yet. Start free today.")).toBeInTheDocument();
     expect(screen.getByText("Checkout was cancelled: you haven't been charged.")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Choose Advanced' }));
-    expect(screen.queryByRole('dialog')).toBeNull();
+    for (const id of ['advanced', 'premium']) {
+      const card = within(screen.getByTestId(`pricing-${id}`));
+      expect(card.getByText('Coming soon!')).toBeInTheDocument();
+      expect(card.getByText(id === 'advanced' ? '€2.99' : '€7.99')).toBeInTheDocument();
+      expect(card.queryByRole('button')).toBeNull();
+    }
+    expect(within(screen.getByTestId('pricing-free')).queryByText('Coming soon!')).toBeNull();
+    const heads = screen.getAllByRole('columnheader').map((th) => th.textContent);
+    expect(heads).toEqual(['Feature', 'Free', 'AdvancedComing soon!', 'PremiumComing soon!']);
+    expect(screen.queryByRole('dialog')).toBeNull();                 // ?plan= doesn't open a checkout either
+    expect(await axeViolations(container)).toEqual([]);
   });
 });
 
@@ -172,6 +183,18 @@ describe('Settings › Subscription (E-10.13)', () => {
     expect(screen.getByRole('link', { name: 'Upgrade your plan' })).toHaveAttribute('href', '/pricing');
     fireEvent.click(screen.getByRole('button', { name: 'Manage billing' }));
     await waitFor(() => expect(redirect.to).toHaveBeenCalledWith('https://billing.stripe.com/p/session/1'));
+  });
+
+  test('beta: no upgrade or Manage billing button, a "coming soon" pitch and the plan comparison', async () => {
+    useSalesOpen.mockReturnValue(false);
+    getSubscriptionAPICall.mockResolvedValue({ ...BASE, status: 'canceled' });
+    renderAt(<SubscriptionSettings />, '/settings/subscription');
+    expect(await screen.findByText('Your paid plan has ended.')).toBeInTheDocument();
+    expect(screen.getByTestId('upgrade-pitch')).toHaveTextContent('Advanced and Premium are coming soon');
+    expect(screen.queryByRole('link', { name: 'Upgrade your plan' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Compare plans' })).toHaveAttribute('href', '/pricing');
+    expect(screen.queryByRole('button', { name: 'Manage billing' })).toBeNull();
+    useSalesOpen.mockReturnValue(true);
   });
 
   test('no subscription: the free plan, an upgrade pitch and button, no portal', async () => {

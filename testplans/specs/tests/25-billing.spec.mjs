@@ -1,7 +1,8 @@
-// 25 · Billing and subscriptions. The E2E stack runs without a Stripe key (billing off), so:
+// 25 · Billing and subscriptions. The E2E stack runs as the beta does: BILLING_ENABLED off and no Stripe key. So:
 //  - subscriptions are put in place with `billing.service.sync_subscription` and a Stripe-shaped object (what the
 //    webhook job does with Stripe's answer), which also grants / revokes the plan roles exactly as in production;
-//  - the plans page and checkout dialog get an "on sale" catalogue and a checkout URL from `page.route` mocks;
+//  - section J (beta) is tested as it is; for sections A–I the SPA gets an "on sale" catalogue (which also turns the
+//    upgrade buttons on, `useSalesOpen`) and a checkout URL from `page.route` mocks;
 //  - everything that needs Stripe's own pages (payment, portal, test clocks, VAT) is manual: see the plan.
 import { test } from '@playwright/test';
 import { expect, persona, openApp, api, py, inbox, waitForEmail, expectNoRawKeys, E2E } from '../fx.mjs';
@@ -85,16 +86,19 @@ const subscriptionTab = async (page) => {
 
 // ---------------------------------------------------------------- A · plans page
 
-test('BIL-009 · Billing off: paid plans not on sale, Free only, no error', async ({ page }) => {
+test('BIL-009 · Billing off: paid plans not on sale, no error', async ({ page }) => {
   const r = await raw('GET', '/billing/plans');
   expect(r.status).toBe(200);
+  expect(r.body.enabled).toBe(false);
   expect(r.body.available).toBe(false);
   expect(r.body.vat_included).toBe(true);
   expect(r.headers.get('cache-control')).toMatch(/max-age=300/);
+  expect(r.body.plans.map((p) => [p.id, p.prices.month.amounts.eur])).toEqual([['advanced', 299], ['premium', 799]]);
   await page.goto('/pricing');
   await expect(page.getByRole('heading', { level: 1, name: 'Plans and pricing' })).toBeVisible();
   await expect(page.getByText("Paid plans aren't on sale yet. Start free today.")).toBeVisible();
   await expect(card(page, r.body.free.id)).toBeVisible();
+  await expect(card(page, 'premium').getByText('Coming soon!')).toBeVisible();
 });
 
 test('BIL-001 · Plans page signed out: three cards, prices, trial, comparison table', async ({ page }) => {
@@ -281,15 +285,15 @@ test('BIL-014 · Closing the dialog does nothing', async ({ page }) => {
   await expect(page).toHaveURL(/\/pricing$/);
 });
 
-test('BIL-083 · Checkout while payments are unavailable: message in the dialog', async ({ page }) => {
+test('BIL-083/094 · Checkout refused by the API: message in the dialog', async ({ page }) => {
   const u = await persona();
-  await mockBilling(page, { checkout: false });   // the real API answers 503 BILLING_UNAVAILABLE
+  await mockBilling(page, { checkout: false });   // the real API answers 503 BILLING_DISABLED (beta)
   await openApp(page, u);
   await page.goto('/pricing');
   await card(page, 'advanced').getByRole('button', { name: 'Choose Advanced' }).click();
   const d = page.getByRole('dialog', { name: 'Upgrade to Advanced' });
   await d.getByRole('button', { name: 'Continue to payment' }).click();
-  await expect(d.getByRole('alert')).toContainText("Payments aren't available right now. Please try again later.");
+  await expect(d.getByRole('alert')).toContainText("Paid plans aren't on sale yet.");
   await expect(d.getByRole('button', { name: 'Continue to payment' })).toBeEnabled();
   await expect(page).toHaveURL(/\/pricing$/);
 });
@@ -308,6 +312,7 @@ test('BIL-018 · Upgrade prompt opens /pricing with the Advanced checkout', asyn
 
 test('BIL-019 · Profile menu: Free → Upgrade plan; Advanced → Manage subscription', async ({ page }) => {
   const free = await persona();
+  await mockBilling(page, { checkout: false });
   await openApp(page, free);
   await page.getByRole('banner').getByRole('button', { name: free.name }).click();
   await expect(page.getByText('Free plan', { exact: true })).toBeVisible();
@@ -415,6 +420,7 @@ test('BIL-082 · A plan given by hand is never touched by billing', async () => 
 
 test('BIL-030 · Settings › Subscription, Free account', async ({ page }) => {
   const u = await persona();
+  await mockBilling(page, { checkout: false });
   await openApp(page, u);
   const s = await subscriptionTab(page);
   await expect(s).toContainText('Free');
@@ -424,9 +430,10 @@ test('BIL-030 · Settings › Subscription, Free account', async ({ page }) => {
   await expect(page).toHaveURL(/\/pricing$/);
 });
 
-test('BIL-031/083 · Active subscription; Manage billing while payments are unavailable', async ({ page }) => {
+test('BIL-031/094 · Active subscription; Manage billing refused while billing is off', async ({ page }) => {
   const u = await persona();
   subscribe(u, { plan: 'advanced' });
+  await mockBilling(page, { checkout: false });   // the page thinks it's on sale; the API (BILLING_ENABLED off) refuses
   await openApp(page, u);
   const s = await subscriptionTab(page);
   await expect(s).toContainText('Advanced');
@@ -437,7 +444,7 @@ test('BIL-031/083 · Active subscription; Manage billing while payments are unav
   await expect(s.getByRole('link', { name: 'Compare plans' })).toHaveAttribute('href', '/pricing');
   await expect(s).toContainText("Manage billing opens Stripe's secure page");
   await s.getByRole('button', { name: 'Manage billing' }).click();
-  await expect(s.getByRole('alert')).toContainText("Payments aren't available right now. Please try again later.");
+  await expect(s.getByRole('alert')).toContainText("Paid plans aren't on sale yet.");
   await expect(s.getByRole('button', { name: 'Manage billing' })).toBeEnabled();
 });
 
@@ -485,6 +492,7 @@ test('BIL-035 · Ended', async ({ page }) => {
   const u = await persona();
   subscribe(u, { plan: 'advanced' });
   subscribe(u, { plan: 'advanced', status: 'canceled' });
+  await mockBilling(page, { checkout: false });
   await openApp(page, u);
   const s = await subscriptionTab(page);
   await expect(s).toContainText('Free');
@@ -612,19 +620,102 @@ test('BIL-085 · Webhook without a valid signature is refused', async () => {
   expect((await entitlements(u)).plan).toBe('free');
 });
 
-test('BIL-028 · Checkout API: sign-in required, input checked, payments unavailable', async () => {
+test('BIL-094 · Billing API refuses to sell during the beta (BILLING_DISABLED), sign-in still checked first', async () => {
   const u = await persona();
   expect((await raw('POST', '/billing/checkout-session', { body: { plan: 'advanced', interval: 'month' } })).status).toBe(401);
-  for (const body of [{ plan: 'gold', interval: 'month' }, { plan: 'advanced', interval: 'week' }, { plan: 'advanced', interval: 'month', currency: 'gbp' },
-    { plan: 'advanced', interval: 'month', role: 'admin' }, { plan: 'advanced', interval: 'month', coupon: 'x'.repeat(65) }]) {
-    const r = await raw('POST', '/billing/checkout-session', { token: u.token, body });
-    expect(r.status, JSON.stringify(body)).toBeGreaterThanOrEqual(400);
-    expect(r.status, JSON.stringify(body)).toBeLessThan(500);
-  }
-  const ok = await raw('POST', '/billing/checkout-session', { token: u.token, body: { plan: 'advanced', interval: 'month' } });
-  expect(ok.status).toBe(503);
-  expect(ok.body.code).toBe('BILLING_UNAVAILABLE');
-  const portal = await raw('POST', '/billing/portal-session', { token: u.token });
-  expect(portal.status).toBe(503);
   expect((await raw('POST', '/billing/portal-session')).status).toBe(401);
+  for (const body of [{ plan: 'advanced', interval: 'month' }, { plan: 'gold', interval: 'week' }, { plan: 'advanced', interval: 'month', role: 'admin' }]) {
+    const r = await raw('POST', '/billing/checkout-session', { token: u.token, body });
+    expect(r.status, JSON.stringify(body)).toBe(503);
+    expect(r.body.code).toBe('BILLING_DISABLED');
+    expect(r.body.message).toBe("Paid plans aren't on sale yet.");
+  }
+  const portal = await raw('POST', '/billing/portal-session', { token: u.token });
+  expect([portal.status, portal.body.code]).toEqual([503, 'BILLING_DISABLED']);
+  const plans = (await raw('GET', '/billing/plans')).body;
+  expect([plans.enabled, plans.available]).toEqual([false, false]);
 });
+
+// ---------------------------------------------------------------- J · beta: shown, not sold (no mocks)
+
+async function dashed(locator) {
+  return locator.evaluate((el) => { const cs = getComputedStyle(el); return [cs.borderLeftStyle, cs.borderLeftColor]; });
+}
+
+test('BIL-090 · Plans page in the beta: prices, dashed paid plans, "Coming soon!", no buttons', async ({ page }) => {
+  const u = await persona();   // no mocks: the real API, BILLING_ENABLED off, nothing synced to Stripe
+  await openApp(page, u);
+  await page.goto('/pricing?plan=advanced');
+  await expect(page.getByText("Paid plans aren't on sale yet. Start free today.")).toBeVisible();
+  await expect(card(page, 'free')).toContainText('Your plan');
+  await expect(card(page, 'free')).not.toContainText('Coming soon!');
+  const free = await dashed(card(page, 'free'));
+  for (const id of ['advanced', 'premium']) {
+    await expect(card(page, id)).toContainText(id === 'advanced' ? '€2.99' : '€7.99');
+    await expect(card(page, id).getByText('Coming soon!')).toBeVisible();
+    await expect(card(page, id).getByRole('button')).toHaveCount(0);
+    const [style, color] = await dashed(card(page, id));
+    expect(style).toBe('dashed');
+    expect(color).not.toBe(free[1]);
+    expect(await card(page, id).getByText('Coming soon!').evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el).textAlign])).toEqual([color, 'center']);
+  }
+  expect((await dashed(card(page, 'free')))[0]).not.toBe('dashed');
+  await page.getByRole('group', { name: 'Billing period' }).getByRole('button', { name: 'Yearly' }).click();
+  await expect(card(page, 'premium')).toContainText('€79.99');
+  const table = page.getByRole('table', { name: 'Compare plans' });
+  await expect(table.getByRole('columnheader')).toHaveText(['Feature', 'Free', 'AdvancedComing soon!', 'PremiumComing soon!']);
+  expect((await dashed(table.getByRole('columnheader', { name: /^Advanced/ })))[0]).toBe('dashed');
+  await expect(page.getByRole('dialog')).toHaveCount(0);           // ?plan= opens nothing
+  await expectNoRawKeys(page);
+});
+
+test('BIL-091 · Landing pricing in the beta: paid cards dashed with "Coming soon!"', async ({ page }) => {
+  await page.goto('/#pricing');
+  const sec = page.locator('#pricing');
+  for (const id of ['advanced', 'premium']) {
+    await expect(sec.getByTestId(`plan-${id}`).getByText('Coming soon!')).toBeVisible();
+    expect((await dashed(sec.getByTestId(`plan-${id}`)))[0]).toBe('dashed');
+  }
+  await expect(sec.getByTestId('plan-free').getByText('Coming soon!')).toHaveCount(0);
+  await expect(sec.getByTestId('plan-free')).toContainText('Goal and action ideas, community and chat');
+  await expect(sec.getByTestId('plan-free')).toContainText('3 AI drafts a day');
+  await expect(sec.getByTestId('plan-advanced')).toContainText('10 AI drafts a day');
+  await expect(sec.getByTestId('plan-premium')).toContainText('AI coach: up to 30 drafts a day');
+});
+
+test('BIL-092 · No upgrade button anywhere in the beta', async ({ page }) => {
+  const u = await persona({ data: true });
+  await api('POST', `/users/${u.id}/reports`, { token: u.token, body: {} });
+  await api('POST', `/users/${u.id}/reports`, { token: u.token, body: {} });
+  await openApp(page, u);
+  await page.getByRole('banner').getByRole('button', { name: u.name }).click();
+  await expect(page.getByText('Free plan', { exact: true })).toBeVisible();
+  await expect(page.getByText('Upgrade plan')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  const s = await subscriptionTab(page);
+  await expect(s.getByTestId('upgrade-pitch')).toHaveText('Advanced and Premium are coming soon: more values, an automatic weekly report, report comparisons and more AI drafts.');
+  await expect(s.getByRole('link', { name: 'Upgrade your plan' })).toHaveCount(0);
+  await expect(s.getByRole('button', { name: 'Manage billing' })).toHaveCount(0);
+  await expect(s.getByRole('link', { name: 'Compare plans' })).toHaveAttribute('href', '/pricing');
+  for (const path of ['/app/report', '/app/report/history']) {
+    await page.goto(path);
+    await expect(page.getByRole('main').getByRole('note').first()).toContainText(/available on Advanced\./);
+    await expect(page.getByRole('main').getByRole('link', { name: /^Upgrade to / })).toHaveCount(0);
+    await expect(page.getByRole('main').getByRole('link', { name: 'See what each plan includes' }).first()).toBeVisible();
+  }
+});
+
+for (const [language, soon, pitch] of [['es', '¡Próximamente!', 'llegarán pronto'], ['ru', 'Скоро!', 'скоро появятся']]) {
+  test(`BIL-093 · Beta texts in ${language}`, async ({ page }) => {
+    const u = await persona({ language });
+    await openApp(page, u);
+    await page.goto('/pricing');
+    await expect(page.getByTestId('pricing-advanced').getByText(soon)).toBeVisible();
+    await expect(page.getByRole('table').getByText(soon)).toHaveCount(2);
+    await expectNoRawKeys(page);
+    await page.goto('/settings/subscription');
+    const s = page.locator('section[aria-labelledby="subscription-title"]');
+    await expect(s.getByTestId('upgrade-pitch')).toContainText(pitch);
+    await expectNoRawKeys(page);
+  });
+}

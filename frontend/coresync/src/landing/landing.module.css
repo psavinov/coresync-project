@@ -200,8 +200,23 @@
   padding: 24px;
   background: var(--cs-surface);
   color: var(--cs-text);
+  border: 2px solid transparent;   /* same box as a "Coming soon" card (dashed), so the cards line up */
   border-radius: var(--cs-radius-lg);
   box-shadow: var(--cs-shadow-md);
+}
+
+/* Beta: paid plans not on sale yet (same look as /pricing, Pricing.module.css .soon). */
+.pricing .plan-soon {
+  border-style: dashed;
+  border-color: var(--cs-info);
+}
+
+.pricing .plan-soon-tag {
+  margin: auto 0 0;
+  padding-top: 12px;
+  color: var(--cs-info);
+  font-weight: 600;
+  text-align: center;
 }
 
 .pricing .plan-name {

@@ -26,7 +26,7 @@ def test_free_user_gets_the_default_plan(client, user, headers):
     data = res.get_json()
     assert (data["plan"], data["plan_name"], data["roles"]) == ("free", "Free", ["free"])
     assert data["features"]["values.max"] == 10
-    assert data["features"]["social.chat"] is False
+    assert data["features"]["social.chat"] is True and data["features"]["reports.compare"] is False
     assert data["features"]["actions.google_calendar"] is True
     assert client.get("/api/v1/me/entitlements", headers=headers).get_json() == data
 

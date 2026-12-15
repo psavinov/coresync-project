@@ -7,6 +7,7 @@ import Avatar from './common/Avatar';
 import { useWhatsNew, WHATS_NEW_PATH } from '../whatsnew';
 import { helpPath } from '../help/pages';
 import { useUpgrade } from '../billing/useUpgrade';
+import { useSalesOpen } from '../billing/useSalesOpen';
 import styles from './ProfileBar.module.css';
 
 // B-007: default (absolute) positioning, so the first open is placed like every later one — the old
@@ -26,6 +27,7 @@ function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings, onFeedba
   const inRouter = useInRouterContext();   // Header also renders outside the router (landing tests)
   const { unseen } = useWhatsNew();   // I-14.15: a dot until the new release notes are opened
   const upgrade = useUpgrade();
+  const salesOpen = useSalesOpen();   // beta: "Upgrade plan" only once paid plans are on sale
 
   return (
     <Dropdown className="mobile-personal-menu personal-menu" align="end">
@@ -38,11 +40,11 @@ function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings, onFeedba
         {upgrade && (
           <>
             <Dropdown.Header>{t('common:upgrade.plan_label', { plan: upgrade.planName })}</Dropdown.Header>
-            <Dropdown.Item {...(inRouter ? { as: Link, to: upgrade.to } : { href: upgrade.to })} data-testid="menu-plan"
+            {(!upgrade.free || salesOpen) && <Dropdown.Item {...(inRouter ? { as: Link, to: upgrade.to } : { href: upgrade.to })} data-testid="menu-plan"
               className={`${styles.profileBarAction} my-1`} onClick={() => handleMenuClick(() => {}, true)}>
               <span><Icon name={upgrade.free ? 'sparkles' : 'settings'} className="me-2" />
                 {t(upgrade.free ? 'common:upgrade.menu' : 'common:upgrade.manage')}</span>
-            </Dropdown.Item>
+            </Dropdown.Item>}
             <Dropdown.Divider />
           </>
         )}

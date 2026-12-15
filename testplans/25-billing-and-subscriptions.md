@@ -9,13 +9,15 @@ account is deleted. What each plan *allows* once it's active is in `18-plans-and
 
 | What | Where |
 |------|-------|
-| Most cases | The local stack **with billing on**: a Stripe sandbox key (`sk_test_…`) in the project's `.env`, then `docker compose up -d --build` (see `docs/billing.md`). Without the key, billing is off and every case marked **Needs: Stripe** can't be run. |
+| Most cases | The local stack **with billing on**: `BILLING_ENABLED=true` and a Stripe sandbox key (`sk_test_…`) in the project's `.env`, then `docker compose up -d --build` (see `docs/billing.md`). Without the key every case marked **Needs: Stripe** can't be run. |
+| Section J (beta) | Any stack with `BILLING_ENABLED` unset or `false` (the default, also on the E2E stack and in production during the beta). |
 | Stripe's side (payments, customers, invoices, test clocks) | Stripe dashboard, **sandbox** only. Never a live account. |
 | Emails | Mailpit: http://localhost:8025 |
 
-Cases marked **Needs: Stripe** go through Stripe's pages and only run on the stack with billing on. All other cases
-also run on a stack with billing off; the developer can put a subscription in place for them (the spec does it
-without Stripe).
+Sections A–I describe paid plans **on sale** (`BILLING_ENABLED=true`). Cases marked **Needs: Stripe** go through
+Stripe's pages and need the sandbox key too. The others also run without Stripe: the developer can put a subscription
+in place (the spec does it, and makes the plans page believe the plans are on sale). Section J is the beta: paid plans
+shown but not sold.
 
 **Use a new account per purchase** (`tester+bil<n>@example.com`): a Premium trial can only be used once per account,
 and an account with a running subscription can't start a second checkout. Cancel what you bought at the end (BIL-044)
@@ -90,12 +92,12 @@ Any future expiry date, any CVC, any name.
 - Expected: Advanced is highlighted with **Manage billing**; Premium shows **Switch to Premium** (also opens Stripe's
   billing page). There's no way to start a second checkout.
 
-### BIL-009 · Paid plans not on sale (billing off)
+### BIL-009 · Paid plans not on sale
 - User: nobody
-- Before you start: a stack **without** a Stripe key.
+- Before you start: `BILLING_ENABLED` off, or on without a Stripe key.
 - Steps: 1. Open `/pricing`.
-- Expected: "Paid plans aren't on sale yet. Start free today." Choose buttons, where shown, don't open a checkout.
-  No error page.
+- Expected: As BIL-090: "Paid plans aren't on sale yet. Start free today.", prices shown, "Coming soon!" instead of
+  any Choose button. No error page.
 
 ### BIL-010 · Returning from a cancelled checkout
 - User: a new account
@@ -463,7 +465,7 @@ The developer runs these on test clocks: `python -m scripts.stripe_lifecycle --e
 
 ### BIL-083 · Payments unavailable
 - User: a new account
-- Before you start: billing off (no Stripe key), or Stripe unreachable
+- Before you start: `BILLING_ENABLED=true` but no Stripe key, or Stripe unreachable
 - Steps: 1. Settings › Subscription. 2. If an account with a subscription is available, click Manage billing.
 - Expected: The page loads. Manage billing shows "Payments aren't available right now. Please try again later." and
   stays usable; no blank page.
@@ -491,3 +493,53 @@ The developer runs these on test clocks: `python -m scripts.stripe_lifecycle --e
 - Steps: 1. Ask for a withdrawal through Help & feedback. 2. Support cancels the subscription and refunds in the
    Stripe dashboard according to the subscription's `withdrawal_refund` (BIL-027).
 - Expected: Box unticked: full refund. Box ticked: refund minus the days used. The account goes back to Free.
+
+## J · Beta: paid plans shown, not sold (`BILLING_ENABLED` off)
+
+For the friends-and-family beta everyone is on Free. Plans and prices stay visible; nothing can be bought.
+
+### BIL-090 · Plans page during the beta
+- User: nobody, then a new account
+- Steps: 1. Open `/pricing`. 2. Switch to Yearly and to USD.
+- Expected: "Paid plans aren't on sale yet. Start free today." All three cards keep their prices (also yearly and in
+  USD). Advanced and Premium have a **dashed blue border** and a centred **"Coming soon!"** in the same blue instead of
+  a button; Free has neither (signed in it says "Your plan"). In "Compare plans" the Advanced and Premium columns are
+  framed with the same dashed border, with "Coming soon!" under their names. Dark theme: the blue stays readable.
+
+### BIL-091 · Landing page pricing during the beta
+- User: nobody
+- Steps: 1. Landing page › Pricing.
+- Expected: The Advanced and Premium cards have the dashed blue border and "Coming soon!" at the bottom; Free doesn't.
+
+### BIL-092 · No upgrade button anywhere
+- User: a new account with 2 saved reports, 10 values
+- Steps: 1. Profile menu. 2. Settings › Subscription. 3. Report (Compare reports prompt), Report › History, the
+   import dialog over the values limit. 4. Open `/pricing?plan=advanced`.
+- Expected: 1. "Free plan", no "Upgrade plan". 2. "Advanced and Premium are coming soon: more values, an automatic
+  weekly report, report comparisons and more AI drafts." and **Compare plans** (to `/pricing`); no "Upgrade your plan",
+  no "Manage billing". 3. Each prompt keeps its sentence ("…: available on Advanced.") with a "See what each plan
+  includes" link instead of an "Upgrade to …" button. 4. No checkout dialog opens.
+
+### BIL-093 · Beta in Spanish and Russian
+- User: a new account, language Español, then Русский
+- Steps: 1. `/pricing`, the landing Pricing section and Settings › Subscription.
+- Expected: "¡Próximamente!" / "Скоро!" and the translated "coming soon" text; no English left.
+
+### BIL-094 · Billing API refuses to sell
+- User: a new account
+- Steps: 1. With the account's token call `POST /billing/checkout-session` (any body) and `POST /billing/portal-session`.
+   2. Call `GET /billing/plans`.
+- Expected: 1. 503 with code `BILLING_DISABLED` ("Paid plans aren't on sale yet."), even for a malformed body; nothing
+  reaches Stripe. 2. 200 with `enabled: false`, `available: false` and the plans with their prices.
+
+### BIL-095 · What still works during the beta
+- User: an account with a subscription from before the beta (developer sets it up), Admin
+- Steps: 1. Settings › Subscription. 2. Developer: end the subscription in Stripe (or send its webhook). 3. Delete
+   an account that has a subscription.
+- Expected: 1. The subscription is shown (status, dates), without Manage billing. 2. The webhook is still accepted and
+  the plan ends (BIL-042). 3. Deletion still cancels the subscription at Stripe first (BIL-080 / BIL-081).
+
+### BIL-096 · Selling again
+- User: developer
+- Steps: 1. Set `BILLING_ENABLED=true` (with the Stripe key) and restart `api`. 2. Reload `/pricing`.
+- Expected: Choose / Try buttons are back, no "Coming soon!"; sections A–I apply.

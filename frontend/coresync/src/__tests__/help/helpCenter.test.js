@@ -26,8 +26,7 @@ describe('help content', () => {
     ['free', 'advanced', 'premium'].forEach((plan) => expect(article).toMatch(new RegExp(`^## ${cards[plan].name}:`, 'm')));
     expect(article).toMatch(/2[.,]99/);
     expect(article).toMatch(/7[.,]99/);
-    expect(article).toMatch(/\b3\b/);
-    expect(article).toMatch(/\b20\b/);
+    ['3', '10', '30'].forEach((n) => expect(article).toMatch(new RegExp(`\\b${n}\\b`)));   // AI drafts a day
   });
 
   it('has every page in every language, with a title and only links that resolve', () => {
