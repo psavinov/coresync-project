@@ -60,3 +60,13 @@ def test_bad_tokens_and_unknown_users(app, client):
     assert client.post(f"/email/unsubscribe?t={token(app, user_id='ghost')}").status_code == 400
     tampered = token(app)[:-2] + "xx"
     assert client.post(f"/email/unsubscribe?t={tampered}").status_code == 400
+
+
+def test_confirmation_page_csp_lets_its_own_form_post(app, client, subscribed):
+    """SF-044: the API-wide `form-action 'none'` blocked the button; the page sets its own, still strict, policy."""
+    resp = client.get(f"/email/unsubscribe?t={token(app)}")
+    directives = dict(d.strip().split(" ", 1) for d in resp.headers["Content-Security-Policy"].split(";"))
+    assert directives["form-action"] == "'self'" and directives["default-src"] == "'none'"
+    assert directives["frame-ancestors"] == "'none'" and directives["base-uri"] == "'none'"
+    assert "script-src" not in directives
+    assert len(resp.headers.getlist("Content-Security-Policy")) == 1
