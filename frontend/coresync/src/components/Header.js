@@ -50,6 +50,9 @@ function AppNavItems({ onNavigate }) {
   });
 }
 
+/** B-119: the full desktop nav shows from here up; the menu toggle and the sheet are below it. */
+export const DESKTOP_NAV_QUERY = '(min-width: 992px)';
+
 const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, onOpenSettings, loginRequested, onLoginRequestHandled, goToLanding }) {
   const { scrollToElement, scrollRef, setTargetRef } = useScroll();
   const { profile, initializing, login, signup } = useAuth();
@@ -69,6 +72,16 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   // phone menu used to leave it open over the app).
   const profileId = profile?._id ?? profile?.id ?? null;
   useEffect(() => { setMobileNavBar(false); }, [profileId, openCanvas]);
+  // B-119: the sheet and its close cross exist below the desktop breakpoint only (Header.module.css, max-width 991px).
+  // Widening the window past it while the sheet is open would leave the overlay up with no way to close it.
+  useEffect(() => {
+    if (!mobileNavBar || !window.matchMedia) return undefined;
+    const desktop = window.matchMedia(DESKTOP_NAV_QUERY);
+    const close = () => { if (desktop.matches) setMobileNavBar(false); };
+    close();
+    desktop.addEventListener?.('change', close);
+    return () => desktop.removeEventListener?.('change', close);
+  }, [mobileNavBar]);
   const [activeSection, setActiveSection] = useState(window.location.hash.replace(/^#/, '') || sectionToOpen || 'main');
   const [openLogin, setOpenLogin] = useState(false);
   const [openSignup, setOpenSignup] = useState(false);

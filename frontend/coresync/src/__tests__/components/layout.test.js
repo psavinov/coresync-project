@@ -178,6 +178,26 @@ describe('Header', () => {
     expect(order()).toEqual(expected);
   });
 
+  test('[B-119] widening the window to desktop while the menu sheet is open closes it', () => {
+    const original = window.matchMedia;
+    const listeners = new Set();
+    const query = { matches: false, addEventListener: (_, fn) => listeners.add(fn), removeEventListener: (_, fn) => listeners.delete(fn) };
+    window.matchMedia = vi.fn(() => query);
+    try {
+      const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+      userEvent.click(container.querySelector('.menu-toggle'));
+      expect(container.querySelector('#navbar')).toHaveClass('nav-open');
+      expect(window.matchMedia).toHaveBeenCalledWith('(min-width: 992px)');
+      query.matches = true;
+      act(() => listeners.forEach((fn) => fn()));
+      expect(container.querySelector('#navbar')).not.toHaveClass('nav-open');
+      expect(container.querySelector('.menu-toggle')).toHaveAttribute('aria-expanded', 'false');
+      expect(listeners.size).toBe(0);                 // stops listening once closed
+    } finally {
+      window.matchMedia = original;
+    }
+  });
+
   test('mobile toggle switches the nav mode', () => {
     const { container } = withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
     userEvent.click(container.querySelector('.menu-toggle'));
