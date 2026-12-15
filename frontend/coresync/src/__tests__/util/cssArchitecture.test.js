@@ -79,6 +79,17 @@ describe('CSS architecture (I-09.07)', () => {
     expect(read('src/components/Header.js')).toMatch(/<ProfileBar [^>]*inSheet=\{mobileNavBar\}/);
   });
 
+  test('[B-112] chat: sent bubbles are filled with the primary colour, received ones are the surface with a hairline', () => {
+    const css = read('src/components/community/Chat.module.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css).toMatch(/\.bubble-mine \{[^}]*background: var\(--cs-primary\);[^}]*color: var\(--cs-on-primary\);/);
+    expect(css).toMatch(/\.bubble-theirs \{[^}]*background: var\(--cs-surface\);[^}]*border-color: var\(--cs-border\);/);
+    // The time / "Seen" line on the fill: 88% on-primary keeps >= 4.5:1 in both themes (.text-muted would not).
+    expect(css).toMatch(/\.bubble-mine \.meta \{\s*color: color-mix\(in srgb, var\(--cs-on-primary\) 88%, var\(--cs-primary\)\);/);
+    const chat = read('src/components/community/Chat.js');
+    expect(chat).toMatch(/message\.mine \? styles\.bubbleMine : styles\.bubbleTheirs/);
+    expect(chat).not.toMatch(/primary-subtle|surface-2/);
+  });
+
   test('[B-003] adjacent buttons are 8 px apart, except where the container already spaces them', () => {
     const css = read('src/styles/utilities.css').replace(/\/\*[\s\S]*?\*\//g, '');
     expect(css).toMatch(/:where\(\.btn\) \+ :where\(\.btn\) \{\s*margin-inline-start: var\(--cs-space-2\);/);

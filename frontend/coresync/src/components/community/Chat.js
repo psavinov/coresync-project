@@ -17,6 +17,7 @@ import {
 } from '../../util/api/social.api';
 import ContactActions, { personName } from './ContactActions';
 import { ChatStartNote } from './SafetyTips';
+import styles from './Chat.module.css';
 
 export const CHAT_POLL_MS = 5000;
 /** With a live SSE stream (I-06.26) new messages arrive as `chat.message` pings; polling is only the safety net. */
@@ -328,14 +329,11 @@ function MessageItem({ message, name, t, dateFormat, newMarker }) {
         </li>
       )}
       <li className={`d-flex ${message.mine ? 'justify-content-end' : 'justify-content-start'}`} data-testid="chat-message">
-        <div className="rounded px-3 py-2" style={{
-          maxWidth: '80%',
-          background: message.mine ? 'var(--cs-primary-subtle)' : 'var(--cs-surface-2)',
-        }}>
+        <div className={`${styles.bubble} ${message.mine ? styles.bubbleMine : styles.bubbleTheirs}`}>
           <span className="visually-hidden">{message.mine ? t('community.chat.you_said') : t('community.chat.they_said', { name })}</span>
           {/* Plain text only (plans/06 §6.5): no auto-linking, no HTML. */}
-          <p className="mb-1" style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{message.body}</p>
-          <p className="small text-muted mb-0">
+          <p className={styles.body}>{message.body}</p>
+          <p className={styles.meta}>
             <time dateTime={message.created_at}>{Number.isNaN(when.getTime()) ? '' : dateFormat.format(when)}</time>
             {message.mine && `${DOT}${message.read ? t('community.chat.seen') : t('community.chat.sent')}`}
           </p>
