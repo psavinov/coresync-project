@@ -190,8 +190,8 @@ def test_imap_over_ssl_verifies_the_server_certificate(monkeypatch):
     seen = {}
 
     class FakeSSL:
-        def __init__(self, host, port, ssl_context=None):
-            seen.update(host=host, port=port, context=ssl_context)
+        def __init__(self, host, port, ssl_context=None, timeout=None):
+            seen.update(host=host, port=port, context=ssl_context, timeout=timeout)
 
         def login(self, user, password):
             seen["login"] = user
@@ -200,4 +200,5 @@ def test_imap_over_ssl_verifies_the_server_certificate(monkeypatch):
     bounce_job.connect({"bounce_imap_host": "imap.example.com", "bounce_imap_ssl": True, "bounce_imap_user": "b"})
     ctx = seen["context"]
     assert seen["port"] == 993 and seen["login"] == "b"
+    assert seen["timeout"] == bounce_job.IMAP_TIMEOUT_SECONDS          # BR-02: never waits forever
     assert ctx is not None and ctx.verify_mode == ssl.CERT_REQUIRED and ctx.check_hostname

@@ -55,6 +55,7 @@ ENV_VARS = {
     "default_timezone": "DEFAULT_TIMEZONE",
     "session_max_age_hours": "SESSION_MAX_AGE_HOURS",
     "mongo_timeout_ms": "MONGO_TIMEOUT_MS",
+    "mongo_socket_timeout_ms": "MONGO_SOCKET_TIMEOUT_MS",   # BR-02: per operation; default 60000
     "cookie_secure": "COOKIE_SECURE",
     "cookie_samesite": "COOKIE_SAMESITE",
     "cookie_domain": "COOKIE_DOMAIN",

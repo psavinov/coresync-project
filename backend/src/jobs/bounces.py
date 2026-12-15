@@ -14,6 +14,8 @@ import metrics
 
 from jobs import _db, job
 
+IMAP_TIMEOUT_SECONDS = 30
+
 log = logging.getLogger(__name__)
 
 
@@ -25,7 +27,9 @@ def connect(config, prefix="bounce_imap"):
     ssl = config.get(f"{prefix}_ssl")
     port = int(config.get(f"{prefix}_port") or (993 if ssl else 143))
     # SF-022: imaplib's default SSL context checks neither the certificate nor the host name; verify both.
-    imap = imaplib.IMAP4_SSL(host, port, ssl_context=ssl_lib.create_default_context()) if ssl else imaplib.IMAP4(host, port)
+    # BR-02: a mailbox server that stops answering must not hold the job until its time limit.
+    imap = (imaplib.IMAP4_SSL(host, port, ssl_context=ssl_lib.create_default_context(), timeout=IMAP_TIMEOUT_SECONDS)
+            if ssl else imaplib.IMAP4(host, port, timeout=IMAP_TIMEOUT_SECONDS))
     imap.login(config.get(f"{prefix}_user") or "", config.get(f"{prefix}_password") or "")
     return imap
 

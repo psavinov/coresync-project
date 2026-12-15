@@ -6,8 +6,7 @@ import logging
 
 from api_docs import api_doc
 from flask import Blueprint, current_app, request
-from google.auth.transport import requests as google_requests
-from google.oauth2 import id_token
+from google.oauth2 import id_token  # noqa: F401  (tests patch id_token.verify_oauth2_token through this module)
 
 from auth import mfa
 from auth.sessions import (create_session, has_refresh_cookie, require_same_origin_client, revoke_all_sessions,
@@ -24,6 +23,7 @@ from util.passwords import MAX_LENGTH, hash_password, needs_rehash, verify_passw
 from util.rate_limit import FailureThrottle, rate_limit
 from util.ui_hints import ui_hints_json
 from util.users import find_user_by_email, normalize_email
+from util.google_auth import verify_google_id_token
 
 log = logging.getLogger(__name__)
 
@@ -207,7 +207,7 @@ def google():
         return error(400, "Google credential is required.", code="GOOGLE_CREDENTIAL_REQUIRED")
 
     try:
-        google_user = id_token.verify_oauth2_token(credential, google_requests.Request(), current_app.config["google_client_id"])
+        google_user = verify_google_id_token(credential, current_app.config["google_client_id"])
     except ValueError:
         security_event("login_failed", level=logging.WARNING, method="google", reason="invalid_credential")
         return error(401, "Invalid Google credential.", code="INVALID_GOOGLE_CREDENTIAL")

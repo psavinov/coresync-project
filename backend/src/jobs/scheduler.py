@@ -95,7 +95,7 @@ def main():
     client = None
     if redis_url:
         import redis
-        client = redis.Redis.from_url(redis_url)
+        client = redis.Redis.from_url(redis_url, socket_timeout=5, socket_connect_timeout=5)   # BR-02
     build_scheduler(client).start()
 
 

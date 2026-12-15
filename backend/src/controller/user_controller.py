@@ -36,8 +36,8 @@ from util.bot_protection import FAILURE_MESSAGE, check_human
 from util.users import find_user_by_email, normalize_email
 from util.ui_hints import HINT_IDS, MAX_DISMISSED, ui_hints_json
 from flask import current_app
-from google.auth.transport import requests as google_requests
-from google.oauth2 import id_token
+from google.oauth2 import id_token  # noqa: F401  (tests patch id_token.verify_oauth2_token through this module)
+from util.google_auth import verify_google_id_token
 
 bp = Blueprint("user", __name__)
 
@@ -350,7 +350,7 @@ def verify_google_signup(credential):
     if not isinstance(credential, str) or not credential:
         return None, error(400, "Google credential is required.", code="GOOGLE_CREDENTIAL_REQUIRED")
     try:
-        google_user = id_token.verify_oauth2_token(credential, google_requests.Request(), current_app.config["google_client_id"])
+        google_user = verify_google_id_token(credential, current_app.config["google_client_id"])
     except ValueError:
         return None, error(401, "Invalid Google credential.", code="INVALID_GOOGLE_CREDENTIAL")
     if not google_user.get("email_verified") or not google_user.get("email"):

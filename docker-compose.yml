@@ -167,6 +167,7 @@ services:
       PROMETHEUS_MULTIPROC_DIR: /tmp/prometheus   # 2 gunicorn workers share their samples (gunicorn.conf.py)
     ports: ["${API_PORT:-8000}:8000"]
     volumes: ["./frontend/coresync/build:/srv/sourcemaps:ro", "stripe-webhook:/run/stripe:ro"]
+    stop_grace_period: 35s   # BR-02: gunicorn's 30 s graceful timeout lets in-flight requests finish on deploy
     depends_on:
       mongo: {condition: service_healthy}
       redis: {condition: service_healthy}
@@ -192,6 +193,7 @@ services:
     build: {context: ./backend, target: worker}
     environment: *api-env
     command: ["dramatiq", "jobs.registry", "--processes", "1", "--threads", "4"]
+    stop_grace_period: 60s   # BR-02: running jobs finish (or are re-queued) before a deploy kills the worker
     healthcheck: &queue-health        # the image probes HTTP /health/live, but workers serve no HTTP: check Redis instead
       test: ["CMD", "python", "-c", "import os,redis;redis.Redis.from_url(os.environ['REDIS_URL'],socket_timeout=2).ping()"]
       interval: 30s

@@ -38,8 +38,11 @@ def get_db(app=None):
         if app.config.get("metrics_enabled"):         # OB-05: driver events → command and pool metrics
             from db.observability import listeners
             extra["event_listeners"] = listeners()
+        # BR-02: a hung server or network can't hold a request or a job forever (connect 5 s, any read/write 60 s).
         client = MongoClient(app.config["mongo_uri"],
-                             serverSelectionTimeoutMS=int(app.config.get("mongo_timeout_ms", 5000)), **extra)
+                             serverSelectionTimeoutMS=int(app.config.get("mongo_timeout_ms", 5000)),
+                             connectTimeoutMS=5000,
+                             socketTimeoutMS=int(app.config.get("mongo_socket_timeout_ms") or 60000), **extra)
         db = app.extensions[EXTENSION_KEY] = client.get_database(app.config["database_name"])
         prepare_database(app, db)
     return db

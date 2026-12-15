@@ -23,6 +23,7 @@ from util.passwords import MAX_LENGTH, verify_password
 from util.rate_limit import FailureThrottle, rate_limit
 from util.time_util import utcnow
 from util.users import normalize_email
+from util.google_auth import verify_google_id_token
 
 bp = Blueprint("reauth", __name__)
 
@@ -30,10 +31,8 @@ REAUTH_THROTTLE = FailureThrottle("reauth", limit=5, per_seconds=15 * 60)
 
 
 def _google_matches(credential, email):
-    from google.auth.transport import requests as google_requests
-    from google.oauth2 import id_token
     try:
-        info = id_token.verify_oauth2_token(credential, google_requests.Request(), current_app.config["google_client_id"])
+        info = verify_google_id_token(credential, current_app.config["google_client_id"])
     except ValueError:
         return False
     return bool(info.get("email_verified")) and normalize_email(info.get("email")) == normalize_email(email)
