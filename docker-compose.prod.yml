@@ -334,7 +334,14 @@ services:
     pids_limit: 64
     cpus: 0.25
     restart: unless-stopped
-  cadvisor:                             # needs no-new-privileges but keeps its default capabilities (OI-004)
+  # SF-045: no Docker socket, no host root filesystem, no capabilities (base file); Docker answers only read-only GETs
+  # through the proxy. The proxy is the one service with the socket: read-only mount, internal network, cap_drop ALL.
+  docker-socket-proxy:
+    logging: *log-rotation
+    pids_limit: 64
+    cpus: 0.25
+    restart: unless-stopped
+  cadvisor:
     logging: *log-rotation
     pids_limit: 128
     cpus: 0.5

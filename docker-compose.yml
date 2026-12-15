@@ -396,19 +396,42 @@ services:
     security_opt: ["no-new-privileges:true"]
     mem_limit: 64m
 
-  # Container CPU / memory / restarts / OOM kills. Needs read access to the Docker data directory: the trade-off with
-  # the hardening of SF-029 is recorded in plans/…/Observability/Items/OI-004 (read-only mounts, no privileged mode).
+  # Container CPU / memory / restarts / OOM kills (OB-09). SF-045: cAdvisor never holds the Docker socket or the host's
+  # root filesystem (either is root on the host). It reads cgroups from /sys and container layers from
+  # /var/lib/docker (read-only), and asks Docker for container names through `docker-socket-proxy`, which answers only
+  # GET requests for containers, info and version (every POST, exec, image or volume call is 403) on an internal network
+  # that only cAdvisor joins. Network metrics per container are off (they need the host /proc; no dashboard used them).
+  docker-socket-proxy:
+    image: tecnativa/docker-socket-proxy:v0.5.0@sha256:1f5038b54f06c3e18422902cf00ba21803d1c97805aae032e5e6673d532d3459
+    profiles: [monitoring]
+    environment:
+      CONTAINERS: "1"
+      INFO: "1"
+      VERSION: "1"
+      PING: "1"
+      EVENTS: "0"
+      POST: "0"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [docker-api]
+    read_only: true
+    tmpfs: ["/run", "/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
   cadvisor:
     image: ghcr.io/google/cadvisor:v0.53.0@sha256:c3770bd6fc6c6a9cb2b47143e6b3cc3fdd9d20a8453dffbb7e09a145e7e0c4e4
     profiles: [monitoring]
-    command: ["--docker_only=true", "--store_container_labels=false", "--housekeeping_interval=15s",
-              "--enable_metrics=cpu,memory,network,disk,oom_event", "--disable_root_cgroup_stats=true"]
+    command: ["--docker=tcp://docker-socket-proxy:2375", "--docker_only=true", "--store_container_labels=false",
+              "--housekeeping_interval=15s", "--enable_metrics=cpu,memory,disk,oom_event",
+              "--disable_root_cgroup_stats=true"]
     volumes:
-      - /:/rootfs:ro
-      - /var/run:/var/run:ro
       - /sys:/sys:ro
       - /var/lib/docker/:/var/lib/docker:ro
+    networks: [default, docker-api]
+    depends_on: [docker-socket-proxy]
     read_only: true
+    cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     mem_limit: 256m
 
@@ -491,6 +514,10 @@ services:
     ports: ["${METABASE_PORT:-3003}:3000"]
     depends_on:
       metabase-mongo-user: {condition: service_completed_successfully}
+
+networks:
+  docker-api:                           # SF-045: cAdvisor ↔ docker-socket-proxy only, no route out
+    internal: true
 
 volumes:
   stripe-webhook:

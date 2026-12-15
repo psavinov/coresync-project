@@ -78,7 +78,7 @@ scrape_configs:
     static_configs: [{targets: ["cadvisor:8080"]}]
     metric_relabel_configs:
       - source_labels: [__name__]
-        regex: "container_(cpu_usage_seconds_total|cpu_cfs_throttled_periods_total|cpu_cfs_periods_total|memory_working_set_bytes|memory_usage_bytes|spec_memory_limit_bytes|memory_failcnt|oom_events_total|network_receive_bytes_total|network_transmit_bytes_total|fs_usage_bytes|fs_limit_bytes|last_seen|start_time_seconds|spec_cpu_quota|spec_cpu_period)"
+        regex: "container_(cpu_usage_seconds_total|cpu_cfs_throttled_periods_total|cpu_cfs_periods_total|memory_working_set_bytes|memory_usage_bytes|spec_memory_limit_bytes|memory_failcnt|oom_events_total|fs_usage_bytes|fs_limit_bytes|last_seen|start_time_seconds|spec_cpu_quota|spec_cpu_period)"
         action: keep
       - {source_labels: [name], regex: "", action: drop}      # the cgroup roots: only named (compose) containers
   - job_name: alertmanager     # OB-02: notifications sent/failed, so a broken mail relay is visible
