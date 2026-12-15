@@ -25,7 +25,9 @@
         "title": "See where your effort goes",
         "text": "Your report shows whether your time matches your values, and what to change next."
       }
-    }
+    },
+    "help_text": "Want the details? Our Help center explains values, targets, check-ins and how your score is calculated.",
+    "help_link": "Explore the Help center"
   },
   "pricing": {
     "title": "Pricing",

@@ -25,7 +25,9 @@
         "title": "Mira a dónde va tu esfuerzo",
         "text": "Tu informe muestra si tu tiempo coincide con tus valores y qué cambiar a continuación."
       }
-    }
+    },
+    "help_text": "¿Quieres los detalles? Nuestro centro de ayuda explica los valores, los objetivos, los registros y cómo se calcula tu puntuación.",
+    "help_link": "Explorar el centro de ayuda"
   },
   "pricing": {
     "title": "Precios",

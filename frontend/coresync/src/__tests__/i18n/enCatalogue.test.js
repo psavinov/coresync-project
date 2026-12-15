@@ -138,8 +138,10 @@ describe('§1.2 wording fixes have keys with the proposed text (I-01.02)', () =>
 
   test('row #33 (reworked by B-046): About is a short pitch and four short steps (values → goals → actions → report)', () => {
     const about = CATALOGUE.landing.about;
-    expect(Object.keys(about)).toEqual(['title', 'lead', 'steps']);
+    expect(Object.keys(about)).toEqual(['title', 'lead', 'steps', 'help_text', 'help_link']);   // B-121: Help center invite
     expect(about.lead.length).toBeLessThan(200);
+    expect(about.help_text.length).toBeLessThan(140);
+    expect(about.help_link.length).toBeLessThan(40);
     expect(Object.keys(about.steps)).toEqual(['values', 'goals', 'actions', 'report']);
     Object.values(about.steps).forEach((step) => {
       expect(step.title.length).toBeLessThan(40);

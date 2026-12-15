@@ -34,6 +34,15 @@ describe('static sections', () => {
     expect(screen.getByRole('heading', { name: 'Live by what matters most' })).toBeInTheDocument();
   });
 
+  test('[B-121] About invites to the Help center, in the router and standalone', () => {
+    const { unmount } = render(<MemoryRouter><About /></MemoryRouter>);
+    expect(screen.getByText(/Want the details\? Our Help center explains/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Explore the Help center' })).toHaveAttribute('href', '/help');
+    unmount();
+    render(<About />);
+    expect(screen.getByRole('link', { name: 'Explore the Help center' })).toHaveAttribute('href', '/help');
+  });
+
   test('Contact renders contact info and map', () => {
     setCookieConsent({ media: true });   // SF-038: the Google Maps frame needs consent to external media
     render(<Contact />);

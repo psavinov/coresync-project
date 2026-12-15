@@ -339,3 +339,16 @@
   border-top: 1px solid var(--cs-border);
   color: var(--cs-text-muted);
 }
+
+/* B-121: the invitation to the Help center closes the section; the link is a clear, tappable call to action. */
+.about .about-container p.about-help {   /* beats `.about .about-container p { margin: 0 }` */
+  margin-top: var(--cs-space-4);
+}
+
+.about .about-help-link {
+  display: flex;            /* its own line under the sentence, so the 44 px target doesn't stretch the text's lines */
+  width: fit-content;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}

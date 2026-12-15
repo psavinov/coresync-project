@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next';
+import { Link, useInRouterContext } from 'react-router-dom';
+import { helpPath } from '../help/pages';
 import Reveal from './common/Reveal';
 import Icon from './common/Icon';
 import Illustration from '../illustrations/Illustration';
@@ -13,6 +15,7 @@ export const ABOUT_STEPS = [
 
 function About () {
   const { t } = useTranslation('landing');
+  const inRouter = useInRouterContext();
   return (
     <section id="about" className={styles.about} aria-labelledby="about-title">
       <Reveal className="container" effect="fade-up">
@@ -36,6 +39,13 @@ function About () {
             </ol>
             <p className={styles.aboutAfter}>
               <Icon name="report" className="me-2" /><strong>{t('about.steps.report.title')}.</strong> {t('about.steps.report.text')}
+            </p>
+            {/* B-121: the details (values, targets, check-ins, the score) live in the Help center: invite there */}
+            <p className={styles.aboutHelp}>
+              {t('about.help_text')}{' '}
+              {inRouter
+                ? <Link to={helpPath()} className={styles.aboutHelpLink}>{t('about.help_link')}<Icon name="chevron-right" className="ms-1" /></Link>
+                : <a href={helpPath()} className={styles.aboutHelpLink}>{t('about.help_link')}<Icon name="chevron-right" className="ms-1" /></a>}
             </p>
           </div>
 
