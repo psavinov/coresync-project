@@ -28,6 +28,10 @@ Vincular los eventos de uso a tu cuenta es una elección distinta para usuarios 
 
 Cuando abres el inicio de sesión o el registro y eliges entrar con Google, se carga el script de inicio de sesión de Google desde accounts.google.com, y Google puede usar sus propias cookies para reconocer tu cuenta de Google. Esto solo ocurre en esas pantallas, porque tú has pedido entrar con Google.
 
+## Páginas de pago
+
+Si compras un plan de pago, el pago y la gestión de la facturación se abren en páginas propias de Stripe (checkout.stripe.com, billing.stripe.com). Stripe instala allí las cookies que necesita para los pagos y la prevención del fraude; consulta la [política de cookies de Stripe](https://stripe.com/es/cookies-policy/legal). Nuestras páginas no cargan ningún script de Stripe.
+
 ## Sin cookies de publicidad ni de seguimiento
 
 No usamos cookies de publicidad, de redes sociales ni de seguimiento entre sitios, ni analítica de terceros.

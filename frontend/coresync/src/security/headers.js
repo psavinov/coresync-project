@@ -13,7 +13,8 @@
  *  - Google Maps embed on the landing contact block (B-016, kept by owner decision until I-13.04 consent)
  *  - Avatars (I-05.12): pictures load from the API (signed /api/v1/avatars/ URLs); with S3 storage the API redirects to
  *    the bucket's public endpoint (`storageUrl`, REACT_APP_STORAGE_SERVER), which uploads are also PUT to
- * Stripe (plan 10) and Sentry are not used yet; add them here when they are.
+ * Stripe (plan 10) is reached only by redirect to its hosted Checkout and Portal pages (no Stripe script, SF-041), and
+ * Sentry is not used yet; add them here if that changes.
  *
  * Violations are reported to the API (I-13.03, POST /api/v1/csp-reports; staff read them at /api/v1/admin/csp-reports):
  * `report-to csp` + the Reporting-Endpoints header for current browsers, `report-uri` for Firefox / older Safari.

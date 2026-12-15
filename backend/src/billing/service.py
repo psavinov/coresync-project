@@ -590,7 +590,8 @@ def reconcile(db, config=None, now=None):
 
 def cancel_for_deletion(db, user_id, config=None):
     """E-10.16: cancel the user's running subscriptions at Stripe now (no proration refund; invoices stay in Stripe
-    as tax records). Raises StripeError if Stripe can't be reached, so the deletion stops instead of leaving a charge.
+    as tax records), then delete or minimise the Stripe customer (SF-041, `forget_customer`). Raises StripeError if
+    Stripe can't be reached, so the deletion stops instead of leaving a charge or the customer behind.
     Returns the ids cancelled."""
     customer = db[CUSTOMERS].find_one({"_id": user_id})
     if not customer:
@@ -608,4 +609,28 @@ def cancel_for_deletion(db, user_id, config=None):
         stripe_api.call("DELETE", f"/v1/subscriptions/{sub['id']}", {"invoice_now": False, "prorate": False},
                         config=config)
         cancelled.append(sub["id"])
+    forget_customer(customer["stripe_customer_id"], config=config)
     return cancelled
+
+
+# SF-041: what's left of an erased user's Stripe customer that has invoices (they are the tax record and keep their own
+# copy of the buyer's name, address and tax ids): nothing that identifies the person or links back to our user id.
+MINIMISED_CUSTOMER = {"email": "", "name": "", "phone": "", "description": "", "address": "", "shipping": "",
+                      "preferred_locales": "", "metadata": {"user_id": ""}}
+
+
+def forget_customer(customer_id, config=None):
+    """SF-041 (GDPR Art. 17): delete the Stripe customer when no invoice was ever finalised (someone who opened
+    Checkout and never paid); otherwise keep it for the invoices (tax law: docs/privacy/retention.md) with its own
+    contact details and our user id removed. Returns "deleted" | "minimised"."""
+    finalised = any(invoice.get("status") != "draft" for invoice in
+                    stripe_api.list_all("/v1/invoices", {"customer": customer_id}, config=config))
+    if not finalised:
+        try:
+            stripe_api.call("DELETE", f"/v1/customers/{customer_id}", config=config)
+        except stripe_api.StripeError as exc:
+            if exc.status != 404:          # already gone (deleted in the dashboard): nothing to do
+                raise
+        return "deleted"
+    stripe_api.call("POST", f"/v1/customers/{customer_id}", MINIMISED_CUSTOMER, config=config)
+    return "minimised"

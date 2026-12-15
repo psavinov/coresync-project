@@ -10,7 +10,7 @@
  */
 export const LEGAL_LANGS = ['en', 'ru', 'es'];
 export const LEGAL_DOCS = ['privacy', 'terms', 'cookies'];
-export const LEGAL_VERSIONS = { privacy: '2026-12', terms: '2026-12', cookies: '2026-12' };
+export const LEGAL_VERSIONS = { privacy: '2026-12-15', terms: '2026-12', cookies: '2026-12' };
 
 const loaders = import.meta.glob('./content/*/*.md', { import: 'default' });
 

@@ -19,7 +19,7 @@ class FakeStripe:
     """Records calls and answers from `objects` (path → object) or the handler for a path prefix."""
 
     def __init__(self):
-        self.calls, self.objects, self.subscriptions = [], {}, []
+        self.calls, self.objects, self.subscriptions, self.invoices = [], {}, [], []
         self.fail, self.deleted_customers, self.next_customer = None, set(), "cus_1"
 
     def __call__(self, method, path, params=None, *, idempotency_key=None, config=None, session=None):
@@ -43,6 +43,13 @@ class FakeStripe:
             return {"data": list(self.subscriptions), "has_more": False}
         if method == "DELETE" and path.startswith("/v1/subscriptions/"):
             return {"id": path.rsplit("/", 1)[1], "status": "canceled"}
+        if method == "GET" and path == "/v1/invoices":
+            return {"data": [i for i in self.invoices if i["customer"] == params.get("customer")], "has_more": False}
+        if method == "DELETE" and path.startswith("/v1/customers/"):
+            self.deleted_customers.add(path.rsplit("/", 1)[1])
+            return {"id": path.rsplit("/", 1)[1], "deleted": True}
+        if method == "POST" and path.startswith("/v1/customers/"):
+            return {"id": path.rsplit("/", 1)[1]}
         if path in self.objects:
             return self.objects[path]
         raise stripe_api.StripeError(f"no fake for {method} {path}", status=404)
@@ -645,3 +652,35 @@ def test_trial_claims_expire(db):
     importlib.import_module("migrations.versions.0063_trial_claims").up(db)
     info = db[service.TRIAL_CLAIMS].index_information()["ttl_trial_claims"]
     assert info["expireAfterSeconds"] == 0
+
+
+# ---------------------------------------------------------------- SF-041: the Stripe customer at erasure
+
+def test_erasure_deletes_a_stripe_customer_that_never_paid(client, stripe, db, headers):
+    customer(db)
+    stripe.invoices = [{"id": "in_draft", "customer": "cus_1", "status": "draft"}]
+    assert client.delete("/users/u1", headers=headers, json={"password": "secret123"}).status_code == 200
+    assert ("DELETE", "/v1/customers/cus_1", {}) in stripe.calls
+    assert not stripe.posted("/v1/customers/cus_1")
+
+
+def test_erasure_keeps_a_paying_customer_for_the_invoices_but_strips_who_it_was(client, stripe, db, headers):
+    customer(db)
+    stripe.subscriptions = [subscription()]
+    stripe.invoices = [{"id": "in_1", "customer": "cus_1", "status": "paid"}]
+    assert client.delete("/users/u1", headers=headers, json={"password": "secret123"}).status_code == 200
+    assert "cus_1" not in stripe.deleted_customers
+    update = stripe.posted("/v1/customers/cus_1")[0]
+    assert update["metadata"] == {"user_id": ""} and update["email"] == "" and update["name"] == ""
+    assert update["address"] == "" and update["phone"] == ""
+    encoded = dict(stripe_api.encode(update))          # Stripe clears a field sent empty
+    assert encoded["metadata[user_id]"] == "" and encoded["email"] == ""
+
+
+def test_retention_erasure_also_forgets_the_customer(stripe, db, user):
+    from util.account_deletion import erase_user_data
+    customer(db)
+    db.users.delete_one({"_id": "u1"})
+    with APP.app_context():
+        erase_user_data(db, "u1", "k")
+    assert "cus_1" in stripe.deleted_customers

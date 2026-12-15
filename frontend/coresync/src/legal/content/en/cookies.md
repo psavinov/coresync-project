@@ -28,6 +28,10 @@ Linking usage events to your account is a separate choice for signed-in users in
 
 When you open sign-in or sign-up and choose to sign in with Google, Google's sign-in script loads from accounts.google.com, and Google may use its own cookies to recognise your Google account. This happens only on those screens, because you asked to sign in with Google.
 
+## Payment pages
+
+If you buy a paid plan, checkout and billing management open on Stripe's own pages (checkout.stripe.com, billing.stripe.com). Stripe sets the cookies it needs there for payments and fraud prevention; see [Stripe's cookie policy](https://stripe.com/cookies-policy/legal). Our own pages don't load any Stripe script.
+
 ## No advertising or tracking cookies
 
 We don't use advertising, social media or cross-site tracking cookies, and we don't use third-party analytics.
