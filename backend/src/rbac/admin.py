@@ -16,7 +16,8 @@ In this order, so a refusal reveals as little as possible:
    "enrol" (turn it on) or "login" (log in again with the code);
 4. a login within the last 15 minutes (401 `REAUTH_REQUIRED`, I-07.08);
 5. a stricter rate limit, per staff user across every admin endpoint (`ADMIN_RATE_LIMIT` per minute, 429);
-6. an `admin.call` entry in `audit_log` for **every** call, reads included (`target_id` = "METHOD /path").
+6. an `admin.call` entry in `audit_log` for **every** call, reads included (`target_id` = "METHOD /path"; query
+   parameters with personal data, such as `email`, are recorded as "[redacted]", SF-043).
    Handlers that change something add their own entry (`role.create`, `role.update`, …) with before/after.
 """
 import ipaddress
@@ -35,7 +36,10 @@ from util import rate_limit
 from util.http import error
 from util.logging_setup import security_event
 
-ADMIN_RATE_LIMIT = 60          # calls per minute per staff user, all admin endpoints together
+ADMIN_RATE_LIMIT = 60
+# SF-043: query parameters that carry personal data and never go into the `admin.call` entry (the handler records
+# what it needs by user id). Only whether one was sent is kept.
+PERSONAL_ARGS = ("email",)          # calls per minute per staff user, all admin endpoints together
 FORBIDDEN = "Current user is not allowed to access the requested resource."
 MFA_MESSAGES = {
     "enrol": "Staff accounts need two-step verification: turn it on in your security settings.",
@@ -58,6 +62,11 @@ def ip_allowed(ip, networks):
     except ValueError:
         return False
     return any(address in network for network in networks)
+
+
+def audit_args(args):
+    """The query string for the audit entry, personal parameters replaced by "[redacted]" (SF-043)."""
+    return {k: ("[redacted]" if k in PERSONAL_ARGS else v) for k, v in args.to_dict().items()}
 
 
 def actor(user):
@@ -101,7 +110,7 @@ def admin_required(feature="admin.access", minutes=DEFAULT_MINUTES):
             g.auth_claims = claims
             from db.connection import get_db
             record(get_db(), "admin.call", "endpoint", f"{request.method} {request.path}",
-                   after={"args": request.args.to_dict()} if request.args else None)
+                   after={"args": audit_args(request.args)} if request.args else None)
             return f(*args, **kwargs)
         return decorated
     return wrap

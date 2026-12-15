@@ -1,7 +1,9 @@
 """Insert-only audit log (I-07.11, plans/07 §7.4/§7.6): who changed roles, assignments and settings.
 
-Only `record()` writes, and it only inserts: nothing in the code updates or deletes `audit_log` entries. Entries hold
-ids, never emails or other personal data; the client IP is stored as a keyed hash.
+Only `record()` writes, and it only inserts: nothing in the code updates or deletes `audit_log` entries (except the
+TTL and the one-off SF-043 migration that redacted emails). Entries hold ids, never emails or other personal data
+(`rbac.admin.PERSONAL_ARGS` are redacted from recorded query strings); the client IP is stored as a keyed hash. Free text
+staff type themselves (`reason`, `note`) is kept as written.
 """
 import hashlib
 import hmac

@@ -144,7 +144,13 @@ def test_only_the_assignments_module_writes_role_assignments():
         admin_api.rfind("@bp.route", 0, admin_api.index("def grant_user_role")) and grant_route
 
 
+# The one deliberate exception: SF-043 redacts email addresses that older entries stored (privacy over immutability).
+AUDIT_WRITE_EXCEPTIONS = {"0061_redact_audit_emails.py"}
+
+
 def test_audit_log_is_never_updated_or_deleted():
     for path in SRC.rglob("*.py"):
+        if path.name in AUDIT_WRITE_EXCEPTIONS:
+            continue
         assert not re.search(r"audit_log\"?\]?\.(update|replace|delete|find_one_and|drop)", path.read_text()), path
     assert assignments.audit.COLLECTION == "audit_log"

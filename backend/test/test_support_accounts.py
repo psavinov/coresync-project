@@ -63,3 +63,29 @@ def test_reset_two_step_ends_sessions_and_is_audited(client, db, admin):
     assert _audit(db, "account.mfa_reset")[0]["after"]["sessions"] == 1
     assert client.delete(f"{url}?reason=again", headers=admin).status_code == 409
     assert client.delete(f"{API}/users/admin/mfa?reason=mine", headers=admin).status_code == 409
+
+
+def test_lookup_never_stores_the_email_in_the_audit_log(client, db, admin):
+    """SF-043: the generic `admin.call` entry keeps the query string, minus personal parameters."""
+    insert_user(db, user_id="t1", email="tester@example.com")
+    client.get(f"{API}/accounts?email=tester@example.com&reason=ticket T-12", headers=admin)
+    client.get(f"{API}/accounts?email=nobody@example.com&reason=ticket T-13", headers=admin)
+    assert "example.com" not in str(list(db.audit_log.find({}, {"_id": 0})))
+    calls = [e for e in _audit(db, "admin.call") if e["target_id"].endswith("/accounts")]
+    assert len(calls) == 2 and all(e["after"]["args"]["email"] == "[redacted]" for e in calls)
+    assert calls[0]["after"]["args"]["reason"] == "ticket T-12"
+
+
+def test_migration_redacts_emails_already_in_the_audit_log(db):
+    import importlib
+    migration = importlib.import_module("migrations.versions.0061_redact_audit_emails")
+    db.audit_log.insert_many([
+        {"_id": 1, "action": "admin.call", "after": {"args": {"email": "a@example.com", "reason": "T-1"}}},
+        {"_id": 2, "action": "admin.call", "after": None},
+        {"_id": 3, "action": "role.update", "after": {"args": {"email": "kept-elsewhere"}}},
+    ])
+    migration.up(db)
+    migration.up(db)
+    assert db.audit_log.find_one({"_id": 1})["after"]["args"] == {"email": "[redacted]", "reason": "T-1"}
+    assert db.audit_log.find_one({"_id": 2})["after"] is None
+    assert db.audit_log.find_one({"_id": 3})["after"]["args"]["email"] == "kept-elsewhere"
