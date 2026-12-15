@@ -147,5 +147,10 @@
   "BILLING_DISABLED": "Los planes de pago aún no están a la venta.",
   "NO_BILLING_ACCOUNT": "Aún no hay una cuenta de facturación: elige primero un plan.",
   "PLAN_NOT_AVAILABLE": "Ese plan no está disponible ahora mismo.",
-  "INVALID_SIGNATURE": "Firma no válida."
+  "INVALID_SIGNATURE": "Firma no válida.",
+  "IDEMPOTENCY_IN_PROGRESS": "Todavía se está guardando. Espera un momento y vuelve a intentarlo.",
+  "IDEMPOTENCY_KEY_REUSED": "Esta solicitud ya se envió con otros datos. Recarga e inténtalo de nuevo.",
+  "IDEMPOTENCY_KEY_INVALID": "Algo salió mal. Inténtalo de nuevo.",
+  "INVALID_CURSOR": "Esta lista ha cambiado. Recarga para verla desde el principio.",
+  "PLACES_NOT_IMPORTED": "La búsqueda de ciudades no está disponible ahora. Inténtalo más tarde."
 }
