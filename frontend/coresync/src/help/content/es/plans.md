@@ -39,4 +39,4 @@ En cualquier plan puedes añadir tus acciones a Google Calendar o suscribirte a 
 - Al pasar a un plan menor, los valores que superan el nuevo límite se quedan y puedes seguir editándolos; solo no podrás añadir nuevos hasta estar por debajo del límite.
 - Los informes que superan el historial del plan menor se ocultan y se borran a los 30 días. Si vuelves en esos 30 días, reaparecen.
 
-Precios en dólares estadounidenses. Los planes de pago llegarán pronto: durante la beta todo el mundo usa el plan Gratis. Si quieres acceso anticipado, escríbenos a info@coresync.me.
+Precios en dólares estadounidenses. Los planes de pago llegarán pronto: durante la beta todo el mundo usa el plan Gratis. Si quieres acceso anticipado, escríbenos a [info@coresync.me](mailto:info@coresync.me).

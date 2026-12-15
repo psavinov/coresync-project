@@ -39,4 +39,4 @@ On every plan you can add your actions to Google Calendar or subscribe to your p
 - When you move to a smaller plan, values over the new limit stay and you can still edit them; you just can't add new ones until you're under the limit.
 - Reports beyond the smaller plan's history are hidden, then deleted after 30 days. Move back within those 30 days and they return.
 
-Prices are in US dollars. Paid plans are coming soon: during the beta everyone is on Free. If you'd like early access, write to us at info@coresync.me.
+Prices are in US dollars. Paid plans are coming soon: during the beta everyone is on Free. If you'd like early access, write to us at [info@coresync.me](mailto:info@coresync.me).

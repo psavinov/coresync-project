@@ -21,4 +21,4 @@ hurting yourself, or someone is hurting you, please talk to someone now:
 - **UK & Ireland:** Samaritans 116 123 · **US & Canada:** call or text 988
 - **Emergency:** 112 in Europe, 911 in the US and Canada
 
-Can’t find an answer? Write to us at info@coresync.me.
+Can’t find an answer? Write to us at [info@coresync.me](mailto:info@coresync.me).

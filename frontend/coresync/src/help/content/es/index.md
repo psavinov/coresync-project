@@ -21,4 +21,4 @@ piensas en hacerte daño, o alguien te está haciendo daño, habla con alguien a
 - **Reino Unido e Irlanda:** Samaritans 116 123 · **EE. UU. y Canadá:** llama o escribe al 988
 - **Emergencias:** 112 en Europa, 911 en EE. UU. y Canadá
 
-¿No encuentras la respuesta? Escríbenos a info@coresync.me.
+¿No encuentras la respuesta? Escríbenos a [info@coresync.me](mailto:info@coresync.me).

@@ -1,7 +1,7 @@
 // Build-time Markdown → HTML for the help center (I-14.14). A deliberately small subset, enough for short help
 // pages written in this repo: `#`–`###` headings, paragraphs, `-` / `1.` lists, **bold**, *italic*, `code` and
 // [links](url). Everything is HTML-escaped first, so the output contains only the tags generated here; link
-// targets must be relative (`/help/…`, `#…`) or https.
+// targets must be relative (`/help/…`, `#…`), https, or `mailto:` a plain address.
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escape = (text) => text.replace(/[&<>"']/g, (c) => ESCAPES[c]);
@@ -17,7 +17,8 @@ function inline(text) {
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (match, label, href) => {
-      if (!/^(\/|#|https:\/\/)/.test(href)) throw new Error(`help markdown: link target not allowed: ${href}`);
+      // B-120: mailto: too, for a plain address only (no ?subject= or other parameters)
+      if (!/^(\/|#|https:\/\/|mailto:[\w.+-]+@[\w-]+(\.[\w-]+)+$)/.test(href)) throw new Error(`help markdown: link target not allowed: ${href}`);
       return `<a href="${href}">${label}</a>`;
     });
 }

@@ -64,6 +64,22 @@ describe('markdown subset', () => {
     expect(page.links).toEqual(['goals']);
     expect(() => renderMarkdown('[x](javascript:alert(1))')).toThrow();
   });
+
+  it('[B-120] links an email address with mailto:, a plain address only', () => {
+    expect(renderMarkdown('Write to [info@coresync.me](mailto:info@coresync.me).').html)
+      .toContain('<a href="mailto:info@coresync.me">info@coresync.me</a>.');
+    expect(() => renderMarkdown('[x](mailto:a@b.co?bcc=c@d.co)')).toThrow();
+    expect(() => renderMarkdown('[x](mailto:javascript:alert(1))')).toThrow();
+  });
+
+  it('[B-120] no help page has an email address that isn\'t a link', () => {
+    const dir = resolve(__dirname, '../../help/content');
+    const bare = readdirSync(dir).flatMap((lang) => readdirSync(resolve(dir, lang)).flatMap((file) => {
+      const html = renderMarkdown(readFileSync(resolve(dir, lang, file), 'utf8')).html.replace(/<a [^>]*>[^<]*<\/a>/g, '');
+      return /[\w.+-]+@[\w-]+\.[\w.]+/.test(html) ? [`${lang}/${file}`] : [];
+    }));
+    expect(bare).toEqual([]);
+  });
 });
 
 describe('/help route', () => {
