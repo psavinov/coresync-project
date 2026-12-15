@@ -116,6 +116,7 @@
     "empty": "Estás al día.",
     "mark_all": "Marcar todo como leído",
     "clear_read": "Borrar leídas",
+    "clear_all": "Borrar todas",
     "dismiss": "Descartar: {{text}}",
     "dismissed": "Notificación descartada.",
     "cleared_one": "{{count}} notificación borrada.",

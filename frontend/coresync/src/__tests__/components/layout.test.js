@@ -3,6 +3,7 @@ import { setCookieConsent } from '../../privacy/cookieConsent';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import Header from '../../components/Header';
+import { INBOX_POPPER_CONFIG } from '../../components/InboxPopover';
 import Main from '../../components/Main';
 import About from '../../components/About';
 import Contact from '../../components/Contact';
@@ -281,6 +282,53 @@ describe('Header', () => {
       expect(screen.getByRole('status')).toHaveTextContent('Notification dismissed.');
       expect(screen.getByRole('button', { name: 'Notifications' })).toBeInTheDocument();
       expect(await axeViolations(screen.getByRole('dialog', { name: 'Notifications' }))).toEqual([]);
+    });
+
+    test('[B-110] Clear all removes every notification in one go, zeroes the badge and can be undone', async () => {
+      inboxApi.clearAllAPICall.mockImplementation((u, t, ok) => ok({ cleared: 2, batch: '01BATCH', unread: 0 }));
+      withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+      userEvent.click(screen.getByRole('button', { name: 'Notifications (1)' }));
+      userEvent.click(await screen.findByRole('button', { name: 'Clear all' }));
+      expect(inboxApi.clearAllAPICall).toHaveBeenCalledWith('u1', 'jwt-token', expect.any(Function), expect.any(Function));
+      expect(within(screen.getByRole('dialog', { name: 'Notifications' })).queryByRole('listitem')).toBeNull();
+      expect(screen.getByRole('status')).toHaveTextContent('2 notifications cleared.');
+      expect(screen.getByRole('button', { name: 'Undo' })).toHaveFocus();
+      expect(screen.getByRole('button', { name: 'Notifications' })).toBeInTheDocument();
+    });
+
+    test('[B-110] with everything read only "Clear all" is offered (Clear read would do the same)', async () => {
+      inboxApi.getInboxAPICall.mockImplementation((u, t, opts, ok) => ok({ items: [ITEMS[1]] }));
+      inboxApi.getUnreadCountAPICall.mockImplementation((u, t, ok) => ok({ unread: 0 }));
+      withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+      userEvent.click(screen.getByRole('button', { name: 'Notifications' }));
+      expect(await screen.findByRole('button', { name: 'Clear all' })).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Clear read' })).toBeNull();
+    });
+
+    test('[B-111] the inbox keeps its own class (Overlay passes one too), so its size rules apply on the first open', async () => {
+      withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+      userEvent.click(screen.getByRole('button', { name: 'Notifications (1)' }));
+      const inbox = await screen.findByRole('dialog', { name: 'Notifications' });
+      expect(inbox).toHaveClass('popover-notifications', 'popover');
+    });
+
+    test('[B-111] below lg the inbox is a sheet fixed under the bell, 8 px from both edges; Popper places it above', () => {
+      const [sheet] = INBOX_POPPER_CONFIG.modifiers;
+      const original = window.matchMedia;
+      const run = (mobile) => {
+        window.matchMedia = vi.fn(() => ({ matches: mobile }));
+        const state = { elements: { reference: { getBoundingClientRect: () => ({ bottom: 67.4 }) } },
+          styles: { popper: { position: 'absolute', transform: 'translate(87px, 75px)' }, arrow: { left: '10px' } } };
+        sheet.fn({ state });
+        return state.styles;
+      };
+      const mobile = run(true);
+      expect(mobile.popper).toMatchObject({ position: 'fixed', top: '75px', left: '8px', right: '8px', transform: 'none', maxWidth: 'none' });
+      expect(mobile.popper.maxHeight).toMatch(/^calc\(100dvh - 75px/);
+      expect(mobile.arrow).toEqual({ display: 'none' });
+      expect(run(false).popper).toEqual({ position: 'absolute', transform: 'translate(87px, 75px)' });
+      expect(sheet).toMatchObject({ phase: 'beforeWrite', requires: ['computeStyles'] });
+      window.matchMedia = original;
     });
 
     test('[B-110] no "Clear read" while nothing is read', async () => {

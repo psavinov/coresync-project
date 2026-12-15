@@ -62,11 +62,14 @@ def clear(db, user_id, notification_id, now=None):
     return batch
 
 
-def clear_read(db, user_id, now=None):
-    """B-110: clear every read notification. `(count, undo batch id)`."""
-    batch = new_ulid()
+def clear_read(db, user_id, now=None, include_unread=False):
+    """B-110: clear every read notification (`include_unread`: every one, the unread ones are marked read first, as
+    seen, so no digest sends them later). `(count, undo batch id)`."""
+    now, batch = now or utcnow(), new_ulid()
+    if include_unread:
+        mark_all_read(db, user_id, now)
     count = db[COLLECTION].update_many({"user_id": user_id, "read_at": {"$ne": None}, "cleared_at": None},
-                                       {"$set": {"cleared_at": now or utcnow(), "cleared_batch": batch}}).modified_count
+                                       {"$set": {"cleared_at": now, "cleared_batch": batch}}).modified_count
     return count, batch
 
 

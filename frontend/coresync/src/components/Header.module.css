@@ -247,9 +247,20 @@
   color: var(--cs-on-primary);   /* on the danger dot */
 }
 
-.popover-notifications {
-  width: 20rem;
+/* B-111: a fixed width (Bootstrap's 276 px cap lifted), so the popover doesn't widen when the list replaces "Loading…"
+   and the footer's two buttons fit in Spanish and Russian. Below `lg` it is a sheet under the header (InboxPopover's
+   INBOX_POPPER_CONFIG sets its place and height); the list scrolls inside, the header and footer stay. */
+.popover-notifications:global(.popover) {
+  --bs-popover-max-width: 22rem;
+  width: 22rem;
   max-width: calc(100vw - 16px);
+  display: flex;
+  flex-direction: column;
+}
+
+.popover-notifications :global(.popover-body) {
+  min-height: 0;
+  overflow-y: auto;
 }
 
 /* B-110: per-row dismiss (×) and the footer with "Clear read" / Undo. The × is always shown on touch screens; with a

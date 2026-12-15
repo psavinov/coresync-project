@@ -93,3 +93,19 @@ def test_clear_is_per_user(app, client, db, headers, other_user, bus):
     assert client.post(f"/users/u1/inbox/{theirs}/clear", headers=headers).status_code == 404
     assert client.post("/users/u2/inbox/clear-read", headers=headers).status_code == 403
     assert client.post("/users/u1/inbox/restore", json={"batch": "nope"}, headers=headers).status_code == 400
+
+
+def test_clear_all_includes_unread_and_undo_brings_them_back_read(app, client, db, headers, bus):
+    """B-110: "Clear all" also takes the unread ones (as seen: marked read), in one undoable batch."""
+    ids = make(app, 3)
+    client.post(f"/users/u1/inbox/{ids[0]}/read", headers=headers)
+    sub = bus.subscribe("user:u1")
+    cleared = body(client.post("/users/u1/inbox/clear-all", headers=headers))
+    assert cleared["cleared"] == 3 and cleared["unread"] == 0 and cleared["batch"]
+    assert unstamped(sub.get(timeout=1)["data"]) == {"event": "notification.cleared", "data": {"unread": 0}}
+    assert body(client.get("/users/u1/inbox", headers=headers))["items"] == []
+    assert body(client.get("/users/u1/inbox/unread-count", headers=headers)) == {"unread": 0}
+    restored = body(client.post("/users/u1/inbox/restore", json={"batch": cleared["batch"]}, headers=headers))
+    assert restored == {"restored": 3, "unread": 0}
+    assert [i["id"] for i in body(client.get("/users/u1/inbox", headers=headers))["items"]] == ids[::-1]
+    assert client.post("/users/u2/inbox/clear-all", headers=headers).status_code == 403

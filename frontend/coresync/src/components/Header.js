@@ -7,10 +7,10 @@ import Login from './Login';
 import ProfileBar from './ProfileBar';
 import Signup from './Signup';
 import { OverlayTrigger } from 'react-bootstrap';
-import InboxPopover from './InboxPopover';
+import InboxPopover, { INBOX_POPPER_CONFIG } from './InboxPopover';
 import { useNotifications } from '../context/NotificationsContext';
 import {
-  clearNotificationAPICall, clearReadAPICall, getInboxAPICall, getUnreadCountAPICall, markAllReadAPICall, markReadAPICall,
+  clearAllAPICall, clearNotificationAPICall, clearReadAPICall, getInboxAPICall, getUnreadCountAPICall, markAllReadAPICall, markReadAPICall,
   restoreNotificationsAPICall,
 } from '../util/api/inbox.api';
 import Settings from './Settings';
@@ -216,6 +216,14 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
     }, () => loadInbox());
   };
 
+  const clearAll = () => {
+    setInbox((prev) => ({ ...prev, items: [] }));
+    clearAllAPICall(userId, tokenRef.current, (data) => {
+      setCount(data?.unread ?? 0);
+      if (data?.batch) setInboxUndo({ batch: data.batch, count: data.cleared });
+    }, () => loadInbox());
+  };
+
   const undoClear = () => {
     const { batch } = inboxUndo || {};
     setInboxUndo(null);
@@ -294,8 +302,9 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
               placement="bottom"
               trigger="click"
               rootClose
+              popperConfig={INBOX_POPPER_CONFIG}
               overlay={<InboxPopover items={inbox.items} loading={inbox.loading} unread={unread} inRouter={inRouter}
-                onOpen={openNotification} onMarkAll={markAllRead} onDismiss={dismissNotification} onClearRead={clearRead}
+                onOpen={openNotification} onMarkAll={markAllRead} onDismiss={dismissNotification} onClearRead={clearRead} onClearAll={clearAll}
                 undo={inboxUndo} onUndo={undoClear} />}
               onToggle={(show) => { if (show) loadInbox(); else setInboxUndo(null); }}
             >

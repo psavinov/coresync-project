@@ -63,6 +63,30 @@ export function notificationText(t, item) {
   return t(`inbox.codes.${code}`, { ...(item.i18n?.params || {}), defaultValue: t('inbox.generic') });
 }
 
+/**
+ * B-111: on phones and tablets (below the `lg` breakpoint) the inbox is a sheet fixed under the header, 8 px from both
+ * edges, instead of a popover Popper measures: the first open was placed from a measure taken before the list (and
+ * its size) was there and showed partly off-screen until the second open. This modifier replaces Popper's computed
+ * styles there, so size and place are right from the first frame; the list scrolls inside (body), the footer stays.
+ */
+export const SHEET_QUERY = '(max-width: 991.98px)';
+const SHEET_GAP = 8;
+export const INBOX_POPPER_CONFIG = {
+  modifiers: [{
+    name: 'inboxSheet', enabled: true, phase: 'beforeWrite', requires: ['computeStyles'],
+    fn: ({ state }) => {
+      if (!window.matchMedia?.(SHEET_QUERY).matches) return;
+      const top = Math.round(state.elements.reference.getBoundingClientRect().bottom + SHEET_GAP);
+      state.styles.popper = {
+        position: 'fixed', top: `${top}px`, left: `${SHEET_GAP}px`, right: `${SHEET_GAP}px`, transform: 'none',
+        width: 'auto', maxWidth: 'none', margin: 0,
+        maxHeight: `calc(100dvh - ${top}px - var(--cs-shell-bottom, 0px) - ${SHEET_GAP}px)`,
+      };
+      state.styles.arrow = { display: 'none' };
+    },
+  }],
+};
+
 // B-110: the dismiss/clear/undo buttons remove or replace themselves; stopping the click keeps the popover's
 // rootClose from reading it as a click outside (the target is already gone from the DOM by then).
 const keepOpen = (fn) => (event) => { event.stopPropagation(); fn(); };
@@ -94,14 +118,18 @@ function InboxItem({ item, onOpen, onDismiss, inRouter }) {
 
 /**
  * The bell's dropdown (I-08.15): newest notifications grouped Today / Earlier, Mark all read. B-110: each row has a
- * dismiss (×; on a mouse it shows on hover or focus, on touch always), the footer clears the read ones, and either
- * leaves an Undo in the footer until the popover closes (no timer to beat).
+ * dismiss (×; on a mouse it shows on hover or focus, on touch always); the footer clears the read ones ("Clear read",
+ * only while some are still unread, else it would equal "Clear all") or all of them. Each leaves an Undo in the
+ * footer until the popover closes (no timer to beat).
  */
 const InboxPopover = forwardRef(function InboxPopover({ items, loading, unread, onOpen, onMarkAll, onDismiss, onClearRead,
-  undo = null, onUndo, inRouter = false, popper, ...popoverProps }, ref) {
+  onClearAll, undo = null, onUndo, inRouter = false, popper, className, ...popoverProps }, ref) {
   const { t } = useTranslation('common');
   const groups = groupByDay(items || []);
   const hasRead = (items || []).some((n) => n.read_at);
+  const hasUnread = (items || []).some((n) => !n.read_at);
+  const showClearRead = onClearRead && hasRead && hasUnread;
+  const showClearAll = onClearAll && (items || []).length > 0;
   const undoRef = useRef(null);
   useEffect(() => { if (undo) undoRef.current?.focus(); }, [undo]);   // the dismissed row took the focus with it
   // B-110: Popper placed the popover while it still said "Loading…"; re-place it when the content changes, or on a
@@ -109,7 +137,9 @@ const InboxPopover = forwardRef(function InboxPopover({ items, loading, unread, 
   useEffect(() => { popper?.scheduleUpdate?.(); }, [popper, items, loading, undo]);
   return (
     // A non-modal dialog, not react-bootstrap's default role "tooltip": it holds links and a button (B-014).
-    <Popover id="popover-notifications" className={styles.popoverNotifications} ref={ref} popper={popper} {...popoverProps}
+    // B-111: Overlay passes its own className; merged, or it replaced ours (the width rules never applied).
+    <Popover id="popover-notifications" className={[styles.popoverNotifications, className].filter(Boolean).join(' ')} ref={ref}
+      popper={popper} {...popoverProps}
       role="dialog" aria-labelledby="inbox-title">
       <Popover.Header as="div" className="d-flex align-items-center justify-content-between gap-2">
         <h2 id="inbox-title" className="h6 m-0">{t('inbox.title')}</h2>
@@ -129,7 +159,7 @@ const InboxPopover = forwardRef(function InboxPopover({ items, loading, unread, 
           </section>
         ))}
       </Popover.Body>
-      {(undo || (onClearRead && hasRead)) && (
+      {(undo || showClearRead || showClearAll) && (
         <div className={`d-flex align-items-center justify-content-between gap-2 ${styles.inboxFooter}`}>
           {undo ? (
             <>
@@ -137,7 +167,10 @@ const InboxPopover = forwardRef(function InboxPopover({ items, loading, unread, 
               <button ref={undoRef} type="button" className="btn btn-link btn-sm" onClick={keepOpen(onUndo)}>{t('action.undo')}</button>
             </>
           ) : (
-            <button type="button" className="btn btn-link btn-sm ms-auto" onClick={keepOpen(onClearRead)}>{t('inbox.clear_read')}</button>
+            <span className="d-flex gap-3 ms-auto">
+              {showClearRead && <button type="button" className="btn btn-link btn-sm" onClick={keepOpen(onClearRead)}>{t('inbox.clear_read')}</button>}
+              {showClearAll && <button type="button" className="btn btn-link btn-sm" onClick={keepOpen(onClearAll)}>{t('inbox.clear_all')}</button>}
+            </span>
           )}
         </div>
       )}

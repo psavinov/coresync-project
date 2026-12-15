@@ -40,6 +40,12 @@ export function clearReadAPICall(userId, token, successCallback, errorCallback) 
     successCallback, errorCallback);
 }
 
+/** B-110: clear all of them (unread ones count as read): `{cleared, batch, unread}`. */
+export function clearAllAPICall(userId, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/inbox/clear-all', { path: { user_id: userId }, token }),
+    successCallback, errorCallback);
+}
+
 /** B-110: undo a clear: `{restored, unread}`. */
 export function restoreNotificationsAPICall(userId, batch, token, successCallback, errorCallback) {
   return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/inbox/restore',

@@ -8,6 +8,7 @@
     POST /users/<id>/inbox/read-all                            publishes notification.read_all
     POST /users/<id>/inbox/<nid>/clear                         B-110: dismiss one; {batch, unread}
     POST /users/<id>/inbox/clear-read                          B-110: clear the read ones; {cleared, batch}
+    POST /users/<id>/inbox/clear-all                           B-110: clear all (unread ones count as read); same
     POST /users/<id>/inbox/restore  {batch}                    B-110: undo a clear; {restored, unread}
     (the three publish notification.cleared, so other tabs and devices reload their list)
 """
@@ -88,7 +89,18 @@ def clear_notification(user_id, notification_id):
 @returns_json
 @token_required
 def clear_read_notifications(user_id):
-    count, batch = repository.clear_read(get_db(), user_id)
+    return _clear(user_id, include_unread=False)
+
+
+@bp.route("/users/<user_id>/inbox/clear-all", methods=["POST"])
+@returns_json
+@token_required
+def clear_all_notifications(user_id):
+    return _clear(user_id, include_unread=True)
+
+
+def _clear(user_id, include_unread):
+    count, batch = repository.clear_read(get_db(), user_id, include_unread=include_unread)
     unread = repository.unread_count(get_db(), user_id)
     publish_control(user_id, "notification.cleared", {"unread": unread})
     return json.dumps({"cleared": count, "batch": batch if count else None, "unread": unread})
