@@ -778,6 +778,36 @@ exports[`API layer requests (characterization) > goal.api.js › getGoalsAPICall
 }
 `;
 
+exports[`API layer requests (characterization) > goal.api.js › reorderGoalsAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "parent_goal_id": null,
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "PUT",
+      "url": "http://api.test/api/v1/users/userId-0/goals/order",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "{}",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
 exports[`API layer requests (characterization) > goal.api.js › restoreGoalAPICall 1`] = `
 {
   "calls": [

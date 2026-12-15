@@ -490,7 +490,7 @@
     "values": {
       "reorder": {
         "title": "Put first things first.",
-        "body": "Drag a card, or use ⋯ › Move up, to order your values by priority."
+        "body": "Drag a card by its ⠿ handle, or use ⋯ › Move up, to order your values by priority."
       }
     },
     "goal": {

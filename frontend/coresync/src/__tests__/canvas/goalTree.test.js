@@ -1,7 +1,7 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import GoalTree, { goalStatus } from '../../canvas/GoalTree';
+import GoalTree, { goalStatus, reorderWithHidden } from '../../canvas/GoalTree';
 import { ACTION, GOAL, VALUE } from '../../test-utils';
 import { axeViolations } from '../../test-utils/axe';
 
@@ -87,5 +87,38 @@ describe('GoalTree (I-04.08)', () => {
     expect(card).toContainElement(screen.getByLabelText('Hide achieved goals'));
     expect(card.querySelector('ul')).not.toBeNull();
     expect(header.contains(card)).toBe(false);
+  });
+});
+
+describe('[B-115] reordering goals', () => {
+  const SIBLINGS = [
+    { ...GOAL, _id: 'a', title: 'Alpha', position: 1, deadline: null },
+    { ...GOAL, _id: 'b', title: 'Beta', position: 0, deadline: null },
+    { ...GOAL, _id: 'c', title: 'Gamma', position: 2, achieved: true, deadline: null },
+    { ...GOAL, _id: 'k1', title: 'Kid one', parent_goal_id: 'a', position: 0, deadline: null },
+    { ...GOAL, _id: 'k2', title: 'Kid two', parent_goal_id: 'a', position: 1, deadline: null },
+  ];
+
+  test('siblings follow their positions; each has a grip handle left of its name', () => {
+    renderTree({ goals: SIBLINGS, reorderGoals: vi.fn() });
+    const titles = screen.getAllByRole('link').filter((a) => a.getAttribute('href').startsWith('/app/goals/')).map((a) => a.textContent);
+    expect(titles).toEqual(['Beta', 'Alpha', 'Kid one', 'Kid two', 'Gamma']);
+    const row = screen.getByRole('link', { name: 'Alpha' }).parentElement;
+    expect(row.firstElementChild).toBe(screen.getByRole('button', { name: 'Reorder Alpha' }));
+    expect(screen.getByRole('button', { name: 'Reorder Alpha' })).toHaveAttribute('aria-describedby', 'goals-drag-help');
+  });
+
+  test('arrow keys move a goal among its siblings; the API gets the whole group, hidden achieved goals in place', () => {
+    const reorderGoals = vi.fn();
+    renderTree({ goals: SIBLINGS, reorderGoals });
+    userEvent.click(screen.getByRole('checkbox', { name: /Hide achieved/ }));
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Reorder Alpha' }), { key: 'ArrowUp' });
+    expect(reorderGoals.mock.calls[0][1]).toEqual({ valueId: VALUE._id, parentId: null, ids: ['a', 'b', 'c'] });
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Reorder Kid two' }), { key: 'ArrowUp' });
+    expect(reorderGoals.mock.calls[1][1]).toEqual({ valueId: VALUE._id, parentId: 'a', ids: ['k2', 'k1'] });
+  });
+
+  test('reorderWithHidden keeps hidden siblings in their slots', () => {
+    expect(reorderWithHidden(['a', 'h', 'b', 'c'], ['a', 'b', 'c'], 2, 0)).toEqual(['c', 'h', 'a', 'b']);
   });
 });

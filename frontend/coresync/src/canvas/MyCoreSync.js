@@ -48,7 +48,7 @@ const MyCoreSync = memo(function MyCoreSync({
   const {
     values, goals, actions, loaded,
     getValues, addValue, updateValue, deleteValue, reorderValues,
-    getGoals, addGoal, updateGoal, deleteGoal,
+    getGoals, addGoal, updateGoal, deleteGoal, reorderGoals,
     getActions, addAction, addActions, updateAction, deleteAction
   } = useCanvas();
 
@@ -130,7 +130,7 @@ const MyCoreSync = memo(function MyCoreSync({
 
         {selectedValue && tree && (
           <GoalTree key={selectedValue._id} value={selectedValue} goals={filteredGoals} actions={filteredActions}
-            onAddGoal={() => onAdd && onAdd('goal')} />
+            reorderGoals={reorderGoals} onAddGoal={() => onAdd && onAdd('goal')} />
         )}
 
         {/* B-091: a value or goal that's gone (deleted, or a mistyped link) says so instead of an empty page */}

@@ -2,7 +2,7 @@ import React from 'react';
 import {
   Bell, BellOff, Ellipsis, Calendar, CalendarCheck, CalendarPlus, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleAlert, CircleCheck,
   Check, CircleHelp, CirclePause, CircleUser, CircleX, FileDown, FileText, Flag, Frown, GitBranchPlus, Heart, Info, Mail, MapPin,
-  Globe, KeyRound, LogOut, Menu, Monitor, Moon, Network, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Settings, Smartphone, Smile, Sparkles, SquareArrowOutUpRight, Sun, Trash2, TriangleAlert, X, createLucideIcon,
+  Globe, GripVertical, KeyRound, LogOut, Menu, Monitor, Moon, Network, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Settings, Smartphone, Smile, Sparkles, SquareArrowOutUpRight, Sun, Trash2, TriangleAlert, X, createLucideIcon,
   Activity, Briefcase, Coins, HeartHandshake, PartyPopper, Sprout, Tag, Users, Minus, TrendingDown, TrendingUp,
 } from 'lucide-react';
 import { CUSTOM_ICONS, CUSTOM_STROKE_WIDTH } from '../../icons';
@@ -50,6 +50,7 @@ export const ICONS = {
   frown: Frown,
   globe: Globe,
   goals: Network,
+  grip: GripVertical,
   help: CircleHelp,
   key: KeyRound,
   heart: Heart,

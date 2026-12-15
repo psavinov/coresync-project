@@ -168,6 +168,9 @@
     "open": "Abrir",
     "move_up": "Subir",
     "move_down": "Bajar",
+    "drag": "Reordenar {{title}}",
+    "drag_tip": "Arrastra para reordenar",
+    "drag_help": "Arrastra el asa para mover el valor, o pulsa las flechas para moverlo un puesto.",
     "moved": "{{title}} está ahora en la posición {{position}} de {{count}}.",
     "move_failed": "No pudimos guardar el nuevo orden. Inténtalo de nuevo."
   },
@@ -186,7 +189,10 @@
       "achieved": "Lograda",
       "overdue": "Vencida",
       "on_track": "Al día"
-    }
+    },
+    "drag": "Reordenar {{title}}",
+    "drag_help": "Arrastra el asa para mover la meta entre sus hermanas, o pulsa las flechas para moverla un puesto.",
+    "move_failed": "No pudimos guardar el nuevo orden. Inténtalo de nuevo."
   },
   "ladder": {
     "title": "Criterios",

@@ -3,10 +3,17 @@ import i18n from '../i18n';
 import { useConfirm } from '../components/feedback/FeedbackProvider';
 import { versionTag } from '../util/api/client';
 import { addValueAPICall, archiveValueAPICall, getValuesAPICall, reorderValuesAPICall, restoreValueAPICall, updateValueAPICall } from '../util/api/value.api';
-import { addGoalAPICall, archiveGoalAPICall, getGoalsAPICall, restoreGoalAPICall, updateGoalAPICall } from '../util/api/goal.api';
+import { addGoalAPICall, archiveGoalAPICall, getGoalsAPICall, reorderGoalsAPICall, restoreGoalAPICall, updateGoalAPICall } from '../util/api/goal.api';
 import { addActionAPICall, addActionsBatchAPICall, archiveActionAPICall, deleteActionAPICall, getActionsAPICall, restoreActionAPICall, updateActionAPICall } from '../util/api/action.api';
 
 const CanvasContext = createContext();
+
+/**
+ * B-115: siblings in the user's own order (`position` within one value / parent goal); goals without one (not migrated
+ * yet) follow, oldest first. The list API stays oldest-first (cursor paging), so the tree sorts with this.
+ */
+export const compareGoals = (a, b) => ((a.position ?? Infinity) - (b.position ?? Infinity))
+  || String(a.create_date || '').localeCompare(String(b.create_date || '')) || String(a._id).localeCompare(String(b._id));
 
 // The user's own order (I-04.10, `position`); values without one (not migrated yet) follow, most important first
 // (FE-14). The API sorts the same way.
@@ -242,16 +249,30 @@ export const CanvasProvider = ({ children }) => {
       (error) => { setValues(before); errorCallback(error); });
   }, [values]);
 
+  // B-115: optimistic, like values; a failure (e.g. STALE_ORDER from another tab) puts the old positions back.
+  const reorderGoals = useCallback((userId, order, token, successCallback, errorCallback) => {
+    const before = goals;
+    const positions = new Map(order.ids.map((id, position) => [id, position]));
+    setGoals((now) => now.map((goal) => (positions.has(goal._id) ? { ...goal, position: positions.get(goal._id) } : goal)));
+    reorderGoalsAPICall(userId, order, token,
+      (response) => {
+        const saved = new Map((response || []).map((goal) => [goal._id, goal.position]));
+        setGoals((now) => now.map((goal) => (saved.has(goal._id) ? { ...goal, position: saved.get(goal._id) } : goal)));
+        successCallback?.(response);
+      },
+      (error) => { setGoals(before); errorCallback?.(error); });
+  }, [goals]);
+
   // Memoize the context value to prevent unnecessary re-renders
   const contextValue = useMemo(() => ({
     values, goals, actions, loaded,
     getValues, addValue, updateValue, deleteValue, reorderValues,
-    getGoals, addGoal, updateGoal, deleteGoal,
+    getGoals, addGoal, updateGoal, deleteGoal, reorderGoals,
     getActions, addAction, addActions, updateAction, deleteAction
   }), [
     values, goals, actions, loaded,
     getValues, addValue, updateValue, deleteValue, reorderValues,
-    getGoals, addGoal, updateGoal, deleteGoal,
+    getGoals, addGoal, updateGoal, deleteGoal, reorderGoals,
     getActions, addAction, addActions, updateAction, deleteAction
   ]);
 

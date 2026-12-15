@@ -113,7 +113,22 @@
 
 
 /* Drag-and-drop reorder (I-04.10): where the dragged card will land. */
-.dropTarget {
-  outline: 2px dashed var(--cs-primary);
-  outline-offset: 2px;
+/* B-115: the grip handle (44 × 44, above the card-wide title link) and the lifted card while it's dragged. */
+.handle {
+  position: relative;
+  z-index: 1;
+  min-width: 44px;
+  min-height: 44px;
+  margin: calc(-1 * var(--cs-space-2)) 0 0 calc(-1 * var(--cs-space-2));
+  padding: 0;
+  color: var(--cs-text-muted);
+  cursor: grab;
+  touch-action: none;   /* a press-and-move on the handle drags instead of scrolling the page */
+}
+
+.dragging {
+  z-index: 20;
+  border-color: var(--cs-primary);
+  box-shadow: var(--cs-shadow-md);
+  cursor: grabbing;
 }

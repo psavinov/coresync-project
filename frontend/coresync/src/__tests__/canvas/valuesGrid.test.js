@@ -83,16 +83,41 @@ describe('ValuesGrid (I-04.07)', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Moved Family to position 2 of 2.');
   });
 
-  test('drag and drop moves a card; a failed save shows an error', async () => {
+  // jsdom has no PointerEvent: a MouseEvent with a pointerId carries the coordinates and button.
+  beforeAll(() => {
+    if (!window.PointerEvent) {
+      window.PointerEvent = class PointerEvent extends MouseEvent {
+        constructor(type, init = {}) { super(type, init); this.pointerId = init.pointerId ?? 1; }
+      };
+    }
+  });
+
+  test('[B-115] dragging a card by its handle moves it (mouse, touch, pen alike); a failed save shows an error', async () => {
     const { props: { reorderValues } } = renderGrid();
     reorderValues.mockImplementation((u, ids, tk, ok, err) => err({}));
-    const [first, second] = screen.getAllByRole('listitem').filter((li) => li.draggable);
-    const dataTransfer = { setData: vi.fn(), effectAllowed: '' };
-    fireEvent.dragStart(second, { dataTransfer });
-    fireEvent.dragOver(first, { dataTransfer });
-    fireEvent.drop(first, { dataTransfer });
+    const cards = screen.getAllByRole('listitem');
+    // jsdom has no layout: stack the cards 200 px apart.
+    cards.forEach((card, i) => { card.getBoundingClientRect = () => ({ left: 0, right: 300, top: i * 200, bottom: i * 200 + 150, width: 300, height: 150 }); });
+    const handle = screen.getByRole('button', { name: `Reorder ${cards[1].querySelector('h2').textContent}` });
+    expect(handle).toHaveAttribute('aria-describedby', 'values-drag-help');
+    fireEvent.pointerDown(handle, { button: 0, pointerId: 1, clientX: 10, clientY: 210 });
+    // One move onto the first card (the fake rects don't follow the live reorder, so a second move would re-hit it).
+    fireEvent.pointerMove(handle, { pointerId: 1, clientX: 10, clientY: 60 });
+    fireEvent.pointerUp(handle, { pointerId: 1, clientX: 10, clientY: 60 });
     expect(reorderValues.mock.calls[0][1]).toEqual(['v2', 'v1']);
     await waitFor(() => expect(screen.getByText("We couldn't save the new order. Please try again.")).toBeInTheDocument());
+  });
+
+  test('[B-115] a press without moving is not a drag; the arrow keys on the handle move one place', () => {
+    const { props: { reorderValues } } = renderGrid();
+    const handles = screen.getAllByRole('button', { name: /^Reorder / });
+    fireEvent.pointerDown(handles[0], { button: 0, pointerId: 1, clientX: 10, clientY: 10 });
+    fireEvent.pointerUp(handles[0], { pointerId: 1, clientX: 11, clientY: 11 });
+    expect(reorderValues).not.toHaveBeenCalled();
+    fireEvent.keyDown(handles[0], { key: 'ArrowDown' });
+    expect(reorderValues.mock.calls[0][1]).toEqual(['v2', 'v1']);
+    fireEvent.keyDown(handles[0], { key: 'ArrowUp' });   // already first: nothing
+    expect(reorderValues).toHaveBeenCalledTimes(1);
   });
 
   test('order helpers: position first, then importance', () => {

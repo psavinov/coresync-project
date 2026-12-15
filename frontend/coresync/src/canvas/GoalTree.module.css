@@ -101,3 +101,31 @@
 .achieved {
   background: var(--cs-primary-subtle);
 }
+
+/* B-115: the grip handle left of each goal (44 × 44 target, the row's height), and the lifted row while dragged.
+   A dragged goal carries its sub-goals (the whole <li>). */
+.node {
+  position: relative;
+  background: var(--cs-surface);
+}
+
+.handle {
+  flex-shrink: 0;
+  min-width: 32px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--cs-text-muted);
+  cursor: grab;
+  touch-action: none;   /* a press-and-move on the handle drags instead of scrolling the page */
+}
+
+.handle-spacer {
+  width: 32px;
+  flex-shrink: 0;
+}
+
+.dragging {
+  z-index: 20;
+  outline: 2px solid var(--cs-primary);
+  box-shadow: var(--cs-shadow-md);
+}

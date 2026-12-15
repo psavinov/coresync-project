@@ -23,6 +23,7 @@ class Goal(BaseMongoModel):
     reached_at: Optional[datetime] = None
     deadline: Optional[datetime] = None  # user's local date (see util/time_util.py)
     parent_goal_id: Optional[str] = None
+    position: Optional[int] = Field(default=None, ge=0)   # B-115: order among its siblings (0 first); set by the API
     create_date: datetime = Field(default_factory=utcnow)
     last_modified_date: datetime = Field(default_factory=utcnow)
     version: int = Field(default=0, ge=0)   # I-15.06: bumped by every PATCH; the ETag is "<version>"

@@ -21,7 +21,20 @@ from util.json_util import custom_json_util
 from util.idempotency import idempotent
 
 LIST_ORDER = [("create_date", 1)]   # I-15.04: oldest first; `_id` breaks ties
+SIBLING_ORDER = [("position", 1), ("create_date", 1)]   # B-115: the user's own order within one value / parent goal
+MAX_REORDER = 200
 bp = Blueprint("goal", __name__)
+
+
+def siblings_query(user_id, value_id, parent_id):
+    return {"user_id": user_id, "value_id": value_id, "parent_goal_id": parent_id or None, **ACTIVE}
+
+
+def next_goal_position(user_id, value_id, parent_id):
+    """B-115: a new goal goes last among its siblings."""
+    last = get_db().goals.find_one({**siblings_query(user_id, value_id, parent_id), "position": {"$ne": None}},
+                                   {"position": 1}, sort=[("position", -1)])
+    return (last["position"] + 1) if last else 0
 
 
 @bp.route("/users/<user_id>/goals", methods=["POST"])
@@ -53,12 +66,40 @@ def create_goal(user_id):
         return problem
     goal_bson = goal.to_bson()
     goal_bson["_id"] = goal.id
+    goal_bson["position"] = goal.position = next_goal_position(user_id, goal.value_id, parent_id)   # B-115
 
     get_db().goals.insert_one(goal_bson)
     track("goal_created", {"goal_id": goal.id, "value_id": goal.value_id, "has_deadline": goal.deadline is not None,
                            "from_template": False, "is_sub_goal": bool(parent_id)}, user_id=user_id)
 
     return goal.to_json()
+
+
+@bp.route("/users/<user_id>/goals/order", methods=["PUT"])
+@returns_json
+@token_required
+def reorder_goals(user_id):
+    """B-115: `{"value_id", "parent_goal_id" (null for top-level goals), "ids": [their goal ids in the new order]}` →
+    positions 0…n-1 for that one group of siblings. The ids must be exactly its active goals (a stale list from another
+    tab is refused, not half-applied). Returns the group in its new order."""
+    body = json_body()
+    value_id, problem = body_id(body, "value_id")
+    if not problem:
+        parent_id, problem = body_id(body, "parent_goal_id", required=False)
+    if problem:
+        return problem
+    ids = body.get("ids")
+    if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids) or len(ids) > MAX_REORDER \
+            or len(set(ids)) != len(ids):
+        return error(400, "`ids` must list each goal once.", code="VALIDATION_ERROR",
+                     fields=[{"field": "ids", "rule": "unique_list"}])
+    query = siblings_query(user_id, value_id, parent_id)
+    active = {g["_id"] for g in get_db().goals.find(query, {"_id": 1})}
+    if set(ids) != active:
+        return error(409, "Your goals changed; reload and try again.", code="STALE_ORDER")
+    for position, goal_id in enumerate(ids):
+        get_db().goals.update_one({"_id": goal_id, "user_id": user_id}, {"$set": {"position": position}})
+    return json.dumps(list(get_db().goals.find(query).sort(SIBLING_ORDER)), default=custom_json_util)
 
 
 @bp.route("/users/<user_id>/goals/<goal_id>", methods=["PATCH"])

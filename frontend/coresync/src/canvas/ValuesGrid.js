@@ -17,6 +17,7 @@ import EmptyState from '../components/common/EmptyState';
 import Hint from '../hints/Hint';
 import { useHints, useVisitCount } from '../hints/HintsProvider';
 import PageHeader from '../components/layout/PageHeader';
+import { useSortableGrid } from './useSortableGrid';
 
 const MAX_IMPORTANCE = 5;
 
@@ -46,17 +47,23 @@ export function moveId(ids, from, to) {
   return next;
 }
 
-const ValueGridCard = memo(function ValueGridCard({ value, index, count, goalsCount, followThrough, onEdit, onDelete, onMove, drag }) {
+const ValueGridCard = memo(function ValueGridCard({ value, index, count, goalsCount, followThrough, onEdit, onDelete, onMove,
+  cardRef, handleProps, dragging, dragStyle }) {
   const { t } = useTranslation('canvas');
   const { resolved: theme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);   // B-011: lifts the open menu above the neighbouring cards
   return (
-    // Dragging is a mouse-only extra; Move up / down in the menu is the keyboard and touch path (WCAG 2.5.7).
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
-    <li className={`${styles.card} ${drag.over === index ? styles.dropTarget : ''}`} style={valueColorVars(value.color, theme)}
-      draggable={count > 1} onDragStart={(event) => drag.start(event, index)} onDragOver={(event) => drag.over_(event, index)}
-      onDragLeave={() => drag.leave(index)} onDrop={(event) => drag.drop(event, index)} onDragEnd={drag.end}>
+    // B-115: the grip handle drags the card (mouse, touch, pen) or moves it with the arrow keys; Move up / down in the
+    // menu stays as the single-tap path (WCAG 2.5.7).
+    <li ref={cardRef} className={`${styles.card} ${dragging ? styles.dragging : ''}`}
+      style={{ ...valueColorVars(value.color, theme), ...dragStyle }}>
       <div className={styles.header}>
+        {count > 1 && (
+          <button type="button" className={`btn btn-link text-reset ${styles.handle}`} {...handleProps}
+            aria-label={t('grid.drag', { title: value.title })} aria-describedby="values-drag-help" title={t('grid.drag_tip')}>
+            <Icon name="grip" />
+          </button>
+        )}
         <h2 className={styles.title} title={value.title}>
           <Link className={styles.titleLink} to={`/app/values/${value._id}`}>{value.title}</Link>
         </h2>
@@ -95,8 +102,6 @@ const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, delete
   const [editing, setEditing] = useState(null);
   const [followThrough, setFollowThrough] = useState({});
   const [announcement, setAnnouncement] = useState('');
-  const [dragFrom, setDragFrom] = useState(null);
-  const [dragOver, setDragOver] = useState(null);
   const userId = profile?._id;
   const token = profile?.token;
   const valuesKey = values.map((v) => v._id).join(',');
@@ -115,9 +120,9 @@ const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, delete
       (error) => toast.error(error, t('value.delete_failed')));
   }, [deleteValue, userId, token, toast, t]);
 
-  // I-04.10: Move up / down in each card's menu (WCAG 2.5.7: no dragging needed) and drag-and-drop on desktop; the
-  // new position is announced. The order is saved for the account, so every device shows the same.
-  const move = (from, to) => {
+  // I-04.10: Move up / down in each card's menu (WCAG 2.5.7: no dragging needed); B-115: drag by the grip handle with
+  // mouse, touch or pen, or the arrow keys on it. The new position is announced; the order is saved for the account.
+  const move = useCallback((from, to) => {
     if (!reorderValues || from === to || to < 0 || to >= values.length) return;
     hintDone('values.reorder');   // DS-20: the tip retires once they reorder
     const ids = moveId(values.map((v) => v._id), from, to);
@@ -125,15 +130,9 @@ const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, delete
     reorderValues(userId, ids, token,
       () => setAnnouncement(t('grid.moved', { title: moved.title, position: to + 1, count: values.length })),
       (error) => toast.error(error, t('grid.move_failed')));
-  };
-  const drag = {
-    over: dragOver,
-    start: (event, index) => { setDragFrom(index); event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', String(index)); },
-    over_: (event, index) => { if (dragFrom === null) return; event.preventDefault(); if (dragOver !== index) setDragOver(index); },
-    leave: (index) => { if (dragOver === index) setDragOver(null); },
-    drop: (event, index) => { event.preventDefault(); if (dragFrom !== null) move(dragFrom, index); setDragFrom(null); setDragOver(null); },
-    end: () => { setDragFrom(null); setDragOver(null); },
-  };
+  }, [reorderValues, values, hintDone, userId, token, t, toast]);
+  const sortable = useSortableGrid(values.map((v) => v._id), move);
+  const byId = new Map(values.map((v, index) => [v._id, { value: v, index }]));
 
   // DS-15: page header with the one primary (desktop; phones use the floating +); the map link is secondary.
   const header = (
@@ -165,13 +164,19 @@ const ValuesGrid = memo(function ValuesGrid({ values, goals, updateValue, delete
       {header}
       <Hint id="values.reorder" when={values.length >= 2 && valuesVisits >= 2} className="px-3" />
       <ul className={styles.grid} aria-label={t('value.count', { count: values.length })}>
-        {values.map((value, index) => (
-          <ValueGridCard key={value._id} value={value} index={index} count={values.length} onMove={move} drag={drag}
+        {sortable.order.map((id) => {
+          const { value, index } = byId.get(id);
+          return (
+          <ValueGridCard key={value._id} value={value} index={index} count={values.length} onMove={move}
+            cardRef={sortable.itemRef(id)} handleProps={sortable.handleProps(id, index)}
+            dragging={sortable.dragging === id} dragStyle={sortable.dragStyle(id)}
             onEdit={setEditing} onDelete={handleDelete}
             goalsCount={goals.filter((goal) => goal.value_id === value._id).length}
             followThrough={followThrough[value._id]} />
-        ))}
+          );
+        })}
       </ul>
+      <p id="values-drag-help" className="visually-hidden">{t('grid.drag_help')}</p>
       <p className="visually-hidden" aria-live="polite" role="status">{announcement}</p>
       {editing && (
         <ValueEditor setOpen={() => setEditing(null)} selectedValue={editing} updateValue={updateValue}

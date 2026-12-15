@@ -501,7 +501,7 @@
     "values": {
       "reorder": {
         "title": "Lo primero, primero.",
-        "body": "Arrastra una tarjeta o usa ⋯ › Subir para ordenar tus valores por prioridad."
+        "body": "Arrastra una tarjeta por su asa ⠿ o usa ⋯ › Subir para ordenar tus valores por prioridad."
       }
     },
     "goal": {

@@ -57,3 +57,14 @@ export function restoreGoalAPICall(userId, goalId, token, successCallback, error
   return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/goals/{goal_id}/restore', { path: { user_id: userId, goal_id: goalId }, token }),
     successCallback, errorCallback);
 }
+
+/**
+ * B-115: the user's own order of one group of sibling goals (same value, same parent goal; `parentId` null for the
+ * top level): every active sibling id, first to last. 409 STALE_ORDER if the group changed.
+ * @param {string} userId @param {{ valueId: string, parentId?: string | null, ids: string[] }} order @param {string} token
+ * @param {Done} [successCallback] @param {Fail} [errorCallback]
+ */
+export function reorderGoalsAPICall(userId, { valueId, parentId = null, ids }, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('put', '/api/v1/users/{user_id}/goals/order',
+    { path: { user_id: userId }, body: { value_id: valueId, parent_goal_id: parentId, ids }, token }), successCallback, errorCallback);
+}
