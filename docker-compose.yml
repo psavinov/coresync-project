@@ -239,7 +239,7 @@ services:
         stripe listen --api-key "$$STRIPE_SECRET_KEY" --print-secret > /run/stripe/webhook_secret.tmp \
           && mv /run/stripe/webhook_secret.tmp /run/stripe/webhook_secret || exit 1
         exec stripe listen --api-key "$$STRIPE_SECRET_KEY" \
-          --events checkout.session.completed,customer.subscription.created,customer.subscription.deleted,customer.subscription.paused,customer.subscription.resumed,customer.subscription.trial_will_end,customer.subscription.updated,invoice.paid,invoice.payment_failed \
+          --events checkout.session.completed,customer.subscription.created,customer.subscription.deleted,customer.subscription.paused,customer.subscription.resumed,customer.subscription.trial_will_end,customer.subscription.updated,invoice.paid,invoice.payment_failed,charge.refunded,charge.dispute.created,charge.dispute.closed \
           --forward-to http://api:8000/api/v1/billing/webhook
     volumes: ["stripe-webhook:/run/stripe"]
     depends_on:

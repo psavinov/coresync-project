@@ -85,7 +85,7 @@ MONGO_COMMANDS = ("find", "aggregate", "insert", "update", "delete", "findAndMod
 MONGO_ERROR_CLASSES = ("timeout", "duplicate_key", "not_primary", "other")
 COLLECTIONS = (
     "abuse_reports", "ai_cache", "blocks", "calendar_feeds", "contacts", "cooldowns", "devices", "idempotency_keys",
-    "webhook_deliveries", "webhooks", "billing_customers", "subscriptions", "billing_events",
+    "webhook_deliveries", "webhooks", "billing_customers", "subscriptions", "billing_events", "trial_claims",
     "action_logs", "action_templates", "actions", "altcha_used", "analytics_salts", "audit_log", "consents",
     "content_fingerprints", "conversations", "csp_reports", "deliveries", "digests", "email_tokens", "entity_changes",
     "error_events", "events", "flag_settings", "flags", "goal_templates", "goals", "insight_dismissals", "invites",

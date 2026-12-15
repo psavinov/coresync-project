@@ -9,6 +9,13 @@ Collections:
 * `billing_events` `{_id: stripe_event_id, type, object_id, received_at, processed_at, error, attempts}`: webhook
   idempotency + audit, no payload (the job reads current state from Stripe), TTL 1 year.
 * `plans_catalog` / `billing_settings`: written by `scripts/stripe_sync.py`.
+* `trial_claims` `{_id: HMAC(SECRET_KEY, normalised email), claimed_at, expires_at}` (SF-042): an address that had
+  the free trial gets no second one after deleting the account and signing up again. Only the keyed hash is kept (no
+  user id, nothing that links it to the erased account), TTL TRIAL_CLAIM_KEEP_DAYS (docs/privacy/retention.md).
+
+Payment reversals (SF-042): a charge refunded in full or a dispute lost cancels the customer's running subscriptions at
+Stripe and ends the billing role now (a partial refund, e.g. a proportional withdrawal, changes nothing). A dispute
+opened is logged as a warning and flagged on `billing_customers.disputes` (Stripe also emails the account owner).
 
 Entitlements change only here, from Stripe's own state (never from the Checkout redirect): an active or trialing
 subscription holds the plan's role with `source: "billing"` until `current_period_end` + GRACE_DAYS; `past_due`
@@ -18,6 +25,8 @@ period + GRACE_DAYS (what was paid for), and extended once the invoice is paid; 
 A role an admin granted by hand (`source: "manual"`) is never changed by billing.
 """
 import datetime
+import hashlib
+import hmac
 import logging
 
 from pymongo.errors import DuplicateKeyError
@@ -35,6 +44,8 @@ CATALOG = "plans_catalog"
 SETTINGS = "billing_settings"
 SETTINGS_ID = "stripe"
 EVENT_KEEP_DAYS = 365
+TRIAL_CLAIMS = "trial_claims"
+TRIAL_CLAIM_KEEP_DAYS = 3 * 365
 ACTOR = "billing:stripe"
 
 ENTITLED = ("active", "trialing")
@@ -45,6 +56,7 @@ HANDLED_EVENTS = (
     "checkout.session.completed", "customer.subscription.created", "customer.subscription.updated",
     "customer.subscription.deleted", "customer.subscription.paused", "customer.subscription.resumed",
     "customer.subscription.trial_will_end", "invoice.paid", "invoice.payment_failed",
+    "charge.refunded", "charge.dispute.created", "charge.dispute.closed",           # SF-042
 )
 
 
@@ -141,6 +153,37 @@ def ensure_customer(db, user, config=None):
     return db[CUSTOMERS].find_one({"_id": user["_id"]})["stripe_customer_id"]
 
 
+# ---------------------------------------------------------------- one trial per address (SF-042)
+
+def _claim_ids(email):
+    from flask import current_app, has_app_context
+    from util.users import normalize_email
+    address = normalize_email(email or "")
+    if not address:
+        return []
+    if not has_app_context():     # the API, worker and scheduler all run in one; only bare scripts don't
+        log.warning("billing: no app context, trial claim not checked or recorded")
+        return []
+    keys = [current_app.config.get(name) for name in ("secret_key", "secret_key_previous")]
+    return [hmac.new(key.encode(), f"trial-claim:{address}".encode(), hashlib.sha256).hexdigest()
+            for key in keys if key]
+
+
+def trial_claimed(db, email):
+    """An account with this address already had the free trial (this one, or one deleted since)."""
+    ids = _claim_ids(email)
+    return bool(ids) and db[TRIAL_CLAIMS].count_documents({"_id": {"$in": ids}}, limit=1) > 0
+
+
+def claim_trial(db, email, now=None):
+    ids = _claim_ids(email)
+    if not ids:
+        return
+    now = now or utcnow()
+    db[TRIAL_CLAIMS].update_one({"_id": ids[0]}, {"$setOnInsert": {
+        "claimed_at": now, "expires_at": now + datetime.timedelta(days=TRIAL_CLAIM_KEEP_DAYS)}}, upsert=True)
+
+
 def current_subscription(db, user_id):
     """The user's subscription that still counts (active, trialing, past due), newest first; else the latest one."""
     docs = list(db[SUBSCRIPTIONS].find({"user_id": user_id}).sort("updated_at", -1))
@@ -177,7 +220,7 @@ def create_checkout(db, user, plan, interval, *, app_url, currency=None, coupon=
         metadata["immediate_start_requested_at"] = now.replace(microsecond=0).isoformat() + "Z"
     subscription_data = {"metadata": metadata}
     trial_days = doc.get("trial_days") or 0
-    if trial_days and not customer_doc.get("trial_used"):
+    if trial_days and not customer_doc.get("trial_used") and not trial_claimed(db, user.get("email")):
         subscription_data["trial_period_days"] = trial_days   # with a card: converts to paid unless cancelled
     params = {
         "mode": "subscription",
@@ -318,6 +361,7 @@ def sync_subscription(db, sub, now=None):
     db[SUBSCRIPTIONS].update_one({"_id": sub["id"]}, {"$set": doc, "$setOnInsert": {"created_at": now}}, upsert=True)
     if sub.get("trial_end"):
         db[CUSTOMERS].update_one({"_id": user_id}, {"$set": {"trial_used": True}})
+        claim_trial(db, (db.users.find_one({"_id": user_id}, {"email": 1}) or {}).get("email"), now)   # SF-042
     before = _effective_plan(db, user_id, now)
     apply_role(db, user_id, plan, doc["status"], _paid_through(sub), subscription_id=sub["id"], now=now)
     _notify_plan_change(db, user_id, before, now)
@@ -425,6 +469,9 @@ def process_event(db, event_id, config=None, now=None):
 
 def _handle(db, event_type, object_id, config, now):
     from billing import emails
+    if event_type.startswith("charge."):
+        _payment_reversal(db, event_type, object_id, config, now)
+        return
     if event_type == "checkout.session.completed":
         obj = stripe_api.call("GET", f"/v1/checkout/sessions/{object_id}", config=config)
     elif event_type.startswith("invoice."):
@@ -445,6 +492,50 @@ def _handle(db, event_type, object_id, config, now):
         emails.receipt(db, stored, obj)
     elif event_type == "customer.subscription.trial_will_end":
         emails.trial_ending(db, stored)
+
+
+def _payment_reversal(db, event_type, object_id, config, now):
+    """SF-042: a full refund or a lost dispute ends what the charge paid for; a dispute opened is flagged."""
+    if event_type == "charge.refunded":
+        charge = stripe_api.call("GET", f"/v1/charges/{object_id}", config=config)
+        if not charge.get("refunded"):              # partial (e.g. a proportional withdrawal): the plan goes on
+            return
+        reason = "charge refunded"
+    else:
+        dispute = stripe_api.call("GET", f"/v1/disputes/{object_id}", config=config)
+        charge = stripe_api.call("GET", f"/v1/charges/{_id(dispute.get('charge'))}", config=config)
+        customer = db[CUSTOMERS].find_one({"stripe_customer_id": _id(charge.get("customer"))}, {"_id": 1})
+        if event_type == "charge.dispute.created":
+            log.warning("billing: dispute %s opened on charge %s (user %s): answer it in the Stripe dashboard",
+                        object_id, charge.get("id"), (customer or {}).get("_id"))
+            if customer:
+                db[CUSTOMERS].update_one({"_id": customer["_id"]}, {"$addToSet": {"disputes": object_id}})
+            return
+        if dispute.get("status") != "lost":
+            return
+        reason = "dispute lost"
+    end_paid_plans(db, _id(charge.get("customer")), reason, config=config, now=now)
+
+
+def end_paid_plans(db, customer_id, reason, config=None, now=None):
+    """Cancel the customer's running subscriptions at Stripe now and end their billing roles. Returns the ids."""
+    now = now or utcnow()
+    customer = db[CUSTOMERS].find_one({"stripe_customer_id": customer_id}) if customer_id else None
+    if not customer:
+        log.warning("billing: %s for unknown customer %s", reason, customer_id)
+        return []
+    ended = []
+    for doc in db[SUBSCRIPTIONS].find({"user_id": customer["_id"], "status": {"$in": list(CURRENT)}}):
+        stripe_api.call("DELETE", f"/v1/subscriptions/{doc['_id']}", {"invoice_now": False, "prorate": False},
+                        config=config)
+        db[SUBSCRIPTIONS].update_one({"_id": doc["_id"]}, {"$set": {"status": "canceled", "ended_at": now,
+                                                                     "ended_reason": reason, "updated_at": now}})
+        before = _effective_plan(db, customer["_id"], now)
+        apply_role(db, customer["_id"], doc["plan"], "canceled", None, subscription_id=doc["_id"], now=now)
+        _notify_plan_change(db, customer["_id"], before, now)
+        ended.append(doc["_id"])
+    log.warning("billing: %s: ended subscriptions %s of user %s", reason, ended, customer["_id"])
+    return ended
 
 
 def pending_events(db, now=None, max_attempts=10, older_than_seconds=60):

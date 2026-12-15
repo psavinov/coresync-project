@@ -51,6 +51,7 @@ NOT_USER_DATA = {
     "messages": "social: erased by social.erasure (via the user's conversations)",
     "abuse_reports": "social: erased by social.erasure (filed); reports about the user are unlinked",
     "billing_events": "plan 10: Stripe event ids and types for webhook idempotency, no user id or payload; TTL 1 year",
+    "trial_claims": "SF-042: HMAC of an address that had the free trial, no user id; kept after erasure on purpose; TTL 3 years",
     "plans_catalog": "plan 10: products and prices synced from Stripe, no user",
     "billing_settings": "plan 10: Stripe tax rate and portal configuration ids, no user",
 }

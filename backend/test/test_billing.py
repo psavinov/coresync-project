@@ -283,7 +283,7 @@ def test_checkout_completed_and_invoice_events_read_the_subscription(client, str
 
 
 def test_unhandled_event_is_recorded_and_skipped(client, stripe, db):
-    send(client, event("charge.refunded", "ch_1"))
+    send(client, event("customer.created", "cus_9"))
     assert db[service.EVENTS].find_one({"_id": "evt_1"})["processed_at"] is not None
     assert stripe.calls == []
 
@@ -372,8 +372,9 @@ def test_subscription_view(client, stripe, db, headers):
     assert client.get("/users/u1/subscription", headers=headers).get_json() == {
         "status": "none", "plan": None, "has_billing_account": False}
     customer(db)
-    service.sync_subscription(db, subscription(status="trialing", trial_end=PERIOD_END, cancel_at_period_end=True),
-                              now=NOW)
+    with APP.app_context():
+        service.sync_subscription(db, subscription(status="trialing", trial_end=PERIOD_END, cancel_at_period_end=True),
+                                  now=NOW)
     body = client.get("/users/u1/subscription", headers=headers).get_json()
     assert body["status"] == "trialing" and body["plan"] == "advanced" and body["plan_name"] == "Advanced"
     assert body["cancel_at_period_end"] is True and body["role_active"] is True and body["amount"] == 299
@@ -572,3 +573,75 @@ def test_reconcile_continues_past_a_failing_subscription(stripe, db, user, monke
     report = service.reconcile(db, now=NOW)
     assert report["synced"] == 1 and report["errors"] == [{"subscription": "sub_bad", "error": "RuntimeError: boom"}]
     assert role_of(db)
+
+
+# ---------------------------------------------------------------- SF-042: one trial per address, payment reversals
+
+def test_a_deleted_and_recreated_account_gets_no_second_trial(client, stripe, headers, db):
+    customer(db)
+    stripe.objects["/v1/subscriptions/sub_1"] = subscription(status="trialing", trial_end=PERIOD_END)
+    send(client, event("customer.subscription.created", "sub_1"))
+    assert db[service.TRIAL_CLAIMS].count_documents({}) == 1
+    claim = db[service.TRIAL_CLAIMS].find_one()
+    assert "user@example.com" not in str(claim) and "u1" not in str(claim)      # a keyed hash, nothing else
+
+    stripe.subscriptions = [subscription(status="trialing")]
+    assert client.delete("/users/u1", headers=headers, json={"password": "secret123"}).status_code == 200
+    assert db[service.CUSTOMERS].count_documents({}) == 0 and db[service.TRIAL_CLAIMS].count_documents({}) == 1
+
+    insert_user(db, user_id="u9", email="User@Example.com")                  # same address, new account
+    stripe.next_customer = "cus_9"
+    from conftest import auth
+    assert checkout(client, auth("u9")).status_code == 200
+    assert "trial_period_days" not in stripe.posted("/v1/checkout/sessions")[-1]["subscription_data"]
+
+    insert_user(db, user_id="u8", email="fresh@example.com")
+    stripe.next_customer = "cus_8"
+    assert checkout(client, auth("u8")).status_code == 200
+    assert stripe.posted("/v1/checkout/sessions")[-1]["subscription_data"]["trial_period_days"] == 14
+
+
+def _paying(client, stripe, db):
+    customer(db)
+    stripe.objects["/v1/subscriptions/sub_1"] = subscription()
+    send(client, event("customer.subscription.created", "sub_1", event_id="evt_sub"))
+    assert role_of(db)
+
+
+def test_a_full_refund_ends_the_plan_and_a_partial_one_does_not(client, stripe, db, user):
+    _paying(client, stripe, db)
+    stripe.objects["/v1/charges/ch_part"] = {"id": "ch_part", "customer": "cus_1", "refunded": False,
+                                             "amount_refunded": 100}
+    send(client, event("charge.refunded", "ch_part", event_id="evt_part"))
+    assert role_of(db) and not [c for c in stripe.calls if c[0] == "DELETE"]
+
+    stripe.objects["/v1/charges/ch_full"] = {"id": "ch_full", "customer": "cus_1", "refunded": True}
+    send(client, event("charge.refunded", "ch_full", event_id="evt_full"))
+    assert ("DELETE", "/v1/subscriptions/sub_1", {"invoice_now": False, "prorate": False}) in stripe.calls
+    assert role_of(db) is None
+    stored = db[service.SUBSCRIPTIONS].find_one({"_id": "sub_1"})
+    assert stored["status"] == "canceled" and stored["ended_reason"] == "charge refunded"
+
+
+def test_a_dispute_is_flagged_and_only_a_lost_one_ends_the_plan(client, stripe, db, user):
+    _paying(client, stripe, db)
+    stripe.objects["/v1/charges/ch_1"] = {"id": "ch_1", "customer": "cus_1", "refunded": False}
+    stripe.objects["/v1/disputes/du_1"] = {"id": "du_1", "charge": "ch_1", "status": "needs_response"}
+    send(client, event("charge.dispute.created", "du_1", event_id="evt_d1"))
+    assert db[service.CUSTOMERS].find_one({"_id": "u1"})["disputes"] == ["du_1"] and role_of(db)
+
+    stripe.objects["/v1/disputes/du_1"]["status"] = "won"
+    send(client, event("charge.dispute.closed", "du_1", event_id="evt_d2"))
+    assert role_of(db)
+
+    stripe.objects["/v1/disputes/du_1"]["status"] = "lost"
+    send(client, event("charge.dispute.closed", "du_1", event_id="evt_d3"))
+    assert role_of(db) is None
+    assert db[service.SUBSCRIPTIONS].find_one({"_id": "sub_1"})["ended_reason"] == "dispute lost"
+
+
+def test_trial_claims_expire(db):
+    import importlib
+    importlib.import_module("migrations.versions.0063_trial_claims").up(db)
+    info = db[service.TRIAL_CLAIMS].index_information()["ttl_trial_claims"]
+    assert info["expireAfterSeconds"] == 0

@@ -316,6 +316,10 @@ BILLING_INDEXES = [
 GOOGLE_SUB_INDEXES = [
     ("users", [("google_sub", ASCENDING)], {"name": "uniq_google_sub", "unique": True, "sparse": True}),
 ]
+# 0063: SF-042: one free trial per address (keyed email hash, no user id); kept 3 years.
+TRIAL_CLAIM_INDEXES = [
+    ("trial_claims", [("expires_at", ASCENDING)], {"expireAfterSeconds": 0, "name": "ttl_trial_claims"}),
+]
 
 EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notifications"] + REMINDER_SKIP_INDEXES
                     + SCHEDULE_INDEXES + ALTCHA_INDEXES + EMAIL_TOKEN_INDEXES
@@ -330,7 +334,8 @@ EXPECTED_INDEXES = ([spec for spec in INITIAL_INDEXES if spec[0] != "notificatio
                     + CANDIDATE_INDEXES + CONTENT_INDEXES
                     + MATCHING_INDEXES + LIST_QUERY_INDEXES + IDEMPOTENCY_INDEXES
                     + CALENDAR_FEED_INDEXES + DEVICE_INDEXES + AI_CACHE_INDEXES + WEBHOOK_INDEXES
-                    + AUDIT_RETENTION_INDEXES + BILLING_INDEXES + GOOGLE_SUB_INDEXES)
+                    + AUDIT_RETENTION_INDEXES + BILLING_INDEXES + GOOGLE_SUB_INDEXES
+                    + TRIAL_CLAIM_INDEXES)
 
 
 def create_indexes(db, specs):
