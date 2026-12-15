@@ -287,9 +287,12 @@ test('COM-028 · Opting out removes you', async ({ page }) => {
 test('COM-030 · Community switched off', async ({ page }) => {
   const u = await persona();
   await page.route('**/api/v1/me/entitlements', async (route) => {
-    const res = await route.fetch();
-    const json = await res.json();
-    await route.fulfill({ response: res, json: { ...json, flags: { ...json.flags, social: false } } });
+    // A navigation can cancel the request mid-flight ("Response has been disposed"): nothing left to answer then.
+    try {
+      const res = await route.fetch();
+      const json = await res.json();
+      await route.fulfill({ response: res, json: { ...json, flags: { ...json.flags, social: false } } });
+    } catch { /* request gone */ }
   });
   await openApp(page, u);
   await expect(page.getByRole('navigation').getByRole('link', { name: 'Community' })).toHaveCount(0);

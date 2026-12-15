@@ -301,8 +301,8 @@ test('ACC-001..004 · Change password', async ({ page }) => {
   await waitForEmail(u.email, { subject: /password was changed/i });
 });
 
-test('ACC-010..014 · Two-step on, recovery codes, turn off', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('ACC-010..014 · Two-step on, recovery codes, turn off', async ({ page, context, browserName }) => {
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);   // Chromium-only names
   const u = await settings(page, 'account');
   const sec = panel(page).getByRole('region', { name: 'Two-step verification' });
   await sec.getByRole('button', { name: 'Turn on' }).click();
@@ -329,8 +329,9 @@ test('ACC-010..014 · Two-step on, recovery codes, turn off', async ({ page, con
   await r.getByRole('button', { name: 'I’ve saved them' }).click();
   await expect(sec).toContainText('10 recovery codes left');
   const btns = sec.getByRole('button');
-  const xs = await btns.evaluateAll((bs) => bs.map((b) => Math.round(b.getBoundingClientRect().right)));
-  const others = await panel(page).getByRole('region', { name: 'Password' }).getByRole('button').evaluateAll((bs) => bs.map((b) => Math.round(b.getBoundingClientRect().right)));
+  const rights = async (loc) => Promise.all((await loc.all()).map(async (b) => { const x = await b.boundingBox(); return Math.round(x.x + x.width); }));
+  const xs = await rights(btns);
+  const others = await rights(panel(page).getByRole('region', { name: 'Password' }).getByRole('button'));
   expect(Math.max(...xs), 'right-aligned like the other buttons').toBe(Math.max(...others));
   expect(JSON.stringify(await inbox(u))).toMatch(/MFA_ENABLED/);
 });

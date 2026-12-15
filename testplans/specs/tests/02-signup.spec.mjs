@@ -23,7 +23,6 @@ async function submit(page, d) {
   await page.waitForTimeout(3300);
   await d.getByRole('button', { name: 'Sign up' }).last().click();
 }
-const fieldError = (d, label, text) => d.getByLabel(label, { exact: true }).locator('xpath=ancestor::*[self::div][1]').getByText(text);
 
 test('SIGN-001..003 · Sign up, verification email, confirm', async ({ page }) => {
   const d = await openSignup(page);
@@ -222,7 +221,7 @@ test('SIGN-022 · Invite-only sign-up', async ({ page }) => {
   await d.getByLabel('Invite code').fill('');
   await fill(d);
   await submit(page, d);
-  await expect(fieldError(d, 'Invite code', 'Enter your invite code.')).toBeVisible();
+  await expect(d.locator('#invite-error')).toHaveText('Enter your invite code.');
   expect(sent).toHaveLength(0);
   await d.getByLabel('Invite code').fill('WRONG1');
   await d.getByRole('button', { name: 'Sign up' }).last().click();
@@ -231,7 +230,7 @@ test('SIGN-022 · Invite-only sign-up', async ({ page }) => {
 });
 
 test('SIGN-023 · Open sign-up has no invite field', async ({ page }) => {
-  expect((await api('get', '/api/v1/signup/options')).body).toEqual({ invite_required: false });
+  expect(await api('GET', '/api/v1/signup/options')).toEqual({ invite_required: false });
   const d = await openSignup(page);
   await expect(d.getByLabel('Name')).toBeVisible();
   await expect(d.getByLabel('Invite code')).toHaveCount(0);

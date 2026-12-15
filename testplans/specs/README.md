@@ -29,6 +29,29 @@ W=1 testplans/specs/run.sh tests/18-19.spec.mjs   # admin/limit tests change sha
   - `why.sh <pattern>` prints the error and snapshot lines of failed tests.
   - `node explore.mjs <script.mjs>` runs an exploration script `(page, fx, snap, ctx, browser)` and prints aria snapshots.
 
+## Critical journeys on every browser (BR-06)
+
+`BROWSERS=all ./run.sh` adds Firefox and WebKit (Safari) projects that run only the critical journeys (`CRITICAL` in `playwright.config.mjs`); Chromium still runs everything. Install the engines once with
+`npx playwright install firefox webkit`. Run it before each beta wave and after changes to layout or auth.
+
+| Journey | Spec |
+|---------|------|
+| Sign up, verification email, confirm | SIGN-001 |
+| Log in | AUTH-001 |
+| Onboarding wizard | ONB-001 |
+| First value from the catalogue | VAL-003 |
+| First goal | GOAL-003 |
+| First action | ACT-001 |
+| Today: check in, undo | TOD-001 |
+| Report | REP-001 |
+| Two-step on and off | ACC-010 |
+| Delete account | ACC-070 |
+| AI draft on Free | GOAL-025 |
+
+Checkout and invites to Community aren't in the list for wave 1: billing is off and Community is closed. Phones
+aren't covered yet: the journeys use the desktop header (BI-015); until then check them by hand on a real phone
+before each wave.
+
 ## Notes
 
 - **Expected failures:** tests whose title says "fails until B-NNN" fail on purpose until that bug is fixed (see

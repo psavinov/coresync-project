@@ -108,6 +108,8 @@ test('PLN-018 · Webhooks Premium only', async () => {
 // ---------------- 19 ----------------
 test('ADM-001/003/004/005 · Staff link, KPI dashboard, period, CSV', async ({ page }) => {
   test.setTimeout(90_000);
+  // The E2E database starts empty: compute the daily rows the nightly job would have written (some days of events).
+  py(`from analytics.metrics import aggregate_recent, aggregate_today\nprint(aggregate_recent(db), aggregate_today(db))`);
   await adminApp(page, A);
   await page.goto('/settings/account');
   const link = page.getByRole('dialog').first().getByRole('link', { name: 'KPI dashboard (staff)' });
