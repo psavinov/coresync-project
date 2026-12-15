@@ -44,3 +44,16 @@ be simulated in Chrome DevTools › Network (Offline, or "Block request URL").
 - User: Free
 - Steps: 1. Open `/app/nothing-here`.
 - Expected: "Page not found" with a link home (same as PUB-020), not an empty app screen.
+
+### ERR-008 · A tab older than the last deploy
+- User: Visitor
+- Steps: 1. Open the landing page. 2. Deploy a new version (or, in the spec, make the Help page's script missing).
+  3. Click "Help" in the footer.
+- Expected: The page reloads once by itself and Help opens. If the script still can't load: "CoreSync has been
+  updated" with a "Reload" button, never a blank page.
+
+### ERR-009 · A page that fails to show
+- User: Free
+- Steps: 1. Make a view throw while rendering (unit test only: `errorBoundary.test.js`).
+- Expected: "Something went wrong" with "Reload" and "Go to the home page" instead of a blank page; the error is
+  reported to `/api/v1/client-errors`; moving to another page recovers.

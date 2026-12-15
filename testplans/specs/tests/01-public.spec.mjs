@@ -361,3 +361,14 @@ test('PUB-032 · Top bar over the hero photo, light and dark (B-095)', async ({ 
     await expect.poll(async () => (await look()).bg).not.toBe('rgba(0, 0, 0, 0)');   // solid once past the photo
   }
 });
+
+test('PUB-033 · Footer: open-source licences', async ({ page }) => {
+  await page.goto('/');
+  const link = page.getByRole('contentinfo').getByRole('link', { name: 'Open-source licences' });
+  await expect(link).toHaveAttribute('href', '/third-party-notices.txt');
+  const res = await page.request.get('/third-party-notices.txt');
+  expect(res.ok()).toBe(true);
+  const text = await res.text();
+  expect(text).toContain('CoreSync: third-party software');
+  expect(text).toMatch(/^react-dom \S+: MIT$/m);
+});

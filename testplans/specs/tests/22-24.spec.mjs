@@ -227,3 +227,17 @@ test('API-004..006 · Devices: register once, revoke drops it, delete, others re
   left = Array.isArray(left) ? left : left.devices || left.items;
   expect(left.length).toBe(0);
 });
+
+test('ERR-008 · A tab older than the last deploy reloads, then says so', async ({ page }) => {
+  await page.goto('/');
+  let reloads = 0;
+  page.on('load', () => { reloads += 1; });
+  await page.route(/\/assets\/Help-[^/]+\.js$/, (route) => route.fulfill({ status: 404, body: 'gone' }));
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Help' }).click();
+  await expect(page.getByRole('heading', { name: 'CoreSync has been updated' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('button', { name: 'Reload' })).toBeVisible();
+  expect(reloads).toBe(1);                           // reloaded once by itself, not in a loop
+  await page.unroute(/\/assets\/Help-[^/]+\.js$/);
+  await page.getByRole('button', { name: 'Reload' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).not.toHaveText('CoreSync has been updated');
+});

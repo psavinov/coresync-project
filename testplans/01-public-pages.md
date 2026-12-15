@@ -192,3 +192,10 @@ otherwise.
 - Expected: Over the photo the top bar has no solid band in either theme: dark text on a soft light fade in light,
   white text in dark; the photo shows behind it, with no line at its edge. Past the photo it becomes a solid bar
   again (B-095).
+
+### PUB-033 · Footer: open-source licences and version
+- User: Visitor
+- Steps: 1. Scroll to the footer. 2. Click "Open-source licences".
+- Expected: The list of third-party software opens (`/third-party-notices.txt`, "CoreSync: third-party software",
+  with each package's licence). On a release build the copyright line ends with "· version <release>"; in
+  es/ru the link reads "Licencias de código abierto" / "Лицензии открытого ПО".
