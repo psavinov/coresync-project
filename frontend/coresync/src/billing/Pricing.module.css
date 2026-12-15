@@ -1,7 +1,8 @@
 .page {
   max-width: 72rem;
   margin: 0 auto;
-  padding: var(--cs-space-5) var(--cs-space-3);
+  /* B-100: below the fixed 90 px header (Header.module.css), like the other standalone pages. */
+  padding: calc(90px + var(--cs-space-5)) var(--cs-space-3) var(--cs-space-5);
 }
 
 .controls {
