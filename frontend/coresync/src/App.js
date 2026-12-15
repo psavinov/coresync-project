@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import ErrorBoundary from './components/common/ErrorBoundary';
 import './i18n';   // translation layer first (I-01.03)
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import Header from './components/Header';
@@ -103,6 +104,7 @@ export function AppShell() {
             <StaffMfaBanner />
           </NoticeArea>
           {IconPreview && location.hash === '#icons' && <Suspense fallback={null}><IconPreview /></Suspense>}
+          <ErrorBoundary>
           <Suspense fallback={null}>
             <Routes>
               <Route path="/" element={landing} />
@@ -140,6 +142,7 @@ export function AppShell() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
+          </ErrorBoundary>
         </main>
         <Footer />
         <CookieConsent />

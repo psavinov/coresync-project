@@ -11,6 +11,7 @@ import { installErrorReporter } from './util/errorReporter';
 import { installWebVitals } from './util/webVitals';
 import { registerServiceWorker } from './util/serviceWorker';
 import { applyStoredMotion } from './util/motion';
+import { installStaleBuildReload } from './util/staleBuild';
 
 applyStoredMotion();   // Settings › Appearance › Reduce motion (I-09.21), before the first paint of the app
 
@@ -18,6 +19,7 @@ applyStoredMotion();   // Settings › Appearance › Reduce motion (I-09.21), b
 if (import.meta.env.PROD) installErrorReporter();
 // Web vitals (OB-22): only with the analytics cookie choice, sampled; the library loads after consent.
 if (import.meta.env.PROD) installWebVitals();
+installStaleBuildReload();   // BR-05: a tab older than the last deploy reloads once instead of breaking
 registerServiceWorker();   // I-04.24: installable, read-only Today offline (production only)
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
