@@ -113,7 +113,9 @@
   transition: all var(--cs-duration-base) var(--cs-ease-in-out);
 }
 
-.nav>ul>li>span:global(.active):before,
+/* B-117: the landing section in view (Home, About, Pricing, Contact) keeps the underline. It must match the hidden
+   rule's specificity (B-083's :not(.btn-top) had raised it above the old `span.active` rule, so it never showed). */
+.nav>ul>li>:global(.cs-section-link.active):not(.btn-top):before,
 .nav>ul>li>:global(.cs-nav-item):hover:before,
 .nav>ul>li:hover>:global(.cs-nav-item):before {
   visibility: visible;

@@ -96,4 +96,11 @@ describe('CSS architecture (I-09.07)', () => {
     expect(css).toMatch(/:where\(\[class\*="gap-"\], \.btn-group[^)]*\.modal-footer, \.cs-gap\) > \.btn \+ \.btn \{\s*margin-inline-start: 0;/);
     expect(read('src/styles/tokens.css')).toMatch(/--cs-space-2: 0\.5rem;/);    // 8 px
   });
+
+  test('[B-117] landing nav: the section in view keeps its underline (as specific as the hidden rule, so it wins)', () => {
+    const css = read('src/components/Header.module.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css).toMatch(/\.nav>ul>li>:global\(\.cs-nav-item\):not\(\.btn-top\):before \{[^}]*visibility: hidden;[^}]*transform: scaleX\(0\);/);
+    expect(css).toMatch(/\.nav>ul>li>:global\(\.cs-section-link\.active\):not\(\.btn-top\):before,[^{]*\{[^}]*visibility: visible;[^}]*transform: scaleX\(1\);/);
+    expect(css).not.toMatch(/span:global\(\.active\):before/);
+  });
 });
