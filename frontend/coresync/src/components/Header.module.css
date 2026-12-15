@@ -249,6 +249,46 @@
 
 .popover-notifications {
   width: 20rem;
+  max-width: calc(100vw - 16px);
+}
+
+/* B-110: per-row dismiss (×) and the footer with "Clear read" / Undo. The × is always shown on touch screens; with a
+   mouse it appears on hover or keyboard focus (it stays in the tab order, only transparent). */
+.inbox-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--cs-text-muted);
+}
+
+.inbox-dismiss:hover,
+.inbox-dismiss:focus-visible {
+  color: var(--cs-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .inbox-item .inbox-dismiss {
+    opacity: 0;
+  }
+
+  .inbox-item:hover .inbox-dismiss,
+  .inbox-item:focus-within .inbox-dismiss {
+    opacity: 1;
+  }
+}
+
+.inbox-footer {
+  min-height: 44px;
+  padding: 0 var(--cs-space-3);
+  border-top: 1px solid var(--cs-border);
+}
+
+.inbox-footer :global(.btn) {
+  min-height: 44px;
 }
 
 /* FE-16: the bell is a real <button>; keep the original icon look. */

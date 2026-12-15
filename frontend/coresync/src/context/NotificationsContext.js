@@ -46,7 +46,7 @@ export function NotificationsProvider({ children }) {
     const data = event.data || {};
     if (event.event === 'unread.count') setUnread(data.unread ?? 0);
     else if (event.event === 'notification.created') setUnread((n) => (n ?? 0) + (data.read_at ? 0 : 1));
-    else if ((event.event === 'notification.read' || event.event === 'notification.read_all') && data.unread !== undefined) {
+    else if (['notification.read', 'notification.read_all', 'notification.cleared'].includes(event.event) && data.unread !== undefined) {
       setUnread(data.unread);
     }
     listeners.current.forEach((fn) => { try { fn(event); } catch { /* a listener must not break the stream */ } });

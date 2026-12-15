@@ -28,6 +28,24 @@ export function markAllReadAPICall(userId, token, successCallback, errorCallback
     successCallback, errorCallback);
 }
 
+/** B-110: dismiss one notification (it counts as read): `{batch, unread}`; `batch` undoes it. */
+export function clearNotificationAPICall(userId, notificationId, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/inbox/{notification_id}/clear',
+    { path: { user_id: userId, notification_id: notificationId }, token }), successCallback, errorCallback);
+}
+
+/** B-110: clear every read notification: `{cleared, batch, unread}`. */
+export function clearReadAPICall(userId, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/inbox/clear-read', { path: { user_id: userId }, token }),
+    successCallback, errorCallback);
+}
+
+/** B-110: undo a clear: `{restored, unread}`. */
+export function restoreNotificationsAPICall(userId, batch, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/inbox/restore',
+    { path: { user_id: userId }, body: { batch }, token }), successCallback, errorCallback);
+}
+
 /** Notification preferences (I-08.05): per type × channel, quiet hours, morning summary. */
 export function getNotificationPreferencesAPICall(userId, token, successCallback, errorCallback) {
   return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/notification-preferences', { path: { user_id: userId }, token }),

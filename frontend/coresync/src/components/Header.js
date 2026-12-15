@@ -9,7 +9,10 @@ import Signup from './Signup';
 import { OverlayTrigger } from 'react-bootstrap';
 import InboxPopover from './InboxPopover';
 import { useNotifications } from '../context/NotificationsContext';
-import { getInboxAPICall, getUnreadCountAPICall, markAllReadAPICall, markReadAPICall } from '../util/api/inbox.api';
+import {
+  clearNotificationAPICall, clearReadAPICall, getInboxAPICall, getUnreadCountAPICall, markAllReadAPICall, markReadAPICall,
+  restoreNotificationsAPICall,
+} from '../util/api/inbox.api';
 import Settings from './Settings';
 import { clickable } from '../util/a11y';
 import Icon from './common/Icon';
@@ -81,6 +84,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   const [ownUnread, setOwnUnread] = useState(null);       // without a provider (tests, embedding)
   const unread = live.unread ?? ownUnread ?? 0;
   const [inbox, setInbox] = useState({ items: [], loading: false });
+  const [inboxUndo, setInboxUndo] = useState(null);    // B-110: {batch, count} of the last clear, until the popover closes
 
   const userId = profile?._id;
   // Tokens rotate on every refresh; read the latest one without re-subscribing.
@@ -132,8 +136,10 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
     } else if (event.event === 'notification.read_all') {
       const now = new Date().toISOString();
       setInbox((prev) => ({ ...prev, items: prev.items.map((n) => ({ ...n, read_at: n.read_at || now })) }));
+    } else if (event.event === 'notification.cleared') {
+      loadInbox();          // B-110: cleared or restored here or on another device: the server's list is the truth
     }
-  }), [live]);
+  }), [live, loadInbox]);
 
   // B-002: a link with #about / #pricing / #contact opens at that section, once.
   useEffect(() => {
@@ -192,6 +198,28 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   const markAllRead = () => {
     markAllReadAPICall(userId, tokenRef.current, () => setCount(0), () => {});
     setInbox((prev) => ({ ...prev, items: prev.items.map((n) => ({ ...n, read_at: n.read_at || new Date().toISOString() })) }));
+  };
+
+  // B-110: dismiss one row / clear the read ones, optimistically; the footer then offers Undo.
+  const dismissNotification = (item) => {
+    setInbox((prev) => ({ ...prev, items: prev.items.filter((n) => n.id !== item.id) }));
+    clearNotificationAPICall(userId, item.id, tokenRef.current, (data) => {
+      setCount(data?.unread ?? unread);
+      setInboxUndo({ batch: data.batch, count: 0 });
+    }, () => loadInbox());
+  };
+
+  const clearRead = () => {
+    setInbox((prev) => ({ ...prev, items: prev.items.filter((n) => !n.read_at) }));
+    clearReadAPICall(userId, tokenRef.current, (data) => {
+      if (data?.batch) setInboxUndo({ batch: data.batch, count: data.cleared });
+    }, () => loadInbox());
+  };
+
+  const undoClear = () => {
+    const { batch } = inboxUndo || {};
+    setInboxUndo(null);
+    if (batch) restoreNotificationsAPICall(userId, batch, tokenRef.current, (data) => { setCount(data?.unread ?? unread); loadInbox(); }, () => loadInbox());
   };
 
   const handleSetOpenLogin = useCallback((isLogin, isSignup) => {
@@ -267,8 +295,9 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
               trigger="click"
               rootClose
               overlay={<InboxPopover items={inbox.items} loading={inbox.loading} unread={unread} inRouter={inRouter}
-                onOpen={openNotification} onMarkAll={markAllRead} />}
-              onToggle={(show) => { if (show) loadInbox(); }}
+                onOpen={openNotification} onMarkAll={markAllRead} onDismiss={dismissNotification} onClearRead={clearRead}
+                undo={inboxUndo} onUndo={undoClear} />}
+              onToggle={(show) => { if (show) loadInbox(); else setInboxUndo(null); }}
             >
               <button
                 type="button"

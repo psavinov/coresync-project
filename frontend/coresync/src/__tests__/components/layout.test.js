@@ -254,6 +254,43 @@ describe('Header', () => {
       await waitFor(() => expect(screen.getByRole('button', { name: 'Notifications' })).toBeInTheDocument());
     });
 
+    test('[B-110] Clear read removes the read ones and offers Undo, which restores them; the inbox stays open', async () => {
+      inboxApi.clearReadAPICall.mockImplementation((u, t, ok) => ok({ cleared: 1, batch: '01BATCH', unread: 1 }));
+      inboxApi.restoreNotificationsAPICall.mockImplementation((u, b, t, ok) => ok({ restored: 1, unread: 1 }));
+      withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+      userEvent.click(screen.getByRole('button', { name: 'Notifications (1)' }));
+      userEvent.click(await screen.findByRole('button', { name: 'Clear read' }));
+      expect(inboxApi.clearReadAPICall).toHaveBeenCalledWith('u1', 'jwt-token', expect.any(Function), expect.any(Function));
+      expect(screen.queryByText('Your weekly report is ready')).toBeNull();
+      expect(screen.getByRole('status')).toHaveTextContent('1 notification cleared.');
+      const undo = screen.getByRole('button', { name: 'Undo' });
+      expect(undo).toHaveFocus();
+      expect(screen.getByRole('dialog', { name: 'Notifications' })).toBeInTheDocument();
+      userEvent.click(undo);
+      expect(inboxApi.restoreNotificationsAPICall).toHaveBeenCalledWith('u1', '01BATCH', 'jwt-token', expect.any(Function), expect.any(Function));
+      expect(await screen.findByText('Your weekly report is ready')).toBeInTheDocument();
+    });
+
+    test('[B-110] each notification has a dismiss button; dismissing an unread one updates the badge', async () => {
+      inboxApi.clearNotificationAPICall.mockImplementation((u, id, t, ok) => ok({ batch: '01BATCH', unread: 0 }));
+      withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+      userEvent.click(screen.getByRole('button', { name: 'Notifications (1)' }));
+      userEvent.click(await screen.findByRole('button', { name: 'Dismiss: Reminder: Call mom' }));
+      expect(inboxApi.clearNotificationAPICall).toHaveBeenCalledWith('u1', '01B', 'jwt-token', expect.any(Function), expect.any(Function));
+      expect(screen.queryByText('Reminder: Call mom')).toBeNull();
+      expect(screen.getByRole('status')).toHaveTextContent('Notification dismissed.');
+      expect(screen.getByRole('button', { name: 'Notifications' })).toBeInTheDocument();
+      expect(await axeViolations(screen.getByRole('dialog', { name: 'Notifications' }))).toEqual([]);
+    });
+
+    test('[B-110] no "Clear read" while nothing is read', async () => {
+      inboxApi.getInboxAPICall.mockImplementation((u, t, opts, ok) => ok({ items: [ITEMS[0]] }));
+      withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
+      userEvent.click(screen.getByRole('button', { name: 'Notifications (1)' }));
+      await screen.findByText('Reminder: Call mom');
+      expect(screen.queryByRole('button', { name: 'Clear read' })).toBeNull();
+    });
+
     test('the inbox is a dialog named "Notifications", not a tooltip (B-014)', async () => {
       withScroll(<Header setOpenCanvas={vi.fn()} openCanvas={false} />);
       const bell = screen.getByRole('button', { name: 'Notifications (1)' });

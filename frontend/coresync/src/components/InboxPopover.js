@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { forwardRef, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Popover from 'react-bootstrap/Popover';
@@ -63,13 +63,17 @@ export function notificationText(t, item) {
   return t(`inbox.codes.${code}`, { ...(item.i18n?.params || {}), defaultValue: t('inbox.generic') });
 }
 
-function InboxItem({ item, onOpen, inRouter }) {
+// B-110: the dismiss/clear/undo buttons remove or replace themselves; stopping the click keeps the popover's
+// rootClose from reading it as a click outside (the target is already gone from the DOM by then).
+const keepOpen = (fn) => (event) => { event.stopPropagation(); fn(); };
+
+function InboxItem({ item, onOpen, onDismiss, inRouter }) {
   const { t } = useTranslation('common');
   const text = notificationText(t, item);
   return (
-    <li>
+    <li className={`d-flex align-items-start ${styles.inboxItem}`}>
       <Target inRouter={inRouter} to={linkFor(item)}
-        className={`btn btn-link text-start text-reset w-100 d-flex gap-2 ${item.read_at ? '' : 'fw-semibold'}`}
+        className={`btn btn-link text-start text-reset flex-grow-1 d-flex gap-2 ${item.read_at ? '' : 'fw-semibold'}`}
         onClick={() => onOpen(item)}>
         <Icon name={ICON[item.type] || 'info'} />
         <span className="flex-grow-1">
@@ -78,22 +82,39 @@ function InboxItem({ item, onOpen, inRouter }) {
         </span>
         {!item.read_at && <span className="visually-hidden">{t('inbox.unread')}</span>}
       </Target>
+      {onDismiss && (
+        <button type="button" className={`btn btn-link ${styles.inboxDismiss}`} aria-label={t('inbox.dismiss', { text })}
+          title={t('action.dismiss')} onClick={keepOpen(() => onDismiss(item))}>
+          <Icon name="close" />
+        </button>
+      )}
     </li>
   );
 }
 
-/** The bell's dropdown (I-08.15): newest notifications grouped Today / Earlier, Mark all read. */
-const InboxPopover = forwardRef(function InboxPopover({ items, loading, unread, onOpen, onMarkAll, inRouter = false, ...popoverProps }, ref) {
+/**
+ * The bell's dropdown (I-08.15): newest notifications grouped Today / Earlier, Mark all read. B-110: each row has a
+ * dismiss (×; on a mouse it shows on hover or focus, on touch always), the footer clears the read ones, and either
+ * leaves an Undo in the footer until the popover closes (no timer to beat).
+ */
+const InboxPopover = forwardRef(function InboxPopover({ items, loading, unread, onOpen, onMarkAll, onDismiss, onClearRead,
+  undo = null, onUndo, inRouter = false, popper, ...popoverProps }, ref) {
   const { t } = useTranslation('common');
   const groups = groupByDay(items || []);
+  const hasRead = (items || []).some((n) => n.read_at);
+  const undoRef = useRef(null);
+  useEffect(() => { if (undo) undoRef.current?.focus(); }, [undo]);   // the dismissed row took the focus with it
+  // B-110: Popper placed the popover while it still said "Loading…"; re-place it when the content changes, or on a
+  // phone the loaded list overflowed the right edge of the screen.
+  useEffect(() => { popper?.scheduleUpdate?.(); }, [popper, items, loading, undo]);
   return (
     // A non-modal dialog, not react-bootstrap's default role "tooltip": it holds links and a button (B-014).
-    <Popover id="popover-notifications" className={styles.popoverNotifications} ref={ref} {...popoverProps}
+    <Popover id="popover-notifications" className={styles.popoverNotifications} ref={ref} popper={popper} {...popoverProps}
       role="dialog" aria-labelledby="inbox-title">
       <Popover.Header as="div" className="d-flex align-items-center justify-content-between gap-2">
         <h2 id="inbox-title" className="h6 m-0">{t('inbox.title')}</h2>
         {unread > 0 && (
-          <button type="button" className="btn btn-link btn-sm p-0" onClick={onMarkAll}>{t('inbox.mark_all')}</button>
+          <button type="button" className="btn btn-link btn-sm p-0" onClick={keepOpen(onMarkAll)}>{t('inbox.mark_all')}</button>
         )}
       </Popover.Header>
       <Popover.Body>
@@ -103,11 +124,23 @@ const InboxPopover = forwardRef(function InboxPopover({ items, loading, unread, 
           <section key={key} aria-label={t(`inbox.${key}`)}>
             <h3 className="h6 text-muted mt-2">{t(`inbox.${key}`)}</h3>
             <ul className="list-unstyled m-0">
-              {groups[key].map((item) => <InboxItem key={item.id} item={item} onOpen={onOpen} inRouter={inRouter} />)}
+              {groups[key].map((item) => <InboxItem key={item.id} item={item} onOpen={onOpen} onDismiss={onDismiss} inRouter={inRouter} />)}
             </ul>
           </section>
         ))}
       </Popover.Body>
+      {(undo || (onClearRead && hasRead)) && (
+        <div className={`d-flex align-items-center justify-content-between gap-2 ${styles.inboxFooter}`}>
+          {undo ? (
+            <>
+              <span role="status" className="small">{undo.count ? t('inbox.cleared', { count: undo.count }) : t('inbox.dismissed')}</span>
+              <button ref={undoRef} type="button" className="btn btn-link btn-sm" onClick={keepOpen(onUndo)}>{t('action.undo')}</button>
+            </>
+          ) : (
+            <button type="button" className="btn btn-link btn-sm ms-auto" onClick={keepOpen(onClearRead)}>{t('inbox.clear_read')}</button>
+          )}
+        </div>
+      )}
     </Popover>
   );
 });

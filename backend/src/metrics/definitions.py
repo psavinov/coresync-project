@@ -43,7 +43,7 @@ SECURITY_EVENTS = (
 SSE_OUTCOMES = ("opened", "unauthorized", "rejected")
 SSE_EVENTS = (        # frame types: notifications.service CONTROL_EVENTS + the ones events/blueprint.py writes itself
     "notification.created", "unread.count", "stream.closed", "notification.read", "notification.read_all",
-    "session.revoked", "session.reauth", "chat.message", "chat.read",
+    "notification.cleared", "session.revoked", "session.reauth", "chat.message", "chat.read",
 )
 SSE_CLOSE_REASONS = ("client_gone", "replaced", "revoked", "reauth", "shutdown")
 EXCEPTIONS = (

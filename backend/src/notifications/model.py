@@ -1,7 +1,10 @@
 """Inbox notification (I-08.02, plans/08 §8.3.1).
 
     {_id: ULID, user_id, type, data: {ids…}, i18n: {code, params}, priority, created_at, read_at?,
-     delivered: {sse_at?, push_at?, email_at?}, dedupe_key?}
+     delivered: {sse_at?, push_at?, email_at?}, dedupe_key?, cleared_at?, cleared_batch?}
+
+B-110: `cleared_at` hides a notification from the inbox (the user dismissed it or cleared the read ones). The document
+stays until the 90-day TTL, so its dedupe key still blocks a repeat; `cleared_batch` lets one clear be undone.
 
 `data` holds ids and small params only; the frontend renders text from `i18n.code` (plan 1).
 """

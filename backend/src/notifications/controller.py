@@ -6,6 +6,10 @@
     GET  /users/<id>/inbox/unread-count                        badge value / polling fallback
     POST /users/<id>/inbox/<nid>/read                          publishes notification.read
     POST /users/<id>/inbox/read-all                            publishes notification.read_all
+    POST /users/<id>/inbox/<nid>/clear                         B-110: dismiss one; {batch, unread}
+    POST /users/<id>/inbox/clear-read                          B-110: clear the read ones; {cleared, batch}
+    POST /users/<id>/inbox/restore  {batch}                    B-110: undo a clear; {restored, unread}
+    (the three publish notification.cleared, so other tabs and devices reload their list)
 """
 import json
 import re
@@ -66,6 +70,42 @@ def read_all_notifications(user_id):
     count = repository.mark_all_read(get_db(), user_id)
     publish_control(user_id, "notification.read_all", {"unread": 0})
     return json.dumps({"marked": count, "unread": 0})
+
+
+@bp.route("/users/<user_id>/inbox/<notification_id>/clear", methods=["POST"])
+@returns_json
+@token_required
+def clear_notification(user_id, notification_id):
+    batch = repository.clear(get_db(), user_id, notification_id)
+    if batch is None:
+        return error(404, "Notification not found.", code="NOT_FOUND")
+    unread = repository.unread_count(get_db(), user_id)
+    publish_control(user_id, "notification.cleared", {"unread": unread})
+    return json.dumps({"batch": batch, "unread": unread})
+
+
+@bp.route("/users/<user_id>/inbox/clear-read", methods=["POST"])
+@returns_json
+@token_required
+def clear_read_notifications(user_id):
+    count, batch = repository.clear_read(get_db(), user_id)
+    unread = repository.unread_count(get_db(), user_id)
+    publish_control(user_id, "notification.cleared", {"unread": unread})
+    return json.dumps({"cleared": count, "batch": batch if count else None, "unread": unread})
+
+
+@bp.route("/users/<user_id>/inbox/restore", methods=["POST"])
+@returns_json
+@token_required
+def restore_notifications(user_id):
+    from util.http import json_body
+    batch = json_body().get("batch")
+    if not isinstance(batch, str) or not ULID.match(batch):
+        return error(400, "Invalid batch.", code="VALIDATION_ERROR", fields=[{"field": "batch", "rule": "format"}])
+    restored = repository.restore(get_db(), user_id, batch)
+    unread = repository.unread_count(get_db(), user_id)
+    publish_control(user_id, "notification.cleared", {"unread": unread})
+    return json.dumps({"restored": restored, "unread": unread})
 
 
 # --- preferences (I-08.05) -----------------------------------------------------------------------------------------

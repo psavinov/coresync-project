@@ -20,8 +20,8 @@ from util.time_util import iso_utc
 log = logging.getLogger(__name__)
 
 # chat.message / chat.read (I-06.26): "go fetch" pings for an open chat; ids only, the REST API stays the source of truth.
-CONTROL_EVENTS = ("notification.read", "notification.read_all", "session.revoked", "session.reauth", "chat.message",
-                  "chat.read")
+CONTROL_EVENTS = ("notification.read", "notification.read_all", "notification.cleared", "session.revoked",
+                  "session.reauth", "chat.message", "chat.read")
 
 
 def channel(user_id):

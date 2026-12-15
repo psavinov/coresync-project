@@ -56,3 +56,40 @@ def test_timestamps_are_utc_with_designator(app, client, db, headers, bus):
     assert read["read_at"].endswith("Z")
     aware = datetime.datetime(2026, 11, 27, 17, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=1)))
     assert iso_utc(aware) == "2026-11-27T16:00:00Z" and iso_utc(None) is None
+
+
+def test_clear_read_dismiss_and_undo(app, client, db, headers, bus):
+    """B-110: read notifications can be cleared (all at once or one by one) and the clear undone."""
+    ids = make(app, 4)
+    listed = lambda: [i["id"] for i in body(client.get("/users/u1/inbox", headers=headers))["items"]]   # noqa: E731
+    client.post(f"/users/u1/inbox/{ids[0]}/read", headers=headers)
+    client.post(f"/users/u1/inbox/{ids[1]}/read", headers=headers)
+    sub = bus.subscribe("user:u1")
+    cleared = body(client.post("/users/u1/inbox/clear-read", headers=headers))
+    assert cleared["cleared"] == 2 and cleared["unread"] == 2 and cleared["batch"]
+    assert unstamped(sub.get(timeout=1)["data"]) == {"event": "notification.cleared", "data": {"unread": 2}}
+    assert listed() == [ids[3], ids[2]]
+    assert body(client.post("/users/u1/inbox/clear-read", headers=headers)) == {"cleared": 0, "batch": None, "unread": 2}
+    # Dismissing an unread one also reads it; the unread count drops.
+    one = body(client.post(f"/users/u1/inbox/{ids[3]}/clear", headers=headers))
+    assert one["unread"] == 1 and listed() == [ids[2]]
+    assert client.post(f"/users/u1/inbox/{ids[3]}/clear", headers=headers).status_code == 404   # already cleared
+    # Undo brings exactly that batch back, as read.
+    assert body(client.post("/users/u1/inbox/restore", json={"batch": cleared["batch"]}, headers=headers)) == \
+        {"restored": 2, "unread": 1}
+    assert listed() == [ids[2], ids[1], ids[0]]
+    restored = body(client.post("/users/u1/inbox/restore", json={"batch": one["batch"]}, headers=headers))
+    assert restored["restored"] == 1 and listed() == ids[::-1]
+    assert body(client.get("/users/u1/inbox", headers=headers))["items"][0]["read_at"]
+    # Kept until the TTL: the dedupe key still blocks a repeat of a cleared notification.
+    with app.app_context():
+        first = notify("u1", "system.notice", "NOTICE", dedupe_key="k1")
+        client.post(f"/users/u1/inbox/{first['_id']}/clear", headers=headers)
+        assert notify("u1", "system.notice", "NOTICE", dedupe_key="k1") is None
+
+
+def test_clear_is_per_user(app, client, db, headers, other_user, bus):
+    theirs = make(app, 1, "u2")[0]
+    assert client.post(f"/users/u1/inbox/{theirs}/clear", headers=headers).status_code == 404
+    assert client.post("/users/u2/inbox/clear-read", headers=headers).status_code == 403
+    assert client.post("/users/u1/inbox/restore", json={"batch": "nope"}, headers=headers).status_code == 400
