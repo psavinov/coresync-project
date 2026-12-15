@@ -15,9 +15,9 @@ PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: dashboards dashboards-check metrics-check metrics-docs alert-rules-test check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals verify-no-change verify-baseline places
+.PHONY: dashboards dashboards-check metrics-check metrics-docs alert-rules-test check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals verify-no-change verify-baseline places licences licences-check
 
-check: lockfiles backend frontend security budget metrics-check
+check: lockfiles backend frontend security budget metrics-check licences-check
 	@echo "✔ make check passed"
 
 install:
@@ -127,6 +127,13 @@ dashboards-check:
 	python3 monitoring/grafana/dashboards_check.py
 
 # Part of `make frontend`: fails when schema.d.ts no longer matches the backend (run `make api-types`).
+# BR-09: licences of what we ship; `licences` rewrites frontend/coresync/public/third-party-notices.txt (commit it).
+licences:
+	backend/.venv/bin/python scripts/licence_report.py
+
+licences-check:
+	backend/.venv/bin/python scripts/licence_report.py --check
+
 api-types-check:
 	@mkdir -p $(API_DIFF_DIR)
 	@cd backend/src && ../.venv/bin/python -m scripts.dump_openapi ../.api-diff/current.json

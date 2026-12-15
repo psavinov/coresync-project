@@ -151,10 +151,12 @@
     "accessibility": "Accesibilidad",
     "security": "Seguridad",
     "copyright": "© {{year}} CoreSync",
+    "version": "· versión {{version}}",
     "privacy": "Política de privacidad",
     "terms": "Términos del servicio",
     "cookies": "Aviso de cookies",
-    "cookie_settings": "Configuración de cookies"
+    "cookie_settings": "Configuración de cookies",
+    "licences": "Licencias de código abierto"
   },
   "offline": {
     "banner": "Estás sin conexión. Ves tus últimos datos guardados. Los registros se guardan en este dispositivo y se sincronizan después; otros cambios necesitan conexión."
@@ -544,5 +546,13 @@
     "menu": "Mejorar plan",
     "manage": "Gestionar suscripción",
     "plan_label": "Plan {{plan}}"
+  },
+  "crash": {
+    "title": "Algo salió mal",
+    "body": "No se pudo mostrar esta página. Ya hemos recibido el aviso. Recarga para intentarlo de nuevo; lo que guardaste está a salvo.",
+    "stale_title": "CoreSync se ha actualizado",
+    "stale_body": "Recarga para obtener la última versión.",
+    "reload": "Recargar",
+    "home": "Ir a la página de inicio"
   }
 }

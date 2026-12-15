@@ -10,6 +10,9 @@ const LINK_LOOK = { font: 'inherit', color: 'var(--cs-primary)', verticalAlign: 
 
 /** Site footer on the public pages (I-04.23): help, accessibility statement, security policy, legal documents and
  * cookie settings (SF-039). Not on /app or /settings, where the canvas fills the screen (Settings › Social & privacy links them). */
+// BR-04: the build testers are on, so a report can name it. Unset in dev and visual tests: nothing is shown.
+const RELEASE = import.meta.env.VITE_RELEASE && import.meta.env.VITE_RELEASE !== 'local' ? import.meta.env.VITE_RELEASE : null;
+
 export default function Footer() {
   const { t } = useTranslation('common');
   const { pathname } = useLocation();
@@ -29,9 +32,13 @@ export default function Footer() {
             <li><Link to={legalPath('cookies')}>{t('footer.cookies')}</Link></li>
             <li><button type="button" className="btn btn-link p-0 border-0 align-baseline text-decoration-none" style={LINK_LOOK}
               onClick={openCookieSettings}>{t('footer.cookie_settings')}</button></li>
+            <li><a href="/third-party-notices.txt">{t('footer.licences')}</a></li>
           </ul>
         </nav>
-        <p className={styles.copy}>{t('footer.copyright', { year: new Date().getFullYear() })}</p>
+        <p className={styles.copy}>
+          {t('footer.copyright', { year: new Date().getFullYear() })}
+          {RELEASE && <span>{' '}{t('footer.version', { version: RELEASE })}</span>}
+        </p>
       </div>
     </footer>
   );

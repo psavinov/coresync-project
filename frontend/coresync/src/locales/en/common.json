@@ -146,10 +146,12 @@
     "accessibility": "Accessibility",
     "security": "Security",
     "copyright": "© {{year}} CoreSync",
+    "version": "· version {{version}}",
     "privacy": "Privacy policy",
     "terms": "Terms of service",
     "cookies": "Cookie notice",
-    "cookie_settings": "Cookie settings"
+    "cookie_settings": "Cookie settings",
+    "licences": "Open-source licences"
   },
   "offline": {
     "banner": "You're offline. You're seeing your last saved data. Check-ins are saved on this device and sync later; other changes need a connection."
@@ -534,5 +536,13 @@
     "menu": "Upgrade plan",
     "manage": "Manage subscription",
     "plan_label": "{{plan}} plan"
+  },
+  "crash": {
+    "title": "Something went wrong",
+    "body": "This page couldn't be shown. We've been told about it. Reload to try again; your saved work is safe.",
+    "stale_title": "CoreSync has been updated",
+    "stale_body": "Reload to get the latest version.",
+    "reload": "Reload",
+    "home": "Go to the home page"
   }
 }
