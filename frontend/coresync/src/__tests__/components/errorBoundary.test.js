@@ -76,3 +76,18 @@ test('a failed preload reloads once a minute at most', () => {
   expect(second.preventDefault).not.toHaveBeenCalled();
   expect(win.location.reload).toHaveBeenCalledTimes(1);
 });
+
+test('offline, a failed preload does not reload (the blank offline page would replace the app)', () => {
+  const listeners = {};
+  const win = {
+    addEventListener: (name, fn) => { listeners[name] = fn; },
+    navigator: { onLine: false },
+    sessionStorage: { getItem: () => null, setItem: vi.fn() },
+    location: { reload: vi.fn() },
+  };
+  installStaleBuildReload(win);
+  const event = { preventDefault: vi.fn() };
+  listeners['vite:preloadError'](event);
+  expect(win.location.reload).not.toHaveBeenCalled();
+  expect(event.preventDefault).not.toHaveBeenCalled();
+});
