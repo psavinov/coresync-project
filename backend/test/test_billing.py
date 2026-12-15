@@ -494,3 +494,49 @@ def test_checkout_replaces_a_customer_deleted_in_stripe(client, stripe, headers,
     doc = db[service.CUSTOMERS].find_one({"_id": "u1"})
     assert doc["stripe_customer_id"] == "cus_2" and doc["replaced_customer_ids"] == ["cus_1"] and doc["trial_used"]
     assert "trial_period_days" not in stripe.posted("/v1/checkout/sessions")[-1]["subscription_data"]
+
+
+def test_billing_plan_changes_notify_the_user_but_renewals_dont(app, stripe, db, user, bus):
+    """B-101: start, plan change and end each say "Your plan changed"; a renewal (same plan) says nothing."""
+    def notices():
+        return [n["i18n"]["params"] for n in db.notifications.find({"user_id": "u1"}).sort("_id", 1)
+                if n["i18n"]["code"] == "ROLE_CHANGED"]
+    with app.app_context():
+        customer(db)
+        service.sync_subscription(db, subscription(), now=NOW)
+        renewed = subscription()
+        renewed["items"]["data"][0]["current_period_end"] = PERIOD_END + 31 * 86400
+        service.sync_subscription(db, renewed, now=NOW)
+        service.sync_subscription(db, subscription(plan="premium"), now=NOW)
+        service.sync_subscription(db, subscription(plan="premium", status="canceled"), now=NOW)
+    assert notices() == [{"old": "Free", "new": "Advanced"}, {"old": "Advanced", "new": "Premium"},
+                         {"old": "Premium", "new": "Free"}]
+
+
+def test_unpaid_renewal_past_the_grace_lapses_without_error(stripe, db, user):
+    """B-102: active, renewal invoice still open, period started > GRACE_DAYS ago: no grant in the past, role ends."""
+    customer(db)
+    service.sync_subscription(db, subscription(), now=NOW)
+    started = int((NOW - dt.timedelta(days=5)).replace(tzinfo=dt.timezone.utc).timestamp())
+    rolled = subscription(latest_invoice={"status": "open", "amount_due": 299, "billing_reason": "subscription_cycle"})
+    rolled["items"]["data"][0].update(current_period_start=started, current_period_end=PERIOD_END)
+    assert service.sync_subscription(db, rolled, now=NOW)["status"] == "active"
+    assert role_of(db) is None
+    service.sync_subscription(db, {**rolled, "latest_invoice": {"status": "paid"}}, now=NOW)
+    assert role_of(db)["expires_at"] == dt.datetime(2027, 1, 17, 12, 0)
+
+
+def test_reconcile_continues_past_a_failing_subscription(stripe, db, user, monkeypatch):
+    """B-102: one subscription that can't be synced is reported; the others are still synced, none is cancelled."""
+    customer(db)
+    stripe.subscriptions = [subscription(sub_id="sub_bad"), subscription(sub_id="sub_1")]
+    real = service.sync_subscription
+
+    def flaky(db_, sub, now=None):
+        if sub["id"] == "sub_bad":
+            raise RuntimeError("boom")
+        return real(db_, sub, now=now)
+    monkeypatch.setattr(service, "sync_subscription", flaky)
+    report = service.reconcile(db, now=NOW)
+    assert report["synced"] == 1 and report["errors"] == [{"subscription": "sub_bad", "error": "RuntimeError: boom"}]
+    assert role_of(db)

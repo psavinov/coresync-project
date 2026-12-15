@@ -311,8 +311,25 @@ def sync_subscription(db, sub, now=None):
     db[SUBSCRIPTIONS].update_one({"_id": sub["id"]}, {"$set": doc, "$setOnInsert": {"created_at": now}}, upsert=True)
     if sub.get("trial_end"):
         db[CUSTOMERS].update_one({"_id": user_id}, {"$set": {"trial_used": True}})
+    before = _effective_plan(db, user_id, now)
     apply_role(db, user_id, plan, doc["status"], _paid_through(sub), subscription_id=sub["id"], now=now)
+    _notify_plan_change(db, user_id, before, now)
     return {**doc, "_id": sub["id"]}
+
+
+def _effective_plan(db, user_id, now):
+    """(role id, display name) of the user's plan from fresh entitlements, as the admin API computes it."""
+    from rbac.me_controller import plan_of
+    from rbac.service import compute
+    return plan_of(db, compute(db, user_id, now=now)[0])
+
+
+def _notify_plan_change(db, user_id, before, now):
+    """B-101: "Your plan changed to <plan>" when billing changed the effective plan (not for a renewal)."""
+    from notifications import producers
+    after = _effective_plan(db, user_id, now)
+    if after[0] != before[0]:
+        producers.role_changed(user_id, before[1], after[1], db=db)
 
 
 def _billing_assignment(db, user_id, role):
@@ -327,10 +344,15 @@ def apply_role(db, user_id, plan, status, period_end, *, subscription_id=None, n
     live = assignments.live(db, user_id, role)
     manual = live is not None and live.get("source") != "billing"
     if status in ENTITLED:
-        if not manual and period_end:
-            expires = period_end + datetime.timedelta(days=catalog.GRACE_DAYS)
+        expires = period_end + datetime.timedelta(days=catalog.GRACE_DAYS) if period_end else None
+        if not manual and expires and expires > now:
             assignments.grant(db, user_id, role, granted_by=ACTOR, source="billing", expires_at=expires,
                               note=f"stripe {subscription_id}" if subscription_id else "", now=now)
+        elif not manual and expires and _billing_assignment(db, user_id, role) \
+                and not _other_entitled(db, user_id, role, subscription_id):
+            # B-102: paid period + grace already over (e.g. a renewal still being collected): the role lapses
+            # instead of a grant that would expire in the past; the paid invoice grants it again.
+            assignments.revoke(db, user_id, role, revoked_by=ACTOR, note="renewal unpaid", now=now)
         for other in catalog.PLANS.values():       # a plan change: the old plan's billing role ends
             if other["role"] != role and _billing_assignment(db, user_id, other["role"]) \
                     and not _other_entitled(db, user_id, other["role"], subscription_id):
@@ -433,7 +455,7 @@ def reconcile(db, config=None, now=None):
     """E-10.10: Stripe's subscriptions are the truth. Re-sync every one, then end billing roles nothing pays for.
     Returns {"synced", "revoked", "drift": [...]}; drift is logged as a warning."""
     now = now or utcnow()
-    report = {"synced": 0, "revoked": 0, "drift": []}
+    report = {"synced": 0, "revoked": 0, "drift": [], "errors": []}
     before = {(d["user_id"], d["role"]): d.get("expires_at") for d in db.role_assignments.find(
         {"source": "billing", "active": True}, {"user_id": 1, "role": 1, "expires_at": 1})}
     seen = set()
@@ -441,7 +463,13 @@ def reconcile(db, config=None, now=None):
                                                          "expand": ["data.items.data.price", "data.customer",
                                                                     "data.latest_invoice"]},
                                    config=config):
-        stored = sync_subscription(db, sub, now=now)
+        try:
+            stored = sync_subscription(db, sub, now=now)
+        except Exception as exc:          # B-102: one bad subscription must not stop the others; it stays as stored
+            log.exception("billing reconciliation: subscription %s failed", sub.get("id"))
+            report["errors"].append({"subscription": sub.get("id"), "error": f"{exc.__class__.__name__}: {exc}"[:300]})
+            seen.add(sub.get("id"))
+            continue
         if stored:
             report["synced"] += 1
             seen.add(stored["_id"])
