@@ -251,7 +251,6 @@
    and the footer's two buttons fit in Spanish and Russian. Below `lg` it is a sheet under the header (InboxPopover's
    INBOX_POPPER_CONFIG sets its place and height); the list scrolls inside, the header and footer stay. */
 .popover-notifications:global(.popover) {
-  --bs-popover-max-width: 22rem;
   width: 22rem;
   max-width: calc(100vw - 16px);
   display: flex;
@@ -266,19 +265,10 @@
 /* B-110: per-row dismiss (×) and the footer with "Clear read" / Undo. The × is always shown on touch screens; with a
    mouse it appears on hover or keyboard focus (it stays in the tab order, only transparent). */
 .inbox-dismiss {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
   min-width: 44px;
   min-height: 44px;
   padding: 0;
   color: var(--cs-text-muted);
-}
-
-.inbox-dismiss:hover,
-.inbox-dismiss:focus-visible {
-  color: var(--cs-text);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -294,8 +284,6 @@
 
 .inbox-footer {
   min-height: 44px;
-  padding: 0 var(--cs-space-3);
-  border-top: 1px solid var(--cs-border);
 }
 
 .inbox-footer :global(.btn) {

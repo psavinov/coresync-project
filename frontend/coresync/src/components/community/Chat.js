@@ -332,8 +332,8 @@ function MessageItem({ message, name, t, dateFormat, newMarker }) {
         <div className={`${styles.bubble} ${message.mine ? styles.bubbleMine : styles.bubbleTheirs}`}>
           <span className="visually-hidden">{message.mine ? t('community.chat.you_said') : t('community.chat.they_said', { name })}</span>
           {/* Plain text only (plans/06 §6.5): no auto-linking, no HTML. */}
-          <p className={styles.body}>{message.body}</p>
-          <p className={styles.meta}>
+          <p className="mb-1" style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{message.body}</p>
+          <p className={`small mb-0 ${message.mine ? styles.meta : 'text-muted'}`}>
             <time dateTime={message.created_at}>{Number.isNaN(when.getTime()) ? '' : dateFormat.format(when)}</time>
             {message.mine && `${DOT}${message.read ? t('community.chat.seen') : t('community.chat.sent')}`}
           </p>

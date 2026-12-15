@@ -107,7 +107,7 @@ function InboxItem({ item, onOpen, onDismiss, inRouter }) {
         {!item.read_at && <span className="visually-hidden">{t('inbox.unread')}</span>}
       </Target>
       {onDismiss && (
-        <button type="button" className={`btn btn-link ${styles.inboxDismiss}`} aria-label={t('inbox.dismiss', { text })}
+        <button type="button" className={`btn btn-link d-inline-flex align-items-center justify-content-center flex-shrink-0 ${styles.inboxDismiss}`} aria-label={t('inbox.dismiss', { text })}
           title={t('action.dismiss')} onClick={keepOpen(() => onDismiss(item))}>
           <Icon name="close" />
         </button>
@@ -160,7 +160,7 @@ const InboxPopover = forwardRef(function InboxPopover({ items, loading, unread, 
         ))}
       </Popover.Body>
       {(undo || showClearRead || showClearAll) && (
-        <div className={`d-flex align-items-center justify-content-between gap-2 ${styles.inboxFooter}`}>
+        <div className={`d-flex align-items-center justify-content-between gap-2 px-3 border-top ${styles.inboxFooter}`}>
           {undo ? (
             <>
               <span role="status" className="small">{undo.count ? t('inbox.cleared', { count: undo.count }) : t('inbox.dismissed')}</span>

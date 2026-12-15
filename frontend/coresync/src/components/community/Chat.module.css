@@ -1,7 +1,7 @@
 /* Chat bubbles (B-112). Sent and received used to be two near-identical pale fills (#E9F1FE / #EDF0F4 in the light
    theme), told apart only by their side. Now the usual messenger pattern, in both themes:
    - sent: filled with the primary colour, on-primary text (5.85:1 light, 7.84:1 dark); the time / "Seen" line is
-     on-primary at 88% (>= 4.5:1 in both), not .text-muted, which would vanish on the fill;
+     on-primary at 88% (>= 4.5:1 in both), not the muted grey, which would vanish on the fill;
    - received: the plain surface with a hairline, page-coloured text;
    - a squared "tail" corner on the sender's side. */
 .bubble {
@@ -22,18 +22,6 @@
   color: var(--cs-text);
   border-color: var(--cs-border);
   border-bottom-left-radius: var(--cs-radius-sm);
-}
-
-.body {
-  margin-bottom: var(--cs-space-1);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.meta {
-  margin: 0;
-  font-size: var(--cs-text-xs);
-  color: var(--cs-text-muted);
 }
 
 .bubble-mine .meta {
