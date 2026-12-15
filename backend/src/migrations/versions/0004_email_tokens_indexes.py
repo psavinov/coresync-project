@@ -1,5 +1,5 @@
 """Indexes for email link tokens (I-11.03)."""
-from db.indexes import EMAIL_TOKEN_INDEXES, create_indexes
+from db.indexes import EMAIL_TOKEN_INDEXES, create_indexes, drop_index
 
 
 def up(db):
@@ -8,4 +8,4 @@ def up(db):
 
 def down(db):
     for collection, _, options in EMAIL_TOKEN_INDEXES:
-        db[collection].drop_index(options["name"])
+        drop_index(db[collection], options["name"])

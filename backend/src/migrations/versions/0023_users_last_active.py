@@ -1,5 +1,6 @@
 """Retention (I-13.12): back-fill `users.last_active_at` from the newest session (or the sign-up date) and index it."""
 from util.time_util import utcnow
+from db.indexes import drop_index
 
 
 def up(db):
@@ -12,4 +13,4 @@ def up(db):
 
 
 def down(db):
-    db.users.drop_index("last_active_at")
+    drop_index(db.users, "last_active_at")

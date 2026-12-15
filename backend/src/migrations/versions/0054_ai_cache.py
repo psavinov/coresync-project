@@ -1,5 +1,5 @@
 """AI response cache (I-16.01): 24 h TTL and per-user cleanup."""
-from db.indexes import AI_CACHE_INDEXES, create_indexes
+from db.indexes import AI_CACHE_INDEXES, create_indexes, drop_index
 
 
 def up(db):
@@ -8,4 +8,4 @@ def up(db):
 
 def down(db):
     for collection, _, options in AI_CACHE_INDEXES:
-        db[collection].drop_index(options["name"])
+        drop_index(db[collection], options["name"])

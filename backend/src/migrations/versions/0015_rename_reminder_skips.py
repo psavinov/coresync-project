@@ -21,5 +21,13 @@ def up(db):
 
 
 def down(db):
-    if NEW in db.list_collection_names():
+    names = db.list_collection_names()
+    if OLD in names and NEW in names and db[OLD].count_documents({}) == 0:
+        db[OLD].drop()                     # an empty inbox left by 0021's down(): nothing to lose
+        names.remove(OLD)
+    if OLD in names and NEW in names:
+        # BI-012: since 0021 `notifications` is the inbox; renaming back would collide with it (nothing is changed).
+        raise RuntimeError("Can't revert 0015: `notifications` is the inbox's collection since 0021. "
+                           "Restore the backup taken before the deploy instead (docs/runbooks/deploy-rollback.md).")
+    if NEW in names:
         db[NEW].rename(OLD)

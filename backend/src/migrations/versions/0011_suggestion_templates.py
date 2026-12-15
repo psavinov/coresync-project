@@ -8,7 +8,7 @@ does, so each test starts with an empty catalogue). Re-running is harmless: the 
 import logging
 import os
 
-from db.indexes import SUGGESTION_INDEXES, create_indexes
+from db.indexes import SUGGESTION_INDEXES, create_indexes, drop_index
 
 log = logging.getLogger(__name__)
 
@@ -27,4 +27,4 @@ def up(db):
 def down(db):
     # Templates are content, not schema: keep them (user values link to their ids). Only drop the indexes.
     for collection, _, options in SUGGESTION_INDEXES:
-        db[collection].drop_index(options["name"])
+        drop_index(db[collection], options["name"])

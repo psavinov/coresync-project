@@ -1,5 +1,5 @@
 """Index for the consent audit trail (I-05.14)."""
-from db.indexes import CONSENT_INDEXES, create_indexes
+from db.indexes import CONSENT_INDEXES, create_indexes, drop_index
 
 
 def up(db):
@@ -8,4 +8,4 @@ def up(db):
 
 def down(db):
     for collection, _, options in CONSENT_INDEXES:
-        db[collection].drop_index(options["name"])
+        drop_index(db[collection], options["name"])

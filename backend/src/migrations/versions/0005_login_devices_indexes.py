@@ -1,5 +1,5 @@
 """Indexes for remembered login devices (I-11.05)."""
-from db.indexes import LOGIN_DEVICE_INDEXES, create_indexes
+from db.indexes import LOGIN_DEVICE_INDEXES, create_indexes, drop_index
 
 
 def up(db):
@@ -8,4 +8,4 @@ def up(db):
 
 def down(db):
     for collection, _, options in LOGIN_DEVICE_INDEXES:
-        db[collection].drop_index(options["name"])
+        drop_index(db[collection], options["name"])

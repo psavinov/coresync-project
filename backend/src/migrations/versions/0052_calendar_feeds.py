@@ -1,5 +1,5 @@
 """Private ICS calendar feeds (I-15.08): one per user (`_id` = token hash; unique user index)."""
-from db.indexes import CALENDAR_FEED_INDEXES, create_indexes
+from db.indexes import CALENDAR_FEED_INDEXES, create_indexes, drop_index
 
 
 def up(db):
@@ -8,4 +8,4 @@ def up(db):
 
 def down(db):
     for collection, _, options in CALENDAR_FEED_INDEXES:
-        db[collection].drop_index(options["name"])
+        drop_index(db[collection], options["name"])

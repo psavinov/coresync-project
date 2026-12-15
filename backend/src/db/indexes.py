@@ -334,6 +334,18 @@ def create_indexes(db, specs):
         db[collection].create_index(keys, **options)
 
 
+def drop_index(collection, name):
+    """Drop an index if it's there (BI-012/B-105). Migration `down()`s must be idempotent like their `up()`s: an older
+    migration that builds from a shared spec list can include an index a later migration owns and already dropped."""
+    from pymongo.errors import OperationFailure
+    try:
+        collection.drop_index(name)
+    except OperationFailure as exc:
+        # NamespaceNotFound, IndexNotFound (mongomock gives no code, only Mongo's message)
+        if exc.code not in (26, 27) and "index not found" not in str(exc).lower():
+            raise
+
+
 def missing_indexes(db, specs=None):
     """Specs whose key pattern doesn't exist on the collection."""
     missing = []

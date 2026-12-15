@@ -1,6 +1,6 @@
 """In-app inbox (I-08.02): indexes on `notifications` (freed by 0015). Any leftover skip documents (written by an
 old replica during the 0015 window) are moved to `reminder_skips` first so they can't collide with the inbox."""
-from db.indexes import INBOX_INDEXES, create_indexes
+from db.indexes import INBOX_INDEXES, create_indexes, drop_index
 
 
 def up(db):
@@ -12,10 +12,10 @@ def up(db):
         db.notifications.delete_many({"_id": {"$in": [d["_id"] for d in leftovers]}})
     for name, info in db.notifications.index_information().items():   # old skip indexes, if the rename never ran
         if name != "_id_" and name not in {o["name"] for _, _, o in INBOX_INDEXES}:
-            db.notifications.drop_index(name)
+            drop_index(db.notifications, name)
     create_indexes(db, INBOX_INDEXES)
 
 
 def down(db):
     for collection, _, options in INBOX_INDEXES:
-        db[collection].drop_index(options["name"])
+        drop_index(db[collection], options["name"])

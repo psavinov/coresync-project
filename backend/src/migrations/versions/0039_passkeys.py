@@ -1,5 +1,5 @@
 """Passkeys (I-13.20): the `passkeys` and `webauthn_challenges` collections and their indexes."""
-from db.indexes import PASSKEY_INDEXES, create_indexes
+from db.indexes import PASSKEY_INDEXES, create_indexes, drop_index
 
 
 def up(db):
@@ -12,4 +12,4 @@ def up(db):
 
 def down(db):
     for collection, _, options in PASSKEY_INDEXES:
-        db[collection].drop_index(options["name"])
+        drop_index(db[collection], options["name"])

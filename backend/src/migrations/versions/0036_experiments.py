@@ -1,5 +1,5 @@
 """Experiments (I-14.10): the `experiments` collection, plus an index for exposure lookups in `events`."""
-from db.indexes import EXPERIMENT_COLLECTIONS
+from db.indexes import EXPERIMENT_COLLECTIONS, drop_index
 
 
 def up(db):
@@ -13,4 +13,4 @@ def up(db):
 
 
 def down(db):
-    db.events.drop_index("name_experiment_ts")
+    drop_index(db.events, "name_experiment_ts")

@@ -1,5 +1,5 @@
 """Places (I-05.15): the `places` collection (GeoNames cities, filled by scripts/import_places.py) and its indexes."""
-from db.indexes import PLACE_INDEXES, create_indexes
+from db.indexes import PLACE_INDEXES, create_indexes, drop_index
 
 
 def up(db):
@@ -10,4 +10,4 @@ def up(db):
 
 def down(db):
     for collection, _, options in PLACE_INDEXES:
-        db[collection].drop_index(options["name"])
+        drop_index(db[collection], options["name"])

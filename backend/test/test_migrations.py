@@ -144,3 +144,41 @@ def test_cli_status_and_upgrade(mdb, capsys, monkeypatch):
     assert "Applied 1 migration(s): 0001_a" in capsys.readouterr().out
     cli.main(["downgrade", "0001_a"], db=mdb)
     assert "Reverted 0001_a." in capsys.readouterr().out
+
+
+def test_every_real_migration_reverts_and_reapplies_to_the_same_indexes():
+    """BI-012/B-105: all real migrations down to empty and up again leave the same indexes; no down() fails because an
+    older migration's spec list also covers an index a later one owns."""
+    from db.indexes import drop_index
+    db = mongomock.MongoClient().db
+    runner = MigrationRunner(db)
+    runner.upgrade()
+
+    def indexes():
+        out = {}
+        for name in db.list_collection_names():
+            if name in ("schema_migrations", "migration_lock"):
+                continue
+            out[name] = sorted(db[name].index_information())
+        return {k: v for k, v in out.items() if v != ["_id_"]}
+
+    before = indexes()
+    for migration in reversed(runner.migrations):
+        runner.downgrade(migration.version)
+    assert not runner.status() or not any(done for _, done in runner.status())
+    runner.upgrade()
+    assert indexes() == before
+    drop_index(db.reports, "no_such_index")        # missing index: no error
+    drop_index(db.no_such_collection, "x")         # missing collection: no error
+
+
+def test_reverting_0015_while_the_inbox_exists_refuses_without_changes():
+    """BI-012: `notifications` is the inbox since 0021, so 0015 can't rename `reminder_skips` back."""
+    import importlib
+    m = importlib.import_module("migrations.versions.0015_rename_reminder_skips")
+    db = mongomock.MongoClient().db
+    db.notifications.insert_one({"_id": "n1", "kind": "inbox"})
+    db.reminder_skips.insert_one({"_id": "s1", "user_id": "u", "action_id": "a"})
+    with pytest.raises(RuntimeError, match="Restore the backup"):
+        m.down(db)
+    assert db.reminder_skips.count_documents({}) == 1 and db.notifications.count_documents({}) == 1

@@ -1,5 +1,5 @@
 """TTL index for used ALTCHA challenge signatures (I-13.08)."""
-from db.indexes import ALTCHA_INDEXES, create_indexes
+from db.indexes import ALTCHA_INDEXES, create_indexes, drop_index
 
 
 def up(db):
@@ -7,4 +7,4 @@ def up(db):
 
 
 def down(db):
-    db.altcha_used.drop_index("ttl_altcha_used")
+    drop_index(db.altcha_used, "ttl_altcha_used")

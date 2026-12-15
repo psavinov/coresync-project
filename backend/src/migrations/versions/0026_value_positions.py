@@ -1,6 +1,6 @@
 """Value order (I-04.10): back-fill `values.position` per user in the order the app showed so far (most important
 first, then title), and index (user_id, position)."""
-from db.indexes import create_indexes
+from db.indexes import create_indexes, drop_index
 
 SPEC = [("values", [("user_id", 1), ("position", 1)], {"name": "user_position"})]
 
@@ -14,5 +14,5 @@ def up(db):
 
 
 def down(db):
-    db.values.drop_index("user_position")
+    drop_index(db.values, "user_position")
     db.values.update_many({}, {"$unset": {"position": ""}})

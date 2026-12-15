@@ -1,5 +1,5 @@
 """Content filters (I-06.10): `content_fingerprints` for the same-text-to-many spam check (TTL 7 days)."""
-from db.indexes import CONTENT_INDEXES, create_indexes
+from db.indexes import CONTENT_INDEXES, create_indexes, drop_index
 
 
 def up(db):
@@ -10,4 +10,4 @@ def up(db):
 
 def down(db):
     for collection, _, options in CONTENT_INDEXES:
-        db[collection].drop_index(options["name"])
+        drop_index(db[collection], options["name"])

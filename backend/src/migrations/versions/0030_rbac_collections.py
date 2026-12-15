@@ -1,6 +1,6 @@
 """RBAC collections and indexes (I-07.03, plans/07 §7.4): roles, role_assignments, rbac_settings, usage_counters
 (TTL) and the insert-only audit_log. Roles themselves are seeded by `scripts/seed_roles.py` (I-07.04)."""
-from db.indexes import RBAC_COLLECTIONS, RBAC_INDEXES, create_indexes
+from db.indexes import RBAC_COLLECTIONS, RBAC_INDEXES, create_indexes, drop_index
 
 
 def up(db):
@@ -13,4 +13,4 @@ def up(db):
 
 def down(db):
     for collection, _, options in RBAC_INDEXES:
-        db[collection].drop_index(options["name"])
+        drop_index(db[collection], options["name"])

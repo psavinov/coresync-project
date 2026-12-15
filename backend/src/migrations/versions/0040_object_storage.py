@@ -1,5 +1,5 @@
 """Object storage, GridFS backend (I-05.11): `storage.files` / `storage.chunks` and the standard GridFS indexes."""
-from db.indexes import STORAGE_INDEXES, create_indexes
+from db.indexes import STORAGE_INDEXES, create_indexes, drop_index
 
 
 def up(db):
@@ -8,4 +8,4 @@ def up(db):
 
 def down(db):
     for collection, _, options in STORAGE_INDEXES:
-        db[collection].drop_index(options["name"])
+        drop_index(db[collection], options["name"])

@@ -1,5 +1,5 @@
 """Indexes for dismissed / snoozed insights (I-02.16): unique per (user, code, entity) and a TTL on `until`."""
-from db.indexes import INSIGHT_DISMISSAL_INDEXES, create_indexes
+from db.indexes import INSIGHT_DISMISSAL_INDEXES, create_indexes, drop_index
 
 
 def up(db):
@@ -8,4 +8,4 @@ def up(db):
 
 def down(db):
     for collection, _, options in INSIGHT_DISMISSAL_INDEXES:
-        db[collection].drop_index(options["name"])
+        drop_index(db[collection], options["name"])

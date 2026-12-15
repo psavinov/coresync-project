@@ -1,6 +1,6 @@
 """Social collections (I-06.01, plans/06 §6.3): match candidates, invites, contacts, blocks, cooldowns, conversations,
 messages and abuse reports, with the indexes that keep the social graph consistent."""
-from db.indexes import SOCIAL_INDEXES, create_indexes
+from db.indexes import SOCIAL_INDEXES, create_indexes, drop_index
 from social import COLLECTIONS
 
 
@@ -14,4 +14,4 @@ def up(db):
 
 def down(db):
     for collection, _, options in SOCIAL_INDEXES:
-        db[collection].drop_index(options["name"])
+        drop_index(db[collection], options["name"])

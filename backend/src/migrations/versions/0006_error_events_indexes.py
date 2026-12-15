@@ -1,5 +1,5 @@
 """Indexes for grouped error events (I-12.12)."""
-from db.indexes import ERROR_EVENT_INDEXES, create_indexes
+from db.indexes import ERROR_EVENT_INDEXES, create_indexes, drop_index
 
 
 def up(db):
@@ -8,4 +8,4 @@ def up(db):
 
 def down(db):
     for collection, _, options in ERROR_EVENT_INDEXES:
-        db[collection].drop_index(options["name"])
+        drop_index(db[collection], options["name"])
