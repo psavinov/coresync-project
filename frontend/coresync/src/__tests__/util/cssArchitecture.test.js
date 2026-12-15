@@ -61,6 +61,16 @@ describe('CSS architecture (I-09.07)', () => {
     expect(read('src/components/ProfileBar.js')).toMatch(/className=\{`ms-lg-4 /);
   });
 
+  test('[B-106] mobile menu: the close cross is white on the dark overlay in both themes', () => {
+    const css = read('src/components/Header.module.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css).toMatch(/\.nav-open \{[^}]*background: var\(--cs-overlay-strong\);/);
+    expect(css).toMatch(/\.nav-open \.menu-toggle \{[^}]*color: var\(--cs-white\);/);
+    // The overlay stays dark in both themes, so white keeps its contrast there.
+    const tokens = read('src/styles/tokens.css');
+    expect(tokens).toMatch(/--cs-overlay-strong: rgba\(11, 17, 28, 0\.9\);/);
+    expect(tokens).toMatch(/--cs-overlay-strong: rgba\(6, 10, 18, 0\.92\);/);
+  });
+
   test('[B-003] adjacent buttons are 8 px apart, except where the container already spaces them', () => {
     const css = read('src/styles/utilities.css').replace(/\/\*[\s\S]*?\*\//g, '');
     expect(css).toMatch(/:where\(\.btn\) \+ :where\(\.btn\) \{\s*margin-inline-start: var\(--cs-space-2\);/);

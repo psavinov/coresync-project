@@ -13,7 +13,9 @@ describe('overlays and navigation (DS-14)', () => {
     const css = read('components/Header.module.css');
     expect(css).toMatch(/\.header \{[^}]*background: var\(--cs-surface\);[^}]*border-bottom: 1px solid var\(--cs-border\)/);
     expect(css).not.toMatch(/overlay-strong\);\s*\}\s*\n\s*\.header \.logo/);
-    expect(css.match(/var\(--cs-white\)/g)).toHaveLength(2);   // the transparent (Night hero) state only
+    // The transparent (Night hero) state, plus the mobile menu's close cross on its dark overlay (B-106).
+    const header = css.replace(/\.nav-open \.menu-toggle \{[^}]*\}/, '');
+    expect(header.match(/var\(--cs-white\)/g)).toHaveLength(2);
   });
 
   test('every dialog footer puts Cancel / Close first and the primary or danger action last', () => {

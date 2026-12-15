@@ -171,10 +171,13 @@
   z-index: 999;
 }
 
+/* B-106: the close cross sits on the dark overlay in both themes, so it is white, not the header's text colour
+   (dark in the light theme, invisible on the scrim). */
 .nav-open .menu-toggle {
   position: absolute;
   top: 15px;
   right: 15px;
+  color: var(--cs-white);
 }
 
 .nav-open ul.top-nav {
