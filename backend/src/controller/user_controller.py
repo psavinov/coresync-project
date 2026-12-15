@@ -29,6 +29,7 @@ from auth.email_change import request_email_change
 from auth.verification import send_verification_email
 from auth.security_alerts import remember_device
 from auth.auth_controller import onboarding_json, user_json_with_flags
+from auth import beta_invites
 from auth.consents import record_consent, record_signup_consents
 from util.rate_limit import hit as rate_limit_hit, rate_limit, too_many_requests
 from util.bot_protection import FAILURE_MESSAGE, check_human
@@ -51,8 +52,46 @@ EMAIL_TAKEN = "User with this email already exists, please login instead."
 EMAIL_CHANGE_LIMIT, EMAIL_CHANGE_WINDOW = 3, 3600
 DISPOSABLE_EMAIL = "Please use a permanent email address; throwaway addresses can't receive account emails."   # I-13.09
 DOB = TypeAdapter(datetime)
+INVITE_REQUIRED = "CoreSync is in a private beta: you need an invite code to sign up."   # BR-19
+INVITE_INVALID = "This invite code isn't valid or has been used up."
 AGE_RESTRICTED = ("Thanks for your interest! CoreSync is for people aged 16 and over, "
                   "so we can't create an account for you yet.")
+
+
+def _claim_invite(body, user_bson):
+    """BR-19: during the private beta only people with an invite code can create an account. Called last, after
+    every other check, so a refused sign-up doesn't use a place; the code is kept on the user. Returns an error
+    response, or None (open sign-up, or a place was taken)."""
+    if not beta_invites.required(current_app.config):
+        return None
+    code = body.get("invite_code")
+    if not (isinstance(code, str) and code.strip()):
+        return error(403, INVITE_REQUIRED, code="INVITE_REQUIRED", fields={"invite_code": INVITE_REQUIRED})
+    invite = beta_invites.claim(get_db(), current_app.config, code)
+    if not invite:
+        return error(400, INVITE_INVALID, code="INVITE_INVALID", fields={"invite_code": INVITE_INVALID})
+    user_bson["invite_code"] = invite
+    return None
+
+
+def _insert_new_user(body, user_bson):
+    """Takes the invite place (beta), then stores the account; gives the place back if the email turned out taken."""
+    problem = _claim_invite(body, user_bson)
+    if problem:
+        return problem
+    try:
+        get_db().users.insert_one(user_bson)
+    except DuplicateKeyError:
+        beta_invites.release(get_db(), user_bson.get("invite_code"))
+        return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")
+    return None
+
+
+@bp.route("/signup/options", methods=["GET"])
+@returns_json
+def signup_options():
+    """Public: what the sign-up form must ask for. `invite_required` during the private beta (BR-19)."""
+    return json.dumps({"invite_required": beta_invites.required(current_app.config)})
 
 
 @bp.route("/users", methods=["POST"])
@@ -74,6 +113,7 @@ def create_user():
         user_json["email"] = google_user["email"]
         user_json["name"] = (google_user.get("name") or user_json.get("name") or "").strip() or google_user["email"].split("@")[0]
         user_json.pop("password", None)
+
 
     user_json["email"] = normalize_email(user_json.get("email"))
     if google_user is None and is_disposable(user_json["email"]):
@@ -107,10 +147,9 @@ def create_user():
     user = User(**user_json)
     user_bson = user.to_bson()
     user_bson["_id"] = user.id
-    try:
-        get_db().users.insert_one(user_bson)
-    except DuplicateKeyError:
-        return error(400, EMAIL_TAKEN, code="EMAIL_TAKEN")
+    problem = _insert_new_user(body, user_bson)
+    if problem:
+        return problem
 
     record_signup_consents(user.id, user_bson.get("subscribed_to_news"))   # I-13.10
     ensure_profile(get_db(), {**user_bson, "_id": user.id})               # I-05.03: private defaults

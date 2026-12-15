@@ -49,6 +49,7 @@ ENV_VARS = {
     "webhook_encryption_key_previous": "WEBHOOK_ENCRYPTION_KEY_PREVIOUS",   # SF-025: still decrypts while rotating
     "ai_provider": "AI_PROVIDER",                         # I-16.01: rules (default, in-house engine)
     "ai_disabled": "AI_DISABLED",                         # I-16.04: 1 = AI kill switch without a DB write
+    "signup_invite_codes": "SIGNUP_INVITE_CODES",         # BR-19: "CODE:LIMIT,…" = invite-only sign-up (beta)
     "trust_proxy": "TRUST_PROXY",
     "RATELIMIT_ENABLED": "RATELIMIT_ENABLED",
     "default_timezone": "DEFAULT_TIMEZONE",
@@ -214,6 +215,11 @@ def _validate_app_versions(config):
 
 def _validate(config):
     _validate_app_versions(config)
+    from auth.beta_invites import InviteCodesError, parse_codes
+    try:
+        parse_codes(config.get("signup_invite_codes"))
+    except InviteCodesError as exc:
+        raise ConfigError(str(exc))
     dev = config["dev_mode"]
 
     _validate_encryption_keys(config)

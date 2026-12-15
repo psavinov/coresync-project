@@ -46,6 +46,11 @@ export function deleteAccountAPICall(id, token, confirmation, successCallback, e
   return withCallbacks(apiCall('delete', '/api/v1/users/{user_id}', { path: { user_id: id }, token, body: confirmation }), successCallback, errorCallback);
 }
 
+/** BR-19: what the sign-up form must ask for (`invite_required` during the private beta). Public. */
+export function getSignupOptionsAPICall() {
+  return apiCall('get', '/api/v1/signup/options');
+}
+
 export function signupAPICall(userData, successCallback, errorCallback) {
   return withCallbacks(apiCall('post', '/api/v1/users', { body: userData }), successCallback, errorCallback);
 }

@@ -113,3 +113,22 @@ Use **a new account** for every case (a fresh email address each time). All emai
 - User: a new account
 - Steps: 1. Switch the app to Español before signing up. 2. Sign up.
 - Expected: The setup wizard and the verification email are in Spanish.
+
+## Private beta: invite codes (BR-19)
+
+The E2E stack runs with open sign-up (`SIGNUP_INVITE_CODES` unset); the spec mocks the API for SIGN-022.
+
+### SIGN-022 · Invite-only sign-up
+- User: nobody; API with `SIGNUP_INVITE_CODES="FAMILY:20"`
+- Steps: 1. Open `/?invite=FAMILY`. 2. Clear "Invite code" and try to sign up. 3. Type a wrong code and sign up.
+  4. Use `FAMILY` and sign up.
+- Expected: 1. The sign-up dialog opens by itself, with "Invite code" filled in ("FAMILY") and the help "CoreSync is
+  in a private beta. Enter the code from your invitation." 2. "Enter your invite code." next to the field. 3. "This
+  invite code isn't valid or has been used up." 4. The account is created. Once a code's limit is reached, the next
+  sign-up with it gets the message from step 3. Signing up with Google asks for the code the same way. In Spanish and
+  Russian every text is translated.
+
+### SIGN-023 · Open sign-up has no invite field
+- User: nobody; API without `SIGNUP_INVITE_CODES`
+- Steps: 1. Open the sign-up dialog.
+- Expected: No "Invite code" field; signing up works as in SIGN-001.

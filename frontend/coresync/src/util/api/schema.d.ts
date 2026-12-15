@@ -646,6 +646,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/signup/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public: what the sign-up form must ask for. `invite_required` during the private beta (BR-19). */
+        get: operations["user_signup_options_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/social/badge": {
         parameters: {
             query?: never;
@@ -2280,6 +2297,23 @@ export interface paths {
         put?: never;
         /** Send a `ping` event now and return the logged attempt (works for inactive endpoints too). */
         post: operations["webhooks_test_webhook_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/version": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public: the API build, to match a tester's report or a deploy against what's running. */
+        get: operations["health_version_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -6104,6 +6138,38 @@ export interface operations {
             };
         };
     };
+    user_signup_options_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never> | unknown[];
+                };
+            };
+            /** @description Internal Server Error: `SERVER_ERROR` */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "SERVER_ERROR";
+                    };
+                };
+            };
+        };
+    };
     social_chat_badge_get: {
         parameters: {
             query?: never;
@@ -8024,7 +8090,7 @@ export interface operations {
                     "application/json": Record<string, never> | unknown[];
                 };
             };
-            /** @description Bad Request: `AGE_RESTRICTED`, `BAD_REQUEST`, `CAPTCHA_FAILED`, `DISPOSABLE_EMAIL`, `DOB_REQUIRED`, `EMAIL_TAKEN`, `GOOGLE_CREDENTIAL_REQUIRED`, `PASSWORD_REQUIRED`, `TERMS_REQUIRED`, `VALIDATION_ERROR` */
+            /** @description Bad Request: `AGE_RESTRICTED`, `BAD_REQUEST`, `CAPTCHA_FAILED`, `DISPOSABLE_EMAIL`, `DOB_REQUIRED`, `EMAIL_TAKEN`, `GOOGLE_CREDENTIAL_REQUIRED`, `INVITE_INVALID`, `PASSWORD_REQUIRED`, `TERMS_REQUIRED`, `VALIDATION_ERROR` */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -8032,7 +8098,7 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Error"] & {
                         /** @enum {unknown} */
-                        code?: "AGE_RESTRICTED" | "BAD_REQUEST" | "CAPTCHA_FAILED" | "DISPOSABLE_EMAIL" | "DOB_REQUIRED" | "EMAIL_TAKEN" | "GOOGLE_CREDENTIAL_REQUIRED" | "PASSWORD_REQUIRED" | "TERMS_REQUIRED" | "VALIDATION_ERROR";
+                        code?: "AGE_RESTRICTED" | "BAD_REQUEST" | "CAPTCHA_FAILED" | "DISPOSABLE_EMAIL" | "DOB_REQUIRED" | "EMAIL_TAKEN" | "GOOGLE_CREDENTIAL_REQUIRED" | "INVITE_INVALID" | "PASSWORD_REQUIRED" | "TERMS_REQUIRED" | "VALIDATION_ERROR";
                     };
                 };
             };
@@ -8045,6 +8111,18 @@ export interface operations {
                     "application/json": components["schemas"]["Error"] & {
                         /** @enum {unknown} */
                         code?: "GOOGLE_EMAIL_UNVERIFIED" | "INVALID_GOOGLE_CREDENTIAL";
+                    };
+                };
+            };
+            /** @description Forbidden: `INVITE_REQUIRED` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "INVITE_REQUIRED";
                     };
                 };
             };
@@ -15725,6 +15803,38 @@ export interface operations {
                         /** @enum {unknown} */
                         code?: "RATE_LIMITED";
                     };
+                };
+            };
+            /** @description Internal Server Error: `SERVER_ERROR` */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "SERVER_ERROR";
+                    };
+                };
+            };
+        };
+    };
+    health_version_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never> | unknown[];
                 };
             };
             /** @description Internal Server Error: `SERVER_ERROR` */

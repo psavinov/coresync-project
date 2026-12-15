@@ -202,3 +202,37 @@ test('SIGN-021 · Welcome and email in Spanish', async ({ page }) => {
   const mail = await waitForEmail(email);
   expect(mail.subject).toMatch(/Confirma|correo/i);
 });
+
+// SIGN-022 · invite-only (mocked: the E2E API runs with open sign-up; the server side is in test_beta_invites.py)
+test('SIGN-022 · Invite-only sign-up', async ({ page }) => {
+  const CORS = { 'access-control-allow-origin': E2E.app, 'access-control-allow-credentials': 'true' };
+  await page.route('**/api/v1/signup/options', (route) => route.fulfill({ json: { invite_required: true }, headers: CORS }));
+  const sent = [];
+  await page.route('**/api/v1/users', async (route) => {
+    if (route.request().method() !== 'POST') return route.fallback();
+    sent.push(route.request().postDataJSON());
+    return route.fulfill({ status: 400, headers: CORS, json: { error: 'Bad Request', code: 'INVITE_INVALID',
+      message: "This invite code isn't valid or has been used up.", fields: [{ field: 'invite_code', rule: 'invalid' }] } });
+  });
+  await page.goto('/?invite=FAMILY');
+  const d = page.getByRole('dialog', { name: 'Create your account' });
+  await expect(d).toBeVisible();
+  await expect(d.getByLabel('Invite code')).toHaveValue('FAMILY');
+  await expect(d.getByText('CoreSync is in a private beta. Enter the code from your invitation.')).toBeVisible();
+  await d.getByLabel('Invite code').fill('');
+  await fill(d);
+  await submit(page, d);
+  await expect(fieldError(d, 'Invite code', 'Enter your invite code.')).toBeVisible();
+  expect(sent).toHaveLength(0);
+  await d.getByLabel('Invite code').fill('WRONG1');
+  await d.getByRole('button', { name: 'Sign up' }).last().click();
+  await expect(d.getByText("This invite code isn't valid or has been used up.")).toBeVisible();
+  expect(sent[0].invite_code).toBe('WRONG1');
+});
+
+test('SIGN-023 · Open sign-up has no invite field', async ({ page }) => {
+  expect((await api('get', '/api/v1/signup/options')).body).toEqual({ invite_required: false });
+  const d = await openSignup(page);
+  await expect(d.getByLabel('Name')).toBeVisible();
+  await expect(d.getByLabel('Invite code')).toHaveCount(0);
+});

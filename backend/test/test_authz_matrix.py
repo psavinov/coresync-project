@@ -15,6 +15,7 @@ PUBLIC = {
     "ping": "liveness",
     "health.live": "liveness probe",
     "health.ready": "readiness probe",
+    "user.signup_options": "sign-up form: invite code needed (BR-19)",
     "health.version": "running build, for testers' reports and deploy checks (BR-04)",
     "events.events_health": "events liveness",
     "app_config.app_config": "public client config",

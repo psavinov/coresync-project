@@ -53,6 +53,8 @@ x-api-env: &api-env
   # Selling paid plans (beta: off). Off, the plans and prices still show ("Coming soon!"), upgrade buttons are hidden,
   # and checkout / Manage billing answer 503 BILLING_DISABLED. Set BILLING_ENABLED=true in .env to sell (docs/billing.md).
   BILLING_ENABLED: ${BILLING_ENABLED:-false}
+  # BR-19: invite-only sign-up for the private beta, e.g. "FAMILY:20,FRIENDS:30" (CODE:LIMIT); empty = open sign-up.
+  SIGNUP_INVITE_CODES: ${SIGNUP_INVITE_CODES:-}
   STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
   STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
   STRIPE_WEBHOOK_SECRET_FILE: /run/stripe/webhook_secret

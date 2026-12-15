@@ -6,8 +6,10 @@ import { useAuth } from '../../context/AuthContext';
 import { PROFILE } from '../../test-utils';
 import * as googleOAuth from '@react-oauth/google'; // mocked in setupTests.js
 import { MIN_FILL_MS, botCheckReadyAt } from '../../components/common/BotCheck';
+import { inviteFromLink, useInviteRequired } from '../../util/betaInvite';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+vi.mock('../../util/betaInvite', () => ({ useInviteRequired: vi.fn(() => false), inviteFromLink: vi.fn(() => '') }));
 
 let auth;
 beforeEach(() => {
@@ -174,6 +176,33 @@ describe('Signup', () => {
     }), expect.any(Function), expect.any(Function));
     expect(auth.setProfile).toHaveBeenCalledWith(PROFILE);
     expect(setOpenSignup).toHaveBeenCalledWith(false);
+  });
+
+  test('[BR-19] invite-only beta: the code is asked for, required, prefilled from the link and sent', () => {
+    useInviteRequired.mockReturnValue(true);
+    inviteFromLink.mockReturnValue('FAMILY');
+    const { signup } = renderSignup();
+    const field = screen.getByLabelText('Invite code');
+    expect(field).toHaveValue('FAMILY');
+    expect(screen.getByText('CoreSync is in a private beta. Enter the code from your invitation.')).toBeInTheDocument();
+    userEvent.clear(field);
+    fill();
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
+    expectFieldError('Invite code', 'Enter your invite code.');
+    expect(signup).not.toHaveBeenCalled();
+    userEvent.type(field, ' friends ');
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
+    expect(signup).toHaveBeenCalledWith(expect.objectContaining({ invite_code: 'friends' }), expect.any(Function), expect.any(Function));
+    useInviteRequired.mockReturnValue(false);
+    inviteFromLink.mockReturnValue('');
+  });
+
+  test('[BR-19] open sign-up: no invite field and no code sent', () => {
+    const { signup } = renderSignup();
+    expect(screen.queryByLabelText('Invite code')).not.toBeInTheDocument();
+    fill();
+    userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
+    expect(signup.mock.calls[0][0]).not.toHaveProperty('invite_code');
   });
 
   test('shows signup errors', () => {

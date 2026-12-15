@@ -22,6 +22,7 @@ import { HEADER_NAV, useVisibleNav } from './shell/navItems';
 import { useSocialBadge } from '../context/useSocialBadge';
 import CountBadge from './community/CountBadge';
 import { routeKey } from '../routes/routeTitles';
+import { openedFromInviteLink } from '../util/betaInvite';
 
 // I-14.12: the feedback widget, loaded when first opened.
 const FeedbackDialog = lazy(() => import('./support/FeedbackDialog'));
@@ -68,6 +69,13 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
   const [activeSection, setActiveSection] = useState(window.location.hash.replace(/^#/, '') || sectionToOpen || 'main');
   const [openLogin, setOpenLogin] = useState(false);
   const [openSignup, setOpenSignup] = useState(false);
+  // BR-19: an invite link (`/?invite=CODE`) opens Sign up once the session check says nobody is logged in.
+  const inviteOpened = useRef(false);
+  useEffect(() => {
+    if (inviteOpened.current || initializing || profile || !openedFromInviteLink()) return;
+    inviteOpened.current = true;
+    setOpenSignup(true);
+  }, [initializing, profile]);
   // I-08.15: the bell is the notification inbox; the count is live over SSE (NotificationsProvider).
   const live = useNotifications();
   const [ownUnread, setOwnUnread] = useState(null);       // without a provider (tests, embedding)

@@ -16,6 +16,7 @@ import { clickable } from '../util/a11y';
 import LoadingOverlay from './common/LoadingOverlay';
 import DismissibleError from './common/DismissibleError';
 import { ErrorSummary, FieldError, useFieldErrors } from './common/FormErrors';
+import { inviteFromLink, useInviteRequired } from '../util/betaInvite';
 import { useTheme } from '../theme/ThemeContext';
 import { activeLanguage } from '../i18n';
 import AppButton from './common/Button';
@@ -48,6 +49,8 @@ function Signup ({ setOpenSignup, signup }) {
   const [dateOfBirth, setDateOfBirth] = useState('');
   const [subscribeToNews, setSubscribeToNews] = useState(false);
   const [agreeWithTerms, setAgreeWithTerms] = useState(false);
+  const inviteRequired = useInviteRequired();            // BR-19: private beta
+  const [inviteCode, setInviteCode] = useState(inviteFromLink);
   const [botCheckPayload, setBotCheckPayload] = useState('');
   const [botCheckReady, setBotCheckReady] = useState(0);   // B-060: when the server will accept the solution
   const [queued, setQueued] = useState(false);              // submitted before that: sent as soon as it is
@@ -74,6 +77,7 @@ function Signup ({ setOpenSignup, signup }) {
     if (password.length < MIN_PASSWORD_LENGTH) problems.push({ field: 'password', message: t('validation.password_min', { min: MIN_PASSWORD_LENGTH }) });
     else if (password !== confirmPassword) problems.push({ field: 'confirmPassword', message: t('validation.password_mismatch') });
   }
+  if (inviteRequired && !inviteCode.trim()) problems.push({ field: 'invite', message: t('validation.invite_required') });
   // I-13.11: 16+ only (the server checks too).
   if (!toDate(dateOfBirth)) problems.push({ field: 'dob', message: t('validation.dob_required') });
   else if (differenceInYears(new Date(), toDate(dateOfBirth)) < MIN_AGE) problems.push({ field: 'dob', message: t('validation.age_restricted', { age: MIN_AGE }) });
@@ -102,6 +106,7 @@ function Signup ({ setOpenSignup, signup }) {
       // Required since I-13.11; never defaulted to today (FE-10). The server decides `source`.
       date_of_birth: toApiDate(dateOfBirth),
       agreed_with_terms: agreeWithTerms,
+      ...(inviteRequired ? { invite_code: inviteCode.trim() } : {}),
       subscribed_to_news: subscribeToNews,
       altcha: botCheckPayload,
       website,
@@ -176,6 +181,16 @@ function Signup ({ setOpenSignup, signup }) {
                 <label htmlFor="confirmPassword" className="form-label">{t('signup.password_confirm')}</label>
                 <input id="confirmPassword" type="password" autoComplete="new-password" className={`form-control my-2 login-control${invalidClass('confirmPassword')}`} placeholder={t('signup.password_confirm')} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} {...validation.fieldProps('confirmPassword')} />
                 <FieldError id={validation.errorId('confirmPassword')}>{validation.messageFor('confirmPassword')}</FieldError>
+              </>
+            )}
+            {inviteRequired && (
+              <>
+                <label htmlFor="invite" className="form-label">{t('signup.invite')}</label>
+                <input id="invite" type="text" autoComplete="off" autoCapitalize="characters" spellCheck={false}
+                  className={`form-control my-2${invalidClass('invite')}`} value={inviteCode}
+                  onChange={(event) => setInviteCode(event.target.value)} {...validation.fieldProps('invite', 'invite-help')} />
+                <FieldError id={validation.errorId('invite')}>{validation.messageFor('invite')}</FieldError>
+                <Form.Text id="invite-help" className="d-block fw-light helper-text mb-2" muted>{t('signup.invite_help')}</Form.Text>
               </>
             )}
             <label htmlFor="dob" className="form-label">{t('signup.dob')}</label>
