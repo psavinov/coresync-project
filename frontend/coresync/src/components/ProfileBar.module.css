@@ -27,3 +27,18 @@
   background: var(--cs-dawn);
   vertical-align: super;
 }
+
+/* B-107: the menu opened from the mobile nav sheet covers the sheet (same insets) instead of extending its scroll
+   area; long menus scroll inside themselves. Fixed escapes the sheet's overflow; the nav overlay is its stacking
+   context, so the menu stays under the close cross only where they don't overlap (the cross sits above the sheet). */
+.sheet-menu:global(.dropdown-menu) {
+  position: fixed;
+  top: 55px;
+  right: 15px;
+  left: 15px;
+  bottom: auto;
+  margin: 0;
+  max-height: calc(100dvh - 70px);
+  overflow-y: auto;
+  z-index: 2;
+}

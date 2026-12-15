@@ -247,7 +247,7 @@ const Header = memo(function Header({ setOpenCanvas, openCanvas, sectionToOpen, 
               </>
             )}
 
-            {profile && <li className={styles.authItem}><ProfileBar setOpenCanvas={setOpenCanvas} handleMenuClick={handleMenuClick} setOpenSettings={setOpenSettings} onFeedback={setFeedbackType} /></li>}
+            {profile && <li className={styles.authItem}><ProfileBar setOpenCanvas={setOpenCanvas} handleMenuClick={handleMenuClick} setOpenSettings={setOpenSettings} onFeedback={setFeedbackType} inSheet={mobileNavBar} /></li>}
           </ul>
           {/* Dialogs live outside the list: a <ul> may only contain <li> (I-04.21). */}
           {!profile && openLogin && <Login setOpenLogin={handleSetOpenLogin} login={login} />}

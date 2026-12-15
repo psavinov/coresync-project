@@ -16,12 +16,17 @@ import styles from './ProfileBar.module.css';
 // would otherwise open the menu upwards, over the nav links.
 export const POPPER_CONFIG = { modifiers: [{ name: 'flip', enabled: false }] };
 
+// B-107: in the mobile nav sheet the menu doesn't hang under the name, inside the sheet's scroll area (it made the
+// sheet scroll and stayed below the fold); it opens on top of the sheet instead. An align breakpoint turns Popper off
+// (react-bootstrap marks the menu `data-bs-popper="static"`), so `.sheet-menu` places it.
+export const SHEET_ALIGN = { lg: 'end' };
+
 // I-14.12: the help menu: help center, then the feedback widget (FeedbackDialog) preset to each kind.
 const FEEDBACK_ITEMS = [
   { type: 'feedback', icon: 'smile' }, { type: 'bug', icon: 'alert' }, { type: 'feature', icon: 'flag' },
 ];
 
-function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings, onFeedback }) {
+function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings, onFeedback, inSheet = false }) {
   const { profile, logout } = useAuth();
   const { t } = useTranslation('auth');
   const inRouter = useInRouterContext();   // Header also renders outside the router (landing tests)
@@ -36,7 +41,8 @@ function ProfileBar ({ setOpenCanvas, handleMenuClick, setOpenSettings, onFeedba
         <div className="d-inline ms-1">{profile.name}</div>
         {unseen && <span className={styles.newDot} role="img" aria-label={t('common:whats_new.badge')} />}
       </Dropdown.Toggle>
-      <Dropdown.Menu className="p-2" popperConfig={POPPER_CONFIG}>
+      <Dropdown.Menu className={`p-2 ${inSheet ? styles.sheetMenu : ''}`}
+        {...(inSheet ? { align: SHEET_ALIGN } : { popperConfig: POPPER_CONFIG })}>
         {upgrade && (
           <>
             <Dropdown.Header>{t('common:upgrade.plan_label', { plan: upgrade.planName })}</Dropdown.Header>

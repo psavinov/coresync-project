@@ -71,6 +71,14 @@ describe('CSS architecture (I-09.07)', () => {
     expect(tokens).toMatch(/--cs-overlay-strong: rgba\(6, 10, 18, 0\.92\);/);
   });
 
+  test('[B-107] mobile menu: the user menu covers the sheet (fixed, own scroll) instead of extending its scroll area', () => {
+    const css = read('src/components/ProfileBar.module.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css).toMatch(/\.sheet-menu:global\(\.dropdown-menu\) \{[^}]*position: fixed;[^}]*top: 55px;[^}]*right: 15px;[^}]*left: 15px;[^}]*max-height: calc\(100dvh - 70px\);[^}]*overflow-y: auto;/);
+    // Same insets as the sheet it covers.
+    expect(read('src/components/Header.module.css')).toMatch(/\.nav-open ul\.top-nav \{[^}]*top: 55px;[^}]*right: 15px;[^}]*left: 15px;/);
+    expect(read('src/components/Header.js')).toMatch(/<ProfileBar [^>]*inSheet=\{mobileNavBar\}/);
+  });
+
   test('[B-003] adjacent buttons are 8 px apart, except where the container already spaces them', () => {
     const css = read('src/styles/utilities.css').replace(/\/\*[\s\S]*?\*\//g, '');
     expect(css).toMatch(/:where\(\.btn\) \+ :where\(\.btn\) \{\s*margin-inline-start: var\(--cs-space-2\);/);
