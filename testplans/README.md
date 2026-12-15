@@ -100,3 +100,4 @@ Cases marked "Before you start: account has data" assume this was done.
 | [22-time-zones-and-dates.md](22-time-zones-and-dates.md) | Local day, account time zone, reminder times, late check-ins, date formats |
 | [23-errors-and-recovery.md](23-errors-and-recovery.md) | Server/network errors, edit conflicts, rate limits, deleted links, bouncing email |
 | [24-native-app-api.md](24-native-app-api.md) | Token login/refresh for the iOS/Android apps, push device registry |
+| [25-billing-and-subscriptions.md](25-billing-and-subscriptions.md) | Plans page, checkout, Stripe payment, Settings › Subscription, Manage billing, trial, renewals and failed payments, billing emails |

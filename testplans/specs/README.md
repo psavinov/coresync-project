@@ -1,6 +1,6 @@
 # Test-plan specs
 
-Playwright specs for the manual test plans in `testplans/01–21`. Each test title starts with the case IDs it covers, e.g. `COM-006..009/011 · Invite, …`. Results of the first run are in [`../RUN-2026-12-13.md`](../RUN-2026-12-13.md).
+Playwright specs for the manual test plans in `testplans/01–25`. Each test title starts with the case IDs it covers, e.g. `COM-006..009/011 · Invite, …`. Results of the first run are in [`../RUN-2026-12-13.md`](../RUN-2026-12-13.md).
 
 ## Run
 
@@ -39,6 +39,10 @@ W=1 testplans/specs/run.sh tests/18-19.spec.mjs   # admin/limit tests change sha
 - **"More options":** editors keep optional fields (colour, importance, deadline, reminders) folded, and remember
   the choice per user. `openMore(dialog)` opens the section if it's closed.
 - **Throttling is off on the E2E stack.** AUTH-005 (login slowdown) needs the dev stack.
+- **Billing is off on the E2E stack** (no Stripe key). `25-billing.spec.mjs` puts subscriptions in place with
+  `billing.service.sync_subscription` and a Stripe-shaped object (the same role changes the webhook job makes), and mocks
+  the on-sale catalogue and the checkout URL with `page.route`. Cases marked **Needs: Stripe** in plan 25 (paying on
+  Stripe's page, Manage billing, test-clock renewals, VAT, reconciliation) are manual, on the dev stack with a sandbox key.
 - **AI isn't served on the E2E stack.** GOAL-022/025/026, PLN-010/011 and ADM-014 can't be fully verified there.
 - **Manual only:**
   - Google sign-in and Calendar.
