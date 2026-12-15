@@ -58,4 +58,16 @@ describe('progress and chips (DS-12)', () => {
       expect(readFileSync(resolve(SRC, f), 'utf8')).toMatch(/border-inline-start: var\(--cs-stripe\) solid var\(--value-color\)/);
     }
   });
+
+  test('[B-116] the goal page lines the target bar up with the ladder: full width, same gap, a gap below; 1 or 3 columns', () => {
+    const { container } = render(<TargetBar reached="min" className="extra" />);
+    expect(container.firstChild).toHaveClass('extra');
+    const css = readFileSync(resolve(SRC, 'canvas/GoalDetail.module.css'), 'utf8');
+    const bar = css.match(/div\.ladder-bar \{([^}]*)\}/)[1];
+    expect(bar).toMatch(/max-width: none/);
+    expect(bar).toMatch(/gap: var\(--cs-space-2\)/);
+    expect(bar).toMatch(/margin-bottom: var\(--cs-space-1\)/);
+    expect(css).toMatch(/minmax\(clamp\(\(100% - 2 \* var\(--cs-space-2\)\) \/ 3, \(30rem - 100%\) \* 999, 100%\), 1fr\)/);
+    expect(readFileSync(resolve(SRC, 'canvas/GoalDetail.js'), 'utf8')).toMatch(/<TargetBar [^>]*className=\{styles\.ladderBar\}/);
+  });
 });

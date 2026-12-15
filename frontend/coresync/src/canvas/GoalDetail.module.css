@@ -1,11 +1,22 @@
 /* Goal detail (I-04.09): targets ladder, deadline countdown, actions per level with recent check-ins. */
 .ladder {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  /* B-116: three across (one per segment of the target bar) when the ladder is at least 30rem wide, else stacked;
+     never 2 + 1, which wouldn't match the bar. The clamp's middle term is huge-positive below 30rem, negative above. */
+  grid-template-columns: repeat(auto-fit,
+    minmax(clamp((100% - 2 * var(--cs-space-2)) / 3, (30rem - 100%) * 999, 100%), 1fr));
   gap: var(--cs-space-2);
   margin: 0 0 var(--cs-space-3);
   padding: 0;
   list-style: none;
+}
+
+/* B-116: the target bar spans the ladder with the ladder's column gap, so each segment sits over its card (one row
+   of three on wide screens); a small gap keeps it off the cards. `div.` outranks the bar's own max-width and gap. */
+div.ladder-bar {
+  max-width: none;
+  gap: var(--cs-space-2);
+  margin-bottom: var(--cs-space-1);
 }
 
 .step {

@@ -244,7 +244,7 @@ const GoalDetail = memo(function GoalDetail({
         {t(`ladder.deadline.${deadline.key}`, { count: deadline.days })}
       </p>
       <h2 className="h6">{t('ladder.title')}</h2>
-      <TargetBar reached={goal.reached || null} />
+      <TargetBar reached={goal.reached || null} className={styles.ladderBar} />
       <ol className={styles.ladder}>
         {LEVELS.map((level, index) => {
           const reached = index <= reachedIndex;
