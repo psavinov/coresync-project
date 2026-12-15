@@ -337,6 +337,21 @@ tests:
             exp_annotations: {runbook: docs/runbooks/mass-bounce.md, summary: More than 5% of the emails sent in the last hour hard-bounced}
   - interval: 1m
     input_series:
+      - series: 'coresync_email_total{category="digest",outcome="sent"}'
+        values: "0+6x80"
+      - series: 'coresync_email_total{category="digest",outcome="suppressed_preference"}'
+        values: "0+50x80"
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: EmailVolumeHigh
+        exp_alerts: []
+      - eval_time: 70m
+        alertname: EmailVolumeHigh
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {runbook: docs/runbooks/mass-bounce.md, summary: More than 300 emails sent in the last hour}
+  - interval: 1m
+    input_series:
       - series: 'coresync_email_outbox_oldest_age_seconds'
         values: "2000x30"
     alert_rule_test:

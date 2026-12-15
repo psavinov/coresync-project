@@ -266,6 +266,12 @@ groups:
         annotations:
           summary: "Spam complaints above 0.3% of the emails sent in 24 hours"
           runbook: docs/runbooks/mass-bounce.md
+      - alert: EmailVolumeHigh                     # BR-13: a loop or abuse, not real traffic (≤150 beta testers send far less)
+        expr: sum(increase(coresync_email_total{outcome="sent"}[1h])) > 300
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 300 emails sent in the last hour"
+          runbook: docs/runbooks/mass-bounce.md
       - alert: EmailOutboxStuck
         expr: coresync_email_outbox_oldest_age_seconds > 1800
         for: 10m
