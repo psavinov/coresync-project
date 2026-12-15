@@ -12,4 +12,3 @@ htmlcov
 **/__pycache__
 **/*.pyc
 test
-src/frontend
