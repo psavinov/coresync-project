@@ -18,6 +18,7 @@ import { useEntitlement } from '../context/useEntitlement';
 import { VALUE_PALETTE } from '../styles/palette';
 import AppButton from '../components/common/Button';
 import MoreOptions from "../components/common/MoreOptions";
+import { rangeFill } from '../util/rangeFill';
 
 // DI-005: a new value or goal starts in the middle of the 1–5 scale (as onboarding does), not at "matters a little".
 const DEFAULT_WEIGHT = 3;
@@ -212,7 +213,7 @@ function ValueEditor({selectedValue, setOpen, currentValues, addValue, setSelect
               <Row className="my-3">
                 <Col className="text-justify">
                   <Form.Label htmlFor="value-weight">{t('importance.label', { value: weight })}</Form.Label>
-                  <Form.Range id="value-weight" {...validation.fieldProps('value-weight', 'weightHelpBlock')} min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
+                  <Form.Range id="value-weight" {...validation.fieldProps('value-weight', 'weightHelpBlock')} min={1} max={5} step={1} value={weight} style={rangeFill(weight)} onChange={(event) => setWeight(event.target.value)}/>
                       <FieldError id={validation.errorId('value-weight')}>{validation.messageFor('value-weight')}</FieldError>
                   <FieldHelp id="weightHelpBlock" learnMore="values">{t('importance.help')}</FieldHelp>
                 </Col>

@@ -735,3 +735,35 @@
   --bs-btn-disabled-border-color: var(--cs-dawn);
   font-weight: 600;
 }
+
+/* B-114: range track (importance sliders). Bootstrap's --bs-secondary-bg was the dialog's own surface in the dark
+   theme (invisible) and #EDF0F4 on white in the light one (1.1:1). --cs-border-strong is the boundary token: >= 3:1 on
+   surface and page in both themes (WCAG 1.4.11). Separate rules: one unknown pseudo-element would drop the whole rule.
+   Firefox also fills the part up to the thumb. */
+/* WebKit/Blink fill to the thumb from --cs-range-fill (0–1, util/rangeFill.js); the 0.5rem offsets follow the thumb's
+   centre (1rem thumb). Thumbs take the theme's primary: Bootstrap compiles the light one in. */
+.form-range {
+  --cs-range-stop: calc(var(--cs-range-fill, 0) * (100% - 1rem) + 0.5rem);
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--cs-primary) var(--cs-range-stop), var(--cs-border-strong) var(--cs-range-stop));
+}
+
+.form-range::-webkit-slider-thumb {
+  background-color: var(--cs-primary);
+}
+
+.form-range::-moz-range-thumb {
+  background-color: var(--cs-primary);
+}
+
+.form-range::-moz-range-track {
+  background-color: var(--cs-border-strong);
+}
+
+.form-range::-moz-range-progress {
+  height: 0.5rem;
+  border-radius: 1rem;
+  background-color: var(--cs-primary);
+}

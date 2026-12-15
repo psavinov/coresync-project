@@ -23,6 +23,7 @@ import Hint from '../hints/Hint';
 import { useHints } from '../hints/HintsProvider';
 import MoreOptions from "../components/common/MoreOptions";
 import Icon from '../components/common/Icon';
+import { rangeFill } from '../util/rangeFill';
 
 // DI-005: a new value or goal starts in the middle of the 1–5 scale (as onboarding does), not at "matters a little".
 const DEFAULT_WEIGHT = 3;
@@ -272,7 +273,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                <Row className="my-2">
                   <Col className="text-justify">
                     <Form.Label htmlFor="goal-weight">{t('importance.label', { value: weight })}</Form.Label>
-                    <Form.Range id="goal-weight" {...validation.fieldProps('goal-weight', 'weightHelpBlock')} min={1} max={5} step={1} value={weight} onChange={(event) => setWeight(event.target.value)}/>
+                    <Form.Range id="goal-weight" {...validation.fieldProps('goal-weight', 'weightHelpBlock')} min={1} max={5} step={1} value={weight} style={rangeFill(weight)} onChange={(event) => setWeight(event.target.value)}/>
                     <FieldError id={validation.errorId('goal-weight')}>{validation.messageFor('goal-weight')}</FieldError>
                     <FieldHelp id="weightHelpBlock">{t('importance.help')}</FieldHelp>
                   </Col>

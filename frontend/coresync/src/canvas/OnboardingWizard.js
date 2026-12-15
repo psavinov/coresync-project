@@ -13,6 +13,7 @@ import ValueCatalogue from './ValueCatalogue';
 import { goalDraftFrom, useGoalSuggestions } from './GoalInspiration';
 import { actionFromSuggestion, useActionSuggestions } from './ActionSuggestions';
 import PageHeader from '../components/layout/PageHeader';
+import { rangeFill } from '../util/rangeFill';
 
 export const STEPS = ['intro', 'values', 'importance', 'goals', 'actions'];
 export const MIN_VALUES = 3;
@@ -290,6 +291,7 @@ export default function OnboardingWizard({ values, goals, loaded, addValue, upda
             {t('onboarding.importance.label', { value: value.title, weight: weights[value._id] || value.weight })}
           </Form.Label>
           <Form.Range id={`weight-${value._id}`} min={1} max={5} step={1} value={weights[value._id] || value.weight}
+            style={rangeFill(weights[value._id] || value.weight)}
             onChange={(event) => setWeights({ ...weights, [value._id]: Number(event.target.value) })} />
         </div>
       ))}
