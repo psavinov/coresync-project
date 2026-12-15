@@ -60,6 +60,7 @@ from util.http import error, json_body
 from util.rate_limit import rate_limit
 from util.time_util import iso_utc, utcnow
 from util.ulid import new_ulid
+from social.rollout import social_rollout
 
 bp = Blueprint("social_chat", __name__)
 log = logging.getLogger(__name__)
@@ -111,6 +112,7 @@ def _with_etag(payload):
 @bp.route("/social/conversations", methods=["GET"])
 @returns_json
 @token_required
+@social_rollout
 def list_conversations():
     db, me = get_db(), g.current_user["_id"]
     conversations = list(db[CONVERSATIONS].find({"participants": me, "closed": {"$ne": True}}))
@@ -138,6 +140,7 @@ def list_conversations():
 @bp.route("/social/conversations/<conversation_id>/messages", methods=["GET"])
 @returns_json
 @token_required
+@social_rollout
 def list_messages(conversation_id):
     db, me = get_db(), g.current_user["_id"]
     conversation = _open_conversation(db, conversation_id, me)
@@ -166,6 +169,7 @@ def list_messages(conversation_id):
 @rate_limit(20, 60, "social_message")
 @returns_json
 @token_required
+@social_rollout
 def send_message(conversation_id):
     body = MessageIn(**json_body())
     db, me = get_db(), g.current_user["_id"]
@@ -229,6 +233,7 @@ def _notify_message(db, sender, recipient, conversation_id, message_id):
 @bp.route("/social/badge", methods=["GET"])
 @returns_json
 @token_required
+@social_rollout
 def badge():
     db, me = get_db(), g.current_user["_id"]
     invites = db[INVITES].count_documents({"to_user": me, "status": "pending", "expires_at": {"$gt": utcnow()}})
@@ -239,6 +244,7 @@ def badge():
 @bp.route("/social/conversations/<conversation_id>/read", methods=["POST"])
 @returns_json
 @token_required
+@social_rollout
 def mark_read(conversation_id):
     db, me = get_db(), g.current_user["_id"]
     conversation = _open_conversation(db, conversation_id, me)

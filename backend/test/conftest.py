@@ -187,6 +187,9 @@ def db(monkeypatch):
     database = client.get_database(APP.config["database_name"])
     from migrations import MigrationRunner
     MigrationRunner(database).upgrade()   # indexes etc., as `python -m migrations upgrade` would
+    # BR-17: the `social` rollout flag is seeded dark; tests exercise the social API with it on, like the E2E
+    # global setup. test_social_rollout.py covers it off.
+    database.flags.update_one({"_id": "social"}, {"$set": {"enabled": True, "rollout": 100, "targeting": {"cohorts": []}}})
     from flags import service as flag_service
     from rbac import service
     service.CACHE.clear()                 # entitlement cache keys repeat across fresh databases

@@ -25,6 +25,7 @@ from util.field_crypto import chat_keyring, conversation_preview
 from util.http import error
 from util.rate_limit import rate_limit
 from util.time_util import iso_utc, utcnow
+from social.rollout import social_rollout
 
 bp = Blueprint("social_contacts", __name__)
 LIST_LIMIT = 200
@@ -51,6 +52,7 @@ def remove_contact(db, contact, by, now=None):
 @bp.route("/social/contacts", methods=["GET"])
 @returns_json
 @token_required
+@social_rollout
 def list_contacts():
     db, me = get_db(), g.current_user["_id"]
     contacts = list(db[CONTACTS].find({"users": me, "active": True}).limit(LIST_LIMIT))
@@ -78,6 +80,7 @@ def list_contacts():
 @rate_limit(60, 3600, "social_contact_remove")
 @returns_json
 @token_required
+@social_rollout
 def delete_contact(contact_id):
     db, me = get_db(), g.current_user["_id"]
     contact = db[CONTACTS].find_one({"_id": contact_id[:64], "users": me, "active": True})

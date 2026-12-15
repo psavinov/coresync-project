@@ -21,6 +21,7 @@ import Icon from './common/Icon';
 import LoadingOverlay from './common/LoadingOverlay';
 import useReauth from './reauth/useReauth';
 import SocialPrivacySettings from './profile/SocialPrivacySettings';
+import { FLAGS, useFlag } from '../context/useFlag';
 import AvatarSetting from './profile/AvatarSetting';
 import { FlagLabel, LANGUAGE_NAMES } from './LanguageSelector';
 import { useLanguageSync } from './LanguageSync';
@@ -153,6 +154,7 @@ function AppearanceTab() {
 function Settings ({setOpenSettings, tab, onTabChange, sectionLinked = false}) {
   const { profile, updateProfile, setProfile } = useAuth();
   const { t } = useTranslation('settings');
+  const socialOn = useFlag(FLAGS.SOCIAL, false) === true;
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
@@ -268,8 +270,8 @@ function Settings ({setOpenSettings, tab, onTabChange, sectionLinked = false}) {
                   </Tab.Pane>
                   <Tab.Pane eventKey="social" mountOnEnter>
                     <RetirePrivacyTip />
-                    <SocialPrivacySettings />
-                    <div className="mt-4"><PrivacySettings /></div>
+                    {socialOn && <SocialPrivacySettings />}{/* BR-17: matching settings only while Community is on */}
+                    <div className={socialOn ? 'mt-4' : undefined}><PrivacySettings /></div>
                     <div className="mt-4"><AiSettings /></div>
                   </Tab.Pane>
                   <Tab.Pane eventKey="account" mountOnEnter>

@@ -52,6 +52,14 @@ describe('settings tabs as routes (I-05.16)', () => {
     expect(screen.queryByRole('button', { name: 'Save' }) === null).toBe(['social', 'notifications', 'language', 'appearance'].includes(tab));
   });
 
+  test.each([[true, true], [false, false], [undefined, false]])('[BR-17] matching settings only while the social flag is on (%s)', (flag, shown) => {
+    const flags = flag === undefined ? {} : { social: flag };
+    useAuth.mockReturnValue({ profile: PROFILE, updateProfile: vi.fn(), setProfile: vi.fn(), entitlements: { flags } });
+    render(<MemoryRouter><Settings tab="social" onTabChange={vi.fn()} setOpenSettings={vi.fn()} /></MemoryRouter>);
+    expect(screen.getByText('privacy panel')).toBeInTheDocument();
+    expect(screen.queryByText('social panel') !== null).toBe(shown);
+  });
+
   test('[B-071] an empty Name is shown next to the field and not sent; from the Account tab it goes back to Profile', async () => {
     const updateProfile = vi.fn();
     const onTabChange = vi.fn();

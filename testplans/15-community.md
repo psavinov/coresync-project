@@ -166,3 +166,11 @@ the background — allow ~10 minutes after changing your card, or ask the develo
 - User: Premium with a new invite and an unread message
 - Steps: 1. Look at the navigation.
 - Expected: "2 new in Community"; the sections show "1 new invite" and "1 unread message". The badges clear once seen.
+
+### COM-030 · Community switched off (beta wave 1, BR-17)
+- User: Free, with the `social` flag off (the seeded state)
+- Steps: 1. Look at the navigation. 2. Open `/app/community`. 3. Settings › Social & privacy. 4. Call
+  `GET /api/v1/social/contacts` with the user's token.
+- Expected: 1. No "Community" item. 2. Back on `/app`. 3. No "Community visibility" or matching settings; the general
+  privacy and AI settings are there. 4. 404 with code `SOCIAL_OFF`. Blocking and reporting still work. Turning the
+  flag on (Admin flags API) brings everything back without a deploy.

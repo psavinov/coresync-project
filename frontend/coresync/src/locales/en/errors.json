@@ -152,5 +152,8 @@
   "IDEMPOTENCY_KEY_REUSED": "This request was already sent with different details. Reload and try again.",
   "IDEMPOTENCY_KEY_INVALID": "Something went wrong. Please try again.",
   "INVALID_CURSOR": "This list has changed. Reload to see it from the start.",
-  "PLACES_NOT_IMPORTED": "City search isn't available right now. Try again later."
+  "PLACES_NOT_IMPORTED": "City search isn't available right now. Try again later.",
+  "INVITE_REQUIRED": "CoreSync is in a private beta: you need an invite code to sign up.",
+  "INVITE_INVALID": "This invite code isn't valid or has been used up.",
+  "SOCIAL_OFF": "Community isn't available yet."
 }

@@ -281,3 +281,22 @@ test('COM-028 · Opting out removes you', async ({ page }) => {
   await community(page, a);
   await expect(main(page)).toContainText('No suggestions right now.');
 });
+
+// COM-030 · the flag itself is global and the run is parallel: the SPA side is checked with the flag answered off
+// for this page only; the API side (404 SOCIAL_OFF) is in backend test_social_rollout.py.
+test('COM-030 · Community switched off', async ({ page }) => {
+  const u = await persona();
+  await page.route('**/api/v1/me/entitlements', async (route) => {
+    const res = await route.fetch();
+    const json = await res.json();
+    await route.fulfill({ response: res, json: { ...json, flags: { ...json.flags, social: false } } });
+  });
+  await openApp(page, u);
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Community' })).toHaveCount(0);
+  await page.goto('/app/community');
+  await expect(page).toHaveURL(/\/app$/);
+  await page.goto('/settings/social');
+  const d = page.getByRole('dialog').first();
+  await expect(d.getByRole('tab', { name: 'Social & privacy', selected: true })).toBeVisible();
+  await expect(d.getByText('Community visibility')).toHaveCount(0);
+});

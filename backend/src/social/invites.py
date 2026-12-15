@@ -49,6 +49,7 @@ from util.http import error, json_body
 from util.rate_limit import rate_limit
 from util.time_util import iso_utc, utcnow
 from util.idempotency import idempotent
+from social.rollout import social_rollout
 
 log = logging.getLogger(__name__)
 
@@ -101,6 +102,7 @@ def send_invite(db, sender, recipient, preset_id=None, message=None, now=None):
 @rate_limit(30, 3600, "social_invite")
 @returns_json
 @token_required
+@social_rollout
 @requires_feature("social.enabled")
 @idempotent                                  # I-15.05
 def create_invite():
@@ -171,6 +173,7 @@ def _contact_of(db, pair):
 @bp.route("/social/invites", methods=["GET"])
 @returns_json
 @token_required
+@social_rollout
 @requires_feature("social.enabled")
 def list_invites():
     db, me, now = get_db(), g.current_user["_id"], utcnow()
@@ -215,6 +218,7 @@ def _pending_for(db, invite_id, field, me, now):
 @rate_limit(60, 3600, "social_invite_respond")
 @returns_json
 @token_required
+@social_rollout
 @requires_feature("social.enabled")
 def accept_invite(invite_id):
     db, me, now = get_db(), g.current_user["_id"], utcnow()
@@ -268,6 +272,7 @@ def accept(db, doc, now=None):
 @rate_limit(60, 3600, "social_invite_respond")
 @returns_json
 @token_required
+@social_rollout
 @requires_feature("social.enabled")
 def decline_invite(invite_id):
     db, me, now = get_db(), g.current_user["_id"], utcnow()
@@ -284,6 +289,7 @@ def decline_invite(invite_id):
 @rate_limit(60, 3600, "social_invite_respond")
 @returns_json
 @token_required
+@social_rollout
 @requires_feature("social.enabled")
 def withdraw_invite(invite_id):
     db, me, now = get_db(), g.current_user["_id"], utcnow()

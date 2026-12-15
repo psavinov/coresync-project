@@ -34,6 +34,7 @@ from social.scoring import badge, params
 from suggestions.repository import resolve_lang
 from util.http import error
 from util.time_util import utcnow
+from social.rollout import social_rollout
 
 bp = Blueprint("social_discover", __name__)
 PAGE_SIZE = 10
@@ -88,6 +89,7 @@ def _why(row, card, thresholds):
 @bp.route("/social/matches", methods=["GET"])
 @returns_json
 @token_required
+@social_rollout
 @requires_feature("social.enabled")
 def list_matches():
     db, me = get_db(), g.current_user["_id"]
@@ -144,6 +146,7 @@ def _page(db, me, query):
 @bp.route("/social/matches/<card_id>/dismiss", methods=["POST"])
 @returns_json
 @token_required
+@social_rollout
 @requires_feature("social.enabled")
 def dismiss(card_id):
     db, me = get_db(), g.current_user["_id"]

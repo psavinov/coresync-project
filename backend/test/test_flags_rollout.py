@@ -2,6 +2,14 @@
 from flags import rollout
 from migrations.runner import discover
 
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def seeded_social(db):
+    """These tests are about the seeded state: undo conftest's "social on" (BR-17)."""
+    db.flags.update_one({"_id": "social"}, {"$set": {"enabled": False, "rollout": 0, "targeting": {"cohorts": ["beta"]}}})
+
 
 def test_seed_creates_missing_flags_once_and_never_overwrites(db):
     assert db.flags.count_documents({}) == 5             # migrations 0035 + 0056 (ai_kill_switch) ran in the db fixture
