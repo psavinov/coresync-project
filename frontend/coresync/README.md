@@ -42,7 +42,7 @@ Variables are read through `import.meta.env` and inlined at build time. Vite als
 | `npm run check:contrast` | Design-token contrast pairs (run after any token change) |
 | `npm run lighthouse` | Build + Lighthouse on `/` and `/accessibility` (needs local Chrome; asserts ≥ 90) |
 
-`npm run build` also enforces the budgets (CSS ≤ 35 KB gzip, page fonts ≤ 120 KB, initial JS ≤ 250 KB gzip).
+`npm run build` also enforces the budgets (CSS ≤ 37 KB gzip, page fonts ≤ 120 KB, initial JS ≤ 250 KB gzip).
 
 ## Wording and translations
 

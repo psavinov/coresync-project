@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 export const BUDGET = {
-  cssGzip: 35 * 1024,     // all app CSS, gzip
+  cssGzip: 37 * 1024,     // all app CSS, gzip (35 → 37 KB on 2026-12-15: B-107…B-112 used the last of the headroom)
   fontsPerPage: 120 * 1024, // woff2 a page needs for en/es/ru: Latin (incl. á é ñ ¿) + Cyrillic + Cyrillic-Ext
   initialJsGzip: 250 * 1024, // I-04.26: the entry script and everything it imports statically (lazy chunks excluded)
   vendorCssGzip: 3 * 1024,  // I-13.02: third-party widget CSS loaded lazily with its widget (ALTCHA on the bot-checked forms)

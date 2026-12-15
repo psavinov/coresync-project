@@ -25,13 +25,13 @@ describe('CSS / font budget gate (I-09.24)', () => {
   });
 
   test('reports the free room under each budget (DS-03)', () => {
-    const line = headroom({ cssGzip: 30 * 1024, fontsPerPage: 100 * 1024, initialJsGzip: 260 * 1024 });
+    const line = headroom({ cssGzip: 32 * 1024, fontsPerPage: 100 * 1024, initialJsGzip: 260 * 1024 });
     expect(line).toBe('headroom: CSS 5.0 KB · fonts 20.0 KB · initial JS -10.0 KB');
   });
 
-  test('fails when CSS gzip is over 35 KB', () => {
+  test('fails when CSS gzip is over 37 KB', () => {
     asset('index-a.css', randomBytes(40 * 1024).toString('hex'));              // incompressible enough
-    expect(check(measure(dir)).join()).toMatch(/CSS .* gzip > 35.0 KB/);
+    expect(check(measure(dir)).join()).toMatch(/CSS .* gzip > 37.0 KB/);
   });
 
   test('lazy vendor widget CSS has its own 3 KB budget, outside the app CSS (I-13.02)', () => {
