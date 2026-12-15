@@ -11,4 +11,14 @@ Short guides to the ideas behind CoreSync.
 - [Staying safe in the community](/help/community-safety): habits for meeting people through CoreSync.
 - [FAQ](/help/faq): common questions.
 
+## If you’re having a hard time
+
+CoreSync is a planning tool, not a health or crisis service, and we don’t monitor what you write. If you’re thinking about
+hurting yourself, or someone is hurting you, please talk to someone now:
+
+- **Find A Helpline** lists free, confidential lines in your country: [findahelpline.com](https://findahelpline.com)
+- **Spain:** 024 (suicidal thoughts, 24 h) · 016 (gender violence, leaves no trace on the bill)
+- **UK & Ireland:** Samaritans 116 123 · **US & Canada:** call or text 988
+- **Emergency:** 112 in Europe, 911 in the US and Canada
+
 Can’t find an answer? Write to us at info@coresync.me.
