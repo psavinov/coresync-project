@@ -9,7 +9,9 @@ import App from '../../App';
 import i18n from '../../i18n';
 
 const MARK = '[ru] ';
-const mark = (value) => (typeof value === 'string' ? MARK + value : Object.fromEntries(Object.entries(value).map(([k, v]) => [k, mark(v)])));
+// <Trans> strings (I-14.17) render one text node per segment: mark the text after every tag as well.
+const markText = (value) => MARK + value.replace(/(<\/?\w+>)(\s*)(?=[^<\s])/g, `$1$2${MARK}`);
+const mark = (value) => (typeof value === 'string' ? markText(value) : Object.fromEntries(Object.entries(value).map(([k, v]) => [k, mark(v)])));
 const ALLOWED = new Set([
   'CoreSync', 'Example Street', 'Example City, 00000', 'info@coresync.me', 'English', 'Русский', 'Español', 'ru',
   'Google success', 'Google failure', 'I am not a robot',   // setupTests doubles

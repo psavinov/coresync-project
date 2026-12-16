@@ -53,11 +53,41 @@ describe('static sections', () => {
   test('[FE-16] social icons are decorative until a profile URL is configured', () => {
     setCookieConsent({ media: true });   // map loaded: no consent placeholder (its button and link)
     render(<Contact />);
-    // DS-17: the email address is a mailto link; no social links
+    // DS-17: the email address is a mailto link; no social links (I-14.17: plus the one-pager and partnership links)
     const links = screen.queryAllByRole('link');
-    expect(links).toHaveLength(1);
-    expect(links[0].getAttribute('href')).toMatch(/^mailto:/);
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/docs/coresync-one-pager.pdf', 'mailto:partnership@coresync.me', 'mailto:info@coresync.me']);
     expect(screen.queryAllByRole('button')).toHaveLength(0);
+  });
+
+  test('[I-14.17] Investors and Integrations cards under the intro, before the map', async () => {
+    render(<Contact />);
+    const investors = screen.getByRole('heading', { level: 3, name: 'Investors' }).parentElement;
+    const integrations = screen.getByRole('heading', { level: 3, name: 'Integrations' }).parentElement;
+    expect(investors.parentElement).toBe(integrations.parentElement);   // one row
+    expect(investors).toHaveTextContent("We're looking for investors, does it sound interesting to you? Take a look at our one-pager!");
+    const onePager = within(investors).getByRole('link', { name: 'one-pager' });
+    expect(onePager).toHaveAttribute('href', '/docs/coresync-one-pager.pdf');
+    expect(onePager).toHaveAttribute('target', '_blank');
+    expect(onePager).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(onePager).toHaveAccessibleDescription('(PDF, opens in a new tab)');
+    expect(within(investors).getByText('(PDF, opens in a new tab)')).toHaveClass('visually-hidden');
+    expect(within(integrations).getByRole('link', { name: 'reach out' })).toHaveAttribute('href', 'mailto:partnership@coresync.me');
+    const intro = screen.getByText('Questions, ideas or feedback? Get in touch!');
+    const mapPlaceholder = screen.getByText(/The map is provided by Google Maps/);
+    expect(intro.compareDocumentPosition(investors) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(integrations.compareDocumentPosition(mapPlaceholder) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(await axeViolations(screen.getByRole('heading', { name: 'Contact' }).closest('section'))).toEqual([]);
+  });
+
+  test('[I-14.17] the served one-pager is the latest one in docs/', async () => {
+    const { createHash } = await import('node:crypto');
+    const { existsSync, readFileSync } = await import('node:fs');
+    const { latestOnePager, TARGET } = await import('../../../scripts/sync-one-pager.mjs');
+    expect(existsSync(TARGET)).toBe(true);
+    const source = latestOnePager();
+    if (!source) return;   // docs/ isn't there (e.g. inside the image build): nothing to compare
+    const sha = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');
+    expect(sha(TARGET), 'run `npm run sync:one-pager`').toBe(sha(source));
   });
 
   test('[FE-16] configured social profiles render as labelled links', async () => {

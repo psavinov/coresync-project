@@ -74,6 +74,11 @@
   "contact": {
     "title": "Contact",
     "intro": "Questions, ideas or feedback? Get in touch!",
+    "investors_title": "Investors",
+    "investors_text": "We're looking for investors, does it sound interesting to you? Take a look at our <anchor>one-pager</anchor>!",
+    "integrations_title": "Integrations",
+    "integrations_text": "We collect anonymised behavioural data and are open to partnership proposals: <anchor>reach out</anchor> if you think our services can work together!",
+    "pdf_hint": "(PDF, opens in a new tab)",
     "map": "CoreSync location",
     "twitter": "CoreSync on X (Twitter)",
     "facebook": "CoreSync on Facebook",

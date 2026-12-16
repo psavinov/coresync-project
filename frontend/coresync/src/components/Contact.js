@@ -1,11 +1,14 @@
-import { useTranslation } from 'react-i18next';
+import { useId } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import Icon from './common/Icon';
 import Button from 'react-bootstrap/Button';
 import styles from '../landing/landing.module.css';
 import { getCookieConsent, setCookieConsent, useCookieConsent } from '../privacy/cookieConsent';
 // Social profiles are linked only when configured (FE-16): no fake, unclickable "links".
 // Contact details are data, the same in every language.
-export const CONTACT = { street: 'Example Street', city: 'Example City, 00000', email: 'info@coresync.me' };
+export const CONTACT = { street: 'Example Street', city: 'Example City, 00000', email: 'info@coresync.me', partnershipEmail: 'partnership@coresync.me' };
+// I-14.17: the latest one-pager, copied from docs/ by `npm run sync:one-pager` and served by the web image.
+export const ONE_PAGER_URL = '/docs/coresync-one-pager.pdf';
 const MAP_EMBED = 'https://www.google.com/maps/embed?pb=example';
 export const MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=Example%20Street%2C%20Example%20City';
 
@@ -30,6 +33,34 @@ function ContactMap() {
   );
 }
 
+/** I-14.17: "Investors" (one-pager PDF) and "Integrations" (partnership email), side by side under the intro. */
+function InvitationCards() {
+  const { t } = useTranslation('landing');
+  const hintId = useId();
+  const onePager = (
+    // eslint-disable-next-line jsx-a11y/anchor-has-content, jsx-a11y/control-has-associated-label -- <Trans> fills in the link text
+    <a href={ONE_PAGER_URL} target="_blank" rel="noopener noreferrer" aria-describedby={hintId} />
+  );
+  return (
+    <div className={styles.invitationCards}>
+      <div className={styles.invitationCard}>
+        <h3 className={styles.invitationTitle}><Icon name="trend-up" className={styles.contactIcon} />{t('contact.investors_title')}</h3>
+        <p>
+          <Trans t={t} i18nKey="contact.investors_text" components={{ anchor: onePager }} />
+          {' '}<span id={hintId} className="visually-hidden">{t('contact.pdf_hint')}</span>
+        </p>
+      </div>
+      <div className={styles.invitationCard}>
+        <h3 className={styles.invitationTitle}><Icon name="category-relationships" className={styles.contactIcon} />{t('contact.integrations_title')}</h3>
+        <p>
+          {/* eslint-disable-next-line jsx-a11y/anchor-has-content, jsx-a11y/control-has-associated-label -- <Trans> fills in the link text */}
+          <Trans t={t} i18nKey="contact.integrations_text" components={{ anchor: <a href={`mailto:${CONTACT.partnershipEmail}`} /> }} />
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export const SOCIAL_LINKS = [
   { network: 'twitter', labelKey: 'contact.twitter', url: import.meta.env.REACT_APP_SOCIAL_TWITTER },
   { network: 'facebook', labelKey: 'contact.facebook', url: import.meta.env.REACT_APP_SOCIAL_FACEBOOK },
@@ -46,6 +77,7 @@ function Contact () {
           <h2 className={styles.sectionTitle}>{t('contact.title')}</h2>
           <p className={styles.sectionDescription}>{t('contact.intro')}</p>
         </div>
+        <InvitationCards />
       </div>
 
       <ContactMap />

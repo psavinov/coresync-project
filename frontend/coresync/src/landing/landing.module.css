@@ -295,6 +295,36 @@
   color: var(--cs-primary);
 }
 
+/* I-14.17: "Investors" and "Integrations" under the Contact intro: one row on desktop with a wide gap, stacked on
+   narrow screens, equal height. */
+.invitation-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--cs-space-6);
+  max-width: 60rem;
+  margin: 0 auto var(--cs-space-6);
+}
+
+.invitation-card {
+  padding: var(--cs-space-4);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-lg);
+  background: var(--cs-bg);
+  color: var(--cs-text);
+}
+
+.invitation-card p {
+  margin: 0;
+}
+
+.invitation-title {
+  display: flex;
+  align-items: center;
+  gap: var(--cs-space-2);
+  margin: 0 0 var(--cs-space-2);
+  font-size: 1.25rem;
+}
+
 .contact .social-links {
   display: flex;
   justify-content: center;
