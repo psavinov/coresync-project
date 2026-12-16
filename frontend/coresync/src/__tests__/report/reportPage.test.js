@@ -287,6 +287,30 @@ describe('ReportPage (I-02.09)', () => {
     expect(summary.getByText('Health: Needs attention → Aligned')).toBeInTheDocument();
   });
 
+  test('RP-02: what moved the score replaces the score line; points bar and value card points add up', () => {
+    reportApi.explainScoreAPICall.mockImplementation((u, a, b, tk, ok) => ok({
+      reasons: [{ code: 'SCORE_CHANGED', params: { delta: 8, since: '2026-11-03T08:00:00' } }, { code: 'TARGETS_ADDED', params: { count: 2 } }],
+      alignment: { from: 64, to: 72, delta: 8 },
+      by_value: { v2: { title: 'Health', points: { from: 24, to: 15, delta: -9 }, weight: { from: 5, to: 5 }, events: {} },
+        v1: { title: 'Family', points: { from: 9, to: 10, delta: 1 }, weight: { from: 4, to: 4 }, events: {} } },
+    }));
+    const withPoints = { ...REPORT, metrics: { ...REPORT.metrics, by_value: {
+      v1: { ...REPORT.metrics.by_value.v1, points_lost: 10, direction: 'over' },
+      v2: { ...REPORT.metrics.by_value.v2, points_lost: 15, direction: 'under' },
+      v3: { ...REPORT.metrics.by_value.v3, points_lost: 3, direction: 'under' },
+    } } };
+    renderPage({ report: withPoints });
+    const summary = within(screen.getByRole('region', { name: 'Summary' }));
+    expect(summary.getByText('64 → 72 (+8)')).toBeInTheDocument();
+    expect(summary.queryByText(/^Score \+8 since/)).toBeNull();
+    expect(summary.getByText('You added targets to 2 goals.')).toBeInTheDocument();
+    expect(summary.getByRole('link', { name: 'Health' })).toHaveAttribute('href', '#report-value-v2');
+    const values = within(screen.getByRole('region', { name: 'Your values' }));
+    expect(values.getByText('\u221215 points')).toBeInTheDocument();
+    expect(values.getByText('\u221210 points')).toBeInTheDocument();
+    expect(values.getByText('\u22123 points')).toBeInTheDocument();                  // 15 + 10 + 3 = 100 − 72
+  });
+
   test('compare (RP-01): the report page links to the compare page', () => {
     renderPage();
     const card = screen.getByRole('region', { name: 'Compare reports' });

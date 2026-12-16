@@ -169,7 +169,9 @@ def compare_report_snapshots(user_id):
 @returns_json
 @token_required
 def explain_score_change(user_id):
-    """I-02.24: why the score changed between the latest two snapshots (or `?a=&b=`)."""
+    """I-02.24: why the score changed between the latest two snapshots (or `?a=&b=`): `reasons`, and (RP-02) the
+    `alignment` from → to with `by_value` {title, points {from, to, delta}, weight {from, to}, events}: the per-value
+    point deltas add up to the score change."""
     from report.compare import explain
     from util.change_log import COLLECTION as CHANGES
     if request.args.get("a") and request.args.get("b"):
@@ -183,8 +185,11 @@ def explain_score_change(user_id):
     older, newer = pair
     changes = list(get_db()[CHANGES].find({"user_id": user_id,
                                            "at": {"$gt": older["created_at"], "$lte": newer["created_at"]}}))
-    return json.dumps({"a": older["_id"], "b": newer["_id"], "reasons": explain(older, newer, changes)},
-                      default=custom_json_util), 200
+    from report.compare import diff
+    d = diff(older, newer)                               # RP-02: what moved the score, per value
+    moved = {vid: {k: row[k] for k in ("title", "points", "weight", "events")} for vid, row in d["by_value"].items()}
+    return json.dumps({"a": older["_id"], "b": newer["_id"], "reasons": explain(older, newer, changes),
+                       "alignment": d["alignment"], "by_value": moved}, default=custom_json_util), 200
 
 
 @bp.route("/users/<user_id>/reports/<report_id>", methods=["GET"])

@@ -371,6 +371,23 @@ test('REP-041 · History chart by keyboard and touch (RP-01)', async ({ page }) 
   await expect(page).toHaveURL(/\/app\/report\/[0-9a-f]{24}$/);
 });
 
+test('REP-044 · Where the points go adds up to 100 − score (RP-02)', async ({ page }) => {
+  await openApp(page, await persona({ data: true }));
+  await page.goto('/app/report');
+  const summary = main(page).getByRole('region', { name: 'Summary' });
+  const score = Number((await summary.getByLabel(/^\d+ out of 100$/).getAttribute('aria-label')).match(/\d+/)[0]);
+  await expect(summary.getByRole('heading', { name: 'Where the points go' })).toBeVisible();
+  const lines = await summary.getByRole('list').first().getByRole('listitem').allInnerTexts();
+  const total = lines.map((line) => Number((line.match(/(\d+) points?/) || [0, 0])[1])).reduce((a, b) => a + b, 0);
+  expect(total).toBe(100 - score);
+  const first = summary.getByRole('list').first().getByRole('link').first();
+  if (await first.count()) {
+    const name = await first.innerText();
+    await first.click();
+    await expect(main(page).getByRole('listitem').filter({ has: page.getByRole('heading', { name }) }).first()).toBeFocused();
+  }
+});
+
 // ---------------- DS-15 / DS-23 additions ----------------
 test('ACT-022 · New action defaults: summary first, next full hour, reminder summary', async ({ page }) => {
   await goalPage(page);

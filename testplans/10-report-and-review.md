@@ -61,8 +61,12 @@
 
 ### REP-011 · Why it changed
 - User: Free with two saved reports and changes between them
-- Steps: 1. Look at "Why it changed".
-- Expected: "Score +<n> since <date>" and lines such as "You added 1 goal." or "<value>: Needs attention → Aligned".
+- Steps: 1. Look at the summary card under the score.
+- Expected: "What moved the score" with "<old> → <new> (+<n>)" and one row per value that moved it by a whole point
+  ("Health +9", a bar to the right for up, to the left for down), each with what happened ("importance 3 → 5, 1 goal
+  achieved, targets added to 2 goals"); the steps add up to the change. Under "Why it changed": value status lines
+  first ("<value>: Needs attention → Aligned"), then lines such as "You added 1 goal." The old "Score +<n> since
+  <date>" line no longer repeats the change. Nothing moved a full point → "No value moved the score by a full point."
 
 ### REP-012 · Save as PDF
 - User: Free
@@ -213,3 +217,20 @@
   print) on both.
 - Expected: Nothing overflows horizontally; dumbbell numbers stay on one line; chips wrap. Dots and lines are visible
   in both themes. The print has no banner buttons and keeps the dots' colours.
+
+### REP-044 · Where the points go
+- User: Free with 3+ values, at least one needing attention and one over-invested
+- Steps: 1. Open Report. 2. Read "Where the points go" under the score. 3. Click a value name in its list.
+- Expected: A bar of 100: the score in blue, then one segment per value that costs points (largest first, in the
+  value's colour; over-investment striped), values on track in grey. Text: "<score> of 100. The rest is where effort
+  and importance differ:" and lines "<value>: <n> points (less effort than its importance)" / "(more effort than its
+  importance)", then "Values on track: <n> points together". The numbers add up to exactly 100 − score. Each value
+  card shows the same "−<n> points" next to its status chip (aligned values show none). Clicking a value name scrolls
+  to and focuses its card. Score 100 → "Your effort matches what matters to you." and no list. No score yet → no
+  bar. The saved report page shows the same bar for that day. Works at 375 px; prints with colours.
+
+### REP-045 · Fewer check-ins than before (RI-001)
+- User: Free with two saved reports, the newer one with fewer done check-ins in its 28 days
+- Steps: 1. Look at "Why it changed" (or compare the two on a paid plan).
+- Expected: "You completed <n> actions in 28 days, <d> fewer than before." (more → "more than before", equal → "the
+  same as before"). With no check-ins in either report there is no check-in line at all.

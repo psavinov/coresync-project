@@ -69,7 +69,13 @@
     "importance_changed_other": "You changed the importance of {{count}} values.",
     "items_removed_one": "You removed {{count}} goal or value.",
     "items_removed_other": "You removed {{count}} goals or values.",
-    "value_status_changed": "{{title}}: {{from}} → {{to}}"
+    "value_status_changed": "{{title}}: {{from}} → {{to}}",
+    "check_ins_more_one": "You completed {{count}} action in {{days}} days, {{diff}} more than before.",
+    "check_ins_more_other": "You completed {{count}} actions in {{days}} days, {{diff}} more than before.",
+    "check_ins_fewer_one": "You completed {{count}} action in {{days}} days, {{diff}} fewer than before.",
+    "check_ins_fewer_other": "You completed {{count}} actions in {{days}} days, {{diff}} fewer than before.",
+    "check_ins_same_one": "You completed {{count}} action in {{days}} days, the same as before.",
+    "check_ins_same_other": "You completed {{count}} actions in {{days}} days, the same as before."
   },
   "page": {
     "summary": "Summary",
@@ -107,7 +113,9 @@
     "effort": "Effort",
     "spark_label": "Check-ins, 8 weeks",
     "spark": "Check-ins done per week, last 8 weeks (oldest first): {{counts}}",
-    "empty": "Add a value to see how your effort compares."
+    "empty": "Add a value to see how your effort compares.",
+    "points_one": "−{{count}} point",
+    "points_other": "−{{count}} points"
   },
   "checklist": {
     "title": "Goal health",
@@ -298,5 +306,32 @@
     "gone_title": "This report is no longer available.",
     "gone_body": "It may be older than your plan keeps, or it was deleted. Your other saved reports are in History.",
     "gone_goal": "A goal that no longer exists"
+  },
+  "points": {
+    "title": "Where the points go",
+    "summary": "{{score}} of 100. The rest is where effort and importance differ:",
+    "perfect": "Your effort matches what matters to you.",
+    "under_one": "{{count}} point (less effort than its importance)",
+    "under_other": "{{count}} points (less effort than its importance)",
+    "over_one": "{{count}} point (more effort than its importance)",
+    "over_other": "{{count}} points (more effort than its importance)",
+    "on_track_one": "Values on track: {{count}} point together",
+    "on_track_other": "Values on track: {{count}} points together"
+  },
+  "moved": {
+    "title": "What moved the score",
+    "summary": "{{from}} → {{to}} ({{delta}})",
+    "steady": "No value moved the score by a full point.",
+    "value_new": "new value",
+    "value_removed": "value removed",
+    "importance": "importance {{from}} → {{to}}",
+    "achieved_one": "{{count}} goal achieved",
+    "achieved_other": "{{count}} goals achieved",
+    "added_one": "{{count}} goal added",
+    "added_other": "{{count}} goals added",
+    "removed_one": "{{count}} goal removed",
+    "removed_other": "{{count}} goals removed",
+    "targets_one": "targets added to {{count}} goal",
+    "targets_other": "targets added to {{count}} goals"
   }
 }

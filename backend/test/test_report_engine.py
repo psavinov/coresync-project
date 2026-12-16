@@ -2,6 +2,7 @@
 import datetime as dt
 
 import pytest
+from hypothesis import given, settings, strategies as st
 
 from report import engine, rules
 from report.engine import compute, effort_shares, value_status
@@ -129,3 +130,31 @@ def test_actions_of_unknown_values_are_ignored():
     actions = [daily("a1", "g1", "v1"), daily("a9", "g9", "gone")]
     result = compute(values, goals, actions, [], TODAY)
     assert result["by_value"]["v1"]["inputs"]["planned"] == 30
+
+
+# --- RP-02: points lost per value -------------------------------------------------------------------------------
+
+
+@settings(max_examples=150, deadline=None)
+@given(st.lists(st.tuples(st.integers(1, 5), st.integers(0, 4), st.integers(0, 6)), min_size=1, max_size=8))
+def test_points_lost_add_up_to_100_minus_the_unrounded_score(rows):
+    """Random values (weight, goals, daily actions): Σ points_lost = 100 − 100·(1 − ½Σ|I − E|), score within ½ of it."""
+    values = [value(f"v{i}", w) for i, (w, _, _) in enumerate(rows)]
+    goals = [goal(f"g{i}-{j}", f"v{i}") for i, (_, n, _) in enumerate(rows) for j in range(n)]
+    actions = [daily(f"a{i}-{k}", f"g{i}-0", f"v{i}") for i, (_, n, k_max) in enumerate(rows) if n for k in range(k_max)]
+    m = compute(values, goals, actions, [], TODAY)
+    lost = sum(v["points_lost"] for v in m["by_value"].values())
+    unrounded = 100 * (1 - sum(abs(v["importance"] - v["effort"]) for v in m["by_value"].values()) / 2)
+    assert abs(lost - (100 - unrounded)) < 1e-3
+    assert abs((100 - lost) - m["alignment"]) <= 0.5 + 1e-3
+    for v in m["by_value"].values():
+        assert v["points_lost"] >= 0
+        assert v["direction"] == (None if v["importance"] == v["effort"] else "under" if v["effort"] < v["importance"] else "over")
+
+
+def test_points_helpers():
+    assert engine.points_lost(0.5, 0.2) == 15.0 and engine.points_lost(None, 0.2) == 0.0
+    assert engine.direction(0.5, 0.2) == "under" and engine.direction(0.2, 0.5) == "over" and engine.direction(0.3, 0.3) is None
+    assert engine.with_points({"v": {"importance": 0.4, "effort": 0.1}})["v"] == {
+        "importance": 0.4, "effort": 0.1, "points_lost": 15.0, "direction": "under"}
+    assert engine.with_points(None) == {}

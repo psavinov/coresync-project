@@ -182,6 +182,8 @@ def get_snapshot(db, user_id, report_id):
                      for v in inputs.get("values", [])]
     doc["goals"] = [{"_id": g["_id"], "title": g.get("title"), "value_id": g.get("value_id"),
                      "achieved": bool(g.get("achieved"))} for g in inputs.get("goals", [])]
+    metrics = doc.get("metrics") or {}
+    metrics["by_value"] = engine.with_points(metrics.get("by_value"))   # RP-02: older snapshots have no points yet
     doc["previous"] = _neighbour(db, user_id, doc["created_at"], newer=False)
     doc["next"] = _neighbour(db, user_id, doc["created_at"], newer=True)
     return doc

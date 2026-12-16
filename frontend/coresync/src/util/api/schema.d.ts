@@ -2016,7 +2016,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** I-02.24: why the score changed between the latest two snapshots (or `?a=&b=`). */
+        /** I-02.24: why the score changed between the latest two snapshots (or `?a=&b=`): `reasons`, and (RP-02) the `alignment` from → to with `by_value` {title, points {from, to, delta}, weight {from, to}, eve */
         get: operations["report_explain_score_change_get"];
         put?: never;
         post?: never;

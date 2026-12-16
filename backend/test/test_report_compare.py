@@ -61,7 +61,19 @@ def test_diff_and_explanation_for_fixture_snapshots(client, db, headers):
     codes = {r["code"]: r["params"] for r in why["reasons"]}
     assert codes["SCORE_CHANGED"]["delta"] == d["alignment"]["delta"]
     assert codes["TARGETS_ADDED"] == {"count": 1} and codes["GOALS_ACHIEVED"] == {"count": 1}
-    assert codes["CHECK_INS_DONE"] == {"count": 5, "days": 28} and codes["IMPORTANCE_CHANGED"] == {"count": 1}
+    assert codes["CHECK_INS_CHANGED"] == {"from": 0, "to": 5, "days": 28} and codes["IMPORTANCE_CHANGED"] == {"count": 1}
+    assert [r["code"] for r in why["reasons"]][0] == "SCORE_CHANGED"
+    # RP-02: per-value points, their deltas add up to the score change (within rounding), events per value
+    unrounded = lambda m: 100 - sum(v["points_lost"] for v in m["by_value"].values())   # noqa: E731
+    moved = sum(row["points"]["delta"] for row in d["by_value"].values())
+    a_doc, b_doc = (db.reports.find_one({"_id": x["_id"]}) for x in (a, b))
+    assert abs(-moved - (unrounded(b_doc["metrics"]) - unrounded(a_doc["metrics"]))) < 1e-3
+    assert abs(-moved - d["alignment"]["delta"]) < 1
+    assert d["by_value"]["v3"]["points"]["from"] == 0 and d["by_value"]["v2"]["weight"] == {"from": 1, "to": 4}
+    assert d["by_value"]["v2"]["events"]["goals_achieved"] == 1 and d["by_value"]["v1"]["events"] == {
+        "goals_achieved": 0, "goals_added": 1, "goals_removed": 0, "goals_with_new_targets": 1}
+    assert why["alignment"] == d["alignment"] and why["by_value"]["v2"]["points"] == d["by_value"]["v2"]["points"]
+    assert set(why["by_value"]["v1"]) == {"title", "points", "weight", "events"}
     assert codes["GOALS_ADDED"] == {"count": 1} and codes["VALUES_ADDED"] == {"count": 1}
 
 
@@ -72,3 +84,34 @@ def test_compare_errors_and_why_without_history(client, db, headers, other_user)
     assert client.get(f"/users/u1/reports/compare?a={a['_id']}&b={theirs['_id']}", headers=headers).status_code == 404
     assert client.get("/users/u1/reports/compare", headers=headers).status_code == 404
     assert body(client.get("/users/u1/reports/why", headers=headers)) == {"reasons": [], "a": None, "b": None}
+
+
+def _snap(_id, done, alignment=50):
+    return {"_id": _id, "created_at": dt.datetime(2026, 5, 1), "period": {}, "algorithm_version": "2.0",
+            "inputs": {"values": [], "goals": []},
+            "metrics": {"alignment": alignment, "follow_through": None, "by_value": {},
+                        "follow_through_counts": {"done": done}}}
+
+
+@pytest.mark.parametrize("before,after,shown", [(7, 12, True), (12, 7, True), (5, 5, True), (0, 0, False),
+                                                (None, 3, True)])
+def test_check_ins_reason_reports_the_change_ri_001(before, after, shown):
+    """RI-001: the reason carries both totals (more / fewer / same) and is left out when nothing was done in either."""
+    from report.compare import explain
+    reasons = {r["code"]: r["params"] for r in explain(_snap("a", before), _snap("b", after), [])}
+    assert "CHECK_INS_DONE" not in reasons
+    if shown:
+        assert reasons["CHECK_INS_CHANGED"] == {"from": before or 0, "to": after, "days": 28}
+    else:
+        assert "CHECK_INS_CHANGED" not in reasons
+
+
+def test_snapshot_detail_adds_points_to_old_snapshots(client, db, headers):
+    """RP-02: snapshots stored before points existed get them from their shares when read."""
+    with freeze_time("2026-05-24 18:00:00"):
+        seed(db)
+        doc = store.create_snapshot(db, "u1", dt.date(2026, 5, 24))
+    db.reports.update_one({"_id": doc["_id"]}, {"$unset": {"metrics.by_value.v1.points_lost": "", "metrics.by_value.v1.direction": ""}})
+    one = body(client.get(f"/users/u1/reports/{doc['_id']}", headers=headers))
+    v1 = one["metrics"]["by_value"]["v1"]
+    assert v1["points_lost"] == doc["metrics"]["by_value"]["v1"]["points_lost"] and v1["direction"] in ("under", "over", None)

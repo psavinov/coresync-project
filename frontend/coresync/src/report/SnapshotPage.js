@@ -16,6 +16,7 @@ import { WinsSection } from './FocusAndWins';
 import HowCalculated from './HowCalculated';
 import WeeklyAiSummary from './WeeklyAiSummary';
 import { NextSteps, SummaryCard } from './ReportPage';
+import { pointsBreakdown } from './scorePoints';
 import styles from './ReportPage.module.css';
 
 const CURRENT_ALGORITHM = '2.0';   // backend report/rules.py ALGORITHM_VERSION
@@ -101,6 +102,7 @@ const SnapshotPage = memo(function SnapshotPage({ reportId, values = [], goals =
   }
 
   const report = asReport(snapshot);
+  const breakdown = pointsBreakdown(report.metrics.by_value, items.values, report.metrics.alignment);   // RP-02
   const trigger = t(`compare.trigger.${snapshot.trigger}`, { defaultValue: snapshot.trigger });
   const pager = (where) => ({ pathname: `/app/report/${snapshot[where].id}`, state: { from: 'pager' } });
   return (
@@ -135,13 +137,13 @@ const SnapshotPage = memo(function SnapshotPage({ reportId, values = [], goals =
         </div>
       </nav>
       <div className={styles.main}>
-        <SummaryCard report={report} previous={snapshot.previous} why={false} />
+        <SummaryCard report={report} previous={snapshot.previous} why={false} breakdown={breakdown} />
         <WeeklyAiSummary stored={snapshot.ai_summary || null} />
         <NextSteps insights={report.insights.top || []} readOnly />
         <HealthChecklist problems={report.insights.problems || []} goals={items.goals} readOnly />
       </div>
       <div className={styles.side}>
-        <ValueCards values={items.values} byValue={report.metrics.by_value} weekly={null} readOnly />
+        <ValueCards values={items.values} byValue={report.metrics.by_value} weekly={null} points={breakdown?.byId} readOnly />
         <WinsSection wins={report.insights.wins || []} goals={items.goals} streak={null} />
       </div>
       <HowCalculated report={report} values={items.values} />

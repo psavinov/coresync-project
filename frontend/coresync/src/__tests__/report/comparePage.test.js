@@ -24,7 +24,7 @@ const DIFF = {
   goal_titles: { g2: 'Run 5k (as saved)', g7: 'Old goal', g4: null },
   status_changes: [],
   by_value: {
-    v1: { title: 'Health', importance: 0.1, effort: 0.2, before: { importance: 0.4, effort: 0.1, status: 'needs_attention' },
+    v1: { title: 'Health', importance: 0.1, effort: 0.2, points: { from: 20, to: 12, delta: -8 }, weight: { from: 4, to: 5 }, events: {}, before: { importance: 0.4, effort: 0.1, status: 'needs_attention' },
       after: { importance: 0.5, effort: 0.3, status: 'aligned' } },
     v9: { title: 'Art', importance: null, effort: null, before: null, after: { importance: 0.2, effort: 0.25, status: 'aligned' } },
     v8: { title: 'Chess', importance: null, effort: null, before: { importance: 0.3, effort: 0.5, status: 'over_invested' }, after: null },
@@ -52,6 +52,8 @@ describe('ComparePage (I-02.19, RP-01)', () => {
     expect(screen.getByText('64 → 72')).toBeInTheDocument();
     expect(screen.getByText('Up 8')).toBeInTheDocument();
     expect(screen.getByText('Down 10%')).toBeInTheDocument();
+    expect(screen.getByText('64 → 72 (+8)')).toBeInTheDocument();                 // RP-02 waterfall
+    expect(screen.getByText('importance 4 → 5')).toBeInTheDocument();
     const values = screen.getByRole('region', { name: 'Value by value' });
     const rows = within(values).getAllByRole('listitem');
     expect(rows.map((r) => within(r).getByRole('heading').textContent)).toEqual(['Health', 'Art', 'Chess']);

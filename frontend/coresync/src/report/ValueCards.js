@@ -67,9 +67,10 @@ function Bar({ label, share, className }) {
  * labelled bars (the percentages are text, so the bars are decorative), a status chip with icon + text, the
  * plain-language explanation (+ an AI "Explain" draft with the user's numbers, I-16.08), weekly done check-ins for
  * the last 8 weeks, and a CTA for the status. `readOnly` (a saved report, RP-01): no CTA and no AI draft;
- * `weekly={null}` leaves the sparkline out.
+ * `weekly={null}` leaves the sparkline out. `points` (RP-02): rounded points each value costs the score, shown next to
+ * the chip, so the list reads as what to look at first; a card is the target of the points list's links.
  */
-const ValueCards = memo(function ValueCards({ values, byValue = {}, weekly = {}, readOnly = false }) {
+const ValueCards = memo(function ValueCards({ values, byValue = {}, weekly = {}, points = null, readOnly = false }) {
   const { t } = useTranslation('report');
   const { t: tc } = useTranslation('canvas');
   const { resolved: theme } = useTheme();
@@ -86,11 +87,17 @@ const ValueCards = memo(function ValueCards({ values, byValue = {}, weekly = {},
             const status = STATUS[metrics.status] || STATUS.none;
             const counts = weekly ? weekly[value._id] || Array(SPARK_WEEKS).fill(0) : null;
             return (
-              <li key={value._id} className={styles.valueCard} style={valueColorVars(value.color, theme)}>
+              <li key={value._id} id={`report-value-${value._id}`} tabIndex={-1} className={styles.valueCard}
+                style={valueColorVars(value.color, theme)}>
                 <div className={styles.valueHead}>
                   <h3 className={styles.valueTitle}>{value.title}</h3>
-                  <span className={`${styles.chip} ${styles[`chip_${status.key}`]}`}>
-                    <Icon name={status.icon} className="me-1" />{t(`overview.status.${status.key}`)}
+                  <span className="d-inline-flex flex-wrap align-items-center gap-2">
+                    {status.key !== 'aligned' && points?.[value._id] > 0 && (
+                      <span className={styles.valuePoints}>{t('values.points', { count: points[value._id] })}</span>
+                    )}
+                    <span className={`${styles.chip} ${styles[`chip_${status.key}`]}`}>
+                      <Icon name={status.icon} className="me-1" />{t(`overview.status.${status.key}`)}
+                    </span>
                   </span>
                 </div>
                 <Bar label={t('values.importance')} share={metrics.importance} className={styles.barImportance} />

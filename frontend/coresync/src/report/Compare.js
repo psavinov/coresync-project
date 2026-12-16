@@ -11,6 +11,8 @@ import { trackEvent } from '../analytics/client';
 import EmptyState from '../components/common/EmptyState';
 import PageHeader from '../components/layout/PageHeader';
 import UpgradePrompt from '../components/common/UpgradePrompt';
+import { ScoreMoves } from './PointsBar';
+import { scoreMoves } from './scorePoints';
 import styles from './ReportPage.module.css';
 
 const SNAPSHOT_CHOICES = 26;   // about half a year of weekly reports
@@ -22,6 +24,11 @@ export function reasonText(t, reason) {
   if (reason.code === 'SCORE_CHANGED') {
     params.delta = params.delta > 0 ? `+${params.delta}` : String(params.delta);
     params.since = formatDisplayDate(params.since);
+  }
+  if (reason.code === 'CHECK_INS_CHANGED') {          // RI-001: more, fewer or the same as before
+    const diff = params.to - params.from;
+    const key = diff > 0 ? 'more' : diff < 0 ? 'fewer' : 'same';
+    return t(`why.check_ins_${key}`, { count: params.to, diff: Math.abs(diff), days: params.days });
   }
   if (reason.code === 'VALUE_STATUS_CHANGED') {
     params.from = t(`overview.status.${STATUS_KEY[params.from] || 'none'}`);
@@ -39,21 +46,29 @@ function Reasons({ reasons }) {
   );
 }
 
-/** Summary card's "Why it changed" (I-02.24): reasons between the latest two snapshots; nothing until there are two. */
+/** Summary card's "Why it changed" (I-02.24): between the latest two snapshots, what moved the score per value
+ *  (RP-02) and the reasons; nothing until there are two. */
 export const WhyChanged = memo(function WhyChanged() {
   const { t } = useTranslation('report');
   const { profile } = useAuth();
-  const [reasons, setReasons] = useState([]);
+  const [why, setWhy] = useState(null);
   useEffect(() => {
     if (!profile?._id) return;
-    explainScoreAPICall(profile._id, null, null, profile.token, (data) => setReasons(data?.reasons || []), () => setReasons([]));
+    explainScoreAPICall(profile._id, null, null, profile.token, (data) => setWhy(data || null), () => setWhy(null));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profile?._id]);
-  if (!reasons.length) return null;
+  const moves = why?.by_value ? scoreMoves(why.by_value, why.alignment) : null;
+  const reasons = (why?.reasons || []).filter((r) => !(moves && r.code === 'SCORE_CHANGED'));   // the waterfall says it
+  if (!reasons.length && !moves) return null;
   return (
     <div className={styles.why}>
-      <h3 className={styles.metricName}>{t('why_title')}</h3>
-      <Reasons reasons={reasons} />
+      <ScoreMoves moves={moves} />
+      {reasons.length > 0 && (
+        <>
+          <h3 className={`${styles.metricName} mt-2`}>{t('why_title')}</h3>
+          <Reasons reasons={reasons} />
+        </>
+      )}
     </div>
   );
 });
@@ -245,6 +260,7 @@ export const ComparePage = memo(function ComparePage({ goals = [] }) {
               <Headline label={t('page.score')} from={diff.alignment.from} to={diff.alignment.to} />
               <Headline label={t('page.follow_through')} from={diff.follow_through.from} to={diff.follow_through.to} percent />
             </div>
+            <ScoreMoves moves={scoreMoves(diff.by_value, diff.alignment)} />
             <div className={`${styles.toolbar} cs-gap mt-2`}>
               <Link className="btn btn-ghost btn-sm" to={open('a')}>{t('compare.open', { date: formatDisplayDate(diff.a.created_at) })}</Link>
               <Link className="btn btn-ghost btn-sm" to={open('b')}>{t('compare.open', { date: formatDisplayDate(diff.b.created_at) })}</Link>
@@ -264,10 +280,10 @@ export const ComparePage = memo(function ComparePage({ goals = [] }) {
                 {chips.map((chip) => <li key={chip.key} className={styles.chip}><Icon name={chip.icon} className="me-1" />{chip.text}</li>)}
               </ul>
             ) : <p className={styles.help}>{t('compare.no_changes')}</p>}
-            {result.reasons.length > 0 && (
+            {result.reasons.some((r) => r.code !== 'SCORE_CHANGED') && (
               <>
                 <h3 className={`${styles.metricName} mt-3`}>{t('why_title')}</h3>
-                <Reasons reasons={result.reasons} />
+                <Reasons reasons={result.reasons.filter((r) => r.code !== 'SCORE_CHANGED')} />
               </>
             )}
           </section>

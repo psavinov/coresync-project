@@ -584,3 +584,133 @@
     -webkit-print-color-adjust: exact;
   }
 }
+
+/* Where the points go (RP-02): 100 points as one bar, kept part + one segment per value; the list says it in words. */
+.points {
+  margin-top: var(--cs-space-2);
+}
+
+.pointsBar {
+  display: flex;
+  height: 0.75rem;
+  margin-top: var(--cs-space-1);
+  overflow: hidden;
+  border-radius: var(--cs-radius-pill);
+  background: var(--cs-surface-2);
+}
+
+.pointsKept {
+  background: var(--cs-primary);
+}
+
+.pointsSegment {
+  border-inline-start: 2px solid var(--cs-surface);
+  background: var(--value-color);
+}
+
+/* over-investment is striped, so the two directions differ without colour */
+.points_over {
+  background: repeating-linear-gradient(45deg, var(--value-color) 0 3px, var(--cs-surface) 3px 5px);
+}
+
+.pointsRest {
+  border-inline-start: 2px solid var(--cs-surface);
+  background: var(--cs-border-strong);
+}
+
+.pointsList {
+  margin: var(--cs-space-1) 0 0;
+  padding-inline-start: var(--cs-space-4);
+  font-size: var(--cs-text-sm);
+}
+
+.pointsList a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.valuePoints {
+  font-size: var(--cs-text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--cs-text-muted);
+}
+
+.valueCard:focus-visible {
+  outline: 2px solid var(--cs-focus);
+  outline-offset: 2px;
+}
+
+/* What moved the score (RP-02): one row per value, a bar from the middle (up to the right, down to the left). */
+.moves {
+  margin-top: var(--cs-space-2);
+}
+
+.movesList {
+  display: grid;
+  gap: var(--cs-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--cs-text-sm);
+}
+
+.moveRow {
+  display: grid;
+  grid-template-columns: minmax(5rem, 9rem) minmax(4rem, 1fr) 2.5rem;
+  align-items: center;
+  gap: 0 var(--cs-space-2);
+}
+
+.moveTitle {
+  overflow-wrap: anywhere;
+}
+
+.moveTrack {
+  position: relative;
+  height: 0.6rem;
+}
+
+.moveTrack::before {
+  content: "";
+  position: absolute;
+  inset-block: -2px;
+  inset-inline-start: 50%;
+  border-inline-start: 1px solid var(--cs-border-strong);
+}
+
+.moveBar {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+.moveUp {
+  inset-inline-start: 50%;
+  background: var(--cs-success);
+}
+
+.moveDown {
+  inset-inline-end: 50%;
+  background: var(--cs-danger);
+}
+
+.moveValue {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.moveWhy {
+  grid-column: 1 / -1;
+  color: var(--cs-text-muted);
+}
+
+@media print {
+  .pointsKept,
+  .pointsSegment,
+  .pointsRest,
+  .moveBar {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

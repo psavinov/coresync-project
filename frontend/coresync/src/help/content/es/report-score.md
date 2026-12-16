@@ -10,6 +10,8 @@ El esfuerzo es mitad *planificado* (acciones previstas en los próximos días) y
 
 Una puntuación baja no es un fracaso: muestra adónde va tu tiempo frente a lo que dijiste que importa.
 
+**Adónde van los puntos.** Bajo la puntuación, una barra y una lista corta muestran de qué valores salen los puntos que faltan: cada valor cuesta la mitad de la diferencia entre su parte de importancia y su parte de esfuerzo (un 30 % de importancia con un 10 % de esfuerzo cuesta 10 puntos). Juntos suman 100 menos tu puntuación. Los valores en equilibrio se agrupan. Entre dos informes guardados, **Qué movió la puntuación** muestra cuántos puntos sumó o restó cada valor y qué pasó con sus metas entretanto.
+
 ## Cumplimiento
 
 Registros hechos sobre los previstos en los últimos días. Mide si las acciones planificadas ocurren, sea cual sea su valor.

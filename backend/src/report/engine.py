@@ -7,6 +7,7 @@
     Alignment          A   = round(100 · (1 − ½ Σ |I_v − E_v|))
     Value status       none (no goals) · aligned (|I − E| < band) · needs_attention (E < I) · over_invested (E > I)
     Follow-through     done / expected over the last 28 days
+    Points lost        L_v = 100 · ½ · |I_v − E_v|, so Σ L_v = 100 − the unrounded A (RP-02)
 
 Every number comes with the inputs it was computed from (`inputs`), for the "How is this calculated?" panel.
 Windows, weights and thresholds come from `report.rules`. Achieved goals and their actions don't count as effort.
@@ -67,6 +68,27 @@ def value_status(importance, effort, has_goals):
     return STATUS_UNDER if effort < importance else STATUS_OVER
 
 
+def points_lost(importance, effort):
+    """RP-02: what one value costs the score: 100 · ½ · |I − E|. Over all values these add up to 100 − the unrounded
+    score, so the score can be shown as 100 minus the points each value costs."""
+    if importance is None or effort is None:
+        return 0.0
+    return round(rules.SCORE_MAX * abs(importance - effort) / MAX_GAP, 4)
+
+
+def direction(importance, effort):
+    """`under` (less effort than importance) or `over`; None when they're equal."""
+    if importance is None or effort is None or importance == effort:
+        return None
+    return "under" if effort < importance else "over"
+
+
+def with_points(by_value):
+    """`by_value` with `points_lost` and `direction` on every value (old snapshots get them from their shares)."""
+    return {vid: {**m, "points_lost": points_lost(m.get("importance"), m.get("effort")),
+                  "direction": direction(m.get("importance"), m.get("effort"))} for vid, m in (by_value or {}).items()}
+
+
 def alignment_score(importance, effort):
     if not importance:
         return None
@@ -106,8 +128,9 @@ def compute(values, goals, actions, logs, today):
     return {
         "algorithm_version": rules.ALGORITHM_VERSION,
         "alignment": alignment_score(importance, effort),
+        # RP-02: by_value carries points_lost / direction too (see with_points)
         "follow_through": rate,
         "effort_basis": basis,
-        "by_value": by_value,
+        "by_value": with_points(by_value),
         "inputs": {"today": today.isoformat(), "follow_through": ft_inputs, "rules": rules.as_dict()},
     }

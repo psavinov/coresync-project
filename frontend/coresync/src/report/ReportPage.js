@@ -20,6 +20,8 @@ import { streakDays } from '../canvas/TodayView';
 import HowCalculated from './HowCalculated';
 import WeeklyAiSummary from './WeeklyAiSummary';
 import { CompareLink, WhyChanged } from './Compare';
+import { PointsBar } from './PointsBar';
+import { pointsBreakdown } from './scorePoints';
 import UpgradePrompt from '../components/common/UpgradePrompt';
 import { formatPercent } from '../util/numbers';
 import { insightText } from './insightText';
@@ -64,7 +66,7 @@ export function trendOf(score, previous) {
 const TREND_ICON = { up: 'trend-up', down: 'trend-down', same: 'trend-flat' };
 
 /** Score and follow-through. `why` adds "Why it changed" (latest two snapshots: the live report only). */
-export function SummaryCard({ report, previous, why = true }) {
+export function SummaryCard({ report, previous, why = true, breakdown = null }) {
   const { t } = useTranslation('report');
   const score = report.metrics?.alignment;
   const rate = report.metrics?.follow_through;
@@ -93,6 +95,7 @@ export function SummaryCard({ report, previous, why = true }) {
             </>
           ) : <p>{t('page.score_none')}</p>}
           <p className={styles.help}>{t('page.score_help')}</p>
+          <PointsBar breakdown={breakdown} />
           {why && <WhyChanged />}
         </div>
         <div>
@@ -220,6 +223,8 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
     }, (err) => toast.error(err, t('checklist.achieve_failed')));
   };
 
+  const breakdown = report ? pointsBreakdown(report.metrics?.by_value, values, report.metrics?.alignment) : null;   // RP-02
+
   if (error) {
     return <Alert variant="danger" className="m-3"><Icon name="frown" className="me-2" />{error}</Alert>;
   }
@@ -252,13 +257,13 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
           </div>
         )} />
       <div className={styles.main}>
-        <SummaryCard report={report} previous={previous} />
+        <SummaryCard report={report} previous={previous} breakdown={breakdown} />
         <WeeklyAiSummary />
         <NextSteps insights={report.insights?.top || []} onHide={hide} />
         <HealthChecklist problems={report.insights?.problems || []} goals={goals} onHide={hideEntity} onAchieve={achieve} />
       </div>
       <div className={styles.side}>
-        <ValueCards values={values} byValue={report.metrics?.by_value} weekly={weekly} />
+        <ValueCards values={values} byValue={report.metrics?.by_value} weekly={weekly} points={breakdown?.byId} />
         <FocusSection values={values} goals={goals}
           focus={(report.insights?.problems || []).find((item) => item.code === 'FOCUS')} />
         <WinsSection wins={report.insights?.wins || []} goals={goals} streak={streak} />

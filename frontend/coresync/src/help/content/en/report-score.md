@@ -10,6 +10,8 @@ Effort is half *planned* (actions expected in the coming days) and half *done* (
 
 A low score isn't a failure: it shows where your time goes compared with what you said matters.
 
+**Where the points go.** Under the score, a bar and a short list show which values the missing points come from: each value costs half the gap between its importance share and its effort share (a 30 % share of importance with a 10 % share of effort costs 10 points). Together they add up to 100 minus your score. Values on track are grouped together. Between two saved reports, **What moved the score** shows how many points each value added or took away, and what happened to its goals in between.
+
 ## Follow-through
 
 Check-ins done out of those expected in the last days. It measures whether planned actions happen, regardless of which value they belong to.

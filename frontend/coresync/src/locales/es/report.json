@@ -83,7 +83,16 @@
     "items_removed_one": "Quitaste {{count}} meta o valor.",
     "items_removed_many": "Quitaste {{count}} metas o valores.",
     "items_removed_other": "Quitaste {{count}} metas o valores.",
-    "value_status_changed": "{{title}}: {{from}} → {{to}}"
+    "value_status_changed": "{{title}}: {{from}} → {{to}}",
+    "check_ins_more_one": "Completaste {{count}} acción en {{days}} días, {{diff}} más que antes.",
+    "check_ins_more_many": "Completaste {{count}} acciones en {{days}} días, {{diff}} más que antes.",
+    "check_ins_more_other": "Completaste {{count}} acciones en {{days}} días, {{diff}} más que antes.",
+    "check_ins_fewer_one": "Completaste {{count}} acción en {{days}} días, {{diff}} menos que antes.",
+    "check_ins_fewer_many": "Completaste {{count}} acciones en {{days}} días, {{diff}} menos que antes.",
+    "check_ins_fewer_other": "Completaste {{count}} acciones en {{days}} días, {{diff}} menos que antes.",
+    "check_ins_same_one": "Completaste {{count}} acción en {{days}} días, igual que antes.",
+    "check_ins_same_many": "Completaste {{count}} acciones en {{days}} días, igual que antes.",
+    "check_ins_same_other": "Completaste {{count}} acciones en {{days}} días, igual que antes."
   },
   "page": {
     "summary": "Resumen",
@@ -121,7 +130,10 @@
     "effort": "Esfuerzo",
     "spark_label": "Registros, 8 semanas",
     "spark": "Registros hechos por semana, últimas 8 semanas (de la más antigua a la más reciente): {{counts}}",
-    "empty": "Añade un valor para ver cómo se compara tu esfuerzo."
+    "empty": "Añade un valor para ver cómo se compara tu esfuerzo.",
+    "points_one": "−{{count}} punto",
+    "points_many": "−{{count}} puntos",
+    "points_other": "−{{count}} puntos"
   },
   "checklist": {
     "title": "Estado de las metas",
@@ -319,5 +331,39 @@
     "gone_title": "Este informe ya no está disponible.",
     "gone_body": "Puede que sea más antiguo de lo que guarda tu plan o que se haya eliminado. Tus otros informes guardados están en el Historial.",
     "gone_goal": "Una meta que ya no existe"
+  },
+  "points": {
+    "title": "Adónde van los puntos",
+    "summary": "{{score}} de 100. El resto está donde esfuerzo e importancia no coinciden:",
+    "perfect": "Tu esfuerzo coincide con lo que te importa.",
+    "under_one": "{{count}} punto (menos esfuerzo que su importancia)",
+    "under_many": "{{count}} puntos (menos esfuerzo que su importancia)",
+    "under_other": "{{count}} puntos (menos esfuerzo que su importancia)",
+    "over_one": "{{count}} punto (más esfuerzo que su importancia)",
+    "over_many": "{{count}} puntos (más esfuerzo que su importancia)",
+    "over_other": "{{count}} puntos (más esfuerzo que su importancia)",
+    "on_track_one": "Valores en equilibrio: {{count}} punto en total",
+    "on_track_many": "Valores en equilibrio: {{count}} puntos en total",
+    "on_track_other": "Valores en equilibrio: {{count}} puntos en total"
+  },
+  "moved": {
+    "title": "Qué movió la puntuación",
+    "summary": "{{from}} → {{to}} ({{delta}})",
+    "steady": "Ningún valor movió la puntuación un punto entero.",
+    "value_new": "valor nuevo",
+    "value_removed": "valor eliminado",
+    "importance": "importancia {{from}} → {{to}}",
+    "achieved_one": "{{count}} meta lograda",
+    "achieved_many": "{{count}} metas logradas",
+    "achieved_other": "{{count}} metas logradas",
+    "added_one": "{{count}} meta añadida",
+    "added_many": "{{count}} metas añadidas",
+    "added_other": "{{count}} metas añadidas",
+    "removed_one": "{{count}} meta eliminada",
+    "removed_many": "{{count}} metas eliminadas",
+    "removed_other": "{{count}} metas eliminadas",
+    "targets_one": "objetivos añadidos a {{count}} meta",
+    "targets_many": "objetivos añadidos a {{count}} metas",
+    "targets_other": "objetivos añadidos a {{count}} metas"
   }
 }
