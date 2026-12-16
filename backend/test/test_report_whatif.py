@@ -157,3 +157,12 @@ def test_endpoint_follows_the_plan_feature(client, db, headers):
     set_feature(db, "free", "reports.simulator", {"enabled": False})
     resp = client.post("/users/u1/report/simulate", headers=headers, json={"changes": []})
     assert resp.status_code == 403 and body(resp)["code"] == "FEATURE_NOT_AVAILABLE"
+
+
+def test_endpoint_follows_its_rollout_flag(client, db, headers):
+    """RI-002: free and paid get it; the `report_simulator` flag turns it off (404)."""
+    assert client.post("/users/u1/report/simulate", headers=headers, json={"changes": []}).status_code == 200
+    db.flags.update_one({"_id": "report_simulator"}, {"$set": {"enabled": False}})
+    from flags.service import bump_version
+    bump_version(db)
+    assert client.post("/users/u1/report/simulate", headers=headers, json={"changes": []}).status_code == 404

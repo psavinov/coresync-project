@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Icon from '../components/common/Icon';
 import EmptyState from '../components/common/EmptyState';
 import PageHeader from '../components/layout/PageHeader';
 import { useAuth } from '../context/AuthContext';
+import { FLAGS, useFlag } from '../context/useFlag';
 import { trackEvent } from '../analytics/client';
 import { getReportRecapAPICall } from '../util/api/report.api';
 import { formatDisplayDate } from '../util/dates';
@@ -98,7 +99,13 @@ const CARDS = { WEEK: WeekCard, MOVER: MoverCard, FOCUS: FocusCard, WINS: WinsCa
  * time, each a labelled region; Previous / Next buttons, ← → keys and a swipe all do the same; Esc goes back to the
  * report; no timer. Focus moves to each card's heading.
  */
+/** RI-002: the `report_recap` flag off → the saved report itself (notification links keep working). */
 export default function RecapPage({ reportId }) {
+  const on = useFlag(FLAGS.REPORT_RECAP, true) !== false;
+  return on ? <Recap reportId={reportId} /> : <Navigate to={`/app/report/${reportId}`} replace />;
+}
+
+function Recap({ reportId }) {
   const { t } = useTranslation('report');
   const { profile } = useAuth();
   const navigate = useNavigate();

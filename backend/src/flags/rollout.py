@@ -19,6 +19,12 @@ ROLLOUT_FLAGS = {
     "report_v2": ("Report history chart and weekly review (/app/report/history, /app/review, I-02.18/22). Off: "
                   "both redirect to the report and their links are hidden.", True),
     "social": ("Social features (plan 6). Dark until built; roll out to the `beta` cohort first.", False),
+    # RI-002 (2026-12-16): free and paid plans both get these; the flags are the switch. Paid only: targeting
+    # roles ["advanced", "premium"]. Off: the endpoints answer 404 and the UI hides them (docs/analytics/feature-flags.md).
+    "report_simulator": ("Report \"Try it yourself\" simulator (RP-04, POST /users/{id}/report/simulate). Off: 404 "
+                         "and the card is hidden.", True),
+    "report_recap": ("Weekly recap and this week's focus (RP-05: /app/report/:id/recap, GET …/recap, GET /focus). "
+                     "Off: 404, recap links open the saved report, no focus strip or review pre-fill.", True),
 }
 
 

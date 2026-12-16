@@ -3,17 +3,19 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
+import { FLAGS, useFlag } from '../context/useFlag';
 import { getFocusGoalsAPICall } from '../util/api/report.api';
 
 /** This week's focus goals from the latest weekly review (RP-05), or [] while loading / when there are none. */
 export function useFocusGoals() {
   const { profile } = useAuth();
+  const on = useFlag(FLAGS.REPORT_RECAP, true) !== false;     // RI-002: off → no strip, no review pre-fill
   const [goals, setGoals] = useState([]);
   useEffect(() => {
-    if (!profile?._id) return;
+    if (!profile?._id || !on) { setGoals([]); return; }
     getFocusGoalsAPICall(profile._id, profile.token, (data) => setGoals(Array.isArray(data?.goals) ? data.goals : []),
       () => setGoals([]));
-  }, [profile?._id, profile?.token]);
+  }, [profile?._id, profile?.token, on]);
   return goals;
 }
 

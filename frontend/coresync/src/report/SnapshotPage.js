@@ -6,6 +6,7 @@ import Icon from '../components/common/Icon';
 import EmptyState from '../components/common/EmptyState';
 import PageHeader from '../components/layout/PageHeader';
 import { useAuth } from '../context/AuthContext';
+import { FLAGS, useFlag } from '../context/useFlag';
 import { useEntitlement } from '../context/useEntitlement';
 import { getReportSnapshotAPICall } from '../util/api/report.api';
 import { trackEvent } from '../analytics/client';
@@ -60,6 +61,7 @@ const SnapshotPage = memo(function SnapshotPage({ reportId, values = [], goals =
   const { profile } = useAuth();
   const { state: navState } = useLocation();
   const canCompare = useEntitlement('reports.compare') !== false;
+  const recapOn = useFlag(FLAGS.REPORT_RECAP, true) !== false;      // RI-002
   const userId = profile?._id;
   const tokenRef = useRef(profile?.token);
   tokenRef.current = profile?.token;
@@ -133,9 +135,11 @@ const SnapshotPage = memo(function SnapshotPage({ reportId, values = [], goals =
               {t('snapshot.compare_previous')}
             </Link>
           )}
-          <Link className="btn btn-ghost btn-sm" to={`/app/report/${snapshot._id}/recap?from=report`}>
-            <Icon name="sparkles" className="me-1" />{t('recap.play')}
-          </Link>
+          {recapOn && (
+            <Link className="btn btn-ghost btn-sm" to={`/app/report/${snapshot._id}/recap?from=report`}>
+              <Icon name="sparkles" className="me-1" />{t('recap.play')}
+            </Link>
+          )}
           <Link className="btn btn-secondary btn-sm" to="/app/report">{t('snapshot.today')}</Link>
         </div>
       </nav>

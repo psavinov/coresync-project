@@ -122,3 +122,16 @@ def test_weekly_notification_carries_the_numbers(app, db, user, bus):
     assert params["alignment"] == doc["metrics"]["alignment"]
     assert params["done"] == doc["metrics"]["follow_through_counts"]["done"]
     assert params["expected"] == doc["metrics"]["follow_through_counts"]["expected"]
+
+
+def test_recap_and_focus_follow_their_rollout_flag(client, db, headers):
+    """RI-002: on for free and paid by default; the `report_recap` flag turns both endpoints off (404)."""
+    seed(db)
+    rid = body(client.post("/users/u1/reports", headers=headers))["id"]
+    assert client.get(f"/users/u1/reports/{rid}/recap", headers=headers).status_code == 200
+    assert client.get("/users/u1/focus", headers=headers).status_code == 200
+    db.flags.update_one({"_id": "report_recap"}, {"$set": {"enabled": False}})
+    from flags.service import bump_version
+    bump_version(db)
+    assert client.get(f"/users/u1/reports/{rid}/recap", headers=headers).status_code == 404
+    assert client.get("/users/u1/focus", headers=headers).status_code == 404

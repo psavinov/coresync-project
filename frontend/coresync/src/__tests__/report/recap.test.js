@@ -133,3 +133,22 @@ describe('Focus strip and the weekly notification (RP-05)', () => {
     expect(linkFor(old)).toBe('/app/report/r1');
   });
 });
+
+describe('RI-002: the report_recap rollout flag', () => {
+  const flagsOff = { profile: PROFILE, entitlements: { flags: { report_recap: false } } };
+
+  test('off: the recap route opens the saved report and nothing is fetched', () => {
+    useAuth.mockReturnValue(flagsOff);
+    renderRecap();
+    expect(screen.getByText('Saved report page')).toBeInTheDocument();
+    expect(reportApi.getReportRecapAPICall).not.toHaveBeenCalled();
+  });
+
+  test('off: no focus strip and no focus request', () => {
+    useAuth.mockReturnValue(flagsOff);
+    const { container } = render(<MemoryRouter><FocusStrip /></MemoryRouter>);
+    expect(container).toBeEmptyDOMElement();
+    expect(reportApi.getFocusGoalsAPICall).not.toHaveBeenCalled();
+  });
+});
+

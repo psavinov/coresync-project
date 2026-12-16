@@ -156,6 +156,7 @@ export function NextSteps({ insights, onHide, readOnly = false }) {
 const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoal }) {
   const { t } = useTranslation('report');
   const reportV2 = useFlag(FLAGS.REPORT_V2, true) !== false;      // I-14.09
+  const simulatorOn = useFlag(FLAGS.REPORT_SIMULATOR, true) !== false;   // RI-002
   const { profile } = useAuth();
   const canCompare = useEntitlement('reports.compare') !== false;   // I-07.14: paid tiers
   const toast = useToast();
@@ -264,7 +265,7 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
         <WinsSection wins={report.insights?.wins || []} goals={goals} streak={report.rhythm?.streak ?? 0} />
       </div>
       <Rhythm rhythm={report.rhythm} />
-      {values.length > 1 && <Simulator values={values} goals={goals} current={report.metrics?.alignment ?? null} />}
+      {simulatorOn && values.length > 1 && <Simulator values={values} goals={goals} current={report.metrics?.alignment ?? null} />}
       {canCompare ? <CompareLink /> : <UpgradePrompt feature="reports.compare" className={styles.wide} />}
       <HowCalculated report={report} values={values} />
     </div>

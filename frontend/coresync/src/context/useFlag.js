@@ -4,6 +4,7 @@ import { useAuth } from './AuthContext';
 export const FLAGS = {
   SSE: 'sse', CANVAS_MAP: 'canvas_map', REPORT_V2: 'report_v2', SOCIAL: 'social',
   AI_KILL_SWITCH: 'ai_kill_switch', // I-16.04: inverted (true = AI off), seeded by migration 0056
+  REPORT_SIMULATOR: 'report_simulator', REPORT_RECAP: 'report_recap', // RI-002: free + paid, seeded on (0066)
 };
 
 /**

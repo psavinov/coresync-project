@@ -260,6 +260,12 @@ describe('ReportPage (I-02.09)', () => {
     expect(screen.getByText('Try it yourself').closest('details')).not.toHaveAttribute('open');
   });
 
+  test('RI-002: the report_simulator rollout flag off hides "Try it yourself"', () => {
+    useAuth.mockReturnValue({ profile: PROFILE, entitlements: { flags: { report_simulator: false } } });
+    renderPage();
+    expect(screen.queryByText('Try it yourself')).toBeNull();
+  });
+
   test('Wins (I-02.12): streak and goals achieved recently', () => {
     renderPage();
     const wins = within(screen.getByRole('region', { name: 'Wins' }));

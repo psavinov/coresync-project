@@ -56,6 +56,13 @@ def report_v2(user_id):
     }, default=custom_json_util), 200
 
 
+def _flag_on(key):
+    """RI-002: rollout flags for the new report features. A flag that doesn't exist counts as on (same as the
+    SPA's fallback), so only an explicit off hides the feature."""
+    from flags.service import evaluate
+    return evaluate(key, g.current_user) is not False
+
+
 SIMULATE_PER_MINUTE = 60
 SIMULATE_MAX_BYTES = 4096
 
@@ -68,7 +75,9 @@ SIMULATE_MAX_BYTES = 4096
 def simulate_report(user_id):
     """RP-04: the score if `changes` were made (at most 10: set_value_weight {value_id, weight 1–5},
     add_weekly_action {value_id}, pause_action {action_id}; only the user's own ids). Read-only: nothing is saved.
-    Returns `{alignment, by_value, current}`."""
+    Returns `{alignment, by_value, current}`. 404 when the `report_simulator` flag is off for the user (RI-002)."""
+    if not _flag_on("report_simulator"):
+        return error(404, "Not found.", code="NOT_FOUND")
     if (request.content_length or 0) > SIMULATE_MAX_BYTES:
         return error(413, "Request too large.", code="PAYLOAD_TOO_LARGE")
     payload = request.get_json(silent=True)
@@ -230,7 +239,10 @@ def explain_score_change(user_id):
 @token_required
 def get_report_recap(user_id, report_id):
     """RP-05: the recap cards of one saved report, built only from stored snapshots (the same cards a month later):
-    `{id, created_at, trigger, cards: [{code: WEEK|MOVER|FOCUS|WINS|NEXT, params}]}`. 404 like the report itself."""
+    `{id, created_at, trigger, cards: [{code: WEEK|MOVER|FOCUS|WINS|NEXT, params}]}`. 404 like the report itself,
+    and when the `report_recap` flag is off for the user (RI-002)."""
+    if not _flag_on("report_recap"):
+        return error(404, "Not found.", code="NOT_FOUND")
     context = report_store.recap_context(get_db(), user_id, report_id)
     if context is None:
         return error(404, "Report not found.", code="NOT_FOUND")
@@ -244,7 +256,10 @@ def get_report_recap(user_id, report_id):
 @token_required
 def get_focus_goals(user_id):
     """RP-05: this week's focus: the goals picked at the latest weekly review (within 14 days) that still exist:
-    `{since, goals: [{_id, title, value_id, achieved}]}` (`since` null and `goals` empty when there's none)."""
+    `{since, goals: [{_id, title, value_id, achieved}]}` (`since` null and `goals` empty when there's none).
+    404 when the `report_recap` flag is off for the user (RI-002)."""
+    if not _flag_on("report_recap"):
+        return error(404, "Not found.", code="NOT_FOUND")
     db = get_db()
     since, ids = report_store.latest_focus(db, user_id, utcnow() - dt.timedelta(days=rules.FOCUS_MAX_AGE_DAYS))
     found = {goal["_id"]: goal for goal in db.goals.find({"user_id": user_id, "_id": {"$in": ids}, **ACTIVE},
