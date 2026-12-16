@@ -39,9 +39,10 @@ describe('Weekly AI recap on the report (I-16.09)', () => {
     expect(second.container).toBeEmptyDOMElement();
   });
 
-  test('the inbox line leads to the report', () => {
+  test('the inbox line leads to the saved report it belongs to (RP-01), else to the report', () => {
     const item = { type: 'insight.new', i18n: { code: 'AI_WEEKLY_SUMMARY', params: {} }, data: { report_id: 'r1' } };
-    expect(linkFor(item)).toBe('/app/report');
+    expect(linkFor(item)).toBe('/app/report/r1');
+    expect(linkFor({ ...item, data: {} })).toBe('/app/report');
     expect(notificationText(i18n.t.bind(i18n), item)).toBe('Your AI weekly recap is ready');
   });
 });

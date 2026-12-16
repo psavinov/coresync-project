@@ -83,6 +83,7 @@ describe('ReviewPage (I-02.22)', () => {
       PROFILE.token, expect.any(Function), expect.any(Function));
     expect(await screen.findByRole('heading', { name: 'Review done' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Run 5k' })).toHaveAttribute('href', '/app/goals/g2');
+    expect(screen.getByRole('link', { name: 'Open the report' })).toHaveAttribute('href', '/app/report/r9');   // RP-01: the one just saved
   });
 
   test('progress is kept per week, so leaving and coming back resumes the review', () => {

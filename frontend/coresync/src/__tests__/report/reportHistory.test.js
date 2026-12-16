@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import ReportHistory, { historyPoints } from '../../report/ReportHistory';
 import { useAuth } from '../../context/AuthContext';
 import { PROFILE, VALUE } from '../../test-utils';
@@ -23,10 +23,24 @@ const VALUES = [VALUE];
 
 function renderHistory(snaps = SNAPS) {
   reportApi.listReportSnapshotsAPICall.mockImplementation((u, limit, tk, ok) => ok(snaps));
-  return render(<MemoryRouter><ReportHistory values={VALUES} /></MemoryRouter>);
+  return render(
+    <MemoryRouter initialEntries={['/app/report/history']}>
+      <Routes>
+        <Route path="/app/report/history" element={<ReportHistory values={VALUES} />} />
+        <Route path="/app/report/:id" element={<p>Opened saved report</p>} />
+      </Routes>
+    </MemoryRouter>,
+  );
 }
 
 beforeEach(() => useAuth.mockReturnValue({ profile: PROFILE }));
+
+// jsdom has no PointerEvent: a MouseEvent with a pointerType is enough for the chart
+if (!window.PointerEvent) {
+  window.PointerEvent = class PointerEvent extends MouseEvent {
+    constructor(type, init = {}) { super(type, init); this.pointerType = init.pointerType || 'mouse'; }
+  };
+}
 
 describe('ReportHistory (I-02.18)', () => {
   test('points are oldest first with markers for goals achieved and values added since the previous report', () => {
@@ -40,23 +54,52 @@ describe('ReportHistory (I-02.18)', () => {
   test('chart with legend, end labels, caption and the numbers as a table', () => {
     renderHistory();
     expect(reportApi.listReportSnapshotsAPICall).toHaveBeenCalledWith('u1', 52, PROFILE.token, expect.any(Function), expect.any(Function));
-    expect(screen.getByRole('img', { name: /Alignment and Follow-through over 3 saved reports/ })).toBeInTheDocument();
+    expect(screen.getByRole('slider', { name: /Alignment and Follow-through over 3 saved reports/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Back to the report' })).toHaveAttribute('href', '/app/report');
     const rows = within(screen.getByRole('table')).getAllByRole('row').map((r) => r.textContent);
-    expect(rows[1]).toMatch(/7280%1 goal achieved, 1 value added$/);
-    expect(rows[2]).toMatch(/64–1 goal achieved$/);
+    expect(rows[1]).toMatch(/7280%1 goal achieved, 1 value addedCompare with the one before$/);
+    expect(rows[2]).toMatch(/64–1 goal achievedCompare with the one before$/);
+    expect(rows[3]).toMatch(/6050%$/);                                         // the oldest has nothing to compare with
     expect(document.querySelectorAll('svg path[d^="M"]').length).toBeGreaterThanOrEqual(2);
   });
 
-  test('hover shows a tooltip for the nearest report', () => {
-    renderHistory();
-    const svg = screen.getByRole('img', { name: /saved reports/ });
+  test('hover or tap shows a tooltip for the nearest report and a button to open it (RP-01)', () => {
+    const { container } = renderHistory();
+    const svg = container.querySelector('svg[viewBox="0 0 640 240"]');
     svg.getBoundingClientRect = () => ({ left: 0, width: 640, top: 0, height: 240 });
-    fireEvent.mouseMove(svg, { clientX: 600 });
+    fireEvent.pointerMove(svg, { clientX: 600, pointerType: 'mouse' });
     expect(screen.getByText('Alignment: 72')).toBeInTheDocument();
     expect(screen.getByText('Follow-through: 80%')).toBeInTheDocument();
-    fireEvent.mouseLeave(svg);
+    expect(screen.getByRole('link', { name: /Open the report from/ })).toHaveAttribute('href', '/app/report/r3');
+    fireEvent.pointerLeave(svg, { pointerType: 'mouse' });
     expect(screen.queryByText('Alignment: 72')).toBeNull();
+    fireEvent.pointerDown(svg, { clientX: 40, pointerType: 'touch' });          // a tap stays after the finger lifts
+    fireEvent.pointerLeave(svg, { pointerType: 'touch' });
+    expect(screen.getByText('Alignment: 60')).toBeInTheDocument();
+  });
+
+  test('keyboard: arrows move between reports, Enter opens the one in focus (RP-01)', () => {
+    renderHistory();
+    const slider = screen.getByRole('slider');
+    expect(slider).toHaveAttribute('aria-valuenow', '3');
+    fireEvent.keyDown(slider, { key: 'ArrowLeft' });                           // starts on the newest
+    expect(slider).toHaveAttribute('aria-valuenow', '3');
+    fireEvent.keyDown(slider, { key: 'ArrowLeft' });
+    expect(slider).toHaveAttribute('aria-valuenow', '2');
+    expect(slider.getAttribute('aria-valuetext')).toMatch(/Alignment 64, Follow-through –/);
+    fireEvent.keyDown(slider, { key: 'Home' });
+    fireEvent.keyDown(slider, { key: 'ArrowLeft' });
+    expect(slider).toHaveAttribute('aria-valuenow', '1');
+    fireEvent.keyDown(slider, { key: 'Enter' });
+    expect(screen.getByText('Opened saved report')).toBeInTheDocument();
+  });
+
+  test('table rows open the saved report and compare it with the one before (RP-01)', () => {
+    renderHistory();
+    const table = screen.getByRole('table');
+    const dates = within(table).getAllByRole('link').map((a) => a.getAttribute('href'));
+    expect(dates).toEqual(['/app/report/r3', '/app/report/compare?a=r2&b=r3', '/app/report/r2',
+      '/app/report/compare?a=r1&b=r2', '/app/report/r1']);
   });
 
   test('the value toggle switches to importance vs. effort share', () => {
@@ -64,7 +107,7 @@ describe('ReportHistory (I-02.18)', () => {
     userEvent.selectOptions(screen.getByLabelText('Show'), 'v1');
     expect(screen.getByText('Family: share of importance vs. share of effort (%) for each saved report.')).toBeInTheDocument();
     expect(within(screen.getByRole('table')).getAllByRole('columnheader').map((h) => h.textContent))
-      .toEqual(['Date', 'Importance share', 'Effort share', 'Events']);
+      .toEqual(['Date', 'Importance share', 'Effort share', 'Events', 'Compare reports']);
   });
 
   test('fewer than two reports explains when history appears', () => {

@@ -19,3 +19,9 @@ Registros hechos sobre los previstos en los últimos días. Mide si las acciones
 El informe sugiere algunos próximos pasos: metas vencidas, metas con acciones pero sin registros recientes, valores sin metas. Se ordenan por gravedad multiplicada por la importancia del valor. Puedes ocultar un elemento durante 30 días.
 
 Abre **¿Cómo se calcula?** en el informe para ver tus propias cifras.
+
+## Informes guardados y comparación
+
+Cada informe semanal, revisión semanal terminada e informe que guardas se conserva tal como era ese día. Ábrelo desde el **Historial** (toca o haz clic en un punto del gráfico, o en una fecha de la tabla), desde el aviso "Tu informe semanal está listo" o al terminar una revisión semanal. Un informe guardado no cambia si después editas o eliminas metas; una meta que ya no existe aparece como tal. Cuántos informes se guardan depende de tu plan.
+
+En los planes de pago, **Comparar informes** muestra dos informes guardados uno junto al otro: la puntuación y el cumplimiento antes y después y, para cada valor, dónde estaban su parte de importancia y de esfuerzo y dónde están ahora.

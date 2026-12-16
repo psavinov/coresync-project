@@ -191,6 +191,9 @@ def explain_score_change(user_id):
 @returns_json
 @token_required
 def get_report_snapshot(user_id, report_id):
+    """One saved report for its page (RP-01): metrics and insights as stored, `values` and `goals` with the names the
+    snapshot knew, and `previous` / `next` ({id, created_at, trigger, alignment} or null). 404 when it's hidden by
+    the plan's retention, deleted or someone else's."""
     doc = report_store.get_snapshot(get_db(), user_id, report_id)
     if doc is None:
         return error(404, "Report not found.", code="NOT_FOUND")

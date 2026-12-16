@@ -292,7 +292,7 @@ describe('Header', () => {
       expect(today).toHaveTextContent('Reminder: Call mom');
       expect(today).toHaveTextContent('5 minutes ago');
       expect(screen.getByRole('region', { name: 'Earlier' })).toHaveTextContent('Your weekly report is ready');
-      expect(screen.getByRole('link', { name: /Your weekly report is ready/ })).toHaveAttribute('href', '/app/report');
+      expect(screen.getByRole('link', { name: /Your weekly report is ready/ })).toHaveAttribute('href', '/app/report/r1');   // RP-01
       expect(screen.getByRole('link', { name: /Reminder: Call mom/ })).toHaveAttribute('href', '/app');
     });
 

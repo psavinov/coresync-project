@@ -66,9 +66,10 @@ function Bar({ label, share, className }) {
  * Report value cards (I-02.10): one per value, most important first. Importance share vs. effort share as two
  * labelled bars (the percentages are text, so the bars are decorative), a status chip with icon + text, the
  * plain-language explanation (+ an AI "Explain" draft with the user's numbers, I-16.08), weekly done check-ins for
- * the last 8 weeks, and a CTA for the status.
+ * the last 8 weeks, and a CTA for the status. `readOnly` (a saved report, RP-01): no CTA and no AI draft;
+ * `weekly={null}` leaves the sparkline out.
  */
-const ValueCards = memo(function ValueCards({ values, byValue = {}, weekly = {} }) {
+const ValueCards = memo(function ValueCards({ values, byValue = {}, weekly = {}, readOnly = false }) {
   const { t } = useTranslation('report');
   const { t: tc } = useTranslation('canvas');
   const { resolved: theme } = useTheme();
@@ -83,7 +84,7 @@ const ValueCards = memo(function ValueCards({ values, byValue = {}, weekly = {} 
           {rows.map((value) => {
             const metrics = byValue[value._id];
             const status = STATUS[metrics.status] || STATUS.none;
-            const counts = weekly[value._id] || Array(SPARK_WEEKS).fill(0);
+            const counts = weekly ? weekly[value._id] || Array(SPARK_WEEKS).fill(0) : null;
             return (
               <li key={value._id} className={styles.valueCard} style={valueColorVars(value.color, theme)}>
                 <div className={styles.valueHead}>
@@ -95,13 +96,15 @@ const ValueCards = memo(function ValueCards({ values, byValue = {}, weekly = {} 
                 <Bar label={t('values.importance')} share={metrics.importance} className={styles.barImportance} />
                 <Bar label={t('values.effort')} share={metrics.effort} className={styles.barEffort} />
                 <p className={styles.help}>{t(`overview.explain.${status.key}`)}</p>
-                <ExplainValue value={value} />
+                {!readOnly && <ExplainValue value={value} />}
                 <div className={styles.valueFoot}>
-                  <span className={styles.sparkWrap}>
-                    <span className={styles.help}>{t('values.spark_label')}</span>
-                    <Sparkline counts={counts} />
-                  </span>
-                  {status.cta && (
+                  {counts && (
+                    <span className={styles.sparkWrap}>
+                      <span className={styles.help}>{t('values.spark_label')}</span>
+                      <Sparkline counts={counts} />
+                    </span>
+                  )}
+                  {status.cta && !readOnly && (
                     <Link className="btn btn-secondary btn-sm"
                       to={status.key === 'over' ? '/app/values' : `/app/values/${value._id}`}
                       aria-label={`${t(status.cta)}: ${value.title}`}>{t(status.cta)}</Link>

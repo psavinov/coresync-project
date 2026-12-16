@@ -21,8 +21,10 @@ const ICON = {
 export function linkFor(notification) {
   switch (notification.type) {
     case 'reminder.due': return '/app';
-    case 'report.ready': return '/app/report';
-    case 'insight.new': return '/app/report';          // I-16.09: the weekly AI recap is on the report
+    // RP-01: the saved report the notification announced, not today's live one
+    case 'report.ready':
+    case 'insight.new': return notification.data?.report_id
+      ? `/app/report/${encodeURIComponent(notification.data.report_id)}` : '/app/report';
     case 'security.alert': return '/settings/security';
     case 'system.notice': return notification.i18n?.code === 'ROLE_CHANGED' ? '/settings/subscription' : '/settings';
     case 'invite.received': return '/app/community/invites';

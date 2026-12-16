@@ -37,8 +37,9 @@ function problemText(t, row) {
  * Goal health checklist (I-02.11): every goal problem the engine found is a row with a Fix button that opens the
  * goal page with the right editor already open (`?edit=…`, see GoalDetail). Overdue goals can also be marked
  * achieved from here. "Hide for 30 days" dismisses that one goal from that one insight (I-02.16).
+ * `readOnly` (a saved report, RP-01): no buttons; a goal that no longer exists is named without a link.
  */
-const HealthChecklist = memo(function HealthChecklist({ problems = [], goals = [], onHide, onAchieve }) {
+const HealthChecklist = memo(function HealthChecklist({ problems = [], goals = [], onHide, onAchieve, readOnly = false }) {
   const { t } = useTranslation('report');
   const rows = checklistRows(problems, goals);
   return (
@@ -53,9 +54,9 @@ const HealthChecklist = memo(function HealthChecklist({ problems = [], goals = [
               <li key={`${row.code}-${row.goal._id}`} className={styles.step}>
                 <span className={styles.stepText}>
                   <Icon name="warning" className="me-1 text-muted" />
-                  <Link to={`/app/goals/${row.goal._id}`}>{row.goal.title}</Link>: {text}
+                  {row.goal.gone ? row.goal.title : <Link to={`/app/goals/${row.goal._id}`}>{row.goal.title}</Link>}: {text}
                 </span>
-                <span className={`${styles.stepButtons} cs-gap`}>
+                {!readOnly && <span className={`${styles.stepButtons} cs-gap`}>
                   <Link className="btn btn-secondary btn-sm" to={`/app/goals/${row.goal._id}${fix.search}`}
                     aria-label={`${t(fix.labelKey)}: ${row.goal.title}`}>{t(fix.labelKey)}</Link>
                   {row.code === 'GOALS_OVERDUE' && (
@@ -64,7 +65,7 @@ const HealthChecklist = memo(function HealthChecklist({ problems = [], goals = [
                   )}
                   <button type="button" className="btn btn-ghost btn-sm" onClick={() => onHide(row.code, row.goal._id)}
                     aria-label={t('page.hide_named', { text: `${row.goal.title}: ${text}` })}>{t('page.hide')}</button>
-                </span>
+                </span>}
               </li>
             );
           })}

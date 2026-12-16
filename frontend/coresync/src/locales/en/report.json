@@ -191,15 +191,24 @@
     "period": "From {{from}} to {{to}}.",
     "algorithm_changed": "The calculation changed in between, so some differences may come from that.",
     "none": "–",
-    "delta": "{{label}}: {{from}} → {{to}}",
-    "values_added": "Values added: {{titles}}",
-    "values_removed": "Values removed: {{titles}}",
-    "goals_added_one": "{{count}} goal added",
-    "goals_added_other": "{{count}} goals added",
-    "goals_removed_one": "{{count}} goal removed",
-    "goals_removed_other": "{{count}} goals removed",
-    "goals_achieved_one": "{{count}} goal achieved",
-    "goals_achieved_other": "{{count}} goals achieved"
+    "purpose": "What changed between two saved reports, value by value.",
+    "link_body": "See what changed between two saved reports, value by value.",
+    "link_cta": "Compare reports",
+    "change_up": "Up {{amount}}",
+    "change_down": "Down {{amount}}",
+    "change_same": "No change",
+    "open": "Open the report from {{date}}",
+    "per_value": "Value by value",
+    "per_value_help": "Hollow dot: the earlier report. Filled dot: the later one.",
+    "value_new": "New value",
+    "value_removed": "Value removed",
+    "status_change": "{{from}} → {{to}}",
+    "changes": "What changed",
+    "no_changes": "No goals were added, removed or achieved in between.",
+    "chip_achieved": "Achieved: {{title}}",
+    "chip_added": "Added: {{title}}",
+    "chip_removed": "Removed: {{title}}",
+    "chip_targets": "Targets added: {{title}}"
   },
   "history": {
     "title": "History",
@@ -220,7 +229,11 @@
     "achieved_one": "{{count}} goal achieved",
     "achieved_other": "{{count}} goals achieved",
     "added_one": "{{count}} value added",
-    "added_other": "{{count}} values added"
+    "added_other": "{{count}} values added",
+    "chart_keys": "Use the left and right arrow keys to move between reports, Enter to open one.",
+    "open_date": "Open the report from {{date}}",
+    "compare_previous": "Compare with the one before",
+    "point": "{{date}}: {{first}} {{a}}, {{second}} {{b}}"
   },
   "review": {
     "link": "Weekly review",
@@ -270,5 +283,20 @@
   "ai_week": {
     "title": "Your week",
     "suggestion": "Suggestion:"
+  },
+  "snapshot": {
+    "title": "Saved report",
+    "purpose": "Your report exactly as it was on that day.",
+    "nav": "Saved reports",
+    "banner": "Saved report from {{date}} ({{trigger}})",
+    "readonly": "It shows that day's numbers and doesn't change when you edit your goals.",
+    "rules_changed": "This report was calculated with an earlier version of the rules ({{version}}), so its numbers may differ from today’s report.",
+    "previous": "Previous report",
+    "next": "Next report",
+    "today": "Today's report",
+    "compare_previous": "Compare with the previous one",
+    "gone_title": "This report is no longer available.",
+    "gone_body": "It may be older than your plan keeps, or it was deleted. Your other saved reports are in History.",
+    "gone_goal": "A goal that no longer exists"
   }
 }

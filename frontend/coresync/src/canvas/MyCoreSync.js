@@ -9,6 +9,8 @@ import ValueEditor from "./ValueEditor";
 import GoalEditor from "./GoalEditor";
 import ReportPage from "../report/ReportPage";
 import ReportHistory from "../report/ReportHistory";
+import SnapshotPage from "../report/SnapshotPage";
+import { ComparePage } from "../report/Compare";
 import ReviewPage from "../report/ReviewPage";
 import MapView from "./MapView";
 import OnboardingWizard, { needsOnboarding } from "./OnboardingWizard";
@@ -39,7 +41,7 @@ export function catalogueEntryFor(value, catalogue) {
  * the floating "+" asks for (`addRequest`: a value, a goal of the open value, or a sub-goal of the open goal).
  */
 const MyCoreSync = memo(function MyCoreSync({
-  routeValueId, routeGoalId, reportOpen, reportHistory = false, review = false, map = false, addRequest, onAddHandled, grid = false, tree = false, today = false, onAdd,
+  routeValueId, routeGoalId, reportOpen, reportHistory = false, reportCompare = false, reportSnapshotId = null, review = false, map = false, addRequest, onAddHandled, grid = false, tree = false, today = false, onAdd,
   welcome = false,
 }) {
   const { profile } = useAuth();
@@ -161,6 +163,8 @@ const MyCoreSync = memo(function MyCoreSync({
 
         {reportOpen && <ReportPage values={values} goals={goals} updateGoal={updateGoal} />}
         {reportHistory && <ReportHistory values={values} />}
+        {reportCompare && <ComparePage goals={goals} />}
+        {reportSnapshotId && <SnapshotPage reportId={reportSnapshotId} values={values} goals={goals} />}
         {map && (loaded.values && loaded.goals ? <MapView values={values} goals={goals} /> : <Skeleton kind="detail" label={t('common:app.loading')} />)}
         {review && <ReviewPage goals={goals} values={values} updateGoal={updateGoal} />}
       </div>

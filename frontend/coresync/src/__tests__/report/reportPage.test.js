@@ -287,46 +287,11 @@ describe('ReportPage (I-02.09)', () => {
     expect(summary.getByText('Health: Needs attention → Aligned')).toBeInTheDocument();
   });
 
-  test('compare (I-02.19): defaults to the latest two snapshots, keeps the pair in the URL, shows the diff', async () => {
-    const snaps = [
-      { id: 'r3', created_at: '2026-11-22T08:00:00', trigger: 'weekly', alignment: 72 },
-      { id: 'r2', created_at: '2026-11-15T08:00:00', trigger: 'weekly', alignment: 64 },
-      { id: 'r1', created_at: '2026-11-08T08:00:00', trigger: 'manual', alignment: 60 },
-    ];
-    reportApi.compareReportsAPICall.mockImplementation((u, a, b, tk, ok) => ok({
-      a: { id: a, created_at: '2026-11-15T08:00:00' }, b: { id: b, created_at: '2026-11-22T08:00:00' }, same_algorithm: true,
-      values_added: [{ id: 'v9', title: 'Art' }], values_removed: [], goals_added: ['g2', 'gx'], goals_removed: ['g7'],
-      goals_achieved: ['g4'], goals_with_new_targets: [], status_changes: [], by_value: {},
-      alignment: { from: 64, to: 72, delta: 8 }, follow_through: { from: 0.5, to: 0.75, delta: 0.25 }, check_ins_done: {},
-    }));
-    reportApi.explainScoreAPICall.mockImplementation((u, a, b, tk, ok) => ok({ reasons: a ? [{ code: 'GOALS_ADDED', params: { count: 2 } }] : [] }));
-    renderPage({ snapshots: snaps });
-    await waitFor(() => expect(reportApi.compareReportsAPICall).toHaveBeenCalledWith('u1', 'r2', 'r3', PROFILE.token, expect.any(Function), expect.any(Function)));
-    const section = screen.getByText('Compare reports').closest('details');
-    expect(within(section).getByLabelText('From')).toHaveValue('r2');
-    expect(within(section).getByLabelText('To')).toHaveValue('r3');
-    expect(within(section).getByText('Alignment: 64 → 72')).toBeInTheDocument();
-    expect(within(section).getByText('Follow-through: 50% → 75%')).toBeInTheDocument();
-    expect(within(section).getByText('Values added: Art')).toBeInTheDocument();
-    expect(within(section).getByText('2 goals added: Run 5k')).toBeInTheDocument();
-    expect(within(section).getByText('1 goal removed')).toBeInTheDocument();
-    expect(within(section).getByText('1 goal achieved: Learn guitar')).toBeInTheDocument();
-    expect(within(section).getByText('You added 2 goals.')).toBeInTheDocument();
-    userEvent.selectOptions(within(section).getByLabelText('From'), 'r3');
-    expect(await within(section).findByText('Choose two different reports.')).toBeInTheDocument();
-    userEvent.selectOptions(within(section).getByLabelText('From'), 'r1');
-    await waitFor(() => expect(reportApi.compareReportsAPICall).toHaveBeenLastCalledWith('u1', 'r1', 'r3', PROFILE.token, expect.any(Function), expect.any(Function)));
-  });
-
-  test('compare: a shared ?a=&b= link opens the section; fewer than two reports says so; errors show', async () => {
-    reportApi.compareReportsAPICall.mockImplementation((u, a, b, tk, ok, err) => err({}));
-    const { unmount } = renderPage({ path: '/app/report?a=r1&b=r2', snapshots: [{ id: 'r1' }, { id: 'r2' }] });
-    const section = screen.getByText('Compare reports').closest('details');
-    expect(section).toHaveAttribute('open');
-    expect(await within(section).findByRole('alert')).toHaveTextContent("We couldn't compare these reports.");
-    unmount();
-    renderPage({ snapshots: [] });
-    expect(screen.getByText(/You need at least two saved reports/)).toBeInTheDocument();
+  test('compare (RP-01): the report page links to the compare page', () => {
+    renderPage();
+    const card = screen.getByRole('region', { name: 'Compare reports' });
+    expect(within(card).getByRole('link', { name: 'Compare reports' })).toHaveAttribute('href', '/app/report/compare');
+    expect(reportApi.compareReportsAPICall).not.toHaveBeenCalled();
     expect(reasonText((k, p) => p.defaultValue || k, { code: 'NEW_CODE', params: {} })).toBe('NEW_CODE');
   });
 

@@ -19,3 +19,9 @@ Check-ins done out of those expected in the last days. It measures whether plann
 The report suggests a few next steps: overdue goals, goals with actions but no recent check-ins, values without goals. They are ranked by how serious they are times the value's importance. You can hide an item for 30 days.
 
 Open **How is this calculated?** in the report to see your own numbers.
+
+## Saved reports and comparing
+
+Every weekly report, finished weekly review and report you save is kept as it was on that day. Open one from **History** (tap or click a point on the chart, or a date in the table), from the "Your weekly report is ready" notification or after a weekly review. A saved report doesn't change when you edit or delete goals later; a goal that no longer exists is named as such. How many saved reports you keep depends on your plan.
+
+On paid plans, **Compare reports** shows two saved reports side by side: the score and follow-through before and after, and for each value where its importance and effort share were and where they are now.

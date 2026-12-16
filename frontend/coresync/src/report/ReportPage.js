@@ -19,7 +19,7 @@ import { FocusSection, WinsSection } from './FocusAndWins';
 import { streakDays } from '../canvas/TodayView';
 import HowCalculated from './HowCalculated';
 import WeeklyAiSummary from './WeeklyAiSummary';
-import { CompareSection, WhyChanged } from './Compare';
+import { CompareLink, WhyChanged } from './Compare';
 import UpgradePrompt from '../components/common/UpgradePrompt';
 import { formatPercent } from '../util/numbers';
 import { insightText } from './insightText';
@@ -63,7 +63,8 @@ export function trendOf(score, previous) {
 
 const TREND_ICON = { up: 'trend-up', down: 'trend-down', same: 'trend-flat' };
 
-function SummaryCard({ report, previous }) {
+/** Score and follow-through. `why` adds "Why it changed" (latest two snapshots: the live report only). */
+export function SummaryCard({ report, previous, why = true }) {
   const { t } = useTranslation('report');
   const score = report.metrics?.alignment;
   const rate = report.metrics?.follow_through;
@@ -92,7 +93,7 @@ function SummaryCard({ report, previous }) {
             </>
           ) : <p>{t('page.score_none')}</p>}
           <p className={styles.help}>{t('page.score_help')}</p>
-          <WhyChanged />
+          {why && <WhyChanged />}
         </div>
         <div>
           <h3 className={styles.metricName}>{t('page.follow_through')}</h3>
@@ -109,7 +110,8 @@ function SummaryCard({ report, previous }) {
   );
 }
 
-function NextSteps({ insights, onHide }) {
+/** The top steps; `readOnly` (a saved report, RP-01) lists what it suggested, without buttons. */
+export function NextSteps({ insights, onHide, readOnly = false }) {
   const { t } = useTranslation('report');
   return (
     <section aria-labelledby="report-next" className={styles.card}>
@@ -123,11 +125,11 @@ function NextSteps({ insights, onHide }) {
             return (
               <li key={insight.code} className={styles.step}>
                 <span className={styles.stepText}>{text}</span>
-                <span className={`${styles.stepButtons} cs-gap`}>
+                {!readOnly && <span className={`${styles.stepButtons} cs-gap`}>
                   <Link className={`btn ${index === 0 ? 'btn-primary' : 'btn-secondary'} btn-sm`} to={cta.to}>{t(cta.labelKey)}</Link>
                   <button type="button" className="btn btn-ghost btn-sm" aria-label={t('page.hide_named', { text })}
                     onClick={() => onHide(insight)}>{t('page.hide')}</button>
-                </span>
+                </span>}
               </li>
             );
           })}
@@ -261,7 +263,7 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
           focus={(report.insights?.problems || []).find((item) => item.code === 'FOCUS')} />
         <WinsSection wins={report.insights?.wins || []} goals={goals} streak={streak} />
       </div>
-      {canCompare ? <CompareSection goals={goals} /> : <UpgradePrompt feature="reports.compare" className={styles.wide} />}
+      {canCompare ? <CompareLink /> : <UpgradePrompt feature="reports.compare" className={styles.wide} />}
       <HowCalculated report={report} values={values} />
     </div>
   );

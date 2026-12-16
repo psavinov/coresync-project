@@ -17,23 +17,32 @@ def _delta(new, old):
     return round(new - old, 4)
 
 
+def _side(metrics):
+    if not metrics:
+        return None
+    return {"importance": metrics.get("importance"), "effort": metrics.get("effort"), "status": metrics.get("status")}
+
+
 def diff(older, newer):
     ov, nv = _by_id(older["inputs"]["values"]), _by_id(newer["inputs"]["values"])
     og, ng = _by_id(older["inputs"]["goals"]), _by_id(newer["inputs"]["goals"])
     om, nm = older["metrics"], newer["metrics"]
     status_changes, by_value = [], {}
-    for vid, value in nv.items():
+    for vid in sorted(nv.keys() | ov.keys()):
         old_m, new_m = om["by_value"].get(vid), nm["by_value"].get(vid)
-        if old_m and new_m:
-            if old_m["status"] != new_m["status"]:
-                status_changes.append({"value_id": vid, "title": value.get("title"), "from": old_m["status"],
-                                       "to": new_m["status"]})
-            by_value[vid] = {"importance": _delta(new_m["importance"], old_m["importance"]),
-                             "effort": _delta(new_m["effort"], old_m["effort"])}
+        title = (nv.get(vid) or ov.get(vid)).get("title")
+        if old_m and new_m and old_m["status"] != new_m["status"]:
+            status_changes.append({"value_id": vid, "title": title, "from": old_m["status"], "to": new_m["status"]})
+        # RP-01: per value before → after, so the compare view can draw it without another request
+        by_value[vid] = {"title": title,
+                         "importance": _delta((new_m or {}).get("importance"), (old_m or {}).get("importance")),
+                         "effort": _delta((new_m or {}).get("effort"), (old_m or {}).get("effort")),
+                         "before": _side(old_m), "after": _side(new_m)}
     achieved = [gid for gid, goal in ng.items() if goal.get("achieved") and not (og.get(gid) or {}).get("achieved")]
     targets_added = [gid for gid, goal in ng.items() if gid in og and sum(
         goal.get(f"has_{lvl}") and not og[gid].get(f"has_{lvl}") for lvl in ("min", "mid", "max"))]
     old_ft, new_ft = om.get("follow_through_counts") or {}, nm.get("follow_through_counts") or {}
+    named = set(ng.keys() ^ og.keys()) | set(achieved) | set(targets_added)
     return {
         "a": {"id": older["_id"], "created_at": older["created_at"], "period": older["period"]},
         "b": {"id": newer["_id"], "created_at": newer["created_at"], "period": newer["period"]},
@@ -44,6 +53,8 @@ def diff(older, newer):
         "goals_removed": sorted(og.keys() - ng.keys()),
         "goals_achieved": sorted(achieved),
         "goals_with_new_targets": sorted(targets_added),
+        # RP-01: titles as each snapshot stored them (snapshots before RP-01 have none: the frontend falls back)
+        "goal_titles": {gid: (ng.get(gid) or og.get(gid)).get("title") for gid in sorted(named)},
         "status_changes": sorted(status_changes, key=lambda c: c["value_id"]),
         "by_value": by_value,
         "alignment": {"from": om.get("alignment"), "to": nm.get("alignment"),

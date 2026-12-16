@@ -82,7 +82,8 @@ export const FocusSection = memo(function FocusSection({ values, goals, focus })
   );
 });
 
-/** Wins (I-02.12): goals achieved in the engine's wins window and the current check-in streak. */
+/** Wins (I-02.12): goals achieved in the engine's wins window and the current check-in streak (`null`: not shown,
+ *  e.g. on a saved report, RP-01). */
 export const WinsSection = memo(function WinsSection({ wins, goals, streak }) {
   const { t } = useTranslation('report');
   const win = wins.find((item) => item.code === 'WINS');
@@ -91,14 +92,17 @@ export const WinsSection = memo(function WinsSection({ wins, goals, streak }) {
   return (
     <section aria-labelledby="report-wins" className={styles.card}>
       <h2 id="report-wins" className={styles.cardTitle}>{t('wins.title')}</h2>
-      <p className="mb-2"><Icon name="sparkles" className="me-1" />
-        {streak ? t('wins.streak', { count: streak }) : t('wins.streak_none')}</p>
+      {streak !== null && (
+        <p className="mb-2"><Icon name="sparkles" className="me-1" />
+          {streak ? t('wins.streak', { count: streak }) : t('wins.streak_none')}</p>
+      )}
       {achieved.length ? (
         <>
           <p className="mb-1">{t('wins.achieved', { count: achieved.length, days: win.params?.days ?? 30 })}</p>
           <ul className={styles.plainList}>
             {achieved.map((goal) => (
-              <li key={goal._id}><Icon name="check" className="me-1 text-success" /><Link to={`/app/goals/${goal._id}`}>{goal.title}</Link></li>
+              <li key={goal._id}><Icon name="check" className="me-1 text-success" />
+                {goal.gone ? goal.title : <Link to={`/app/goals/${goal._id}`}>{goal.title}</Link>}</li>
             ))}
           </ul>
         </>

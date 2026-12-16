@@ -10,8 +10,9 @@ import styles from './ReportPage.module.css';
  * "Your week" on the report (I-16.09): the AI recap a background job writes after the Sunday snapshot — what went
  * well, what slipped, one suggestion — labelled "AI suggestion". Only for users who turned AI suggestions on; renders
  * nothing when there is no recap from the last 8 days (or the request fails: it's a bonus, never an error).
+ * `stored` (RP-01): the recap saved on a snapshot (`null` when it has none) instead of the latest one.
  */
-export default function WeeklyAiSummary() {
+export default function WeeklyAiSummary({ stored }) {
   const { t } = useTranslation('report');
   const { profile } = useAuth();
   const [summary, setSummary] = useState(null);
@@ -20,13 +21,14 @@ export default function WeeklyAiSummary() {
   const optedIn = profile?.ai_opt_in === true;
 
   useEffect(() => {
+    if (stored !== undefined) { setSummary(optedIn ? stored : null); return undefined; }   // RP-01: a saved report's own
     if (!userId || !optedIn) { setSummary(null); return undefined; }
     let alive = true;
     getWeeklyAiSummaryAPICall(userId, token,
       (data) => { if (alive) setSummary(data?.summary || null); },
       () => { if (alive) setSummary(null); });
     return () => { alive = false; };
-  }, [userId, token, optedIn]);
+  }, [userId, token, optedIn, stored]);
   const result = summary && { ...summary, use_case: 'weekly_summary' };
   useAiShown(summary, 'weekly_summary');
 

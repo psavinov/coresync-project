@@ -209,18 +209,24 @@
     "period": "Del {{from}} al {{to}}.",
     "algorithm_changed": "El cálculo cambió entre medias, así que algunas diferencias pueden deberse a eso.",
     "none": "–",
-    "delta": "{{label}}: {{from}} → {{to}}",
-    "values_added": "Valores añadidos: {{titles}}",
-    "values_removed": "Valores quitados: {{titles}}",
-    "goals_added_one": "{{count}} meta añadida",
-    "goals_added_many": "{{count}} metas añadidas",
-    "goals_added_other": "{{count}} metas añadidas",
-    "goals_removed_one": "{{count}} meta quitada",
-    "goals_removed_many": "{{count}} metas quitadas",
-    "goals_removed_other": "{{count}} metas quitadas",
-    "goals_achieved_one": "{{count}} meta lograda",
-    "goals_achieved_many": "{{count}} metas logradas",
-    "goals_achieved_other": "{{count}} metas logradas"
+    "purpose": "Qué cambió entre dos informes guardados, valor por valor.",
+    "link_body": "Mira qué cambió entre dos informes guardados, valor por valor.",
+    "link_cta": "Comparar informes",
+    "change_up": "Sube {{amount}}",
+    "change_down": "Baja {{amount}}",
+    "change_same": "Sin cambios",
+    "open": "Abrir el informe del {{date}}",
+    "per_value": "Valor por valor",
+    "per_value_help": "Punto vacío: el informe anterior. Punto relleno: el posterior.",
+    "value_new": "Valor nuevo",
+    "value_removed": "Valor eliminado",
+    "status_change": "{{from}} → {{to}}",
+    "changes": "Qué cambió",
+    "no_changes": "No se añadieron, eliminaron ni lograron metas entre ambos.",
+    "chip_achieved": "Lograda: {{title}}",
+    "chip_added": "Añadida: {{title}}",
+    "chip_removed": "Eliminada: {{title}}",
+    "chip_targets": "Objetivos añadidos: {{title}}"
   },
   "history": {
     "title": "Historial",
@@ -243,7 +249,11 @@
     "achieved_other": "{{count}} metas logradas",
     "added_one": "{{count}} valor añadido",
     "added_many": "{{count}} valores añadidos",
-    "added_other": "{{count}} valores añadidos"
+    "added_other": "{{count}} valores añadidos",
+    "chart_keys": "Usa las flechas izquierda y derecha para moverte entre informes y Intro para abrir uno.",
+    "open_date": "Abrir el informe del {{date}}",
+    "compare_previous": "Comparar con el anterior",
+    "point": "{{date}}: {{first}} {{a}}, {{second}} {{b}}"
   },
   "review": {
     "link": "Repaso semanal",
@@ -294,5 +304,20 @@
   "ai_week": {
     "title": "Tu semana",
     "suggestion": "Sugerencia:"
+  },
+  "snapshot": {
+    "title": "Informe guardado",
+    "purpose": "Tu informe tal como era ese día.",
+    "nav": "Informes guardados",
+    "banner": "Informe guardado del {{date}} ({{trigger}})",
+    "readonly": "Muestra los números de ese día y no cambia cuando editas tus metas.",
+    "rules_changed": "Este informe se calculó con una versión anterior de las reglas ({{version}}), así que sus números pueden diferir del informe de hoy.",
+    "previous": "Informe anterior",
+    "next": "Informe siguiente",
+    "today": "Informe de hoy",
+    "compare_previous": "Comparar con el anterior",
+    "gone_title": "Este informe ya no está disponible.",
+    "gone_body": "Puede que sea más antiguo de lo que guarda tu plan o que se haya eliminado. Tus otros informes guardados están en el Historial.",
+    "gone_goal": "Una meta que ya no existe"
   }
 }

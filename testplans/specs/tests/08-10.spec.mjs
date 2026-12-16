@@ -301,8 +301,9 @@ test('REP-020..025 · Weekly review end to end', async ({ page }) => {
   await expect(main(page).getByText(/Review done/)).toBeVisible();
   await expect(main(page).getByText(/Your review is saved as a report, so you can compare weeks\./)).toBeVisible();
   await expect(page.getByText('How useful was this weekly review?')).toBeVisible();
-  await main(page).getByRole('link', { name: 'Open the report' }).or(main(page).getByRole('button', { name: 'Open the report' })).first().click();
-  await expect(page).toHaveURL(/\/app\/report$/);
+  await main(page).getByRole('link', { name: 'Open the report' }).click();
+  await expect(page).toHaveURL(/\/app\/report\/[0-9a-f]{24}$/);                       // RP-01: the report just saved
+  await expect(main(page).getByText(/Saved report from .*\(weekly review\)/)).toBeVisible();
 });
 
 test('REP-030/032/033 · History and compare (Advanced)', async ({ page }) => {
@@ -312,8 +313,13 @@ test('REP-030/032/033 · History and compare (Advanced)', async ({ page }) => {
   await page.goto('/app/report/history');
   await expect(main(page).getByRole('combobox')).toContainText('Overall');
   await expect(main(page).getByRole('link', { name: 'Back to the report' })).toBeVisible();
+  await expect(main(page).getByRole('link', { name: 'Compare with the one before' })).toHaveCount(1);
   await page.goto('/app/report');
-  await main(page).getByRole('button', { name: 'Compare reports' }).or(main(page).getByText('Compare reports')).first().click();
+  await main(page).getByRole('link', { name: 'Compare reports' }).click();
+  await expect(page).toHaveURL(/\/app\/report\/compare\?a=.+&b=.+/);                 // the latest two
+  await expect(main(page).getByRole('heading', { name: 'Value by value' })).toBeVisible();
+  await expect(main(page).getByRole('heading', { name: 'Health' })).toBeVisible();
+  await expect(main(page).getByText(/\d+% → \d+%/).first()).toBeVisible();
   const from = main(page).getByRole('combobox', { name: /From/ });
   const to = main(page).getByRole('combobox', { name: /To/ });
   const opts = await from.locator('option').allInnerTexts();
@@ -321,6 +327,48 @@ test('REP-030/032/033 · History and compare (Advanced)', async ({ page }) => {
   await from.selectOption({ index: 1 });
   await to.selectOption({ index: 1 });
   await expect(main(page).getByText('Choose two different reports.')).toBeVisible();
+});
+
+test('REP-038/040 · Open a saved report; page through; gone state (RP-01)', async ({ page }) => {
+  const u = await persona({ data: true });
+  const ids = [];
+  for (let i = 0; i < 2; i++) ids.push((await api('POST', `/users/${u.id}/reports`, { token: u.token, body: {} })).id);
+  await openApp(page, u);
+  await page.goto('/app/report/history');
+  await main(page).getByRole('table').getByRole('link').first().click();
+  await expect(page).toHaveURL(new RegExp(`/app/report/${ids[1]}$`));
+  await expect(main(page).getByRole('heading', { level: 1, name: 'Saved report' })).toBeVisible();
+  await expect(main(page).getByText(/Saved report from .*\(saved\)/)).toBeVisible();
+  await expect(main(page).getByRole('button', { name: /^Hide/ })).toHaveCount(0);
+  await expect(main(page).getByRole('link', { name: 'Next report' })).toHaveCount(0);
+  await main(page).getByRole('link', { name: 'Previous report' }).click();
+  await expect(page).toHaveURL(new RegExp(`/app/report/${ids[0]}$`));
+  await expect(main(page).getByRole('link', { name: 'Previous report' })).toHaveCount(0);
+  await expect(main(page).getByRole('link', { name: 'Compare with the previous one' })).toHaveCount(0);   // Free
+  await main(page).getByRole('link', { name: "Today's report" }).click();
+  await expect(page).toHaveURL(/\/app\/report$/);
+  await page.goto('/app/report/000000000000000000000000');
+  await expect(main(page).getByText('This report is no longer available.')).toBeVisible();
+  await expect(main(page).getByRole('link', { name: 'History' }).last()).toHaveAttribute('href', '/app/report/history');
+});
+
+test('REP-041 · History chart by keyboard and touch (RP-01)', async ({ page }) => {
+  const u = await persona({ data: true });
+  for (let i = 0; i < 2; i++) await api('POST', `/users/${u.id}/reports`, { token: u.token, body: {} });
+  await openApp(page, u);
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/app/report/history');
+  const chart = main(page).getByRole('slider');
+  await chart.focus();
+  await page.keyboard.press('Home');
+  await expect(chart).toHaveAttribute('aria-valuenow', '1');
+  await page.keyboard.press('ArrowRight');
+  await expect(chart).toHaveAttribute('aria-valuenow', '2');
+  await expect(main(page).getByRole('link', { name: /Open the report from/ })).toBeVisible();
+  const scroll = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  expect(scroll).toBe(true);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/app\/report\/[0-9a-f]{24}$/);
 });
 
 // ---------------- DS-15 / DS-23 additions ----------------

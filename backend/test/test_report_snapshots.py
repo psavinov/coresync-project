@@ -58,7 +58,19 @@ def test_api_create_list_get_and_limits(client, db, headers, other_user):
     assert [r["id"] for r in older] == [c["id"] for c in reversed(created[:3])]
     one = body(client.get(f"/users/u1/reports/{created[0]['id']}", headers=headers))
     assert one["metrics"] and "inputs" not in one and one["trigger"] == "manual"
+    # RP-01: the names the snapshot knew, and paging to its neighbours (only visible ones)
+    assert {v["_id"]: v["title"] for v in one["values"]} == {"v0": "Value 0", "v1": "Value 1"}
+    assert {g["_id"]: g["title"] for g in one["goals"]} == {"g0": "Goal 0", "g1": "Goal 1"}
+    assert one["previous"] is None and one["next"]["id"] == created[1]["id"]
+    assert set(one["next"]) == {"id", "created_at", "trigger", "alignment"}
+    middle = body(client.get(f"/users/u1/reports/{created[2]['id']}", headers=headers))
+    assert middle["previous"]["id"] == created[1]["id"] and middle["next"]["id"] == created[3]["id"]
     assert client.get("/users/u1/reports/nope", headers=headers).status_code == 404
+    theirs = store.create_snapshot(db, "u2", dt.date(2024, 5, 5))           # someone else's id → 404, not 403
+    assert client.get(f"/users/u1/reports/{theirs['_id']}", headers=headers).status_code == 404
+    db.reports.update_one({"_id": created[1]["id"]}, {"$set": {"hidden_at": dt.datetime(2024, 5, 6)}})
+    assert client.get(f"/users/u1/reports/{created[1]['id']}", headers=headers).status_code == 404
+    assert body(client.get(f"/users/u1/reports/{created[0]['id']}", headers=headers))["next"]["id"] == created[2]["id"]
     assert body(client.get("/users/u1/reports?before=yesterday", headers=headers))["code"] == "INVALID_DATE"
     assert client.get("/users/u2/reports", headers=headers).status_code == 403
 

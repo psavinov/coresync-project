@@ -495,3 +495,92 @@
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
+
+/* Saved report (RP-01): the banner that says which report this is, with paging. */
+.banner {
+  border-inline-start: var(--cs-stripe) solid var(--cs-primary);
+}
+
+/* Compare (RP-01): one dumbbell per share, hollow dot = earlier report, filled dot = later; numbers as text. */
+.dumbbellRow {
+  grid-template-columns: 6.5rem minmax(0, 1fr) 7.5rem;
+}
+
+.dumbbell {
+  position: relative;
+  height: 0.75rem;
+  margin-inline: 0.375rem;
+}
+
+.dumbbell::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 2px;
+  background: var(--cs-border);
+}
+
+.dumbbellLine {
+  position: absolute;
+  top: calc(50% - 1px);
+  height: 2px;
+  background: var(--cs-text-muted);
+}
+
+.dot {
+  position: absolute;
+  top: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-inline-start: -0.375rem;
+  border: 2px solid var(--cs-primary);
+  border-radius: var(--cs-radius-pill);
+}
+
+.dotBefore {
+  background: var(--cs-surface);
+}
+
+.dotAfter {
+  background: var(--cs-primary);
+}
+
+.dumbbellValue {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-1) var(--cs-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* History chart (RP-01): a focused chart shows its ring; on a phone the legend carries the names. */
+.lineChart:focus-visible {
+  outline: 2px solid var(--cs-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+  .endLabel {
+    display: none;
+  }
+}
+
+@media print {
+  .banner .toolbar {
+    display: none;
+  }
+
+  .dot,
+  .dumbbellLine {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

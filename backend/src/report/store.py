@@ -27,7 +27,7 @@ STATUS_CHAR = {"done": "d", "skipped": "s"}
 CHAR_STATUS = {v: k for k, v in STATUS_CHAR.items()}
 NO_LOG = "."
 VALUE_FIELDS = {"title": 1, "weight": 1}
-GOAL_FIELDS = {"value_id": 1, "parent_goal_id": 1, "weight": 1, "achieved": 1, "deadline": 1, "min": 1, "mid": 1,
+GOAL_FIELDS = {"title": 1, "value_id": 1, "parent_goal_id": 1, "weight": 1, "achieved": 1, "deadline": 1, "min": 1, "mid": 1,
                "max": 1, "create_date": 1, "last_modified_date": 1}
 ACTION_FIELDS = {"goal_id": 1, "value_id": 1, "repeat": 1, "repeat_rule": 1, "start_date": 1, "end_date": 1}
 
@@ -157,5 +157,31 @@ def list_snapshots(db, user_id, limit=LIST_LIMIT, before=None):
     return [summary(d) for d in db[COLLECTION].find(query, LIST_PROJECTION).sort("created_at", -1).limit(limit)]
 
 
+DETAIL_PROJECTION = {"inputs.actions": 0, "inputs.logs": 0, "hidden_at": 0}
+
+
+def _neighbour(db, user_id, created_at, newer):
+    query = {"user_id": user_id, **VISIBLE, "created_at": {"$gt" if newer else "$lt": created_at}}
+    doc = db[COLLECTION].find_one(query, {"created_at": 1, "trigger": 1, "metrics.alignment": 1},
+                                  sort=[("created_at", 1 if newer else -1)])
+    if doc is None:
+        return None
+    return {"id": doc["_id"], "created_at": doc["created_at"], "trigger": doc["trigger"],
+            "alignment": (doc.get("metrics") or {}).get("alignment")}
+
+
 def get_snapshot(db, user_id, report_id):
-    return db[COLLECTION].find_one({"_id": report_id, "user_id": user_id, **VISIBLE}, {"inputs": 0, "hidden_at": 0})
+    """One saved report for its page (RP-01): metrics and insights as stored, the names it knew (values and goals,
+    so an old report can still name a goal that was renamed or deleted since) and the previous / next visible
+    snapshot for paging. Actions and check-ins stay out."""
+    doc = db[COLLECTION].find_one({"_id": report_id, "user_id": user_id, **VISIBLE}, DETAIL_PROJECTION)
+    if doc is None:
+        return None
+    inputs = doc.pop("inputs", None) or {}
+    doc["values"] = [{"_id": v["_id"], "title": v.get("title"), "weight": v.get("weight")}
+                     for v in inputs.get("values", [])]
+    doc["goals"] = [{"_id": g["_id"], "title": g.get("title"), "value_id": g.get("value_id"),
+                     "achieved": bool(g.get("achieved"))} for g in inputs.get("goals", [])]
+    doc["previous"] = _neighbour(db, user_id, doc["created_at"], newer=False)
+    doc["next"] = _neighbour(db, user_id, doc["created_at"], newer=True)
+    return doc

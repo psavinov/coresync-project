@@ -44,7 +44,7 @@ function PageLevel({ settings, heading, children }) {
 }
 
 function CanvasShell({ settings = false, community = false }) {
-  const { valueId, goalId } = useParams();
+  const { valueId, goalId, reportId } = useParams();
   const { pathname, search, state: locationState } = useLocation();
   const navigate = useNavigate();
   const { values, goals, getValues, getGoals } = useCanvas();
@@ -91,7 +91,7 @@ function CanvasShell({ settings = false, community = false }) {
   }
   if (!mapOn && pathname === '/app/map') return <Navigate to="/app/values" replace />;
   if (community && social !== null && social !== true) return <Navigate to="/app" replace />;
-  if (!reportV2 && (pathname === '/app/review' || pathname === '/app/report/history')) {
+  if (!reportV2 && (pathname === '/app/review' || (pathname.startsWith('/app/report/') && pathname !== '/app/report/'))) {
     return <Navigate to="/app/report" replace />;
   }
 
@@ -114,6 +114,8 @@ function CanvasShell({ settings = false, community = false }) {
         routeGoalId={goalId}
         reportOpen={reportOpen}
         reportHistory={pathname === '/app/report/history'}
+        reportCompare={pathname === '/app/report/compare'}
+        reportSnapshotId={reportId}
         review={pathname === '/app/review'}
         map={pathname === '/app/map'}
         welcome={routeKey(pathname) === 'welcome'}

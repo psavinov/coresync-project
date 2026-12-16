@@ -1,11 +1,16 @@
 import { memo, useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
 import { compareReportsAPICall, explainScoreAPICall, listReportSnapshotsAPICall } from '../util/api/report.api';
 import { formatDisplayDate } from '../util/dates';
 import { formatPercent } from '../util/numbers';
+import { useEntitlement } from '../context/useEntitlement';
+import { trackEvent } from '../analytics/client';
+import EmptyState from '../components/common/EmptyState';
+import PageHeader from '../components/layout/PageHeader';
+import UpgradePrompt from '../components/common/UpgradePrompt';
 import styles from './ReportPage.module.css';
 
 const SNAPSHOT_CHOICES = 26;   // about half a year of weekly reports
@@ -53,33 +58,118 @@ export const WhyChanged = memo(function WhyChanged() {
   );
 });
 
-function Delta({ label, from, to, percent }) {
+/** Report page: compare moved to a page of its own (RP-01); this card leads there. */
+export function CompareLink() {
+  const { t } = useTranslation('report');
+  return (
+    <section className={`${styles.card} ${styles.wide}`} aria-labelledby="report-compare">
+      <h2 id="report-compare" className={styles.cardTitle}>{t('compare.title')}</h2>
+      <p className={styles.help}>{t('compare.link_body')}</p>
+      <Link className="btn btn-secondary btn-sm mt-2" to="/app/report/compare">{t('compare.link_cta')}</Link>
+    </section>
+  );
+}
+
+/** Rows for the per-value view: every value on either side, most important (now) first; `scale` is the largest share. */
+export function valueRows(byValue = {}) {
+  const rows = Object.entries(byValue).map(([id, row]) => ({ id, ...row }));
+  rows.sort((x, y) => ((y.after?.importance ?? -1) - (x.after?.importance ?? -1)) || String(x.title).localeCompare(String(y.title)));
+  const shares = rows.flatMap((r) => [r.before, r.after]).filter(Boolean).flatMap((side) => [side.importance, side.effort]);
+  const scale = Math.max(0.1, ...shares.filter((n) => typeof n === 'number'));
+  return { rows, scale };
+}
+
+/** One share before → after: a track with a hollow dot (earlier) and a filled dot (later); the numbers are text. */
+function Dumbbell({ label, from, to, scale }) {
+  const { t } = useTranslation('report');
+  const pos = (n) => `${Math.min(100, (n / scale) * 100)}%`;
+  const show = (n) => (typeof n === 'number' ? formatPercent(n) : t('compare.none'));
+  const both = typeof from === 'number' && typeof to === 'number';
+  return (
+    <div className={`${styles.barRow} ${styles.dumbbellRow}`}>
+      <span className={styles.barLabel}>{label}</span>
+      <span className={styles.dumbbell} aria-hidden="true">
+        {both && <span className={styles.dumbbellLine} style={{ insetInlineStart: pos(Math.min(from, to)), width: `calc(${pos(Math.max(from, to))} - ${pos(Math.min(from, to))})` }} />}
+        {typeof from === 'number' && <span className={`${styles.dot} ${styles.dotBefore}`} style={{ insetInlineStart: pos(from) }} />}
+        {typeof to === 'number' && <span className={`${styles.dot} ${styles.dotAfter}`} style={{ insetInlineStart: pos(to) }} />}
+      </span>
+      <span className={styles.dumbbellValue}>{t('compare.status_change', { from: show(from), to: show(to) })}</span>
+    </div>
+  );
+}
+
+const statusLabel = (t, status) => t(`overview.status.${STATUS_KEY[status] || 'none'}`);
+
+function ValueRow({ row, scale }) {
+  const { t } = useTranslation('report');
+  const { before, after } = row;
+  let change = null;
+  if (!before) change = t('compare.value_new');
+  else if (!after) change = t('compare.value_removed');
+  else if (before.status !== after.status) change = t('compare.status_change', { from: statusLabel(t, before.status), to: statusLabel(t, after.status) });
+  return (
+    <li className={styles.valueCard}>
+      <div className={styles.valueHead}>
+        <h3 className={styles.valueTitle}>{row.title || t('snapshot.gone_goal')}</h3>
+        {change ? <span className={`${styles.chip} ${styles[`chip_${STATUS_KEY[after?.status] || 'none'}`]}`}>{change}</span>
+          : after && <span className={styles.help}>{statusLabel(t, after.status)}</span>}
+      </div>
+      <Dumbbell label={t('values.importance')} from={before?.importance} to={after?.importance} scale={scale} />
+      <Dumbbell label={t('values.effort')} from={before?.effort} to={after?.effort} scale={scale} />
+    </li>
+  );
+}
+
+function Headline({ label, from, to, percent }) {
   const { t } = useTranslation('report');
   const show = (n) => (typeof n === 'number' ? (percent ? formatPercent(n) : String(n)) : t('compare.none'));
-  return <li>{t('compare.delta', { label, from: show(from), to: show(to) })}</li>;
+  const delta = typeof from === 'number' && typeof to === 'number' ? to - from : null;
+  const key = delta === null ? null : delta > 0.0001 ? 'up' : delta < -0.0001 ? 'down' : 'same';
+  const amount = delta === null ? '' : percent ? formatPercent(Math.abs(delta)) : String(Math.abs(delta));
+  return (
+    <div>
+      <h3 className={styles.metricName}>{label}</h3>
+      <p className={styles.number}>{t('compare.status_change', { from: show(from), to: show(to) })}</p>
+      {key && <p className={`${styles.trend} ${styles[key]}`}>{t(`compare.change_${key}`, { amount })}</p>}
+    </div>
+  );
+}
+
+/** Chips naming what changed between the two reports, goal names as the snapshots stored them. */
+export function changeChips(t, diff, goals = []) {
+  const live = new Map(goals.map((goal) => [goal._id, goal.title]));
+  const name = (id) => diff.goal_titles?.[id] || live.get(id) || t('snapshot.gone_goal');
+  return [
+    ...diff.goals_achieved.map((id) => ({ key: `a-${id}`, icon: 'check', text: t('compare.chip_achieved', { title: name(id) }) })),
+    ...diff.goals_added.map((id) => ({ key: `n-${id}`, icon: 'plus', text: t('compare.chip_added', { title: name(id) }) })),
+    ...diff.goals_removed.map((id) => ({ key: `r-${id}`, icon: 'trash', text: t('compare.chip_removed', { title: name(id) }) })),
+    ...(diff.goals_with_new_targets || []).map((id) => ({ key: `t-${id}`, icon: 'targets-ladder', text: t('compare.chip_targets', { title: name(id) }) })),
+  ];
 }
 
 /**
- * Compare two saved reports (I-02.19): two snapshot pickers (kept in the URL as `?a=&b=`, so a comparison can be
- * shared or reopened), then the score and follow-through change, what was added, removed or achieved, value status
- * changes and the reasons for that pair (I-02.24).
+ * /app/report/compare?a=&b= (I-02.19, RP-01): two saved reports side by side. The pair lives in the URL, so a
+ * comparison can be reopened; with none given it's the latest two. Score and follow-through before → after, one
+ * row per value (importance and effort share as a dumbbell, status change as a chip), what changed with names,
+ * and the reasons for that pair (I-02.24). Paid tiers (`reports.compare`).
  */
-export const CompareSection = memo(function CompareSection({ goals = [] }) {
+export const ComparePage = memo(function ComparePage({ goals = [] }) {
   const { t } = useTranslation('report');
   const { profile } = useAuth();
+  const canCompare = useEntitlement('reports.compare') !== false;
   const userId = profile?._id;
   const tokenRef = useRef(profile?.token);
   tokenRef.current = profile?.token;
   const [params, setParams] = useSearchParams();
-  const [snapshots, setSnapshots] = useState([]);
+  const [snapshots, setSnapshots] = useState(null);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
-  const [openedWithPair] = useState(() => !!(params.get('a') && params.get('b')));   // a shared ?a=&b= link
   const a = params.get('a') || '';
   const b = params.get('b') || '';
 
   useEffect(() => {
-    if (!userId) return;
+    if (!userId || !canCompare) return;
+    trackEvent('report_compare_opened', {});
     listReportSnapshotsAPICall(userId, SNAPSHOT_CHOICES, tokenRef.current, (list) => {
       const items = Array.isArray(list) ? list : [];
       setSnapshots(items);
@@ -88,74 +178,101 @@ export const CompareSection = memo(function CompareSection({ goals = [] }) {
       }
     }, () => setSnapshots([]));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userId]);
+  }, [userId, canCompare]);
 
   useEffect(() => {
-    if (!userId || !a || !b || a === b) { setResult(null); return; }
+    if (!userId || !canCompare || !a || !b || a === b) { setResult(null); return; }
     setError('');
     compareReportsAPICall(userId, a, b, tokenRef.current, (diff) => {
       explainScoreAPICall(userId, a, b, tokenRef.current, (why) => setResult({ diff, reasons: why?.reasons || [] }),
         () => setResult({ diff, reasons: [] }));
-    }, (err) => { setResult(null); setError(err?.message || t('compare.failed')); });
+    }, (err) => { setResult(null); setError(err?.status === 404 ? t('snapshot.gone_title') : err?.message || t('compare.failed')); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userId, a, b]);
+  }, [userId, canCompare, a, b]);
 
   const pick = (key) => (event) => {
     const next = { a, b, [key]: event.target.value };
     setParams(Object.fromEntries(Object.entries(next).filter(([, v]) => v)), { replace: true });
   };
   const label = (s) => t('compare.option', { date: formatDisplayDate(s.created_at), trigger: t(`compare.trigger.${s.trigger}`, { defaultValue: s.trigger }), score: s.alignment ?? '–' });
-  const title = (id) => goals.find((goal) => goal._id === id)?.title;
-  const named = (ids) => {
-    const titles = ids.map((id) => title(id)).filter(Boolean);
-    return titles.length ? `: ${titles.join(', ')}` : '';
-  };
+  const header = (
+    <PageHeader className={`${styles.wide} px-0`} title={t('compare.title')} purpose={t('compare.purpose')}
+      back={{ to: '/app/report/history', label: t('history.title') }} />
+  );
 
+  if (!canCompare) {
+    return <div className={styles.page}>{header}<UpgradePrompt feature="reports.compare" className={styles.wide} /></div>;
+  }
+  if (snapshots === null) return <p className="p-4" role="status">{t('loading')}</p>;
+
+  const diff = result?.diff;
+  const { rows, scale } = valueRows(diff?.by_value);
+  const chips = diff ? changeChips(t, diff, goals) : [];
+  const open = (side) => ({ pathname: `/app/report/${diff[side].id}`, state: { from: 'compare' } });
   return (
-    <details className={`${styles.card} ${styles.wide}`} open={openedWithPair || undefined}>
-      <summary className={styles.howSummary}>{t('compare.title')}</summary>
-      {snapshots.length < 2 ? (
-        <p className={`${styles.howText} text-muted`}>{t('compare.need_two')}</p>
-      ) : (
-        <div className={styles.pickers}>
-          <label className="form-label" htmlFor="compare-a">{t('compare.from')}
-            <select id="compare-a" className="form-select form-select-sm" value={a} onChange={pick('a')}>
-              <option value="">{t('compare.choose')}</option>
-              {snapshots.map((s) => <option key={s.id} value={s.id}>{label(s)}</option>)}
-            </select>
-          </label>
-          <label className="form-label" htmlFor="compare-b">{t('compare.to')}
-            <select id="compare-b" className="form-select form-select-sm" value={b} onChange={pick('b')}>
-              <option value="">{t('compare.choose')}</option>
-              {snapshots.map((s) => <option key={s.id} value={s.id}>{label(s)}</option>)}
-            </select>
-          </label>
-        </div>
+    <div className={styles.page}>
+      {header}
+      <section className={`${styles.card} ${styles.wide}`} aria-label={t('compare.choose')}>
+        {snapshots.length < 2 ? (
+          <EmptyState compact>{t('compare.need_two')}</EmptyState>
+        ) : (
+          <div className={styles.pickers}>
+            <label className="form-label" htmlFor="compare-a">{t('compare.from')}
+              <select id="compare-a" className="form-select form-select-sm" value={a} onChange={pick('a')}>
+                <option value="">{t('compare.choose')}</option>
+                {snapshots.map((s) => <option key={s.id} value={s.id}>{label(s)}</option>)}
+              </select>
+            </label>
+            <label className="form-label" htmlFor="compare-b">{t('compare.to')}
+              <select id="compare-b" className="form-select form-select-sm" value={b} onChange={pick('b')}>
+                <option value="">{t('compare.choose')}</option>
+                {snapshots.map((s) => <option key={s.id} value={s.id}>{label(s)}</option>)}
+              </select>
+            </label>
+          </div>
+        )}
+        {a && b && a === b && <p className={styles.howText}>{t('compare.same')}</p>}
+        {error && <p className="text-danger mt-2 mb-0" role="alert"><Icon name="frown" className="me-1" />{error}</p>}
+      </section>
+      {diff && (
+        <>
+          <section className={`${styles.card} ${styles.wide}`} aria-labelledby="compare-summary" aria-live="polite">
+            <h2 id="compare-summary" className={styles.cardTitle}>{t('compare.period', {
+              from: formatDisplayDate(diff.a.created_at), to: formatDisplayDate(diff.b.created_at),
+            })}</h2>
+            {!diff.same_algorithm && <p className={styles.help}>{t('compare.algorithm_changed')}</p>}
+            <div className={styles.metrics}>
+              <Headline label={t('page.score')} from={diff.alignment.from} to={diff.alignment.to} />
+              <Headline label={t('page.follow_through')} from={diff.follow_through.from} to={diff.follow_through.to} percent />
+            </div>
+            <div className={`${styles.toolbar} cs-gap mt-2`}>
+              <Link className="btn btn-ghost btn-sm" to={open('a')}>{t('compare.open', { date: formatDisplayDate(diff.a.created_at) })}</Link>
+              <Link className="btn btn-ghost btn-sm" to={open('b')}>{t('compare.open', { date: formatDisplayDate(diff.b.created_at) })}</Link>
+            </div>
+          </section>
+          <section className={styles.card} aria-labelledby="compare-values">
+            <h2 id="compare-values" className={styles.cardTitle}>{t('compare.per_value')}</h2>
+            <p className={styles.help}>{t('compare.per_value_help')}</p>
+            <ul className={`${styles.valueList} mt-2`}>
+              {rows.map((row) => <ValueRow key={row.id} row={row} scale={scale} />)}
+            </ul>
+          </section>
+          <section className={styles.card} aria-labelledby="compare-changes">
+            <h2 id="compare-changes" className={styles.cardTitle}>{t('compare.changes')}</h2>
+            {chips.length ? (
+              <ul className={styles.chips}>
+                {chips.map((chip) => <li key={chip.key} className={styles.chip}><Icon name={chip.icon} className="me-1" />{chip.text}</li>)}
+              </ul>
+            ) : <p className={styles.help}>{t('compare.no_changes')}</p>}
+            {result.reasons.length > 0 && (
+              <>
+                <h3 className={`${styles.metricName} mt-3`}>{t('why_title')}</h3>
+                <Reasons reasons={result.reasons} />
+              </>
+            )}
+          </section>
+        </>
       )}
-      {a && b && a === b && <p className={styles.howText}>{t('compare.same')}</p>}
-      {error && <p className="text-danger" role="alert"><Icon name="frown" className="me-1" />{error}</p>}
-      {result && (
-        <div aria-live="polite">
-          <p className={styles.help}>{t('compare.period', {
-            from: formatDisplayDate(result.diff.a.created_at), to: formatDisplayDate(result.diff.b.created_at),
-          })}{!result.diff.same_algorithm && ` ${t('compare.algorithm_changed')}`}</p>
-          <ul className={styles.howList}>
-            <Delta label={t('page.score')} from={result.diff.alignment.from} to={result.diff.alignment.to} />
-            <Delta label={t('page.follow_through')} from={result.diff.follow_through.from} to={result.diff.follow_through.to} percent />
-            {result.diff.values_added.length > 0 && <li>{t('compare.values_added', { titles: result.diff.values_added.map((v) => v.title).join(', ') })}</li>}
-            {result.diff.values_removed.length > 0 && <li>{t('compare.values_removed', { titles: result.diff.values_removed.map((v) => v.title).join(', ') })}</li>}
-            {result.diff.goals_added.length > 0 && <li>{t('compare.goals_added', { count: result.diff.goals_added.length })}{named(result.diff.goals_added)}</li>}
-            {result.diff.goals_removed.length > 0 && <li>{t('compare.goals_removed', { count: result.diff.goals_removed.length })}</li>}
-            {result.diff.goals_achieved.length > 0 && <li>{t('compare.goals_achieved', { count: result.diff.goals_achieved.length })}{named(result.diff.goals_achieved)}</li>}
-          </ul>
-          {result.reasons.length > 0 && (
-            <>
-              <h3 className={styles.metricName}>{t('why_title')}</h3>
-              <Reasons reasons={result.reasons} />
-            </>
-          )}
-        </div>
-      )}
-    </details>
+    </div>
   );
 });

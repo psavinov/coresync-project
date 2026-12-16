@@ -1,6 +1,6 @@
 # 10 · Report, weekly review, history and compare
 
-`/app/report`, `/app/review`, `/app/report/history`.
+`/app/report`, `/app/review`, `/app/report/history`, `/app/report/:id` (a saved report), `/app/report/compare`.
 
 ### REP-001 · Report summary
 - User: Free (account has data)
@@ -104,8 +104,9 @@
 ### REP-024 · Finish the review
 - User: Free
 - Steps: 1. "Finish review".
-- Expected: "Review done — Your review is saved as a report, so you can compare weeks." "Open the report" and "Start
-  again" work.
+- Expected: "Review done — Your review is saved as a report, so you can compare weeks." "Open the report" opens the
+  report that was just saved (`/app/report/<id>`, banner "Saved report from <today> (weekly review)"); "Start again"
+  works.
 
 ### REP-025 · Review survey
 - User: Free (first finished review)
@@ -116,7 +117,8 @@
 - User: Free with 2+ finished reviews
 - Steps: 1. Report › "History".
 - Expected: A chart over time with "Overall", "Importance share" and "Effort share"; markers for "Goal achieved" and
-  "Value added"; a data table (Date, Events). "Back to the report" works.
+  "Value added"; the data table (Date, Events) is open, each date links to that saved report and (paid) each row but
+  the oldest has "Compare with the one before". "Back to the report" works.
 
 ### REP-031 · History limit on Free
 - User: Free with more than 4 saved reports or reports older than 30 days
@@ -126,9 +128,13 @@
 
 ### REP-032 · Compare reports (paid)
 - User: Advanced with 2+ saved reports
-- Steps: 1. Report › "Compare reports". 2. Choose From and To reports.
-- Expected: Options read "<date> · <saved|weekly|weekly review> · score <n>". The result lists score and status
-  changes, "Values added: …", "<n> goals added/achieved".
+- Steps: 1. Report › "Compare reports" card › "Compare reports". 2. Choose From and To reports.
+- Expected: A page of its own (`/app/report/compare?a=…&b=…`, the latest two preselected). Options read
+  "<date> · <saved|weekly|weekly review> · score <n>". The result shows the score and follow-through as "<from> →
+  <to>" with "Up/Down <n>"; "Value by value" has one row per value with Importance and Effort as "<x>% → <y>%" (hollow
+  dot = earlier, filled = later) and a chip for a status change ("Needs attention → Aligned"), "New value" or "Value
+  removed"; "What changed" names goals ("Achieved: …", "Added: …", "Removed: …", "Targets added: …"); "Open the
+  report from <date>" opens either side. Reload keeps the pair.
 
 ### REP-033 · Compare the same report
 - User: Advanced
@@ -138,14 +144,16 @@
 ### REP-034 · Compare not on Free
 - User: Free
 - Steps: 1. Open Report.
-- Expected: Instead of the compare tool: "Comparing reports is available on Advanced." with "See what each plan
-  includes".
+- Expected: Instead of the compare card: "Comparing reports is available on Advanced." with "See what each plan
+  includes". Opening `/app/report/compare` directly shows the same note and loads nothing. History has no compare
+  links; a saved report has no "Compare with the previous one".
 
 ### REP-035 · Automatic weekly report (paid)
 - User: Advanced
 - Before you start: Ask the developer to run the weekly report job on the local stack (or wait for Sunday's run).
 - Steps: 1. Open the inbox.
-- Expected: "Your weekly report is ready" and a "weekly" entry in History. Free accounts don't get it.
+- Expected: "Your weekly report is ready" and a "weekly" entry in History. Clicking the inbox line opens that saved
+  report (`/app/report/<id>`), not today's live one. Free accounts don't get it.
 
 ### REP-036 · AI weekly recap (Premium)
 - User: Premium with AI on
@@ -160,3 +168,48 @@
 - Expected: The title "Report" with "How your effort lines up with what matters to you." and the links "Weekly
   review", "History" and "Save as PDF" in the header, nothing wrapping. Under "Next steps" only the first step's
   button is filled blue; the others are outlined.
+
+### REP-038 · Open a saved report
+- User: Free with 2+ saved reports (finish the review twice, or save twice via History)
+- Steps: 1. History › click a date in the table. 2. "Previous report" / "Next report". 3. "Today's report".
+- Expected: Title "Saved report", banner "Saved report from <date> (<saved|weekly|weekly review>)" with "It shows that
+  day's numbers and doesn't change when you edit your goals." The score, follow-through, next steps, goal health,
+  values and wins are those of that day; there are no Hide, Fix, Mark achieved, Explain or value buttons, and no
+  streak. Previous / Next page through the saved reports (the first has no Previous, the latest no Next). "Today's
+  report" opens `/app/report`.
+
+### REP-039 · A saved report keeps its names
+- User: Free with a saved report
+- Steps: 1. Rename one goal and delete another that the saved report lists under "Goal health". 2. Open the saved
+  report again.
+- Expected: The renamed goal still shows its old name (and links to the goal); the deleted one reads "A goal that no
+  longer exists" without a link. The score is unchanged.
+
+### REP-040 · Saved report no longer available
+- User: Free
+- Steps: 1. Open `/app/report/does-not-exist`. 2. Open the id of another account's report. 3. (Free) Open a report
+  that dropped out of the 4 kept ones.
+- Expected: Each time: "This report is no longer available. It may be older than your plan keeps, or it was deleted."
+  with a "History" button. Nothing of the other account's report is shown (the API answers 404, not 403).
+
+### REP-041 · History by touch and keyboard
+- User: Free with 2+ saved reports
+- Steps: 1. At 375 px, tap a point on the chart, then drag. 2. At 1280 px, Tab to the chart, press ← → Home End,
+  then Enter. 3. Esc.
+- Expected: 1. The crosshair and tooltip follow the finger and stay after lifting it; "Open the report from <date>"
+  appears under the chart and opens it. The end labels are hidden under 576 px (the legend names the lines).
+  2. The chart has a visible focus ring; a screen reader announces it as a slider with "<date>: Alignment <n>,
+  Follow-through <n>%"; Enter opens that saved report. 3. Esc clears the selection.
+
+### REP-042 · Notifications open the saved report
+- User: Advanced (weekly report) / Premium with AI on (AI recap)
+- Steps: 1. Inbox › "Your weekly report is ready". 2. Inbox › "Your AI weekly recap is ready".
+- Expected: Both open `/app/report/<id>` of that week's report; with AI on it shows "Your week" stored on that report.
+  A notification whose report has expired lands on "This report is no longer available."
+
+### REP-043 · Saved report and compare on a phone, in dark mode, printed
+- User: Advanced with 2+ saved reports
+- Steps: 1. Open a saved report and the compare page at 375 px and 768 px, light and dark. 2. Save as PDF (browser
+  print) on both.
+- Expected: Nothing overflows horizontally; dumbbell numbers stay on one line; chips wrap. Dots and lines are visible
+  in both themes. The print has no banner buttons and keeps the dots' colours.

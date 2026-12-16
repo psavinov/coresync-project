@@ -29,6 +29,12 @@ export function listReportSnapshotsAPICall(userId, limit, token, successCallback
     successCallback, errorCallback);
 }
 
+/** One saved report for its page (RP-01): metrics, insights, the names it stored and its previous / next. */
+export function getReportSnapshotAPICall(userId, reportId, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/reports/{report_id}', { path: { user_id: userId, report_id: reportId }, token }),
+    successCallback, errorCallback);
+}
+
 /** Diff of two snapshots, older first whatever the order (I-02.19). */
 export function compareReportsAPICall(userId, a, b, token, successCallback, errorCallback) {
   return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/reports/compare', { path: { user_id: userId }, query: { a, b }, token }),

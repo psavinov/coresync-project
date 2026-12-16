@@ -2033,7 +2033,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get report snapshot */
+        /** One saved report for its page (RP-01): metrics and insights as stored, `values` and `goals` with the names the snapshot knew, and `previous` / `next` ({id, created_at, trigger, alignment} or null). 40 */
         get: operations["report_get_report_snapshot_get"];
         put?: never;
         post?: never;

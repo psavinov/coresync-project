@@ -48,6 +48,13 @@ def test_diff_and_explanation_for_fixture_snapshots(client, db, headers):
     assert d["check_ins_done"] == {"from": 0, "to": 5}
     assert {c["value_id"] for c in d["status_changes"]} <= {"v1", "v2"}
     assert d["by_value"]["v2"]["importance"] > 0                            # 1 → 4 out of the total
+    # RP-01: before → after per value with titles; an added value has no "before"
+    v2 = d["by_value"]["v2"]
+    assert v2["title"] == "Family" and v2["before"]["importance"] < v2["after"]["importance"]
+    assert set(v2["before"]) == {"importance", "effort", "status"}
+    assert d["by_value"]["v3"]["before"] is None and d["by_value"]["v3"]["after"]["importance"] > 0
+    assert d["by_value"]["v3"]["importance"] is None and d["by_value"]["v3"]["title"] == "Fun"
+    assert d["goal_titles"] == {"g1": "Goal", "g2": "Goal", "g3": "Goal"}
 
     why = body(client.get("/users/u1/reports/why", headers=headers))
     assert why["a"] == a["_id"] and why["b"] == b["_id"]

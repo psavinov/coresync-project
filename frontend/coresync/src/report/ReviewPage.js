@@ -81,7 +81,7 @@ const ReviewPage = memo(function ReviewPage({ goals = [], values = [], updateGoa
   const finish = () => {
     setSaving(true);
     createReportSnapshotAPICall(userId, { trigger: 'review', focus_goal_ids: state.focus.filter((id) => open.some((g) => g._id === id)) },
-      tokenRef.current, () => { setSaving(false); update({ finished: true }); },
+      tokenRef.current, (saved) => { setSaving(false); update({ finished: true, reportId: saved?.id || null }); },
       (err) => { setSaving(false); toast.error(err, t('review.finish_failed')); });
   };
 
@@ -108,7 +108,9 @@ const ReviewPage = memo(function ReviewPage({ goals = [], values = [], updateGoa
             </ul>
           )}
           <div className="d-flex flex-wrap gap-2 mt-2">
-            <Link className="btn btn-primary btn-sm" to="/app/report">{t('review.open_report')}</Link>
+            <Link className="btn btn-primary btn-sm"
+              to={state.reportId ? { pathname: `/app/report/${state.reportId}`, state: { from: 'review' } } : '/app/report'}>
+              {t('review.open_report')}</Link>
             <button type="button" className="btn btn-ghost btn-sm" onClick={restart}>{t('review.again')}</button>
           </div>
           <MicroSurvey context="weekly_review" />
