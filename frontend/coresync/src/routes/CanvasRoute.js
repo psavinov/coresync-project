@@ -24,6 +24,12 @@ const Community = lazy(() => import('../components/community/Community'));
  * and shared links work.  /settings renders the settings dialog over the canvas.
  * The app shell (I-04.02) wraps it: values sidebar on desktop, bottom tab bar and floating "+" on mobile.
  */
+/** RP-05: /app/report/:reportId/recap shows the recap, not the saved report. */
+function savedReportIds(pathname, reportId) {
+  if (!reportId) return { snapshot: null, recap: null };
+  return pathname.endsWith('/recap') ? { snapshot: null, recap: reportId } : { snapshot: reportId, recap: null };
+}
+
 export default function CanvasRoute(props) {
   return (
     <CanvasProvider>
@@ -53,6 +59,7 @@ function CanvasShell({ settings = false, community = false }) {
   const [sidebarOpen, setSidebarOpen] = useState(readSidebarOpen);
   const [addRequest, setAddRequest] = useState(null);
   const reportOpen = pathname === '/app/report';
+  const reportIds = savedReportIds(pathname, reportId);
   const mapOn = useFlag(FLAGS.CANVAS_MAP, true) !== false;
   const reportV2 = useFlag(FLAGS.REPORT_V2, true) !== false;
   const social = useFlag(FLAGS.SOCIAL, null);   // null while flags load: don't redirect a deep link yet
@@ -115,7 +122,8 @@ function CanvasShell({ settings = false, community = false }) {
         reportOpen={reportOpen}
         reportHistory={pathname === '/app/report/history'}
         reportCompare={pathname === '/app/report/compare'}
-        reportSnapshotId={reportId}
+        reportSnapshotId={reportIds.snapshot}
+        reportRecapId={reportIds.recap}
         review={pathname === '/app/review'}
         map={pathname === '/app/map'}
         welcome={routeKey(pathname) === 'welcome'}

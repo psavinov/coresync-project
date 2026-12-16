@@ -11,6 +11,8 @@ import { formatDisplayDate, toDate } from '../util/dates';
 import { loadReview as load, reviewKey } from './reviewState';
 import styles from './ReportPage.module.css';
 import PageHeader from '../components/layout/PageHeader';
+import { useFocusGoals } from './FocusStrip';
+
 
 export { reviewKey };
 
@@ -41,6 +43,14 @@ const ReviewPage = memo(function ReviewPage({ goals = [], values = [], updateGoa
   const key = reviewKey(userId);
   const [state, setState] = useState(() => ({ step: 0, kept: [], focus: [], finished: false, ...load(key) }));
   const [missed, setMissed] = useState(null);
+  const lastFocus = useFocusGoals();                 // RP-05: last week's picks start the focus step
+  const [prefilled, setPrefilled] = useState(false);
+  useEffect(() => {
+    if (prefilled || state.finished || state.focus.length || !lastFocus.length) return;
+    const ids = lastFocus.filter((goal) => !goal.achieved).map((goal) => goal._id).slice(0, FOCUS_MAX);
+    if (ids.length) { setState((s) => ({ ...s, focus: ids })); setPrefilled(true); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lastFocus]);
   const [saving, setSaving] = useState(false);
   const headingRef = useRef(null);
   const firstRender = useRef(true);
@@ -184,6 +194,7 @@ const ReviewPage = memo(function ReviewPage({ goals = [], values = [], updateGoa
         {step === 'focus' && (open.length ? (
           <fieldset>
             <legend className={styles.metricName}>{t('review.focus.legend', { count: state.focus.length, max: FOCUS_MAX })}</legend>
+            {prefilled && <p className={styles.help}>{t('review.focus.last_week')}</p>}
             {open.map((goal) => {
               const checked = state.focus.includes(goal._id);
               return (

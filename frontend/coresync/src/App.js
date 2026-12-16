@@ -122,6 +122,7 @@ export function AppShell() {
               <Route path="/app/report/history" element={app(canvas)} />
               <Route path="/app/report/compare" element={app(canvas)} />
               <Route path="/app/report/:reportId" element={app(canvas)} />
+              <Route path="/app/report/:reportId/recap" element={app(canvas)} />
               <Route path="/app/review" element={app(canvas)} />
               <Route path="/app/map" element={app(canvas)} />
               <Route path="/app/welcome" element={app(canvas)} />

@@ -894,3 +894,66 @@ td.heat {
     display: none;
   }
 }
+
+/* Weekly recap (RP-05): one card at a time, large type, a step bar on top; no motion needed to read it. */
+.recapProgress {
+  display: flex;
+  gap: var(--cs-space-1);
+}
+
+.recapStep,
+.recapStepOn {
+  flex: 1;
+  height: 4px;
+  border-radius: var(--cs-radius-pill);
+  background: var(--cs-border);
+}
+
+.recapStepOn {
+  background: var(--cs-primary);
+}
+
+.recapCard {
+  min-height: 18rem;
+  touch-action: pan-y;
+}
+
+.recapTitle {
+  font-size: var(--cs-text-2xl, 1.75rem);
+}
+
+.recapTitle:focus-visible {
+  outline: 2px solid var(--cs-focus);
+  outline-offset: 2px;
+}
+
+.recapBig {
+  margin: var(--cs-space-2) 0;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.recapOf {
+  font-size: var(--cs-text-lg, 1.25rem);
+  font-weight: 400;
+  color: var(--cs-text-muted);
+}
+
+.recapLine {
+  font-size: var(--cs-text-lg, 1.25rem);
+}
+
+.recapList {
+  padding-inline-start: var(--cs-space-3);
+  font-size: var(--cs-text-lg, 1.25rem);
+}
+
+.recapBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--cs-space-1) var(--cs-space-2);
+  border: 1px solid var(--cs-success);
+  border-radius: var(--cs-radius-pill);
+  font-weight: 600;
+}

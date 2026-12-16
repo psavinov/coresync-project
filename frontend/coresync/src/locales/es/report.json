@@ -307,7 +307,8 @@
       "title": "Enfoque de la próxima semana",
       "intro": "Elige hasta {{max}} metas en las que centrarte la próxima semana.",
       "legend": "Metas en foco ({{count}} de {{max}})",
-      "none": "Aún no hay metas abiertas para elegir."
+      "none": "Aún no hay metas abiertas para elegir.",
+      "last_week": "El foco de la semana pasada está marcado: mantenlo, cámbialo o quítalo."
     },
     "check_in_failed": "No pudimos guardar ese registro. Inténtalo de nuevo.",
     "finish_failed": "No pudimos guardar tu repaso. Inténtalo de nuevo.",
@@ -429,5 +430,67 @@
     "apply_weekly_many": "Planifica {{count}} acciones semanales para {{value}}",
     "apply_weekly_other": "Planifica {{count}} acciones semanales para {{value}}",
     "reset": "Restablecer"
+  },
+  "recap": {
+    "title": "Tu semana",
+    "purpose": "El informe del {{date}}, tarjeta a tarjeta.",
+    "play": "Ver resumen",
+    "open_report": "Abrir el informe completo",
+    "nav": "Tarjetas del resumen",
+    "previous": "Anterior",
+    "next_card": "Siguiente",
+    "position": "Tarjeta {{n}} de {{count}}",
+    "of_100": "de 100",
+    "card": {
+      "week": "Tu semana",
+      "mover": "El mayor cambio",
+      "focus": "El foco de la semana pasada",
+      "wins": "Logros",
+      "next": "Un próximo paso"
+    },
+    "week": {
+      "up_one": "{{count}} punto más que en el informe anterior.",
+      "up_many": "{{count}} puntos más que en el informe anterior.",
+      "up_other": "{{count}} puntos más que en el informe anterior.",
+      "down_one": "{{count}} punto menos que en el informe anterior. Abajo tienes un paso pequeño.",
+      "down_many": "{{count}} puntos menos que en el informe anterior. Abajo tienes un paso pequeño.",
+      "down_other": "{{count}} puntos menos que en el informe anterior. Abajo tienes un paso pequeño.",
+      "same": "Igual que en el informe anterior.",
+      "done": "{{done}} de {{expected}} registros planificados hechos en los últimos 7 días.",
+      "none": "No había nada planificado en los últimos 7 días."
+    },
+    "mover": {
+      "steady": "Una semana estable: ningún valor cambió más de 2 puntos.",
+      "gained_one": "{{value}} ganó {{count}} punto.",
+      "gained_many": "{{value}} ganó {{count}} puntos.",
+      "gained_other": "{{value}} ganó {{count}} puntos.",
+      "lost_one": "{{value}} perdió {{count}} punto.",
+      "lost_many": "{{value}} perdió {{count}} puntos.",
+      "lost_other": "{{value}} perdió {{count}} puntos."
+    },
+    "focus": {
+      "moved_one": "Avanzó {{moved}} de {{count}} objetivo en foco.",
+      "moved_many": "Avanzaron {{moved}} de {{count}} objetivos en foco.",
+      "moved_other": "Avanzaron {{moved}} de {{count}} objetivos en foco.",
+      "achieved": "logrado",
+      "done": "{{done}} de {{expected}} hechas",
+      "nothing_due": "no había nada pendiente",
+      "no_actions": "aún sin acciones."
+    },
+    "wins": {
+      "best_alignment": "Tu mejor puntuación hasta ahora",
+      "best_follow_through": "Tu mejor constancia hasta ahora",
+      "achieved": "Logrado: {{title}}",
+      "streak_one": "Racha de {{count}} día con registros",
+      "streak_many": "Racha de {{count}} días con registros",
+      "streak_other": "Racha de {{count}} días con registros"
+    },
+    "next": {
+      "review": "Empezar la revisión semanal"
+    }
+  },
+  "focus_strip": {
+    "title": "El foco de esta semana",
+    "achieved": "Logrado:"
   }
 }

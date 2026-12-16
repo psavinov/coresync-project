@@ -21,8 +21,12 @@ const ICON = {
 export function linkFor(notification) {
   switch (notification.type) {
     case 'reminder.due': return '/app';
-    // RP-01: the saved report the notification announced, not today's live one
+    // RP-05: the weekly report opens as its recap
     case 'report.ready':
+      if (notification.data?.report_id && notification.data?.trigger === 'weekly') {
+        return `/app/report/${encodeURIComponent(notification.data.report_id)}/recap?from=notification`;
+      }
+    // falls through: RP-01, the saved report the notification announced, not today's live one
     case 'insight.new': return notification.data?.report_id
       ? `/app/report/${encodeURIComponent(notification.data.report_id)}` : '/app/report';
     case 'security.alert': return '/settings/security';
@@ -62,6 +66,10 @@ function Target({ inRouter, to, children, ...props }) {
 /** The sentence for a notification, from its i18n code and params (plan 1); a generic line for unknown codes. */
 export function notificationText(t, item) {
   const code = item.i18n?.code?.toLowerCase() || 'generic';
+  const params = item.i18n?.params || {};
+  if (code === 'report_ready' && typeof params.alignment === 'number' && params.expected) {   // RP-05: say the numbers
+    return t('inbox.codes.report_ready_numbers', { alignment: params.alignment, done: params.done ?? 0, expected: params.expected });
+  }
   return t(`inbox.codes.${code}`, { ...(item.i18n?.params || {}), defaultValue: t('inbox.generic') });
 }
 

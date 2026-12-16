@@ -59,3 +59,15 @@ export function simulateReportAPICall(userId, changes, token, successCallback, e
   return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/report/simulate', { path: { user_id: userId }, token, body: { changes } }),
     successCallback, errorCallback);
 }
+
+/** Weekly recap of one saved report (RP-05): `{id, created_at, trigger, cards: [{code, params}]}`. */
+export function getReportRecapAPICall(userId, reportId, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/reports/{report_id}/recap', { path: { user_id: userId, report_id: reportId }, token }),
+    successCallback, errorCallback);
+}
+
+/** This week's focus goals, from the latest weekly review (RP-05): `{since, goals: [{_id, title, value_id, achieved}]}`. */
+export function getFocusGoalsAPICall(userId, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/focus', { path: { user_id: userId }, token }),
+    successCallback, errorCallback);
+}

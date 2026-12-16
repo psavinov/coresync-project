@@ -133,6 +133,9 @@ const SnapshotPage = memo(function SnapshotPage({ reportId, values = [], goals =
               {t('snapshot.compare_previous')}
             </Link>
           )}
+          <Link className="btn btn-ghost btn-sm" to={`/app/report/${snapshot._id}/recap?from=report`}>
+            <Icon name="sparkles" className="me-1" />{t('recap.play')}
+          </Link>
           <Link className="btn btn-secondary btn-sm" to="/app/report">{t('snapshot.today')}</Link>
         </div>
       </nav>

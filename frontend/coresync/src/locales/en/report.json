@@ -280,7 +280,8 @@
       "title": "Next week's focus",
       "intro": "Pick up to {{max}} goals to focus on next week.",
       "legend": "Focus goals ({{count}} of {{max}})",
-      "none": "No open goals to pick yet."
+      "none": "No open goals to pick yet.",
+      "last_week": "Last week’s focus is ticked: keep, swap or drop."
     },
     "check_in_failed": "We couldn't save that check-in. Please try again.",
     "finish_failed": "We couldn't save your review. Please try again.",
@@ -392,5 +393,61 @@
     "apply_weekly_one": "Plan {{count}} weekly action for {{value}}",
     "apply_weekly_other": "Plan {{count}} weekly actions for {{value}}",
     "reset": "Reset"
+  },
+  "recap": {
+    "title": "Your week",
+    "purpose": "The report from {{date}}, one card at a time.",
+    "play": "Play recap",
+    "open_report": "Open the full report",
+    "nav": "Recap cards",
+    "previous": "Previous",
+    "next_card": "Next",
+    "position": "Card {{n}} of {{count}}",
+    "of_100": "out of 100",
+    "card": {
+      "week": "Your week",
+      "mover": "Biggest mover",
+      "focus": "Last week’s focus",
+      "wins": "Wins",
+      "next": "One next step"
+    },
+    "week": {
+      "up_one": "Up {{count}} point since the report before.",
+      "up_other": "Up {{count}} points since the report before.",
+      "down_one": "Down {{count}} point since the report before. One small step below.",
+      "down_other": "Down {{count}} points since the report before. One small step below.",
+      "same": "The same as the report before.",
+      "done": "{{done}} of {{expected}} planned check-ins done in the last 7 days.",
+      "none": "Nothing was planned in the last 7 days."
+    },
+    "mover": {
+      "steady": "A steady week: no value moved by more than 2 points.",
+      "gained_one": "{{value}} gained {{count}} point.",
+      "gained_other": "{{value}} gained {{count}} points.",
+      "lost_one": "{{value}} lost {{count}} point.",
+      "lost_other": "{{value}} lost {{count}} points."
+    },
+    "focus": {
+      "moved_one": "{{moved}} of {{count}} focus goal moved.",
+      "moved_other": "{{moved}} of {{count}} focus goals moved.",
+      "achieved": "achieved",
+      "done": "{{done}} of {{expected}} done",
+      "nothing_due": "nothing was due",
+      "no_actions": "no actions yet."
+    },
+    "wins": {
+      "best_alignment": "Your best score so far",
+      "best_follow_through": "Your best follow-through so far",
+      "achieved": "Achieved: {{title}}",
+      "streak_one": "{{count}}-day check-in streak",
+      "streak_other": "{{count}}-day check-in streak"
+    },
+    "next": {
+      "review": "Start the weekly review"
+    }
+  },
+  "focus_strip": {
+    "title": "This week’s focus",
+    "achieved": "Achieved:"
   }
 }

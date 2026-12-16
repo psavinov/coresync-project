@@ -441,6 +441,29 @@ test('REP-050 · simulate rejects foreign ids and too many changes; other users 
   expect(await post(u.id, [])).toBe(200);
 });
 
+test('REP-051/052 · recap from a review snapshot; focus strip on Today (RP-05)', async ({ page }) => {
+  const u = await persona({ data: true });
+  const goalId = u.seed[0].goal._id;
+  const first = await api('POST', `/users/${u.id}/reports`, { token: u.token, body: {} });
+  const review = await api('POST', `/users/${u.id}/reports`, { token: u.token, body: { trigger: 'review', focus_goal_ids: [goalId] } });
+  await openApp(page, u);
+  await page.goto('/app');
+  const strip = main(page).getByRole('region', { name: 'This week’s focus' });
+  await expect(strip.getByRole('link').first()).toHaveAttribute('href', `/app/goals/${goalId}`);
+  await page.goto(`/app/report/${review.id}`);
+  await main(page).getByRole('link', { name: 'Play recap' }).click();
+  await expect(page).toHaveURL(new RegExp(`/app/report/${review.id}/recap`));
+  await expect(main(page).getByRole('region', { name: 'Your week' })).toContainText('out of 100');
+  await expect(main(page).getByText(/^Card 1 of \d$/)).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(main(page).getByRole('heading', { name: 'Biggest mover' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(new RegExp(`/app/report/${review.id}$`));
+  expect(first.id).toBeTruthy();
+  await page.goto('/app/report/000000000000000000000000/recap');
+  await expect(main(page).getByText('This report is no longer available.')).toBeVisible();
+});
+
 // ---------------- DS-15 / DS-23 additions ----------------
 test('ACT-022 · New action defaults: summary first, next full hour, reminder summary', async ({ page }) => {
   await goalPage(page);

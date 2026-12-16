@@ -8,7 +8,7 @@ from decorator.token_required import token_required
 from flask import Blueprint, g, request
 
 import datetime as dt
-from report import engine, insights as report_insights, rhythm, whatif
+from report import engine, insights as report_insights, recap, rhythm, whatif
 from report import store as report_store
 from report.retention import VISIBLE
 from util.rate_limit import rate_limit
@@ -223,6 +223,35 @@ def explain_score_change(user_id):
     moved = {vid: {k: row[k] for k in ("title", "points", "weight", "events")} for vid, row in d["by_value"].items()}
     return json.dumps({"a": older["_id"], "b": newer["_id"], "reasons": explain(older, newer, changes),
                        "alignment": d["alignment"], "by_value": moved}, default=custom_json_util), 200
+
+
+@bp.route("/users/<user_id>/reports/<report_id>/recap", methods=["GET"])
+@returns_json
+@token_required
+def get_report_recap(user_id, report_id):
+    """RP-05: the recap cards of one saved report, built only from stored snapshots (the same cards a month later):
+    `{id, created_at, trigger, cards: [{code: WEEK|MOVER|FOCUS|WINS|NEXT, params}]}`. 404 like the report itself."""
+    context = report_store.recap_context(get_db(), user_id, report_id)
+    if context is None:
+        return error(404, "Report not found.", code="NOT_FOUND")
+    snapshot, previous, history, focus_from = context
+    return json.dumps({"id": snapshot["_id"], "created_at": snapshot["created_at"], "trigger": snapshot["trigger"],
+                       "cards": recap.build(snapshot, previous, history, focus_from)}, default=custom_json_util), 200
+
+
+@bp.route("/users/<user_id>/focus", methods=["GET"])
+@returns_json
+@token_required
+def get_focus_goals(user_id):
+    """RP-05: this week's focus: the goals picked at the latest weekly review (within 14 days) that still exist:
+    `{since, goals: [{_id, title, value_id, achieved}]}` (`since` null and `goals` empty when there's none)."""
+    db = get_db()
+    since, ids = report_store.latest_focus(db, user_id, utcnow() - dt.timedelta(days=rules.FOCUS_MAX_AGE_DAYS))
+    found = {goal["_id"]: goal for goal in db.goals.find({"user_id": user_id, "_id": {"$in": ids}, **ACTIVE},
+                                                         {"title": 1, "value_id": 1, "achieved": 1})}
+    goals = [{"_id": gid, "title": found[gid].get("title"), "value_id": found[gid].get("value_id"),
+              "achieved": bool(found[gid].get("achieved"))} for gid in ids if gid in found]
+    return json.dumps({"since": since if goals else None, "goals": goals}, default=custom_json_util), 200
 
 
 @bp.route("/users/<user_id>/reports/<report_id>", methods=["GET"])

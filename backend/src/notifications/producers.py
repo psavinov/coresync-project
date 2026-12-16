@@ -33,8 +33,10 @@ def _safe(fn):
 @_safe
 def report_ready(user_id, report, db=None):
     m = report.get("metrics") or {}
+    counts = m.get("follow_through_counts") or {}            # RP-05: the in-app line says the numbers
     return notify(user_id, "report.ready", "REPORT_READY",
-                  {"alignment": m.get("alignment"), "follow_through": m.get("follow_through")},
+                  {"alignment": m.get("alignment"), "follow_through": m.get("follow_through"),
+                   "done": counts.get("done"), "expected": counts.get("expected")},
                   data={"report_id": report["_id"], "trigger": report.get("trigger")},
                   dedupe_key=f"report:{report['_id']}", db=db)
 

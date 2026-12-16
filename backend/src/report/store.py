@@ -189,3 +189,31 @@ def get_snapshot(db, user_id, report_id):
     doc["previous"] = _neighbour(db, user_id, doc["created_at"], newer=False)
     doc["next"] = _neighbour(db, user_id, doc["created_at"], newer=True)
     return doc
+
+
+def recap_context(db, user_id, report_id):
+    """RP-05: (snapshot, previous, history, focus_from) for a recap, all visible snapshots; None when the report
+    is hidden, deleted or someone else's. `history` is light (headline metrics), oldest first, up to the snapshot."""
+    doc = db[COLLECTION].find_one({"_id": report_id, "user_id": user_id, **VISIBLE})
+    if doc is None:
+        return None
+    earlier = {"user_id": user_id, **VISIBLE, "created_at": {"$lt": doc["created_at"]}}
+    previous = db[COLLECTION].find_one(earlier, sort=[("created_at", -1)])
+    focus_from = db[COLLECTION].find_one({**earlier, "trigger": "review"}, {"review": 1, "period": 1},
+                                         sort=[("created_at", -1)])
+    history = list(db[COLLECTION].find({"user_id": user_id, **VISIBLE, "created_at": {"$lte": doc["created_at"]}},
+                                       {"metrics.alignment": 1, "metrics.follow_through": 1, "algorithm_version": 1})
+                   .sort("created_at", 1))
+    history = [{"alignment": (h.get("metrics") or {}).get("alignment"),
+                "follow_through": (h.get("metrics") or {}).get("follow_through"),
+                "algorithm_version": h.get("algorithm_version")} for h in history]
+    return doc, previous, history, focus_from
+
+
+def latest_focus(db, user_id, since):
+    """RP-05: the focus goal ids of the latest visible review snapshot created after `since`: (created_at, ids)."""
+    doc = db[COLLECTION].find_one({"user_id": user_id, **VISIBLE, "trigger": "review", "created_at": {"$gte": since}},
+                                  {"review": 1, "created_at": 1}, sort=[("created_at", -1)])
+    if doc is None:
+        return None, []
+    return doc["created_at"], (doc.get("review") or {}).get("focus_goal_ids") or []

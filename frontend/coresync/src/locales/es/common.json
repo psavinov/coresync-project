@@ -149,7 +149,8 @@
       "invite_received": "Alguien de la comunidad te ha enviado una invitación",
       "invite_accepted": "Han aceptado tu invitación: ya podéis ver vuestros perfiles y chatear",
       "message_received": "{{name}} te ha enviado un mensaje",
-      "ai_weekly_summary": "Tu resumen semanal de IA está listo"
+      "ai_weekly_summary": "Tu resumen semanal de IA está listo",
+      "report_ready_numbers": "Tu semana: {{alignment}} de 100, {{done}} de {{expected}} hechas"
     }
   },
   "footer": {

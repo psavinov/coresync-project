@@ -282,3 +282,27 @@
   weight 6 or `true`; a 5 KB body; another user's path; 61 requests in a minute.
 - Expected: 400 VALIDATION_ERROR with the field named (`changes`, `changes[0].type`, `.value_id`, `.weight`); 413;
   403; 429. A valid request changes no document in any collection.
+
+### REP-051 · Weekly recap
+- User: Advanced (automatic weekly report) with ≥ 2 saved reports; one weekly review finished the week before with
+  2–3 focus goals; free user with a review snapshot
+- Steps: 1. Open the "Your week: …" notification. 2. Go through the cards with Next, then ← →, then swipe on a phone.
+  3. Esc. 4. Saved report page › "Play recap". 5. Screen reader on each card; text at 200 %; 320 px; dark mode.
+- Expected: The inbox line reads "Your week: <score> out of 100, <done> of <planned> done" and opens
+  `/app/report/<id>/recap`. Cards (only those with something to say): Your week (score, change since the report
+  before, check-ins of the last 7 days; a worse week is stated plainly, then "One small step below"), Biggest mover
+  ("<value> gained/lost n points" or "A steady week…"), Last week's focus ("1 of 2 focus goals moved", each goal with
+  done/planned, "achieved", or "no actions yet" + Plan an action), Wins (achieved goals, streak ≥ 2, "Your best score
+  so far" only after 4 earlier reports with the same rules), One next step (top insight's button + Start the weekly
+  review). A first recap shows Your week and the next step only. "Card n of m" and the step bar; focus moves to each
+  card's heading; no timer; Esc returns to the saved report. A hidden or deleted report → "no longer available".
+  Editing goals afterwards doesn't change an old recap.
+
+### REP-052 · This week's focus on Today and in the next review
+- User: Free, weekly review finished with focus goals in the last 14 days
+- Steps: 1. Open Today. 2. Archive one focus goal, reload. 3. Next week, start the weekly review and reach "Focus".
+  4. Wait 15 days without a review.
+- Expected: "This week's focus" lists the picked goals as links (achieved ones with a check mark read as
+  "Achieved:"); the archived one disappears. The next review's focus step starts with last week's open picks ticked
+  and "Last week's focus is ticked: keep, swap or drop."; a review already in progress keeps its own picks. After 14
+  days without a review the strip is gone.

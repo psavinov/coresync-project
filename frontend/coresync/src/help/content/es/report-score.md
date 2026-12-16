@@ -35,3 +35,7 @@ Abre **¿Cómo se calcula?** en el informe para ver tus propias cifras.
 Cada informe semanal, revisión semanal terminada e informe que guardas se conserva tal como era ese día. Ábrelo desde el **Historial** (toca o haz clic en un punto del gráfico, o en una fecha de la tabla), desde el aviso "Tu informe semanal está listo" o al terminar una revisión semanal. Un informe guardado no cambia si después editas o eliminas metas; una meta que ya no existe aparece como tal. Cuántos informes se guardan depende de tu plan.
 
 En los planes de pago, **Comparar informes** muestra dos informes guardados uno junto al otro: la puntuación y el cumplimiento antes y después y, para cada valor, dónde estaban su parte de importancia y de esfuerzo y dónde están ahora.
+
+## Resumen semanal y el foco de esta semana
+
+Cuando tu informe semanal está listo, la notificación muestra tu puntuación y tus registros y abre un **resumen**: unas pocas tarjetas, una idea en cada una (tu semana, el mayor cambio, el foco de la semana pasada, logros, un próximo paso). Avanza con Siguiente, las flechas o deslizando; Esc vuelve al informe completo. Cualquier informe guardado tiene «Ver resumen». El resumen se construye solo con informes guardados, así que se lee igual más adelante. Los objetivos que eliges al final de la revisión semanal aparecen en **Hoy** como «El foco de esta semana» durante 14 días, y la siguiente revisión empieza con ellos marcados, para que los mantengas, cambies o quites.

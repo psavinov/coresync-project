@@ -37,6 +37,12 @@ MIN_MOVE_GAIN = 2                # a suggested move must raise the score by at l
 TOP_MOVES = 3                    # moves shown on the report
 MAX_SIMULATED_CHANGES = 10       # changes per simulate request
 
+# --- weekly recap and focus (RP-05) --------------------------------------------------------------------------------
+RECAP_MOVER_MIN = 2              # a value must gain or lose at least this many points to be "the biggest mover"
+RECAP_BEST_MIN_SNAPSHOTS = 4     # a personal best needs this many earlier snapshots of the same algorithm
+RECAP_STREAK_MIN = 2             # a streak shorter than this isn't a win worth a card
+FOCUS_MAX_AGE_DAYS = 14          # last review's focus goals show on Today for this long
+
 # --- ranking and nagging -------------------------------------------------------------------------------------------
 TOP_INSIGHTS = 3                 # shown in the summary (priority = severity × value importance)
 SNOOZE_DAYS = 30                 # "I know, it's intentional" hides an insight this long

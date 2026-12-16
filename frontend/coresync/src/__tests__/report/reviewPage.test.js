@@ -120,3 +120,26 @@ describe('ReviewPage (I-02.22)', () => {
     expect(await axeViolations(container)).toEqual([]);
   });
 });
+
+describe('ReviewPage: last week\'s focus (RP-05)', () => {
+  test('the focus step starts from last week\'s open picks, with a hint; achieved ones are left out', async () => {
+    reportApi.getFocusGoalsAPICall.mockImplementation((u, tk, ok) => ok({ since: '2026-11-22T08:00:00',
+      goals: [{ _id: 'g2', title: 'Run 5k', achieved: false }, { _id: 'g5', title: 'Done already', achieved: true }] }));
+    renderReview();
+    await next();
+    await next();
+    expect(screen.getByLabelText(/^Run 5k/)).toBeChecked();
+    expect(screen.getByLabelText(/^Read more/)).not.toBeChecked();
+    expect(screen.getByText('Last week’s focus is ticked: keep, swap or drop.')).toBeInTheDocument();
+  });
+
+  test('a review already in progress keeps its own picks', async () => {
+    localStorage.setItem(reviewKey(PROFILE._id), JSON.stringify({ step: 2, kept: [], focus: ['g3'], finished: false }));
+    reportApi.getFocusGoalsAPICall.mockImplementation((u, tk, ok) => ok({ since: '2026-11-22T08:00:00',
+      goals: [{ _id: 'g2', title: 'Run 5k', achieved: false }] }));
+    renderReview();
+    expect(screen.getByLabelText(/^Read more/)).toBeChecked();
+    expect(screen.getByLabelText(/^Run 5k/)).not.toBeChecked();
+    expect(screen.queryByText(/Last week’s focus is ticked/)).toBeNull();
+  });
+});

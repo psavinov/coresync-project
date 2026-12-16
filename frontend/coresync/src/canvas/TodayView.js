@@ -24,6 +24,7 @@ import ProgressRing from '../components/progress/ProgressRing';
 import Hint from '../hints/Hint';
 import { useBannerSlot, useHints } from '../hints/HintsProvider';
 import PageHeader from '../components/layout/PageHeader';
+import FocusStrip from '../report/FocusStrip';
 
 const STREAK_LOOKBACK_DAYS = 60;
 const INSIGHT_QUIET_DAYS = 7;   // DS-23 (F9)
@@ -229,6 +230,8 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
           {insightText(tr, insight)}
         </Notice>
       )}
+
+      <FocusStrip />
 
       <section aria-labelledby="today-due-title">
         <h2 id="today-due-title" className="h5">{t('today.due')}</h2>
