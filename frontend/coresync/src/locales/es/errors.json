@@ -111,6 +111,7 @@
     "features": {
       "reports_enabled": "Informes",
       "reports_compare": "Comparar informes",
+      "reports_simulator": "Probar cambios en el informe",
       "reports_auto_weekly": "El informe semanal automático",
       "suggestions_values": "Ideas de valores",
       "suggestions_goals": "Ideas de metas",

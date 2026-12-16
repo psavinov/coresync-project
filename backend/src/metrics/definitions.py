@@ -61,7 +61,7 @@ LIMITERS = (
     "google", "import_commit", "import_preview", "login", "login_account", "mfa", "mfa_disable", "mfa_enable",
     "mfa_login", "mfa_recovery_codes", "mfa_setup", "passkey_delete", "passkey_login", "passkey_login_options",
     "passkey_options", "passkey_register", "passkey_rename", "place", "places", "profile_preview", "profile_update",
-    "reauth", "refresh", "report_snapshot", "reset_check", "reset_password", "signup", "social_block", "social_contact_remove",
+    "reauth", "refresh", "report_simulate", "report_snapshot", "reset_check", "reset_password", "signup", "social_block", "social_contact_remove",
     "social_eligibility", "social_invite", "social_invite_respond", "social_message", "social_report",
     "storage_get", "storage_put", "suggestion_events", "support_ticket", "survey", "telemetry_vitals", "ui_hints",
     "verify_email", "verify_email_resend", "webhook_redeliver", "webhook_test", "webhook_write",

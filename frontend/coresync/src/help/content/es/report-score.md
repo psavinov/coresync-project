@@ -20,6 +20,10 @@ Registros hechos sobre los previstos en los últimos días. Mide si las acciones
 
 **Tu ritmo** muestra las últimas 12 semanas, un cuadrado por día. Una acción planificada cuenta como **hecha** cuando la registras como hecha, **omitida** cuando indicas que la saltaste (una decisión) y **sin registro** cuando el día pasa sin ninguna de las dos. Los días sin nada planificado quedan en gris. Bajo la cuadrícula el informe nombra tu mejor y tu peor día de la semana (tras tres semanas de planes), la acción que mejor mantienes y la que más te cuesta, y compara los últimos 28 días con los 28 anteriores. Una acción planificada al menos 4 veces en 28 días y nunca hecha aparece en Próximos pasos, para que cambies su horario, la hagas más pequeña o la dejes.
 
+## Los cambios que más suman y Pruébalo tú
+
+**Los cambios que más suman** son hasta tres cambios que más subirían tu puntuación ahora mismo, cada uno con la puntuación a la que llevaría: planificar una acción semanal más para un valor que recibe poco esfuerzo, o pausar la acción repetida más grande de un valor que recibe más de lo que dices que importa. Se calculan con la misma fórmula que la puntuación, nunca se adivinan. Un cambio solo aparece si suma al menos 2 puntos. **Pruébalo tú** te deja cambiar la importancia o añadir acciones semanales y ver cómo reaccionan la puntuación, los puntos y los estados; no se guarda nada hasta que hagas el cambio en tus valores y objetivos. La puntuación muestra equilibrio, no lo bien que lo haces: el esfuerzo es un reparto, así que más para un valor es, en proporción, menos para los demás.
+
 ## Próximos pasos
 
 El informe sugiere algunos próximos pasos: metas vencidas, metas con acciones pero sin registros recientes, valores sin metas. Se ordenan por gravedad multiplicada por la importancia del valor. Puedes ocultar un elemento durante 30 días.

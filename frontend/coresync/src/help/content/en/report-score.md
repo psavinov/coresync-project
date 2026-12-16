@@ -20,6 +20,10 @@ Check-ins done out of those expected in the last days. It measures whether plann
 
 **Your rhythm** shows the last 12 weeks, one square per day. A planned action counts as **done** when you check it in as done, **skipped** when you say you skipped it (a decision), and **not checked in** when the day passed without either. Days with nothing planned stay grey. Under the grid the report names your strongest and weakest weekday (after three weeks of plans), the action you keep up best and the one that's hardest, and compares the last 28 days with the 28 before. An action planned at least 4 times in 28 days and never done shows up in Next steps, so you can change its schedule, make it smaller or drop it.
 
+## Biggest moves and Try it yourself
+
+**Biggest moves** are up to three changes that would raise your score the most right now, each with the score it would lead to: plan one more weekly action for a value that gets too little effort, or pause the biggest recurring action of a value that gets more than you said it matters. They're calculated with the same formula as the score, never guessed. A move is shown only when it adds at least 2 points. **Try it yourself** lets you change importance or add weekly actions and see the score, the points and the statuses react; nothing is saved until you make the change in your values and goals. The score shows balance, not how good you are: effort is a share, so more for one value means relatively less for the others.
+
 ## Next steps
 
 The report suggests a few next steps: overdue goals, goals with actions but no recent check-ins, values without goals. They are ranked by how serious they are times the value's importance. You can hide an item for 30 days.

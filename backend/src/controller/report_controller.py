@@ -8,7 +8,7 @@ from decorator.token_required import token_required
 from flask import Blueprint, g, request
 
 import datetime as dt
-from report import engine, insights as report_insights, rhythm
+from report import engine, insights as report_insights, rhythm, whatif
 from report import store as report_store
 from report.retention import VISIBLE
 from util.rate_limit import rate_limit
@@ -48,11 +48,43 @@ def report_v2(user_id):
         "metrics": metrics,
         "insights": found,
         "rhythm": rhythm.build(actions, logs, today),       # RP-03
+        "moves": whatif.moves(whatif.Base(values, goals, actions, logs, today)),   # RP-04
         "inputs_summary": {"today": inputs["today"], "follow_through": inputs["follow_through"],
                            "counts": {"values": len(values), "goals": len(goals), "actions": len(actions),
                                       "logs": len(logs)},
                            "rules": inputs["rules"]},
     }, default=custom_json_util), 200
+
+
+SIMULATE_PER_MINUTE = 60
+SIMULATE_MAX_BYTES = 4096
+
+
+@bp.route("/users/<user_id>/report/simulate", methods=["POST"])
+@rate_limit(SIMULATE_PER_MINUTE, 60, "report_simulate")
+@returns_json
+@token_required
+@requires_feature("reports.simulator")                # RP-04, RI-002
+def simulate_report(user_id):
+    """RP-04: the score if `changes` were made (at most 10: set_value_weight {value_id, weight 1–5},
+    add_weekly_action {value_id}, pause_action {action_id}; only the user's own ids). Read-only: nothing is saved.
+    Returns `{alignment, by_value, current}`."""
+    if (request.content_length or 0) > SIMULATE_MAX_BYTES:
+        return error(413, "Request too large.", code="PAYLOAD_TOO_LARGE")
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return error(400, "Send a JSON object with `changes`.", code="VALIDATION_ERROR",
+                     fields=[{"field": "changes", "rule": "required"}])
+    db = get_db()
+    today = local_now(resolve_timezone(g.current_user)).date()
+    values, goals, actions, logs = report_store.load_inputs(db, user_id, today)
+    changes, problems = whatif.validate(payload.get("changes", []), {v["_id"] for v in values},
+                                        {a["_id"] for a in actions})
+    if problems:
+        return error(400, "Invalid change.", code="VALIDATION_ERROR", fields=problems)
+    base = whatif.Base(values, goals, actions, logs, today)
+    result = base.simulate(changes)
+    return json.dumps({**result, "current": base.current["alignment"]}, default=custom_json_util), 200
 
 
 INSIGHT_CODES = tuple(rules.SEVERITY)

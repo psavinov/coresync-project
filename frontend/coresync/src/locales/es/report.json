@@ -396,5 +396,38 @@
     "weak_action": "La que más se te escapa: {{title}} ({{done}} de {{expected}}).",
     "periods": "Últimos {{days}} días: {{recent}} hecho; los {{days}} anteriores: {{before}}.",
     "period": "Últimos {{days}} días: {{recent}} hecho."
+  },
+  "moves": {
+    "title": "Los cambios que más suman",
+    "add_weekly": "Planifica una acción semanal más para {{value}}: {{from}} → {{to}}",
+    "pause": "Pausa «{{title}}» ({{value}}) por ahora: {{from}} → {{to}}",
+    "cta_add": "Planificar",
+    "cta_pause": "Abrir el objetivo",
+    "none": "Tu plan y tu esfuerzo ya coinciden: ningún cambio por sí solo subiría la puntuación 2 puntos o más.",
+    "not_a_grade": "La puntuación muestra el equilibrio entre lo que dices que importa y adónde va tu esfuerzo. No es una nota."
+  },
+  "simulator": {
+    "title": "Pruébalo tú",
+    "intro": "Cambia la importancia o añade acciones semanales para ver cuál sería la puntuación. No se guarda nada. El esfuerzo es un reparto: más para un valor es, en proporción, menos para los demás.",
+    "value": "Valor",
+    "importance": "Importancia",
+    "extra": "Acciones semanales extra",
+    "status": "Estado",
+    "importance_of": "Importancia de {{value}}",
+    "extra_of": "Acciones semanales extra para {{value}}",
+    "extra_n_one": "+{{count}}",
+    "extra_n_many": "+{{count}}",
+    "extra_n_other": "+{{count}}",
+    "extra_n_zero": "Ninguna",
+    "result": "Quedaría en {{score}} (ahora {{now}}).",
+    "idle": "Cambia algo arriba para ver la puntuación.",
+    "too_many": "Prueba como máximo {{max}} cambios a la vez.",
+    "failed": "No se pudo calcular. Inténtalo de nuevo en un momento.",
+    "apply": "Qué cambiar",
+    "apply_weight": "Pon la importancia de {{value}} en {{weight}}",
+    "apply_weekly_one": "Planifica {{count}} acción semanal para {{value}}",
+    "apply_weekly_many": "Planifica {{count}} acciones semanales para {{value}}",
+    "apply_weekly_other": "Planifica {{count}} acciones semanales para {{value}}",
+    "reset": "Restablecer"
   }
 }

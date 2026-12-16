@@ -13,6 +13,7 @@ import {
 import { formatDisplayDate } from '../util/dates';
 import ValueCards from './ValueCards';
 import Rhythm from './Rhythm';
+import { BestMoves, Simulator } from './WhatIf';
 import HealthChecklist from './HealthChecklist';
 import { FocusSection, WinsSection } from './FocusAndWins';
 import HowCalculated from './HowCalculated';
@@ -252,6 +253,7 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
       <div className={styles.main}>
         <SummaryCard report={report} previous={previous} breakdown={breakdown} />
         <WeeklyAiSummary />
+        <BestMoves moves={report.moves} values={values} />
         <NextSteps insights={report.insights?.top || []} onHide={hide} />
         <HealthChecklist problems={report.insights?.problems || []} goals={goals} onHide={hideEntity} onAchieve={achieve} />
       </div>
@@ -262,6 +264,7 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
         <WinsSection wins={report.insights?.wins || []} goals={goals} streak={report.rhythm?.streak ?? 0} />
       </div>
       <Rhythm rhythm={report.rhythm} />
+      {values.length > 1 && <Simulator values={values} goals={goals} current={report.metrics?.alignment ?? null} />}
       {canCompare ? <CompareLink /> : <UpgradePrompt feature="reports.compare" className={styles.wide} />}
       <HowCalculated report={report} values={values} />
     </div>

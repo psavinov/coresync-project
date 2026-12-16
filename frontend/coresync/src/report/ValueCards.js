@@ -10,7 +10,7 @@ import styles from './ReportPage.module.css';
 import EmptyState from '../components/common/EmptyState';
 
 /** Engine status → the report's status keys, chip icon and CTA (plans/02 §2.5 "Values"). */
-const STATUS = {
+export const STATUS = {
   aligned: { key: 'aligned', icon: 'check', cta: null },
   needs_attention: { key: 'under', icon: 'warning', cta: 'cta.plan_action' },
   over_invested: { key: 'over', icon: 'trend-up', cta: 'cta.review_importance' },

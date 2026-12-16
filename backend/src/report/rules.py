@@ -32,6 +32,11 @@ MIN_OCCURRENCES_FOR_RANKING = 4  # an action / weekday needs this many expected 
 RHYTHM_MIN_WEEKS = 3             # weekday sentences appear after this many weeks of planned actions
 VALUE_SPARK_WEEKS = 8            # per-value follow-through bars on the value cards
 
+# --- what-if (RP-04) ---------------------------------------------------------------------------------------------
+MIN_MOVE_GAIN = 2                # a suggested move must raise the score by at least this many points
+TOP_MOVES = 3                    # moves shown on the report
+MAX_SIMULATED_CHANGES = 10       # changes per simulate request
+
 # --- ranking and nagging -------------------------------------------------------------------------------------------
 TOP_INSIGHTS = 3                 # shown in the summary (priority = severity × value importance)
 SNOOZE_DAYS = 30                 # "I know, it's intentional" hides an insight this long

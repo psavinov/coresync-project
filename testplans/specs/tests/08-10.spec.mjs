@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { expect, persona, openApp, api, isoDay, inbox, waitForEmail, py, openMore } from '../fx.mjs';
+import { expect, persona, openApp, api, isoDay, inbox, waitForEmail, py, openMore, E2E } from '../fx.mjs';
 
 const main = (page) => page.getByRole('main');
 const toast = (page) => page.getByRole('region', { name: 'Messages' });
@@ -406,6 +406,39 @@ test('REP-046 · Your rhythm heatmap; no log download (RP-03)', async ({ page })
   expect(logRequests).toEqual([]);
   await page.setViewportSize({ width: 375, height: 800 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test('REP-048/049 · Biggest moves and Try it yourself; nothing saved (RP-04)', async ({ page }) => {
+  const u = await persona({ data: true });
+  await openApp(page, u);
+  await page.goto('/app/report');
+  const moves = main(page).getByRole('region', { name: 'Biggest moves' });
+  await expect(moves).toBeVisible();
+  await expect(moves).toContainText('It isn’t a grade.');
+  const plan = moves.getByRole('link', { name: 'Plan it' }).first();
+  if (await plan.count()) await expect(plan).toHaveAttribute('href', /\/app\/goals\/[0-9a-f]{24}\?edit=action&repeat=weekly/);
+  const writes = [];
+  page.on('request', (req) => { if (req.method() !== 'GET' && !/simulate|analytics|events/.test(req.url())) writes.push(req.url()); });
+  await main(page).getByText('Try it yourself').click();
+  const importance = main(page).getByLabel(/^Importance of /).first();
+  await importance.selectOption((await importance.inputValue()) === '1' ? '5' : '1');
+  await expect(main(page).getByText(/^This would make it \d+ \(now \d+\)\.$/)).toBeVisible();
+  await main(page).getByRole('button', { name: 'Reset' }).click();
+  expect(writes).toEqual([]);
+});
+
+test('REP-050 · simulate rejects foreign ids and too many changes; other users 403 (RP-04)', async () => {
+  const u = await persona({ data: true });
+  const other = await persona({ data: true, tag: 'other' });
+  const post = (userId, changes) => fetch(`${E2E.api}/api/v1/users/${userId}/report/simulate`, { method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${u.token}`, 'X-CoreSync-Client': 'web' },
+    body: JSON.stringify({ changes }) }).then((r) => r.status);
+  const theirValue = other.seed[0].value._id;
+  expect(await post(u.id, [{ type: 'set_value_weight', value_id: theirValue, weight: 3 }])).toBe(400);
+  expect(await post(u.id, Array(11).fill({ type: 'add_weekly_action', value_id: u.seed[0].value._id }))).toBe(400);
+  expect(await post(u.id, [{ type: 'drop_table' }])).toBe(400);
+  expect(await post(other.id, [])).toBe(403);
+  expect(await post(u.id, [])).toBe(200);
 });
 
 // ---------------- DS-15 / DS-23 additions ----------------

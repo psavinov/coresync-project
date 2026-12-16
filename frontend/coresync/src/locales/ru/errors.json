@@ -111,6 +111,7 @@
     "features": {
       "reports_enabled": "Отчёты",
       "reports_compare": "Сравнение отчётов",
+      "reports_simulator": "Проверка изменений в отчёте",
       "reports_auto_weekly": "Автоматический еженедельный отчёт",
       "suggestions_values": "Идеи ценностей",
       "suggestions_goals": "Идеи целей",

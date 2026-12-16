@@ -256,3 +256,29 @@
   smaller, or drop it." (plus "<k> more actions are in the same spot." when several). "Change the plan" opens that
   goal. Hide removes it for 30 days. Actions with fewer than 4 planned occurrences, or under an achieved goal, are never
   named.
+
+### REP-048 · Biggest moves
+- User: Free with ≥ 2 values, one clearly under-invested (high importance, few actions), one over-invested
+- Steps: 1. Open Report. 2. Read "Biggest moves" (above Next steps). 3. "Plan it" on the first move, save the action.
+  4. Back to Report.
+- Expected: Up to three moves, one per value, largest gain first: "Plan one more weekly action for <value>: 72 → 79"
+  and/or "Pause “<action>” (<value>) for now: 72 → 76". "Plan it" opens the action editor on the value's most
+  important open goal with Repeat = weekly already set; "Open the goal" opens the goal holding the action. After
+  saving, the score is the promised number (±1). With a balanced plan: "Your plan and your effort already match…".
+  The line "…It isn’t a grade." is always there. Moves never suggest lowering a value's importance.
+
+### REP-049 · Try it yourself (simulator)
+- User: Free with ≥ 2 values (beta: every plan; RI-002 may gate it later → "Trying changes in the report" upgrade prompt)
+- Steps: 1. Report › "Try it yourself" (collapsed). 2. Change one value's importance, add 1–2 weekly actions to another.
+  3. Read the result line with a screen reader. 4. "What to change" links. 5. Reset. 6. Reload Values/Goals.
+- Expected: After each change (≈ ⅓ s) "This would make it <x> (now <y>)." is announced (polite), the status column and
+  "Where the points go" update. Extra weekly actions are disabled for a value with no open goal. "What to change" lists
+  the real edits with links (Values page, action editor pre-set to weekly). Reset restores the controls. Nothing was
+  saved (values, goals, actions unchanged). At 375 px each value is a stacked row; the card isn't printed.
+
+### REP-050 · Simulate endpoint safety
+- User: API client with a valid token
+- Steps: `POST /api/v1/users/<me>/report/simulate` with: 11 changes; type `drop_table`; another user's value id;
+  weight 6 or `true`; a 5 KB body; another user's path; 61 requests in a minute.
+- Expected: 400 VALIDATION_ERROR with the field named (`changes`, `changes[0].type`, `.value_id`, `.weight`); 413;
+  403; 429. A valid request changes no document in any collection.

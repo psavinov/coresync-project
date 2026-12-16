@@ -35,13 +35,17 @@ export function deadlineState(deadline, today = new Date()) {
 
 /**
  * The editor a deep link asks for (I-02.11, the report's Fix buttons): `?edit=deadline` / `?edit=targets` open the
- * goal editor on its details / targets tab, `?edit=action&level=min|mid|max` a new action for that level.
+ * goal editor on its details / targets tab, `?edit=action&level=min|mid|max` a new action for that level
+ * (`&repeat=weekly`: pre-set to repeat weekly, RP-04's "plan one weekly action").
  */
 export function editorFromSearch(params) {
   const edit = params.get('edit');
   if (edit === 'deadline') return { kind: 'goal', section: 'details' };
   if (edit === 'targets') return { kind: 'goal', section: 'measurements' };
-  if (edit === 'action') return { kind: 'action', type: LEVELS.includes(params.get('level')) ? params.get('level') : 'min' };
+  if (edit === 'action') {
+    const editor = { kind: 'action', type: LEVELS.includes(params.get('level')) ? params.get('level') : 'min' };
+    return params.get('repeat') === 'weekly' ? { ...editor, repeatRule: 'weekly' } : editor;
+  }
   return null;
 }
 
@@ -333,6 +337,7 @@ const GoalDetail = memo(function GoalDetail({
       )}
       {editor?.kind === 'action' && value && (
         <ActionEditor value={value} goal={goal} type={editor.type} action={editor.action || null} setOpen={closeEditor}
+          initialRepeatRule={editor.repeatRule}
           addAction={addAction} updateAction={updateAction} />
       )}
     </section>

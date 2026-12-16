@@ -252,6 +252,14 @@ describe('ReportPage (I-02.09)', () => {
     expect(insightText((k, p) => `${k}:${p.count}`, { ...never, params: { count: 2, days: 28 } })).toBe('code.action_never_done_count:2');
   });
 
+  test('RP-04: Biggest moves come before Next steps; "Try it yourself" is collapsed at the end', () => {
+    renderPage({ report: { ...REPORT, moves: [{ code: 'MOVE_ADD_WEEKLY_ACTION', value_id: 'v2', goal_id: 'g2', from: 72, to: 79 }] } });
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
+    expect(headings.indexOf('Biggest moves')).toBe(headings.indexOf('Next steps') - 1);
+    expect(screen.getByText('Plan one more weekly action for Health: 72 → 79')).toBeInTheDocument();
+    expect(screen.getByText('Try it yourself').closest('details')).not.toHaveAttribute('open');
+  });
+
   test('Wins (I-02.12): streak and goals achieved recently', () => {
     renderPage();
     const wins = within(screen.getByRole('region', { name: 'Wins' }));

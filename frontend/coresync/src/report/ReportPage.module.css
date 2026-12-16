@@ -811,3 +811,86 @@ td.heat {
     -webkit-print-color-adjust: exact;
   }
 }
+
+/* Try it yourself (RP-04): collapsed by default; native selects in a table that stacks on phones. */
+.simulatorSummary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.simulatorSummary::-webkit-details-marker {
+  display: none;
+}
+
+.simulatorSummary h2 {
+  display: inline;
+}
+
+.simulatorSummary::after {
+  content: "▾";
+  margin-inline-start: var(--cs-space-2);
+  color: var(--cs-text-muted);
+}
+
+.simulator[open] .simulatorSummary::after {
+  content: "▴";
+}
+
+.simTable {
+  width: 100%;
+  margin-block: var(--cs-space-2);
+  border-collapse: collapse;
+}
+
+.simTable th,
+.simTable td {
+  padding: var(--cs-space-1) var(--cs-space-2);
+  border-bottom: 1px solid var(--cs-border);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.simTable thead th {
+  font-size: var(--cs-text-sm);
+  font-weight: 600;
+  color: var(--cs-text-muted);
+}
+
+.simResult {
+  margin: var(--cs-space-2) 0;
+  font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+  .simTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .simTable tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--cs-space-1);
+    padding-block: var(--cs-space-2);
+    border-bottom: 1px solid var(--cs-border);
+  }
+
+  .simTable th,
+  .simTable td {
+    border: 0;
+    padding: 0;
+  }
+
+  .simTable tbody th {
+    grid-column: 1 / -1;
+  }
+}
+
+@media print {
+  .simulator {
+    display: none;
+  }
+}

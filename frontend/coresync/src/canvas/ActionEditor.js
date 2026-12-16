@@ -57,7 +57,7 @@ export function nextFullHour(now = new Date()) {
   return next;
 }
 
-function ActionEditor({value, goal, setOpen, type, addAction, updateAction, action }) {
+function ActionEditor({value, goal, setOpen, type, addAction, updateAction, action, initialRepeatRule = null }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
   const toast = useToast();
@@ -68,8 +68,8 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
   const [googleCalendars, setGoogleCalendars] = useState([]);
   const [calendarId, setCalendarId] = useState(null);
   const [sendNotification, setSendNotification] = useState(action ? action.notify : false);
-  const [repeat, setRepeat] = useState(action ? action.repeat : false);
-  const [repeatRule, setRepeatRule] = useState(action?.repeat_rule ? normalizeRepeatRule(action.repeat_rule) : 'daily');
+  const [repeat, setRepeat] = useState(action ? action.repeat : !!initialRepeatRule);
+  const [repeatRule, setRepeatRule] = useState(action?.repeat_rule ? normalizeRepeatRule(action.repeat_rule) : initialRepeatRule || 'daily');
   // DS-23 (F12): a new action starts at the next full hour, not "now".
   const [startDate, setStartDate] = useState(() => (action ? toDate(action.start_date) : nextFullHour()));
   const [endDate, setEndDate] = useState(action ? toDate(action.end_date) : null);

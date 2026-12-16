@@ -30,6 +30,8 @@
     "report_viewed": {"source": "client", "props": {"section": ["summary", "values", "health", "focus", "wins", "history"]}},
     "report_snapshot_opened": {"source": "client", "props": {"source": ["history", "notification", "compare", "review", "pager", "link"]}},
     "report_compare_opened": {"source": "client", "props": {}},
+    "report_move_clicked": {"source": "client", "props": {"type": ["add_weekly_action", "pause_action"]}},
+    "report_simulator_used": {"source": "client", "props": {}},
     "hint_shown": {"source": "client", "props": {"hint": ["values.reorder", "goal.targets", "today.swipe", "map.overview", "community.privacy", "settings.tips"]}},
     "hint_dismissed": {"source": "client", "props": {"hint": ["values.reorder", "goal.targets", "today.swipe", "map.overview", "community.privacy", "settings.tips"]}},
     "hint_done": {"source": "client", "props": {"hint": ["values.reorder", "goal.targets", "today.swipe", "map.overview", "community.privacy", "settings.tips"]}},

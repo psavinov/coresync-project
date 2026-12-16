@@ -361,5 +361,36 @@
     "weak_action": "Hardest to keep up: {{title}} ({{done}} of {{expected}} done).",
     "periods": "Last {{days}} days: {{recent}} done; the {{days}} days before: {{before}}.",
     "period": "Last {{days}} days: {{recent}} done."
+  },
+  "moves": {
+    "title": "Biggest moves",
+    "add_weekly": "Plan one more weekly action for {{value}}: {{from}} → {{to}}",
+    "pause": "Pause “{{title}}” ({{value}}) for now: {{from}} → {{to}}",
+    "cta_add": "Plan it",
+    "cta_pause": "Open the goal",
+    "none": "Your plan and your effort already match: no single change would raise the score by 2 points or more.",
+    "not_a_grade": "The score shows the balance between what you say matters and where your effort goes. It isn’t a grade."
+  },
+  "simulator": {
+    "title": "Try it yourself",
+    "intro": "Change importance or add weekly actions to see what the score would be. Nothing is saved. Effort is a share: more for one value means relatively less for the others.",
+    "value": "Value",
+    "importance": "Importance",
+    "extra": "Extra weekly actions",
+    "status": "Status",
+    "importance_of": "Importance of {{value}}",
+    "extra_of": "Extra weekly actions for {{value}}",
+    "extra_n_one": "+{{count}}",
+    "extra_n_other": "+{{count}}",
+    "extra_n_zero": "None",
+    "result": "This would make it {{score}} (now {{now}}).",
+    "idle": "Change something above to see the score.",
+    "too_many": "Try at most {{max}} changes at a time.",
+    "failed": "Couldn’t calculate that. Try again in a moment.",
+    "apply": "What to change",
+    "apply_weight": "Set the importance of {{value}} to {{weight}}",
+    "apply_weekly_one": "Plan {{count}} weekly action for {{value}}",
+    "apply_weekly_other": "Plan {{count}} weekly actions for {{value}}",
+    "reset": "Reset"
   }
 }

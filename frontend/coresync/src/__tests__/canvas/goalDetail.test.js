@@ -201,6 +201,8 @@ describe('GoalDetail (I-04.09)', () => {
     expect(await screen.findByDisplayValue('every week')).toBeInTheDocument();     // the stretch target text
     expect(editorFromSearch(new URLSearchParams('edit=deadline'))).toEqual({ kind: 'goal', section: 'details' });
     expect(editorFromSearch(new URLSearchParams('edit=action&level=x'))).toEqual({ kind: 'action', type: 'min' });
+    expect(editorFromSearch(new URLSearchParams('edit=action&repeat=weekly'))).toEqual({ kind: 'action', type: 'min', repeatRule: 'weekly' });   // RP-04
+    expect(editorFromSearch(new URLSearchParams('edit=action&repeat=hourly'))).toEqual({ kind: 'action', type: 'min' });
     expect(editorFromSearch(new URLSearchParams(''))).toBeNull();
   });
 

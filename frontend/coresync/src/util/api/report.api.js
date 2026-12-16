@@ -53,3 +53,9 @@ export function createReportSnapshotAPICall(userId, body, token, successCallback
   return withCallbacks(apiCall('post', SNAPSHOTS, { path: { user_id: userId }, token, body, idempotent: true }),
     successCallback, errorCallback);
 }
+
+/** What-if (RP-04): the score if `changes` were made; nothing is saved. `{alignment, by_value, current}`. */
+export function simulateReportAPICall(userId, changes, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/report/simulate', { path: { user_id: userId }, token, body: { changes } }),
+    successCallback, errorCallback);
+}

@@ -23,6 +23,7 @@ FEATURES = {
     "reports.history.max_age_days":   {"type": "limit", "default": 30},
     "reports.auto_weekly":            {"type": "bool",  "default": False},
     "reports.compare":                {"type": "bool",  "default": False},
+    "reports.simulator":              {"type": "bool",  "default": False},   # RP-04: "Try it yourself" (RI-002)
     # suggestions (plan 3)
     "suggestions.values":             {"type": "bool",  "default": True},
     "suggestions.goals":              {"type": "bool",  "default": True},
@@ -56,6 +57,7 @@ LABELS = {
     "reports.enabled": "Reports",
     "reports.auto_weekly": "The automatic weekly report",
     "reports.compare": "Comparing reports",
+    "reports.simulator": "Trying changes in the report",
     "suggestions.values": "Value ideas",
     "suggestions.goals": "Goal ideas",
     "suggestions.actions": "Action ideas",
