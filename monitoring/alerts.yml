@@ -354,6 +354,21 @@ groups:
         annotations:
           summary: "{{ $labels.mountpoint }} will be full within 4 days at the current growth"
           runbook: docs/runbooks/edge-host.md
+      # B-122: the trend rule above misses a sudden jump (a deploy pulling images) and a disk that sits nearly full.
+      - alert: DiskSpaceLow
+        expr: node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs"} / (node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs"} > 0) < 0.15
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.mountpoint }} has less than 15% free space"
+          runbook: docs/runbooks/edge-host.md
+      - alert: DiskSpaceCritical                   # MongoDB stops with ENOSPC on a full disk (B-099)
+        expr: node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs"} / (node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs"} > 0) < 0.05
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.mountpoint }} has less than 5% free space: MongoDB stops writing when it is full"
+          runbook: docs/runbooks/edge-host.md
       - alert: InodesLow
         expr: node_filesystem_files_free{fstype!~"tmpfs|overlay|squashfs"} / (node_filesystem_files{fstype!~"tmpfs|overlay|squashfs"} > 0) < 0.1
         for: 10m

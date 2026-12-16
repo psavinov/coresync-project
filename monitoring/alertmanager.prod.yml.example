@@ -42,6 +42,9 @@ inhibit_rules:
   - source_matchers: [alertname="TargetDown", job="api"]
     target_matchers: [alertname=~"ServerErrors|ApiSaturation|UnauthorizedSurge|AvailabilityFastBurn|AvailabilitySlowBurn|LatencySloBreach"]
     equal: []
+  - source_matchers: [alertname="DiskSpaceCritical"]                # B-122: one mail per full disk, not three
+    target_matchers: [alertname=~"DiskSpaceLow|DiskFillingUp"]
+    equal: [instance, mountpoint]
 
 receivers:
   - name: ops

@@ -460,6 +460,41 @@ tests:
         exp_alerts:
           - exp_labels: {device: sda1, fstype: ext4, mountpoint: /, severity: warning}
             exp_annotations: {runbook: docs/runbooks/edge-host.md, summary: / will be full within 4 days at the current growth}
+  # B-122: 10 % free, flat → DiskSpaceLow only; 3 % free → DiskSpaceCritical too; 40 % free → nothing.
+  - interval: 1m
+    input_series:
+      - series: 'node_filesystem_avail_bytes{device="sda1",fstype="ext4",mountpoint="/"}'
+        values: "10x30"
+      - series: 'node_filesystem_size_bytes{device="sda1",fstype="ext4",mountpoint="/"}'
+        values: "100x30"
+      - series: 'node_filesystem_avail_bytes{device="sdb1",fstype="ext4",mountpoint="/data"}'
+        values: "3x30"
+      - series: 'node_filesystem_size_bytes{device="sdb1",fstype="ext4",mountpoint="/data"}'
+        values: "100x30"
+      - series: 'node_filesystem_avail_bytes{device="sdc1",fstype="ext4",mountpoint="/backup"}'
+        values: "40x30"
+      - series: 'node_filesystem_size_bytes{device="sdc1",fstype="ext4",mountpoint="/backup"}'
+        values: "100x30"
+      - series: 'node_filesystem_avail_bytes{device="tmpfs",fstype="tmpfs",mountpoint="/run"}'
+        values: "1x30"
+      - series: 'node_filesystem_size_bytes{device="tmpfs",fstype="tmpfs",mountpoint="/run"}'
+        values: "100x30"
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: DiskSpaceLow
+        exp_alerts: []
+      - eval_time: 15m
+        alertname: DiskSpaceLow
+        exp_alerts:
+          - exp_labels: {device: sda1, fstype: ext4, mountpoint: /, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/edge-host.md, summary: / has less than 15% free space}
+          - exp_labels: {device: sdb1, fstype: ext4, mountpoint: /data, severity: warning}
+            exp_annotations: {runbook: docs/runbooks/edge-host.md, summary: /data has less than 15% free space}
+      - eval_time: 15m
+        alertname: DiskSpaceCritical
+        exp_alerts:
+          - exp_labels: {device: sdb1, fstype: ext4, mountpoint: /data, severity: critical}
+            exp_annotations: {runbook: docs/runbooks/edge-host.md, summary: "/data has less than 5% free space: MongoDB stops writing when it is full"}
   - interval: 1m
     input_series:
       - series: 'node_filesystem_files_free{device="sda1",fstype="ext4",mountpoint="/"}'
