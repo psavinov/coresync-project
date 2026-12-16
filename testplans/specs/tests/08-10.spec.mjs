@@ -388,6 +388,26 @@ test('REP-044 · Where the points go adds up to 100 − score (RP-02)', async ({
   }
 });
 
+test('REP-046 · Your rhythm heatmap; no log download (RP-03)', async ({ page }) => {
+  const u = await persona({ data: true });
+  await openApp(page, u);
+  const logRequests = [];
+  page.on('request', (req) => { if (/\/action-logs/.test(req.url())) logRequests.push(req.url()); });
+  await page.goto('/app/report');
+  const rhythm = main(page).getByRole('region', { name: 'Your rhythm' });
+  await expect(rhythm).toBeVisible();
+  const table = rhythm.getByRole('table');
+  if (await table.count()) {
+    await expect(table.getByRole('rowheader')).toHaveCount(7);
+    await expect(table.getByText(/: (\d+ of \d+ done\.|nothing planned\.)/).first()).toBeAttached();
+  } else {
+    await expect(rhythm).toContainText('Your rhythm appears once you plan repeating actions.');
+  }
+  expect(logRequests).toEqual([]);
+  await page.setViewportSize({ width: 375, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
 // ---------------- DS-15 / DS-23 additions ----------------
 test('ACT-022 · New action defaults: summary first, next full hour, reminder summary', async ({ page }) => {
   await goalPage(page);

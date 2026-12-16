@@ -51,7 +51,12 @@
     "goals_stale_other": "{{count}} goals had no check-ins for {{days}} days.",
     "focus": "Your priorities could use a closer look.",
     "wins_one": "You achieved {{count}} goal in the last {{days}} days. Well done!",
-    "wins_other": "You achieved {{count}} goals in the last {{days}} days. Well done!"
+    "wins_other": "You achieved {{count}} goals in the last {{days}} days. Well done!",
+    "action_never_done": "You planned “{{title}}” {{expected}} times in {{days}} days and haven’t done it yet. Change its schedule, make it smaller, or drop it.",
+    "action_never_done_more_one": "{{count}} more action is in the same spot.",
+    "action_never_done_more_other": "{{count}} more actions are in the same spot.",
+    "action_never_done_count_one": "{{count}} action was planned again and again in {{days}} days but not done yet.",
+    "action_never_done_count_other": "{{count}} actions were planned again and again in {{days}} days but not done yet."
   },
   "why": {
     "score_changed": "Score {{delta}} since {{since}}",
@@ -105,17 +110,19 @@
     "open_goal": "Open goal",
     "plan_action": "Plan an action",
     "check_in": "Check in",
-    "review_importance": "Review importance"
+    "review_importance": "Review importance",
+    "change_plan": "Change the plan"
   },
   "values": {
     "title": "Your values",
     "importance": "Importance",
     "effort": "Effort",
-    "spark_label": "Check-ins, 8 weeks",
-    "spark": "Check-ins done per week, last 8 weeks (oldest first): {{counts}}",
+    "spark": "Share of planned check-ins done per week, last 8 weeks (oldest first): {{counts}}",
     "empty": "Add a value to see how your effort compares.",
     "points_one": "−{{count}} point",
-    "points_other": "−{{count}} points"
+    "points_other": "−{{count}} points",
+    "follow": "{{done}} of {{expected}} planned done, 4 weeks",
+    "follow_none": "Nothing planned in 4 weeks"
   },
   "checklist": {
     "title": "Goal health",
@@ -333,5 +340,26 @@
     "removed_other": "{{count}} goals removed",
     "targets_one": "targets added to {{count}} goal",
     "targets_other": "targets added to {{count}} goals"
+  },
+  "rhythm": {
+    "title": "Your rhythm",
+    "caption": "Check-ins of the last {{weeks}} weeks, one cell per day",
+    "empty": "Your rhythm appears once you plan repeating actions.",
+    "cell": "{{date}}: {{done}} of {{expected}} done.",
+    "cell_none": "{{date}}: nothing planned.",
+    "cell_skipped_one": "{{count}} skipped.",
+    "cell_skipped_other": "{{count}} skipped.",
+    "state": {
+      "all": "All done",
+      "part": "Partly done",
+      "skipped": "Skipped",
+      "missed": "Not checked in",
+      "none": "Nothing planned"
+    },
+    "weekdays": "Your strongest day is {{best}} ({{best_done}} of {{best_expected}} done); the weakest is {{weak}} ({{weak_done}} of {{weak_expected}}).",
+    "top_action": "Most reliable: {{title}} ({{done}} of {{expected}} done in the last 28 days).",
+    "weak_action": "Hardest to keep up: {{title}} ({{done}} of {{expected}} done).",
+    "periods": "Last {{days}} days: {{recent}} done; the {{days}} days before: {{before}}.",
+    "period": "Last {{days}} days: {{recent}} done."
   }
 }

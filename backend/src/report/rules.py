@@ -26,6 +26,12 @@ LOW_IMPORTANCE = 2               # weight <= this counts as low priority
 MANY_HIGH_PRIORITY_SHARE = 0.5   # more than this share of goals being high priority is flagged
 MANY_LOW_PRIORITY_SHARE = 0.7    # more than this share of values / goals being low priority is flagged
 
+# --- rhythm (RP-03): check-ins by day, weekday, value and action ------------------------------------------------
+RHYTHM_WEEKS = 12                # the heatmap covers this many weeks (the live report loads 7 × N days of check-ins)
+MIN_OCCURRENCES_FOR_RANKING = 4  # an action / weekday needs this many expected occurrences to be named best or weakest
+RHYTHM_MIN_WEEKS = 3             # weekday sentences appear after this many weeks of planned actions
+VALUE_SPARK_WEEKS = 8            # per-value follow-through bars on the value cards
+
 # --- ranking and nagging -------------------------------------------------------------------------------------------
 TOP_INSIGHTS = 3                 # shown in the summary (priority = severity × value importance)
 SNOOZE_DAYS = 30                 # "I know, it's intentional" hides an insight this long
@@ -43,6 +49,7 @@ SEVERITY = {
     "GOALS_STALE": 2,
     "GOALS_WITHOUT_TARGETS": 2,
     "GOALS_DUE_SOON": 1,
+    "ACTION_NEVER_DONE": 2,      # RP-03: planned ≥ MIN_OCCURRENCES_FOR_RANKING times in the follow-through window, never done
     "FOCUS": 1,
     "WINS": 1,
 }

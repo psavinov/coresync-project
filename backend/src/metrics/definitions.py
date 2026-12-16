@@ -163,7 +163,7 @@ TARGET_LEVELS = ("min", "mid", "max")
 TARGETS_FILLED = ("0", "1", "2", "3")
 GOAL_ISSUES = ("without_actions", "without_targets", "overdue", "due_soon", "stale", "too_many_ongoing")
 INSIGHT_CODES = ("VALUES_WITHOUT_GOALS", "GOALS_WITHOUT_TARGETS", "GOALS_OVERDUE", "GOALS_NO_ACTIONS", "GOALS_STALE",
-                 "GOALS_DUE_SOON", "FOCUS", "WINS")  # report.rules.SEVERITY (a test keeps them equal)
+                 "GOALS_DUE_SOON", "ACTION_NEVER_DONE", "FOCUS", "WINS")  # report.rules.SEVERITY (a test keeps them equal)
 PLAN_STAGES = ("no_values", "values_only", "goals_no_actions", "active_plan")
 PLAN_KINDS = ("values", "goals", "actions")
 PER_USER_STATS = ("avg", "p50", "p90")

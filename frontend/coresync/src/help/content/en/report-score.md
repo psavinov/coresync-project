@@ -16,6 +16,10 @@ A low score isn't a failure: it shows where your time goes compared with what yo
 
 Check-ins done out of those expected in the last days. It measures whether planned actions happen, regardless of which value they belong to.
 
+## Your rhythm: done, skipped, not checked in
+
+**Your rhythm** shows the last 12 weeks, one square per day. A planned action counts as **done** when you check it in as done, **skipped** when you say you skipped it (a decision), and **not checked in** when the day passed without either. Days with nothing planned stay grey. Under the grid the report names your strongest and weakest weekday (after three weeks of plans), the action you keep up best and the one that's hardest, and compares the last 28 days with the 28 before. An action planned at least 4 times in 28 days and never done shows up in Next steps, so you can change its schedule, make it smaller or drop it.
+
 ## Next steps
 
 The report suggests a few next steps: overdue goals, goals with actions but no recent check-ins, values without goals. They are ranked by how serious they are times the value's importance. You can hide an item for 30 days.

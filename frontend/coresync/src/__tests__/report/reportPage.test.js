@@ -6,10 +6,8 @@ import { checklistRows } from '../../report/HealthChecklist';
 import { importanceDistribution, ongoingPerValue } from '../../report/FocusAndWins';
 import { effortWhy } from '../../report/HowCalculated';
 import { reasonText } from '../../report/Compare';
-import { weeklyDoneByValue } from '../../report/ValueCards';
+import { insightText } from '../../report/insightText';
 import * as logApi from '../../util/api/actionLog.api';
-import { formatIsoDay } from '../../util/dates';
-import { subDays } from 'date-fns';
 import { useAuth } from '../../context/AuthContext';
 import FeedbackProvider from '../../components/feedback/FeedbackProvider';
 import { GOAL, PROFILE, VALUE } from '../../test-utils';
@@ -20,8 +18,6 @@ vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../../util/api/report.api');
 vi.mock('../../util/api/actionLog.api');
 
-const TODAY = new Date();
-const day = (ago) => formatIsoDay(subDays(TODAY, ago));
 const VALUES = [
   { ...VALUE, _id: 'v1', title: 'Family', weight: 4 },
   { ...VALUE, _id: 'v2', title: 'Health', weight: 5, color: '#00aa00' },
@@ -56,6 +52,17 @@ const REPORT = {
     },
   },
   inputs_summary: { follow_through: { done: 9, expected: 12, from: '2026-10-31', to: '2026-11-27' }, rules: { STALE_AFTER_DAYS: 21 } },
+  rhythm: {
+    from: '2026-09-07', to: '2026-11-29',
+    days: { expected: Array(84).fill(1), done: Array(84).fill(0).map((_, i) => (i % 3 ? 1 : 0)), skipped: Array(84).fill(0) },
+    by_weekday: [{ expected: 12, done: 11 }, ...Array(5).fill({ expected: 12, done: 8 }), { expected: 12, done: 2 }],
+    best_weekday: 0, weak_weekday: 6,
+    by_value: { v2: { expected: 12, done: 7, skipped: 1, weekly: [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 3], [1, 3], [2, 3]] } },
+    top_action: { action_id: 'a1', title: 'Evening walk', done: 12, expected: 12 },
+    weak_action: { action_id: 'a2', title: 'Yoga', done: 0, expected: 6 },
+    periods: { days: 28, recent: { expected: 28, done: 18, rate: 0.64 }, before: { expected: 28, done: 14, rate: 0.51 } },
+    streak: 2,
+  },
   insights: {
     problems: PROBLEMS,
     top: [insight('GOALS_OVERDUE', ['g1', 'g2'], 15, { count: 2 }), insight('VALUES_WITHOUT_GOALS', ['v2'], 8, { count: 1 }), insight('FOCUS', [], 4)],
@@ -66,12 +73,6 @@ const REPORT = {
 function renderPage({ report = REPORT, snapshots = [{ id: 'r1', created_at: '2026-11-03T08:00:00', alignment: 64 }], updateGoal = vi.fn(), path = '/app/report' } = {}) {
   reportApi.getReportV2APICall.mockImplementation((u, tk, ok) => ok(report));
   reportApi.listReportSnapshotsAPICall.mockImplementation((u, limit, tk, ok) => ok(snapshots));
-  logApi.getActionLogsAPICall.mockImplementation((u, from, to, tk, ok) => ok([
-    { value_id: 'v2', occurrence_date: day(0), status: 'done' },
-    { value_id: 'v2', occurrence_date: day(1), status: 'done' },
-    { value_id: 'v2', occurrence_date: day(8), status: 'skipped' },
-    { value_id: 'v1', occurrence_date: day(50), status: 'done' },
-  ]));
   return render(<MemoryRouter initialEntries={[path]}><FeedbackProvider><ReportPage values={VALUES} goals={GOALS} updateGoal={updateGoal} /></FeedbackProvider></MemoryRouter>);
 }
 
@@ -141,9 +142,9 @@ describe('ReportPage (I-02.09)', () => {
     expect(screen.getByText("We couldn't load the report. Please try again later.")).toBeInTheDocument();
   });
 
-  test('value cards (I-02.10): most important first, labelled bars, status chip with text, CTA and sparkline', () => {
+  test('value cards (I-02.10): most important first, labelled bars, status chip with text, CTA and follow-through', () => {
     renderPage();
-    expect(logApi.getActionLogsAPICall).toHaveBeenCalledWith('u1', day(55), day(0), PROFILE.token, expect.any(Function), expect.any(Function));
+    expect(logApi.getActionLogsAPICall).not.toHaveBeenCalled();                      // RP-03: one request less
     const cards = within(screen.getByRole('region', { name: 'Your values' })).getAllByRole('listitem');
     expect(cards.map((c) => within(c).getByRole('heading').textContent)).toEqual(['Health', 'Family', 'Fun']);
     const [health, family, fun] = cards;
@@ -151,7 +152,9 @@ describe('ReportPage (I-02.09)', () => {
     expect(within(health).getByText('50%')).toBeInTheDocument();
     expect(within(health).getByText('20%')).toBeInTheDocument();
     expect(within(health).getByRole('link', { name: 'Plan an action: Health' })).toHaveAttribute('href', '/app/values/v2');
-    expect(within(health).getByRole('img', { name: /last 8 weeks \(oldest first\): 0, 0, 0, 0, 0, 0, 0, 2/ })).toBeInTheDocument();
+    expect(within(health).getByText('7 of 12 planned done, 4 weeks')).toBeInTheDocument();
+    expect(within(health).getByRole('img', { name: /last 8 weeks \(oldest first\): –, –, –, –, –, 0\/3, 1\/3, 2\/3/ })).toBeInTheDocument();
+    expect(within(family).queryByText(/planned done/)).toBeNull();                 // no rhythm for that value
     expect(within(family).getByText('Over-invested')).toBeInTheDocument();
     expect(within(family).getByRole('link', { name: 'Review importance: Family' })).toHaveAttribute('href', '/app/values');
     expect(within(fun).getByText('No goals')).toBeInTheDocument();
@@ -164,7 +167,6 @@ describe('ReportPage (I-02.09)', () => {
     expect(cards).toHaveLength(1);
     expect(within(cards[0]).getByText('Aligned')).toBeInTheDocument();
     expect(within(cards[0]).queryByRole('link')).toBeNull();
-    expect(weeklyDoneByValue([{ value_id: 'v1', occurrence_date: day(-1), status: 'done' }], TODAY)).toEqual({});
   });
 
   test('goal health checklist (I-02.11): a row per goal problem, Fix opens the right editor', () => {
@@ -217,6 +219,37 @@ describe('ReportPage (I-02.09)', () => {
     expect(within(table).getAllByRole('row').map((r) => r.textContent)).toEqual(['ImportanceGoals', '10', '20', '33', '40', '50']);
     expect(focus.getByText(': 3 ongoing goals', { exact: false })).toBeInTheDocument();
     expect(focus.getByRole('link', { name: 'Family' })).toHaveAttribute('href', '/app/values/v1');
+  });
+
+  test('Your rhythm (RP-03): heatmap table with a text per day, legend and the plain sentences', () => {
+    renderPage();
+    const rhythm = screen.getByRole('region', { name: 'Your rhythm' });
+    const table = within(rhythm).getByRole('table');
+    expect(within(table).getAllByRole('rowheader')).toHaveLength(7);
+    expect(within(table).getAllByText(/: 1 of 1 done\./).length).toBe(56);
+    expect(within(table).getAllByText(/: 0 of 1 done\./).length).toBe(28);
+    expect(rhythm).toHaveTextContent('Your strongest day is Monday (11 of 12 done); the weakest is Sunday (2 of 12).');
+    expect(rhythm).toHaveTextContent('Most reliable: Evening walk (12 of 12 done in the last 28 days).');
+    expect(rhythm).toHaveTextContent('Hardest to keep up: Yoga (0 of 6 done).');
+    expect(rhythm).toHaveTextContent('Last 28 days: 64% done; the 28 days before: 51%.');
+  });
+
+  test('Your rhythm: nothing planned says so; an old payload without rhythm shows no card', () => {
+    const { unmount } = renderPage({ report: { ...REPORT, rhythm: { ...REPORT.rhythm, days: { expected: [], done: [], skipped: [] } } } });
+    expect(screen.getByText('Your rhythm appears once you plan repeating actions.')).toBeInTheDocument();
+    unmount();
+    renderPage({ report: { ...REPORT, rhythm: undefined } });
+    expect(screen.queryByRole('region', { name: 'Your rhythm' })).toBeNull();
+  });
+
+  test('ACTION_NEVER_DONE (RP-03): names the action, counts the rest, links to its goal', () => {
+    const never = { code: 'ACTION_NEVER_DONE', severity: 2, entity_ids: ['a2', 'a3'], priority: 20,
+      params: { count: 2, days: 28, first: { action_id: 'a2', goal_id: 'g3', title: 'Yoga', expected: 6 } } };
+    renderPage({ report: { ...REPORT, insights: { ...REPORT.insights, top: [never] } } });
+    const steps = within(screen.getByRole('region', { name: 'Next steps' }));
+    expect(steps.getByText('You planned “Yoga” 6 times in 28 days and haven’t done it yet. Change its schedule, make it smaller, or drop it. 1 more action is in the same spot.')).toBeInTheDocument();
+    expect(steps.getByRole('link', { name: 'Change the plan' })).toHaveAttribute('href', '/app/goals/g3');
+    expect(insightText((k, p) => `${k}:${p.count}`, { ...never, params: { count: 2, days: 28 } })).toBe('code.action_never_done_count:2');
   });
 
   test('Wins (I-02.12): streak and goals achieved recently', () => {

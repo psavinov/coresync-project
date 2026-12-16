@@ -3,12 +3,13 @@
 Problems are ranked (top 3 go to the summary); wins are positive and listed separately.
 
 Codes: VALUES_WITHOUT_GOALS · GOALS_WITHOUT_TARGETS · GOALS_OVERDUE · GOALS_NO_ACTIONS · GOALS_STALE ·
-GOALS_DUE_SOON · FOCUS (merges the three old priority warnings and "too many ongoing goals") · WINS.
+GOALS_DUE_SOON · ACTION_NEVER_DONE (RP-03) · FOCUS (merges the three old priority warnings and "too many ongoing goals") · WINS.
 """
 import datetime as dt
 
 from report import rules
 from report.occurrences import _day
+from report.rhythm import never_done
 
 TARGET_LEVELS = ("min", "mid", "max")
 
@@ -71,6 +72,14 @@ def build(values, goals, actions, logs, today):
         problems.append(_insight("GOALS_STALE", stale, _max_weight({value_of[g] for g in stale}, weights),
                                  count=len(stale), days=rules.STALE_AFTER_DAYS))
 
+    # RP-03: an action planned again and again but never done (follow-through window); one row per action
+    never = [a for a in never_done(actions, logs, today) if a["value_id"] in weights and a["goal_id"] in {g["_id"] for g in open_goals}]
+    if never:
+        first = min(never, key=lambda a: (-a["expected"], a["action_id"]))   # named in the sentence; the rest counted
+        problems.append(_insight("ACTION_NEVER_DONE", [a["action_id"] for a in never],
+                                 _max_weight({a["value_id"] for a in never}, weights), count=len(never), first=first,
+                                 days=rules.FOLLOW_THROUGH_WINDOW_DAYS))
+
     focus = focus_insight(values, goals, weights)
     if focus:
         problems.append(focus)
@@ -124,6 +133,8 @@ def without_dismissed(result, dismissed):
             params["count"] = len(ids)
         if isinstance(params.get("missing"), dict):
             params["missing"] = {k: v for k, v in params["missing"].items() if k in ids}
+        if isinstance(params.get("first"), dict) and params["first"].get("action_id") not in ids:
+            params.pop("first")
         return {**insight, "entity_ids": ids, "params": params}
 
     problems = [i for i in (keep(i) for i in result["problems"]) if i]

@@ -16,6 +16,10 @@ Una puntuación baja no es un fracaso: muestra adónde va tu tiempo frente a lo 
 
 Registros hechos sobre los previstos en los últimos días. Mide si las acciones planificadas ocurren, sea cual sea su valor.
 
+## Tu ritmo: hecho, omitido, sin registro
+
+**Tu ritmo** muestra las últimas 12 semanas, un cuadrado por día. Una acción planificada cuenta como **hecha** cuando la registras como hecha, **omitida** cuando indicas que la saltaste (una decisión) y **sin registro** cuando el día pasa sin ninguna de las dos. Los días sin nada planificado quedan en gris. Bajo la cuadrícula el informe nombra tu mejor y tu peor día de la semana (tras tres semanas de planes), la acción que mejor mantienes y la que más te cuesta, y compara los últimos 28 días con los 28 anteriores. Una acción planificada al menos 4 veces en 28 días y nunca hecha aparece en Próximos pasos, para que cambies su horario, la hagas más pequeña o la dejes.
+
 ## Próximos pasos
 
 El informe sugiere algunos próximos pasos: metas vencidas, metas con acciones pero sin registros recientes, valores sin metas. Se ordenan por gravedad multiplicada por la importancia del valor. Puedes ocultar un elemento durante 30 días.

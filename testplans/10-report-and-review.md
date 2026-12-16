@@ -33,7 +33,8 @@
 - User: Free (account has data)
 - Steps: 1. Look at "Your values".
 - Expected: Each value shows Importance, Effort, a status (Aligned / Needs attention / Over-invested / No goals) with
-  a short explanation, and a "Check-ins, 8 weeks" sparkline.
+  a short explanation, and "<done> of <planned> planned done, 4 weeks" with 8 weekly bars: an outline per planned week
+  filled by the share done, a short dash for a week with nothing planned (or "Nothing planned in 4 weeks").
 
 ### REP-007 · Goal health checklist
 - User: Free with an overdue goal
@@ -234,3 +235,24 @@
 - Steps: 1. Look at "Why it changed" (or compare the two on a paid plan).
 - Expected: "You completed <n> actions in 28 days, <d> fewer than before." (more → "more than before", equal → "the
   same as before"). With no check-ins in either report there is no check-in line at all.
+
+### REP-046 · Your rhythm
+- User: Free with repeating actions for 4+ weeks, some days done, some skipped, some not checked in
+- Steps: 1. Open Report and scroll to "Your rhythm". 2. Hover a cell (desktop) / read it with a screen reader.
+  3. Repeat at 375 px and in dark mode; print.
+- Expected: A 12-week grid, weeks as columns starting on the locale's first weekday (Monday in es/ru, Sunday in en-US),
+  weekday initials as row headers. Cells: filled = all done, half-filled = partly done, striped = skipped, empty
+  outline = not checked in, dashed = today with nothing yet, grey = nothing planned; a legend names them. Each cell
+  reads "<date>: <n> of <m> done. <k> skipped." (title on hover, text for screen readers). Under it: "Your strongest
+  day is <weekday> (… done); the weakest is <weekday> (…)" (only after 3 weeks of plans), "Most reliable: …",
+  "Hardest to keep up: …", "Last 28 days: <x>% done; the 28 days before: <y>%." The grid fits a 375 px screen without
+  scrolling the page sideways. No repeating actions → "Your rhythm appears once you plan repeating actions." The
+  page no longer requests `/action-logs` (DevTools › Network); Wins' streak matches Today.
+
+### REP-047 · An action planned but never done
+- User: Free with a daily action under an open goal that has no check-ins for 4+ weeks
+- Steps: 1. Open Report › Next steps. 2. "Change the plan". 3. Back, "Hide".
+- Expected: "You planned “<action>” <n> times in 28 days and haven’t done it yet. Change its schedule, make it
+  smaller, or drop it." (plus "<k> more actions are in the same spot." when several). "Change the plan" opens that
+  goal. Hide removes it for 30 days. Actions with fewer than 4 planned occurrences, or under an achieved goal, are never
+  named.

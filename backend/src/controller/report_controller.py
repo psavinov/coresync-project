@@ -8,7 +8,7 @@ from decorator.token_required import token_required
 from flask import Blueprint, g, request
 
 import datetime as dt
-from report import engine, insights as report_insights
+from report import engine, insights as report_insights, rhythm
 from report import store as report_store
 from report.retention import VISIBLE
 from util.rate_limit import rate_limit
@@ -36,7 +36,7 @@ def generate_report(user_id):
 def report_v2(user_id):
     db = get_db()
     today = local_now(resolve_timezone(g.current_user)).date()
-    values, goals, actions, logs = report_store.load_inputs(db, user_id, today)
+    values, goals, actions, logs = report_store.load_inputs(db, user_id, today, days=rhythm.WEEK * rules.RHYTHM_WEEKS)
 
     metrics = engine.compute(values, goals, actions, logs, today)
     found = report_insights.without_dismissed(report_insights.build(values, goals, actions, logs, today),
@@ -47,6 +47,7 @@ def report_v2(user_id):
         "algorithm_version": metrics.pop("algorithm_version"),
         "metrics": metrics,
         "insights": found,
+        "rhythm": rhythm.build(actions, logs, today),       # RP-03
         "inputs_summary": {"today": inputs["today"], "follow_through": inputs["follow_through"],
                            "counts": {"values": len(values), "goals": len(goals), "actions": len(actions),
                                       "logs": len(logs)},

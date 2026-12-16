@@ -1,17 +1,13 @@
 import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { differenceInCalendarDays } from 'date-fns';
 import Icon from '../components/common/Icon';
 import { useTheme } from '../theme/ThemeContext';
 import { valueColorVars } from '../theme/valuePalette';
-import { toDate } from '../util/dates';
 import { formatPercent } from '../util/numbers';
 import ExplainValue from './ExplainValue';
 import styles from './ReportPage.module.css';
 import EmptyState from '../components/common/EmptyState';
-
-export const SPARK_WEEKS = 8;
 
 /** Engine status → the report's status keys, chip icon and CTA (plans/02 §2.5 "Values"). */
 const STATUS = {
@@ -21,30 +17,25 @@ const STATUS = {
   none: { key: 'none', icon: 'info', cta: 'cta.add_goal' },
 };
 
-/** Done check-ins per value per rolling 7-day week, oldest first, for the last SPARK_WEEKS weeks ending today. */
-export function weeklyDoneByValue(logs, today = new Date()) {
-  const byValue = {};
-  for (const log of logs) {
-    if (log.status !== 'done') continue;
-    const ago = differenceInCalendarDays(today, toDate(log.occurrence_date));
-    const week = Math.floor(ago / 7);
-    if (ago < 0 || week >= SPARK_WEEKS) continue;
-    byValue[log.value_id] = byValue[log.value_id] || Array(SPARK_WEEKS).fill(0);
-    byValue[log.value_id][SPARK_WEEKS - 1 - week] += 1;
-  }
-  return byValue;
-}
-
-/** A tiny bar sparkline; the numbers are in its accessible name. */
-function Sparkline({ counts }) {
+/**
+ * Per-week follow-through bars (RP-03): `weeks` is [[done, expected], …] oldest first. A planned week with nothing done
+ * is an empty outlined bar, a week with nothing planned a short dash; the numbers are in the accessible name.
+ */
+function Sparkline({ weeks }) {
   const { t } = useTranslation('report');
-  const max = Math.max(1, ...counts);
+  const label = weeks.map(([done, expected]) => (expected ? `${done}/${expected}` : '–')).join(', ');
   return (
-    <svg className={styles.spark} viewBox={`0 0 ${counts.length * 6} 20`} role="img" preserveAspectRatio="none"
-      aria-label={t('values.spark', { counts: counts.join(', ') })}>
-      {counts.map((n, i) => {
-        const h = n ? Math.max(2, (n / max) * 20) : 1;
-        return <rect key={i} x={i * 6} y={20 - h} width="4" height={h} className={n ? styles.sparkOn : styles.sparkOff} />;
+    <svg className={styles.spark} viewBox={`0 0 ${weeks.length * 6} 20`} role="img" preserveAspectRatio="none"
+      aria-label={t('values.spark', { counts: label })}>
+      {weeks.map(([done, expected], i) => {
+        if (!expected) return <rect key={i} x={i * 6} y={9} width="4" height="2" className={styles.sparkOff} />;
+        const h = Math.max(2, (Math.min(done, expected) / expected) * 18);
+        return (
+          <g key={i}>
+            <rect x={i * 6 + 0.5} y={2.5} width="3" height="17" className={styles.sparkFrame} />
+            {done > 0 && <rect x={i * 6} y={20 - h} width="4" height={h} className={styles.sparkOn} />}
+          </g>
+        );
       })}
     </svg>
   );
@@ -65,12 +56,13 @@ function Bar({ label, share, className }) {
 /**
  * Report value cards (I-02.10): one per value, most important first. Importance share vs. effort share as two
  * labelled bars (the percentages are text, so the bars are decorative), a status chip with icon + text, the
- * plain-language explanation (+ an AI "Explain" draft with the user's numbers, I-16.08), weekly done check-ins for
- * the last 8 weeks, and a CTA for the status. `readOnly` (a saved report, RP-01): no CTA and no AI draft;
- * `weekly={null}` leaves the sparkline out. `points` (RP-02): rounded points each value costs the score, shown next to
+ * plain-language explanation (+ an AI "Explain" draft with the user's numbers, I-16.08), how much of the value's plan
+ * was done (RP-03: "7 of 12 done" over the follow-through window, and done ÷ planned per week for 8 weeks; `rhythm` is
+ * the report's `rhythm.by_value`), and a CTA for the status. `readOnly` (a saved report, RP-01): no CTA and no AI draft;
+ * Without `rhythm` (a saved report) the follow-through line is left out. `points` (RP-02): rounded points each value costs the score, shown next to
  * the chip, so the list reads as what to look at first; a card is the target of the points list's links.
  */
-const ValueCards = memo(function ValueCards({ values, byValue = {}, weekly = {}, points = null, readOnly = false }) {
+const ValueCards = memo(function ValueCards({ values, byValue = {}, rhythm = null, points = null, readOnly = false }) {
   const { t } = useTranslation('report');
   const { t: tc } = useTranslation('canvas');
   const { resolved: theme } = useTheme();
@@ -85,7 +77,7 @@ const ValueCards = memo(function ValueCards({ values, byValue = {}, weekly = {},
           {rows.map((value) => {
             const metrics = byValue[value._id];
             const status = STATUS[metrics.status] || STATUS.none;
-            const counts = weekly ? weekly[value._id] || Array(SPARK_WEEKS).fill(0) : null;
+            const follow = rhythm?.[value._id];
             return (
               <li key={value._id} id={`report-value-${value._id}`} tabIndex={-1} className={styles.valueCard}
                 style={valueColorVars(value.color, theme)}>
@@ -105,10 +97,12 @@ const ValueCards = memo(function ValueCards({ values, byValue = {}, weekly = {},
                 <p className={styles.help}>{t(`overview.explain.${status.key}`)}</p>
                 {!readOnly && <ExplainValue value={value} />}
                 <div className={styles.valueFoot}>
-                  {counts && (
+                  {follow && (
                     <span className={styles.sparkWrap}>
-                      <span className={styles.help}>{t('values.spark_label')}</span>
-                      <Sparkline counts={counts} />
+                      <span className={styles.help}>{follow.expected
+                        ? t('values.follow', { done: follow.done, expected: follow.expected })
+                        : t('values.follow_none')}</span>
+                      <Sparkline weeks={follow.weekly} />
                     </span>
                   )}
                   {status.cta && !readOnly && (

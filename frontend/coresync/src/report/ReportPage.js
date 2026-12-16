@@ -10,13 +10,11 @@ import { useToast } from '../components/feedback/FeedbackProvider';
 import {
   dismissInsightAPICall, getReportV2APICall, listReportSnapshotsAPICall, restoreInsightAPICall,
 } from '../util/api/report.api';
-import { getActionLogsAPICall } from '../util/api/actionLog.api';
-import { formatDisplayDate, formatIsoDay } from '../util/dates';
-import { subDays } from 'date-fns';
-import ValueCards, { SPARK_WEEKS, weeklyDoneByValue } from './ValueCards';
+import { formatDisplayDate } from '../util/dates';
+import ValueCards from './ValueCards';
+import Rhythm from './Rhythm';
 import HealthChecklist from './HealthChecklist';
 import { FocusSection, WinsSection } from './FocusAndWins';
-import { streakDays } from '../canvas/TodayView';
 import HowCalculated from './HowCalculated';
 import WeeklyAiSummary from './WeeklyAiSummary';
 import { CompareLink, WhyChanged } from './Compare';
@@ -44,6 +42,10 @@ export function insightCta(insight) {
     case 'GOALS_DUE_SOON': return goal('cta.open_goal');
     case 'GOALS_NO_ACTIONS': return goal('cta.plan_action');
     case 'GOALS_STALE': return goal('cta.check_in');
+    case 'ACTION_NEVER_DONE': {                          // RP-03: the goal that holds the action, to change its plan
+      const goalId = insight.params?.first?.goal_id;
+      return { labelKey: 'cta.change_plan', to: goalId ? `/app/goals/${goalId}` : '/app/values' };
+    }
     default: return { labelKey: 'cta.review_importance', to: first ? `/app/values/${first}` : '/app/values' };
   }
 }
@@ -162,21 +164,12 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
   const [report, setReport] = useState(null);
   const [previous, setPrevious] = useState(null);
   const [error, setError] = useState('');
-  const [weekly, setWeekly] = useState({});
-  const [streak, setStreak] = useState(0);
 
   useEffect(() => {
     if (!userId) return;
     getReportV2APICall(userId, tokenRef.current, setReport, (err) => setError(err?.message || t('load_failed')));
     listReportSnapshotsAPICall(userId, 1, tokenRef.current, (list) => setPrevious(Array.isArray(list) ? list[0] || null : null),
       () => setPrevious(null));
-    const today = new Date();
-    getActionLogsAPICall(userId, formatIsoDay(subDays(today, SPARK_WEEKS * 7 - 1)), formatIsoDay(today), tokenRef.current,
-      (data) => {
-        const logs = Array.isArray(data) ? data : [];
-        setWeekly(weeklyDoneByValue(logs, today));
-        setStreak(streakDays(logs, today));
-      }, () => setWeekly({}));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
@@ -263,11 +256,12 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
         <HealthChecklist problems={report.insights?.problems || []} goals={goals} onHide={hideEntity} onAchieve={achieve} />
       </div>
       <div className={styles.side}>
-        <ValueCards values={values} byValue={report.metrics?.by_value} weekly={weekly} points={breakdown?.byId} />
+        <ValueCards values={values} byValue={report.metrics?.by_value} rhythm={report.rhythm?.by_value} points={breakdown?.byId} />
         <FocusSection values={values} goals={goals}
           focus={(report.insights?.problems || []).find((item) => item.code === 'FOCUS')} />
-        <WinsSection wins={report.insights?.wins || []} goals={goals} streak={streak} />
+        <WinsSection wins={report.insights?.wins || []} goals={goals} streak={report.rhythm?.streak ?? 0} />
       </div>
+      <Rhythm rhythm={report.rhythm} />
       {canCompare ? <CompareLink /> : <UpgradePrompt feature="reports.compare" className={styles.wide} />}
       <HowCalculated report={report} values={values} />
     </div>

@@ -58,7 +58,14 @@
     "focus": "Tus prioridades merecen una revisión.",
     "wins_one": "Lograste {{count}} meta en los últimos {{days}} días. ¡Bien hecho!",
     "wins_many": "Lograste {{count}} metas en los últimos {{days}} días. ¡Bien hecho!",
-    "wins_other": "Lograste {{count}} metas en los últimos {{days}} días. ¡Bien hecho!"
+    "wins_other": "Lograste {{count}} metas en los últimos {{days}} días. ¡Bien hecho!",
+    "action_never_done": "Planificaste «{{title}}» {{expected}} veces en {{days}} días y aún no la has hecho. Cambia su horario, hazla más pequeña o déjala.",
+    "action_never_done_more_one": "{{count}} acción más está en la misma situación.",
+    "action_never_done_more_many": "{{count}} acciones más están en la misma situación.",
+    "action_never_done_more_other": "{{count}} acciones más están en la misma situación.",
+    "action_never_done_count_one": "{{count}} acción se planificó una y otra vez en {{days}} días, pero aún no se ha hecho.",
+    "action_never_done_count_many": "{{count}} acciones se planificaron una y otra vez en {{days}} días, pero aún no se han hecho.",
+    "action_never_done_count_other": "{{count}} acciones se planificaron una y otra vez en {{days}} días, pero aún no se han hecho."
   },
   "why": {
     "score_changed": "Puntuación {{delta}} desde el {{since}}",
@@ -122,18 +129,20 @@
     "open_goal": "Abrir la meta",
     "plan_action": "Planificar una acción",
     "check_in": "Registrar",
-    "review_importance": "Revisar la importancia"
+    "review_importance": "Revisar la importancia",
+    "change_plan": "Cambiar el plan"
   },
   "values": {
     "title": "Tus valores",
     "importance": "Importancia",
     "effort": "Esfuerzo",
-    "spark_label": "Registros, 8 semanas",
-    "spark": "Registros hechos por semana, últimas 8 semanas (de la más antigua a la más reciente): {{counts}}",
+    "spark": "Parte de los registros planificados hechos por semana, últimas 8 semanas (de la más antigua): {{counts}}",
     "empty": "Añade un valor para ver cómo se compara tu esfuerzo.",
     "points_one": "−{{count}} punto",
     "points_many": "−{{count}} puntos",
-    "points_other": "−{{count}} puntos"
+    "points_other": "−{{count}} puntos",
+    "follow": "{{done}} de {{expected}} planificadas hechas, 4 semanas",
+    "follow_none": "Nada planificado en 4 semanas"
   },
   "checklist": {
     "title": "Estado de las metas",
@@ -365,5 +374,27 @@
     "targets_one": "objetivos añadidos a {{count}} meta",
     "targets_many": "objetivos añadidos a {{count}} metas",
     "targets_other": "objetivos añadidos a {{count}} metas"
+  },
+  "rhythm": {
+    "title": "Tu ritmo",
+    "caption": "Registros de las últimas {{weeks}} semanas, una celda por día",
+    "empty": "Tu ritmo aparecerá cuando planifiques acciones repetidas.",
+    "cell": "{{date}}: {{done}} de {{expected}} hechas.",
+    "cell_none": "{{date}}: nada planificado.",
+    "cell_skipped_one": "{{count}} omitida.",
+    "cell_skipped_many": "{{count}} omitidas.",
+    "cell_skipped_other": "{{count}} omitidas.",
+    "state": {
+      "all": "Todo hecho",
+      "part": "Hecho en parte",
+      "skipped": "Omitido",
+      "missed": "Sin registro",
+      "none": "Nada planificado"
+    },
+    "weekdays": "Tu mejor día es el {{best}} ({{best_done}} de {{best_expected}} hechas); el más flojo, el {{weak}} ({{weak_done}} de {{weak_expected}}).",
+    "top_action": "La más constante: {{title}} ({{done}} de {{expected}} en los últimos 28 días).",
+    "weak_action": "La que más se te escapa: {{title}} ({{done}} de {{expected}}).",
+    "periods": "Últimos {{days}} días: {{recent}} hecho; los {{days}} anteriores: {{before}}.",
+    "period": "Últimos {{days}} días: {{recent}} hecho."
   }
 }

@@ -143,7 +143,7 @@ const SnapshotPage = memo(function SnapshotPage({ reportId, values = [], goals =
         <HealthChecklist problems={report.insights.problems || []} goals={items.goals} readOnly />
       </div>
       <div className={styles.side}>
-        <ValueCards values={items.values} byValue={report.metrics.by_value} weekly={null} points={breakdown?.byId} readOnly />
+        <ValueCards values={items.values} byValue={report.metrics.by_value} points={breakdown?.byId} readOnly />
         <WinsSection wins={report.insights.wins || []} goals={items.goals} streak={null} />
       </div>
       <HowCalculated report={report} values={items.values} />

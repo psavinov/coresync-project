@@ -29,19 +29,21 @@ NO_LOG = "."
 VALUE_FIELDS = {"title": 1, "weight": 1}
 GOAL_FIELDS = {"title": 1, "value_id": 1, "parent_goal_id": 1, "weight": 1, "achieved": 1, "deadline": 1, "min": 1, "mid": 1,
                "max": 1, "create_date": 1, "last_modified_date": 1}
-ACTION_FIELDS = {"goal_id": 1, "value_id": 1, "repeat": 1, "repeat_rule": 1, "start_date": 1, "end_date": 1}
+# summary: the live report names actions (RP-03); snapshots leave it out (the insight that names one keeps its title)
+ACTION_FIELDS = {"summary": 1, "goal_id": 1, "value_id": 1, "repeat": 1, "repeat_rule": 1, "start_date": 1, "end_date": 1}
 
 
 def lookback_days():
     return max(rules.DONE_WINDOW_DAYS, rules.FOLLOW_THROUGH_WINDOW_DAYS, rules.STALE_AFTER_DAYS + 1)
 
 
-def load_inputs(db, user_id, today):
-    """Active values, goals and actions plus the check-ins the engine looks at, for `today` (user's local date)."""
+def load_inputs(db, user_id, today, days=None):
+    """Active values, goals and actions plus the check-ins the engine looks at, for `today` (user's local date).
+    `days` loads a longer check-in history (the live report's rhythm, RP-03); snapshots keep `lookback_days()`."""
     values = list(db.values.find({"user_id": user_id, **ACTIVE}, VALUE_FIELDS))
     goals = list(db.goals.find({"user_id": user_id, **ACTIVE}, GOAL_FIELDS))
     actions = list(db.actions.find({"user_id": user_id, **ACTIVE}, ACTION_FIELDS))
-    start = (today - dt.timedelta(days=lookback_days())).isoformat()
+    start = (today - dt.timedelta(days=max(days or 0, lookback_days()))).isoformat()
     logs = list_logs(db, user_id, start, today.isoformat())
     return values, goals, actions, logs
 
@@ -73,7 +75,7 @@ def compact(values, goals, actions, logs, today):
     return {
         "values": [{"_id": v["_id"], **{k: v.get(k) for k in VALUE_FIELDS}} for v in values],
         "goals": goal_docs,
-        "actions": [{"_id": a["_id"], **{k: a.get(k) for k in ACTION_FIELDS}} for a in actions],
+        "actions": [{"_id": a["_id"], **{k: a.get(k) for k in ACTION_FIELDS if k != "summary"}} for a in actions],
         "logs": pack_logs(logs, today - dt.timedelta(days=lookback_days()), today),
     }
 
