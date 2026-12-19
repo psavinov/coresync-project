@@ -11,5 +11,6 @@ subject: Подтвердите адрес эл. почты для CoreSync
 
 --
 Вы получили это письмо, потому что у вас есть аккаунт CoreSync.
+<legal footer>
 
---- html bytes: 10923 ---
+--- html bytes: 11376 ---

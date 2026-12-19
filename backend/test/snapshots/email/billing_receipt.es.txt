@@ -12,5 +12,6 @@ Gestionar suscripción: http://localhost:3000/settings/subscription
 
 --
 Recibes este correo porque tienes una cuenta de CoreSync.
+<legal footer>
 
---- html bytes: 11308 ---
+--- html bytes: 11761 ---

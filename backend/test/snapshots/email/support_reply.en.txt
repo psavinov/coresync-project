@@ -16,5 +16,6 @@ Help center: http://localhost:3000/help
 
 --
 You received this email because you have a CoreSync account.
+<legal footer>
 
---- html bytes: 11709 ---
+--- html bytes: 12162 ---

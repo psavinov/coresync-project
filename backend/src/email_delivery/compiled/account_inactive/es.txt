@@ -11,3 +11,4 @@ Si prefieres que la eliminemos, no tienes que hacer nada.
 
 --
 {{ footer_note }}
+{{ legal_footer }}

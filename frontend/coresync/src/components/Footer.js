@@ -2,6 +2,7 @@ import { WHATS_NEW_PATH } from '../whatsnew';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
 import { legalPath } from '../legal/pages';
+import { LEGAL_ENTITY } from '../legal/entity';
 import { openCookieSettings } from '../privacy/cookieConsent';
 import styles from './Footer.module.css';
 
@@ -36,7 +37,7 @@ export default function Footer() {
           </ul>
         </nav>
         <p className={styles.copy}>
-          {t('footer.copyright', { year: new Date().getFullYear() })}
+          {t('footer.copyright', { year: new Date().getFullYear(), owner: LEGAL_ENTITY.name })}
           {RELEASE && <span>{' '}{t('footer.version', { version: RELEASE })}</span>}
         </p>
       </div>

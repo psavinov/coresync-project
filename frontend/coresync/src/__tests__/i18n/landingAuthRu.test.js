@@ -7,13 +7,15 @@ import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../../App';
 import i18n from '../../i18n';
+import { LEGAL_ENTITY, formatAddress } from '../../legal/entity';
 
 const MARK = '[ru] ';
 // <Trans> strings (I-14.17) render one text node per segment: mark the text after every tag as well.
 const markText = (value) => MARK + value.replace(/(<\/?\w+>)(\s*)(?=[^<\s])/g, `$1$2${MARK}`);
 const mark = (value) => (typeof value === 'string' ? markText(value) : Object.fromEntries(Object.entries(value).map(([k, v]) => [k, mark(v)])));
 const ALLOWED = new Set([
-  'CoreSync', 'Example Street', 'Example City, 00000', 'info@coresync.me', 'English', 'Русский', 'Español', 'ru',
+  'CoreSync', LEGAL_ENTITY.name, LEGAL_ENTITY.address.street, formatAddress({ ...LEGAL_ENTITY.address, street: '' }),
+  LEGAL_ENTITY.email, 'English', 'Русский', 'Español', 'ru',
   'Google success', 'Google failure', 'I am not a robot',   // setupTests doubles
 ]);
 

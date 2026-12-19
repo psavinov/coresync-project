@@ -38,4 +38,4 @@ We don't use advertising, social media or cross-site tracking cookies, and we do
 
 ## More information
 
-See the [privacy policy](/privacy) for how we process personal data and your rights, or write to info@coresync.me.
+See the [privacy policy](/privacy) for how we process personal data and your rights, or write to {{legal.email}}.

@@ -11,3 +11,4 @@ You get this summary because digest emails are on. Change notification settings:
 
 --
 {{ footer_note }}
+{{ legal_footer }}

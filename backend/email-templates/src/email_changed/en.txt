@@ -7,3 +7,4 @@ If you didn't do this, write to {{ support_email }} from this address right away
 
 --
 {{ footer_note }}
+{{ legal_footer }}

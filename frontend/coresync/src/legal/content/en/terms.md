@@ -1,6 +1,6 @@
 # Terms of service
 
-These terms are the agreement between you and CoreSync (Example Street, Example City, Spain; info@coresync.me) when you use the CoreSync website and apps. By creating an account you accept them. How we handle personal data is explained in the [privacy policy](/privacy).
+These terms are the agreement between you and {{legal.name}} (tax id {{legal.taxId}}; {{legal.address}}; {{legal.email}}), which runs CoreSync, when you use the CoreSync website and apps. By creating an account you accept them. How we handle personal data is explained in the [privacy policy](/privacy).
 
 ## The service
 
@@ -32,7 +32,7 @@ What you write stays yours. You give us only the permission we need to store, pr
 
 ## Moderation
 
-We may remove content, limit features, or suspend or close accounts that break these terms. Unless the law or safety prevents it, we tell you what we did and why, and you can ask us to review the decision by writing to info@coresync.me.
+We may remove content, limit features, or suspend or close accounts that break these terms. Unless the law or safety prevents it, we tell you what we did and why, and you can ask us to review the decision by writing to {{legal.email}}.
 
 ## AI suggestions
 

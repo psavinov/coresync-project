@@ -14,5 +14,6 @@ subject: Ваша сводка CoreSync this week
 
 --
 Вы получили это письмо, потому что у вас есть аккаунт CoreSync.
+<legal footer>
 
---- html bytes: 11351 ---
+--- html bytes: 11804 ---

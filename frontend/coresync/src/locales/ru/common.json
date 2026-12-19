@@ -165,7 +165,7 @@
     "label": "Нижнее меню",
     "accessibility": "Доступность",
     "security": "Безопасность",
-    "copyright": "© {{year}} CoreSync",
+    "copyright": "© {{year}} {{owner}}",
     "version": "· версия {{version}}",
     "privacy": "Политика конфиденциальности",
     "terms": "Условия использования",

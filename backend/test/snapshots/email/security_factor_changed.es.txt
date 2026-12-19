@@ -13,5 +13,6 @@ Revisar la seguridad: http://localhost:3000/settings/security
 
 --
 Recibes este correo porque tienes una cuenta de CoreSync.
+<legal footer>
 
---- html bytes: 11459 ---
+--- html bytes: 11912 ---

@@ -9,3 +9,4 @@ El enlace caduca en 1 hora y solo se puede usar una vez. Si no lo pediste, ignor
 
 --
 {{ footer_note }}
+{{ legal_footer }}

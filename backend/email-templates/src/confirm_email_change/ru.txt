@@ -11,3 +11,4 @@ Subject: Подтвердите новый адрес эл. почты
 
 --
 {{ footer_note }}
+{{ legal_footer }}

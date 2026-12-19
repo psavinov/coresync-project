@@ -38,4 +38,4 @@ No usamos cookies de publicidad, de redes sociales ni de seguimiento entre sitio
 
 ## Más información
 
-Consulta la [política de privacidad](/privacy) para saber cómo tratamos los datos personales y cuáles son tus derechos, o escribe a info@coresync.me.
+Consulta la [política de privacidad](/privacy) para saber cómo tratamos los datos personales y cuáles son tus derechos, o escribe a {{legal.email}}.

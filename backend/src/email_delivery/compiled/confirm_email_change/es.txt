@@ -11,3 +11,4 @@ El enlace caduca en 24 horas. Si no lo pediste, ignora este correo: no cambiará
 
 --
 {{ footer_note }}
+{{ legal_footer }}

@@ -13,5 +13,6 @@ Si prefieres que la eliminemos, no tienes que hacer nada.
 
 --
 Recibes este correo porque tienes una cuenta de CoreSync.
+<legal footer>
 
---- html bytes: 11358 ---
+--- html bytes: 11811 ---

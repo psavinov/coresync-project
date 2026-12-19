@@ -11,3 +11,4 @@ Subject: Ваш аккаунт CoreSync будет удалён {{ date }}
 
 --
 {{ footer_note }}
+{{ legal_footer }}

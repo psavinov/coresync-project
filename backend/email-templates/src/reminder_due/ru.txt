@@ -9,3 +9,4 @@ Subject: У вас напоминание в CoreSync
 
 --
 {{ footer_note }}
+{{ legal_footer }}

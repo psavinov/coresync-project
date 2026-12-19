@@ -11,3 +11,4 @@ Revisar sesiones activas: {{ sessions_link }}
 
 --
 {{ footer_note }}
+{{ legal_footer }}

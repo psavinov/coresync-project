@@ -11,3 +11,4 @@ Subject: Ваша сводка CoreSync {{ period }}
 
 --
 {{ footer_note }}
+{{ legal_footer }}

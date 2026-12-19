@@ -9,3 +9,4 @@ Subject: Не удалось провести платёж CoreSync
 
 --
 {{ footer_note }}
+{{ legal_footer }}

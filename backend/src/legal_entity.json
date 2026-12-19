@@ -1,0 +1,12 @@
+{
+  "name": "ACME, Inc.",
+  "representative": "John Doe",
+  "taxId": "XX-0000000-X",
+  "address": {
+    "street": "1 Example Street",
+    "postalCode": "00000",
+    "city": "Example City",
+    "country": "Spain"
+  },
+  "email": "info@coresync.me"
+}

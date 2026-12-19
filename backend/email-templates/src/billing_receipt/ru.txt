@@ -10,3 +10,4 @@ Subject: Квитанция CoreSync
 
 --
 {{ footer_note }}
+{{ legal_footer }}

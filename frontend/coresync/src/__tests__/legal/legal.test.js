@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { renderMarkdown } from '../../../scripts/markdown.mjs';
 import { HELP_PAGES } from '../../help/pages';
 import { LEGAL_DOCS, LEGAL_LANGS, LEGAL_VERSIONS, legalPath, loadLegalPage } from '../../legal/pages';
+import { LEGAL_ENTITY, LEGAL_PLACEHOLDERS, fillLegalPlaceholders, formatAddress } from '../../legal/entity';
 import {
   COOKIE_CONSENT_KEY, getCookieConsent, hasCookieConsent, openCookieSettings, setCookieConsent,
 } from '../../privacy/cookieConsent';
@@ -17,6 +18,7 @@ import i18n from '../../i18n';
 
 const CONTENT = resolve(__dirname, '../../legal/content');
 const CONSENTS_PY = resolve(__dirname, '../../../../../backend/src/auth/consents.py');
+const BACKEND_ENTITY = resolve(__dirname, '../../../../../backend/src/legal_entity.json');
 
 describe('legal documents (SF-039)', () => {
   it('exist in every language with a title, and every internal link resolves', () => {
@@ -58,6 +60,39 @@ describe('legal documents (SF-039)', () => {
     expect((await loadLegalPage('privacy', 'de')).title).toBe('Privacy policy');
     expect(await loadLegalPage('nope', 'en')).toBeNull();
     expect(() => legalPath('nope')).toThrow();
+  });
+});
+
+describe('legal entity (GDPR Art. 13(1)(a), LSSI art. 10)', () => {
+  it('is the same in the web app and the backend, with every field filled in', () => {
+    expect(JSON.parse(readFileSync(BACKEND_ENTITY, 'utf8'))).toEqual(LEGAL_ENTITY);
+    Object.entries(LEGAL_PLACEHOLDERS).forEach(([key, value]) => expect([key, typeof value, value.trim() !== '']).toEqual([key, 'string', true]));
+    expect(formatAddress({ street: 'Calle 1', postalCode: '28001', city: 'Madrid', country: 'Spain' })).toBe('Calle 1, 28001 Madrid, Spain');
+  });
+
+  it('fills every placeholder, escaped, and refuses an unknown one', () => {
+    expect(fillLegalPlaceholders('<p>{{legal.name}}, {{ legal.taxId }}</p>', { name: 'A & <B>', taxId: 'X1' })).toBe('<p>A &amp; &lt;B&gt;, X1</p>');
+    expect(() => fillLegalPlaceholders('{{legal.nope}}')).toThrow(/legal\.nope/);
+  });
+
+  it('names the controller and the provider in the privacy policy and the terms, in every language', async () => {
+    for (const lang of LEGAL_LANGS) {
+      for (const doc of LEGAL_DOCS) {
+        const page = await loadLegalPage(doc, lang);
+        expect([lang, doc, /\{\{|\}\}/.test(page.html + page.title)]).toEqual([lang, doc, false]);
+        if (doc === 'cookies') continue;
+        ['name', 'address', 'taxId', 'email'].forEach((key) => expect([lang, doc, key, page.html.includes(LEGAL_PLACEHOLDERS[key].replace(/&/g, '&amp;'))])
+          .toEqual([lang, doc, key, true]));
+      }
+    }
+    expect((await loadLegalPage('privacy', 'en')).html).toContain(LEGAL_ENTITY.representative);
+  });
+
+  it('shows the entity and its address in the contact section and the footer', () => {
+    render(<MemoryRouter><Contact /><Footer /></MemoryRouter>);
+    expect(screen.getByText(LEGAL_ENTITY.address.street, { exact: false })).toHaveTextContent(LEGAL_ENTITY.name);
+    expect(screen.getByRole('link', { name: 'Open in Google Maps' }).getAttribute('href')).toContain(encodeURIComponent(formatAddress()));
+    expect(screen.getByText(new RegExp(`© \\d{4} ${LEGAL_ENTITY.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`))).toBeInTheDocument();
   });
 });
 

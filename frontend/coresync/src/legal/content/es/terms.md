@@ -1,6 +1,6 @@
 # Términos del servicio
 
-Estos términos son el acuerdo entre tú y CoreSync (Example Street, Example City, España; info@coresync.me) cuando usas el sitio web y las apps de CoreSync. Al crear una cuenta los aceptas. Cómo tratamos los datos personales se explica en la [política de privacidad](/privacy).
+Estos términos son el acuerdo entre tú y {{legal.name}} (NIF {{legal.taxId}}; {{legal.address}}; {{legal.email}}), que gestiona CoreSync, cuando usas el sitio web y las apps de CoreSync. Al crear una cuenta los aceptas. Cómo tratamos los datos personales se explica en la [política de privacidad](/privacy).
 
 ## El servicio
 
@@ -32,7 +32,7 @@ Lo que escribes sigue siendo tuyo. Solo nos das el permiso necesario para guarda
 
 ## Moderación
 
-Podemos retirar contenido, limitar funciones o suspender o cerrar cuentas que incumplan estos términos. Salvo que la ley o la seguridad lo impidan, te diremos qué hicimos y por qué, y podrás pedirnos que revisemos la decisión escribiendo a info@coresync.me.
+Podemos retirar contenido, limitar funciones o suspender o cerrar cuentas que incumplan estos términos. Salvo que la ley o la seguridad lo impidan, te diremos qué hicimos y por qué, y podrás pedirnos que revisemos la decisión escribiendo a {{legal.email}}.
 
 ## Sugerencias de IA
 

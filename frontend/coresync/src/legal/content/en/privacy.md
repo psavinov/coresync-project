@@ -4,7 +4,7 @@ This policy explains what personal data CoreSync processes, why, for how long, w
 
 ## Who we are
 
-CoreSync ("we") is the controller of your personal data. Address: Example Street, Example City, Spain. For anything about privacy, write to info@coresync.me.
+CoreSync is run by {{legal.name}} ("we"), the controller of your personal data. Address: {{legal.address}}. Tax id: {{legal.taxId}}. Representative: {{legal.representative}}. For anything about privacy, write to {{legal.email}}.
 
 ## What we collect
 
@@ -67,7 +67,7 @@ You can, at any time:
 - **correct it:** edit it in the app, or write to us;
 - **delete it:** Settings › Account › Delete account;
 - **withdraw a consent:** Settings › Social & privacy, or the unsubscribe link in any email (this doesn't affect processing before the withdrawal);
-- **object to processing based on our legitimate interest, or ask us to restrict processing:** write to info@coresync.me.
+- **object to processing based on our legitimate interest, or ask us to restrict processing:** write to {{legal.email}}.
 
 We answer within one month. If you think we haven't handled your data properly, you can complain to the Spanish data protection authority (Agencia Española de Protección de Datos, [www.aepd.es](https://www.aepd.es)) or the authority where you live.
 

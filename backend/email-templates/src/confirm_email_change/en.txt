@@ -11,3 +11,4 @@ This link expires in 24 hours. If you didn't ask for this, ignore this email: no
 
 --
 {{ footer_note }}
+{{ legal_footer }}

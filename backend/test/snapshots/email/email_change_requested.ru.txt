@@ -14,5 +14,6 @@ subject: Адрес почты в CoreSync меняют
 
 --
 Вы получили это письмо, потому что у вас есть аккаунт CoreSync.
+<legal footer>
 
---- html bytes: 11931 ---
+--- html bytes: 12384 ---

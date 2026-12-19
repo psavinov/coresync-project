@@ -11,3 +11,4 @@ If you'd rather we delete it, you don't need to do anything.
 
 --
 {{ footer_note }}
+{{ legal_footer }}

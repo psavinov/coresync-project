@@ -4,13 +4,16 @@ import Icon from './common/Icon';
 import Button from 'react-bootstrap/Button';
 import styles from '../landing/landing.module.css';
 import { getCookieConsent, setCookieConsent, useCookieConsent } from '../privacy/cookieConsent';
+import { LEGAL_ENTITY, formatAddress } from '../legal/entity';
 // Social profiles are linked only when configured (FE-16): no fake, unclickable "links".
-// Contact details are data, the same in every language.
-export const CONTACT = { street: 'Example Street', city: 'Example City, 00000', email: 'info@coresync.me', partnershipEmail: 'partnership@coresync.me' };
+// Contact details are data, the same in every language: the entity and its address come from legal/entity.json.
+export const CONTACT = { email: LEGAL_ENTITY.email, partnershipEmail: 'partnership@coresync.me' };
 // I-14.17: the latest one-pager, copied from docs/ by `npm run sync:one-pager` and served by the web image.
 export const ONE_PAGER_URL = '/docs/coresync-one-pager.pdf';
-const MAP_EMBED = 'https://www.google.com/maps/embed?pb=example';
-export const MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=Example%20Street%2C%20Example%20City';
+// The map and its link search for the configured address (the embed URL is the one Google's own ?output=embed redirects to).
+const MAP_QUERY = encodeURIComponent(formatAddress());
+const MAP_EMBED = `https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1s${MAP_QUERY}`;
+export const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`;
 
 /** The Google Maps frame only with the visitor's consent to external media (SF-038/SF-039); until then a placeholder
  * that loads it on request (which records that consent) and a plain link. */
@@ -87,11 +90,11 @@ function Contact () {
       </div>
 
       <div className="container mt-5">
-        {/* DS-17: address and email as two small cards; the social row styles links and placeholders alike */}
+        {/* DS-17: entity, address and email as two small cards; the social row styles links and placeholders alike */}
         <div className={styles.contactCards}>
           <div className={styles.contactCard}>
             <Icon name="location" className={styles.contactIcon} />
-            <p>{CONTACT.street}<br />{CONTACT.city}</p>
+            <p>{LEGAL_ENTITY.name}<br />{LEGAL_ENTITY.address.street}<br />{formatAddress({ ...LEGAL_ENTITY.address, street: '' })}</p>
           </div>
           <div className={styles.contactCard}>
             <Icon name="email" className={styles.contactIcon} />

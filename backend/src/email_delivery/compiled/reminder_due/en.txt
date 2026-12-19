@@ -9,3 +9,4 @@ You get these because reminder emails are on. Change notification settings: {{ s
 
 --
 {{ footer_note }}
+{{ legal_footer }}

@@ -9,3 +9,4 @@ This link expires in 24 hours. If you didn't sign up for CoreSync, you can ignor
 
 --
 {{ footer_note }}
+{{ legal_footer }}

@@ -5,6 +5,7 @@ Sources are MJML in `backend/email-templates/src/` and are compiled by Node into
 so the Python image needs no Node. Rendering uses Jinja2 with StrictUndefined:
 a missing parameter is an error, never a blank in a user's inbox.
 """
+import json
 import os
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
@@ -15,11 +16,25 @@ COMPILED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "compile
 DEFAULT_LANG = "en"
 LANGS = ("en", "ru", "es")
 
+# The legal entity behind CoreSync (name and postal address in every email footer); docs/legal-entity.md.
+LEGAL_ENTITY_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "legal_entity.json")
+with open(LEGAL_ENTITY_FILE, encoding="utf-8") as _fh:
+    LEGAL_ENTITY = json.load(_fh)
+
+
+def format_address(address):
+    """"1 Example Street, 00000 Example City, Spain", the same as the web app's formatAddress."""
+    city = " ".join(part for part in (address.get("postalCode"), address.get("city")) if part)
+    return ", ".join(part for part in (address.get("street"), city, address.get("country")) if part)
+
+
+LEGAL_FOOTER = f"{LEGAL_ENTITY['name']} · {format_address(LEGAL_ENTITY['address'])}"
+
 # Parameters every template can use; templates may override them.
 COMMON_PARAMS = {
-    "en": {"footer_note": "You received this email because you have a CoreSync account."},
-    "ru": {"footer_note": "Вы получили это письмо, потому что у вас есть аккаунт CoreSync."},
-    "es": {"footer_note": "Recibes este correo porque tienes una cuenta de CoreSync."},
+    "en": {"footer_note": "You received this email because you have a CoreSync account.", "legal_footer": LEGAL_FOOTER},
+    "ru": {"footer_note": "Вы получили это письмо, потому что у вас есть аккаунт CoreSync.", "legal_footer": LEGAL_FOOTER},
+    "es": {"footer_note": "Recibes este correo porque tienes una cuenta de CoreSync.", "legal_footer": LEGAL_FOOTER},
 }
 
 _html_env = Environment(loader=FileSystemLoader(COMPILED_DIR), undefined=StrictUndefined,

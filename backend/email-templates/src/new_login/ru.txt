@@ -11,3 +11,4 @@ Subject: Новый вход в ваш аккаунт CoreSync
 
 --
 {{ footer_note }}
+{{ legal_footer }}

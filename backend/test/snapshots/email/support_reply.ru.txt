@@ -16,5 +16,6 @@ It's fixed in today's release.
 
 --
 Вы получили это письмо, потому что у вас есть аккаунт CoreSync.
+<legal footer>
 
---- html bytes: 11743 ---
+--- html bytes: 12196 ---

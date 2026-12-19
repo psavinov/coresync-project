@@ -153,7 +153,7 @@
     "label": "Footer",
     "accessibility": "Accessibility",
     "security": "Security",
-    "copyright": "© {{year}} CoreSync",
+    "copyright": "© {{year}} {{owner}}",
     "version": "· version {{version}}",
     "privacy": "Privacy policy",
     "terms": "Terms of service",

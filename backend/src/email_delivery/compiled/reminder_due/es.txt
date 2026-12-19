@@ -9,3 +9,4 @@ Recibes estos correos porque tienes activados los recordatorios por correo. Camb
 
 --
 {{ footer_note }}
+{{ legal_footer }}

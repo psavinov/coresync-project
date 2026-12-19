@@ -13,3 +13,4 @@ Help center: {{ link }}
 
 --
 {{ footer_note }}
+{{ legal_footer }}

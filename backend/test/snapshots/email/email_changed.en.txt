@@ -9,5 +9,6 @@ If you didn't do this, write to security@coresync.me from this address right awa
 
 --
 You received this email because you have a CoreSync account.
+<legal footer>
 
---- html bytes: 9831 ---
+--- html bytes: 10284 ---

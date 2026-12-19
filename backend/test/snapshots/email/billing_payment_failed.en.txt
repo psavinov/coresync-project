@@ -11,5 +11,6 @@ Update payment method: http://localhost:3000/settings/subscription
 
 --
 You received this email because you have a CoreSync account.
+<legal footer>
 
---- html bytes: 10910 ---
+--- html bytes: 11363 ---

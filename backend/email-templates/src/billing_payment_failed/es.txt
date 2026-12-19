@@ -9,3 +9,4 @@ Actualizar método de pago: {{ link }}
 
 --
 {{ footer_note }}
+{{ legal_footer }}

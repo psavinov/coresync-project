@@ -11,5 +11,6 @@ This link expires in 24 hours. If you didn't sign up for CoreSync, you can ignor
 
 --
 You received this email because you have a CoreSync account.
+<legal footer>
 
---- html bytes: 10877 ---
+--- html bytes: 11330 ---

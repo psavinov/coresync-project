@@ -7,11 +7,13 @@ import os
 
 import pytest
 from jinja2 import UndefinedError
+from markupsafe import escape
 
 from app_factory import create_app
 from controller.dev_email_controller import SAMPLE_PARAMS
 from email_delivery import MemoryBackend
-from email_delivery.templates import available_templates, render, render_parts, resolve_lang
+from email_delivery.templates import (LEGAL_ENTITY, LEGAL_FOOTER, available_templates, format_address, render,
+                                     render_parts, resolve_lang)
 
 SNAPSHOTS = os.path.join(os.path.dirname(__file__), "snapshots", "email")
 CASES = [(t, lang) for t in available_templates() for lang in ("en", "ru", "es")]
@@ -19,6 +21,9 @@ CASES = [(t, lang) for t in available_templates() for lang in ("en", "ru", "es")
 
 def snapshot_text(template, lang):
     subject, text, html, used = render_parts(template, lang, SAMPLE_PARAMS[template])
+    # The entity comes from legal_entity.json: keep snapshots the same whatever it says.
+    text = text.replace(LEGAL_FOOTER, "<legal footer>")
+    html = html and html.replace(str(escape(LEGAL_FOOTER)), "<legal footer>")
     return f"lang: {used}\nsubject: {subject}\n\n{text}\n--- html bytes: {len(html or '')} ---\n"
 
 
@@ -33,6 +38,19 @@ def test_snapshot(template, lang):
             fh.write(actual)
     with open(path, encoding="utf-8") as fh:
         assert actual == fh.read()
+
+
+@pytest.mark.parametrize("template, lang", CASES)
+def test_every_email_names_the_entity_and_its_address(template, lang):
+    """The sender's identity and postal address in every footer (LSSI art. 10, CAN-SPAM), from legal_entity.json."""
+    _, text, html, _ = render_parts(template, lang, SAMPLE_PARAMS[template])
+    assert LEGAL_FOOTER in text and str(escape(LEGAL_FOOTER)) in html
+    assert LEGAL_FOOTER.startswith(LEGAL_ENTITY["name"]) and format_address(LEGAL_ENTITY["address"]) in LEGAL_FOOTER
+
+
+def test_address_format_matches_the_web_app():
+    address = {"street": "Calle 1", "postalCode": "28001", "city": "Madrid", "country": "Spain"}
+    assert format_address(address) == "Calle 1, 28001 Madrid, Spain"
 
 
 def test_html_is_escaped_and_complete():

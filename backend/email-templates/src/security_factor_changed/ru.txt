@@ -11,3 +11,4 @@ Subject: В вашем аккаунте CoreSync изменён способ в�
 
 --
 {{ footer_note }}
+{{ legal_footer }}

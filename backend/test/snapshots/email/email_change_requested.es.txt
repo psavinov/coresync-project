@@ -14,5 +14,6 @@ Restablecer contraseña: http://localhost:3000/forgot-password
 
 --
 Recibes este correo porque tienes una cuenta de CoreSync.
+<legal footer>
 
---- html bytes: 11942 ---
+--- html bytes: 12395 ---

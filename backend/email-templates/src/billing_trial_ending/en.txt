@@ -9,3 +9,4 @@ Manage subscription: {{ link }}
 
 --
 {{ footer_note }}
+{{ legal_footer }}

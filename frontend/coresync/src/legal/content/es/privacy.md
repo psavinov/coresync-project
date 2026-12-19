@@ -4,7 +4,7 @@ Esta política explica qué datos personales trata CoreSync, para qué, durante 
 
 ## Quiénes somos
 
-CoreSync («nosotros») es el responsable del tratamiento de tus datos personales. Dirección: Example Street, Example City, España. Para cualquier cuestión de privacidad, escríbenos a info@coresync.me.
+CoreSync lo gestiona {{legal.name}} («nosotros»), responsable del tratamiento de tus datos personales. Dirección: {{legal.address}}. NIF: {{legal.taxId}}. Representante: {{legal.representative}}. Para cualquier cuestión de privacidad, escríbenos a {{legal.email}}.
 
 ## Qué datos recogemos
 
@@ -67,7 +67,7 @@ En cualquier momento puedes:
 - **rectificarlos:** edítalos en la app o escríbenos;
 - **suprimirlos:** «Ajustes › Cuenta › Eliminar cuenta»;
 - **retirar un consentimiento:** «Ajustes › Comunidad y privacidad», o el enlace para darte de baja en cualquier email (esto no afecta al tratamiento anterior a la retirada);
-- **oponerte al tratamiento basado en nuestro interés legítimo o pedirnos que lo limitemos:** escribe a info@coresync.me.
+- **oponerte al tratamiento basado en nuestro interés legítimo o pedirnos que lo limitemos:** escribe a {{legal.email}}.
 
 Respondemos en el plazo de un mes. Si crees que no hemos tratado bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos ([www.aepd.es](https://www.aepd.es)) o ante la autoridad del país donde vives.
 

@@ -11,5 +11,6 @@ You get these because reminder emails are on. Change notification settings: http
 
 --
 You received this email because you have a CoreSync account.
+<legal footer>
 
---- html bytes: 10851 ---
+--- html bytes: 11304 ---

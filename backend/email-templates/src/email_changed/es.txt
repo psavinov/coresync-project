@@ -7,3 +7,4 @@ Si no fuiste tú, escribe enseguida a {{ support_email }} desde esta dirección 
 
 --
 {{ footer_note }}
+{{ legal_footer }}

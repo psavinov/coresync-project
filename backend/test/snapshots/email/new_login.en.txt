@@ -13,5 +13,6 @@ Review active sessions: http://localhost:3000/settings/security
 
 --
 You received this email because you have a CoreSync account.
+<legal footer>
 
---- html bytes: 11326 ---
+--- html bytes: 11779 ---

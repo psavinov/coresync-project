@@ -14,5 +14,6 @@ Reset password: http://localhost:3000/forgot-password
 
 --
 You received this email because you have a CoreSync account.
+<legal footer>
 
---- html bytes: 11932 ---
+--- html bytes: 12385 ---

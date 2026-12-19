@@ -7,7 +7,12 @@
  * `auth/consents.py`): publishing a new version of either means bumping both, which asks every user to accept it again
  * (ReConsent, I-13.10). The cookie notice's version is the one stored with the browser's cookie choice
  * (`privacy/cookieConsent.js`): bumping it asks every visitor again.
+ *
+ * The entity's name, address, tax id and email are `{{legal.<key>}}` placeholders in the Markdown, filled in from
+ * `entity.json` when the page loads (docs/legal-entity.md).
  */
+import { fillLegalPlaceholders } from './entity';
+
 export const LEGAL_LANGS = ['en', 'ru', 'es'];
 export const LEGAL_DOCS = ['privacy', 'terms', 'cookies'];
 export const LEGAL_VERSIONS = { privacy: '2026-12-15', terms: '2026-12', cookies: '2026-12' };
@@ -26,5 +31,7 @@ export async function loadLegalPage(doc, lang) {
   const base = (lang || 'en').split('-')[0];
   const load = loaders[`./content/${LEGAL_LANGS.includes(base) ? base : 'en'}/${doc}.md`]
     || loaders[`./content/en/${doc}.md`];
-  return load ? load() : null;
+  if (!load) return null;
+  const page = await load();
+  return { ...page, title: fillLegalPlaceholders(page.title), html: fillLegalPlaceholders(page.html) };
 }

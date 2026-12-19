@@ -9,3 +9,4 @@ Subject: Подтвердите адрес эл. почты для CoreSync
 
 --
 {{ footer_note }}
+{{ legal_footer }}

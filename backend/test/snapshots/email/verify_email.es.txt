@@ -11,5 +11,6 @@ El enlace caduca en 24 horas. Si no te registraste en CoreSync, puedes ignorar e
 
 --
 Recibes este correo porque tienes una cuenta de CoreSync.
+<legal footer>
 
---- html bytes: 10918 ---
+--- html bytes: 11371 ---

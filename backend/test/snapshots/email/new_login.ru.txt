@@ -13,5 +13,6 @@ subject: Новый вход в ваш аккаунт CoreSync
 
 --
 Вы получили это письмо, потому что у вас есть аккаунт CoreSync.
+<legal footer>
 
---- html bytes: 11345 ---
+--- html bytes: 11798 ---

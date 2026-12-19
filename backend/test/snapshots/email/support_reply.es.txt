@@ -16,5 +16,6 @@ Centro de ayuda: http://localhost:3000/help
 
 --
 Recibes este correo porque tienes una cuenta de CoreSync.
+<legal footer>
 
---- html bytes: 11724 ---
+--- html bytes: 12177 ---

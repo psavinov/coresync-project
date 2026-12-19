@@ -7,3 +7,4 @@ Subject: Адрес почты в CoreSync изменён
 
 --
 {{ footer_note }}
+{{ legal_footer }}

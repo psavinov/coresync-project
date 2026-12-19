@@ -11,3 +11,4 @@ Recibes este resumen porque tienes activados los correos de resumen. Cambiar la 
 
 --
 {{ footer_note }}
+{{ legal_footer }}

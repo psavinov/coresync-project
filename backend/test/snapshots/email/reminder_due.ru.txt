@@ -11,5 +11,6 @@ subject: У вас напоминание в CoreSync
 
 --
 Вы получили это письмо, потому что у вас есть аккаунт CoreSync.
+<legal footer>
 
---- html bytes: 10897 ---
+--- html bytes: 11350 ---

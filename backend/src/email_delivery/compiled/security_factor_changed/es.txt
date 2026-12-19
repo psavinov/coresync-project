@@ -11,3 +11,4 @@ Revisar la seguridad: {{ link }}
 
 --
 {{ footer_note }}
+{{ legal_footer }}

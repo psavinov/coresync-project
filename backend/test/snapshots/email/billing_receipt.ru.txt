@@ -12,5 +12,6 @@ subject: Квитанция CoreSync
 
 --
 Вы получили это письмо, потому что у вас есть аккаунт CoreSync.
+<legal footer>
 
---- html bytes: 11299 ---
+--- html bytes: 11752 ---

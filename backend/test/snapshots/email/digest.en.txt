@@ -14,5 +14,6 @@ You get this summary because digest emails are on. Change notification settings:
 
 --
 You received this email because you have a CoreSync account.
+<legal footer>
 
---- html bytes: 11329 ---
+--- html bytes: 11782 ---

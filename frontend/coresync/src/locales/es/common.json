@@ -159,7 +159,7 @@
     "label": "Pie de página",
     "accessibility": "Accesibilidad",
     "security": "Seguridad",
-    "copyright": "© {{year}} CoreSync",
+    "copyright": "© {{year}} {{owner}}",
     "version": "· versión {{version}}",
     "privacy": "Política de privacidad",
     "terms": "Términos del servicio",

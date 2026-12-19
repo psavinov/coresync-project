@@ -13,5 +13,6 @@ subject: В вашем аккаунте CoreSync изменён способ в�
 
 --
 Вы получили это письмо, потому что у вас есть аккаунт CoreSync.
+<legal footer>
 
---- html bytes: 11465 ---
+--- html bytes: 11918 ---

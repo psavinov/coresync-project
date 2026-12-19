@@ -13,3 +13,4 @@ Subject: Re: {{ ticket_subject }} [#{{ ticket_ref }}]
 
 --
 {{ footer_note }}
+{{ legal_footer }}

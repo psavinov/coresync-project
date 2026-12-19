@@ -11,3 +11,4 @@ Review security settings: {{ link }}
 
 --
 {{ footer_note }}
+{{ legal_footer }}
