@@ -54,6 +54,7 @@ ENV_VARS = {
     "RATELIMIT_ENABLED": "RATELIMIT_ENABLED",
     "default_timezone": "DEFAULT_TIMEZONE",
     "session_max_age_hours": "SESSION_MAX_AGE_HOURS",
+    "session_short_max_age_hours": "SESSION_SHORT_MAX_AGE_HOURS",   # I-05.22: "remember me" unticked
     "mongo_timeout_ms": "MONGO_TIMEOUT_MS",
     "mongo_socket_timeout_ms": "MONGO_SOCKET_TIMEOUT_MS",   # BR-02: per operation; default 60000
     "cookie_secure": "COOKIE_SECURE",

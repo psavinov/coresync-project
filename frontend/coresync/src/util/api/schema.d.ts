@@ -120,7 +120,7 @@ export interface paths {
         put?: never;
         /**
          * Login
-         * @description Email and password as HTTP Basic credentials. Answers the session (access token + refresh cookie), or `{mfa_required, mfa_token}` when two-step verification is on.
+         * @description Email and password as HTTP Basic credentials, optionally with a JSON body `{remember}`: `false` makes a browser-session login (cookie without Max-Age, 12 h cap). Answers the session (access token + refresh cookie), or `{mfa_required, mfa_token}` when two-step verification is on.
          */
         post: operations["auth_login_post"];
         delete?: never;
@@ -10773,6 +10773,18 @@ export interface operations {
                     };
                 };
             };
+            /** @description Not Found: `NOT_FOUND` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "NOT_FOUND";
+                    };
+                };
+            };
             /** @description Internal Server Error: `SERVER_ERROR` */
             500: {
                 headers: {
@@ -14050,6 +14062,18 @@ export interface operations {
                     "application/json": components["schemas"]["Error"] & {
                         /** @enum {unknown} */
                         code?: "FEATURE_NOT_AVAILABLE" | "FORBIDDEN";
+                    };
+                };
+            };
+            /** @description Not Found: `NOT_FOUND` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "NOT_FOUND";
                     };
                 };
             };

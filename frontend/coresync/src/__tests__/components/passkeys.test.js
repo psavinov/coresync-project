@@ -84,6 +84,17 @@ describe('sign in with a passkey (I-13.20)', () => {
     userEvent.click(screen.getByRole('button', { name: 'Use a passkey' }));
     expect(screen.getByText(/couldn't log you in with a passkey/)).toBeInTheDocument();
   });
+
+  test('[I-05.22] sends the "Remember me" choice', () => {
+    enableWebAuthn();
+    auth.loginWithPasskey.mockImplementation((ok, err) => err({ name: 'NotAllowedError' }));   // form stays up
+    render(<Login setOpenLogin={vi.fn()} />);
+    userEvent.click(screen.getByRole('button', { name: 'Use a passkey' }));
+    expect(auth.loginWithPasskey).toHaveBeenLastCalledWith(expect.any(Function), expect.any(Function), { remember: false });
+    userEvent.click(screen.getByRole('checkbox', { name: 'Remember me' }));
+    userEvent.click(screen.getByRole('button', { name: 'Use a passkey' }));
+    expect(auth.loginWithPasskey).toHaveBeenLastCalledWith(expect.any(Function), expect.any(Function), { remember: true });
+  });
 });
 
 describe('passkeys in settings (I-13.20)', () => {

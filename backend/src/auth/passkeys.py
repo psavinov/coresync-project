@@ -289,4 +289,5 @@ def login():
     from analytics import track
     from auth.auth_controller import session_response
     track("user_logged_in", {"method": "passkey"}, user_id=user["_id"], locale=user.get("language"))
-    return session_response(user, mfa=True)
+    from auth.sessions import remember_requested
+    return session_response(user, mfa=True, remember=remember_requested(body.get("remember")))   # I-05.22

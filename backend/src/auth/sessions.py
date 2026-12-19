@@ -10,6 +10,10 @@ cookie of the same name. Not `__Host-`, which would need `Path=/` (the cookie is
 HTTP (`cookie_secure` off) keeps the unprefixed `cs_refresh`, since browsers refuse a `__Secure-` cookie without
 `Secure`. Cookies set before B-024 are still read until LEGACY_COOKIE_UNTIL (one 168 h session past the release) and
 are replaced by the prefixed one on their next refresh.
+
+"Remember me" (I-05.22): a session started with `remember=False` is not `persistent`: its cookie has no Max-Age (the
+browser drops it when it closes) and the server ends it `session_short_max_age_hours` after login anyway, since
+browsers that restore the last session keep session cookies. Sessions without the field are persistent.
 """
 import datetime
 import hashlib
@@ -50,12 +54,12 @@ def body_transport():
     return getattr(g, "token_client", None) in MOBILE_CLIENTS
 
 
-def _deliver(value, expires_at):
+def _deliver(value, expires_at, persistent=True):
     """Hand the new refresh value to the client: the cookie for browsers, `g.issued_refresh` for native apps."""
     if body_transport():
         g.issued_refresh = {"refresh_token": value, "refresh_expires_at": expires_at}
     else:
-        _schedule_cookie(value, expires_at)
+        _schedule_cookie(value, expires_at, persistent)
 
 
 def _hash(secret):
@@ -66,12 +70,31 @@ def cookie_name():
     return COOKIE_NAME if current_app.config.get("cookie_secure", True) else PLAIN_COOKIE_NAME
 
 
-def _max_age():
+def _max_age(persistent=True):
+    if not persistent:
+        return datetime.timedelta(hours=float(current_app.config.get("session_short_max_age_hours", 12)))
     return datetime.timedelta(hours=float(current_app.config.get("session_max_age_hours", 168)))
 
 
-def _schedule_cookie(value, expires_at):
-    """Set (or clear, with value=None) the refresh cookie on the outgoing response."""
+def is_persistent(session):
+    return session.get("persistent", True) is not False
+
+
+def remember_requested(value):
+    """The login's "remember me" choice (I-05.22): only an explicit `false` makes a browser-session login, so clients
+    that don't send it (native apps, older SPAs) keep the long session."""
+    return value is not False
+
+
+def remember_from_body():
+    """`remember` from an optional JSON body (password login sends Basic credentials and may send no body at all)."""
+    body = request.get_json(silent=True)
+    return remember_requested(body.get("remember") if isinstance(body, dict) else None)
+
+
+def _schedule_cookie(value, expires_at, persistent=True):
+    """Set (or clear, with value=None) the refresh cookie on the outgoing response. Not persistent: no Max-Age, so the
+    browser keeps it only until it closes (I-05.22)."""
     config = current_app.config
 
     @after_this_request
@@ -83,9 +106,11 @@ def _schedule_cookie(value, expires_at):
                           samesite=config.get("cookie_samesite", "Lax"))
             if value is None:
                 response.delete_cookie(name, **common)
-            else:
+            elif persistent:
                 max_age = max(int((expires_at - utcnow()).total_seconds()), 0)
                 response.set_cookie(name, value, max_age=max_age, **common)
+            else:
+                response.set_cookie(name, value, **common)
             if name != PLAIN_COOKIE_NAME and PLAIN_COOKIE_NAME in request.cookies:
                 response.delete_cookie(PLAIN_COOKIE_NAME, **common)    # pre-B-024 cookie, now replaced
         return response
@@ -96,9 +121,11 @@ def clear_cookie():
         _schedule_cookie(None, None)
 
 
-def create_session(user_doc):
-    """Start a session for the user; sets the cookie and returns the session document."""
+def create_session(user_doc, remember=True):
+    """Start a session for the user; sets the cookie and returns the session document. `remember=False` (browsers
+    only: native apps keep their token) makes a browser-session login with the short lifetime (I-05.22)."""
     now = utcnow()
+    persistent = bool(remember) or body_transport()
     secret = secrets.token_urlsafe(32)
     session = {
         "_id": new_id(),
@@ -108,15 +135,17 @@ def create_session(user_doc):
         "rotated_at": None,
         "created_at": now,
         "last_used_at": now,
-        "expires_at": now + _max_age(),
+        "expires_at": now + _max_age(persistent),
         "user_agent": (request.headers.get("User-Agent") or "")[:200],
     }
+    if not persistent:
+        session["persistent"] = False
     if body_transport():
         session["client"] = g.token_client                          # I-15.09: refreshed via /auth/token only
     get_db().sessions.insert_one(session)
     from util.retention import touch            # I-13.12: activity for the retention schedule
     touch(get_db(), user_doc["_id"], now)
-    _deliver(f"{session['_id']}.{secret}", session["expires_at"])
+    _deliver(f"{session['_id']}.{secret}", session["expires_at"], persistent)
     return session
 
 
@@ -167,7 +196,7 @@ def rotate_session(refresh_token=None):
         }})
         # Lost a race with a concurrent refresh: that response sets the new cookie.
         if result.modified_count:
-            _deliver(f"{session_id}.{new_secret}", session["expires_at"])
+            _deliver(f"{session_id}.{new_secret}", session["expires_at"], is_persistent(session))
         elif mobile:
             raise AuthError("Refresh already in progress, please retry.")
     elif (session.get("previous_hash") and hmac.compare_digest(presented, session["previous_hash"])

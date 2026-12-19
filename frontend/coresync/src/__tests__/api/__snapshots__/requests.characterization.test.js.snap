@@ -1381,6 +1381,7 @@ exports[`API layer requests (characterization) > passkey.api.js › passkeyLogin
   "params": [
     "successCallback",
     "errorCallback",
+    "options",
   ],
 }
 `;
@@ -2911,6 +2912,7 @@ exports[`API layer requests (characterization) > user.api.js › loginAPICall 1`
     "password",
     "successCallback",
     "errorCallback",
+    "options",
   ],
 }
 `;
@@ -2936,6 +2938,7 @@ exports[`API layer requests (characterization) > user.api.js › loginWithGoogle
     "credentialResponse",
     "successCallback",
     "errorCallback",
+    "options",
   ],
 }
 `;

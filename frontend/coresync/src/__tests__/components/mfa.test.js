@@ -40,6 +40,38 @@ describe('login second step (I-13.04)', () => {
     expect(auth.completeMfaLogin.mock.calls[1][1]).toEqual({ recovery_code: 'ABCD-EFGH-JKLM' });
     expect(setOpenLogin).toHaveBeenCalledWith(false);
   });
+
+  test('an empty code sends nothing; an expired step goes back to the login form with the fallback message', () => {
+    const auth = { login: vi.fn(), loginWithGoogle: vi.fn(), completeMfaLogin: vi.fn(), profile: null };
+    useAuth.mockReturnValue(auth);
+    auth.login.mockImplementation((e, p, ok) => ok({ mfa_required: true, mfa_token: 'challenge' }));
+    render(<Login setOpenLogin={vi.fn()} />);
+    userEvent.type(screen.getByPlaceholderText('Email'), 'ada@example.com');
+    userEvent.type(screen.getByPlaceholderText('Password'), 'pw');
+    userEvent.click(screen.getByRole('button', { name: 'Log in' }));
+    userEvent.type(screen.getByLabelText('6-digit code'), '   {enter}');
+    expect(auth.completeMfaLogin).not.toHaveBeenCalled();
+
+    auth.completeMfaLogin.mockImplementationOnce((token, proof, ok, fail) => fail({ code: 'MFA_EXPIRED' }));
+    userEvent.type(screen.getByLabelText('6-digit code'), '123456{enter}');
+    expect(screen.queryByLabelText('6-digit code')).toBeNull();
+    expect(screen.getByPlaceholderText('Email')).toBeInTheDocument();
+    expect(screen.getByText("We couldn't log you in. Please try again later.")).toBeInTheDocument();
+  });
+
+  test('[I-05.22] the second step needs no "Remember me": the first step\'s choice is in the server\'s token', () => {
+    const auth = { login: vi.fn(), loginWithGoogle: vi.fn(), completeMfaLogin: vi.fn(), profile: null };
+    useAuth.mockReturnValue(auth);
+    auth.login.mockImplementation((e, p, ok) => ok({ mfa_required: true, mfa_token: 'challenge' }));
+    render(<Login setOpenLogin={vi.fn()} />);
+    userEvent.click(screen.getByRole('checkbox', { name: 'Remember me' }));
+    userEvent.type(screen.getByPlaceholderText('Email'), 'ada@example.com');
+    userEvent.type(screen.getByPlaceholderText('Password'), 'pw{enter}');
+    expect(auth.login.mock.calls[0][4]).toEqual({ remember: true });
+    expect(screen.queryByRole('checkbox', { name: 'Remember me' })).toBeNull();
+    userEvent.type(screen.getByLabelText('6-digit code'), '123456{enter}');
+    expect(auth.completeMfaLogin.mock.calls[0]).toHaveLength(4);
+  });
 });
 
 describe('Settings › Two-step verification (I-13.04)', () => {

@@ -6,6 +6,7 @@
   "cors_origins": "http://localhost:3000",
   "default_timezone": "UTC",
   "session_max_age_hours": 168,
+  "session_short_max_age_hours": 12,
   "access_token_minutes": 15,
   "cookie_samesite": "Lax"
 }

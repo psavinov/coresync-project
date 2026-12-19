@@ -7,6 +7,7 @@ import { PROFILE } from '../../test-utils';
 import * as googleOAuth from '@react-oauth/google'; // mocked in setupTests.js
 import { MIN_FILL_MS, botCheckReadyAt } from '../../components/common/BotCheck';
 import { inviteFromLink, useInviteRequired } from '../../util/betaInvite';
+import { axeViolations } from '../../test-utils/axe';
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../../util/betaInvite', () => ({ useInviteRequired: vi.fn(() => false), inviteFromLink: vi.fn(() => '') }));
@@ -34,8 +35,35 @@ describe('Login', () => {
     const setOpenLogin = renderLogin();
     fill();
     userEvent.click(screen.getByRole('button', { name: 'Log in' }));
-    expect(auth.login).toHaveBeenCalledWith('ada@example.com', 'pw', expect.any(Function), expect.any(Function));
+    expect(auth.login).toHaveBeenCalledWith('ada@example.com', 'pw', expect.any(Function), expect.any(Function),
+      { remember: false });
     expect(setOpenLogin).toHaveBeenCalledWith(false);
+  });
+
+  test('[I-05.22] "Remember me" is off by default, explained, and sent with the login when ticked', () => {
+    renderLogin();
+    const box = screen.getByRole('checkbox', { name: 'Remember me' });
+    expect(box).not.toBeChecked();
+    expect(box).toHaveAccessibleDescription(/Leave it off on a shared computer/);
+    userEvent.click(box);
+    expect(box).toBeChecked();
+    fill();
+    userEvent.click(screen.getByRole('button', { name: 'Log in' }));
+    expect(auth.login).toHaveBeenCalledWith('ada@example.com', 'pw', expect.any(Function), expect.any(Function),
+      { remember: true });
+  });
+
+  test('[I-05.22] the login form with "Remember me" has no axe violations', async () => {
+    renderLogin();
+    expect(await axeViolations(document.body)).toEqual([]);
+  });
+
+  test('[I-05.22] the choice also goes with a Google login', () => {
+    renderLogin();
+    userEvent.click(screen.getByRole('checkbox', { name: 'Remember me' }));
+    userEvent.click(screen.getByText('Google success'));
+    expect(auth.loginWithGoogle).toHaveBeenCalledWith({ credential: 'google-credential' }, expect.any(Function),
+      expect.any(Function), { remember: true });
   });
 
   test('Enter submits the form (once)', () => {
@@ -102,7 +130,8 @@ describe('Login', () => {
     auth.loginWithGoogle.mockImplementation((cred, ok) => ok(PROFILE));
     const setOpenLogin = renderLogin();
     userEvent.click(screen.getByText('Google success'));
-    expect(auth.loginWithGoogle).toHaveBeenCalledWith({ credential: 'google-credential' }, expect.any(Function), expect.any(Function));
+    expect(auth.loginWithGoogle).toHaveBeenCalledWith({ credential: 'google-credential' }, expect.any(Function),
+      expect.any(Function), { remember: false });
     expect(setOpenLogin).toHaveBeenCalledWith(false);
   });
 
@@ -111,6 +140,24 @@ describe('Login', () => {
     renderLogin();
     userEvent.click(screen.getByText('Google success'));
     expect(screen.getByText('User not found. Please sign up first.')).toBeInTheDocument();
+  });
+
+  test('"Forgot your password?" swaps in the reset form (no login footer) and comes back keeping "Remember me"', () => {
+    renderLogin();
+    userEvent.click(screen.getByRole('checkbox', { name: 'Remember me' }));
+    userEvent.click(screen.getByText('Forgot your password?'));
+    expect(screen.getByText("Enter your email and we'll send you a link to choose a new password.")).toBeInTheDocument();
+    expect(screen.queryByRole('checkbox', { name: 'Remember me' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Log in' })).toBeNull();
+    userEvent.click(screen.getByRole('button', { name: 'Back to log in' }));
+    expect(screen.getByRole('checkbox', { name: 'Remember me' })).toBeChecked();
+  });
+
+  test('a Google login error without a message shows the fallback', () => {
+    auth.loginWithGoogle.mockImplementation((cred, ok, err) => err({}));
+    renderLogin();
+    userEvent.click(screen.getByText('Google success'));
+    expect(screen.getByText("We couldn't log you in with Google. Please try again later.")).toBeInTheDocument();
   });
 
   test('Google widget failure is shown', () => {

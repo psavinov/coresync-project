@@ -27,12 +27,14 @@ export function deletePasskeyAPICall(userId, token, passkeyId) {
   return apiCall('delete', PASSKEY, { path: { user_id: userId, passkey_id: passkeyId }, token });
 }
 
-/** Sign-in ceremony with a discoverable passkey; answers the usual session response. */
-export function passkeyLoginAPICall(successCallback, errorCallback) {
+/** Sign-in ceremony with a discoverable passkey; answers the usual session response. `remember` as for loginAPICall. */
+export function passkeyLoginAPICall(successCallback, errorCallback, options = {}) {
+  const { remember } = options;
   const run = async () => {
     const { state, options } = /** @type {any} */ (await apiCall('post', '/api/v1/auth/passkey/options'));
     const credential = await getCredential(options);
-    return apiCall('post', '/api/v1/auth/passkey', { body: { state, credential } });
+    const body = typeof remember === 'boolean' ? { state, credential, remember } : { state, credential };
+    return apiCall('post', '/api/v1/auth/passkey', { body });
   };
   return withCallbacks(run(), successCallback, errorCallback);
 }

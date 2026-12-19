@@ -105,6 +105,16 @@ describe('login flows', () => {
     expect(ok).toHaveBeenCalledWith(profile);
   });
 
+  test('[I-05.22] the "Remember me" choice reaches the API call', () => {
+    const profile = profileWith(jwt());
+    userApi.loginAPICall.mockImplementation((e, p, ok) => ok(profile));
+    const { result } = setup();
+    act(() => result.current.login('ada@example.com', 'pw', vi.fn(), vi.fn(), { remember: false }));
+    expect(userApi.loginAPICall).toHaveBeenCalledWith('ada@example.com', 'pw', expect.any(Function), expect.any(Function),
+      { remember: false });
+    expect(result.current.profile).toEqual(profile);
+  });
+
   test.each([
     ['login', 'loginAPICall', (auth, err) => auth.login('a', 'b', vi.fn(), err)],
     ['loginWithGoogle', 'loginWithGoogleAPICall', (auth, err) => auth.loginWithGoogle({}, vi.fn(), err)],

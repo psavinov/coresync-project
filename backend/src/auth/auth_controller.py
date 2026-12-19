@@ -9,8 +9,8 @@ from flask import Blueprint, current_app, request
 from google.oauth2 import id_token  # noqa: F401  (tests patch id_token.verify_oauth2_token through this module)
 
 from auth import mfa
-from auth.sessions import (create_session, has_refresh_cookie, require_same_origin_client, revoke_all_sessions,
-                           revoke_current_session, rotate_session)
+from auth.sessions import (create_session, has_refresh_cookie, remember_from_body, remember_requested,
+                           require_same_origin_client, revoke_all_sessions, revoke_current_session, rotate_session)
 from auth.tokens import AuthError, authenticate, issue_token
 from db.connection import get_db
 from storage.avatars import profile_avatar_url
@@ -38,15 +38,16 @@ GOOGLE_ACCOUNT_MISMATCH = ("This Google account isn't the one linked to your Cor
 LOGIN_ACCOUNT_THROTTLE = FailureThrottle("login_account", limit=20, per_seconds=15 * 60)
 
 
-def session_response(user_doc, session=None, mfa=False):
+def session_response(user_doc, session=None, mfa=False, remember=True):
     """Profile + short-lived access token. Starts a cookie session unless one is given.
 
     A new session means a login: remember the device and alert on unknown ones (I-11.05). `mfa=True` (the login's
-    second step passed) marks the new session `mfa_at`, which every token of that session then carries (I-13.05)."""
+    second step passed) marks the new session `mfa_at`, which every token of that session then carries (I-13.05).
+    `remember=False` ("remember me" unticked, I-05.22) makes it a browser-session login."""
     if session is None:
         from auth.security_alerts import on_login
         on_login(user_doc)
-        session = create_session(user_doc)
+        session = create_session(user_doc, remember=remember)
         if mfa:
             session["mfa_at"] = session["created_at"]
             get_db().sessions.update_one({"_id": session["_id"]}, {"$set": {"mfa_at": session["mfa_at"]}})
@@ -109,10 +110,12 @@ def bot_challenge():
 @rate_limit(10, 60, "login")
 @returns_json
 @api_doc(security=[{"basicAuth": []}],
-         description="Email and password as HTTP Basic credentials. Answers the session (access token + refresh "
-                     "cookie), or `{mfa_required, mfa_token}` when two-step verification is on.")
+         description="Email and password as HTTP Basic credentials, optionally with a JSON body `{remember}`: "
+                     "`false` makes a browser-session login (cookie without Max-Age, 12 h cap). Answers the session "
+                     "(access token + refresh cookie), or `{mfa_required, mfa_token}` when two-step verification is on.")
 def login():
     credentials = request.authorization
+    remember = remember_from_body()                         # I-05.22
     if not credentials or not credentials.username or credentials.password is None:
         return error(401, "Invalid credentials.", code="INVALID_CREDENTIALS")
     if len(credentials.password) > MAX_LENGTH:   # bounds the work per request (B-023)
@@ -138,11 +141,11 @@ def login():
     if needs_rehash(hashed):   # B-023: move pre-2026-12-02 hashes to the length-safe format
         get_db().users.update_one({"_id": user["_id"], "password": hashed}, {"$set": {"password": hash_password(credentials.password)}})
     if mfa.is_enabled(user):                   # I-13.04: second step before any session
-        return mfa.challenge(user, "password")
+        return mfa.challenge(user, "password", remember)
     security_event("login_succeeded", user["_id"], method="password")
 
     track("user_logged_in", {"method": "password"}, user_id=user["_id"], locale=user.get("language"))
-    return session_response(user)
+    return session_response(user, remember=remember)
 
 
 @bp.route("/auth/refresh", methods=["POST"])
@@ -204,7 +207,9 @@ def logout_all():
 @rate_limit(10, 60, "google")
 @returns_json
 def google():
-    credential = json_body().get("credential")
+    body = json_body()
+    credential = body.get("credential")
+    remember = remember_requested(body.get("remember"))    # I-05.22
     if not isinstance(credential, str) or not credential:
         return error(400, "Google credential is required.", code="GOOGLE_CREDENTIAL_REQUIRED")
 
@@ -237,7 +242,7 @@ def google():
     get_db().users.update_one({"_id": user["_id"]}, update)
     user = get_db().users.find_one({"_id": user["_id"]})
     if mfa.is_enabled(user):
-        return mfa.challenge(user, "google")
+        return mfa.challenge(user, "google", remember)
     track("user_logged_in", {"method": "google"}, user_id=user["_id"], locale=user.get("language"))
     security_event("login_succeeded", user["_id"], method="google")
-    return session_response(get_db().users.find_one({"_id": user["_id"]}))
+    return session_response(get_db().users.find_one({"_id": user["_id"]}), remember=remember)

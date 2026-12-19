@@ -107,6 +107,17 @@ describe('loginAPICall', () => {
     expect(init.headers.Authorization).toBe(`Basic ${btoa('ada@example.com:p:ss')}`);
   });
 
+  test('[I-05.22] "Remember me" goes as a JSON body next to the credentials; no choice, no body', () => {
+    fetch.mockReturnValue(jsonResponse({}));
+    userApi.loginAPICall('a@b.c', 'pw', vi.fn(), vi.fn(), { remember: false });
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ remember: false });
+    expect(fetch.mock.calls[0][1].headers.Authorization).toMatch(/^Basic /);
+    userApi.loginAPICall('a@b.c', 'pw', vi.fn(), vi.fn());
+    expect(fetch.mock.calls[1][1].body).toBeUndefined();
+    userApi.loginWithGoogleAPICall({ credential: 'c' }, vi.fn(), vi.fn(), { remember: true });
+    expect(JSON.parse(fetch.mock.calls[2][1].body)).toEqual({ credential: 'c', remember: true });
+  });
+
   test('[FE-07] non-ASCII passwords are UTF-8 encoded', () => {
     fetch.mockReturnValue(jsonResponse({}));
     expect(() => userApi.loginAPICall('a@b.c', 'пароль', vi.fn(), vi.fn())).not.toThrow();

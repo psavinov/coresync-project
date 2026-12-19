@@ -5,13 +5,18 @@ import { apiCall } from './typed';
 // request() stays where the typed call doesn't fit: Basic auth (login), the old-path refresh fallback, file downloads
 // (`blob`: resolves to `{ blob, filename }`, not the typed body) and the admin metrics, which aren't in the spec.
 
-export function loginAPICall(email, password, successCallback, errorCallback) {
+/** `remember` (I-05.22): `false` = browser-session login (logged out when the browser closes); omitted = remembered. */
+export function loginAPICall(email, password, successCallback, errorCallback, options = {}) {
+  const { remember } = options;
   const authorization = `Basic ${utf8ToBase64(`${email}:${password}`)}`;
-  return withCallbacks(request('POST', '/auth/login', { authorization }), successCallback, errorCallback);
+  const body = typeof remember === 'boolean' ? { remember } : undefined;
+  return withCallbacks(request('POST', '/auth/login', { authorization, body }), successCallback, errorCallback);
 }
 
-export function loginWithGoogleAPICall(credentialResponse, successCallback, errorCallback) {
-  return withCallbacks(apiCall('post', '/api/v1/auth/google', { body: credentialResponse }), successCallback, errorCallback);
+export function loginWithGoogleAPICall(credentialResponse, successCallback, errorCallback, options = {}) {
+  const { remember } = options;
+  const body = typeof remember === 'boolean' ? { ...credentialResponse, remember } : credentialResponse;
+  return withCallbacks(apiCall('post', '/api/v1/auth/google', { body }), successCallback, errorCallback);
 }
 
 /**

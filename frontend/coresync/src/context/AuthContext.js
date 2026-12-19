@@ -204,19 +204,20 @@ export const AuthProvider = ({ children }) => {
 
   // A login with two-step verification on answers `{mfa_required, mfa_token}` (I-13.04): no session yet, the caller
   // asks for the code and finishes with `completeMfaLogin`.
-  const authFlow = useCallback((apiCall) => (args, successCallback, errorCallback) => {
+  // `options` ({remember}, I-05.22) go after the callbacks to the API call.
+  const authFlow = useCallback((apiCall) => (args, successCallback, errorCallback, options) => {
     apiCall(...args, (data) => {
       if (!data?.mfa_required) setSession(data);
       successCallback && successCallback(data);
-    }, (error) => errorCallback && errorCallback(error));
+    }, (error) => errorCallback && errorCallback(error), ...(options ? [options] : []));
   }, [setSession]);
 
-  const login = useCallback((email, password, ok, err) => authFlow(loginAPICall)([email, password], ok, err), [authFlow]);
-  const loginWithGoogle = useCallback((credentialResponse, ok, err) => authFlow(loginWithGoogleAPICall)([credentialResponse], ok, err), [authFlow]);
+  const login = useCallback((email, password, ok, err, options) => authFlow(loginAPICall)([email, password], ok, err, options), [authFlow]);
+  const loginWithGoogle = useCallback((credentialResponse, ok, err, options) => authFlow(loginWithGoogleAPICall)([credentialResponse], ok, err, options), [authFlow]);
   const signup = useCallback((userData, ok, err) => authFlow(signupAPICall)([userData], ok, err), [authFlow]);
   const completeMfaLogin = useCallback((mfaToken, proof, ok, err) => authFlow(mfaLoginAPICall)([mfaToken, proof], ok, err), [authFlow]);
   // I-13.20: the passkey ceremony (browser dialog included) ending in a session.
-  const loginWithPasskey = useCallback((ok, err) => authFlow(passkeyLoginAPICall)([], ok, err), [authFlow]);
+  const loginWithPasskey = useCallback((ok, err, options) => authFlow(passkeyLoginAPICall)([], ok, err, options), [authFlow]);
 
   const logout = useCallback((callback, { everywhere = false } = {}) => {
     const done = () => {};

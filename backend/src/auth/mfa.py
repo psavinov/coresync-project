@@ -181,11 +181,12 @@ def use_recovery_code(user, code):
 
 # --- login challenge ------------------------------------------------------------------------------------------------
 
-def challenge(user, method):
-    """The login response when a second factor is needed."""
+def challenge(user, method, remember=True):
+    """The login response when a second factor is needed. The first step's "remember me" choice rides in the signed
+    token (`rem`), so the second step can't change it (I-05.22)."""
     now = datetime.datetime.now(datetime.timezone.utc)
     payload = {"iss": ISSUER, "aud": MFA_AUDIENCE, "token_use": MFA_TOKEN_USE, "sub": user["_id"],
-               "ver": user.get("token_version", 0), "method": method, "jti": uuid.uuid4().hex,
+               "ver": user.get("token_version", 0), "method": method, "rem": bool(remember), "jti": uuid.uuid4().hex,
                "iat": now, "exp": now + datetime.timedelta(minutes=MFA_TOKEN_MINUTES)}
     kid, secret = signing_keys()[0]
     token = jwt.encode(payload, secret, ALGORITHM, headers={"kid": kid})
@@ -247,7 +248,8 @@ def complete_login():
     from analytics import track
     from auth.auth_controller import session_response
     track("user_logged_in", {"method": method}, user_id=user["_id"], locale=user.get("language"))
-    return session_response(get_db().users.find_one({"_id": user["_id"]}), mfa=True)
+    return session_response(get_db().users.find_one({"_id": user["_id"]}), mfa=True,
+                            remember=claims.get("rem", True) is not False)
 
 
 # --- enrolment ------------------------------------------------------------------------------------------------------
