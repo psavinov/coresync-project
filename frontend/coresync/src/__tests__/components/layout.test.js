@@ -79,6 +79,17 @@ describe('static sections', () => {
     expect(await axeViolations(screen.getByRole('heading', { name: 'Contact' }).closest('section'))).toEqual([]);
   });
 
+  test('Contact says where we are based, between the invitation cards and the map, which sits in a margin', () => {
+    render(<Contact />);
+    const integrations = screen.getByRole('heading', { level: 3, name: 'Integrations' }).parentElement;
+    const location = screen.getByText(/currently based in 🇪🇸 Madrid, but not limited to it/);
+    expect(location).toHaveTextContent('around the globe');
+    const mapPlaceholder = screen.getByText(/The map is provided by Google Maps/);
+    expect(integrations.compareDocumentPosition(location) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(location.compareDocumentPosition(mapPlaceholder) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(mapPlaceholder.closest('section > div:not(.container)')).not.toBeNull();   // the margin wrapper, outside the containers
+  });
+
   test('[I-14.17] the served one-pager is the latest one in docs/', async () => {
     const { createHash } = await import('node:crypto');
     const { existsSync, readFileSync } = await import('node:fs');

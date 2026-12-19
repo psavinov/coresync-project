@@ -325,6 +325,30 @@
   font-size: 1.25rem;
 }
 
+/* Where we are, between the invitation cards and the map. */
+.contact-location {
+  max-width: 60rem;
+  margin: 0 auto var(--cs-space-6);
+  text-align: center;
+}
+
+/* The map (or its consent placeholder) with a side margin: 10% of the width on wider screens. */
+.contact-map {
+  margin-inline: var(--cs-space-4);
+  border-radius: var(--cs-radius-lg);
+  overflow: hidden;
+}
+
+.contact-map iframe {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .contact-map {
+    margin-inline: 10%;
+  }
+}
+
 .contact .social-links {
   display: flex;
   justify-content: center;

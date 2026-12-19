@@ -78,9 +78,13 @@ function Contact () {
           <p className={styles.sectionDescription}>{t('contact.intro')}</p>
         </div>
         <InvitationCards />
+        <p className={styles.contactLocation}>{t('contact.location')}</p>
       </div>
 
-      <ContactMap />
+      {/* The map keeps a margin on both sides (10% on wider screens) instead of running edge to edge. */}
+      <div className={styles.contactMap}>
+        <ContactMap />
+      </div>
 
       <div className="container mt-5">
         {/* DS-17: address and email as two small cards; the social row styles links and placeholders alike */}
