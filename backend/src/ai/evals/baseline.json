@@ -109,6 +109,33 @@
       "tone": 1.0,
       "language": 1.0,
       "cases": 100
+    },
+    "reschedule.en": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": null,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "reschedule.ru": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": null,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "reschedule.es": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": null,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
     }
   }
 }

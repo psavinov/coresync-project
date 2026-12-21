@@ -99,3 +99,40 @@ setup from the README was done.
 - Expected: No "Next step" insight card in either case: insights wait for the first check-in and the first 7 days
   after onboarding. (The fixed accounts are older than 7 days and have check-ins, so TOD-009 shows the card there.)
 
+
+## Coach (AI coaching, plans/16-ai-coach-v2.md)
+
+The Coach card shows AI drafts built from your own check-ins. It needs: the Advanced or Premium plan, "Get AI
+suggestions" on (Settings › Social & privacy), and data the app can't fake by clicking, so a developer seeds it:
+`cd backend/src && ../.venv/bin/python -m scripts.seed_coaching_demo --email <account>` (dev stack; it opts the account
+in to AI suggestions and adds a value "Coaching demo"; `--clear` removes it again).
+
+### TOD-019 · Coach suggests a better time
+- User: Advanced, after the seed script (scenario `times`)
+- Steps: 1. Open Today.
+- Expected: A "Coach" card labelled "AI suggestion": "You usually check in on “Coaching demo · Evening walk” around
+  19:xx, not 07:00. Move it to 19:30?" with "Move to 19:30" and "Not now", and thumbs up/down under it.
+
+### TOD-020 · Move to the suggested time
+- User: Advanced (TOD-019)
+- Steps: 1. Click "Move to 19:30". 2. Open the action in its goal.
+- Expected: "“Coaching demo · Evening walk” is now at 19:30." The draft disappears. The action's time is 19:30 (and
+  its reminder, if on, fires at 19:30). Nothing else about the action changed.
+
+### TOD-021 · "Not now" hides a draft for 4 weeks
+- User: Advanced (seed again first)
+- Steps: 1. Click "Not now". 2. Reload. 3. Seed again with `--scenario times`, click "Not now", then "Undo".
+- Expected: 1–2: "Hidden for 4 weeks.", the draft is gone and stays gone after a reload. 3: Undo brings the draft
+  back.
+
+### TOD-022 · Coach is for Advanced and Premium, opted in
+- User: Free, then Advanced with AI suggestions off
+- Steps: 1. As Free, run the seed script and open Today. 2. As Advanced, turn "Get AI suggestions" off and open Today.
+- Expected: No Coach card in either case, and no error.
+
+### TOD-023 · Coach in Russian and Spanish
+- User: Advanced (seeded), language Русский, then Español
+- Steps: 1. Switch the language in Settings › Language. 2. Open Today.
+- Expected: The card title is "Подсказки" / "Consejos"; the draft reads naturally ("Обычно вы отмечаете «…» около
+  19:xx, а не в 07:00. Перенести на 19:30?" / "Sueles marcar «…» hacia las 19:xx, no a las 07:00. ¿Lo pasamos a las
+  19:30?").

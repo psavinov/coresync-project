@@ -90,3 +90,10 @@ explain it in plain words and link to "See what each plan includes" — never a 
 - User: Premium
 - Steps: 1. Using the API docs, create a webhook subscription with Premium's token; then try with Advanced's.
 - Expected: Premium succeeds; Advanced gets "Webhooks: available on Premium." (403).
+
+### PLN-019 · AI coaching on Today (Advanced and Premium)
+- Users: Free, Advanced, Premium (AI on, each seeded with `scripts.seed_coaching_demo`, see 05-today)
+- Steps: 1. Open Today as each. 2. As Free, call `GET /api/v1/users/<id>/ai/reschedule` (DevTools or API docs).
+- Expected: Advanced and Premium see the Coach card (TOD-019); Free doesn't, and the call answers 403
+  `FEATURE_NOT_AVAILABLE` ("AI coaching on Today: available on Advanced."). Coaching drafts don't use the daily AI
+  drafts of PLN-010.

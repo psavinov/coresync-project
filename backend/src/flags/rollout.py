@@ -25,6 +25,10 @@ ROLLOUT_FLAGS = {
                          "and the card is hidden.", True),
     "report_recap": ("Weekly recap and this week's focus (RP-05: /app/report/:id/recap, GET …/recap, GET /focus). "
                      "Off: 404, recap links open the saved report, no focus strip or review pre-fill.", True),
+    # AI v2 (plans/16-ai-coach-v2.md, 2026-12-21): best times, slip risk, skip reasons and reflection prompts, quick add
+    "ai_coaching": ("AI coaching v2 (I-16.13–16.16): best-time drafts, at-risk actions, skip reasons and reflection "
+                    "prompts on Today, quick add from a sentence. Off: those endpoints answer 404 and the UI hides "
+                    "them.", True),
 }
 
 

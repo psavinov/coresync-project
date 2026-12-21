@@ -380,5 +380,16 @@
     "dismiss": "Descartar",
     "fallback": "Ahora no hay borrador de IA. Puedes empezar con una de estas ideas:",
     "failed": "No se pudo redactar esta meta. Inténtalo de nuevo."
+  },
+  "coach": {
+    "title": "Consejos",
+    "move_to": "Pasar a las {{time}}",
+    "move_named": "Pasar «{{summary}}» a las {{time}}",
+    "moved": "«{{summary}}» ahora es a las {{time}}.",
+    "move_failed": "No ha funcionado. Inténtalo de nuevo.",
+    "change_day": "Cambiar el día",
+    "not_now": "Ahora no",
+    "not_now_named": "Ahora no: {{summary}}",
+    "hidden": "Oculto durante 4 semanas."
   }
 }

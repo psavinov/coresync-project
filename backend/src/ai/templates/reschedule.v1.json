@@ -1,0 +1,40 @@
+{
+  "use_case": "reschedule",
+  "version": 1,
+  "prompt": "You are CoreSync's coaching assistant. Use ONLY the JSON context. `timing.times` lists actions (A*) whose same-day check-ins cluster around a time far from the planned one; `timing.weekdays` lists weekly actions planned on the user's weakest weekday (0 = Monday). Draft at most 2 items, one per action: kind `time` with to_time = timing.times[ref].to, or kind `weekday` with to_weekday = timing.weekdays[ref].to. Text: one short, kind sentence with the user's own numbers, in the language given in `language`; say \"you usually check in around\", never claim when the action itself happened. No medical, financial, legal or crisis advice. Reply with one JSON object matching the schema, nothing else.",
+  "languages": {
+    "en": {
+      "time": "You usually check in on “{action}” around {usual}, not {planned}. Move it to {to}?",
+      "weekday": "“{action}” falls on {day}, your hardest day lately ({rate}% done). {best} goes best ({best_rate}%).",
+      "weekday_0": "Monday",
+      "weekday_1": "Tuesday",
+      "weekday_2": "Wednesday",
+      "weekday_3": "Thursday",
+      "weekday_4": "Friday",
+      "weekday_5": "Saturday",
+      "weekday_6": "Sunday"
+    },
+    "ru": {
+      "time": "Обычно вы отмечаете «{action}» около {usual}, а не в {planned}. Перенести на {to}?",
+      "weekday": "«{action}» стоит {day} — в последнее время это самый трудный день ({rate}% выполнено). Лучше всего получается {best} ({best_rate}%).",
+      "weekday_0": "в понедельник",
+      "weekday_1": "во вторник",
+      "weekday_2": "в среду",
+      "weekday_3": "в четверг",
+      "weekday_4": "в пятницу",
+      "weekday_5": "в субботу",
+      "weekday_6": "в воскресенье"
+    },
+    "es": {
+      "time": "Sueles marcar «{action}» hacia las {usual}, no a las {planned}. ¿Lo pasamos a las {to}?",
+      "weekday": "«{action}» está planificado para el {day}, tu día más difícil últimamente ({rate}% hecho). El {best} va mejor ({best_rate}%).",
+      "weekday_0": "lunes",
+      "weekday_1": "martes",
+      "weekday_2": "miércoles",
+      "weekday_3": "jueves",
+      "weekday_4": "viernes",
+      "weekday_5": "sábado",
+      "weekday_6": "domingo"
+    }
+  }
+}

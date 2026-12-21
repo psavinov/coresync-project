@@ -116,8 +116,8 @@ def _surveys(events):
     }
 
 
-AI_USE_CASES = ("goal_sharpening", "custom_value_ideas", "report_explanation", "weekly_summary")
-AI_ACCEPTABLE = ("goal_sharpening", "custom_value_ideas")       # the others are read, not accepted
+AI_USE_CASES = ("goal_sharpening", "custom_value_ideas", "report_explanation", "weekly_summary", "reschedule")
+AI_ACCEPTABLE = ("goal_sharpening", "custom_value_ideas", "reschedule")   # the others are read, not accepted
 AI_EVENTS = {"ai_draft_shown": "shown", "ai_draft_accepted": "accepted", "ai_draft_dismissed": "dismissed"}
 
 

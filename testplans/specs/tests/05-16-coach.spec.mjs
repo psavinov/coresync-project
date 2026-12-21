@@ -1,0 +1,58 @@
+import { test } from '@playwright/test';
+import { expect, persona, logIn, api, coachingDemo, E2E } from '../fx.mjs';
+
+// AI coaching v2 (plans/16-ai-coach-v2.md) on Today. Data comes from scripts.seed_coaching_demo (check-in times
+// can't be made through the app).
+const main = (page) => page.getByRole('main');
+const coach = (page) => main(page).getByRole('region', { name: 'Coach' });
+const toast = (page) => page.getByRole('region', { name: 'Messages' });
+
+async function coached(page, plan = 'advanced', scenarios = []) {
+  const u = await persona({ plan });
+  coachingDemo(u, scenarios);
+  await logIn(page, u);
+  await page.goto('/app');
+  return u;
+}
+
+test('TOD-019/020 · Coach suggests the time check-ins cluster around; Move applies it', async ({ page }) => {
+  const u = await coached(page, 'advanced', ['times']);
+  const card = coach(page);
+  await expect(card.getByText('AI suggestion')).toBeVisible();
+  await expect(card.getByText(/around 19:\d\d, not 07:00\. Move it to 19:30\?/)).toBeVisible();
+  await card.getByRole('button', { name: 'Move “Coaching demo · Evening walk” to 19:30' }).click();
+  await expect(toast(page).getByText('“Coaching demo · Evening walk” is now at 19:30.')).toBeVisible();
+  const actions = await api('GET', `/users/${u.id}/actions`, { token: u.token });
+  const walk = actions.find((a) => a.summary === 'Coaching demo · Evening walk');
+  expect(walk.start_date).toMatch(/T19:30:00$/);
+  await page.reload();
+  await expect(coach(page)).toHaveCount(0);                                   // nothing left to suggest
+});
+
+test('TOD-021 · "Not now" hides the draft; Undo brings it back', async ({ page }) => {
+  await coached(page, 'premium', ['times']);
+  await coach(page).getByRole('button', { name: 'Not now: Coaching demo · Evening walk' }).click();
+  await expect(toast(page).getByText('Hidden for 4 weeks.')).toBeVisible();
+  await toast(page).getByRole('button', { name: 'Undo' }).click();
+  await expect(coach(page).getByText(/Move it to 19:30\?/)).toBeVisible();
+  await coach(page).getByRole('button', { name: 'Not now: Coaching demo · Evening walk' }).click();
+  await page.reload();
+  await expect(main(page).getByRole('heading', { name: 'Today' })).toBeVisible();
+  await expect(coach(page)).toHaveCount(0);
+});
+
+test('TOD-022 / PLN-019 · No Coach on Free (403) or without AI opt-in', async ({ page }) => {
+  const u = await coached(page, 'free', ['times']);
+  await expect(main(page).getByRole('heading', { name: 'Due today' })).toBeVisible();
+  await expect(coach(page)).toHaveCount(0);
+  const res = await fetch(`${E2E.api}/api/v1/users/${u.id}/ai/reschedule`,
+    { headers: { Authorization: `Bearer ${u.token}` } });
+  expect(res.status).toBe(403);
+  expect((await res.json()).code).toBe('FEATURE_NOT_AVAILABLE');
+
+  const a = await coached(page, 'advanced', ['times']);
+  await api('POST', `/users/${a.id}/consents`, { token: a.token, body: { kind: 'ai_suggestions', granted: false, source: 'settings' } });
+  await page.reload();
+  await expect(main(page).getByRole('heading', { name: 'Due today' })).toBeVisible();
+  await expect(coach(page)).toHaveCount(0);
+});

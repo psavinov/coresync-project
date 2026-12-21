@@ -338,6 +338,34 @@ exports[`API layer requests (characterization) > actionLog.api.js › undoCheckI
 }
 `;
 
+exports[`API layer requests (characterization) > ai.api.js › dismissAiDraftAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "PUT",
+      "url": "http://api.test/api/v1/users/userId-0/ai/drafts/useCase-1/actionId-2/dismiss",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "useCase",
+    "actionId",
+    "token",
+    "successCallback",
+    "errorCallback",
+    "{}",
+  ],
+}
+`;
+
 exports[`API layer requests (characterization) > ai.api.js › explainReportValueAPICall 1`] = `
 {
   "calls": [
@@ -361,6 +389,31 @@ exports[`API layer requests (characterization) > ai.api.js › explainReportValu
   "params": [
     "userId",
     "valueId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > ai.api.js › getRescheduleAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/ai/reschedule",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
     "token",
     "successCallback",
     "errorCallback",

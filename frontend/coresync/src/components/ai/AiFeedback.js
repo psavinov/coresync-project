@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { trackEvent } from '../../analytics/client';
 import Icon from '../common/Icon';
 
-export const AI_USE_CASES = ['goal_sharpening', 'custom_value_ideas', 'report_explanation', 'weekly_summary'];
+export const AI_USE_CASES = ['goal_sharpening', 'custom_value_ideas', 'report_explanation', 'weekly_summary', 'reschedule'];
 
 /**
  * Thumbs up / down under an AI draft (I-16.11): one `ai_draft_rated` event per choice (use case + rating only, never

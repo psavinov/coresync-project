@@ -51,6 +51,7 @@ Cases marked "Before you start: account has data" assume this was done.
 | Suggestion requests per day | 50 | 200 | 1000 |
 | AI drafts per day ("Improve with AI", "Explain") | 3 | 10 | 30 |
 | AI goal ideas, webhooks | no | no | yes |
+| AI coaching on Today (best times, at-risk actions, reflection) | no | yes | yes |
 | Community: see people / invite | yes | yes | yes |
 | Community: chat with contacts | yes | yes | yes |
 | Invites per week | 1 | 10 | 30 |

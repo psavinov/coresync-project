@@ -12,9 +12,10 @@ def seeded_social(db):
 
 
 def test_seed_creates_missing_flags_once_and_never_overwrites(db):
-    assert db.flags.count_documents({}) == 7             # migrations 0035, 0056 (ai_kill_switch), 0066 (RI-002) ran
+    assert db.flags.count_documents({}) == 8             # migrations 0035, 0056 (ai_kill_switch), 0066 (RI-002), 0067 ran
     db.flags.delete_many({})
-    assert rollout.seed(db) == ["sse", "canvas_map", "report_v2", "social", "report_simulator", "report_recap"]
+    assert rollout.seed(db) == ["sse", "canvas_map", "report_v2", "social", "report_simulator", "report_recap",
+                               "ai_coaching"]
     db.flags.update_one({"_id": "sse"}, {"$set": {"enabled": False, "updated_by": "admin"}})
     version = db.flag_settings.find_one({"_id": "global"})["version"]
     assert rollout.seed(db) == []
@@ -28,7 +29,7 @@ def test_me_entitlements_carries_flags_and_a_kill_switch_shows_on_next_load(clie
     rollout.seed(db)
     flags = client.get("/me/entitlements", headers=headers).get_json()["flags"]
     assert flags == {"sse": True, "canvas_map": True, "report_v2": True, "social": False, "ai_kill_switch": False,
-                     "report_simulator": True, "report_recap": True}
+                     "report_simulator": True, "report_recap": True, "ai_coaching": True}
     db.flags.update_one({"_id": "report_v2"}, {"$set": {"enabled": False}})
     db.flag_settings.update_one({"_id": "global"}, {"$inc": {"version": 1}})
     assert client.get("/me/entitlements", headers=headers).get_json()["flags"]["report_v2"] is False

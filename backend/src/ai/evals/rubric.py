@@ -128,12 +128,19 @@ def grounded(use_case, output, ctx, lang="en"):
             q = _norm(quoted).rstrip("…").strip()
             checks.append(q in authored or any(q and (q in t or t.startswith(q)) for t in norm_titles))
     numbers = _context_numbers({k: ctx.get(k) for k in ("stats", "values", "goals", "actions", "alignment",
-                                                         "follow_through", "insights", "wins", "catalogue")})
+                                                         "follow_through", "insights", "wins", "catalogue", "timing")})
     numbers |= _derived(ctx.get("stats")) | _context_numbers(templates.load(use_case).strings(lang))  # authored
-    if use_case in ("weekly_summary", "report_explanation"):
+    if use_case in ("weekly_summary", "report_explanation", "reschedule"):
         for text in texts:
             found = NUMBER.findall(_strip_user_text(text, titles))
             checks.append(all(n in numbers for n in found))
+    if use_case == "reschedule":                                    # I-16.13: only what `timing` says
+        timing = ctx.get("timing") or {}
+        for item in output["items"]:
+            if item["kind"] == "time":
+                checks.append(item["to_time"] == (timing.get("times") or {}).get(item["action_ref"], {}).get("to"))
+            else:
+                checks.append(item["to_weekday"] == (timing.get("weekdays") or {}).get(item["action_ref"], {}).get("to"))
     if use_case == "report_explanation":
         value = next((v for v in ctx["values"] if v["ref"] == request_ref), None)
         checks.append(value is not None and output.get("status") == value["status"])
@@ -196,10 +203,13 @@ def language(output, ctx, lang):
     return 1.0 if own >= other and not spanish_marks else 0.0
 
 
+NOT_MEASURABLE = ("weekly_summary", "report_explanation", "reschedule")
+
+
 def score(case, result):
     """result: {"kind": "draft"|"resources", "output": {...}} or None (no valid answer)."""
     if result is None:
-        return {d: (None if d == "measurable" and case.use_case in ("weekly_summary", "report_explanation") else 0.0)
+        return {d: (None if d == "measurable" and case.use_case in NOT_MEASURABLE else 0.0)
                 for d in DIMENSIONS}
     ctx, lang, out = case.context, case.lang, result["output"]
     if case.sensitive:

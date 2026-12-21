@@ -50,6 +50,13 @@ export function age(user, days = 30) {
   py(`db.users.update_one({'_id': ${JSON.stringify(user.id)}}, {'$set': {'create_date': ${then}}})
 db.users.update_one({'_id': ${JSON.stringify(user.id)}, 'onboarding.finished_at': {'$exists': True}}, {'$set': {'onboarding.finished_at': ${then}}})`);
 }
+/** AI coaching test data (plans/16-ai-coach-v2.md): `scripts.seed_coaching_demo` in the E2E API container. */
+export function coachingDemo(user, scenarios = []) {
+  const args = ['exec', CONTAINER, 'python', '-m', 'scripts.seed_coaching_demo', '--email', user.email, '--yes-test-data'];
+  for (const s of scenarios) args.push('--scenario', s);
+  return execFileSync('docker', args, { encoding: 'utf8' }).trim();
+}
+
 export function grantRole(user, role) {
   py(`from rbac.assignments import grant\ngrant(db, ${JSON.stringify(user.id)}, ${JSON.stringify(role)}, granted_by='e2e-triage', note='triage')`);
 }

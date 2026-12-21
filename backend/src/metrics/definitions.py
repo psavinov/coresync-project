@@ -111,7 +111,7 @@ NOTIFICATION_KINDS = (       # notifications.model.TYPES (a test keeps them equa
     "reminder.due", "invite.received", "invite.accepted", "message.received", "report.ready", "insight.new",
     "system.notice", "security.alert",
 )
-AI_USE_CASES = ("goal_sharpening", "custom_value_ideas", "weekly_summary", "report_explanation")
+AI_USE_CASES = ("goal_sharpening", "custom_value_ideas", "weekly_summary", "report_explanation", "reschedule")
 AI_PROVIDERS = ("rules", "moderation", "anthropic", "openai")        # adapter.names() ⊆ this; extend with the adapter
 AI_OUTCOMES = ("ok", "cache_hit", "fallback", "invalid_output", "timeout", "moderated", "quota")
 AI_DIRECTIONS = ("input", "output")

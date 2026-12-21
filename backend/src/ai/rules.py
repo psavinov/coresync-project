@@ -9,8 +9,10 @@ the same output (and evals are exact). Covers use cases 1–4 at a basic level:
   a starter action; the user's own goals and the catalogue ideas already shown (`catalogue.goals`) are skipped;
   always 3–4 drafts (I-16.07).
 * `weekly_summary` — went well: an achieved goal, else the value with most check-ins done this week; slipped: the
-  action with most missed occurrences; suggestion: reschedule that action, else the top report insight, else
+  action with most missed occurrences; suggestion: reschedule that action (to the time its check-ins cluster around when `timing` has one, I-16.13), else the top report insight, else
   "keep going" (or "plan something" for an empty week).
+* `reschedule` (I-16.13) — up to two drafts from `timing`: a clearly better time of day (most evidence first), then
+  a weekday hint for a weekly action planned on the user's weakest weekday.
 * `report_explanation` — a sentence per status with the value's importance and effort shares, plus facts: weight,
   the last 4 weeks' check-ins, goal count and the most important insight touching the value or its goals.
 """
@@ -111,7 +113,11 @@ class RulesProvider(Provider):
             ref, counts = worst
             name = _short(actions[ref]["summary"])
             slipped = _fmt(s["slipped_action"], action=name, missed=missed(counts), expected=counts["expected"])
-            suggestion = _fmt(s["suggest_reschedule"], action=name)
+            better = ((context.get("timing") or {}).get("times") or {}).get(ref)
+            if better and "suggest_reschedule_time" in s:                 # template v2, I-16.13
+                suggestion = _fmt(s["suggest_reschedule_time"], action=name, usual=better["usual"], to=better["to"])
+            else:
+                suggestion = _fmt(s["suggest_reschedule"], action=name)
             mentioned.append(actions[ref]["value_ref"])
         else:
             slipped = None
@@ -146,6 +152,31 @@ class RulesProvider(Provider):
                  "levels": {lvl: s[f"{idea}_{lvl}"] for lvl in ("min", "mid", "max")},
                  "actions": [{"summary": _short(_fmt(s[f"{idea}_action"], value=name), 120), "target_level": "min"}]})
         return {"value_ref": ref, "goals": drafts}
+
+    # I-16.13 ------------------------------------------------------------------------------------------------
+    MAX_RESCHEDULE = 2
+
+    @classmethod
+    def _reschedule(cls, context, s):
+        """Better times first (most evidence first), then weekday hints, at most two drafts, one per action."""
+        actions = _by_ref(context["actions"])
+        timing = context.get("timing") or {}
+        items, used = [], set()
+        times = sorted(((ref, t) for ref, t in (timing.get("times") or {}).items() if ref in actions),
+                       key=lambda rt: (-rt[1]["done"], int(rt[0][1:])))
+        for ref, t in times:
+            if len(items) < cls.MAX_RESCHEDULE:
+                items.append({"action_ref": ref, "kind": "time", "to_time": t["to"], "to_weekday": None,
+                              "text": _fmt(s["time"], action=_short(actions[ref]["summary"]), usual=t["usual"],
+                                           planned=t["planned"], to=t["to"])})
+                used.add(ref)
+        for ref, w in sorted((timing.get("weekdays") or {}).items(), key=lambda rw: int(rw[0][1:])):
+            if ref in actions and ref not in used and len(items) < cls.MAX_RESCHEDULE:
+                items.append({"action_ref": ref, "kind": "weekday", "to_time": None, "to_weekday": w["to"],
+                              "text": _fmt(s["weekday"], action=_short(actions[ref]["summary"]),
+                                           day=s[f"weekday_{w['from']}"], best=s[f"weekday_{w['to']}"],
+                                           rate=w["from_rate"], best_rate=w["to_rate"])})
+        return {"items": items}
 
     # use case 4 ---------------------------------------------------------------------------------------------
     @staticmethod

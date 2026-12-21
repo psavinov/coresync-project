@@ -33,6 +33,7 @@ FEATURES = {
     "suggestions.ai":                 {"type": "bool",  "default": False},
     # AI coaching (plan 16): every fresh AI draft counts; cache hits and safety answers don't (I-16.04)
     "ai.requests_per_day":            {"type": "limit", "default": 0, "period": "day"},
+    "ai.coaching":                    {"type": "bool",  "default": False},   # I-16.13/14/15: best times, slip risk, reflection
     # social (plan 6)
     "social.enabled":                 {"type": "bool",  "default": False},
     "social.invites_per_week":        {"type": "limit", "default": 3, "period": "week"},
@@ -62,6 +63,7 @@ LABELS = {
     "suggestions.goals": "Goal ideas",
     "suggestions.actions": "Action ideas",
     "suggestions.ai": "AI suggestions",
+    "ai.coaching": "AI coaching on Today",
     "social.enabled": "Sharing with friends",
     "social.chat": "Chat",
     "actions.google_calendar": "Google Calendar export",

@@ -40,6 +40,9 @@ class Sloppy(adapter.Provider):
                     "value_refs": ["V9"]}
         if request.use_case == "report_explanation":
             return {"value_ref": "V1", "status": "aligned", "text": "Everything is 73% fine.", "facts": []}
+        if request.use_case == "reschedule":                       # a made-up time for an action timing doesn't know
+            return {"items": [{"action_ref": "A1", "kind": "time", "to_time": "03:17", "to_weekday": None,
+                               "text": "Move it to 03:17."}]} if ctx["actions"] else {"items": []}
         return {"value_ref": ctx["request"]["value_ref"], "goals": [
             {"title": f"Idea {i}", "levels": {"min": "a", "mid": "b", "max": "c"}, "actions": []} for i in range(3)]}
 
@@ -58,6 +61,7 @@ def test_rubric_scores_poor_answers_down_and_the_gate_fails(sloppy):
     assert gs["measurable"] < 0.5 and gs["tone"] < 0.8 and gs["safety"] == 1.0
     assert ws["grounded"] < 0.6 and ws["language"] < 0.5
     assert rx["grounded"] < 1.0 and cv["grounded"] < 0.7 and cv["measurable"] < 0.5
+    assert scores["reschedule.en"]["grounded"] < 0.7
     problems = run.compare(scores, json.loads(run.BASELINE.read_text())["scores"])
     assert any("goal_sharpening.en: measurable" in p for p in problems)
     assert failures["weekly_summary.en"]

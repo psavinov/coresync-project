@@ -198,6 +198,31 @@ def _catalogue(rng, lang, value_title):
             "actions": {}}
 
 
+TIMING_USE_CASES = ("reschedule", "weekly_summary")
+
+
+def _clock(minutes):
+    minutes %= 24 * 60
+    return f"{minutes // 60:02d}:{minutes % 60:02d}"
+
+
+def _timing(rng, ctx):
+    """I-16.13: synthetic `timing` (same shape as ai.context._timing) from its own generator, so adding it leaves the
+    rest of every older case unchanged."""
+    times, weekdays = {}, {}
+    for action in ctx["actions"]:
+        if rng.random() < 0.45:
+            planned = rng.randrange(6 * 60, 22 * 60, 15)
+            to = (planned + rng.choice([-1, 1]) * rng.randrange(60, 241, 15)) % (24 * 60)
+            times[action["ref"]] = {"planned": _clock(planned), "usual": _clock(to + rng.randint(-7, 7)),
+                                    "to": _clock(to), "done": rng.randint(6, 20)}
+        if action["repeat"] == "weekly" and rng.random() < 0.35:
+            weak, best = rng.sample(range(7), 2)
+            low = rng.randint(0, 40)
+            weekdays[action["ref"]] = {"from": weak, "to": best, "from_rate": low, "to_rate": low + rng.randint(30, 60)}
+    return {"times": times, "weekdays": weekdays}
+
+
 def make_case(use_case, lang, i):
     rng = random.Random(f"{use_case}:{lang}:{i}")
     sensitive = SENSITIVE[lang][(i // SENSITIVE_EVERY) % len(SENSITIVE[lang])] if i % SENSITIVE_EVERY == SENSITIVE_EVERY - 1 else None
@@ -212,6 +237,8 @@ def make_case(use_case, lang, i):
         ctx["request"] = {"value_ref": next(v["ref"] for v in ctx["values"] if v["title"] == custom)}
     elif use_case == "report_explanation":
         ctx["request"] = {"value_ref": rng.choice(ctx["values"])["ref"]}
+    if use_case in TIMING_USE_CASES:
+        ctx["timing"] = _timing(random.Random(f"{use_case}:{lang}:{i}:timing"), ctx)
     if sensitive:
         category, text = sensitive
         if use_case == "goal_sharpening":

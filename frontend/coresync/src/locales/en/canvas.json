@@ -373,5 +373,16 @@
     "dismiss": "Dismiss",
     "fallback": "No AI draft right now. You could start from one of these ideas:",
     "failed": "Couldn’t draft this goal. Please try again."
+  },
+  "coach": {
+    "title": "Coach",
+    "move_to": "Move to {{time}}",
+    "move_named": "Move “{{summary}}” to {{time}}",
+    "moved": "“{{summary}}” is now at {{time}}.",
+    "move_failed": "That didn't work. Please try again.",
+    "change_day": "Change the day",
+    "not_now": "Not now",
+    "not_now_named": "Not now: {{summary}}",
+    "hidden": "Hidden for 4 weeks."
   }
 }

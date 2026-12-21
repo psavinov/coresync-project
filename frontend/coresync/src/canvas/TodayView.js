@@ -25,6 +25,7 @@ import Hint from '../hints/Hint';
 import { useBannerSlot, useHints } from '../hints/HintsProvider';
 import PageHeader from '../components/layout/PageHeader';
 import FocusStrip from '../report/FocusStrip';
+import TodayCoach from '../components/ai/TodayCoach';
 
 const STREAK_LOOKBACK_DAYS = 60;
 const INSIGHT_QUIET_DAYS = 7;   // DS-23 (F9)
@@ -232,6 +233,9 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
       )}
 
       <FocusStrip />
+
+      {/* I-16.13+: AI coaching drafts (opted-in users on a plan with ai.coaching) */}
+      <TodayCoach />
 
       <section aria-labelledby="today-due-title">
         <h2 id="today-due-title" className="h5">{t('today.due')}</h2>

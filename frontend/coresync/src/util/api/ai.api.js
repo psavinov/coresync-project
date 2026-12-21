@@ -39,3 +39,26 @@ export function sharpenGoalAPICall(userId, body, token, successCallback, errorCa
     path: { user_id: userId }, body, token,
   }), successCallback, errorCallback);
 }
+
+/**
+ * Better times for up to 2 actions (I-16.13; plan feature `ai.coaching`, flag `ai_coaching`): resolves to
+ * `{kind, output: {items: [{action_id, kind: 'time'|'weekday', text, to_time, to_weekday}]}, actions: {id: {version,
+ * start_date, end_date, goal_id, …}}}`. Doesn't use the daily AI quota.
+ * @param {string} userId @param {string} token
+ * @param {Done} [successCallback] @param {Fail} [errorCallback]
+ */
+export function getRescheduleAPICall(userId, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/ai/reschedule', { path: { user_id: userId }, token }),
+    successCallback, errorCallback);
+}
+
+/**
+ * "Not now" on a coaching draft for one action (28 days); `restore` undoes it.
+ * @param {string} userId @param {string} useCase @param {string} actionId @param {string} token
+ * @param {Done} [successCallback] @param {Fail} [errorCallback] @param {{ restore?: boolean }} [options]
+ */
+export function dismissAiDraftAPICall(userId, useCase, actionId, token, successCallback, errorCallback, { restore } = {}) {
+  return withCallbacks(apiCall(restore ? 'delete' : 'put', '/api/v1/users/{user_id}/ai/drafts/{use_case}/{action_id}/dismiss', {
+    path: { user_id: userId, use_case: useCase, action_id: actionId }, token,
+  }), successCallback, errorCallback);
+}

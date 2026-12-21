@@ -4,24 +4,32 @@ the service's result as is: `{use_case, kind: "draft" | "resources", label: "ai_
     POST /api/v1/users/<id>/ai/report-explanation   {"value_id": "...", "lang"?: "en|ru|es"}     (I-16.08)
     GET  /api/v1/users/<id>/ai/weekly-summary        → {"summary": {...} | null}                   (I-16.09)
     POST /api/v1/users/<id>/ai/goal-sharpening       {"title", "value_id", "lang"?}               (I-16.06)
+    GET  /api/v1/users/<id>/ai/reschedule            → better times / weekdays (I-16.13; plan feature ai.coaching)
+    PUT|DELETE /api/v1/users/<id>/ai/drafts/<use_case>/<action_id>/dismiss   "not now" for 28 days / undo
 
 Errors: 503 `AI_DISABLED` (kill switch), 403 `AI_OPT_IN_REQUIRED`, 403 `LIMIT_REACHED` (`ai.requests_per_day`),
 503 `AI_UNAVAILABLE` (no valid answer: show the report as it is), 404 for an unknown value.
 """
+import datetime as dt
 import json
 from typing import Literal, Optional
 
-from flask import Blueprint, g
+from flask import Blueprint, g, request
 from pydantic import BaseModel, ConfigDict, Field
 
 from ai import access, service, templates
+from ai.context import DISMISS_CODES
 from api_docs.openapi import api_doc
 from db.connection import get_db
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
+from rbac.decorators import requires_feature
+from util import insight_dismissals
 from util.archive import ACTIVE
 from util.http import error, json_body, not_found
+from util.json_util import custom_json_util
 from util.rate_limit import rate_limit
+from util.time_util import utcnow
 
 bp = Blueprint("ai", __name__)
 
@@ -117,3 +125,99 @@ def sharpen_goal(user_id):
         ideas = personal.goal_suggestions(db, user_id, value, lang, FALLBACK_IDEAS)["items"]
         result = {"use_case": "goal_sharpening", "kind": "fallback", "language": lang, "items": ideas}
     return json.dumps(result, ensure_ascii=False, default=str)
+
+
+# --- AI coaching v2 (plans/16-ai-coach-v2.md) -------------------------------------------------------------------
+
+COACHING_FLAG = "ai_coaching"
+COACHING_ERRORS = {403: ERRORS[403] | {"FEATURE_NOT_AVAILABLE"}, 404: {"NOT_FOUND"}, 503: ERRORS[503]}
+# "Not now" on a coaching draft: stored with the report insight dismissals under its own code (ai.context.DISMISS_CODES)
+DISMISS_DAYS = 28
+
+
+def coaching_on():
+    """Rollout flag `ai_coaching` (a missing flag counts as on, like the SPA's fallback)."""
+    from flags.service import evaluate
+    return evaluate(COACHING_FLAG, g.current_user) is not False
+
+
+def _hidden():
+    return error(404, "Not found.", code="NOT_FOUND")
+
+
+ACTION_KEYS = ("version", "start_date", "end_date", "repeat", "repeat_rule", "goal_id", "summary")
+
+
+def _with_actions(result, user_id):
+    """Add the current `{version, start_date, end_date, repeat, goal_id, summary, …}` of every action a draft names, so the SPA can apply
+    it with `PATCH` + If-Match without another request."""
+    ids = [item.get("action_id") for item in (result.get("output") or {}).get("items") or [] if item.get("action_id")]
+    docs = get_db().actions.find({"_id": {"$in": ids}, "user_id": user_id, **ACTIVE},
+                                 {"version": 1, "start_date": 1, "end_date": 1, "repeat": 1, "repeat_rule": 1,
+                                  "goal_id": 1, "summary": 1})
+    result["actions"] = {d["_id"]: {k: d.get(k) for k in ACTION_KEYS}
+                         for d in docs}
+    return result
+
+
+@bp.route("/users/<user_id>/ai/reschedule", methods=["GET"])
+@rate_limit(30, 60, "ai")
+@returns_json
+@token_required
+@requires_feature("ai.coaching")
+@api_doc(errors=COACHING_ERRORS)
+def reschedule(user_id):
+    """Better times for up to 2 actions, from the user's own check-ins (I-16.13): `{kind, output: {items: [{action_id,
+    kind: "time" | "weekday", text, to_time, to_weekday}]}, actions: {id: {version, start_date, end_date, …}}}`.
+    A `time` draft is applied by the SPA (`PATCH` the action's times, If-Match); a `weekday` one is advice (moving
+    a weekly action's day rewrites its past occurrences, so the user does it in the editor). Doesn't use the daily
+    AI quota. 404 while the `ai_coaching` flag is off."""
+    if not coaching_on():
+        return _hidden()
+    try:
+        result = access.run(get_db(), g.current_user, "reschedule", language=language(request.args.get("lang")),
+                            quota=False)
+    except access.Blocked as exc:
+        return exc.response
+    except service.AIUnavailable:
+        return unavailable()
+    if result.get("kind") == "draft":
+        _with_actions(result, user_id)
+    return json.dumps(result, ensure_ascii=False, default=custom_json_util)
+
+
+DRAFT_DISMISS_PATH = "/users/<user_id>/ai/drafts/<use_case>/<action_id>/dismiss"
+
+
+def _dismiss_target(user_id, use_case, action_id):
+    if use_case not in DISMISS_CODES:
+        return None, _hidden()
+    if get_db().actions.find_one({"_id": action_id, "user_id": user_id}, {"_id": 1}) is None:
+        return None, not_found("Action")
+    return DISMISS_CODES[use_case], None
+
+
+@bp.route(DRAFT_DISMISS_PATH, methods=["PUT"])
+@returns_json
+@token_required
+@api_doc(errors={404: {"NOT_FOUND"}})
+def dismiss_draft(user_id, use_case, action_id):
+    """"Not now" on a coaching draft for one action: it isn't suggested again for 28 days (`DELETE` undoes it)."""
+    code, problem = _dismiss_target(user_id, use_case, action_id)
+    if problem:
+        return problem
+    until = insight_dismissals.dismiss(get_db(), user_id, code, action_id,
+                                       until=utcnow() + dt.timedelta(days=DISMISS_DAYS))
+    return json.dumps({"use_case": use_case, "action_id": action_id, "until": until}, default=custom_json_util)
+
+
+@bp.route(DRAFT_DISMISS_PATH, methods=["DELETE"])
+@returns_json
+@token_required
+@api_doc(errors={404: {"NOT_FOUND"}})
+def restore_draft(user_id, use_case, action_id):
+    code, problem = _dismiss_target(user_id, use_case, action_id)
+    if problem:
+        return problem
+    insight_dismissals.restore(get_db(), user_id, code, action_id)
+    return json.dumps({"use_case": use_case, "action_id": action_id, "restored": True})

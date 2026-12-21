@@ -64,6 +64,22 @@ class ReportExplanation(_Strict):
     facts: list[Sentence] = Field(max_length=4)
 
 
+Clock = Annotated[str, StringConstraints(pattern=r"^([01][0-9]|2[0-3]):[0-5][0-9]$")]
+
+
+class RescheduleItem(_Strict):
+    action_ref: Ref
+    kind: Literal["time", "weekday"]
+    text: Sentence
+    to_time: Clock | None = None                  # kind "time": the suggested "HH:MM"
+    to_weekday: int | None = Field(default=None, ge=0, le=6)    # kind "weekday": 0 = Monday (advice only)
+
+
+class Reschedule(_Strict):
+    """I-16.13: a better time of day (one tap) or weekday (advice) for up to 2 actions, from the user's check-ins."""
+    items: list[RescheduleItem] = Field(max_length=2)
+
+
 class Resource(_Strict):
     name: Short
     contact: Short              # a phone number or a URL
@@ -82,6 +98,7 @@ SCHEMAS = {
     "custom_value_ideas": CustomValueIdeas,
     "weekly_summary": WeeklySummary,
     "report_explanation": ReportExplanation,
+    "reschedule": Reschedule,
 }
 USE_CASES = tuple(SCHEMAS)
 

@@ -15,10 +15,12 @@ import datetime as dt
 import re
 from dataclasses import dataclass, field
 
-from report import engine, insights as report_insights, store as report_store
+from ai import timing
+from report import engine, insights as report_insights, rhythm, store as report_store
 from report.occurrences import _day, aggregate
 from util import insight_dismissals
 from util.archive import ACTIVE
+from util.reminder_schedule import user_timezone
 
 REDACTED = "[…]"
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
@@ -27,6 +29,10 @@ _PHONE = re.compile(r"\+?\d[\d\s().-]{6,}\d")
 _HANDLE = re.compile(r"(?<!\w)@\w{2,}")
 TITLE_MAX = 120
 WEEK, MONTH = 7, 28
+# I-16.13+: coaching use cases also see when things get done (aggregates only) and 12 weeks of check-ins
+TIMING_USE_CASES = frozenset({"reschedule", "weekly_summary"})
+DISMISS_CODES = {"reschedule": "AI_RESCHEDULE"}        # coaching drafts the user said "not now" to (28 days)
+HISTORY_DAYS = 7 * 12
 
 
 @dataclass
@@ -101,14 +107,16 @@ def build(db, user, today, use_case, language="en", request=None, catalogue=None
     aliases); `catalogue`: optional catalogue material (localised suggestion texts, no user data)."""
     user_id = user["_id"]
     private = private_words(user)
-    values, goals, actions, logs = report_store.load_inputs(db, user_id, today)
+    coaching = use_case in TIMING_USE_CASES
+    values, goals, actions, logs = report_store.load_inputs(db, user_id, today,
+                                                            days=HISTORY_DAYS if coaching else None)
     titles = {str(d["_id"]): d.get("title") for d in db.goals.find({"user_id": user_id, **ACTIVE}, {"title": 1})}
     summaries = {str(d["_id"]): d.get("summary") for d in db.actions.find({"user_id": user_id, **ACTIVE}, {"summary": 1})}
     alias, refs = _aliases(values, goals, actions)
 
     metrics = engine.compute(values, goals, actions, logs, today)
-    found = report_insights.without_dismissed(report_insights.build(values, goals, actions, logs, today),
-                                              insight_dismissals.active(db, user_id))
+    dismissed = insight_dismissals.active(db, user_id)
+    found = report_insights.without_dismissed(report_insights.build(values, goals, actions, logs, today), dismissed)
     week = aggregate(actions, logs, today - dt.timedelta(days=WEEK - 1), today)
     month = aggregate(actions, logs, today - dt.timedelta(days=MONTH - 1), today)
 
@@ -144,4 +152,26 @@ def build(db, user, today, use_case, language="en", request=None, catalogue=None
         "request": _request(request, alias, private),
         "catalogue": catalogue or {},
     }
+    if coaching:
+        data["timing"] = _timing(actions, logs, alias, user, today, dismissed, DISMISS_CODES.get(use_case))
     return Context(data=data, refs=refs)
+
+
+def _timing(actions, logs, alias, user, today, dismissed, code):
+    """I-16.13: per action alias, a clearly better time of day (`times`) or weekday (`weekdays`) from the user's own
+    check-ins. Aggregates only (planned / usual / suggested time, counts, rates); actions the user said "not now" to
+    for this use case are left out."""
+    tz = user_timezone(user)
+    pattern = rhythm.build(actions, logs, today)
+    times, weekdays = {}, {}
+    for action in actions:
+        ref = alias.get(str(action["_id"]))
+        if ref is None or (code and (code, str(action["_id"])) in dismissed):
+            continue
+        best = timing.best_time(action, logs, tz, today)
+        if best:
+            times[ref] = {"planned": best["from"], "usual": best["median"], "to": best["to"], "done": best["done"]}
+        hint = timing.weekday_hint(action, pattern)
+        if hint:
+            weekdays[ref] = hint
+    return {"times": dict(sorted(times.items())), "weekdays": dict(sorted(weekdays.items()))}
