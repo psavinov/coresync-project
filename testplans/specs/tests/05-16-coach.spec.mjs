@@ -19,10 +19,11 @@ test('TOD-019/020 · Coach suggests the time check-ins cluster around; Move appl
   const u = await coached(page, 'advanced', ['times']);
   const card = coach(page);
   await expect(card.getByText('AI suggestion')).toBeVisible();
-  await expect(card.getByText(/around 19:\d\d, not 07:00\. Move it to 19:30\?/)).toBeVisible();
+  // the best-time text, or the same move under "At risk this week" when the walk also slips (each action once)
+  await expect(card.getByText(/(around 19:\d\d, not 07:00\. Move it to 19:30\?|Moving it to 19:30 could help\.)/)).toBeVisible();
   await card.getByRole('button', { name: 'Move “Coaching demo · Evening walk” to 19:30' }).click();
   await expect(toast(page).getByText('“Coaching demo · Evening walk” is now at 19:30.')).toBeVisible();
-  const actions = await api('GET', `/users/${u.id}/actions`, { token: u.token });
+  const actions = (await api('GET', `/users/${u.id}/actions`, { token: u.token })).items;
   const walk = actions.find((a) => a.summary === 'Coaching demo · Evening walk');
   expect(walk.start_date).toMatch(/T19:30:00$/);
   await page.reload();
@@ -34,14 +35,14 @@ test('TOD-021 · "Not now" hides the draft; Undo brings it back', async ({ page 
   await coach(page).getByRole('button', { name: 'Not now: Coaching demo · Evening walk' }).click();
   await expect(toast(page).getByText('Hidden for 4 weeks.')).toBeVisible();
   await toast(page).getByRole('button', { name: 'Undo' }).click();
-  await expect(coach(page).getByText(/Move it to 19:30\?/)).toBeVisible();
+  await expect(coach(page).getByRole('button', { name: 'Move “Coaching demo · Evening walk” to 19:30' })).toBeVisible();
   await coach(page).getByRole('button', { name: 'Not now: Coaching demo · Evening walk' }).click();
   await page.reload();
-  await expect(main(page).getByRole('heading', { name: 'Today' })).toBeVisible();
+  await expect(main(page).getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
   await expect(coach(page)).toHaveCount(0);
 });
 
-test('TOD-022 / PLN-019 · No Coach on Free (403) or without AI opt-in', async ({ page }) => {
+test('TOD-022 / PLN-019 · No Coach on Free (403) or without AI opt-in', async ({ page, browser }) => {
   const u = await coached(page, 'free', ['times']);
   await expect(main(page).getByRole('heading', { name: 'Due today' })).toBeVisible();
   await expect(coach(page)).toHaveCount(0);
@@ -50,11 +51,12 @@ test('TOD-022 / PLN-019 · No Coach on Free (403) or without AI opt-in', async (
   expect(res.status).toBe(403);
   expect((await res.json()).code).toBe('FEATURE_NOT_AVAILABLE');
 
-  const a = await coached(page, 'advanced', ['times']);
+  const other = await (await browser.newContext()).newPage();               // a second user: a fresh session
+  const a = await coached(other, 'advanced', ['times']);
   await api('POST', `/users/${a.id}/consents`, { token: a.token, body: { kind: 'ai_suggestions', granted: false, source: 'settings' } });
-  await page.reload();
-  await expect(main(page).getByRole('heading', { name: 'Due today' })).toBeVisible();
-  await expect(coach(page)).toHaveCount(0);
+  await other.reload();
+  await expect(main(other).getByRole('heading', { name: 'Due today' })).toBeVisible();
+  await expect(coach(other)).toHaveCount(0);
 });
 
 test('TOD-024/025 · At risk this week: the remedy opens the goal; nothing changes', async ({ page }) => {

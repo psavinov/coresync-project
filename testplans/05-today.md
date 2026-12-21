@@ -110,8 +110,10 @@ in to AI suggestions and adds a value "Coaching demo"; `--clear` removes it agai
 ### TOD-019 · Coach suggests a better time
 - User: Advanced, after the seed script (scenario `times`)
 - Steps: 1. Open Today.
-- Expected: A "Coach" card labelled "AI suggestion": "You usually check in on “Coaching demo · Evening walk” around
-  19:xx, not 07:00. Move it to 19:30?" with "Move to 19:30" and "Not now", and thumbs up/down under it.
+- Expected: A "Coach" card labelled "AI suggestion" with "Move to 19:30" and "Not now" for “Coaching demo · Evening
+  walk”, and thumbs up/down under it. The text is "You usually check in on … around 19:xx, not 07:00. Move it to
+  19:30?", or, when the walk also slips this week, under "At risk this week": "… may slip: done N of the last M
+  times. Moving it to 19:30 could help." (each action shows once, at-risk first; TOD-031).
 
 ### TOD-020 · Move to the suggested time
 - User: Advanced (TOD-019)

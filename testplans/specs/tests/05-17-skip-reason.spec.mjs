@@ -14,7 +14,7 @@ async function today(page) {
 }
 
 async function logOf(u, summary) {
-  const actions = await api('GET', `/users/${u.id}/actions`, { token: u.token });
+  const actions = (await api('GET', `/users/${u.id}/actions`, { token: u.token })).items;
   const id = actions.find((a) => a.summary === summary)._id;
   const logs = await api('GET', `/users/${u.id}/action-logs`, { token: u.token });
   return logs.find((l) => l.action_id === id);
