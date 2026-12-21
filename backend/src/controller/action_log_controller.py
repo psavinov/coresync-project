@@ -12,6 +12,7 @@ import json
 
 from flask import Blueprint, g, request
 
+from ai import moderation, themes
 from analytics import track
 from db.connection import get_db
 from metrics import count
@@ -69,15 +70,29 @@ def check_in(user_id, action_id):
     if not due:
         return error(400, "This action isn't scheduled on that day.", code="NOT_AN_OCCURRENCE",
                      params={"date": day.isoformat()})
-    log, created = record_check_in(get_db(), user_id, action, day.isoformat(), body.get("status"), body.get("note"))
-    track("check_in_recorded", {"action_id": action_id, "status": log["status"]}, user_id=user_id)
+    note = body.get("note")
+    # I-16.15: a note is the user's own text; a crisis phrase gets the calm resources card (nothing about the match
+    # is stored or tracked), and only then is it never read for a theme.
+    crisis = moderation.classify([note], moderation.CRISIS) if isinstance(note, str) and note.strip() else None
+    inferred = None
+    if (not crisis and not body.get("reason") and body.get("status") == "skipped" and isinstance(note, str)
+            and g.current_user.get("ai_opt_in")):
+        found = themes.infer(note)
+        inferred = found[:2] if found else None
+    log, created = record_check_in(get_db(), user_id, action, day.isoformat(), body.get("status"), note,
+                                   reason=body.get("reason"), inferred=inferred)
+    track("check_in_recorded", {"action_id": action_id, "status": log["status"],
+                                **({"reason": log["reason"]} if log.get("reason") else {})}, user_id=user_id)
     count("check_ins_total", status=log["status"])                     # OB-11
     if log["status"] == "done":                                        # I-15.13: once per action and day
         webhooks.emit(get_db(), user_id, "action.completed",
                       {"action_id": action_id, "goal_id": action.get("goal_id"), "value_id": action.get("value_id"),
                        "summary": action.get("summary"), "date": day.isoformat()},
                       natural_key=f"{action_id}:{day.isoformat()}")
-    return _out(log), 201 if created else 200
+    out = _out(log)
+    if crisis:
+        out = json.dumps({**json.loads(out), "support": moderation.resources(crisis, g.current_user.get("language"))})
+    return out, 201 if created else 200
 
 
 @bp.route("/users/<user_id>/actions/<action_id>/logs/<date>", methods=["DELETE"])

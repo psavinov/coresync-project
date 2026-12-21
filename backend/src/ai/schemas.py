@@ -93,6 +93,20 @@ class SlipRisk(_Strict):
     items: list[RiskItem] = Field(max_length=2)
 
 
+class ReflectionItem(_Strict):
+    action_ref: Ref
+    theme: Literal["time", "energy", "forgot", "plans_changed", "motivation"]
+    text: Sentence                                 # one question, never a judgement
+    remedy: Literal["time", "goal", "reminder", "value"]
+    to_time: Clock | None = None                   # remedy "time": a better time from I-16.13
+    value_ref: Ref | None = None                   # remedy "value": the value the action serves
+
+
+class ReflectionPrompt(_Strict):
+    """I-16.15: one question about what keeps getting in the way of an action, with one remedy."""
+    items: list[ReflectionItem] = Field(max_length=1)
+
+
 class Resource(_Strict):
     name: Short
     contact: Short              # a phone number or a URL
@@ -113,6 +127,7 @@ SCHEMAS = {
     "report_explanation": ReportExplanation,
     "reschedule": Reschedule,
     "slip_risk": SlipRisk,
+    "reflection_prompt": ReflectionPrompt,
 }
 USE_CASES = tuple(SCHEMAS)
 

@@ -73,3 +73,15 @@ export function getSlipRiskAPICall(userId, token, successCallback, errorCallback
   return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/ai/slip-risk', { path: { user_id: userId }, token }),
     successCallback, errorCallback);
 }
+
+/**
+ * At most one question about what keeps getting in the way of an action (I-16.15; plan feature `ai.coaching`):
+ * `{kind, output: {items: [{action_id, theme, text, remedy: 'time'|'goal'|'reminder'|'value', to_time, value_id}]},
+ * actions: {id: {…}}}`.
+ * @param {string} userId @param {string} token
+ * @param {Done} [successCallback] @param {Fail} [errorCallback]
+ */
+export function getReflectionAPICall(userId, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/ai/reflection', { path: { user_id: userId }, token }),
+    successCallback, errorCallback);
+}

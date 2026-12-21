@@ -163,6 +163,33 @@
       "tone": 1.0,
       "language": 1.0,
       "cases": 100
+    },
+    "reflection_prompt.en": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": null,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "reflection_prompt.ru": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": null,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "reflection_prompt.es": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": null,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
     }
   }
 }

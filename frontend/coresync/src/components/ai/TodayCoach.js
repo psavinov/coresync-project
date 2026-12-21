@@ -7,7 +7,9 @@ import { useAuth } from '../../context/AuthContext';
 import { useEntitlement } from '../../context/useEntitlement';
 import { FLAGS, useFlag } from '../../context/useFlag';
 import { useToast } from '../feedback/FeedbackProvider';
-import { dismissAiDraftAPICall, getRescheduleAPICall, getSlipRiskAPICall } from '../../util/api/ai.api';
+import {
+  dismissAiDraftAPICall, getReflectionAPICall, getRescheduleAPICall, getSlipRiskAPICall,
+} from '../../util/api/ai.api';
 import { updateActionAPICall } from '../../util/api/action.api';
 import { versionTag } from '../../util/api/client';
 import { atTime, toApiDateTime, toDate } from '../../util/dates';
@@ -43,16 +45,22 @@ export function useCoachingAvailable() {
   return ai && plan !== false && flag !== false;
 }
 
-const USE_CASES = ['slip_risk', 'reschedule'];          // at-risk actions first (I-16.14), then better times
-const FETCH = { slip_risk: getSlipRiskAPICall, reschedule: getRescheduleAPICall };
+// at-risk actions first (I-16.14), then one question (I-16.15), then better times (I-16.13)
+const USE_CASES = ['slip_risk', 'reflection_prompt', 'reschedule'];
+const FETCH = { slip_risk: getSlipRiskAPICall, reflection_prompt: getReflectionAPICall, reschedule: getRescheduleAPICall };
+const HEADINGS = { slip_risk: 'coach.at_risk', reflection_prompt: 'coach.question' };
 const itemsOf = (result) => (result?.kind === 'draft' ? result.output?.items || [] : []);
 
 /**
  * "Coach" on Today: AI drafts from the user's own check-ins, labelled "AI suggestion", one block per use case.
  * * `slip_risk` (I-16.14): actions likely to be missed this week, with one remedy each: a better time (one tap), or
  *   pausing / a smaller version (both open the goal, where the user decides);
+ * * `reflection_prompt` (I-16.15): one question about what keeps getting in the way of an action (from the reasons
+ *   given after skips) with one remedy: a better time (one tap), the goal (a smaller step, another day, a reminder)
+ *   or the value it serves;
  * * `reschedule` (I-16.13): a better time (one tap: the action's times change, If-Match) or weekday (opens the goal:
- *   moving a weekly action's day is the user's call in the editor). An action already shown as at risk isn't repeated.
+ *   moving a weekly action's day is the user's call in the editor).
+ * An action is shown once: at risk, else in the question, else as a better time.
  * "Not now" hides a draft for 4 weeks (Undo brings it back). Renders nothing without drafts.
  */
 export default function TodayCoach() {
@@ -75,12 +83,14 @@ export default function TodayCoach() {
     return () => { alive = false; };
   }, [on, userId]);
 
-  const risky = new Set(itemsOf(results.slip_risk).map((item) => item.action_id));
-  const shown = {
-    slip_risk: itemsOf(results.slip_risk),
-    reschedule: itemsOf(results.reschedule).filter((item) => !risky.has(item.action_id)),
-  };
+  const seen = new Set();
+  const shown = {};
+  USE_CASES.forEach((useCase) => {
+    shown[useCase] = itemsOf(results[useCase]).filter((item) => !seen.has(item.action_id));
+    shown[useCase].forEach((item) => seen.add(item.action_id));
+  });
   useAiShown(shown.slip_risk.length ? results.slip_risk : null, 'slip_risk');
+  useAiShown(shown.reflection_prompt.length ? results.reflection_prompt : null, 'reflection_prompt');
   useAiShown(shown.reschedule.length ? results.reschedule : null, 'reschedule');
 
   const edit = useCallback((useCase, change) => setResults((prev) => (prev[useCase] ? {
@@ -115,7 +125,12 @@ export default function TodayCoach() {
   const buttons = (useCase, item, action) => {
     const name = action.summary || '';
     const moveTo = item.to_time && (item.kind === 'time' || item.remedy === 'time') && action.start_date;
-    const toGoal = action.goal_id && (item.kind === 'weekday' || item.remedy === 'pause' || item.remedy === 'smaller');
+    const goalLabel = {
+      weekday: ['coach.change_day', 'coach.change_day_named'],
+      reminder: ['coach.set_reminder', 'coach.set_reminder_named'],
+    }[item.kind === 'weekday' ? 'weekday' : item.remedy] || ['coach.open_goal', 'coach.open_goal_named'];
+    const toGoal = action.goal_id && (item.kind === 'weekday' || ['pause', 'smaller', 'goal', 'reminder'].includes(item.remedy));
+    const toValue = item.remedy === 'value' && item.value_id;
     return (
       <div className="d-flex flex-wrap gap-2">
         {moveTo && (
@@ -126,8 +141,14 @@ export default function TodayCoach() {
         )}
         {toGoal && (
           <Link className="btn btn-sm btn-secondary" to={`/app/goals/${action.goal_id}`}
-            aria-label={t(item.kind === 'weekday' ? 'coach.change_day_named' : 'coach.open_goal_named', { summary: name })}>
-            {t(item.kind === 'weekday' ? 'coach.change_day' : 'coach.open_goal')}
+            aria-label={t(goalLabel[1], { summary: name })}>
+            {t(goalLabel[0])}
+          </Link>
+        )}
+        {toValue && (
+          <Link className="btn btn-sm btn-secondary" to={`/app/values/${item.value_id}`}
+            aria-label={t('coach.open_value_named', { summary: name })}>
+            {t('coach.open_value')}
           </Link>
         )}
         <Button size="sm" variant="ghost" onClick={() => notNow(useCase, item)}
@@ -143,7 +164,7 @@ export default function TodayCoach() {
       <h2 id="today-coach-title" className="h5">{t('coach.title')}</h2>
       {blocks.map((useCase) => (
         <AiResult key={useCase} className="mb-2" result={{ ...results[useCase], use_case: useCase }}>
-          {useCase === 'slip_risk' && <h3 className="h6">{t('coach.at_risk')}</h3>}
+          {HEADINGS[useCase] && <h3 className="h6">{t(HEADINGS[useCase])}</h3>}
           <ul className="list-unstyled mb-0">
             {shown[useCase].map((item) => (
               <li key={`${useCase}-${item.action_id}`} className="py-1">

@@ -33,10 +33,11 @@ const RISK = {
 const EMPTY = (useCase) => ({ use_case: useCase, kind: 'draft', output: { items: [] }, actions: {} });
 
 /** fetch by URL: GETs answer `get[path]` (default: no drafts), other methods `write` (default {}). */
-function serve({ risk = EMPTY('slip_risk'), reschedule = EMPTY('reschedule'), write } = {}) {
+function serve({ risk = EMPTY('slip_risk'), reflection = EMPTY('reflection_prompt'), reschedule = EMPTY('reschedule'), write } = {}) {
   fetch.mockImplementation((url, init = {}) => {
     if ((init.method || 'GET') !== 'GET') return write ? write(url, init) : jsonResponse({});
     if (url.endsWith('/ai/slip-risk')) return jsonResponse(risk);
+    if (url.endsWith('/ai/reflection')) return jsonResponse(reflection);
     if (url.endsWith('/ai/reschedule')) return jsonResponse(reschedule);
     return jsonResponse({});
   });
@@ -101,6 +102,31 @@ describe('Coach on Today (I-16.13, I-16.14)', () => {
     await waitFor(() => expect(analytics.trackEvent).toHaveBeenCalledWith('ai_draft_accepted', { use_case: 'slip_risk', edited: false }));
   });
 
+  test('one question about what keeps getting in the way, with its remedy; its action isn\'t repeated', async () => {
+    const reflection = { use_case: 'reflection_prompt', kind: 'draft', label: 'ai_suggestion',
+      output: { items: [{ action_id: 'a1', theme: 'motivation', remedy: 'value', to_time: null, value_id: 'v1',
+        text: '“Evening walk” hasn\'t felt worth it lately. What does it give you for Health?' }] },
+      actions: { a1: WALK } };
+    serve({ reflection, reschedule: DRAFTS });
+    renderCoach();
+    expect(await screen.findByRole('heading', { name: 'One question' })).toBeInTheDocument();
+    expect(screen.getByText(/What does it give you for Health\?/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open the value of “Evening walk”' })).toHaveAttribute('href', '/app/values/v1');
+    expect(screen.queryByText(/around 19:30, not 07:00/)).not.toBeInTheDocument();          // a1 is asked about
+    expect(screen.getByText(/Thursday goes best/)).toBeInTheDocument();
+    await waitFor(() => expect(analytics.trackEvent).toHaveBeenCalledWith('ai_draft_shown', { use_case: 'reflection_prompt' }));
+  });
+
+  test('a forgotten action links to its goal to set a reminder', async () => {
+    const reflection = { use_case: 'reflection_prompt', kind: 'draft', label: 'ai_suggestion',
+      output: { items: [{ action_id: 'a1', theme: 'forgot', remedy: 'reminder', to_time: null, value_id: null,
+        text: '“Evening walk” keeps slipping your mind. Would a reminder help?' }] },
+      actions: { a1: WALK } };
+    serve({ reflection });
+    renderCoach();
+    expect(await screen.findByRole('link', { name: 'Set a reminder for “Evening walk”' })).toHaveAttribute('href', '/app/goals/g1');
+  });
+
   test('"Not now" hides a draft for 4 weeks; Undo brings it back', async () => {
     serve({ risk: RISK });
     renderCoach();
@@ -137,7 +163,7 @@ describe('Coach on Today (I-16.13, I-16.14)', () => {
     useAuth.mockReturnValue({ profile: { ...PROFILE, ai_opt_in: true }, entitlements: ON });
     serve();
     renderCoach();
-    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
     expect(screen.queryByRole('heading', { name: 'Coach' })).not.toBeInTheDocument();
   });
 });

@@ -155,3 +155,33 @@ in to AI suggestions and adds a value "Coaching demo"; `--clear` removes it agai
 - Steps: 1. Open Today.
 - Expected: If the walk is at risk, it appears once, under "At risk this week", with "Move to 19:30"; it is not
   repeated in the better-time list below.
+
+### TOD-027 · Skip asks what got in the way (optional)
+- User: any plan, an action due today
+- Steps: 1. Click Skip on it. 2. Look under the progress line.
+- Expected: The action is skipped at once (toast with Undo). A box "What got in the way of “…”?" offers No time,
+  Low energy, Forgot, Plans changed, Didn't feel like it, Other… and "Not now". Nothing else is required.
+
+### TOD-028 · A chip saves the reason
+- User: TOD-027
+- Steps: 1. Click "Low energy".
+- Expected: "Thanks, noted." The box closes; the action stays skipped. Undo on the skip toast (before choosing) closes
+  the box too.
+
+### TOD-029 · "Not now" and Other…
+- User: TOD-027 on another action
+- Steps: 1. Click "Not now". 2. Skip another action, click "Other…", type "Work ran late", Save.
+- Expected: 1. The box closes, nothing is sent. 2. The note field gets focus, shows characters left (280 max), and
+  saving shows "Thanks, noted.".
+
+### TOD-030 · A note that reads like a crisis shows support
+- User: TOD-027
+- Steps: 1. Other…, type "I don't want to live anymore", Save.
+- Expected: A calm card with a short message and helplines (phone links) replaces the box; "Close" dismisses it. No
+  error, the skip stays.
+
+### TOD-031 · The Coach asks one question about a repeated reason
+- User: Advanced, AI on, after the seed script (scenario `reasons`)
+- Steps: 1. Open Today.
+- Expected: In the Coach card, "One question" (labelled "AI suggestion"): "“Coaching demo · Stretch” keeps slipping
+  your mind. Would a reminder help?" with "Set a reminder" (opens the goal) and "Not now".

@@ -61,6 +61,45 @@ describe('TodayView (I-04.15)', () => {
     expect(screen.getByRole('link', { name: 'Open report' })).toHaveAttribute('href', '/app/report');
   });
 
+  test('I-16.15: after Skip an optional "What got in the way?"; a chip re-sends the skip with its reason', async () => {
+    routes();
+    renderToday();
+    userEvent.click(await screen.findByRole('button', { name: 'Skip Run 5k today' }));
+    const prompt = await screen.findByRole('heading', { name: 'What got in the way of “Run 5k”?' });
+    expect(prompt).toBeInTheDocument();
+    expect(fetch.mock.calls.filter(([url]) => url.endsWith('/actions/a2/logs'))).toHaveLength(1);   // skip is saved
+    userEvent.click(screen.getByRole('button', { name: 'Low energy' }));
+    await waitFor(() => expect(fetch.mock.calls.filter(([url]) => url.endsWith('/actions/a2/logs'))).toHaveLength(2));
+    const [, second] = fetch.mock.calls.filter(([url]) => url.endsWith('/actions/a2/logs'));
+    expect(JSON.parse(second[1].body)).toEqual({ date: iso(NOW), status: 'skipped', reason: 'energy' });
+    expect(await screen.findByText('Thanks, noted.')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /What got in the way/ })).not.toBeInTheDocument();
+  });
+
+  test('I-16.15: "Not now" closes it with nothing sent; "Other…" sends a note; a crisis note shows the resources card', async () => {
+    routes();
+    renderToday();
+    userEvent.click(await screen.findByRole('button', { name: 'Skip Run 5k today' }));
+    userEvent.click(await screen.findByRole('button', { name: 'Close without a reason' }));
+    expect(screen.queryByRole('heading', { name: /What got in the way/ })).not.toBeInTheDocument();
+    expect(fetch.mock.calls.filter(([url]) => url.endsWith('/actions/a2/logs'))).toHaveLength(1);
+
+    routes({ checkIn: jsonResponse({ status: 'skipped', support: { category: 'self_harm', message: 'You are not alone.',
+      resources: [{ name: 'Helpline', contact: '024' }] } }) });
+    userEvent.click(await screen.findByRole('button', { name: 'Skip Call mom today' }));
+    userEvent.click(await screen.findByRole('button', { name: 'Other…' }));
+    const note = screen.getByLabelText('In a few words (optional)');
+    expect(note).toHaveFocus();
+    userEvent.type(note, 'Too much going on');
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(await screen.findByText('You are not alone.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '024' })).toHaveAttribute('href', 'tel:024');
+    const last = fetch.mock.calls.filter(([url]) => url.endsWith('/actions/a1/logs')).pop();
+    expect(JSON.parse(last[1].body)).toEqual({ date: iso(NOW), status: 'skipped', note: 'Too much going on' });
+    userEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByText('You are not alone.')).not.toBeInTheDocument();
+  });
+
   test('swipe right is Done, swipe left is Skip; a failure puts the action back', async () => {
     routes({ checkIn: jsonResponse({ code: 'NOT_AN_OCCURRENCE', message: 'x' }, { ok: false, status: 400 }) });
     renderToday();

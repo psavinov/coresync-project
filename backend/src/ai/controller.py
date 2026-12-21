@@ -6,6 +6,7 @@ the service's result as is: `{use_case, kind: "draft" | "resources", label: "ai_
     POST /api/v1/users/<id>/ai/goal-sharpening       {"title", "value_id", "lang"?}               (I-16.06)
     GET  /api/v1/users/<id>/ai/reschedule            → better times / weekdays (I-16.13; plan feature ai.coaching)
     GET  /api/v1/users/<id>/ai/slip-risk             → actions likely to be missed this week (I-16.14; ai.coaching)
+    GET  /api/v1/users/<id>/ai/reflection            → one question about what keeps getting in the way (I-16.15)
     PUT|DELETE /api/v1/users/<id>/ai/drafts/<use_case>/<action_id>/dismiss   "not now" for 28 days / undo
 
 Errors: 503 `AI_DISABLED` (kill switch), 403 `AI_OPT_IN_REQUIRED`, 403 `LIMIT_REACHED` (`ai.requests_per_day`),
@@ -204,6 +205,20 @@ def slip_risk(user_id):
     A `time` remedy is applied like a reschedule draft; `pause` and `smaller` open the goal. Doesn't use the daily AI
     quota. 404 while the `ai_coaching` flag is off."""
     return _coaching("slip_risk", user_id)
+
+
+@bp.route("/users/<user_id>/ai/reflection", methods=["GET"])
+@rate_limit(30, 60, "ai")
+@returns_json
+@token_required
+@requires_feature("ai.coaching")
+@api_doc(errors=COACHING_ERRORS)
+def reflection(user_id):
+    """At most one question about an action skipped or missed ≥ 2 times in 14 days with one dominant reason
+    (I-16.15): `{kind, output: {items: [{action_id, theme, text, remedy: "time" | "goal" | "reminder" | "value",
+    to_time, value_id}]}, actions: {…}}`. `time` is applied like a reschedule draft; `goal` and `reminder` open the
+    goal, `value` the value. Never sees note text. Doesn't use the daily AI quota. 404 while `ai_coaching` is off."""
+    return _coaching("reflection_prompt", user_id)
 
 
 DRAFT_DISMISS_PATH = "/users/<user_id>/ai/drafts/<use_case>/<action_id>/dismiss"

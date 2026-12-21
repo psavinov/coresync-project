@@ -251,7 +251,24 @@
     "synced_other": "{{count}} registros sin conexión sincronizados.",
     "sync_dropped_one": "No se pudo guardar {{count}} registro sin conexión (puede que la acción haya cambiado).",
     "sync_dropped_other": "No se pudieron guardar {{count}} registros sin conexión (puede que las acciones hayan cambiado).",
-    "skip_ok": "¿Hoy no puedes con alguna? Sáltala: un salto honesto mantiene tu informe preciso."
+    "skip_ok": "¿Hoy no puedes con alguna? Sáltala: un salto honesto mantiene tu informe preciso.",
+    "reason_title": "¿Qué se interpuso en «{{summary}}»?",
+    "reason_group": "Motivos",
+    "reason_not_now": "Ahora no",
+    "reason_dismiss": "Cerrar sin motivo",
+    "reason_note_label": "En pocas palabras (opcional)",
+    "reason_note_help": "Quedan {{left}} caracteres. Solo tú ves tu nota.",
+    "reason_save": "Guardar",
+    "reason_saved": "Gracias, anotado.",
+    "reason_close": "Cerrar",
+    "reason": {
+      "time": "Sin tiempo",
+      "energy": "Sin energía",
+      "forgot": "Se me olvidó",
+      "plans_changed": "Cambio de planes",
+      "motivation": "No me apetecía",
+      "other": "Otro…"
+    }
   },
   "detail": {
     "back": "Volver a {{title}}",
@@ -394,6 +411,11 @@
     "at_risk": "En riesgo esta semana",
     "open_goal": "Abrir la meta",
     "open_goal_named": "Abrir la meta de «{{summary}}»",
-    "change_day_named": "Cambiar el día de «{{summary}}»"
+    "change_day_named": "Cambiar el día de «{{summary}}»",
+    "question": "Una pregunta",
+    "open_value": "Abrir el valor",
+    "open_value_named": "Abrir el valor de «{{summary}}»",
+    "set_reminder": "Poner un recordatorio",
+    "set_reminder_named": "Poner un recordatorio para «{{summary}}»"
   }
 }

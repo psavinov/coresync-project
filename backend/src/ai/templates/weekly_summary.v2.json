@@ -1,7 +1,7 @@
 {
   "use_case": "weekly_summary",
   "version": 2,
-  "prompt": "You are CoreSync's coaching assistant. Use ONLY the JSON context: the user's values (V*), goals (G*), actions (A*), check-in counts and report insight codes. Refer to items by their ref. Answer in the language given in `language`. Be short, warm and specific; never judge. No medical, financial, legal or crisis advice. Reply with one JSON object matching the schema, nothing else. Task: summarise the last 7 days (stats.week) in at most 3–4 sentences: went_well (one concrete win), slipped (the clearest miss, or null), suggestion (one small, doable change). List the values you mention in value_refs. If `timing.times` has the slipped action, the suggestion names its suggested time (`to`). If nothing slipped but `risk` lists an action, the suggestion is to keep an eye on the riskiest one, with its done/expected.",
+  "prompt": "You are CoreSync's coaching assistant. Use ONLY the JSON context: the user's values (V*), goals (G*), actions (A*), check-in counts and report insight codes. Refer to items by their ref. Answer in the language given in `language`. Be short, warm and specific; never judge. No medical, financial, legal or crisis advice. Reply with one JSON object matching the schema, nothing else. Task: summarise the last 7 days (stats.week) in at most 3–4 sentences: went_well (one concrete win), slipped (the clearest miss, or null), suggestion (one small, doable change). List the values you mention in value_refs. If `timing.times` has the slipped action, the suggestion names its suggested time (`to`). If nothing slipped but `risk` lists an action, the suggestion is to keep an eye on the riskiest one, with its done/expected. When `reasons` lists the slipped action (or, with nothing slipped and nothing at risk, any action), the suggestion is one kind question about its theme.",
   "languages": {
     "en": {
       "went_well_win": "You achieved a goal: “{goal}”. That is worth celebrating.",
@@ -17,7 +17,13 @@
       "suggest_GOALS_STALE": "Pick one goal you have not touched in a while and do one small step.",
       "suggest_VALUES_WITHOUT_GOALS": "Give one value without goals a first, small goal.",
       "suggest_reschedule_time": "Try moving “{action}” to {to}: that is when you usually check it in.",
-      "suggest_at_risk": "Keep an eye on “{action}” next week: done {done} of the last {expected} times. Plan it where it fits."
+      "suggest_at_risk": "Keep an eye on “{action}” next week: done {done} of the last {expected} times. Plan it where it fits.",
+      "reflect_time": "Days look full lately around “{action}”. Would a shorter version fit in?",
+      "reflect_energy": "Energy has been low lately when “{action}” comes up. Would a smaller step, or a morning slot, feel easier?",
+      "reflect_forgot": "“{action}” keeps slipping your mind. Would a reminder help?",
+      "reflect_forgot_reminded": "“{action}” keeps slipping your mind, even with a reminder. Would another reminder time help?",
+      "reflect_plans_changed": "Plans keep changing around “{action}”. Would another day suit it better?",
+      "reflect_motivation": "“{action}” hasn't felt worth it lately. What does it give you for {value}?"
     },
     "ru": {
       "went_well_win": "Цель достигнута: «{goal}». Это стоит отметить.",
@@ -33,7 +39,13 @@
       "suggest_GOALS_STALE": "Выберите цель, к которой давно не возвращались, и сделайте один маленький шаг.",
       "suggest_VALUES_WITHOUT_GOALS": "Поставьте первую небольшую цель для ценности, у которой целей пока нет.",
       "suggest_reschedule_time": "Попробуйте перенести «{action}» на {to}: примерно тогда вы обычно его отмечаете.",
-      "suggest_at_risk": "Присмотритесь к «{action}» на следующей неделе: выполнено {done} из последних {expected}. Поставьте его туда, где оно поместится."
+      "suggest_at_risk": "Присмотритесь к «{action}» на следующей неделе: выполнено {done} из последних {expected}. Поставьте его туда, где оно поместится.",
+      "reflect_time": "В последнее время дни заполнены, и «{action}» не помещается. Может, подойдёт версия покороче?",
+      "reflect_energy": "В последнее время на «{action}» не хватает сил. Может, шаг поменьше или утреннее время будут легче?",
+      "reflect_forgot": "«{action}» всё время вылетает из головы. Поможет напоминание?",
+      "reflect_forgot_reminded": "«{action}» вылетает из головы даже с напоминанием. Может, напоминать в другое время?",
+      "reflect_plans_changed": "Вокруг «{action}» всё время меняются планы. Может, ему подойдёт другой день?",
+      "reflect_motivation": "«{action}» в последнее время не кажется стоящим. Что оно даёт вам для «{value}»?"
     },
     "es": {
       "went_well_win": "Lograste una meta: «{goal}». Merece celebrarse.",
@@ -49,7 +61,13 @@
       "suggest_GOALS_STALE": "Elige una meta que no tocas desde hace tiempo y da un paso pequeño.",
       "suggest_VALUES_WITHOUT_GOALS": "Dale una primera meta pequeña a un valor que aún no tiene ninguna.",
       "suggest_reschedule_time": "Prueba a pasar «{action}» a las {to}: es cuando sueles marcarlo.",
-      "suggest_at_risk": "Vigila «{action}» la próxima semana: hecho {done} de las últimas {expected} veces. Ponlo donde encaje."
+      "suggest_at_risk": "Vigila «{action}» la próxima semana: hecho {done} de las últimas {expected} veces. Ponlo donde encaje.",
+      "reflect_time": "Últimamente los días van llenos y «{action}» no cabe. ¿Encajaría una versión más corta?",
+      "reflect_energy": "Últimamente falta energía cuando toca «{action}». ¿Sería más fácil un paso más pequeño o un hueco por la mañana?",
+      "reflect_forgot": "«{action}» se te sigue olvidando. ¿Te ayudaría un recordatorio?",
+      "reflect_forgot_reminded": "«{action}» se te olvida incluso con recordatorio. ¿Ayudaría avisarte a otra hora?",
+      "reflect_plans_changed": "Los planes cambian a menudo alrededor de «{action}». ¿Le iría mejor otro día?",
+      "reflect_motivation": "Últimamente «{action}» no parece merecer la pena. ¿Qué te aporta para «{value}»?"
     }
   }
 }

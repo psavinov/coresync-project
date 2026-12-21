@@ -7,6 +7,8 @@ Check-ins carry the time they were made, which no tester can fake through the ap
   around 19:30 local time, so "Move to 19:30" appears.
 * `risk` (I-16.14): a "Coaching demo · Read 20 pages" action, daily for 6 weeks and done only 4 times, so it shows as
   "At risk this week" (with "Open the goal": no better time is known for it).
+* `reasons` (I-16.15): a "Coaching demo · Stretch" action, daily for 3 weeks, done except the last 3 days, skipped
+  with "Forgot" twice and "No time" once, so the Coach asks "Would a reminder help?" (with "Set a reminder").
 
 Everything it creates sits under a value "Coaching demo" (titles start with "Coaching demo"), and a rerun first
 removes what the previous run made. The account must exist; it is opted in to AI suggestions. Refuses to run unless
@@ -22,7 +24,7 @@ from util.reminder_schedule import user_timezone
 from util.time_util import UTC, utcnow
 
 PREFIX = "Coaching demo"
-SCENARIOS = ("times", "risk")
+SCENARIOS = ("times", "risk", "reasons")
 
 
 def _id():
@@ -65,10 +67,10 @@ def _action(db, user_id, value_id, goal_id, summary, start, now, **extra):
     return action_id
 
 
-def _log(db, user_id, action_id, value_id, goal_id, day, status, made_at):
+def _log(db, user_id, action_id, value_id, goal_id, day, status, made_at, reason=None):
     db.action_logs.insert_one({"_id": _id(), "user_id": user_id, "action_id": action_id, "goal_id": goal_id,
                                "value_id": value_id, "occurrence_date": day.isoformat(), "status": status,
-                               "note": None, "created_at": made_at, "updated_at": made_at})
+                               "note": None, "reason": reason, "created_at": made_at, "updated_at": made_at})
 
 
 def times(db, user, value_id, goal_id, today, tz, now):
@@ -86,6 +88,17 @@ def risk(db, user, value_id, goal_id, today, tz, now):
     for i in (3, 11, 20, 33):
         day = today - dt.timedelta(days=i)
         _log(db, user["_id"], action_id, value_id, goal_id, day, "done", _at(day, 21, 10, tz))
+    return action_id
+
+
+def reasons(db, user, value_id, goal_id, today, tz, now):
+    start = dt.datetime.combine(today - dt.timedelta(days=21), dt.time(22, 0))
+    action_id = _action(db, user["_id"], value_id, goal_id, "Stretch", start, now)
+    for i in range(1, 22):
+        day = today - dt.timedelta(days=i)
+        skip = {1: "forgot", 2: "time", 3: "forgot"}.get(i)
+        _log(db, user["_id"], action_id, value_id, goal_id, day, "skipped" if skip else "done", _at(day, 22, 5, tz),
+             reason=skip)
     return action_id
 
 

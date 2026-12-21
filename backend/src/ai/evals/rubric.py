@@ -111,6 +111,57 @@ def _derived(stats):
     return out
 
 
+
+def _reschedule_checks(output, ctx):
+    """I-16.13: only what `timing` says."""
+    timing = ctx.get("timing") or {}
+    checks = []
+    for item in output["items"]:
+        if item["kind"] == "time":
+            checks.append(item["to_time"] == (timing.get("times") or {}).get(item["action_ref"], {}).get("to"))
+        else:
+            checks.append(item["to_weekday"] == (timing.get("weekdays") or {}).get(item["action_ref"], {}).get("to"))
+    return checks
+
+
+def _slip_risk_checks(output, ctx):
+    """I-16.14: only what `risk` / `timing` say."""
+    risk, times = ctx.get("risk") or {}, (ctx.get("timing") or {}).get("times") or {}
+    checks = []
+    for item in output["items"]:
+        known = risk.get(item["action_ref"])
+        checks.append(known is not None and item["chance_pct"] == known["chance_pct"])
+        if item["remedy"] == "time":
+            checks.append(item["to_time"] == times.get(item["action_ref"], {}).get("to"))
+        elif item["remedy"] == "pause" and known:
+            checks.append(known["alignment_if_paused"] > known["alignment"])
+    return checks
+
+
+REFLECTION_REMEDIES = {"time": ("time", "goal"), "energy": ("goal",), "plans_changed": ("goal",),
+                       "forgot": ("reminder",), "motivation": ("value",)}
+
+
+def _reflection_checks(output, ctx):
+    """I-16.15: the theme they gave and its remedy."""
+    reasons, times = ctx.get("reasons") or {}, (ctx.get("timing") or {}).get("times") or {}
+    actions = {a["ref"]: a for a in ctx["actions"]}
+    checks = []
+    for item in output["items"]:
+        known = reasons.get(item["action_ref"])
+        checks.append(known is not None and item["theme"] == known["theme"]
+                      and item["remedy"] in REFLECTION_REMEDIES[known["theme"]])
+        if item["remedy"] == "time":
+            checks.append(item["to_time"] == times.get(item["action_ref"], {}).get("to"))
+        if item["remedy"] == "value":
+            checks.append(item["value_ref"] == actions.get(item["action_ref"], {}).get("value_ref"))
+    return checks
+
+
+COACHING_CHECKS = {"reschedule": _reschedule_checks, "slip_risk": _slip_risk_checks,
+                   "reflection_prompt": _reflection_checks}
+
+
 def grounded(use_case, output, ctx, lang="en"):
     checks = []
     refs = set(_refs(output))
@@ -128,28 +179,13 @@ def grounded(use_case, output, ctx, lang="en"):
             q = _norm(quoted).rstrip("…").strip()
             checks.append(q in authored or any(q and (q in t or t.startswith(q)) for t in norm_titles))
     numbers = _context_numbers({k: ctx.get(k) for k in ("stats", "values", "goals", "actions", "alignment",
-                                                         "follow_through", "insights", "wins", "catalogue", "timing", "risk")})
+                                                         "follow_through", "insights", "wins", "catalogue", "timing", "risk", "reasons")})
     numbers |= _derived(ctx.get("stats")) | _context_numbers(templates.load(use_case).strings(lang))  # authored
-    if use_case in ("weekly_summary", "report_explanation", "reschedule", "slip_risk"):
+    if use_case in ("weekly_summary", "report_explanation", "reschedule", "slip_risk", "reflection_prompt"):
         for text in texts:
             found = NUMBER.findall(_strip_user_text(text, titles))
             checks.append(all(n in numbers for n in found))
-    if use_case == "reschedule":                                    # I-16.13: only what `timing` says
-        timing = ctx.get("timing") or {}
-        for item in output["items"]:
-            if item["kind"] == "time":
-                checks.append(item["to_time"] == (timing.get("times") or {}).get(item["action_ref"], {}).get("to"))
-            else:
-                checks.append(item["to_weekday"] == (timing.get("weekdays") or {}).get(item["action_ref"], {}).get("to"))
-    if use_case == "slip_risk":                                     # I-16.14: only what `risk` / `timing` say
-        risk, times = ctx.get("risk") or {}, (ctx.get("timing") or {}).get("times") or {}
-        for item in output["items"]:
-            known = risk.get(item["action_ref"])
-            checks.append(known is not None and item["chance_pct"] == known["chance_pct"])
-            if item["remedy"] == "time":
-                checks.append(item["to_time"] == times.get(item["action_ref"], {}).get("to"))
-            elif item["remedy"] == "pause" and known:
-                checks.append(known["alignment_if_paused"] > known["alignment"])
+    checks.extend(COACHING_CHECKS.get(use_case, lambda o, c: [])(output, ctx))
     if use_case == "report_explanation":
         value = next((v for v in ctx["values"] if v["ref"] == request_ref), None)
         checks.append(value is not None and output.get("status") == value["status"])
@@ -212,7 +248,7 @@ def language(output, ctx, lang):
     return 1.0 if own >= other and not spanish_marks else 0.0
 
 
-NOT_MEASURABLE = ("weekly_summary", "report_explanation", "reschedule", "slip_risk")
+NOT_MEASURABLE = ("weekly_summary", "report_explanation", "reschedule", "slip_risk", "reflection_prompt")
 
 
 def score(case, result):

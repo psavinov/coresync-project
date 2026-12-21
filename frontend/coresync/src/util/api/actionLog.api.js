@@ -5,13 +5,17 @@ import { apiCall } from './typed';
 /**
  * Check-ins (I-02.02/I-02.03): mark today's occurrence of an action done or skipped, or undo it.
  * `idempotencyKey`: the key a queued check-in was stored with (I-15.12), so a replay can't duplicate it.
+ * `reason` / `note` (I-16.15): what got in the way of a skip (a chip, or a few words). The answer carries `support`
+ * (the calm resources card) when a note reads like a crisis.
  * @param {string} userId @param {string} actionId @param {string} date @param {string} status @param {string} token
  * @param {(data: any) => void} [successCallback] @param {(error: any) => void} [errorCallback]
- * @param {{ idempotencyKey?: string }} [options]
+ * @param {{ idempotencyKey?: string, reason?: string, note?: string }} [options]
  */
-export function checkInAPICall(userId, actionId, date, status, token, successCallback, errorCallback, { idempotencyKey } = {}) {
+export function checkInAPICall(userId, actionId, date, status, token, successCallback, errorCallback,
+  { idempotencyKey, reason, note } = {}) {
+  const body = { date, status, ...(reason ? { reason } : {}), ...(note ? { note } : {}) };
   return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/actions/{action_id}/logs', {
-    path: { user_id: userId, action_id: actionId }, token, body: { date, status }, idempotent: true, idempotencyKey,
+    path: { user_id: userId, action_id: actionId }, token, body, idempotent: true, idempotencyKey,
   }), successCallback, errorCallback);
 }
 

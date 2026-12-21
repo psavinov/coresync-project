@@ -7,7 +7,7 @@ Pseudonymised and minimal:
   document isn't read except to know which words to scrub;
 * titles and summaries (the user's own planning text, needed for grounded answers) are scrubbed of e-mail
   addresses, URLs, phone numbers, @handles and the user's own name;
-* dates become relative (`days_left`), check-ins become counts.
+* dates become relative (`days_left`), check-ins become counts; skip reasons become theme counts (never note text).
 
 Same data → same context (sorted, aliases by importance then id), which is what makes the 24 h cache work.
 """
@@ -15,7 +15,7 @@ import datetime as dt
 import re
 from dataclasses import dataclass, field
 
-from ai import risk as slip_risk, timing
+from ai import risk as slip_risk, themes, timing
 from report import whatif
 from report import engine, insights as report_insights, rhythm, store as report_store
 from report.occurrences import _day, aggregate
@@ -31,9 +31,11 @@ _HANDLE = re.compile(r"(?<!\w)@\w{2,}")
 TITLE_MAX = 120
 WEEK, MONTH = 7, 28
 # I-16.13+: coaching use cases also see when things get done (aggregates only) and 12 weeks of check-ins
-TIMING_USE_CASES = frozenset({"reschedule", "weekly_summary", "slip_risk"})
+TIMING_USE_CASES = frozenset({"reschedule", "weekly_summary", "slip_risk", "reflection_prompt"})
 RISK_USE_CASES = frozenset({"slip_risk", "weekly_summary"})                     # I-16.14
-DISMISS_CODES = {"reschedule": "AI_RESCHEDULE", "slip_risk": "AI_SLIP_RISK"}   # "not now" on a coaching draft (28 days)
+REASON_USE_CASES = frozenset({"reflection_prompt", "weekly_summary"})          # I-16.15
+# "not now" on a coaching draft (28 days)
+DISMISS_CODES = {"reschedule": "AI_RESCHEDULE", "slip_risk": "AI_SLIP_RISK", "reflection_prompt": "AI_REFLECTION"}
 HISTORY_DAYS = 7 * 12
 
 
@@ -158,7 +160,25 @@ def build(db, user, today, use_case, language="en", request=None, catalogue=None
         data["timing"] = _timing(actions, logs, alias, user, today, dismissed, DISMISS_CODES.get(use_case))
     if use_case in RISK_USE_CASES:
         data["risk"] = _risk(db, values, goals, actions, logs, alias, today, dismissed, DISMISS_CODES.get(use_case))
+    if use_case in REASON_USE_CASES:
+        data["reasons"] = _reasons(db, user_id, actions, logs, alias, today, dismissed, DISMISS_CODES.get(use_case))
     return Context(data=data, refs=refs)
+
+
+def _reasons(db, user_id, actions, logs, alias, today, dismissed, code):
+    """I-16.15: actions skipped or missed ≥ 2 times in 14 days with one dominant reason (chips, else themes inferred
+    from notes): the theme, its count of the reasons, the slips and whether a reminder is on. Counts only."""
+    found = themes.counts(actions, logs, today)
+    notify = {str(d["_id"]): bool(d.get("notify")) for d in
+              db.actions.find({"user_id": user_id, "_id": {"$in": list(found)}}, {"notify": 1})} if found else {}
+    out = {}
+    for aid, entry in found.items():
+        theme = themes.dominant(entry)
+        if theme is None or aid not in alias or (code and (code, aid) in dismissed):
+            continue
+        out[alias[aid]] = {"theme": theme, "count": entry["themes"][theme], "reasons": sum(entry["themes"].values()),
+                           "skipped": entry["skipped"], "missed": entry["missed"], "reminder": notify.get(aid, False)}
+    return dict(sorted(out.items(), key=lambda kv: int(kv[0][1:])))
 
 
 def _risk(db, values, goals, actions, logs, alias, today, dismissed, code):

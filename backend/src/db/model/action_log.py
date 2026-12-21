@@ -11,6 +11,8 @@ from util.time_util import utcnow
 # The user's local calendar day of the occurrence, "YYYY-MM-DD" (the same day the reminder showed).
 OccurrenceDate = Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}$")]
 CheckInStatus = Literal["done", "skipped"]
+# I-16.15: what got in the way of a skip (a chip after Skip; ai/themes.py THEMES)
+SkipReason = Literal["time", "energy", "forgot", "plans_changed", "motivation", "other"]
 
 
 class ActionLog(BaseMongoModel):
@@ -22,6 +24,9 @@ class ActionLog(BaseMongoModel):
     occurrence_date: OccurrenceDate
     status: CheckInStatus
     note: Optional[Annotated[str, StringConstraints(strip_whitespace=True, max_length=280)]] = None
+    reason: Optional[SkipReason] = None                  # the user's chip (skips only)
+    reason_inferred: Optional[SkipReason] = None         # derived from `note` when there's no chip (AI opt-in only)
+    reason_score: Optional[float] = None
     created_at: dt.datetime = Field(default_factory=utcnow)
     updated_at: dt.datetime = Field(default_factory=utcnow)
 

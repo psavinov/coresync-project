@@ -69,3 +69,12 @@ test('TOD-024/025 · At risk this week: the remedy opens the goal; nothing chang
   await expect(main(page).getByText('Coaching demo · Read 20 pages')).toBeVisible();
   expect(await api('GET', `/users/${u.id}/actions`, { token: u.token })).toEqual(before);
 });
+
+test('TOD-031 · One question about a repeated reason; "Set a reminder" opens the goal', async ({ page }) => {
+  await coached(page, 'advanced', ['reasons']);
+  const card = coach(page);
+  await expect(card.getByRole('heading', { name: 'One question' })).toBeVisible();
+  await expect(card.getByText('“Coaching demo · Stretch” keeps slipping your mind. Would a reminder help?')).toBeVisible();
+  await card.getByRole('link', { name: 'Set a reminder for “Coaching demo · Stretch”' }).click();
+  await expect(page).toHaveURL(/\/app\/goals\//);
+});

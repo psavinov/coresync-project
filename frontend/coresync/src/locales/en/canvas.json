@@ -244,7 +244,24 @@
     "synced_other": "{{count}} offline check-ins synced.",
     "sync_dropped_one": "{{count}} offline check-in couldn't be saved (the action may have changed).",
     "sync_dropped_other": "{{count}} offline check-ins couldn't be saved (the actions may have changed).",
-    "skip_ok": "Can't do one today? Skip it: an honest skip keeps your report accurate."
+    "skip_ok": "Can't do one today? Skip it: an honest skip keeps your report accurate.",
+    "reason_title": "What got in the way of “{{summary}}”?",
+    "reason_group": "Reasons",
+    "reason_not_now": "Not now",
+    "reason_dismiss": "Close without a reason",
+    "reason_note_label": "In a few words (optional)",
+    "reason_note_help": "{{left}} characters left. Only you see your note.",
+    "reason_save": "Save",
+    "reason_saved": "Thanks, noted.",
+    "reason_close": "Close",
+    "reason": {
+      "time": "No time",
+      "energy": "Low energy",
+      "forgot": "Forgot",
+      "plans_changed": "Plans changed",
+      "motivation": "Didn't feel like it",
+      "other": "Other…"
+    }
   },
   "detail": {
     "back": "Back to {{title}}",
@@ -387,6 +404,11 @@
     "at_risk": "At risk this week",
     "open_goal": "Open the goal",
     "open_goal_named": "Open the goal of “{{summary}}”",
-    "change_day_named": "Change the day of “{{summary}}”"
+    "change_day_named": "Change the day of “{{summary}}”",
+    "question": "One question",
+    "open_value": "Open the value",
+    "open_value_named": "Open the value of “{{summary}}”",
+    "set_reminder": "Set a reminder",
+    "set_reminder_named": "Set a reminder for “{{summary}}”"
   }
 }

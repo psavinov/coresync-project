@@ -1,0 +1,34 @@
+{
+  "use_case": "reflection_prompt",
+  "version": 1,
+  "prompt": "You are CoreSync's coaching assistant. Use ONLY the JSON context. `reasons` lists actions (A*) the user skipped or missed at least twice in two weeks, with the dominant reason they gave (theme: time, energy, forgot, plans_changed, motivation), how many skips/misses, and whether a reminder is on. Ask ONE kind question about the first of them and offer one remedy: theme time → `time` with to_time = timing.times[ref].to when present, else `goal`; energy, plans_changed → `goal`; forgot → `reminder`; motivation → `value` with value_ref = the action's value. Answer in the language given in `language`. A question, never a judgement. No medical, financial, legal or crisis advice. Reply with one JSON object matching the schema, nothing else.",
+  "languages": {
+    "en": {
+      "q_time_move": "Days look full lately around “{action}”. Would {to}, when you usually check it in, work better?",
+      "q_time": "Days look full lately around “{action}”. Would a shorter version fit in?",
+      "q_energy": "Energy has been low lately when “{action}” comes up. Would a smaller step, or a morning slot, feel easier?",
+      "q_forgot": "“{action}” keeps slipping your mind. Would a reminder help?",
+      "q_forgot_reminded": "“{action}” keeps slipping your mind, even with a reminder. Would another reminder time help?",
+      "q_plans_changed": "Plans keep changing around “{action}”. Would another day suit it better?",
+      "q_motivation": "“{action}” hasn't felt worth it lately. What does it give you for {value}?"
+    },
+    "ru": {
+      "q_time_move": "В последнее время дни заполнены, и «{action}» не помещается. Может, лучше в {to}, когда вы обычно отмечаете?",
+      "q_time": "В последнее время дни заполнены, и «{action}» не помещается. Может, подойдёт версия покороче?",
+      "q_energy": "В последнее время на «{action}» не хватает сил. Может, шаг поменьше или утреннее время будут легче?",
+      "q_forgot": "«{action}» всё время вылетает из головы. Поможет напоминание?",
+      "q_forgot_reminded": "«{action}» вылетает из головы даже с напоминанием. Может, напоминать в другое время?",
+      "q_plans_changed": "Вокруг «{action}» всё время меняются планы. Может, ему подойдёт другой день?",
+      "q_motivation": "«{action}» в последнее время не кажется стоящим. Что оно даёт вам для «{value}»?"
+    },
+    "es": {
+      "q_time_move": "Últimamente los días van llenos y «{action}» no cabe. ¿Te iría mejor a las {to}, cuando sueles marcarlo?",
+      "q_time": "Últimamente los días van llenos y «{action}» no cabe. ¿Encajaría una versión más corta?",
+      "q_energy": "Últimamente falta energía cuando toca «{action}». ¿Sería más fácil un paso más pequeño o un hueco por la mañana?",
+      "q_forgot": "«{action}» se te sigue olvidando. ¿Te ayudaría un recordatorio?",
+      "q_forgot_reminded": "«{action}» se te olvida incluso con recordatorio. ¿Ayudaría avisarte a otra hora?",
+      "q_plans_changed": "Los planes cambian a menudo alrededor de «{action}». ¿Le iría mejor otro día?",
+      "q_motivation": "Últimamente «{action}» no parece merecer la pena. ¿Qué te aporta para «{value}»?"
+    }
+  }
+}

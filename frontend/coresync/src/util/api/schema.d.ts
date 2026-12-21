@@ -1249,6 +1249,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/users/{user_id}/ai/reflection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** At most one question about an action skipped or missed ≥ 2 times in 14 days with one dominant reason (I-16.15): `{kind, output: {items: [{action_id, theme, text, remedy: "time" | "goal" | "reminder" | */
+        get: operations["ai_reflection_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/{user_id}/ai/report-explanation": {
         parameters: {
             query?: never;
@@ -2593,6 +2610,21 @@ export interface components {
             note: string | null;
             /** Occurrence Date */
             occurrence_date: string;
+            /**
+             * Reason
+             * @default null
+             */
+            reason: ("time" | "energy" | "forgot" | "plans_changed" | "motivation" | "other") | null;
+            /**
+             * Reason Inferred
+             * @default null
+             */
+            reason_inferred: ("time" | "energy" | "forgot" | "plans_changed" | "motivation" | "other") | null;
+            /**
+             * Reason Score
+             * @default null
+             */
+            reason_score: number | null;
             /**
              * Status
              * @enum {string}
@@ -9221,6 +9253,7 @@ export interface operations {
                 "application/json": {
                     date?: unknown;
                     note?: unknown;
+                    reason?: unknown;
                     status?: unknown;
                 } & {
                     [key: string]: unknown;
@@ -9838,6 +9871,100 @@ export interface operations {
                     "application/json": components["schemas"]["Error"] & {
                         /** @enum {unknown} */
                         code?: "AI_DISABLED";
+                    };
+                };
+            };
+        };
+    };
+    ai_reflection_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never> | unknown[];
+                };
+            };
+            /** @description Unauthorized: `UNAUTHORIZED` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "UNAUTHORIZED";
+                    };
+                };
+            };
+            /** @description Forbidden: `AI_OPT_IN_REQUIRED`, `FEATURE_NOT_AVAILABLE`, `FORBIDDEN`, `LIMIT_REACHED` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "AI_OPT_IN_REQUIRED" | "FEATURE_NOT_AVAILABLE" | "FORBIDDEN" | "LIMIT_REACHED";
+                    };
+                };
+            };
+            /** @description Not Found: `NOT_FOUND` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "NOT_FOUND";
+                    };
+                };
+            };
+            /** @description Too Many Requests: `RATE_LIMITED` */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "RATE_LIMITED";
+                    };
+                };
+            };
+            /** @description Internal Server Error: `SERVER_ERROR` */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "SERVER_ERROR";
+                    };
+                };
+            };
+            /** @description Service Unavailable: `AI_DISABLED`, `AI_UNAVAILABLE` */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "AI_DISABLED" | "AI_UNAVAILABLE";
                     };
                 };
             };

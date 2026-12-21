@@ -8,15 +8,24 @@ from util.time_util import utcnow
 COLLECTION = "action_logs"
 
 
-def record_check_in(db, user_id, action, occurrence_date, status, note=None):
-    """Upsert the log for this occurrence. Returns (log dict, created: bool)."""
+MUTABLE = ("status", "note", "reason", "reason_inferred", "reason_score", "updated_at")
+
+
+def record_check_in(db, user_id, action, occurrence_date, status, note=None, reason=None, inferred=None):
+    """Upsert the log for this occurrence. Returns (log dict, created: bool). `reason` (I-16.15): the skip chip;
+    `inferred`: (theme, score) derived from the note. Both are kept only for a skip; a new check-in replaces them."""
+    skipped = status == "skipped"
+    theme, score = inferred if (skipped and inferred and not reason) else (None, None)
     log = ActionLog(user_id=user_id, action_id=action["_id"], goal_id=action["goal_id"], value_id=action["value_id"],
-                    occurrence_date=occurrence_date, status=status, note=note or None)
+                    occurrence_date=occurrence_date, status=status, note=note or None,
+                    reason=reason if skipped else None, reason_inferred=theme, reason_score=score)
     now = utcnow()
-    on_insert = {k: v for k, v in log.model_dump(by_alias=True).items() if k not in ("status", "note", "updated_at")}
+    dumped = log.model_dump(by_alias=True)
+    on_insert = {k: v for k, v in dumped.items() if k not in MUTABLE}
     before = db[COLLECTION].find_one_and_update(
         {"action_id": action["_id"], "occurrence_date": occurrence_date, "user_id": user_id},
-        {"$set": {"status": log.status, "note": log.note, "updated_at": now}, "$setOnInsert": on_insert},
+        {"$set": {**{k: dumped[k] for k in MUTABLE if k != "updated_at"}, "updated_at": now},
+         "$setOnInsert": on_insert},
         upsert=True, return_document=ReturnDocument.BEFORE)
     saved = db[COLLECTION].find_one({"action_id": action["_id"], "occurrence_date": occurrence_date, "user_id": user_id})
     return saved, before is None

@@ -396,6 +396,31 @@ exports[`API layer requests (characterization) > ai.api.js › explainReportValu
 }
 `;
 
+exports[`API layer requests (characterization) > ai.api.js › getReflectionAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/ai/reflection",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
 exports[`API layer requests (characterization) > ai.api.js › getRescheduleAPICall 1`] = `
 {
   "calls": [

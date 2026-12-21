@@ -15,6 +15,10 @@ the same output (and evals are exact). Covers use cases 1–4 at a basic level:
   a weekday hint for a weekly action planned on the user's weakest weekday.
 * `slip_risk` (I-16.14) — the at-risk actions of `risk` with one remedy each: a better time, pausing (when the
   what-if score is higher) or a smaller version this week.
+* `reflection_prompt` (I-16.15) — one question about the first action of `reasons` (skipped or missed ≥ 2 times in
+  two weeks with one dominant reason) with the remedy for its theme: a better time / the goal (time), the goal
+  (energy, plans changed), a reminder (forgot), the value it serves (motivation). The weekly summary asks the same
+  question about the slipped action.
 * `report_explanation` — a sentence per status with the value's importance and effort shares, plus facts: weight,
   the last 4 weeks' check-ins, goal count and the most important insight touching the value or its goals.
 """
@@ -111,12 +115,24 @@ class RulesProvider(Provider):
             return counts["expected"] - counts["done"] - counts["skipped"]
         worst = max(((ref, c) for ref, c in week["actions"].items() if ref in actions and missed(c) > 0),
                     key=lambda rc: (missed(rc[1]), -int(rc[0][1:])), default=None)
+        reasons = context.get("reasons") or {}
+
+        def reflection(ref):                                                # template v2, I-16.15
+            reason = reasons.get(ref)
+            if not reason or f"reflect_{reason['theme']}" not in s:
+                return None
+            key = "forgot_reminded" if reason["theme"] == "forgot" and reason.get("reminder") else reason["theme"]
+            value = values.get(actions[ref]["value_ref"]) or {}
+            return _fmt(s[f"reflect_{key}"], action=_short(actions[ref]["summary"]), value=_short(value.get("title")))
+
         if worst:
             ref, counts = worst
             name = _short(actions[ref]["summary"])
             slipped = _fmt(s["slipped_action"], action=name, missed=missed(counts), expected=counts["expected"])
             better = ((context.get("timing") or {}).get("times") or {}).get(ref)
-            if better and "suggest_reschedule_time" in s:                 # template v2, I-16.13
+            if reflection(ref):
+                suggestion = reflection(ref)
+            elif better and "suggest_reschedule_time" in s:                 # template v2, I-16.13
                 suggestion = _fmt(s["suggest_reschedule_time"], action=name, usual=better["usual"], to=better["to"])
             else:
                 suggestion = _fmt(s["suggest_reschedule"], action=name)
@@ -133,6 +149,12 @@ class RulesProvider(Provider):
                 suggestion = _fmt(s["suggest_at_risk"], action=_short(actions[ref]["summary"]), done=r["done"],
                                   expected=r["expected"])
                 mentioned.append(actions[ref]["value_ref"])
+            else:
+                asked = next((ref for ref in sorted(reasons, key=lambda r: int(r[1:])) if ref in actions and reflection(ref)),
+                             None)
+                if asked:
+                    suggestion = reflection(asked)
+                    mentioned.append(actions[asked]["value_ref"])
         refs = [r for i, r in enumerate(mentioned) if r and r not in mentioned[:i]]
         return {"went_well": went_well, "slipped": slipped, "suggestion": suggestion, "value_refs": refs}
 
@@ -215,6 +237,34 @@ class RulesProvider(Provider):
                 item = {"remedy": "smaller", "to_time": None, "text": f"{lead} {s['remedy_smaller']}"}
             items.append({"action_ref": ref, "chance_pct": r["chance_pct"], **item})
         return {"items": items[:2]}
+
+    @staticmethod
+    def _reflection_prompt(context, s):
+        """I-16.15: one question about the first action in `reasons`, with the remedy for its theme."""
+        actions = _by_ref(context["actions"])
+        values = _by_ref(context["values"])
+        times = (context.get("timing") or {}).get("times") or {}
+        for ref, reason in sorted((context.get("reasons") or {}).items(), key=lambda rr: int(rr[0][1:])):
+            if ref not in actions:
+                continue
+            action, theme = actions[ref], reason["theme"]
+            name = _short(action["summary"])
+            item = {"action_ref": ref, "theme": theme, "to_time": None, "value_ref": None}
+            if theme == "time" and ref in times:
+                item.update(remedy="time", to_time=times[ref]["to"], text=_fmt(s["q_time_move"], action=name,
+                                                                               to=times[ref]["to"]))
+            elif theme == "forgot":
+                item.update(remedy="reminder",
+                            text=_fmt(s["q_forgot_reminded" if reason.get("reminder") else "q_forgot"], action=name))
+            elif theme == "motivation" and action.get("value_ref") in values:
+                item.update(remedy="value", value_ref=action["value_ref"],
+                            text=_fmt(s["q_motivation"], action=name, value=_short(values[action["value_ref"]]["title"])))
+            elif theme in ("time", "energy", "plans_changed"):
+                item.update(remedy="goal", text=_fmt(s[f"q_{theme}"], action=name))
+            else:
+                continue
+            return {"items": [item]}
+        return {"items": []}
 
     # use case 4 ---------------------------------------------------------------------------------------------
     @staticmethod

@@ -26,6 +26,7 @@ import { useBannerSlot, useHints } from '../hints/HintsProvider';
 import PageHeader from '../components/layout/PageHeader';
 import FocusStrip from '../report/FocusStrip';
 import TodayCoach from '../components/ai/TodayCoach';
+import SkipReason from './SkipReason';
 
 const STREAK_LOOKBACK_DAYS = 60;
 const INSIGHT_QUIET_DAYS = 7;   // DS-23 (F9)
@@ -150,6 +151,7 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
   // DS-20: the review prompt and the insight share the one non-critical banner slot (survey and install too).
   const reviewSlot = useBannerSlot('review', !!reportV2 && shouldPromptReview(userId));
   const insightSlot = useBannerSlot('insight', !!insight && insightsAllowed(profile, logs));
+  const [askReason, setAskReason] = useState(null);
   const checkIn = useCallback((action, status) => {
     hintDone('today.swipe');
     if (offline) { queueCheckIn(action, status); return; }
@@ -157,7 +159,12 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
     const log = { action_id: action._id, occurrence_date: today, status };
     setLogs((prev) => [...prev.filter((l) => !(l.action_id === action._id && l.occurrence_date === today)), log]);
     checkInAPICall(userId, action._id, today, status, tokenRef.current, () => {
-      const undo = (done, fail) => undoCheckInAPICall(userId, action._id, today, tokenRef.current, () => { load(); done(); }, fail);
+      // I-16.15: after a skip, "What got in the way?" (optional); Undo takes it away with the skip
+      if (status === 'skipped') setAskReason(action);
+      const undo = (done, fail) => undoCheckInAPICall(userId, action._id, today, tokenRef.current, () => {
+        setAskReason((current) => (current?._id === action._id ? null : current));
+        load(); done();
+      }, fail);
       toast.undoable(t(status === 'done' ? 'today.checked_done' : 'today.checked_skipped', { summary: action.summary }), undo);
     }, (error) => {
       setDue((prev) => (prev.some((item) => item._id === action._id) ? prev : [...prev, action]));
@@ -236,6 +243,8 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
 
       {/* I-16.13+: AI coaching drafts (opted-in users on a plan with ai.coaching) */}
       <TodayCoach />
+
+      {askReason && <SkipReason key={askReason._id} action={askReason} date={today} onClose={() => setAskReason(null)} />}
 
       <section aria-labelledby="today-due-title">
         <h2 id="today-due-title" className="h5">{t('today.due')}</h2>

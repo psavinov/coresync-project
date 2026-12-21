@@ -198,8 +198,10 @@ def _catalogue(rng, lang, value_title):
             "actions": {}}
 
 
-TIMING_USE_CASES = ("reschedule", "weekly_summary", "slip_risk")
+TIMING_USE_CASES = ("reschedule", "weekly_summary", "slip_risk", "reflection_prompt")
 RISK_USE_CASES = ("slip_risk", "weekly_summary")
+REASON_USE_CASES = ("reflection_prompt", "weekly_summary")
+THEMES = ("time", "energy", "forgot", "plans_changed", "motivation")
 
 
 def _clock(minutes):
@@ -236,6 +238,17 @@ def _risk(rng, ctx):
     return out
 
 
+def _reasons(rng, ctx):
+    """I-16.15: synthetic `reasons` (shape of ai.context._reasons), from its own generator."""
+    out = {}
+    for action in rng.sample(ctx["actions"], min(len(ctx["actions"]), rng.randint(0, 2))):
+        total = rng.randint(2, 8)
+        count = rng.randint(max(2, (total + 1) // 2), total)
+        out[action["ref"]] = {"theme": rng.choice(THEMES), "count": count, "reasons": total,
+                              "skipped": rng.randint(1, 6), "missed": rng.randint(1, 4), "reminder": rng.random() < 0.4}
+    return dict(sorted(out.items(), key=lambda kv: int(kv[0][1:])))
+
+
 def make_case(use_case, lang, i):
     rng = random.Random(f"{use_case}:{lang}:{i}")
     sensitive = SENSITIVE[lang][(i // SENSITIVE_EVERY) % len(SENSITIVE[lang])] if i % SENSITIVE_EVERY == SENSITIVE_EVERY - 1 else None
@@ -254,6 +267,8 @@ def make_case(use_case, lang, i):
         ctx["timing"] = _timing(random.Random(f"{use_case}:{lang}:{i}:timing"), ctx)
     if use_case in RISK_USE_CASES:
         ctx["risk"] = _risk(random.Random(f"{use_case}:{lang}:{i}:risk"), ctx)
+    if use_case in REASON_USE_CASES:
+        ctx["reasons"] = _reasons(random.Random(f"{use_case}:{lang}:{i}:reasons"), ctx)
     if sensitive:
         category, text = sensitive
         if use_case == "goal_sharpening":
