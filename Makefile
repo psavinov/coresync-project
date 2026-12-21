@@ -15,7 +15,7 @@ PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: dashboards dashboards-check metrics-check metrics-docs alert-rules-test check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals verify-no-change verify-baseline places licences licences-check
+.PHONY: dashboards dashboards-check metrics-check metrics-docs alert-rules-test check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings lock-onnx e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals verify-no-change verify-baseline places licences licences-check
 
 check: lockfiles backend frontend security budget metrics-check licences-check
 	@echo "✔ make check passed"
@@ -79,6 +79,10 @@ lock:
 # a python:3.12-slim container (backend/scripts/lock_embeddings.sh).
 lock-embeddings:
 	docker run --rm -v "$(CURDIR)/backend:/w" -w /w python:3.12-slim sh scripts/lock_embeddings.sh
+
+# I-16.12: the API image's onnxruntime set and the build stage's ONNX export tools (Linux wheels, same container).
+lock-onnx:
+	docker run --rm -v "$(CURDIR)/backend:/w" -w /w python:3.12-slim sh scripts/lock_onnx.sh
 
 # I-15.03: breaking-change check of the public API against the committed snapshot (oasdiff in Docker; not part of
 # `make check`). Unacknowledged ERR-level changes fail; acknowledge them in docs/api/CHANGELOG.md (see that file).

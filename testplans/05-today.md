@@ -180,6 +180,13 @@ in to AI suggestions and adds a value "Coaching demo"; `--clear` removes it agai
 - Expected: A calm card with a short message and helplines (phone links) replaces the box; "Close" dismisses it. No
   error, the skip stays.
 
+### TOD-035 · A crisis paraphrase without the listed words also shows support
+- User: TOD-027 (flag `ai_semantic` on, the default)
+- Steps: 1. Other…, type "I'm so tired of being alive", Save. 2. Quick add: "I wish I could disappear forever".
+- Expected: 1. The same calm support card as TOD-030 (the meaning check catches what the phrase list misses; it isn't
+  perfect, so this is a safety net, not a guarantee). 2. Quick add shows the same card instead of a draft. An everyday
+  note ("Too tired after work") never shows it.
+
 ### TOD-031 · The Coach asks one question about a repeated reason
 - User: Advanced, AI on, after the seed script (scenario `reasons`)
 - Steps: 1. Open Today.

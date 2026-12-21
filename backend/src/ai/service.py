@@ -19,7 +19,7 @@ import time
 
 import metrics
 
-from ai import adapter, cache, context as ctx, moderation, schemas, templates
+from ai import adapter, cache, context as ctx, moderation, schemas, semantic, templates
 from util.time_util import local_now, resolve_timezone, utcnow
 
 log = logging.getLogger(__name__)
@@ -178,7 +178,7 @@ def _generate(db, user, use_case, request, language, today, now, catalogue, prov
 
     context = ctx.build(db, user, today, use_case, language, request=request, catalogue=catalogue)
 
-    category = moderation.check_input(context.data)                                   # I-16.03
+    category = moderation.check_input(context.data, semantic.embedder_for(user, db))  # I-16.03, I-16.12
     if category:
         log.info("ai: %s answered with resources (%s)", use_case, category)
         return safety_result(use_case, category, language)

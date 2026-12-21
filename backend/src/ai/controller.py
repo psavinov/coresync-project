@@ -119,7 +119,8 @@ def sharpen_goal(user_id):
     if value is None:
         return not_found("Value")
     lang = language(body.lang)
-    material = catalogue.for_goal_sharpening(db, user_id, body.value_id, lang)
+    material = catalogue.for_goal_sharpening(db, user_id, body.value_id, lang, title=body.title,
+                                             embedder=semantic_embedder())
     try:
         result = access.run(db, g.current_user, "goal_sharpening", {"title": body.title, "value_id": body.value_id},
                             language=lang, catalogue=material)
@@ -162,7 +163,7 @@ def quick_add(user_id):
     if not coaching_on():
         return _hidden()
     body = QuickAddRequest.model_validate(json_body())
-    crisis = moderation.classify([body.text], moderation.CRISIS)
+    crisis = moderation.classify([body.text], moderation.CRISIS, embedder=semantic_embedder())
     if crisis:
         return json.dumps({"kind": "resources", "output": moderation.resources(crisis, language(body.lang))})
     db = get_db()
@@ -203,6 +204,12 @@ def _weekday_rates(db, user_id, today):
     if len(rows) != 7 or any(r["expected"] < rules.MIN_OCCURRENCES_FOR_RANKING for r in rows):
         return None
     return [r["done"] / r["expected"] for r in rows]
+
+
+def semantic_embedder():
+    """The in-process embedder for meaning-based matching (I-16.12), or None (`ai.semantic.embedder_for`)."""
+    from ai import semantic
+    return semantic.embedder_for(g.current_user)
 
 
 def coaching_on():

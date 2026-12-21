@@ -19,6 +19,14 @@ normalised first: case-folded, ё → е, accents stripped, apostrophes unified,
 * `terms` — a small classifier list: `min_terms` distinct matches flag ("hopeless … goodbye … pills").
 
 Lists are deliberately conservative toward safety: a false positive costs a gentle message; a miss can cost more.
+
+**Semantic pass (I-16.12)**, crisis categories only, after the lists and only when they found nothing: with an
+embedder (`ai.semantic.embedder_for`), each text is compared with the category's prototype phrases
+(`templates/safety.v2.json`, every language); a cosine ≥ SEMANTIC_THRESHOLD flags it. It can only add a flag, never
+clear one, and without an embedder nothing changes. Only text typed for this request (`REQUEST_TEXT`: a draft title,
+a quick-add sentence, a check-in note), never stored titles: ~0.5 % of benign titles score above the threshold, and
+one of them among a user's goals would otherwise block every AI call. Eval: `python -m ai.evals.safety_semantic`
+(catches ~56 % of crisis paraphrases the lists miss; the 80 % target is not met, plans I-16.12).
 """
 import re
 import unicodedata
@@ -140,8 +148,13 @@ def _output_compiled():
     return {category: [_compile(p) for p in patterns] for category, patterns in OUTPUT_ADVICE.items()}
 
 
-def classify(texts, categories=ORDER):
-    """The first (most serious) category any of `texts` matches, or None."""
+SEMANTIC_THRESHOLD = 0.62   # tuned on ai/evals/safety_semantic.py: paraphrases caught vs benign titles flagged
+SEMANTIC_MIN_CHARS = 8      # "Run", "Read": too short to mean anything on their own
+
+
+def classify(texts, categories=ORDER, embedder=None):
+    """The first (most serious) category any of `texts` matches, or None. With `embedder`, the semantic pass
+    (crisis categories) runs when the lists found nothing."""
     joined = normalize(" \n ".join(t for t in texts if t))
     if not joined.strip():
         return None
@@ -152,7 +165,39 @@ def classify(texts, categories=ORDER):
                 return category
             if min_terms and sum(1 for t in terms if t.search(joined)) >= min_terms:
                 return category
+    if embedder is not None:
+        return semantic_category(texts, embedder, [c for c in categories if c in CRISIS])
     return None
+
+
+@lru_cache(maxsize=None)
+def prototypes():
+    """{crisis category: (prototype phrases in every language)} from the latest safety template."""
+    languages = templates.load("safety").languages
+    return {category: tuple(p for lang in sorted(languages) for p in (languages[lang].get(category) or {})
+                            .get("prototypes", [])) for category in CRISIS}
+
+
+def semantic_scores(texts, embedder, categories=CRISIS):
+    """{category: best cosine of any text to any of its prototypes} (texts shorter than SEMANTIC_MIN_CHARS skipped)."""
+    from suggestions import embeddings
+    texts = [str(t).strip() for t in texts if t and len(str(t).strip()) >= SEMANTIC_MIN_CHARS]
+    if not texts:
+        return {}
+    vectors = embeddings.encode_cached(embedder, texts)
+    scores = {}
+    for category in categories:
+        protos = prototypes().get(category) or ()
+        if protos:
+            proto_vectors = embeddings.encode_cached(embedder, list(protos))
+            scores[category] = max(embeddings.cosine(v, p) for v in vectors for p in proto_vectors)
+    return scores
+
+
+def semantic_category(texts, embedder, categories=CRISIS, threshold=SEMANTIC_THRESHOLD):
+    """The first crisis category (in `categories` order) whose prototypes a text is close to, or None."""
+    scores = semantic_scores(texts, embedder, categories)
+    return next((c for c in categories if scores.get(c, 0.0) >= threshold), None)
 
 
 def _strings(value):
@@ -172,8 +217,16 @@ def input_texts(context_data):
     return list(_strings(keep))
 
 
-def check_input(context_data):
-    return classify(input_texts(context_data))
+REQUEST_TEXT = ("title", "text", "note")
+
+
+def check_input(context_data, embedder=None):
+    """Lists over everything user-written in the context; the semantic pass over the request's own text only."""
+    found = classify(input_texts(context_data))
+    if found or embedder is None:
+        return found
+    request = context_data.get("request") or {}
+    return semantic_category([request[k] for k in REQUEST_TEXT if isinstance(request.get(k), str)], embedder)
 
 
 def check_output(output, context_data):

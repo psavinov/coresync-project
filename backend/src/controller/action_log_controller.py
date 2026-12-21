@@ -12,7 +12,7 @@ import json
 
 from flask import Blueprint, g, request
 
-from ai import moderation, themes
+from ai import moderation, semantic, themes
 from analytics import track
 from db.connection import get_db
 from metrics import count
@@ -73,7 +73,8 @@ def check_in(user_id, action_id):
     note = body.get("note")
     # I-16.15: a note is the user's own text; a crisis phrase gets the calm resources card (nothing about the match
     # is stored or tracked), and only then is it never read for a theme.
-    crisis = moderation.classify([note], moderation.CRISIS) if isinstance(note, str) and note.strip() else None
+    crisis = (moderation.classify([note], moderation.CRISIS, embedder=semantic.embedder_for(g.current_user))
+              if isinstance(note, str) and note.strip() else None)
     inferred = None
     if (not crisis and not body.get("reason") and body.get("status") == "skipped" and isinstance(note, str)
             and g.current_user.get("ai_opt_in")):

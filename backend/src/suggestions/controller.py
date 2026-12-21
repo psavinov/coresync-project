@@ -101,8 +101,13 @@ def custom_value_drafts(value, items, lang):
     (`ai.access`); a block or an unavailable back-end just means no drafts: suggestions are never an error."""
     if value.get("template_key") or len(items) >= AI_FALLBACK_BELOW:
         return None, None
-    from ai import access, service
+    from ai import access, catalogue, semantic, service
     shown = {"goals": [{k: item.get(k) for k in ("title", "min", "mid", "max")} for item in items]}
+    # I-16.12: goals of the nearest templates by meaning come first (none without the API's embedder)
+    nearby = catalogue.nearby_goals(get_db(), value, lang, semantic.embedder_for(g.current_user),
+                                    skip=[i.get("id") for i in items] + [i.get("title") for i in items])
+    if nearby:
+        shown["nearby"] = nearby
     try:
         return access.run(get_db(), g.current_user, "custom_value_ideas", {"value_id": value["_id"]}, language=lang,
                           catalogue=shown), None

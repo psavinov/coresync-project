@@ -13,13 +13,33 @@ COPY requirements.lock .
 RUN python -m venv /opt/venv \
  && /opt/venv/bin/pip install --require-hashes -r requirements.lock
 
+# I-16.12: the API's in-process embeddings runtime (onnxruntime, tokenizers, numpy) in the shared venv. --no-deps:
+# inference needs numpy only.
+FROM build AS build-api
+COPY requirements-onnx.lock .
+RUN /opt/venv/bin/pip install --no-deps --require-hashes -r requirements-onnx.lock
+
+# The runtime venv: onnxruntime's tooling (tools/, transformers/, quantization/) is not needed to run a model.
+FROM build-api AS venv
+RUN rm -rf /opt/venv/lib/python3.12/site-packages/onnxruntime/tools \
+      /opt/venv/lib/python3.12/site-packages/onnxruntime/transformers \
+      /opt/venv/lib/python3.12/site-packages/onnxruntime/quantization
+
 # I-03.18: worker extras and the model, fetched at build time only.
-FROM build AS build-worker
+FROM build-api AS build-worker
 COPY requirements-embeddings.lock .
 RUN /opt/venv/bin/pip install --require-hashes -r requirements-embeddings.lock
 COPY src/ /build/src/
 COPY scripts/fetch_embeddings_model.py /build/scripts/
 RUN /opt/venv/bin/python scripts/fetch_embeddings_model.py /opt/models/paraphrase-multilingual-MiniLM-L12-v2
+
+# I-16.12: the API's int8 ONNX export of the same model (export tools stay in this stage).
+FROM build-worker AS build-onnx
+COPY requirements-onnx-export.lock .
+RUN /opt/venv/bin/pip install --require-hashes -r requirements-onnx-export.lock
+COPY scripts/export_embeddings_onnx.py /build/scripts/
+RUN /opt/venv/bin/python scripts/export_embeddings_onnx.py /opt/models/paraphrase-multilingual-MiniLM-L12-v2 \
+      /opt/models/paraphrase-multilingual-MiniLM-L12-v2-onnx
 
 FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS runtime
 # tzdata: zoneinfo needs the system database for user timezones. `upgrade` picks up Debian security fixes released
@@ -37,7 +57,7 @@ ENV PATH="/opt/venv/bin:$PATH" \
     PORT=8000 \
     GUNICORN_WORKERS=2 \
     GUNICORN_THREADS=4
-COPY --from=build /opt/venv /opt/venv
+COPY --from=venv /opt/venv /opt/venv
 # Nothing installs packages at runtime: drop pip from the venv and the base Python (I-12.17, fewer scanner findings).
 RUN /usr/local/bin/python -m pip uninstall -y -q pip \
  && rm -rf /opt/venv/bin/pip* /opt/venv/lib/python3.12/site-packages/pip /opt/venv/lib/python3.12/site-packages/pip-*.dist-info
@@ -64,5 +84,9 @@ ENV SUGGESTIONS_EMBEDDINGS=on \
 HEALTHCHECK NONE
 CMD ["dramatiq", "jobs.registry", "--processes", "1", "--threads", "4"]
 
-# The default target (plain `docker build backend`) stays the API image.
+# The default target (plain `docker build backend`) stays the API image. I-16.12: plus onnxruntime and the int8 model,
+# loaded on first use by the semantic paths (offline: local files only, onnxruntime telemetry off).
 FROM runtime AS api
+COPY --from=build-onnx /opt/models/paraphrase-multilingual-MiniLM-L12-v2-onnx /opt/models/paraphrase-multilingual-MiniLM-L12-v2-onnx
+ENV EMBEDDINGS_RUNTIME=onnx \
+    EMBEDDINGS_ONNX_DIR=/opt/models/paraphrase-multilingual-MiniLM-L12-v2-onnx

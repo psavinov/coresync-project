@@ -3,10 +3,12 @@
 Deterministic: the output depends only on the context and the template strings, so the same input always gives
 the same output (and evals are exact). Covers use cases 1–4 at a basic level:
 
-* `goal_sharpening` — the closest catalogue goal (word overlap with the draft title, I-03.08 stemming) lends its
-  min/mid/max levels and starter actions; with no match, generic weekly-frequency levels and two starter actions.
-* `custom_value_ideas` — value-specific ideas (regular time, learning, sharing, a first milestone) with levels and
-  a starter action; the user's own goals and the catalogue ideas already shown (`catalogue.goals`) are skipped;
+* `goal_sharpening` — the closest catalogue goal (word overlap with the draft title, I-03.08 stemming; blended with
+  the meaning similarity in `catalogue.similarity` when the API could encode, I-16.12) lends its min/mid/max levels
+  and starter actions; with no match, generic weekly-frequency levels and two starter actions.
+* `custom_value_ideas` — first up to two goals of the value's nearest catalogue templates by meaning
+  (`catalogue.nearby`, I-16.12), then value-specific ideas (regular time, learning, sharing, a first milestone) with
+  levels and a starter action; the user's own goals and the catalogue ideas already shown (`catalogue.goals`) are skipped;
   always 3–4 drafts (I-16.07).
 * `weekly_summary` — went well: an achieved goal, else the value with most check-ins done this week; slipped: the
   action with most missed occurrences; suggestion: reschedule that action (to the time its check-ins cluster around when `timing` has one, I-16.13), else the top report insight, else
@@ -26,6 +28,34 @@ from ai.adapter import Provider, ProviderUnavailable, register
 from suggestions.personal import _overlap, words
 
 SHORT = 60          # titles quoted inside 120-character fields are cut to this many characters
+# I-16.12: goal sharpening blends meaning (cosine of the draft and the catalogue goal title) with word overlap
+# (normalised by the best candidate's). Below MIN_BLEND nothing is close enough: the generic draft.
+# Tuned on ai/evals/sharpening_set.py (python -m ai.evals.sharpening).
+SEMANTIC_WEIGHT = 0.8
+MIN_BLEND = 0.45
+
+
+def _overlap_score(wanted, goal):
+    return _overlap(wanted, words(goal.get("title"))) * 2 + _overlap(
+        wanted, words(" ".join(filter(None, (goal.get(k) for k in ("min", "mid", "max"))))))
+
+
+def pick_catalogue_goal(draft, goals, similarity=None, weight=SEMANTIC_WEIGHT, floor=MIN_BLEND):
+    """The catalogue goal closest to a draft title, or None. Words only (the first best overlap > 0) unless
+    `similarity` ({goal id: cosine}) is given; then α·cosine + (1-α)·overlap/best overlap, at least `floor`."""
+    wanted = words(draft)
+    scored = [(_overlap_score(wanted, goal), goal) for goal in goals]
+    if not similarity:
+        best, best_score = None, 0
+        for score, goal in scored:
+            if score > best_score:
+                best, best_score = goal, score
+        return best
+    top = max((score for score, _ in scored), default=0) or 1
+    blended = [(weight * similarity.get(goal["id"], 0.0) + (1 - weight) * score / top, -i, goal)
+               for i, (score, goal) in enumerate(scored)]
+    best = max(blended, key=lambda b: b[:2], default=None)
+    return best[2] if best and best[0] >= floor else None
 
 
 def _short(text, limit=SHORT):
@@ -62,14 +92,8 @@ class RulesProvider(Provider):
         if not draft.strip():
             raise ProviderUnavailable("rules: goal_sharpening needs request.title")
         title = _short(draft, 120)
-        wanted = words(draft)
         catalogue = context.get("catalogue") or {}
-        best, best_score = None, 0
-        for goal in catalogue.get("goals") or []:
-            score = _overlap(wanted, words(goal.get("title"))) * 2 + _overlap(
-                wanted, words(" ".join(filter(None, (goal.get(k) for k in ("min", "mid", "max"))))))
-            if score > best_score:
-                best, best_score = goal, score
+        best = pick_catalogue_goal(draft, catalogue.get("goals") or [], catalogue.get("similarity"))
         if best and all(best.get(k) for k in ("min", "mid", "max")):
             actions = (catalogue.get("actions") or {}).get(best["id"]) or []
             return {"title": title,
@@ -179,6 +203,10 @@ class RulesProvider(Provider):
                 taken.add(key)
                 drafts.append(draft)
 
+        for goal in (context.get("catalogue") or {}).get("nearby") or []:          # I-16.12: nearest templates
+            add({"title": _short(goal["title"], 120), "levels": {lvl: _short(goal[lvl], 120) for lvl in ("min", "mid", "max")},
+                 "actions": [{"summary": _short(goal.get("action") or _fmt(s["routine_action"], value=name), 120),
+                              "target_level": "min"}]})
         for idea in cls.IDEAS:
             add({"title": _short(_fmt(s[f"{idea}_title"], value=name), 120),
                  "levels": {lvl: s[f"{idea}_{lvl}"] for lvl in ("min", "mid", "max")},

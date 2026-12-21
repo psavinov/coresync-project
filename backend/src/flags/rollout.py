@@ -29,6 +29,9 @@ ROLLOUT_FLAGS = {
     "ai_coaching": ("AI coaching v2 (I-16.13–16.16): best-time drafts, at-risk actions, skip reasons and reflection "
                     "prompts on Today, quick add from a sentence. Off: those endpoints answer 404 and the UI hides "
                     "them.", True),
+    "ai_semantic": ("Meaning-based matching in the API (I-16.12): goal sharpening picks catalogue goals by meaning, "
+                    "custom-value ideas borrow the nearest templates' goals, the safety check also catches crisis "
+                    "paraphrases. Off: word overlap and phrase lists only.", True),
 }
 
 

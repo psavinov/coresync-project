@@ -1,0 +1,7 @@
+# API-image extras for in-process sentence embeddings (I-16.12): the int8 ONNX export of the worker's MiniLM model,
+# run with onnxruntime + sentencepiece (the model's own tokenizer file: +61 MB per process where `tokenizers` took
+# +281 MB, same ids). Installed with `--no-deps` on top of requirements.lock: inference needs only numpy
+# (onnxruntime's other dependencies serve its tooling). numpy matches requirements-embeddings.lock. Lock: `make lock-onnx` → requirements-onnx.lock (these three, with hashes).
+numpy==2.5.5
+onnxruntime==1.32.0
+sentencepiece==0.2.3

@@ -5,8 +5,10 @@ import sys
 from pathlib import Path
 
 PAIRS = (("requirements.txt", "requirements.lock"), ("requirements-dev.txt", "requirements-dev.lock"),
-         ("requirements-embeddings.txt", "requirements-embeddings.lock"))   # worker image, I-03.18
-OPTIONAL = {"requirements-embeddings.txt"}   # only checked where it exists
+         ("requirements-embeddings.txt", "requirements-embeddings.lock"),   # worker image, I-03.18
+         ("requirements-onnx.txt", "requirements-onnx.lock"),               # API image, I-16.12
+         ("requirements-onnx-export.txt", "requirements-onnx-export.lock"))  # build stage, I-16.12
+OPTIONAL = {"requirements-embeddings.txt", "requirements-onnx.txt", "requirements-onnx-export.txt"}   # where they exist
 PIN = re.compile(r"^([A-Za-z0-9_.\-]+)(?:\[[^\]]*\])?==(\S+)")
 
 

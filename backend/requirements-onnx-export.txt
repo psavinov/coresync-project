@@ -1,0 +1,6 @@
+# Build-stage only (I-16.12): export the pinned model to ONNX and int8-quantise it
+# (scripts/export_embeddings_onnx.py). Never installed into a runtime image. Lock: `make lock-onnx`.
+-r requirements-embeddings.txt
+onnx==1.24.0
+onnxscript==0.7.2
+onnxruntime==1.32.0

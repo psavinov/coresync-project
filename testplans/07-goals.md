@@ -163,3 +163,24 @@ A value's goal tree (`/app/values/<id>`), the goal editor and the goal page (`/a
 - User: Free
 - Steps: 1. Edit a goal and open "More options". 2. Close. 3. Edit another goal.
 - Expected: "More options" is open again. Closed, it reads "Importance (<n> of 5) and deadline".
+
+### GOAL-031 · "Improve with AI" understands meaning, not only words
+- User: Advanced with "Get AI suggestions" on, Health and Financial freedom values (from the catalogue)
+- Steps: 1. Add a goal "Fewer beers" under Health. 2. "Improve with AI". 3. In Spanish: "Menos cervezas" (Health);
+  in Russian: "Закрыть кредиты" (Financial freedom).
+- Expected: The draft says "Based on the idea “Drink less alcohol” from our library" ("Beber menos alcohol",
+  "Выплатить долги") with its targets and starter actions, though the draft shares no word with it. A goal nothing in
+  the library fits ("Learn Python" under Health) still gets the generic weekly targets.
+
+### GOAL-032 · AI goal ideas for a custom value borrow the nearest library goals
+- User: Premium with AI on, a custom value "Rest and recovery" (not from the catalogue)
+- Steps: 1. Add a goal › "Need inspiration?".
+- Expected: The "AI goal ideas for this value" list starts with up to two library goals close in meaning (e.g. a
+  sleep or energy goal) with their targets, then the usual ideas (a regular time, learn, share…); never one already
+  shown as a catalogue idea above.
+
+### GOAL-033 · Without meaning-based matching nothing breaks
+- User: Admin (flag), then Advanced with AI on
+- Steps: 1. Admin › Flags: turn `ai_semantic` off. 2. Repeat GOAL-031 step 1–2.
+- Expected: "Improve with AI" still answers, with the generic weekly targets (word overlap only). Turning the flag
+  back on restores GOAL-031.

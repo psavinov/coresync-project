@@ -19,11 +19,21 @@ not only by shared words. The model is `paraphrase-multilingual-MiniLM-L12-v2` (
 
 Switched on with `SUGGESTIONS_EMBEDDINGS=on` (compose sets it for api and worker). torch and transformers live in
 `requirements-embeddings.txt`, installed into the worker image only.
+
+I-16.12: the API encodes too, in-process, with `EMBEDDINGS_RUNTIME=onnx`: the same model exported with pooling and
+normalisation to an int8 ONNX file at image build time (scripts/export_embeddings_onnx.py), run by onnxruntime and
+tokenised with the model's own sentencepiece file (requirements-onnx.txt; ~2–5 ms a sentence, ~+235 MB per process
+once loaded). Its vectors are within cosine
+0.96 (mean 0.995) of the torch ones, so they are compared with the stored template vectors directly. `semantic()`
+is the API's entry point: the process-wide embedder, or None (switched off, files missing, load failed once) so
+every caller keeps its word-overlap path.
 """
 import hashlib
 import logging
 import math
 import os
+import threading
+from collections import OrderedDict
 
 from util.time_util import utcnow
 
@@ -32,9 +42,12 @@ log = logging.getLogger(__name__)
 MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 MODEL_REVISION = "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
 MODEL_FILES = ("config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json",
-               "special_tokens_map.json")
+               "special_tokens_map.json", "sentencepiece.bpe.model")
 MODEL_DIR = os.environ.get("EMBEDDINGS_MODEL_DIR", "/opt/models/paraphrase-multilingual-MiniLM-L12-v2")
 MODEL_ID = f"{MODEL_NAME}@{MODEL_REVISION[:12]}"
+ONNX_DIR = os.environ.get("EMBEDDINGS_ONNX_DIR", f"{MODEL_DIR}-onnx")
+ONNX_FILE = "model.int8.onnx"
+ONNX_THREADS = 2       # per process: gunicorn runs 2 workers × 4 threads; more threads did not lower p95
 TOP_K = 3
 # Below this cosine the nearest template is not a meaningful match; the keyword mapping is used instead.
 MIN_SCORE = 0.45
@@ -47,6 +60,11 @@ GOAL_TOP = 3
 
 def enabled():
     return os.environ.get("SUGGESTIONS_EMBEDDINGS", "").strip().lower() in ("1", "on", "true", "yes")
+
+
+def runtime():
+    """`torch` (worker, default) or `onnx` (API image, I-16.12)."""
+    return "onnx" if os.environ.get("EMBEDDINGS_RUNTIME", "").strip().lower() == "onnx" else "torch"
 
 
 class Embedder:
@@ -76,15 +94,111 @@ class Embedder:
         return out
 
 
+class OnnxEmbedder:
+    """The same vectors from the int8 ONNX export (I-16.12): onnxruntime, local files, no telemetry. Tokenised like
+    the HF XLM-R tokenizer (same ids, checked on 5.5k texts): sentencepiece ids shifted by the fairseq offset, <s> …
+    </s>, at most MAX_TOKENS; `tokenizers` would cost +281 MB per process for the 250k-piece vocabulary, this +61 MB."""
+
+    BOS, PAD, EOS, UNK, OFFSET = 0, 1, 2, 3, 1
+    MAX_TOKENS = 128
+
+    def __init__(self, onnx_dir=ONNX_DIR, threads=ONNX_THREADS):
+        import numpy
+        import onnxruntime
+        import sentencepiece
+        onnxruntime.disable_telemetry_events()
+        onnxruntime.set_default_logger_severity(3)
+        options = onnxruntime.SessionOptions()
+        options.intra_op_num_threads = threads
+        options.inter_op_num_threads = 1
+        self._np = numpy
+        self.session = onnxruntime.InferenceSession(os.path.join(onnx_dir, ONNX_FILE), options,
+                                                    providers=["CPUExecutionProvider"])
+        self.pieces = sentencepiece.SentencePieceProcessor(model_file=os.path.join(onnx_dir, "sentencepiece.bpe.model"))
+
+    def ids(self, text):
+        body = [self.UNK if i == 0 else i + self.OFFSET for i in self.pieces.encode(text)]
+        return [self.BOS, *body[:self.MAX_TOKENS - 2], self.EOS]
+
+    def encode(self, texts, batch_size=64):
+        np = self._np
+        out = []
+        for start in range(0, len(texts), batch_size):
+            rows = [self.ids(text) for text in texts[start:start + batch_size]]
+            width = max(len(r) for r in rows)
+            ids = np.full((len(rows), width), self.PAD, dtype=np.int64)
+            mask = np.zeros((len(rows), width), dtype=np.int64)
+            for i, row in enumerate(rows):
+                ids[i, :len(row)] = row
+                mask[i, :len(row)] = 1
+            out.extend(self.session.run(None, {"input_ids": ids, "attention_mask": mask})[0].tolist())
+        return out
+
+
 _embedder = None
+_lock = threading.Lock()
+_failed = False
 
 
 def get_embedder():
-    """The process-wide model (loaded on first use: ~1 s and ~500 MB RAM)."""
+    """The process-wide model for this runtime, loaded on first use (torch: ~1 s, ~500 MB; onnx: ~0.5 s, ~235 MB)."""
     global _embedder
-    if _embedder is None:
-        _embedder = Embedder()
-    return _embedder
+    with _lock:
+        if _embedder is None:
+            _embedder = OnnxEmbedder() if runtime() == "onnx" else Embedder()
+        return _embedder
+
+
+def semantic():
+    """The embedder for interactive paths, or None: embeddings off, or the model can't be loaded (logged once, then
+    not retried in this process). Callers keep their word-overlap behaviour on None."""
+    global _failed
+    if not enabled() or _failed:
+        return None
+    try:
+        return get_embedder()
+    except Exception:  # noqa: BLE001 — missing files or packages: degrade, never fail the request
+        _failed = True
+        log.warning("embeddings unavailable (runtime %s); semantic paths use word overlap", runtime(), exc_info=True)
+        return None
+
+
+def reset():
+    """Tests: forget the loaded embedder, a past failure and cached vectors."""
+    global _embedder, _failed
+    with _lock:
+        _embedder, _failed = None, False
+    with _cache_lock:
+        _cache.clear()
+
+
+TEXT_CACHE = 4096      # catalogue titles and safety prototypes are encoded once per process
+_cache = OrderedDict()
+_cache_lock = threading.Lock()
+
+
+def encode_cached(embedder, texts):
+    """`embedder.encode(texts)` through a small per-process LRU (keyed by embedder type and text)."""
+    kind = type(embedder).__name__
+    with _cache_lock:
+        missing = [t for t in dict.fromkeys(texts) if (kind, t) not in _cache]
+    fresh = dict(zip(missing, embedder.encode(missing))) if missing else {}
+    with _cache_lock:
+        _cache.update({(kind, t): v for t, v in fresh.items()})
+        out = []
+        for text in texts:
+            vector = _cache.get((kind, text)) or fresh[text]
+            _cache[(kind, text)] = vector
+            _cache.move_to_end((kind, text))
+            out.append(vector)
+        while len(_cache) > TEXT_CACHE:
+            _cache.popitem(last=False)
+    return out
+
+
+def cosine(a, b):
+    """Cosine of two unit vectors."""
+    return _cosine(a, b)
 
 
 def template_texts(doc):
