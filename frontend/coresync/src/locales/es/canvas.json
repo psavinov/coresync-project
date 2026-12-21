@@ -138,7 +138,19 @@
       "google_list_failed": "No pudimos cargar tus calendarios de Google. Inténtalo más tarde.",
       "notify_help": "Los recordatorios aparecen en la app. Para recibirlos por correo, ve a Ajustes › Notificaciones.",
       "more_on": "Recordatorio activado",
-      "more_off": "Recordatorio desactivado"
+      "more_off": "Recordatorio desactivado",
+      "suggested": "Sugerido",
+      "creates_per_day_one": "Crea {{count}} acción semanal: {{days}}.",
+      "creates_per_day_other": "Crea {{count}} acciones semanales, una por día: {{days}}.",
+      "weekday_short": {
+        "0": "lun",
+        "1": "mar",
+        "2": "mié",
+        "3": "jue",
+        "4": "vie",
+        "5": "sáb",
+        "6": "dom"
+      }
     },
     "repeat": {
       "daily": "Diario",
@@ -417,5 +429,22 @@
     "open_value_named": "Abrir el valor de «{{summary}}»",
     "set_reminder": "Poner un recordatorio",
     "set_reminder_named": "Poner un recordatorio para «{{summary}}»"
+  },
+  "quick_add": {
+    "title": "Añadir rápido",
+    "label": "Añade una acción en una frase",
+    "placeholder": "p. ej. Correr 5 km los lunes a las 7",
+    "help": "Di qué, cada cuánto y cuándo. Lo revisas antes de guardar nada.",
+    "submit": "Crear borrador",
+    "draft_label": "Borrador de acción",
+    "goal": "Para la meta",
+    "choose_goal": "Elige una meta…",
+    "review": "Revisar y guardar",
+    "cancel": "Cancelar",
+    "once": "Una vez",
+    "from": "desde el {{date}}",
+    "failed": "No se pudo leer. Inténtalo de nuevo o añádela desde una meta.",
+    "saved_one": "Acción añadida.",
+    "saved_other": "{{count}} acciones añadidas."
   }
 }

@@ -27,6 +27,7 @@ import PageHeader from '../components/layout/PageHeader';
 import FocusStrip from '../report/FocusStrip';
 import TodayCoach from '../components/ai/TodayCoach';
 import SkipReason from './SkipReason';
+import QuickAdd from './QuickAdd';
 
 const STREAK_LOOKBACK_DAYS = 60;
 const INSIGHT_QUIET_DAYS = 7;   // DS-23 (F9)
@@ -95,7 +96,7 @@ function DueAction({ action, goalTitle, onCheckIn }) {
  * swipe on touch screens), today's progress and streak (updated without a reload), goals due in the next 14 days
  * and the report's top insight. With nothing due it suggests planning an action for the most important value.
  */
-const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
+const TodayView = memo(function TodayView({ values, goals, addAction, onAddValue }) {
   const { t } = useTranslation('canvas');
   const { t: tr } = useTranslation('report');
   const reportV2 = useFlag(FLAGS.REPORT_V2, true) !== false;      // I-14.09
@@ -245,6 +246,9 @@ const TodayView = memo(function TodayView({ values, goals, onAddValue }) {
       <TodayCoach />
 
       {askReason && <SkipReason key={askReason._id} action={askReason} date={today} onClose={() => setAskReason(null)} />}
+
+      {/* I-16.16: one sentence → an action draft, reviewed in the editor */}
+      <QuickAdd values={values} goals={goals} addAction={addAction} onAdded={load} />
 
       <section aria-labelledby="today-due-title">
         <h2 id="today-due-title" className="h5">{t('today.due')}</h2>

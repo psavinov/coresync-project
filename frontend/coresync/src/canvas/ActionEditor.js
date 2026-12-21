@@ -26,6 +26,7 @@ import { normalizeRepeatRule, RECURRENCE_RULES } from './repeatRules';
 import { addGoogleCalendarEvent, getGoogleCalendars } from '../util/googleCalendar';
 import AppButton from '../components/common/Button';
 import MoreOptions from "../components/common/MoreOptions";
+import Chip from "../components/common/Chip";
 
 const CALENDAR_SCOPE = 'https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/calendar.events';
 
@@ -57,7 +58,49 @@ export function nextFullHour(now = new Date()) {
   return next;
 }
 
-function ActionEditor({value, goal, setOpen, type, addAction, updateAction, action, initialRepeatRule = null }) {
+const SUGGESTED = { summary: 'summary', date: 'date', time: 'time', repeat: 'repeat' };
+
+/** The first of `weekdays` (0 = Monday) on or after `from`. */
+export function nextWeekday(from, weekday) {
+  const day = toDate(from);
+  const ahead = (weekday - ((day.getDay() + 6) % 7) + 7) % 7;
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate() + ahead, day.getHours(), day.getMinutes());
+}
+
+/**
+ * I-16.16: the editor's starting state from a quick-add draft (`POST …/ai/quick-add`): the start day (its date, or
+ * the first named weekday from today), time, repeat rule and summary, plus which fields were suggested.
+ */
+export function draftState(draft, now = new Date()) {
+  const time = draft.time || timeOf(nextFullHour(now));
+  let day = draft.start ? atTime(`${draft.start}T00:00:00`, time) : atTime(now, time);
+  if (!draft.start && draft.weekdays?.length) day = nextWeekday(day, Math.min(...draft.weekdays));
+  if (!draft.start && !draft.weekdays?.length && !draft.time) day = nextFullHour(now);
+  const repeat = !!draft.repeat_rule;
+  return {
+    summary: draft.summary || '', repeat, repeatRule: draft.repeat_rule || 'daily', startDate: day,
+    startTime: timeOf(day), endDate: repeat ? addWeeks(day, REPEAT_WEEKS) : null,
+    suggested: new Set([
+      draft.summary && 'summary', (draft.start || draft.weekdays?.length) && 'date', draft.time && 'time',
+      repeat && 'repeat',
+    ].filter(Boolean)),
+  };
+}
+
+/** Starting values: the action being edited, else a quick-add draft, else a new action at the next full hour. */
+function initialState({ action, draft, initialRepeatRule, goal, type }) {
+  if (action) {
+    return { repeat: action.repeat, repeatRule: action.repeat_rule ? normalizeRepeatRule(action.repeat_rule) : 'daily',
+      startDate: toDate(action.start_date), endDate: toDate(action.end_date), summary: action.summary, suggested: new Set() };
+  }
+  if (draft) return draftState(draft);
+  // DS-23 (F12): a new action starts at the next full hour, not "now".
+  return { repeat: !!initialRepeatRule, repeatRule: initialRepeatRule || 'daily', startDate: nextFullHour(), endDate: null,
+    summary: goal[type], suggested: new Set() };
+}
+
+function ActionEditor({value, goal, setOpen, type, addAction, updateAction, action, initialRepeatRule = null, draft = null,
+  onSaved }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
   const toast = useToast();
@@ -68,13 +111,31 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
   const [googleCalendars, setGoogleCalendars] = useState([]);
   const [calendarId, setCalendarId] = useState(null);
   const [sendNotification, setSendNotification] = useState(action ? action.notify : false);
-  const [repeat, setRepeat] = useState(action ? action.repeat : !!initialRepeatRule);
-  const [repeatRule, setRepeatRule] = useState(action?.repeat_rule ? normalizeRepeatRule(action.repeat_rule) : initialRepeatRule || 'daily');
-  // DS-23 (F12): a new action starts at the next full hour, not "now".
-  const [startDate, setStartDate] = useState(() => (action ? toDate(action.start_date) : nextFullHour()));
-  const [endDate, setEndDate] = useState(action ? toDate(action.end_date) : null);
-  const [summary, setSummary] = useState(action ? action.summary : goal[type]);
-  const [startTime, setStartTime] = useState(timeOf(startDate));
+  const [initial] = useState(() => initialState({ action, draft, initialRepeatRule, goal, type }));
+  const fromDraft = !action && draft ? initial : null;
+  // I-16.16: fields a quick-add draft filled in say "Suggested" until the user changes them
+  const [suggested, setSuggested] = useState(initial.suggested);
+  const edited = (field) => setSuggested((prev) => {
+    if (!prev.has(field)) return prev;
+    const next = new Set(prev);
+    next.delete(field);
+    return next;
+  });
+  const mark = (field) => suggested.has(field) && <Chip className="ms-2 small">{t('action.editor.suggested')}</Chip>;
+  const [repeat, setRepeatState] = useState(initial.repeat);
+  const [repeatRule, setRepeatRuleState] = useState(initial.repeatRule);
+  const [startDate, setStartDateState] = useState(initial.startDate);
+  const [endDate, setEndDate] = useState(initial.endDate);
+  const [summary, setSummaryState] = useState(initial.summary);
+  const setSummary = (next) => { edited('summary'); setSummaryState(next); };
+  const setStartDate = (next) => { edited('date'); setStartDateState(next); };
+  const setRepeat = (next) => { edited('repeat'); setRepeatState(next); };
+  const setRepeatRule = (next) => { edited('repeat'); setRepeatRuleState(next); };
+  // "N times a week": one weekly action per weekday (same time and end), while it stays weekly
+  const draftDays = fromDraft && draft.weekdays?.length > 1 && repeat && ['weekly', 'bi-weekly'].includes(repeatRule)
+    ? draft.weekdays : null;
+  const [startTime, setStartTimeState] = useState(timeOf(startDate));
+  const setStartTime = (next) => { edited('time'); setStartTimeState(next); };
   const [endTime, setEndTime] = useState(timeOf(endDate || startDate));
   const [addToGoogleCalendar, setAddToGoogleCalendar] = useState(action ? action.google : false);
 
@@ -205,13 +266,27 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
       }
     };
 
-    if (!action) {
-      addAction(profile._id, actionData, profile.token,
-        successCallback,
-        (error) => {
-          setErrorMessage(error?.message || t('action.editor.create_failed'));
-          setLoading(false);
+    const saved = (count) => () => {
+      onSaved?.({ actions: count, edited: suggested.size < (fromDraft?.suggested.size || 0) });
+      successCallback();
+    };
+    const failed = (error) => {
+      setErrorMessage(error?.message || t('action.editor.create_failed'));
+      setLoading(false);
+    };
+    if (!action && draftDays) {
+      const length = currentEndDate - currentStartDate;
+      const all = draftDays.map((day) => {
+        const start = nextWeekday(currentStartDate, day);
+        return { ...actionData, start_date: toApiDateTime(start), end_date: toApiDateTime(new Date(start.getTime() + length)) };
       });
+      let left = all.length;
+      all.forEach((data) => addAction(profile._id, data, profile.token, () => {
+        left -= 1;
+        if (left === 0) saved(all.length)();
+      }, failed));
+    } else if (!action) {
+      addAction(profile._id, actionData, profile.token, saved(1), failed);
     } else {
       updateAction(profile._id, action._id, actionData, profile.token,
         successCallback,
@@ -258,7 +333,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
             {/* DS-23: what you'll do first (the one field you type), then when; reminder and calendar wait under More options */}
             <Row>
                 <Col className="text-justify">
-                  <label htmlFor="summary" className="form-label">{t('action.editor.summary')}</label>
+                  <label htmlFor="summary" className="form-label">{t('action.editor.summary')}{mark(SUGGESTED.summary)}</label>
                   <Combobox
                     id="summary"
                     className={`form-control ${validation.invalid('summary') ? 'is-invalid' : ''}`}
@@ -278,7 +353,9 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
             </Row>
             <Row>
               <Col className="text-justify mt-3 row pe-0">
-                <label htmlFor="startDate" className="form-label">{repeat ? t('action.editor.start_date') : t('action.editor.date')}</label>
+                <label htmlFor="startDate" className="form-label">
+                  {repeat ? t('action.editor.start_date') : t('action.editor.date')}{mark(SUGGESTED.date)}{mark(SUGGESTED.time)}
+                </label>
                 <Col className="w-md-70 w-sm-50">
                   <DateField id="startDate" {...validation.fieldProps('startDate')} value={startDate} min={action ? undefined : new Date()}
                     onChange={(date) => setStartDate(date)} />
@@ -305,9 +382,15 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                   id="repeat-switch"
                   className={`mt-3 ${!repeat ? "mb-3" : ""}`}
                   checked={repeat}
-                  label={t('action.editor.repeat_toggle')}
+                  label={<>{t('action.editor.repeat_toggle')}{mark(SUGGESTED.repeat)}</>}
                   onChange={(event) => setRepeat(event.target.checked)}
                 />
+                {draftDays && (
+                  <p className="small text-body-secondary mb-2">
+                    {t('action.editor.creates_per_day', { count: draftDays.length,
+                      days: draftDays.map((day) => t(`action.editor.weekday_short.${day}`)).join(', ') })}
+                  </p>
+                )}
                 {repeat && (
                   <>
                     <Form.Label htmlFor="repeat-rule" className="mt-2 mb-1">{t('action.editor.repeat')}</Form.Label>

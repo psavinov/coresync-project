@@ -185,3 +185,23 @@ in to AI suggestions and adds a value "Coaching demo"; `--clear` removes it agai
 - Steps: 1. Open Today.
 - Expected: In the Coach card, "One question" (labelled "AI suggestion"): "“Coaching demo · Stretch” keeps slipping
   your mind. Would a reminder help?" with "Set a reminder" (opens the goal) and "Not now".
+
+### TOD-032 · Quick add from a sentence
+- User: any plan (Free too), AI off is fine, with a goal "Run a half marathon" (action "Run 5 km")
+- Steps: 1. On Today, in "Quick add", type "Run 8 km every Saturday at 9am", click "Draft it".
+- Expected: A draft "Run 8 km" (Suggested) with "Weekly · Sat · 09:00" and "For the goal: Run a half marathon"
+  (Suggested). Nothing is created yet (the due list and the goal are unchanged).
+
+### TOD-033 · Review and save
+- User: TOD-032
+- Steps: 1. Click "Review and save". 2. Check the editor. 3. Save.
+- Expected: The action editor opens with the summary, Saturday's date, 09:00 and Weekly filled in, each marked
+  "Suggested"; changing a field removes its mark. Save shows "Action added." and the action is in the goal.
+
+### TOD-034 · N times a week, ties and languages
+- User: TOD-032
+- Steps: 1. "Jog three times a week at 7am" → Review and save. 2. A sentence that fits two goals equally. 3. In
+  Russian: "Читать по будням в 7 утра"; in Spanish: "Leer los martes y jueves a las 8 de la tarde".
+- Expected: 1. "Creates 3 weekly actions, one per day: Mon, Wed, Fri." and Save adds three actions. 2. The goal is
+  "Choose a goal…" and "Review and save" stays disabled until one is chosen. 3. Weekly Mon–Fri 07:00; weekly Tue, Thu
+  20:00.

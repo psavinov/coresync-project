@@ -8,6 +8,8 @@ the service's result as is: `{use_case, kind: "draft" | "resources", label: "ai_
     GET  /api/v1/users/<id>/ai/slip-risk             → actions likely to be missed this week (I-16.14; ai.coaching)
     GET  /api/v1/users/<id>/ai/reflection            → one question about what keeps getting in the way (I-16.15)
     PUT|DELETE /api/v1/users/<id>/ai/drafts/<use_case>/<action_id>/dismiss   "not now" for 28 days / undo
+    POST /api/v1/users/<id>/ai/quick-add             {"text"} → an action draft from one sentence (I-16.16; every
+                                                     plan, no AI opt-in or quota: grammars, no model)
 
 Errors: 503 `AI_DISABLED` (kill switch), 403 `AI_OPT_IN_REQUIRED`, 403 `LIMIT_REACHED` (`ai.requests_per_day`),
 503 `AI_UNAVAILABLE` (no valid answer: show the report as it is), 404 for an unknown value.
@@ -135,6 +137,72 @@ COACHING_FLAG = "ai_coaching"
 COACHING_ERRORS = {403: ERRORS[403] | {"FEATURE_NOT_AVAILABLE"}, 404: {"NOT_FOUND"}, 503: ERRORS[503]}
 # "Not now" on a coaching draft: stored with the report insight dismissals under its own code (ai.context.DISMISS_CODES)
 DISMISS_DAYS = 28
+
+
+class QuickAddRequest(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    text: str = Field(min_length=1, max_length=200)
+    lang: Optional[str] = None
+
+
+@bp.route("/users/<user_id>/ai/quick-add", methods=["POST"])
+@rate_limit(30, 60, "quick_add")
+@returns_json
+@token_required
+@api_doc(request=QuickAddRequest)
+def quick_add(user_id):
+    """An action draft from one sentence (I-16.16): `{kind: "draft", label: "suggested", output: {summary,
+    repeat_rule, weekdays, times_per_week, time, start, goal_id, goal_choices, type, confidence}}`. Deterministic
+    grammars (en/ru/es) and a goal pick by words and catalogue topics; nothing is saved. Every plan, no AI opt-in or
+    quota, works with the AI kill switch on; 404 while the `ai_coaching` flag is off. A sentence that reads like a
+    crisis gets `{kind: "resources"}`."""
+    from ai import moderation, quickadd
+    from analytics import track
+    from util.time_util import local_now, resolve_timezone
+    if not coaching_on():
+        return _hidden()
+    body = QuickAddRequest.model_validate(json_body())
+    crisis = moderation.classify([body.text], moderation.CRISIS)
+    if crisis:
+        return json.dumps({"kind": "resources", "output": moderation.resources(crisis, language(body.lang))})
+    db = get_db()
+    today = local_now(resolve_timezone(g.current_user)).date()
+    draft = quickadd.parse(body.text, today)
+    if draft.times_per_week:
+        draft = quickadd.parse(body.text, today, _weekday_rates(db, user_id, today))
+    goals = _quick_add_goals(db, user_id)
+    goal_id, choices, goal_confidence = quickadd.pick_goal(draft.summary, goals, quickadd.topics_from_db(db))
+    confidence = {**draft.confidence, **({"goal_id": goal_confidence} if goal_id else {})}
+    track("quick_add_drafted", {"repeat": bool(draft.repeat_rule), "time": bool(draft.time),
+                                "goal": "picked" if goal_id else ("choose" if choices else "none")}, user_id=user_id)
+    return json.dumps({"kind": "draft", "label": "suggested", "output": {
+        "summary": draft.summary, "repeat_rule": draft.repeat_rule, "weekdays": draft.weekdays,
+        "times_per_week": draft.times_per_week, "time": draft.time,
+        "start": draft.start.isoformat() if draft.start else None, "goal_id": goal_id, "goal_choices": choices,
+        "type": "min", "confidence": confidence}})
+
+
+def _quick_add_goals(db, user_id):
+    """The user's open goals with their value's title and actions' summaries (the only user data the pick reads)."""
+    values = {v["_id"]: v.get("title") for v in db.values.find({"user_id": user_id, **ACTIVE}, {"title": 1})}
+    actions = {}
+    for a in db.actions.find({"user_id": user_id, **ACTIVE}, {"goal_id": 1, "summary": 1}):
+        actions.setdefault(a.get("goal_id"), []).append(a.get("summary"))
+    return [{"id": goal["_id"], "title": goal.get("title"), "value_title": values.get(goal.get("value_id")),
+             "actions": actions.get(goal["_id"], [])}
+            for goal in db.goals.find({"user_id": user_id, "achieved": {"$ne": True}, **ACTIVE},
+                                      {"title": 1, "value_id": 1})
+            if goal.get("value_id") in values]
+
+
+def _weekday_rates(db, user_id, today):
+    """Done rate per weekday (rhythm, RP-03) when every weekday has enough history, else None."""
+    from report import rhythm, rules, store
+    values, goals, actions, logs = store.load_inputs(db, user_id, today, days=7 * 12)
+    rows = rhythm.build(actions, logs, today).get("by_weekday") or []
+    if len(rows) != 7 or any(r["expected"] < rules.MIN_OCCURRENCES_FOR_RANKING for r in rows):
+        return None
+    return [r["done"] / r["expected"] for r in rows]
 
 
 def coaching_on():

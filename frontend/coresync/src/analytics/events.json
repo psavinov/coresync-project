@@ -8,6 +8,8 @@
     "goal_created": {"source": "server", "props": {"goal_id": "id", "value_id": "id", "has_deadline": "bool", "from_template": "bool", "is_sub_goal": "bool"}},
     "goal_achieved": {"source": "server", "props": {"goal_id": "id", "value_id": "id"}},
     "action_created": {"source": "server", "props": {"action_id": "id", "goal_id": "id", "level": ["min", "mid", "max"], "repeat": ["none", "daily", "weekly", "biweekly", "monthly", "yearly"]}},
+    "quick_add_drafted": {"source": "server", "props": {"repeat": "bool", "time": "bool", "goal": ["picked", "choose", "none"]}},
+    "quick_add_saved": {"source": "client", "props": {"edited": "bool", "actions": "count"}},
     "check_in_recorded": {"source": "server", "props": {"action_id": "id", "status": ["done", "skipped"], "reason": ["time", "energy", "forgot", "plans_changed", "motivation", "other"]}},
     "report_generated": {"source": "server", "props": {"trigger": ["manual", "weekly", "review", "preview"], "insights": "count"}},
     "data_imported": {"source": "server", "props": {"format": ["coresync_csv", "coresync_json", "habits_csv", "loop_csv"], "values": "count", "goals": "count", "actions": "count", "invalid": "count"}},

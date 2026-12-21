@@ -85,3 +85,15 @@ export function getReflectionAPICall(userId, token, successCallback, errorCallba
   return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/ai/reflection', { path: { user_id: userId }, token }),
     successCallback, errorCallback);
 }
+
+/**
+ * An action draft from one sentence (I-16.16; every plan, no AI opt-in): `{kind: 'draft', output: {summary,
+ * repeat_rule, weekdays, times_per_week, time, start, goal_id, goal_choices, type, confidence}}` or
+ * `{kind: 'resources'}`. Nothing is saved.
+ * @param {string} userId @param {string} text @param {string} token
+ * @param {Done} [successCallback] @param {Fail} [errorCallback]
+ */
+export function quickAddAPICall(userId, text, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/ai/quick-add', { path: { user_id: userId }, token,
+    body: { text } }), successCallback, errorCallback);
+}

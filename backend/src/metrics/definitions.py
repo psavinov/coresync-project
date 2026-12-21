@@ -61,7 +61,7 @@ LIMITERS = (
     "google", "import_commit", "import_preview", "login", "login_account", "mfa", "mfa_disable", "mfa_enable",
     "mfa_login", "mfa_recovery_codes", "mfa_setup", "passkey_delete", "passkey_login", "passkey_login_options",
     "passkey_options", "passkey_register", "passkey_rename", "place", "places", "profile_preview", "profile_update",
-    "reauth", "refresh", "report_simulate", "report_snapshot", "reset_check", "reset_password", "signup", "social_block", "social_contact_remove",
+    "quick_add", "reauth", "refresh", "report_simulate", "report_snapshot", "reset_check", "reset_password", "signup", "social_block", "social_contact_remove",
     "social_eligibility", "social_invite", "social_invite_respond", "social_message", "social_report",
     "storage_get", "storage_put", "suggestion_events", "support_ticket", "survey", "telemetry_vitals", "ui_hints",
     "verify_email", "verify_email_resend", "webhook_redeliver", "webhook_test", "webhook_write",
@@ -138,7 +138,7 @@ DOMAIN_EVENTS = (
     "user_signed_up", "user_logged_in", "email_verified", "value_created", "goal_created", "goal_achieved",
     "action_created", "check_in_recorded", "report_generated", "data_imported", "invite_sent", "invite_accepted",
     "subscription_started", "subscription_canceled", "survey_answered", "survey_dismissed", "experiment_exposed",
-    "account_deleted", "data_exported", "support_ticket_opened",
+    "account_deleted", "data_exported", "support_ticket_opened", "quick_add_drafted",
 )
 OPERATIONAL_EVENTS = ("account_deleted", "data_exported", "support_ticket_opened")
 CHECK_IN_STATUSES = ("done", "skipped")

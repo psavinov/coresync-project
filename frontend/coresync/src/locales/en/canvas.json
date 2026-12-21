@@ -135,7 +135,19 @@
       "google_list_failed": "We couldn't load your Google calendars. Please try again later.",
       "notify_help": "Reminders appear in the app. For email reminders, see Settings › Notifications.",
       "more_on": "Reminder on",
-      "more_off": "Reminder off"
+      "more_off": "Reminder off",
+      "suggested": "Suggested",
+      "creates_per_day_one": "Creates {{count}} weekly action: {{days}}.",
+      "creates_per_day_other": "Creates {{count}} weekly actions, one per day: {{days}}.",
+      "weekday_short": {
+        "0": "Mon",
+        "1": "Tue",
+        "2": "Wed",
+        "3": "Thu",
+        "4": "Fri",
+        "5": "Sat",
+        "6": "Sun"
+      }
     },
     "repeat": {
       "daily": "Daily",
@@ -410,5 +422,22 @@
     "open_value_named": "Open the value of “{{summary}}”",
     "set_reminder": "Set a reminder",
     "set_reminder_named": "Set a reminder for “{{summary}}”"
+  },
+  "quick_add": {
+    "title": "Quick add",
+    "label": "Add an action in one sentence",
+    "placeholder": "e.g. Run 5 km every Monday at 7am",
+    "help": "Say what, how often and when. You review it before anything is saved.",
+    "submit": "Draft it",
+    "draft_label": "Action draft",
+    "goal": "For the goal",
+    "choose_goal": "Choose a goal…",
+    "review": "Review and save",
+    "cancel": "Cancel",
+    "once": "Once",
+    "from": "from {{date}}",
+    "failed": "Couldn't read that. Try again or add it from a goal.",
+    "saved_one": "Action added.",
+    "saved_other": "{{count}} actions added."
   }
 }
