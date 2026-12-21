@@ -12,7 +12,7 @@ import time
 
 import metrics
 
-from jobs import (analytics, archive, billing, bounces, delivery, derived, digests, enqueue, maintenance, matching, reminders,
+from jobs import (ai, analytics, archive, billing, bounces, delivery, derived, digests, enqueue, maintenance, matching, reminders,
                   report_retention,
                   retention, suggestions, support_mailbox, webhooks, weekly_reports)
 
@@ -41,6 +41,7 @@ PERIODIC_JOBS = [
     (retention.apply_retention, {"hour": 4, "minute": 0}),       # I-13.12
     (report_retention.apply_report_retention, {"hour": 4, "minute": 20}),   # I-02.20
     (suggestions.update_suggestion_popularity, {"hour": 3, "minute": 45}),   # I-03.10
+    (ai.refresh_slip_risk_priors, {"day_of_week": "mon", "hour": 3, "minute": 50}),   # I-16.14: weekly, aggregates
     (suggestions.refresh_suggestion_embeddings, {"minute": 20}),   # I-03.18: hourly; no-op unless embeddings are on
     (analytics.aggregate_metrics_daily, {"hour": 1, "minute": 10}),   # I-14.06: last 32 days
     (analytics.aggregate_metrics_today, {"minute": 5}),             # I-14.06: hourly, today

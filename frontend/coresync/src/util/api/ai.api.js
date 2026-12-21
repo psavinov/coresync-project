@@ -62,3 +62,14 @@ export function dismissAiDraftAPICall(userId, useCase, actionId, token, successC
     path: { user_id: userId, use_case: useCase, action_id: actionId }, token,
   }), successCallback, errorCallback);
 }
+
+/**
+ * Up to 2 actions likely to be missed this week (I-16.14; plan feature `ai.coaching`): resolves to `{kind, output:
+ * {items: [{action_id, chance_pct, text, remedy: 'time'|'pause'|'smaller', to_time}]}, actions: {id: {…}}}`.
+ * @param {string} userId @param {string} token
+ * @param {Done} [successCallback] @param {Fail} [errorCallback]
+ */
+export function getSlipRiskAPICall(userId, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/ai/slip-risk', { path: { user_id: userId }, token }),
+    successCallback, errorCallback);
+}

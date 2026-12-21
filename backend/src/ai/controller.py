@@ -5,6 +5,7 @@ the service's result as is: `{use_case, kind: "draft" | "resources", label: "ai_
     GET  /api/v1/users/<id>/ai/weekly-summary        → {"summary": {...} | null}                   (I-16.09)
     POST /api/v1/users/<id>/ai/goal-sharpening       {"title", "value_id", "lang"?}               (I-16.06)
     GET  /api/v1/users/<id>/ai/reschedule            → better times / weekdays (I-16.13; plan feature ai.coaching)
+    GET  /api/v1/users/<id>/ai/slip-risk             → actions likely to be missed this week (I-16.14; ai.coaching)
     PUT|DELETE /api/v1/users/<id>/ai/drafts/<use_case>/<action_id>/dismiss   "not now" for 28 days / undo
 
 Errors: 503 `AI_DISABLED` (kill switch), 403 `AI_OPT_IN_REQUIRED`, 403 `LIMIT_REACHED` (`ai.requests_per_day`),
@@ -172,10 +173,15 @@ def reschedule(user_id):
     A `time` draft is applied by the SPA (`PATCH` the action's times, If-Match); a `weekday` one is advice (moving
     a weekly action's day rewrites its past occurrences, so the user does it in the editor). Doesn't use the daily
     AI quota. 404 while the `ai_coaching` flag is off."""
+    return _coaching("reschedule", user_id)
+
+
+def _coaching(use_case, user_id):
+    """A coaching use case for the signed-in user (no quota), with the actions its items name."""
     if not coaching_on():
         return _hidden()
     try:
-        result = access.run(get_db(), g.current_user, "reschedule", language=language(request.args.get("lang")),
+        result = access.run(get_db(), g.current_user, use_case, language=language(request.args.get("lang")),
                             quota=False)
     except access.Blocked as exc:
         return exc.response
@@ -184,6 +190,20 @@ def reschedule(user_id):
     if result.get("kind") == "draft":
         _with_actions(result, user_id)
     return json.dumps(result, ensure_ascii=False, default=custom_json_util)
+
+
+@bp.route("/users/<user_id>/ai/slip-risk", methods=["GET"])
+@rate_limit(30, 60, "ai")
+@returns_json
+@token_required
+@requires_feature("ai.coaching")
+@api_doc(errors=COACHING_ERRORS)
+def slip_risk(user_id):
+    """Up to 2 actions likely to be missed this week (I-16.14): `{kind, output: {items: [{action_id, chance_pct, text,
+    remedy: "time" | "pause" | "smaller", to_time}]}, actions: {id: {version, start_date, end_date, goal_id, …}}}`.
+    A `time` remedy is applied like a reschedule draft; `pause` and `smaller` open the goal. Doesn't use the daily AI
+    quota. 404 while the `ai_coaching` flag is off."""
+    return _coaching("slip_risk", user_id)
 
 
 DRAFT_DISMISS_PATH = "/users/<user_id>/ai/drafts/<use_case>/<action_id>/dismiss"

@@ -1,0 +1,52 @@
+{
+  "use_case": "slip_risk",
+  "version": 1,
+  "prompt": "You are CoreSync's coaching assistant. Use ONLY the JSON context. `risk` lists actions (A*) likely to be missed next time, with chance_pct, done/expected over the last 8 weeks, in_days/weekday of the next occurrence, the alignment score now and if the action were paused. For each (riskiest first, at most 2) write one kind sentence with these numbers and one remedy: `time` with to_time = timing.times[ref].to when present, else `pause` when alignment_if_paused > alignment, else `smaller`. Answer in the language given in `language`. Never judge. No medical, financial, legal or crisis advice. Reply with one JSON object matching the schema, nothing else.",
+  "languages": {
+    "en": {
+      "risk": "“{action}” is due {when} and may slip: done {done} of the last {expected} times.",
+      "when_today": "today",
+      "when_tomorrow": "tomorrow",
+      "remedy_time": "Moving it to {to} could help.",
+      "remedy_pause": "Pausing it for now would take your score from {now} to {after}.",
+      "remedy_smaller": "A smaller version this week still counts.",
+      "when_0": "on Monday",
+      "when_1": "on Tuesday",
+      "when_2": "on Wednesday",
+      "when_3": "on Thursday",
+      "when_4": "on Friday",
+      "when_5": "on Saturday",
+      "when_6": "on Sunday"
+    },
+    "ru": {
+      "risk": "«{action}» стоит {when} и может сорваться: выполнено {done} из последних {expected}.",
+      "when_today": "сегодня",
+      "when_tomorrow": "завтра",
+      "remedy_time": "Может помочь перенос на {to}.",
+      "remedy_pause": "Если пока поставить его на паузу, оценка изменится с {now} до {after}.",
+      "remedy_smaller": "Уменьшенная версия на этой неделе тоже засчитывается.",
+      "when_0": "в понедельник",
+      "when_1": "во вторник",
+      "when_2": "в среду",
+      "when_3": "в четверг",
+      "when_4": "в пятницу",
+      "when_5": "в субботу",
+      "when_6": "в воскресенье"
+    },
+    "es": {
+      "risk": "«{action}» toca {when} y puede quedarse atrás: hecho {done} de las últimas {expected} veces.",
+      "when_today": "hoy",
+      "when_tomorrow": "mañana",
+      "remedy_time": "Pasarlo a las {to} podría ayudar.",
+      "remedy_pause": "Pausarlo por ahora llevaría tu puntuación de {now} a {after}.",
+      "remedy_smaller": "Una versión más pequeña esta semana también cuenta.",
+      "when_0": "el lunes",
+      "when_1": "el martes",
+      "when_2": "el miércoles",
+      "when_3": "el jueves",
+      "when_4": "el viernes",
+      "when_5": "el sábado",
+      "when_6": "el domingo"
+    }
+  }
+}

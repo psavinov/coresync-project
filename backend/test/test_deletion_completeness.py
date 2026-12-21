@@ -18,6 +18,7 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 # Not per-user data, or user data that is anonymised rather than keyed by the user id (with the reason).
 NOT_USER_DATA = {
     "value_templates": "suggestion catalogue",
+    "ai_priors": "global done rate per repeat rule for slip risk (I-16.14): aggregate counts, no user ids",
     "signup_invites": "beta invite codes and their use counts (BR-19); no user ids",
     "goal_templates": "suggestion catalogue",
     "action_templates": "suggestion catalogue",

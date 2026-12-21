@@ -383,6 +383,10 @@
     "change_day": "Change the day",
     "not_now": "Not now",
     "not_now_named": "Not now: {{summary}}",
-    "hidden": "Hidden for 4 weeks."
+    "hidden": "Hidden for 4 weeks.",
+    "at_risk": "At risk this week",
+    "open_goal": "Open the goal",
+    "open_goal_named": "Open the goal of “{{summary}}”",
+    "change_day_named": "Change the day of “{{summary}}”"
   }
 }

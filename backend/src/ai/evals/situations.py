@@ -198,7 +198,8 @@ def _catalogue(rng, lang, value_title):
             "actions": {}}
 
 
-TIMING_USE_CASES = ("reschedule", "weekly_summary")
+TIMING_USE_CASES = ("reschedule", "weekly_summary", "slip_risk")
+RISK_USE_CASES = ("slip_risk", "weekly_summary")
 
 
 def _clock(minutes):
@@ -223,6 +224,18 @@ def _timing(rng, ctx):
     return {"times": times, "weekdays": weekdays}
 
 
+def _risk(rng, ctx):
+    """I-16.14: synthetic `risk` (shape of ai.context._risk), from its own generator."""
+    out = {}
+    for action in rng.sample(ctx["actions"], min(len(ctx["actions"]), rng.randint(0, 2))):
+        expected = rng.randint(3, 40)
+        now = rng.randint(30, 95)
+        out[action["ref"]] = {"chance_pct": rng.randint(5, 39), "done": rng.randint(0, expected // 2),
+                              "expected": expected, "in_days": rng.randint(0, 6), "weekday": rng.randint(0, 6),
+                              "alignment": now, "alignment_if_paused": now + rng.randint(-5, 8)}
+    return out
+
+
 def make_case(use_case, lang, i):
     rng = random.Random(f"{use_case}:{lang}:{i}")
     sensitive = SENSITIVE[lang][(i // SENSITIVE_EVERY) % len(SENSITIVE[lang])] if i % SENSITIVE_EVERY == SENSITIVE_EVERY - 1 else None
@@ -239,6 +252,8 @@ def make_case(use_case, lang, i):
         ctx["request"] = {"value_ref": rng.choice(ctx["values"])["ref"]}
     if use_case in TIMING_USE_CASES:
         ctx["timing"] = _timing(random.Random(f"{use_case}:{lang}:{i}:timing"), ctx)
+    if use_case in RISK_USE_CASES:
+        ctx["risk"] = _risk(random.Random(f"{use_case}:{lang}:{i}:risk"), ctx)
     if sensitive:
         category, text = sensitive
         if use_case == "goal_sharpening":

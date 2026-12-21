@@ -24,9 +24,27 @@ const DRAFTS = {
   actions: { a1: WALK, a2: { ...WALK, summary: 'Long run', goal_id: 'g2', repeat_rule: 'weekly' } },
 };
 
+const RISK = {
+  use_case: 'slip_risk', kind: 'draft', label: 'ai_suggestion',
+  output: { items: [{ action_id: 'a3', chance_pct: 22, remedy: 'pause', to_time: null,
+    text: '“Read 20 pages” is due tomorrow and may slip: done 2 of the last 9 times. Pausing it for now would take your score from 61 to 66.' }] },
+  actions: { a3: { ...WALK, summary: 'Read 20 pages', goal_id: 'g3' } },
+};
+const EMPTY = (useCase) => ({ use_case: useCase, kind: 'draft', output: { items: [] }, actions: {} });
+
+/** fetch by URL: GETs answer `get[path]` (default: no drafts), other methods `write` (default {}). */
+function serve({ risk = EMPTY('slip_risk'), reschedule = EMPTY('reschedule'), write } = {}) {
+  fetch.mockImplementation((url, init = {}) => {
+    if ((init.method || 'GET') !== 'GET') return write ? write(url, init) : jsonResponse({});
+    if (url.endsWith('/ai/slip-risk')) return jsonResponse(risk);
+    if (url.endsWith('/ai/reschedule')) return jsonResponse(reschedule);
+    return jsonResponse({});
+  });
+}
+const writes = () => fetch.mock.calls.filter(([, init]) => init?.method && init.method !== 'GET')
+  .map(([url, init]) => ({ url, method: init.method, body: init.body && JSON.parse(init.body), headers: init.headers }));
+
 const renderCoach = () => render(<MemoryRouter><TodayCoach /></MemoryRouter>, { wrapper: FeedbackProvider });
-const call = (n) => ({ url: fetch.mock.calls[n][0], method: fetch.mock.calls[n][1]?.method || 'GET',
-  body: fetch.mock.calls[n][1]?.body && JSON.parse(fetch.mock.calls[n][1].body), headers: fetch.mock.calls[n][1]?.headers });
 
 beforeEach(() => {
   useAuth.mockReturnValue({ profile: { ...PROFILE, ai_opt_in: true }, entitlements: ON });
@@ -41,20 +59,20 @@ describe('movedTimes (I-16.13)', () => {
   });
 });
 
-describe('Coach on Today (I-16.13)', () => {
-  test('shows the drafts as an AI suggestion; "Move" patches the times with If-Match', async () => {
-    fetch.mockReturnValueOnce(jsonResponse(DRAFTS)).mockReturnValueOnce(jsonResponse({ _id: 'a1' }));
+describe('Coach on Today (I-16.13, I-16.14)', () => {
+  test('better times: shown as an AI suggestion; "Move" patches the times with If-Match', async () => {
+    serve({ reschedule: DRAFTS });
     renderCoach();
     expect(await screen.findByRole('heading', { name: 'Coach' })).toBeInTheDocument();
-    expect(call(0).url).toBe('http://api.test/api/v1/users/u1/ai/reschedule');
     expect(screen.getByText('AI suggestion')).toBeInTheDocument();
     expect(screen.getByText(/around 19:30, not 07:00/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Change the day' })).toHaveAttribute('href', '/app/goals/g2');
+    expect(screen.getByRole('link', { name: 'Change the day of “Long run”' })).toHaveAttribute('href', '/app/goals/g2');
     await waitFor(() => expect(analytics.trackEvent).toHaveBeenCalledWith('ai_draft_shown', { use_case: 'reschedule' }));
+    expect(analytics.trackEvent).not.toHaveBeenCalledWith('ai_draft_shown', { use_case: 'slip_risk' });   // none
 
     userEvent.click(screen.getByRole('button', { name: 'Move “Evening walk” to 19:30' }));
-    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
-    const patch = call(1);
+    await waitFor(() => expect(writes()).toHaveLength(1));
+    const [patch] = writes();
     expect(patch.method).toBe('PATCH');
     expect(patch.url).toBe('http://api.test/api/v1/users/u1/actions/a1');
     expect(patch.body).toEqual({ start_date: '2026-10-01T19:30:00', end_date: '2027-06-01T20:00:00' });
@@ -64,46 +82,62 @@ describe('Coach on Today (I-16.13)', () => {
     expect(screen.queryByText(/around 19:30, not 07:00/)).not.toBeInTheDocument();
   });
 
-  test('"Not now" hides a draft for 4 weeks; Undo brings it back', async () => {
-    fetch.mockReturnValueOnce(jsonResponse(DRAFTS)).mockReturnValue(jsonResponse({}));
+  test('at-risk actions come first with their remedy; an action at risk isn\'t repeated as a better time', async () => {
+    const risky = { ...RISK, output: { items: [...RISK.output.items, { action_id: 'a1', chance_pct: 30, remedy: 'time',
+      to_time: '19:30', text: '“Evening walk” is due today and may slip: done 3 of the last 10 times. Moving it to 19:30 could help.' }] },
+    actions: { ...RISK.actions, a1: WALK } };
+    serve({ risk: risky, reschedule: DRAFTS });
     renderCoach();
-    userEvent.click(await screen.findByRole('button', { name: 'Not now: Long run' }));
-    expect(screen.queryByText(/Thursday goes best/)).not.toBeInTheDocument();
-    await waitFor(() => expect(call(1).method).toBe('PUT'));
-    expect(call(1).url).toBe('http://api.test/api/v1/users/u1/ai/drafts/reschedule/a2/dismiss');
-    expect(analytics.trackEvent).toHaveBeenCalledWith('ai_draft_dismissed', { use_case: 'reschedule' });
+    const heading = await screen.findByRole('heading', { name: 'At risk this week' });
+    expect(heading).toBeInTheDocument();
+    expect(screen.getByText(/Pausing it for now would take your score from 61 to 66/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open the goal of “Read 20 pages”' })).toHaveAttribute('href', '/app/goals/g3');
+    expect(screen.getAllByRole('button', { name: 'Move “Evening walk” to 19:30' })).toHaveLength(1);   // not twice
+    expect(screen.queryByText(/around 19:30, not 07:00/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Thursday goes best/)).toBeInTheDocument();                            // other draft stays
+    expect(screen.getAllByText('AI suggestion')).toHaveLength(2);
+    await waitFor(() => expect(analytics.trackEvent).toHaveBeenCalledWith('ai_draft_shown', { use_case: 'slip_risk' }));
+    userEvent.click(screen.getByRole('button', { name: 'Move “Evening walk” to 19:30' }));
+    await waitFor(() => expect(analytics.trackEvent).toHaveBeenCalledWith('ai_draft_accepted', { use_case: 'slip_risk', edited: false }));
+  });
+
+  test('"Not now" hides a draft for 4 weeks; Undo brings it back', async () => {
+    serve({ risk: RISK });
+    renderCoach();
+    userEvent.click(await screen.findByRole('button', { name: 'Not now: Read 20 pages' }));
+    expect(screen.queryByText(/Pausing it/)).not.toBeInTheDocument();
+    await waitFor(() => expect(writes()).toHaveLength(1));
+    expect(writes()[0]).toMatchObject({ method: 'PUT', url: 'http://api.test/api/v1/users/u1/ai/drafts/slip_risk/a3/dismiss' });
+    expect(analytics.trackEvent).toHaveBeenCalledWith('ai_draft_dismissed', { use_case: 'slip_risk' });
     userEvent.click(await screen.findByRole('button', { name: 'Undo' }));
-    expect(await screen.findByText(/Thursday goes best/)).toBeInTheDocument();
-    expect(call(2).method).toBe('DELETE');
+    expect(await screen.findByText(/Pausing it/)).toBeInTheDocument();
+    expect(writes()[1].method).toBe('DELETE');
   });
 
   test('a failed move puts the draft back', async () => {
-    fetch.mockReturnValueOnce(jsonResponse(DRAFTS))
-      .mockReturnValueOnce(jsonResponse({ message: 'Changed elsewhere', code: 'PRECONDITION_FAILED' }, { ok: false, status: 412 }));
+    serve({ reschedule: DRAFTS, write: () => jsonResponse({ message: 'Changed elsewhere', code: 'PRECONDITION_FAILED' }, { ok: false, status: 412 }) });
     renderCoach();
     userEvent.click(await screen.findByRole('button', { name: 'Move “Evening walk” to 19:30' }));
     expect(await screen.findByText(/around 19:30, not 07:00/)).toBeInTheDocument();
   });
 
   test('nothing without opt-in, plan feature or flag, and nothing without drafts', async () => {
-    useAuth.mockReturnValue({ profile: PROFILE, entitlements: ON });
-    const a = renderCoach();
-    expect(screen.queryByRole('heading', { name: 'Coach' })).not.toBeInTheDocument();
-    a.unmount();
-    useAuth.mockReturnValue({ profile: { ...PROFILE, ai_opt_in: true },
-      entitlements: { ...ON, features: { ...ON.features, 'ai.coaching': false } } });
-    const b = renderCoach();
-    expect(screen.queryByRole('heading', { name: 'Coach' })).not.toBeInTheDocument();
-    b.unmount();
-    useAuth.mockReturnValue({ profile: { ...PROFILE, ai_opt_in: true }, entitlements: { ...ON, flags: { ...ON.flags, ai_coaching: false } } });
-    const c = renderCoach();
-    expect(screen.queryByRole('heading', { name: 'Coach' })).not.toBeInTheDocument();
-    c.unmount();
+    serve({ reschedule: DRAFTS, risk: RISK });
+    for (const auth of [
+      { profile: PROFILE, entitlements: ON },
+      { profile: { ...PROFILE, ai_opt_in: true }, entitlements: { ...ON, features: { ...ON.features, 'ai.coaching': false } } },
+      { profile: { ...PROFILE, ai_opt_in: true }, entitlements: { ...ON, flags: { ...ON.flags, ai_coaching: false } } },
+    ]) {
+      useAuth.mockReturnValue(auth);
+      const view = renderCoach();
+      expect(screen.queryByRole('heading', { name: 'Coach' })).not.toBeInTheDocument();
+      view.unmount();
+    }
     expect(fetch).not.toHaveBeenCalled();
     useAuth.mockReturnValue({ profile: { ...PROFILE, ai_opt_in: true }, entitlements: ON });
-    fetch.mockReturnValue(jsonResponse({ ...DRAFTS, output: { items: [] } }));
+    serve();
     renderCoach();
-    await waitFor(() => expect(fetch).toHaveBeenCalled());
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
     expect(screen.queryByRole('heading', { name: 'Coach' })).not.toBeInTheDocument();
   });
 });

@@ -15,7 +15,8 @@ import datetime as dt
 import re
 from dataclasses import dataclass, field
 
-from ai import timing
+from ai import risk as slip_risk, timing
+from report import whatif
 from report import engine, insights as report_insights, rhythm, store as report_store
 from report.occurrences import _day, aggregate
 from util import insight_dismissals
@@ -30,8 +31,9 @@ _HANDLE = re.compile(r"(?<!\w)@\w{2,}")
 TITLE_MAX = 120
 WEEK, MONTH = 7, 28
 # I-16.13+: coaching use cases also see when things get done (aggregates only) and 12 weeks of check-ins
-TIMING_USE_CASES = frozenset({"reschedule", "weekly_summary"})
-DISMISS_CODES = {"reschedule": "AI_RESCHEDULE"}        # coaching drafts the user said "not now" to (28 days)
+TIMING_USE_CASES = frozenset({"reschedule", "weekly_summary", "slip_risk"})
+RISK_USE_CASES = frozenset({"slip_risk", "weekly_summary"})                     # I-16.14
+DISMISS_CODES = {"reschedule": "AI_RESCHEDULE", "slip_risk": "AI_SLIP_RISK"}   # "not now" on a coaching draft (28 days)
 HISTORY_DAYS = 7 * 12
 
 
@@ -154,7 +156,26 @@ def build(db, user, today, use_case, language="en", request=None, catalogue=None
     }
     if coaching:
         data["timing"] = _timing(actions, logs, alias, user, today, dismissed, DISMISS_CODES.get(use_case))
+    if use_case in RISK_USE_CASES:
+        data["risk"] = _risk(db, values, goals, actions, logs, alias, today, dismissed, DISMISS_CODES.get(use_case))
     return Context(data=data, refs=refs)
+
+
+def _risk(db, values, goals, actions, logs, alias, today, dismissed, code):
+    """I-16.14: at-risk actions (riskiest first) with the chance of doing the next occurrence, the last 8 weeks' counts,
+    when it's next due (days from today, weekday) and the alignment score if it were paused (what-if, RP-04)."""
+    found = [r for r in slip_risk.at_risk(actions, logs, today, slip_risk.load_priors(db))
+             if str(r["action_id"]) in alias and not (code and (code, str(r["action_id"])) in dismissed)]
+    found = found[:slip_risk.MAX_SHOWN]
+    base = whatif.Base(values, goals, actions, logs, today) if found else None
+    out = {}
+    for r in found:
+        paused = base.simulate([{"type": "pause_action", "action_id": r["action_id"]}])["alignment"]
+        out[alias[str(r["action_id"])]] = {
+            "chance_pct": round(100 * r["p"]), "done": r["done"], "expected": r["expected"],
+            "in_days": (r["next"] - today).days, "weekday": r["next"].weekday(),
+            "alignment": base.current["alignment"], "alignment_if_paused": paused}
+    return out
 
 
 def _timing(actions, logs, alias, user, today, dismissed, code):

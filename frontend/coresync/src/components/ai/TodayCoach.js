@@ -7,7 +7,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useEntitlement } from '../../context/useEntitlement';
 import { FLAGS, useFlag } from '../../context/useFlag';
 import { useToast } from '../feedback/FeedbackProvider';
-import { dismissAiDraftAPICall, getRescheduleAPICall } from '../../util/api/ai.api';
+import { dismissAiDraftAPICall, getRescheduleAPICall, getSlipRiskAPICall } from '../../util/api/ai.api';
 import { updateActionAPICall } from '../../util/api/action.api';
 import { versionTag } from '../../util/api/client';
 import { atTime, toApiDateTime, toDate } from '../../util/dates';
@@ -43,10 +43,17 @@ export function useCoachingAvailable() {
   return ai && plan !== false && flag !== false;
 }
 
+const USE_CASES = ['slip_risk', 'reschedule'];          // at-risk actions first (I-16.14), then better times
+const FETCH = { slip_risk: getSlipRiskAPICall, reschedule: getRescheduleAPICall };
+const itemsOf = (result) => (result?.kind === 'draft' ? result.output?.items || [] : []);
+
 /**
- * "Coach" on Today (I-16.13): AI drafts from the user's own check-ins, labelled "AI suggestion". A better time is
- * applied with one tap (the action's times change, If-Match); a better weekday links to the goal so the user changes
- * it in the editor. "Not now" hides a draft for 4 weeks (Undo brings it back). Renders nothing without drafts.
+ * "Coach" on Today: AI drafts from the user's own check-ins, labelled "AI suggestion", one block per use case.
+ * * `slip_risk` (I-16.14): actions likely to be missed this week, with one remedy each: a better time (one tap), or
+ *   pausing / a smaller version (both open the goal, where the user decides);
+ * * `reschedule` (I-16.13): a better time (one tap: the action's times change, If-Match) or weekday (opens the goal:
+ *   moving a weekly action's day is the user's call in the editor). An action already shown as at risk isn't repeated.
+ * "Not now" hides a draft for 4 weeks (Undo brings it back). Renders nothing without drafts.
  */
 export default function TodayCoach() {
   const { t } = useTranslation('canvas');
@@ -56,81 +63,97 @@ export default function TodayCoach() {
   const userId = profile?._id;
   const tokenRef = useRef(profile?.token);
   tokenRef.current = profile?.token;
-  const [result, setResult] = useState(null);
+  const [results, setResults] = useState({});
 
   useEffect(() => {
-    if (!on || !userId) { setResult(null); return undefined; }
+    setResults({});
+    if (!on || !userId) return undefined;
     let alive = true;
-    getRescheduleAPICall(userId, tokenRef.current, (data) => { if (alive) setResult(data?.kind ? data : null); },
-      () => { if (alive) setResult(null); });
+    USE_CASES.forEach((useCase) => FETCH[useCase](userId, tokenRef.current,
+      (data) => { if (alive && data?.kind) setResults((prev) => ({ ...prev, [useCase]: data })); },
+      () => {}));
     return () => { alive = false; };
   }, [on, userId]);
 
-  const items = result?.kind === 'draft' ? result.output?.items || [] : [];
-  useAiShown(items.length ? result : null, 'reschedule');
+  const risky = new Set(itemsOf(results.slip_risk).map((item) => item.action_id));
+  const shown = {
+    slip_risk: itemsOf(results.slip_risk),
+    reschedule: itemsOf(results.reschedule).filter((item) => !risky.has(item.action_id)),
+  };
+  useAiShown(shown.slip_risk.length ? results.slip_risk : null, 'slip_risk');
+  useAiShown(shown.reschedule.length ? results.reschedule : null, 'reschedule');
 
-  const drop = useCallback((item) => setResult((prev) => prev && ({
-    ...prev, output: { ...prev.output, items: prev.output.items.filter((x) => x !== item) },
-  })), []);
-  const putBack = useCallback((item) => setResult((prev) => prev && ({
-    ...prev, output: { ...prev.output, items: [...prev.output.items, item] },
-  })), []);
+  const edit = useCallback((useCase, change) => setResults((prev) => (prev[useCase] ? {
+    ...prev, [useCase]: { ...prev[useCase], output: { ...prev[useCase].output, items: change(prev[useCase].output.items) } },
+  } : prev)), []);
+  const drop = (useCase, item) => edit(useCase, (items) => items.filter((x) => x !== item));
+  const putBack = (useCase, item) => edit(useCase, (items) => [...items, item]);
 
-  if (!result) return null;
-  if (result.kind === 'draft' && !items.length) return null;
+  const blocks = USE_CASES.filter((useCase) => results[useCase]
+    && (results[useCase].kind !== 'draft' || shown[useCase].length));
+  if (!blocks.length) return null;
 
-  const apply = (item) => {
-    const action = result.actions?.[item.action_id];
+  const apply = (useCase, item) => {
+    const action = results[useCase].actions?.[item.action_id];
     if (!action) return;
-    drop(item);
+    drop(useCase, item);
     updateActionAPICall(userId, item.action_id, tokenRef.current, movedTimes(action, item.to_time), () => {
-      trackEvent('ai_draft_accepted', { use_case: 'reschedule', edited: false });
+      trackEvent('ai_draft_accepted', { use_case: useCase, edited: false });
       toast.success(t('coach.moved', { summary: action.summary, time: item.to_time }));
-    }, (error) => { putBack(item); toast.error(error, t('coach.move_failed')); }, { ifMatch: versionTag(action) });
+    }, (error) => { putBack(useCase, item); toast.error(error, t('coach.move_failed')); }, { ifMatch: versionTag(action) });
   };
 
-  const notNow = (item) => {
-    drop(item);
-    trackEvent('ai_draft_dismissed', { use_case: 'reschedule' });
-    dismissAiDraftAPICall(userId, 'reschedule', item.action_id, tokenRef.current, () => {
-      toast.undoable(t('coach.hidden'), (done, fail) => dismissAiDraftAPICall(userId, 'reschedule', item.action_id,
-        tokenRef.current, () => { putBack(item); done(); }, fail, { restore: true }));
-    }, (error) => { putBack(item); toast.error(error, t('coach.move_failed')); });
+  const notNow = (useCase, item) => {
+    drop(useCase, item);
+    trackEvent('ai_draft_dismissed', { use_case: useCase });
+    dismissAiDraftAPICall(userId, useCase, item.action_id, tokenRef.current, () => {
+      toast.undoable(t('coach.hidden'), (done, fail) => dismissAiDraftAPICall(userId, useCase, item.action_id,
+        tokenRef.current, () => { putBack(useCase, item); done(); }, fail, { restore: true }));
+    }, (error) => { putBack(useCase, item); toast.error(error, t('coach.move_failed')); });
+  };
+
+  const buttons = (useCase, item, action) => {
+    const name = action.summary || '';
+    const moveTo = item.to_time && (item.kind === 'time' || item.remedy === 'time') && action.start_date;
+    const toGoal = action.goal_id && (item.kind === 'weekday' || item.remedy === 'pause' || item.remedy === 'smaller');
+    return (
+      <div className="d-flex flex-wrap gap-2">
+        {moveTo && (
+          <Button size="sm" variant="primary" onClick={() => apply(useCase, item)}
+            aria-label={t('coach.move_named', { summary: name, time: item.to_time })}>
+            {t('coach.move_to', { time: item.to_time })}
+          </Button>
+        )}
+        {toGoal && (
+          <Link className="btn btn-sm btn-secondary" to={`/app/goals/${action.goal_id}`}
+            aria-label={t(item.kind === 'weekday' ? 'coach.change_day_named' : 'coach.open_goal_named', { summary: name })}>
+            {t(item.kind === 'weekday' ? 'coach.change_day' : 'coach.open_goal')}
+          </Link>
+        )}
+        <Button size="sm" variant="ghost" onClick={() => notNow(useCase, item)}
+          aria-label={t('coach.not_now_named', { summary: name })}>
+          {t('coach.not_now')}
+        </Button>
+      </div>
+    );
   };
 
   return (
     <section aria-labelledby="today-coach-title" className="mb-3">
       <h2 id="today-coach-title" className="h5">{t('coach.title')}</h2>
-      <AiResult result={{ ...result, use_case: 'reschedule' }}>
-        <ul className="list-unstyled mb-0">
-          {items.map((item) => {
-            const action = result.actions?.[item.action_id] || {};
-            const name = action.summary || '';
-            return (
-              <li key={`${item.action_id}-${item.kind}`} className="py-1">
+      {blocks.map((useCase) => (
+        <AiResult key={useCase} className="mb-2" result={{ ...results[useCase], use_case: useCase }}>
+          {useCase === 'slip_risk' && <h3 className="h6">{t('coach.at_risk')}</h3>}
+          <ul className="list-unstyled mb-0">
+            {shown[useCase].map((item) => (
+              <li key={`${useCase}-${item.action_id}`} className="py-1">
                 <p className="mb-1">{item.text}</p>
-                <div className="d-flex flex-wrap gap-2">
-                  {item.kind === 'time' && action.start_date && (
-                    <Button size="sm" variant="primary" onClick={() => apply(item)}
-                      aria-label={t('coach.move_named', { summary: name, time: item.to_time })}>
-                      {t('coach.move_to', { time: item.to_time })}
-                    </Button>
-                  )}
-                  {item.kind === 'weekday' && action.goal_id && (
-                    <Link className="btn btn-sm btn-secondary" to={`/app/goals/${action.goal_id}`}>
-                      {t('coach.change_day')}
-                    </Link>
-                  )}
-                  <Button size="sm" variant="ghost" onClick={() => notNow(item)}
-                    aria-label={t('coach.not_now_named', { summary: name })}>
-                    {t('coach.not_now')}
-                  </Button>
-                </div>
+                {buttons(useCase, item, results[useCase].actions?.[item.action_id] || {})}
               </li>
-            );
-          })}
-        </ul>
-      </AiResult>
+            ))}
+          </ul>
+        </AiResult>
+      ))}
     </section>
   );
 }

@@ -1,7 +1,7 @@
 {
   "use_case": "weekly_summary",
   "version": 2,
-  "prompt": "You are CoreSync's coaching assistant. Use ONLY the JSON context: the user's values (V*), goals (G*), actions (A*), check-in counts and report insight codes. Refer to items by their ref. Answer in the language given in `language`. Be short, warm and specific; never judge. No medical, financial, legal or crisis advice. Reply with one JSON object matching the schema, nothing else. Task: summarise the last 7 days (stats.week) in at most 3–4 sentences: went_well (one concrete win), slipped (the clearest miss, or null), suggestion (one small, doable change). List the values you mention in value_refs. If `timing.times` has the slipped action, the suggestion names its suggested time (`to`).",
+  "prompt": "You are CoreSync's coaching assistant. Use ONLY the JSON context: the user's values (V*), goals (G*), actions (A*), check-in counts and report insight codes. Refer to items by their ref. Answer in the language given in `language`. Be short, warm and specific; never judge. No medical, financial, legal or crisis advice. Reply with one JSON object matching the schema, nothing else. Task: summarise the last 7 days (stats.week) in at most 3–4 sentences: went_well (one concrete win), slipped (the clearest miss, or null), suggestion (one small, doable change). List the values you mention in value_refs. If `timing.times` has the slipped action, the suggestion names its suggested time (`to`). If nothing slipped but `risk` lists an action, the suggestion is to keep an eye on the riskiest one, with its done/expected.",
   "languages": {
     "en": {
       "went_well_win": "You achieved a goal: “{goal}”. That is worth celebrating.",
@@ -16,7 +16,8 @@
       "suggest_GOALS_OVERDUE": "Look at your overdue goals: give them a new date or let one go.",
       "suggest_GOALS_STALE": "Pick one goal you have not touched in a while and do one small step.",
       "suggest_VALUES_WITHOUT_GOALS": "Give one value without goals a first, small goal.",
-      "suggest_reschedule_time": "Try moving “{action}” to {to}: that is when you usually check it in."
+      "suggest_reschedule_time": "Try moving “{action}” to {to}: that is when you usually check it in.",
+      "suggest_at_risk": "Keep an eye on “{action}” next week: done {done} of the last {expected} times. Plan it where it fits."
     },
     "ru": {
       "went_well_win": "Цель достигнута: «{goal}». Это стоит отметить.",
@@ -31,7 +32,8 @@
       "suggest_GOALS_OVERDUE": "Посмотрите на просроченные цели: назначьте новую дату или отпустите одну из них.",
       "suggest_GOALS_STALE": "Выберите цель, к которой давно не возвращались, и сделайте один маленький шаг.",
       "suggest_VALUES_WITHOUT_GOALS": "Поставьте первую небольшую цель для ценности, у которой целей пока нет.",
-      "suggest_reschedule_time": "Попробуйте перенести «{action}» на {to}: примерно тогда вы обычно его отмечаете."
+      "suggest_reschedule_time": "Попробуйте перенести «{action}» на {to}: примерно тогда вы обычно его отмечаете.",
+      "suggest_at_risk": "Присмотритесь к «{action}» на следующей неделе: выполнено {done} из последних {expected}. Поставьте его туда, где оно поместится."
     },
     "es": {
       "went_well_win": "Lograste una meta: «{goal}». Merece celebrarse.",
@@ -46,7 +48,8 @@
       "suggest_GOALS_OVERDUE": "Revisa tus metas vencidas: dales una fecha nueva o suelta alguna.",
       "suggest_GOALS_STALE": "Elige una meta que no tocas desde hace tiempo y da un paso pequeño.",
       "suggest_VALUES_WITHOUT_GOALS": "Dale una primera meta pequeña a un valor que aún no tiene ninguna.",
-      "suggest_reschedule_time": "Prueba a pasar «{action}» a las {to}: es cuando sueles marcarlo."
+      "suggest_reschedule_time": "Prueba a pasar «{action}» a las {to}: es cuando sueles marcarlo.",
+      "suggest_at_risk": "Vigila «{action}» la próxima semana: hecho {done} de las últimas {expected} veces. Ponlo donde encaje."
     }
   }
 }

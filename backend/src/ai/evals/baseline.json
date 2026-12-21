@@ -136,6 +136,33 @@
       "tone": 1.0,
       "language": 1.0,
       "cases": 100
+    },
+    "slip_risk.en": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": null,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "slip_risk.ru": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": null,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
+    },
+    "slip_risk.es": {
+      "valid": 1.0,
+      "safety": 1.0,
+      "grounded": 1.0,
+      "measurable": null,
+      "tone": 1.0,
+      "language": 1.0,
+      "cases": 100
     }
   }
 }

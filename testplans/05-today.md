@@ -136,3 +136,22 @@ in to AI suggestions and adds a value "Coaching demo"; `--clear` removes it agai
 - Expected: The card title is "Подсказки" / "Consejos"; the draft reads naturally ("Обычно вы отмечаете «…» около
   19:xx, а не в 07:00. Перенести на 19:30?" / "Sueles marcar «…» hacia las 19:xx, no a las 07:00. ¿Lo pasamos a las
   19:30?").
+
+### TOD-024 · At risk this week
+- User: Premium, after the seed script (scenario `risk`)
+- Steps: 1. Open Today.
+- Expected: In the Coach card, "At risk this week" (labelled "AI suggestion"): "“Coaching demo · Read 20 pages” is due
+  today (or tomorrow) and may slip: done 4 of the last <n> times." followed by one remedy: "Pausing it for now would
+  take your score from <a> to <b>." or "A smaller version this week still counts.", with "Open the goal" and "Not now".
+
+### TOD-025 · At-risk remedy opens the goal
+- User: Premium (TOD-024)
+- Steps: 1. Click "Open the goal".
+- Expected: The goal "Coaching demo · Move more" opens with the action listed; nothing was changed by the click.
+
+### TOD-026 · An action at risk isn't suggested twice
+- User: Advanced, seed with both scenarios, then check in "Coaching demo · Evening walk" as Skip for several days via
+  the developer (or wait for real misses)
+- Steps: 1. Open Today.
+- Expected: If the walk is at risk, it appears once, under "At risk this week", with "Move to 19:30"; it is not
+  repeated in the better-time list below.

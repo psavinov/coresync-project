@@ -421,6 +421,31 @@ exports[`API layer requests (characterization) > ai.api.js › getRescheduleAPIC
 }
 `;
 
+exports[`API layer requests (characterization) > ai.api.js › getSlipRiskAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "GET",
+      "url": "http://api.test/api/v1/users/userId-0/ai/slip-risk",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
 exports[`API layer requests (characterization) > ai.api.js › getWeeklyAiSummaryAPICall 1`] = `
 {
   "calls": [

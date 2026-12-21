@@ -415,6 +415,10 @@
     "change_day": "Сменить день",
     "not_now": "Не сейчас",
     "not_now_named": "Не сейчас: {{summary}}",
-    "hidden": "Скрыто на 4 недели."
+    "hidden": "Скрыто на 4 недели.",
+    "at_risk": "Под угрозой на этой неделе",
+    "open_goal": "Открыть цель",
+    "open_goal_named": "Открыть цель для «{{summary}}»",
+    "change_day_named": "Сменить день для «{{summary}}»"
   }
 }

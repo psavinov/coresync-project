@@ -13,6 +13,8 @@ the same output (and evals are exact). Covers use cases 1–4 at a basic level:
   "keep going" (or "plan something" for an empty week).
 * `reschedule` (I-16.13) — up to two drafts from `timing`: a clearly better time of day (most evidence first), then
   a weekday hint for a weekly action planned on the user's weakest weekday.
+* `slip_risk` (I-16.14) — the at-risk actions of `risk` with one remedy each: a better time, pausing (when the
+  what-if score is higher) or a smaller version this week.
 * `report_explanation` — a sentence per status with the value's importance and effort shares, plus facts: weight,
   the last 4 weeks' check-ins, goal count and the most important insight touching the value or its goals.
 """
@@ -123,6 +125,14 @@ class RulesProvider(Provider):
             slipped = None
             code = next((i["code"] for i in context.get("insights") or [] if f"suggest_{i['code']}" in s), None)
             suggestion = s[f"suggest_{code}"] if code else s["suggest_keep_going"]
+            risky = next(((ref, r) for ref, r in sorted((context.get("risk") or {}).items(),
+                                                         key=lambda rr: (rr[1]["chance_pct"], int(rr[0][1:])))
+                          if ref in actions), None)
+            if risky and "suggest_at_risk" in s:                                   # template v2, I-16.14
+                ref, r = risky
+                suggestion = _fmt(s["suggest_at_risk"], action=_short(actions[ref]["summary"]), done=r["done"],
+                                  expected=r["expected"])
+                mentioned.append(actions[ref]["value_ref"])
         refs = [r for i, r in enumerate(mentioned) if r and r not in mentioned[:i]]
         return {"went_well": went_well, "slipped": slipped, "suggestion": suggestion, "value_refs": refs}
 
@@ -177,6 +187,34 @@ class RulesProvider(Provider):
                                            day=s[f"weekday_{w['from']}"], best=s[f"weekday_{w['to']}"],
                                            rate=w["from_rate"], best_rate=w["to_rate"])})
         return {"items": items}
+
+    # I-16.14 ------------------------------------------------------------------------------------------------
+    @staticmethod
+    def _slip_risk(context, s):
+        """One item per at-risk action (riskiest first): when it's due, its last 8 weeks, one remedy: a better time
+        (I-16.13) if known, else pausing it when that raises the score, else a smaller version this week."""
+        actions = _by_ref(context["actions"])
+        times = (context.get("timing") or {}).get("times") or {}
+        risk = context.get("risk") or {}
+        items = []
+        for ref, r in sorted(risk.items(), key=lambda rr: (rr[1]["chance_pct"], int(rr[0][1:]))):
+            if ref not in actions:
+                continue
+            when = s["when_today"] if r["in_days"] == 0 else (s["when_tomorrow"] if r["in_days"] == 1
+                                                               else s[f"when_{r['weekday']}"])
+            lead = _fmt(s["risk"], action=_short(actions[ref]["summary"]), when=when, done=r["done"],
+                        expected=r["expected"])
+            now, paused = r.get("alignment"), r.get("alignment_if_paused")
+            if ref in times:
+                item = {"remedy": "time", "to_time": times[ref]["to"],
+                        "text": f"{lead} {_fmt(s['remedy_time'], to=times[ref]['to'])}"}
+            elif now is not None and paused is not None and paused > now:
+                item = {"remedy": "pause", "to_time": None,
+                        "text": f"{lead} {_fmt(s['remedy_pause'], now=now, after=paused)}"}
+            else:
+                item = {"remedy": "smaller", "to_time": None, "text": f"{lead} {s['remedy_smaller']}"}
+            items.append({"action_ref": ref, "chance_pct": r["chance_pct"], **item})
+        return {"items": items[:2]}
 
     # use case 4 ---------------------------------------------------------------------------------------------
     @staticmethod

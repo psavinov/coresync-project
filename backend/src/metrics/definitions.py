@@ -80,11 +80,12 @@ PERIODIC_JOBS = (
     "sync_morning_summary_schedules", "apply_retention", "apply_report_retention", "update_suggestion_popularity",
     "refresh_suggestion_embeddings", "aggregate_metrics_daily", "aggregate_metrics_today",
     "sweep_webhook_deliveries", "aggregate_plan_stats", "sweep_billing_events", "reconcile_billing",
+    "refresh_slip_risk_priors",
 )
 MONGO_COMMANDS = ("find", "aggregate", "insert", "update", "delete", "findAndModify", "count", "other")
 MONGO_ERROR_CLASSES = ("timeout", "duplicate_key", "not_primary", "other")
 COLLECTIONS = (
-    "abuse_reports", "ai_cache", "blocks", "calendar_feeds", "contacts", "cooldowns", "devices", "idempotency_keys",
+    "abuse_reports", "ai_cache", "ai_priors", "blocks", "calendar_feeds", "contacts", "cooldowns", "devices", "idempotency_keys",
     "webhook_deliveries", "webhooks", "billing_customers", "subscriptions", "billing_events", "trial_claims",
     "action_logs", "action_templates", "actions", "altcha_used", "analytics_salts", "audit_log", "consents",
     "content_fingerprints", "conversations", "csp_reports", "deliveries", "digests", "email_tokens", "entity_changes",
@@ -111,7 +112,8 @@ NOTIFICATION_KINDS = (       # notifications.model.TYPES (a test keeps them equa
     "reminder.due", "invite.received", "invite.accepted", "message.received", "report.ready", "insight.new",
     "system.notice", "security.alert",
 )
-AI_USE_CASES = ("goal_sharpening", "custom_value_ideas", "weekly_summary", "report_explanation", "reschedule")
+AI_USE_CASES = ("goal_sharpening", "custom_value_ideas", "weekly_summary", "report_explanation", "reschedule",
+                "slip_risk")
 AI_PROVIDERS = ("rules", "moderation", "anthropic", "openai")        # adapter.names() ⊆ this; extend with the adapter
 AI_OUTCOMES = ("ok", "cache_hit", "fallback", "invalid_output", "timeout", "moderated", "quota")
 AI_DIRECTIONS = ("input", "output")

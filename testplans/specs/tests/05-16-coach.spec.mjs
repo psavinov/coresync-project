@@ -56,3 +56,16 @@ test('TOD-022 / PLN-019 · No Coach on Free (403) or without AI opt-in', async (
   await expect(main(page).getByRole('heading', { name: 'Due today' })).toBeVisible();
   await expect(coach(page)).toHaveCount(0);
 });
+
+test('TOD-024/025 · At risk this week: the remedy opens the goal; nothing changes', async ({ page }) => {
+  const u = await coached(page, 'premium', ['risk']);
+  const card = coach(page);
+  await expect(card.getByRole('heading', { name: 'At risk this week' })).toBeVisible();
+  await expect(card.getByText(/“Coaching demo · Read 20 pages” is due (today|tomorrow) and may slip: done 4 of the last \d+ times\./)).toBeVisible();
+  await expect(card.getByText(/Pausing it for now would take your score from \d+ to \d+\.|A smaller version this week still counts\./)).toBeVisible();
+  const before = await api('GET', `/users/${u.id}/actions`, { token: u.token });
+  await card.getByRole('link', { name: 'Open the goal of “Coaching demo · Read 20 pages”' }).click();
+  await expect(page).toHaveURL(/\/app\/goals\//);
+  await expect(main(page).getByText('Coaching demo · Read 20 pages')).toBeVisible();
+  expect(await api('GET', `/users/${u.id}/actions`, { token: u.token })).toEqual(before);
+});

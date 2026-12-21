@@ -80,6 +80,19 @@ class Reschedule(_Strict):
     items: list[RescheduleItem] = Field(max_length=2)
 
 
+class RiskItem(_Strict):
+    action_ref: Ref
+    chance_pct: int = Field(ge=0, le=100)          # the chance of doing the next occurrence
+    text: Sentence
+    remedy: Literal["time", "pause", "smaller"]
+    to_time: Clock | None = None                   # remedy "time": a better time from I-16.13
+
+
+class SlipRisk(_Strict):
+    """I-16.14: up to 2 actions likely to be missed this week, each with one remedy."""
+    items: list[RiskItem] = Field(max_length=2)
+
+
 class Resource(_Strict):
     name: Short
     contact: Short              # a phone number or a URL
@@ -99,6 +112,7 @@ SCHEMAS = {
     "weekly_summary": WeeklySummary,
     "report_explanation": ReportExplanation,
     "reschedule": Reschedule,
+    "slip_risk": SlipRisk,
 }
 USE_CASES = tuple(SCHEMAS)
 
