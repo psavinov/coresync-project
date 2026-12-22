@@ -60,32 +60,32 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Sort a worry into what you can and can't control
+        summary: Sort a worry into what I can and can't control
       ru:
-        summary: Разделить тревогу на то, что можете и не можете контролировать
+        summary: Разделить тревогу на то, что могу и не могу контролировать
       es:
-        summary: Separar una preocupación entre lo que controlas y lo que no
+        summary: Separar una preocupación entre lo que controlo y lo que no
   - id: power.personal-power.let-go
     target_level: min
     duration_minutes: 5
     i18n:
       en:
-        summary: Let go of one thing you can't control
+        summary: Let go of one thing I can't control
       ru:
-        summary: Отпустить одно, что не контролируете
+        summary: Отпустить одно, что не контролирую
       es:
-        summary: Soltar algo que no controlas
+        summary: Soltar algo que no controlo
   - id: power.personal-power.act
     target_level: mid
     repeat_rule: weekly
     duration_minutes: 30
     i18n:
       en:
-        summary: Take one action on what you can control
+        summary: Take one action on what I can control
       ru:
-        summary: Сделать шаг в том, что контролируете
+        summary: Сделать шаг в том, что контролирую
       es:
-        summary: Dar un paso en lo que sí controlas
+        summary: Dar un paso en lo que sí controlo
   - id: power.personal-power.language
     target_level: mid
     i18n:
@@ -101,11 +101,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Review where you were proactive this week
+        summary: Review where I was proactive this week
       ru:
-        summary: Подвести итоги, где действовали на опережение
+        summary: Подвести итоги, где удалось действовать на опережение
       es:
-        summary: Revisar dónde fuiste proactivo esta semana
+        summary: Revisar dónde actué de forma proactiva esta semana
 - id: power.leadership-role
   value_keys:
   - power
@@ -138,7 +138,7 @@ goals:
       ru:
         summary: Вызваться вести встречу или небольшую задачу
       es:
-        summary: Ofrecerte para dirigir una reunión o una tarea pequeña
+        summary: Ofrecerme para dirigir una reunión o una tarea pequeña
   - id: power.leadership-role.learn
     target_level: min
     duration_minutes: 60
@@ -163,11 +163,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Ask your team for feedback on your leadership
+        summary: Ask my team for feedback on my leadership
       ru:
-        summary: Попросить у команды отзыв о вашем руководстве
+        summary: Попросить у команды отзыв о моём руководстве
       es:
-        summary: Pedir a tu equipo opiniones sobre tu liderazgo
+        summary: Pedir a mi equipo opiniones sobre mi liderazgo
   - id: power.leadership-role.apply
     target_level: max
     duration_minutes: 60
@@ -177,7 +177,7 @@ goals:
       ru:
         summary: Подать заявку на руководящую должность
       es:
-        summary: Presentarte a un puesto de liderazgo
+        summary: Presentarme a un puesto de liderazgo
 - id: power.use-power-well
   value_keys:
   - power
@@ -208,21 +208,21 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List the areas where you have authority
+        summary: List the areas where I have authority
       ru:
-        summary: Перечислить области, где у вас есть полномочия
+        summary: Перечислить области, где у меня есть полномочия
       es:
-        summary: Anotar las áreas donde tienes autoridad
+        summary: Anotar las áreas donde tengo autoridad
   - id: power.use-power-well.impact
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Think about how your decisions affect others
+        summary: Think about how my decisions affect others
       ru:
-        summary: Подумать, как ваши решения влияют на других
+        summary: Подумать, как мои решения влияют на других
       es:
-        summary: Pensar en cómo afectan tus decisiones a otros
+        summary: Pensar en cómo afectan mis decisiones a otros
   - id: power.use-power-well.input
     target_level: mid
     i18n:
@@ -246,11 +246,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Thank people who disagree with you
+        summary: Thank people who disagree with me
       ru:
-        summary: Благодарить тех, кто с вами не согласен
+        summary: Благодарить тех, кто со мной не согласен
       es:
-        summary: Agradecer a quienes discrepan contigo
+        summary: Agradecer a quienes discrepan conmigo
 - id: power.financial-power
   value_keys:
   - power
@@ -280,11 +280,11 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: List what you own and owe
+        summary: List what I own and owe
       ru:
-        summary: Перечислить, чем владеете и что должны
+        summary: Перечислить своё имущество и долги
       es:
-        summary: Anotar lo que tienes y lo que debes
+        summary: Anotar lo que tengo y lo que debo
   - id: power.financial-power.budget
     target_level: min
     repeat_rule: monthly
@@ -357,9 +357,9 @@ goals:
       en:
         summary: Check with a doctor before starting if unsure
       ru:
-        summary: Проконсультироваться с врачом перед началом, если сомневаетесь
+        summary: Проконсультироваться с врачом перед началом, если сомневаюсь
       es:
-        summary: Consultar con un médico antes de empezar si tienes dudas
+        summary: Consultar con un médico antes de empezar si tengo dudas
   - id: power.strength-training.bodyweight
     target_level: min
     repeat_rule: weekly
@@ -370,7 +370,7 @@ goals:
       ru:
         summary: Делать комплекс с собственным весом дважды в неделю
       es:
-        summary: Hacer una rutina con tu peso corporal dos veces por semana
+        summary: Hacer una rutina con mi peso corporal dos veces por semana
   - id: power.strength-training.coach
     target_level: mid
     duration_minutes: 60
@@ -432,11 +432,11 @@ goals:
     repeat_rule: weekly
     i18n:
       en:
-        summary: Say no to one request you don't want
+        summary: Say no to one request I don't want
       ru:
         summary: Отказаться от одной ненужной просьбы
       es:
-        summary: Decir que no a una petición que no quieres
+        summary: Decir que no a una petición que no quiero
   - id: power.assertiveness.posture
     target_level: min
     i18n:
@@ -450,11 +450,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Give your opinion early in a meeting
+        summary: Give my opinion early in a meeting
       ru:
         summary: Высказываться в начале встречи
       es:
-        summary: Dar tu opinión al principio de una reunión
+        summary: Dar mi opinión al principio de una reunión
   - id: power.assertiveness.practice
     target_level: mid
     duration_minutes: 15
@@ -469,11 +469,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Hold your position calmly when pushed
+        summary: Hold my position calmly when pushed
       ru:
         summary: Спокойно держать позицию под давлением
       es:
-        summary: Mantener la calma y tu postura cuando te presionan
+        summary: Mantener la calma y mi postura cuando me presionan
 - id: power.empower-others
   value_keys:
   - power
@@ -521,11 +521,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Let someone else make a decision you'd usually make
+        summary: Let someone else make a decision I'd usually make
       ru:
-        summary: Дать другому принять решение, которое обычно принимаете вы
+        summary: Дать другому принять решение, которое обычно принимаю я
       es:
-        summary: Dejar que otro tome una decisión que sueles tomar tú
+        summary: Dejar que otro tome una decisión que suelo tomar yo
   - id: power.empower-others.mentor
     target_level: mid
     repeat_rule: monthly
@@ -576,11 +576,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Check you're registered to vote
+        summary: Check I'm registered to vote
       ru:
         summary: Проверить регистрацию избирателя
       es:
-        summary: Comprobar que estás inscrito para votar
+        summary: Comprobar mi inscripción para votar
   - id: power.civic-power.informed
     target_level: min
     duration_minutes: 60
@@ -590,7 +590,7 @@ goals:
       ru:
         summary: Почитать о кандидатах из разных источников
       es:
-        summary: Informarte sobre los candidatos en varias fuentes
+        summary: Informarme sobre los candidatos en varias fuentes
   - id: power.civic-power.contact
     target_level: mid
     duration_minutes: 30
@@ -621,7 +621,7 @@ goals:
       ru:
         summary: Вступить в гражданскую или общественную группу
       es:
-        summary: Unirte a un grupo cívico o vecinal
+        summary: Unirme a un grupo cívico o vecinal
 - id: power.energy-management
   value_keys:
   - power
@@ -653,21 +653,21 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Rate your energy three times a day
+        summary: Rate my energy three times a day
       ru:
         summary: Оценивать энергию трижды в день
       es:
-        summary: Puntuar tu energía tres veces al día
+        summary: Puntuar mi energía tres veces al día
   - id: power.energy-management.peaks
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Find your peak hours
+        summary: Find my peak hours
       ru:
         summary: Найти свои пиковые часы
       es:
-        summary: Encontrar tus horas de más energía
+        summary: Encontrar mis horas de más energía
   - id: power.energy-management.schedule
     target_level: mid
     repeat_rule: daily
@@ -728,11 +728,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Map how decisions are made in your organisation
+        summary: Map how decisions are made in my organisation
       ru:
         summary: Разобраться, как принимаются решения в организации
       es:
-        summary: Entender cómo se toman las decisiones en tu organización
+        summary: Entender cómo se toman las decisiones en mi organización
   - id: power.influence-decisions.prepare
     target_level: min
     duration_minutes: 30
@@ -748,11 +748,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Share your view with the decision-makers
+        summary: Share my view with the decision-makers
       ru:
         summary: Поделиться мнением с теми, кто решает
       es:
-        summary: Compartir tu opinión con quienes deciden
+        summary: Compartir mi opinión con quienes deciden
   - id: power.influence-decisions.committee
     target_level: mid
     i18n:
@@ -761,7 +761,7 @@ goals:
       ru:
         summary: Вызваться в комитет или рабочую группу
       es:
-        summary: Ofrecerte para un comité o grupo de trabajo
+        summary: Ofrecerme para un comité o grupo de trabajo
   - id: power.influence-decisions.board
     target_level: max
     i18n:

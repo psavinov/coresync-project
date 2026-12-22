@@ -61,11 +61,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Write down any idea that comes to you
+        summary: Write down any idea that comes to me
       ru:
         summary: Записывать любую пришедшую идею
       es:
-        summary: Apuntar cualquier idea que se te ocurra
+        summary: Apuntar cualquier idea que se me ocurra
   - id: originality.own-ideas.walks
     target_level: min
     duration_minutes: 30
@@ -136,11 +136,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Study work you admire and note what you like
+        summary: Study work I admire and note what I like
       ru:
         summary: Изучить восхищающие работы и отметить, что нравится
       es:
-        summary: Estudiar obras que admiras y anotar lo que te gusta
+        summary: Estudiar obras que admiro y anotar lo que me gusta
   - id: originality.creative-voice.copy
     target_level: min
     duration_minutes: 60
@@ -167,20 +167,20 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Note which experiments feel most like you
+        summary: Note which experiments feel most like me
       ru:
-        summary: Отмечать, какие эксперименты больше всего похожи на вас
+        summary: Отмечать, какие эксперименты больше всего похожи на меня
       es:
-        summary: Anotar qué experimentos se parecen más a ti
+        summary: Anotar qué experimentos se parecen más a mí
   - id: originality.creative-voice.body
     target_level: max
     i18n:
       en:
-        summary: Create a small body of work in your style
+        summary: Create a small body of work in my style
       ru:
         summary: Создать небольшую серию работ в своём стиле
       es:
-        summary: Crear una pequeña serie de obras con tu estilo
+        summary: Crear una pequeña serie de obras con mi estilo
 - id: originality.original-solutions
   value_keys:
   - originality
@@ -230,11 +230,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Propose the best one to your team
+        summary: Propose the best one to my team
       ru:
         summary: Предложить лучший команде
       es:
-        summary: Proponer el mejor a tu equipo
+        summary: Proponer el mejor a mi equipo
   - id: originality.original-solutions.small
     target_level: mid
     i18n:
@@ -282,11 +282,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Choose an idea only you could make
+        summary: Choose an idea only I could make
       ru:
-        summary: Выбрать идею, которую можете воплотить только вы
+        summary: Выбрать идею, которую могу воплотить только я
       es:
-        summary: Elegir una idea que solo tú podrías hacer
+        summary: Elegir una idea que solo yo podría hacer
   - id: originality.original-project.plan
     target_level: min
     duration_minutes: 30
@@ -313,7 +313,7 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Get feedback from someone you trust
+        summary: Get feedback from someone I trust
       ru:
         summary: Получить отзыв от доверенного человека
       es:
@@ -378,32 +378,32 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Keep a journal of things that inspire you
+        summary: Keep a journal of things that inspire me
       ru:
         summary: Вести дневник вдохновляющих вещей
       es:
-        summary: Llevar un diario de cosas que te inspiran
+        summary: Llevar un diario de cosas que me inspiran
   - id: originality.inspiration-diet.field
     target_level: mid
     repeat_rule: monthly
     duration_minutes: 60
     i18n:
       en:
-        summary: Learn about a field unrelated to yours
+        summary: Learn about a field unrelated to mine
       ru:
-        summary: Узнать о сфере, не связанной с вашей
+        summary: Узнать о сфере, не связанной с моей
       es:
-        summary: Aprender sobre un campo ajeno al tuyo
+        summary: Aprender sobre un campo ajeno al mío
   - id: originality.inspiration-diet.connect
     target_level: max
     duration_minutes: 20
     i18n:
       en:
-        summary: Connect an idea from another field to your work
+        summary: Connect an idea from another field to my work
       ru:
         summary: Связать идею из другой сферы со своей работой
       es:
-        summary: Conectar una idea de otro campo con tu trabajo
+        summary: Conectar una idea de otro campo con mi trabajo
 - id: originality.original-writing
   value_keys:
   - originality
@@ -448,7 +448,7 @@ goals:
       ru:
         summary: Использовать подсказки для идей
       es:
-        summary: Usar propuestas para inspirarte
+        summary: Usar propuestas para inspirarme
   - id: originality.original-writing.short
     target_level: mid
     i18n:
@@ -468,17 +468,17 @@ goals:
       ru:
         summary: Вступить в писательскую группу
       es:
-        summary: Unirte a un grupo de escritura
+        summary: Unirme a un grupo de escritura
   - id: originality.original-writing.share
     target_level: max
     duration_minutes: 30
     i18n:
       en:
-        summary: Share or publish your piece
+        summary: Share or publish my piece
       ru:
         summary: Поделиться или опубликовать
       es:
-        summary: Compartir o publicar tu texto
+        summary: Compartir o publicar mi texto
 - id: originality.original-style
   value_keys:
   - originality
@@ -508,21 +508,21 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Note styles and things you're drawn to
+        summary: Note styles and things I'm drawn to
       ru:
         summary: Отметить стили и вещи, которые привлекают
       es:
-        summary: Anotar estilos y cosas que te atraen
+        summary: Anotar estilos y cosas que me atraen
   - id: originality.original-style.board
     target_level: min
     duration_minutes: 30
     i18n:
       en:
-        summary: Make a mood board of what feels like you
+        summary: Make a mood board of what feels like me
       ru:
-        summary: Сделать доску настроения с тем, что похоже на вас
+        summary: Сделать доску настроения с тем, что похоже на меня
       es:
-        summary: Hacer un tablero de inspiración con lo que te representa
+        summary: Hacer un tablero de inspiración con lo que me representa
   - id: originality.original-style.bold
     target_level: mid
     i18n:
@@ -537,20 +537,20 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Make something by hand for yourself
+        summary: Make something by hand for myself
       ru:
         summary: Сделать что-то своими руками для себя
       es:
-        summary: Hacer algo a mano para ti
+        summary: Hacer algo a mano para mí
   - id: originality.original-style.signature
     target_level: max
     i18n:
       en:
-        summary: Develop a personal signature in something you do
+        summary: Develop a personal signature in something I do
       ru:
         summary: Выработать личный почерк в каком-то деле
       es:
-        summary: Desarrollar un sello personal en algo que haces
+        summary: Desarrollar un sello personal en algo que hago
 - id: originality.question-norms
   value_keys:
   - originality
@@ -581,11 +581,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: List three things you do just because everyone does
+        summary: List three things I do just because everyone does
       ru:
-        summary: Перечислить три вещи, которые делаете, потому что все делают
+        summary: Перечислить три вещи, которые делаю, потому что все делают
       es:
-        summary: Anotar tres cosas que haces solo porque todos lo hacen
+        summary: Anotar tres cosas que hago solo porque todos lo hacen
   - id: originality.question-norms.why
     target_level: min
     duration_minutes: 10
@@ -595,7 +595,7 @@ goals:
       ru:
         summary: Спросить «имеет ли это для меня смысл?»
       es:
-        summary: Preguntarte «¿esto sigue teniendo sentido para mí?»
+        summary: Preguntarme «¿esto sigue teniendo sentido para mí?»
   - id: originality.question-norms.research
     target_level: mid
     duration_minutes: 30
@@ -620,11 +620,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Change one habit that no longer serves you
+        summary: Change one habit that no longer serves me
       ru:
         summary: Изменить одну привычку, которая больше не помогает
       es:
-        summary: Cambiar un hábito que ya no te sirve
+        summary: Cambiar un hábito que ya no me sirve
 - id: originality.original-cooking
   value_keys:
   - originality
@@ -654,11 +654,11 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Change one ingredient in a recipe you know
+        summary: Change one ingredient in a recipe I know
       ru:
         summary: Заменить один ингредиент в знакомом рецепте
       es:
-        summary: Cambiar un ingrediente de una receta que conoces
+        summary: Cambiar un ingrediente de una receta que conozco
   - id: originality.original-cooking.flavours
     target_level: min
     duration_minutes: 20
@@ -674,11 +674,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Invent a dish from what you have
+        summary: Invent a dish from what I have
       ru:
         summary: Придумать блюдо из имеющегося
       es:
-        summary: Inventar un plato con lo que tengas
+        summary: Inventar un plato con lo que tenga
   - id: originality.original-cooking.feedback
     target_level: mid
     i18n:
@@ -693,11 +693,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Write your best recipes in a personal book
+        summary: Write my best recipes in a personal book
       ru:
         summary: Записать лучшие рецепты в личную книгу
       es:
-        summary: Escribir tus mejores recetas en un recetario personal
+        summary: Escribir mis mejores recetas en un recetario personal
 - id: originality.original-thinking-time
   value_keys:
   - originality
@@ -732,7 +732,7 @@ goals:
       ru:
         summary: Посидеть с блокнотом без устройств
       es:
-        summary: Sentarte con una libreta y sin dispositivos
+        summary: Sentarme con una libreta y sin dispositivos
   - id: originality.original-thinking-time.question
     target_level: min
     duration_minutes: 5
@@ -773,4 +773,4 @@ goals:
       ru:
         summary: Взять день только на размышления и планы
       es:
-        summary: Tomarte un día solo para pensar y planificar
+        summary: Tomarme un día solo para pensar y planificar

@@ -62,11 +62,11 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Notice one assumption you made about someone
+        summary: Notice one assumption I made about someone
       ru:
         summary: Заметить одно своё допущение о ком-то
       es:
-        summary: Notar una suposición que hiciste sobre alguien
+        summary: Notar una suposición que hice sobre alguien
   - id: understanding.ask-before-assuming.write
     target_level: min
     duration_minutes: 5
@@ -91,11 +91,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Check your understanding before reacting
+        summary: Check my understanding before reacting
       ru:
-        summary: Проверять, правильно ли поняли, прежде чем реагировать
+        summary: Проверять, всё ли понято верно, прежде чем реагировать
       es:
-        summary: Comprobar que entendiste antes de reaccionar
+        summary: Comprobar que entendí antes de reaccionar
   - id: understanding.ask-before-assuming.reflect
     target_level: max
     repeat_rule: weekly
@@ -225,7 +225,7 @@ goals:
       ru:
         summary: Разговаривать за совместным делом, например в машине
       es:
-        summary: Hablar mientras hacéis algo juntos, como ir en coche
+        summary: Hablar mientras hacemos algo juntos, como ir en coche
   - id: understanding.understand-teens.listen
     target_level: mid
     i18n:
@@ -254,7 +254,7 @@ goals:
       ru:
         summary: Сохранять спокойствие, когда они делятся плохими новостями
       es:
-        summary: Mantener la calma cuando te cuentan algo difícil
+        summary: Mantener la calma cuando me cuentan algo difícil
 - id: understanding.understand-myself
   value_keys:
   - understanding
@@ -285,11 +285,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List situations that upset you
+        summary: List situations that upset me
       ru:
         summary: Перечислить ситуации, которые выбивают из колеи
       es:
-        summary: Anotar situaciones que te alteran
+        summary: Anotar situaciones que me alteran
   - id: understanding.understand-myself.log
     target_level: mid
     repeat_rule: daily
@@ -307,11 +307,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Look for patterns in your notes
+        summary: Look for patterns in my notes
       ru:
         summary: Искать закономерности в записях
       es:
-        summary: Buscar patrones en tus notas
+        summary: Buscar patrones en mis notas
   - id: understanding.understand-myself.pause
     target_level: max
     duration_minutes: 1
@@ -321,7 +321,7 @@ goals:
       ru:
         summary: Делать паузу перед ответом, когда задели
       es:
-        summary: Hacer una pausa antes de responder cuando algo te afecta
+        summary: Hacer una pausa antes de responder cuando algo me afecta
   - id: understanding.understand-myself.therapist
     target_level: max
     duration_minutes: 60
@@ -393,11 +393,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Find one point you agree on
+        summary: Find one point we agree on
       ru:
-        summary: Найти один пункт, в котором вы согласны
+        summary: Найти один пункт, в котором мы согласны
       es:
-        summary: Encontrar un punto en el que estáis de acuerdo
+        summary: Encontrar un punto en el que estamos de acuerdo
   - id: understanding.understand-other-views.calm
     target_level: max
     i18n:
@@ -511,7 +511,7 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Start with your main point
+        summary: Start with my main point
       ru:
         summary: Начинать с главной мысли
       es:
@@ -550,11 +550,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask someone how clearly you communicate
+        summary: Ask someone how clearly I communicate
       ru:
-        summary: Спросить кого-то, насколько ясно вы выражаетесь
+        summary: Спросить кого-то, насколько ясно я выражаюсь
       es:
-        summary: Preguntar a alguien si te expresas con claridad
+        summary: Preguntar a alguien si me expreso con claridad
 - id: understanding.understand-illness
   value_keys:
   - understanding
@@ -608,7 +608,7 @@ goals:
       ru:
         summary: Предложить сходить с ними на приём
       es:
-        summary: Ofrecerte a acompañarle a una cita
+        summary: Ofrecerme a acompañarle a una cita
   - id: understanding.understand-illness.practical
     target_level: max
     repeat_rule: weekly
@@ -659,21 +659,21 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Read a book from a perspective unlike yours
+        summary: Read a book from a perspective unlike mine
       ru:
         summary: Прочитать книгу с непохожей точки зрения
       es:
-        summary: Leer un libro desde una perspectiva distinta a la tuya
+        summary: Leer un libro desde una perspectiva distinta a la mía
   - id: understanding.book-club-understanding.notes
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Note what surprised you
+        summary: Note what surprised me
       ru:
         summary: Записать, что удивило
       es:
-        summary: Anotar lo que te sorprendió
+        summary: Anotar lo que me sorprendió
   - id: understanding.book-club-understanding.club
     target_level: mid
     repeat_rule: monthly
@@ -684,16 +684,16 @@ goals:
       ru:
         summary: Вступить в книжный клуб
       es:
-        summary: Unirte a un club de lectura
+        summary: Unirme a un club de lectura
   - id: understanding.book-club-understanding.listen
     target_level: mid
     i18n:
       en:
-        summary: Listen to readings that differ from yours
+        summary: Listen to readings that differ from mine
       ru:
         summary: Прислушиваться к другим прочтениям
       es:
-        summary: Escuchar interpretaciones distintas a la tuya
+        summary: Escuchar interpretaciones distintas a la mía
   - id: understanding.book-club-understanding.lead
     target_level: max
     duration_minutes: 90
@@ -763,11 +763,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Thank them for something you now understand better
+        summary: Thank them for something I now understand better
       ru:
-        summary: Поблагодарить за то, что теперь понимаете лучше
+        summary: Поблагодарить за то, что теперь понимаю лучше
       es:
-        summary: Darles las gracias por algo que ahora entiendes mejor
+        summary: Darles las gracias por algo que ahora entiendo mejor
   - id: understanding.mutual-understanding-work.user-manual
     target_level: max
     duration_minutes: 30

@@ -157,21 +157,21 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write how a passage applies to your life
+        summary: Write how a passage applies to my life
       ru:
-        summary: Записать, как отрывок относится к вашей жизни
+        summary: Записать, как отрывок относится к моей жизни
       es:
-        summary: Escribir cómo se aplica un pasaje a tu vida
+        summary: Escribir cómo se aplica un pasaje a mi vida
   - id: wisdom.wisdom-reading.quote
     target_level: mid
     duration_minutes: 5
     i18n:
       en:
-        summary: Keep a notebook of lines that speak to you
+        summary: Keep a notebook of lines that speak to me
       ru:
-        summary: Вести тетрадь с близкими вам строками
+        summary: Вести тетрадь с близкими мне строками
       es:
-        summary: Llevar una libreta con frases que te hablen
+        summary: Llevar una libreta con frases que me hablen
   - id: wisdom.wisdom-reading.discuss
     target_level: max
     repeat_rule: monthly
@@ -215,9 +215,9 @@ goals:
       en:
         summary: 'Ask: what went well, what didn''t, what did I learn?'
       ru:
-        summary: 'Спросить себя: что получилось, что нет, чему научился?'
+        summary: 'Спросить себя: что получилось, что нет, чему это научило?'
       es:
-        summary: 'Preguntarte: ¿qué fue bien, qué no y qué aprendí?'
+        summary: 'Preguntarme: ¿qué fue bien, qué no y qué aprendí?'
   - id: wisdom.reflect-experience.note
     target_level: min
     duration_minutes: 5
@@ -244,11 +244,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Reread your lessons before big decisions
+        summary: Reread my lessons before big decisions
       ru:
         summary: Перечитывать уроки перед важными решениями
       es:
-        summary: Releer tus lecciones antes de decisiones importantes
+        summary: Releer mis lecciones antes de decisiones importantes
   - id: wisdom.reflect-experience.apply
     target_level: max
     i18n:
@@ -306,11 +306,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask how you'll feel about it in ten years
+        summary: Ask how I'll feel about it in ten years
       ru:
-        summary: Спросить, что будете думать об этом через десять лет
+        summary: Спросить, что буду думать об этом через десять лет
       es:
-        summary: Preguntarte cómo lo verás dentro de diez años
+        summary: Preguntarme cómo lo veré dentro de diez años
   - id: wisdom.wise-decisions.advice
     target_level: mid
     duration_minutes: 30
@@ -326,11 +326,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Write your own simple decision checklist
+        summary: Write my own simple decision checklist
       ru:
         summary: Написать собственный простой чек-лист для решений
       es:
-        summary: Escribir tu propia lista sencilla para decidir
+        summary: Escribir mi propia lista sencilla para decidir
 - id: wisdom.wise-listening
   value_keys:
   - wisdom
@@ -430,21 +430,21 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: List worries and mark what you can't control
+        summary: List worries and mark what I can't control
       ru:
         summary: Перечислить тревоги и отметить неподконтрольное
       es:
-        summary: Anotar tus preocupaciones y marcar lo que no controlas
+        summary: Anotar mis preocupaciones y marcar lo que no controlo
   - id: wisdom.wisdom-acceptance.act
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Act on what you can control
+        summary: Act on what I can control
       ru:
-        summary: Действовать в том, что контролируете
+        summary: Действовать в том, что контролирую
       es:
-        summary: Actuar en lo que sí controlas
+        summary: Actuar en lo que sí controlo
   - id: wisdom.wisdom-acceptance.let-go
     target_level: mid
     duration_minutes: 10
@@ -505,11 +505,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Write ten lessons life has taught you
+        summary: Write ten lessons life has taught me
       ru:
         summary: Записать десять жизненных уроков
       es:
-        summary: Escribir diez lecciones que te ha dado la vida
+        summary: Escribir diez lecciones que me ha dado la vida
   - id: wisdom.share-wisdom.stories
     target_level: min
     duration_minutes: 30
@@ -536,11 +536,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Share your lessons with family
+        summary: Share my lessons with family
       ru:
         summary: Поделиться уроками с семьёй
       es:
-        summary: Compartir tus lecciones con la familia
+        summary: Compartir mis lecciones con la familia
   - id: wisdom.share-wisdom.write
     target_level: max
     duration_minutes: 60
@@ -600,11 +600,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Reflect on your week from a bigger picture
+        summary: Reflect on my week from a bigger picture
       ru:
         summary: Посмотреть на неделю в широком контексте
       es:
-        summary: Reflexionar sobre tu semana con una mirada más amplia
+        summary: Reflexionar sobre mi semana con una mirada más amplia
   - id: wisdom.wisdom-perspective.gratitude
     target_level: mid
     repeat_rule: daily
@@ -653,20 +653,20 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Say 'I'm not sure' when you aren't
+        summary: Say 'I'm not sure' when I'm not
       ru:
-        summary: Говорить «я не уверен», когда это так
+        summary: Говорить «не знаю точно», когда это так
       es:
-        summary: Decir «no estoy seguro» cuando no lo estés
+        summary: Decir «no lo sé con certeza» cuando así sea
   - id: wisdom.wisdom-humility.confidence
     target_level: min
     i18n:
       en:
-        summary: Rate how sure you are before stating a view
+        summary: Rate how sure I am before stating a view
       ru:
         summary: Оценивать уверенность, прежде чем высказаться
       es:
-        summary: Valorar tu grado de seguridad antes de opinar
+        summary: Valorar mi grado de seguridad antes de opinar
   - id: wisdom.wisdom-humility.expert
     target_level: mid
     duration_minutes: 20
@@ -691,7 +691,7 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Change your view when the evidence changes
+        summary: Change my view when the evidence changes
       ru:
         summary: Менять мнение, когда меняются факты
       es:
@@ -731,7 +731,7 @@ goals:
       ru:
         summary: Посидеть в тишине пять минут
       es:
-        summary: Sentarte en silencio cinco minutos
+        summary: Sentarme en silencio cinco minutos
   - id: wisdom.wisdom-practice.question
     target_level: min
     duration_minutes: 2
@@ -748,20 +748,20 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Reflect each morning on your intentions
+        summary: Reflect each morning on my intentions
       ru:
         summary: Каждое утро размышлять о своих намерениях
       es:
-        summary: Reflexionar cada mañana sobre tus intenciones
+        summary: Reflexionar cada mañana sobre mis intenciones
   - id: wisdom.wisdom-practice.evening
     target_level: mid
     repeat_rule: daily
     duration_minutes: 10
     i18n:
       en:
-        summary: Reflect each evening on what you learned
+        summary: Reflect each evening on what I learned
       ru:
-        summary: Каждый вечер размышлять о том, чему научились
+        summary: Каждый вечер размышлять о том, чему научил день
       es:
         summary: Reflexionar cada noche sobre lo aprendido
   - id: wisdom.wisdom-practice.lasting

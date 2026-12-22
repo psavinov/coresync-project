@@ -59,7 +59,7 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List museums near you
+        summary: List museums near me
       ru:
         summary: Составить список ближайших музеев
       es:
@@ -93,7 +93,7 @@ goals:
       ru:
         summary: Присоединиться к экскурсии
       es:
-        summary: Unirte a una visita guiada
+        summary: Unirme a una visita guiada
   - id: culture.visit-museums.theme
     target_level: max
     i18n:
@@ -172,11 +172,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Visit a place your family came from
+        summary: Visit a place my family came from
       ru:
         summary: Побывать там, откуда родом семья
       es:
-        summary: Visitar un lugar del que viene tu familia
+        summary: Visitar un lugar del que viene mi familia
 - id: culture.live-performance
   value_keys:
   - culture
@@ -247,11 +247,11 @@ goals:
     duration_minutes: 120
     i18n:
       en:
-        summary: Try an art form you've never seen live
+        summary: Try an art form I've never seen live
       ru:
-        summary: Сходить на вид искусства, который не видели вживую
+        summary: Сходить на вид искусства, который ещё не доводилось видеть вживую
       es:
-        summary: Probar una forma de arte que nunca hayas visto en directo
+        summary: Probar una forma de arte que nunca haya visto en directo
 - id: culture.read-classics
   value_keys:
   - culture
@@ -281,11 +281,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Make a list of classics you want to read
+        summary: Make a list of classics I want to read
       ru:
         summary: Составить список желанных классических книг
       es:
-        summary: Hacer una lista de clásicos que quieras leer
+        summary: Hacer una lista de clásicos que quiera leer
   - id: culture.read-classics.start
     target_level: min
     repeat_rule: daily
@@ -383,7 +383,7 @@ goals:
       ru:
         summary: Участвовать в языковом обмене
       es:
-        summary: Unirte a un intercambio de idiomas
+        summary: Unirme a un intercambio de idiomas
   - id: culture.learn-language.media
     target_level: mid
     repeat_rule: weekly
@@ -434,11 +434,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Choose a cuisine you've never cooked
+        summary: Choose a cuisine I've never cooked
       ru:
-        summary: Выбрать кухню, которую никогда не готовили
+        summary: Выбрать кухню, которую ещё не доводилось готовить
       es:
-        summary: Elegir una cocina que nunca hayas cocinado
+        summary: Elegir una cocina que nunca haya cocinado
   - id: culture.cook-cuisines.cook
     target_level: min
     duration_minutes: 90
@@ -519,11 +519,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Mark local festivals in your calendar
+        summary: Mark local festivals in my calendar
       ru:
         summary: Отметить местные праздники в календаре
       es:
-        summary: Apuntar las fiestas locales en tu agenda
+        summary: Apuntar las fiestas locales en mi agenda
   - id: culture.local-traditions.join
     target_level: mid
     duration_minutes: 120
@@ -551,7 +551,7 @@ goals:
       ru:
         summary: Вызваться помочь с организацией
       es:
-        summary: Ofrecerte para ayudar a organizarla
+        summary: Ofrecerme para ayudar a organizarla
 - id: culture.arts-practice
   value_keys:
   - culture
@@ -616,17 +616,17 @@ goals:
       ru:
         summary: Присоединиться к группе или студии
       es:
-        summary: Unirte a un grupo o estudio
+        summary: Unirme a un grupo o estudio
   - id: culture.arts-practice.show
     target_level: max
     duration_minutes: 120
     i18n:
       en:
-        summary: Share your work at a show or online
+        summary: Share my work at a show or online
       ru:
         summary: Показать работы на выставке или онлайн
       es:
-        summary: Mostrar tu trabajo en una muestra o en línea
+        summary: Mostrar mi trabajo en una muestra o en línea
 - id: culture.world-film
   value_keys:
   - culture
@@ -730,11 +730,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List traditions your family has
+        summary: List traditions my family has
       ru:
         summary: Перечислить семейные традиции
       es:
-        summary: Anotar las tradiciones de tu familia
+        summary: Anotar las tradiciones de mi familia
   - id: culture.family-traditions.recipe
     target_level: min
     duration_minutes: 60

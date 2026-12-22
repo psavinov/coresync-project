@@ -91,11 +91,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Share a hope or fear you haven't before
+        summary: Share a hope or fear I haven't before
       ru:
-        summary: Поделиться надеждой или страхом, о которых не говорили
+        summary: Поделиться надеждой или страхом, которые раньше оставались невысказанными
       es:
-        summary: Compartir una esperanza o un miedo que no habías contado
+        summary: Compartir una esperanza o un miedo que no había contado
   - id: intimacy.deep-talks.listen
     target_level: max
     i18n:
@@ -237,13 +237,13 @@ goals:
       ru:
         summary: Беречь время наедине
       es:
-        summary: Proteger vuestro tiempo a solas
+        summary: Proteger nuestro tiempo a solas
   - id: intimacy.physical-closeness.talk
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Talk openly about what each of you needs
+        summary: Talk openly about what each of us needs
       ru:
         summary: Открыто обсудить, что нужно каждому
       es:
@@ -253,11 +253,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Consider a couples counsellor if you feel distant
+        summary: Consider a couples counsellor if we feel distant
       ru:
         summary: Подумать о семейном психологе, если отдалились
       es:
-        summary: Considerar terapia de pareja si os sentís distantes
+        summary: Considerar terapia de pareja si nos sentimos distantes
 - id: intimacy.vulnerability
   value_keys:
   - intimacy
@@ -289,11 +289,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Share how you really feel with someone close
+        summary: Share how I really feel with someone close
       ru:
-        summary: Рассказать близкому, что вы на самом деле чувствуете
+        summary: Рассказать близкому, что я на самом деле чувствую
       es:
-        summary: Contar a alguien cercano cómo te sientes de verdad
+        summary: Contar a alguien cercano cómo me siento de verdad
   - id: intimacy.vulnerability.small
     target_level: min
     duration_minutes: 5
@@ -309,31 +309,31 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Ask for help or comfort when you need it
+        summary: Ask for help or comfort when I need it
       ru:
         summary: Попросить о помощи или утешении, когда нужно
       es:
-        summary: Pedir ayuda o consuelo cuando lo necesites
+        summary: Pedir ayuda o consuelo cuando lo necesite
   - id: intimacy.vulnerability.story
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Tell a story from your life that shaped you
+        summary: Tell a story from my life that shaped me
       ru:
-        summary: Рассказать историю из жизни, которая вас сформировала
+        summary: Рассказать историю из жизни, которая меня сформировала
       es:
-        summary: Contar una historia de tu vida que te marcó
+        summary: Contar una historia de mi vida que me marcó
   - id: intimacy.vulnerability.hidden
     target_level: max
     duration_minutes: 30
     i18n:
       en:
-        summary: Share something you've kept to yourself with someone you trust
+        summary: Share something I've kept to myself with someone I trust
       ru:
-        summary: Поделиться тайной с человеком, которому доверяете
+        summary: Поделиться тайной с человеком, которому доверяю
       es:
-        summary: Compartir algo que te has guardado con alguien de confianza
+        summary: Compartir algo que me he guardado con alguien de confianza
 - id: intimacy.know-partner
   value_keys:
   - intimacy
@@ -364,17 +364,17 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask your partner something you don't know about them
+        summary: Ask my partner something I don't know about them
       ru:
-        summary: Спросить партнёра о том, чего вы о нём не знаете
+        summary: Спросить партнёра о том, чего я о нём не знаю
       es:
-        summary: Preguntar a tu pareja algo que no sabes de ella
+        summary: Preguntar a mi pareja algo que no sé de ella
   - id: intimacy.know-partner.love-language
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Explore together how each of you feels loved
+        summary: Explore together how each of us feels loved
       ru:
         summary: Вместе понять, как каждый чувствует любовь
       es:
@@ -473,11 +473,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Celebrate your anniversary in a special way
+        summary: Celebrate our anniversary in a special way
       ru:
         summary: Особенно отмечать годовщину
       es:
-        summary: Celebrar vuestro aniversario de forma especial
+        summary: Celebrar nuestro aniversario de forma especial
   - id: intimacy.couple-rituals.getaway
     target_level: max
     repeat_rule: yearly
@@ -517,11 +517,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Apologise for your part
+        summary: Apologise for my part
       ru:
         summary: Извиниться за свою часть
       es:
-        summary: Pedir perdón por tu parte
+        summary: Pedir perdón por mi parte
   - id: intimacy.repair-after-fights.reach-out
     target_level: min
     i18n:
@@ -546,7 +546,7 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Each say what you needed in that moment
+        summary: Each say what we needed in that moment
       ru:
         summary: Каждому сказать, что ему было нужно в тот момент
       es:
@@ -634,7 +634,7 @@ goals:
       ru:
         summary: Хранить в тайне то, чем делятся
       es:
-        summary: Guardar en privado lo que te cuenta
+        summary: Guardar en privado lo que me cuenta
 - id: intimacy.intimacy-self
   value_keys:
   - intimacy
@@ -665,53 +665,53 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write about what mattered to you this week
+        summary: Write about what mattered to me this week
       ru:
         summary: Написать о том, что было важно на неделе
       es:
-        summary: Escribir sobre lo que te importó esta semana
+        summary: Escribir sobre lo que me importó esta semana
   - id: intimacy.intimacy-self.needs
     target_level: mid
     repeat_rule: daily
     duration_minutes: 2
     i18n:
       en:
-        summary: Ask yourself what you need right now
+        summary: Ask myself what I need right now
       ru:
-        summary: Спрашивать себя, что вам сейчас нужно
+        summary: Спрашивать себя, что мне сейчас нужно
       es:
-        summary: Preguntarte qué necesitas ahora
+        summary: Preguntarme qué necesito ahora
   - id: intimacy.intimacy-self.values
     target_level: mid
     duration_minutes: 20
     i18n:
       en:
-        summary: Write your core values
+        summary: Write my core values
       ru:
         summary: Записать свои ключевые ценности
       es:
-        summary: Escribir tus valores fundamentales
+        summary: Escribir mis valores fundamentales
   - id: intimacy.intimacy-self.solo-date
     target_level: max
     repeat_rule: monthly
     duration_minutes: 120
     i18n:
       en:
-        summary: Take yourself on a solo date
+        summary: Take myself on a solo date
       ru:
         summary: Устроить свидание с собой
       es:
-        summary: Tener una cita contigo mismo
+        summary: Tener una cita a solas conmigo
   - id: intimacy.intimacy-self.therapy
     target_level: max
     duration_minutes: 60
     i18n:
       en:
-        summary: Consider therapy as a way to know yourself
+        summary: Consider therapy as a way to know myself
       ru:
         summary: Рассмотреть терапию как способ узнать себя
       es:
-        summary: Considerar la terapia como forma de conocerte
+        summary: Considerar la terapia como forma de conocerme
 - id: intimacy.screen-free-bedroom
   value_keys:
   - intimacy
@@ -781,8 +781,8 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Go to bed at the same time when you can
+        summary: Go to bed at the same time when we can
       ru:
         summary: По возможности ложиться в одно время
       es:
-        summary: Acostaros a la misma hora cuando podáis
+        summary: Acostarnos a la misma hora cuando podamos

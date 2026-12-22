@@ -61,11 +61,11 @@ goals:
     duration_minutes: 3
     i18n:
       en:
-        summary: Write three lines about your day
+        summary: Write three lines about my day
       ru:
         summary: Писать три строки о своём дне
       es:
-        summary: Escribir tres líneas sobre tu día
+        summary: Escribir tres líneas sobre mi día
   - id: self-awareness.journaling.prompt
     target_level: min
     duration_minutes: 2
@@ -91,11 +91,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Name your feelings precisely
+        summary: Name my feelings precisely
       ru:
         summary: Точно называть свои чувства
       es:
-        summary: Nombrar tus emociones con precisión
+        summary: Nombrar mis emociones con precisión
   - id: self-awareness.journaling.review
     target_level: max
     repeat_rule: monthly
@@ -138,11 +138,11 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Name what you feel three times a day
+        summary: Name what I feel three times a day
       ru:
         summary: Называть свои чувства три раза в день
       es:
-        summary: Nombrar lo que sientes tres veces al día
+        summary: Nombrar lo que siento tres veces al día
   - id: self-awareness.emotions.wheel
     target_level: min
     duration_minutes: 15
@@ -152,17 +152,17 @@ goals:
       ru:
         summary: Расширить словарь эмоций
       es:
-        summary: Ampliar tu vocabulario emocional
+        summary: Ampliar mi vocabulario emocional
   - id: self-awareness.emotions.body
     target_level: mid
     duration_minutes: 5
     i18n:
       en:
-        summary: Notice where emotions show in your body
+        summary: Notice where emotions show in my body
       ru:
         summary: Замечать, где эмоции проявляются в теле
       es:
-        summary: Notar dónde se reflejan las emociones en tu cuerpo
+        summary: Notar dónde se reflejan las emociones en mi cuerpo
   - id: self-awareness.emotions.triggers
     target_level: mid
     duration_minutes: 15
@@ -178,11 +178,11 @@ goals:
     duration_minutes: 1
     i18n:
       en:
-        summary: Pause and choose your response
+        summary: Pause and choose my response
       ru:
         summary: Сделать паузу и выбрать реакцию
       es:
-        summary: Parar y elegir tu respuesta
+        summary: Parar y elegir mi respuesta
 - id: self-awareness.feedback-360
   value_keys:
   - self-awareness
@@ -226,7 +226,7 @@ goals:
       ru:
         summary: Поблагодарить, не защищаясь
       es:
-        summary: Agradecérselo sin defenderte
+        summary: Agradecérselo sin defenderme
   - id: self-awareness.feedback-360.five
     target_level: mid
     duration_minutes: 30
@@ -242,20 +242,20 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Note what surprised you
+        summary: Note what surprised me
       ru:
         summary: Отметить, что удивило
       es:
-        summary: Anotar lo que te sorprendió
+        summary: Anotar lo que me sorprendió
   - id: self-awareness.feedback-360.act
     target_level: max
     i18n:
       en:
-        summary: Work on one pattern you heard
+        summary: Work on one pattern I heard
       ru:
         summary: Поработать над одной услышанной закономерностью
       es:
-        summary: Trabajar en un patrón que escuchaste
+        summary: Trabajar en un patrón que escuché
 - id: self-awareness.values-clarity
   value_keys:
   - self-awareness
@@ -289,37 +289,37 @@ goals:
       ru:
         summary: Выбрать из списка десять откликающихся ценностей
       es:
-        summary: Elegir de una lista diez valores con los que conectes
+        summary: Elegir de una lista diez valores con los que conecte
   - id: self-awareness.values-clarity.examples
     target_level: min
     duration_minutes: 20
     i18n:
       en:
-        summary: Write when each one mattered to you
+        summary: Write when each one mattered to me
       ru:
         summary: Записать, когда каждая была важна
       es:
-        summary: Escribir cuándo te importó cada uno
+        summary: Escribir cuándo me importó cada uno
   - id: self-awareness.values-clarity.rank
     target_level: mid
     duration_minutes: 20
     i18n:
       en:
-        summary: Narrow them to your top five
+        summary: Narrow them to my top five
       ru:
         summary: Сократить до пяти главных
       es:
-        summary: Reducirlos a tus cinco principales
+        summary: Reducirlos a mis cinco principales
   - id: self-awareness.values-clarity.time
     target_level: mid
     duration_minutes: 20
     i18n:
       en:
-        summary: Compare your week's time with your values
+        summary: Compare my week's time with my values
       ru:
         summary: Сравнить время за неделю со своими ценностями
       es:
-        summary: Comparar tu semana con tus valores
+        summary: Comparar mi semana con mis valores
   - id: self-awareness.values-clarity.align
     target_level: max
     duration_minutes: 15
@@ -364,27 +364,27 @@ goals:
       ru:
         summary: Неделю оценивать энергию после каждого дела
       es:
-        summary: Puntuar tu energía tras cada actividad durante una semana
+        summary: Puntuar mi energía tras cada actividad durante una semana
   - id: self-awareness.energy-awareness.people
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Note which people lift or drain you
+        summary: Note which people lift or drain me
       ru:
         summary: Отметить, какие люди заряжают или выматывают
       es:
-        summary: Anotar qué personas te animan o te agotan
+        summary: Anotar qué personas me animan o me agotan
   - id: self-awareness.energy-awareness.patterns
     target_level: mid
     duration_minutes: 15
     i18n:
       en:
-        summary: Find your top energisers and drains
+        summary: Find my top energisers and drains
       ru:
         summary: Найти главные источники и потребители энергии
       es:
-        summary: Encontrar lo que más te da y te quita energía
+        summary: Encontrar lo que más me da y me quita energía
   - id: self-awareness.energy-awareness.more
     target_level: mid
     i18n:
@@ -393,18 +393,18 @@ goals:
       ru:
         summary: Добавлять один источник энергии в каждый день
       es:
-        summary: Añadir algo que te dé energía cada día
+        summary: Añadir algo que me dé energía cada día
   - id: self-awareness.energy-awareness.plan
     target_level: max
     repeat_rule: weekly
     duration_minutes: 15
     i18n:
       en:
-        summary: Plan your week with energy in mind
+        summary: Plan my week with energy in mind
       ru:
         summary: Планировать неделю с учётом энергии
       es:
-        summary: Planificar tu semana teniendo en cuenta tu energía
+        summary: Planificar mi semana teniendo en cuenta mi energía
 - id: self-awareness.mindfulness
   value_keys:
   - self-awareness
@@ -510,21 +510,21 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List what you do on autopilot each day
+        summary: List what I do on autopilot each day
       ru:
-        summary: Перечислить, что делаете на автопилоте
+        summary: Перечислить, что делаю на автопилоте
       es:
-        summary: Anotar lo que haces en piloto automático cada día
+        summary: Anotar lo que hago en piloto automático cada día
   - id: self-awareness.habits-awareness.phone
     target_level: min
     duration_minutes: 5
     i18n:
       en:
-        summary: Check how often you pick up your phone
+        summary: Check how often I pick up my phone
       ru:
-        summary: Проверить, как часто берёте телефон
+        summary: Проверить, как часто беру телефон
       es:
-        summary: Comprobar cuántas veces coges el móvil
+        summary: Comprobar cuántas veces cojo el móvil
   - id: self-awareness.habits-awareness.triggers
     target_level: mid
     duration_minutes: 15
@@ -540,11 +540,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note what you get from it
+        summary: Note what I get from it
       ru:
-        summary: Отметить, что она вам даёт
+        summary: Отметить, что она мне даёт
       es:
-        summary: Anotar qué obtienes de él
+        summary: Anotar qué obtengo de él
   - id: self-awareness.habits-awareness.change
     target_level: max
     i18n:
@@ -593,21 +593,21 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Read what your results mean
+        summary: Read what my results mean
       ru:
         summary: Прочитать, что значат результаты
       es:
-        summary: Leer qué significan tus resultados
+        summary: Leer qué significan mis resultados
   - id: self-awareness.personality.discuss
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Discuss them with someone who knows you
+        summary: Discuss them with someone who knows me
       ru:
         summary: Обсудить с близким человеком
       es:
-        summary: Comentarlos con alguien que te conozca
+        summary: Comentarlos con alguien que me conozca
   - id: self-awareness.personality.caution
     target_level: mid
     i18n:
@@ -626,7 +626,7 @@ goals:
       ru:
         summary: Применить один вывод в работе или отношениях
       es:
-        summary: Usar una idea en el trabajo o en tus relaciones
+        summary: Usar una idea en el trabajo o en mis relaciones
 - id: self-awareness.life-story
   value_keys:
   - self-awareness
@@ -660,7 +660,7 @@ goals:
       ru:
         summary: Нарисовать хронологию ключевых моментов жизни
       es:
-        summary: Dibujar una línea de tiempo de tus momentos clave
+        summary: Dibujar una línea de tiempo de mis momentos clave
   - id: self-awareness.life-story.highs
     target_level: min
     duration_minutes: 20
@@ -686,20 +686,20 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Share part of your story with someone close
+        summary: Share part of my story with someone close
       ru:
         summary: Рассказать часть своей истории близкому
       es:
-        summary: Compartir parte de tu historia con alguien cercano
+        summary: Compartir parte de mi historia con alguien cercano
   - id: self-awareness.life-story.write
     target_level: max
     i18n:
       en:
-        summary: Write your story in a few pages
+        summary: Write my story in a few pages
       ru:
         summary: Написать свою историю на нескольких страницах
       es:
-        summary: Escribir tu historia en unas pocas páginas
+        summary: Escribir mi historia en unas pocas páginas
 - id: self-awareness.therapy-coaching
   value_keys:
   - self-awareness
@@ -759,11 +759,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write what you want to explore
+        summary: Write what I want to explore
       ru:
-        summary: Записать, что хотите исследовать
+        summary: Записать, что хочу исследовать
       es:
-        summary: Escribir lo que quieres explorar
+        summary: Escribir lo que quiero explorar
   - id: self-awareness.therapy-coaching.regular
     target_level: max
     repeat_rule: monthly
@@ -774,4 +774,4 @@ goals:
       ru:
         summary: Ходить на регулярные сессии, если помогает
       es:
-        summary: Asistir a sesiones regulares si te ayuda
+        summary: Asistir a sesiones regulares si me ayuda

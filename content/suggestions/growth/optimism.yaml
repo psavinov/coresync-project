@@ -211,11 +211,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write a goal you're hopeful about
+        summary: Write a goal I'm hopeful about
       ru:
-        summary: Записать цель, на которую надеетесь
+        summary: Записать цель, на которую надеюсь
       es:
-        summary: Escribir una meta que te ilusione
+        summary: Escribir una meta que me ilusione
   - id: optimism.optimistic-goals.outcome
     target_level: min
     duration_minutes: 5
@@ -250,7 +250,7 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Work towards it weekly until you reach it
+        summary: Work towards it weekly until I reach it
       ru:
         summary: Работать над ней еженедельно до достижения
       es:
@@ -284,11 +284,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note who leaves you feeling better
+        summary: Note who leaves me feeling better
       ru:
         summary: Отметить, после кого становится лучше
       es:
-        summary: Anotar con quién te sientes mejor después
+        summary: Anotar con quién me siento mejor después
   - id: optimism.optimistic-company.limit
     target_level: min
     i18n:
@@ -303,20 +303,20 @@ goals:
     repeat_rule: monthly
     i18n:
       en:
-        summary: Plan time with people who lift you up
+        summary: Plan time with people who lift me up
       ru:
         summary: Планировать время с теми, кто поднимает настроение
       es:
-        summary: Planear tiempo con quienes te levantan el ánimo
+        summary: Planear tiempo con quienes me levantan el ánimo
   - id: optimism.optimistic-company.share
     target_level: mid
     i18n:
       en:
-        summary: Share good news first when you meet
+        summary: Share good news first when we meet
       ru:
         summary: Начинать встречу с хороших новостей
       es:
-        summary: Compartir primero las buenas noticias al veros
+        summary: Compartir primero las buenas noticias al vernos
   - id: optimism.optimistic-company.uplift
     target_level: max
     i18n:
@@ -430,11 +430,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Count how often you complain in a day
+        summary: Count how often I complain in a day
       ru:
-        summary: Посчитать, как часто жалуетесь за день
+        summary: Посчитать, как часто жалуюсь за день
       es:
-        summary: Contar cuántas veces te quejas en un día
+        summary: Contar cuántas veces me quejo en un día
   - id: optimism.optimistic-language.pause
     target_level: min
     i18n:
@@ -443,7 +443,7 @@ goals:
       ru:
         summary: Делать паузу перед жалобой
       es:
-        summary: Hacer una pausa antes de quejarte
+        summary: Hacer una pausa antes de quejarme
   - id: optimism.optimistic-language.swap
     target_level: mid
     i18n:
@@ -470,7 +470,7 @@ goals:
       ru:
         summary: Попробовать неделю без жалоб
       es:
-        summary: Probar una semana sin quejarte
+        summary: Probar una semana sin quejarme
 - id: optimism.optimism-setbacks
   value_keys:
   - optimism
@@ -520,11 +520,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: List what you can do next
+        summary: List what I can do next
       ru:
-        summary: Перечислить, что можете сделать дальше
+        summary: Перечислить, что могу сделать дальше
       es:
-        summary: Anotar lo que puedes hacer ahora
+        summary: Anotar lo que puedo hacer ahora
   - id: optimism.optimism-setbacks.support
     target_level: mid
     duration_minutes: 30
@@ -534,7 +534,7 @@ goals:
       ru:
         summary: Обсудить с поддерживающим человеком
       es:
-        summary: Hablarlo con alguien que te apoye
+        summary: Hablarlo con alguien que me apoye
   - id: optimism.optimism-setbacks.step
     target_level: max
     i18n:
@@ -574,11 +574,11 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Name one thing you're grateful for
+        summary: Name one thing I'm grateful for
       ru:
-        summary: Называть одно, за что благодарны
+        summary: Называть одно, за что хочется сказать спасибо
       es:
-        summary: Nombrar algo por lo que estés agradecido
+        summary: Nombrar algo que agradezco
   - id: optimism.optimism-gratitude.thank
     target_level: min
     i18n:
@@ -648,11 +648,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Write a hopeful letter to yourself a year from now
+        summary: Write a hopeful letter to myself a year from now
       ru:
         summary: Написать обнадёживающее письмо себе через год
       es:
-        summary: Escribir una carta esperanzadora a ti dentro de un año
+        summary: Escribirme una carta esperanzadora para leer dentro de un año
   - id: optimism.optimism-future-self.seal
     target_level: min
     duration_minutes: 5
@@ -668,22 +668,22 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Note three steps towards what you wrote
+        summary: Note three steps towards what I wrote
       ru:
         summary: Записать три шага к написанному
       es:
-        summary: Anotar tres pasos hacia lo que escribiste
+        summary: Anotar tres pasos hacia lo que escribí
   - id: optimism.optimism-future-self.check
     target_level: mid
     repeat_rule: monthly
     duration_minutes: 10
     i18n:
       en:
-        summary: Check your progress monthly
+        summary: Check my progress monthly
       ru:
         summary: Проверять прогресс ежемесячно
       es:
-        summary: Comprobar tus avances cada mes
+        summary: Comprobar mis avances cada mes
   - id: optimism.optimism-future-self.open
     target_level: max
     repeat_rule: yearly
@@ -725,11 +725,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Mute accounts that leave you anxious
+        summary: Mute accounts that leave me anxious
       ru:
         summary: Скрыть аккаунты, вызывающие тревогу
       es:
-        summary: Silenciar cuentas que te generan ansiedad
+        summary: Silenciar cuentas que me generan ansiedad
   - id: optimism.optimism-media.follow
     target_level: min
     duration_minutes: 15
@@ -765,8 +765,8 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Check how your feed makes you feel
+        summary: Check how my feed makes me feel
       ru:
         summary: Проверять, как лента влияет на настроение
       es:
-        summary: Comprobar cómo te hace sentir lo que ves
+        summary: Comprobar cómo me hace sentir lo que veo

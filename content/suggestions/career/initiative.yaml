@@ -81,21 +81,21 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Fix one small problem yourself
+        summary: Fix one small problem myself
       ru:
         summary: Самостоятельно решить одну небольшую проблему
       es:
-        summary: Resolver tú mismo un pequeño problema
+        summary: Resolver por mi cuenta un pequeño problema
   - id: initiative.spot-improve.share
     target_level: mid
     duration_minutes: 10
     i18n:
       en:
-        summary: Tell others what you fixed and why
+        summary: Tell others what I fixed and why
       ru:
-        summary: Рассказать, что и зачем исправили
+        summary: Рассказать, что и зачем было исправлено
       es:
-        summary: Contar a otros qué arreglaste y por qué
+        summary: Contar a otros qué arreglé y por qué
   - id: initiative.spot-improve.bigger
     target_level: max
     i18n:
@@ -138,26 +138,26 @@ goals:
       ru:
         summary: Вызваться на задачу, которую никто не взял
       es:
-        summary: Ofrecerte para una tarea que nadie ha cogido
+        summary: Ofrecerme para una tarea que nadie ha cogido
   - id: initiative.volunteer-tasks.ask
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask your manager what needs doing
+        summary: Ask my manager what needs doing
       ru:
         summary: Спросить руководителя, что нужно сделать
       es:
-        summary: Preguntar a tu responsable qué hace falta
+        summary: Preguntar a mi responsable qué hace falta
   - id: initiative.volunteer-tasks.stretch
     target_level: mid
     i18n:
       en:
-        summary: Take a task slightly beyond your skills
+        summary: Take a task slightly beyond my skills
       ru:
         summary: Взять задачу чуть сложнее своего уровня
       es:
-        summary: Coger una tarea un poco por encima de tu nivel
+        summary: Coger una tarea un poco por encima de mi nivel
   - id: initiative.volunteer-tasks.deliver
     target_level: mid
     i18n:
@@ -175,7 +175,7 @@ goals:
       ru:
         summary: Предложить возглавить новый проект
       es:
-        summary: Ofrecerte para dirigir un proyecto nuevo
+        summary: Ofrecerme para dirigir un proyecto nuevo
 - id: initiative.start-now
   value_keys:
   - initiative
@@ -282,11 +282,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Read one article about trends in your field
+        summary: Read one article about trends in my field
       ru:
         summary: Прочитать статью о тенденциях в своей сфере
       es:
-        summary: Leer un artículo sobre tendencias de tu sector
+        summary: Leer un artículo sobre tendencias de mi sector
   - id: initiative.learn-proactively.note
     target_level: min
     repeat_rule: weekly
@@ -323,11 +323,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Share what you learned with your team
+        summary: Share what I learned with my team
       ru:
         summary: Делиться выученным с командой
       es:
-        summary: Compartir lo aprendido con tu equipo
+        summary: Compartir lo aprendido con mi equipo
 - id: initiative.community-initiative
   value_keys:
   - initiative
@@ -358,11 +358,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: 'Spot a need in your area: a clean-up, a book swap'
+        summary: 'Spot a need in my area: a clean-up, a book swap'
       ru:
         summary: 'Найти потребность рядом: уборка, обмен книгами'
       es:
-        summary: 'Detectar una necesidad en tu zona: una limpieza, un intercambio de libros'
+        summary: 'Detectar una necesidad en mi zona: una limpieza, un intercambio de libros'
   - id: initiative.community-initiative.plan
     target_level: min
     duration_minutes: 30
@@ -443,11 +443,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write what you'll ask and why
+        summary: Write what I'll ask and why
       ru:
-        summary: Записать, о чём попросите и почему
+        summary: Записать, о чём попрошу и почему
       es:
-        summary: Escribir qué pedirás y por qué
+        summary: Escribir qué pediré y por qué
   - id: initiative.ask-for-what-i-want.feedback
     target_level: mid
     duration_minutes: 10
@@ -465,19 +465,19 @@ goals:
       en:
         summary: Ask for help when stuck
       ru:
-        summary: Просить помощи, когда застряли
+        summary: Просить помощи, когда что-то не получается
       es:
-        summary: Pedir ayuda cuando te atasques
+        summary: Pedir ayuda cuando me atasque
   - id: initiative.ask-for-what-i-want.big
     target_level: max
     duration_minutes: 30
     i18n:
       en:
-        summary: Ask for a project, role or opportunity you want
+        summary: Ask for a project, role or opportunity I want
       ru:
         summary: Попросить желанный проект, роль или возможность
       es:
-        summary: Pedir un proyecto, puesto u oportunidad que quieres
+        summary: Pedir un proyecto, puesto u oportunidad que quiero
 - id: initiative.morning-planning
   value_keys:
   - initiative
@@ -508,11 +508,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Write your top three tasks
+        summary: Write my top three tasks
       ru:
         summary: Записать три главные задачи
       es:
-        summary: Escribir tus tres tareas principales
+        summary: Escribir mis tres tareas principales
   - id: initiative.morning-planning.before-email
     target_level: min
     i18n:
@@ -528,7 +528,7 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Block time in your calendar for each task
+        summary: Block time in my calendar for each task
       ru:
         summary: Отвести время в календаре на каждую задачу
       es:
@@ -584,11 +584,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Pick one project you keep postponing
+        summary: Pick one project I keep postponing
       ru:
         summary: Выбрать один постоянно откладываемый проект
       es:
-        summary: Elegir un proyecto que siempre aplazas
+        summary: Elegir un proyecto que siempre aplazo
   - id: initiative.home-projects.steps
     target_level: min
     duration_minutes: 20
@@ -604,7 +604,7 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Buy what you need
+        summary: Buy what I need
       ru:
         summary: Купить нужное
       es:
@@ -667,11 +667,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Share it with your manager
+        summary: Share it with my manager
       ru:
         summary: Показать его руководителю
       es:
-        summary: Compartirlo con tu responsable
+        summary: Compartirlo con mi responsable
   - id: initiative.career-initiative.monthly
     target_level: mid
     repeat_rule: monthly
@@ -753,7 +753,7 @@ goals:
       ru:
         summary: Поделиться полезным ресурсом без просьбы
       es:
-        summary: Compartir un recurso útil sin que te lo pidan
+        summary: Compartir un recurso útil sin que me lo pidan
   - id: initiative.help-unasked.neighbour
     target_level: max
     duration_minutes: 30

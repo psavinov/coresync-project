@@ -70,9 +70,9 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Say 'I was wrong' when you were
+        summary: Say 'I was wrong' when I was
       ru:
-        summary: Говорить «я был неправ», когда это так
+        summary: Признавать «это моя ошибка», когда это так
       es:
         summary: Decir «me equivoqué» cuando así sea
   - id: humility.admit-mistakes.apologise
@@ -100,11 +100,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Share a mistake and lesson with your team
+        summary: Share a mistake and lesson with my team
       ru:
         summary: Рассказать команде об ошибке и уроке
       es:
-        summary: Compartir con tu equipo un error y su lección
+        summary: Compartir con mi equipo un error y su lección
 - id: humility.learn-from-everyone
   value_keys:
   - humility
@@ -145,21 +145,21 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note one thing you learned from someone
+        summary: Note one thing I learned from someone
       ru:
-        summary: Записать, чему научились у кого-то
+        summary: Записать, чему удалось научиться у кого-то
       es:
-        summary: Anotar algo que aprendiste de alguien
+        summary: Anotar algo que aprendí de alguien
   - id: humility.learn-from-everyone.younger
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Ask a younger person to teach you something
+        summary: Ask a younger person to teach me something
       ru:
-        summary: Попросить младшего чему-то вас научить
+        summary: Попросить младшего чему-то меня научить
       es:
-        summary: Pedir a alguien más joven que te enseñe algo
+        summary: Pedir a alguien más joven que me enseñe algo
   - id: humility.learn-from-everyone.reverse
     target_level: mid
     repeat_rule: monthly
@@ -218,22 +218,22 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Pause before explaining yourself
+        summary: Pause before explaining myself
       ru:
         summary: Делать паузу, прежде чем объясняться
       es:
-        summary: Hacer una pausa antes de justificarte
+        summary: Hacer una pausa antes de justificarme
   - id: humility.accept-feedback.ask
     target_level: mid
     repeat_rule: monthly
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask someone what you could improve
+        summary: Ask someone what I could improve
       ru:
         summary: Спросить кого-то, что можно улучшить
       es:
-        summary: Preguntar a alguien qué podrías mejorar
+        summary: Preguntar a alguien qué podría mejorar
   - id: humility.accept-feedback.clarify
     target_level: mid
     i18n:
@@ -280,7 +280,7 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Name everyone who helped when you share results
+        summary: Name everyone who helped when I share results
       ru:
         summary: Называть всех помощников, представляя результаты
       es:
@@ -319,11 +319,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Let someone else present your joint work
+        summary: Let someone else present our joint work
       ru:
         summary: Дать другому представить общую работу
       es:
-        summary: Dejar que otro presente vuestro trabajo conjunto
+        summary: Dejar que otro presente nuestro trabajo conjunto
 - id: humility.beginner-mind
   value_keys:
   - humility
@@ -352,11 +352,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Pick a skill where you're a complete beginner
+        summary: Pick a skill where I'm a complete beginner
       ru:
-        summary: Выбрать навык, где вы полный новичок
+        summary: Выбрать навык, где я полный новичок
       es:
-        summary: Elegir una habilidad en la que seas principiante total
+        summary: Elegir una habilidad en la que sea principiante total
   - id: humility.beginner-mind.class
     target_level: min
     duration_minutes: 90
@@ -366,7 +366,7 @@ goals:
       ru:
         summary: Записаться на занятие для начинающих
       es:
-        summary: Apuntarte a una clase para principiantes
+        summary: Apuntarme a una clase para principiantes
   - id: humility.beginner-mind.questions
     target_level: mid
     i18n:
@@ -381,21 +381,21 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Revisit a topic you know well as if new
+        summary: Revisit a topic I know well as if new
       ru:
         summary: Пересмотреть хорошо знакомую тему как новую
       es:
-        summary: Repasar un tema que conoces bien como si fuera nuevo
+        summary: Repasar un tema que conozco bien como si fuera nuevo
   - id: humility.beginner-mind.assumptions
     target_level: max
     duration_minutes: 15
     i18n:
       en:
-        summary: List three things you're sure of and check them
+        summary: List three things I'm sure of and check them
       ru:
-        summary: Перечислить три вещи, в которых уверены, и проверить
+        summary: Перечислить три вещи, в которых нет сомнений, и проверить
       es:
-        summary: Anotar tres cosas de las que estás seguro y comprobarlas
+        summary: Anotar tres cosas de las que no tengo dudas y comprobarlas
 - id: humility.serve-quietly
   value_keys:
   - humility
@@ -459,7 +459,7 @@ goals:
       ru:
         summary: Убрать общее пространство без просьбы
       es:
-        summary: Ordenar un espacio compartido sin que te lo pidan
+        summary: Ordenar un espacio compartido sin que me lo pidan
   - id: humility.serve-quietly.habit
     target_level: max
     repeat_rule: weekly
@@ -499,11 +499,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Notice your share of a conversation
+        summary: Notice my share of a conversation
       ru:
         summary: Замечать свою долю в разговоре
       es:
-        summary: Notar cuánto ocupas en una conversación
+        summary: Notar cuánto ocupo en una conversación
   - id: humility.listen-more.count
     target_level: min
     i18n:
@@ -517,20 +517,20 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Ask a question before sharing your view
+        summary: Ask a question before sharing my view
       ru:
         summary: Задать вопрос, прежде чем высказаться
       es:
-        summary: Hacer una pregunta antes de dar tu opinión
+        summary: Hacer una pregunta antes de dar mi opinión
   - id: humility.listen-more.last
     target_level: mid
     i18n:
       en:
-        summary: Speak last in meetings you lead
+        summary: Speak last in meetings I lead
       ru:
-        summary: Высказываться последним на встречах, которые ведёте
+        summary: Брать слово в конце встреч, которые веду
       es:
-        summary: Hablar el último en las reuniones que diriges
+        summary: Hablar al final en las reuniones que dirijo
   - id: humility.listen-more.reflect
     target_level: max
     repeat_rule: weekly
@@ -644,11 +644,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Catch yourself saying 'I know'
+        summary: Catch myself saying 'I know'
       ru:
         summary: Ловить себя на «я знаю»
       es:
-        summary: Pillarte diciendo «ya lo sé»
+        summary: Pillarme diciendo «ya lo sé»
   - id: humility.humble-curiosity.swap
     target_level: min
     i18n:
@@ -672,22 +672,22 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note one new angle you heard today
+        summary: Note one new angle I heard today
       ru:
         summary: Отметить один новый взгляд, услышанный сегодня
       es:
-        summary: Anotar un enfoque nuevo que escuchaste hoy
+        summary: Anotar un enfoque nuevo que escuché hoy
   - id: humility.humble-curiosity.habit
     target_level: max
     repeat_rule: weekly
     duration_minutes: 5
     i18n:
       en:
-        summary: Review how curious you were this week
+        summary: Review how curious I was this week
       ru:
-        summary: Подумать, насколько любознательны были на неделе
+        summary: Подумать, сколько было любознательности на неделе
       es:
-        summary: Revisar lo curioso que fuiste esta semana
+        summary: Revisar cuánta curiosidad mostré esta semana
 - id: humility.gratitude-humility
   value_keys:
   - humility
@@ -718,21 +718,21 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List people who shaped your life
+        summary: List people who shaped my life
       ru:
-        summary: Перечислить людей, которые повлияли на вашу жизнь
+        summary: Перечислить людей, которые повлияли на мою жизнь
       es:
-        summary: Anotar personas que marcaron tu vida
+        summary: Anotar personas que marcaron mi vida
   - id: humility.gratitude-humility.unseen
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Name people whose work you rely on but rarely see
+        summary: Name people whose work I rely on but rarely see
       ru:
-        summary: Назвать людей, на чей труд вы полагаетесь, но редко видите
+        summary: Назвать людей, на чей труд я полагаюсь, но редко вижу
       es:
-        summary: Nombrar a personas de cuyo trabajo dependes pero apenas ves
+        summary: Nombrar a personas de cuyo trabajo dependo pero apenas veo
   - id: humility.gratitude-humility.letter
     target_level: mid
     duration_minutes: 30
@@ -748,19 +748,19 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Deliver it in person if you can
+        summary: Deliver it in person if I can
       ru:
         summary: Вручить лично, если возможно
       es:
-        summary: Entregarla en persona si puedes
+        summary: Entregarla en persona si puedo
   - id: humility.gratitude-humility.daily
     target_level: max
     repeat_rule: daily
     duration_minutes: 3
     i18n:
       en:
-        summary: Note three things others did for you
+        summary: Note three things others did for me
       ru:
-        summary: Отмечать три дела, которые сделали для вас другие
+        summary: Отмечать три дела, которые сделали для меня другие
       es:
-        summary: Anotar tres cosas que otros hicieron por ti
+        summary: Anotar tres cosas que otros hicieron por mí

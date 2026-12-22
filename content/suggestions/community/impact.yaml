@@ -59,11 +59,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write one sentence about the difference you want to make
+        summary: Write one sentence about the difference I want to make
       ru:
-        summary: Написать одно предложение о том, что хотите изменить
+        summary: Написать одно предложение о том, что хочу изменить
       es:
-        summary: Escribir una frase sobre la diferencia que quieres marcar
+        summary: Escribir una frase sobre la diferencia que quiero marcar
   - id: impact.define-impact.who
     target_level: min
     duration_minutes: 15
@@ -134,11 +134,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Choose one number that shows your impact
+        summary: Choose one number that shows my impact
       ru:
-        summary: Выбрать одно число, показывающее ваше влияние
+        summary: Выбрать одно число, показывающее моё влияние
       es:
-        summary: Elegir un número que muestre tu impacto
+        summary: Elegir un número que muestre mi impacto
   - id: impact.measure-impact.baseline
     target_level: min
     duration_minutes: 20
@@ -209,11 +209,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Ask your manager what matters most this year
+        summary: Ask my manager what matters most this year
       ru:
         summary: Спросить руководителя, что важнее всего в этом году
       es:
-        summary: Preguntar a tu responsable qué importa más este año
+        summary: Preguntar a mi responsable qué importa más este año
   - id: impact.impact-at-work.audit
     target_level: min
     duration_minutes: 30
@@ -281,11 +281,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Walk your area and note one thing to improve
+        summary: Walk my area and note one thing to improve
       ru:
         summary: Пройтись по району и отметить, что улучшить
       es:
-        summary: Recorrer tu zona y anotar algo que mejorar
+        summary: Recorrer mi zona y anotar algo que mejorar
   - id: impact.local-impact.ask
     target_level: min
     duration_minutes: 15
@@ -295,7 +295,7 @@ goals:
       ru:
         summary: Спросить соседей, что бы они изменили
       es:
-        summary: Preguntar a tus vecinos qué cambiarían
+        summary: Preguntar a mis vecinos qué cambiarían
   - id: impact.local-impact.act
     target_level: mid
     duration_minutes: 120
@@ -311,11 +311,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Report the issue to your local council
+        summary: Report the issue to my local council
       ru:
         summary: Сообщить о проблеме в местную администрацию
       es:
-        summary: Comunicar el problema a tu ayuntamiento
+        summary: Comunicar el problema a mi ayuntamiento
   - id: impact.local-impact.lasting
     target_level: max
     i18n:
@@ -354,17 +354,17 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Notice how your mood affects others at home
+        summary: Notice how my mood affects others at home
       ru:
-        summary: Замечать, как ваше настроение влияет на домашних
+        summary: Замечать, как моё настроение влияет на домашних
       es:
-        summary: Notar cómo tu estado de ánimo afecta a los demás en casa
+        summary: Notar cómo mi estado de ánimo afecta a los demás en casa
   - id: impact.impact-family.greet
     target_level: min
     repeat_rule: daily
     i18n:
       en:
-        summary: Greet everyone warmly when you come home
+        summary: Greet everyone warmly when I come home
       ru:
         summary: Тепло приветствовать всех, приходя домой
       es:
@@ -385,20 +385,20 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Talk with your family about what matters to you
+        summary: Talk with my family about what matters to me
       ru:
-        summary: Поговорить с семьёй о том, что для вас важно
+        summary: Поговорить с семьёй о том, что для меня важно
       es:
-        summary: Hablar con tu familia de lo que te importa
+        summary: Hablar con mi familia de lo que me importa
   - id: impact.impact-family.model
     target_level: max
     i18n:
       en:
-        summary: Show those values in your daily actions
+        summary: Show those values in my daily actions
       ru:
         summary: Показывать эти ценности в повседневных поступках
       es:
-        summary: Mostrar esos valores en tus actos diarios
+        summary: Mostrar esos valores en mis actos diarios
 - id: impact.impact-environment
   value_keys:
   - impact
@@ -438,20 +438,20 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Find your biggest source
+        summary: Find my biggest source
       ru:
         summary: Найти главный источник
       es:
-        summary: Encontrar tu fuente principal
+        summary: Encontrar mi fuente principal
   - id: impact.impact-environment.one-area
     target_level: mid
     i18n:
       en:
-        summary: Make one change in your biggest area
+        summary: Make one change in my biggest area
       ru:
         summary: Изменить одно в главной области
       es:
-        summary: Hacer un cambio en tu área principal
+        summary: Hacer un cambio en mi área principal
   - id: impact.impact-environment.food-waste
     target_level: mid
     repeat_rule: weekly
@@ -501,11 +501,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List the charities you gave to this year
+        summary: List the charities I gave to this year
       ru:
-        summary: Перечислить организации, которым жертвовали в этом году
+        summary: Перечислить организации, получившие от меня пожертвования в этом году
       es:
-        summary: Anotar las ONG a las que donaste este año
+        summary: Anotar las ONG a las que doné este año
   - id: impact.impact-giving.reports
     target_level: min
     duration_minutes: 30
@@ -531,17 +531,17 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Set a yearly giving plan within your budget
+        summary: Set a yearly giving plan within my budget
       ru:
         summary: Составить годовой план пожертвований в рамках бюджета
       es:
-        summary: Fijar un plan anual de donaciones dentro de tu presupuesto
+        summary: Fijar un plan anual de donaciones dentro de mi presupuesto
   - id: impact.impact-giving.regular
     target_level: max
     repeat_rule: monthly
     i18n:
       en:
-        summary: Give regularly to your chosen causes
+        summary: Give regularly to my chosen causes
       ru:
         summary: Регулярно жертвовать выбранным делам
       es:
@@ -650,11 +650,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Reflect on what you'd like to leave behind
+        summary: Reflect on what I'd like to leave behind
       ru:
-        summary: Подумать, что хотите оставить после себя
+        summary: Подумать, что хочу оставить после себя
       es:
-        summary: Reflexionar sobre lo que te gustaría dejar
+        summary: Reflexionar sobre lo que me gustaría dejar
   - id: impact.leave-legacy.choose
     target_level: min
     duration_minutes: 15
@@ -726,50 +726,50 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write one way you helped someone this week
+        summary: Write one way I helped someone this week
       ru:
-        summary: Записать, как помогли кому-то на неделе
+        summary: Записать, как удалось помочь кому-то на неделе
       es:
-        summary: Escribir una forma en que ayudaste a alguien esta semana
+        summary: Escribir una forma en que ayudé a alguien esta semana
   - id: impact.impact-reflection.received
     target_level: min
     duration_minutes: 5
     i18n:
       en:
-        summary: Note help you received too
+        summary: Note help I received too
       ru:
         summary: Отмечать и полученную помощь
       es:
-        summary: Anotar también la ayuda que recibiste
+        summary: Anotar también la ayuda que recibí
   - id: impact.impact-reflection.feedback
     target_level: mid
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask someone what difference you've made to them
+        summary: Ask someone what difference I've made to them
       ru:
-        summary: Спросить человека, что вы изменили в его жизни
+        summary: Спросить человека, что изменилось в его жизни благодаря мне
       es:
-        summary: Preguntar a alguien qué diferencia has marcado para él
+        summary: Preguntar a alguien qué diferencia he marcado para él
   - id: impact.impact-reflection.patterns
     target_level: mid
     repeat_rule: monthly
     duration_minutes: 15
     i18n:
       en:
-        summary: Look for patterns in your notes
+        summary: Look for patterns in my notes
       ru:
         summary: Искать закономерности в записях
       es:
-        summary: Buscar patrones en tus notas
+        summary: Buscar patrones en mis notas
   - id: impact.impact-reflection.adjust
     target_level: max
     repeat_rule: yearly
     duration_minutes: 45
     i18n:
       en:
-        summary: Adjust where you put your effort
+        summary: Adjust where I put my effort
       ru:
-        summary: Скорректировать, куда направляете усилия
+        summary: Скорректировать, куда направляю усилия
       es:
-        summary: Ajustar dónde pones tu esfuerzo
+        summary: Ajustar dónde pongo mi esfuerzo

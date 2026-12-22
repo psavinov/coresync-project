@@ -60,11 +60,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List 30 things that bring you joy
+        summary: List 30 things that bring me joy
       ru:
         summary: Составить список 30 радостей
       es:
-        summary: Anotar 30 cosas que te alegran
+        summary: Anotar 30 cosas que me alegran
   - id: joy.joy-list.few-times
     target_level: min
     repeat_rule: weekly
@@ -93,11 +93,11 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Note the joy you felt
+        summary: Note the joy I felt
       ru:
         summary: Отмечать испытанную радость
       es:
-        summary: Anotar la alegría que sentiste
+        summary: Anotar la alegría que sentí
   - id: joy.joy-list.every-day
     target_level: max
     repeat_rule: daily
@@ -140,22 +140,22 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Watch something that makes you laugh
+        summary: Watch something that makes me laugh
       ru:
         summary: Посмотреть что-то смешное
       es:
-        summary: Ver algo que te haga reír
+        summary: Ver algo que me haga reír
   - id: joy.laugh-more.funny-friend
     target_level: mid
     repeat_rule: weekly
     duration_minutes: 30
     i18n:
       en:
-        summary: Spend time with a friend who makes you laugh
+        summary: Spend time with a friend who makes me laugh
       ru:
         summary: Провести время с другом, который смешит
       es:
-        summary: Pasar tiempo con un amigo que te hace reír
+        summary: Pasar tiempo con un amigo que me hace reír
   - id: joy.laugh-more.share-joke
     target_level: mid
     duration_minutes: 5
@@ -181,11 +181,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Laugh at your own small mistakes
+        summary: Laugh at my own small mistakes
       ru:
         summary: Смеяться над своими мелкими промахами
       es:
-        summary: Reírte de tus pequeños errores
+        summary: Reírme de mis pequeños errores
 - id: joy.play-like-child
   value_keys:
   - joy
@@ -215,11 +215,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List what you loved doing as a child
+        summary: List what I loved doing as a child
       ru:
-        summary: Перечислить, что любили делать в детстве
+        summary: Перечислить, что нравилось делать в детстве
       es:
-        summary: Anotar lo que te encantaba hacer de niño
+        summary: Anotar lo que me encantaba hacer en la infancia
   - id: joy.play-like-child.try-one
     target_level: min
     repeat_rule: monthly
@@ -240,18 +240,18 @@ goals:
       ru:
         summary: Запустить змея, попускать «блинчики» или покачаться на качелях
       es:
-        summary: Volar una cometa, hacer saltar piedras o columpiarte
+        summary: Volar una cometa, hacer saltar piedras o columpiarme
   - id: joy.play-like-child.play-kids
     target_level: mid
     repeat_rule: bi-weekly
     duration_minutes: 60
     i18n:
       en:
-        summary: Play with children in your life
+        summary: Play with children in my life
       ru:
         summary: Поиграть с детьми из своего окружения
       es:
-        summary: Jugar con los niños de tu entorno
+        summary: Jugar con los niños de mi entorno
   - id: joy.play-like-child.weekly
     target_level: max
     repeat_rule: weekly
@@ -371,11 +371,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Sing along to your favourite songs
+        summary: Sing along to my favourite songs
       ru:
         summary: Подпевать любимым песням
       es:
-        summary: Cantar tus canciones favoritas
+        summary: Cantar mis canciones favoritas
   - id: joy.sing.learn-song
     target_level: mid
     duration_minutes: 60
@@ -385,7 +385,7 @@ goals:
       ru:
         summary: Выучить все слова одной песни
       es:
-        summary: Aprenderte una canción entera
+        summary: Aprenderme una canción entera
   - id: joy.sing.karaoke
     target_level: mid
     repeat_rule: monthly
@@ -448,11 +448,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List ways of moving you enjoy
+        summary: List ways of moving I enjoy
       ru:
         summary: Перечислить приятные виды движения
       es:
-        summary: Anotar formas de moverte que disfrutas
+        summary: Anotar formas de moverme que disfruto
   - id: joy.joyful-movement.weekly
     target_level: min
     repeat_rule: weekly
@@ -494,7 +494,7 @@ goals:
       ru:
         summary: Радостно двигаться каждый день
       es:
-        summary: Moverte con alegría cada día
+        summary: Moverme con alegría cada día
 - id: joy.savour-moments
   value_keys:
   - joy
@@ -529,18 +529,18 @@ goals:
       ru:
         summary: Задержаться на хорошем моменте 20 секунд
       es:
-        summary: Detenerte 20 segundos en un buen momento
+        summary: Detenerme 20 segundos en un buen momento
   - id: joy.savour-moments.photo
     target_level: mid
     repeat_rule: daily
     duration_minutes: 1
     i18n:
       en:
-        summary: Take a photo of something that made you smile
+        summary: Take a photo of something that made me smile
       ru:
         summary: Сфотографировать то, что вызвало улыбку
       es:
-        summary: Hacer una foto de algo que te hizo sonreír
+        summary: Hacer una foto de algo que me hizo sonreír
   - id: joy.savour-moments.share
     target_level: mid
     repeat_rule: weekly
@@ -603,11 +603,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Add one thing that makes you smile
+        summary: Add one thing that makes me smile
       ru:
         summary: Добавить одну вещь, вызывающую улыбку
       es:
-        summary: Añadir algo que te haga sonreír
+        summary: Añadir algo que me haga sonreír
   - id: joy.joyful-home.photos
     target_level: min
     duration_minutes: 30
@@ -634,11 +634,11 @@ goals:
     repeat_rule: daily
     i18n:
       en:
-        summary: Play music you love at home
+        summary: Play music I love at home
       ru:
         summary: Включать дома любимую музыку
       es:
-        summary: Poner en casa la música que te gusta
+        summary: Poner en casa la música que me gusta
   - id: joy.joyful-home.colour
     target_level: max
     duration_minutes: 60
@@ -723,11 +723,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Start the week with a task you enjoy
+        summary: Start the week with a task I enjoy
       ru:
         summary: Начинать неделю с любимой задачи
       es:
-        summary: Empezar la semana con una tarea que disfrutas
+        summary: Empezar la semana con una tarea que disfruto
 - id: joy.joyful-traditions
   value_keys:
   - joy

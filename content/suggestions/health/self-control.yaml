@@ -64,7 +64,7 @@ goals:
       ru:
         summary: Отписаться от рассылок магазинов
       es:
-        summary: Darte de baja de los boletines de tiendas
+        summary: Darme de baja de los boletines de tiendas
   - id: self-control.mindful-spending.wishlist
     target_level: min
     duration_minutes: 10
@@ -134,11 +134,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Check your screen time statistics
+        summary: Check my screen time statistics
       ru:
         summary: Посмотреть статистику экранного времени
       es:
-        summary: Mirar tus estadísticas de tiempo de pantalla
+        summary: Mirar mis estadísticas de tiempo de pantalla
   - id: self-control.phone-control.move-apps
     target_level: min
     duration_minutes: 10
@@ -210,11 +210,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note what you snacked on and how you felt
+        summary: Note what I snacked on and how I felt
       ru:
         summary: Записывать перекусы и настроение
       es:
-        summary: Anotar lo que picas y cómo te sentías
+        summary: Anotar lo que piqué y cómo me sentía
   - id: self-control.healthy-snacking.out-of-sight
     target_level: min
     duration_minutes: 10
@@ -285,11 +285,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List what usually makes you angry
+        summary: List what usually makes me angry
       ru:
         summary: Перечислить, что обычно вызывает гнев
       es:
-        summary: Anotar qué suele enfadarte
+        summary: Anotar qué suele enfadarme
   - id: self-control.anger-management.time-out
     target_level: min
     duration_minutes: 10
@@ -330,7 +330,7 @@ goals:
       ru:
         summary: Если гнев вредит отношениям, обратиться к психологу
       es:
-        summary: Si el enfado daña tus relaciones, hablar con un psicólogo
+        summary: Si el enfado daña mis relaciones, hablar con un psicólogo
 - id: self-control.focus-blocks
   value_keys:
   - self-control
@@ -371,11 +371,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Close tabs you don't need
+        summary: Close tabs I don't need
       ru:
         summary: Закрыть ненужные вкладки
       es:
-        summary: Cerrar las pestañas que no necesitas
+        summary: Cerrar las pestañas que no necesito
   - id: self-control.focus-blocks.blocker
     target_level: mid
     duration_minutes: 10
@@ -458,11 +458,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Find two alcohol-free drinks you enjoy
+        summary: Find two alcohol-free drinks I enjoy
       ru:
         summary: Найти два безалкогольных напитка по вкусу
       es:
-        summary: Encontrar dos bebidas sin alcohol que te gusten
+        summary: Encontrar dos bebidas sin alcohol que me gusten
   - id: self-control.drink-less.smaller-glass
     target_level: mid
     i18n:
@@ -481,7 +481,7 @@ goals:
       ru:
         summary: Поговорить с врачом, если сократить трудно
       es:
-        summary: Hablar con un médico si te cuesta reducir
+        summary: Hablar con un médico si me cuesta reducir
 - id: self-control.keep-promises
   value_keys:
   - self-control
@@ -532,7 +532,7 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Plan fewer things so you can keep them
+        summary: Plan fewer things so I can keep them
       ru:
         summary: Планировать меньше, чтобы успевать
       es:
@@ -543,11 +543,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Check in the evening what you kept
+        summary: Check in the evening what I kept
       ru:
         summary: Вечером проверить, что выполнено
       es:
-        summary: Revisar por la noche lo que cumpliste
+        summary: Revisar por la noche lo que cumplí
   - id: self-control.keep-promises.streak
     target_level: max
     i18n:
@@ -587,11 +587,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write the long-term goal you want to protect
+        summary: Write the long-term goal I want to protect
       ru:
-        summary: Записать долгосрочную цель, которую хотите беречь
+        summary: Записать долгосрочную цель, которую хочу беречь
       es:
-        summary: Escribir la meta a largo plazo que quieres proteger
+        summary: Escribir la meta a largo plazo que quiero proteger
   - id: self-control.delay-gratification.if-then
     target_level: min
     duration_minutes: 10
@@ -628,11 +628,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note one time you chose the long-term option
+        summary: Note one time I chose the long-term option
       ru:
-        summary: Записать случай, когда выбрали долгосрочное
+        summary: Записать случай, когда удалось выбрать долгосрочное
       es:
-        summary: Anotar una vez en que elegiste lo de largo plazo
+        summary: Anotar una vez en que elegí lo de largo plazo
 - id: self-control.sleep-on-time
   value_keys:
   - self-control
@@ -663,11 +663,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Choose a bedtime that gives you enough sleep
+        summary: Choose a bedtime that gives me enough sleep
       ru:
         summary: Выбрать время отбоя, при котором хватает сна
       es:
-        summary: Elegir una hora que te deje dormir lo suficiente
+        summary: Elegir una hora que me deje dormir lo suficiente
   - id: self-control.sleep-on-time.alarm-bed
     target_level: min
     repeat_rule: daily
@@ -677,7 +677,7 @@ goals:
       ru:
         summary: Поставить будильник на подготовку ко сну
       es:
-        summary: Poner una alarma para empezar a prepararte para dormir
+        summary: Poner una alarma para empezar a prepararme para dormir
   - id: self-control.sleep-on-time.no-next-episode
     target_level: mid
     i18n:
@@ -737,11 +737,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write down the habit and why you want to quit
+        summary: Write down the habit and why I want to quit
       ru:
         summary: Записать привычку и зачем от неё избавиться
       es:
-        summary: Escribir el hábito y por qué quieres dejarlo
+        summary: Escribir el hábito y por qué quiero dejarlo
   - id: self-control.quit-habit.triggers-list
     target_level: min
     duration_minutes: 15
@@ -771,7 +771,7 @@ goals:
       ru:
         summary: Рассказать другу и попросить поддержать
       es:
-        summary: Contárselo a un amigo y pedirle que te pregunte
+        summary: Contárselo a un amigo y pedirle que me pregunte
   - id: self-control.quit-habit.professional-help
     target_level: max
     duration_minutes: 60

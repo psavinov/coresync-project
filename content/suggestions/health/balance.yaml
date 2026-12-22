@@ -181,11 +181,11 @@ goals:
     repeat_rule: monthly
     i18n:
       en:
-        summary: Book a long break for this quarter
+        summary: Plan my next long break
       ru:
-        summary: Запланировать долгий отдых в этом квартале
+        summary: Запланировать следующий долгий отдых
       es:
-        summary: Reservar un descanso largo este trimestre
+        summary: Planear mi próximo descanso largo
 - id: balance.time-audit
   value_keys:
   - balance

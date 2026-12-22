@@ -31,6 +31,12 @@ Rules (checked by `backend/src/suggestions/models.py` and by `backend/test/test_
 present, every language present before publishing (drafts may be EN-only), goal title ≤ 60, targets and action
 summaries ≤ 120, references resolve, value titles unique per language. Write EN with `docs/i18n/glossary.md`.
 
+Voice (I-03.20, tested): an accepted idea becomes the user's own goal or action, so titles, targets and summaries speak
+as the user, never to them: "Write where **I** want to be", "Plan **my** week" (use "we/our" for couple or group
+actions), not "your". RU: first person or impersonal («Записать, где хочу быть», «удалось пережить»), never «вы/ваш»
+or «ты». ES: first person («Escribir dónde quiero estar», «mi», «me»), never «tú/tu/te» or vosotros. Prefer
+gender-neutral wording in RU/ES (no «я был готов», «listo», «seguro»). Quoted speech ('you've changed my mind') is fine.
+
 The 120 values were curated in I-03.01 from `docs/values_examples.json` and `default_values.json`: duplicates and
 adjective variants merged (friendly → Friendship, fearless/daring → Courage, …), work-only or non-life values dropped
 (profitability, customer focus, synergy, neat, efficient, effective, clever, brilliance, approachable, informal,

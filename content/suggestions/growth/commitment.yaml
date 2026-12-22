@@ -69,7 +69,7 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Tell someone you trust about it
+        summary: Tell someone I trust about it
       ru:
         summary: Рассказать о ней доверенному человеку
       es:
@@ -135,11 +135,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List everything you've committed to
+        summary: List everything I've committed to
       ru:
         summary: Перечислить все взятые обязательства
       es:
-        summary: Anotar todo aquello con lo que te has comprometido
+        summary: Anotar todo aquello con lo que me he comprometido
   - id: commitment.fewer-commitments.rank
     target_level: min
     duration_minutes: 15
@@ -159,7 +159,7 @@ goals:
       ru:
         summary: Корректно отказаться от одного, предупредив заранее
       es:
-        summary: Retirarte de uno avisando con tiempo
+        summary: Retirarme de uno avisando con tiempo
   - id: commitment.fewer-commitments.pause
     target_level: mid
     i18n:
@@ -175,11 +175,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Review your commitments monthly
+        summary: Review my commitments monthly
       ru:
         summary: Пересматривать обязательства ежемесячно
       es:
-        summary: Revisar tus compromisos cada mes
+        summary: Revisar mis compromisos cada mes
 - id: commitment.relationship-commitment
   value_keys:
   - commitment
@@ -317,7 +317,7 @@ goals:
       ru:
         summary: Продолжать, несмотря на плато
       es:
-        summary: Seguir aunque te estanques
+        summary: Seguir aunque me estanque
   - id: commitment.practice-commitment.year
     target_level: max
     i18n:
@@ -367,11 +367,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Confirm what's expected of you
+        summary: Confirm what's expected of me
       ru:
-        summary: Уточнить, чего от вас ждут
+        summary: Уточнить, чего от меня ждут
       es:
-        summary: Confirmar qué se espera de ti
+        summary: Confirmar qué se espera de mí
   - id: commitment.work-commitment.focus
     target_level: mid
     repeat_rule: daily
@@ -387,7 +387,7 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Deliver what you promise by the date
+        summary: Deliver what I promise by the date
       ru:
         summary: Выполнять обещанное к сроку
       es:
@@ -398,11 +398,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Review what you delivered each week
+        summary: Review what I delivered each week
       ru:
         summary: Подводить итоги выполненного каждую неделю
       es:
-        summary: Revisar lo que entregaste cada semana
+        summary: Revisar lo que entregué cada semana
 - id: commitment.health-commitment
   value_keys:
   - commitment
@@ -442,11 +442,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Check with a doctor if you have health conditions
+        summary: Check with a doctor if I have health conditions
       ru:
         summary: Проконсультироваться с врачом при наличии заболеваний
       es:
-        summary: Consultar con un médico si tienes problemas de salud
+        summary: Consultar con un médico si tengo problemas de salud
   - id: commitment.health-commitment.daily
     target_level: mid
     repeat_rule: daily
@@ -461,21 +461,21 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Restart the next day if you miss one
+        summary: Restart the next day if I miss one
       ru:
-        summary: Возобновлять на следующий день, если пропустили
+        summary: Возобновлять на следующий день, если был пропуск
       es:
-        summary: Retomarlo al día siguiente si fallas uno
+        summary: Retomarlo al día siguiente si fallo uno
   - id: commitment.health-commitment.identity
     target_level: max
     duration_minutes: 10
     i18n:
       en:
-        summary: Describe yourself as someone who does it
+        summary: Describe myself as someone who does it
       ru:
         summary: Описывать себя как человека, который это делает
       es:
-        summary: Describirte como alguien que lo hace
+        summary: Describirme como alguien que lo hace
 - id: commitment.community-commitment
   value_keys:
   - commitment
@@ -509,17 +509,17 @@ goals:
       ru:
         summary: Выбрать одну группу для участия
       es:
-        summary: Elegir un grupo con el que comprometerte
+        summary: Elegir un grupo con el que comprometerme
   - id: commitment.community-commitment.calendar
     target_level: min
     duration_minutes: 5
     i18n:
       en:
-        summary: Put its meetings in your calendar
+        summary: Put its meetings in my calendar
       ru:
         summary: Внести её встречи в календарь
       es:
-        summary: Apuntar sus reuniones en tu agenda
+        summary: Apuntar sus reuniones en mi agenda
   - id: commitment.community-commitment.attend
     target_level: mid
     i18n:
@@ -581,13 +581,13 @@ goals:
       ru:
         summary: Вести один список всех обещаний
       es:
-        summary: Llevar una lista de todas tus promesas
+        summary: Llevar una lista de todas mis promesas
   - id: commitment.commitment-tracker.capture
     target_level: min
     duration_minutes: 1
     i18n:
       en:
-        summary: Add commitments the moment you make them
+        summary: Add commitments the moment I make them
       ru:
         summary: Записывать обязательства сразу
       es:
@@ -619,11 +619,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Check how many you kept on time
+        summary: Check how many I kept on time
       ru:
         summary: Проверять, сколько выполнено вовремя
       es:
-        summary: Comprobar cuántos cumpliste a tiempo
+        summary: Comprobar cuántos cumplí a tiempo
 - id: commitment.learning-commitment
   value_keys:
   - commitment
@@ -728,20 +728,20 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note when you slip, without judging yourself
+        summary: Note when I slip, without judging myself
       ru:
         summary: Отмечать срыв без самоосуждения
       es:
-        summary: Anotar cuándo fallas, sin juzgarte
+        summary: Anotar cuándo fallo, sin juzgarme
   - id: commitment.recommit.kind
     target_level: min
     i18n:
       en:
-        summary: Talk to yourself kindly about it
+        summary: Talk to myself kindly about it
       ru:
         summary: Говорить с собой доброжелательно
       es:
-        summary: Hablarte con amabilidad sobre ello
+        summary: Hablarme con amabilidad sobre ello
   - id: commitment.recommit.restart
     target_level: mid
     i18n:

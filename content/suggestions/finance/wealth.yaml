@@ -61,11 +61,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: List what you own and its rough value
+        summary: List what I own and its rough value
       ru:
         summary: Перечислить имущество и его примерную стоимость
       es:
-        summary: Anotar lo que tienes y su valor aproximado
+        summary: Anotar lo que tengo y su valor aproximado
   - id: wealth.net-worth.list-debts
     target_level: min
     duration_minutes: 30
@@ -183,7 +183,7 @@ goals:
       ru:
         summary: Обратиться в бесплатную службу помощи с долгами, если тяжело
       es:
-        summary: Hablar con un servicio gratuito de ayuda con deudas si te supera
+        summary: Hablar con un servicio gratuito de ayuda con deudas si me supera
 - id: wealth.savings-rate
   value_keys:
   - wealth
@@ -214,11 +214,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Choose a share you can keep up
+        summary: Choose a share I can keep up
       ru:
         summary: Выбрать долю, которую реально выдержать
       es:
-        summary: Elegir una parte que puedas mantener
+        summary: Elegir una parte que pueda mantener
   - id: wealth.savings-rate.pay-yourself-first
     target_level: min
     repeat_rule: monthly
@@ -250,7 +250,7 @@ goals:
       ru:
         summary: Записать долю сбережений за месяц
       es:
-        summary: Anotar tu tasa de ahorro del mes
+        summary: Anotar mi tasa de ahorro del mes
   - id: wealth.savings-rate.annual-review
     target_level: max
     repeat_rule: yearly
@@ -292,21 +292,21 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Look up your state or workplace pension statement
+        summary: Look up my state or workplace pension statement
       ru:
         summary: Посмотреть выписку по государственной или рабочей пенсии
       es:
-        summary: Consultar tu informe de pensión pública o de empresa
+        summary: Consultar mi informe de pensión pública o de empresa
   - id: wealth.retirement-basics.list-accounts
     target_level: min
     duration_minutes: 30
     i18n:
       en:
-        summary: List every retirement account you have
+        summary: List every retirement account I have
       ru:
         summary: Перечислить все пенсионные счета
       es:
-        summary: Anotar todas tus cuentas de jubilación
+        summary: Anotar todas mis cuentas de jubilación
   - id: wealth.retirement-basics.estimate-needs
     target_level: mid
     duration_minutes: 60
@@ -322,21 +322,21 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Find out what fees your accounts charge
+        summary: Find out what fees my accounts charge
       ru:
-        summary: Узнать, какие комиссии берут ваши счета
+        summary: Узнать, какие комиссии берут мои счета
       es:
-        summary: Averiguar qué comisiones cobran tus cuentas
+        summary: Averiguar qué comisiones cobran mis cuentas
   - id: wealth.retirement-basics.adviser-review
     target_level: max
     duration_minutes: 60
     i18n:
       en:
-        summary: Ask a licensed adviser to review your plan
+        summary: Ask a licensed adviser to review my plan
       ru:
         summary: Попросить лицензированного консультанта проверить план
       es:
-        summary: Pedir a un asesor autorizado que revise tu plan
+        summary: Pedir a un asesor autorizado que revise mi plan
 - id: wealth.avoid-lifestyle-creep
   value_keys:
   - wealth
@@ -409,11 +409,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask whether a new cost matches your values
+        summary: Ask whether a new cost matches my values
       ru:
-        summary: Спросить себя, соответствует ли новая трата вашим ценностям
+        summary: Спросить себя, соответствует ли новая трата моим ценностям
       es:
-        summary: Preguntarte si un gasto nuevo encaja con tus valores
+        summary: Preguntarme si un gasto nuevo encaja con mis valores
 - id: wealth.second-income
   value_keys:
   - wealth
@@ -444,21 +444,21 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: List three things people would pay you for
+        summary: List three things people would pay me for
       ru:
-        summary: Перечислить три вещи, за которые вам готовы платить
+        summary: Перечислить три вещи, за которые мне готовы платить
       es:
-        summary: Anotar tres cosas por las que te pagarían
+        summary: Anotar tres cosas por las que me pagarían
   - id: wealth.second-income.first-customer
     target_level: min
     duration_minutes: 60
     i18n:
       en:
-        summary: Offer one of them to someone you know
+        summary: Offer one of them to someone I know
       ru:
         summary: Предложить одну из них знакомому
       es:
-        summary: Ofrecer una de ellas a alguien que conozcas
+        summary: Ofrecer una de ellas a alguien que conozca
   - id: wealth.second-income.weekly-hours
     target_level: mid
     repeat_rule: weekly
@@ -531,21 +531,21 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write down how much ups and downs you could bear
+        summary: Write down how much ups and downs I could bear
       ru:
-        summary: Записать, какие колебания вы готовы выдержать
+        summary: Записать, какие колебания я могу выдержать
       es:
-        summary: Escribir cuántos altibajos podrías soportar
+        summary: Escribir cuántos altibajos podría soportar
   - id: wealth.long-term-saving.compare-fees
     target_level: mid
     duration_minutes: 45
     i18n:
       en:
-        summary: Compare the fees of the options you hear about
+        summary: Compare the fees of the options I hear about
       ru:
-        summary: Сравнить комиссии вариантов, о которых слышали
+        summary: Сравнить комиссии известных вариантов
       es:
-        summary: Comparar las comisiones de las opciones que conoces
+        summary: Comparar las comisiones de las opciones que conozco
   - id: wealth.long-term-saving.spot-scams
     target_level: mid
     duration_minutes: 20
@@ -561,11 +561,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Discuss your options with a licensed adviser
+        summary: Discuss my options with a licensed adviser
       ru:
         summary: Обсудить варианты с лицензированным консультантом
       es:
-        summary: Hablar de tus opciones con un asesor autorizado
+        summary: Hablar de mis opciones con un asesor autorizado
 - id: wealth.will-and-papers
   value_keys:
   - wealth
@@ -711,11 +711,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Spend freely on one thing you truly value
+        summary: Spend freely on one thing I truly value
       ru:
-        summary: Свободно тратить на то, что действительно цените
+        summary: Свободно тратить на то, что действительно ценю
       es:
-        summary: Gastar sin culpa en algo que valoras de verdad
+        summary: Gastar sin culpa en algo que valoro de verdad
 - id: wealth.teach-money
   value_keys:
   - wealth

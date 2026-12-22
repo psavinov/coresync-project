@@ -59,11 +59,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Write the problem you solve and for whom
+        summary: Write the problem I solve and for whom
       ru:
-        summary: Описать, какую проблему решаете и для кого
+        summary: Описать, какую проблему решаю и для кого
       es:
-        summary: Escribir qué problema resuelves y para quién
+        summary: Escribir qué problema resuelvo y para quién
   - id: entrepreneurship.business-idea.competitors
     target_level: min
     duration_minutes: 45
@@ -99,11 +99,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Sell your first unit or service
+        summary: Sell my first unit or service
       ru:
         summary: Продать первый товар или услугу
       es:
-        summary: Vender tu primera unidad o servicio
+        summary: Vender mi primera unidad o servicio
 - id: entrepreneurship.side-project
   value_keys:
   - entrepreneurship
@@ -133,11 +133,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Check your employment contract for side-work rules
+        summary: Check my employment contract for side-work rules
       ru:
         summary: Проверить в трудовом договоре правила подработки
       es:
-        summary: Revisar en tu contrato las normas sobre trabajos paralelos
+        summary: Revisar en mi contrato las normas sobre trabajos paralelos
   - id: entrepreneurship.side-project.time
     target_level: min
     repeat_rule: weekly
@@ -254,7 +254,7 @@ goals:
       ru:
         summary: Встретиться с бухгалтером или консультантом для малого бизнеса
       es:
-        summary: Reunirte con un contable o un asesor de pequeñas empresas
+        summary: Reunirme con un contable o un asesor de pequeñas empresas
 - id: entrepreneurship.founder-network
   value_keys:
   - entrepreneurship
@@ -294,11 +294,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Follow up with two people you met
+        summary: Follow up with two people I met
       ru:
         summary: Написать двум новым знакомым
       es:
-        summary: Escribir a dos personas que conociste
+        summary: Escribir a dos personas que conocí
   - id: entrepreneurship.founder-network.group
     target_level: mid
     repeat_rule: monthly
@@ -309,7 +309,7 @@ goals:
       ru:
         summary: Вступить в регулярную группу основателей
       es:
-        summary: Unirte a un grupo habitual de emprendedores
+        summary: Unirme a un grupo habitual de emprendedores
   - id: entrepreneurship.founder-network.help
     target_level: mid
     duration_minutes: 30
@@ -370,11 +370,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Describe your ideal customer
+        summary: Describe my ideal customer
       ru:
         summary: Описать идеального клиента
       es:
-        summary: Describir a tu cliente ideal
+        summary: Describir a mi cliente ideal
   - id: entrepreneurship.business-plan.numbers
     target_level: mid
     duration_minutes: 90
@@ -434,31 +434,31 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Work out how many months you could live without income
+        summary: Work out how many months I could live without income
       ru:
-        summary: Посчитать, сколько месяцев проживёте без дохода
+        summary: Посчитать, сколько месяцев проживу без дохода
       es:
-        summary: Calcular cuántos meses podrías vivir sin ingresos
+        summary: Calcular cuántos meses podría vivir sin ingresos
   - id: entrepreneurship.calculated-risk.limit
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Decide the most you're willing to lose
+        summary: Decide the most I'm willing to lose
       ru:
-        summary: Решить, сколько максимум готовы потерять
+        summary: Решить, какую сумму максимум не страшно потерять
       es:
-        summary: Decidir cuánto estás dispuesto a perder como máximo
+        summary: Decidir cuánto puedo permitirme perder como máximo
   - id: entrepreneurship.calculated-risk.criteria
     target_level: mid
     duration_minutes: 20
     i18n:
       en:
-        summary: Write what would make you stop or continue
+        summary: Write what would make me stop or continue
       ru:
         summary: Записать, что заставит остановиться или продолжить
       es:
-        summary: Escribir qué te haría parar o seguir
+        summary: Escribir qué me haría parar o seguir
   - id: entrepreneurship.calculated-risk.small-test
     target_level: mid
     i18n:
@@ -467,18 +467,18 @@ goals:
       ru:
         summary: Сначала проверить маленьким шагом
       es:
-        summary: Probar con un paso pequeño antes de lanzarte
+        summary: Probar con un paso pequeño antes de lanzarme
   - id: entrepreneurship.calculated-risk.review
     target_level: max
     repeat_rule: monthly
     duration_minutes: 20
     i18n:
       en:
-        summary: Review results against your criteria
+        summary: Review results against my criteria
       ru:
         summary: Сверять результаты с критериями
       es:
-        summary: Revisar los resultados frente a tus criterios
+        summary: Revisar los resultados frente a mis criterios
 - id: entrepreneurship.customer-focus
   value_keys:
   - entrepreneurship
@@ -625,11 +625,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Share it with your network
+        summary: Share it with my network
       ru:
         summary: Поделиться со своей сетью контактов
       es:
-        summary: Compartirla con tu red
+        summary: Compartirla con mi red
 - id: entrepreneurship.resilience-founder
   value_keys:
   - entrepreneurship
@@ -659,11 +659,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: List your stress warning signs
+        summary: List my stress warning signs
       ru:
         summary: Перечислить сигналы стресса
       es:
-        summary: Anotar tus señales de alarma del estrés
+        summary: Anotar mis señales de alarma del estrés
   - id: entrepreneurship.resilience-founder.rest
     target_level: mid
     repeat_rule: weekly
@@ -678,11 +678,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Separate your worth from the business results
+        summary: Separate my worth from the business results
       ru:
         summary: Отделять свою ценность от результатов бизнеса
       es:
-        summary: Separar tu valor de los resultados del negocio
+        summary: Separar mi valor de los resultados del negocio
   - id: entrepreneurship.resilience-founder.peers
     target_level: max
     repeat_rule: monthly
@@ -733,21 +733,21 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Write three values your business stands for
+        summary: Write three values my business stands for
       ru:
-        summary: Записать три ценности вашего бизнеса
+        summary: Записать три ценности моего бизнеса
       es:
-        summary: Escribir tres valores que defiende tu negocio
+        summary: Escribir tres valores que defiende mi negocio
   - id: entrepreneurship.ethical-business.marketing
     target_level: mid
     duration_minutes: 20
     i18n:
       en:
-        summary: Check your marketing for honest claims
+        summary: Check my marketing for honest claims
       ru:
         summary: Проверить маркетинг на честность заявлений
       es:
-        summary: Revisar que tu marketing haga afirmaciones honestas
+        summary: Revisar que mi marketing haga afirmaciones honestas
   - id: entrepreneurship.ethical-business.suppliers
     target_level: mid
     duration_minutes: 30
@@ -773,8 +773,8 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Review the year against your values
+        summary: Review the year against my values
       ru:
         summary: Сверить год со своими ценностями
       es:
-        summary: Revisar el año frente a tus valores
+        summary: Revisar el año frente a mis valores

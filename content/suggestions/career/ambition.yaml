@@ -59,21 +59,21 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Write where you want to be in five years
+        summary: Write where I want to be in five years
       ru:
-        summary: Записать, где хотите быть через пять лет
+        summary: Записать, где хочу быть через пять лет
       es:
-        summary: Escribir dónde quieres estar dentro de cinco años
+        summary: Escribir dónde quiero estar dentro de cinco años
   - id: ambition.five-year-plan.gaps
     target_level: min
     duration_minutes: 30
     i18n:
       en:
-        summary: List the skills and experience you'll need
+        summary: List the skills and experience I'll need
       ru:
         summary: Перечислить нужные навыки и опыт
       es:
-        summary: Anotar las habilidades y la experiencia que necesitarás
+        summary: Anotar las habilidades y la experiencia que necesitaré
   - id: ambition.five-year-plan.milestones
     target_level: mid
     duration_minutes: 30
@@ -134,21 +134,21 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Choose a goal that scares and excites you
+        summary: Choose a goal that scares and excites me
       ru:
         summary: Выбрать цель, которая пугает и вдохновляет
       es:
-        summary: Elegir una meta que te asuste y te ilusione
+        summary: Elegir una meta que me asuste y me ilusione
   - id: ambition.stretch-goal.why
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Write why it matters to you
+        summary: Write why it matters to me
       ru:
         summary: Записать, почему это важно
       es:
-        summary: Escribir por qué te importa
+        summary: Escribir por qué me importa
   - id: ambition.stretch-goal.plan
     target_level: mid
     duration_minutes: 45
@@ -176,11 +176,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Report progress to someone you trust
+        summary: Report progress to someone I trust
       ru:
         summary: Отчитываться о прогрессе доверенному человеку
       es:
-        summary: Contar tus avances a alguien de confianza
+        summary: Contar mis avances a alguien de confianza
 - id: ambition.next-role
   value_keys:
   - ambition
@@ -211,11 +211,11 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Read job descriptions for the role you want
+        summary: Read job descriptions for the role I want
       ru:
         summary: Изучить описания желанной должности
       es:
-        summary: Leer ofertas del puesto que quieres
+        summary: Leer ofertas del puesto que quiero
   - id: ambition.next-role.talk
     target_level: min
     duration_minutes: 30
@@ -232,31 +232,31 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Work on your biggest skill gap
+        summary: Work on my biggest skill gap
       ru:
         summary: Работать над самым большим пробелом
       es:
-        summary: Trabajar en tu mayor carencia
+        summary: Trabajar en mi mayor carencia
   - id: ambition.next-role.manager
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Tell your manager about your ambition
+        summary: Tell my manager about my ambition
       ru:
         summary: Рассказать руководителю о своих планах
       es:
-        summary: Contar tu ambición a tu responsable
+        summary: Contar mi ambición a mi responsable
   - id: ambition.next-role.apply
     target_level: max
     duration_minutes: 60
     i18n:
       en:
-        summary: Apply when you're ready
+        summary: Apply when I'm ready
       ru:
-        summary: Подать заявку, когда будете готовы
+        summary: Подать заявку, когда придёт время
       es:
-        summary: Presentarte cuando estés listo
+        summary: Presentarme cuando llegue el momento
 - id: ambition.daily-progress
   value_keys:
   - ambition
@@ -287,11 +287,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Pick the one task that moves you forward
+        summary: Pick the one task that moves me forward
       ru:
         summary: Выбрать одну задачу, которая продвигает
       es:
-        summary: Elegir la tarea que te hace avanzar
+        summary: Elegir la tarea que me hace avanzar
   - id: ambition.daily-progress.first
     target_level: mid
     repeat_rule: daily
@@ -307,22 +307,22 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Block your best hour for it
+        summary: Block my best hour for it
       ru:
         summary: Отвести для неё лучший час
       es:
-        summary: Reservarle tu mejor hora
+        summary: Reservarle mi mejor hora
   - id: ambition.daily-progress.track
     target_level: max
     repeat_rule: daily
     duration_minutes: 1
     i18n:
       en:
-        summary: Mark each day you did it
+        summary: Mark each day I did it
       ru:
         summary: Отмечать каждый выполненный день
       es:
-        summary: Marcar cada día que la hiciste
+        summary: Marcar cada día que la hice
   - id: ambition.daily-progress.review
     target_level: max
     repeat_rule: weekly
@@ -364,11 +364,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List people whose path you admire
+        summary: List people whose path I admire
       ru:
-        summary: Перечислить людей, чьим путём восхищаетесь
+        summary: Перечислить людей, чьим путём восхищаюсь
       es:
-        summary: Anotar personas cuyo camino admiras
+        summary: Anotar personas cuyo camino admiro
   - id: ambition.mentor-ambition.reach
     target_level: min
     duration_minutes: 20
@@ -384,7 +384,7 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Prepare three questions for your first chat
+        summary: Prepare three questions for my first chat
       ru:
         summary: Подготовить три вопроса к первой встрече
       es:
@@ -439,22 +439,22 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Send your manager a short weekly update
+        summary: Send my manager a short weekly update
       ru:
         summary: Отправлять руководителю короткий еженедельный отчёт
       es:
-        summary: Enviar a tu responsable un breve resumen semanal
+        summary: Enviar a mi responsable un breve resumen semanal
   - id: ambition.visibility.wins-log
     target_level: min
     repeat_rule: weekly
     duration_minutes: 5
     i18n:
       en:
-        summary: Keep a log of your wins
+        summary: Keep a log of my wins
       ru:
         summary: Вести журнал своих достижений
       es:
-        summary: Llevar un registro de tus logros
+        summary: Llevar un registro de mis logros
   - id: ambition.visibility.present
     target_level: mid
     duration_minutes: 60
@@ -470,7 +470,7 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Write a short internal post about what you learned
+        summary: Write a short internal post about what I learned
       ru:
         summary: Написать короткий внутренний пост о выводах
       es:
@@ -515,31 +515,31 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Research pay for your role and region
+        summary: Research pay for my role and region
       ru:
         summary: Изучить зарплаты по должности и региону
       es:
-        summary: Investigar sueldos de tu puesto y región
+        summary: Investigar sueldos de mi puesto y región
   - id: ambition.income-goal.evidence
     target_level: min
     duration_minutes: 30
     i18n:
       en:
-        summary: Collect evidence of your impact
+        summary: Collect evidence of my impact
       ru:
         summary: Собрать доказательства своего вклада
       es:
-        summary: Reunir pruebas de tu impacto
+        summary: Reunir pruebas de mi impacto
   - id: ambition.income-goal.ask
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Ask for a raise with your evidence
+        summary: Ask for a raise with my evidence
       ru:
         summary: Попросить повышения с доказательствами
       es:
-        summary: Pedir un aumento con tus pruebas
+        summary: Pedir un aumento con mis pruebas
   - id: ambition.income-goal.negotiate
     target_level: mid
     duration_minutes: 30
@@ -589,11 +589,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Pick a skill your field values highly
+        summary: Pick a skill my field values highly
       ru:
-        summary: Выбрать навык, высоко ценимый в вашей сфере
+        summary: Выбрать навык, высоко ценимый в моей сфере
       es:
-        summary: Elegir una habilidad muy valorada en tu sector
+        summary: Elegir una habilidad muy valorada en mi sector
   - id: ambition.skills-mastery.course
     target_level: min
     duration_minutes: 60
@@ -629,11 +629,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Teach it to others or share your work
+        summary: Teach it to others or share my work
       ru:
         summary: Научить других или показать работу
       es:
-        summary: Enseñarla a otros o compartir tu trabajo
+        summary: Enseñarla a otros o compartir mi trabajo
 - id: ambition.network
   value_keys:
   - ambition
@@ -674,22 +674,22 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Follow up with people you met
+        summary: Follow up with people I met
       ru:
-        summary: Написать тем, с кем познакомились
+        summary: Написать новым знакомым
       es:
-        summary: Escribir a la gente que conociste
+        summary: Escribir a la gente que conocí
   - id: ambition.network.coffee
     target_level: mid
     repeat_rule: bi-weekly
     duration_minutes: 45
     i18n:
       en:
-        summary: Have a coffee chat with someone in your field
+        summary: Have a coffee chat with someone in my field
       ru:
         summary: Выпить кофе с коллегой по сфере
       es:
-        summary: Tomar un café con alguien de tu sector
+        summary: Tomar un café con alguien de mi sector
   - id: ambition.network.introduce
     target_level: mid
     duration_minutes: 10
@@ -705,11 +705,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Help someone in your network with a problem
+        summary: Help someone in my network with a problem
       ru:
         summary: Помочь кому-то из своей сети с проблемой
       es:
-        summary: Ayudar a alguien de tu red con un problema
+        summary: Ayudar a alguien de mi red con un problema
 - id: ambition.healthy-ambition
   value_keys:
   - ambition
@@ -740,22 +740,22 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: List your personal signs of burnout
+        summary: List my personal signs of burnout
       ru:
         summary: Перечислить свои признаки выгорания
       es:
-        summary: Anotar tus señales personales de agotamiento
+        summary: Anotar mis señales personales de agotamiento
   - id: ambition.healthy-ambition.check
     target_level: min
     repeat_rule: weekly
     duration_minutes: 5
     i18n:
       en:
-        summary: Rate your energy each week
+        summary: Rate my energy each week
       ru:
         summary: Оценивать энергию каждую неделю
       es:
-        summary: Puntuar tu energía cada semana
+        summary: Puntuar mi energía cada semana
   - id: ambition.healthy-ambition.rest
     target_level: mid
     repeat_rule: weekly
@@ -770,7 +770,7 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Book your holidays early in the year
+        summary: Book my holidays early in the year
       ru:
         summary: Планировать отпуск в начале года
       es:

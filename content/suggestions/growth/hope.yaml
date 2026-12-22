@@ -59,32 +59,32 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write one thing you hope for this year
+        summary: Write one thing I hope for this year
       ru:
         summary: Записать одну надежду на этот год
       es:
-        summary: Escribir algo que esperas este año
+        summary: Escribir algo que espero este año
   - id: hope.hopeful-future.small
     target_level: min
     repeat_rule: daily
     duration_minutes: 2
     i18n:
       en:
-        summary: Note one small thing you look forward to
+        summary: Note one small thing I look forward to
       ru:
-        summary: Отмечать одну мелочь, которую ждёте с нетерпением
+        summary: Отмечать одну мелочь, которую жду с нетерпением
       es:
-        summary: Anotar algo pequeño que esperas con ilusión
+        summary: Anotar algo pequeño que espero con ilusión
   - id: hope.hopeful-future.best-self
     target_level: mid
     duration_minutes: 20
     i18n:
       en:
-        summary: Write about your life going as well as it could
+        summary: Write about my life going as well as it could
       ru:
         summary: Описать жизнь, сложившуюся наилучшим образом
       es:
-        summary: Escribir sobre tu vida yendo lo mejor posible
+        summary: Escribir sobre mi vida yendo lo mejor posible
   - id: hope.hopeful-future.steps
     target_level: mid
     duration_minutes: 15
@@ -100,11 +100,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Make a vision board or letter to your future self
+        summary: Make a vision board or letter to my future self
       ru:
         summary: Сделать доску желаний или письмо себе в будущее
       es:
-        summary: Hacer un tablero de visión o una carta a tu yo futuro
+        summary: Hacer un tablero de visión o una carta a mi yo futuro
 - id: hope.hope-hard-times
   value_keys:
   - hope
@@ -144,11 +144,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Recall a past hard time you got through
+        summary: Recall a past hard time I got through
       ru:
-        summary: Вспомнить трудный период, который вы пережили
+        summary: Вспомнить трудный период, который удалось пережить
       es:
-        summary: Recordar un momento difícil que superaste
+        summary: Recordar un momento difícil que superé
   - id: hope.hope-hard-times.lights
     target_level: mid
     repeat_rule: daily
@@ -165,7 +165,7 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Talk to someone you trust
+        summary: Talk to someone I trust
       ru:
         summary: Поговорить с доверенным человеком
       es:
@@ -175,11 +175,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Contact a doctor, counsellor or helpline if you feel hopeless
+        summary: Contact a doctor, counsellor or helpline if I feel hopeless
       ru:
         summary: Обратиться к врачу, психологу или на линию помощи при чувстве безнадёжности
       es:
-        summary: Contactar con un médico, psicólogo o línea de ayuda si sientes desesperanza
+        summary: Contactar con un médico, psicólogo o línea de ayuda si siento desesperanza
 - id: hope.hope-goals
   value_keys:
   - hope
@@ -209,9 +209,9 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Pick one hope you'd like to act on
+        summary: Pick one hope I'd like to act on
       ru:
-        summary: Выбрать одну надежду, над которой хотите поработать
+        summary: Выбрать одну надежду, над которой хочу поработать
       es:
         summary: Elegir una esperanza sobre la que actuar
   - id: hope.hope-goals.goal
@@ -371,21 +371,21 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Tell someone you believe in them
+        summary: Tell someone I believe in them
       ru:
-        summary: Сказать кому-то, что верите в него
+        summary: Сказать кому-то, что верю в него
       es:
-        summary: Decirle a alguien que crees en él
+        summary: Decirle a alguien que creo en él
   - id: hope.give-hope.story
     target_level: mid
     duration_minutes: 20
     i18n:
       en:
-        summary: Share how you got through something hard
+        summary: Share how I got through something hard
       ru:
-        summary: Рассказать, как пережили трудное
+        summary: Рассказать, как удалось пережить трудное
       es:
-        summary: Contar cómo superaste algo difícil
+        summary: Contar cómo superé algo difícil
   - id: hope.give-hope.listen
     target_level: mid
     duration_minutes: 30
@@ -458,11 +458,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: List things you look forward to next week
+        summary: List things I look forward to next week
       ru:
-        summary: Перечислить, чего ждёте на следующей неделе
+        summary: Перечислить, чего жду на следующей неделе
       es:
-        summary: Anotar lo que esperas con ilusión la próxima semana
+        summary: Anotar lo que espero con ilusión la próxima semana
   - id: hope.hope-rituals.plan-joy
     target_level: mid
     i18n:
@@ -511,21 +511,21 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Read about your condition from a trusted health source
+        summary: Read about my condition from a trusted health source
       ru:
         summary: Почитать о своём состоянии в надёжном медицинском источнике
       es:
-        summary: Leer sobre tu situación en una fuente sanitaria fiable
+        summary: Leer sobre mi situación en una fuente sanitaria fiable
   - id: hope.hopeful-health.questions
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Write questions for your next doctor's appointment
+        summary: Write questions for my next doctor's appointment
       ru:
         summary: Записать вопросы к следующему визиту к врачу
       es:
-        summary: Escribir preguntas para tu próxima cita médica
+        summary: Escribir preguntas para mi próxima cita médica
   - id: hope.hopeful-health.wins
     target_level: mid
     repeat_rule: weekly
@@ -546,17 +546,17 @@ goals:
       ru:
         summary: Вступить в группу поддержки для людей в похожей ситуации
       es:
-        summary: Unirte a un grupo de apoyo de personas en situaciones similares
+        summary: Unirme a un grupo de apoyo de personas en situaciones similares
   - id: hope.hopeful-health.team
     target_level: max
     duration_minutes: 30
     i18n:
       en:
-        summary: Agree a plan with your care team
+        summary: Agree a plan with my care team
       ru:
         summary: Согласовать план с лечащей командой
       es:
-        summary: Acordar un plan con tu equipo médico
+        summary: Acordar un plan con mi equipo médico
 - id: hope.hope-stories
   value_keys:
   - hope
@@ -607,11 +607,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note stories of hope you come across
+        summary: Note stories of hope I come across
       ru:
         summary: Записывать встреченные истории надежды
       es:
-        summary: Anotar las historias de esperanza que encuentres
+        summary: Anotar las historias de esperanza que encuentre
   - id: hope.hope-stories.reread
     target_level: mid
     duration_minutes: 10
@@ -735,11 +735,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List good things happening in your area
+        summary: List good things happening in my area
       ru:
         summary: Перечислить хорошее, что происходит в районе
       es:
-        summary: Anotar cosas buenas que pasan en tu zona
+        summary: Anotar cosas buenas que pasan en mi zona
   - id: hope.community-hope.thank
     target_level: min
     duration_minutes: 10
@@ -769,7 +769,7 @@ goals:
       ru:
         summary: Вступить в местную группу по благоустройству
       es:
-        summary: Unirte a un grupo local de mejora
+        summary: Unirme a un grupo local de mejora
   - id: hope.community-hope.project
     target_level: max
     duration_minutes: 120

@@ -69,7 +69,7 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Prepare what you need the evening before
+        summary: Prepare what I need the evening before
       ru:
         summary: Готовить нужное с вечера
       es:
@@ -90,11 +90,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note when you were late and why
+        summary: Note when I was late and why
       ru:
         summary: Отмечать опоздания и их причины
       es:
-        summary: Anotar cuándo llegaste tarde y por qué
+        summary: Anotar cuándo llegué tarde y por qué
   - id: dependability.on-time.early
     target_level: max
     i18n:
@@ -205,11 +205,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List everything you've started but not finished
+        summary: List everything I've started but not finished
       ru:
         summary: Перечислить всё начатое и незавершённое
       es:
-        summary: Anotar todo lo que empezaste y no terminaste
+        summary: Anotar todo lo que empecé y no terminé
   - id: dependability.follow-through.finish-one
     target_level: min
     repeat_rule: weekly
@@ -225,11 +225,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Limit yourself to three projects at once
+        summary: Limit myself to three projects at once
       ru:
         summary: Ограничиться тремя проектами одновременно
       es:
-        summary: Limitarte a tres proyectos a la vez
+        summary: Limitarme a tres proyectos a la vez
   - id: dependability.follow-through.close
     target_level: mid
     duration_minutes: 5
@@ -291,11 +291,11 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Acknowledge messages you can't answer yet
+        summary: Acknowledge messages I can't answer yet
       ru:
-        summary: Подтверждать получение, если пока не можете ответить
+        summary: Подтверждать получение, если пока не могу ответить
       es:
-        summary: Confirmar la recepción si aún no puedes responder
+        summary: Confirmar la recepción si aún no puedo responder
   - id: dependability.reliable-replies.templates
     target_level: mid
     duration_minutes: 20
@@ -321,7 +321,7 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Clear your inbox by the end of each day
+        summary: Clear my inbox by the end of each day
       ru:
         summary: Разбирать почту к концу дня
       es:
@@ -364,11 +364,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Attach it to something you already do daily
+        summary: Attach it to something I already do daily
       ru:
-        summary: Привязать к тому, что уже делаете ежедневно
+        summary: Привязать к тому, что уже делаю ежедневно
       es:
-        summary: Asociarla a algo que ya haces a diario
+        summary: Asociarla a algo que ya hago a diario
   - id: dependability.steady-habits.two
     target_level: mid
     repeat_rule: daily
@@ -395,11 +395,11 @@ goals:
     duration_minutes: 1
     i18n:
       en:
-        summary: Track your routines for a month
+        summary: Track my routines for a month
       ru:
         summary: Отслеживать привычки месяц
       es:
-        summary: Registrar tus rutinas durante un mes
+        summary: Registrar mis rutinas durante un mes
 - id: dependability.be-there
   value_keys:
   - dependability
@@ -438,11 +438,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Remember what friends told you and ask about it
+        summary: Remember what friends told me and ask about it
       ru:
         summary: Помнить, что рассказали друзья, и спрашивать об этом
       es:
-        summary: Recordar lo que te contaron tus amigos y preguntar por ello
+        summary: Recordar lo que me contaron mis amigos y preguntar por ello
   - id: dependability.be-there.help
     target_level: mid
     duration_minutes: 60
@@ -461,7 +461,7 @@ goals:
       ru:
         summary: Сказать близким друзьям, что можно звонить в любое время
       es:
-        summary: Decir a tus amigos cercanos que pueden llamarte cuando sea
+        summary: Decir a mis amigos cercanos que pueden llamarme cuando sea
   - id: dependability.be-there.follow
     target_level: max
     duration_minutes: 5
@@ -501,7 +501,7 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Write a checklist for a task you do often
+        summary: Write a checklist for a task I do often
       ru:
         summary: Составить чек-лист для частой задачи
       es:
@@ -520,11 +520,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Review your work once before sending
+        summary: Review my work once before sending
       ru:
         summary: Проверять работу перед отправкой
       es:
-        summary: Revisar tu trabajo una vez antes de enviarlo
+        summary: Revisar mi trabajo una vez antes de enviarlo
   - id: dependability.consistent-quality.feedback
     target_level: mid
     repeat_rule: monthly
@@ -542,11 +542,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Update your checklist from mistakes
+        summary: Update my checklist from mistakes
       ru:
         summary: Дополнять чек-лист по итогам ошибок
       es:
-        summary: Actualizar tu lista con los errores
+        summary: Actualizar mi lista con los errores
 - id: dependability.calendar-trust
   value_keys:
   - dependability
@@ -586,7 +586,7 @@ goals:
     duration_minutes: 1
     i18n:
       en:
-        summary: Add commitments the moment you make them
+        summary: Add commitments the moment I make them
       ru:
         summary: Вносить обязательства сразу
       es:
@@ -607,11 +607,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Share your calendar with family or team
+        summary: Share my calendar with family or team
       ru:
         summary: Поделиться календарём с семьёй или командой
       es:
-        summary: Compartir tu agenda con la familia o el equipo
+        summary: Compartir mi agenda con la familia o el equipo
   - id: dependability.calendar-trust.buffer
     target_level: max
     i18n:
@@ -651,20 +651,20 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Tell the people affected as soon as you notice
+        summary: Tell the people affected as soon as I notice
       ru:
-        summary: Сообщить затронутым людям сразу, как заметили
+        summary: Сообщить затронутым людям сразу, как только стало известно
       es:
-        summary: Decírselo a los afectados en cuanto lo notes
+        summary: Decírselo a los afectados en cuanto lo note
   - id: dependability.own-mistakes.no-excuses
     target_level: min
     i18n:
       en:
-        summary: 'Skip excuses: say what happened and what you''ll do'
+        summary: 'Skip excuses: say what happened and what I''ll do'
       ru:
-        summary: 'Без оправданий: что случилось и что сделаете'
+        summary: 'Без оправданий: что случилось и что сделаю'
       es:
-        summary: 'Sin excusas: di qué pasó y qué harás'
+        summary: 'Sin excusas: decir qué pasó y qué haré'
   - id: dependability.own-mistakes.fix
     target_level: mid
     duration_minutes: 30
@@ -680,11 +680,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Share what you'll do differently
+        summary: Share what I'll do differently
       ru:
-        summary: Рассказать, что сделаете иначе
+        summary: Рассказать, что сделаю иначе
       es:
-        summary: Compartir qué harás distinto
+        summary: Compartir qué haré distinto
   - id: dependability.own-mistakes.model
     target_level: max
     i18n:
@@ -733,7 +733,7 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Save emergency numbers in your phone
+        summary: Save emergency numbers in my phone
       ru:
         summary: Сохранить номера экстренных служб
       es:

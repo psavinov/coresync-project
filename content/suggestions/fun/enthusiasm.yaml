@@ -65,7 +65,7 @@ goals:
       ru:
         summary: Потягиваться пять минут после пробуждения
       es:
-        summary: Estirarte cinco minutos al despertar
+        summary: Estirarme cinco minutos al despertar
   - id: enthusiasm.morning-energy.water
     target_level: min
     repeat_rule: daily
@@ -76,7 +76,7 @@ goals:
       ru:
         summary: Первым делом выпить стакан воды
       es:
-        summary: Beber un vaso de agua nada más levantarte
+        summary: Beber un vaso de agua nada más levantarme
   - id: enthusiasm.morning-energy.daylight
     target_level: mid
     repeat_rule: daily
@@ -94,11 +94,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Play a song that lifts you
+        summary: Play a song that lifts me
       ru:
         summary: Включить песню, которая поднимает настроение
       es:
-        summary: Poner una canción que te anime
+        summary: Poner una canción que me anime
   - id: enthusiasm.morning-energy.full-routine
     target_level: max
     repeat_rule: daily
@@ -139,11 +139,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List challenges that make you excited
+        summary: List challenges that make me excited
       ru:
         summary: Перечислить вызовы, от которых загораются глаза
       es:
-        summary: Anotar retos que te emocionan
+        summary: Anotar retos que me emocionan
   - id: enthusiasm.new-challenge.pick-date
     target_level: min
     duration_minutes: 10
@@ -164,17 +164,17 @@ goals:
       ru:
         summary: Готовиться каждую неделю
       es:
-        summary: Prepararte cada semana
+        summary: Prepararme cada semana
   - id: enthusiasm.new-challenge.tell-friends
     target_level: mid
     duration_minutes: 10
     i18n:
       en:
-        summary: Tell friends so they can cheer you on
+        summary: Tell friends so they can cheer me on
       ru:
         summary: Рассказать друзьям, чтобы они поддержали
       es:
-        summary: Contárselo a tus amigos para que te animen
+        summary: Contárselo a mis amigos para que me animen
   - id: enthusiasm.new-challenge.complete
     target_level: max
     i18n:
@@ -214,21 +214,21 @@ goals:
     duration_minutes: 3
     i18n:
       en:
-        summary: Rate your energy morning, noon and evening
+        summary: Rate my energy morning, noon and evening
       ru:
         summary: Оценивать энергию утром, днём и вечером
       es:
-        summary: Puntuar tu energía mañana, mediodía y noche
+        summary: Puntuar mi energía mañana, mediodía y noche
   - id: enthusiasm.energy-boosters.list-boosters
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: List what raised your energy
+        summary: List what raised my energy
       ru:
         summary: Перечислить, что повышало энергию
       es:
-        summary: Anotar lo que te subió la energía
+        summary: Anotar lo que me subió la energía
   - id: enthusiasm.energy-boosters.daily-booster
     target_level: mid
     repeat_rule: daily
@@ -239,26 +239,26 @@ goals:
       ru:
         summary: Делать одно «заряжающее» дело в день
       es:
-        summary: Hacer cada día algo que te dé energía
+        summary: Hacer cada día algo que me dé energía
   - id: enthusiasm.energy-boosters.cut-drainer
     target_level: mid
     i18n:
       en:
-        summary: Reduce one thing that drains you
+        summary: Reduce one thing that drains me
       ru:
         summary: Уменьшить одну вещь, которая забирает силы
       es:
-        summary: Reducir algo que te agote
+        summary: Reducir algo que me agote
   - id: enthusiasm.energy-boosters.peak-tasks
     target_level: max
     repeat_rule: daily
     i18n:
       en:
-        summary: Do hard tasks at your peak hours
+        summary: Do hard tasks at my peak hours
       ru:
         summary: Делать сложное в часы пика энергии
       es:
-        summary: Hacer las tareas difíciles en tus horas de más energía
+        summary: Hacer las tareas difíciles en mis horas de más energía
 - id: enthusiasm.share-excitement
   value_keys:
   - enthusiasm
@@ -288,11 +288,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Tell a friend about something that excites you
+        summary: Tell a friend about something that excites me
       ru:
-        summary: Рассказать другу о том, что вас вдохновляет
+        summary: Рассказать другу о том, что меня вдохновляет
       es:
-        summary: Contar a un amigo algo que te emociona
+        summary: Contar a un amigo algo que me emociona
   - id: enthusiasm.share-excitement.ask-them
     target_level: min
     duration_minutes: 10
@@ -309,11 +309,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Share one thing you're looking forward to
+        summary: Share one thing I'm looking forward to
       ru:
-        summary: Делиться тем, чего ждёте с нетерпением
+        summary: Делиться тем, чего жду с нетерпением
       es:
-        summary: Compartir algo que esperas con ganas
+        summary: Compartir algo que espero con ganas
   - id: enthusiasm.share-excitement.celebrate-others
     target_level: mid
     duration_minutes: 5
@@ -329,11 +329,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Invite someone to try your passion with you
+        summary: Invite someone to try my passion with me
       ru:
-        summary: Пригласить кого-то попробовать ваше увлечение
+        summary: Пригласить кого-то попробовать моё увлечение
       es:
-        summary: Invitar a alguien a probar tu pasión contigo
+        summary: Invitar a alguien a probar mi pasión conmigo
 - id: enthusiasm.learn-exciting
   value_keys:
   - enthusiasm
@@ -363,11 +363,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Pick a skill you've always wanted
+        summary: Pick a skill I've always wanted
       ru:
-        summary: Выбрать навык, о котором давно мечтали
+        summary: Выбрать навык, о котором давно мечтаю
       es:
-        summary: Elegir una habilidad que siempre has querido
+        summary: Elegir una habilidad que siempre he querido
   - id: enthusiasm.learn-exciting.first-lesson
     target_level: min
     duration_minutes: 60
@@ -404,11 +404,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Show what you've learned to others
+        summary: Show what I've learned to others
       ru:
-        summary: Показать другим, чему научились
+        summary: Показать другим, чему удалось научиться
       es:
-        summary: Mostrar a otros lo que has aprendido
+        summary: Mostrar a otros lo que he aprendido
 - id: enthusiasm.positive-company
   value_keys:
   - enthusiasm
@@ -438,11 +438,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: List people who leave you energised
+        summary: List people who leave me energised
       ru:
         summary: Перечислить людей, после встреч с которыми прилив сил
       es:
-        summary: Anotar personas con las que sales con energía
+        summary: Anotar personas que me dejan con energía
   - id: enthusiasm.positive-company.message
     target_level: min
     duration_minutes: 5
@@ -473,7 +473,7 @@ goals:
       ru:
         summary: Присоединиться к группе по интересам
       es:
-        summary: Unirte a un grupo con intereses comunes
+        summary: Unirme a un grupo con intereses comunes
   - id: enthusiasm.positive-company.weekly
     target_level: max
     repeat_rule: weekly
@@ -514,11 +514,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write what first excited you about your work
+        summary: Write what first excited me about my work
       ru:
-        summary: Записать, что когда-то вдохновило вас в работе
+        summary: Записать, что когда-то вдохновило меня в работе
       es:
-        summary: Escribir qué te ilusionó al principio de tu trabajo
+        summary: Escribir qué me ilusionó al principio de mi trabajo
   - id: enthusiasm.reignite-work.suggest-idea
     target_level: min
     duration_minutes: 20
@@ -535,32 +535,32 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Spend an hour a week on a project you care about
+        summary: Spend an hour a week on a project I care about
       ru:
-        summary: Час в неделю на важный для вас проект
+        summary: Час в неделю на важный для меня проект
       es:
-        summary: Dedicar una hora a la semana a un proyecto que te importa
+        summary: Dedicar una hora a la semana a un proyecto que me importa
   - id: enthusiasm.reignite-work.learn-trend
     target_level: mid
     repeat_rule: monthly
     duration_minutes: 30
     i18n:
       en:
-        summary: Learn one new thing in your field
+        summary: Learn one new thing in my field
       ru:
         summary: Узнать одну новинку в своей сфере
       es:
-        summary: Aprender algo nuevo de tu sector
+        summary: Aprender algo nuevo de mi sector
   - id: enthusiasm.reignite-work.present
     target_level: max
     duration_minutes: 30
     i18n:
       en:
-        summary: Present your project to the team
+        summary: Present my project to the team
       ru:
         summary: Представить проект команде
       es:
-        summary: Presentar tu proyecto al equipo
+        summary: Presentar mi proyecto al equipo
 - id: enthusiasm.say-yes-more
   value_keys:
   - enthusiasm
@@ -590,21 +590,21 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Notice when you say no out of habit
+        summary: Notice when I say no out of habit
       ru:
-        summary: Замечать, когда отказываетесь по привычке
+        summary: Замечать, когда отказываюсь по привычке
       es:
-        summary: Notar cuándo dices que no por costumbre
+        summary: Notar cuándo digo que no por costumbre
   - id: enthusiasm.say-yes-more.say-yes
     target_level: min
     repeat_rule: monthly
     i18n:
       en:
-        summary: Accept an invitation you'd normally decline
+        summary: Accept an invitation I'd normally decline
       ru:
-        summary: Принять приглашение, от которого обычно отказываетесь
+        summary: Принять приглашение, от которого обычно отказываюсь
       es:
-        summary: Aceptar una invitación que normalmente rechazarías
+        summary: Aceptar una invitación que normalmente rechazaría
   - id: enthusiasm.say-yes-more.reflect
     target_level: mid
     duration_minutes: 10
@@ -744,11 +744,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List sports you'd like to try
+        summary: List sports I'd like to try
       ru:
         summary: Перечислить виды спорта, которые хочется попробовать
       es:
-        summary: Anotar deportes que te gustaría probar
+        summary: Anotar deportes que me gustaría probar
   - id: enthusiasm.fitness-fun.try-two
     target_level: min
     duration_minutes: 120
@@ -765,11 +765,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Play your favourite every week
+        summary: Play my favourite every week
       ru:
         summary: Заниматься любимым каждую неделю
       es:
-        summary: Practicar tu favorito cada semana
+        summary: Practicar mi favorito cada semana
   - id: enthusiasm.fitness-fun.buddy
     target_level: mid
     duration_minutes: 10
@@ -789,4 +789,4 @@ goals:
       ru:
         summary: Вступить в команду или клуб
       es:
-        summary: Unirte a un equipo o club
+        summary: Unirme a un equipo o club

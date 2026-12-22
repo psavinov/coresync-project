@@ -60,11 +60,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Decide what you can give without strain
+        summary: Decide what I can give without strain
       ru:
-        summary: Решить, сколько можете отдавать без напряжения
+        summary: Решить, сколько могу отдавать без напряжения
       es:
-        summary: Decidir cuánto puedes donar sin agobiarte
+        summary: Decidir cuánto puedo donar sin agobiarme
   - id: philanthropy.giving-plan.tax
     target_level: min
     duration_minutes: 20
@@ -101,11 +101,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Review your plan each year
+        summary: Review my plan each year
       ru:
         summary: Пересматривать план ежегодно
       es:
-        summary: Revisar tu plan cada año
+        summary: Revisar mi plan cada año
 - id: philanthropy.research-charities
   value_keys:
   - philanthropy
@@ -218,11 +218,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Check if your employer offers volunteering days
+        summary: Check if my employer offers volunteering days
       ru:
         summary: Узнать, даёт ли работодатель дни для волонтёрства
       es:
-        summary: Comprobar si tu empresa ofrece días de voluntariado
+        summary: Comprobar si mi empresa ofrece días de voluntariado
   - id: philanthropy.give-time.monthly
     target_level: mid
     repeat_rule: monthly
@@ -248,11 +248,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Offer your professional skills to a charity
+        summary: Offer my professional skills to a charity
       ru:
         summary: Предложить организации профессиональные навыки
       es:
-        summary: Ofrecer tus habilidades profesionales a una ONG
+        summary: Ofrecer mis habilidades profesionales a una ONG
 - id: philanthropy.fundraise
   value_keys:
   - philanthropy
@@ -432,11 +432,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Find charities working in your area
+        summary: Find charities working in my area
       ru:
-        summary: Найти организации, работающие в вашем районе
+        summary: Найти организации, работающие в моём районе
       es:
-        summary: Buscar ONG que trabajen en tu zona
+        summary: Buscar ONG que trabajen en mi zona
   - id: philanthropy.local-giving.food-bank
     target_level: min
     duration_minutes: 30
@@ -664,40 +664,40 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Choose a cause you'd want to support
+        summary: Choose a cause I'd want to support
       ru:
-        summary: Выбрать дело, которое хотели бы поддержать
+        summary: Выбрать дело, которое хотелось бы поддержать
       es:
-        summary: Elegir una causa que te gustaría apoyar
+        summary: Elegir una causa que me gustaría apoyar
   - id: philanthropy.legacy-giving.family
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Talk with your family about it
+        summary: Talk with my family about it
       ru:
         summary: Обсудить с семьёй
       es:
-        summary: Hablarlo con tu familia
+        summary: Hablarlo con mi familia
   - id: philanthropy.legacy-giving.balance
     target_level: mid
     i18n:
       en:
-        summary: Make sure your family is provided for first
+        summary: Make sure my family is provided for first
       ru:
         summary: Убедиться, что семья обеспечена в первую очередь
       es:
-        summary: Asegurarte primero de que tu familia queda protegida
+        summary: Asegurarme primero de que mi familia queda protegida
   - id: philanthropy.legacy-giving.will
     target_level: max
     duration_minutes: 60
     i18n:
       en:
-        summary: Update your will with a qualified professional
+        summary: Update my will with a qualified professional
       ru:
         summary: Обновить завещание у квалифицированного специалиста
       es:
-        summary: Actualizar tu testamento con un profesional cualificado
+        summary: Actualizar mi testamento con un profesional cualificado
 - id: philanthropy.joyful-giving
   value_keys:
   - philanthropy
@@ -728,11 +728,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note how you feel after giving
+        summary: Note how I feel after giving
       ru:
-        summary: Отмечать, что чувствуете после пожертвования
+        summary: Отмечать, что чувствую после пожертвования
       es:
-        summary: Anotar cómo te sientes después de dar
+        summary: Anotar cómo me siento después de dar
   - id: philanthropy.joyful-giving.coffee
     target_level: min
     duration_minutes: 5
@@ -759,11 +759,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Thank a volunteer you meet
+        summary: Thank a volunteer I meet
       ru:
         summary: Поблагодарить встреченного волонтёра
       es:
-        summary: Dar las gracias a un voluntario que conozcas
+        summary: Dar las gracias a un voluntario que conozca
   - id: philanthropy.joyful-giving.ritual
     target_level: max
     repeat_rule: yearly

@@ -1,4 +1,5 @@
 """The curated value catalogue in content/suggestions (I-03.01)."""
+import re
 import unicodedata
 
 from suggestions.content import CONTENT_DIR, load_tree
@@ -67,6 +68,30 @@ def test_every_value_has_ten_goals_with_five_actions_covering_all_levels():
             assert {a["target_level"] for a in actions} == {"min", "mid", "max"}, goal["id"]
             for action in actions:
                 assert set(action["i18n"]) >= {"en", "ru", "es"}, action["id"]
+
+
+QUOTED = re.compile(r"\"[^\"]*\"|“[^”]*”|«[^»]*»|(?<!\w)'.*?'(?!\w)|‘[^’]*’")
+SECOND_PERSON = {
+    "en": re.compile(r"(?<!-)\b(you|your|yours|yourself|yourselves)\b(?!-)", re.I),
+    "ru": re.compile(r"(?<![а-яё])(вы|вас|вам|вами|ваш\w*|ты|тебя|тебе|тобой|твой|твоя|твоё|твои|твоего|твоей|твоих)(?![а-яё])",
+                     re.I),
+    "es": re.compile(r"\b(tú|tu|tus|te|ti|contigo|tuy[oa]s?|vuestr[oa]s?|os)\b|\w(áis|éis)\b", re.I),
+}
+
+
+def test_goal_and_action_texts_speak_as_the_user():
+    """I-03.20: accepted ideas become the user's own goals and actions, so they read in the first person
+    ("Write where I want to be"), never as advice to "you"; quoted speech ('you've changed my mind') is allowed."""
+    found = []
+    items = [(g["id"], g["i18n"], ("title", "min", "mid", "max")) for g in RAW["goals"]]
+    items += [(a["id"], a["i18n"], ("summary",)) for a in RAW["actions"]]
+    for item_id, i18n, fields in items:
+        for lang, pattern in SECOND_PERSON.items():
+            for field in fields:
+                text = QUOTED.sub(" ", (i18n.get(lang) or {}).get(field) or "").replace("thank you", "thanks")
+                if pattern.search(text):
+                    found.append(f"{item_id} {lang}.{field}: {i18n[lang][field]}")
+    assert found == []
 
 
 def test_non_life_values_were_dropped():

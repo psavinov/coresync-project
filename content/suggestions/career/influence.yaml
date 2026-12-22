@@ -145,11 +145,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Record yourself speaking and watch it
+        summary: Record myself speaking and watch it
       ru:
         summary: Записать себя на видео и посмотреть
       es:
-        summary: Grabarte hablando y verlo
+        summary: Grabarme hablando y verlo
   - id: influence.public-speaking.club
     target_level: mid
     repeat_rule: weekly
@@ -160,7 +160,7 @@ goals:
       ru:
         summary: Вступить в клуб ораторского мастерства
       es:
-        summary: Unirte a un club de oratoria
+        summary: Unirme a un club de oratoria
   - id: influence.public-speaking.talk
     target_level: mid
     duration_minutes: 60
@@ -208,16 +208,16 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Make only promises you can keep
+        summary: Make only promises I can keep
       ru:
         summary: Давать только выполнимые обещания
       es:
-        summary: Hacer solo promesas que puedas cumplir
+        summary: Hacer solo promesas que pueda cumplir
   - id: influence.build-trust.listen
     target_level: min
     i18n:
       en:
-        summary: Listen more than you speak in meetings
+        summary: Listen more than I speak in meetings
       ru:
         summary: Слушать на встречах больше, чем говорить
       es:
@@ -242,7 +242,7 @@ goals:
       ru:
         summary: Помочь кому-то без просьбы
       es:
-        summary: Ayudar a alguien sin que te lo pida
+        summary: Ayudar a alguien sin que me lo pida
   - id: influence.build-trust.honest
     target_level: max
     i18n:
@@ -281,11 +281,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: List the people who affect your work and goals
+        summary: List the people who affect my work and goals
       ru:
-        summary: Перечислить людей, влияющих на вашу работу
+        summary: Перечислить людей, влияющих на мою работу
       es:
-        summary: Anotar a las personas que influyen en tu trabajo y metas
+        summary: Anotar a las personas que influyen en mi trabajo y metas
   - id: influence.stakeholders.interests
     target_level: min
     duration_minutes: 20
@@ -457,11 +457,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Decide your walk-away point in advance
+        summary: Decide my walk-away point in advance
       ru:
-        summary: Заранее определить точку, где уйдёте
+        summary: Заранее определить, в какой момент выйти из переговоров
       es:
-        summary: Decidir de antemano tu punto de retirada
+        summary: Decidir de antemano mi punto de retirada
   - id: influence.negotiation.big
     target_level: max
     duration_minutes: 60
@@ -501,11 +501,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Pick a topic you know well
+        summary: Pick a topic I know well
       ru:
-        summary: Выбрать тему, в которой разбираетесь
+        summary: Выбрать тему, в которой разбираюсь
       es:
-        summary: Elegir un tema que conozcas bien
+        summary: Elegir un tema que conozca bien
   - id: influence.thought-leadership.article
     target_level: min
     duration_minutes: 120
@@ -547,7 +547,7 @@ goals:
       ru:
         summary: Предложить выступить на мероприятии или написать для издания
       es:
-        summary: Ofrecerte para hablar en un evento o escribir para una publicación
+        summary: Ofrecerme para hablar en un evento o escribir para una publicación
 - id: influence.positive-role-model
   value_keys:
   - influence
@@ -577,11 +577,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write which of your habits others might copy
+        summary: Write which of my habits others might copy
       ru:
-        summary: Записать, какие ваши привычки могут перенять
+        summary: Записать, какие мои привычки могут перенять
       es:
-        summary: Escribir qué hábitos tuyos podrían copiar otros
+        summary: Escribir qué hábitos míos podrían copiar otros
   - id: influence.positive-role-model.choose
     target_level: min
     duration_minutes: 10
@@ -607,7 +607,7 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Invite others to join you
+        summary: Invite others to join me
       ru:
         summary: Пригласить других присоединиться
       es:
@@ -662,11 +662,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Pick one local issue you care about
+        summary: Pick one local issue I care about
       ru:
-        summary: Выбрать местную проблему, которая вас волнует
+        summary: Выбрать местную проблему, которая меня волнует
       es:
-        summary: Elegir un tema local que te importe
+        summary: Elegir un tema local que me importe
   - id: influence.community-influence.speak
     target_level: mid
     duration_minutes: 30
@@ -676,7 +676,7 @@ goals:
       ru:
         summary: Выступить или написать местным представителям
       es:
-        summary: Hablar o escribir a tus representantes locales
+        summary: Hablar o escribir a mis representantes locales
   - id: influence.community-influence.petition
     target_level: mid
     duration_minutes: 60
@@ -736,11 +736,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Restate their view before giving yours
+        summary: Restate their view before giving mine
       ru:
         summary: Пересказать их позицию перед своей
       es:
-        summary: Reformular su postura antes de dar la tuya
+        summary: Reformular su postura antes de dar la mía
   - id: influence.listening-influence.notes
     target_level: mid
     duration_minutes: 5
@@ -756,18 +756,18 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Adapt your proposal to their concerns
+        summary: Adapt my proposal to their concerns
       ru:
         summary: Адаптировать предложение под их опасения
       es:
-        summary: Adaptar tu propuesta a sus preocupaciones
+        summary: Adaptar mi propuesta a sus preocupaciones
   - id: influence.listening-influence.follow
     target_level: max
     duration_minutes: 5
     i18n:
       en:
-        summary: Follow up to show you acted on their input
+        summary: Follow up to show I acted on their input
       ru:
         summary: Сообщить, что учли их мнение
       es:
-        summary: Hacer seguimiento para mostrar que tuviste en cuenta su opinión
+        summary: Hacer seguimiento para mostrar que tuve en cuenta su opinión

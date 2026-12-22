@@ -72,7 +72,7 @@ goals:
       ru:
         summary: Не разглашать личное друзей
       es:
-        summary: No contar los asuntos privados de tus amigos
+        summary: No contar los asuntos privados de mis amigos
   - id: loyalty.stand-by-friends.show-up
     target_level: mid
     i18n:
@@ -131,50 +131,50 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Write down every promise you make
+        summary: Write down every promise I make
       ru:
         summary: Записывать каждое обещание
       es:
-        summary: Apuntar cada promesa que haces
+        summary: Apuntar cada promesa que hago
   - id: loyalty.keep-commitments.fewer
     target_level: min
     i18n:
       en:
-        summary: Say yes only when you can deliver
+        summary: Say yes only when I can deliver
       ru:
-        summary: Соглашаться, только если сможете выполнить
+        summary: Соглашаться, только если смогу выполнить
       es:
-        summary: Decir que sí solo cuando puedas cumplir
+        summary: Decir que sí solo cuando pueda cumplir
   - id: loyalty.keep-commitments.on-time
     target_level: mid
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: Check your promises list each week
+        summary: Check my promises list each week
       ru:
         summary: Проверять список обещаний каждую неделю
       es:
-        summary: Revisar tu lista de promesas cada semana
+        summary: Revisar mi lista de promesas cada semana
   - id: loyalty.keep-commitments.early-warning
     target_level: mid
     duration_minutes: 5
     i18n:
       en:
-        summary: Tell people early if you can't deliver
+        summary: Tell people early if I can't deliver
       ru:
-        summary: Заранее предупреждать, если не успеваете
+        summary: Заранее предупреждать, если не успеваю
       es:
-        summary: Avisar pronto si no vas a poder cumplir
+        summary: Avisar pronto si no voy a poder cumplir
   - id: loyalty.keep-commitments.no-reminders
     target_level: max
     i18n:
       en:
-        summary: Deliver before anyone has to remind you
+        summary: Deliver before anyone has to remind me
       ru:
         summary: Выполнять до того, как напомнят
       es:
-        summary: Cumplir antes de que nadie tenga que recordártelo
+        summary: Cumplir antes de que nadie tenga que recordármelo
 - id: loyalty.long-friendships
   value_keys:
   - loyalty
@@ -204,11 +204,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: List old friends you've lost touch with
+        summary: List old friends I've lost touch with
       ru:
-        summary: Перечислить старых друзей, с которыми потеряли связь
+        summary: Перечислить старых друзей, с которыми прервалась связь
       es:
-        summary: Anotar viejos amigos con los que has perdido el contacto
+        summary: Anotar viejos amigos con los que he perdido el contacto
   - id: loyalty.long-friendships.message
     target_level: min
     repeat_rule: monthly
@@ -290,11 +290,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Attend family events when you can
+        summary: Attend family events when I can
       ru:
         summary: По возможности приходить на семейные события
       es:
-        summary: Ir a los eventos familiares cuando puedas
+        summary: Ir a los eventos familiares cuando pueda
   - id: loyalty.family-loyalty.help
     target_level: mid
     duration_minutes: 60
@@ -353,11 +353,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Keep what people tell you in confidence
+        summary: Keep what people tell me in confidence
       ru:
         summary: Хранить сказанное по секрету
       es:
-        summary: Guardar lo que te cuentan en confianza
+        summary: Guardar lo que me cuentan en confianza
   - id: loyalty.trustworthy.honest
     target_level: mid
     i18n:
@@ -385,18 +385,18 @@ goals:
       ru:
         summary: Поступать одинаково, видит кто-то или нет
       es:
-        summary: Actuar igual tanto si te ven como si no
+        summary: Actuar igual tanto si me ven como si no
   - id: loyalty.trustworthy.follow-through
     target_level: max
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: 'Review the week: did you do what you said?'
+        summary: 'Review the week: did I do what I said?'
       ru:
-        summary: 'Подвести итоги недели: сделали ли вы, что сказали?'
+        summary: 'Подвести итоги недели: сделано ли то, что обещано?'
       es:
-        summary: 'Revisar la semana: ¿hiciste lo que dijiste?'
+        summary: 'Revisar la semana: ¿hice lo que dije?'
 - id: loyalty.loyal-partner
   value_keys:
   - loyalty
@@ -425,11 +425,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Speak well of your partner when they're not there
+        summary: Speak well of my partner when they're not there
       ru:
         summary: Хорошо отзываться о партнёре в его отсутствие
       es:
-        summary: Hablar bien de tu pareja cuando no está
+        summary: Hablar bien de mi pareja cuando no está
   - id: loyalty.loyal-partner.private
     target_level: min
     i18n:
@@ -454,21 +454,21 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Agree on boundaries that protect your relationship
+        summary: Agree on boundaries that protect our relationship
       ru:
         summary: Договориться о границах, которые защищают отношения
       es:
-        summary: Acordar límites que protejan vuestra relación
+        summary: Acordar límites que protejan nuestra relación
   - id: loyalty.loyal-partner.priority
     target_level: max
     repeat_rule: weekly
     i18n:
       en:
-        summary: Put time together first on your weekly plan
+        summary: Put time together first on my weekly plan
       ru:
         summary: Ставить время вдвоём первым в недельном плане
       es:
-        summary: Poner el tiempo juntos lo primero en tu plan semanal
+        summary: Poner el tiempo juntos lo primero en mi plan semanal
 - id: loyalty.loyal-local
   value_keys:
   - loyalty
@@ -543,7 +543,7 @@ goals:
       ru:
         summary: Рекомендовать их друзьям
       es:
-        summary: Recomendarlos a tus amigos
+        summary: Recomendarlos a mis amigos
 - id: loyalty.loyal-to-values
   value_keys:
   - loyalty
@@ -573,17 +573,17 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write your top three values
+        summary: Write my top three values
       ru:
         summary: Записать три главные ценности
       es:
-        summary: Escribir tus tres valores principales
+        summary: Escribir mis tres valores principales
   - id: loyalty.loyal-to-values.display
     target_level: min
     duration_minutes: 5
     i18n:
       en:
-        summary: Keep them where you'll see them
+        summary: Keep them where I'll see them
       ru:
         summary: Держать их на виду
       es:
@@ -593,11 +593,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Check one decision against your values
+        summary: Check one decision against my values
       ru:
         summary: Сверить одно решение с ценностями
       es:
-        summary: Contrastar una decisión con tus valores
+        summary: Contrastar una decisión con mis valores
   - id: loyalty.loyal-to-values.practice-no
     target_level: mid
     duration_minutes: 5
@@ -614,11 +614,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Reflect on a time you held firm
+        summary: Reflect on a time I held firm
       ru:
-        summary: Вспомнить случай, когда вы устояли
+        summary: Вспомнить случай, когда удалось устоять
       es:
-        summary: Reflexionar sobre una vez en que te mantuviste firme
+        summary: Reflexionar sobre una vez en que me mantuví firme
 - id: loyalty.loyal-team
   value_keys:
   - loyalty
@@ -656,7 +656,7 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Name who helped when you present results
+        summary: Name who helped when I present results
       ru:
         summary: Называть, кто помог, представляя результаты
       es:
@@ -689,7 +689,7 @@ goals:
       ru:
         summary: Не отходить в сторону в трудных проектах
       es:
-        summary: Quedarte en los proyectos difíciles en lugar de apartarte
+        summary: Quedarme en los proyectos difíciles en lugar de apartarme
 - id: loyalty.loyal-memory
   value_keys:
   - loyalty
@@ -719,22 +719,22 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Mark their important dates in your calendar
+        summary: Mark their important dates in my calendar
       ru:
         summary: Отметить их памятные даты в календаре
       es:
-        summary: Apuntar sus fechas importantes en tu agenda
+        summary: Apuntar sus fechas importantes en mi agenda
   - id: loyalty.loyal-memory.visit
     target_level: min
     repeat_rule: yearly
     duration_minutes: 60
     i18n:
       en:
-        summary: Visit a place that reminds you of them
+        summary: Visit a place that reminds me of them
       ru:
         summary: Посетить место, связанное с ними
       es:
-        summary: Visitar un lugar que te recuerde a ellas
+        summary: Visitar un lugar que me recuerde a ellas
   - id: loyalty.loyal-memory.stories
     target_level: mid
     duration_minutes: 30

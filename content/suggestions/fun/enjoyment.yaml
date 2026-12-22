@@ -59,22 +59,22 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List 20 small things you enjoy
+        summary: List 20 small things I enjoy
       ru:
         summary: Перечислить 20 мелочей, которые радуют
       es:
-        summary: Anotar 20 pequeñas cosas que disfrutas
+        summary: Anotar 20 pequeñas cosas que disfruto
   - id: enjoyment.weekly-treat.schedule-one
     target_level: min
     repeat_rule: weekly
     duration_minutes: 5
     i18n:
       en:
-        summary: Put one of them in your calendar
+        summary: Put one of them in my calendar
       ru:
         summary: Внести одну из них в календарь
       es:
-        summary: Apuntar una de ellas en tu agenda
+        summary: Apuntar una de ellas en mi agenda
   - id: enjoyment.weekly-treat.second-plan
     target_level: mid
     repeat_rule: weekly
@@ -135,7 +135,7 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Choose a hobby you've neglected or want to try
+        summary: Choose a hobby I've neglected or want to try
       ru:
         summary: Выбрать заброшенное или новое хобби
       es:
@@ -156,11 +156,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Keep your hobby things ready to use
+        summary: Keep my hobby things ready to use
       ru:
         summary: Держать всё для хобби наготове
       es:
-        summary: Tener tus cosas del pasatiempo listas para usar
+        summary: Tener mis cosas del pasatiempo listas para usar
   - id: enjoyment.hobby-time.two-sessions
     target_level: mid
     repeat_rule: weekly
@@ -178,11 +178,11 @@ goals:
     duration_minutes: 180
     i18n:
       en:
-        summary: Keep one evening only for your hobby
+        summary: Keep one evening only for my hobby
       ru:
         summary: Оставить один вечер только для хобби
       es:
-        summary: Reservar una tarde solo para tu pasatiempo
+        summary: Reservar una tarde solo para mi pasatiempo
 - id: enjoyment.good-food
   value_keys:
   - enjoyment
@@ -214,11 +214,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Cook a recipe you've never tried
+        summary: Cook a recipe I've never tried
       ru:
         summary: Приготовить блюдо по новому рецепту
       es:
-        summary: Cocinar una receta que nunca has probado
+        summary: Cocinar una receta que nunca he probado
   - id: enjoyment.good-food.eat-out
     target_level: min
     repeat_rule: monthly
@@ -247,11 +247,11 @@ goals:
     duration_minutes: 90
     i18n:
       en:
-        summary: Cook with someone you like
+        summary: Cook with someone I like
       ru:
         summary: Готовить вместе с приятным человеком
       es:
-        summary: Cocinar con alguien que te cae bien
+        summary: Cocinar con alguien que me cae bien
   - id: enjoyment.good-food.dinner-club
     target_level: max
     repeat_rule: monthly
@@ -340,7 +340,7 @@ goals:
       ru:
         summary: Вступить в местный клуб настольных игр
       es:
-        summary: Unirte a un club local de juegos
+        summary: Unirme a un club local de juegos
 - id: enjoyment.live-events
   value_keys:
   - enjoyment
@@ -381,11 +381,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Book a ticket for something you'll enjoy
+        summary: Book a ticket for something I'll enjoy
       ru:
         summary: Купить билет на что-то приятное
       es:
-        summary: Comprar una entrada para algo que disfrutarás
+        summary: Comprar una entrada para algo que disfrutaré
   - id: enjoyment.live-events.monthly-event
     target_level: mid
     repeat_rule: monthly
@@ -447,21 +447,21 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write down the guilty thoughts you have when resting
+        summary: Write down the guilty thoughts I have when resting
       ru:
         summary: Записать мысли о вине во время отдыха
       es:
-        summary: Escribir los pensamientos de culpa que tienes al descansar
+        summary: Escribir los pensamientos de culpa que tengo al descansar
   - id: enjoyment.guilt-free-rest.reframe
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Write why rest helps you do well
+        summary: Write why rest helps me do well
       ru:
         summary: Записать, почему отдых помогает жить лучше
       es:
-        summary: Escribir por qué descansar te ayuda a rendir bien
+        summary: Escribir por qué descansar me ayuda a rendir bien
   - id: enjoyment.guilt-free-rest.guilt-free-hour
     target_level: mid
     repeat_rule: weekly
@@ -472,7 +472,7 @@ goals:
       ru:
         summary: Взять целый час просто для удовольствия
       es:
-        summary: Tomarte una hora entera solo para disfrutar
+        summary: Tomarme una hora entera solo para disfrutar
   - id: enjoyment.guilt-free-rest.no-productivity
     target_level: mid
     i18n:
@@ -600,11 +600,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Make a list of films you really want to see
+        summary: Make a list of films I really want to see
       ru:
         summary: Составить список фильмов, которые очень хочется посмотреть
       es:
-        summary: Hacer una lista de películas que de verdad quieres ver
+        summary: Hacer una lista de películas que de verdad quiero ver
   - id: enjoyment.cinema-series.monthly-film
     target_level: min
     repeat_rule: monthly
@@ -615,7 +615,7 @@ goals:
       ru:
         summary: Посмотреть одну с полным вниманием
       es:
-        summary: Ver una con toda tu atención
+        summary: Ver una con toda mi atención
   - id: enjoyment.cinema-series.cinema
     target_level: mid
     repeat_rule: monthly
@@ -679,11 +679,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List outdoor activities you'd enjoy
+        summary: List outdoor activities I'd enjoy
       ru:
         summary: Перечислить занятия на природе, которые понравятся
       es:
-        summary: Anotar actividades al aire libre que disfrutarías
+        summary: Anotar actividades al aire libre que disfrutaría
   - id: enjoyment.outdoor-fun.monthly-outing
     target_level: min
     repeat_rule: monthly
@@ -757,11 +757,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Plan a day of things you love
+        summary: Plan a day of things I love
       ru:
         summary: Спланировать день любимых дел
       es:
-        summary: Planear un día de cosas que te encantan
+        summary: Planear un día de cosas que me encantan
   - id: enjoyment.pamper-day.book-it
     target_level: min
     duration_minutes: 5
@@ -778,11 +778,11 @@ goals:
     duration_minutes: 480
     i18n:
       en:
-        summary: Take your day each month
+        summary: Take my day each month
       ru:
         summary: Брать такой день каждый месяц
       es:
-        summary: Tomarte tu día cada mes
+        summary: Tomarme mi día cada mes
   - id: enjoyment.pamper-day.no-chores
     target_level: mid
     i18n:
@@ -798,8 +798,8 @@ goals:
     duration_minutes: 240
     i18n:
       en:
-        summary: Keep a half day each week for yourself
+        summary: Keep a half day each week for myself
       ru:
         summary: Оставлять полдня в неделю для себя
       es:
-        summary: Reservar media jornada a la semana para ti
+        summary: Reservar media jornada a la semana para mí

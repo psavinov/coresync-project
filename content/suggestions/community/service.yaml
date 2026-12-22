@@ -133,11 +133,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Greet each person by name when you can
+        summary: Greet each person by name when I can
       ru:
         summary: По возможности приветствовать по имени
       es:
-        summary: Saludar a cada persona por su nombre cuando puedas
+        summary: Saludar a cada persona por su nombre cuando pueda
   - id: service.customer-service.listen
     target_level: min
     i18n:
@@ -171,11 +171,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask how you could serve them better
+        summary: Ask how I could serve them better
       ru:
         summary: Спросить, как обслуживать лучше
       es:
-        summary: Preguntar cómo podrías atenderles mejor
+        summary: Preguntar cómo podría atenderles mejor
 - id: service.servant-leadership
   value_keys:
   - service
@@ -293,7 +293,7 @@ goals:
       ru:
         summary: Предложить купить продукты
       es:
-        summary: Ofrecerte a hacerle la compra
+        summary: Ofrecerme a hacerle la compra
   - id: service.help-elderly.weekly
     target_level: mid
     repeat_rule: weekly
@@ -325,7 +325,7 @@ goals:
       ru:
         summary: Вступить в программу помощи одиноким пожилым
       es:
-        summary: Unirte a un programa de acompañamiento a mayores
+        summary: Unirme a un programa de acompañamiento a mayores
 - id: service.serve-food
   value_keys:
   - service
@@ -355,11 +355,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Donate items your food bank needs
+        summary: Donate items my food bank needs
       ru:
         summary: Отдать продукты, нужные продовольственному банку
       es:
-        summary: Donar lo que necesite tu banco de alimentos
+        summary: Donar lo que necesite mi banco de alimentos
   - id: service.serve-food.list
     target_level: min
     duration_minutes: 10
@@ -504,11 +504,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Read about public service roles near you
+        summary: Read about public service roles near me
       ru:
         summary: Почитать о должностях госслужбы рядом
       es:
-        summary: Leer sobre puestos de servicio público cerca de ti
+        summary: Leer sobre puestos de servicio público cerca de mí
   - id: service.public-service.talk
     target_level: min
     duration_minutes: 30
@@ -537,7 +537,7 @@ goals:
       ru:
         summary: Узнать, как войти в попечительский совет школы
       es:
-        summary: Informarte sobre formar parte del consejo escolar
+        summary: Informarme sobre formar parte del consejo escolar
   - id: service.public-service.board
     target_level: max
     i18n:
@@ -607,11 +607,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Refresh your skills yearly
+        summary: Refresh my skills yearly
       ru:
         summary: Освежать навыки ежегодно
       es:
-        summary: Repasar tus conocimientos cada año
+        summary: Repasar mis conocimientos cada año
   - id: service.emergency-volunteer.team
     target_level: max
     i18n:
@@ -620,7 +620,7 @@ goals:
       ru:
         summary: Вступить в группу волонтёров первой помощи или спасения
       es:
-        summary: Unirte a un grupo de voluntarios de primeros auxilios o emergencias
+        summary: Unirme a un grupo de voluntarios de primeros auxilios o emergencias
 - id: service.serve-with-humility
   value_keys:
   - service
@@ -650,11 +650,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Reflect on why you help
+        summary: Reflect on why I help
       ru:
-        summary: Подумать, почему вы помогаете
+        summary: Подумать, почему я помогаю
       es:
-        summary: Reflexionar sobre por qué ayudas
+        summary: Reflexionar sobre por qué ayudo
   - id: service.serve-with-humility.no-post
     target_level: min
     i18n:
@@ -734,7 +734,7 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Find a course near you
+        summary: Find a course near me
       ru:
         summary: Найти курс рядом
       es:

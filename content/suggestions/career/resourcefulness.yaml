@@ -79,9 +79,9 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Bring two options when you ask for help
+        summary: Bring two options when I ask for help
       ru:
-        summary: Приходить с двумя вариантами, когда просите помощи
+        summary: Приходить с двумя вариантами, когда прошу помощи
       es:
         summary: Traer dos opciones al pedir ayuda
   - id: resourcefulness.solve-yourself.notes
@@ -99,11 +99,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Share your solutions with others
+        summary: Share my solutions with others
       ru:
         summary: Делиться решениями с другими
       es:
-        summary: Compartir tus soluciones con otros
+        summary: Compartir mis soluciones con otros
 - id: resourcefulness.frugal
   value_keys:
   - resourcefulness
@@ -133,11 +133,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Check what you already have before shopping
+        summary: Check what I already have before shopping
       ru:
         summary: Проверить, что уже есть, перед покупками
       es:
-        summary: Revisar lo que ya tienes antes de comprar
+        summary: Revisar lo que ya tengo antes de comprar
   - id: resourcefulness.frugal.leftovers
     target_level: min
     repeat_rule: weekly
@@ -280,11 +280,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write when you learned something quickly and why
+        summary: Write when I learned something quickly and why
       ru:
-        summary: Записать, когда быстро чему-то научились и почему
+        summary: Записать, когда удалось быстро чему-то научиться и почему
       es:
-        summary: Escribir cuándo aprendiste algo rápido y por qué
+        summary: Escribir cuándo aprendí algo rápido y por qué
   - id: resourcefulness.learn-quickly.read
     target_level: min
     duration_minutes: 60
@@ -301,11 +301,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Test yourself instead of rereading
+        summary: Test myself instead of rereading
       ru:
         summary: Проверять себя вместо перечитывания
       es:
-        summary: Ponerte a prueba en lugar de releer
+        summary: Ponerme a prueba en lugar de releer
   - id: resourcefulness.learn-quickly.spaced
     target_level: mid
     duration_minutes: 15
@@ -358,7 +358,7 @@ goals:
       ru:
         summary: Записать, в чём хороши друзья и знакомые
       es:
-        summary: Anotar en qué son buenos tus amigos y contactos
+        summary: Anotar en qué son buenos mis amigos y contactos
   - id: resourcefulness.network-resources.local
     target_level: min
     duration_minutes: 20
@@ -383,11 +383,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Offer your skills in return
+        summary: Offer my skills in return
       ru:
         summary: Предложить свои навыки взамен
       es:
-        summary: Ofrecer tus habilidades a cambio
+        summary: Ofrecer mis habilidades a cambio
   - id: resourcefulness.network-resources.swap
     target_level: max
     duration_minutes: 60
@@ -397,7 +397,7 @@ goals:
       ru:
         summary: Присоединиться к обмену навыками
       es:
-        summary: Unirte a un intercambio de habilidades
+        summary: Unirme a un intercambio de habilidades
 - id: resourcefulness.creative-constraints
   value_keys:
   - resourcefulness
@@ -438,21 +438,21 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Cook a meal using only what you have
+        summary: Cook a meal using only what I have
       ru:
         summary: Приготовить блюдо только из имеющегося
       es:
-        summary: Cocinar solo con lo que tienes
+        summary: Cocinar solo con lo que tengo
   - id: resourcefulness.creative-constraints.upcycle
     target_level: mid
     duration_minutes: 60
     i18n:
       en:
-        summary: Upcycle something you'd throw away
+        summary: Upcycle something I'd throw away
       ru:
-        summary: Дать вторую жизнь вещи, которую выбросили бы
+        summary: Дать вторую жизнь вещи, которую иначе пришлось бы выбросить
       es:
-        summary: Darle una nueva vida a algo que tirarías
+        summary: Darle una nueva vida a algo que tiraría
   - id: resourcefulness.creative-constraints.zero-budget
     target_level: max
     duration_minutes: 60
@@ -502,7 +502,7 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Learn five shortcuts for an app you use daily
+        summary: Learn five shortcuts for an app I use daily
       ru:
         summary: Выучить пять сочетаний клавиш для ежедневного приложения
       es:
@@ -531,11 +531,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Take a short course on a tool you use
+        summary: Take a short course on a tool I use
       ru:
         summary: Пройти короткий курс по используемому инструменту
       es:
-        summary: Hacer un curso corto sobre una herramienta que usas
+        summary: Hacer un curso corto sobre una herramienta que uso
   - id: resourcefulness.digital-skills.help
     target_level: max
     duration_minutes: 30
@@ -576,7 +576,7 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Find your water, gas and electricity shut-offs
+        summary: Find my water, gas and electricity shut-offs
       ru:
         summary: Найти краны воды и газа и электрощиток
       es:
@@ -682,7 +682,7 @@ goals:
       ru:
         summary: Спросить себя «что здесь ещё возможно?»
       es:
-        summary: Preguntarte «¿qué sigue siendo posible?»
+        summary: Preguntarme «¿qué sigue siendo posible?»
   - id: resourcefulness.adapt-plans.lesson
     target_level: max
     duration_minutes: 10
@@ -752,11 +752,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Donate items you no longer use
+        summary: Donate items I no longer use
       ru:
-        summary: Отдать вещи, которыми не пользуетесь
+        summary: Отдать вещи, которыми не пользуюсь
       es:
-        summary: Donar objetos que ya no usas
+        summary: Donar objetos que ya no uso
   - id: resourcefulness.community-resources.volunteer
     target_level: max
     repeat_rule: monthly

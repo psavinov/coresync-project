@@ -70,11 +70,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Carry a book or reader with you
+        summary: Carry a book or reader with me
       ru:
         summary: Носить с собой книгу или читалку
       es:
-        summary: Llevar contigo un libro o lector
+        summary: Llevar conmigo un libro o lector
   - id: knowledge.reading-habit.list
     target_level: mid
     duration_minutes: 20
@@ -101,11 +101,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Track the books you finish
+        summary: Track the books I finish
       ru:
         summary: Отмечать прочитанные книги
       es:
-        summary: Registrar los libros que terminas
+        summary: Registrar los libros que termino
 - id: knowledge.learn-subject
   value_keys:
   - knowledge
@@ -135,11 +135,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Choose a subject you're curious about
+        summary: Choose a subject I'm curious about
       ru:
         summary: Выбрать интересующий предмет
       es:
-        summary: Elegir una materia que te despierte curiosidad
+        summary: Elegir una materia que me despierte curiosidad
   - id: knowledge.learn-subject.intro
     target_level: min
     duration_minutes: 60
@@ -165,11 +165,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write summaries in your own words
+        summary: Write summaries in my own words
       ru:
         summary: Писать конспекты своими словами
       es:
-        summary: Escribir resúmenes con tus palabras
+        summary: Escribir resúmenes con mis palabras
   - id: knowledge.learn-subject.apply
     target_level: max
     duration_minutes: 60
@@ -213,18 +213,18 @@ goals:
       ru:
         summary: Выбрать одно приложение или блокнот для заметок
       es:
-        summary: Elegir una app o libreta para tus notas
+        summary: Elegir una app o libreta para mis notas
   - id: knowledge.knowledge-notes.capture
     target_level: min
     repeat_rule: daily
     duration_minutes: 5
     i18n:
       en:
-        summary: Write down ideas and facts you want to keep
+        summary: Write down ideas and facts I want to keep
       ru:
-        summary: Записывать идеи и факты, которые хотите сохранить
+        summary: Записывать идеи и факты, которые хочу сохранить
       es:
-        summary: Apuntar las ideas y datos que quieres guardar
+        summary: Apuntar las ideas y datos que quiero guardar
   - id: knowledge.knowledge-notes.review
     target_level: mid
     repeat_rule: weekly
@@ -295,11 +295,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Keep a list of things you wonder about
+        summary: Keep a list of things I wonder about
       ru:
-        summary: Вести список того, что вас интересует
+        summary: Вести список того, что меня интересует
       es:
-        summary: Llevar una lista de cosas que te preguntas
+        summary: Llevar una lista de cosas que me pregunto
   - id: knowledge.ask-questions.look-up
     target_level: mid
     repeat_rule: weekly
@@ -360,11 +360,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Explain something you learned to someone
+        summary: Explain something I learned to someone
       ru:
         summary: Объяснить кому-то выученное
       es:
-        summary: Explicar a alguien algo que aprendiste
+        summary: Explicar a alguien algo que aprendí
   - id: knowledge.knowledge-share.recommend
     target_level: min
     duration_minutes: 5
@@ -400,11 +400,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Give a short talk on your topic
+        summary: Give a short talk on my topic
       ru:
         summary: Выступить с коротким докладом по своей теме
       es:
-        summary: Dar una breve charla sobre tu tema
+        summary: Dar una breve charla sobre mi tema
 - id: knowledge.knowledge-history
   value_keys:
   - knowledge
@@ -612,7 +612,7 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Practise what you learn
+        summary: Practise what I learn
       ru:
         summary: Практиковать изученное
       es:

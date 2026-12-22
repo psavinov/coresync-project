@@ -59,21 +59,21 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write why your main goal matters
+        summary: Write why my main goal matters
       ru:
         summary: Записать, почему главная цель важна
       es:
-        summary: Escribir por qué importa tu meta principal
+        summary: Escribir por qué importa mi meta principal
   - id: motivation.find-why.who
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Name who benefits if you succeed
+        summary: Name who benefits if I succeed
       ru:
-        summary: Назвать, кому поможет ваш успех
+        summary: Назвать, кому поможет мой успех
       es:
-        summary: Nombrar quién se beneficia si lo logras
+        summary: Nombrar quién se beneficia si lo logro
   - id: motivation.find-why.five-whys
     target_level: mid
     duration_minutes: 15
@@ -99,11 +99,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Keep your why where you'll see it daily
+        summary: Keep my why where I'll see it daily
       ru:
         summary: Держать мотивацию на виду каждый день
       es:
-        summary: Tener tu porqué donde lo veas a diario
+        summary: Tener mi porqué donde lo vea a diario
 - id: motivation.small-wins
   value_keys:
   - motivation
@@ -134,11 +134,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Take one tiny step towards your goal
+        summary: Take one tiny step towards my goal
       ru:
         summary: Сделать один крошечный шаг к цели
       es:
-        summary: Dar un pasito hacia tu meta
+        summary: Dar un pasito hacia mi meta
   - id: motivation.small-wins.two-minute
     target_level: min
     duration_minutes: 2
@@ -159,7 +159,7 @@ goals:
       ru:
         summary: Отмечать прогресс на видном трекере
       es:
-        summary: Marcar tus avances en un registro visible
+        summary: Marcar mis avances en un registro visible
   - id: motivation.small-wins.review
     target_level: mid
     repeat_rule: weekly
@@ -210,21 +210,21 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Ask a friend to be your accountability partner
+        summary: Ask a friend to be my accountability partner
       ru:
         summary: Попросить друга стать партнёром по взаимному контролю
       es:
-        summary: Pedir a un amigo que sea tu compañero de responsabilidad
+        summary: Pedir a un amigo que sea mi compañero de responsabilidad
   - id: motivation.accountability.goals
     target_level: min
     duration_minutes: 20
     i18n:
       en:
-        summary: Share your goals with each other
+        summary: Share our goals with each other
       ru:
         summary: Поделиться целями друг с другом
       es:
-        summary: Compartir vuestras metas
+        summary: Compartir nuestras metas
   - id: motivation.accountability.weekly
     target_level: mid
     repeat_rule: weekly
@@ -245,7 +245,7 @@ goals:
       ru:
         summary: Вступить в группу с похожими целями
       es:
-        summary: Unirte a un grupo con metas similares
+        summary: Unirme a un grupo con metas similares
   - id: motivation.accountability.celebrate
     target_level: max
     duration_minutes: 30
@@ -289,16 +289,16 @@ goals:
       ru:
         summary: Отмечать, когда и почему падает мотивация
       es:
-        summary: Anotar cuándo baja tu motivación y por qué
+        summary: Anotar cuándo baja mi motivación y por qué
   - id: motivation.motivation-slumps.rest
     target_level: min
     i18n:
       en:
-        summary: Check if you need rest instead
+        summary: Check if I need rest instead
       ru:
-        summary: Проверить, не нужен ли вам отдых
+        summary: Проверить, не нужен ли мне отдых
       es:
-        summary: Comprobar si lo que necesitas es descansar
+        summary: Comprobar si lo que necesito es descansar
   - id: motivation.motivation-slumps.minimum
     target_level: mid
     duration_minutes: 5
@@ -313,11 +313,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Change the place or time of your practice
+        summary: Change the place or time of my practice
       ru:
         summary: Сменить место или время занятий
       es:
-        summary: Cambiar el lugar o la hora de tu práctica
+        summary: Cambiar el lugar o la hora de mi práctica
   - id: motivation.motivation-slumps.doctor
     target_level: max
     duration_minutes: 30
@@ -360,7 +360,7 @@ goals:
       ru:
         summary: Слушать любимый подкаст только во время тренировки
       es:
-        summary: Escuchar tu pódcast favorito solo mientras haces ejercicio
+        summary: Escuchar mi pódcast favorito solo mientras hago ejercicio
   - id: motivation.reward-system.list
     target_level: min
     duration_minutes: 10
@@ -375,21 +375,21 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Give yourself a reward at each milestone
+        summary: Give myself a reward at each milestone
       ru:
         summary: Награждать себя на каждой вехе
       es:
-        summary: Darte una recompensa en cada hito
+        summary: Darme una recompensa en cada hito
   - id: motivation.reward-system.enjoy
     target_level: mid
     duration_minutes: 5
     i18n:
       en:
-        summary: Notice what you enjoy about the task itself
+        summary: Notice what I enjoy about the task itself
       ru:
         summary: Замечать, что нравится в самой задаче
       es:
-        summary: Notar qué disfrutas de la propia tarea
+        summary: Notar qué disfruto de la propia tarea
   - id: motivation.reward-system.fade
     target_level: max
     i18n:
@@ -503,7 +503,7 @@ goals:
     repeat_rule: daily
     i18n:
       en:
-        summary: Avoid your phone for the first 20 minutes
+        summary: Avoid my phone for the first 20 minutes
       ru:
         summary: Не брать телефон первые 20 минут
       es:
@@ -550,7 +550,7 @@ goals:
       ru:
         summary: Ложиться вовремя, чтобы утро удавалось
       es:
-        summary: Acostarte a tu hora para que las mañanas vayan bien
+        summary: Acostarme a mi hora para que las mañanas vayan bien
 - id: motivation.motivation-environment
   value_keys:
   - motivation
@@ -580,11 +580,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Put tools for your goal where you'll see them
+        summary: Put tools for my goal where I'll see them
       ru:
         summary: Положить нужное для цели на видное место
       es:
-        summary: Poner lo necesario para tu meta a la vista
+        summary: Poner lo necesario para mi meta a la vista
   - id: motivation.motivation-environment.prepare
     target_level: min
     duration_minutes: 10
@@ -619,11 +619,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Create a space dedicated to your goal
+        summary: Create a space dedicated to my goal
       ru:
-        summary: Создать место, посвящённое вашей цели
+        summary: Создать место, посвящённое моей цели
       es:
-        summary: Crear un espacio dedicado a tu meta
+        summary: Crear un espacio dedicado a mi meta
 - id: motivation.motivation-progress
   value_keys:
   - motivation
@@ -653,11 +653,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Record where you're starting from
+        summary: Record where I'm starting from
       ru:
-        summary: Записать, откуда начинаете
+        summary: Записать, откуда начинаю
       es:
-        summary: Anotar desde dónde empiezas
+        summary: Anotar desde dónde empiezo
   - id: motivation.motivation-progress.photos
     target_level: min
     duration_minutes: 5
@@ -678,17 +678,17 @@ goals:
       ru:
         summary: Сравнивать прогресс ежемесячно
       es:
-        summary: Comparar tus avances cada mes
+        summary: Comparar mis avances cada mes
   - id: motivation.motivation-progress.share
     target_level: mid
     duration_minutes: 10
     i18n:
       en:
-        summary: Share your progress with a friend
+        summary: Share my progress with a friend
       ru:
         summary: Поделиться прогрессом с другом
       es:
-        summary: Compartir tus avances con un amigo
+        summary: Compartir mis avances con un amigo
   - id: motivation.motivation-progress.yearly
     target_level: max
     repeat_rule: yearly
@@ -729,48 +729,48 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write who benefits from your work
+        summary: Write who benefits from my work
       ru:
-        summary: Записать, кому помогает ваша работа
+        summary: Записать, кому помогает моя работа
       es:
-        summary: Escribir quién se beneficia de tu trabajo
+        summary: Escribir quién se beneficia de mi trabajo
   - id: motivation.purposeful-work.story
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Collect a story of your work helping someone
+        summary: Collect a story of my work helping someone
       ru:
-        summary: Собрать историю о том, как ваша работа помогла кому-то
+        summary: Собрать историю о том, как моя работа помогла кому-то
       es:
-        summary: Reunir una historia de tu trabajo ayudando a alguien
+        summary: Reunir una historia de mi trabajo ayudando a alguien
   - id: motivation.purposeful-work.meet
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Meet or hear from the people you serve
+        summary: Meet or hear from the people I serve
       ru:
-        summary: Встретиться с теми, кому служите, или услышать их
+        summary: Встретиться с теми, кому служу, или услышать их
       es:
-        summary: Conocer o escuchar a las personas a las que sirves
+        summary: Conocer o escuchar a las personas a las que sirvo
   - id: motivation.purposeful-work.craft
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Find one way to add more meaning to your tasks
+        summary: Find one way to add more meaning to my tasks
       ru:
         summary: Найти способ добавить больше смысла в задачи
       es:
-        summary: Encontrar una forma de dar más sentido a tus tareas
+        summary: Encontrar una forma de dar más sentido a mis tareas
   - id: motivation.purposeful-work.shape
     target_level: max
     duration_minutes: 30
     i18n:
       en:
-        summary: Discuss shaping your role with your manager
+        summary: Discuss shaping my role with my manager
       ru:
         summary: Обсудить с руководителем изменение роли
       es:
-        summary: Hablar con tu responsable sobre ajustar tu puesto
+        summary: Hablar con mi responsable sobre ajustar mi puesto

@@ -60,11 +60,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Notice when you blame others or circumstances
+        summary: Notice when I blame others or circumstances
       ru:
-        summary: Замечать, когда вините других или обстоятельства
+        summary: Замечать, когда виню других или обстоятельства
       es:
-        summary: Notar cuándo culpas a otros o a las circunstancias
+        summary: Notar cuándo culpo a otros o a las circunstancias
   - id: responsibility.own-actions.my-part
     target_level: min
     duration_minutes: 5
@@ -74,7 +74,7 @@ goals:
       ru:
         summary: Спросить себя «какова моя роль?»
       es:
-        summary: Preguntarte «¿cuál fue mi parte?»
+        summary: Preguntarme «¿cuál fue mi parte?»
   - id: responsibility.own-actions.own
     target_level: mid
     i18n:
@@ -89,22 +89,22 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Fix one thing you're responsible for
+        summary: Fix one thing I'm responsible for
       ru:
-        summary: Исправить одно, за что отвечаете
+        summary: Исправить одно, за что отвечаю
       es:
-        summary: Arreglar algo de lo que eres responsable
+        summary: Arreglar algo de lo que soy responsable
   - id: responsibility.own-actions.reflect
     target_level: max
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: Reflect weekly on what you owned
+        summary: Reflect weekly on what I owned
       ru:
-        summary: Еженедельно размышлять о том, за что взяли ответственность
+        summary: Еженедельно размышлять о том, за что удалось взять ответственность
       es:
-        summary: Reflexionar cada semana sobre lo que asumiste
+        summary: Reflexionar cada semana sobre lo que asumí
 - id: responsibility.home-responsibility
   value_keys:
   - responsibility
@@ -135,21 +135,21 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Agree your household tasks
+        summary: Agree my household tasks
       ru:
         summary: Договориться о своих домашних обязанностях
       es:
-        summary: Acordar tus tareas de casa
+        summary: Acordar mis tareas de casa
   - id: responsibility.home-responsibility.schedule
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Put them in your calendar
+        summary: Put them in my calendar
       ru:
         summary: Внести их в календарь
       es:
-        summary: Apuntarlas en tu agenda
+        summary: Apuntarlas en mi agenda
   - id: responsibility.home-responsibility.no-reminders
     target_level: mid
     i18n:
@@ -163,18 +163,18 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Do one unassigned task you notice
+        summary: Do one unassigned task I notice
       ru:
-        summary: Сделать одно неназначенное дело, которое заметили
+        summary: Сделать одно неназначенное дело, попавшееся на глаза
       es:
-        summary: Hacer una tarea no asignada que notes
+        summary: Hacer una tarea no asignada que note
   - id: responsibility.home-responsibility.check
     target_level: max
     repeat_rule: monthly
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask your household how it's going
+        summary: Ask my household how it's going
       ru:
         summary: Спросить домашних, как идут дела
       es:
@@ -213,7 +213,7 @@ goals:
       ru:
         summary: Месяц отслеживать расходы
       es:
-        summary: Registrar tus gastos durante un mes
+        summary: Registrar mis gastos durante un mes
   - id: responsibility.financial-responsibility.bills
     target_level: min
     duration_minutes: 20
@@ -250,11 +250,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Get free money advice if you're struggling
+        summary: Get free money advice if I'm struggling
       ru:
         summary: Получить бесплатную финансовую консультацию при трудностях
       es:
-        summary: Pedir asesoramiento económico gratuito si tienes dificultades
+        summary: Pedir asesoramiento económico gratuito si tengo dificultades
 - id: responsibility.work-responsibility
   value_keys:
   - responsibility
@@ -284,22 +284,22 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write down your responsibilities and confirm them
+        summary: Write down my responsibilities and confirm them
       ru:
         summary: Записать свои обязанности и согласовать их
       es:
-        summary: Escribir tus responsabilidades y confirmarlas
+        summary: Escribir mis responsabilidades y confirmarlas
   - id: responsibility.work-responsibility.track
     target_level: min
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: Track what you've committed to
+        summary: Track what I've committed to
       ru:
-        summary: Отслеживать, за что взялись
+        summary: Отслеживать взятые на себя обязательства
       es:
-        summary: Registrar lo que te has comprometido a hacer
+        summary: Registrar lo que me he comprometido a hacer
   - id: responsibility.work-responsibility.deliver
     target_level: mid
     i18n:
@@ -324,11 +324,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Raise risks as soon as you see them
+        summary: Raise risks as soon as I see them
       ru:
-        summary: Сообщать о рисках, как только видите их
+        summary: Сообщать о рисках, как только вижу их
       es:
-        summary: Avisar de los riesgos en cuanto los veas
+        summary: Avisar de los riesgos en cuanto los vea
 - id: responsibility.health-responsibility
   value_keys:
   - responsibility
@@ -398,11 +398,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Agree a health plan with your doctor
+        summary: Agree a health plan with my doctor
       ru:
         summary: Согласовать план здоровья с врачом
       es:
-        summary: Acordar un plan de salud con tu médico
+        summary: Acordar un plan de salud con mi médico
 - id: responsibility.pet-responsibility
   value_keys:
   - responsibility
@@ -432,11 +432,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Read a trusted guide to your pet's needs
+        summary: Read a trusted guide to my pet's needs
       ru:
         summary: Прочитать надёжное руководство о потребностях питомца
       es:
-        summary: Leer una guía fiable sobre las necesidades de tu mascota
+        summary: Leer una guía fiable sobre las necesidades de mi mascota
   - id: responsibility.pet-responsibility.costs
     target_level: min
     duration_minutes: 20
@@ -519,11 +519,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Pick up litter you pass
+        summary: Pick up litter I pass
       ru:
         summary: Поднимать встречный мусор
       es:
-        summary: Recoger la basura que encuentres
+        summary: Recoger la basura que encuentre
   - id: responsibility.responsibility-community.role
     target_level: mid
     i18n:
@@ -601,7 +601,7 @@ goals:
       ru:
         summary: Спрашивать, как выбор влияет на других
       es:
-        summary: Preguntarte cómo afecta una decisión a los demás
+        summary: Preguntarme cómo afecta una decisión a los demás
   - id: responsibility.responsible-choices.safety
     target_level: mid
     i18n:
@@ -617,11 +617,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Review a month of choices against your values
+        summary: Review a month of choices against my values
       ru:
         summary: Сверить выборы за месяц со своими ценностями
       es:
-        summary: Revisar las decisiones del mes frente a tus valores
+        summary: Revisar las decisiones del mes frente a mis valores
 - id: responsibility.responsibility-kids
   value_keys:
   - responsibility
@@ -733,11 +733,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Find your biggest impact area
+        summary: Find my biggest impact area
       ru:
         summary: Найти область наибольшего воздействия
       es:
-        summary: Encontrar tu área de mayor impacto
+        summary: Encontrar mi área de mayor impacto
   - id: responsibility.responsibility-environment.cut
     target_level: mid
     i18n:

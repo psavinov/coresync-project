@@ -69,21 +69,21 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List your five most meaningful moments
+        summary: List my five most meaningful moments
       ru:
         summary: Перечислить пять самых значимых моментов
       es:
-        summary: Anotar tus cinco momentos más significativos
+        summary: Anotar mis cinco momentos más significativos
   - id: meaning.why-statement.paragraph
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Write one paragraph on what gives you meaning
+        summary: Write one paragraph on what gives me meaning
       ru:
         summary: Написать абзац о том, что даёт смысл
       es:
-        summary: Escribir un párrafo sobre lo que te da sentido
+        summary: Escribir un párrafo sobre lo que me da sentido
   - id: meaning.why-statement.revisit
     target_level: mid
     repeat_rule: monthly
@@ -100,9 +100,9 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Share it with someone you trust
+        summary: Share it with someone I trust
       ru:
-        summary: Поделиться с человеком, которому доверяете
+        summary: Поделиться с человеком, которому доверяю
       es:
         summary: Compartirlo con alguien de confianza
 - id: meaning.legacy
@@ -135,21 +135,21 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Write a short description of the life you hope to have lived
+        summary: Write a short description of the life I hope to have lived
       ru:
-        summary: Кратко описать жизнь, которую хотите прожить
+        summary: Кратко описать жизнь, которую хочу прожить
       es:
-        summary: Escribir una breve descripción de la vida que esperas haber vivido
+        summary: Escribir una breve descripción de la vida que espero haber vivido
   - id: meaning.legacy.values-list
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Name three values you want to pass on
+        summary: Name three values I want to pass on
       ru:
-        summary: Назвать три ценности, которые хотите передать
+        summary: Назвать три ценности, которые хочу передать
       es:
-        summary: Nombrar tres valores que quieres transmitir
+        summary: Nombrar tres valores que quiero transmitir
   - id: meaning.legacy.monthly-step
     target_level: mid
     repeat_rule: monthly
@@ -166,11 +166,11 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Write a letter to someone younger in your family
+        summary: Write a letter to someone younger in my family
       ru:
         summary: Написать письмо младшему члену семьи
       es:
-        summary: Escribir una carta a alguien más joven de tu familia
+        summary: Escribir una carta a alguien más joven de mi familia
   - id: meaning.legacy.lasting-project
     target_level: max
     i18n:
@@ -214,7 +214,7 @@ goals:
       ru:
         summary: Составить вопросы для старших родственников
       es:
-        summary: Escribir preguntas para tus familiares mayores
+        summary: Escribir preguntas para mis familiares mayores
   - id: meaning.family-history.call-relative
     target_level: min
     duration_minutes: 45
@@ -330,11 +330,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Reread your notes at month's end
+        summary: Reread my notes at month's end
       ru:
         summary: Перечитывать записи в конце месяца
       es:
-        summary: Releer tus notas a fin de mes
+        summary: Releer mis notas a fin de mes
 - id: meaning.volunteer-cause
   value_keys:
   - meaning
@@ -364,11 +364,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Choose a cause close to your heart
+        summary: Choose a cause close to my heart
       ru:
         summary: Выбрать дело, близкое сердцу
       es:
-        summary: Elegir una causa cercana a tu corazón
+        summary: Elegir una causa cercana a mi corazón
   - id: meaning.volunteer-cause.find-org
     target_level: min
     duration_minutes: 30
@@ -439,31 +439,31 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Write about a hard time you came through
+        summary: Write about a hard time I came through
       ru:
-        summary: Написать о трудном периоде, который вы пережили
+        summary: Написать о трудном периоде, который удалось пережить
       es:
-        summary: Escribir sobre una época difícil que superaste
+        summary: Escribir sobre una época difícil que superé
   - id: meaning.hard-times-meaning.lessons
     target_level: mid
     duration_minutes: 20
     i18n:
       en:
-        summary: List what it taught you
+        summary: List what it taught me
       ru:
-        summary: Перечислить, чему он вас научил
+        summary: Перечислить, чему он меня научил
       es:
-        summary: Anotar lo que te enseñó
+        summary: Anotar lo que me enseñó
   - id: meaning.hard-times-meaning.strengths-found
     target_level: mid
     duration_minutes: 15
     i18n:
       en:
-        summary: Name a strength you found in yourself
+        summary: Name a strength I found in myself
       ru:
-        summary: Назвать силу, которую вы в себе открыли
+        summary: Назвать силу, которую удалось в себе открыть
       es:
-        summary: Nombrar una fortaleza que descubriste en ti
+        summary: Nombrar una fortaleza que descubrí en mí
   - id: meaning.hard-times-meaning.help-someone
     target_level: max
     duration_minutes: 45
@@ -559,7 +559,7 @@ goals:
       ru:
         summary: Присоединиться к дискуссионной группе или создать её
       es:
-        summary: Unirte a un grupo de debate o crear uno
+        summary: Unirme a un grupo de debate o crear uno
 - id: meaning.align-time
   value_keys:
   - meaning
@@ -590,21 +590,21 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Log how you spend your time each day
+        summary: Log how I spend my time each day
       ru:
         summary: Записывать, на что уходит время
       es:
-        summary: Anotar cada día en qué empleas el tiempo
+        summary: Anotar cada día en qué empleo el tiempo
   - id: meaning.align-time.compare
     target_level: min
     duration_minutes: 20
     i18n:
       en:
-        summary: Compare the log with what matters to you
+        summary: Compare the log with what matters to me
       ru:
-        summary: Сравнить записи с тем, что для вас важно
+        summary: Сравнить записи с тем, что для меня важно
       es:
-        summary: Comparar el registro con lo que te importa
+        summary: Comparar el registro con lo que me importa
   - id: meaning.align-time.cut-one
     target_level: mid
     i18n:
@@ -665,11 +665,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Find a mentoring programme near you
+        summary: Find a mentoring programme near me
       ru:
         summary: Найти программу наставничества рядом
       es:
-        summary: Buscar un programa de mentoría cerca de ti
+        summary: Buscar un programa de mentoría cerca de mí
   - id: meaning.mentor-young.apply
     target_level: min
     duration_minutes: 45
@@ -679,23 +679,23 @@ goals:
       ru:
         summary: Подать заявку и пройти проверки
       es:
-        summary: Inscribirte y completar los trámites
+        summary: Inscribirme y completar los trámites
   - id: meaning.mentor-young.monthly-meet
     target_level: mid
     repeat_rule: monthly
     duration_minutes: 60
     i18n:
       en:
-        summary: Meet your mentee each month
+        summary: Meet my mentee each month
       ru:
         summary: Встречаться с подопечным каждый месяц
       es:
-        summary: Reunirte con tu mentorado cada mes
+        summary: Reunirme con mi mentorado cada mes
   - id: meaning.mentor-young.listen-more
     target_level: mid
     i18n:
       en:
-        summary: Ask questions more than you give advice
+        summary: Ask questions more than I give advice
       ru:
         summary: Больше спрашивать, чем советовать
       es:
@@ -740,11 +740,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List people who shaped your life
+        summary: List people who shaped my life
       ru:
-        summary: Перечислить людей, повлиявших на вашу жизнь
+        summary: Перечислить людей, повлиявших на мою жизнь
       es:
-        summary: Anotar personas que marcaron tu vida
+        summary: Anotar personas que marcaron mi vida
   - id: meaning.write-letters.first-letter
     target_level: min
     duration_minutes: 45
@@ -771,11 +771,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Read it aloud to them if you can
+        summary: Read it aloud to them if I can
       ru:
         summary: Прочитать письмо вслух адресату, если возможно
       es:
-        summary: Leérsela en voz alta si puedes
+        summary: Leérsela en voz alta si puedo
   - id: meaning.write-letters.monthly
     target_level: max
     repeat_rule: monthly

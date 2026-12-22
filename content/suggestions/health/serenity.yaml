@@ -61,21 +61,21 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write what you can and can't control in two columns
+        summary: Write what I can and can't control in two columns
       ru:
-        summary: Записать в две колонки, что зависит от вас и что нет
+        summary: Записать в две колонки, что зависит от меня и что нет
       es:
-        summary: Escribir en dos columnas lo que depende de ti y lo que no
+        summary: Escribir en dos columnas lo que depende de mí y lo que no
   - id: serenity.accept-uncontrollable.act-on-one
     target_level: min
     duration_minutes: 20
     i18n:
       en:
-        summary: Act on one thing in your control
+        summary: Act on one thing in my control
       ru:
-        summary: Сделать что-то с одним пунктом, который зависит от вас
+        summary: Сделать что-то с одним пунктом, который зависит от меня
       es:
-        summary: Actuar sobre algo que depende de ti
+        summary: Actuar sobre algo que depende de mí
   - id: serenity.accept-uncontrollable.weekly-sort
     target_level: mid
     repeat_rule: weekly
@@ -92,22 +92,22 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Choose a short phrase to remind you to let go
+        summary: Choose a short phrase to remind me to let go
       ru:
         summary: Выбрать короткую фразу, которая напомнит отпустить
       es:
-        summary: Elegir una frase corta que te recuerde soltar
+        summary: Elegir una frase corta que me recuerde soltar
   - id: serenity.accept-uncontrollable.reflect-month
     target_level: max
     repeat_rule: monthly
     duration_minutes: 20
     i18n:
       en:
-        summary: Note what you let go of this month
+        summary: Note what I let go of this month
       ru:
         summary: Записать, что удалось отпустить за месяц
       es:
-        summary: Anotar lo que soltaste este mes
+        summary: Anotar lo que solté este mes
 - id: serenity.meditation-habit
   value_keys:
   - serenity
@@ -231,7 +231,7 @@ goals:
       ru:
         summary: Посидеть десять минут в тишине
       es:
-        summary: Sentarte diez minutos en silencio
+        summary: Sentarme diez minutos en silencio
   - id: serenity.quiet-time.daily-quiet
     target_level: mid
     repeat_rule: daily
@@ -242,7 +242,7 @@ goals:
       ru:
         summary: Каждый день уделять десять минут тишине
       es:
-        summary: Tomarte diez minutos de silencio cada día
+        summary: Tomarme diez minutos de silencio cada día
   - id: serenity.quiet-time.quiet-walk
     target_level: mid
     repeat_rule: weekly
@@ -327,18 +327,18 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Write three lines about your day
+        summary: Write three lines about my day
       ru:
         summary: Написать три строки о прошедшем дне
       es:
-        summary: Escribir tres líneas sobre tu día
+        summary: Escribir tres líneas sobre mi día
   - id: serenity.journaling-peace.reread
     target_level: max
     repeat_rule: monthly
     duration_minutes: 20
     i18n:
       en:
-        summary: Reread the month and note what you learned
+        summary: Reread the month and note what I learned
       ru:
         summary: Перечитать записи за месяц и отметить выводы
       es:
@@ -372,21 +372,21 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write down an old hurt that still weighs on you
+        summary: Write down an old hurt that still weighs on me
       ru:
         summary: Записать старую обиду, которая всё ещё тяготит
       es:
-        summary: Escribir una vieja herida que todavía te pesa
+        summary: Escribir una vieja herida que todavía me pesa
   - id: serenity.forgive-let-go.unsent-letter
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Write a letter you won't send
+        summary: Write a letter I won't send
       ru:
-        summary: Написать письмо, которое не отправите
+        summary: Написать письмо, которое не отправлю
       es:
-        summary: Escribir una carta que no enviarás
+        summary: Escribir una carta que no enviaré
   - id: serenity.forgive-let-go.other-view
     target_level: mid
     duration_minutes: 20
@@ -402,9 +402,9 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Talk it through with someone you trust
+        summary: Talk it through with someone I trust
       ru:
-        summary: Обсудить это с человеком, которому доверяете
+        summary: Обсудить это с человеком, которому доверяю
       es:
         summary: Hablarlo con alguien de confianza
   - id: serenity.forgive-let-go.counsellor
@@ -447,17 +447,17 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Write three things you're grateful for
+        summary: Write three things I'm grateful for
       ru:
-        summary: Записать три вещи, за которые благодарны
+        summary: Записать три вещи, за которые хочется сказать спасибо
       es:
-        summary: Escribir tres cosas por las que estás agradecido
+        summary: Escribir tres cosas que agradezco
   - id: serenity.gratitude-evening.by-bed
     target_level: min
     duration_minutes: 5
     i18n:
       en:
-        summary: Keep a notebook by your bed
+        summary: Keep a notebook by my bed
       ru:
         summary: Положить блокнот у кровати
       es:
@@ -468,11 +468,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Write your three things most evenings
+        summary: Write my three things most evenings
       ru:
         summary: Записывать три вещи почти каждый вечер
       es:
-        summary: Escribir tus tres cosas casi todas las noches
+        summary: Escribir mis tres cosas casi todas las noches
   - id: serenity.gratitude-evening.share-dinner
     target_level: mid
     repeat_rule: weekly
@@ -524,11 +524,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List your regular commitments
+        summary: List my regular commitments
       ru:
         summary: Перечислить регулярные обязательства
       es:
-        summary: Anotar tus compromisos habituales
+        summary: Anotar mis compromisos habituales
   - id: serenity.simplify-schedule.free-evening
     target_level: min
     repeat_rule: weekly
@@ -544,20 +544,20 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Step back from one commitment that drains you
+        summary: Step back from one commitment that drains me
       ru:
         summary: Отказаться от одного изматывающего дела
       es:
-        summary: Dejar un compromiso que te agota
+        summary: Dejar un compromiso que me agota
   - id: serenity.simplify-schedule.ask-before-yes
     target_level: mid
     i18n:
       en:
-        summary: Check your week before saying yes
+        summary: Check my week before saying yes
       ru:
         summary: Сверяться с неделей, прежде чем соглашаться
       es:
-        summary: Mirar tu semana antes de decir que sí
+        summary: Mirar mi semana antes de decir que sí
   - id: serenity.simplify-schedule.daily-gap
     target_level: max
     repeat_rule: daily
@@ -681,7 +681,7 @@ goals:
       ru:
         summary: Посидеть минуту в тишине после пробуждения
       es:
-        summary: Quedarte quieto un minuto al despertar
+        summary: Quedarme en calma un minuto al despertar
   - id: serenity.calm-mornings-prayer.intention
     target_level: mid
     repeat_rule: daily
@@ -710,22 +710,22 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Read a short passage that inspires you
+        summary: Read a short passage that inspires me
       ru:
         summary: Прочитать короткий вдохновляющий отрывок
       es:
-        summary: Leer un fragmento breve que te inspire
+        summary: Leer un fragmento breve que me inspire
   - id: serenity.calm-mornings-prayer.morning-prayer
     target_level: max
     repeat_rule: daily
     duration_minutes: 10
     i18n:
       en:
-        summary: Pray or meditate, as fits your beliefs
+        summary: Pray or meditate, as fits my beliefs
       ru:
-        summary: Помолиться или помедитировать — как вам ближе
+        summary: Помолиться или помедитировать — как мне ближе
       es:
-        summary: Rezar o meditar, según tus creencias
+        summary: Rezar o meditar, según mis creencias
 - id: serenity.digital-sabbath
   value_keys:
   - serenity
@@ -766,21 +766,21 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Tell people when you'll be offline
+        summary: Tell people when I'll be offline
       ru:
-        summary: Предупредить близких, когда вы будете офлайн
+        summary: Предупредить близких, когда я буду офлайн
       es:
-        summary: Avisar a la gente de cuándo estarás desconectado
+        summary: Avisar a la gente de cuándo no voy a estar en línea
   - id: serenity.digital-sabbath.plan-offline
     target_level: mid
     duration_minutes: 15
     i18n:
       en:
-        summary: Plan what you'll do offline
+        summary: Plan what I'll do offline
       ru:
         summary: Спланировать занятия без экранов
       es:
-        summary: Planear qué harás sin pantallas
+        summary: Planear qué haré sin pantallas
   - id: serenity.digital-sabbath.half-day
     target_level: mid
     repeat_rule: weekly

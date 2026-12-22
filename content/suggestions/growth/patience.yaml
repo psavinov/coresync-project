@@ -61,21 +61,21 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note where you feel impatience in your body
+        summary: Note where I feel impatience in my body
       ru:
         summary: Отметить, где в теле ощущается нетерпение
       es:
-        summary: Anotar dónde sientes la impaciencia en el cuerpo
+        summary: Anotar dónde siento la impaciencia en el cuerpo
   - id: patience.pause-react.triggers
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: List your common impatience triggers
+        summary: List my common impatience triggers
       ru:
         summary: Перечислить частые триггеры нетерпения
       es:
-        summary: Anotar lo que suele impacientarte
+        summary: Anotar lo que suele impacientarme
   - id: patience.pause-react.breathe
     target_level: mid
     duration_minutes: 1
@@ -92,20 +92,20 @@ goals:
       en:
         summary: Count to ten when frustrated
       ru:
-        summary: Считать до десяти, когда раздражены
+        summary: Считать до десяти, когда накатывает раздражение
       es:
-        summary: Contar hasta diez cuando te frustres
+        summary: Contar hasta diez cuando me frustre
   - id: patience.pause-react.reflect
     target_level: max
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: Note when you stayed patient
+        summary: Note when I stayed patient
       ru:
-        summary: Отмечать случаи, когда сохранили терпение
+        summary: Отмечать случаи, когда удалось сохранить терпение
       es:
-        summary: Anotar cuándo mantuviste la paciencia
+        summary: Anotar cuándo mantuví la paciencia
 - id: patience.waiting-well
   value_keys:
   - patience
@@ -134,7 +134,7 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Wait in a queue without your phone
+        summary: Wait in a queue without my phone
       ru:
         summary: Стоять в очереди без телефона
       es:
@@ -162,11 +162,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Notice three things around you while waiting
+        summary: Notice three things around me while waiting
       ru:
         summary: Замечать три вещи вокруг во время ожидания
       es:
-        summary: Notar tres cosas a tu alrededor mientras esperas
+        summary: Notar tres cosas a mi alrededor mientras espero
   - id: patience.waiting-well.slow
     target_level: max
     duration_minutes: 30
@@ -206,11 +206,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note what makes you lose patience with your kids
+        summary: Note what makes me lose patience with my kids
       ru:
-        summary: Отметить, из-за чего теряете терпение с детьми
+        summary: Отметить, из-за чего теряю терпение с детьми
       es:
-        summary: Anotar qué te hace perder la paciencia con tus hijos
+        summary: Anotar qué me hace perder la paciencia con mis hijos
   - id: patience.patient-parent.tired
     target_level: min
     i18n:
@@ -229,23 +229,23 @@ goals:
       ru:
         summary: 'Наметить шаг успокоения: выйти, подышать, вернуться'
       es:
-        summary: 'Planear un paso para calmarte: salir, respirar y volver'
+        summary: 'Planear un paso para calmarme: salir, respirar y volver'
   - id: patience.patient-parent.expectations
     target_level: mid
     duration_minutes: 15
     i18n:
       en:
-        summary: Check your expectations match their age
+        summary: Check my expectations match their age
       ru:
         summary: Проверить, соответствуют ли ожидания их возрасту
       es:
-        summary: Comprobar que tus expectativas encajan con su edad
+        summary: Comprobar que mis expectativas encajan con su edad
   - id: patience.patient-parent.repair
     target_level: max
     duration_minutes: 5
     i18n:
       en:
-        summary: Apologise and reconnect after losing your temper
+        summary: Apologise and reconnect after losing my temper
       ru:
         summary: Извиниться и помириться после срыва
       es:
@@ -377,7 +377,7 @@ goals:
       ru:
         summary: Спрашивать «помочь?» вместо того, чтобы перехватывать
       es:
-        summary: Preguntar «¿quieres ayuda?» en vez de hacerlo tú
+        summary: Preguntar «¿quieres ayuda?» en vez de hacerlo yo
   - id: patience.patience-others.teach
     target_level: mid
     duration_minutes: 30
@@ -393,11 +393,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Remember when you were a beginner
+        summary: Remember when I was a beginner
       ru:
-        summary: Вспоминать, как сами были новичком
+        summary: Вспоминать, каково быть новичком
       es:
-        summary: Recordar cuando tú eras principiante
+        summary: Recordar cuando yo era principiante
 - id: patience.patience-self
   value_keys:
   - patience
@@ -427,20 +427,20 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note when you're harsh with yourself
+        summary: Note when I'm harsh with myself
       ru:
-        summary: Отмечать, когда вы с собой жёстки
+        summary: Отмечать, когда обхожусь с собой жёстко
       es:
-        summary: Anotar cuándo eres duro contigo
+        summary: Anotar cuándo me trato con dureza
   - id: patience.patience-self.friend
     target_level: min
     i18n:
       en:
         summary: Ask 'what would I say to a friend?'
       ru:
-        summary: Спросить себя «что бы я сказал другу?»
+        summary: 'Спросить себя: «что услышал бы от меня друг?»'
       es:
-        summary: Preguntarte «¿qué le diría a un amigo?»
+        summary: Preguntarme «¿qué le diría a un amigo?»
   - id: patience.patience-self.gradual
     target_level: mid
     duration_minutes: 10
@@ -467,11 +467,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Write yourself a kind note after a setback
+        summary: Write myself a kind note after a setback
       ru:
         summary: Написать себе добрую записку после неудачи
       es:
-        summary: Escribirte una nota amable tras un revés
+        summary: Escribirme una nota amable tras un revés
 - id: patience.patience-traffic
   value_keys:
   - patience
@@ -539,11 +539,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Travel off-peak when you can
+        summary: Travel off-peak when I can
       ru:
         summary: По возможности ездить не в час пик
       es:
-        summary: Viajar fuera de hora punta cuando puedas
+        summary: Viajar fuera de hora punta cuando pueda
 - id: patience.patience-learning
   value_keys:
   - patience
@@ -583,11 +583,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Record where you start
+        summary: Record where I start
       ru:
         summary: Зафиксировать начальный уровень
       es:
-        summary: Anotar dónde empiezas
+        summary: Anotar dónde empiezo
   - id: patience.patience-learning.daily
     target_level: mid
     repeat_rule: daily
@@ -607,17 +607,17 @@ goals:
       ru:
         summary: Сосредоточиться на правильности, а не скорости
       es:
-        summary: Centrarte en hacerlo bien, no rápido
+        summary: Centrarme en hacerlo bien, no rápido
   - id: patience.patience-learning.compare
     target_level: max
     duration_minutes: 15
     i18n:
       en:
-        summary: Compare with your start after three months
+        summary: Compare with my start after three months
       ru:
         summary: Сравнить с началом через три месяца
       es:
-        summary: Compararte con el principio a los tres meses
+        summary: Compararme con el principio a los tres meses
 - id: patience.patience-relationships
   value_keys:
   - patience
@@ -690,7 +690,7 @@ goals:
       ru:
         summary: Подумать, как развивалась дружба
       es:
-        summary: Reflexionar sobre cómo han crecido tus amistades
+        summary: Reflexionar sobre cómo han crecido mis amistades
 - id: patience.patience-practice
   value_keys:
   - patience
@@ -763,8 +763,8 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Reflect on how patience changed your week
+        summary: Reflect on how patience changed my week
       ru:
         summary: Подумать, как терпение изменило неделю
       es:
-        summary: Reflexionar sobre cómo la paciencia cambió tu semana
+        summary: Reflexionar sobre cómo la paciencia cambió mi semana

@@ -70,7 +70,7 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Lower your voice when things heat up
+        summary: Lower my voice when things heat up
       ru:
         summary: Говорить тише, когда страсти накаляются
       es:
@@ -214,7 +214,7 @@ goals:
       ru:
         summary: Придерживаться одной темы в споре
       es:
-        summary: Centrarte en un solo tema en una discusión
+        summary: Centrarme en un solo tema en una discusión
   - id: harmony.resolve-conflicts.timing
     target_level: min
     i18n:
@@ -228,11 +228,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Say how you feel and what you need
+        summary: Say how I feel and what I need
       ru:
-        summary: Говорить, что чувствуете и что нужно
+        summary: Говорить, что чувствую и что нужно
       es:
-        summary: Decir cómo te sientes y qué necesitas
+        summary: Decir cómo me siento y qué necesito
   - id: harmony.resolve-conflicts.summarise
     target_level: mid
     duration_minutes: 5
@@ -248,11 +248,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List options together and pick one you both accept
+        summary: List options together and pick one we both accept
       ru:
         summary: Вместе составить варианты и выбрать подходящий обоим
       es:
-        summary: Hacer juntos una lista de opciones y elegir una que aceptéis los dos
+        summary: Hacer juntos una lista de opciones y elegir una que aceptemos los dos
 - id: harmony.work-life-harmony
   value_keys:
   - harmony
@@ -390,17 +390,17 @@ goals:
       ru:
         summary: 'Жить по световому дню: ложиться раньше зимой, гулять летом'
       es:
-        summary: 'Seguir la luz del día: acostarte antes en invierno, salir más en verano'
+        summary: 'Seguir la luz del día: acostarme antes en invierno, salir más en verano'
   - id: harmony.harmony-nature.garden
     target_level: max
     duration_minutes: 60
     i18n:
       en:
-        summary: Grow something you can eat
+        summary: Grow something I can eat
       ru:
         summary: Вырастить что-нибудь съедобное
       es:
-        summary: Cultivar algo que puedas comer
+        summary: Cultivar algo que pueda comer
 - id: harmony.harmony-team
   value_keys:
   - harmony
@@ -507,20 +507,20 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note where your actions didn't match your values
+        summary: Note where my actions didn't match my values
       ru:
         summary: Отметить, где поступки расходились с ценностями
       es:
-        summary: Anotar dónde tus actos no coincidieron con tus valores
+        summary: Anotar dónde mis actos no coincidieron con mis valores
   - id: harmony.inner-harmony.promise
     target_level: min
     i18n:
       en:
-        summary: Make only promises you can keep
+        summary: Make only promises I can keep
       ru:
         summary: Давать только выполнимые обещания
       es:
-        summary: Hacer solo promesas que puedas cumplir
+        summary: Hacer solo promesas que pueda cumplir
   - id: harmony.inner-harmony.fix
     target_level: mid
     duration_minutes: 20
@@ -541,7 +541,7 @@ goals:
       ru:
         summary: Уделять десять тихих минут размышлению
       es:
-        summary: Tomarte diez minutos tranquilos para reflexionar
+        summary: Tomarme diez minutos tranquilos para reflexionar
   - id: harmony.inner-harmony.review
     target_level: max
     repeat_rule: monthly
@@ -662,7 +662,7 @@ goals:
       ru:
         summary: Присоединиться к общему пению
       es:
-        summary: Unirte a un canto comunitario
+        summary: Unirme a un canto comunitario
   - id: harmony.music-harmony.learn-part
     target_level: min
     duration_minutes: 60
@@ -683,18 +683,18 @@ goals:
       ru:
         summary: Вступить в хор или группу
       es:
-        summary: Unirte a un coro o grupo de música
+        summary: Unirme a un coro o grupo de música
   - id: harmony.music-harmony.practice
     target_level: mid
     repeat_rule: weekly
     duration_minutes: 30
     i18n:
       en:
-        summary: Practise your part at home
+        summary: Practise my part at home
       ru:
         summary: Разучивать партию дома
       es:
-        summary: Practicar tu parte en casa
+        summary: Practicar mi parte en casa
   - id: harmony.music-harmony.perform
     target_level: max
     duration_minutes: 120
@@ -737,7 +737,7 @@ goals:
       ru:
         summary: Вежливо выходить из сплетен
       es:
-        summary: Apartarte con educación de los chismes
+        summary: Apartarme con educación de los chismes
   - id: harmony.peacemaker.both-sides
     target_level: min
     i18n:
@@ -770,8 +770,8 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Apologise first when you're part of a conflict
+        summary: Apologise first when I'm part of a conflict
       ru:
-        summary: Первым извиняться, если вы участник конфликта
+        summary: Первым извиняться, если я участник конфликта
       es:
-        summary: Pedir perdón primero cuando formas parte del conflicto
+        summary: Pedir perdón primero cuando formo parte del conflicto

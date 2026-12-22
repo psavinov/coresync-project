@@ -61,11 +61,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Block downtime in your calendar
+        summary: Block downtime in my calendar
       ru:
         summary: Отметить время отдыха в календаре
       es:
-        summary: Reservar tiempo libre en tu agenda
+        summary: Reservar tiempo libre en mi agenda
   - id: relaxation.weekly-unwind.protect-it
     target_level: min
     i18n:
@@ -74,18 +74,18 @@ goals:
       ru:
         summary: Сохранять это время даже в загруженные недели
       es:
-        summary: Mantener ese rato aunque estés ocupado
+        summary: Mantener ese rato aunque tenga mucho que hacer
   - id: relaxation.weekly-unwind.free-evening
     target_level: mid
     repeat_rule: weekly
     duration_minutes: 180
     i18n:
       en:
-        summary: Spend one evening doing only what you enjoy
+        summary: Spend one evening doing only what I enjoy
       ru:
         summary: Провести вечер только за любимыми делами
       es:
-        summary: Pasar una tarde solo haciendo lo que te gusta
+        summary: Pasar una tarde solo haciendo lo que me gusta
   - id: relaxation.weekly-unwind.chores-earlier
     target_level: mid
     repeat_rule: weekly
@@ -107,7 +107,7 @@ goals:
       ru:
         summary: Взять полдня без дел и работы
       es:
-        summary: Tomarte media jornada sin tareas ni trabajo
+        summary: Tomarme media jornada sin tareas ni trabajo
 - id: relaxation.muscle-relaxation
   value_keys:
   - relaxation
@@ -148,11 +148,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note how you feel before and after
+        summary: Note how I feel before and after
       ru:
         summary: Записать самочувствие до и после
       es:
-        summary: Anotar cómo te sientes antes y después
+        summary: Anotar cómo me siento antes y después
   - id: relaxation.muscle-relaxation.three-sessions
     target_level: mid
     repeat_rule: weekly
@@ -179,7 +179,7 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Relax your shoulders and hands during a tense moment
+        summary: Relax my shoulders and hands during a tense moment
       ru:
         summary: Расслабить плечи и руки в напряжённый момент
       es:
@@ -234,7 +234,7 @@ goals:
     repeat_rule: daily
     i18n:
       en:
-        summary: Charge your phone outside the bedroom
+        summary: Charge my phone outside the bedroom
       ru:
         summary: Заряжать телефон вне спальни
       es:
@@ -255,11 +255,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Agree on screen-free evenings with your household
+        summary: Agree on screen-free evenings with my household
       ru:
         summary: Договориться с домашними о вечерах без экранов
       es:
-        summary: Acordar con tu casa tardes sin pantallas
+        summary: Acordar con mi casa tardes sin pantallas
 - id: relaxation.restful-hobby
   value_keys:
   - relaxation
@@ -335,7 +335,7 @@ goals:
       ru:
         summary: Записаться в кружок или группу
       es:
-        summary: Unirte a una clase o grupo
+        summary: Unirme a una clase o grupo
 - id: relaxation.proper-holiday
   value_keys:
   - relaxation
@@ -376,11 +376,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Plan where you'll go or what you'll do
+        summary: Plan where I'll go or what I'll do
       ru:
         summary: Спланировать, куда поехать или чем заняться
       es:
-        summary: Planear adónde irás o qué harás
+        summary: Planear adónde iré o qué haré
   - id: relaxation.proper-holiday.handover
     target_level: mid
     duration_minutes: 60
@@ -396,7 +396,7 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Remove work apps from your phone for the trip
+        summary: Remove work apps from my phone for the trip
       ru:
         summary: Убрать рабочие приложения с телефона на время отпуска
       es:
@@ -455,7 +455,7 @@ goals:
       ru:
         summary: Принять долгую тёплую ванну
       es:
-        summary: Darte un baño caliente largo
+        summary: Darme un baño caliente largo
   - id: relaxation.relaxing-bath.sauna-visit
     target_level: mid
     repeat_rule: bi-weekly
@@ -482,11 +482,11 @@ goals:
     duration_minutes: 40
     i18n:
       en:
-        summary: Make a weekly bath part of your routine
+        summary: Make a weekly bath part of my routine
       ru:
         summary: Сделать еженедельную ванну частью распорядка
       es:
-        summary: Hacer del baño semanal parte de tu rutina
+        summary: Hacer del baño semanal parte de mi rutina
 - id: relaxation.music-relax
   value_keys:
   - relaxation
@@ -516,11 +516,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Make a playlist of songs that relax you
+        summary: Make a playlist of songs that relax me
       ru:
         summary: Собрать плейлист расслабляющих песен
       es:
-        summary: Crear una lista de canciones que te relajan
+        summary: Crear una lista de canciones que me relajan
   - id: relaxation.music-relax.listen-lying
     target_level: min
     repeat_rule: weekly
@@ -531,18 +531,18 @@ goals:
       ru:
         summary: Лечь и слушать, ничего больше не делая
       es:
-        summary: Tumbarte y escuchar sin hacer nada más
+        summary: Tumbarme y escuchar sin hacer nada más
   - id: relaxation.music-relax.evening-listen
     target_level: mid
     repeat_rule: daily
     duration_minutes: 20
     i18n:
       en:
-        summary: Listen to your playlist in the evening
+        summary: Listen to my playlist in the evening
       ru:
         summary: Слушать плейлист вечером
       es:
-        summary: Escuchar tu lista por la tarde
+        summary: Escuchar mi lista por la tarde
   - id: relaxation.music-relax.play-instrument
     target_level: mid
     repeat_rule: weekly
@@ -596,11 +596,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Eat lunch away from your desk
+        summary: Eat lunch away from my desk
       ru:
         summary: Обедать не за рабочим столом
       es:
-        summary: Comer lejos de tu mesa
+        summary: Comer lejos de mi mesa
   - id: relaxation.lunch-break.no-work-chat
     target_level: min
     i18n:
@@ -616,11 +616,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Block lunch in your work calendar
+        summary: Block lunch in my work calendar
       ru:
         summary: Отметить обед в рабочем календаре
       es:
-        summary: Reservar la comida en tu agenda de trabajo
+        summary: Reservar la comida en mi agenda de trabajo
   - id: relaxation.lunch-break.daily-break
     target_level: mid
     repeat_rule: daily
@@ -672,11 +672,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Choose a book you're curious about
+        summary: Choose a book I'm curious about
       ru:
         summary: Выбрать книгу, которая интересна
       es:
-        summary: Elegir un libro que te despierte curiosidad
+        summary: Elegir un libro que me despierte curiosidad
   - id: relaxation.reading-relax.ten-minutes
     target_level: min
     repeat_rule: weekly
@@ -720,7 +720,7 @@ goals:
       ru:
         summary: Вступить в книжный клуб
       es:
-        summary: Unirte a un club de lectura
+        summary: Unirme a un club de lectura
 - id: relaxation.nap-rest
   value_keys:
   - relaxation
@@ -751,11 +751,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write down how tiredness shows up for you
+        summary: Write down how tiredness shows up for me
       ru:
-        summary: Записать, как у вас проявляется усталость
+        summary: Записать, как у меня проявляется усталость
       es:
-        summary: Escribir cómo se manifiesta tu cansancio
+        summary: Escribir cómo se manifiesta mi cansancio
   - id: relaxation.nap-rest.power-nap
     target_level: mid
     duration_minutes: 20
@@ -772,7 +772,7 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Close your eyes for five minutes in the afternoon
+        summary: Close my eyes for five minutes in the afternoon
       ru:
         summary: Закрыть глаза на пять минут днём
       es:
@@ -792,8 +792,8 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: See a doctor if you're tired all the time
+        summary: See a doctor if I'm tired all the time
       ru:
         summary: Обратиться к врачу, если усталость постоянная
       es:
-        summary: Ir al médico si estás cansado todo el tiempo
+        summary: Ir al médico si el cansancio no se me pasa

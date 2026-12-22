@@ -90,11 +90,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Donate or sell what you don't need
+        summary: Donate or sell what I don't need
       ru:
         summary: Отдать или продать ненужное
       es:
-        summary: Donar o vender lo que no necesitas
+        summary: Donar o vender lo que no necesito
   - id: organization.declutter-home.home
     target_level: max
     i18n:
@@ -153,11 +153,11 @@ goals:
     duration_minutes: 1
     i18n:
       en:
-        summary: Add events as soon as you hear of them
+        summary: Add events as soon as I hear of them
       ru:
-        summary: Вносить события сразу, как узнаёте
+        summary: Вносить события сразу, как узнаю
       es:
-        summary: Apuntar los eventos en cuanto te enteres
+        summary: Apuntar los eventos en cuanto me entere
   - id: organization.calendar-system.reminders
     target_level: mid
     duration_minutes: 10
@@ -293,11 +293,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Shred what you no longer need
+        summary: Shred what I no longer need
       ru:
         summary: Уничтожить ненужное
       es:
-        summary: Destruir lo que ya no necesites
+        summary: Destruir lo que ya no necesite
   - id: organization.paperwork-org.file
     target_level: mid
     duration_minutes: 60
@@ -358,7 +358,7 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Clear your computer desktop
+        summary: Clear my computer desktop
       ru:
         summary: Очистить рабочий стол компьютера
       es:
@@ -398,11 +398,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Unsubscribe and archive to get your inbox under control
+        summary: Unsubscribe and archive to get my inbox under control
       ru:
         summary: Отписаться и заархивировать, чтобы взять почту под контроль
       es:
-        summary: Darte de baja y archivar para controlar tu bandeja
+        summary: Darme de baja y archivar para controlar mi bandeja
 - id: organization.meal-planning
   value_keys:
   - organization
@@ -512,11 +512,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Block one hour for your top task
+        summary: Block one hour for my top task
       ru:
         summary: Выделить час на главную задачу
       es:
-        summary: Reservar una hora para tu tarea principal
+        summary: Reservar una hora para mi tarea principal
   - id: organization.time-blocking.buffer
     target_level: min
     i18n:
@@ -663,11 +663,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Clear your desk at the end of the day
+        summary: Clear my desk at the end of the day
       ru:
         summary: Убирать стол в конце дня
       es:
-        summary: Despejar tu mesa al final del día
+        summary: Despejar mi mesa al final del día
   - id: organization.org-work.notes
     target_level: min
     duration_minutes: 20
@@ -704,11 +704,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Plan your work week every Friday
+        summary: Plan my work week every Friday
       ru:
         summary: Планировать рабочую неделю каждую пятницу
       es:
-        summary: Planificar tu semana laboral cada viernes
+        summary: Planificar mi semana laboral cada viernes
 - id: organization.org-finances
   value_keys:
   - organization
@@ -738,11 +738,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: List all your accounts and logins securely
+        summary: List all my accounts and logins securely
       ru:
         summary: Надёжно записать все счета и логины
       es:
-        summary: Anotar de forma segura todas tus cuentas y accesos
+        summary: Anotar de forma segura todas mis cuentas y accesos
   - id: organization.org-finances.subscriptions
     target_level: min
     duration_minutes: 20
@@ -752,7 +752,7 @@ goals:
       ru:
         summary: Перечислить и отменить неиспользуемые подписки
       es:
-        summary: Anotar y cancelar las suscripciones que no usas
+        summary: Anotar y cancelar las suscripciones que no uso
   - id: organization.org-finances.budget
     target_level: mid
     repeat_rule: monthly
@@ -780,8 +780,8 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Review your finances each month
+        summary: Review my finances each month
       ru:
         summary: Пересматривать финансы каждый месяц
       es:
-        summary: Revisar tus finanzas cada mes
+        summary: Revisar mis finanzas cada mes

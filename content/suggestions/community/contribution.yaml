@@ -60,11 +60,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List three causes that matter to you
+        summary: List three causes that matter to me
       ru:
-        summary: Перечислить три важных для вас дела
+        summary: Перечислить три важных для меня дела
       es:
-        summary: Anotar tres causas que te importan
+        summary: Anotar tres causas que me importan
   - id: contribution.volunteer-regularly.search
     target_level: min
     duration_minutes: 30
@@ -167,7 +167,7 @@ goals:
       ru:
         summary: Зарегистрироваться на платформе профессионального волонтёрства
       es:
-        summary: Apuntarte a una plataforma de voluntariado profesional
+        summary: Apuntarme a una plataforma de voluntariado profesional
   - id: contribution.share-skills.board
     target_level: max
     i18n:
@@ -205,11 +205,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Introduce yourself to neighbours
+        summary: Introduce myself to neighbours
       ru:
         summary: Познакомиться с соседями
       es:
-        summary: Presentarte a tus vecinos
+        summary: Presentarme a mis vecinos
   - id: contribution.give-time-neighbours.offer
     target_level: min
     duration_minutes: 5
@@ -240,7 +240,7 @@ goals:
       ru:
         summary: Вступить в чат района или создать его
       es:
-        summary: Unirte a un grupo vecinal o crearlo
+        summary: Unirme a un grupo vecinal o crearlo
   - id: contribution.give-time-neighbours.event
     target_level: max
     duration_minutes: 120
@@ -280,11 +280,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Decide how much you can comfortably give
+        summary: Decide how much I can comfortably give
       ru:
-        summary: Решить, сколько можете комфортно жертвовать
+        summary: Решить, сколько могу комфортно жертвовать
       es:
-        summary: Decidir cuánto puedes donar con comodidad
+        summary: Decidir cuánto puedo donar con comodidad
   - id: contribution.donate-wisely.research
     target_level: min
     duration_minutes: 45
@@ -321,11 +321,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Review your giving each year
+        summary: Review my giving each year
       ru:
         summary: Пересматривать пожертвования ежегодно
       es:
-        summary: Revisar tus donaciones cada año
+        summary: Revisar mis donaciones cada año
 - id: contribution.contribute-team
   value_keys:
   - contribution
@@ -356,11 +356,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Help a colleague with something outside your role
+        summary: Help a colleague with something outside my role
       ru:
-        summary: Помочь коллеге с делом вне вашей роли
+        summary: Помочь коллеге с делом вне моей роли
       es:
-        summary: Ayudar a un compañero con algo fuera de tu función
+        summary: Ayudar a un compañero con algo fuera de mi función
   - id: contribution.contribute-team.docs
     target_level: mid
     duration_minutes: 60
@@ -429,11 +429,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Find an open project you use or like
+        summary: Find an open project I use or like
       ru:
-        summary: Найти открытый проект, которым пользуетесь или который нравится
+        summary: Найти открытый проект, которым пользуюсь или который нравится
       es:
-        summary: Buscar un proyecto abierto que uses o te guste
+        summary: Buscar un proyecto abierto que use o me guste
   - id: contribution.open-source.read
     target_level: min
     duration_minutes: 30
@@ -505,7 +505,7 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask your household what would help most
+        summary: Ask my household what would help most
       ru:
         summary: Спросить домашних, что помогло бы больше всего
       es:
@@ -520,7 +520,7 @@ goals:
       ru:
         summary: Делать одно маленькое дело без просьбы
       es:
-        summary: Hacer una pequeña tarea sin que te lo pidan
+        summary: Hacer una pequeña tarea sin que me lo pidan
   - id: contribution.family-contribution.own
     target_level: mid
     i18n:
@@ -529,7 +529,7 @@ goals:
       ru:
         summary: Полностью взять на себя одно домашнее дело
       es:
-        summary: Encargarte por completo de una tarea de casa
+        summary: Encargarme por completo de una tarea de casa
   - id: contribution.family-contribution.teach
     target_level: mid
     duration_minutes: 30
@@ -580,21 +580,21 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Check eligibility with your national blood service
+        summary: Check eligibility with my national blood service
       ru:
         summary: Проверить требования в национальной службе крови
       es:
-        summary: Comprobar los requisitos con tu servicio nacional de sangre
+        summary: Comprobar los requisitos con mi servicio nacional de sangre
   - id: contribution.blood-donation.register
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Register your organ donation decision
+        summary: Register my organ donation decision
       ru:
         summary: Оформить своё решение о донорстве органов
       es:
-        summary: Registrar tu decisión sobre la donación de órganos
+        summary: Registrar mi decisión sobre la donación de órganos
   - id: contribution.blood-donation.book
     target_level: mid
     duration_minutes: 10
@@ -674,16 +674,16 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Meet your mentee monthly
+        summary: Meet my mentee monthly
       ru:
         summary: Встречаться с подопечным ежемесячно
       es:
-        summary: Reunirte con tu mentorizado cada mes
+        summary: Reunirme con mi mentorizado cada mes
   - id: contribution.mentor-youth.listen
     target_level: mid
     i18n:
       en:
-        summary: Listen more than you advise
+        summary: Listen more than I advise
       ru:
         summary: Больше слушать, чем советовать
       es:
@@ -696,7 +696,7 @@ goals:
       ru:
         summary: Взять обязательство на целый год
       es:
-        summary: Comprometerte durante un año entero
+        summary: Comprometerme durante un año entero
 - id: contribution.small-acts
   value_keys:
   - contribution
@@ -737,11 +737,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Pick up litter on your walk
+        summary: Pick up litter on my walk
       ru:
         summary: Поднять мусор на прогулке
       es:
-        summary: Recoger basura durante tu paseo
+        summary: Recoger basura durante mi paseo
   - id: contribution.small-acts.notice
     target_level: mid
     i18n:
@@ -757,17 +757,17 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note acts of service you did
+        summary: Note acts of service I did
       ru:
         summary: Записывать сделанные добрые дела
       es:
-        summary: Anotar los actos de servicio que hiciste
+        summary: Anotar los actos de servicio que hice
   - id: contribution.small-acts.invite
     target_level: max
     i18n:
       en:
-        summary: Invite a friend to help with you
+        summary: Invite a friend to help alongside me
       ru:
         summary: Пригласить друга помогать вместе
       es:
-        summary: Invitar a un amigo a ayudar contigo
+        summary: Invitar a un amigo a ayudar conmigo

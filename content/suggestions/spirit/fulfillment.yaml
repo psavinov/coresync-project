@@ -65,7 +65,7 @@ goals:
       ru:
         summary: Отмечать, какие задачи давали силы, а какие забирали
       es:
-        summary: Anotar qué tareas te dieron o quitaron energía
+        summary: Anotar qué tareas me dieron o quitaron energía
   - id: fulfillment.meaningful-work.spot-patterns
     target_level: min
     duration_minutes: 20
@@ -81,32 +81,32 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Ask your manager for more of the work you enjoy
+        summary: Ask my manager for more of the work I enjoy
       ru:
         summary: Попросить руководителя о большем количестве любимых задач
       es:
-        summary: Pedir a tu responsable más tareas que disfrutas
+        summary: Pedir a mi responsable más tareas que disfruto
   - id: fulfillment.meaningful-work.craft-job
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Reshape one task to fit your strengths
+        summary: Reshape one task to fit my strengths
       ru:
         summary: Переделать одну задачу под свои сильные стороны
       es:
-        summary: Adaptar una tarea a tus puntos fuertes
+        summary: Adaptar una tarea a mis puntos fuertes
   - id: fulfillment.meaningful-work.impact-note
     target_level: max
     repeat_rule: monthly
     duration_minutes: 10
     i18n:
       en:
-        summary: Write down who your work helped this month
+        summary: Write down who my work helped this month
       ru:
-        summary: Записать, кому помогла ваша работа за месяц
+        summary: Записать, кому помогла моя работа за месяц
       es:
-        summary: Anotar a quién ayudó tu trabajo este mes
+        summary: Anotar a quién ayudó mi trabajo este mes
 - id: fulfillment.life-wheel
   value_keys:
   - fulfillment
@@ -167,11 +167,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Share your scores with someone close
+        summary: Share my scores with someone close
       ru:
         summary: Поделиться оценками с близким
       es:
-        summary: Compartir tus puntuaciones con alguien cercano
+        summary: Compartir mis puntuaciones con alguien cercano
   - id: fulfillment.life-wheel.quarter-review
     target_level: max
     repeat_rule: monthly
@@ -212,11 +212,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Write down 20 things you want to do in life
+        summary: Write down 20 things I want to do in life
       ru:
-        summary: Записать 20 вещей, которые хотите сделать в жизни
+        summary: Записать 20 вещей, которые хочу сделать в жизни
       es:
-        summary: Escribir 20 cosas que quieres hacer en la vida
+        summary: Escribir 20 cosas que quiero hacer en la vida
   - id: fulfillment.bucket-list.pick-one
     target_level: min
     duration_minutes: 10
@@ -256,7 +256,7 @@ goals:
       ru:
         summary: Сделать и записать свои ощущения
       es:
-        summary: Hacerla y escribir cómo te sentiste
+        summary: Hacerla y escribir cómo me sentí
 - id: fulfillment.use-strengths
   value_keys:
   - fulfillment
@@ -297,11 +297,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Ask three people what you do best
+        summary: Ask three people what I do best
       ru:
-        summary: Спросить трёх людей, что у вас получается лучше всего
+        summary: Спросить трёх людей, что у меня получается лучше всего
       es:
-        summary: Preguntar a tres personas qué haces mejor
+        summary: Preguntar a tres personas qué hago mejor
   - id: fulfillment.use-strengths.daily-use
     target_level: mid
     repeat_rule: daily
@@ -318,22 +318,22 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note when you felt at your best
+        summary: Note when I felt at my best
       ru:
-        summary: Записать, когда вы были в лучшей форме
+        summary: Записать, когда удавалось быть в лучшей форме
       es:
-        summary: Anotar cuándo te sentiste en tu mejor momento
+        summary: Anotar cuándo me sentí en mi mejor momento
   - id: fulfillment.use-strengths.plan-week
     target_level: max
     repeat_rule: weekly
     duration_minutes: 15
     i18n:
       en:
-        summary: Plan tasks that use your strengths
+        summary: Plan tasks that use my strengths
       ru:
         summary: Планировать задачи под свои сильные стороны
       es:
-        summary: Planear tareas que usen tus puntos fuertes
+        summary: Planear tareas que usen mis puntos fuertes
 - id: fulfillment.flow-activities
   value_keys:
   - fulfillment
@@ -363,11 +363,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List activities where you lose track of time
+        summary: List activities where I lose track of time
       ru:
-        summary: Перечислить занятия, за которыми теряешь счёт времени
+        summary: Перечислить занятия, за которыми теряю счёт времени
       es:
-        summary: Anotar actividades en las que pierdes la noción del tiempo
+        summary: Anotar actividades en las que pierdo la noción del tiempo
   - id: fulfillment.flow-activities.weekly-hour
     target_level: min
     repeat_rule: weekly
@@ -383,7 +383,7 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Silence your phone during these sessions
+        summary: Silence my phone during these sessions
       ru:
         summary: Выключать звук телефона во время занятий
       es:
@@ -440,7 +440,7 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Write down one win from your week
+        summary: Write down one win from my week
       ru:
         summary: Записать одну победу недели
       es:
@@ -451,22 +451,22 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Give yourself a small reward
+        summary: Give myself a small reward
       ru:
         summary: Сделать себе небольшой подарок
       es:
-        summary: Darte una pequeña recompensa
+        summary: Darme una pequeña recompensa
   - id: fulfillment.celebrate-progress.look-back
     target_level: mid
     repeat_rule: monthly
     duration_minutes: 15
     i18n:
       en:
-        summary: Reread your wins list
+        summary: Reread my wins list
       ru:
         summary: Перечитать список побед
       es:
-        summary: Releer tu lista de logros
+        summary: Releer mi lista de logros
   - id: fulfillment.celebrate-progress.share-win
     target_level: max
     duration_minutes: 10
@@ -483,11 +483,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Write a year-in-review of your progress
+        summary: Write a year-in-review of my progress
       ru:
         summary: Написать итоги года
       es:
-        summary: Escribir un resumen de tus avances del año
+        summary: Escribir un resumen de mis avances del año
 - id: fulfillment.contribute-others
   value_keys:
   - fulfillment
@@ -548,11 +548,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Teach someone a skill you have
+        summary: Teach someone a skill I have
       ru:
         summary: Научить кого-то своему навыку
       es:
-        summary: Enseñar a alguien una habilidad que tienes
+        summary: Enseñar a alguien una habilidad que tengo
   - id: fulfillment.contribute-others.mentor
     target_level: max
     repeat_rule: monthly
@@ -563,7 +563,7 @@ goals:
       ru:
         summary: Стать наставником для кого-то
       es:
-        summary: Convertirte en mentor de alguien
+        summary: Convertirme en mentor de alguien
 - id: fulfillment.personal-mission
   value_keys:
   - fulfillment
@@ -624,11 +624,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Keep it where you'll see it
+        summary: Keep it where I'll see it
       ru:
         summary: Повесить на видное место
       es:
-        summary: Ponerlo donde lo veas
+        summary: Ponerlo donde lo vea
   - id: fulfillment.personal-mission.decide-by-it
     target_level: max
     duration_minutes: 10
@@ -700,11 +700,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Tell someone what they mean to you
+        summary: Tell someone what they mean to me
       ru:
-        summary: Сказать человеку, что он для вас значит
+        summary: Сказать человеку, что он для меня значит
       es:
-        summary: Decirle a alguien lo que significa para ti
+        summary: Decirle a alguien lo que significa para mí
   - id: fulfillment.deep-relationships.ritual
     target_level: max
     repeat_rule: monthly
@@ -745,11 +745,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Pick a topic you've always been curious about
+        summary: Pick a topic I've always been curious about
       ru:
         summary: Выбрать тему, которая давно интересует
       es:
-        summary: Elegir un tema que siempre te ha dado curiosidad
+        summary: Elegir un tema que siempre me ha dado curiosidad
   - id: fulfillment.learn-for-joy.watch-talk
     target_level: min
     duration_minutes: 20
@@ -776,7 +776,7 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Explain what you learned to a friend
+        summary: Explain what I learned to a friend
       ru:
         summary: Объяснить выученное другу
       es:

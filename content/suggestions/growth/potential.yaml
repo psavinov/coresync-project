@@ -69,11 +69,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Ask three people what you're best at
+        summary: Ask three people what I'm best at
       ru:
-        summary: Спросить трёх людей, в чём вы лучше всего
+        summary: Спросить трёх людей, в чём я лучше всего
       es:
-        summary: Preguntar a tres personas en qué destacas
+        summary: Preguntar a tres personas en qué destaco
   - id: potential.strengths.daily
     target_level: mid
     repeat_rule: daily
@@ -83,28 +83,28 @@ goals:
       ru:
         summary: Каждый день по-новому использовать главную сильную сторону
       es:
-        summary: Usar cada día una de tus fortalezas de una forma nueva
+        summary: Usar cada día una de mis fortalezas de una forma nueva
   - id: potential.strengths.notice
     target_level: mid
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: Note when you felt at your best
+        summary: Note when I felt at my best
       ru:
-        summary: Отмечать, когда были в лучшей форме
+        summary: Отмечать, когда удавалось быть в лучшей форме
       es:
-        summary: Anotar cuándo te sentiste en tu mejor momento
+        summary: Anotar cuándo me sentí en mi mejor momento
   - id: potential.strengths.role
     target_level: max
     duration_minutes: 30
     i18n:
       en:
-        summary: Discuss using your strengths more at work
+        summary: Discuss using my strengths more at work
       ru:
         summary: Обсудить, как больше использовать сильные стороны на работе
       es:
-        summary: Hablar de cómo usar más tus fortalezas en el trabajo
+        summary: Hablar de cómo usar más mis fortalezas en el trabajo
 - id: potential.big-dream
   value_keys:
   - potential
@@ -134,21 +134,21 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write the dream you keep postponing
+        summary: Write the dream I keep postponing
       ru:
-        summary: Записать мечту, которую всё откладываете
+        summary: Записать мечту, которую всё откладываю
       es:
-        summary: Escribir el sueño que siempre aplazas
+        summary: Escribir el sueño que siempre aplazo
   - id: potential.big-dream.fears
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Write what's held you back
+        summary: Write what's held me back
       ru:
-        summary: Записать, что вас удерживало
+        summary: Записать, что меня удерживало
       es:
-        summary: Escribir qué te ha frenado
+        summary: Escribir qué me ha frenado
   - id: potential.big-dream.step
     target_level: mid
     duration_minutes: 60
@@ -168,7 +168,7 @@ goals:
       ru:
         summary: Рассказать поддерживающему человеку
       es:
-        summary: Contárselo a alguien que te apoye
+        summary: Contárselo a alguien que me apoye
   - id: potential.big-dream.monthly
     target_level: max
     repeat_rule: monthly
@@ -220,11 +220,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Rate where you are in each now
+        summary: Rate where I am in each now
       ru:
         summary: Оценить свой текущий уровень в каждой
       es:
-        summary: Valorar dónde estás ahora en cada una
+        summary: Valorar dónde estoy ahora en cada una
   - id: potential.growth-plan.goals
     target_level: mid
     duration_minutes: 30
@@ -251,11 +251,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Review your plan regularly
+        summary: Review my plan regularly
       ru:
         summary: Регулярно пересматривать план
       es:
-        summary: Revisar tu plan con regularidad
+        summary: Revisar mi plan con regularidad
 - id: potential.stretch-role
   value_keys:
   - potential
@@ -285,21 +285,21 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Look for a role or project slightly beyond you
+        summary: Look for a role or project slightly beyond me
       ru:
-        summary: Найти роль или проект чуть выше вашего уровня
+        summary: Найти роль или проект чуть выше моего уровня
       es:
-        summary: Buscar un papel o proyecto un poco por encima de tu nivel
+        summary: Buscar un papel o proyecto un poco por encima de mi nivel
   - id: potential.stretch-role.prepare
     target_level: min
     duration_minutes: 30
     i18n:
       en:
-        summary: List what you'd need to learn
+        summary: List what I'd need to learn
       ru:
         summary: Перечислить, чему нужно научиться
       es:
-        summary: Anotar lo que tendrías que aprender
+        summary: Anotar lo que tendría que aprender
   - id: potential.stretch-role.volunteer
     target_level: mid
     i18n:
@@ -308,23 +308,23 @@ goals:
       ru:
         summary: Вызваться или подать заявку
       es:
-        summary: Ofrecerte o presentarte
+        summary: Ofrecerme o presentarme
   - id: potential.stretch-role.support
     target_level: mid
     duration_minutes: 20
     i18n:
       en:
-        summary: Find a mentor to support you
+        summary: Find a mentor to support me
       ru:
         summary: Найти наставника для поддержки
       es:
-        summary: Buscar un mentor que te apoye
+        summary: Buscar un mentor que me apoye
   - id: potential.stretch-role.reflect
     target_level: max
     duration_minutes: 20
     i18n:
       en:
-        summary: Reflect on what you learned
+        summary: Reflect on what I learned
       ru:
         summary: Осмыслить полученный опыт
       es:
@@ -357,7 +357,7 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Notice a strength in someone near you
+        summary: Notice a strength in someone near me
       ru:
         summary: Заметить сильную сторону в ком-то рядом
       es:
@@ -367,11 +367,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Tell them what you see
+        summary: Tell them what I see
       ru:
-        summary: Сказать, что видите
+        summary: Сказать, что вижу
       es:
-        summary: Decirle lo que ves
+        summary: Decirle lo que veo
   - id: potential.potential-others.encourage
     target_level: mid
     duration_minutes: 15
@@ -457,7 +457,7 @@ goals:
       ru:
         summary: Двигаться 30 минут в день
       es:
-        summary: Moverte 30 minutos al día
+        summary: Moverme 30 minutos al día
   - id: potential.potential-health.food
     target_level: mid
     i18n:
@@ -473,11 +473,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Track your energy weekly
+        summary: Track my energy weekly
       ru:
         summary: Отслеживать энергию еженедельно
       es:
-        summary: Registrar tu energía cada semana
+        summary: Registrar mi energía cada semana
 - id: potential.potential-learning
   value_keys:
   - potential
@@ -507,11 +507,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Ask which skill would open the most doors for you
+        summary: Ask which skill would open the most doors for me
       ru:
         summary: Спросить себя, какой навык откроет больше всего дверей
       es:
-        summary: Preguntarte qué habilidad te abriría más puertas
+        summary: Preguntarme qué habilidad me abriría más puertas
   - id: potential.potential-learning.advice
     target_level: min
     duration_minutes: 30
@@ -521,7 +521,7 @@ goals:
       ru:
         summary: Спросить совета у наставника
       es:
-        summary: Preguntar a un mentor qué te recomendaría
+        summary: Preguntar a un mentor qué me recomendaría
   - id: potential.potential-learning.weekly
     target_level: mid
     repeat_rule: weekly
@@ -546,11 +546,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Use it at work or in your community
+        summary: Use it at work or in my community
       ru:
         summary: Применять на работе или в сообществе
       es:
-        summary: Usarla en el trabajo o en tu comunidad
+        summary: Usarla en el trabajo o en mi comunidad
 - id: potential.potential-fears
   value_keys:
   - potential
@@ -580,11 +580,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write a fear that holds you back
+        summary: Write a fear that holds me back
       ru:
-        summary: Записать страх, который вас сдерживает
+        summary: Записать страх, который меня сдерживает
       es:
-        summary: Escribir un miedo que te frena
+        summary: Escribir un miedo que me frena
   - id: potential.potential-fears.ladder
     target_level: min
     duration_minutes: 20
@@ -600,11 +600,11 @@ goals:
     repeat_rule: weekly
     i18n:
       en:
-        summary: Take one step from your list each week
+        summary: Take one step from my list each week
       ru:
         summary: Делать один шаг из списка каждую неделю
       es:
-        summary: Dar un paso de tu lista cada semana
+        summary: Dar un paso de mi lista cada semana
   - id: potential.potential-fears.support
     target_level: mid
     duration_minutes: 60
@@ -614,16 +614,16 @@ goals:
       ru:
         summary: Обратиться к психологу, если страх подавляет
       es:
-        summary: Ver a un psicólogo si el miedo te desborda
+        summary: Ver a un psicólogo si el miedo me desborda
   - id: potential.potential-fears.do
     target_level: max
     i18n:
       en:
-        summary: Do the thing you feared
+        summary: Do the thing I feared
       ru:
-        summary: Сделать то, чего боялись
+        summary: Сделать то, что пугало
       es:
-        summary: Hacer aquello que temías
+        summary: Hacer aquello que temía
 - id: potential.potential-creative
   value_keys:
   - potential
@@ -663,11 +663,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note which one you enjoyed most
+        summary: Note which one I enjoyed most
       ru:
         summary: Отметить, какое понравилось больше
       es:
-        summary: Anotar cuál disfrutaste más
+        summary: Anotar cuál disfruté más
   - id: potential.potential-creative.pursue
     target_level: mid
     repeat_rule: weekly
@@ -692,11 +692,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Finish a piece you're proud of
+        summary: Finish a piece I'm proud of
       ru:
-        summary: Завершить работу, которой гордитесь
+        summary: Завершить работу, которой горжусь
       es:
-        summary: Terminar una obra de la que estés orgulloso
+        summary: Terminar una obra que me enorgullezca
 - id: potential.potential-review
   value_keys:
   - potential
@@ -731,27 +731,27 @@ goals:
       ru:
         summary: 'Спросить себя: где я себя недооцениваю?'
       es:
-        summary: 'Preguntarte: ¿dónde me estoy quedando corto?'
+        summary: 'Preguntarme: ¿dónde me estoy limitando?'
   - id: potential.potential-review.wins
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Note where you stretched yourself
+        summary: Note where I stretched myself
       ru:
-        summary: Отметить, где превзошли себя
+        summary: Отметить, где удалось превзойти себя
       es:
-        summary: Anotar dónde te superaste
+        summary: Anotar dónde me superé
   - id: potential.potential-review.trusted
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Ask someone you trust what they think you could do
+        summary: Ask someone I trust what they think I could do
       ru:
-        summary: Спросить доверенного человека, на что, по его мнению, вы способны
+        summary: Спросить доверенного человека, какие возможности он во мне видит
       es:
-        summary: Preguntar a alguien de confianza de qué cree que eres capaz
+        summary: Preguntar a alguien de confianza de qué cree que soy capaz
   - id: potential.potential-review.balance
     target_level: mid
     i18n:
@@ -767,8 +767,8 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Adjust your goals each year
+        summary: Adjust my goals each year
       ru:
         summary: Корректировать цели ежегодно
       es:
-        summary: Ajustar tus metas cada año
+        summary: Ajustar mis metas cada año

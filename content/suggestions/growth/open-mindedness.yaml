@@ -72,11 +72,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Add a source with a different perspective to your feed
+        summary: Add a source with a different perspective to my feed
       ru:
         summary: Добавить в ленту источник с другой точкой зрения
       es:
-        summary: Añadir a tus fuentes una con otra perspectiva
+        summary: Añadir a mis fuentes una con otra perspectiva
   - id: open-mindedness.other-views.ask
     target_level: mid
     duration_minutes: 20
@@ -92,21 +92,21 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write the strongest case for a view you reject
+        summary: Write the strongest case for a view I reject
       ru:
         summary: Написать сильнейший аргумент в пользу отвергаемого взгляда
       es:
-        summary: Escribir el mejor argumento a favor de una idea que rechazas
+        summary: Escribir el mejor argumento a favor de una idea que rechazo
   - id: open-mindedness.other-views.update
     target_level: max
     duration_minutes: 5
     i18n:
       en:
-        summary: Say when someone has changed your mind
+        summary: Say when someone has changed my mind
       ru:
-        summary: Говорить, когда кто-то вас переубедил
+        summary: Говорить, когда кто-то меня переубедил
       es:
-        summary: Decir cuándo alguien te ha hecho cambiar de opinión
+        summary: Decir cuándo alguien me ha hecho cambiar de opinión
 - id: open-mindedness.try-unfamiliar
   value_keys:
   - open-mindedness
@@ -136,11 +136,11 @@ goals:
     repeat_rule: monthly
     i18n:
       en:
-        summary: Try a food you've never had
+        summary: Try a food I've never had
       ru:
-        summary: Попробовать еду, которую никогда не ели
+        summary: Попробовать еду, которую ещё не доводилось пробовать
       es:
-        summary: Probar una comida que nunca has probado
+        summary: Probar una comida que nunca he probado
   - id: open-mindedness.try-unfamiliar.place
     target_level: min
     duration_minutes: 60
@@ -156,31 +156,31 @@ goals:
     duration_minutes: 90
     i18n:
       en:
-        summary: Try an activity outside your usual interests
+        summary: Try an activity outside my usual interests
       ru:
         summary: Попробовать занятие вне привычных интересов
       es:
-        summary: Probar una actividad fuera de tus intereses habituales
+        summary: Probar una actividad fuera de mis intereses habituales
   - id: open-mindedness.try-unfamiliar.music
     target_level: mid
     repeat_rule: weekly
     duration_minutes: 30
     i18n:
       en:
-        summary: Listen to a music genre you don't know
+        summary: Listen to a music genre I don't know
       ru:
         summary: Послушать незнакомый музыкальный жанр
       es:
-        summary: Escuchar un género musical que no conoces
+        summary: Escuchar un género musical que no conozco
   - id: open-mindedness.try-unfamiliar.yes
     target_level: max
     i18n:
       en:
-        summary: Say yes to an invitation you'd normally decline
+        summary: Say yes to an invitation I'd normally decline
       ru:
-        summary: Принять приглашение, от которого обычно отказываетесь
+        summary: Принять приглашение, от которого обычно отказываюсь
       es:
-        summary: Aceptar una invitación que normalmente rechazarías
+        summary: Aceptar una invitación que normalmente rechazaría
 - id: open-mindedness.suspend-judgement
   value_keys:
   - open-mindedness
@@ -210,11 +210,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note a quick judgement you made today
+        summary: Note a quick judgement I made today
       ru:
         summary: Отметить сегодняшнее поспешное суждение
       es:
-        summary: Anotar un juicio rápido que hiciste hoy
+        summary: Anotar un juicio rápido que hice hoy
   - id: open-mindedness.suspend-judgement.alternatives
     target_level: min
     duration_minutes: 5
@@ -393,11 +393,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Adopt one idea or custom you admire
+        summary: Adopt one idea or custom I admire
       ru:
         summary: Перенять одну понравившуюся идею или обычай
       es:
-        summary: Adoptar una idea o costumbre que admires
+        summary: Adoptar una idea o costumbre que admire
 - id: open-mindedness.open-to-change-mind
   value_keys:
   - open-mindedness
@@ -427,11 +427,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List five opinions you hold strongly
+        summary: List five opinions I hold strongly
       ru:
         summary: Перечислить пять твёрдых мнений
       es:
-        summary: Anotar cinco opiniones que tienes muy firmes
+        summary: Anotar cinco opiniones que tengo muy firmes
   - id: open-mindedness.open-to-change-mind.origin
     target_level: min
     duration_minutes: 15
@@ -467,11 +467,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write how your view changed, if at all
+        summary: Write how my view changed, if at all
       ru:
         summary: Записать, как изменилось мнение, если изменилось
       es:
-        summary: Escribir cómo cambió tu opinión, si cambió
+        summary: Escribir cómo cambió mi opinión, si cambió
 - id: open-mindedness.open-conversations
   value_keys:
   - open-mindedness
@@ -518,11 +518,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Summarise their view before giving yours
+        summary: Summarise their view before giving mine
       ru:
         summary: Пересказать их мнение, прежде чем высказать своё
       es:
-        summary: Resumir su opinión antes de dar la tuya
+        summary: Resumir su opinión antes de dar la mía
   - id: open-mindedness.open-conversations.common
     target_level: mid
     i18n:
@@ -541,7 +541,7 @@ goals:
       ru:
         summary: Вступить в дискуссионную группу с разными участниками
       es:
-        summary: Unirte a un grupo de debate con miembros diversos
+        summary: Unirme a un grupo de debate con miembros diversos
 - id: open-mindedness.open-learning
   value_keys:
   - open-mindedness
@@ -571,21 +571,21 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Name a topic you've always dismissed
+        summary: Name a topic I've always dismissed
       ru:
-        summary: Назвать тему, которой всегда пренебрегали
+        summary: Назвать тему, которой всегда пренебрегаю
       es:
-        summary: Nombrar un tema que siempre has descartado
+        summary: Nombrar un tema que siempre he descartado
   - id: open-mindedness.open-learning.why
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Write why you dismissed it
+        summary: Write why I dismissed it
       ru:
-        summary: Записать, почему пренебрегали
+        summary: Записать, почему эта тема казалась неважной
       es:
-        summary: Escribir por qué lo descartaste
+        summary: Escribir por qué lo descarté
   - id: open-mindedness.open-learning.intro
     target_level: mid
     duration_minutes: 60
@@ -611,11 +611,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write one thing you now appreciate about it
+        summary: Write one thing I now appreciate about it
       ru:
-        summary: Записать, что теперь цените в ней
+        summary: Записать, что теперь ценю в ней
       es:
-        summary: Escribir algo que ahora valoras de él
+        summary: Escribir algo que ahora valoro de él
 - id: open-mindedness.open-parenting
   value_keys:
   - open-mindedness
@@ -644,11 +644,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Ask your child's opinion on a family decision
+        summary: Ask my child's opinion on a family decision
       ru:
         summary: Спросить мнение ребёнка о семейном решении
       es:
-        summary: Preguntar a tu hijo su opinión sobre una decisión familiar
+        summary: Preguntar a mi hijo su opinión sobre una decisión familiar
   - id: open-mindedness.open-parenting.interests
     target_level: min
     duration_minutes: 30
@@ -664,25 +664,25 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Ask them to teach you something
+        summary: Ask them to teach me something
       ru:
-        summary: Попросить их чему-то научить вас
+        summary: Попросить их чему-то научить меня
       es:
-        summary: Pedirles que te enseñen algo
+        summary: Pedirles que me enseñen algo
   - id: open-mindedness.open-parenting.why
     target_level: mid
     i18n:
       en:
-        summary: Explain your reasons and hear theirs
+        summary: Explain my reasons and hear theirs
       ru:
         summary: Объяснять свои причины и выслушивать их
       es:
-        summary: Explicar tus motivos y escuchar los suyos
+        summary: Explicar mis motivos y escuchar los suyos
   - id: open-mindedness.open-parenting.adjust
     target_level: max
     i18n:
       en:
-        summary: Change your mind when they make a good point
+        summary: Change my mind when they make a good point
       ru:
         summary: Менять мнение, когда у них хороший довод
       es:
@@ -742,7 +742,7 @@ goals:
       ru:
         summary: Замечать оценки во время прогулки
       es:
-        summary: Notar tus juicios durante un paseo
+        summary: Notar mis juicios durante un paseo
   - id: open-mindedness.open-mind-practice.course
     target_level: mid
     i18n:

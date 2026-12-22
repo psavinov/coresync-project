@@ -59,7 +59,7 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Keep an idea notebook or note on your phone
+        summary: Keep an idea notebook or note on my phone
       ru:
         summary: Завести блокнот или заметку для идей
       es:
@@ -92,11 +92,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Review your ideas and star the best
+        summary: Review my ideas and star the best
       ru:
         summary: Пересматривать идеи и отмечать лучшие
       es:
-        summary: Revisar tus ideas y marcar las mejores
+        summary: Revisar mis ideas y marcar las mejores
   - id: innovation.idea-habit.test
     target_level: max
     repeat_rule: monthly
@@ -137,11 +137,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write one question you want to answer
+        summary: Write one question I want to answer
       ru:
-        summary: Записать вопрос, на который хотите ответить
+        summary: Записать вопрос, на который хочу ответить
       es:
-        summary: Escribir una pregunta que quieras responder
+        summary: Escribir una pregunta que quiera responder
   - id: innovation.experiments.design
     target_level: min
     duration_minutes: 30
@@ -168,7 +168,7 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write what you learned, even if it failed
+        summary: Write what I learned, even if it failed
       ru:
         summary: Записать выводы, даже если не получилось
       es:
@@ -178,11 +178,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Share results with your team
+        summary: Share results with my team
       ru:
         summary: Поделиться результатами с командой
       es:
-        summary: Compartir los resultados con tu equipo
+        summary: Compartir los resultados con mi equipo
 - id: innovation.creative-thinking
   value_keys:
   - innovation
@@ -253,11 +253,11 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Run a short brainstorm for your team
+        summary: Run a short brainstorm for my team
       ru:
         summary: Провести короткий мозговой штурм для команды
       es:
-        summary: Dirigir una breve lluvia de ideas con tu equipo
+        summary: Dirigir una breve lluvia de ideas con mi equipo
 - id: innovation.new-tools
   value_keys:
   - innovation
@@ -288,11 +288,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Try one new tool related to your work
+        summary: Try one new tool related to my work
       ru:
         summary: Попробовать новый рабочий инструмент
       es:
-        summary: Probar una herramienta nueva para tu trabajo
+        summary: Probar una herramienta nueva para mi trabajo
   - id: innovation.new-tools.notes
     target_level: min
     duration_minutes: 10
@@ -331,7 +331,7 @@ goals:
       ru:
         summary: Показать коллегам
       es:
-        summary: Enseñarla a tus compañeros
+        summary: Enseñarla a mis compañeros
 - id: innovation.improve-process
   value_keys:
   - innovation
@@ -361,11 +361,11 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Draw the steps of a process you use often
+        summary: Draw the steps of a process I use often
       ru:
         summary: Нарисовать шаги часто используемого процесса
       es:
-        summary: Dibujar los pasos de un proceso que usas a menudo
+        summary: Dibujar los pasos de un proceso que uso a menudo
   - id: innovation.improve-process.pain
     target_level: min
     duration_minutes: 15
@@ -446,11 +446,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Listen to a podcast outside your area
+        summary: Listen to a podcast outside my area
       ru:
         summary: Слушать подкаст вне своей сферы
       es:
-        summary: Escuchar un pódcast ajeno a tu área
+        summary: Escuchar un pódcast ajeno a mi área
   - id: innovation.cross-pollinate.talk
     target_level: mid
     repeat_rule: monthly
@@ -467,21 +467,21 @@ goals:
     duration_minutes: 120
     i18n:
       en:
-        summary: Attend an event outside your industry
+        summary: Attend an event outside my industry
       ru:
         summary: Сходить на мероприятие вне своей отрасли
       es:
-        summary: Ir a un evento fuera de tu sector
+        summary: Ir a un evento fuera de mi sector
   - id: innovation.cross-pollinate.apply
     target_level: max
     duration_minutes: 60
     i18n:
       en:
-        summary: Apply one borrowed idea to your work
+        summary: Apply one borrowed idea to my work
       ru:
         summary: Применить одну заимствованную идею в работе
       es:
-        summary: Aplicar a tu trabajo una idea prestada
+        summary: Aplicar a mi trabajo una idea prestada
 - id: innovation.build-prototype
   value_keys:
   - innovation
@@ -511,21 +511,21 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Sketch your idea on paper
+        summary: Sketch my idea on paper
       ru:
         summary: Набросать идею на бумаге
       es:
-        summary: Dibujar tu idea en papel
+        summary: Dibujar mi idea en papel
   - id: innovation.build-prototype.materials
     target_level: min
     duration_minutes: 30
     i18n:
       en:
-        summary: List what you need to build it
+        summary: List what I need to build it
       ru:
         summary: Перечислить, что нужно для создания
       es:
-        summary: Anotar lo que necesitas para construirlo
+        summary: Anotar lo que necesito para construirlo
   - id: innovation.build-prototype.build
     target_level: mid
     duration_minutes: 180
@@ -585,20 +585,20 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write what you avoid because you might fail
+        summary: Write what I avoid because I might fail
       ru:
-        summary: Записать, чего избегаете из-за страха неудачи
+        summary: Записать, чего избегаю из-за страха неудачи
       es:
-        summary: Escribir qué evitas por miedo a fallar
+        summary: Escribir qué evito por miedo a fallar
   - id: innovation.safe-to-fail.small
     target_level: min
     i18n:
       en:
-        summary: Try one small thing you might fail at
+        summary: Try one small thing I might fail at
       ru:
-        summary: Попробовать мелочь, в которой можете не преуспеть
+        summary: Попробовать мелочь, в которой могу не преуспеть
       es:
-        summary: Probar algo pequeño en lo que podrías fallar
+        summary: Probar algo pequeño en lo que podría fallar
   - id: innovation.safe-to-fail.lesson
     target_level: mid
     duration_minutes: 10
@@ -669,11 +669,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Agree exploration time with your manager
+        summary: Agree exploration time with my manager
       ru:
         summary: Согласовать время на исследования с руководителем
       es:
-        summary: Acordar tiempo de exploración con tu responsable
+        summary: Acordar tiempo de exploración con mi responsable
   - id: innovation.innovation-time.half-day
     target_level: mid
     repeat_rule: bi-weekly
@@ -684,28 +684,28 @@ goals:
       ru:
         summary: Взять полдня на работу над идеей
       es:
-        summary: Tomarte media jornada para una idea
+        summary: Tomarme media jornada para una idea
   - id: innovation.innovation-time.log
     target_level: mid
     duration_minutes: 10
     i18n:
       en:
-        summary: Log what you explored
+        summary: Log what I explored
       ru:
-        summary: Записывать, что исследовали
+        summary: Записывать, что удалось исследовать
       es:
-        summary: Anotar lo que exploraste
+        summary: Anotar lo que exploré
   - id: innovation.innovation-time.demo
     target_level: max
     repeat_rule: monthly
     duration_minutes: 30
     i18n:
       en:
-        summary: Show the results to your team
+        summary: Show the results to my team
       ru:
         summary: Показывать результаты команде
       es:
-        summary: Enseñar los resultados a tu equipo
+        summary: Enseñar los resultados a mi equipo
 - id: innovation.user-insight
   value_keys:
   - innovation
@@ -736,11 +736,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Watch someone use your product or service
+        summary: Watch someone use my product or service
       ru:
         summary: Понаблюдать за человеком, пользующимся продуктом
       es:
-        summary: Observar a alguien usando tu producto o servicio
+        summary: Observar a alguien usando mi producto o servicio
   - id: innovation.user-insight.questions
     target_level: min
     duration_minutes: 20
@@ -776,8 +776,8 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Propose a change based on what you heard
+        summary: Propose a change based on what I heard
       ru:
         summary: Предложить изменение по услышанному
       es:
-        summary: Proponer un cambio basado en lo que escuchaste
+        summary: Proponer un cambio basado en lo que escuché

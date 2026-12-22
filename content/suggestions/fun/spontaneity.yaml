@@ -136,7 +136,7 @@ goals:
       ru:
         summary: Выйти на случайной остановке и осмотреться
       es:
-        summary: Bajarte en una parada al azar y explorar
+        summary: Bajarme en una parada al azar y explorar
   - id: spontaneity.random-adventure.jar
     target_level: min
     duration_minutes: 20
@@ -236,11 +236,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Count to five and act when you hesitate
+        summary: Count to five and act when I hesitate
       ru:
-        summary: Досчитать до пяти и действовать, когда сомневаетесь
+        summary: Досчитать до пяти и действовать, когда сомневаюсь
       es:
-        summary: Contar hasta cinco y actuar cuando dudes
+        summary: Contar hasta cinco y actuar cuando dude
   - id: spontaneity.try-new-things.on-the-spot
     target_level: max
     i18n:
@@ -279,11 +279,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note how you react when plans change
+        summary: Note how I react when plans change
       ru:
         summary: Записать свою реакцию на изменение планов
       es:
-        summary: Anotar cómo reaccionas cuando cambian los planes
+        summary: Anotar cómo reacciono cuando cambian los planes
   - id: spontaneity.loosen-plans.breathe
     target_level: min
     duration_minutes: 1
@@ -362,7 +362,7 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Buy a coffee for the person behind you
+        summary: Buy a coffee for the person behind me
       ru:
         summary: Купить кофе следующему в очереди
       es:
@@ -470,7 +470,7 @@ goals:
       ru:
         summary: Записаться на полный курс импровизации
       es:
-        summary: Apuntarte a un curso completo de improvisación
+        summary: Apuntarme a un curso completo de improvisación
 - id: spontaneity.spontaneous-trip
   value_keys:
   - spontaneity
@@ -614,11 +614,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Surprise yourself with a small treat
+        summary: Surprise myself with a small treat
       ru:
         summary: Удивить себя маленьким подарком
       es:
-        summary: Sorprenderte con un pequeño capricho
+        summary: Sorprenderme con un pequeño capricho
 - id: spontaneity.spontaneous-social
   value_keys:
   - spontaneity
@@ -722,7 +722,7 @@ goals:
     duration_minutes: 1
     i18n:
       en:
-        summary: Notice one curious thing on your way
+        summary: Notice one curious thing on my way
       ru:
         summary: Заметить по пути одну любопытную вещь
       es:
@@ -736,7 +736,7 @@ goals:
       ru:
         summary: Остановиться и рассмотреть
       es:
-        summary: Pararte a mirar de cerca
+        summary: Pararme a mirar de cerca
   - id: spontaneity.open-mind-moment.ask
     target_level: mid
     duration_minutes: 5
@@ -756,15 +756,15 @@ goals:
       ru:
         summary: Сделать крюк, чтобы последовать за интересом
       es:
-        summary: Desviarte para seguirlo
+        summary: Desviarme para seguirlo
   - id: spontaneity.open-mind-moment.journal
     target_level: max
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: Note where curiosity led you
+        summary: Note where curiosity led me
       ru:
         summary: Записывать, куда привело любопытство
       es:
-        summary: Anotar adónde te llevó la curiosidad
+        summary: Anotar adónde me llevó la curiosidad

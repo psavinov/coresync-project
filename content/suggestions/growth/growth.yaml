@@ -241,11 +241,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Review my goals for the quarter
+        summary: Review my goals for the month
       ru:
-        summary: Пересмотреть цели за квартал
+        summary: Пересмотреть цели за месяц
       es:
-        summary: Revisar mis objetivos del trimestre
+        summary: Revisar mis objetivos del mes
   - id: growth.yearly-goals.next-step
     target_level: mid
     repeat_rule: weekly

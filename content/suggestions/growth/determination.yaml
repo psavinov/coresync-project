@@ -60,11 +60,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write a goal you've doubted you could reach
+        summary: Write a goal I've doubted I could reach
       ru:
-        summary: Записать цель, в достижении которой сомневались
+        summary: Записать цель, в достижении которой есть сомнения
       es:
-        summary: Escribir una meta que dudabas poder alcanzar
+        summary: Escribir una meta que dudaba poder alcanzar
   - id: determination.hard-goal.why
     target_level: min
     duration_minutes: 15
@@ -74,7 +74,7 @@ goals:
       ru:
         summary: Записать, почему это глубоко важно
       es:
-        summary: Escribir por qué te importa tanto
+        summary: Escribir por qué me importa tanto
   - id: determination.hard-goal.steps
     target_level: mid
     duration_minutes: 30
@@ -100,9 +100,9 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Keep going until you reach it
+        summary: Keep going until I reach it
       ru:
-        summary: Продолжать, пока не достигнете
+        summary: Продолжать, пока не достигну
       es:
         summary: Seguir hasta conseguirla
 - id: determination.push-through
@@ -134,21 +134,21 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note when you want to give up
+        summary: Note when I want to give up
       ru:
         summary: Отмечать, когда хочется сдаться
       es:
-        summary: Anotar cuándo quieres rendirte
+        summary: Anotar cuándo quiero rendirme
   - id: determination.push-through.why
     target_level: min
     duration_minutes: 5
     i18n:
       en:
-        summary: Reread your reason for starting
+        summary: Reread my reason for starting
       ru:
-        summary: Перечитать причину, по которой начали
+        summary: Перечитать, ради чего всё начиналось
       es:
-        summary: Releer tu motivo para empezar
+        summary: Releer mi motivo para empezar
   - id: determination.push-through.five
     target_level: mid
     duration_minutes: 5
@@ -172,11 +172,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Finish one thing you nearly gave up on
+        summary: Finish one thing I nearly gave up on
       ru:
-        summary: Завершить одно дело, которое почти бросили
+        summary: Завершить одно почти брошенное дело
       es:
-        summary: Terminar algo que casi abandonaste
+        summary: Terminar algo que casi abandoné
 - id: determination.overcome-setback
   value_keys:
   - determination
@@ -206,17 +206,17 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write what happened and how you feel
+        summary: Write what happened and how I feel
       ru:
-        summary: Записать, что случилось и что чувствуете
+        summary: Записать, что случилось и что чувствую
       es:
-        summary: Escribir qué pasó y cómo te sientes
+        summary: Escribir qué pasó y cómo me siento
   - id: determination.overcome-setback.support
     target_level: min
     duration_minutes: 30
     i18n:
       en:
-        summary: Talk it over with someone you trust
+        summary: Talk it over with someone I trust
       ru:
         summary: Обсудить с доверенным человеком
       es:
@@ -303,27 +303,27 @@ goals:
       ru:
         summary: Менять метод, когда прогресс останавливается
       es:
-        summary: Cambiar de método cuando te estanques
+        summary: Cambiar de método cuando me estanque
   - id: determination.determined-learning.test
     target_level: mid
     repeat_rule: monthly
     duration_minutes: 30
     i18n:
       en:
-        summary: Test yourself monthly
+        summary: Test myself monthly
       ru:
         summary: Проверять себя ежемесячно
       es:
-        summary: Ponerte a prueba cada mes
+        summary: Ponerme a prueba cada mes
   - id: determination.determined-learning.target-reached
     target_level: max
     i18n:
       en:
-        summary: Reach your target level
+        summary: Reach my target level
       ru:
         summary: Достичь целевого уровня
       es:
-        summary: Alcanzar tu nivel objetivo
+        summary: Alcanzar mi nivel objetivo
 - id: determination.determination-health
   value_keys:
   - determination
@@ -353,7 +353,7 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Choose one health change with your doctor's advice if needed
+        summary: Choose one health change with my doctor's advice if needed
       ru:
         summary: Выбрать одно изменение, при необходимости посоветовавшись с врачом
       es:
@@ -516,7 +516,7 @@ goals:
       ru:
         summary: Заканчивать душ 30 секундами прохладной воды, если позволяет здоровье
       es:
-        summary: Terminar la ducha con 30 segundos de agua fría, si tu salud lo permite
+        summary: Terminar la ducha con 30 segundos de agua fría, si mi salud lo permite
   - id: determination.mental-toughness.self-talk
     target_level: mid
     i18n:
@@ -542,11 +542,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note how you handled pressure this week
+        summary: Note how I handled pressure this week
       ru:
-        summary: Отмечать, как справлялись с давлением на неделе
+        summary: Отмечать, как удавалось справляться с давлением на неделе
       es:
-        summary: Anotar cómo llevaste la presión esta semana
+        summary: Anotar cómo llevé la presión esta semana
 - id: determination.determined-saving
   value_keys:
   - determination
@@ -586,11 +586,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Find room in your budget
+        summary: Find room in my budget
       ru:
         summary: Найти место в бюджете
       es:
-        summary: Encontrar margen en tu presupuesto
+        summary: Encontrar margen en mi presupuesto
   - id: determination.determined-saving.automatic
     target_level: mid
     repeat_rule: monthly
@@ -615,11 +615,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Reach your target
+        summary: Reach my target
       ru:
         summary: Достичь цели
       es:
-        summary: Alcanzar tu objetivo
+        summary: Alcanzar mi objetivo
 - id: determination.determination-stories
   value_keys:
   - determination
@@ -678,21 +678,21 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Keep a line that inspires you where you'll see it
+        summary: Keep a line that inspires me where I'll see it
       ru:
         summary: Держать вдохновляющую цитату на виду
       es:
-        summary: Tener a la vista una frase que te inspire
+        summary: Tener a la vista una frase que me inspire
   - id: determination.determination-stories.apply
     target_level: max
     duration_minutes: 15
     i18n:
       en:
-        summary: Apply one lesson to your own goal
+        summary: Apply one lesson to my own goal
       ru:
         summary: Применить один урок к своей цели
       es:
-        summary: Aplicar una lección a tu propia meta
+        summary: Aplicar una lección a mi propia meta
 - id: determination.determined-career
   value_keys:
   - determination
@@ -732,11 +732,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Allow yourself time to feel disappointed
+        summary: Allow myself time to feel disappointed
       ru:
         summary: Позволить себе время на разочарование
       es:
-        summary: Darte tiempo para sentir la decepción
+        summary: Darme tiempo para sentir la decepción
   - id: determination.determined-career.gap
     target_level: mid
     repeat_rule: weekly
@@ -767,4 +767,4 @@ goals:
       ru:
         summary: Подать заявку снова
       es:
-        summary: Volver a presentarte
+        summary: Volver a presentarme

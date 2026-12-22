@@ -183,7 +183,7 @@ goals:
       ru:
         summary: Прогуляться или потянуться перед началом дня
       es:
-        summary: Dar un paseo corto o estirarte antes de empezar el día
+        summary: Dar un paseo corto o estirarme antes de empezar el día
 - id: calm.calm-replies
   value_keys:
   - calm
@@ -214,11 +214,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write down how your body signals anger
+        summary: Write down how my body signals anger
       ru:
         summary: Записать, как тело подаёт сигналы гнева
       es:
-        summary: Anotar cómo te avisa el cuerpo del enfado
+        summary: Anotar cómo me avisa el cuerpo del enfado
   - id: calm.calm-replies.count-ten
     target_level: min
     duration_minutes: 1
@@ -228,7 +228,7 @@ goals:
       ru:
         summary: Досчитать до десяти перед ответом, если раздражены
       es:
-        summary: Contar hasta diez antes de responder si estás molesto
+        summary: Contar hasta diez antes de responder si algo me molesta
   - id: calm.calm-replies.wait-email
     target_level: mid
     i18n:
@@ -243,22 +243,22 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Say you need a few minutes and step away
+        summary: Say I need a few minutes and step away
       ru:
         summary: Сказать, что нужно несколько минут, и выйти
       es:
-        summary: Decir que necesitas unos minutos y apartarte
+        summary: Decir que necesito unos minutos y apartarme
   - id: calm.calm-replies.reflect
     target_level: max
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: Note one tense moment and how you handled it
+        summary: Note one tense moment and how I handled it
       ru:
-        summary: Записать один напряжённый момент и как вы справились
+        summary: Записать один напряжённый момент и как удалось справиться
       es:
-        summary: Anotar un momento tenso y cómo lo manejaste
+        summary: Anotar un momento tenso y cómo lo manejé
 - id: calm.less-news
   value_keys:
   - calm
@@ -365,11 +365,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Choose a spot for your calm corner
+        summary: Choose a spot for my calm corner
       ru:
         summary: Выбрать место для спокойного уголка
       es:
-        summary: Elegir un lugar para tu rincón tranquilo
+        summary: Elegir un lugar para mi rincón tranquilo
   - id: calm.calm-space.clear-surface
     target_level: min
     duration_minutes: 20
@@ -454,7 +454,7 @@ goals:
     duration_minutes: 1
     i18n:
       en:
-        summary: Check your shoulders and jaw and relax them
+        summary: Check my shoulders and jaw and relax them
       ru:
         summary: Проверить плечи и челюсть и расслабить их
       es:
@@ -476,11 +476,11 @@ goals:
     duration_minutes: 3
     i18n:
       en:
-        summary: Do a short tension check at your desk
+        summary: Do a short tension check at my desk
       ru:
         summary: Делать короткую проверку напряжения за столом
       es:
-        summary: Hacer una revisión breve de tensión en tu mesa
+        summary: Hacer una revisión breve de tensión en mi mesa
   - id: calm.body-scan.evening-scan
     target_level: max
     repeat_rule: daily
@@ -548,7 +548,7 @@ goals:
       ru:
         summary: Тихо посидеть на улице и послушать
       es:
-        summary: Sentarte en silencio al aire libre y escuchar
+        summary: Sentarme en silencio al aire libre y escuchar
   - id: calm.nature-calm.weekend-outing
     target_level: mid
     repeat_rule: weekly
@@ -601,21 +601,21 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write down everything on your mind
+        summary: Write down everything on my mind
       ru:
-        summary: Записать всё, что вас беспокоит
+        summary: Записать всё, что меня беспокоит
       es:
-        summary: Escribir todo lo que te preocupa
+        summary: Escribir todo lo que me preocupa
   - id: calm.worry-time.sort-worries
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Mark which worries you can act on
+        summary: Mark which worries I can act on
       ru:
         summary: Отметить тревоги, с которыми можно что-то сделать
       es:
-        summary: Marcar las preocupaciones sobre las que puedes actuar
+        summary: Marcar las preocupaciones sobre las que puedo actuar
   - id: calm.worry-time.worry-slot
     target_level: mid
     repeat_rule: daily
@@ -633,11 +633,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Take one small step on a worry you can act on
+        summary: Take one small step on a worry I can act on
       ru:
         summary: Сделать маленький шаг по решаемой проблеме
       es:
-        summary: Dar un pequeño paso sobre algo que puedes resolver
+        summary: Dar un pequeño paso sobre algo que puedo resolver
   - id: calm.worry-time.talk-professional
     target_level: max
     duration_minutes: 60
@@ -714,7 +714,7 @@ goals:
       ru:
         summary: Принимать тёплый душ вечером
       es:
-        summary: Darte una ducha templada por la noche
+        summary: Darme una ducha templada por la noche
   - id: calm.calm-sleep.same-time
     target_level: max
     repeat_rule: daily
@@ -724,7 +724,7 @@ goals:
       ru:
         summary: Ложиться в одно и то же время
       es:
-        summary: Acostarte a la misma hora cada noche
+        summary: Acostarme a la misma hora cada noche
 - id: calm.calm-planning
   value_keys:
   - calm
@@ -786,11 +786,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Decline one request that would overload your week
+        summary: Decline one request that would overload my week
       ru:
         summary: Отказаться от одной просьбы, которая перегрузит неделю
       es:
-        summary: Rechazar una petición que sobrecargaría tu semana
+        summary: Rechazar una petición que sobrecargaría mi semana
   - id: calm.calm-planning.add-buffers
     target_level: max
     repeat_rule: weekly

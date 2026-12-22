@@ -71,33 +71,33 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Collect quotes that move you
+        summary: Collect quotes that move me
       ru:
         summary: Собирать цитаты, которые трогают
       es:
-        summary: Coleccionar frases que te emocionan
+        summary: Coleccionar frases que me emocionan
   - id: inspiration.inspiring-reading.biography
     target_level: mid
     repeat_rule: monthly
     duration_minutes: 60
     i18n:
       en:
-        summary: Read part of a biography of someone you admire
+        summary: Read part of a biography of someone I admire
       ru:
-        summary: Читать биографию человека, которым восхищаетесь
+        summary: Читать биографию человека, которым восхищаюсь
       es:
-        summary: Leer parte de la biografía de alguien que admiras
+        summary: Leer parte de la biografía de alguien que admiro
   - id: inspiration.inspiring-reading.note-lesson
     target_level: mid
     repeat_rule: weekly
     duration_minutes: 5
     i18n:
       en:
-        summary: Write one lesson from what you read
+        summary: Write one lesson from what I read
       ru:
         summary: Записать один урок из прочитанного
       es:
-        summary: Anotar una lección de lo que leíste
+        summary: Anotar una lección de lo que leí
   - id: inspiration.inspiring-reading.monthly-book
     target_level: max
     repeat_rule: monthly
@@ -149,11 +149,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Take a new route through your city
+        summary: Take a new route through my city
       ru:
         summary: Пройти новым маршрутом по городу
       es:
-        summary: Recorrer tu ciudad por una ruta nueva
+        summary: Recorrer mi ciudad por una ruta nueva
   - id: inspiration.creative-input.performance
     target_level: mid
     repeat_rule: monthly
@@ -171,11 +171,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Try food from a culture new to you
+        summary: Try food from a culture new to me
       ru:
-        summary: Попробовать кухню новой для вас культуры
+        summary: Попробовать кухню новой для меня культуры
       es:
-        summary: Probar la comida de una cultura nueva para ti
+        summary: Probar la comida de una cultura nueva para mí
   - id: inspiration.creative-input.weekly-new
     target_level: max
     repeat_rule: weekly
@@ -249,11 +249,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Review your ideas each week
+        summary: Review my ideas each week
       ru:
         summary: Просматривать идеи каждую неделю
       es:
-        summary: Repasar tus ideas cada semana
+        summary: Repasar mis ideas cada semana
   - id: inspiration.idea-notebook.act-on-one
     target_level: max
     repeat_rule: monthly
@@ -294,11 +294,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List three people who inspire you and why
+        summary: List three people who inspire me and why
       ru:
         summary: Перечислить трёх вдохновляющих людей и почему
       es:
-        summary: Anotar tres personas que te inspiran y por qué
+        summary: Anotar tres personas que me inspiran y por qué
   - id: inspiration.role-models.read-about
     target_level: mid
     repeat_rule: weekly
@@ -315,11 +315,11 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Have coffee with someone you admire nearby
+        summary: Have coffee with someone I admire nearby
       ru:
-        summary: Выпить кофе с человеком, которым восхищаетесь
+        summary: Выпить кофе с человеком, которым восхищаюсь
       es:
-        summary: Tomar un café con alguien cercano a quien admiras
+        summary: Tomar un café con alguien cercano a quien admiro
   - id: inspiration.role-models.adopt-habit
     target_level: max
     duration_minutes: 10
@@ -336,11 +336,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Note how the habit is changing you
+        summary: Note how the habit is changing me
       ru:
-        summary: Записать, как привычка меняет вас
+        summary: Записать, как привычка меняет меня
       es:
-        summary: Anotar cómo te está cambiando ese hábito
+        summary: Anotar cómo me está cambiando ese hábito
 - id: inspiration.vision-board
   value_keys:
   - inspiration
@@ -370,21 +370,21 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Collect pictures and words that capture your hopes
+        summary: Collect pictures and words that capture my hopes
       ru:
         summary: Собрать картинки и слова, отражающие мечты
       es:
-        summary: Reunir imágenes y palabras que reflejen tus deseos
+        summary: Reunir imágenes y palabras que reflejen mis deseos
   - id: inspiration.vision-board.pick-themes
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Choose three themes for your year
+        summary: Choose three themes for my year
       ru:
         summary: Выбрать три темы на год
       es:
-        summary: Elegir tres temas para tu año
+        summary: Elegir tres temas para mi año
   - id: inspiration.vision-board.make-board
     target_level: mid
     duration_minutes: 60
@@ -400,11 +400,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Hang it where you see it every day
+        summary: Hang it where I see it every day
       ru:
-        summary: Повесить там, где видите каждый день
+        summary: Повесить там, где вижу каждый день
       es:
-        summary: Colgarlo donde lo veas a diario
+        summary: Colgarlo donde lo vea a diario
   - id: inspiration.vision-board.monthly-look
     target_level: max
     repeat_rule: monthly
@@ -446,11 +446,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Send someone a story that moved you
+        summary: Send someone a story that moved me
       ru:
         summary: Отправить кому-то трогательную историю
       es:
-        summary: Enviar a alguien una historia que te emocionó
+        summary: Enviar a alguien una historia que me emocionó
   - id: inspiration.inspire-others.encourage
     target_level: mid
     repeat_rule: weekly
@@ -467,11 +467,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Tell your own story of overcoming something
+        summary: Tell my own story of overcoming something
       ru:
         summary: Рассказать свою историю преодоления
       es:
-        summary: Contar tu propia historia de superación
+        summary: Contar mi propia historia de superación
   - id: inspiration.inspire-others.book-swap
     target_level: max
     duration_minutes: 120
@@ -487,11 +487,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Thank someone who inspired you
+        summary: Thank someone who inspired me
       ru:
-        summary: Поблагодарить человека, который вас вдохновил
+        summary: Поблагодарить человека, который меня вдохновил
       es:
-        summary: Agradecer a alguien que te inspiró
+        summary: Agradecer a alguien que me inspiró
 - id: inspiration.morning-inspiration
   value_keys:
   - inspiration
@@ -543,7 +543,7 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Read or listen before checking your phone
+        summary: Read or listen before checking my phone
       ru:
         summary: Читать или слушать до того, как взять телефон
       es:
@@ -558,7 +558,7 @@ goals:
       ru:
         summary: Включать бодрую песню во время сборов
       es:
-        summary: Poner una canción alegre mientras te preparas
+        summary: Poner una canción alegre mientras me preparo
   - id: inspiration.morning-inspiration.daily-habit
     target_level: max
     repeat_rule: daily
@@ -604,18 +604,18 @@ goals:
       ru:
         summary: Остановиться и рассмотреть растение, птицу или небо
       es:
-        summary: Pararte a mirar de cerca una planta, un pájaro o el cielo
+        summary: Pararme a mirar de cerca una planta, un pájaro o el cielo
   - id: inspiration.nature-wonder.photo-walk
     target_level: mid
     repeat_rule: weekly
     duration_minutes: 45
     i18n:
       en:
-        summary: Take a walk and photograph what amazes you
+        summary: Take a walk and photograph what amazes me
       ru:
         summary: Погулять и сфотографировать то, что удивляет
       es:
-        summary: Pasear y fotografiar lo que te asombra
+        summary: Pasear y fotografiar lo que me asombra
   - id: inspiration.nature-wonder.stargaze
     target_level: mid
     repeat_rule: monthly
@@ -675,11 +675,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Choose one project you'd love to make
+        summary: Choose one project I'd love to make
       ru:
         summary: Выбрать проект, который очень хочется сделать
       es:
-        summary: Elegir un proyecto que te encantaría hacer
+        summary: Elegir un proyecto que me encantaría hacer
   - id: inspiration.creative-project.first-step
     target_level: min
     duration_minutes: 30
@@ -707,11 +707,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Show your progress to a friend
+        summary: Show my progress to a friend
       ru:
         summary: Показать прогресс другу
       es:
-        summary: Enseñar tus avances a un amigo
+        summary: Enseñar mis avances a un amigo
   - id: inspiration.creative-project.share
     target_level: max
     duration_minutes: 60
@@ -756,7 +756,7 @@ goals:
       ru:
         summary: Подписаться на цикл лекций или подкаст
       es:
-        summary: Suscribirte a una serie de charlas o un pódcast
+        summary: Suscribirme a una serie de charlas o un pódcast
   - id: inspiration.talks-podcasts.weekly-talk
     target_level: min
     repeat_rule: weekly
@@ -774,11 +774,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Listen during your commute
+        summary: Listen during my commute
       ru:
         summary: Слушать по дороге
       es:
-        summary: Escuchar durante tus trayectos
+        summary: Escuchar durante mis trayectos
   - id: inspiration.talks-podcasts.note-idea
     target_level: mid
     repeat_rule: weekly

@@ -70,11 +70,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Donate what you haven't used in a year
+        summary: Donate what I haven't used in a year
       ru:
-        summary: Отдать то, чем не пользовались год
+        summary: Отдать вещи, которые год лежали без дела
       es:
-        summary: Donar lo que no has usado en un año
+        summary: Donar lo que no he usado en un año
   - id: simplicity.less-stuff.one-out
     target_level: mid
     i18n:
@@ -83,7 +83,7 @@ goals:
       ru:
         summary: Избавляться от одной вещи за каждую новую
       es:
-        summary: Deshacerte de una cosa por cada una nueva
+        summary: Deshacerme de una cosa por cada una nueva
   - id: simplicity.less-stuff.wait
     target_level: mid
     i18n:
@@ -137,17 +137,17 @@ goals:
       ru:
         summary: Перечислить все регулярные обязательства
       es:
-        summary: Anotar todos tus compromisos habituales
+        summary: Anotar todos mis compromisos habituales
   - id: simplicity.simple-schedule.rank
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Mark which ones you truly value
+        summary: Mark which ones I truly value
       ru:
-        summary: Отметить, какие действительно цените
+        summary: Отметить, какие действительно ценю
       es:
-        summary: Marcar cuáles valoras de verdad
+        summary: Marcar cuáles valoro de verdad
   - id: simplicity.simple-schedule.drop
     target_level: mid
     duration_minutes: 15
@@ -172,11 +172,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Say no to a new commitment you don't value
+        summary: Say no to a new commitment I don't value
       ru:
         summary: Отказаться от нового ненужного обязательства
       es:
-        summary: Decir que no a un compromiso nuevo que no valoras
+        summary: Decir que no a un compromiso nuevo que no valoro
 - id: simplicity.digital-simplicity
   value_keys:
   - simplicity
@@ -206,11 +206,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Delete apps you haven't used in a month
+        summary: Delete apps I haven't used in a month
       ru:
         summary: Удалить приложения, не используемые месяц
       es:
-        summary: Borrar las apps que no has usado en un mes
+        summary: Borrar las apps que no he usado en un mes
   - id: simplicity.digital-simplicity.unsubscribe
     target_level: min
     duration_minutes: 20
@@ -220,7 +220,7 @@ goals:
       ru:
         summary: Отписаться от ненужных рассылок
       es:
-        summary: Darte de baja de correos que no quieres
+        summary: Darme de baja de correos que no quiero
   - id: simplicity.digital-simplicity.notifications
     target_level: mid
     duration_minutes: 15
@@ -236,7 +236,7 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Keep only essential apps on your home screen
+        summary: Keep only essential apps on my home screen
       ru:
         summary: Оставить на главном экране только важные приложения
       es:
@@ -354,21 +354,21 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List all your accounts and cards
+        summary: List all my accounts and cards
       ru:
         summary: Перечислить все счета и карты
       es:
-        summary: Anotar todas tus cuentas y tarjetas
+        summary: Anotar todas mis cuentas y tarjetas
   - id: simplicity.simple-money.close
     target_level: min
     duration_minutes: 30
     i18n:
       en:
-        summary: Close accounts you don't use
+        summary: Close accounts I don't use
       ru:
         summary: Закрыть неиспользуемые счета
       es:
-        summary: Cerrar las cuentas que no usas
+        summary: Cerrar las cuentas que no uso
   - id: simplicity.simple-money.automate
     target_level: mid
     duration_minutes: 30
@@ -388,7 +388,7 @@ goals:
       ru:
         summary: Отменить неиспользуемые подписки
       es:
-        summary: Cancelar las suscripciones que no usas
+        summary: Cancelar las suscripciones que no uso
   - id: simplicity.simple-money.monthly
     target_level: max
     repeat_rule: monthly
@@ -429,11 +429,11 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Remove clothes you haven't worn in a year
+        summary: Remove clothes I haven't worn in a year
       ru:
-        summary: Убрать одежду, которую не носили год
+        summary: Убрать одежду, которая год пролежала без дела
       es:
-        summary: Quitar la ropa que no te has puesto en un año
+        summary: Quitar la ropa que no me he puesto en un año
   - id: simplicity.simple-wardrobe.donate
     target_level: min
     duration_minutes: 20
@@ -462,7 +462,7 @@ goals:
       ru:
         summary: Придерживаться нескольких цветов
       es:
-        summary: Limitarte a unos pocos colores
+        summary: Limitarme a unos pocos colores
   - id: simplicity.simple-wardrobe.capsule
     target_level: max
     duration_minutes: 60
@@ -514,11 +514,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: List simple pleasures you love
+        summary: List simple pleasures I love
       ru:
         summary: Перечислить любимые простые удовольствия
       es:
-        summary: Anotar placeres sencillos que te encantan
+        summary: Anotar placeres sencillos que me encantan
   - id: simplicity.simple-pleasures.schedule
     target_level: mid
     repeat_rule: weekly
@@ -579,11 +579,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List every goal you're carrying
+        summary: List every goal I'm carrying
       ru:
-        summary: Перечислить все цели, которые несёте
+        summary: Перечислить все цели, которые сейчас на мне
       es:
-        summary: Anotar todas las metas que tienes
+        summary: Anotar todas las metas que tengo
   - id: simplicity.simple-goals.why
     target_level: min
     duration_minutes: 15
@@ -620,11 +620,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Review progress on your three each month
+        summary: Review progress on my three each month
       ru:
         summary: Ежемесячно оценивать прогресс по трём целям
       es:
-        summary: Revisar cada mes los avances de tus tres metas
+        summary: Revisar cada mes los avances de mis tres metas
 - id: simplicity.simple-communication
   value_keys:
   - simplicity
@@ -690,11 +690,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask if your messages are easy to follow
+        summary: Ask if my messages are easy to follow
       ru:
-        summary: Спросить, легко ли понимать ваши сообщения
+        summary: Спросить, легко ли понимать мои сообщения
       es:
-        summary: Preguntar si tus mensajes se entienden bien
+        summary: Preguntar si mis mensajes se entienden bien
 - id: simplicity.simple-living-reflect
   value_keys:
   - simplicity
@@ -724,22 +724,22 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write what 'enough' means for you
+        summary: Write what 'enough' means for me
       ru:
-        summary: Записать, что для вас значит «достаточно»
+        summary: Записать, что для меня значит «достаточно»
       es:
-        summary: Escribir qué significa «suficiente» para ti
+        summary: Escribir qué significa «suficiente» para mí
   - id: simplicity.simple-living-reflect.gratitude
     target_level: min
     repeat_rule: daily
     duration_minutes: 2
     i18n:
       en:
-        summary: Note one thing you already have and value
+        summary: Note one thing I already have and value
       ru:
-        summary: Отмечать одно, что уже есть и что цените
+        summary: Отмечать одно, что уже есть и что ценю
       es:
-        summary: Anotar algo que ya tienes y valoras
+        summary: Anotar algo que ya tengo y valoro
   - id: simplicity.simple-living-reflect.wants
     target_level: mid
     duration_minutes: 5
@@ -749,7 +749,7 @@ goals:
       ru:
         summary: Перед покупкой спрашивать «хочу или нужно?»
       es:
-        summary: Antes de comprar, preguntarte «¿lo quiero o lo necesito?»
+        summary: Antes de comprar, preguntarme «¿lo quiero o lo necesito?»
   - id: simplicity.simple-living-reflect.read
     target_level: mid
     i18n:
@@ -765,8 +765,8 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Reflect monthly on how content you feel
+        summary: Reflect monthly on how content I feel
       ru:
-        summary: Ежемесячно размышлять, насколько вы довольны
+        summary: Ежемесячно размышлять, сколько в жизни удовлетворённости
       es:
-        summary: Reflexionar cada mes sobre lo satisfecho que te sientes
+        summary: Reflexionar cada mes sobre mi grado de satisfacción

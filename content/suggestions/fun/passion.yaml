@@ -59,11 +59,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List things you'd do even if unpaid
+        summary: List things I'd do even if unpaid
       ru:
-        summary: Перечислить, чем бы занимались бесплатно
+        summary: Перечислить, чем хотелось бы заниматься даже бесплатно
       es:
-        summary: Anotar lo que harías aunque no te pagaran
+        summary: Anotar lo que haría aunque no me pagaran
   - id: passion.find-passion.try-three
     target_level: min
     duration_minutes: 180
@@ -79,11 +79,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Rate how alive each made you feel
+        summary: Rate how alive each made me feel
       ru:
-        summary: Оценить, насколько живым вы себя чувствовали
+        summary: Оценить, насколько каждое занятие наполняет жизнью
       es:
-        summary: Puntuar cuánto te hizo sentir vivo cada una
+        summary: Puntuar cuánta vida me dio cada una
   - id: passion.find-passion.pick
     target_level: mid
     duration_minutes: 10
@@ -168,11 +168,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Ask for feedback on your work
+        summary: Ask for feedback on my work
       ru:
         summary: Попросить отзыв о своей работе
       es:
-        summary: Pedir opiniones sobre tu trabajo
+        summary: Pedir opiniones sobre mi trabajo
   - id: passion.deepen-craft.showcase
     target_level: max
     duration_minutes: 120
@@ -212,21 +212,21 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Join an online group for your passion
+        summary: Join an online group for my passion
       ru:
         summary: Вступить в онлайн-группу по увлечению
       es:
-        summary: Unirte a un grupo en línea de tu pasión
+        summary: Unirme a un grupo en línea de mi pasión
   - id: passion.passion-community.post
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Share something you made or learned
+        summary: Share something I made or learned
       ru:
-        summary: Поделиться тем, что сделали или узнали
+        summary: Поделиться тем, что удалось сделать или узнать
       es:
-        summary: Compartir algo que hiciste o aprendiste
+        summary: Compartir algo que hice o aprendí
   - id: passion.passion-community.meetup
     target_level: mid
     repeat_rule: monthly
@@ -288,11 +288,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Block two hours in your calendar
+        summary: Block two hours in my calendar
       ru:
         summary: Отметить два часа в календаре
       es:
-        summary: Reservar dos horas en tu agenda
+        summary: Reservar dos horas en mi agenda
   - id: passion.passion-time.trade
     target_level: min
     i18n:
@@ -514,11 +514,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Find a festival, fair or conference in your passion
+        summary: Find a festival, fair or conference in my passion
       ru:
         summary: Найти фестиваль, выставку или конференцию
       es:
-        summary: Buscar un festival, feria o congreso de tu pasión
+        summary: Buscar un festival, feria o congreso de mi pasión
   - id: passion.passion-event.budget
     target_level: min
     duration_minutes: 20
@@ -534,11 +534,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Book your place
+        summary: Book my place
       ru:
         summary: Забронировать место
       es:
-        summary: Reservar tu plaza
+        summary: Reservar mi plaza
   - id: passion.passion-event.plan
     target_level: mid
     duration_minutes: 30
@@ -587,21 +587,21 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List passions you've let go
+        summary: List passions I've let go
       ru:
         summary: Перечислить заброшенные увлечения
       es:
-        summary: Anotar pasiones que has dejado
+        summary: Anotar pasiones que he dejado
   - id: passion.rekindle.why-stopped
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Write why you stopped
+        summary: Write why I stopped
       ru:
-        summary: Записать, почему бросили
+        summary: Записать, почему это было брошено
       es:
-        summary: Escribir por qué lo dejaste
+        summary: Escribir por qué lo dejé
   - id: passion.rekindle.try-again
     target_level: mid
     duration_minutes: 60
@@ -617,11 +617,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Remove one obstacle that stopped you
+        summary: Remove one obstacle that stopped me
       ru:
         summary: Убрать одно препятствие, которое мешало
       es:
-        summary: Quitar un obstáculo que te frenó
+        summary: Quitar un obstáculo que me frenó
   - id: passion.rekindle.regular
     target_level: max
     repeat_rule: weekly
@@ -662,11 +662,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write where your passion could help at work
+        summary: Write where my passion could help at work
       ru:
         summary: Записать, где увлечение может помочь на работе
       es:
-        summary: Escribir dónde podría ayudar tu pasión en el trabajo
+        summary: Escribir dónde podría ayudar mi pasión en el trabajo
   - id: passion.passion-career.suggest
     target_level: mid
     duration_minutes: 20
@@ -682,11 +682,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Talk to someone in a role you'd love
+        summary: Talk to someone in a role I'd love
       ru:
         summary: Поговорить с человеком на желанной должности
       es:
-        summary: Hablar con alguien en un puesto que te encantaría
+        summary: Hablar con alguien en un puesto que me encantaría
   - id: passion.passion-career.course
     target_level: max
     i18n:
@@ -701,11 +701,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Apply for a role closer to your passion
+        summary: Apply for a role closer to my passion
       ru:
         summary: Подать заявку на роль ближе к увлечению
       es:
-        summary: Solicitar un puesto más cercano a tu pasión
+        summary: Solicitar un puesto más cercano a mi pasión
 - id: passion.passion-journal
   value_keys:
   - passion
@@ -735,22 +735,22 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Start a notebook for your passion
+        summary: Start a notebook for my passion
       ru:
         summary: Завести блокнот для увлечения
       es:
-        summary: Empezar un cuaderno para tu pasión
+        summary: Empezar un cuaderno para mi pasión
   - id: passion.passion-journal.weekly
     target_level: min
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: Write what you did and learned
+        summary: Write what I did and learned
       ru:
-        summary: Записать, что сделали и узнали
+        summary: Записать, что удалось сделать и узнать
       es:
-        summary: Escribir lo que hiciste y aprendiste
+        summary: Escribir lo que hice y aprendí
   - id: passion.passion-journal.session
     target_level: mid
     duration_minutes: 5
@@ -766,11 +766,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Add photos of your progress
+        summary: Add photos of my progress
       ru:
         summary: Добавлять фото прогресса
       es:
-        summary: Añadir fotos de tus avances
+        summary: Añadir fotos de mis avances
   - id: passion.passion-journal.review
     target_level: max
     repeat_rule: yearly

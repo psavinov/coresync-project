@@ -60,11 +60,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write what you want guidance on
+        summary: Write what I want guidance on
       ru:
         summary: Записать, в чём нужен совет
       es:
-        summary: Escribir en qué quieres orientación
+        summary: Escribir en qué quiero orientación
   - id: guidance.find-mentor.list
     target_level: min
     duration_minutes: 20
@@ -101,11 +101,11 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Meet monthly and report back on advice you used
+        summary: Meet monthly and report back on advice I used
       ru:
         summary: Встречаться ежемесячно и рассказывать о применённых советах
       es:
-        summary: Reuniros cada mes y contar qué consejos aplicaste
+        summary: Reunirnos cada mes y contar qué consejos apliqué
 - id: guidance.mentor-others
   value_keys:
   - guidance
@@ -139,7 +139,7 @@ goals:
       ru:
         summary: Предложить наставничество младшему коллеге
       es:
-        summary: Ofrecerte como mentor a un compañero júnior
+        summary: Ofrecerme como mentor a un compañero júnior
   - id: guidance.mentor-others.goals
     target_level: min
     duration_minutes: 30
@@ -283,11 +283,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List three people whose judgement you trust
+        summary: List three people whose judgement I trust
       ru:
-        summary: Перечислить трёх людей, чьему суждению доверяете
+        summary: Перечислить трёх людей, чьему суждению доверяю
       es:
-        summary: Anotar tres personas en cuyo criterio confías
+        summary: Anotar tres personas en cuyo criterio confío
   - id: guidance.seek-advice.professional
     target_level: min
     i18n:
@@ -302,32 +302,32 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Ask one for advice on your next big decision
+        summary: Ask one for advice on my next big decision
       ru:
         summary: Попросить одного совета по следующему важному решению
       es:
-        summary: Pedir consejo a una de ellas en tu próxima gran decisión
+        summary: Pedir consejo a una de ellas en mi próxima gran decisión
   - id: guidance.seek-advice.thank
     target_level: mid
     duration_minutes: 5
     i18n:
       en:
-        summary: Tell them what you decided and thank them
+        summary: Tell them what I decided and thank them
       ru:
         summary: Рассказать о решении и поблагодарить
       es:
-        summary: Contarle qué decidiste y agradecérselo
+        summary: Contarle qué decidí y agradecérselo
   - id: guidance.seek-advice.board
     target_level: max
     repeat_rule: yearly
     duration_minutes: 60
     i18n:
       en:
-        summary: Meet your advisers once a year
+        summary: Meet my advisers once a year
       ru:
         summary: Встречаться со своими советчиками раз в год
       es:
-        summary: Reunirte con tus consejeros una vez al año
+        summary: Reunirme con mis consejeros una vez al año
 - id: guidance.guide-children
   value_keys:
   - guidance
@@ -365,7 +365,7 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Lower your voice when they're upset
+        summary: Lower my voice when they're upset
       ru:
         summary: Говорить тише, когда они расстроены
       es:
@@ -428,11 +428,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Write what you enjoy and what drains you at work
+        summary: Write what I enjoy and what drains me at work
       ru:
         summary: Записать, что нравится и что изматывает на работе
       es:
-        summary: Escribir qué disfrutas y qué te agota en el trabajo
+        summary: Escribir qué disfruto y qué me agota en el trabajo
   - id: guidance.career-guidance.assessment
     target_level: min
     duration_minutes: 30
@@ -458,11 +458,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Talk to two people in roles you're curious about
+        summary: Talk to two people in roles I'm curious about
       ru:
         summary: Поговорить с двумя людьми на интересующих должностях
       es:
-        summary: Hablar con dos personas en puestos que te interesen
+        summary: Hablar con dos personas en puestos que me interesen
   - id: guidance.career-guidance.step
     target_level: max
     duration_minutes: 20
@@ -598,11 +598,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Ask a wise elder about a question you face
+        summary: Ask a wise elder about a question I face
       ru:
         summary: Спросить мудрого старшего о волнующем вопросе
       es:
-        summary: Preguntar a una persona mayor sabia por una cuestión que te ocupa
+        summary: Preguntar a una persona mayor sabia por una cuestión que me ocupa
   - id: guidance.spiritual-guidance.group
     target_level: mid
     repeat_rule: monthly
@@ -613,7 +613,7 @@ goals:
       ru:
         summary: Вступить в группу размышлений или изучения
       es:
-        summary: Unirte a un grupo de reflexión o estudio
+        summary: Unirme a un grupo de reflexión o estudio
   - id: guidance.spiritual-guidance.practice
     target_level: max
     repeat_rule: daily
@@ -655,11 +655,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Share a lesson you learned with peers
+        summary: Share a lesson I learned with peers
       ru:
         summary: Поделиться уроком с коллегами
       es:
-        summary: Compartir con tus iguales una lección aprendida
+        summary: Compartir con mis iguales una lección aprendida
   - id: guidance.peer-support.ask
     target_level: min
     duration_minutes: 10
@@ -669,7 +669,7 @@ goals:
       ru:
         summary: Спросить коллег, как они справились с похожей задачей
       es:
-        summary: Preguntar a tus iguales cómo resolvieron un problema parecido
+        summary: Preguntar a mis iguales cómo resolvieron un problema parecido
   - id: guidance.peer-support.group
     target_level: mid
     repeat_rule: monthly
@@ -680,7 +680,7 @@ goals:
       ru:
         summary: Вступить в группу взаимной поддержки или создать её
       es:
-        summary: Unirte a un grupo de apoyo entre iguales o formarlo
+        summary: Unirme a un grupo de apoyo entre iguales o formarlo
   - id: guidance.peer-support.listen
     target_level: mid
     i18n:
@@ -730,7 +730,7 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Welcome a newcomer at work or in your area
+        summary: Welcome a newcomer at work or in my area
       ru:
         summary: Поприветствовать новичка на работе или в районе
       es:
@@ -740,11 +740,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Share your top local tips
+        summary: Share my top local tips
       ru:
         summary: Поделиться лучшими местными советами
       es:
-        summary: Compartir tus mejores consejos locales
+        summary: Compartir mis mejores consejos locales
   - id: guidance.give-directions.tour
     target_level: mid
     duration_minutes: 60

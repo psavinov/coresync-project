@@ -60,11 +60,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write how you usually react to change
+        summary: Write how I usually react to change
       ru:
-        summary: Записать, как обычно реагируете на перемены
+        summary: Записать, как обычно реагирую на перемены
       es:
-        summary: Escribir cómo sueles reaccionar al cambio
+        summary: Escribir cómo suelo reaccionar al cambio
   - id: change.embrace-change.breathe
     target_level: min
     duration_minutes: 5
@@ -74,17 +74,17 @@ goals:
       ru:
         summary: Дышать медленно, когда перемены подавляют
       es:
-        summary: Respirar despacio cuando el cambio te abrume
+        summary: Respirar despacio cuando el cambio me abrume
   - id: change.embrace-change.control
     target_level: mid
     duration_minutes: 15
     i18n:
       en:
-        summary: List what you can and can't control in a change
+        summary: List what I can and can't control in a change
       ru:
-        summary: Перечислить, что в переменах можете и не можете контролировать
+        summary: Перечислить, что в переменах могу и не могу контролировать
       es:
-        summary: Anotar lo que puedes y no puedes controlar en un cambio
+        summary: Anotar lo que puedo y no puedo controlar en un cambio
   - id: change.embrace-change.routine
     target_level: mid
     repeat_rule: daily
@@ -136,21 +136,21 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Note each time you do it and what triggered it
+        summary: Note each time I do it and what triggered it
       ru:
         summary: Отмечать каждый раз и что спровоцировало
       es:
-        summary: Anotar cada vez que lo haces y qué lo provocó
+        summary: Anotar cada vez que lo hago y qué lo provocó
   - id: change.break-habit.trigger
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Find your main trigger
+        summary: Find my main trigger
       ru:
         summary: Найти главный триггер
       es:
-        summary: Encontrar tu principal desencadenante
+        summary: Encontrar mi principal desencadenante
   - id: change.break-habit.replace
     target_level: mid
     i18n:
@@ -165,11 +165,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Change your environment to make it harder
+        summary: Change my environment to make it harder
       ru:
         summary: Изменить обстановку, чтобы усложнить привычку
       es:
-        summary: Cambiar tu entorno para ponértelo más difícil
+        summary: Cambiar mi entorno para ponérmelo más difícil
   - id: change.break-habit.support
     target_level: max
     duration_minutes: 30
@@ -229,11 +229,11 @@ goals:
     duration_minutes: 1
     i18n:
       en:
-        summary: Mark each day you do it
+        summary: Mark each day I do it
       ru:
         summary: Отмечать каждый выполненный день
       es:
-        summary: Marcar cada día que la hagas
+        summary: Marcar cada día que la haga
   - id: change.new-routine.grow
     target_level: mid
     i18n:
@@ -283,11 +283,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write why you want to change
+        summary: Write why I want to change
       ru:
-        summary: Записать, почему хотите перемен
+        summary: Записать, почему хочу перемен
       es:
-        summary: Escribir por qué quieres cambiar
+        summary: Escribir por qué quiero cambiar
   - id: change.career-change.research
     target_level: min
     duration_minutes: 60
@@ -395,11 +395,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Remove cues for habits you want to drop
+        summary: Remove cues for habits I want to drop
       ru:
-        summary: Убрать подсказки для привычек, от которых хотите избавиться
+        summary: Убрать подсказки для привычек, от которых хочу избавиться
       es:
-        summary: Quitar las señales de los hábitos que quieres dejar
+        summary: Quitar las señales de los hábitos que quiero dejar
 - id: change.support-others-change
   value_keys:
   - change
@@ -511,11 +511,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Add 'yet' when you say 'I can't'
+        summary: Add 'yet' when I say 'I can't'
       ru:
         summary: Добавлять «пока» к «я не могу»
       es:
-        summary: Añadir «todavía» cuando digas «no puedo»
+        summary: Añadir «todavía» cuando diga «no puedo»
   - id: change.change-mindset.catch
     target_level: mid
     repeat_rule: weekly
@@ -531,11 +531,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Praise effort in yourself and others
+        summary: Praise effort in myself and others
       ru:
         summary: Хвалить себя и других за усилия
       es:
-        summary: Elogiar el esfuerzo en ti y en otros
+        summary: Elogiar el esfuerzo en mí y en otros
   - id: change.change-mindset.hard
     target_level: max
     i18n:
@@ -575,21 +575,21 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write what's changing and what you feel about it
+        summary: Write what's changing and what I feel about it
       ru:
-        summary: Записать, что меняется и что вы чувствуете
+        summary: Записать, что меняется и что я чувствую
       es:
-        summary: Escribir qué está cambiando y cómo te sientes
+        summary: Escribir qué está cambiando y cómo me siento
   - id: change.life-transition.grieve
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Allow yourself to miss what's ending
+        summary: Allow myself to miss what's ending
       ru:
         summary: Позволить себе скучать по уходящему
       es:
-        summary: Permitirte echar de menos lo que termina
+        summary: Permitirme echar de menos lo que termina
   - id: change.life-transition.plan
     target_level: mid
     duration_minutes: 30
@@ -608,7 +608,7 @@ goals:
       ru:
         summary: Опереться на друзей или группу поддержки
       es:
-        summary: Apoyarte en amigos o un grupo de apoyo
+        summary: Apoyarme en amigos o un grupo de apoyo
   - id: change.life-transition.counsellor
     target_level: max
     duration_minutes: 60
@@ -618,7 +618,7 @@ goals:
       ru:
         summary: Обратиться к психологу, если переход даётся тяжело
       es:
-        summary: Ver a un psicólogo si la transición te desborda
+        summary: Ver a un psicólogo si la transición me desborda
 - id: change.try-new-things
   value_keys:
   - change
@@ -657,11 +657,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Visit a place you've never been
+        summary: Visit a place I've never been
       ru:
-        summary: Посетить место, где никогда не были
+        summary: Посетить место, где ещё не доводилось бывать
       es:
-        summary: Visitar un sitio en el que nunca has estado
+        summary: Visitar un sitio en el que nunca he estado
   - id: change.try-new-things.weekly
     target_level: mid
     repeat_rule: weekly
@@ -687,11 +687,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Keep a list of your firsts
+        summary: Keep a list of my firsts
       ru:
         summary: Вести список своих «впервые»
       es:
-        summary: Llevar una lista de tus primeras veces
+        summary: Llevar una lista de mis primeras veces
 - id: change.change-reflection
   value_keys:
   - change
@@ -721,11 +721,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write how you differ from a year ago
+        summary: Write how I differ from a year ago
       ru:
-        summary: Записать, чем отличаетесь от себя год назад
+        summary: Записать, чем отличаюсь от себя год назад
       es:
-        summary: Escribir en qué eres distinto respecto a hace un año
+        summary: Escribir en qué he cambiado respecto a hace un año
   - id: change.change-reflection.photos
     target_level: min
     duration_minutes: 15
@@ -741,22 +741,22 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Note what helped you change
+        summary: Note what helped me change
       ru:
         summary: Отметить, что помогло измениться
       es:
-        summary: Anotar qué te ayudó a cambiar
+        summary: Anotar qué me ayudó a cambiar
   - id: change.change-reflection.letter
     target_level: mid
     repeat_rule: yearly
     duration_minutes: 20
     i18n:
       en:
-        summary: Write a letter to your future self
+        summary: Write a letter to my future self
       ru:
         summary: Написать письмо себе в будущее
       es:
-        summary: Escribir una carta a tu yo futuro
+        summary: Escribir una carta a mi yo futuro
   - id: change.change-reflection.next
     target_level: max
     duration_minutes: 15

@@ -78,11 +78,11 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Look at official data on inequality where you live
+        summary: Look at official data on inequality where I live
       ru:
-        summary: Изучить официальные данные о неравенстве в вашем регионе
+        summary: Изучить официальные данные о неравенстве в моём регионе
       es:
-        summary: Consultar datos oficiales sobre la desigualdad donde vives
+        summary: Consultar datos oficiales sobre la desigualdad donde vivo
   - id: equality.learn-inequality.listen
     target_level: mid
     duration_minutes: 30
@@ -132,21 +132,21 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Research pay ranges in your field
+        summary: Research pay ranges in my field
       ru:
         summary: Изучить диапазоны зарплат в своей сфере
       es:
-        summary: Investigar las bandas salariales de tu campo
+        summary: Investigar las bandas salariales de mi campo
   - id: equality.fair-pay.rights
     target_level: min
     duration_minutes: 30
     i18n:
       en:
-        summary: Learn your rights on equal pay
+        summary: Learn my rights on equal pay
       ru:
         summary: Узнать свои права на равную оплату
       es:
-        summary: Conocer tus derechos sobre igualdad salarial
+        summary: Conocer mis derechos sobre igualdad salarial
   - id: equality.fair-pay.talk
     target_level: mid
     duration_minutes: 20
@@ -161,21 +161,21 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Pay fairly when you hire help
+        summary: Pay fairly when I hire help
       ru:
-        summary: Справедливо платить, когда нанимаете помощь
+        summary: Справедливо платить, когда нанимаю помощь
       es:
-        summary: Pagar de forma justa cuando contratas ayuda
+        summary: Pagar de forma justa cuando contrato ayuda
   - id: equality.fair-pay.advocate
     target_level: max
     duration_minutes: 30
     i18n:
       en:
-        summary: Ask your organisation to publish pay ranges
+        summary: Ask my organisation to publish pay ranges
       ru:
         summary: Попросить организацию публиковать диапазоны зарплат
       es:
-        summary: Pedir a tu organización que publique las bandas salariales
+        summary: Pedir a mi organización que publique las bandas salariales
 - id: equality.equal-home
   value_keys:
   - equality
@@ -219,7 +219,7 @@ goals:
       ru:
         summary: Обсудить, как это ощущается
       es:
-        summary: Hablar de cómo os sentís con ello
+        summary: Hablar de cómo nos sentimos con ello
   - id: equality.equal-home.rebalance
     target_level: mid
     duration_minutes: 30
@@ -435,11 +435,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Catch yourself before interrupting
+        summary: Catch myself before interrupting
       ru:
         summary: Ловить себя, прежде чем перебить
       es:
-        summary: Pillarte antes de interrumpir
+        summary: Pillarme antes de interrumpir
   - id: equality.equal-voice.redirect
     target_level: mid
     i18n:
@@ -591,7 +591,7 @@ goals:
       ru:
         summary: Пожертвовать или стать членом
       es:
-        summary: Donar o hacerte socio
+        summary: Donar o hacerme socio
   - id: equality.support-equality-orgs.volunteer
     target_level: mid
     duration_minutes: 120
@@ -679,11 +679,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Show fairness in how you treat everyone
+        summary: Show fairness in how I treat everyone
       ru:
         summary: Показывать справедливость в отношении ко всем
       es:
-        summary: Mostrar justicia en cómo tratas a todos
+        summary: Mostrar justicia en cómo trato a todos
 - id: equality.equal-self-respect
   value_keys:
   - equality
@@ -713,11 +713,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note when you put yourself down
+        summary: Note when I put myself down
       ru:
-        summary: Отмечать, когда принижаете себя
+        summary: Отмечать, когда принижаю себя
       es:
-        summary: Anotar cuándo te menosprecias
+        summary: Anotar cuándo me menosprecio
   - id: equality.equal-self-respect.reframe
     target_level: min
     duration_minutes: 5
@@ -733,11 +733,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask for something you deserve
+        summary: Ask for something I deserve
       ru:
-        summary: Попросить то, что заслуживаете
+        summary: Попросить то, что заслуживаю
       es:
-        summary: Pedir algo que mereces
+        summary: Pedir algo que merezco
   - id: equality.equal-self-respect.balance
     target_level: mid
     duration_minutes: 15
@@ -753,8 +753,8 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Talk to a counsellor if you struggle with self-respect
+        summary: Talk to a counsellor if I struggle with self-respect
       ru:
         summary: Обратиться к психологу при трудностях с самоуважением
       es:
-        summary: Hablar con un psicólogo si te cuesta respetarte
+        summary: Hablar con un psicólogo si me cuesta respetarme

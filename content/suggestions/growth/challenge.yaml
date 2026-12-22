@@ -60,11 +60,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List twelve challenges you'd like to try
+        summary: List twelve challenges I'd like to try
       ru:
         summary: Составить список из двенадцати вызовов
       es:
-        summary: Hacer una lista de doce retos que te gustaría probar
+        summary: Hacer una lista de doce retos que me gustaría probar
   - id: challenge.monthly-challenge.first
     target_level: min
     i18n:
@@ -84,7 +84,7 @@ goals:
       ru:
         summary: Отслеживать прогресс каждую неделю
       es:
-        summary: Seguir tus avances cada semana
+        summary: Seguir mis avances cada semana
   - id: challenge.monthly-challenge.share
     target_level: mid
     duration_minutes: 10
@@ -136,11 +136,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Check with a doctor if you have health concerns
+        summary: Check with a doctor if I have health concerns
       ru:
         summary: Проконсультироваться с врачом при проблемах со здоровьем
       es:
-        summary: Consultar con un médico si tienes dudas de salud
+        summary: Consultar con un médico si tengo dudas de salud
   - id: challenge.physical-challenge.choose
     target_level: min
     duration_minutes: 20
@@ -209,21 +209,21 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Read a book that's slightly beyond you
+        summary: Read a book that's slightly beyond me
       ru:
-        summary: Прочитать книгу чуть выше вашего уровня
+        summary: Прочитать книгу чуть выше моего уровня
       es:
-        summary: Leer un libro un poco por encima de tu nivel
+        summary: Leer un libro un poco por encima de mi nivel
   - id: challenge.intellectual-challenge.notes
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Summarise each chapter in your own words
+        summary: Summarise each chapter in my own words
       ru:
         summary: Пересказывать каждую главу своими словами
       es:
-        summary: Resumir cada capítulo con tus palabras
+        summary: Resumir cada capítulo con mis palabras
   - id: challenge.intellectual-challenge.course
     target_level: mid
     i18n:
@@ -283,11 +283,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List things that make you a little nervous
+        summary: List things that make me a little nervous
       ru:
         summary: Перечислить то, что вызывает лёгкое волнение
       es:
-        summary: Anotar cosas que te ponen un poco nervioso
+        summary: Anotar cosas que me dan un poco de nervios
   - id: challenge.comfort-zone.small
     target_level: min
     i18n:
@@ -302,11 +302,11 @@ goals:
     repeat_rule: weekly
     i18n:
       en:
-        summary: Do one thing outside your comfort zone each week
+        summary: Do one thing outside my comfort zone each week
       ru:
         summary: Каждую неделю делать что-то вне зоны комфорта
       es:
-        summary: Hacer algo fuera de tu zona de confort cada semana
+        summary: Hacer algo fuera de mi zona de confort cada semana
   - id: challenge.comfort-zone.reflect
     target_level: mid
     duration_minutes: 5
@@ -316,16 +316,16 @@ goals:
       ru:
         summary: Записывать ощущения после
       es:
-        summary: Anotar cómo te sentiste después
+        summary: Anotar cómo me sentí después
   - id: challenge.comfort-zone.leap
     target_level: max
     i18n:
       en:
-        summary: Take one big step you've been avoiding
+        summary: Take one big step I've been avoiding
       ru:
-        summary: Сделать один большой шаг, которого избегали
+        summary: Сделать один большой шаг, который давно откладываю
       es:
-        summary: Dar un gran paso que has estado evitando
+        summary: Dar un gran paso que he estado evitando
 - id: challenge.career-challenge
   value_keys:
   - challenge
@@ -355,11 +355,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Ask your manager for a stretch assignment
+        summary: Ask my manager for a stretch assignment
       ru:
         summary: Попросить руководителя о задаче на вырост
       es:
-        summary: Pedir a tu responsable una tarea que te exija
+        summary: Pedir a mi responsable una tarea que me exija
   - id: challenge.career-challenge.skills
     target_level: min
     duration_minutes: 20
@@ -369,7 +369,7 @@ goals:
       ru:
         summary: Перечислить навыки, которые она разовьёт
       es:
-        summary: Anotar las habilidades que te hará desarrollar
+        summary: Anotar las habilidades que me hará desarrollar
   - id: challenge.career-challenge.lead
     target_level: mid
     i18n:
@@ -378,17 +378,17 @@ goals:
       ru:
         summary: Вызваться руководить трудным проектом
       es:
-        summary: Ofrecerte para dirigir un proyecto difícil
+        summary: Ofrecerme para dirigir un proyecto difícil
   - id: challenge.career-challenge.support
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Find a mentor to support you
+        summary: Find a mentor to support me
       ru:
         summary: Найти наставника для поддержки
       es:
-        summary: Buscar un mentor que te apoye
+        summary: Buscar un mentor que me apoye
   - id: challenge.career-challenge.deliver
     target_level: max
     i18n:
@@ -427,21 +427,21 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write a belief you hold strongly
+        summary: Write a belief I hold strongly
       ru:
-        summary: Записать убеждение, в котором вы уверены
+        summary: Записать убеждение, в котором нет сомнений
       es:
-        summary: Escribir una creencia que tengas muy firme
+        summary: Escribir una creencia que tenga muy firme
   - id: challenge.challenge-beliefs.why
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Write why you hold it
+        summary: Write why I hold it
       ru:
-        summary: Записать, почему так считаете
+        summary: Записать, почему так считаю
       es:
-        summary: Escribir por qué la tienes
+        summary: Escribir por qué la tengo
   - id: challenge.challenge-beliefs.counter
     target_level: mid
     duration_minutes: 30
@@ -467,11 +467,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note one view you've updated
+        summary: Note one view I've updated
       ru:
         summary: Отметить одно изменённое мнение
       es:
-        summary: Anotar una opinión que hayas cambiado
+        summary: Anotar una opinión que haya cambiado
 - id: challenge.creative-challenge
   value_keys:
   - challenge
@@ -532,11 +532,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Share your favourite piece each week
+        summary: Share my favourite piece each week
       ru:
         summary: Делиться лучшей работой каждую неделю
       es:
-        summary: Compartir tu pieza favorita cada semana
+        summary: Compartir mi pieza favorita cada semana
   - id: challenge.creative-challenge.finish
     target_level: max
     i18n:
@@ -575,11 +575,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Pick a skill you've always found hard
+        summary: Pick a skill I've always found hard
       ru:
         summary: Выбрать навык, который всегда давался трудно
       es:
-        summary: Elegir una habilidad que siempre te ha costado
+        summary: Elegir una habilidad que siempre me ha costado
   - id: challenge.learn-hard-skill.teacher
     target_level: min
     duration_minutes: 30
@@ -600,7 +600,7 @@ goals:
       ru:
         summary: Практиковаться каждую неделю, даже когда раздражает
       es:
-        summary: Practicar cada semana, aunque te frustre
+        summary: Practicar cada semana, aunque me frustre
   - id: challenge.learn-hard-skill.small-wins
     target_level: mid
     duration_minutes: 5
@@ -616,11 +616,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Test yourself on a real task
+        summary: Test myself on a real task
       ru:
         summary: Проверить себя на реальной задаче
       es:
-        summary: Ponerte a prueba en una tarea real
+        summary: Ponerme a prueba en una tarea real
 - id: challenge.social-challenge
   value_keys:
   - challenge
@@ -669,21 +669,21 @@ goals:
     duration_minutes: 120
     i18n:
       en:
-        summary: Attend an event on your own
+        summary: Attend an event on my own
       ru:
-        summary: Сходить на мероприятие одному
+        summary: Сходить на мероприятие без компании
       es:
-        summary: Ir solo a un evento
+        summary: Ir a un evento sin compañía
   - id: challenge.social-challenge.follow-up
     target_level: mid
     duration_minutes: 10
     i18n:
       en:
-        summary: Follow up with someone you met
+        summary: Follow up with someone I met
       ru:
         summary: Написать новому знакомому
       es:
-        summary: Escribir a alguien que conociste
+        summary: Escribir a alguien que conocí
   - id: challenge.social-challenge.host
     target_level: max
     duration_minutes: 180
@@ -733,11 +733,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Write what helped you push through
+        summary: Write what helped me push through
       ru:
         summary: Записать, что помогло справиться
       es:
-        summary: Escribir qué te ayudó a seguir
+        summary: Escribir qué me ayudó a seguir
   - id: challenge.reflect-challenges.pattern
     target_level: mid
     repeat_rule: monthly
@@ -764,8 +764,8 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Plan how to apply one lesson to your next challenge
+        summary: Plan how to apply one lesson to my next challenge
       ru:
         summary: Спланировать, как применить урок в следующем вызове
       es:
-        summary: Planear cómo aplicar una lección a tu próximo reto
+        summary: Planear cómo aplicar una lección a mi próximo reto

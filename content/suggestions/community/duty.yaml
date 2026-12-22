@@ -59,11 +59,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Check your voter registration
+        summary: Check my voter registration
       ru:
         summary: Проверить регистрацию избирателя
       es:
-        summary: Comprobar tu inscripción para votar
+        summary: Comprobar mi inscripción para votar
   - id: duty.civic-duties.vote
     target_level: min
     duration_minutes: 60
@@ -103,7 +103,7 @@ goals:
       ru:
         summary: Исполнять обязанности присяжного, на избирательном участке или в местном совете по призыву
       es:
-        summary: Servir en un jurado, mesa electoral o junta local cuando te llamen
+        summary: Servir en un jurado, mesa electoral o junta local cuando me llamen
 - id: duty.care-parents
   value_keys:
   - duty
@@ -178,7 +178,7 @@ goals:
       ru:
         summary: Договориться о плане ухода с братьями и сёстрами
       es:
-        summary: Acordar un plan de cuidados con tus hermanos
+        summary: Acordar un plan de cuidados con mis hermanos
 - id: duty.paperwork
   value_keys:
   - duty
@@ -228,11 +228,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Put tax and bill deadlines in your calendar
+        summary: Put tax and bill deadlines in my calendar
       ru:
         summary: Внести сроки налогов и счетов в календарь
       es:
-        summary: Apuntar en tu agenda los plazos de impuestos y facturas
+        summary: Apuntar en mi agenda los plazos de impuestos y facturas
   - id: duty.paperwork.autopay
     target_level: mid
     duration_minutes: 20
@@ -282,21 +282,21 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write down your key responsibilities
+        summary: Write down my key responsibilities
       ru:
         summary: Записать ключевые обязанности
       es:
-        summary: Escribir tus responsabilidades clave
+        summary: Escribir mis responsabilidades clave
   - id: duty.duty-at-work.confirm
     target_level: min
     duration_minutes: 20
     i18n:
       en:
-        summary: Confirm them with your manager
+        summary: Confirm them with my manager
       ru:
         summary: Согласовать их с руководителем
       es:
-        summary: Confirmarlas con tu responsable
+        summary: Confirmarlas con mi responsable
   - id: duty.duty-at-work.track
     target_level: mid
     repeat_rule: weekly
@@ -431,7 +431,7 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Learn your local recycling rules
+        summary: Learn my local recycling rules
       ru:
         summary: Изучить местные правила сортировки
       es:
@@ -472,11 +472,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Review your habits monthly
+        summary: Review my habits monthly
       ru:
         summary: Пересматривать привычки ежемесячно
       es:
-        summary: Revisar tus hábitos cada mes
+        summary: Revisar mis hábitos cada mes
 - id: duty.keep-word
   value_keys:
   - duty
@@ -506,11 +506,11 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Note every promise you make
+        summary: Note every promise I make
       ru:
         summary: Записывать каждое обещание
       es:
-        summary: Anotar cada promesa que haces
+        summary: Anotar cada promesa que hago
   - id: duty.keep-word.careful
     target_level: min
     i18n:
@@ -526,32 +526,32 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Check your promises list weekly
+        summary: Check my promises list weekly
       ru:
         summary: Еженедельно проверять список обещаний
       es:
-        summary: Revisar tu lista de promesas cada semana
+        summary: Revisar mi lista de promesas cada semana
   - id: duty.keep-word.renegotiate
     target_level: mid
     duration_minutes: 5
     i18n:
       en:
-        summary: Renegotiate early if you can't deliver
+        summary: Renegotiate early if I can't deliver
       ru:
-        summary: Заранее пересогласовывать, если не успеваете
+        summary: Заранее пересогласовывать, если не успеваю
       es:
-        summary: Renegociar pronto si no puedes cumplir
+        summary: Renegociar pronto si no puedo cumplir
   - id: duty.keep-word.reflect
     target_level: max
     repeat_rule: monthly
     duration_minutes: 10
     i18n:
       en:
-        summary: Reflect on how reliably you kept your word
+        summary: Reflect on how reliably I kept my word
       ru:
-        summary: Подумать, насколько надёжно держали слово
+        summary: Подумать, насколько надёжно удаётся держать слово
       es:
-        summary: Reflexionar sobre lo bien que cumpliste tu palabra
+        summary: Reflexionar sobre lo bien que cumplí mi palabra
 - id: duty.duty-health
   value_keys:
   - duty
@@ -582,11 +582,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Book a yearly check-up with your doctor
+        summary: Book a yearly check-up with my doctor
       ru:
         summary: Записываться на ежегодный осмотр к врачу
       es:
-        summary: Pedir una revisión anual con tu médico
+        summary: Pedir una revisión anual con mi médico
   - id: duty.duty-health.dentist
     target_level: min
     duration_minutes: 60
@@ -602,11 +602,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Ask your doctor which screenings you need
+        summary: Ask my doctor which screenings I need
       ru:
         summary: Спросить врача, какие обследования нужны
       es:
-        summary: Preguntar a tu médico qué revisiones necesitas
+        summary: Preguntar a mi médico qué revisiones necesito
   - id: duty.duty-health.walk
     target_level: mid
     repeat_rule: daily
@@ -661,7 +661,7 @@ goals:
       ru:
         summary: Вступить в группу жильцов или родителей
       es:
-        summary: Unirte a un grupo de vecinos o de padres
+        summary: Unirme a un grupo de vecinos o de padres
   - id: duty.duty-community.attend
     target_level: min
     duration_minutes: 60
@@ -680,7 +680,7 @@ goals:
       ru:
         summary: Вызваться на небольшую роль
       es:
-        summary: Ofrecerte para un pequeño papel
+        summary: Ofrecerme para un pequeño papel
   - id: duty.duty-community.clean-up
     target_level: mid
     duration_minutes: 120
@@ -730,30 +730,30 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note when you want to back out and why
+        summary: Note when I want to back out and why
       ru:
         summary: Отмечать, когда хочется отказаться и почему
       es:
-        summary: Anotar cuándo quieres echarte atrás y por qué
+        summary: Anotar cuándo quiero echarme atrás y por qué
   - id: duty.honour-commitments-hard.remind
     target_level: min
     duration_minutes: 5
     i18n:
       en:
-        summary: Remind yourself why you said yes
+        summary: Remind myself why I said yes
       ru:
-        summary: Напомнить себе, почему согласились
+        summary: Напомнить себе причины своего согласия
       es:
-        summary: Recordarte por qué dijiste que sí
+        summary: Recordarme por qué dije que sí
   - id: duty.honour-commitments-hard.finish
     target_level: mid
     i18n:
       en:
-        summary: Finish one commitment you wanted to drop
+        summary: Finish one commitment I wanted to drop
       ru:
         summary: Завершить одно дело, которое хотелось бросить
       es:
-        summary: Terminar un compromiso que querías dejar
+        summary: Terminar un compromiso que quería dejar
   - id: duty.honour-commitments-hard.support
     target_level: mid
     duration_minutes: 10
@@ -769,8 +769,8 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: If you must leave, give notice and hand over well
+        summary: If I must leave, give notice and hand over well
       ru:
         summary: Если нужно уйти, предупредить и хорошо передать дела
       es:
-        summary: Si debes dejarlo, avisa con tiempo y haz un buen traspaso
+        summary: Si debo dejarlo, avisar con tiempo y hacer un buen traspaso

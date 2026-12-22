@@ -60,11 +60,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List groups that fit your interests
+        summary: List groups that fit my interests
       ru:
         summary: Составить список групп по интересам
       es:
-        summary: Anotar grupos que encajen con tus intereses
+        summary: Anotar grupos que encajen con mis intereses
   - id: belonging.find-community.try-two
     target_level: min
     duration_minutes: 180
@@ -104,7 +104,7 @@ goals:
       ru:
         summary: Предложить помощь с чем-нибудь
       es:
-        summary: Ofrecerte a ayudar con algo
+        summary: Ofrecerme a ayudar con algo
 - id: belonging.know-neighbours
   value_keys:
   - belonging
@@ -134,32 +134,32 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Introduce yourself to a neighbour
+        summary: Introduce myself to a neighbour
       ru:
         summary: Представиться соседу
       es:
-        summary: Presentarte a un vecino
+        summary: Presentarme a un vecino
   - id: belonging.know-neighbours.names
     target_level: min
     duration_minutes: 5
     i18n:
       en:
-        summary: Write down neighbours' names so you remember
+        summary: Write down neighbours' names so I remember
       ru:
         summary: Записать имена соседей, чтобы запомнить
       es:
-        summary: Apuntar los nombres de tus vecinos para recordarlos
+        summary: Apuntar los nombres de mis vecinos para recordarlos
   - id: belonging.know-neighbours.chat
     target_level: mid
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: Stop for a chat when you meet
+        summary: Stop for a chat when we meet
       ru:
         summary: Останавливаться поболтать при встрече
       es:
-        summary: Pararte a charlar al cruzaros
+        summary: Pararme a charlar al cruzarnos
   - id: belonging.know-neighbours.treat
     target_level: mid
     duration_minutes: 30
@@ -179,7 +179,7 @@ goals:
       ru:
         summary: Создать или вступить в чат соседей
       es:
-        summary: Crear o unirte a un grupo de chat del barrio
+        summary: Crear o unirme a un grupo de chat del barrio
 - id: belonging.team-belonging
   value_keys:
   - belonging
@@ -241,11 +241,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Share something about yourself
+        summary: Share something about myself
       ru:
         summary: Рассказать что-то о себе
       es:
-        summary: Contar algo sobre ti
+        summary: Contar algo sobre mí
   - id: belonging.team-belonging.buddy
     target_level: max
     duration_minutes: 60
@@ -255,7 +255,7 @@ goals:
       ru:
         summary: Вызваться наставником для нового коллеги
       es:
-        summary: Ofrecerte como compañero guía de alguien nuevo
+        summary: Ofrecerme como compañero guía de alguien nuevo
 - id: belonging.family-roots
   value_keys:
   - belonging
@@ -325,11 +325,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Visit a place your family comes from
+        summary: Visit a place my family comes from
       ru:
         summary: Побывать в месте, откуда родом семья
       es:
-        summary: Visitar un lugar de donde viene tu familia
+        summary: Visitar un lugar de donde viene mi familia
 - id: belonging.club-membership
   value_keys:
   - belonging
@@ -359,7 +359,7 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: 'Find clubs near you: sport, books, crafts'
+        summary: 'Find clubs near me: sport, books, crafts'
       ru:
         summary: 'Найти клубы рядом: спорт, книги, рукоделие'
       es:
@@ -383,7 +383,7 @@ goals:
       ru:
         summary: Вступить в клуб
       es:
-        summary: Hacerte socio
+        summary: Hacerme socio
   - id: belonging.club-membership.regular
     target_level: mid
     repeat_rule: weekly
@@ -404,7 +404,7 @@ goals:
       ru:
         summary: Вызваться на небольшую роль в клубе
       es:
-        summary: Ofrecerte para una pequeña tarea en el club
+        summary: Ofrecerme para una pequeña tarea en el club
 - id: belonging.inner-circle
   value_keys:
   - belonging
@@ -434,11 +434,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: List the five people you feel closest to
+        summary: List the five people I feel closest to
       ru:
         summary: Перечислить пятерых самых близких людей
       es:
-        summary: Anotar las cinco personas más cercanas a ti
+        summary: Anotar las cinco personas más cercanas a mí
   - id: belonging.inner-circle.check-in
     target_level: mid
     repeat_rule: weekly
@@ -465,11 +465,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Show up when one of them needs you
+        summary: Show up when one of them needs me
       ru:
-        summary: Приходить, когда кому-то из них нужны
+        summary: Приходить, когда кому-то из них нужна помощь
       es:
-        summary: Estar ahí cuando una de ellas te necesite
+        summary: Estar ahí cuando una de ellas me necesite
   - id: belonging.inner-circle.traditions
     target_level: max
     repeat_rule: yearly
@@ -597,7 +597,7 @@ goals:
       ru:
         summary: Выбрать любимые кафе, парк и магазин
       es:
-        summary: Elegir tu café, parque y tienda favoritos
+        summary: Elegir mi café, parque y tienda favoritos
   - id: belonging.new-city-belong.regular
     target_level: mid
     repeat_rule: weekly
@@ -669,11 +669,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Introduce yourself
+        summary: Introduce myself
       ru:
         summary: Представиться
       es:
-        summary: Presentarte
+        summary: Presentarme
   - id: belonging.online-community.weekly
     target_level: mid
     repeat_rule: weekly
@@ -734,11 +734,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Share a meal with your household or friends
+        summary: Share a meal with my household or friends
       ru:
         summary: Разделить трапезу с домашними или друзьями
       es:
-        summary: Compartir una comida con tu casa o tus amigos
+        summary: Compartir una comida con mi casa o mis amigos
   - id: belonging.shared-rituals.no-phones
     target_level: min
     i18n:
@@ -758,7 +758,7 @@ goals:
       ru:
         summary: Устраивать или посещать ежемесячную встречу
       es:
-        summary: Organizar o unirte a un encuentro mensual
+        summary: Organizar o unirme a un encuentro mensual
   - id: belonging.shared-rituals.celebrate
     target_level: mid
     duration_minutes: 60

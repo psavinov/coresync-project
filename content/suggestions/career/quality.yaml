@@ -133,11 +133,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Collect three examples of excellent work in your field
+        summary: Collect three examples of excellent work in my field
       ru:
         summary: Собрать три примера отличной работы в своей сфере
       es:
-        summary: Reunir tres ejemplos de trabajo excelente en tu campo
+        summary: Reunir tres ejemplos de trabajo excelente en mi campo
   - id: quality.craftsmanship.analyse
     target_level: min
     duration_minutes: 30
@@ -164,20 +164,20 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Ask an expert to critique your work
+        summary: Ask an expert to critique my work
       ru:
-        summary: Попросить эксперта оценить вашу работу
+        summary: Попросить эксперта оценить мою работу
       es:
-        summary: Pedir a un experto que critique tu trabajo
+        summary: Pedir a un experto que critique mi trabajo
   - id: quality.craftsmanship.signature
     target_level: max
     i18n:
       en:
-        summary: Finish one piece you're truly proud of
+        summary: Finish one piece I'm truly proud of
       ru:
-        summary: Завершить одну работу, которой искренне гордитесь
+        summary: Завершить одну работу, которой искренне горжусь
       es:
-        summary: Terminar una obra de la que estés realmente orgulloso
+        summary: Terminar una obra que me enorgullezca de verdad
 - id: quality.fewer-better
   value_keys:
   - quality
@@ -207,11 +207,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List everything you're working on
+        summary: List everything I'm working on
       ru:
-        summary: Перечислить всё, над чем работаете
+        summary: Перечислить всё, над чем работаю
       es:
-        summary: Anotar todo aquello en lo que trabajas
+        summary: Anotar todo aquello en lo que trabajo
   - id: quality.fewer-better.rank
     target_level: min
     duration_minutes: 15
@@ -247,11 +247,11 @@ goals:
     duration_minutes: 90
     i18n:
       en:
-        summary: Spend 90 focused minutes on your top task
+        summary: Spend 90 focused minutes on my top task
       ru:
         summary: Уделять 90 минут сосредоточенной работе над главной задачей
       es:
-        summary: Dedicar 90 minutos concentrado a tu tarea principal
+        summary: Dedicar 90 minutos de concentración a mi tarea principal
 - id: quality.review-work
   value_keys:
   - quality
@@ -281,11 +281,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Read your work once before sending
+        summary: Read my work once before sending
       ru:
         summary: Перечитывать работу перед отправкой
       es:
-        summary: Leer tu trabajo una vez antes de enviarlo
+        summary: Leer mi trabajo una vez antes de enviarlo
   - id: quality.review-work.aloud
     target_level: min
     duration_minutes: 10
@@ -324,7 +324,7 @@ goals:
       ru:
         summary: Предложить проверить работу коллеги в ответ
       es:
-        summary: Ofrecerte a revisar el trabajo de un compañero a cambio
+        summary: Ofrecerme a revisar el trabajo de un compañero a cambio
 - id: quality.quality-home
   value_keys:
   - quality
@@ -393,11 +393,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Learn to care for things you own
+        summary: Learn to care for things I own
       ru:
         summary: Научиться ухаживать за своими вещами
       es:
-        summary: Aprender a cuidar lo que tienes
+        summary: Aprender a cuidar lo que tengo
 - id: quality.quality-time
   value_keys:
   - quality
@@ -439,7 +439,7 @@ goals:
       ru:
         summary: Уделять полное внимание собеседнику
       es:
-        summary: Prestar toda tu atención cuando alguien habla
+        summary: Prestar toda mi atención cuando alguien habla
   - id: quality.quality-time.one-to-one
     target_level: mid
     repeat_rule: weekly
@@ -467,11 +467,11 @@ goals:
     duration_minutes: 120
     i18n:
       en:
-        summary: Do a shared activity you both enjoy
+        summary: Do a shared activity we both enjoy
       ru:
         summary: Заниматься общим делом, которое нравится обоим
       es:
-        summary: Hacer una actividad que disfrutéis ambos
+        summary: Hacer una actividad que disfrutemos los dos
 - id: quality.sleep-quality
   value_keys:
   - quality
@@ -505,7 +505,7 @@ goals:
       ru:
         summary: Ложиться в одно время каждый вечер
       es:
-        summary: Acostarte a la misma hora cada noche
+        summary: Acostarme a la misma hora cada noche
   - id: quality.sleep-quality.caffeine
     target_level: min
     i18n:
@@ -525,17 +525,17 @@ goals:
       ru:
         summary: Расслабляться перед сном без экранов
       es:
-        summary: Relajarte antes de dormir sin pantallas
+        summary: Relajarme antes de dormir sin pantallas
   - id: quality.sleep-quality.room
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Make your bedroom dark, cool and quiet
+        summary: Make my bedroom dark, cool and quiet
       ru:
         summary: Сделать спальню тёмной, прохладной и тихой
       es:
-        summary: Hacer tu dormitorio oscuro, fresco y silencioso
+        summary: Hacer mi dormitorio oscuro, fresco y silencioso
   - id: quality.sleep-quality.doctor
     target_level: max
     duration_minutes: 30
@@ -545,7 +545,7 @@ goals:
       ru:
         summary: Обратиться к врачу, если плохой сон длится неделями
       es:
-        summary: Ir al médico si duermes mal durante semanas
+        summary: Ir al médico si duermo mal durante semanas
 - id: quality.quality-food
   value_keys:
   - quality
@@ -587,11 +587,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Read labels on foods you buy often
+        summary: Read labels on foods I buy often
       ru:
         summary: Читать состав часто покупаемых продуктов
       es:
-        summary: Leer las etiquetas de lo que compras a menudo
+        summary: Leer las etiquetas de lo que compro a menudo
   - id: quality.quality-food.veg
     target_level: mid
     repeat_rule: daily
@@ -725,11 +725,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Find the quality standards for your field
+        summary: Find the quality standards for my field
       ru:
         summary: Найти стандарты качества своей сферы
       es:
-        summary: Buscar los estándares de calidad de tu campo
+        summary: Buscar los estándares de calidad de mi campo
   - id: quality.quality-standards.summary
     target_level: min
     duration_minutes: 30
@@ -744,11 +744,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Check your work against them
+        summary: Check my work against them
       ru:
         summary: Сверять работу со стандартами
       es:
-        summary: Contrastar tu trabajo con ellos
+        summary: Contrastar mi trabajo con ellos
   - id: quality.quality-standards.training
     target_level: mid
     i18n:
@@ -763,8 +763,8 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Share the standards with your team
+        summary: Share the standards with my team
       ru:
         summary: Поделиться стандартами с командой
       es:
-        summary: Compartir los estándares con tu equipo
+        summary: Compartir los estándares con mi equipo

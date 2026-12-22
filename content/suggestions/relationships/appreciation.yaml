@@ -71,11 +71,11 @@ goals:
     duration_minutes: 1
     i18n:
       en:
-        summary: 'Thank someone who serves you: a driver, a cashier'
+        summary: 'Thank someone who serves me: a driver, a cashier'
       ru:
-        summary: 'Поблагодарить того, кто вас обслуживает: водителя, кассира'
+        summary: 'Поблагодарить того, кто меня обслуживает: водителя, кассира'
       es:
-        summary: 'Dar las gracias a quien te atiende: un conductor, un cajero'
+        summary: 'Dar las gracias a quien me atiende: un conductor, un cajero'
   - id: appreciation.thank-you-notes.daily
     target_level: mid
     repeat_rule: daily
@@ -138,22 +138,22 @@ goals:
     duration_minutes: 1
     i18n:
       en:
-        summary: Notice one thing your partner did today
+        summary: Notice one thing my partner did today
       ru:
         summary: Заметить одно, что партнёр сделал сегодня
       es:
-        summary: Fijarte en algo que hizo hoy tu pareja
+        summary: Fijarme en algo que hizo hoy mi pareja
   - id: appreciation.appreciate-partner.say
     target_level: mid
     repeat_rule: daily
     duration_minutes: 1
     i18n:
       en:
-        summary: Tell them you noticed and thank them
+        summary: Tell them I noticed and thank them
       ru:
-        summary: Сказать, что заметили, и поблагодарить
+        summary: Сказать, что это не осталось незамеченным, и поблагодарить
       es:
-        summary: Decirle que lo notaste y darle las gracias
+        summary: Decirle que lo noté y darle las gracias
   - id: appreciation.appreciate-partner.chores
     target_level: mid
     i18n:
@@ -169,22 +169,22 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Each share one thing you appreciated this week
+        summary: Each share one thing we appreciated this week
       ru:
-        summary: Делиться друг с другом, что цените за неделю
+        summary: Делиться друг с другом тем, что порадовало за неделю
       es:
-        summary: Compartir cada uno algo que apreciasteis esta semana
+        summary: Compartir cada uno algo que apreciamos esta semana
   - id: appreciation.appreciate-partner.letter
     target_level: max
     repeat_rule: yearly
     duration_minutes: 30
     i18n:
       en:
-        summary: Write a letter of appreciation on your anniversary
+        summary: Write a letter of appreciation on our anniversary
       ru:
         summary: Написать благодарное письмо к годовщине
       es:
-        summary: Escribir una carta de aprecio en vuestro aniversario
+        summary: Escribir una carta de aprecio en nuestro aniversario
 - id: appreciation.appreciate-colleagues
   value_keys:
   - appreciation
@@ -257,11 +257,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Start a weekly thanks round on your team
+        summary: Start a weekly thanks round on my team
       ru:
         summary: Ввести в команде еженедельный круг благодарностей
       es:
-        summary: Empezar una ronda semanal de agradecimientos en tu equipo
+        summary: Empezar una ronda semanal de agradecimientos en mi equipo
 - id: appreciation.appreciate-everyday
   value_keys:
   - appreciation
@@ -296,18 +296,18 @@ goals:
       ru:
         summary: Заметить одну обычную вещь, которая облегчает жизнь
       es:
-        summary: Notar algo cotidiano que te facilita la vida
+        summary: Notar algo cotidiano que me facilita la vida
   - id: appreciation.appreciate-everyday.three
     target_level: mid
     repeat_rule: daily
     duration_minutes: 5
     i18n:
       en:
-        summary: Write three ordinary things you're glad of
+        summary: Write three ordinary things I'm glad of
       ru:
-        summary: Записать три обычные вещи, которым рады
+        summary: Записать три обычные вещи, которые радуют
       es:
-        summary: Escribir tres cosas cotidianas de las que te alegras
+        summary: Escribir tres cosas cotidianas que me alegran
   - id: appreciation.appreciate-everyday.pause
     target_level: mid
     duration_minutes: 1
@@ -317,18 +317,18 @@ goals:
       ru:
         summary: Задержаться и оценить воду или еду
       es:
-        summary: Pararte a apreciar el agua o la comida
+        summary: Pararme a apreciar el agua o la comida
   - id: appreciation.appreciate-everyday.walk
     target_level: max
     repeat_rule: weekly
     duration_minutes: 20
     i18n:
       en:
-        summary: Take a walk noticing what works well around you
+        summary: Take a walk noticing what works well around me
       ru:
         summary: Погулять, замечая, что вокруг устроено хорошо
       es:
-        summary: Pasear notando lo que funciona bien a tu alrededor
+        summary: Pasear notando lo que funciona bien a mi alrededor
   - id: appreciation.appreciate-everyday.share
     target_level: max
     repeat_rule: daily
@@ -486,11 +486,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Recommend a business you love to friends
+        summary: Recommend a business I love to friends
       ru:
         summary: Рекомендовать любимое место друзьям
       es:
-        summary: Recomendar a tus amigos un negocio que te encanta
+        summary: Recomendar a mis amigos un negocio que me encanta
 - id: appreciation.appreciation-jar
   value_keys:
   - appreciation
@@ -531,22 +531,22 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Invite your household to join
+        summary: Invite my household to join
       ru:
         summary: Предложить домашним участвовать
       es:
-        summary: Invitar a tu casa a participar
+        summary: Invitar a mi casa a participar
   - id: appreciation.appreciation-jar.weekly
     target_level: mid
     repeat_rule: weekly
     duration_minutes: 2
     i18n:
       en:
-        summary: Add a note about someone you appreciate
+        summary: Add a note about someone I appreciate
       ru:
-        summary: Добавлять записку о человеке, которого цените
+        summary: Добавлять записку о человеке, которого ценю
       es:
-        summary: Añadir una nota sobre alguien a quien aprecias
+        summary: Añadir una nota sobre alguien a quien aprecio
   - id: appreciation.appreciation-jar.all
     target_level: mid
     i18n:
@@ -598,11 +598,11 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Note one thing you did well today
+        summary: Note one thing I did well today
       ru:
         summary: Отметить одно, что сегодня получилось хорошо
       es:
-        summary: Anotar algo que hiciste bien hoy
+        summary: Anotar algo que hice bien hoy
   - id: appreciation.appreciate-self.effort
     target_level: min
     i18n:
@@ -618,7 +618,7 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write three wins from your week
+        summary: Write three wins from my week
       ru:
         summary: Записать три победы недели
       es:
@@ -628,11 +628,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Give yourself a small reward for progress
+        summary: Give myself a small reward for progress
       ru:
         summary: Сделать себе маленький подарок за прогресс
       es:
-        summary: Darte una pequeña recompensa por avanzar
+        summary: Darme una pequeña recompensa por avanzar
   - id: appreciation.appreciate-self.milestone
     target_level: max
     duration_minutes: 60
@@ -673,11 +673,11 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Tell someone a strength you see in them
+        summary: Tell someone a strength I see in them
       ru:
-        summary: Сказать человеку о сильной стороне, которую вы в нём видите
+        summary: Сказать человеку о сильной стороне, которую я в нём вижу
       es:
-        summary: Decirle a alguien una virtud que ves en él
+        summary: Decirle a alguien una virtud que veo en él
   - id: appreciation.notice-strengths.kids
     target_level: min
     duration_minutes: 2
@@ -703,11 +703,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Give an example of when you saw it
+        summary: Give an example of when I saw it
       ru:
-        summary: Привести пример, когда вы её заметили
+        summary: Привести пример, когда она проявилась
       es:
-        summary: Dar un ejemplo de cuándo la viste
+        summary: Dar un ejemplo de cuándo la vi
   - id: appreciation.notice-strengths.write
     target_level: max
     duration_minutes: 15
@@ -752,7 +752,7 @@ goals:
       ru:
         summary: Остановиться и полюбоваться деревом, цветком или птицей
       es:
-        summary: Pararte a admirar un árbol, una flor o un pájaro
+        summary: Pararme a admirar un árbol, una flor o un pájaro
   - id: appreciation.appreciate-nature.photo
     target_level: min
     duration_minutes: 5

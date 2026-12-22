@@ -59,11 +59,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Note what you throw away for a week
+        summary: Note what I throw away for a week
       ru:
-        summary: Неделю отмечать, что выбрасываете
+        summary: Неделю отмечать, что выбрасываю
       es:
-        summary: Anotar lo que tiras durante una semana
+        summary: Anotar lo que tiro durante una semana
   - id: sustainability.cut-waste.reusables
     target_level: min
     duration_minutes: 20
@@ -99,11 +99,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Check your bin each month
+        summary: Check my bin each month
       ru:
         summary: Проверять мусорное ведро каждый месяц
       es:
-        summary: Revisar tu cubo cada mes
+        summary: Revisar mi cubo cada mes
 - id: sustainability.energy-home
   value_keys:
   - sustainability
@@ -135,7 +135,7 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Read your meter monthly
+        summary: Read my meter monthly
       ru:
         summary: Снимать показания ежемесячно
       es:
@@ -220,11 +220,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Map walking and cycling routes near you
+        summary: Map walking and cycling routes near me
       ru:
         summary: Изучить пешие и велосипедные маршруты рядом
       es:
-        summary: Buscar rutas a pie y en bici cerca de ti
+        summary: Buscar rutas a pie y en bici cerca de mí
   - id: sustainability.green-travel.short
     target_level: mid
     i18n:
@@ -238,20 +238,20 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Share rides when you can
+        summary: Share rides when I can
       ru:
         summary: Ездить вместе, когда возможно
       es:
-        summary: Compartir coche cuando puedas
+        summary: Compartir coche cuando pueda
   - id: sustainability.green-travel.train
     target_level: max
     i18n:
       en:
-        summary: Choose the train for your next trip if practical
+        summary: Choose the train for my next trip if practical
       ru:
         summary: Выбрать поезд для следующей поездки, если удобно
       es:
-        summary: Elegir el tren en tu próximo viaje si es práctico
+        summary: Elegir el tren en mi próximo viaje si es práctico
 - id: sustainability.sustainable-food
   value_keys:
   - sustainability
@@ -314,9 +314,9 @@ goals:
       en:
         summary: Learn what's in season locally
       ru:
-        summary: Узнать, что сейчас в сезоне в вашем регионе
+        summary: Узнать, что сейчас в сезоне в моём регионе
       es:
-        summary: Saber qué es de temporada en tu zona
+        summary: Saber qué es de temporada en mi zona
   - id: sustainability.sustainable-food.local
     target_level: max
     repeat_rule: weekly
@@ -394,11 +394,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Make repair your first choice
+        summary: Make repair my first choice
       ru:
         summary: Сделать ремонт первым выбором
       es:
-        summary: Hacer de la reparación tu primera opción
+        summary: Hacer de la reparación mi primera opción
 - id: sustainability.green-garden
   value_keys:
   - sustainability
@@ -501,11 +501,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Go through your wardrobe and note what you wear
+        summary: Go through my wardrobe and note what I wear
       ru:
-        summary: Пересмотреть гардероб и отметить, что носите
+        summary: Пересмотреть гардероб и отметить, что ношу
       es:
-        summary: Revisar tu armario y anotar lo que usas
+        summary: Revisar mi armario y anotar lo que uso
   - id: sustainability.sustainable-wardrobe.pause
     target_level: min
     i18n:
@@ -571,16 +571,16 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Switch off screens and lights when you leave
+        summary: Switch off screens and lights when I leave
       ru:
         summary: Выключать экраны и свет, уходя
       es:
-        summary: Apagar pantallas y luces al irte
+        summary: Apagar pantallas y luces al irme
   - id: sustainability.green-work.paper
     target_level: min
     i18n:
       en:
-        summary: Print only when you must
+        summary: Print only when I must
       ru:
         summary: Печатать только по необходимости
       es:
@@ -614,7 +614,7 @@ goals:
       ru:
         summary: Вступить в «зелёную» команду или создать её
       es:
-        summary: Unirte a un equipo verde o crearlo
+        summary: Unirme a un equipo verde o crearlo
 - id: sustainability.water-saving
   value_keys:
   - sustainability
@@ -648,16 +648,16 @@ goals:
       ru:
         summary: Принимать душ не дольше пяти минут
       es:
-        summary: Ducharte en cinco minutos
+        summary: Ducharme en cinco minutos
   - id: sustainability.water-saving.tap
     target_level: min
     i18n:
       en:
         summary: Turn off the tap while brushing teeth
       ru:
-        summary: Закрывать кран, пока чистите зубы
+        summary: Закрывать кран, пока чищу зубы
       es:
-        summary: Cerrar el grifo al lavarte los dientes
+        summary: Cerrar el grifo al lavarme los dientes
   - id: sustainability.water-saving.leaks
     target_level: mid
     duration_minutes: 30
@@ -750,7 +750,7 @@ goals:
       ru:
         summary: Присоединиться к местной природной прогулке или учёту
       es:
-        summary: Unirte a un paseo o censo de naturaleza local
+        summary: Unirme a un paseo o censo de naturaleza local
   - id: sustainability.sustainability-learning.share
     target_level: max
     duration_minutes: 20

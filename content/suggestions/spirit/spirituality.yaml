@@ -64,7 +64,7 @@ goals:
       ru:
         summary: Остановиться на одну осознанную минуту
       es:
-        summary: Pararte un minuto consciente
+        summary: Pararme un minuto consciente
   - id: spirituality.mindful-presence.mindful-meal
     target_level: min
     repeat_rule: weekly
@@ -137,11 +137,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Choose a tradition you know little about
+        summary: Choose a tradition I know little about
       ru:
-        summary: Выбрать традицию, о которой мало знаете
+        summary: Выбрать традицию, о которой мало знаю
       es:
-        summary: Elegir una tradición que conoces poco
+        summary: Elegir una tradición que conozco poco
   - id: spirituality.explore-traditions.read-intro
     target_level: min
     duration_minutes: 60
@@ -218,7 +218,7 @@ goals:
       ru:
         summary: Посидеть в тишине пять минут
       es:
-        summary: Sentarte en quietud cinco minutos
+        summary: Sentarme en quietud cinco minutos
   - id: spirituality.inner-stillness.choose-method
     target_level: min
     duration_minutes: 15
@@ -320,11 +320,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Share something from your practice with the group
+        summary: Share something from my practice with the group
       ru:
         summary: Поделиться с группой чем-то из своей практики
       es:
-        summary: Compartir algo de tu práctica con el grupo
+        summary: Compartir algo de mi práctica con el grupo
   - id: spirituality.spiritual-community.host
     target_level: max
     repeat_rule: monthly
@@ -377,11 +377,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Walk there slowly, noticing what amazes you
+        summary: Walk there slowly, noticing what amazes me
       ru:
         summary: Медленно пройтись, замечая удивительное
       es:
-        summary: Pasear allí despacio, notando lo que te asombra
+        summary: Pasear allí despacio, notando lo que me asombra
   - id: spirituality.awe-walks.weekly-walk
     target_level: mid
     repeat_rule: weekly
@@ -397,7 +397,7 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Leave the phone in your pocket
+        summary: Leave the phone in my pocket
       ru:
         summary: Не доставать телефон
       es:
@@ -408,11 +408,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Add more walks to your week
+        summary: Add more walks to my week
       ru:
         summary: Добавить больше прогулок в неделю
       es:
-        summary: Añadir más paseos a tu semana
+        summary: Añadir más paseos a mi semana
 - id: spirituality.compassion-practice
   value_keys:
   - spirituality
@@ -466,22 +466,22 @@ goals:
     duration_minutes: 3
     i18n:
       en:
-        summary: Say a kind word to yourself
+        summary: Say a kind word to myself
       ru:
         summary: Сказать себе доброе слово
       es:
-        summary: Decirte una palabra amable
+        summary: Decirme una palabra amable
   - id: spirituality.compassion-practice.difficult-person
     target_level: max
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: Include someone difficult in your practice
+        summary: Include someone difficult in my practice
       ru:
-        summary: Включить в практику трудного для вас человека
+        summary: Включить в практику трудного для меня человека
       es:
-        summary: Incluir en tu práctica a alguien difícil
+        summary: Incluir en mi práctica a alguien difícil
   - id: spirituality.compassion-practice.kind-act
     target_level: max
     repeat_rule: daily
@@ -522,11 +522,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Choose a spiritual book that calls to you
+        summary: Choose a spiritual book that calls to me
       ru:
         summary: Выбрать духовную книгу, которая откликается
       es:
-        summary: Elegir un libro espiritual que te atraiga
+        summary: Elegir un libro espiritual que me atraiga
   - id: spirituality.spiritual-reading.weekly-chapter
     target_level: min
     repeat_rule: weekly
@@ -555,7 +555,7 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write a reflection on what you read
+        summary: Write a reflection on what I read
       ru:
         summary: Записать размышление о прочитанном
       es:
@@ -687,11 +687,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write about where you felt connected this week
+        summary: Write about where I felt connected this week
       ru:
-        summary: Написать, где вы чувствовали связь с чем-то большим
+        summary: Написать, где ощущалась связь с чем-то большим
       es:
-        summary: Escribir dónde te sentiste conectado esta semana
+        summary: Escribir dónde sentí conexión esta semana
   - id: spirituality.spiritual-journal.prompts
     target_level: mid
     duration_minutes: 15
@@ -763,11 +763,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Give away what you don't need
+        summary: Give away what I don't need
       ru:
         summary: Отдать то, что не нужно
       es:
-        summary: Regalar lo que no necesitas
+        summary: Regalar lo que no necesito
   - id: spirituality.simple-living.buy-less
     target_level: mid
     i18n:
@@ -793,8 +793,8 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Reflect on what simplicity has given you
+        summary: Reflect on what simplicity has given me
       ru:
-        summary: Подумать, что вам дала простота
+        summary: Подумать, что мне дала простота
       es:
-        summary: Reflexionar sobre lo que te ha dado la sencillez
+        summary: Reflexionar sobre lo que me ha dado la sencillez

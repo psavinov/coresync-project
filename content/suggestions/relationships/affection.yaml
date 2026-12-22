@@ -61,11 +61,11 @@ goals:
     duration_minutes: 1
     i18n:
       en:
-        summary: Say one warm word to someone you love
+        summary: Say one warm word to someone I love
       ru:
         summary: Сказать близкому тёплое слово
       es:
-        summary: Decir una palabra cariñosa a alguien que quieres
+        summary: Decir una palabra cariñosa a alguien que quiero
   - id: affection.daily-hug.goodbye
     target_level: min
     repeat_rule: daily
@@ -138,11 +138,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Hide a short note for someone you love
+        summary: Hide a short note for someone I love
       ru:
         summary: Спрятать короткую записку для близкого
       es:
-        summary: Esconder una nota corta para alguien que quieres
+        summary: Esconder una nota corta para alguien que quiero
   - id: affection.love-notes.lunchbox
     target_level: mid
     repeat_rule: weekly
@@ -214,22 +214,22 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Play with your pet for ten minutes
+        summary: Play with my pet for ten minutes
       ru:
         summary: Поиграть с питомцем десять минут
       es:
-        summary: Jugar con tu mascota diez minutos
+        summary: Jugar con mi mascota diez minutos
   - id: affection.pet-care.brush
     target_level: min
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: Brush or groom your pet
+        summary: Brush or groom my pet
       ru:
         summary: Расчесать питомца
       es:
-        summary: Cepillar a tu mascota
+        summary: Cepillar a mi mascota
   - id: affection.pet-care.walk
     target_level: mid
     repeat_rule: daily
@@ -293,21 +293,21 @@ goals:
     duration_minutes: 1
     i18n:
       en:
-        summary: Tell someone you love them
+        summary: Tell someone I love them
       ru:
-        summary: Сказать кому-то, что любите
+        summary: Сказать кому-то, что люблю
       es:
-        summary: Decirle a alguien que le quieres
+        summary: Decirle a alguien que le quiero
   - id: affection.express-love.family
     target_level: min
     duration_minutes: 1
     i18n:
       en:
-        summary: Say it to a family member you rarely tell
+        summary: Say it to a family member I rarely tell
       ru:
-        summary: Сказать это родственнику, которому редко говорите
+        summary: Сказать это родственнику, которому редко говорю
       es:
-        summary: Decírselo a un familiar al que casi nunca se lo dices
+        summary: Decírselo a un familiar al que casi nunca se lo digo
   - id: affection.express-love.daily
     target_level: mid
     repeat_rule: daily
@@ -334,11 +334,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Tell a close friend you care about them
+        summary: Tell a close friend I care about them
       ru:
-        summary: Сказать близкому другу, что он вам дорог
+        summary: Сказать близкому другу, что он мне дорог
       es:
-        summary: Decir a un buen amigo que te importa
+        summary: Decir a un buen amigo que me importa
 - id: affection.affectionate-family
   value_keys:
   - affection
@@ -457,11 +457,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Put friends' birthdays in your calendar
+        summary: Put friends' birthdays in my calendar
       ru:
         summary: Внести дни рождения друзей в календарь
       es:
-        summary: Apuntar los cumpleaños de tus amigos
+        summary: Apuntar los cumpleaños de mis amigos
   - id: affection.affection-friends.gesture
     target_level: mid
     repeat_rule: monthly
@@ -487,11 +487,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Tell a friend what they mean to you
+        summary: Tell a friend what they mean to me
       ru:
-        summary: Сказать другу, что он для вас значит
+        summary: Сказать другу, что он для меня значит
       es:
-        summary: Decir a un amigo lo que significa para ti
+        summary: Decir a un amigo lo que significa para mí
 - id: affection.self-affection
   value_keys:
   - affection
@@ -523,17 +523,17 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Do one kind thing just for you
+        summary: Do one kind thing just for me
       ru:
         summary: Сделать что-то доброе только для себя
       es:
-        summary: Hacer algo amable solo por ti
+        summary: Hacer algo amable solo por mí
   - id: affection.self-affection.hand-heart
     target_level: min
     duration_minutes: 1
     i18n:
       en:
-        summary: Put a hand on your heart in a hard moment
+        summary: Put a hand on my heart in a hard moment
       ru:
         summary: Положить руку на сердце в трудный момент
       es:
@@ -544,30 +544,30 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Take ten minutes of care for yourself
+        summary: Take ten minutes of care for myself
       ru:
         summary: Уделить себе десять минут заботы
       es:
-        summary: Dedicarte diez minutos de cuidado
+        summary: Dedicarme diez minutos de cuidado
   - id: affection.self-affection.kind-voice
     target_level: mid
     i18n:
       en:
-        summary: Use your name and a kind tone in self-talk
+        summary: Use my name and a kind tone in self-talk
       ru:
         summary: Обращаться к себе по имени и мягко
       es:
-        summary: Llamarte por tu nombre y hablarte con dulzura
+        summary: Llamarme por mi nombre y hablarme con dulzura
   - id: affection.self-affection.letter
     target_level: max
     duration_minutes: 20
     i18n:
       en:
-        summary: Write yourself a kind letter
+        summary: Write myself a kind letter
       ru:
         summary: Написать себе доброе письмо
       es:
-        summary: Escribirte una carta amable
+        summary: Escribirme una carta amable
 - id: affection.partner-closeness
   value_keys:
   - affection
@@ -607,7 +607,7 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Hold hands when you walk together
+        summary: Hold hands when I walk together
       ru:
         summary: Держаться за руки на прогулке
       es:
@@ -629,11 +629,11 @@ goals:
     duration_minutes: 1
     i18n:
       en:
-        summary: Give your partner a sincere compliment
+        summary: Give my partner a sincere compliment
       ru:
         summary: Делать партнёру искренний комплимент
       es:
-        summary: Hacer un cumplido sincero a tu pareja
+        summary: Hacer un cumplido sincero a mi pareja
   - id: affection.partner-closeness.date
     target_level: max
     repeat_rule: weekly
@@ -678,7 +678,7 @@ goals:
       ru:
         summary: Вести список того, что нравится близким
       es:
-        summary: Llevar una lista de lo que tus seres queridos dicen que les gusta
+        summary: Llevar una lista de lo que mis seres queridos dicen que les gusta
   - id: affection.thoughtful-gifts.small-gift
     target_level: min
     duration_minutes: 30

@@ -59,11 +59,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List the values you never want to break
+        summary: List the values I never want to break
       ru:
-        summary: Перечислить ценности, которые никогда не хотите нарушать
+        summary: Перечислить ценности, которые никогда не хочу нарушать
       es:
-        summary: Anotar los valores que nunca quieres romper
+        summary: Anotar los valores que nunca quiero romper
   - id: ethics.values-code.examples
     target_level: min
     duration_minutes: 20
@@ -162,7 +162,7 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write three questions you'll ask in hard choices
+        summary: Write three questions I'll ask in hard choices
       ru:
         summary: Записать три вопроса для трудных решений
       es:
@@ -172,11 +172,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Use your questions on a real decision
+        summary: Use my questions on a real decision
       ru:
         summary: Применить вопросы к реальному решению
       es:
-        summary: Usar tus preguntas en una decisión real
+        summary: Usar mis preguntas en una decisión real
 - id: ethics.honest-work
   value_keys:
   - ethics
@@ -215,11 +215,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Read your organisation's code of conduct
+        summary: Read my organisation's code of conduct
       ru:
         summary: Прочитать кодекс поведения организации
       es:
-        summary: Leer el código de conducta de tu organización
+        summary: Leer el código de conducta de mi organización
   - id: ethics.honest-work.concern
     target_level: mid
     duration_minutes: 15
@@ -234,11 +234,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Decline gifts that could affect your judgement
+        summary: Decline gifts that could affect my judgement
       ru:
         summary: Отказываться от подарков, способных повлиять на суждения
       es:
-        summary: Rechazar regalos que puedan influir en tu criterio
+        summary: Rechazar regalos que puedan influir en mi criterio
   - id: ethics.honest-work.support
     target_level: max
     i18n:
@@ -277,11 +277,11 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Research how a product you buy often is made
+        summary: Research how a product I buy often is made
       ru:
         summary: Изучить, как производится часто покупаемый продукт
       es:
-        summary: Investigar cómo se fabrica un producto que compras a menudo
+        summary: Investigar cómo se fabrica un producto que compro a menudo
   - id: ethics.ethical-consumer.labels
     target_level: min
     duration_minutes: 15
@@ -316,11 +316,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Review your shopping habits each year
+        summary: Review my shopping habits each year
       ru:
         summary: Пересматривать привычки покупок ежегодно
       es:
-        summary: Revisar tus hábitos de compra cada año
+        summary: Revisar mis hábitos de compra cada año
 - id: ethics.kind-honesty
   value_keys:
   - ethics
@@ -388,11 +388,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Reflect on how honest and kind you were
+        summary: Reflect on how honest and kind I was
       ru:
-        summary: Подумать, насколько были честны и добры
+        summary: Подумать, сколько было честности и доброты
       es:
-        summary: Reflexionar sobre lo sincero y amable que fuiste
+        summary: Reflexionar sobre cuánta sinceridad y amabilidad mostré
 - id: ethics.digital-ethics
   value_keys:
   - ethics
@@ -432,11 +432,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Write online as you'd speak in person
+        summary: Write online as I'd speak in person
       ru:
-        summary: Писать в сети так, как говорили бы лично
+        summary: Писать в сети так же, как говорю лично
       es:
-        summary: Escribir en internet como hablarías en persona
+        summary: Escribir en internet como hablaría en persona
   - id: ethics.digital-ethics.photos
     target_level: mid
     i18n:
@@ -450,9 +450,9 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Credit creators when you share their work
+        summary: Credit creators when I share their work
       ru:
-        summary: Указывать авторов, когда делитесь их работой
+        summary: Указывать авторов, когда делюсь их работой
       es:
         summary: Citar a los autores al compartir su trabajo
   - id: ethics.digital-ethics.positive
@@ -514,7 +514,7 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Choose higher-welfare options when you buy animal products
+        summary: Choose higher-welfare options when I buy animal products
       ru:
         summary: Выбирать продукты с лучшими условиями содержания животных
       es:
@@ -524,11 +524,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Check whether your cosmetics are tested on animals
+        summary: Check whether my cosmetics are tested on animals
       ru:
-        summary: Проверить, тестируется ли ваша косметика на животных
+        summary: Проверить, тестируется ли моя косметика на животных
       es:
-        summary: Comprobar si tus cosméticos se prueban en animales
+        summary: Comprobar si mis cosméticos se prueban en animales
   - id: ethics.animal-welfare.charity
     target_level: max
     duration_minutes: 60
@@ -568,11 +568,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List your bank, pension and savings providers
+        summary: List my bank, pension and savings providers
       ru:
         summary: Перечислить банк, пенсионный фонд и поставщиков сбережений
       es:
-        summary: Anotar tu banco, plan de pensiones y entidades de ahorro
+        summary: Anotar mi banco, plan de pensiones y entidades de ahorro
   - id: ethics.ethical-money.research
     target_level: mid
     duration_minutes: 45
@@ -608,11 +608,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Switch to a bank that matches your values
+        summary: Switch to a bank that matches my values
       ru:
         summary: Перейти в банк, соответствующий ценностям
       es:
-        summary: Cambiarte a un banco acorde con tus valores
+        summary: Cambiarme a un banco acorde con mis valores
 - id: ethics.fair-treatment
   value_keys:
   - ethics
@@ -642,11 +642,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Notice where you treat people differently
+        summary: Notice where I treat people differently
       ru:
-        summary: Замечать, где относитесь к людям по-разному
+        summary: Замечать, где отношусь к людям по-разному
       es:
-        summary: Notar dónde tratas distinto a la gente
+        summary: Notar dónde trato distinto a la gente
   - id: ethics.fair-treatment.service
     target_level: min
     i18n:
@@ -670,20 +670,20 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Explain your decisions openly
+        summary: Explain my decisions openly
       ru:
         summary: Открыто объяснять свои решения
       es:
-        summary: Explicar tus decisiones abiertamente
+        summary: Explicar mis decisiones abiertamente
   - id: ethics.fair-treatment.cost
     target_level: max
     i18n:
       en:
-        summary: Choose fairness even when it costs you
+        summary: Choose fairness even when it costs me
       ru:
         summary: Выбирать справедливость, даже когда это невыгодно
       es:
-        summary: Elegir la justicia incluso cuando te cuesta
+        summary: Elegir la justicia incluso cuando me cuesta
 - id: ethics.reflect-actions
   value_keys:
   - ethics
@@ -716,19 +716,19 @@ goals:
       en:
         summary: 'Ask: did I act in line with my values this week?'
       ru:
-        summary: 'Спросить себя: поступал ли я по своим ценностям на этой неделе?'
+        summary: 'Спросить себя: удалось ли на этой неделе жить по своим ценностям?'
       es:
-        summary: 'Preguntarte: ¿actué según mis valores esta semana?'
+        summary: 'Preguntarme: ¿actué según mis valores esta semana?'
   - id: ethics.reflect-actions.journal
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Write about one choice you're unsure of
+        summary: Write about one choice I'm unsure of
       ru:
-        summary: Написать об одном выборе, в котором сомневаетесь
+        summary: Написать об одном выборе, в котором сомневаюсь
       es:
-        summary: Escribir sobre una decisión de la que dudas
+        summary: Escribir sobre una decisión de la que dudo
   - id: ethics.reflect-actions.amends
     target_level: mid
     duration_minutes: 20
@@ -755,8 +755,8 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Review your year's ethical growth
+        summary: Review my year's ethical growth
       ru:
         summary: Подвести итоги нравственного роста за год
       es:
-        summary: Repasar tu crecimiento ético del año
+        summary: Repasar mi crecimiento ético del año

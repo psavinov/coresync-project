@@ -59,11 +59,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note when a change of plan upset you
+        summary: Note when a change of plan upset me
       ru:
         summary: Отмечать, когда смена планов расстроила
       es:
-        summary: Anotar cuándo te molestó un cambio de planes
+        summary: Anotar cuándo me molestó un cambio de planes
   - id: flexibility.adapt-plans-flex.breathe
     target_level: min
     duration_minutes: 2
@@ -100,11 +100,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note one time you adapted well
+        summary: Note one time I adapted well
       ru:
-        summary: Отмечать случай, когда хорошо адаптировались
+        summary: Отмечать случай, когда удалось хорошо приспособиться
       es:
-        summary: Anotar una vez en que te adaptaste bien
+        summary: Anotar una vez en que me adapté bien
 - id: flexibility.physical-flexibility
   value_keys:
   - flexibility
@@ -147,11 +147,11 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Stretch at your desk every hour
+        summary: Stretch at my desk every hour
       ru:
         summary: Разминаться за столом каждый час
       es:
-        summary: Estirar en tu mesa cada hora
+        summary: Estirar en mi mesa cada hora
   - id: flexibility.physical-flexibility.class
     target_level: mid
     repeat_rule: weekly
@@ -172,18 +172,18 @@ goals:
       ru:
         summary: Обратиться к физиотерапевту, если что-то болит
       es:
-        summary: Ir a un fisioterapeuta si algo te duele
+        summary: Ir a un fisioterapeuta si algo me duele
   - id: flexibility.physical-flexibility.measure
     target_level: max
     repeat_rule: monthly
     duration_minutes: 5
     i18n:
       en:
-        summary: Check your reach monthly
+        summary: Check my reach monthly
       ru:
         summary: Ежемесячно проверять гибкость
       es:
-        summary: Comprobar tu flexibilidad cada mes
+        summary: Comprobar mi flexibilidad cada mes
 - id: flexibility.flexible-thinking
   value_keys:
   - flexibility
@@ -287,11 +287,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Read your organisation's flexible work policy
+        summary: Read my organisation's flexible work policy
       ru:
         summary: Прочитать политику организации о гибкой работе
       es:
-        summary: Leer la política de trabajo flexible de tu organización
+        summary: Leer la política de trabajo flexible de mi organización
   - id: flexibility.flexible-work.what
     target_level: min
     duration_minutes: 15
@@ -301,7 +301,7 @@ goals:
       ru:
         summary: Решить, какая гибкость поможет больше всего
       es:
-        summary: Decidir qué flexibilidad te ayudaría más
+        summary: Decidir qué flexibilidad me ayudaría más
   - id: flexibility.flexible-work.proposal
     target_level: mid
     duration_minutes: 45
@@ -317,11 +317,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Discuss it with your manager
+        summary: Discuss it with my manager
       ru:
         summary: Обсудить с руководителем
       es:
-        summary: Hablarlo con tu responsable
+        summary: Hablarlo con mi responsable
   - id: flexibility.flexible-work.trial
     target_level: max
     i18n:
@@ -438,7 +438,7 @@ goals:
       ru:
         summary: Определить пятиминутную версию ключевых привычек
       es:
-        summary: Definir una versión de cinco minutos de tus rutinas clave
+        summary: Definir una versión de cinco minutos de mis rutinas clave
   - id: flexibility.flexible-routines.travel
     target_level: min
     duration_minutes: 10
@@ -448,7 +448,7 @@ goals:
       ru:
         summary: Продумать привычки в поездках
       es:
-        summary: Planear cómo seguir tus rutinas cuando viajas
+        summary: Planear cómo seguir mis rutinas cuando viajo
   - id: flexibility.flexible-routines.swap
     target_level: mid
     i18n:
@@ -473,11 +473,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Review which routines still serve you
+        summary: Review which routines still serve me
       ru:
         summary: Пересматривать, какие привычки ещё полезны
       es:
-        summary: Revisar qué rutinas te siguen sirviendo
+        summary: Revisar qué rutinas me siguen sirviendo
 - id: flexibility.flexible-relationships
   value_keys:
   - flexibility
@@ -618,11 +618,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Share your best method with a friend
+        summary: Share my best method with a friend
       ru:
         summary: Поделиться лучшим методом с другом
       es:
-        summary: Compartir tu mejor método con un amigo
+        summary: Compartir mi mejor método con un amigo
 - id: flexibility.uncertainty
   value_keys:
   - flexibility
@@ -652,11 +652,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note what you worry about not knowing
+        summary: Note what I worry about not knowing
       ru:
         summary: Записать, что тревожит из-за неизвестности
       es:
-        summary: Anotar lo que te preocupa no saber
+        summary: Anotar lo que me preocupa no saber
   - id: flexibility.uncertainty.good-enough
     target_level: min
     i18n:
@@ -670,11 +670,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Take a step before you're fully sure
+        summary: Take a step before I'm fully sure
       ru:
-        summary: Сделать шаг, не будучи полностью уверенным
+        summary: Сделать шаг, пока нет полной уверенности
       es:
-        summary: Dar un paso antes de estar del todo seguro
+        summary: Dar un paso sin tener del todo la certeza
   - id: flexibility.uncertainty.mindful
     target_level: mid
     repeat_rule: daily
@@ -695,7 +695,7 @@ goals:
       ru:
         summary: Обратиться к психологу при постоянной тревоге о неизвестности
       es:
-        summary: Ver a un psicólogo si la incertidumbre te preocupa constantemente
+        summary: Ver a un psicólogo si la incertidumbre me preocupa constantemente
 - id: flexibility.flexible-diet
   value_keys:
   - flexibility
@@ -768,4 +768,4 @@ goals:
       ru:
         summary: Обратиться к врачу или диетологу, если еда вызывает стресс
       es:
-        summary: Ver a un médico o dietista si la comida te genera estrés
+        summary: Ver a un médico o dietista si la comida me genera estrés

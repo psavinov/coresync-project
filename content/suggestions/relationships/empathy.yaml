@@ -70,22 +70,22 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Put your phone away while someone talks
+        summary: Put my phone away while someone talks
       ru:
-        summary: Убирать телефон, когда с вами говорят
+        summary: Убирать телефон, когда со мной говорят
       es:
-        summary: Guardar el móvil mientras alguien te habla
+        summary: Guardar el móvil mientras alguien me habla
   - id: empathy.active-listening.reflect-back
     target_level: mid
     repeat_rule: daily
     duration_minutes: 1
     i18n:
       en:
-        summary: Repeat back what you heard in your own words
+        summary: Repeat back what I heard in my own words
       ru:
         summary: Пересказать услышанное своими словами
       es:
-        summary: Repetir con tus palabras lo que escuchaste
+        summary: Repetir con mis palabras lo que escuché
   - id: empathy.active-listening.ask-more
     target_level: mid
     i18n:
@@ -100,11 +100,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask someone close how well you listen
+        summary: Ask someone close how well I listen
       ru:
-        summary: Спросить близкого, хорошо ли вы слушаете
+        summary: Спросить близкого, хорошо ли я слушаю
       es:
-        summary: Preguntar a alguien cercano si sabes escuchar
+        summary: Preguntar a alguien cercano si sé escuchar
 - id: empathy.walk-in-shoes
   value_keys:
   - empathy
@@ -148,17 +148,17 @@ goals:
       ru:
         summary: Спросить себя, что может происходить у них
       es:
-        summary: Preguntarte qué le puede estar pasando
+        summary: Preguntarme qué le puede estar pasando
   - id: empathy.walk-in-shoes.disagreement
     target_level: mid
     duration_minutes: 5
     i18n:
       en:
-        summary: State their view fairly before yours
+        summary: State their view fairly before mine
       ru:
         summary: Честно изложить их позицию, прежде чем свою
       es:
-        summary: Exponer su postura con justicia antes de la tuya
+        summary: Exponer su postura con justicia antes de la mía
   - id: empathy.walk-in-shoes.stories
     target_level: mid
     repeat_rule: monthly
@@ -223,7 +223,7 @@ goals:
       ru:
         summary: Предложить выслушать, не пытаясь исправить
       es:
-        summary: Ofrecerte a escuchar sin intentar arreglarlo
+        summary: Ofrecerme a escuchar sin intentar arreglarlo
   - id: empathy.emotional-support.practical
     target_level: mid
     duration_minutes: 60
@@ -285,20 +285,20 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Name a feeling you see in your child
+        summary: Name a feeling I see in my child
       ru:
-        summary: Назвать чувство, которое видите у ребёнка
+        summary: Назвать чувство, которое вижу у ребёнка
       es:
-        summary: Nombrar una emoción que ves en tu hijo
+        summary: Nombrar una emoción que veo en mi hijo
   - id: empathy.empathy-kids.model
     target_level: min
     i18n:
       en:
-        summary: Talk about your own feelings simply
+        summary: Talk about my own feelings simply
       ru:
         summary: Просто говорить о своих чувствах
       es:
-        summary: Hablar de tus propias emociones con sencillez
+        summary: Hablar de mis propias emociones con sencillez
   - id: empathy.empathy-kids.stories
     target_level: mid
     repeat_rule: weekly
@@ -360,20 +360,20 @@ goals:
     repeat_rule: daily
     i18n:
       en:
-        summary: Smile and greet someone you pass
+        summary: Smile and greet someone I pass
       ru:
         summary: Улыбнуться и поздороваться с прохожим
       es:
-        summary: Sonreír y saludar a alguien con quien te cruces
+        summary: Sonreír y saludar a alguien con quien me cruce
   - id: empathy.empathy-strangers.door
     target_level: min
     i18n:
       en:
-        summary: Hold a door or offer your seat
+        summary: Hold a door or offer my seat
       ru:
         summary: Придержать дверь или уступить место
       es:
-        summary: Sujetar una puerta o ceder tu asiento
+        summary: Sujetar una puerta o ceder mi asiento
   - id: empathy.empathy-strangers.help
     target_level: mid
     duration_minutes: 5
@@ -517,7 +517,7 @@ goals:
       ru:
         summary: Спрашивать, хочет ли человек отзыв сейчас
       es:
-        summary: Preguntar si quiere tu opinión ahora
+        summary: Preguntar si quiere mi opinión ahora
   - id: empathy.compassionate-feedback.actions
     target_level: mid
     i18n:
@@ -531,11 +531,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Ask for their view before yours
+        summary: Ask for their view before mine
       ru:
         summary: Спрашивать их мнение раньше своего
       es:
-        summary: Pedir su opinión antes de dar la tuya
+        summary: Pedir su opinión antes de dar la mía
   - id: empathy.compassionate-feedback.follow
     target_level: max
     duration_minutes: 10
@@ -545,7 +545,7 @@ goals:
       ru:
         summary: Позже уточнить, как был воспринят отзыв
       es:
-        summary: Comprobar después cómo le llegó tu opinión
+        summary: Comprobar después cómo le llegó mi opinión
 - id: empathy.empathy-self
   value_keys:
   - empathy
@@ -576,31 +576,31 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: 'Ask yourself: what do I need right now?'
+        summary: 'Ask myself: what do I need right now?'
       ru:
         summary: 'Спросить себя: что мне сейчас нужно?'
       es:
-        summary: 'Preguntarte: ¿qué necesito ahora?'
+        summary: 'Preguntarme: ¿qué necesito ahora?'
   - id: empathy.empathy-self.friend-voice
     target_level: mid
     duration_minutes: 5
     i18n:
       en:
-        summary: Talk to yourself as you would to a friend
+        summary: Talk to myself as I would to a friend
       ru:
         summary: Говорить с собой, как с другом
       es:
-        summary: Hablarte como le hablarías a un amigo
+        summary: Hablarme como le hablaría a un amigo
   - id: empathy.empathy-self.break
     target_level: mid
     duration_minutes: 10
     i18n:
       en:
-        summary: Take a break when you're overwhelmed
+        summary: Take a break when I'm overwhelmed
       ru:
         summary: Делать перерыв при перегрузке
       es:
-        summary: Hacer una pausa cuando te sientas desbordado
+        summary: Hacer una pausa cuando todo me desborde
   - id: empathy.empathy-self.practice
     target_level: max
     repeat_rule: weekly
@@ -617,11 +617,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Seek support if you feel low for weeks
+        summary: Seek support if I feel low for weeks
       ru:
         summary: Обратиться за поддержкой, если плохо неделями
       es:
-        summary: Buscar apoyo si llevas semanas desanimado
+        summary: Buscar apoyo si llevo semanas con el ánimo bajo
 - id: empathy.diverse-friends
   value_keys:
   - empathy
@@ -662,11 +662,11 @@ goals:
     duration_minutes: 90
     i18n:
       en:
-        summary: Go to a cultural event outside your usual circle
+        summary: Go to a cultural event outside my usual circle
       ru:
         summary: Сходить на культурное событие вне своего круга
       es:
-        summary: Ir a un evento cultural fuera de tu círculo habitual
+        summary: Ir a un evento cultural fuera de mi círculo habitual
   - id: empathy.diverse-friends.exchange
     target_level: mid
     repeat_rule: weekly
@@ -677,7 +677,7 @@ goals:
       ru:
         summary: Присоединиться к языковому обмену или межкультурной группе
       es:
-        summary: Unirte a un intercambio de idiomas o grupo intercultural
+        summary: Unirme a un intercambio de idiomas o grupo intercultural
   - id: empathy.diverse-friends.ask
     target_level: mid
     i18n:
@@ -727,7 +727,7 @@ goals:
     duration_minutes: 1
     i18n:
       en:
-        summary: Take a breath before you reply
+        summary: Take a breath before I reply
       ru:
         summary: Сделать вдох перед ответом
       es:
@@ -766,8 +766,8 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Apologise for your part
+        summary: Apologise for my part
       ru:
         summary: Извиниться за свою часть
       es:
-        summary: Pedir perdón por tu parte
+        summary: Pedir perdón por mi parte

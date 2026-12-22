@@ -60,11 +60,11 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Add up your monthly essential costs
+        summary: Add up my monthly essential costs
       ru:
         summary: Подсчитать ежемесячные обязательные расходы
       es:
-        summary: Sumar tus gastos esenciales mensuales
+        summary: Sumar mis gastos esenciales mensuales
   - id: independence.financial-independence.budget
     target_level: min
     repeat_rule: monthly
@@ -101,11 +101,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Get free debt or money advice if you need it
+        summary: Get free debt or money advice if I need it
       ru:
         summary: Получить бесплатную консультацию по долгам или деньгам при необходимости
       es:
-        summary: Pedir asesoramiento gratuito sobre deudas o dinero si lo necesitas
+        summary: Pedir asesoramiento gratuito sobre deudas o dinero si lo necesito
 - id: independence.life-skills
   value_keys:
   - independence
@@ -175,11 +175,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Understand your tax obligations, with official guidance
+        summary: Understand my tax obligations, with official guidance
       ru:
         summary: Разобраться в налоговых обязательствах по официальным разъяснениям
       es:
-        summary: Entender tus obligaciones fiscales con la información oficial
+        summary: Entender mis obligaciones fiscales con la información oficial
 - id: independence.own-decisions
   value_keys:
   - independence
@@ -221,27 +221,27 @@ goals:
       ru:
         summary: Ограничивать время на мелкие решения
       es:
-        summary: Ponerte un límite de tiempo para las decisiones pequeñas
+        summary: Ponerme un límite de tiempo para las decisiones pequeñas
   - id: independence.own-decisions.advice
     target_level: mid
     duration_minutes: 20
     i18n:
       en:
-        summary: Ask two people for input, then decide yourself
+        summary: Ask two people for input, then decide myself
       ru:
-        summary: Спросить двоих, затем решить самому
+        summary: Спросить двоих, затем решить самостоятельно
       es:
-        summary: Pedir opinión a dos personas y luego decidir tú
+        summary: Pedir opinión a dos personas y luego decidir por mi cuenta
   - id: independence.own-decisions.values
     target_level: mid
     duration_minutes: 10
     i18n:
       en:
-        summary: Check big decisions against your values
+        summary: Check big decisions against my values
       ru:
         summary: Сверять важные решения с ценностями
       es:
-        summary: Contrastar las decisiones importantes con tus valores
+        summary: Contrastar las decisiones importantes con mis valores
   - id: independence.own-decisions.own
     target_level: max
     duration_minutes: 10
@@ -290,11 +290,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Share your plans with someone you trust
+        summary: Share my plans with someone I trust
       ru:
         summary: Сообщить о планах доверенному человеку
       es:
-        summary: Compartir tus planes con alguien de confianza
+        summary: Compartir mis planes con alguien de confianza
   - id: independence.travel-solo.weekend
     target_level: mid
     i18n:
@@ -385,11 +385,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Have a hobby you do alone
+        summary: Have a hobby I do alone
       ru:
         summary: Иметь хобби для одного
       es:
-        summary: Tener una afición que hagas solo
+        summary: Tener una afición para hacer a solas
   - id: independence.enjoy-solitude.reflect
     target_level: max
     duration_minutes: 10
@@ -399,7 +399,7 @@ goals:
       ru:
         summary: Отмечать, как меняются ощущения от одиночества
       es:
-        summary: Anotar cómo te sientes estando solo con el tiempo
+        summary: Anotar cómo cambia con el tiempo lo que siento a solas
 - id: independence.work-independently
   value_keys:
   - independence
@@ -439,11 +439,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List where to find answers on your own
+        summary: List where to find answers on my own
       ru:
         summary: Перечислить, где самостоятельно найти ответы
       es:
-        summary: Anotar dónde encontrar respuestas por tu cuenta
+        summary: Anotar dónde encontrar respuestas por mi cuenta
   - id: independence.work-independently.own
     target_level: mid
     i18n:
@@ -452,7 +452,7 @@ goals:
       ru:
         summary: Попросить вести небольшой проект
       es:
-        summary: Pedir encargarte de un proyecto pequeño
+        summary: Pedir encargarme de un proyecto pequeño
   - id: independence.work-independently.update
     target_level: mid
     repeat_rule: weekly
@@ -521,11 +521,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write your own view on a topic before reading others
+        summary: Write my own view on a topic before reading others
       ru:
         summary: Записать своё мнение по теме, прежде чем читать чужие
       es:
-        summary: Escribir tu opinión sobre un tema antes de leer las de otros
+        summary: Escribir mi opinión sobre un tema antes de leer las de otros
   - id: independence.independent-thinking.evidence
     target_level: mid
     duration_minutes: 30
@@ -540,11 +540,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Calmly keep your view when the group disagrees
+        summary: Calmly keep my view when the group disagrees
       ru:
         summary: Спокойно сохранять мнение, когда группа не согласна
       es:
-        summary: Mantener con calma tu opinión cuando el grupo discrepa
+        summary: Mantener con calma mi opinión cuando el grupo discrepa
 - id: independence.independent-kids
   value_keys:
   - independence
@@ -573,11 +573,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Let your child do a task you'd usually do for them
+        summary: Let my child do a task I'd usually do for them
       ru:
-        summary: Дать ребёнку сделать то, что обычно делаете за него
+        summary: Дать ребёнку сделать то, что обычно делаю за него
       es:
-        summary: Dejar que tu hijo haga algo que sueles hacer por él
+        summary: Dejar que mi hijo haga algo que suelo hacer por él
   - id: independence.independent-kids.wait
     target_level: min
     i18n:
@@ -645,21 +645,21 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Know your blood pressure and other key numbers
+        summary: Know my blood pressure and other key numbers
       ru:
         summary: Знать своё давление и другие ключевые показатели
       es:
-        summary: Conocer tu tensión arterial y otros valores clave
+        summary: Conocer mi tensión arterial y otros valores clave
   - id: independence.independent-health.records
     target_level: min
     duration_minutes: 30
     i18n:
       en:
-        summary: Keep a simple record of your medicines and history
+        summary: Keep a simple record of my medicines and history
       ru:
         summary: Вести простой учёт лекарств и истории болезни
       es:
-        summary: Llevar un registro sencillo de tu medicación e historial
+        summary: Llevar un registro sencillo de mi medicación e historial
   - id: independence.independent-health.questions
     target_level: mid
     duration_minutes: 15
@@ -674,21 +674,21 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Ask your doctor to explain anything unclear
+        summary: Ask my doctor to explain anything unclear
       ru:
         summary: Просить врача объяснить непонятное
       es:
-        summary: Pedir a tu médico que te explique lo que no entiendas
+        summary: Pedir a mi médico que me explique lo que no entienda
   - id: independence.independent-health.plan
     target_level: max
     duration_minutes: 20
     i18n:
       en:
-        summary: Agree a health plan with your doctor
+        summary: Agree a health plan with my doctor
       ru:
         summary: Согласовать план здоровья с врачом
       es:
-        summary: Acordar un plan de salud con tu médico
+        summary: Acordar un plan de salud con mi médico
 - id: independence.independent-transport
   value_keys:
   - independence
@@ -718,7 +718,7 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Learn your local transport routes and apps
+        summary: Learn my local transport routes and apps
       ru:
         summary: Изучить местные маршруты и приложения транспорта
       es:
@@ -728,11 +728,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Make one new trip on your own
+        summary: Make one new trip on my own
       ru:
         summary: Совершить одну новую поездку самостоятельно
       es:
-        summary: Hacer un trayecto nuevo por tu cuenta
+        summary: Hacer un trayecto nuevo por mi cuenta
   - id: independence.independent-transport.bike
     target_level: mid
     duration_minutes: 60
@@ -757,8 +757,8 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Start driving lessons if a licence would help you
+        summary: Start driving lessons if a licence would help me
       ru:
         summary: Начать уроки вождения, если права помогут
       es:
-        summary: Empezar clases de conducir si el carné te ayudaría
+        summary: Empezar clases de conducir si el carné me ayudaría

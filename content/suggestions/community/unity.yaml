@@ -151,11 +151,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Start hard talks by naming what you agree on
+        summary: Start hard talks by naming what we agree on
       ru:
-        summary: Начинать трудные разговоры с того, в чём согласны
+        summary: Начинать трудные разговоры с того, в чём мы согласны
       es:
-        summary: Empezar las charlas difíciles nombrando en qué estáis de acuerdo
+        summary: Empezar las charlas difíciles nombrando en qué estamos de acuerdo
   - id: unity.common-ground.values
     target_level: mid
     i18n:
@@ -174,7 +174,7 @@ goals:
       ru:
         summary: Вступить в группу диалога между разными взглядами
       es:
-        summary: Unirte a un grupo de diálogo entre posturas distintas
+        summary: Unirme a un grupo de diálogo entre posturas distintas
 - id: unity.family-unity
   value_keys:
   - unity
@@ -244,11 +244,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Reach out to a relative you've drifted from
+        summary: Reach out to a relative I've drifted from
       ru:
-        summary: Связаться с родственником, от которого отдалились
+        summary: Связаться с родственником, с которым связь ослабла
       es:
-        summary: Contactar con un familiar del que te has distanciado
+        summary: Contactar con un familiar del que me he distanciado
 - id: unity.team-unity
   value_keys:
   - unity
@@ -363,11 +363,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Leave a friendly note introducing yourself
+        summary: Leave a friendly note introducing myself
       ru:
         summary: Оставить дружескую записку с представлением
       es:
-        summary: Dejar una nota amable para presentarte
+        summary: Dejar una nota amable para presentarme
   - id: unity.neighbourhood-unity.group
     target_level: mid
     duration_minutes: 15
@@ -377,7 +377,7 @@ goals:
       ru:
         summary: Вступить в соседскую группу или создать её
       es:
-        summary: Unirte a un grupo vecinal o crearlo
+        summary: Unirme a un grupo vecinal o crearlo
   - id: unity.neighbourhood-unity.share
     target_level: mid
     i18n:
@@ -457,11 +457,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Share one of your traditions with others
+        summary: Share one of my traditions with others
       ru:
         summary: Поделиться своей традицией с другими
       es:
-        summary: Compartir una de tus tradiciones con otros
+        summary: Compartir una de mis tradiciones con otros
   - id: unity.unity-in-diversity.organise
     target_level: max
     i18n:
@@ -500,21 +500,21 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write your part in the falling-out
+        summary: Write my part in the falling-out
       ru:
         summary: Записать свою роль в ссоре
       es:
-        summary: Escribir tu parte en la pelea
+        summary: Escribir mi parte en la pelea
   - id: unity.reconcile.ready
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Decide if you're ready to reach out
+        summary: Decide if I'm ready to reach out
       ru:
-        summary: Решить, готовы ли сделать шаг
+        summary: Решить, пришло ли время сделать шаг
       es:
-        summary: Decidir si estás listo para dar el paso
+        summary: Decidir si es el momento de dar el paso
   - id: unity.reconcile.message
     target_level: mid
     duration_minutes: 15
@@ -575,11 +575,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write about a part of you that feels in conflict
+        summary: Write about a part of me that feels in conflict
       ru:
         summary: Написать о части себя, которая в конфликте
       es:
-        summary: Escribir sobre una parte de ti que siente conflicto
+        summary: Escribir sobre una parte de mí que siente conflicto
   - id: unity.inner-unity.breathe
     target_level: min
     repeat_rule: daily
@@ -590,26 +590,26 @@ goals:
       ru:
         summary: Уделять пять тихих минут каждый день
       es:
-        summary: Tomarte cinco minutos de calma cada día
+        summary: Tomarme cinco minutos de calma cada día
   - id: unity.inner-unity.align
     target_level: mid
     duration_minutes: 15
     i18n:
       en:
-        summary: Make one choice that fits your values better
+        summary: Make one choice that fits my values better
       ru:
         summary: Сделать один выбор, лучше соответствующий ценностям
       es:
-        summary: Tomar una decisión más acorde con tus valores
+        summary: Tomar una decisión más acorde con mis valores
   - id: unity.inner-unity.kind
     target_level: mid
     i18n:
       en:
-        summary: Speak to yourself as you would to a friend
+        summary: Speak to myself as I would to a friend
       ru:
         summary: Говорить с собой, как с другом
       es:
-        summary: Hablarte como le hablarías a un amigo
+        summary: Hablarme como le hablaría a un amigo
   - id: unity.inner-unity.support
     target_level: max
     duration_minutes: 60
@@ -724,11 +724,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Never post anything you wouldn't say face to face
+        summary: Never post anything I wouldn't say face to face
       ru:
-        summary: Не публиковать то, что не сказали бы в лицо
+        summary: Не публиковать ничего, что неловко было бы сказать в лицо
       es:
-        summary: No publicar nada que no dirías cara a cara
+        summary: No publicar nada que no diría cara a cara
   - id: unity.kind-discourse.pause
     target_level: min
     i18n:

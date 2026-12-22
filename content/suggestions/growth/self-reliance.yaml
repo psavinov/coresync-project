@@ -132,11 +132,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Work out your essential monthly costs
+        summary: Work out my essential monthly costs
       ru:
         summary: Рассчитать обязательные ежемесячные расходы
       es:
-        summary: Calcular tus gastos mensuales esenciales
+        summary: Calcular mis gastos mensuales esenciales
   - id: self-reliance.emergency-fund.account
     target_level: min
     duration_minutes: 20
@@ -244,11 +244,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask for help with what you've tried and what's left
+        summary: Ask for help with what I've tried and what's left
       ru:
-        summary: Просить помощи, рассказав, что пробовали и что осталось
+        summary: Просить помощи, рассказав, что уже испробовано и что осталось
       es:
-        summary: Pedir ayuda explicando qué probaste y qué falta
+        summary: Pedir ayuda explicando qué probé y qué falta
 - id: self-reliance.self-care
   value_keys:
   - self-reliance
@@ -279,21 +279,21 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Ask yourself what you need today
+        summary: Ask myself what I need today
       ru:
-        summary: Спрашивать себя, что вам нужно сегодня
+        summary: Спрашивать себя, что мне нужно сегодня
       es:
-        summary: Preguntarte qué necesitas hoy
+        summary: Preguntarme qué necesito hoy
   - id: self-reliance.self-care.list
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: List things that restore you
+        summary: List things that restore me
       ru:
-        summary: Перечислить то, что вас восстанавливает
+        summary: Перечислить то, что меня восстанавливает
       es:
-        summary: Anotar cosas que te recargan
+        summary: Anotar cosas que me recargan
   - id: self-reliance.self-care.daily
     target_level: mid
     repeat_rule: daily
@@ -309,11 +309,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Say no to protect your energy
+        summary: Say no to protect my energy
       ru:
         summary: Отказывать, чтобы беречь энергию
       es:
-        summary: Decir que no para proteger tu energía
+        summary: Decir que no para proteger mi energía
   - id: self-reliance.self-care.plan
     target_level: max
     duration_minutes: 30
@@ -363,11 +363,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Learn what grows well where you live
+        summary: Learn what grows well where I live
       ru:
-        summary: Узнать, что хорошо растёт в вашем регионе
+        summary: Узнать, что хорошо растёт в моём регионе
       es:
-        summary: Saber qué crece bien donde vives
+        summary: Saber qué crece bien donde vivo
   - id: self-reliance.grow-food.veg
     target_level: mid
     duration_minutes: 60
@@ -387,7 +387,7 @@ goals:
       ru:
         summary: Узнать об общественном огороде или участке
       es:
-        summary: Informarte sobre un huerto comunitario o urbano
+        summary: Informarme sobre un huerto comunitario o urbano
   - id: self-reliance.grow-food.harvest
     target_level: max
     i18n:
@@ -436,11 +436,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Plan your own learning path
+        summary: Plan my own learning path
       ru:
         summary: Спланировать собственный путь обучения
       es:
-        summary: Planificar tu propio camino de aprendizaje
+        summary: Planificar mi propio camino de aprendizaje
   - id: self-reliance.independent-learning.practise
     target_level: mid
     repeat_rule: weekly
@@ -457,11 +457,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Test yourself to check progress
+        summary: Test myself to check progress
       ru:
         summary: Проверять себя, чтобы оценить прогресс
       es:
-        summary: Ponerte a prueba para ver tus avances
+        summary: Ponerme a prueba para ver mis avances
   - id: self-reliance.independent-learning.project
     target_level: max
     i18n:
@@ -500,11 +500,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Plan a day trip on your own
+        summary: Plan a day trip on my own
       ru:
         summary: Самостоятельно спланировать однодневную поездку
       es:
-        summary: Planear por tu cuenta una excursión de un día
+        summary: Planear por mi cuenta una excursión de un día
   - id: self-reliance.self-reliant-travel.map
     target_level: min
     duration_minutes: 15
@@ -539,11 +539,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note how you handled a travel problem
+        summary: Note how I handled a travel problem
       ru:
-        summary: Отметить, как справились с проблемой в поездке
+        summary: Отметить, как удалось справиться с проблемой в поездке
       es:
-        summary: Anotar cómo resolviste un problema en un viaje
+        summary: Anotar cómo resolví un problema en un viaje
 - id: self-reliance.self-reliant-decisions
   value_keys:
   - self-reliance
@@ -581,11 +581,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Notice what your gut says first
+        summary: Notice what my gut says first
       ru:
         summary: Сначала замечать, что подсказывает интуиция
       es:
-        summary: Notar primero qué te dice la intuición
+        summary: Notar primero qué me dice la intuición
   - id: self-reliance.self-reliant-decisions.facts
     target_level: mid
     duration_minutes: 20
@@ -600,21 +600,21 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Make the decision yourself
+        summary: Make the decision myself
       ru:
-        summary: Принять решение самому
+        summary: Принять решение самостоятельно
       es:
-        summary: Tomar tú la decisión
+        summary: Tomar yo la decisión
   - id: self-reliance.self-reliant-decisions.review
     target_level: max
     duration_minutes: 10
     i18n:
       en:
-        summary: Review the outcome and what you learned
+        summary: Review the outcome and what I learned
       ru:
         summary: Оценить результат и полученный урок
       es:
-        summary: Revisar el resultado y lo que aprendiste
+        summary: Revisar el resultado y lo que aprendí
 - id: self-reliance.home-maintenance
   value_keys:
   - self-reliance
@@ -644,7 +644,7 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Find your water stopcock and fuse box
+        summary: Find my water stopcock and fuse box
       ru:
         summary: Найти кран водоснабжения и электрощиток
       es:
@@ -674,11 +674,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Do one small job yourself
+        summary: Do one small job myself
       ru:
-        summary: Сделать одну мелкую работу самому
+        summary: Сделать одну мелкую работу своими руками
       es:
-        summary: Hacer tú mismo un pequeño arreglo
+        summary: Hacer por mi cuenta un pequeño arreglo
   - id: self-reliance.home-maintenance.pro
     target_level: max
     i18n:
@@ -717,11 +717,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note when you refuse help you need
+        summary: Note when I refuse help I need
       ru:
-        summary: Отмечать, когда отказываетесь от нужной помощи
+        summary: Отмечать, когда отказываюсь от нужной помощи
       es:
-        summary: Anotar cuándo rechazas ayuda que necesitas
+        summary: Anotar cuándo rechazo ayuda que necesito
   - id: self-reliance.self-reliance-balance.why
     target_level: min
     duration_minutes: 10
@@ -731,7 +731,7 @@ goals:
       ru:
         summary: Записать, почему принимать помощь трудно
       es:
-        summary: Escribir por qué te cuesta aceptar ayuda
+        summary: Escribir por qué me cuesta aceptar ayuda
   - id: self-reliance.self-reliance-balance.accept
     target_level: mid
     i18n:
@@ -757,8 +757,8 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Reflect on your give and take
+        summary: Reflect on my give and take
       ru:
         summary: Подумать о балансе взаимопомощи
       es:
-        summary: Reflexionar sobre tu equilibrio entre dar y recibir
+        summary: Reflexionar sobre mi equilibrio entre dar y recibir

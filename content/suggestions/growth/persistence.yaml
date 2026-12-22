@@ -94,16 +94,16 @@ goals:
       ru:
         summary: Продолжать, несмотря на плато
       es:
-        summary: Seguir aunque te estanques
+        summary: Seguir aunque me estanque
   - id: persistence.keep-going.twice
     target_level: max
     i18n:
       en:
-        summary: If you miss a day, never miss the next
+        summary: If I miss a day, never miss the next
       ru:
-        summary: Если пропустили день, не пропускать следующий
+        summary: Если день пропущен, не пропускать следующий
       es:
-        summary: Si fallas un día, no falles el siguiente
+        summary: Si fallo un día, no fallar el siguiente
 - id: persistence.finish-hard-project
   value_keys:
   - persistence
@@ -143,11 +143,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Name what's been stopping you
+        summary: Name what's been stopping me
       ru:
         summary: Назвать, что мешало
       es:
-        summary: Nombrar qué te ha frenado
+        summary: Nombrar qué me ha frenado
   - id: persistence.finish-hard-project.weekly
     target_level: mid
     repeat_rule: weekly
@@ -218,11 +218,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Give yourself time to feel disappointed
+        summary: Give myself time to feel disappointed
       ru:
         summary: Дать себе время на разочарование
       es:
-        summary: Darte tiempo para sentir la decepción
+        summary: Darme tiempo para sentir la decepción
   - id: persistence.persist-rejection.improve
     target_level: mid
     duration_minutes: 30
@@ -250,7 +250,7 @@ goals:
       ru:
         summary: Поставить цель собрать десять отказов как доказательство попыток
       es:
-        summary: Proponerte acumular diez rechazos como prueba de que lo intentas
+        summary: Proponerme acumular diez rechazos como prueba de que lo intento
 - id: persistence.persist-learning
   value_keys:
   - persistence
@@ -304,7 +304,7 @@ goals:
       ru:
         summary: При раздражении сделать перерыв и вернуться
       es:
-        summary: Cuando te frustres, haz una pausa y vuelve
+        summary: Cuando me frustre, hacer una pausa y volver
   - id: persistence.persist-learning.method
     target_level: mid
     duration_minutes: 30
@@ -312,9 +312,9 @@ goals:
       en:
         summary: Try a different method if stuck
       ru:
-        summary: Попробовать другой метод, если застряли
+        summary: Попробовать другой метод, если дело не идёт
       es:
-        summary: Probar otro método si te atascas
+        summary: Probar otro método si me atasco
   - id: persistence.persist-learning.milestone
     target_level: max
     i18n:
@@ -363,11 +363,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Put it in your calendar
+        summary: Put it in my calendar
       ru:
         summary: Внести в календарь
       es:
-        summary: Apuntarla en tu agenda
+        summary: Apuntarla en mi agenda
   - id: persistence.persistence-health.track
     target_level: mid
     repeat_rule: daily
@@ -384,11 +384,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Find a buddy to keep you going
+        summary: Find a buddy to keep me going
       ru:
         summary: Найти напарника для поддержки
       es:
-        summary: Buscar un compañero que te anime
+        summary: Buscar un compañero que me anime
   - id: persistence.persistence-health.year
     target_level: max
     i18n:
@@ -437,11 +437,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Tailor your CV to each role
+        summary: Tailor my CV to each role
       ru:
         summary: Адаптировать резюме под каждую вакансию
       es:
-        summary: Adaptar tu currículum a cada puesto
+        summary: Adaptar mi currículum a cada puesto
   - id: persistence.persistence-job-search.track
     target_level: mid
     duration_minutes: 10
@@ -502,11 +502,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Message someone you've lost touch with
+        summary: Message someone I've lost touch with
       ru:
-        summary: Написать тому, с кем потеряли связь
+        summary: Написать тому, с кем прервалась связь
       es:
-        summary: Escribir a alguien con quien perdiste el contacto
+        summary: Escribir a alguien con quien perdí el contacto
   - id: persistence.persist-relationships.again
     target_level: min
     i18n:
@@ -585,29 +585,29 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Recall times you persisted and succeeded
+        summary: Recall times I persisted and succeeded
       ru:
         summary: Вспомнить, когда упорство привело к успеху
       es:
-        summary: Recordar ocasiones en que perseveraste y lo lograste
+        summary: Recordar ocasiones en que perseveré y lo logré
   - id: persistence.persistence-mindset.reframe
     target_level: mid
     i18n:
       en:
-        summary: Call failures 'attempts' in your notes
+        summary: Call failures 'attempts' in my notes
       ru:
         summary: Называть неудачи «попытками» в записях
       es:
-        summary: Llamar «intentos» a los fracasos en tus notas
+        summary: Llamar «intentos» a los fracasos en mis notas
   - id: persistence.persistence-mindset.model
     target_level: mid
     i18n:
       en:
-        summary: Talk to someone you admire for persistence
+        summary: Talk to someone I admire for persistence
       ru:
-        summary: Поговорить с тем, чьим упорством восхищаетесь
+        summary: Поговорить с тем, чьим упорством восхищаюсь
       es:
-        summary: Hablar con alguien a quien admires por su constancia
+        summary: Hablar con alguien a quien admire por su constancia
   - id: persistence.persistence-mindset.identity
     target_level: max
     duration_minutes: 10
@@ -657,11 +657,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Name what you're saving for
+        summary: Name what I'm saving for
       ru:
-        summary: Назвать, на что копите
+        summary: Назвать, на что коплю
       es:
-        summary: Nombrar para qué ahorras
+        summary: Nombrar para qué ahorro
   - id: persistence.persist-saving.automatic
     target_level: mid
     duration_minutes: 10
@@ -676,11 +676,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Restart quickly if you pause
+        summary: Restart quickly if I pause
       ru:
         summary: Быстро возобновлять после паузы
       es:
-        summary: Retomar rápido si haces una pausa
+        summary: Retomar rápido si hago una pausa
   - id: persistence.persist-saving.year
     target_level: max
     i18n:
@@ -719,21 +719,21 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note when you gave up and why
+        summary: Note when I gave up and why
       ru:
-        summary: Отметить, когда и почему сдались
+        summary: Отметить, когда и почему опустились руки
       es:
-        summary: Anotar cuándo te rendiste y por qué
+        summary: Anotar cuándo me rendí y por qué
   - id: persistence.persistence-reflection.helped
     target_level: min
     duration_minutes: 5
     i18n:
       en:
-        summary: Note what helped you continue
+        summary: Note what helped me continue
       ru:
         summary: Отметить, что помогло продолжить
       es:
-        summary: Anotar qué te ayudó a continuar
+        summary: Anotar qué me ayudó a continuar
   - id: persistence.persistence-reflection.pattern
     target_level: mid
     repeat_rule: monthly
@@ -750,17 +750,17 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Plan supports for your weak moments
+        summary: Plan supports for my weak moments
       ru:
         summary: Продумать поддержку для слабых моментов
       es:
-        summary: Planear apoyos para tus momentos flojos
+        summary: Planear apoyos para mis momentos flojos
   - id: persistence.persistence-reflection.apply
     target_level: max
     i18n:
       en:
-        summary: Use those supports on your next big goal
+        summary: Use those supports on my next big goal
       ru:
         summary: Применить эту поддержку к следующей большой цели
       es:
-        summary: Usar esos apoyos en tu próxima gran meta
+        summary: Usar esos apoyos en mi próxima gran meta

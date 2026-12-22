@@ -60,27 +60,27 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Read about your rights as a worker and tenant
+        summary: Read about my rights as a worker and tenant
       ru:
         summary: Почитать о своих правах работника и арендатора
       es:
-        summary: Leer sobre tus derechos como trabajador e inquilino
+        summary: Leer sobre mis derechos como trabajador e inquilino
   - id: justice.know-rights.consumer
     target_level: min
     duration_minutes: 30
     i18n:
       en:
-        summary: Learn your consumer rights
+        summary: Learn my consumer rights
       ru:
         summary: Изучить права потребителя
       es:
-        summary: Conocer tus derechos como consumidor
+        summary: Conocer mis derechos como consumidor
   - id: justice.know-rights.help
     target_level: mid
     duration_minutes: 20
     i18n:
       en:
-        summary: Find your local free legal advice service
+        summary: Find my local free legal advice service
       ru:
         summary: Найти местную бесплатную юридическую консультацию
       es:
@@ -134,29 +134,29 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note one unfair situation you see this week
+        summary: Note one unfair situation I see this week
       ru:
         summary: Отметить одну несправедливость, увиденную на неделе
       es:
-        summary: Anotar una situación injusta que veas esta semana
+        summary: Anotar una situación injusta que vea esta semana
   - id: justice.fair-in-daily-life.queue
     target_level: min
     i18n:
       en:
-        summary: Give up your place or seat to someone who needs it more
+        summary: Give up my place or seat to someone who needs it more
       ru:
         summary: Уступать место тому, кому нужнее
       es:
-        summary: Ceder tu sitio o asiento a quien lo necesite más
+        summary: Ceder mi sitio o asiento a quien lo necesite más
   - id: justice.fair-in-daily-life.correct
     target_level: mid
     i18n:
       en:
-        summary: Correct an unfair split, credit or decision you're part of
+        summary: Correct an unfair split, credit or decision I'm part of
       ru:
-        summary: Исправить несправедливое распределение, заслугу или решение, в котором участвуете
+        summary: Исправить несправедливое распределение, заслугу или решение, в котором участвую
       es:
-        summary: Corregir un reparto, mérito o decisión injusta en la que participes
+        summary: Corregir un reparto, mérito o decisión injusta en la que participe
   - id: justice.fair-in-daily-life.ask
     target_level: mid
     i18n:
@@ -280,7 +280,7 @@ goals:
       ru:
         summary: Когда обидели, сказать, что исправит ситуацию
       es:
-        summary: Cuando te hagan daño, decir qué lo arreglaría
+        summary: Cuando me hagan daño, decir qué lo arreglaría
   - id: justice.restorative.learn
     target_level: min
     duration_minutes: 30
@@ -296,11 +296,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Make amends for harm you caused
+        summary: Make amends for harm I caused
       ru:
         summary: Загладить причинённый вред
       es:
-        summary: Reparar un daño que causaste
+        summary: Reparar un daño que causé
   - id: justice.restorative.kids
     target_level: mid
     i18n:
@@ -309,7 +309,7 @@ goals:
       ru:
         summary: С детьми сосредоточиться на исправлении, а не на обвинении
       es:
-        summary: Con los niños, centrarte en reparar, no en culpar
+        summary: Con los niños, centrarme en reparar, no en culpar
   - id: justice.restorative.mediate
     target_level: max
     duration_minutes: 30
@@ -368,11 +368,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Donate within your budget
+        summary: Donate within my budget
       ru:
         summary: Пожертвовать в рамках бюджета
       es:
-        summary: Donar dentro de tu presupuesto
+        summary: Donar dentro de mi presupuesto
   - id: justice.support-justice-org.skills
     target_level: mid
     duration_minutes: 30
@@ -451,21 +451,21 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Step back when you have a conflict of interest
+        summary: Step back when I have a conflict of interest
       ru:
         summary: Отстраняться при конфликте интересов
       es:
-        summary: Apartarte cuando tengas un conflicto de intereses
+        summary: Apartarme cuando tenga un conflicto de intereses
   - id: justice.fair-decisions.explain
     target_level: max
     duration_minutes: 10
     i18n:
       en:
-        summary: Explain your reasons to those affected
+        summary: Explain my reasons to those affected
       ru:
         summary: Объяснить причины тем, кого это касается
       es:
-        summary: Explicar tus motivos a los afectados
+        summary: Explicar mis motivos a los afectados
 - id: justice.jury-ready
   value_keys:
   - justice
@@ -495,31 +495,31 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Read how jury service works where you live
+        summary: Read how jury service works where I live
       ru:
-        summary: Почитать, как устроена служба присяжных в вашем регионе
+        summary: Почитать, как устроена служба присяжных в моём регионе
       es:
-        summary: Leer cómo funciona el jurado donde vives
+        summary: Leer cómo funciona el jurado donde vivo
   - id: justice.jury-ready.rights
     target_level: min
     duration_minutes: 20
     i18n:
       en:
-        summary: Learn your rights and duties if called
+        summary: Learn my rights and duties if called
       ru:
         summary: Узнать свои права и обязанности при вызове
       es:
-        summary: Conocer tus derechos y deberes si te llaman
+        summary: Conocer mis derechos y deberes si me llaman
   - id: justice.jury-ready.courts
     target_level: mid
     duration_minutes: 45
     i18n:
       en:
-        summary: Learn how your local courts are organised
+        summary: Learn how my local courts are organised
       ru:
         summary: Узнать, как устроены местные суды
       es:
-        summary: Aprender cómo se organizan tus tribunales locales
+        summary: Aprender cómo se organizan mis tribunales locales
   - id: justice.jury-ready.visit
     target_level: mid
     duration_minutes: 120
@@ -538,7 +538,7 @@ goals:
       ru:
         summary: Исполнить обязанности, если вызовут
       es:
-        summary: Servir si te convocan
+        summary: Servir si me convocan
 - id: justice.speak-truth
   value_keys:
   - justice
@@ -568,17 +568,17 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Read reliable sources on an issue you care about
+        summary: Read reliable sources on an issue I care about
       ru:
         summary: Почитать надёжные источники по волнующему вопросу
       es:
-        summary: Leer fuentes fiables sobre un tema que te importa
+        summary: Leer fuentes fiables sobre un tema que me importa
   - id: justice.speak-truth.facts
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Check claims before you share them
+        summary: Check claims before I share them
       ru:
         summary: Проверять утверждения перед тем, как делиться
       es:
@@ -611,7 +611,7 @@ goals:
       ru:
         summary: Присоединиться к мирной кампании по вопросу
       es:
-        summary: Unirte a una campaña pacífica sobre el tema
+        summary: Unirme a una campaña pacífica sobre el tema
 - id: justice.fair-at-home
   value_keys:
   - justice
@@ -680,11 +680,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Apologise when you were unfair
+        summary: Apologise when I was unfair
       ru:
-        summary: Извиняться, если были несправедливы
+        summary: Извиняться за свою несправедливость
       es:
-        summary: Pedir perdón cuando fuiste injusto
+        summary: Pedir perdón cuando actué de forma injusta
 - id: justice.justice-for-self
   value_keys:
   - justice
@@ -718,13 +718,13 @@ goals:
       ru:
         summary: Записать ситуацию, показавшуюся несправедливой
       es:
-        summary: Escribir una situación que te pareció injusta
+        summary: Escribir una situación que me pareció injusta
   - id: justice.justice-for-self.check
     target_level: min
     duration_minutes: 10
     i18n:
       en:
-        summary: Check it with someone you trust
+        summary: Check it with someone I trust
       ru:
         summary: Обсудить её с доверенным человеком
       es:

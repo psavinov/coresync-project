@@ -62,11 +62,11 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Note one harsh thought about yourself
+        summary: Note one harsh thought about myself
       ru:
         summary: Записать одну резкую мысль о себе
       es:
-        summary: Anotar un pensamiento duro sobre ti
+        summary: Anotar un pensamiento duro sobre mí
   - id: acceptance.accept-myself.friend-test
     target_level: min
     duration_minutes: 5
@@ -76,7 +76,7 @@ goals:
       ru:
         summary: 'Спросить себя: сказал бы я так другу?'
       es:
-        summary: 'Preguntarte: ¿le diría esto a un amigo?'
+        summary: 'Preguntarme: ¿le diría esto a un amigo?'
   - id: acceptance.accept-myself.kinder-words
     target_level: mid
     repeat_rule: daily
@@ -94,11 +94,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: List three things you like about yourself
+        summary: List three things I like about myself
       ru:
-        summary: Перечислить три вещи, которые вам в себе нравятся
+        summary: Перечислить три вещи, которые мне в себе нравятся
       es:
-        summary: Anotar tres cosas que te gustan de ti
+        summary: Anotar tres cosas que me gustan de mí
   - id: acceptance.accept-myself.counsellor
     target_level: max
     duration_minutes: 60
@@ -138,11 +138,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write down a habit of someone that annoys you
+        summary: Write down a habit of someone that annoys me
       ru:
         summary: Записать чужую привычку, которая раздражает
       es:
-        summary: Escribir un hábito de alguien que te molesta
+        summary: Escribir un hábito de alguien que me molesta
   - id: acceptance.accept-others.why-matters
     target_level: min
     duration_minutes: 10
@@ -152,7 +152,7 @@ goals:
       ru:
         summary: Спросить себя, действительно ли это важно
       es:
-        summary: Preguntarte si de verdad importa
+        summary: Preguntarme si de verdad importa
   - id: acceptance.accept-others.let-go
     target_level: mid
     repeat_rule: weekly
@@ -179,11 +179,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Tell someone you value how they are different
+        summary: Tell someone that I value how they're different
       ru:
-        summary: Сказать человеку, что цените его непохожесть
+        summary: Сказать человеку, что ценю его непохожесть
       es:
-        summary: Decir a alguien que valoras que sea diferente
+        summary: Decir a alguien que valoro que sea diferente
 - id: acceptance.accept-change
   value_keys:
   - acceptance
@@ -213,21 +213,21 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write down a change you're struggling with
+        summary: Write down a change I'm struggling with
       ru:
         summary: Записать перемену, которая даётся трудно
       es:
-        summary: Escribir un cambio que te cuesta
+        summary: Escribir un cambio que me cuesta
   - id: acceptance.accept-change.feelings
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Write how you feel about it, honestly
+        summary: Write how I feel about it, honestly
       ru:
         summary: Честно описать свои чувства
       es:
-        summary: Escribir con sinceridad cómo te sientes
+        summary: Escribir con sinceridad cómo me siento
   - id: acceptance.accept-change.good-side
     target_level: mid
     duration_minutes: 10
@@ -248,7 +248,7 @@ goals:
       ru:
         summary: Сделать один шаг, чтобы приспособиться
       es:
-        summary: Dar un paso para adaptarte
+        summary: Dar un paso para adaptarme
   - id: acceptance.accept-change.support
     target_level: max
     duration_minutes: 30
@@ -290,11 +290,11 @@ goals:
     duration_minutes: 2
     i18n:
       en:
-        summary: Name how you feel right now
+        summary: Name how I feel right now
       ru:
-        summary: Назвать, что чувствуете сейчас
+        summary: Назвать, что чувствую сейчас
       es:
-        summary: Nombrar cómo te sientes ahora
+        summary: Nombrar cómo me siento ahora
   - id: acceptance.accept-feelings.feelings-list
     target_level: min
     duration_minutes: 10
@@ -321,22 +321,22 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write about a feeling you pushed away
+        summary: Write about a feeling I pushed away
       ru:
-        summary: Написать о чувстве, которое вы отталкивали
+        summary: Написать о чувстве, которое я гоню от себя
       es:
-        summary: Escribir sobre una emoción que apartaste
+        summary: Escribir sobre una emoción que aparté
   - id: acceptance.accept-feelings.share
     target_level: max
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: Tell someone close how you really feel
+        summary: Tell someone close how I really feel
       ru:
-        summary: Рассказать близкому, что вы на самом деле чувствуете
+        summary: Рассказать близкому, что я на самом деле чувствую
       es:
-        summary: Contar a alguien cercano cómo te sientes de verdad
+        summary: Contar a alguien cercano cómo me siento de verdad
 - id: acceptance.body-acceptance
   value_keys:
   - acceptance
@@ -366,41 +366,41 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Unfollow accounts that make you feel bad about your body
+        summary: Unfollow accounts that make me feel bad about my body
       ru:
-        summary: Отписаться от аккаунтов, после которых плохо относитесь к телу
+        summary: Отписаться от аккаунтов, после которых плохо отношусь к телу
       es:
-        summary: Dejar de seguir cuentas que te hacen sentir mal con tu cuerpo
+        summary: Dejar de seguir cuentas que me hacen sentir mal con mi cuerpo
   - id: acceptance.body-acceptance.no-weigh
     target_level: min
     i18n:
       en:
-        summary: Weigh yourself less often
+        summary: Weigh myself less often
       ru:
         summary: Реже вставать на весы
       es:
-        summary: Pesarte con menos frecuencia
+        summary: Pesarme con menos frecuencia
   - id: acceptance.body-acceptance.thank
     target_level: mid
     repeat_rule: daily
     duration_minutes: 2
     i18n:
       en:
-        summary: Name one thing your body let you do today
+        summary: Name one thing my body let me do today
       ru:
-        summary: Назвать, что тело позволило вам сделать сегодня
+        summary: Назвать, что тело позволило мне сделать сегодня
       es:
-        summary: Nombrar algo que tu cuerpo te permitió hacer hoy
+        summary: Nombrar algo que mi cuerpo me permitió hacer hoy
   - id: acceptance.body-acceptance.comfy-clothes
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Wear clothes that fit you now
+        summary: Wear clothes that fit me now
       ru:
         summary: Носить одежду по нынешнему размеру
       es:
-        summary: Llevar ropa que te quede bien ahora
+        summary: Llevar ropa que me quede bien ahora
   - id: acceptance.body-acceptance.seek-help
     target_level: max
     duration_minutes: 60
@@ -410,7 +410,7 @@ goals:
       ru:
         summary: Если переживания о теле берут верх, обратиться к врачу или психологу
       es:
-        summary: Si la preocupación por tu cuerpo te supera, hablar con un médico o psicólogo
+        summary: Si la preocupación por mi cuerpo me supera, hablar con un médico o psicólogo
 - id: acceptance.open-welcome
   value_keys:
   - acceptance
@@ -524,31 +524,31 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Name a regret and what you'd do differently
+        summary: Name a regret and what I'd do differently
       ru:
-        summary: Назвать сожаление и что сделали бы иначе
+        summary: Назвать сожаление и что стоило бы сделать иначе
       es:
-        summary: Nombrar un arrepentimiento y qué harías distinto
+        summary: Nombrar un arrepentimiento y qué haría distinto
   - id: acceptance.accept-past.lessons
     target_level: mid
     duration_minutes: 20
     i18n:
       en:
-        summary: Write what each hard time taught you
+        summary: Write what each hard time taught me
       ru:
         summary: Записать, чему научил каждый трудный период
       es:
-        summary: Escribir lo que te enseñó cada época difícil
+        summary: Escribir lo que me enseñó cada época difícil
   - id: acceptance.accept-past.self-forgive
     target_level: mid
     duration_minutes: 15
     i18n:
       en:
-        summary: Write a few lines of forgiveness to your younger self
+        summary: Write a few lines of forgiveness to my younger self
       ru:
         summary: Написать несколько слов прощения себе в прошлом
       es:
-        summary: Escribir unas líneas de perdón a tu yo del pasado
+        summary: Escribir unas líneas de perdón a mi yo del pasado
   - id: acceptance.accept-past.therapist
     target_level: max
     duration_minutes: 60
@@ -587,7 +587,7 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Define good enough before you start
+        summary: Define good enough before I start
       ru:
         summary: Определить «достаточно хорошо» до начала
       es:
@@ -617,11 +617,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write one mistake and what it taught you
+        summary: Write one mistake and what it taught me
       ru:
         summary: Записать одну ошибку и чему она научила
       es:
-        summary: Anotar un error y lo que te enseñó
+        summary: Anotar un error y lo que me enseñó
   - id: acceptance.accept-imperfection.celebrate
     target_level: max
     duration_minutes: 5
@@ -671,11 +671,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List what you have in common with a relative
+        summary: List what I have in common with a relative
       ru:
         summary: Перечислить, что общего с родственником
       es:
-        summary: Anotar lo que tienes en común con un familiar
+        summary: Anotar lo que tengo en común con un familiar
   - id: acceptance.family-acceptance.topics
     target_level: mid
     duration_minutes: 10
@@ -758,11 +758,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Reflect each morning on what you'll accept today
+        summary: Reflect each morning on what I'll accept today
       ru:
-        summary: Каждое утро думать, что сегодня примете
+        summary: Каждое утро думать, что сегодня приму
       es:
-        summary: Reflexionar cada mañana sobre qué aceptarás hoy
+        summary: Reflexionar cada mañana sobre qué aceptaré hoy
   - id: acceptance.acceptance-practice.queue
     target_level: mid
     i18n:
@@ -771,7 +771,7 @@ goals:
       ru:
         summary: Практиковать принятие в очередях
       es:
-        summary: Practicar la aceptación mientras esperas en una cola
+        summary: Practicar la aceptación mientras espero en una cola
   - id: acceptance.acceptance-practice.hard-moment
     target_level: max
     duration_minutes: 5

@@ -59,11 +59,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Choose the craft you want to dedicate yourself to
+        summary: Choose the craft I want to dedicate myself to
       ru:
-        summary: Выбрать дело, которому хотите себя посвятить
+        summary: Выбрать дело, которому хочу себя посвятить
       es:
-        summary: Elegir el oficio al que quieres dedicarte
+        summary: Elegir el oficio al que quiero dedicarme
   - id: dedication.daily-practice.ten
     target_level: min
     repeat_rule: daily
@@ -145,7 +145,7 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Put your phone in another room
+        summary: Put my phone in another room
       ru:
         summary: Убрать телефон в другую комнату
       es:
@@ -176,11 +176,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Tell colleagues your deep-work hours
+        summary: Tell colleagues my deep-work hours
       ru:
         summary: Сообщить коллегам свои часы глубокой работы
       es:
-        summary: Comunicar a tus compañeros tus horas de trabajo profundo
+        summary: Comunicar a mis compañeros mis horas de trabajo profundo
 - id: dedication.dedicated-parent
   value_keys:
   - dedication
@@ -220,7 +220,7 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Put your phone away during that time
+        summary: Put my phone away during that time
       ru:
         summary: Убирать телефон в это время
       es:
@@ -283,11 +283,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Choose a subject you love
+        summary: Choose a subject I love
       ru:
         summary: Выбрать любимый предмет
       es:
-        summary: Elegir una materia que te encante
+        summary: Elegir una materia que me encante
   - id: dedication.dedicated-learning.plan
     target_level: min
     duration_minutes: 30
@@ -318,7 +318,7 @@ goals:
       ru:
         summary: Вступить в сообщество учащихся
       es:
-        summary: Unirte a una comunidad de aprendizaje
+        summary: Unirme a una comunidad de aprendizaje
   - id: dedication.dedicated-learning.advanced
     target_level: max
     i18n:
@@ -357,11 +357,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Choose one cause you care deeply about
+        summary: Choose one cause I care deeply about
       ru:
-        summary: Выбрать дело, которое вас глубоко волнует
+        summary: Выбрать дело, которое меня глубоко волнует
       es:
-        summary: Elegir una causa que te importe de verdad
+        summary: Elegir una causa que me importe de verdad
   - id: dedication.dedicated-cause.learn
     target_level: min
     duration_minutes: 60
@@ -371,7 +371,7 @@ goals:
       ru:
         summary: Глубоко изучить проблему
       es:
-        summary: Informarte a fondo sobre el tema
+        summary: Informarme a fondo sobre el tema
   - id: dedication.dedicated-cause.regular
     target_level: mid
     repeat_rule: monthly
@@ -387,11 +387,11 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Offer your best skills
+        summary: Offer my best skills
       ru:
         summary: Предложить свои лучшие навыки
       es:
-        summary: Ofrecer tus mejores habilidades
+        summary: Ofrecer mis mejores habilidades
   - id: dedication.dedicated-cause.long-term
     target_level: max
     i18n:
@@ -400,7 +400,7 @@ goals:
       ru:
         summary: Взять обязательство минимум на год
       es:
-        summary: Comprometerte al menos un año
+        summary: Comprometerme al menos un año
 - id: dedication.dedicated-fitness
   value_keys:
   - dedication
@@ -455,7 +455,7 @@ goals:
       ru:
         summary: Записаться на соревнование
       es:
-        summary: Apuntarte a un evento
+        summary: Apuntarme a un evento
   - id: dedication.dedicated-fitness.plan
     target_level: mid
     duration_minutes: 20
@@ -515,11 +515,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Set up a dedicated space for your practice
+        summary: Set up a dedicated space for my practice
       ru:
         summary: Обустроить отдельное место для занятий
       es:
-        summary: Preparar un espacio dedicado a tu práctica
+        summary: Preparar un espacio dedicado a mi práctica
   - id: dedication.dedication-rituals.weekly
     target_level: mid
     repeat_rule: weekly
@@ -536,22 +536,22 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Write why this matters to you and keep it visible
+        summary: Write why this matters to me and keep it visible
       ru:
         summary: Записать, почему это важно, и держать на виду
       es:
-        summary: Escribir por qué te importa y tenerlo a la vista
+        summary: Escribir por qué me importa y tenerlo a la vista
   - id: dedication.dedication-rituals.yearly
     target_level: max
     repeat_rule: yearly
     duration_minutes: 60
     i18n:
       en:
-        summary: Renew your commitment each year
+        summary: Renew my commitment each year
       ru:
         summary: Ежегодно обновлять обязательство
       es:
-        summary: Renovar tu compromiso cada año
+        summary: Renovar mi compromiso cada año
 - id: dedication.dedicated-friend
   value_keys:
   - dedication
@@ -592,11 +592,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Put friends' birthdays in your calendar
+        summary: Put friends' birthdays in my calendar
       ru:
         summary: Внести дни рождения друзей в календарь
       es:
-        summary: Apuntar los cumpleaños de tus amigos
+        summary: Apuntar los cumpleaños de mis amigos
   - id: dedication.dedicated-friend.big
     target_level: mid
     i18n:
@@ -654,11 +654,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write what excellent work looks like in your role
+        summary: Write what excellent work looks like in my role
       ru:
-        summary: Описать, как выглядит отличная работа в вашей роли
+        summary: Описать, как выглядит отличная работа в моей роли
       es:
-        summary: Escribir cómo es un trabajo excelente en tu puesto
+        summary: Escribir cómo es un trabajo excelente en mi puesto
   - id: dedication.dedicated-work-quality.examples
     target_level: min
     duration_minutes: 30
@@ -732,38 +732,38 @@ goals:
       ru:
         summary: Брать один полный выходной в неделю
       es:
-        summary: Tomarte un día de descanso completo a la semana
+        summary: Tomarme un día de descanso completo a la semana
   - id: dedication.sustainable-dedication.sleep
     target_level: min
     repeat_rule: daily
     i18n:
       en:
-        summary: Protect your sleep
+        summary: Protect my sleep
       ru:
         summary: Беречь сон
       es:
-        summary: Proteger tu sueño
+        summary: Proteger mi sueño
   - id: dedication.sustainable-dedication.signs
     target_level: mid
     duration_minutes: 10
     i18n:
       en:
-        summary: List your burnout warning signs
+        summary: List my burnout warning signs
       ru:
         summary: Перечислить сигналы выгорания
       es:
-        summary: Anotar tus señales de agotamiento
+        summary: Anotar mis señales de agotamiento
   - id: dedication.sustainable-dedication.check
     target_level: mid
     repeat_rule: weekly
     duration_minutes: 5
     i18n:
       en:
-        summary: Rate your energy weekly
+        summary: Rate my energy weekly
       ru:
         summary: Оценивать энергию еженедельно
       es:
-        summary: Puntuar tu energía cada semana
+        summary: Puntuar mi energía cada semana
   - id: dedication.sustainable-dedication.doctor
     target_level: max
     duration_minutes: 30

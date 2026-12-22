@@ -60,11 +60,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List places in your city you've never been
+        summary: List places in my city I've never been
       ru:
-        summary: Составить список мест в городе, где вы не были
+        summary: Составить список мест в городе, где ещё не доводилось бывать
       es:
-        summary: Anotar lugares de tu ciudad donde nunca has estado
+        summary: Anotar lugares de mi ciudad donde nunca he estado
   - id: exploration.explore-city.visit-one
     target_level: min
     repeat_rule: monthly
@@ -85,7 +85,7 @@ goals:
       ru:
         summary: Пойти на пешеходную экскурсию
       es:
-        summary: Apuntarte a una visita guiada a pie
+        summary: Apuntarme a una visita guiada a pie
   - id: exploration.explore-city.two-places
     target_level: mid
     repeat_rule: monthly
@@ -168,7 +168,7 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Read about local history before you go
+        summary: Read about local history before I go
       ru:
         summary: Почитать о местной истории перед поездкой
       es:
@@ -213,11 +213,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List cuisines you've never tried
+        summary: List cuisines I've never tried
       ru:
-        summary: Перечислить кухни, которые ещё не пробовали
+        summary: Перечислить кухни, которые ещё не доводилось пробовать
       es:
-        summary: Anotar cocinas que nunca has probado
+        summary: Anotar cocinas que nunca he probado
   - id: exploration.new-cuisines.restaurant
     target_level: min
     repeat_rule: monthly
@@ -364,21 +364,21 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Find trails near you
+        summary: Find trails near me
       ru:
         summary: Найти маршруты рядом
       es:
-        summary: Buscar rutas cerca de ti
+        summary: Buscar rutas cerca de mí
   - id: exploration.hiking-trails.gear
     target_level: min
     duration_minutes: 30
     i18n:
       en:
-        summary: Check you have good shoes and water
+        summary: Check I have good shoes and water
       ru:
         summary: Проверить обувь и запас воды
       es:
-        summary: Comprobar que tienes buen calzado y agua
+        summary: Comprobar que tengo buen calzado y agua
   - id: exploration.hiking-trails.monthly-hike
     target_level: mid
     repeat_rule: monthly
@@ -395,11 +395,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Tell someone your route before you go
+        summary: Tell someone my route before I go
       ru:
         summary: Сообщить кому-то маршрут перед выходом
       es:
-        summary: Avisar a alguien de tu ruta antes de salir
+        summary: Avisar a alguien de mi ruta antes de salir
   - id: exploration.hiking-trails.trek
     target_level: max
     i18n:
@@ -439,11 +439,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Keep a list of things you wonder about
+        summary: Keep a list of things I wonder about
       ru:
         summary: Вести список того, что интересно
       es:
-        summary: Llevar una lista de cosas que te preguntas
+        summary: Llevar una lista de cosas que me pregunto
   - id: exploration.curious-questions.weekly
     target_level: min
     repeat_rule: weekly
@@ -516,11 +516,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List museums you'd like to see
+        summary: List museums I'd like to see
       ru:
         summary: Составить список интересных музеев
       es:
-        summary: Anotar museos que te gustaría ver
+        summary: Anotar museos que me gustaría ver
   - id: exploration.museums.visit
     target_level: min
     repeat_rule: monthly
@@ -667,11 +667,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Read an article from a viewpoint you don't share
+        summary: Read an article from a viewpoint I don't share
       ru:
-        summary: Прочитать статью с чуждой вам точки зрения
+        summary: Прочитать статью с чуждой мне точки зрения
       es:
-        summary: Leer un artículo de un punto de vista que no compartes
+        summary: Leer un artículo de un punto de vista que no comparto
   - id: exploration.different-perspectives.ask-why
     target_level: mid
     duration_minutes: 30
@@ -699,21 +699,21 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write what you learned
+        summary: Write what I learned
       ru:
-        summary: Записать, что узнали
+        summary: Записать, что нового удалось узнать
       es:
-        summary: Escribir lo que aprendiste
+        summary: Escribir lo que aprendí
   - id: exploration.different-perspectives.update-view
     target_level: max
     duration_minutes: 10
     i18n:
       en:
-        summary: Note one view you've updated
+        summary: Note one view I've updated
       ru:
-        summary: Отметить мнение, которое вы пересмотрели
+        summary: Отметить мнение, которое удалось пересмотреть
       es:
-        summary: Anotar una opinión que has cambiado
+        summary: Anotar una opinión que he cambiado
 - id: exploration.night-sky
   value_keys:
   - exploration

@@ -59,20 +59,20 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Reflect on how similar your friends are to you
+        summary: Reflect on how similar my friends are to me
       ru:
-        summary: Подумать, насколько друзья похожи на вас
+        summary: Подумать, насколько друзья похожи на меня
       es:
-        summary: Reflexionar sobre cuánto se parecen tus amigos a ti
+        summary: Reflexionar sobre cuánto se parecen mis amigos a mí
   - id: diversity.diverse-circle.curious
     target_level: min
     i18n:
       en:
-        summary: Start a conversation with someone different from you
+        summary: Start a conversation with someone different from me
       ru:
-        summary: Заговорить с человеком, непохожим на вас
+        summary: Заговорить с человеком, непохожим на меня
       es:
-        summary: Empezar una conversación con alguien distinto a ti
+        summary: Empezar una conversación con alguien distinto a mí
   - id: diversity.diverse-circle.group
     target_level: mid
     duration_minutes: 90
@@ -82,7 +82,7 @@ goals:
       ru:
         summary: Вступить в клуб с людьми разного возраста и происхождения
       es:
-        summary: Unirte a un club con gente de distintas edades y orígenes
+        summary: Unirme a un club con gente de distintas edades y orígenes
   - id: diversity.diverse-circle.invite
     target_level: mid
     i18n:
@@ -132,11 +132,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Look at the authors you've read this year
+        summary: Look at the authors I've read this year
       ru:
         summary: Посмотреть на авторов, прочитанных за год
       es:
-        summary: Revisar los autores que has leído este año
+        summary: Revisar los autores que he leído este año
   - id: diversity.diverse-voices.book
     target_level: min
     i18n:
@@ -175,7 +175,7 @@ goals:
       ru:
         summary: Порекомендовать книгу друзьям
       es:
-        summary: Recomendar un libro a tus amigos
+        summary: Recomendar un libro a mis amigos
 - id: diversity.inclusive-language
   value_keys:
   - diversity
@@ -219,7 +219,7 @@ goals:
       ru:
         summary: Научиться правильно произносить имена коллег
       es:
-        summary: Aprender a pronunciar bien los nombres de tus compañeros
+        summary: Aprender a pronunciar bien los nombres de mis compañeros
   - id: diversity.inclusive-language.notice
     target_level: mid
     duration_minutes: 10
@@ -369,11 +369,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Use headings and alt text in your documents
+        summary: Use headings and alt text in my documents
       ru:
         summary: Использовать заголовки и альтернативный текст в документах
       es:
-        summary: Usar encabezados y texto alternativo en tus documentos
+        summary: Usar encabezados y texto alternativo en mis documentos
   - id: diversity.accessibility.captions
     target_level: mid
     i18n:
@@ -388,11 +388,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Raise one accessibility issue where you work or live
+        summary: Raise one accessibility issue where I work or live
       ru:
         summary: Поднять один вопрос доступности на работе или по месту жительства
       es:
-        summary: Plantear un problema de accesibilidad donde trabajas o vives
+        summary: Plantear un problema de accesibilidad donde trabajo o vivo
 - id: diversity.bias-awareness
   value_keys:
   - diversity
@@ -585,7 +585,7 @@ goals:
       ru:
         summary: Поздравлять друзей с их праздниками
       es:
-        summary: Felicitar a tus amigos en sus fiestas
+        summary: Felicitar a mis amigos en sus fiestas
   - id: diversity.celebrate-cultures.attend
     target_level: mid
     duration_minutes: 120
@@ -610,11 +610,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Celebrate with friends who invite you
+        summary: Celebrate with friends who invite me
       ru:
         summary: Отпраздновать с друзьями по их приглашению
       es:
-        summary: Celebrarla con amigos que te inviten
+        summary: Celebrarla con amigos que me inviten
 - id: diversity.travel-perspective
   value_keys:
   - diversity
@@ -644,11 +644,11 @@ goals:
     duration_minutes: 120
     i18n:
       en:
-        summary: Spend a day in a neighbourhood you don't know
+        summary: Spend a day in a neighbourhood I don't know
       ru:
         summary: Провести день в незнакомом районе
       es:
-        summary: Pasar un día en un barrio que no conoces
+        summary: Pasar un día en un barrio que no conozco
   - id: diversity.travel-perspective.local-food
     target_level: min
     duration_minutes: 60
@@ -663,7 +663,7 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Plan a trip somewhere culturally new to you
+        summary: Plan a trip somewhere culturally new to me
       ru:
         summary: Спланировать поездку в культурно новое место
       es:
@@ -686,7 +686,7 @@ goals:
       ru:
         summary: Остановиться у местной семьи или хозяина
       es:
-        summary: Alojarte con una familia o anfitrión local
+        summary: Alojarme con una familia o anfitrión local
 - id: diversity.support-minority-business
   value_keys:
   - diversity
@@ -759,4 +759,4 @@ goals:
       ru:
         summary: Рекомендовать их друзьям
       es:
-        summary: Recomendarlos a tus amigos
+        summary: Recomendarlos a mis amigos

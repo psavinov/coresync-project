@@ -105,7 +105,7 @@ goals:
       ru:
         summary: Посмотреть, как они справляются сами, и дать отзыв
       es:
-        summary: Verle hacerlo solo y darle tu opinión
+        summary: Verle hacerlo solo y darle mi opinión
 - id: teaching.explain-clearly
   value_keys:
   - teaching
@@ -134,7 +134,7 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Explain a work topic to a friend outside your field
+        summary: Explain a work topic to a friend outside my field
       ru:
         summary: Объяснить рабочую тему другу из другой сферы
       es:
@@ -175,7 +175,7 @@ goals:
       ru:
         summary: Попросить пересказать
       es:
-        summary: Pedirle que te lo explique a su vez
+        summary: Pedirle que me lo explique a su vez
 - id: teaching.tutor
   value_keys:
   - teaching
@@ -250,7 +250,7 @@ goals:
       ru:
         summary: Взять обязательство на весь семестр
       es:
-        summary: Comprometerte durante un trimestre completo
+        summary: Comprometerme durante un trimestre completo
 - id: teaching.teach-children
   value_keys:
   - teaching
@@ -352,11 +352,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Pick a topic you know well
+        summary: Pick a topic I know well
       ru:
-        summary: Выбрать тему, в которой разбираетесь
+        summary: Выбрать тему, в которой разбираюсь
       es:
-        summary: Elegir un tema que domines
+        summary: Elegir un tema que domine
   - id: teaching.run-workshop.audience
     target_level: min
     duration_minutes: 15
@@ -446,11 +446,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Try retrieval practice in your next lesson
+        summary: Try retrieval practice in my next lesson
       ru:
         summary: Попробовать практику припоминания на следующем занятии
       es:
-        summary: Probar la práctica de recuperación en tu próxima clase
+        summary: Probar la práctica de recuperación en mi próxima clase
   - id: teaching.learn-teaching.feedback
     target_level: mid
     duration_minutes: 10
@@ -502,7 +502,7 @@ goals:
       ru:
         summary: Уделять время хорошим ответам на вопросы коллег
       es:
-        summary: Dedicar tiempo a responder bien a tus compañeros
+        summary: Dedicar tiempo a responder bien a mis compañeros
   - id: teaching.share-knowledge-work.faq
     target_level: min
     duration_minutes: 30
@@ -518,11 +518,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Document a process only you know
+        summary: Document a process only I know
       ru:
-        summary: Описать процесс, который знаете только вы
+        summary: Описать процесс, который знаю только я
       es:
-        summary: Documentar un proceso que solo conoces tú
+        summary: Documentar un proceso que solo conozco yo
   - id: teaching.share-knowledge-work.pair
     target_level: mid
     duration_minutes: 60
@@ -573,11 +573,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Pick a topic you can teach in 10 minutes
+        summary: Pick a topic I can teach in 10 minutes
       ru:
         summary: Выбрать тему, которую можно объяснить за 10 минут
       es:
-        summary: Elegir un tema que puedas enseñar en 10 minutos
+        summary: Elegir un tema que pueda enseñar en 10 minutos
   - id: teaching.teach-online.make
     target_level: min
     duration_minutes: 120
@@ -674,22 +674,22 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Share a mistake you made learning it
+        summary: Share a mistake I made learning it
       ru:
         summary: Рассказать о своей ошибке при обучении
       es:
-        summary: Contar un error que cometiste al aprenderlo
+        summary: Contar un error que cometí al aprenderlo
   - id: teaching.patient-teacher.reflect
     target_level: max
     repeat_rule: weekly
     duration_minutes: 5
     i18n:
       en:
-        summary: Reflect on when you lost patience and why
+        summary: Reflect on when I lost patience and why
       ru:
-        summary: Подумать, когда теряли терпение и почему
+        summary: Подумать, когда терпение заканчивалось и почему
       es:
-        summary: Reflexionar sobre cuándo perdiste la paciencia y por qué
+        summary: Reflexionar sobre cuándo perdí la paciencia y por qué
 - id: teaching.lifelong-teacher
   value_keys:
   - teaching
@@ -719,11 +719,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Write ten lessons life has taught you
+        summary: Write ten lessons life has taught me
       ru:
         summary: Записать десять уроков жизни
       es:
-        summary: Escribir diez lecciones que te ha dado la vida
+        summary: Escribir diez lecciones que me ha dado la vida
   - id: teaching.lifelong-teacher.story
     target_level: min
     duration_minutes: 20
@@ -747,18 +747,18 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Ask what they think before telling yours
+        summary: Ask what they think before telling mine
       ru:
         summary: Спросить их мнение, прежде чем рассказать своё
       es:
-        summary: Preguntar qué piensan antes de contar lo tuyo
+        summary: Preguntar qué piensan antes de contar lo mío
   - id: teaching.lifelong-teacher.record
     target_level: max
     duration_minutes: 60
     i18n:
       en:
-        summary: Record or write them for your family
+        summary: Record or write them for my family
       ru:
         summary: Записать их для семьи
       es:
-        summary: Grabarlas o escribirlas para tu familia
+        summary: Grabarlas o escribirlas para mi familia

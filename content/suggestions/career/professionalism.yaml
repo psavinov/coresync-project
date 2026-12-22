@@ -72,17 +72,17 @@ goals:
       ru:
         summary: Подключаться вовремя с готовыми камерой и микрофоном
       es:
-        summary: Conectarte puntual con cámara y micro listos
+        summary: Conectarme puntual con cámara y micro listos
   - id: professionalism.meeting-etiquette.agenda
     target_level: mid
     duration_minutes: 10
     i18n:
       en:
-        summary: Send an agenda for meetings you run
+        summary: Send an agenda for meetings I run
       ru:
         summary: Рассылать повестку для своих встреч
       es:
-        summary: Enviar una agenda de las reuniones que diriges
+        summary: Enviar una agenda de las reuniones que dirijo
   - id: professionalism.meeting-etiquette.notes
     target_level: mid
     duration_minutes: 10
@@ -131,11 +131,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Write subject lines that say what you need
+        summary: Write subject lines that say what I need
       ru:
         summary: Писать темы, отражающие суть просьбы
       es:
-        summary: Escribir asuntos que digan qué necesitas
+        summary: Escribir asuntos que digan qué necesito
   - id: professionalism.professional-writing.proofread
     target_level: min
     duration_minutes: 2
@@ -169,11 +169,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask a colleague how your emails read
+        summary: Ask a colleague how my emails read
       ru:
-        summary: Спросить коллегу, как читаются ваши письма
+        summary: Спросить коллегу, как читаются мои письма
       es:
-        summary: Preguntar a un compañero cómo se leen tus correos
+        summary: Preguntar a un compañero cómo se leen mis correos
 - id: professionalism.calm-under-pressure
   value_keys:
   - professionalism
@@ -288,11 +288,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List skills you need to update
+        summary: List skills I need to update
       ru:
         summary: Перечислить навыки, требующие обновления
       es:
-        summary: Anotar las habilidades que debes actualizar
+        summary: Anotar las habilidades que debo actualizar
   - id: professionalism.expertise.course
     target_level: mid
     i18n:
@@ -318,11 +318,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Share your expertise in a talk or article
+        summary: Share my expertise in a talk or article
       ru:
         summary: Поделиться экспертизой в докладе или статье
       es:
-        summary: Compartir tu experiencia en una charla o artículo
+        summary: Compartir mi experiencia en una charla o artículo
 - id: professionalism.respectful-conduct
   value_keys:
   - professionalism
@@ -355,7 +355,7 @@ goals:
       ru:
         summary: Запомнить и использовать имена коллег
       es:
-        summary: Aprender y usar los nombres de tus compañeros
+        summary: Aprender y usar los nombres de mis compañeros
   - id: professionalism.respectful-conduct.thanks
     target_level: min
     repeat_rule: daily
@@ -370,7 +370,7 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Let people finish before you speak
+        summary: Let people finish before I speak
       ru:
         summary: Давать людям договорить
       es:
@@ -423,11 +423,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Set and share your working hours
+        summary: Set and share my working hours
       ru:
         summary: Определить и сообщить свои рабочие часы
       es:
-        summary: Fijar y comunicar tu horario de trabajo
+        summary: Fijar y comunicar mi horario de trabajo
   - id: professionalism.professional-boundaries.status
     target_level: min
     duration_minutes: 5
@@ -437,7 +437,7 @@ goals:
       ru:
         summary: Указывать статус доступности
       es:
-        summary: Usar mensajes de estado para tu disponibilidad
+        summary: Usar mensajes de estado para mi disponibilidad
   - id: professionalism.professional-boundaries.scope
     target_level: mid
     duration_minutes: 10
@@ -464,11 +464,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Check how well you kept your boundaries
+        summary: Check how well I kept my boundaries
       ru:
-        summary: Проверять, насколько соблюдали границы
+        summary: Проверять, насколько удалось соблюдать границы
       es:
-        summary: Comprobar si respetaste tus límites
+        summary: Comprobar si respeté mis límites
 - id: professionalism.feedback-skills
   value_keys:
   - professionalism
@@ -500,11 +500,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Ask a colleague what you could do better
+        summary: Ask a colleague what I could do better
       ru:
         summary: Спросить коллегу, что можно улучшить
       es:
-        summary: Preguntar a un compañero qué podrías mejorar
+        summary: Preguntar a un compañero qué podría mejorar
   - id: professionalism.feedback-skills.thank
     target_level: min
     i18n:
@@ -539,11 +539,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Suggest regular feedback sessions in your team
+        summary: Suggest regular feedback sessions in my team
       ru:
         summary: Предложить регулярные встречи обратной связи в команде
       es:
-        summary: Proponer sesiones regulares de opiniones en tu equipo
+        summary: Proponer sesiones regulares de opiniones en mi equipo
 - id: professionalism.tidy-workspace
   value_keys:
   - professionalism
@@ -574,11 +574,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Clear your desk before leaving
+        summary: Clear my desk before leaving
       ru:
         summary: Убирать стол перед уходом
       es:
-        summary: Despejar tu mesa antes de irte
+        summary: Despejar mi mesa antes de irme
   - id: professionalism.tidy-workspace.folders
     target_level: mid
     duration_minutes: 60
@@ -604,7 +604,7 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Clear your downloads and desktop weekly
+        summary: Clear my downloads and desktop weekly
       ru:
         summary: Еженедельно чистить загрузки и рабочий стол
       es:
@@ -649,20 +649,20 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Read your organisation's data policy
+        summary: Read my organisation's data policy
       ru:
         summary: Прочитать политику организации о данных
       es:
-        summary: Leer la política de datos de tu organización
+        summary: Leer la política de datos de mi organización
   - id: professionalism.confidentiality.lock
     target_level: min
     i18n:
       en:
-        summary: Lock your screen every time you step away
+        summary: Lock my screen every time I step away
       ru:
         summary: Блокировать экран каждый раз, отходя
       es:
-        summary: Bloquear la pantalla cada vez que te levantas
+        summary: Bloquear la pantalla cada vez que me levanto
   - id: professionalism.confidentiality.passwords
     target_level: mid
     duration_minutes: 30
@@ -721,21 +721,21 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Update your professional profile
+        summary: Update my professional profile
       ru:
         summary: Обновить профессиональный профиль
       es:
-        summary: Actualizar tu perfil profesional
+        summary: Actualizar mi perfil profesional
   - id: professionalism.professional-image.cv
     target_level: min
     duration_minutes: 60
     i18n:
       en:
-        summary: Refresh your CV
+        summary: Refresh my CV
       ru:
         summary: Обновить резюме
       es:
-        summary: Actualizar tu currículum
+        summary: Actualizar mi currículum
   - id: professionalism.professional-image.intro
     target_level: mid
     duration_minutes: 15
@@ -761,8 +761,8 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Make your online profiles consistent
+        summary: Make my online profiles consistent
       ru:
         summary: Привести онлайн-профили к единому виду
       es:
-        summary: Hacer coherentes tus perfiles en línea
+        summary: Hacer coherentes mis perfiles en línea

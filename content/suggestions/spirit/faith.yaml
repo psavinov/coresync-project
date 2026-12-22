@@ -81,22 +81,22 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Set up a small quiet place for your practice
+        summary: Set up a small quiet place for my practice
       ru:
         summary: Устроить небольшое тихое место для практики
       es:
-        summary: Preparar un pequeño lugar tranquilo para tu práctica
+        summary: Preparar un pequeño lugar tranquilo para mi práctica
   - id: faith.daily-practice.daily-time
     target_level: mid
     repeat_rule: daily
     duration_minutes: 15
     i18n:
       en:
-        summary: Keep your set time every day
+        summary: Keep my set time every day
       ru:
         summary: Соблюдать выбранное время каждый день
       es:
-        summary: Cumplir tu momento fijo cada día
+        summary: Cumplir mi momento fijo cada día
   - id: faith.daily-practice.evening-practice
     target_level: max
     repeat_rule: daily
@@ -171,7 +171,7 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Read a trusted commentary on what you read
+        summary: Read a trusted commentary on what I read
       ru:
         summary: Прочитать авторитетный комментарий к прочитанному
       es:
@@ -182,11 +182,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Join a study group in your community
+        summary: Join a study group in my community
       ru:
         summary: Присоединиться к группе изучения в своей общине
       es:
-        summary: Unirte a un grupo de estudio en tu comunidad
+        summary: Unirme a un grupo de estudio en mi comunidad
 - id: faith.community-worship
   value_keys:
   - faith
@@ -249,11 +249,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Introduce yourself to someone new there
+        summary: Introduce myself to someone new there
       ru:
         summary: Познакомиться там с кем-то новым
       es:
-        summary: Presentarte a alguien nuevo allí
+        summary: Presentarme a alguien nuevo allí
   - id: faith.community-worship.volunteer-role
     target_level: max
     repeat_rule: monthly
@@ -294,11 +294,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write down three teachings you want to live by
+        summary: Write down three teachings I want to live by
       ru:
-        summary: Записать три заповеди или принципа, по которым хотите жить
+        summary: Записать три заповеди или принципа, по которым хочу жить
       es:
-        summary: Escribir tres enseñanzas según las que quieres vivir
+        summary: Escribir tres enseñanzas según las que quiero vivir
   - id: faith.live-values.weekly-reflect
     target_level: min
     repeat_rule: weekly
@@ -316,11 +316,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Review the day against your beliefs
+        summary: Review the day against my beliefs
       ru:
         summary: Сверить прошедший день со своими убеждениями
       es:
-        summary: Revisar el día a la luz de tus creencias
+        summary: Revisar el día a la luz de mis creencias
   - id: faith.live-values.kind-act
     target_level: mid
     repeat_rule: daily
@@ -337,11 +337,11 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Talk with a spiritual mentor about your path
+        summary: Talk with a spiritual mentor about my path
       ru:
         summary: Поговорить о своём пути с духовным наставником
       es:
-        summary: Hablar de tu camino con un guía espiritual
+        summary: Hablar de mi camino con un guía espiritual
 - id: faith.gratitude-prayer
   value_keys:
   - faith
@@ -383,18 +383,18 @@ goals:
     duration_minutes: 1
     i18n:
       en:
-        summary: Invite your household to give thanks together
+        summary: Invite my household to give thanks together
       ru:
         summary: Предложить домашним благодарить вместе
       es:
-        summary: Invitar a tu casa a dar gracias juntos
+        summary: Invitar a mi casa a dar gracias juntos
   - id: faith.gratitude-prayer.thanks-list
     target_level: mid
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: Write a list of blessings from your week
+        summary: Write a list of blessings from my week
       ru:
         summary: Записать благословения прошедшей недели
       es:
@@ -452,11 +452,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Add this year's holy days to your calendar
+        summary: Add this year's holy days to my calendar
       ru:
         summary: Внести праздники года в календарь
       es:
-        summary: Añadir las fiestas del año a tu calendario
+        summary: Añadir las fiestas del año a mi calendario
   - id: faith.holy-days.learn-meaning
     target_level: min
     duration_minutes: 20
@@ -525,11 +525,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Ask your community where help is needed
+        summary: Ask my community where help is needed
       ru:
         summary: Спросить в общине, где нужна помощь
       es:
-        summary: Preguntar en tu comunidad dónde hace falta ayuda
+        summary: Preguntar en mi comunidad dónde hace falta ayuda
   - id: faith.serve-faith.monthly-help
     target_level: min
     repeat_rule: monthly
@@ -602,11 +602,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Look for retreats in your tradition
+        summary: Look for retreats in my tradition
       ru:
         summary: Найти места уединения в своей традиции
       es:
-        summary: Buscar retiros de tu tradición
+        summary: Buscar retiros de mi tradición
   - id: faith.retreat.quiet-day
     target_level: min
     duration_minutes: 360
@@ -632,11 +632,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Write down what you hope to find there
+        summary: Write down what I hope to find there
       ru:
-        summary: Записать, что надеетесь там найти
+        summary: Записать, что надеюсь там найти
       es:
-        summary: Escribir lo que esperas encontrar allí
+        summary: Escribir lo que espero encontrar allí
   - id: faith.retreat.week-retreat
     target_level: max
     i18n:
@@ -675,11 +675,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write down the questions on your mind
+        summary: Write down the questions on my mind
       ru:
-        summary: Записать вопросы, которые вас занимают
+        summary: Записать вопросы, которые меня занимают
       es:
-        summary: Escribir las preguntas que tienes en mente
+        summary: Escribir las preguntas que tengo en mente
   - id: faith.doubt-honestly.journal
     target_level: min
     repeat_rule: weekly
@@ -690,7 +690,7 @@ goals:
       ru:
         summary: Писать об одном вопросе в дневнике
       es:
-        summary: Escribir en tu diario sobre una pregunta
+        summary: Escribir en mi diario sobre una pregunta
   - id: faith.doubt-honestly.talk-mentor
     target_level: mid
     duration_minutes: 45
@@ -707,21 +707,21 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Read a book that addresses your question
+        summary: Read a book that addresses my question
       ru:
         summary: Прочитать книгу на эту тему
       es:
-        summary: Leer un libro que trate tu pregunta
+        summary: Leer un libro que trate mi pregunta
   - id: faith.doubt-honestly.share-group
     target_level: max
     duration_minutes: 60
     i18n:
       en:
-        summary: Share your question in a study group
+        summary: Share my question in a study group
       ru:
         summary: Поделиться вопросом в группе изучения
       es:
-        summary: Compartir tu pregunta en un grupo de estudio
+        summary: Compartir mi pregunta en un grupo de estudio
 - id: faith.pass-on-faith
   value_keys:
   - faith
@@ -752,11 +752,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Tell a story from your tradition
+        summary: Tell a story from my tradition
       ru:
         summary: Рассказать историю из своей традиции
       es:
-        summary: Contar una historia de tu tradición
+        summary: Contar una historia de mi tradición
   - id: faith.pass-on-faith.bedtime-prayer
     target_level: mid
     repeat_rule: daily
@@ -793,8 +793,8 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Let them see you live your faith kindly
+        summary: Let them see me live my faith kindly
       ru:
         summary: Показывать им своим примером, как жить верой по-доброму
       es:
-        summary: Que te vean vivir tu fe con bondad
+        summary: Que me vean vivir mi fe con bondad

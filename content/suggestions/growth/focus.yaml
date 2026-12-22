@@ -58,11 +58,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Close every tab and app except the one you need
+        summary: Close every tab and app except the one I need
       ru:
         summary: Закрыть все вкладки и приложения, кроме нужного
       es:
-        summary: Cerrar todas las pestañas y apps salvo la que necesitas
+        summary: Cerrar todas las pestañas y apps salvo la que necesito
   - id: focus.single-tasking.timer
     target_level: min
     repeat_rule: daily
@@ -90,22 +90,22 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Note when you switch tasks and why
+        summary: Note when I switch tasks and why
       ru:
-        summary: Отмечать, когда и почему переключаетесь
+        summary: Отмечать, когда и почему переключаюсь
       es:
-        summary: Anotar cuándo cambias de tarea y por qué
+        summary: Anotar cuándo cambio de tarea y por qué
   - id: focus.single-tasking.review
     target_level: max
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: Review how often you multitasked
+        summary: Review how often I multitasked
       ru:
-        summary: Подсчитать, как часто делали несколько дел сразу
+        summary: Подсчитать, как часто приходилось делать несколько дел сразу
       es:
-        summary: Revisar cuántas veces hiciste varias cosas a la vez
+        summary: Revisar cuántas veces hice varias cosas a la vez
 - id: focus.phone-distraction
   value_keys:
   - focus
@@ -136,17 +136,17 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Check your screen-time report
+        summary: Check my screen-time report
       ru:
         summary: Посмотреть отчёт об экранном времени
       es:
-        summary: Consultar tu informe de tiempo de pantalla
+        summary: Consultar mi informe de tiempo de pantalla
   - id: focus.phone-distraction.home-screen
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Move distracting apps off your home screen
+        summary: Move distracting apps off my home screen
       ru:
         summary: Убрать отвлекающие приложения с главного экрана
       es:
@@ -176,11 +176,11 @@ goals:
     repeat_rule: daily
     i18n:
       en:
-        summary: Keep your phone in another room during focus time
+        summary: Keep my phone in another room during focus time
       ru:
         summary: Оставлять телефон в другой комнате во время работы
       es:
-        summary: Dejar el móvil en otra habitación mientras te concentras
+        summary: Dejar el móvil en otra habitación mientras me concentro
 - id: focus.attention-training
   value_keys:
   - focus
@@ -224,9 +224,9 @@ goals:
       en:
         summary: Count ten breaths when distracted
       ru:
-        summary: Сосчитать десять вдохов, когда отвлеклись
+        summary: Сосчитать десять вдохов, когда внимание уходит
       es:
-        summary: Contar diez respiraciones cuando te distraigas
+        summary: Contar diez respiraciones cuando me distraiga
   - id: focus.attention-training.fifteen
     target_level: mid
     repeat_rule: daily
@@ -290,11 +290,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Write your top three tasks each morning
+        summary: Write my top three tasks each morning
       ru:
         summary: Записывать три главные задачи каждое утро
       es:
-        summary: Escribir tus tres tareas principales cada mañana
+        summary: Escribir mis tres tareas principales cada mañana
   - id: focus.clear-priorities.first
     target_level: min
     repeat_rule: daily
@@ -330,11 +330,11 @@ goals:
     target_level: max
     i18n:
       en:
-        summary: Decline a request that doesn't fit your priorities
+        summary: Decline a request that doesn't fit my priorities
       ru:
         summary: Отказаться от просьбы, не соответствующей приоритетам
       es:
-        summary: Rechazar una petición que no encaje con tus prioridades
+        summary: Rechazar una petición que no encaje con mis prioridades
 - id: focus.focused-workspace
   value_keys:
   - focus
@@ -364,7 +364,7 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Clear your desk of everything but today's work
+        summary: Clear my desk of everything but today's work
       ru:
         summary: Убрать со стола всё, кроме сегодняшней работы
       es:
@@ -374,11 +374,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Improve lighting where you work
+        summary: Improve lighting where I work
       ru:
         summary: Улучшить освещение рабочего места
       es:
-        summary: Mejorar la iluminación donde trabajas
+        summary: Mejorar la iluminación donde trabajo
   - id: focus.focused-workspace.noise
     target_level: mid
     i18n:
@@ -436,11 +436,11 @@ goals:
     target_level: min
     i18n:
       en:
-        summary: Put your phone away when someone talks to you
+        summary: Put my phone away when someone talks to me
       ru:
-        summary: Убирать телефон, когда с вами говорят
+        summary: Убирать телефон, когда со мной говорят
       es:
-        summary: Guardar el móvil cuando alguien te habla
+        summary: Guardar el móvil cuando alguien me habla
   - id: focus.focus-on-people.eyes
     target_level: min
     i18n:
@@ -454,20 +454,20 @@ goals:
     target_level: mid
     i18n:
       en:
-        summary: Listen to the end before thinking of your reply
+        summary: Listen to the end before thinking of my reply
       ru:
         summary: Дослушать до конца, прежде чем думать об ответе
       es:
-        summary: Escuchar hasta el final antes de pensar tu respuesta
+        summary: Escuchar hasta el final antes de pensar mi respuesta
   - id: focus.focus-on-people.reflect
     target_level: mid
     i18n:
       en:
-        summary: Repeat back what you heard
+        summary: Repeat back what I heard
       ru:
         summary: Повторить услышанное
       es:
-        summary: Repetir lo que has oído
+        summary: Repetir lo que he oído
   - id: focus.focus-on-people.ask
     target_level: max
     i18n:
@@ -540,7 +540,7 @@ goals:
       ru:
         summary: Спрашивать «помогает ли это цели?» перед согласием
       es:
-        summary: Preguntarte «¿esto ayuda a mi meta?» antes de decir que sí
+        summary: Preguntarme «¿esto ayuda a mi meta?» antes de decir que sí
   - id: focus.focus-goal.achieve
     target_level: max
     i18n:
@@ -584,7 +584,7 @@ goals:
       ru:
         summary: Отписаться от десяти рассылок
       es:
-        summary: Darte de baja de diez boletines
+        summary: Darme de baja de diez boletines
   - id: focus.info-diet.unfollow
     target_level: min
     duration_minutes: 20
@@ -623,11 +623,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Review your sources monthly
+        summary: Review my sources monthly
       ru:
         summary: Пересматривать источники ежемесячно
       es:
-        summary: Revisar tus fuentes cada mes
+        summary: Revisar mis fuentes cada mes
 - id: focus.focus-energy
   value_keys:
   - focus
@@ -667,11 +667,11 @@ goals:
     repeat_rule: daily
     i18n:
       en:
-        summary: Keep water at your desk
+        summary: Keep water at my desk
       ru:
         summary: Держать воду на рабочем месте
       es:
-        summary: Tener agua en tu mesa
+        summary: Tener agua en mi mesa
   - id: focus.focus-energy.move
     target_level: mid
     repeat_rule: daily
@@ -682,7 +682,7 @@ goals:
       ru:
         summary: Двигаться пять минут каждый час
       es:
-        summary: Moverte cinco minutos cada hora
+        summary: Moverme cinco minutos cada hora
   - id: focus.focus-energy.lunch
     target_level: mid
     repeat_rule: daily
@@ -733,7 +733,7 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Count tasks you've started but not finished
+        summary: Count tasks I've started but not finished
       ru:
         summary: Посчитать начатые и незавершённые задачи
       es:

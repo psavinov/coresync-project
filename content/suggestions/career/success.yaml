@@ -173,11 +173,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Take one career step this quarter
+        summary: Take one career step this month
       ru:
-        summary: Сделать один карьерный шаг в этом квартале
+        summary: Сделать один карьерный шаг в этом месяце
       es:
-        summary: Dar un paso profesional este trimestre
+        summary: Dar un paso profesional este mes
   - id: success.career-plan.review
     target_level: max
     repeat_rule: yearly

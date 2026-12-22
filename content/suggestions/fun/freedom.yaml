@@ -61,11 +61,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Block an hour that belongs to you
+        summary: Block an hour that belongs to me
       ru:
-        summary: Выделить час, который принадлежит вам
+        summary: Выделить час, который принадлежит мне
       es:
-        summary: Reservar una hora que sea tuya
+        summary: Reservar una hora que sea mía
   - id: freedom.free-time.guard
     target_level: min
     i18n:
@@ -91,7 +91,7 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Share chores so you have more free time
+        summary: Share chores so I have more free time
       ru:
         summary: Распределить домашние дела, чтобы освободить время
       es:
@@ -135,11 +135,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Read your workplace's flexible work policy
+        summary: Read my workplace's flexible work policy
       ru:
         summary: Прочитать правила гибкой работы в компании
       es:
-        summary: Leer la política de trabajo flexible de tu empresa
+        summary: Leer la política de trabajo flexible de mi empresa
   - id: freedom.location-freedom.propose
     target_level: min
     duration_minutes: 30
@@ -218,11 +218,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Sell or donate what you cleared
+        summary: Sell or donate what I cleared
       ru:
         summary: Продать или отдать разобранное
       es:
-        summary: Vender o donar lo que has sacado
+        summary: Vender o donar lo que he sacado
   - id: freedom.less-stuff.one-room
     target_level: mid
     repeat_rule: weekly
@@ -242,7 +242,7 @@ goals:
       ru:
         summary: За каждую новую вещь отдавать одну старую
       es:
-        summary: Por cada cosa nueva, deshacerte de una
+        summary: Por cada cosa nueva, deshacerme de una
   - id: freedom.less-stuff.whole-home
     target_level: max
     repeat_rule: monthly
@@ -324,11 +324,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Talk to a free debt service if you feel stuck
+        summary: Talk to a free debt service if I feel stuck
       ru:
         summary: Обратиться в бесплатную службу по долгам, если тупик
       es:
-        summary: Hablar con un servicio gratuito de deudas si te sientes atascado
+        summary: Hablar con un servicio gratuito de deudas si no veo salida
 - id: freedom.own-choices
   value_keys:
   - freedom
@@ -358,32 +358,32 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Write down your shoulds and whose voice they are
+        summary: Write down my shoulds and whose voice they are
       ru:
         summary: Записать свои «должен» и чьи это голоса
       es:
-        summary: Escribir tus «debería» y de quién es esa voz
+        summary: Escribir mis «debería» y de quién es esa voz
   - id: freedom.own-choices.one-choice
     target_level: mid
     repeat_rule: weekly
     duration_minutes: 10
     i18n:
       en:
-        summary: Make one choice based on what you want
+        summary: Make one choice based on what I want
       ru:
         summary: Сделать один выбор по собственному желанию
       es:
-        summary: Tomar una decisión según lo que quieres
+        summary: Tomar una decisión según lo que quiero
   - id: freedom.own-choices.values
     target_level: mid
     duration_minutes: 20
     i18n:
       en:
-        summary: List your own values
+        summary: List my own values
       ru:
         summary: Перечислить собственные ценности
       es:
-        summary: Anotar tus propios valores
+        summary: Anotar mis propios valores
   - id: freedom.own-choices.boundary
     target_level: max
     duration_minutes: 15
@@ -400,11 +400,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Review choices you made for yourself
+        summary: Review choices I made for myself
       ru:
         summary: Пересмотреть выборы, сделанные для себя
       es:
-        summary: Revisar las decisiones que tomaste por ti
+        summary: Revisar las decisiones que tomé por mí
 - id: freedom.solo-adventure
   value_keys:
   - freedom
@@ -434,11 +434,11 @@ goals:
     duration_minutes: 360
     i18n:
       en:
-        summary: Spend a day out alone doing what you like
+        summary: Spend a day out alone doing what I like
       ru:
         summary: Провести день в одиночку, делая то, что нравится
       es:
-        summary: Pasar un día fuera a solas haciendo lo que te gusta
+        summary: Pasar un día fuera a solas haciendo lo que me gusta
   - id: freedom.solo-adventure.eat-alone
     target_level: min
     duration_minutes: 60
@@ -463,11 +463,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Share your plans with someone at home
+        summary: Share my plans with someone at home
       ru:
         summary: Поделиться планами с кем-то дома
       es:
-        summary: Compartir tus planes con alguien en casa
+        summary: Compartir mis planes con alguien en casa
   - id: freedom.solo-adventure.trip
     target_level: max
     i18n:
@@ -506,11 +506,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List skills you rely on others for
+        summary: List skills I rely on others for
       ru:
-        summary: Перечислить навыки, в которых зависите от других
+        summary: Перечислить навыки, в которых завишу от других
       es:
-        summary: Anotar habilidades para las que dependes de otros
+        summary: Anotar habilidades para las que dependo de otros
   - id: freedom.skills-independence.first
     target_level: min
     duration_minutes: 60
@@ -547,11 +547,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Fix the next small problem yourself
+        summary: Fix the next small problem myself
       ru:
         summary: Починить следующую мелкую поломку самостоятельно
       es:
-        summary: Arreglar tú mismo el próximo pequeño problema
+        summary: Arreglar por mi cuenta el próximo pequeño problema
 - id: freedom.freedom-speech
   value_keys:
   - freedom
@@ -611,11 +611,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Have one conversation you've avoided
+        summary: Have one conversation I've avoided
       ru:
-        summary: Провести один разговор, которого избегали
+        summary: Провести один разговор, который давно откладываю
       es:
-        summary: Tener una conversación que has evitado
+        summary: Tener una conversación que he evitado
   - id: freedom.freedom-speech.reflect
     target_level: max
     duration_minutes: 10
@@ -625,7 +625,7 @@ goals:
       ru:
         summary: Записать, каково было высказаться
       es:
-        summary: Anotar cómo te sentiste al hablar
+        summary: Anotar cómo me sentí al hablar
 - id: freedom.flexible-schedule
   value_keys:
   - freedom
@@ -665,20 +665,20 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: List fixed commitments and which you chose
+        summary: List fixed commitments and which I chose
       ru:
-        summary: Перечислить обязательства и какие из них выбраны вами
+        summary: Перечислить обязательства и какие из них выбраны мной
       es:
-        summary: Anotar tus compromisos fijos y cuáles elegiste
+        summary: Anotar mis compromisos fijos y cuáles elegí
   - id: freedom.flexible-schedule.drop-one
     target_level: mid
     i18n:
       en:
-        summary: Let go of one commitment you didn't choose
+        summary: Let go of one commitment I didn't choose
       ru:
         summary: Отказаться от одного навязанного обязательства
       es:
-        summary: Dejar un compromiso que no elegiste
+        summary: Dejar un compromiso que no elegí
   - id: freedom.flexible-schedule.batch
     target_level: mid
     repeat_rule: weekly
@@ -695,11 +695,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Plan your week around your priorities
+        summary: Plan my week around my priorities
       ru:
         summary: Строить неделю вокруг своих приоритетов
       es:
-        summary: Organizar tu semana según tus prioridades
+        summary: Organizar mi semana según mis prioridades
 - id: freedom.freedom-outdoors
   value_keys:
   - freedom
@@ -729,7 +729,7 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: 'Find a wide open place near you: a beach, hill or field'
+        summary: 'Find a wide open place near me: a beach, hill or field'
       ru:
         summary: 'Найти простор рядом: пляж, холм или поле'
       es:

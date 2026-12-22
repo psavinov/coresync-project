@@ -99,7 +99,7 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Review your year's achievements
+        summary: Review my year's achievements
       ru:
         summary: Подвести итоги достижений за год
       es:
@@ -208,21 +208,21 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Gather your best work samples
+        summary: Gather my best work samples
       ru:
         summary: Собрать лучшие образцы работ
       es:
-        summary: Reunir tus mejores trabajos
+        summary: Reunir mis mejores trabajos
   - id: recognition.portfolio.permission
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Check what you're allowed to share
+        summary: Check what I'm allowed to share
       ru:
         summary: Проверить, чем разрешено делиться
       es:
-        summary: Comprobar qué puedes compartir
+        summary: Comprobar qué puedo compartir
   - id: recognition.portfolio.describe
     target_level: mid
     duration_minutes: 60
@@ -248,11 +248,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Share it with your network
+        summary: Share it with my network
       ru:
         summary: Поделиться со своей сетью контактов
       es:
-        summary: Compartirlo con tu red
+        summary: Compartirlo con mi red
 - id: recognition.award-goal
   value_keys:
   - recognition
@@ -282,31 +282,31 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Research qualifications or awards in your field
+        summary: Research qualifications or awards in my field
       ru:
         summary: Изучить квалификации или награды в своей сфере
       es:
-        summary: Investigar titulaciones o premios de tu campo
+        summary: Investigar titulaciones o premios de mi campo
   - id: recognition.award-goal.choose
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Choose one that fits your goals
+        summary: Choose one that fits my goals
       ru:
         summary: Выбрать подходящую своим целям
       es:
-        summary: Elegir uno que encaje con tus metas
+        summary: Elegir uno que encaje con mis metas
   - id: recognition.award-goal.plan
     target_level: mid
     duration_minutes: 30
     i18n:
       en:
-        summary: Plan your preparation
+        summary: Plan my preparation
       ru:
         summary: Спланировать подготовку
       es:
-        summary: Planificar tu preparación
+        summary: Planificar mi preparación
   - id: recognition.award-goal.study
     target_level: mid
     repeat_rule: weekly
@@ -317,7 +317,7 @@ goals:
       ru:
         summary: Готовиться каждую неделю
       es:
-        summary: Prepararte cada semana
+        summary: Prepararme cada semana
   - id: recognition.award-goal.apply
     target_level: max
     i18n:
@@ -356,42 +356,42 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note when you seek approval
+        summary: Note when I seek approval
       ru:
-        summary: Отмечать, когда ищете одобрения
+        summary: Отмечать, когда ищу одобрения
       es:
-        summary: Anotar cuándo buscas aprobación
+        summary: Anotar cuándo busco aprobación
   - id: recognition.self-worth.strengths
     target_level: min
     duration_minutes: 20
     i18n:
       en:
-        summary: List your strengths in your own words
+        summary: List my strengths in my own words
       ru:
         summary: Перечислить свои сильные стороны своими словами
       es:
-        summary: Anotar tus fortalezas con tus propias palabras
+        summary: Anotar mis fortalezas con mis propias palabras
   - id: recognition.self-worth.standards
     target_level: mid
     duration_minutes: 20
     i18n:
       en:
-        summary: Define what 'good work' means to you
+        summary: Define what 'good work' means to me
       ru:
-        summary: Определить, что для вас значит «хорошая работа»
+        summary: Определить, что для меня значит «хорошая работа»
       es:
-        summary: Definir qué significa para ti «buen trabajo»
+        summary: Definir qué significa para mí «buen trabajo»
   - id: recognition.self-worth.self-praise
     target_level: mid
     repeat_rule: daily
     duration_minutes: 2
     i18n:
       en:
-        summary: Acknowledge one thing you did well each day
+        summary: Acknowledge one thing I did well each day
       ru:
         summary: Каждый день отмечать одно, что получилось хорошо
       es:
-        summary: Reconocer cada día algo que hiciste bien
+        summary: Reconocer cada día algo que hice bien
   - id: recognition.self-worth.counsellor
     target_level: max
     duration_minutes: 60
@@ -401,7 +401,7 @@ goals:
       ru:
         summary: Поговорить с психологом, если самооценка хрупкая
       es:
-        summary: Hablar con un psicólogo si tu autoestima es frágil
+        summary: Hablar con un psicólogo si mi autoestima es frágil
 - id: recognition.ask-recognition
   value_keys:
   - recognition
@@ -432,32 +432,32 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Note your results and their impact
+        summary: Note my results and their impact
       ru:
         summary: Записывать результаты и их влияние
       es:
-        summary: Anotar tus resultados y su impacto
+        summary: Anotar mis resultados y su impacto
   - id: recognition.ask-recognition.numbers
     target_level: min
     duration_minutes: 15
     i18n:
       en:
-        summary: Put numbers on your impact where you can
+        summary: Put numbers on my impact where I can
       ru:
         summary: По возможности выражать вклад в цифрах
       es:
-        summary: Poner cifras a tu impacto cuando puedas
+        summary: Poner cifras a mi impacto cuando pueda
   - id: recognition.ask-recognition.share
     target_level: mid
     repeat_rule: monthly
     duration_minutes: 20
     i18n:
       en:
-        summary: Share a summary with your manager
+        summary: Share a summary with my manager
       ru:
         summary: Отправлять сводку руководителю
       es:
-        summary: Compartir un resumen con tu responsable
+        summary: Compartir un resumen con mi responsable
   - id: recognition.ask-recognition.credit
     target_level: mid
     i18n:
@@ -583,7 +583,7 @@ goals:
       ru:
         summary: Показать работу друзьям
       es:
-        summary: Enseñar una obra a tus amigos
+        summary: Enseñar una obra a mis amigos
   - id: recognition.creative-recognition.online
     target_level: mid
     duration_minutes: 30
@@ -593,7 +593,7 @@ goals:
       ru:
         summary: Опубликовать работу в интернете
       es:
-        summary: Compartir tu trabajo en línea
+        summary: Compartir mi trabajo en línea
   - id: recognition.creative-recognition.local
     target_level: mid
     duration_minutes: 60
@@ -603,7 +603,7 @@ goals:
       ru:
         summary: Показать работу в местном кафе, на ярмарке или в группе
       es:
-        summary: Mostrar tu trabajo en un café, feria o grupo local
+        summary: Mostrar mi trabajo en un café, feria o grupo local
   - id: recognition.creative-recognition.competition
     target_level: max
     duration_minutes: 60
@@ -613,7 +613,7 @@ goals:
       ru:
         summary: Подать заявку на конкурс
       es:
-        summary: Presentarte a un concurso
+        summary: Presentarme a un concurso
   - id: recognition.creative-recognition.exhibit
     target_level: max
     i18n:
@@ -652,11 +652,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: List people who know your work well
+        summary: List people who know my work well
       ru:
-        summary: Перечислить людей, хорошо знающих вашу работу
+        summary: Перечислить людей, хорошо знающих мою работу
       es:
-        summary: Anotar personas que conocen bien tu trabajo
+        summary: Anotar personas que conocen bien mi trabajo
   - id: recognition.reference-letters.ask
     target_level: mid
     duration_minutes: 15
@@ -672,11 +672,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Give them a short summary of what you did together
+        summary: Give them a short summary of what we did together
       ru:
         summary: Дать им краткое описание совместной работы
       es:
-        summary: Darles un breve resumen de lo que hicisteis juntos
+        summary: Darles un breve resumen de lo que hicimos juntos
   - id: recognition.reference-letters.thank
     target_level: max
     duration_minutes: 5
@@ -726,11 +726,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write the impact you want to have
+        summary: Write the impact I want to have
       ru:
-        summary: Записать, какое влияние хотите оказать
+        summary: Записать, какое влияние хочу оказать
       es:
-        summary: Escribir el impacto que quieres tener
+        summary: Escribir el impacto que quiero tener
   - id: recognition.legacy-recognition.anonymous
     target_level: mid
     i18n:
@@ -746,11 +746,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Track signs of your impact
+        summary: Track signs of my impact
       ru:
         summary: Отслеживать признаки своего влияния
       es:
-        summary: Registrar señales de tu impacto
+        summary: Registrar señales de mi impacto
   - id: recognition.legacy-recognition.share-credit
     target_level: max
     i18n:
@@ -766,8 +766,8 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Reflect on what you'd like to be remembered for
+        summary: Reflect on what I'd like to be remembered for
       ru:
-        summary: Подумать, чем хотели бы запомниться
+        summary: Подумать, чем хотелось бы запомниться
       es:
-        summary: Reflexionar sobre por qué te gustaría ser recordado
+        summary: Reflexionar sobre qué huella me gustaría dejar

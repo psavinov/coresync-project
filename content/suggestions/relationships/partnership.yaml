@@ -70,11 +70,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Find where your hopes overlap
+        summary: Find where our hopes overlap
       ru:
         summary: Найти, где надежды совпадают
       es:
-        summary: Buscar dónde coinciden vuestras esperanzas
+        summary: Buscar dónde coinciden nuestras esperanzas
   - id: partnership.shared-goals.three
     target_level: mid
     duration_minutes: 30
@@ -138,7 +138,7 @@ goals:
       ru:
         summary: Не брать на себя крупного без обсуждения
       es:
-        summary: No comprometerte a cosas grandes sin hablarlo antes
+        summary: No comprometerme a cosas grandes sin hablarlo antes
   - id: partnership.team-decisions.threshold
     target_level: min
     duration_minutes: 15
@@ -218,7 +218,7 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Talk about what money means to each of you
+        summary: Talk about what money means to each of us
       ru:
         summary: Обсудить, что деньги значат для каждого
       es:
@@ -463,7 +463,7 @@ goals:
       ru:
         summary: Брать на себя дела, чтобы освободить им время
       es:
-        summary: Encargarte de tareas para que tenga tiempo
+        summary: Encargarme de tareas para que tenga tiempo
   - id: partnership.support-dreams.plan
     target_level: max
     duration_minutes: 60
@@ -598,7 +598,7 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Talk about how you've each changed
+        summary: Talk about how we've each changed
       ru:
         summary: Обсудить, как изменился каждый
       es:
@@ -618,11 +618,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Review your relationship each year
+        summary: Review our relationship each year
       ru:
         summary: Ежегодно подводить итоги отношений
       es:
-        summary: Revisar vuestra relación cada año
+        summary: Revisar nuestra relación cada año
 - id: partnership.fair-fighting
   value_keys:
   - partnership
@@ -690,11 +690,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Name what you learned about each other
+        summary: Name what we learned about each other
       ru:
-        summary: Назвать, что вы узнали друг о друге
+        summary: Назвать, что мы узнали друг о друге
       es:
-        summary: Nombrar lo que aprendisteis el uno del otro
+        summary: Nombrar lo que aprendimos el uno del otro
 - id: partnership.celebrate-partnership
   value_keys:
   - partnership
@@ -725,7 +725,7 @@ goals:
     duration_minutes: 120
     i18n:
       en:
-        summary: Plan something special for your anniversary
+        summary: Plan something special for our anniversary
       ru:
         summary: Запланировать что-то особенное к годовщине
       es:
@@ -745,11 +745,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Make a photo book of your year together
+        summary: Make a photo book of our year together
       ru:
         summary: Сделать фотокнигу о совместном годе
       es:
-        summary: Hacer un álbum de fotos de vuestro año juntos
+        summary: Hacer un álbum de fotos de nuestro año juntos
   - id: partnership.celebrate-partnership.thanks
     target_level: max
     repeat_rule: weekly
@@ -766,8 +766,8 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Retell the story of how you met
+        summary: Retell the story of how we met
       ru:
         summary: Вспомнить историю знакомства
       es:
-        summary: Recordar la historia de cómo os conocisteis
+        summary: Recordar la historia de cómo nos conocimos

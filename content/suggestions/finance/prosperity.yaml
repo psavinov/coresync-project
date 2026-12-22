@@ -61,11 +61,11 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Write down what you spent today
+        summary: Write down what I spent today
       ru:
         summary: Записать, сколько потрачено сегодня
       es:
-        summary: Anotar lo que has gastado hoy
+        summary: Anotar lo que he gastado hoy
   - id: prosperity.monthly-budget.sort-categories
     target_level: min
     repeat_rule: monthly
@@ -140,11 +140,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Look up which skills are in demand in your field
+        summary: Look up which skills are in demand in my field
       ru:
-        summary: Узнать, какие навыки востребованы в вашей сфере
+        summary: Узнать, какие навыки востребованы в моей сфере
       es:
-        summary: Investigar qué habilidades se piden en tu sector
+        summary: Investigar qué habilidades se piden en mi sector
   - id: prosperity.grow-income.choose-course
     target_level: min
     duration_minutes: 45
@@ -217,11 +217,11 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: List three things you own that serve you well
+        summary: List three things I own that serve me well
       ru:
-        summary: Перечислить три вещи, которые хорошо вам служат
+        summary: Перечислить три вещи, которые хорошо мне служат
       es:
-        summary: Anotar tres cosas que tienes y te sirven bien
+        summary: Anotar tres cosas que tengo y me sirven bien
   - id: prosperity.abundance-mindset.no-buy-day
     target_level: mid
     repeat_rule: weekly
@@ -238,11 +238,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Cook or make something from what you already have
+        summary: Cook or make something from what I already have
       ru:
         summary: Приготовить или сделать что-то из того, что есть
       es:
-        summary: Cocinar o hacer algo con lo que ya tienes
+        summary: Cocinar o hacer algo con lo que ya tengo
   - id: prosperity.abundance-mindset.gratitude-money
     target_level: max
     repeat_rule: daily
@@ -260,11 +260,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Sell or give away things you no longer use
+        summary: Sell or give away things I no longer use
       ru:
         summary: Продать или отдать ненужные вещи
       es:
-        summary: Vender o regalar lo que ya no usas
+        summary: Vender o regalar lo que ya no uso
 - id: prosperity.cut-fixed-costs
   value_keys:
   - prosperity
@@ -304,11 +304,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Cancel one subscription you don't use
+        summary: Cancel one subscription I don't use
       ru:
         summary: Отменить одну неиспользуемую подписку
       es:
-        summary: Cancelar una suscripción que no usas
+        summary: Cancelar una suscripción que no uso
   - id: prosperity.cut-fixed-costs.compare-providers
     target_level: mid
     duration_minutes: 60
@@ -391,11 +391,11 @@ goals:
     duration_minutes: 15
     i18n:
       en:
-        summary: Look up one money term you don't understand
+        summary: Look up one money term I don't understand
       ru:
         summary: Разобраться в одном непонятном финансовом термине
       es:
-        summary: Buscar un término financiero que no entiendas
+        summary: Buscar un término financiero que no entienda
   - id: prosperity.financial-literacy.free-course
     target_level: mid
     duration_minutes: 120
@@ -412,11 +412,11 @@ goals:
     duration_minutes: 60
     i18n:
       en:
-        summary: Write a one-page overview of your finances
+        summary: Write a one-page overview of my finances
       ru:
         summary: Описать свои финансы на одной странице
       es:
-        summary: Escribir un resumen de tus finanzas en una página
+        summary: Escribir un resumen de mis finanzas en una página
 - id: prosperity.emergency-cushion
   value_keys:
   - prosperity
@@ -489,7 +489,7 @@ goals:
     duration_minutes: 10
     i18n:
       en:
-        summary: Refill the cushion after you use it
+        summary: Refill the cushion after I use it
       ru:
         summary: Пополнять запас после того, как им воспользовались
       es:
@@ -524,11 +524,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Choose one cause that matters to you
+        summary: Choose one cause that matters to me
       ru:
-        summary: Выбрать одно важное для вас дело
+        summary: Выбрать одно важное для меня дело
       es:
-        summary: Elegir una causa que te importe
+        summary: Elegir una causa que me importe
   - id: prosperity.give-generously.check-charity
     target_level: min
     duration_minutes: 20
@@ -545,7 +545,7 @@ goals:
     duration_minutes: 5
     i18n:
       en:
-        summary: Give your set amount
+        summary: Give my set amount
       ru:
         summary: Перечислить запланированную сумму
       es:
@@ -555,7 +555,7 @@ goals:
     repeat_rule: monthly
     i18n:
       en:
-        summary: Treat or help someone close to you
+        summary: Treat or help someone close to me
       ru:
         summary: Порадовать или поддержать близкого человека
       es:
@@ -566,11 +566,11 @@ goals:
     duration_minutes: 45
     i18n:
       en:
-        summary: Decide your giving share for the year
+        summary: Decide my giving share for the year
       ru:
         summary: Определить долю дохода на помощь на год
       es:
-        summary: Decidir qué parte darás este año
+        summary: Decidir qué parte daré este año
 - id: prosperity.plan-big-purchase
   value_keys:
   - prosperity
@@ -601,11 +601,11 @@ goals:
     duration_minutes: 20
     i18n:
       en:
-        summary: Write down what you want and why
+        summary: Write down what I want and why
       ru:
-        summary: Записать, что хотите купить и зачем
+        summary: Записать, что хочу купить и зачем
       es:
-        summary: Escribir qué quieres comprar y por qué
+        summary: Escribir qué quiero comprar y por qué
   - id: prosperity.plan-big-purchase.price-research
     target_level: min
     duration_minutes: 45
@@ -641,7 +641,7 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: Buy it with the money you saved
+        summary: Buy it with the money I saved
       ru:
         summary: Купить на накопленные деньги
       es:
@@ -754,11 +754,11 @@ goals:
     duration_minutes: 30
     i18n:
       en:
-        summary: List what you need to know before deciding
+        summary: List what I need to know before deciding
       ru:
         summary: Перечислить, что нужно узнать до решения
       es:
-        summary: Anotar lo que necesitas saber antes de decidir
+        summary: Anotar lo que necesito saber antes de decidir
   - id: prosperity.seek-advice.gather-papers
     target_level: min
     duration_minutes: 45
