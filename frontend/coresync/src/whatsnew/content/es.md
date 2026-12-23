@@ -1,5 +1,15 @@
 # Novedades
 
+## 2026-12-23 · Un informe más sencillo, pausas y dos planes
+
+- **Tu informe en una pantalla.** Primero tu puntuación, tu mejor próximo paso y tus valores; lo demás está en «Detalles».
+- **La puntuación cuenta el tiempo.** Cada acción cuenta por los minutos que lleva: tres cuartos por lo hecho y un cuarto por lo planeado. Los informes guardados antes conservan sus números, así que no se comparan con los nuevos.
+- **Repeticiones a tu medida.** Elige varios días de la semana para una acción. Las repeticiones ya no necesitan fecha de fin.
+- **Pausa y ponte al día.** Pausa una acción o todo, hasta una fecha o hasta que lo reanudes. En Hoy puedes registrar lo de ayer.
+- **Metas en números.** Cuenta carreras, páginas o lo que quieras y mira cuánto llevas.
+- **Acciones sin meta.** Planea algo sencillo directamente en un valor.
+- **Dos planes.** Gratis y Premium. Si tenías Avanzado, ahora tienes Premium, y la suscripción que ya pagas mantiene su precio. Mira [Planes](/help/plans).
+
 ## 2026-12-14 · Coach de IA, planes y más
 
 - **Coach de IA.** Activa «Recibir sugerencias de IA» en Ajustes › Comunidad y privacidad (está desactivado hasta que lo hagas). «Mejorar con IA» en el editor de metas redacta una meta más clara, «Explicar» en un valor del informe cuenta qué movió su puntuación, los valores que nombras tú también reciben ideas de metas, y tu informe semanal trae un breve resumen. Avanzado: hasta 3 borradores al día; Premium: hasta 20.

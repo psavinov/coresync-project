@@ -2967,9 +2967,9 @@ export interface components {
             interval: "month" | "year";
             /**
              * Plan
-             * @enum {string}
+             * @constant
              */
-            plan: "advanced" | "premium";
+            plan: "premium";
         };
         /** ClientError */
         ClientError: {
