@@ -6,4 +6,4 @@
 # Google reCAPTCHA *site* key (public by design, shipped in every page; reCAPTCHA was replaced by ALTCHA in I-13.08).
 2c1ba1cc24909e6d933d2692e82deaedc263b2dc:backend/src/frontend/static/js/main.304942f4.js:generic-api-key:2
 # Throwaway sign-up passphrase in the ZAP scan's sample request bodies (I-13.16), for an account on the E2E stack.
-4c3311242e5780fb64938db4c1aa5903d310d394:scripts/zap/openapi_spec.py:generic-api-key:41
+8479cd3088b29716f17ef372d960e983c4f555d2:scripts/zap/openapi_spec.py:generic-api-key:41
