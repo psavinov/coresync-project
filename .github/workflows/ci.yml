@@ -28,7 +28,7 @@ jobs:
           python-version-file: backend/.python-version
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
-          node-version: 24          # as in frontend/coresync/Dockerfile
+          node-version: 26          # as in frontend/coresync/Dockerfile
           cache: npm
           cache-dependency-path: |
             frontend/coresync/package-lock.json
