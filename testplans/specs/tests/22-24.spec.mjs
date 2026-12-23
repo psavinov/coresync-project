@@ -69,12 +69,8 @@ test('TZ-005 · Compare dates in the user\'s language order', async ({ page }) =
   const [y, m, d] = localDay('Europe/Madrid').split('-');
   for (const [language, date] of [['es', `${d}/${m}/${y}`], ['ru', `${d}.${m}.${y}`]]) {
     await api('PATCH', `/users/${u.id}`, { token: u.token, body: { language } });
-    await page.goto('/app/report');
-    await main(page).locator('summary').filter({ hasText: language === 'es' ? 'Detalles' : 'Подробнее' }).click();
-    await page.waitForTimeout(100);
-    await main(page).locator('details, button').filter({ hasText: language === 'es' ? /Comparar/ : /Сравн/ }).first().click();
-    const opts = await main(page).getByRole('combobox').first().locator('option').allInnerTexts();
-    expect(opts.join('\n')).toContain(date);
+    await page.goto('/app/report/compare');
+    await expect(main(page).getByRole('combobox').first()).toContainText(date);
   }
 });
 

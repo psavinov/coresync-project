@@ -21,7 +21,7 @@ test('report, history and weekly review render for a seeded plan', async ({ page
     await expect(main.getByRole('region', { name: region })).toBeVisible();
   }
   await expect(main.getByRole('region', { name: 'Summary' })).toContainText('1 of 1 done');
-  await expect(main.getByRole('region', { name: 'Goal health' })).toContainText('Read 12 books');
+  await expect(main.getByRole('region', { name: 'Goal health' })).toContainText('All your goals look healthy.');   // one target level is enough (I-02.27)
 
   await main.getByRole('link', { name: 'History' }).click();
   await expect(page).toHaveURL(/\/app\/report\/history$/);

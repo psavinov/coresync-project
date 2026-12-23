@@ -11,7 +11,7 @@ test('GOAL-034 / GOAL-035 · Check-ins add up to the target levels', async ({ pa
     body: { goal_id: goal._id, summary: 'Run', type: 'min', repeat: true, repeat_rule: 'daily', start_date: start } });
   await openApp(page, u);
   await page.goto(`/app/goals/${goal._id}`);
-  await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
+  await page.getByRole('button', { name: 'Edit goal' }).click();
   await page.getByLabel('Count it in numbers').check();
   await page.getByLabel('What do you count?').fill('runs');
   await page.locator('#measure-min').fill('1');

@@ -234,7 +234,7 @@ test('REP-001/006/008/010 · Report sections', async ({ page }) => {
   await main(page).getByRole('region', { name: 'Focus' }).getByText('Show the numbers').click();
   await expect(main(page).getByRole('region', { name: 'Focus' }).getByRole('table')).toBeVisible();
   await main(page).getByText('How is this calculated?').click();
-  const calc = main(page).getByRole('group').filter({ hasText: 'How is this calculated?' });
+  const calc = main(page).getByRole('group').filter({ hasText: 'How is this calculated?' }).last();   // inside "Details"
   await expect(calc).toContainText(/Your score is \d+ out of 100\./);
   await expect(calc).toContainText(/Calculation version \d+/);
 });
@@ -534,13 +534,14 @@ test('REP-053 · The score counts time, mostly what was done', async ({ page }) 
   const u = await persona();
   const day = isoDay(0);
   const values = [];
-  for (const title of ['Short', 'Long']) values.push(await api('POST', `/users/${u.id}/values`, { token: u.token, body: { title, weight: 3 } }));
-  const plan = (value, title, repeat_rule, duration_minutes) => api('POST', `/users/${u.id}/actions`, { token: u.token,
-    body: { title, value_id: value._id, repeat: true, repeat_rule, duration_minutes, start_date: `${day}T08:00:00` } });
+  for (const title of ['Short', 'Long']) values.push(await api('POST', `/users/${u.id}/values`, { token: u.token, body: { title, weight: 3, color: '#1565c0', custom: true } }));
+  const plan = (value, summary, repeat_rule, duration_minutes) => api('POST', `/users/${u.id}/actions`, { token: u.token,
+    body: { summary, type: 'min', value_id: value._id, repeat: true, repeat_rule, duration_minutes, start_date: `${day}T08:00:00` } });
   await plan(values[0], 'Stretch', 'daily', 5);
-  await plan(values[1], 'Long walk', 'weekly', 120);
-  const { metrics } = await api('GET', `/users/${u.id}/reports/v2`, { token: u.token });
+  const walk = await plan(values[1], 'Long walk', 'weekly', 120);
+  const { metrics } = await api('GET', `/users/${u.id}/report`, { token: u.token });
   expect(metrics.by_value[values[1]._id].effort).toBeGreaterThan(metrics.by_value[values[0]._id].effort);
+  await api('POST', `/users/${u.id}/actions/${walk._id}/logs`, { token: u.token, body: { date: day, status: 'done' } });
   await openApp(page, u);
   await page.goto('/app/report');
   await openDetails(page);
