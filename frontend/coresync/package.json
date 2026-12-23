@@ -33,7 +33,7 @@
     "test": "vitest",
     "test:ci": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "lint": "eslint --max-warnings=0 --ext .js src --ignore-pattern \"src/__tests__/**\" --ignore-pattern \"src/test-utils/**\" --ignore-pattern src/setupTests.js && npm run -s lint:css",
+    "lint": "eslint --max-warnings=0 src && npm run -s lint:css",
     "check:contrast": "node scripts/check-contrast.mjs",
     "i18n:check": "node scripts/i18n-check.mjs",
     "sync:one-pager": "node scripts/sync-one-pager.mjs",
@@ -59,17 +59,24 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@eslint/compat": "^2.1.1",
     "@playwright/test": "^1.66.1",
+    "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^13.5.0",
     "@vitejs/plugin-react": "^5.2.0",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "4.14.1",
-    "eslint": "^8.57.1",
-    "eslint-config-react-app": "^7.0.1",
+    "confusing-browser-globals": "^1.0.11",
+    "eslint": "^10.17.0",
     "eslint-plugin-i18next": "^6.1.5",
+    "eslint-plugin-import-x": "^4.20.4",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "fake-indexeddb": "6.2.9",
+    "globals": "^16.0.0",
     "jsdom": "^31.3.0",
     "openapi-typescript": "7.13.0",
     "postcss-scss": "^4.0.9",
@@ -79,5 +86,13 @@
     "vite": "^7.3.8",
     "vitest": "^5.1.2"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
+    }
+  }
 }

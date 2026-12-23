@@ -33,7 +33,7 @@ Variables are read through `import.meta.env` and inlined at build time. Vite als
 | `npm test` | Vitest in watch mode |
 | `npm run test:ci` | Run all tests once |
 | `npm run test:coverage` | Tests + coverage (`coverage/`, thresholds: 90% lines, 85% branches) |
-| `npm run lint` | ESLint (`eslint-config-react-app` rules + jsx-a11y strict + i18next) and stylelint, zero warnings allowed |
+| `npm run lint` | ESLint (`eslint.config.js`: CRA's rules + jsx-a11y strict + i18next) and stylelint, zero warnings allowed |
 | `npm run typecheck` | TypeScript check of the `// @ts-check` modules against the generated API types |
 | `npm run api:types` | Regenerate `src/util/api/schema.d.ts` from the backend's OpenAPI spec (or `make api-types` from the root) |
 | `npm run e2e` | Playwright journeys against the isolated compose stack (`e2e/README.md`) |
