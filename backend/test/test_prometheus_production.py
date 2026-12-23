@@ -3,8 +3,11 @@
 `make alert-rules-test` runs promtool/amtool on them; the live checks (wrong token, WAL replay, size cap) are in
 docs/observability/prometheus-production.md.
 """
+import os
+import subprocess
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -107,3 +110,17 @@ def test_alertmanager_inhibits_name_existing_alerts():
                     names = re.findall(r"[A-Z][A-Za-z0-9]+", matcher.split("=", 1)[1].replace("~", ""))
                     expanded = {n for n in names if n in known} | {n for n in names for k in known if k.startswith(n)}
                     assert expanded, f"{name}: {matcher} matches no alert in alerts.yml"
+
+
+@pytest.mark.parametrize("password, starts", [("", False), ("local-mongo-monitor-change-me", False), ("a-real-password", True)])
+def test_prod_mongo_refuses_the_local_monitoring_password(password, starts, tmp_path):
+    mongo = _compose_prod()["services"]["mongo"]
+    assert mongo["environment"]["MONGO_MONITOR_PASSWORD"].startswith("${MONGO_MONITOR_PASSWORD:?")
+    stub = tmp_path / "docker-entrypoint.sh"
+    stub.write_text('#!/bin/sh\necho "started $*"\n')
+    stub.chmod(0o755)
+    command = [part.replace("$$", "$") for part in mongo["entrypoint"] + mongo["command"]]
+    env = {"PATH": f"{tmp_path}:{os.environ['PATH']}", "MONGO_MONITOR_PASSWORD": password}
+    run = subprocess.run(command, env=env, capture_output=True, text=True, timeout=10)
+    assert (run.returncode == 0) is starts
+    assert run.stdout == ("started mongod\n" if starts else "")

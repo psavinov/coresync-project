@@ -2,7 +2,7 @@
 #   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
 # (add `--profile proxy --profile web` for the single-host edge, `--profile postfix` for our own mail server,
 # `--profile monitoring`, `--profile analytics` as the deployment needs). Needs real MONGO_ROOT_PASSWORD,
-# MONGO_APP_PASSWORD, REDIS_PASSWORD and SECRET_KEY (the API refuses the committed local values outside dev mode,
+# MONGO_APP_PASSWORD, MONGO_MONITOR_PASSWORD, REDIS_PASSWORD and SECRET_KEY (the API refuses the committed local values outside dev mode,
 # SF-024) and the app env file below; see docs/runbooks/production-host.md, docs/deployment-options.md (§0.2, option E)
 # and docs/runbooks/deploy-rollback.md.
 #
@@ -67,7 +67,11 @@ services:
     cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE]
     ports: !reset []
     networks: [data]
+    # The monitoring user is created with this password on a fresh volume: refuse the committed local value.
+    entrypoint: ["/bin/sh", "-c", 'case "$$MONGO_MONITOR_PASSWORD" in ""|local-*) echo "mongo: set MONGO_MONITOR_PASSWORD" >&2; exit 1;; esac; exec docker-entrypoint.sh "$$@"', "mongo"]
+    command: ["mongod"]
     environment:
+      MONGO_MONITOR_PASSWORD: ${MONGO_MONITOR_PASSWORD:?set MONGO_MONITOR_PASSWORD (e.g. openssl rand -hex 24)}
       MONGO_METRICS_PASSWORD: ""        # OB-12: a fresh volume never gets the exporter user with the local password
     mem_limit: 2g
     pids_limit: 512
