@@ -1,0 +1,61 @@
+CoreSync License (MIT with Commercial Attribution)
+
+Copyright (c) the CoreSync authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+1. Notice. The above copyright notice and this license text shall be included
+   in all copies or substantial portions of the Software.
+
+2. Attribution for Commercial Use. Anyone who makes Commercial Use of the
+   Software, or of a work based on it, must give visible credit as follows:
+
+   a. The credit must read "Based on CoreSync (https://coresync.me)" or an
+      equivalent statement in another language. Where the medium allows it,
+      the address must be a working link.
+
+   b. The credit must be easy to find for the people who use the product or
+      service: for example in the footer, on an "About" or "Credits" page, or
+      in the documentation if there is no user interface.
+
+   c. If the Software was modified, the credit must not suggest that the
+      modified version is the original.
+
+   d. The credit must not suggest that the CoreSync authors endorse the
+      product, the service or its provider.
+
+   "Commercial Use" means any use intended for or directed toward commercial
+   advantage or monetary compensation. It includes selling the Software,
+   offering it to others as a hosted or managed service, including it in a
+   paid product or service, and using it in the operations of a business. It
+   applies whether or not copies of the Software are distributed. For use
+   only inside an organization, a credit visible to its internal users is
+   enough.
+
+3. Passing the terms on. Anyone who distributes or sublicenses the Software,
+   or a work based on it, must pass on conditions 1 and 2 to the recipients
+   for the parts that come from the Software.
+
+4. Names and logos. This license does not grant any right to use the CoreSync
+   name or logos, except for the notice and credit required above.
+
+5. Third-party material. Libraries, data, fonts, photos, quotations and other
+   material by third parties remain under their own licenses and are not
+   covered by this one.
+
+If you do not comply with these conditions, your rights under this license end.
+They are restored if you correct the violation within 30 days of learning
+about it.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
