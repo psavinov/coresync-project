@@ -4,7 +4,7 @@
 |-------|-------|
 | **ID** | OI-009 |
 | **Type** | Observability item |
-| **Status** | ⬜ Open |
+| **Status** | ✅ Done |
 | **Priority** | Should |
 | **Area** | Metrics |
 | **Found in** | OB-06 |
@@ -15,16 +15,16 @@
 
 Status values: ⬜ Open · 🟨 In progress · 🟥 Blocked · ✅ Done · ⚪ Deferred (with reason). Tick each step when it's finished and merged locally; then run `python3 plans/Observability/sync-observability.py`.
 
-- [ ] 1. Gap confirmed (evidence: what's missing or failing)
-- [ ] 2. Done (code, config, document or decision)
-- [ ] 3. Verified on the monitoring stack (test, query or dashboard check)
-- [ ] 4. Docs/plans updated, item closed
+- [x] 1. Gap confirmed (evidence: what's missing or failing)
+- [x] 2. Done (code, config, document or decision)
+- [x] 3. Verified on the monitoring stack (test, query or dashboard check)
+- [x] 4. Docs/plans updated, item closed
 
 ### Resume notes
 
 _Fill in whenever you pause: what's done, what's half-done (files/branches touched), the exact next step, open questions or blockers._
 
-- No longer blocked: the Web Push sender exists (`backend/src/web_push`, I-11.15), but it doesn't count into `coresync_push_total` yet, so the counter stays at zero. Next: count each outcome there. FCM/APNs senders come later (E-15.06).
+- Done: `web_push/service.py` counts every outcome, with tests in `test_web_push.py`; the delivery dashboard already had the panels and the alert. Checked by tests, not on the running monitoring stack. FCM/APNs senders (E-15.06) must count here too.
 
 ## Gap
 
@@ -40,6 +40,6 @@ Why it can wait · until when · accepted by.
 
 ## Acceptance criteria
 
-- [ ] The sender increments `coresync_push_total` for each outcome
-- [ ] A test drops an invalid token and sees `invalid_token_removed`
-- [ ] OB-17 shows push outcomes
+- [x] The sender increments `coresync_push_total` for each outcome
+- [x] A test drops an invalid token and sees `invalid_token_removed`
+- [x] OB-17 shows push outcomes

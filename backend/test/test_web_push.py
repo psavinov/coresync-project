@@ -7,6 +7,9 @@ from pathlib import Path
 import jwt
 import pytest
 from cryptography.hazmat.primitives.asymmetric import ec
+from prometheus_client import CollectorRegistry
+
+import metrics
 from helpers import body
 
 from config import ConfigError, load_config
@@ -62,6 +65,20 @@ def push(monkeypatch):
     fake = PushService()
     monkeypatch.setattr(service.requests, "post", fake.post)
     return fake
+
+
+@pytest.fixture
+def registry():
+    registry = CollectorRegistry()
+    metrics.bind(registry)
+    yield registry
+    metrics.unbind()
+
+
+def pushes(registry):
+    """`coresync_push_total` as {outcome: count}, without the zeros."""
+    return {s.labels["outcome"]: s.value for m in registry.collect() for s in m.samples
+            if s.name == "coresync_push_total" and s.value}
 
 
 def subscribe(client, headers, endpoint=ENDPOINT, **extra):
@@ -194,6 +211,26 @@ def test_one_working_browser_is_enough_and_an_old_server_key_is_dropped(client, 
     push.status[FIREFOX] = 500
     assert service.send(db, notification(db), db.users.find_one({"_id": "u1"})) == 1
     assert {d["token"] for d in db.devices.find({})} == {ENDPOINT, FIREFOX} and len(push.calls) == 2
+
+
+@pytest.mark.parametrize("answer, outcome", [
+    (201, "sent"), (404, "invalid_token_removed"), (410, "invalid_token_removed"), (429, "rate_limited"), (503, "failed"),
+    (service.requests.ConnectionError("down"), "failed"),
+])
+def test_each_push_is_counted_once_by_outcome(client, db, headers, vapid, push, registry, answer, outcome):
+    subscribe(client, headers)
+    push.status[ENDPOINT] = answer
+    router.route(db, notification(db)["_id"], NOW)
+    assert pushes(registry) == {outcome: 1}
+
+
+def test_every_browser_counts_also_one_with_an_old_server_key(client, db, headers, vapid, push, registry):
+    subscribe(client, headers)
+    subscribe(client, headers, FIREFOX)
+    db.devices.insert_one({"_id": "old", "user_id": "u1", "platform": "web", "token": ENDPOINT + "old", "keys": KEYS, "vapid_key": "before"})
+    push.status[FIREFOX] = 500
+    service.send(db, notification(db), db.users.find_one({"_id": "u1"}))
+    assert pushes(registry) == {"sent": 1, "failed": 1, "invalid_token_removed": 1}
 
 
 @pytest.mark.parametrize("type_,code,data,path", [

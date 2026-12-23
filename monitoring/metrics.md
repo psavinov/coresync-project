@@ -116,7 +116,7 @@ Never a label: user id, e-mail, IP, token, session, request id, raw path or quer
 ## Notes per area
 
 - **Auth** (`coresync_auth_attempts_total`) is for trends; `coresync_security_events_total` is the alert source. A login with two-step verification counts once, as the second step (`mfa_totp` / `mfa_recovery`).
-- **Push** (`coresync_push_total`) is declared but not incremented yet: there is no push sender (devices are only registered, `devices/service.py`). The first sender must call it.
+- **Push** (`coresync_push_total`) counts one outcome per browser and attempt in `web_push/service.py:send`; `invalid_token_removed` covers subscriptions the push service reports gone and those made for an earlier server key. Later senders (FCM, APNs) must count here too.
 - **AI** (`coresync_ai_*`): provider `rules` costs nothing; tokens and cost stay at zero until an LLM adapter reports `last_usage` (see `ai/service.py:record_usage`). Prices come from the `ai_price_per_mtok` setting.
 - **Mongo** slow commands are counted by the always-on driver listener (> 100 ms); the Mongo profiler stays off.
 - **Revenue** (OB-13): `coresync_subscriptions{plan,state}`, `coresync_mrr{currency}` (minor units) and
