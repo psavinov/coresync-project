@@ -15,7 +15,7 @@ PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 95
 
-.PHONY: dashboards dashboards-check metrics-check metrics-docs alert-rules-test check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings lock-onnx e2e image-scan zap api-diff api-snapshot api-types api-types-check ai-evals verify-no-change verify-baseline places licences licences-check
+.PHONY: dashboards dashboards-check metrics-check metrics-docs alert-rules-test check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings lock-onnx e2e image-scan zap api-diff api-snapshot api-types api-types-check api-postman ai-evals verify-no-change verify-baseline places licences licences-check
 
 check: lockfiles backend frontend security budget metrics-check licences-check
 	@echo "✔ make check passed"
@@ -101,6 +101,10 @@ api-types:
 	@mkdir -p $(API_DIFF_DIR)
 	cd backend/src && ../.venv/bin/python -m scripts.dump_openapi ../.api-diff/current.json
 	cd $(FE) && npm run -s api:types
+
+# Postman collection and environment from the current spec (docs/api/postman/, committed; test_postman_collection.py checks them).
+api-postman:
+	cd backend/src && ../.venv/bin/python -m scripts.postman_collection
 
 # OB-02: metric guardrails (closed label lists, no user data in labels, buckets, gauge modes, docs in sync with the code).
 # `make metrics-docs` regenerates the table in monitoring/metrics.md after a metric was added.

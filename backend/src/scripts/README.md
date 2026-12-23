@@ -18,6 +18,7 @@ docker compose exec api python -m scripts.<name>
 | [`stripe_sync.py`](stripe_sync.py), [`stripe_lifecycle.py`](stripe_lifecycle.py) | Put the price list into Stripe; test a subscription's life |
 | [`seed_coaching_demo.py`](seed_coaching_demo.py) | Demo data for the AI coach |
 | [`dump_openapi.py`](dump_openapi.py), [`api_diff.py`](api_diff.py) | Used by `make api-diff` |
+| [`postman_collection.py`](postman_collection.py) | Used by `make api-postman`: the [Postman collection](../../../docs/api/postman/README.md) |
 | [`metrics_catalog.py`](metrics_catalog.py), [`measure_series.py`](measure_series.py) | The metric list, and how many series the app exports |
 
 Key rotation step by step: [runbook](../../../docs/runbooks/secret-rotation.md).
