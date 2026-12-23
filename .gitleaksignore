@@ -5,3 +5,5 @@ c6467facef077d7b09950d92ba33b98b2cbfd1f0:backend/test/conftest.py:generic-api-ke
 c6467facef077d7b09950d92ba33b98b2cbfd1f0:backend/test/test_error_tracking.py:generic-api-key:130
 # Throwaway sign-up passphrase in the ZAP scan's sample request bodies (I-13.16), for an account on the E2E stack.
 d4229bba2c72593e311eec2e0f082397403bb08e:scripts/zap/openapi_spec.py:generic-api-key:41
+# The published example key of RFC 8291 (Web Push), used as a test vector.
+9d5ede65eabbda87c8c8634a047dfa1a9309e9d9:backend/test/test_web_push.py:generic-api-key:27
