@@ -10,7 +10,7 @@ Scope and state of the code:
 |------|-------|------------------------|
 | Auth & sessions | built (sign-up, login, Google, refresh cookie, email links, sessions, admin gate) | from the code; controls cite files |
 | Live notifications (SSE), email delivery | built | only where they touch auth |
-| Social (plan 06) | **built** since (matching, invites, contacts, encrypted chat, blocks, reports, moderation) | section 2 keeps the required controls; verification is review SR-12 |
+| Social (plan 06) | **built** since (matching, invites, contacts, encrypted chat, blocks, reports, moderation) | section 2 keeps the required controls; verified in review SR-12 |
 | Billing (plan 10) | **built** (`backend/src/billing/`), off in the beta (`BILLING_ENABLED`); reviewed (SF-041, SF-042) | section 3, from the code |
 | AI coach, analytics/flags, mobile token endpoint, devices, passkeys, webhooks, calendar feed, data import, support inbox, object storage | built later | section 4 (added) |
 
@@ -101,22 +101,22 @@ sequenceDiagram
 | A10 | Tampering | Mass assignment on profile update (`email_verified`, `token_version`, `source`) | `UserUpdate` allowlist model (`db/model/user.py`) | ✅ |
 | A11 | Tampering / Elevation | IDOR: reading or changing another user's values/goals/actions | `token_required` rejects a path `user_id` ≠ token `sub` (403); queries filter by `user_id` (e.g. `_owned_action`) | ✅ (keep for every new route; the RBAC wiring checklist I-07.14 re-checks) |
 | A12 | Spoofing | Password-reset / verification link guessed or reused | 32-byte random tokens, only the hash stored, single use, TTL 1 h (reset) / 24 h, new token invalidates older ones (`auth/email_tokens.py`); reset bumps `token_version` and ends other sessions | ✅ |
-| A13 | Spoofing / Elevation | **Account takeover via email change**: with a stolen access token (or an unlocked device) the attacker changes the email, then resets the password to the new address | `PATCH /users/:id` switches the email at once (marked unverified) without the current password and without telling the old address | ❌ re-auth → **I-13.06** (+ I-07.08 `auth_time`); notify the old address and keep it until the new one is verified → **B-018** ✅ |
+| A13 | Spoofing / Elevation | **Account takeover via email change**: with a stolen access token (or an unlocked device) the attacker changes the email, then resets the password to the new address | changing the email needs a fresh login and is capped per account (I-13.06, SF-008); the new address takes over only after its link is opened; the old address is told at once and can cancel | ✅ **I-13.06**, **B-018** |
 | A14 | Elevation | Sign up first with an address listed in `ADMIN_EMAILS` and become staff | interim gate required `email_verified` (fixed); replaced by the `admin` role (granted by user id via CLI only) with recent login, rate limit, audit (I-07.09) | ✅ **B-017**, I-07.09 |
 | A15 | Elevation | Staff account taken over → reads everyone's errors (later moderation, roles) | staff = `admin` role (CLI grant only); staff API needs MFA + a session that passed it, recent login, rate limit, audit | ✅ I-13.04, I-13.05, I-07.09 |
 | A16 | Repudiation | User or staff denies an action (password change, deletion, admin read) | security emails for new device and password change; structured logs with request ids; deletion ledger (I-12.14); `admin_required` writes an `admin.call` audit entry for every staff call, changes add before/after (`rbac/audit.py`) | ✅ |
-| A17 | Info disclosure | _withheld: open item_ | _withheld: open item_ | 🟨 |
+| A17 | Info disclosure | _withheld: accepted risk_ | _withheld: accepted risk_ | 🟨 accepted |
 | A18 | Info disclosure | Tokens, emails or passwords in logs / error reports | log redaction (`util/logging_setup.py`), client error messages scrubbed (`test_client_error_redacts_and_validates`), refresh secret never logged | ✅ |
-| A19 | Info disclosure | _withheld: open item_ | _withheld: open item_ | 🟨 |
-| A20 | DoS | _withheld: open item_ | _withheld: open item_ | 🟨 |
+| A19 | Info disclosure | _withheld: accepted risk_ | _withheld: accepted risk_ | 🟨 accepted |
+| A20 | DoS | _withheld: accepted risk_ | _withheld: accepted risk_ | 🟨 accepted |
 | A21 | Spoofing | Forged bounce/complaint reports flag or unsubscribe a victim | VERP return path carries an HMAC of the user id (`email_delivery/bounces.py`, `complaints.py`); reports without a valid signature are ignored (`unsigned`), the recipient address is never trusted (B-020) | ✅ |
 | A22 | Tampering | One-click unsubscribe link forged for other users | HMAC-signed links, dual-key during rotation (`email_delivery/unsubscribe.py`) | ✅ |
-| A23 | Spoofing | _withheld: open item_ | _withheld: open item_ | 🟨 |
+| A23 | Spoofing | _withheld: accepted risk_ | _withheld: accepted risk_ | 🟨 accepted |
 
-## 2. Social (designed in plan 06, not built)
+## 2. Social (plan 06; built, reviewed in SR-12, switched off for the beta)
 
 Data flow: discoverable users → matching job (inverted index by value) → anonymous match cards → invite →
-accept → contact → chat (REST polling first). Requirements below are blocking for the matching tasks.
+accept → contact → chat (REST polling first). The controls below were required before the matching tasks could ship.
 
 | # | STRIDE | Threat | Required control | Task |
 |---|--------|--------|------------------|------|
@@ -156,7 +156,7 @@ Stripe: email, name, language, our user id in `metadata` (privacy policy, `docs/
 
 | Gap | Severity | Tracked in | Status |
 |-----|----------|------------|--------|
-| Email change without re-auth (A13) | high | I-13.06 (+ I-07.08) | planned, wave C |
+| Email change without re-auth (A13) | high | I-13.06 (+ I-07.08) | ✅ fixed |
 | Old address not notified, switch is immediate (A13) | high | **B-018** | ✅ fixed (pending change confirmed by link; old address notified with a cancel link) |
 | No per-account login throttling (A1) | medium | **B-019** | fixed |
 | Forged DSN/ARF accepted by recipient address (A21) | medium | **B-020** | fixed |
@@ -164,13 +164,15 @@ Stripe: email, name, language, our user id in `metadata` (privacy policy, `docs/
 | No MFA for staff (A15) | high before any moderation ships | I-13.04, I-13.05 | ✅ fixed |
 | No admin audit log (A16) | medium | I-07.10 | ✅ built (`rbac/audit.py`, every admin call) |
 | CSP violation reports not collected | low | I-13.03 | ✅ fixed (`POST /api/v1/csp-reports`, staff list at `/api/v1/admin/csp-reports`) |
-| Social controls S1–S10 | blocking for plan 06 | tasks above | planned |
-| Billing controls B1–B8 | blocking for plan 10 | tasks above | planned |
+| Social controls S1–S10 | blocking for plan 06 | tasks above | ✅ built and reviewed (SR-12); 🟨 the DPIA (S10) is pending and Community stays off until it is signed; other open items are withheld |
+| Billing controls B1–B11 | blocking for plan 10 | tasks above | ✅ built and reviewed (SF-041, SF-042) |
 
-Next review: when plan 10 webhooks (E-10.08) start or a hosted AI provider is added, and with the ASVS L2
-self-assessment (I-13.15), which uses this document as input.
+Next review: before billing or Community is switched on, when a hosted AI provider is added, and at least yearly. The
+ASVS L2 self-assessment (I-13.15) uses this document as input.
 
 ## 4. Features shipped later (SR-02)
+
+All reviews named below (SR-NN) are done.
 
 Inventory: `plans/Security/inventory/` (routes, data map). New trust boundaries: native apps ↔ token
 endpoint; calendar clients ↔ feed URL; worker ↔ user webhook URLs; worker ↔ support mailbox (inbound mail); staff ↔
@@ -182,36 +184,36 @@ flags/support tickets; operators ↔ access logs.
 | N2 | Spoofing | Passkey assertion replay / cloned authenticator / wrong RP | one-time challenges (5 min), RP ID + origin checked, UV required, sign-count check by py_webauthn, random user handle (`auth/passkeys.py`) | ✅ SR-04 |
 | N3 | Spoofing | TOTP code replay or brute force | step replay blocked atomically (`mfa.last_step`), 5 failures / 15 min per account, recovery codes salted-hashed and single use (`auth/mfa.py`) | ✅ SR-04 |
 | N4 | Elevation | Staff tools (flags, support tickets + attachments, metrics, roles) misused by a taken-over staff account | `admin_required`: IP allowlist, feature, MFA claim, 15-min login, per-staff rate limit, audit of every call | ✅ SR-06 re-checks per route |
-| N5 | Info disclosure | _withheld: open item_ | _withheld: open item_ | 🟨 |
+| N5 | Info disclosure | Calendar feed URL leaks (shared calendar, logs) → schedule and action titles | 256-bit token, stored as hash + Fernet, revocable, read-only; the proxy and SPA logs mask the token | ✅ **SF-001**, **SF-047** fixed |
 | N6 | Tampering / Info disclosure | SSRF through user webhook URLs (cloud metadata, internal Redis/Mongo) | https only, no credentials, host must resolve to global addresses (`webhooks/service.check_url`); delivery connects to the checked IP with SNI/cert for the host name (no second lookup, SF-011); redirects not followed | ✅ mitigated |
-| N7 | Spoofing | _withheld: open item_ | _withheld: open item_ | 🟨 |
-| N8 | Tampering / DoS | _withheld: open item_ | _withheld: open item_ | 🟨 |
+| N7 | Spoofing | Forged `From:` in support mail injects messages into another user's ticket or opens a ticket linked to the victim's account | a sender counts as verified only through the `Authentication-Results` header of our own mailbox host (`SUPPORT_AUTHSERV_ID`: DMARC or aligned DKIM pass) and when Reply-To equals From; unverified mail opens a ticket without an account and can't continue a verified one; auto-replies ignored | ✅ **SF-019** fixed |
+| N8 | Tampering / DoS | Malicious import file (CSV/JSON) | size limit (`parser.MAX_BYTES`), app-wide body size and JSON depth limits (SF-010), preview before commit, quotas, idempotency | ✅ SR-07, SR-15 |
 | N9 | Tampering | Object-storage URLs reused for other keys or operations | signed per key + operation, expiring (`storage/gridfs_backend`, `storage/avatars.py`) | ✅ SR-15 re-checks |
 | N10 | Info disclosure | AI coach leaks another user's data or a prompt-injected template | in-house rules engine only, per-user context, moderation, cache keyed by user (`ai/`) | ✅ for the rules engine; re-model before any hosted LLM (SR-11) |
 | N11 | Elevation | Client-side flag values trusted for entitlements | entitlements computed server-side (`rbac/service.py`); flags are UX only | SR-10 |
 | N12 | Repudiation / Spoofing | Session ended from the sessions list or by a password change keeps devices/streams | ended sessions drop devices and close their streams like logout | ✅ **SF-002** fixed |
-| N13 | DoS | _withheld: open item_ | _withheld: open item_ | 🟨 |
+| N13 | DoS | _withheld: accepted risk_ | _withheld: accepted risk_ | 🟨 accepted |
 | N14 | Spoofing | Dormant Facebook login without the pre-hijacking defence | endpoint and config keys removed | ✅ **SF-004** fixed |
-| N15 | Repudiation / Elevation | _withheld: open item_ | _withheld: open item_ | 🟨 |
+| N15 | Repudiation / Elevation | Attacker with a fresh session turns MFA off or adds a passkey; the owner isn't told by email | every factor change is emailed to the account address (`auth/security_alerts.factor_changed`, no opt-out), next to the in-app `security.alert`; password/email changes and new devices are emailed too | ✅ **SF-007** fixed |
 | N16 | Info disclosure | Any signed-in user checks which emails have accounts via `PATCH /users/<id>` (`EMAIL_TAKEN` before re-auth, no rate limit) | re-auth before the lookup; 3 email-change attempts per account per hour (SF-008, SF-014) | ✅ mitigated |
 | N17 | Tampering / DoS / Info disclosure | Public web-vitals beacon `POST /api/v1/telemetry/vitals` (OB-22): fake beacons skew the numbers, inject labels or explode series; the beacon tracks visitors | closed lists for `metric` and `route_group` (unknown → 400, nothing observed), no extra keys, numbers only and clamped, body ≤ 1 KB, `application/json` only (cross-site sends need a CORS preflight that only the SPA origins pass), 30/min per IP (`telemetry_vitals`); refusals counted by reason; no cookie, token, user id, IP or path read, stored or logged; the SPA sends only with analytics consent, sampled (`controller/telemetry_controller.py`, `test_web_vitals.py`). No state and no cookie, so no CSRF token | ✅ OB-22; a slow skew from many IPs stays possible (accepted: the numbers are an operational hint, never a decision about a person) |
-| N18 | Spoofing / Info disclosure / Elevation | _withheld: open item_ | _withheld: open item_ | 🟨 |
+| N18 | Spoofing / Info disclosure / Elevation | _withheld: accepted risk_ | _withheld: accepted risk_ | 🟨 accepted |
 | N19 | Spoofing / Info disclosure / Tampering | _withheld: open item_ | _withheld: open item_ | 🟨 |
 
 ## 5. Privacy threats (LINDDUN)
 
 | # | LINDDUN | Data flow | Threat | Controls | Status / review |
 |---|---------|-----------|--------|----------|-----------------|
-| P1 | Linkability | _withheld: open item_ | _withheld: open item_ | _withheld: open item_ | 🟨 |
+| P1 | Linkability | analytics events | events linked back to a user across salt periods | pseudonymous actor = HMAC(user, rotating salt); salts expire; 13-month TTL; withdrawing consent unlinks the user's past events | ✅ SR-22, **SF-037** fixed |
 | P2 | Identifiability | match cards, chat | rare value + city + age band identify a person | per-pair aliases, k-anonymity, coarse city/age (S1) | SR-12 |
-| P3 | Identifiability | _withheld: open item_ | _withheld: open item_ | _withheld: open item_ | 🟨 |
+| P3 | Identifiability | logs | raw user ids, IPs, UA and URL tokens in gunicorn/nginx logs | the app log is pseudonymous; proxy and SPA logs mask ids and URL tokens and leave out query string, Referer and User-Agent; no gunicorn access log. The client IP stays in the proxy log for incident response, up to 30 days (`docs/privacy/retention.md`) | ✅ **SF-001**, **SF-047** fixed |
 | P4 | Non-repudiation (as privacy harm) | chat, reports | a user can't deny sensitive content they wrote | chat encrypted at rest, purged 90 days after the contact ends; staff see only reported snapshots | SR-12 / SR-21 |
-| P5 | Detectability | _withheld: open item_ | _withheld: open item_ | _withheld: open item_ | 🟨 |
+| P5 | Detectability | _withheld: accepted risk_ | _withheld: accepted risk_ | _withheld: accepted risk_ | 🟨 accepted |
 | P6 | Disclosure | values, goals, notes, reports (special-category risk) | exposure via IDOR, exports, webhooks, calendar feed, backups | owner checks on every `/users/<id>` route; export rate-limited; user-chosen webhooks/feeds; backups encrypted (runbook) | SR-06 / SR-15 / SR-16 |
-| P7 | Disclosure | _withheld: open item_ | _withheld: open item_ | _withheld: open item_ | 🟨 |
-| P8 | Unawareness | _withheld: open item_ | _withheld: open item_ | _withheld: open item_ | 🟨 |
+| P7 | Disclosure | support tickets | staff read free text that may contain special-category data | admin-only, audited; tickets without an account are deleted 1 year after the last message | ✅ **SF-036** fixed |
+| P8 | Unawareness | AI coach, matching, analytics | users don't know what is inferred (derived top values, match scores) | consents (`auth/consents.py`), AI opt-in, matching consent; in-app statements checked true (SR-23); privacy policy, terms and cookie notice in the app (en/es/ru) | ✅ **SF-039** fixed; a lawyer's review is pending (E-13.01, E-13.02) |
 | P9 | Non-compliance | _withheld: open item_ | _withheld: open item_ | _withheld: open item_ | 🟨 |
-| P10 | Linkability / Non-compliance | _withheld: open item_ | _withheld: open item_ | _withheld: open item_ | 🟨 |
+| P10 | Linkability / Non-compliance | landing page | Google Maps embed sends every visitor's IP/UA to Google before consent | the map loads only with consent to external media | ✅ **SF-038** fixed |
 
 ## 6. Top-10 abuse cases and the reviews that must cover them
 
@@ -233,7 +235,7 @@ flags/support tickets; operators ↔ access logs.
 1. The docker-compose network is not reachable from the internet; only the proxy (TLS) and web ports are published.
 2. Mongo and Redis require credentials in every non-dev deployment (enforced at start-up, B-028) and aren't published on host ports (the local `docker-compose.yml` publishes Mongo, Redis, MinIO, Grafana, Prometheus, API and events on all interfaces: fine for a dev machine, not for a server → SR-19).
 3. `TRUST_PROXY` is on only behind exactly one proxy that overwrites `X-Forwarded-For` (rate limits and admin IP allowlist depend on it).
-4. The support mailbox provider rejects or marks DMARC-failing mail (N7 relies on it).
+4. The support mailbox host adds an `Authentication-Results` header, and `SUPPORT_AUTHSERV_ID` is set to its id (N7; unset means no sender is verified).
 5. Container logs are rotated at ≤ 30 days and readable only by operators (SF-001).
 6. Backups are encrypted with a passphrase kept outside the backup host (`docs/runbooks/backup-restore.md`).
 7. No hosted AI provider is enabled; it needs this model updated first. Browser push (I-11.15) is built and off until
