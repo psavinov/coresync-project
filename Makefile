@@ -74,6 +74,8 @@ lock:
 	test -x $(LOCKTOOLS)/bin/pip-compile || { $(PYTHON312) -m venv $(LOCKTOOLS) && $(LOCKTOOLS)/bin/pip install -q "pip<25.1" pip-tools==7.4.1; }
 	cd backend && .venv-locktools/bin/pip-compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements.lock requirements.txt
 	cd backend && .venv-locktools/bin/pip-compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements-dev.lock requirements-dev.txt
+	@# pip-compile writes this machine's absolute path into the "via" comments: keep it relative
+	cd backend && sed -i.bak "s#-r $$PWD/#-r #" requirements-dev.lock && rm requirements-dev.lock.bak
 
 # I-03.18: the worker image's lock (requirements.txt + CPU torch + transformers). Linux wheels, so it is compiled in
 # a python:3.12-slim container (backend/scripts/lock_embeddings.sh).
