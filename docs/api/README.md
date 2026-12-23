@@ -5,6 +5,7 @@ Conventions of the public API, `/api/v1`. The list of endpoints is the generated
 | Document | Topic |
 |----------|-------|
 | [`openapi.md`](openapi.md) | The spec: where it is and how it's generated |
+| [`postman/`](postman/README.md) | Postman collection: every endpoint with an example request |
 | [`versioning.md`](versioning.md) | Versions, and what counts as a breaking change |
 | [`error-codes.md`](error-codes.md) | Error format and all codes |
 | [`pagination.md`](pagination.md) | Lists in pages |
