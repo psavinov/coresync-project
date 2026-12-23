@@ -54,8 +54,8 @@ otherwise.
 - User: nobody
 - Steps: 1. Scroll to the footer. 2. Open each link in turn: Help, What's new, Accessibility, Security, Privacy
   policy, Terms of service, Cookie notice.
-- Expected: Each opens the right page with a heading that matches the link. The footer shows "© <current year>
-  CoreSync".
+- Expected: Each opens the right page with a heading that matches the link. The footer shows "© <current year>"
+  and the company name from the legal pages.
 
 ### PUB-010 · Cookie banner appears on the first visit
 - User: nobody (new private window)

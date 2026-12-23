@@ -48,7 +48,7 @@ test('TOD-034 / ACT-024 · N times a week is one action on weekdays; the days ca
 
 test('ACT-025..027 · Everyday actions: a value without goals is enough', async ({ page }) => {
   const u = await persona();
-  const value = await api('POST', `/users/${u.id}/values`, { token: u.token, body: { title: 'Calm', weight: 3 } });
+  const value = await api('POST', `/users/${u.id}/values`, { token: u.token, body: { title: 'Calm', weight: 3, color: '#1565c0', custom: true } });
   await openApp(page, u);
   await page.goto(`/app/values/${value._id}`);
   const everyday = page.getByRole('region', { name: 'Everyday actions' });

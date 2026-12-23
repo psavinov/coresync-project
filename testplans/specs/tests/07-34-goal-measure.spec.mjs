@@ -4,7 +4,7 @@ import { expect, persona, openApp, api } from '../fx.mjs';
 
 test('GOAL-034 / GOAL-035 · Check-ins add up to the target levels', async ({ page }) => {
   const u = await persona();
-  const value = await api('POST', `/users/${u.id}/values`, { token: u.token, body: { title: 'Health', weight: 3 } });
+  const value = await api('POST', `/users/${u.id}/values`, { token: u.token, body: { title: 'Health', weight: 3, color: '#1565c0', custom: true } });
   const goal = await api('POST', `/users/${u.id}/goals`, { token: u.token, body: { title: 'Run more', weight: 3, value_id: value._id } });
   const start = `${new Date().getUTCFullYear() - 1}-01-01T07:00:00`;
   const action = await api('POST', `/users/${u.id}/actions`, { token: u.token,

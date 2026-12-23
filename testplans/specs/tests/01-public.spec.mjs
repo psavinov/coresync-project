@@ -1,5 +1,9 @@
 import { test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { expect, persona, logIn, expectNoRawKeys, horizontalOverflow } from '../fx.mjs';
+
+// BI-016: the owner's name in the footer comes from the legal entity config.
+const OWNER = JSON.parse(readFileSync(new URL('../../../frontend/coresync/src/legal/entity.json', import.meta.url))).name;
 
 const banner = (page) => page.getByRole('banner');
 const cookie = (page) => page.locator('section[aria-labelledby="cookie-title"]');
@@ -89,7 +93,7 @@ test('PUB-009 · Footer links', async ({ page }) => {
   const links = { Help: /Help/, 'What’s new': /What.s new/, Accessibility: /Accessibility/, Security: /Security/, 'Privacy policy': /Privacy/, 'Terms of service': /Terms/, 'Cookie notice': /Cookie/ };
   await page.goto('/');
   await reject(page);
-  await expect(page.getByRole('contentinfo')).toContainText(`© ${new Date().getFullYear()} CoreSync`);
+  await expect(page.getByRole('contentinfo')).toContainText(`© ${new Date().getFullYear()} ${OWNER}`);
   for (const [name, h] of Object.entries(links)) {
     await page.goto('/');
     await page.getByRole('contentinfo').getByRole('link', { name, exact: true }).click();
