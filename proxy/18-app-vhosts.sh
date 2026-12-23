@@ -73,7 +73,7 @@ CONF
 server {
     server_name $api;
 $tls
-    client_max_body_size 2m;
+    client_max_body_size 3m;   # B-127: a 2 MB feedback screenshot is 2.8 MB as base64
 
     include /etc/nginx/coresync/api-locations.conf;
 }

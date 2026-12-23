@@ -13,7 +13,7 @@ The numbers here are a snapshot. The linked trackers are generated from the task
 |-------|--------:|-----:|---------|---------|
 | Internal tasks (plans 01–16) | 314 | **314** | none | [PROGRESS](Decomposition-internal/PROGRESS.md) |
 | External tasks (need a third party) | 78 | 20 | 13 in progress, 45 not started | [PROGRESS](Decomposition-external/PROGRESS.md) |
-| Bugs | 126 | **126** | none | [Known-Bugs](Bugs/Known-Bugs.md) |
+| Bugs | 127 | **127** | none | [Known-Bugs](Bugs/Known-Bugs.md) |
 | Security review | 25 | **25** | of 47 findings: 38 fixed, 3 accepted, 3 in progress, 3 open | [Security-Review](Security/Security-Review.md) |
 | Simplification | 19 | **19** | none | [Simplification](Simplification/Simplification.md) |
 | Design | 25 | **25** | 2 ideas deferred | [Design](Design/Design.md) |
