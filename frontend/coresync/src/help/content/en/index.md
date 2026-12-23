@@ -7,7 +7,7 @@ Short guides to the ideas behind CoreSync.
 - [Targets](/help/targets): the minimum, target and stretch result of a goal.
 - [Actions and check-ins](/help/actions): the small steps you plan and tick off.
 - [Alignment score and follow-through](/help/report-score): how your report is calculated.
-- [Plans](/help/plans): what Free, Advanced and Premium include.
+- [Plans](/help/plans): what Free and Premium include.
 - [Staying safe in the community](/help/community-safety): habits for meeting people through CoreSync.
 - [FAQ](/help/faq): common questions.
 

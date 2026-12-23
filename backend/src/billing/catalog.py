@@ -14,14 +14,16 @@ CURRENCIES = ("eur", "usd")
 INTERVALS = ("month", "year")
 GRACE_DAYS = 3                    # a paid role outlives the billing period by this much (late renewals, retries)
 
-# Owner decision 2026-12-14: B-045's $2.99 / $7.99 a month, in EUR first with USD as a currency option at the same
-# numbers; yearly is ten months' price (two months free). Premium has a 14-day trial that collects a card.
+# Owner decision 2026-12-14: B-045's $7.99 a month, in EUR first with USD as a currency option at the same number;
+# yearly is ten months' price (two months free), with a 14-day trial that collects a card.
 PLANS = {
-    "advanced": {"role": "advanced", "prices": {"month": {"eur": 299, "usd": 299}, "year": {"eur": 2999, "usd": 2999}},
-                 "trial_days": 0},
     "premium": {"role": "premium", "prices": {"month": {"eur": 799, "usd": 799}, "year": {"eur": 7999, "usd": 7999}},
                 "trial_days": 14},
 }
+
+# No longer sold (I-07.15, 2026-12-23) → the plan it counts as. A subscription still on such a price keeps its price and
+# gets that plan's role; `stripe_sync` archives the product and prices so nobody can buy them again.
+RETIRED_PLANS = {"advanced": "premium"}
 
 # VAT (E-10.03, owner decision 2026-12-14): the seller is a Spanish autónomo; Stripe Tax calculates the tax from
 # the customer's billing address. Consumers only for now (no VAT-number collection: the reverse charge for EU
@@ -40,10 +42,16 @@ def lookup_key(plan, interval):
     return f"coresync_{plan}_{interval}"
 
 
+def current_plan(name):
+    """The plan a name stands for today (a retired plan's successor), or None for an unknown one."""
+    name = RETIRED_PLANS.get(name, name)
+    return name if name in PLANS else None
+
+
 def plan_for_lookup_key(key):
-    """(plan, interval) for one of our price lookup keys, or (None, None)."""
-    for plan in PLANS:
+    """(plan, interval) for one of our price lookup keys, retired ones included, or (None, None)."""
+    for plan in (*PLANS, *RETIRED_PLANS):
         for interval in INTERVALS:
             if key == lookup_key(plan, interval):
-                return plan, interval
+                return current_plan(plan), interval
     return None, None

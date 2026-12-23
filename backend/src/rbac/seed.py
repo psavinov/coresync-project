@@ -1,6 +1,6 @@
 """Default roles (I-07.04, plans/07 §7.8): seeded idempotently, never overwriting an admin's edits.
 
-`seed(db)` makes sure the five built-in roles and the global settings exist:
+`seed(db)` makes sure the four built-in roles and the global settings exist:
 
 * a missing role is created from ROLE_MATRIX (`updated_by: "seed"`);
 * a role still owned by the seed (`updated_by == "seed"`) is brought in line with the matrix, so a matrix change in
@@ -34,7 +34,7 @@ def _tier(values_max, snapshots, age_days, requests, invites, contacts, *, paid,
               "suggestions.actions", "social.chat",   # beta (2026-12-15): on every plan
               "reports.simulator"),   # RP-04: on every plan during the beta, until RI-002 decides
         **(_on if paid else _off)("reports.auto_weekly", "reports.compare",
-                                  "ai.coaching"),     # I-16.13/14 (2026-12-21): Advanced and Premium
+                                  "ai.coaching"),     # I-16.13/14 (2026-12-21)
         **(_on if ai else _off)("suggestions.ai", "integrations.webhooks"),
         **_off("moderation.access", "admin.access"),
     }
@@ -59,11 +59,7 @@ ROLE_MATRIX = {
         "assignable_by_billing": False, "rank": 0,
         "features": _tier(10, 4, 30, 50, 1, 3, paid=False, ai=False, goals_shown=5),
     },
-    "advanced": {
-        "name": "Advanced", "description": "Paid tier ($2.99 a month).", "assignable_by_billing": True, "rank": 1,
-        "features": _tier(25, 52, 365, 200, 10, 50, paid=True, ai=False, match_pages=5,
-                      ai_requests=10),
-    },
+    # I-07.15 (2026-12-23): Advanced ($2.99) is retired, its holders moved here by migration 0073.
     "premium": {
         "name": "Premium", "description": "Paid tier ($7.99 a month).", "assignable_by_billing": True, "rank": 2,
         "features": _tier(UNLIMITED, UNLIMITED, UNLIMITED, 1000, 30, UNLIMITED, paid=True, ai=True, match_pages=10,

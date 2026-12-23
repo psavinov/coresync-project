@@ -76,7 +76,7 @@ test('NOT-007 · Toasts: success auto-hides, error has Error ID', async ({ page 
 test('NOT-008/009 · Notification texts incl. plan change', async ({ page }) => {
   const u = await persona();
   await api('POST', `/users/${u.id}/password`, { token: u.token, body: { current_password: PASSWORD, new_password: 'Brand-New-Lighthouse-77' } });
-  grantRole(u, 'advanced');
+  grantRole(u, 'premium');
   py(`from rbac import service as s\ntry:\n  s.on_role_changed(db, ${JSON.stringify(u.id)})\nexcept Exception as e: print('no hook', e)`);
   const fresh = await apiLogin(u.email, 'Brand-New-Lighthouse-77');
   const items = await inbox({ ...u, token: fresh.body.token });

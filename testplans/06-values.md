@@ -108,11 +108,6 @@
 - Steps: 1. Try to add an 11th value.
 - Expected: The editor shows "Values: up to 10 on your plan." with "See what each plan includes"; saving is refused.
 
-### VAL-021 · Advanced plan: 25 values at most
-- User: Advanced
-- Steps: 1. Add values up to 25. 2. Try a 26th.
-- Expected: Up to 25 work; the 26th shows the plan limit message with Premium as the upgrade.
-
 ### VAL-022 · Premium: no value limit
 - User: Premium
 - Steps: 1. Add 30 values.

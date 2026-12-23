@@ -105,7 +105,7 @@ otherwise.
 ### PUB-018 · Help article opens
 - User: nobody
 - Steps: 1. In the Help center open "Plans". 2. Use the breadcrumb "Help center" to go back.
-- Expected: The article explains the Free, Advanced and Premium plans. The breadcrumb returns to the Help center home.
+- Expected: The article explains the Free and Premium plans. The breadcrumb returns to the Help center home.
 
 ### PUB-019 · What's new page
 - User: nobody
@@ -149,21 +149,20 @@ otherwise.
 - Expected: The header shows Home, About, Pricing, Contact in that order. The page scrolls to "Pricing", which sits
   between "Live by what matters most" and "Contact". "Pricing" looks selected in the header.
 
-### PUB-027 · Pricing shows three plan cards with monthly prices
+### PUB-027 · Pricing shows two plan cards with monthly prices
 - User: nobody
 - Steps: 1. Scroll to the Pricing section.
-- Expected: Three cards side by side on a computer (stacked on a phone), each with a light shadow: **Free €0 / month**,
-  **Advanced €2.99 / month**, **Premium €7.99 / month** (in $ for a browser set to English (United States)). Each card has a one-line summary and a short list of what the
-  plan includes. During the beta the Advanced and Premium cards have a dashed blue border and "Coming soon!" at the
+- Expected: Two cards side by side on a computer (stacked on a phone), each with a light shadow: **Free €0 / month**,
+  **Premium €7.99 / month** (in $ for a browser set to English (United States)). Each card has a one-line summary and a short list of what the
+  plan includes. During the beta the Premium card has a dashed blue border and "Coming soon!" at the
   bottom; Free doesn't. Below the cards: "Prices include VAT where it applies." and a link to compare plans.
 
 ### PUB-028 · Plan cards match what each plan really includes
-- User: nobody, then free@, advanced@ and premium@coresync.me
+- User: nobody, then free@ and premium@coresync.me
 - Steps: 1. Read each card's list. 2. Compare with "Plans and limits" in the README and with what each test user can do.
 - Expected: Free: up to 10 values, check-ins and reminders, report with 30 days of history, goal and action ideas,
-  community and chat, 3 AI drafts a day. Advanced: 25 values, a year of history, automatic weekly report and
-  comparisons, 50 contacts and 10 invites a week, 10 AI drafts a day. Premium: unlimited values and history, AI coach
-  (30 drafts a day), unlimited contacts and 30 invites a week, webhooks. Nothing on a card is missing from the plan.
+  community and chat, 3 AI drafts a day. Premium: unlimited values and history, automatic weekly report and
+  comparisons, AI coach (30 drafts a day), unlimited contacts and 30 invites a week. No "Advanced" and no webhooks. Nothing on a card is missing from the plan.
 
 ### PUB-029 · Pricing in Spanish and Russian, light and dark
 - User: nobody

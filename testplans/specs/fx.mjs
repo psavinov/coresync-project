@@ -62,7 +62,7 @@ export function grantRole(user, role) {
 }
 
 /**
- * persona({ plan: 'free'|'advanced'|'premium', verified, aged, data, name, language, dob })
+ * persona({ plan: 'free'|'premium', verified, aged, data, name, language, dob })
  * data: seeds 3 values (Health, Family, Growth) each with a goal with targets and a daily action due today.
  */
 export async function persona({ plan = 'free', verified = true, aged = true, data = false, name, tag, language = 'en', onboarding } = {}) {
@@ -136,7 +136,7 @@ export async function inbox(user, token = user.token) {
 }
 
 /** Community-ready persona: verified, 8 days old, 5 shared values, consent + discoverable. Call `rematch()` after making all. */
-export async function member(plan = 'advanced', opts = {}) {
+export async function member(plan = 'premium', opts = {}) {
   const u = await persona({ plan, data: false, ...opts });
   py(`db.users.update_one({'_id': ${JSON.stringify(u.id)}}, {'$addToSet': {'cohorts': 'beta'}})`);
   u.seed = [];

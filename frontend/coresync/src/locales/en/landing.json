@@ -46,26 +46,15 @@
           "f5": "3 AI drafts a day"
         }
       },
-      "advanced": {
-        "name": "Advanced",
-        "summary": "For steady progress, week after week.",
-        "features": {
-          "f1": "Everything in Free",
-          "f2": "Up to 25 values and a year of report history",
-          "f3": "An automatic weekly report and report comparisons",
-          "f4": "Up to 50 contacts and 10 invites a week",
-          "f5": "10 AI drafts a day"
-        }
-      },
       "premium": {
         "name": "Premium",
         "summary": "No limits, plus your personal AI coach.",
         "features": {
-          "f1": "Everything in Advanced",
+          "f1": "Everything in Free",
           "f2": "Unlimited values and report history",
-          "f3": "AI coach: up to 30 drafts a day",
-          "f4": "Unlimited contacts and 30 invites a week",
-          "f5": "Webhooks and integrations"
+          "f3": "An automatic weekly report and report comparisons",
+          "f4": "AI coach: up to 30 drafts a day",
+          "f5": "Unlimited contacts and 30 invites a week"
         }
       }
     },

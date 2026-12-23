@@ -4,7 +4,7 @@
     POST /social/matches/<card_id>/dismiss "Not interested": a 30-day cooldown, the card leaves both lists
 
 Who may call: signed in, `social.enabled`, social-eligible and discoverable (403 with the eligibility reasons, or
-NOT_DISCOVERABLE). Pages per day are limited by role (`social.match_pages_per_day`: free 3, advanced 5, premium 10;
+NOT_DISCOVERABLE). Pages per day are limited by role (`social.match_pages_per_day`: free 3, premium 10;
 403 LIMIT_REACHED), which bounds browsing and scraping; every page request counts.
 
 Privacy: a card is `db.serializers.anonymous_card` (each field behind the candidate's visibility flags, city

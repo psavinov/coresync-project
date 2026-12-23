@@ -1,6 +1,6 @@
 # 25 · Billing and subscriptions
 
-Buying, keeping, changing and ending a paid plan (Advanced, Premium) through Stripe: the plans page, the checkout
+Buying, keeping, changing and ending a paid plan (Premium) through Stripe: the plans page, the checkout
 dialog, Stripe's payment page, the return to the app, Settings › Subscription, Stripe's billing page ("Manage
 billing"), the free trial, renewals and failed payments, billing emails, and what happens to a subscription when the
 account is deleted. What each plan *allows* once it's active is in `18-plans-and-limits.md`.
@@ -29,7 +29,6 @@ All prices include VAT where it applies. The same numbers are used in EUR and US
 
 | Plan | Monthly | Yearly ("2 months free") | Trial |
 |------|---------|--------------------------|-------|
-| Advanced | €2.99 | €29.99 (that's €2.50 a month) | none |
 | Premium | €7.99 | €79.99 (that's €6.67 a month) | 14 days, card required |
 
 ## Stripe test cards
@@ -50,26 +49,26 @@ Any future expiry date, any CVC, any name.
 ### BIL-001 · Plans page, signed out
 - User: nobody
 - Steps: 1. Open `/pricing`.
-- Expected: Heading "Plans and pricing". Three cards: Free (€0), Advanced (€2.99 / month), Premium (€7.99 / month).
-  Free has "Start free"; Advanced "Choose Advanced"; Premium "Try Premium free for 14 days" and "14-day free trial".
-  A "Compare plans" table follows, with the rows from the README's limits table.
+- Expected: Heading "Plans and pricing". Two cards: Free (€0), Premium (€7.99 / month).
+  Free has "Start free"; Premium "Try Premium free for 14 days" and "14-day free trial".
+  A "Compare plans" table follows, with the rows from the README's limits table, without webhooks.
 
 ### BIL-002 · Yearly prices
 - User: nobody
 - Steps: 1. `/pricing`. 2. Click **Yearly**.
-- Expected: "2 months free" appears. Advanced €29.99 / year, "That's €2.50 a month"; Premium €79.99 / year,
+- Expected: "2 months free" appears. Premium €79.99 / year,
   "That's €6.67 a month". Click **Monthly**: the monthly prices are back. The pressed button is highlighted.
 
 ### BIL-003 · Currency
 - User: nobody
 - Steps: 1. `/pricing`. 2. In **Currency** pick USD.
-- Expected: $2.99 and $7.99 a month (the same numbers). A browser set to English (United States) opens in USD by
+- Expected: $7.99 a month (the same number). A browser set to English (United States) opens in USD by
   default; any other language or region opens in EUR.
 
 ### BIL-004 · Prices in Spanish and Russian
 - User: nobody
 - Steps: 1. Switch the site to Español, open `/pricing`. 2. Repeat in Русский.
-- Expected: Everything translated; prices written the local way ("2,99 €"). No untranslated text or raw keys.
+- Expected: Everything translated; prices written the local way ("7,99 €"). No untranslated text or raw keys.
 
 ### BIL-005 · Landing page links to the plans page
 - User: nobody
@@ -78,19 +77,18 @@ Any future expiry date, any CVC, any name.
 
 ### BIL-006 · Choosing a plan while signed out
 - User: nobody
-- Steps: 1. `/pricing`. 2. Click **Choose Advanced**.
+- Steps: 1. `/pricing`. 2. Click **Try Premium free for 14 days**.
 - Expected: The log-in dialog opens. Nothing is charged; no Stripe page opens.
 
 ### BIL-007 · Plans page while signed in (Free)
 - User: a new account (Free)
 - Steps: 1. Log in, open `/pricing`.
-- Expected: The Free card says "Your plan" and is highlighted. Advanced and Premium have their Choose / Try buttons.
+- Expected: The Free card says "Your plan" and is highlighted. Premium has its Try button.
 
 ### BIL-008 · Plans page with a running subscription
-- User: an account with Advanced bought (BIL-020)
+- User: an account with Premium bought (BIL-020)
 - Steps: 1. Open `/pricing`.
-- Expected: Advanced is highlighted with **Manage billing**; Premium shows **Switch to Premium** (also opens Stripe's
-  billing page). There's no way to start a second checkout.
+- Expected: Premium is highlighted with **Manage billing**. There's no way to start a second checkout.
 
 ### BIL-009 · Paid plans not on sale
 - User: nobody
@@ -108,8 +106,8 @@ Any future expiry date, any CVC, any name.
 
 ### BIL-011 · Checkout dialog contents
 - User: a new account
-- Steps: 1. `/pricing`, Monthly, EUR. 2. **Choose Advanced**.
-- Expected: Dialog "Upgrade to Advanced": "€2.99 / month", "VAT included where it applies", a line saying payment
+- Steps: 1. `/pricing`, Monthly, EUR. 2. **Try Premium free for 14 days**.
+- Expected: Dialog "Upgrade to Premium": "€7.99 / month", "VAT included where it applies", a line saying payment
   details are entered on Stripe's secure page. An **unticked** box "Start my plan within the 14-day withdrawal period
   (optional)" with its explanation. A "Have a discount code?" link. Buttons Cancel and **Continue to payment**.
 
@@ -121,8 +119,8 @@ Any future expiry date, any CVC, any name.
 
 ### BIL-013 · Yearly and USD carry into the dialog
 - User: a new account
-- Steps: 1. Pick Yearly and USD. 2. **Choose Advanced**.
-- Expected: "$29.99 / year". Continue: Stripe's page shows $29.99 a year (Needs: Stripe).
+- Steps: 1. Pick Yearly and USD. 2. **Try Premium free for 14 days**.
+- Expected: "$79.99 / year". Continue: Stripe's page shows $79.99 a year (Needs: Stripe).
 
 ### BIL-014 · Closing the dialog
 - User: a new account
@@ -149,26 +147,26 @@ Any future expiry date, any CVC, any name.
 
 ### BIL-018 · Upgrade prompts open the checkout
 - User: a new account with 2 saved reports
-- Steps: 1. Report › the "Comparing reports is available on Advanced." prompt. 2. Click **Upgrade to Advanced**.
-- Expected: `/pricing?plan=advanced` opens with the Advanced checkout dialog already open. For an account with a
-  subscription, the dialog doesn't open.
+- Steps: 1. Report › the "Comparing reports is available on Premium." prompt. 2. Click **Upgrade to Premium**.
+- Expected: `/pricing?plan=premium` opens with the Premium checkout dialog already open. For an account with a
+  subscription, the dialog doesn't open. An old link `/pricing?plan=advanced` opens the Premium dialog too.
 
 ### BIL-019 · Profile menu plan line
-- Users: a new account (Free), an account with Advanced bought
+- Users: a new account (Free), an account with Premium bought
 - Steps: 1. Open the profile menu (top right).
-- Expected: Free: "Free plan" and **Upgrade plan**, which opens `/pricing`. Advanced: "Advanced plan" and **Manage
+- Expected: Free: "Free plan" and **Upgrade plan**, which opens `/pricing`. Premium: "Premium plan" and **Manage
   subscription**, which opens Settings › Subscription.
 
 ## C · Paying on Stripe
 
-### BIL-020 · Buy Advanced monthly
+### BIL-020 · Buy Premium monthly
 - User: a new account
 - Needs: Stripe
-- Steps: 1. **Choose Advanced** › Continue to payment. 2. On Stripe's page: card `4242 4242 4242 4242`, billing
+- Steps: 1. **Try Premium free for 14 days** › Continue to payment. 2. On Stripe's page: card `4242 4242 4242 4242`, billing
    country Spain, pay.
-- Expected: Stripe's page is in the account's language and shows €2.99 a month. After paying you land on
-  `/billing/success`: "Confirming your payment…", then within ~10 s "Welcome to Advanced!", "Your plan is active.
-  Everything it includes is ready to use." and **Go to CoreSync**. Advanced features (e.g. Compare reports) work
+- Expected: Stripe's page is in the account's language and shows €7.99 a month after the 14-day trial. After paying you land on
+  `/billing/success`: "Confirming your payment…", then within ~10 s "Welcome to Premium!", "Your plan is active.
+  Everything it includes is ready to use." and **Go to CoreSync**. Premium features (e.g. Compare reports) work
   without logging out.
 
 ### BIL-021 · Billing address is required
@@ -209,7 +207,7 @@ Any future expiry date, any CVC, any name.
 ### BIL-026 · Slow confirmation
 - User: a new account
 - Needs: Stripe
-- Steps: 1. Ask the developer to stop the `stripe-listen` service. 2. Buy Advanced. 3. After the slow message,
+- Steps: 1. Ask the developer to stop the `stripe-listen` service. 2. Buy Premium. 3. After the slow message,
    restart `stripe-listen` and open Settings › Subscription.
 - Expected: The slow message as in BIL-025; once the webhook arrives the plan is active (at the latest after the
   5-minute retry sweep). Nobody is charged twice.
@@ -223,14 +221,14 @@ Any future expiry date, any CVC, any name.
   (account 2).
 
 ### BIL-028 · No second checkout
-- User: an account with Advanced bought
+- User: an account with Premium bought
 - Steps: 1. In the browser console or the API docs, ask for a checkout session again (`POST /billing/checkout-session`).
 - Expected: Refused with 409 `ALREADY_SUBSCRIBED` ("You already have a subscription: change it from Manage billing.").
 
 ### BIL-029 · Two tabs, one purchase
 - User: a new account
 - Needs: Stripe
-- Steps: 1. Open the Advanced checkout in two tabs. 2. Pay in the first. 3. Try to pay in the second.
+- Steps: 1. Open the Premium checkout in two tabs. 2. Pay in the first. 3. Try to pay in the second.
 - Expected: The first works. In the second, either Stripe refuses or, if it's paid too, the developer sees two
   subscriptions in Stripe: file a bug either way if a second charge goes through.
 
@@ -239,13 +237,13 @@ Any future expiry date, any CVC, any name.
 ### BIL-030 · Free account
 - User: a new account
 - Steps: 1. Settings › Subscription.
-- Expected: "Free", "Advanced and Premium give you more values, report comparisons and AI help. Premium starts with a
+- Expected: "Free", "Premium gives you unlimited values, report comparisons and more AI help. It starts with a
   14-day free trial." and **Upgrade your plan** (opens `/pricing`). No "Manage billing".
 
 ### BIL-031 · Active subscription
-- User: an account with Advanced monthly
+- User: an account with Premium monthly
 - Steps: 1. Settings › Subscription.
-- Expected: "Advanced" with an **Active** badge, "€2.99 a month", "Renews on <date a month after buying>.",
+- Expected: "Premium" with an **Active** badge, "€7.99 a month", "Renews on <date a month after buying>.",
   **Manage billing** and **Compare plans**. The help line explains what Manage billing opens.
 
 ### BIL-032 · Trial
@@ -278,24 +276,24 @@ Any future expiry date, any CVC, any name.
 - Expected: "Your plan is being activated; this can take a minute."
 
 ### BIL-037 · Subscription page in Spanish
-- User: an account with Advanced, language Español
+- User: an account with Premium, language Español
 - Steps: 1. Settings › Suscripción.
-- Expected: All text translated, "2,99 €", dates in Spanish format.
+- Expected: All text translated, "7,99 €", dates in Spanish format.
 
 ## E · Manage billing (Stripe's billing page)
 
 ### BIL-040 · Opening Manage billing
-- User: an account with Advanced
+- User: an account with Premium
 - Needs: Stripe
 - Steps: 1. Settings › Subscription › **Manage billing**.
-- Expected: Stripe's billing page opens showing CoreSync Advanced, the card and invoices. Its "Return" link goes back
+- Expected: Stripe's billing page opens showing CoreSync Premium, the card and invoices. Its "Return" link goes back
   to Settings › Subscription.
 
 ### BIL-041 · Cancel at the end of the period
-- User: an account with Advanced
+- User: an account with Premium
 - Needs: Stripe
 - Steps: 1. Manage billing › Cancel subscription › confirm. 2. Return to the app.
-- Expected: Within a few seconds Settings › Subscription shows BIL-033. Nothing is refunded; Advanced features still
+- Expected: Within a few seconds Settings › Subscription shows BIL-033. Nothing is refunded; Premium features still
   work.
 
 ### BIL-042 · Plan ends after cancelling
@@ -319,27 +317,29 @@ Any future expiry date, any CVC, any name.
    Free now.
 - Expected: As BIL-041 / BIL-042.
 
-### BIL-045 · Upgrade Advanced → Premium
-- User: an account with Advanced monthly
+### BIL-045 · A subscription bought on Advanced (retired, I-07.15)
+- User: an account that bought Advanced before it was retired (developer: a subscription with the price
+  `coresync_advanced_month`)
 - Needs: Stripe
-- Steps: 1. Manage billing › Update plan › Premium monthly › confirm.
-- Expected: Stripe shows the prorated amount. Within seconds the app shows Premium (Settings and profile menu);
-  Premium features work (e.g. AI goal ideas); Advanced is no longer listed separately.
+- Steps: 1. Log in. 2. Settings › Subscription. 3. Manage billing.
+- Expected: The plan is Premium with all its features; the price is still the old one ("€2.99 a month") and renews at
+  that price. Stripe's page offers only Premium to switch to.
 
-### BIL-046 · Downgrade Premium → Advanced
-- User: an account with Premium (paid, not trial)
+### BIL-046 · Advanced can't be bought any more
+- User: developer
 - Needs: Stripe
-- Steps: 1. Manage billing › Update plan › Advanced.
-- Expected: The app shows Advanced; Premium-only features are locked with an upgrade prompt; no data is lost.
+- Steps: 1. `python -m scripts.stripe_sync`. 2. Look at Products in the sandbox dashboard. 3. Run it again.
+- Expected: "CoreSync Advanced" and its prices are archived; "CoreSync Premium" is active. The second run changes nothing.
+  Existing Advanced subscriptions stay active.
 
 ### BIL-047 · Switch monthly → yearly
-- User: an account with Advanced monthly
+- User: an account with Premium monthly
 - Needs: Stripe
-- Steps: 1. Manage billing › Update plan › Advanced yearly.
-- Expected: Settings › Subscription shows "€29.99 a year" and a renewal date a year ahead.
+- Steps: 1. Manage billing › Update plan › Premium yearly.
+- Expected: Settings › Subscription shows "€79.99 a year" and a renewal date a year ahead.
 
 ### BIL-048 · Change the card
-- User: an account with Advanced
+- User: an account with Premium
 - Needs: Stripe
 - Steps: 1. Manage billing › Add payment method › `4242 4242 4242 4242`, make it the default.
 - Expected: The new card is shown; nothing changes in the app.
@@ -393,18 +393,18 @@ The developer runs these on test clocks: `python -m scripts.stripe_lifecycle --e
 `failure`, `trial`, `tax`) and reports ✔/✘ per step. A tester can follow along in the app and in Mailpit.
 
 ### BIL-060 · Renewal
-- User: an account with Advanced monthly on a test clock
+- User: an account with Premium monthly on a test clock
 - Needs: Stripe with a test clock
 - Steps: 1. Move the clock past the period end.
-- Expected: The card is charged €2.99 again; receipt email; "Renews on" moves a month ahead; Advanced never switches
+- Expected: The card is charged €7.99 again; receipt email; "Renews on" moves a month ahead; Premium never switches
   off.
 
 ### BIL-061 · Failed renewal (dunning)
-- User: an account with Advanced paid by `4000 0000 0000 0341` on a test clock
+- User: an account with Premium paid by `4000 0000 0000 0341` on a test clock
 - Needs: Stripe with a test clock (`failure` scenario)
 - Steps: 1. Move the clock past the period end.
 - Expected: Email "Your CoreSync payment didn't go through" with the amount, the next retry date, the date the plan
-  stays on until, and **Update payment method**. Settings › Subscription as in BIL-034. Advanced still works.
+  stays on until, and **Update payment method**. Settings › Subscription as in BIL-034. Premium still works.
 
 ### BIL-062 · Fixing the card after a failure
 - User: the account from BIL-061
@@ -425,7 +425,7 @@ The developer runs these on test clocks: `python -m scripts.stripe_lifecycle --e
 - User: an account that just paid
 - Needs: Stripe
 - Steps: 1. Open Mailpit.
-- Expected: "Your CoreSync receipt": the amount paid (€2.99), the plan, "Your plan renews on <date>.", **View
+- Expected: "Your CoreSync receipt": the amount paid (€7.99), the plan, "Your plan renews on <date>.", **View
   invoice** (opens Stripe's invoice) and a "Manage subscription" link to Settings › Subscription. Arrives once, even
   if Stripe sends the event twice.
 
@@ -433,7 +433,7 @@ The developer runs these on test clocks: `python -m scripts.stripe_lifecycle --e
 - User: an account with language Español (and one with Русский)
 - Steps: 1. Trigger a receipt (BIL-070), a failed payment (BIL-061) and a trial reminder (BIL-051), or ask the
    developer for the previews `/dev/emails/billing_receipt`, `billing_payment_failed`, `billing_trial_ending`.
-- Expected: Translated subject and text; amounts written "2,99 €"; dates in the local format.
+- Expected: Translated subject and text; amounts written "7,99 €"; dates in the local format.
 
 ### BIL-072 · Billing emails ignore marketing opt-outs
 - User: an account with all email notifications turned off in Settings › Notifications
@@ -443,7 +443,7 @@ The developer runs these on test clocks: `python -m scripts.stripe_lifecycle --e
 ## I · Account, plans set by hand, safety
 
 ### BIL-080 · Deleting an account cancels the subscription
-- User: a new account with Advanced
+- User: a new account with Premium
 - Needs: Stripe
 - Steps: 1. Settings › Account › Delete account, confirm.
 - Expected: The account is deleted. In the sandbox dashboard the subscription is cancelled at once (no refund); the
@@ -459,9 +459,9 @@ The developer runs these on test clocks: `python -m scripts.stripe_lifecycle --e
 ### BIL-082 · A plan given by an admin isn't touched by billing
 - User: a new account; Admin
 - Needs: Stripe
-- Steps: 1. Admin gives the account Advanced by hand (ADM-010). 2. The account buys Advanced, then cancels it
+- Steps: 1. Admin gives the account Premium by hand (ADM-010). 2. The account buys Premium, then cancels it
    immediately (developer, dashboard).
-- Expected: The account keeps Advanced (the admin's grant) after the subscription ends.
+- Expected: The account keeps Premium (the admin's grant) after the subscription ends.
 
 ### BIL-083 · Payments unavailable
 - User: a new account
@@ -481,7 +481,7 @@ The developer runs these on test clocks: `python -m scripts.stripe_lifecycle --e
 - Expected: 400 "Invalid signature."; no plan changes.
 
 ### BIL-086 · Missed notification is fixed overnight
-- User: an account with Advanced
+- User: an account with Premium
 - Needs: Stripe; developer
 - Steps: 1. Developer stops `stripe-listen`, cancels the subscription immediately in the dashboard, starts
    `stripe-listen` again (the event is lost). 2. Developer runs the daily reconciliation job (`reconcile_billing`).
@@ -501,23 +501,23 @@ For the friends-and-family beta everyone is on Free. Plans and prices stay visib
 ### BIL-090 · Plans page during the beta
 - User: nobody, then a new account
 - Steps: 1. Open `/pricing`. 2. Switch to Yearly and to USD.
-- Expected: "Paid plans aren't on sale yet. Start free today." All three cards keep their prices (also yearly and in
-  USD). Advanced and Premium have a **dashed blue border** and a centred **"Coming soon!"** in the same blue instead of
-  a button; Free has neither (signed in it says "Your plan"). In "Compare plans" the Advanced and Premium columns are
-  framed with the same dashed border, with "Coming soon!" under their names. Dark theme: the blue stays readable.
+- Expected: "Paid plans aren't on sale yet. Start free today." Both cards keep their prices (also yearly and in
+  USD). Premium has a **dashed blue border** and a centred **"Coming soon!"** in the same blue instead of
+  a button; Free has neither (signed in it says "Your plan"). In "Compare plans" the Premium column is
+  framed with the same dashed border, with "Coming soon!" under its name. Dark theme: the blue stays readable.
 
 ### BIL-091 · Landing page pricing during the beta
 - User: nobody
 - Steps: 1. Landing page › Pricing.
-- Expected: The Advanced and Premium cards have the dashed blue border and "Coming soon!" at the bottom; Free doesn't.
+- Expected: The Premium card has the dashed blue border and "Coming soon!" at the bottom; Free doesn't.
 
 ### BIL-092 · No upgrade button anywhere
 - User: a new account with 2 saved reports, 10 values
 - Steps: 1. Profile menu. 2. Settings › Subscription. 3. Report (Compare reports prompt), Report › History, the
    import dialog over the values limit. 4. Open `/pricing?plan=advanced`.
-- Expected: 1. "Free plan", no "Upgrade plan". 2. "Advanced and Premium are coming soon: more values, an automatic
+- Expected: 1. "Free plan", no "Upgrade plan". 2. "Premium is coming soon: unlimited values, an automatic
   weekly report, report comparisons and more AI drafts." and **Compare plans** (to `/pricing`); no "Upgrade your plan",
-  no "Manage billing". 3. Each prompt keeps its sentence ("…: available on Advanced.") with a "See what each plan
+  no "Manage billing". 3. Each prompt keeps its sentence ("…: available on Premium.") with a "See what each plan
   includes" link instead of an "Upgrade to …" button. 4. No checkout dialog opens.
 
 ### BIL-093 · Beta in Spanish and Russian

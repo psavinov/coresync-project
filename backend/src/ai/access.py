@@ -17,7 +17,7 @@ Checks, in order:
    Setting `AI_DISABLED=1` does the same without a database write.
 2. **Opt-in** (I-16.05): consent kind `ai_suggestions` (`users.ai_opt_in`), off by default → 403
    `AI_OPT_IN_REQUIRED`. Background jobs check it too: nobody gets AI output without opting in.
-3. **Daily quota** `ai.requests_per_day` (RBAC, I-07.06): Premium 30, Advanced 10, Free 3. One unit is taken before
+3. **Daily quota** `ai.requests_per_day` (RBAC, I-07.06): Premium 30, Free 3. One unit is taken before
    the call and given back when the answer was a cache hit, a safety (resources) answer or no answer at all, so
    only fresh drafts count. Background jobs (the weekly summary) pass `quota=False`.
 """

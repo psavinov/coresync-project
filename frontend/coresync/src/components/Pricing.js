@@ -7,8 +7,8 @@ import styles from '../landing/landing.module.css';
 
 /** Monthly list prices (B-045), VAT included: the same numbers in EUR and USD (plan 10, billing/catalog.py). The
  * full comparison, yearly prices and checkout live on /pricing. */
-export const PLAN_PRICES = { free: 0, advanced: 2.99, premium: 7.99 };
-export const PLANS = ['free', 'advanced', 'premium'];
+export const PLAN_PRICES = { free: 0, premium: 7.99 };
+export const PLANS = ['free', 'premium'];
 
 export function formatPrice(amount, language, currency = preferredCurrency()) {
   return new Intl.NumberFormat(language || 'en', {

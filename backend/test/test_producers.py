@@ -27,9 +27,9 @@ def test_report_ready_from_a_weekly_snapshot_not_a_manual_one(app, db, user, bus
 
 def test_role_change_notice(app, db, bus):
     with app.app_context():
-        producers.role_changed("u1", "free", "advanced", db=db)
+        producers.role_changed("u1", "free", "premium", db=db)
     [n] = inbox(db)
-    assert n["type"] == "system.notice" and n["i18n"] == {"code": "ROLE_CHANGED", "params": {"old": "free", "new": "advanced"}}
+    assert n["type"] == "system.notice" and n["i18n"] == {"code": "ROLE_CHANGED", "params": {"old": "free", "new": "premium"}}
 
 
 def test_new_login_from_a_new_device(app, client, db, user, bus, outbox):

@@ -8,7 +8,7 @@ import Icon from './Icon';
 import styles from './UpgradePrompt.module.css';
 
 /**
- * "Comparing reports is available on Advanced. See what each plan includes" (I-07.13): shown instead of a dead
+ * "Comparing reports is available on Premium. See what each plan includes" (I-07.13): shown instead of a dead
  * button. The hint comes from `GET /me/entitlements` (`upgrades`), or from a 403 body passed as `error`.
  *
  *   <UpgradePrompt feature="reports.compare" />

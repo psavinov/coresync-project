@@ -1,4 +1,4 @@
-"""Snapshot retention by role (I-02.20): free keeps 4 / 30 days, advanced 52 / 365, premium unlimited; over-limit
+"""Snapshot retention by role (I-02.20): free keeps 4 / 30 days, premium unlimited; over-limit
 snapshots are hidden for 30 days before deletion, and an upgrade within that time brings them back."""
 import datetime as dt
 
@@ -40,7 +40,7 @@ def test_free_hides_snapshots_older_than_30_days(db, user):
     assert visible(db) == ["r0", "r1"]
 
 
-@pytest.mark.parametrize("role, kept", [("advanced", 52), ("premium", 60)])
+@pytest.mark.parametrize("role, kept", [("premium", 60)])
 def test_paid_tiers_keep_more(db, user, role, kept):
     snapshots(db, 60, every_days=1)
     grant(db, "u1", role, granted_by="t")
@@ -57,17 +57,17 @@ def test_premium_has_no_age_limit(db, user):
 
 def test_downgrade_never_deletes_immediately_and_reupgrade_restores(db, user):
     snapshots(db, 20, every_days=7)
-    grant(db, "u1", "advanced", granted_by="t", now=NOW - dt.timedelta(days=200))
+    grant(db, "u1", "premium", granted_by="t", now=NOW - dt.timedelta(days=200))
     retention.apply_user(db, "u1", NOW)
     assert len(visible(db)) == 20
 
-    revoke(db, "u1", "advanced", revoked_by="t", now=NOW)                         # downgrade to free
+    revoke(db, "u1", "premium", revoked_by="t", now=NOW)                         # downgrade to free
     assert retention.apply_user(db, "u1", NOW)["deleted"] == 0
     assert visible(db) == ["r0", "r1", "r2", "r3"]                                 # 0–21 days old
     later = NOW + dt.timedelta(days=29)
     assert retention.apply_user(db, "u1", later)["deleted"] == 0                  # still inside the grace period
 
-    grant(db, "u1", "advanced", granted_by="t", now=later)                        # re-upgrade within 30 days
+    grant(db, "u1", "premium", granted_by="t", now=later)                        # re-upgrade within 30 days
     counts = retention.apply_user(db, "u1", later)
     assert counts["restored"] == 19 and counts["deleted"] == 0                  # r1–r3 aged out on day 29 too
     assert len(visible(db)) == 20

@@ -46,7 +46,7 @@ async function sendInvite(page, viewer, other, { note } = {}) {
 }
 
 test('COM-001 · Not set up', async ({ page }) => {
-  const u = await persona({ plan: 'advanced', data: true });
+  const u = await persona({ plan: 'premium', data: true });
   py(`db.users.update_one({'_id': ${JSON.stringify(u.id)}}, {'$addToSet': {'cohorts': 'beta'}})`);
   await openApp(page, u);
   await page.goto('/app/community');
@@ -55,7 +55,7 @@ test('COM-001 · Not set up', async ({ page }) => {
 });
 
 test('COM-002/003 · Safety tips, People like you cards', async ({ page }) => {
-  const [a, p] = await group(0, ['advanced', 'premium']);
+  const [a, p] = await group(0, ['premium', 'premium']);
   await openApp(page, a);
   await page.goto('/app/community');
   const tips = main(page).getByRole('region', { name: 'Stay safe in the community' });
@@ -76,7 +76,7 @@ test('COM-002/003 · Safety tips, People like you cards', async ({ page }) => {
 });
 
 test('COM-004 · Daily page limit (Free: 3)', async () => {
-  const [f] = await group(1, ['free', 'advanced']);
+  const [f] = await group(1, ['free', 'premium']);
   const codes = [];
   for (let i = 0; i < 4; i++) {
     const r = await fetch(`http://localhost:18000/api/v1/social/matches`, { headers: { authorization: `Bearer ${f.token}` } });
@@ -87,7 +87,7 @@ test('COM-004 · Daily page limit (Free: 3)', async () => {
 });
 
 test('COM-005 · Not interested', async ({ page }) => {
-  const [a, p] = await group(2, ['advanced', 'premium']);
+  const [a, p] = await group(2, ['premium', 'premium']);
   await community(page, a);
   const { card, alias } = await cardFor(page, a, p);
   await card.getByRole('button', { name: `Not interested in ${alias}` }).click();
@@ -96,7 +96,7 @@ test('COM-005 · Not interested', async ({ page }) => {
 });
 
 test('COM-006..009/011/012/014/015 · Invite, limits, receive, accept; withdraw', async ({ page, browser }) => {
-  const [a, p, f] = await group(3, ['advanced', 'premium', 'free']);
+  const [a, p, f] = await group(3, ['premium', 'premium', 'free']);
   await community(page, a);
   const { card, alias } = await cardFor(page, a, p);
   await card.getByRole('button', { name: `Invite ${alias}` }).click();
@@ -141,7 +141,7 @@ test('COM-006..009/011/012/014/015 · Invite, limits, receive, accept; withdraw'
 });
 
 test('COM-010 · Free weekly invite limit', async ({ page }) => {
-  const [f, a, p] = await group(4, ['free', 'advanced', 'premium']);
+  const [f, a, p] = await group(4, ['free', 'premium', 'premium']);
   await community(page, f);
   await sendInvite(page, f, a);
   await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -154,7 +154,7 @@ test('COM-010 · Free weekly invite limit', async ({ page }) => {
 });
 
 test('COM-013/016 · Decline and block', async ({ page, browser }) => {
-  const [f, a, p] = await group(5, ['free', 'advanced', 'premium']);
+  const [f, a, p] = await group(5, ['free', 'premium', 'premium']);
   const pa = await (await browser.newContext({ baseURL: 'http://localhost:3100' })).newPage();
   await community(pa, a);
   const s1 = await sendInvite(pa, a, f);
@@ -174,7 +174,7 @@ test('COM-013/016 · Decline and block', async ({ page, browser }) => {
 });
 
 test('COM-017/018/020..023 · Contacts and chat', async ({ page, browser }) => {
-  const [a, p] = await group(6, ['advanced', 'premium']);
+  const [a, p] = await group(6, ['premium', 'premium']);
   await community(page, a);
   await sendInvite(page, a, p);
   const pp = await (await browser.newContext({ baseURL: 'http://localhost:3100' })).newPage();
@@ -213,7 +213,7 @@ test('COM-017/018/020..023 · Contacts and chat', async ({ page, browser }) => {
 });
 
 test('COM-025 · Chat on Free', async ({ page, browser }) => {
-  const [f, a] = await group(7, ['free', 'advanced']);
+  const [f, a] = await group(7, ['free', 'premium']);
   const pa = await (await browser.newContext({ baseURL: 'http://localhost:3100' })).newPage();
   await community(pa, a);
   await sendInvite(pa, a, f);
@@ -222,7 +222,7 @@ test('COM-025 · Chat on Free', async ({ page, browser }) => {
   await page.goto('/app/community/contacts');
   await main(page).getByRole('article').filter({ hasText: a.name }).first().getByRole('link').first().click();
   await expect(main(page).getByRole('region', { name: `Conversation with ${a.name}` })).toBeVisible();
-  await expect(main(page)).not.toContainText('Chat: available on Advanced.');
+  await expect(main(page)).not.toContainText('Chat: available on Premium.');
   const box = main(page).getByRole('textbox').first();
   await box.fill('Hi!');
   await box.press('Enter');
@@ -230,14 +230,14 @@ test('COM-025 · Chat on Free', async ({ page, browser }) => {
 });
 
 test('COM-026 · Report on a card', async ({ page }) => {
-  const [a, p] = await group(8, ['advanced', 'premium']);
+  const [a, p] = await group(8, ['premium', 'premium']);
   await community(page, a);
   const { card, alias } = await cardFor(page, a, p);
   expect(await card.getByRole('button', { name: /Report/ }).count(), 'Report on a card').toBeGreaterThan(0);
 });
 
 test('COM-026b · Report from a received invite', async ({ page, browser }) => {
-  const [a, p] = await group(10, ['advanced', 'premium']);
+  const [a, p] = await group(10, ['premium', 'premium']);
   await community(page, a);
   await sendInvite(page, a, p);
   const pp = await (await browser.newContext({ baseURL: 'http://localhost:3100' })).newPage();
@@ -257,7 +257,7 @@ test('COM-026b · Report from a received invite', async ({ page, browser }) => {
 });
 
 test('COM-026c · Report dialog', async ({ page, browser }) => {
-  const [a, p] = await group(11, ['advanced', 'premium']);
+  const [a, p] = await group(11, ['premium', 'premium']);
   await community(page, a);
   await sendInvite(page, a, p);
   const pp = await (await browser.newContext({ baseURL: 'http://localhost:3100' })).newPage();
@@ -276,7 +276,7 @@ test('COM-026c · Report dialog', async ({ page, browser }) => {
 });
 
 test('COM-028 · Opting out removes you', async ({ page }) => {
-  const [a, p] = await group(9, ['advanced', 'premium']);
+  const [a, p] = await group(9, ['premium', 'premium']);
   await api('PATCH', `/users/${p.id}/profile`, { token: p.token, body: { social: { discoverable: false } } });
   await community(page, a);
   await expect(main(page)).toContainText('No suggestions right now.');

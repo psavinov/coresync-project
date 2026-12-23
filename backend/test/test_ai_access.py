@@ -35,8 +35,8 @@ def kill(db, on=True):
 
 def test_role_matrix_quotas():
     limits = {role: ROLE_MATRIX[role]["features"]["ai.requests_per_day"]["limit"]
-              for role in ("free", "advanced", "premium")}
-    assert limits == {"free": 3, "advanced": 10, "premium": 30}
+              for role in ("free", "premium")}
+    assert limits == {"free": 3, "premium": 30}
 
 
 def test_migration_seeds_the_kill_switch_off(db):
@@ -53,15 +53,15 @@ def test_free_plan_gets_limit_reached_with_upgrade_hint(db, ctx):
     body, status = exc.value.response
     body = json.loads(body)
     assert status == 403 and body["code"] == "LIMIT_REACHED" and body["feature"] == "ai.requests_per_day"
-    assert body["limit"] == 0 and body["upgrade"]["plan"] == "advanced"
+    assert body["limit"] == 0 and body["upgrade"]["plan"] == "premium"
 
 
-def test_advanced_gets_ten_fresh_drafts_a_day(db, ctx):
-    default_role(db, "advanced")
-    for n in range(10):
+def test_premium_gets_thirty_fresh_drafts_a_day(db, ctx):
+    default_role(db, "premium")
+    for n in range(30):
         db.ai_cache.delete_many({})                                         # fresh draft each time
         assert explain(db, ctx)["cached"] is False
-    assert usage.usage(db, "u1", access.QUOTA) == 10
+    assert usage.usage(db, "u1", access.QUOTA) == 30
     db.ai_cache.delete_many({})
     with pytest.raises(access.Blocked) as exc:
         explain(db, ctx)
@@ -70,7 +70,7 @@ def test_advanced_gets_ten_fresh_drafts_a_day(db, ctx):
 
 
 def test_cache_hits_and_failures_are_refunded(db, ctx, monkeypatch):
-    default_role(db, "advanced")
+    default_role(db, "premium")
     assert explain(db, ctx)["cached"] is False
     assert explain(db, ctx)["cached"] is True and explain(db, ctx)["cached"] is True
     assert usage.usage(db, "u1", access.QUOTA) == 1                         # only the fresh draft counted
@@ -84,7 +84,7 @@ def test_cache_hits_and_failures_are_refunded(db, ctx, monkeypatch):
 
 
 def test_safety_answers_do_not_count(db, ctx):
-    default_role(db, "advanced")
+    default_role(db, "premium")
     result = access.run(db, ctx, "goal_sharpening", {"title": "I want to kill myself", "value_id": "val-health"},
                         today=TODAY)
     assert result["kind"] == "resources" and usage.usage(db, "u1", access.QUOTA) == 0

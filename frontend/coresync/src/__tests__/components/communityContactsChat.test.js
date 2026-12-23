@@ -246,9 +246,9 @@ describe('Community › Chat (I-06.22)', () => {
 
   test('[B-076] without chat on the plan the thread shows the upgrade note instead of the composer', async () => {
     useAuth.mockReturnValue({ profile: { _id: 'u1', token: 't' }, entitlements: { features: { 'social.chat': false },
-      upgrades: { 'social.chat': { plan: 'advanced', plan_name: 'Advanced' } } } });
+      upgrades: { 'social.chat': { plan: 'premium', plan_name: 'Premium' } } } });
     renderAt('/app/community/chat/conv1');
-    expect(await screen.findByRole('note')).toHaveTextContent('Chat: available on Advanced.');
+    expect(await screen.findByRole('note')).toHaveTextContent('Chat: available on Premium.');
     expect(screen.queryByLabelText('Message to Ana')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Send' })).toBeNull();
     expect(screen.getByTestId('chat-messages')).toBeInTheDocument();   // the history is still readable

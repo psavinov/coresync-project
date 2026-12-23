@@ -11,7 +11,7 @@ and/or writes up to 200 characters. Checks, in order (the quota is only spent on
    sender can't tell why;
 4. the message passes the content filter (`kind="invite"`: slurs, profanity, links, emails, phones, handles →
    422 CONTENT_BLOCKED with `findings`) and the spam check (same text to 5 people in 24 h → 422 CONTENT_BLOCKED SPAM);
-5. `social.invites_per_week` (free 1, advanced 10, premium 30) → 403 LIMIT_REACHED with `resets_at`.
+5. `social.invites_per_week` (free 1, premium 30) → 403 LIMIT_REACHED with `resets_at`.
 
 Then the invite is stored (the partial unique index keeps one pending invite per pair: a race → 409), the pair
 leaves both Discover lists, and the recipient gets an `invite.received` inbox notice that names nobody.

@@ -41,7 +41,7 @@ def test_paid_and_staff_roles(client, db, user):
 
 
 def test_reflects_a_revoke_on_the_next_request(client, db, user):
-    grant(db, user["_id"], "advanced", granted_by="t")
-    assert client.get("/me/entitlements", headers=auth(user["_id"])).get_json()["plan"] == "advanced"
-    revoke(db, user["_id"], "advanced", revoked_by="t")
+    grant(db, user["_id"], "premium", granted_by="t")
+    assert client.get("/me/entitlements", headers=auth(user["_id"])).get_json()["plan"] == "premium"
+    revoke(db, user["_id"], "premium", revoked_by="t")
     assert client.get("/me/entitlements", headers=auth(user["_id"])).get_json()["plan"] == "free"

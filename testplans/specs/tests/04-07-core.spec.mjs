@@ -417,15 +417,6 @@ test('VAL-020 · Free 10 values', async ({ page }) => {
   await expect(d).toBeVisible();
 });
 
-test('VAL-021 · Advanced 25', async ({ page }) => {
-  const u = await persona({ plan: 'advanced' });
-  expect(await addValuesApi(u, 26)).toBe(25);
-  await openApp(page, u);
-  await page.goto('/app/values');
-  const d = await ownValue(page, 'Twenty-sixth');
-  await expect(d.getByText('Values: up to 25 on your plan.').first()).toBeVisible();
-});
-
 test('VAL-022 · Premium unlimited', async () => {
   const u = await persona({ plan: 'premium' });
   expect(await addValuesApi(u, 30)).toBe(30);

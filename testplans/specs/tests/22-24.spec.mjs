@@ -63,7 +63,7 @@ test('TZ-003 · A reminder fires at the local time', async ({ browser }) => {
 });
 
 test('TZ-005 · Compare dates in the user\'s language order', async ({ page }) => {
-  const u = await persona({ data: true, plan: 'advanced' });
+  const u = await persona({ data: true, plan: 'premium' });
   for (let i = 0; i < 2; i++) await api('POST', `/users/${u.id}/reports`, { token: u.token, body: {} }).catch(() => {});
   await openApp(page, u);
   const [y, m, d] = localDay('Europe/Madrid').split('-');

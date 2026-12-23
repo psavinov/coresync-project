@@ -7,7 +7,7 @@ const main = (page) => page.getByRole('main');
 const coach = (page) => main(page).getByRole('region', { name: 'Coach' });
 const toast = (page) => page.getByRole('region', { name: 'Messages' });
 
-async function coached(page, plan = 'advanced', scenarios = []) {
+async function coached(page, plan = 'premium', scenarios = []) {
   const u = await persona({ plan });
   coachingDemo(u, scenarios);
   await logIn(page, u);
@@ -16,7 +16,7 @@ async function coached(page, plan = 'advanced', scenarios = []) {
 }
 
 test('TOD-019/020 · Coach suggests the time check-ins cluster around; Move applies it', async ({ page }) => {
-  const u = await coached(page, 'advanced', ['times']);
+  const u = await coached(page, 'premium', ['times']);
   const card = coach(page);
   await expect(card.getByText('AI suggestion')).toBeVisible();
   // the best-time text, or the same move under "At risk this week" when the walk also slips (each action once)
@@ -52,7 +52,7 @@ test('TOD-022 / PLN-019 · No Coach on Free (403) or without AI opt-in', async (
   expect((await res.json()).code).toBe('FEATURE_NOT_AVAILABLE');
 
   const other = await (await browser.newContext()).newPage();               // a second user: a fresh session
-  const a = await coached(other, 'advanced', ['times']);
+  const a = await coached(other, 'premium', ['times']);
   await api('POST', `/users/${a.id}/consents`, { token: a.token, body: { kind: 'ai_suggestions', granted: false, source: 'settings' } });
   await other.reload();
   await expect(main(other).getByRole('heading', { name: 'Due today' })).toBeVisible();
@@ -73,7 +73,7 @@ test('TOD-024/025 · At risk this week: the remedy opens the goal; nothing chang
 });
 
 test('TOD-031 · One question about a repeated reason; "Set a reminder" opens the goal', async ({ page }) => {
-  await coached(page, 'advanced', ['reasons']);
+  await coached(page, 'premium', ['reasons']);
   const card = coach(page);
   await expect(card.getByRole('heading', { name: 'One question' })).toBeVisible();
   await expect(card.getByText('“Coaching demo · Stretch” keeps slipping your mind. Would a reminder help?')).toBeVisible();

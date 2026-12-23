@@ -18,10 +18,12 @@ import styles from './Pricing.module.css';
 export const FEATURE_ROWS = [
   'values.max', 'reports.history.max_age_days', 'reports.history.max_snapshots', 'reports.compare',
   'reports.auto_weekly', 'suggestions.actions', 'suggestions.requests_per_day', 'social.chat', 'social.max_contacts',
-  'social.invites_per_week', 'ai.requests_per_day', 'suggestions.ai', 'integrations.webhooks',
+  'social.invites_per_week', 'ai.requests_per_day', 'suggestions.ai',
 ];
 const CURRENT_STATUSES = ['active', 'trialing', 'past_due'];
 const INTERVALS = ['month', 'year'];
+/** I-07.15: links to a plan we no longer sell open its successor. */
+const SUCCESSORS = { advanced: 'premium' };
 
 function Cell({ grant }) {
   const { t } = useTranslation('landing');
@@ -36,7 +38,7 @@ function Cell({ grant }) {
 }
 
 /**
- * /pricing (E-10.11): Free, Advanced and Premium side by side with a monthly / yearly switch, VAT-inclusive prices
+ * /pricing (E-10.11): Free and Premium side by side with a monthly / yearly switch, VAT-inclusive prices
  * from `GET /billing/plans`, and a comparison table built from each plan's features. `?plan=<id>&interval=year`
  * opens the checkout for that plan (upgrade prompts link here, E-10.12). While paid plans can't be bought
  * (BILLING_ENABLED off for the beta, or Stripe not set up) they keep their prices but get a dashed border and
@@ -76,7 +78,7 @@ export default function PricingPage() {
   }, [profile, navigate]);
 
   // An upgrade prompt's link preselects a plan: open its checkout once the plans and the session are known.
-  const wanted = query.get('plan');
+  const wanted = SUCCESSORS[query.get('plan')] || query.get('plan');
   useEffect(() => {
     if (!wanted || !data?.available || initializing || !profile || subscription === null || subscribed) return;
     const plan = data.plans.find((p) => p.id === wanted);
@@ -149,7 +151,7 @@ export default function PricingPage() {
           const amount = plan.free ? 0 : priceOf(plan, interval, currency);
           const monthly = !plan.free && interval === 'year' && amount !== null ? Math.round(amount / 12) : null;
           return (
-            <div key={plan.id} className="col-md-4">
+            <div key={plan.id} className="col-md-6">
               <section className={`${styles.card} ${currentPlan === plan.id ? styles.isCurrent : ''} ${isSoon(plan) && currentPlan !== plan.id ? styles.soon : ''}`}
                 aria-labelledby={`plan-card-${plan.id}`} data-testid={`pricing-${plan.id}`}>
                 <h2 id={`plan-card-${plan.id}`} className="h4">{planName(plan)}</h2>

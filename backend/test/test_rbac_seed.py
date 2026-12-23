@@ -37,17 +37,17 @@ def test_creates_every_built_in_role_and_settings(empty):
 
 
 def test_matrix_matches_the_plan(seeded):
-    free, advanced, premium = (features(seeded, r) for r in ("free", "advanced", "premium"))
-    assert free["values.max"] == {"limit": 10} and advanced["values.max"] == {"limit": 25}
+    free, premium = (features(seeded, r) for r in ("free", "premium"))
+    assert free["values.max"] == {"limit": 10}
     assert premium["values.max"] == {"limit": None}                  # unlimited
-    assert free["reports.compare"] == {"enabled": False} and advanced["reports.compare"] == {"enabled": True}
+    assert free["reports.compare"] == {"enabled": False} and premium["reports.compare"] == {"enabled": True}
     assert free["social.invites_per_week"] == {"limit": 1} and premium["social.invites_per_week"] == {"limit": 30}
     assert free["suggestions.ai"] == {"enabled": False} and premium["suggestions.ai"] == {"enabled": True}
-    assert set(free) == set(advanced) == set(premium) <= set(FEATURES)
+    assert set(free) == set(premium) <= set(FEATURES)
     assert features(seeded, "admin") == {"moderation.access": {"enabled": True}, "admin.access": {"enabled": True}}
     assert features(seeded, "moderator") == {"moderation.access": {"enabled": True}}
     billable = {d["_id"] for d in seeded.roles.find({"assignable_by_billing": True})}
-    assert billable == {"advanced", "premium"}
+    assert billable == {"premium"}
 
 
 def test_running_twice_is_a_no_op(seeded):
@@ -72,9 +72,9 @@ def test_admin_edits_survive_and_only_new_features_are_added(seeded):
 
 
 def test_seed_owned_roles_follow_matrix_changes(seeded, monkeypatch):
-    monkeypatch.setitem(ROLE_MATRIX["advanced"]["features"], "values.max", {"limit": 30})
-    assert seed(seeded)["updated"] == ["advanced"]
-    assert features(seeded, "advanced")["values.max"] == {"limit": 30}
+    monkeypatch.setitem(ROLE_MATRIX["premium"]["features"], "values.max", {"limit": 30})
+    assert seed(seeded)["updated"] == ["premium"]
+    assert features(seeded, "premium")["values.max"] == {"limit": 30}
 
 
 def test_custom_roles_and_settings_are_untouched(seeded):
@@ -94,7 +94,7 @@ def test_cli(empty):
     db = empty
     lines = []
     assert seed_roles.main([], db=db, out=lines.append) == 0
-    assert lines[0].startswith("created: free, advanced") and lines[-1] == "settings: created"
+    assert lines[0].startswith("created: free, premium") and lines[-1] == "settings: created"
     lines.clear()
     seed_roles.main([], db=db, out=lines.append)
     assert lines[0] == "created: -"
@@ -104,10 +104,9 @@ def test_plan_prices_migration_updates_seed_owned_descriptions_only(seeded):
     """B-045: paid tiers show the deck's prices; migration 0058 rewrites old descriptions but keeps admin edits."""
     import importlib
     db = seeded
-    assert ROLE_MATRIX["advanced"]["description"] == "Paid tier ($2.99 a month)."
     assert ROLE_MATRIX["premium"]["description"] == "Paid tier ($7.99 a month)."
-    db.roles.update_one({"_id": "advanced"}, {"$set": {"description": "Paid tier ($0.99)."}})
-    db.roles.update_one({"_id": "premium"}, {"$set": {"description": "Our own text", "updated_by": "admin-1"}})
+    db.roles.update_one({"_id": "premium"}, {"$set": {"description": "Paid tier ($0.99)."}})
+    db.roles.update_one({"_id": "free"}, {"$set": {"description": "Our own text", "updated_by": "admin-1"}})
     importlib.import_module("migrations.versions.0058_plan_prices").up(db)
-    assert db.roles.find_one({"_id": "advanced"})["description"] == "Paid tier ($2.99 a month)."
-    assert db.roles.find_one({"_id": "premium"})["description"] == "Our own text"
+    assert db.roles.find_one({"_id": "premium"})["description"] == "Paid tier ($7.99 a month)."
+    assert db.roles.find_one({"_id": "free"})["description"] == "Our own text"

@@ -120,7 +120,7 @@ def test_weekly_limit_by_role(client, app, people):
     assert res.status_code == 403
     body = res.get_json()
     assert body["code"] == "LIMIT_REACHED" and body["feature"] == "social.invites_per_week" and body["resets_at"]
-    default_role(people, "advanced")
+    default_role(people, "premium")
     assert send(client, app, "p1").status_code == 201
 
 

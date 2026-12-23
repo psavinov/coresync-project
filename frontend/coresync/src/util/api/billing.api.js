@@ -21,7 +21,7 @@ export function getPlansAPICall() {
 }
 
 /**
- * @param {{ plan: 'advanced' | 'premium', interval: 'month' | 'year', currency?: 'eur' | 'usd', coupon?: string,
+ * @param {{ plan: 'premium', interval: 'month' | 'year', currency?: 'eur' | 'usd', coupon?: string,
  *   immediate_start?: boolean }} body
  * @param {string} token
  * @returns {Promise<{ url: string, id: string }>}

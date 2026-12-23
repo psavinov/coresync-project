@@ -32,8 +32,8 @@ ENDPOINTS = [
     ("POST", f"{API}/roles", {"_id": "beta", "name": "Beta"}), ("PUT", f"{API}/roles/free", {"name": "Free"}),
     ("PATCH", f"{API}/roles/free/features", {}), ("DELETE", f"{API}/roles/nope", None),
     ("GET", f"{API}/users/t1/roles", None), ("GET", f"{API}/users/t1/entitlements", None),
-    ("POST", f"{API}/users/t1/roles", {"role": "advanced", "note": "comp"}),
-    ("DELETE", f"{API}/users/t1/roles/advanced", None), ("DELETE", f"{API}/users/t1/sessions", None),
+    ("POST", f"{API}/users/t1/roles", {"role": "premium", "note": "comp"}),
+    ("DELETE", f"{API}/users/t1/roles/premium", None), ("DELETE", f"{API}/users/t1/sessions", None),
     ("GET", f"{API}/accounts", None), ("POST", f"{API}/users/t1/verification-email", {}),   # BI-014
     ("DELETE", f"{API}/users/t1/mfa", None),
     ("GET", f"{API}/audit", None), ("GET", f"{API}/settings", None), ("PUT", f"{API}/settings", {"default_role": "free"}),
@@ -95,7 +95,7 @@ def test_all_admin_routes_are_in_the_matrix():
     routes = {(m, r.rule) for r in APP.url_map.iter_rules() if r.rule.startswith(API) for m in r.methods
               if m not in ("HEAD", "OPTIONS")}
     covered = {(m, u.replace("/suggestions/values/s0", "/suggestions/<kind>/<template_id>").replace("/suggestions/values", "/suggestions/<kind>").replace("/attachments/a0", "/attachments/<attachment_id>").replace("/tickets/k0", "/tickets/<ticket_id>").replace("/reports/r0", "/reports/<report_id>").replace("/failed/f0/", "/failed/<failed_id>/").replace("/flags/nope", "/flags/<key>").replace("/free", "/<role_id>").replace("/nope", "/<role_id>").replace("/t1/", "/<user_id>/")
-                .replace("/roles/advanced", "/roles/<role>")) for m, u, _ in ENDPOINTS + MODERATION_ENDPOINTS}
+                .replace("/roles/premium", "/roles/<role>")) for m, u, _ in ENDPOINTS + MODERATION_ENDPOINTS}
     assert {r for r in routes if "<fingerprint>" not in r[1]} <= covered
 
 
@@ -128,13 +128,13 @@ def test_plan_change_notifies_the_user_once_per_change(client, db, admin, target
     """B-078: grant and revoke of a tier each leave one "Your plan changed to <plan>"; no-ops and staff roles don't."""
     changes = lambda: [n["i18n"]["params"] for n in db.notifications.find(                    # noqa: E731
         {"user_id": "t1", "i18n.code": "ROLE_CHANGED"}).sort("created_at", 1)]
-    assert client.post(f"{API}/users/t1/roles", headers=admin, json={"role": "advanced", "note": "comp"}).status_code == 201
-    assert changes() == [{"old": "Free", "new": "Advanced"}]
-    assert client.post(f"{API}/users/t1/roles", headers=admin, json={"role": "advanced", "note": "again"}).status_code == 200
+    assert client.post(f"{API}/users/t1/roles", headers=admin, json={"role": "premium", "note": "comp"}).status_code == 201
+    assert changes() == [{"old": "Free", "new": "Premium"}]
+    assert client.post(f"{API}/users/t1/roles", headers=admin, json={"role": "premium", "note": "again"}).status_code == 200
     assert client.post(f"{API}/users/t1/roles", headers=admin, json={"role": "moderator", "note": "mod"}).status_code == 201
     assert len(changes()) == 1                                                  # same plan: nothing new
-    assert client.delete(f"{API}/users/t1/roles/advanced?note=ended", headers=admin).status_code == 204
-    assert changes() == [{"old": "Free", "new": "Advanced"}, {"old": "Advanced", "new": "Free"}]
+    assert client.delete(f"{API}/users/t1/roles/premium?note=ended", headers=admin).status_code == 204
+    assert changes() == [{"old": "Free", "new": "Premium"}, {"old": "Premium", "new": "Free"}]
     assert client.delete(f"{API}/users/t1/roles/moderator", headers=admin).status_code == 204
     assert len(changes()) == 2
 
@@ -149,7 +149,7 @@ def test_grant_validation(client, db, admin, target):
     assert post({"role": "premium", "note": "x"}, uid="nobody").status_code == 404
     insert_user(db, user_id="unverified", email="u@example.com")
     assert post({"role": "moderator", "note": "x"}, uid="unverified").get_json()["code"] == "EMAIL_NOT_VERIFIED"
-    assert post({"role": "advanced", "note": "x"}, uid="unverified").status_code == 201    # tiers are fine
+    assert post({"role": "premium", "note": "x"}, uid="unverified").status_code == 201    # tiers are fine
 
 
 def test_an_admin_cant_remove_their_own_admin_role(client, db, admin, target):
@@ -173,7 +173,7 @@ def test_last_admin_rule_is_409(client, db, admin, target, monkeypatch):
 # --- audit -------------------------------------------------------------------------------------------------------------
 
 def test_audit_search(client, db, admin, target):
-    client.post(f"{API}/users/t1/roles", headers=admin, json={"role": "advanced", "note": "comp"})
+    client.post(f"{API}/users/t1/roles", headers=admin, json={"role": "premium", "note": "comp"})
     client.get(f"{API}/roles", headers=admin)
     data = body(client.get(f"{API}/audit?target=t1", headers=admin))
     assert [e["action"] for e in data["items"]] == ["role.grant"]
@@ -196,11 +196,11 @@ def test_settings(client, db, admin, target):
     assert client.put(f"{API}/settings", headers=admin, json={"default_role": "sneaky"}).status_code == 409
     assert client.put(f"{API}/settings", headers=admin, json={"default_role": "ghost"}).status_code == 400
     version = settings(db)["version"]
-    res = client.put(f"{API}/settings", headers=admin, json={"default_role": "advanced"})
-    assert res.status_code == 200 and body(res)["default_role"] == "advanced" and settings(db)["version"] == version + 1
+    res = client.put(f"{API}/settings", headers=admin, json={"default_role": "premium"})
+    assert res.status_code == 200 and body(res)["default_role"] == "premium" and settings(db)["version"] == version + 1
     assert entitlements("t1", db=db).enabled("reports.compare") is True
     entry = db.audit_log.find_one({"action": "settings.update"})
-    assert entry["before"] == {"default_role": "free"} and entry["after"] == {"default_role": "advanced"}
+    assert entry["before"] == {"default_role": "free"} and entry["after"] == {"default_role": "premium"}
 
 
 # --- SF-005: staff end a user's sessions -----------------------------------------------------------------------------

@@ -7,7 +7,7 @@ Guías breves sobre las ideas de CoreSync.
 - [Objetivos](/help/targets): el mínimo, lo esperado y el máximo de una meta.
 - [Acciones y registros](/help/actions): los pequeños pasos que planificas y marcas.
 - [Puntuación de alineación y cumplimiento](/help/report-score): cómo se calcula tu informe.
-- [Planes](/help/plans): qué incluyen Gratis, Avanzado y Premium.
+- [Planes](/help/plans): qué incluyen Gratis y Premium.
 - [Seguridad en la comunidad](/help/community-safety): buenos hábitos para conocer gente en CoreSync.
 - [Preguntas frecuentes](/help/faq).
 

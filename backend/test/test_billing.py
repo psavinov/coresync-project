@@ -76,7 +76,7 @@ def stripe(monkeypatch, db):
     return fake
 
 
-def subscription(status="active", plan="advanced", interval="month", sub_id="sub_1", customer="cus_1", **extra):
+def subscription(status="active", plan="premium", interval="month", sub_id="sub_1", customer="cus_1", **extra):
     price = {"id": PRICES[(plan, interval)], "lookup_key": catalog.lookup_key(plan, interval), "currency": "eur",
              "unit_amount": catalog.PLANS[plan]["prices"][interval]["eur"], "recurring": {"interval": interval}}
     return {"id": sub_id, "object": "subscription", "customer": customer, "status": status, "currency": "eur",
@@ -103,7 +103,7 @@ def text_of(mail):
     return mail.get_body(("plain",)).get_content()
 
 
-def role_of(db, user_id="u1", role="advanced"):
+def role_of(db, user_id="u1", role="premium"):
     return assignments.live(db, user_id, role)
 
 
@@ -128,6 +128,7 @@ def test_signature_verification():
 def test_lookup_keys_round_trip():
     assert catalog.plan_for_lookup_key("coresync_premium_year") == ("premium", "year")
     assert catalog.plan_for_lookup_key("other") == (None, None)
+    assert catalog.plan_for_lookup_key("coresync_advanced_month") == ("premium", "month")          # retired (I-07.15)
 
 
 # ---------------------------------------------------------------- plans
@@ -136,8 +137,8 @@ def test_lookup_keys_round_trip():
 def test_plans_list_prices_features_and_free(client, stripe):
     body = client.get("/billing/plans").get_json()
     assert body["enabled"] is True and body["available"] is True and body["primary_currency"] == "eur" and body["vat_included"] is True
-    assert [p["id"] for p in body["plans"]] == ["advanced", "premium"]
-    premium = body["plans"][1]
+    assert [p["id"] for p in body["plans"]] == ["premium"]
+    premium = body["plans"][0]
     assert premium["prices"]["year"]["amounts"] == {"eur": 7999, "usd": 7999}
     assert premium["trial_days"] == 14 and premium["features"]["suggestions.ai"] == {"enabled": True}
     assert "price_id" not in json.dumps(body)
@@ -154,8 +155,8 @@ def test_plans_listed_before_the_stripe_sync(client, db, monkeypatch):
     monkeypatch.setitem(APP.config, "stripe_secret_key", "sk_test_fake")
     body = client.get("/billing/plans").get_json()
     assert body["available"] is False
-    assert [(p["id"], p["prices"]["month"]["amounts"]["eur"]) for p in body["plans"]] == [("advanced", 299), ("premium", 799)]
-    assert body["plans"][1]["trial_days"] == 14 and body["plans"][0]["features"]["reports.compare"] == {"enabled": True}
+    assert [(p["id"], p["prices"]["month"]["amounts"]["eur"]) for p in body["plans"]] == [("premium", 799)]
+    assert body["plans"][0]["trial_days"] == 14 and body["plans"][0]["features"]["reports.compare"] == {"enabled": True}
 
 
 # ---------------------------------------------------------------- checkout and portal
@@ -216,7 +217,7 @@ def test_billing_disabled_lists_prices_but_sells_nothing(client, stripe, headers
     subscriptions and webhooks keep working so an existing subscription still ends correctly."""
     monkeypatch.setitem(APP.config, "billing_enabled", False)
     body = client.get("/billing/plans").get_json()
-    assert body["enabled"] is False and body["available"] is False and len(body["plans"]) == 2
+    assert body["enabled"] is False and body["available"] is False and len(body["plans"]) == 1
     customer(db)
     for response in (checkout(client, headers), client.post("/billing/portal-session", headers=headers)):
         assert response.status_code == 503 and response.get_json()["code"] == "BILLING_DISABLED"
@@ -343,17 +344,46 @@ def test_unpaid_ends_and_renewal_extends(stripe, db, user):
     assert role_of(db) is None
 
 
-def test_plan_change_moves_the_role(stripe, db, user):
+def test_a_change_of_interval_keeps_the_role(stripe, db, user):
     customer(db)
     service.sync_subscription(db, subscription(), now=NOW)
     service.sync_subscription(db, subscription(plan="premium", interval="year"), now=NOW)
-    assert role_of(db, role="premium") and role_of(db, role="advanced") is None
+    assert role_of(db, role="premium")
     assert db[service.SUBSCRIPTIONS].find_one({"_id": "sub_1"})["interval"] == "year"
+
+
+def test_a_subscription_on_the_retired_plan_keeps_its_price_and_gives_premium(client, stripe, headers, db, user):
+    """I-07.15: found by its lookup key, by the catalogue's old price id, or by the checkout's metadata."""
+    customer(db)
+    db[service.CATALOG].insert_one({"_id": "advanced", "active": False, "prices": {"month": {"price_id": "price_adv"}}})
+    old = subscription()
+    price = old["items"]["data"][0]["price"]
+    price.update(id="price_adv", lookup_key="coresync_advanced_month", unit_amount=299)
+    for change in ({}, {"lookup_key": None}, {"id": "price_unknown"}):
+        price.update(change)
+        old["metadata"]["plan"] = "advanced"
+        stored = service.sync_subscription(db, old, now=NOW)
+        assert stored["plan"] == "premium" and stored["amount"] == 299 and role_of(db)
+    assert client.get("/billing/plans").get_json()["available"] is True                            # the retired one doesn't count
+    assert checkout(client, headers, plan="advanced").status_code == 400
+
+
+def test_the_sync_takes_the_retired_plan_off_sale(stripe, db):
+    from scripts.stripe_sync import Sync
+    stripe.objects["/v1/products/coresync_advanced"] = {"id": "coresync_advanced", "active": True}
+    stripe.objects["/v1/prices"] = {"data": [{"id": "price_a", "lookup_key": "coresync_advanced_month"}], "has_more": False}
+    stripe.objects["/v1/prices/price_a"] = {"id": "price_a"}
+    lines = []
+    Sync(APP.config, db, out=lines.append).retire("advanced")
+    assert stripe.posted("/v1/prices/price_a") == stripe.posted("/v1/products/coresync_advanced") == [{"active": False}]
+    del stripe.objects["/v1/products/coresync_advanced"]
+    Sync(APP.config, db, out=lines.append).retire("advanced")                                      # never synced: nothing to do
+    assert len(lines) == 2
 
 
 def test_manual_grant_is_never_touched(stripe, db, user):
     customer(db)
-    assignments.grant(db, "u1", "advanced", granted_by="admin", source="manual")
+    assignments.grant(db, "u1", "premium", granted_by="admin", source="manual")
     service.sync_subscription(db, subscription(), now=NOW)
     service.sync_subscription(db, subscription(status="canceled"), now=NOW)
     grant = role_of(db)
@@ -383,8 +413,8 @@ def test_subscription_view(client, stripe, db, headers):
         service.sync_subscription(db, subscription(status="trialing", trial_end=PERIOD_END, cancel_at_period_end=True),
                                   now=NOW)
     body = client.get("/users/u1/subscription", headers=headers).get_json()
-    assert body["status"] == "trialing" and body["plan"] == "advanced" and body["plan_name"] == "Advanced"
-    assert body["cancel_at_period_end"] is True and body["role_active"] is True and body["amount"] == 299
+    assert body["status"] == "trialing" and body["plan"] == "premium" and body["plan_name"] == "Premium"
+    assert body["cancel_at_period_end"] is True and body["role_active"] is True and body["amount"] == 799
     assert body["current_period_end"].startswith("2027-01-14")
     assert client.get("/users/u2/subscription", headers=headers).status_code == 403
 
@@ -413,22 +443,22 @@ def test_failed_payment_sends_dunning_email(client, stripe, db, user, outbox):
     customer(db)
     db.users.update_one({"_id": "u1"}, {"$set": {"language": "es"}})
     stripe.objects["/v1/subscriptions/sub_1"] = subscription(status="past_due")
-    stripe.objects["/v1/invoices/in_1"] = {"id": "in_1", "amount_due": 299, "currency": "eur",
+    stripe.objects["/v1/invoices/in_1"] = {"id": "in_1", "amount_due": 799, "currency": "eur",
                                            "next_payment_attempt": PERIOD_END,
                                            "parent": {"subscription_details": {"subscription": "sub_1"}}}
     send(client, event("invoice.payment_failed", "in_1"))
     mail = outbox[-1]
-    assert mail["To"] == "user@example.com" and "2,99\u00a0€" in text_of(mail) and "Advanced" in text_of(mail)
+    assert mail["To"] == "user@example.com" and "7,99\u00a0€" in text_of(mail) and "Premium" in text_of(mail)
 
 
 def test_receipt_and_trial_emails(client, stripe, db, user, outbox):
     customer(db)
     stripe.objects["/v1/subscriptions/sub_1"] = subscription(status="trialing", trial_end=PERIOD_END)
-    stripe.objects["/v1/invoices/in_1"] = {"id": "in_1", "amount_paid": 299, "currency": "eur",
+    stripe.objects["/v1/invoices/in_1"] = {"id": "in_1", "amount_paid": 799, "currency": "eur",
                                            "hosted_invoice_url": "https://invoice.stripe.com/i/1",
                                            "parent": {"subscription_details": {"subscription": "sub_1"}}}
     send(client, event("invoice.paid", "in_1"))
-    assert "€2.99" in text_of(outbox[-1]) and "https://invoice.stripe.com/i/1" in text_of(outbox[-1])
+    assert "€7.99" in text_of(outbox[-1]) and "https://invoice.stripe.com/i/1" in text_of(outbox[-1])
     send(client, event("customer.subscription.trial_will_end", "sub_1", event_id="evt_2"))
     assert "14 Jan 2027" in text_of(outbox[-1])
 
@@ -493,7 +523,7 @@ def test_renewal_extends_the_role_only_once_the_invoice_is_paid(stripe, db, user
     next_end = int(dt.datetime(2027, 2, 14, 12, 0, tzinfo=dt.timezone.utc).timestamp())
     service.sync_subscription(db, subscription(), now=NOW)
     paid_until = role_of(db)["expires_at"]
-    renewal = {"status": "open", "amount_due": 299, "billing_reason": "subscription_cycle"}
+    renewal = {"status": "open", "amount_due": 799, "billing_reason": "subscription_cycle"}
     rolled = subscription(latest_invoice=renewal)
     rolled["items"]["data"][0].update(current_period_start=PERIOD_END, current_period_end=next_end)
     service.sync_subscription(db, rolled, now=NOW)
@@ -537,7 +567,7 @@ def test_checkout_replaces_a_customer_deleted_in_stripe(client, stripe, headers,
 
 
 def test_billing_plan_changes_notify_the_user_but_renewals_dont(app, stripe, db, user, bus):
-    """B-101: start, plan change and end each say "Your plan changed"; a renewal (same plan) says nothing."""
+    """B-101: start and end each say "Your plan changed"; a renewal or another interval (same plan) says nothing."""
     def notices():
         return [n["i18n"]["params"] for n in db.notifications.find({"user_id": "u1"}).sort("_id", 1)
                 if n["i18n"]["code"] == "ROLE_CHANGED"]
@@ -547,10 +577,9 @@ def test_billing_plan_changes_notify_the_user_but_renewals_dont(app, stripe, db,
         renewed = subscription()
         renewed["items"]["data"][0]["current_period_end"] = PERIOD_END + 31 * 86400
         service.sync_subscription(db, renewed, now=NOW)
-        service.sync_subscription(db, subscription(plan="premium"), now=NOW)
+        service.sync_subscription(db, subscription(interval="year"), now=NOW)
         service.sync_subscription(db, subscription(plan="premium", status="canceled"), now=NOW)
-    assert notices() == [{"old": "Free", "new": "Advanced"}, {"old": "Advanced", "new": "Premium"},
-                         {"old": "Premium", "new": "Free"}]
+    assert notices() == [{"old": "Free", "new": "Premium"}, {"old": "Premium", "new": "Free"}]
 
 
 def test_unpaid_renewal_past_the_grace_lapses_without_error(stripe, db, user):
@@ -558,7 +587,7 @@ def test_unpaid_renewal_past_the_grace_lapses_without_error(stripe, db, user):
     customer(db)
     service.sync_subscription(db, subscription(), now=NOW)
     started = int((NOW - dt.timedelta(days=5)).replace(tzinfo=dt.timezone.utc).timestamp())
-    rolled = subscription(latest_invoice={"status": "open", "amount_due": 299, "billing_reason": "subscription_cycle"})
+    rolled = subscription(latest_invoice={"status": "open", "amount_due": 799, "billing_reason": "subscription_cycle"})
     rolled["items"]["data"][0].update(current_period_start=started, current_period_end=PERIOD_END)
     assert service.sync_subscription(db, rolled, now=NOW)["status"] == "active"
     assert role_of(db) is None

@@ -73,7 +73,7 @@ def walker(db):
     db.actions.insert_one({"_id": "walk", "user_id": "u1", "goal_id": "goal", "value_id": "val", "type": "min",
                            "summary": "Evening walk", "repeat": True, "repeat_rule": "daily", "version": 1,
                            "start_date": dt.datetime.combine(today - dt.timedelta(days=35), dt.time(0, 0))})
-    default_role(db, "advanced")
+    default_role(db, "premium")
     return user
 
 

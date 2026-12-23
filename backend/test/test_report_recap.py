@@ -76,7 +76,7 @@ def test_steady_week_and_no_focus(db, user):
 
 def test_personal_best_needs_four_earlier_snapshots_of_the_same_algorithm(db, user):
     from rbac.assignments import grant
-    grant(db, "u1", "advanced", granted_by="t")                     # free keeps only 4 visible
+    grant(db, "u1", "premium", granted_by="t")                     # free keeps only 4 visible
     seed(db)
     docs = [snap(db, f"2026-06-0{d}") for d in range(1, 5)]
     for d in range(5, 10):

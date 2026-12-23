@@ -91,11 +91,11 @@ def walker(db):
                            "start_date": dt.datetime(2026, 10, 1, 7, 0), "end_date": dt.datetime(2027, 6, 1, 7, 30),
                            "version": 3})
     db.action_logs.insert_many([_log("walk", today - dt.timedelta(days=i), (19, 25 + i % 3 * 5)) for i in range(1, 9)])
-    default_role(db, "advanced")
+    default_role(db, "premium")
     return user
 
 
-def test_advanced_gets_a_time_draft_with_what_it_needs_to_apply_it(client, db, walker):
+def test_premium_gets_a_time_draft_with_what_it_needs_to_apply_it(client, db, walker):
     before = db.usage_counters.count_documents({}) if "usage_counters" in db.list_collection_names() else 0
     resp = client.get(URL, headers=auth("u1"))
     assert resp.status_code == 200, resp.get_json()
@@ -166,17 +166,17 @@ def test_weekly_summary_names_the_better_time(client, db, walker):
 
 def test_demo_seed_script_makes_a_time_draft_and_refuses_outside_dev(client, db):
     from scripts import seed_coaching_demo as demo
-    insert_user(db, email="advanced@coresync.me", timezone="Europe/Madrid")
-    default_role(db, "advanced")
+    insert_user(db, email="coach@coresync.me", timezone="Europe/Madrid")
+    default_role(db, "premium")
     lines = []
-    assert demo.main(["--email", "advanced@coresync.me"], db=db, out=lines.append, err=lines.append,
+    assert demo.main(["--email", "coach@coresync.me"], db=db, out=lines.append, err=lines.append,
                      config={"dev_mode": False}) == 2
     assert db.values.count_documents({}) == 0
-    assert demo.main(["--email", "advanced@coresync.me"], db=db, out=lines.append, config={"dev_mode": True}) == 0
-    assert demo.main(["--email", "advanced@coresync.me"], db=db, out=lines.append, config={"dev_mode": True}) == 0
+    assert demo.main(["--email", "coach@coresync.me"], db=db, out=lines.append, config={"dev_mode": True}) == 0
+    assert demo.main(["--email", "coach@coresync.me"], db=db, out=lines.append, config={"dev_mode": True}) == 0
     assert db.values.count_documents({"title": "Coaching demo"}) == 1                  # a rerun replaces, not adds
     [item] = client.get(URL, headers=auth("u1")).get_json()["output"]["items"]
     assert item["kind"] == "time" and item["to_time"] == "19:30"
-    assert demo.main(["--email", "advanced@coresync.me", "--clear"], db=db, out=lines.append,
+    assert demo.main(["--email", "coach@coresync.me", "--clear"], db=db, out=lines.append,
                      config={"dev_mode": True}) == 0
     assert db.actions.count_documents({}) == 0 and db.action_logs.count_documents({}) == 0

@@ -176,7 +176,7 @@ test('PWA-001 · Manifest and service worker are present', async ({ page }) => {
 // ---------------- 21 ----------------
 test('SEC-001 · Users can not see each other\'s data', async ({ page }) => {
   const f = await persona({ data: true });
-  const a = await persona({ plan: 'advanced' });
+  const a = await persona({ plan: 'premium' });
   const r = await fetch(`http://localhost:18000/api/v1/users/${f.id}/goals`, { headers: { authorization: `Bearer ${a.token}` } });
   expect(r.status).toBeGreaterThanOrEqual(400);
   await openApp(page, a);
@@ -217,7 +217,7 @@ test('SEC-007 · No identity before accept (cards, invites, sent)', async ({ pag
   {   // the social flag is turned on by global-setup
     const values = ['faith', 'fulfillment', 'gratitude', 'inspiration', 'meaning'];
     py(`db.profiles.update_many({'derived.top_values': {'$in': ${JSON.stringify(values)}}}, {'$set': {'social.discoverable': False}})`);
-    const a = await member('advanced', { values });
+    const a = await member('premium', { values });
     const p = await member('premium', { values });
     rematch([a, p]);
     await openApp(page, a);

@@ -156,6 +156,6 @@ account** for anything that changes the password or deletes the account.
   sign-up.
 
 ### ACC-072 · Deleted account disappears from community
-- User: a new account that was in the community and a contact of Advanced
-- Steps: 1. Delete the account. 2. Log in as Advanced › Contacts.
+- User: a new account that was in the community and a contact of Premium
+- Steps: 1. Delete the account. 2. Log in as Premium › Contacts.
 - Expected: The contact and chat are gone or shown as no longer available.

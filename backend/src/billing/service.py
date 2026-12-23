@@ -100,7 +100,7 @@ def catalog_plans(db):
 
 def catalog_synced(db):
     """The catalogue is in Stripe (`scripts.stripe_sync` ran): every plan has its prices there."""
-    return db[CATALOG].count_documents({"active": True}) >= len(catalog.PLANS)
+    return db[CATALOG].count_documents({"_id": {"$in": list(catalog.PLANS)}, "active": True}) == len(catalog.PLANS)
 
 
 def _price(db, plan, interval):
@@ -314,10 +314,9 @@ def _plan_of(db, sub):
         for doc in db[CATALOG].find({}):
             for name, entry in (doc.get("prices") or {}).items():
                 if price["id"] in ([entry.get("price_id")] + list(entry.get("previous_price_ids") or [])):
-                    plan, interval = doc["_id"], name
+                    plan, interval = catalog.current_plan(doc["_id"]), name
     if plan is None:
-        plan = (sub.get("metadata") or {}).get("plan") if (sub.get("metadata") or {}).get("plan") in catalog.PLANS \
-            else None
+        plan = catalog.current_plan((sub.get("metadata") or {}).get("plan"))
         interval = (price.get("recurring") or {}).get("interval")
     return plan, interval, price
 

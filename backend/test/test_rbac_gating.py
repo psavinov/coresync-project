@@ -61,7 +61,7 @@ def test_restore_counts_against_the_limit(client, db, headers):
 
 def test_paid_tier_has_a_higher_limit(client, db, user, headers):
     _fill(db, 10)
-    grant(db, user["_id"], "advanced", granted_by="t")
+    grant(db, user["_id"], "premium", granted_by="t")
     assert client.post("/users/u1/values", headers=headers, json=_value("Eleventh")).status_code == 200
 
 

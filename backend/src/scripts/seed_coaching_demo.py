@@ -136,7 +136,7 @@ def main(argv=None, db=None, out=print, err=None, config=None):
     for name in args.scenario or SCENARIOS:
         made[name] = globals()[name](db, user, value_id, goal_id, today, tz, now)
     out(f"Coaching demo for {args.email} ({tz.key}): " + ", ".join(f"{k} → action {v}" for k, v in made.items()))
-    out("Opted in to AI suggestions. Open Today (plan Advanced or Premium) to see the Coach card.")
+    out("Opted in to AI suggestions. Open Today (plan Premium) to see the Coach card.")
     return 0
 
 

@@ -72,7 +72,7 @@ def test_only_active_opted_in_users_on_a_plan_with_ai(db, ctx, queued):
     default_role(db, "free")
     set_limit(db, "free", "ai.requests_per_day", 0)
     assert ai_weekly.create_summary(db, "u1", doc["_id"]) == "not_in_plan"
-    default_role(db, "advanced")                                                # 10 drafts a day: included
+    default_role(db, "premium")                                                # 10 drafts a day: included
 
     db.sessions.update_one({"_id": "s1"}, {"$set": {"last_used_at": dt.datetime(2026, 10, 1)}})
     assert ai_weekly.create_summary(db, "u1", doc["_id"]) == "inactive"
@@ -89,7 +89,7 @@ def test_only_active_opted_in_users_on_a_plan_with_ai(db, ctx, queued):
 @freeze_time("2026-12-06 18:05:00")
 def test_job_does_not_use_the_daily_quota(db, ctx, queued):
     from rbac import usage
-    default_role(db, "advanced")
+    default_role(db, "premium")
     doc = snapshot(db)
     assert isinstance(ai_weekly.create_summary(db, "u1", doc["_id"]), dict)
     assert usage.usage(db, "u1", access.QUOTA) == 0

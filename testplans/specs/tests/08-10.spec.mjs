@@ -136,8 +136,8 @@ test('ACT-012/013 · Reminder email, skip today', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Pause', exact: true })).toHaveCount(0);   // a one-off: nothing to pause
 });
 
-test('ACT-017..019 · Suggested actions (Advanced)', async ({ page }) => {
-  const u = await persona({ data: false, plan: 'advanced' });
+test('ACT-017..019 · Suggested actions (Premium)', async ({ page }) => {
+  const u = await persona({ data: false, plan: 'premium' });
   const v = await api('POST', `/users/${u.id}/values`, { token: u.token, body: { title: 'Health', weight: 4, color: '#2e7d32', custom: false, template_key: 'health' } });
   const g = await api('POST', `/users/${u.id}/goals`, { token: u.token, body: { title: 'Exercise regularly', weight: 4, value_id: v._id, min: 'Twice a week' } });
   await openApp(page, u);
@@ -167,7 +167,7 @@ test('ACT-020 · Free gets suggested actions too', async ({ page }) => {
   await openApp(page, u);
   await page.goto(`/app/goals/${g._id}`);
   await expect(main(page).getByRole('button', { name: /^Suggested actions \(\d+\)/ }).first()).toBeVisible();
-  await expect(main(page).getByText('Action ideas: available on Advanced.')).toHaveCount(0);
+  await expect(main(page).getByText('Action ideas: available on Premium.')).toHaveCount(0);
 });
 
 // ---------------- 09 map ----------------
@@ -276,7 +276,7 @@ test('REP-014/034 · Free: no Explain, compare locked', async ({ page }) => {
   await page.goto('/app/report');
   await openDetails(page);
   await expect(main(page).getByRole('button', { name: /^Explain/ })).toHaveCount(0);
-  await expect(main(page).getByText('Comparing reports: available on Advanced.')).toBeVisible();
+  await expect(main(page).getByText('Comparing reports: available on Premium.')).toBeVisible();
   await expect(main(page).getByRole('link', { name: 'See what each plan includes' })).toBeVisible();
 });
 
@@ -309,8 +309,8 @@ test('REP-020..025 · Weekly review end to end', async ({ page }) => {
   await expect(main(page).getByText(/Saved report from .*\(weekly review\)/)).toBeVisible();
 });
 
-test('REP-030/032/033 · History and compare (Advanced)', async ({ page }) => {
-  const u = await persona({ data: true, plan: 'advanced' });
+test('REP-030/032/033 · History and compare (Premium)', async ({ page }) => {
+  const u = await persona({ data: true, plan: 'premium' });
   for (let i = 0; i < 2; i++) await api('POST', `/users/${u.id}/reports`, { token: u.token, body: {} }).catch((e) => console.log('save report', e.message));
   await openApp(page, u);
   await page.goto('/app/report/history');

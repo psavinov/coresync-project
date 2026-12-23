@@ -51,7 +51,7 @@ def test_reinvite_within_cooldown_is_rejected_after_decline_and_expiry(client, a
     with app.app_context():
         assert can_invite(db, "me", "them").reason == "COOLDOWN"
 
-    default_role(db, "advanced")                                              # free: 1 invite a week
+    default_role(db, "premium")                                              # free: 1 invite a week
     second = send(client, app, "p1").get_json()["id"]
     db.invites.update_one({"_id": second}, {"$set": {"expires_at": dt.datetime.utcnow() - dt.timedelta(minutes=1)}})
     assert expire_invites(db) == 1

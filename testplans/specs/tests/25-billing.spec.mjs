@@ -8,12 +8,12 @@ import { test } from '@playwright/test';
 import { openDetails, expect, persona, openApp, api, py, inbox, waitForEmail, expectNoRawKeys, E2E } from '../fx.mjs';
 
 const APP = 'http://localhost:3100';
-const AMOUNTS = { advanced: { month: 299, year: 2999 }, premium: { month: 799, year: 7999 } };
+const AMOUNTS = { premium: { month: 799, year: 7999 } };
 const DAY = 86_400;
 
 /** Put a subscription in place for `u` as Stripe would describe it; returns the stored doc's id and status. */
-function subscribe(u, { plan = 'advanced', interval = 'month', status = 'active', cancel = false, trialDays = 0,
-  startDaysAgo = 0, days = interval === 'year' ? 365 : 30, id, invoice } = {}) {
+function subscribe(u, { plan = 'premium', interval = 'month', status = 'active', cancel = false, trialDays = 0,
+  startDaysAgo = 0, amount = AMOUNTS.premium[interval], days = interval === 'year' ? 365 : 30, id, invoice } = {}) {
   const now = Math.floor(Date.now() / 1000);
   const start = now - startDaysAgo * DAY;
   const end = start + days * DAY;
@@ -25,8 +25,8 @@ function subscribe(u, { plan = 'advanced', interval = 'month', status = 'active'
     metadata: { user_id: u.id, plan },
     items: { data: [{ current_period_start: start, current_period_end: trialDays ? start + trialDays * DAY : end,
       price: { id: `price_e2e_${plan}_${interval}`, lookup_key: `coresync_${plan}_${interval}`, currency: 'eur',
-        unit_amount: AMOUNTS[plan][interval], recurring: { interval } } }] },
-    latest_invoice: invoice || { status: 'paid', amount_due: trialDays ? 0 : AMOUNTS[plan][interval], billing_reason: 'subscription_create' },
+        unit_amount: amount, recurring: { interval } } }] },
+    latest_invoice: invoice || { status: 'paid', amount_due: trialDays ? 0 : amount, billing_reason: 'subscription_create' },
   };
   const out = py(`from app_factory import create_app
 from billing import service
@@ -50,10 +50,10 @@ let ON_SALE;
 async function onSale() {
   if (ON_SALE) return ON_SALE;
   const real = (await raw('GET', '/billing/plans')).body;
-  const roles = JSON.parse(py(`print(json.dumps({r['_id']: {'name': r.get('name'), 'rank': r.get('rank') or 0, 'features': r.get('features') or {}} for r in db.roles.find({'_id': {'$in': ['advanced', 'premium']}})}))`));
+  const roles = JSON.parse(py(`print(json.dumps({r['_id']: {'name': r.get('name'), 'rank': r.get('rank') or 0, 'features': r.get('features') or {}} for r in db.roles.find({'_id': {'$in': ['premium']}})}))`));
   const prices = (plan) => Object.fromEntries(['month', 'year'].map((i) => [i, { amounts: { eur: AMOUNTS[plan][i], usd: AMOUNTS[plan][i] }, lookup_key: `coresync_${plan}_${i}` }]));
-  ON_SALE = { ...real, available: true, plans: ['advanced', 'premium'].map((id) => ({ id, role: id, name: roles[id].name, rank: roles[id].rank,
-    trial_days: id === 'premium' ? 14 : 0, prices: prices(id), features: roles[id].features })) };
+  ON_SALE = { ...real, available: true, plans: ['premium'].map((id) => ({ id, role: id, name: roles[id].name, rank: roles[id].rank,
+    trial_days: 14, prices: prices(id), features: roles[id].features })) };
   return ON_SALE;
 }
 
@@ -93,7 +93,7 @@ test('BIL-009 · Billing off: paid plans not on sale, no error', async ({ page }
   expect(r.body.available).toBe(false);
   expect(r.body.vat_included).toBe(true);
   expect(r.headers.get('cache-control')).toMatch(/max-age=300/);
-  expect(r.body.plans.map((p) => [p.id, p.prices.month.amounts.eur])).toEqual([['advanced', 299], ['premium', 799]]);
+  expect(r.body.plans.map((p) => [p.id, p.prices.month.amounts.eur])).toEqual([['premium', 799]]);
   await page.goto('/pricing');
   await expect(page.getByRole('heading', { level: 1, name: 'Plans and pricing' })).toBeVisible();
   await expect(page.getByText("Paid plans aren't on sale yet. Start free today.")).toBeVisible();
@@ -101,23 +101,22 @@ test('BIL-009 · Billing off: paid plans not on sale, no error', async ({ page }
   await expect(card(page, 'premium').getByText('Coming soon!')).toBeVisible();
 });
 
-test('BIL-001 · Plans page signed out: three cards, prices, trial, comparison table', async ({ page }) => {
+test('BIL-001 · Plans page signed out: two cards, prices, trial, comparison table', async ({ page }) => {
   await mockBilling(page, { checkout: false });
   await page.goto('/pricing');
   await expect(card(page, 'free')).toContainText('€0');
   await expect(card(page, 'free').getByRole('button', { name: 'Start free' })).toBeVisible();
-  await expect(card(page, 'advanced')).toContainText('€2.99');
-  await expect(card(page, 'advanced')).toContainText('/ month');
-  await expect(card(page, 'advanced').getByRole('button', { name: 'Choose Advanced' })).toBeVisible();
   await expect(card(page, 'premium')).toContainText('€7.99');
+  await expect(card(page, 'premium')).toContainText('/ month');
   await expect(card(page, 'premium')).toContainText('14-day free trial');
   await expect(card(page, 'premium').getByRole('button', { name: 'Try Premium free for 14 days' })).toBeVisible();
   await expect(page.getByText("Paid plans aren't on sale yet.")).toHaveCount(0);
   const [h1, header] = [await page.getByRole('heading', { level: 1 }).boundingBox(), await page.locator('#header').boundingBox()];
   expect(h1.y, 'title below the fixed header (B-100)').toBeGreaterThanOrEqual(header.y + header.height);
   const table = page.getByRole('table', { name: 'Compare plans' });
-  await expect(table.getByRole('columnheader')).toHaveText(['Feature', 'Free', 'Advanced', 'Premium']);
-  expect(await table.getByRole('rowheader').count()).toBe(13);
+  await expect(table.getByRole('columnheader')).toHaveText(['Feature', 'Free', 'Premium']);
+  expect(await table.getByRole('rowheader').count()).toBe(12);
+  await expect(table).not.toContainText('Webhooks');
   await expectNoRawKeys(page);
 });
 
@@ -128,12 +127,10 @@ test('BIL-002 · Yearly prices and the monthly equivalent', async ({ page }) => 
   await group.getByRole('button', { name: 'Yearly' }).click();
   await expect(group.getByRole('button', { name: 'Yearly' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('2 months free')).toBeVisible();
-  await expect(card(page, 'advanced')).toContainText('€29.99');
-  await expect(card(page, 'advanced')).toContainText("That's €2.50 a month");
   await expect(card(page, 'premium')).toContainText('€79.99');
   await expect(card(page, 'premium')).toContainText("That's €6.67 a month");
   await group.getByRole('button', { name: 'Monthly' }).click();
-  await expect(card(page, 'advanced')).toContainText('€2.99');
+  await expect(card(page, 'premium')).toContainText('€7.99');
   await expect(page.getByText('2 months free')).toHaveCount(0);
 });
 
@@ -142,7 +139,6 @@ test('BIL-003 · Currency switch to USD', async ({ page }) => {
   await page.goto('/pricing');
   await expect(page.getByRole('combobox', { name: 'Currency' })).toHaveValue('eur');   // en-GB browser
   await page.getByRole('combobox', { name: 'Currency' }).selectOption('usd');
-  await expect(card(page, 'advanced')).toContainText('$2.99');
   await expect(card(page, 'premium')).toContainText('$7.99');
 });
 
@@ -160,7 +156,7 @@ test('BIL-004 · Plans page in Spanish', async ({ page }) => {
   await mockBilling(page, { checkout: false });
   await openApp(page, u);
   await page.goto('/pricing');
-  await expect(card(page, 'advanced')).toContainText('2,99 €');
+  await expect(card(page, 'premium')).toContainText('7,99 €');
   await expect(page.getByRole('heading', { level: 1, name: 'Plans and pricing' })).toHaveCount(0);
   await expectNoRawKeys(page);
 });
@@ -175,7 +171,7 @@ test('BIL-005 · Landing pricing section links to /pricing', async ({ page }) =>
 test('BIL-006 · Choosing a plan signed out opens log-in, no checkout', async ({ page }) => {
   const sent = await mockBilling(page);
   await page.goto('/pricing');
-  await card(page, 'advanced').getByRole('button', { name: 'Choose Advanced' }).click();
+  await card(page, 'premium').getByRole('button', { name: 'Try Premium free for 14 days' }).click();
   await expect(page.getByRole('dialog', { name: 'Log in to CoreSync' })).toBeVisible();
   expect(sent).toEqual([]);
 });
@@ -186,18 +182,17 @@ test('BIL-007 · Signed in Free: Free card is "Your plan"', async ({ page }) => 
   await openApp(page, u);
   await page.goto('/pricing');
   await expect(card(page, 'free')).toContainText('Your plan');
-  await expect(card(page, 'advanced').getByRole('button', { name: 'Choose Advanced' })).toBeVisible();
+  await expect(card(page, 'premium').getByRole('button', { name: 'Try Premium free for 14 days' })).toBeVisible();
 });
 
-test('BIL-008 · With a subscription: Manage billing / Switch to Premium, no checkout', async ({ page }) => {
+test('BIL-008 · With a subscription: Manage billing, no checkout', async ({ page }) => {
   const u = await persona();
-  subscribe(u, { plan: 'advanced' });
+  subscribe(u, { plan: 'premium' });
   const sent = await mockBilling(page);
   await openApp(page, u);
   await page.goto('/pricing');
-  await expect(card(page, 'advanced').getByRole('button', { name: 'Manage billing' })).toBeVisible();
-  await expect(card(page, 'premium').getByRole('button', { name: 'Switch to Premium' })).toBeVisible();
-  await expect(page.getByRole('button', { name: /^(Choose|Try) / })).toHaveCount(0);
+  await expect(card(page, 'premium').getByRole('button', { name: 'Manage billing' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^(Choose|Try|Switch) / })).toHaveCount(0);
   await page.goto('/pricing?plan=premium');   // an upgrade link must not open a second checkout
   await expect(card(page, 'premium')).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -220,9 +215,9 @@ test('BIL-011 · Checkout dialog contents and what it sends (box unticked)', asy
   const sent = await mockBilling(page);
   await openApp(page, u);
   await page.goto('/pricing');
-  await card(page, 'advanced').getByRole('button', { name: 'Choose Advanced' }).click();
-  const d = page.getByRole('dialog', { name: 'Upgrade to Advanced' });
-  await expect(d).toContainText('€2.99');
+  await card(page, 'premium').getByRole('button', { name: 'Try Premium free for 14 days' }).click();
+  const d = page.getByRole('dialog', { name: 'Upgrade to Premium' });
+  await expect(d).toContainText('€7.99');
   await expect(d).toContainText('/ month');
   await expect(d).toContainText('VAT included where it applies');
   await expect(d).toContainText("You'll enter your payment details on Stripe's secure page.");
@@ -230,10 +225,9 @@ test('BIL-011 · Checkout dialog contents and what it sends (box unticked)', asy
   await expect(box).not.toBeChecked();
   await expect(d).toContainText('You can withdraw within 14 days of buying either way.');
   await expect(d.getByRole('button', { name: 'Have a discount code?' })).toBeVisible();
-  await expect(d).not.toContainText('Free for the first');
   await d.getByRole('button', { name: 'Continue to payment' }).click();
   await expect(page).toHaveURL(STRIPE_URL);
-  expect(sent).toEqual([{ plan: 'advanced', interval: 'month', currency: 'eur', immediate_start: false }]);
+  expect(sent).toEqual([{ plan: 'premium', interval: 'month', currency: 'eur', immediate_start: false }]);
 });
 
 test('BIL-012 · Premium dialog mentions the trial', async ({ page }) => {
@@ -254,9 +248,9 @@ test('BIL-013/015/027 · Yearly + USD + ticked box + discount code are sent', as
   await page.goto('/pricing');
   await page.getByRole('group', { name: 'Billing period' }).getByRole('button', { name: 'Yearly' }).click();
   await page.getByRole('combobox', { name: 'Currency' }).selectOption('usd');
-  await card(page, 'advanced').getByRole('button', { name: 'Choose Advanced' }).click();
-  const d = page.getByRole('dialog', { name: 'Upgrade to Advanced' });
-  await expect(d).toContainText('$29.99');
+  await card(page, 'premium').getByRole('button', { name: 'Try Premium free for 14 days' }).click();
+  const d = page.getByRole('dialog', { name: 'Upgrade to Premium' });
+  await expect(d).toContainText('$79.99');
   await expect(d).toContainText('/ year');
   await d.getByRole('checkbox', { name: /Start my plan within the 14-day withdrawal period/ }).check();
   await d.getByRole('button', { name: 'Have a discount code?' }).click();
@@ -266,7 +260,7 @@ test('BIL-013/015/027 · Yearly + USD + ticked box + discount code are sent', as
   await code.fill('  TEST50 ');
   await d.getByRole('button', { name: 'Continue to payment' }).click();
   await expect(page).toHaveURL(STRIPE_URL);
-  expect(sent).toEqual([{ plan: 'advanced', interval: 'year', currency: 'usd', immediate_start: true, coupon: 'TEST50' }]);
+  expect(sent).toEqual([{ plan: 'premium', interval: 'year', currency: 'usd', immediate_start: true, coupon: 'TEST50' }]);
 });
 
 test('BIL-014 · Closing the dialog does nothing', async ({ page }) => {
@@ -275,8 +269,8 @@ test('BIL-014 · Closing the dialog does nothing', async ({ page }) => {
   await openApp(page, u);
   await page.goto('/pricing');
   for (const close of [(d) => d.getByRole('button', { name: 'Cancel' }).click(), (d) => d.getByRole('button', { name: 'Close' }).click(), () => page.keyboard.press('Escape')]) {
-    await card(page, 'advanced').getByRole('button', { name: 'Choose Advanced' }).click();
-    const d = page.getByRole('dialog', { name: 'Upgrade to Advanced' });
+    await card(page, 'premium').getByRole('button', { name: 'Try Premium free for 14 days' }).click();
+    const d = page.getByRole('dialog', { name: 'Upgrade to Premium' });
     await expect(d).toBeVisible();
     await close(d);
     await expect(d).toHaveCount(0);
@@ -290,15 +284,15 @@ test('BIL-083/094 · Checkout refused by the API: message in the dialog', async 
   await mockBilling(page, { checkout: false });   // the real API answers 503 BILLING_DISABLED (beta)
   await openApp(page, u);
   await page.goto('/pricing');
-  await card(page, 'advanced').getByRole('button', { name: 'Choose Advanced' }).click();
-  const d = page.getByRole('dialog', { name: 'Upgrade to Advanced' });
+  await card(page, 'premium').getByRole('button', { name: 'Try Premium free for 14 days' }).click();
+  const d = page.getByRole('dialog', { name: 'Upgrade to Premium' });
   await d.getByRole('button', { name: 'Continue to payment' }).click();
   await expect(d.getByRole('alert')).toContainText("Paid plans aren't on sale yet.");
   await expect(d.getByRole('button', { name: 'Continue to payment' })).toBeEnabled();
   await expect(page).toHaveURL(/\/pricing$/);
 });
 
-test('BIL-018 · Upgrade prompt opens /pricing with the Advanced checkout', async ({ page }) => {
+test('BIL-018 · Upgrade prompt opens /pricing with the Premium checkout', async ({ page }) => {
   const u = await persona({ data: true });
   await api('POST', `/users/${u.id}/reports`, { token: u.token, body: {} });
   await api('POST', `/users/${u.id}/reports`, { token: u.token, body: {} });
@@ -306,12 +300,12 @@ test('BIL-018 · Upgrade prompt opens /pricing with the Advanced checkout', asyn
   await openApp(page, u);
   await page.goto('/app/report');
   await openDetails(page);
-  await page.getByRole('main').getByRole('link', { name: 'Upgrade to Advanced' }).first().click();
-  await expect(page).toHaveURL(/\/pricing\?plan=advanced/);
-  await expect(page.getByRole('dialog', { name: 'Upgrade to Advanced' })).toBeVisible();
+  await page.getByRole('main').getByRole('link', { name: 'Upgrade to Premium' }).first().click();
+  await expect(page).toHaveURL(/\/pricing\?plan=premium/);
+  await expect(page.getByRole('dialog', { name: 'Upgrade to Premium' })).toBeVisible();
 });
 
-test('BIL-019 · Profile menu: Free → Upgrade plan; Advanced → Manage subscription', async ({ page }) => {
+test('BIL-019 · Profile menu: Free → Upgrade plan; Premium → Manage subscription', async ({ page }) => {
   const free = await persona();
   await mockBilling(page, { checkout: false });
   await openApp(page, free);
@@ -325,22 +319,22 @@ test('BIL-019 · Profile menu: Free → Upgrade plan; Advanced → Manage subscr
   await page.context().clearCookies();
   await openApp(page, paid);
   await page.getByRole('banner').getByRole('button', { name: paid.name }).click();
-  await expect(page.getByText('Advanced plan', { exact: true })).toBeVisible();
+  await expect(page.getByText('Premium plan', { exact: true })).toBeVisible();
   await page.getByTestId('menu-plan').filter({ hasText: 'Manage subscription' }).click();
   await expect(page).toHaveURL(/\/settings\/subscription$/);
 });
 
 // ---------------------------------------------------------------- C · return page, plan roles
 
-test('BIL-020 · Return page: active plan → "Welcome to Advanced!" and features on', async ({ page }) => {
+test('BIL-020 · Return page: active plan → "Welcome to Premium!" and features on', async ({ page }) => {
   const u = await persona();
   expect((await entitlements(u)).plan).toBe('free');
-  subscribe(u, { plan: 'advanced' });
-  expect((await entitlements(u)).plan).toBe('advanced');
+  subscribe(u, { plan: 'premium' });
+  expect((await entitlements(u)).plan).toBe('premium');
   await openApp(page, u);
   await page.goto('/billing/success?session_id=cs_test_e2e');
-  await expect(page.getByRole('heading', { name: 'Welcome to Advanced!' })).toBeVisible({ timeout: 12_000 });
-  const [h, header] = [await page.getByRole('heading', { name: 'Welcome to Advanced!' }).boundingBox(), await page.locator('#header').boundingBox()];
+  await expect(page.getByRole('heading', { name: 'Welcome to Premium!' })).toBeVisible({ timeout: 12_000 });
+  const [h, header] = [await page.getByRole('heading', { name: 'Welcome to Premium!' }).boundingBox(), await page.locator('#header').boundingBox()];
   expect(h.y, 'heading below the fixed header (B-100)').toBeGreaterThanOrEqual(header.y + header.height);
   await expect(page.getByText('Your plan is active. Everything it includes is ready to use.')).toBeVisible();
   await page.getByRole('link', { name: 'Go to CoreSync' }).click();
@@ -371,50 +365,52 @@ test('BIL-025 · The return page grants nothing on its own', async ({ page }) =>
 
 test('BIL-042 · Subscription ends → Free, inbox notice, data kept', async () => {
   const u = await persona();
-  subscribe(u, { plan: 'advanced' });
+  subscribe(u, { plan: 'premium' });
   for (let i = 0; i < 12; i++) await api('POST', `/users/${u.id}/values`, { token: u.token, body: { title: `V${i}`, weight: 3, color: '#1565c0', custom: true } });
-  subscribe(u, { plan: 'advanced', status: 'canceled' });
+  subscribe(u, { plan: 'premium', status: 'canceled' });
   expect((await entitlements(u)).plan).toBe('free');
   expect(JSON.stringify(await inbox(u))).toMatch(/ROLE_CHANGED/);
   const values = await api('GET', `/users/${u.id}/values`, { token: u.token });
   expect((values.items || values).length).toBe(12);
 });
 
-test('BIL-045/046 · Plan change moves the role (Advanced → Premium → Advanced)', async () => {
+test('BIL-045/046 · Plan change moves the role (monthly → yearly); a subscription on the retired Advanced price gives Premium', async () => {
   const u = await persona();
-  subscribe(u, { plan: 'advanced' });
-  subscribe(u, { plan: 'premium' });
+  subscribe(u, { interval: 'month' });
+  subscribe(u, { interval: 'year' });
   expect((await entitlements(u)).plan).toBe('premium');
   const live = () => JSON.parse(py(`print(json.dumps(sorted(d['role'] for d in db.role_assignments.find({'user_id': ${JSON.stringify(u.id)}, 'active': True, 'source': 'billing'}))))`));
   expect(live()).toEqual(['premium']);
-  subscribe(u, { plan: 'advanced' });
-  expect((await entitlements(u)).plan).toBe('advanced');
-  expect(live()).toEqual(['advanced']);
+  // I-07.15: Advanced is retired; whoever still pays its price has Premium (the amount stays Stripe's).
+  const old = await persona();
+  subscribe(old, { plan: 'advanced', amount: 299 });
+  expect((await entitlements(old)).plan).toBe('premium');
+  expect((await raw('GET', `/users/${old.id}/subscription`, { token: old.token })).body).toMatchObject({ plan: 'premium', amount: 299 });
 });
 
 test('BIL-061 · Payment due keeps the plan (grace)', async () => {
   const u = await persona();
-  subscribe(u, { plan: 'advanced' });
-  subscribe(u, { plan: 'advanced', status: 'past_due' });
-  expect((await entitlements(u)).plan).toBe('advanced');
+  subscribe(u, { plan: 'premium' });
+  subscribe(u, { plan: 'premium', status: 'past_due' });
+  expect((await entitlements(u)).plan).toBe('premium');
 });
 
 test('BIL-063 · An unpaid renewal holds the plan only 3 days past the paid period', async () => {
   const u = await persona();
   // Renewed 5 days ago, renewal invoice still open: paid until 5 days ago, + 3 days grace = ended 2 days ago.
-  subscribe(u, { plan: 'advanced', startDaysAgo: 5, invoice: { status: 'open', amount_due: 299, billing_reason: 'subscription_cycle' } });
+  subscribe(u, { plan: 'premium', startDaysAgo: 5, invoice: { status: 'open', amount_due: 799, billing_reason: 'subscription_cycle' } });
   expect((await entitlements(u)).plan).toBe('free');
   const fresh = await persona();
-  subscribe(fresh, { plan: 'advanced', startDaysAgo: 1, invoice: { status: 'open', amount_due: 299, billing_reason: 'subscription_cycle' } });
-  expect((await entitlements(fresh)).plan).toBe('advanced');
+  subscribe(fresh, { plan: 'premium', startDaysAgo: 1, invoice: { status: 'open', amount_due: 799, billing_reason: 'subscription_cycle' } });
+  expect((await entitlements(fresh)).plan).toBe('premium');
 });
 
 test('BIL-082 · A plan given by hand is never touched by billing', async () => {
-  const u = await persona({ plan: 'advanced' });   // manual grant
-  subscribe(u, { plan: 'advanced' });
-  subscribe(u, { plan: 'advanced', status: 'canceled' });
-  expect((await entitlements(u)).plan).toBe('advanced');
-  expect(py(`print(db.role_assignments.find_one({'user_id': ${JSON.stringify(u.id)}, 'role': 'advanced', 'active': True})['source'])`)).toBe('manual');
+  const u = await persona({ plan: 'premium' });   // manual grant
+  subscribe(u, { plan: 'premium' });
+  subscribe(u, { plan: 'premium', status: 'canceled' });
+  expect((await entitlements(u)).plan).toBe('premium');
+  expect(py(`print(db.role_assignments.find_one({'user_id': ${JSON.stringify(u.id)}, 'role': 'premium', 'active': True})['source'])`)).toBe('manual');
 });
 
 // ---------------------------------------------------------------- D · Settings › Subscription
@@ -425,7 +421,7 @@ test('BIL-030 · Settings › Subscription, Free account', async ({ page }) => {
   await openApp(page, u);
   const s = await subscriptionTab(page);
   await expect(s).toContainText('Free');
-  await expect(s.getByTestId('upgrade-pitch')).toHaveText('Advanced and Premium give you more values, report comparisons and AI help. Premium starts with a 14-day free trial.');
+  await expect(s.getByTestId('upgrade-pitch')).toHaveText('Premium gives you unlimited values, report comparisons and more AI help. It starts with a 14-day free trial.');
   await expect(s.getByRole('button', { name: 'Manage billing' })).toHaveCount(0);
   await s.getByRole('link', { name: 'Upgrade your plan' }).click();
   await expect(page).toHaveURL(/\/pricing$/);
@@ -433,13 +429,13 @@ test('BIL-030 · Settings › Subscription, Free account', async ({ page }) => {
 
 test('BIL-031/094 · Active subscription; Manage billing refused while billing is off', async ({ page }) => {
   const u = await persona();
-  subscribe(u, { plan: 'advanced' });
+  subscribe(u, { plan: 'premium' });
   await mockBilling(page, { checkout: false });   // the page thinks it's on sale; the API (BILLING_ENABLED off) refuses
   await openApp(page, u);
   const s = await subscriptionTab(page);
-  await expect(s).toContainText('Advanced');
+  await expect(s).toContainText('Premium');
   await expect(s).toContainText('Active');
-  await expect(s).toContainText('€2.99 a month');
+  await expect(s).toContainText('€7.99 a month');
   await expect(s).toContainText(/Renews on .+\./);
   await expect(s.getByTestId('upgrade-pitch')).toHaveCount(0);
   await expect(s.getByRole('link', { name: 'Compare plans' })).toHaveAttribute('href', '/pricing');
@@ -470,8 +466,8 @@ test('BIL-053 · Trial cancelled', async ({ page }) => {
 
 test('BIL-033 · Cancelled, still running', async ({ page }) => {
   const u = await persona();
-  subscribe(u, { plan: 'advanced', cancel: true });
-  expect((await entitlements(u)).plan).toBe('advanced');
+  subscribe(u, { plan: 'premium', cancel: true });
+  expect((await entitlements(u)).plan).toBe('premium');
   await openApp(page, u);
   const s = await subscriptionTab(page);
   await expect(s).toContainText('Active');
@@ -480,8 +476,8 @@ test('BIL-033 · Cancelled, still running', async ({ page }) => {
 
 test('BIL-034 · Payment due banner', async ({ page }) => {
   const u = await persona();
-  subscribe(u, { plan: 'advanced' });
-  subscribe(u, { plan: 'advanced', status: 'past_due' });
+  subscribe(u, { plan: 'premium' });
+  subscribe(u, { plan: 'premium', status: 'past_due' });
   await openApp(page, u);
   const s = await subscriptionTab(page);
   await expect(s.getByTestId('past-due-banner')).toContainText(/Your last payment didn't go through\. Update your payment method by .+ to keep your plan\./);
@@ -491,8 +487,8 @@ test('BIL-034 · Payment due banner', async ({ page }) => {
 
 test('BIL-035 · Ended', async ({ page }) => {
   const u = await persona();
-  subscribe(u, { plan: 'advanced' });
-  subscribe(u, { plan: 'advanced', status: 'canceled' });
+  subscribe(u, { plan: 'premium' });
+  subscribe(u, { plan: 'premium', status: 'canceled' });
   await mockBilling(page, { checkout: false });
   await openApp(page, u);
   const s = await subscriptionTab(page);
@@ -506,7 +502,7 @@ test('BIL-035 · Ended', async ({ page }) => {
 
 test('BIL-036 · Active in Stripe, plan not on yet: "being activated"', async ({ page }) => {
   const u = await persona();
-  subscribe(u, { plan: 'advanced' });
+  subscribe(u, { plan: 'premium' });
   py(`db.role_assignments.update_many({'user_id': ${JSON.stringify(u.id)}, 'source': 'billing'}, {'$set': {'expires_at': datetime.datetime(2000, 1, 1)}})`);
   await openApp(page, u);
   const s = await subscriptionTab(page);
@@ -515,11 +511,11 @@ test('BIL-036 · Active in Stripe, plan not on yet: "being activated"', async ({
 
 test('BIL-037 · Subscription page in Spanish', async ({ page }) => {
   const u = await persona({ language: 'es' });
-  subscribe(u, { plan: 'advanced' });
+  subscribe(u, { plan: 'premium' });
   await openApp(page, u);
   await page.goto('/settings/subscription');
   const s = page.locator('section[aria-labelledby="subscription-title"]');
-  await expect(s).toContainText('2,99 €');
+  await expect(s).toContainText('7,99 €');
   await expect(s).not.toContainText('Renews on');
   await expectNoRawKeys(page);
 });
@@ -539,10 +535,10 @@ inv = {'amount_paid': sub['amount'], 'amount_due': sub['amount'], 'currency': 'e
 
 test('BIL-070 · Receipt email', async () => {
   const u = await persona();
-  subscribe(u, { plan: 'advanced' });
+  subscribe(u, { plan: 'premium' });
   sendBillingEmail(u, 'receipt');
   const m = await waitForEmail(u.email, { subject: /^Your CoreSync receipt$/ });
-  expect(m.text).toContain('Thanks for your payment of €2.99 for the Advanced plan.');
+  expect(m.text).toContain('Thanks for your payment of €7.99 for the Premium plan.');
   expect(m.text).toMatch(/Your plan renews on .+\./);
   expect(m.text).toContain('View invoice: https://invoice.stripe.com/i/e2e');
   expect(m.text).toMatch(/Manage subscription: \S+\/settings\/subscription/);
@@ -550,11 +546,11 @@ test('BIL-070 · Receipt email', async () => {
 
 test('BIL-061 · Failed payment email', async () => {
   const u = await persona();
-  subscribe(u, { plan: 'advanced' });
-  subscribe(u, { plan: 'advanced', status: 'past_due' });
+  subscribe(u, { plan: 'premium' });
+  subscribe(u, { plan: 'premium', status: 'past_due' });
   sendBillingEmail(u, 'failed');
   const m = await waitForEmail(u.email, { subject: /^Your CoreSync payment didn't go through$/ });
-  expect(m.text).toContain('We couldn\'t take the €2.99 payment for your Advanced plan.');
+  expect(m.text).toContain('We couldn\'t take the €7.99 payment for your Premium plan.');
   expect(m.text).toMatch(/We'll try again on .+\. Your plan stays on meanwhile, until .+ at the latest\./);
   expect(m.text).toMatch(/Update payment method: \S+\/settings\/subscription/);
 });
@@ -570,17 +566,17 @@ test('BIL-051 · Trial ending email', async () => {
 
 test('BIL-071 · Billing email in Spanish', async () => {
   const u = await persona({ language: 'es' });
-  subscribe(u, { plan: 'advanced' });
+  subscribe(u, { plan: 'premium' });
   sendBillingEmail(u, 'receipt');
   const m = await waitForEmail(u.email, { subject: /^Tu\ recibo\ de\ CoreSync$/ });
-  expect(m.text).toMatch(/2,99\s€/);   // a non-breaking space
+  expect(m.text).toMatch(/7,99\s€/);   // a non-breaking space
 });
 
 test('BIL-072 · Receipt arrives with email notifications off', async () => {
   const u = await persona();
   // A spam complaint unsubscribes the user from every non-transactional category (email_delivery/complaints.py).
   py(`db.users.update_one({'_id': ${JSON.stringify(u.id)}}, {'$set': {'subscribed_to_news': False, 'email_complained_at': datetime.datetime.now(datetime.UTC).replace(tzinfo=None)}})`);
-  subscribe(u, { plan: 'advanced' });
+  subscribe(u, { plan: 'premium' });
   sendBillingEmail(u, 'receipt');
   await waitForEmail(u.email, { subject: /^Your CoreSync receipt$/ });
 });
@@ -589,7 +585,7 @@ test('BIL-072 · Receipt arrives with email notifications off', async () => {
 
 test('BIL-081 · Account deletion stops while the subscription can\'t be cancelled', async () => {
   const u = await persona();
-  subscribe(u, { plan: 'advanced' });
+  subscribe(u, { plan: 'premium' });
   const r = await raw('DELETE', `/users/${u.id}`, { token: u.token, body: { password: u.password } });
   expect(r.status, JSON.stringify(r.body)).toBe(503);
   expect(r.body.code).toBe('BILLING_UNAVAILABLE');
@@ -599,13 +595,13 @@ test('BIL-081 · Account deletion stops while the subscription can\'t be cancell
 
 test('BIL-084 · Someone else\'s subscription is refused', async () => {
   const [a, b] = [await persona(), await persona()];
-  subscribe(b, { plan: 'advanced' });
+  subscribe(b, { plan: 'premium' });
   const r = await raw('GET', `/users/${b.id}/subscription`, { token: a.token });
   expect(r.status).toBe(403);
-  expect(JSON.stringify(r.body)).not.toMatch(/advanced/);
+  expect(JSON.stringify(r.body)).not.toMatch(/premium/);
   expect((await raw('GET', `/users/${b.id}/subscription`)).status).toBe(401);
   const own = await raw('GET', `/users/${b.id}/subscription`, { token: b.token });
-  expect(own.body).toMatchObject({ status: 'active', plan: 'advanced', interval: 'month', amount: 299, currency: 'eur', role_active: true, has_billing_account: true });
+  expect(own.body).toMatchObject({ status: 'active', plan: 'premium', interval: 'month', amount: 799, currency: 'eur', role_active: true, has_billing_account: true });
   expect(own.headers.get('cache-control')).toBe('no-store');
 });
 
@@ -623,9 +619,9 @@ test('BIL-085 · Webhook without a valid signature is refused', async () => {
 
 test('BIL-094 · Billing API refuses to sell during the beta (BILLING_DISABLED), sign-in still checked first', async () => {
   const u = await persona();
-  expect((await raw('POST', '/billing/checkout-session', { body: { plan: 'advanced', interval: 'month' } })).status).toBe(401);
+  expect((await raw('POST', '/billing/checkout-session', { body: { plan: 'premium', interval: 'month' } })).status).toBe(401);
   expect((await raw('POST', '/billing/portal-session')).status).toBe(401);
-  for (const body of [{ plan: 'advanced', interval: 'month' }, { plan: 'gold', interval: 'week' }, { plan: 'advanced', interval: 'month', role: 'admin' }]) {
+  for (const body of [{ plan: 'premium', interval: 'month' }, { plan: 'gold', interval: 'week' }, { plan: 'premium', interval: 'month', role: 'admin' }]) {
     const r = await raw('POST', '/billing/checkout-session', { token: u.token, body });
     expect(r.status, JSON.stringify(body)).toBe(503);
     expect(r.body.code).toBe('BILLING_DISABLED');
@@ -651,8 +647,8 @@ test('BIL-090 · Plans page in the beta: prices, dashed paid plans, "Coming soon
   await expect(card(page, 'free')).toContainText('Your plan');
   await expect(card(page, 'free')).not.toContainText('Coming soon!');
   const free = await dashed(card(page, 'free'));
-  for (const id of ['advanced', 'premium']) {
-    await expect(card(page, id)).toContainText(id === 'advanced' ? '€2.99' : '€7.99');
+  for (const id of ['premium']) {
+    await expect(card(page, id)).toContainText('€7.99');
     await expect(card(page, id).getByText('Coming soon!')).toBeVisible();
     await expect(card(page, id).getByRole('button')).toHaveCount(0);
     const [style, color] = await dashed(card(page, id));
@@ -664,8 +660,8 @@ test('BIL-090 · Plans page in the beta: prices, dashed paid plans, "Coming soon
   await page.getByRole('group', { name: 'Billing period' }).getByRole('button', { name: 'Yearly' }).click();
   await expect(card(page, 'premium')).toContainText('€79.99');
   const table = page.getByRole('table', { name: 'Compare plans' });
-  await expect(table.getByRole('columnheader')).toHaveText(['Feature', 'Free', 'AdvancedComing soon!', 'PremiumComing soon!']);
-  expect((await dashed(table.getByRole('columnheader', { name: /^Advanced/ })))[0]).toBe('dashed');
+  await expect(table.getByRole('columnheader')).toHaveText(['Feature', 'Free', 'PremiumComing soon!']);
+  expect((await dashed(table.getByRole('columnheader', { name: /^Premium/ })))[0]).toBe('dashed');
   await expect(page.getByRole('dialog')).toHaveCount(0);           // ?plan= opens nothing
   await expectNoRawKeys(page);
 });
@@ -673,14 +669,13 @@ test('BIL-090 · Plans page in the beta: prices, dashed paid plans, "Coming soon
 test('BIL-091 · Landing pricing in the beta: paid cards dashed with "Coming soon!"', async ({ page }) => {
   await page.goto('/#pricing');
   const sec = page.locator('#pricing');
-  for (const id of ['advanced', 'premium']) {
+  for (const id of ['premium']) {
     await expect(sec.getByTestId(`plan-${id}`).getByText('Coming soon!')).toBeVisible();
     expect((await dashed(sec.getByTestId(`plan-${id}`)))[0]).toBe('dashed');
   }
   await expect(sec.getByTestId('plan-free').getByText('Coming soon!')).toHaveCount(0);
   await expect(sec.getByTestId('plan-free')).toContainText('Goal and action ideas, community and chat');
   await expect(sec.getByTestId('plan-free')).toContainText('3 AI drafts a day');
-  await expect(sec.getByTestId('plan-advanced')).toContainText('10 AI drafts a day');
   await expect(sec.getByTestId('plan-premium')).toContainText('AI coach: up to 30 drafts a day');
 });
 
@@ -694,26 +689,26 @@ test('BIL-092 · No upgrade button anywhere in the beta', async ({ page }) => {
   await expect(page.getByText('Upgrade plan')).toHaveCount(0);
   await page.keyboard.press('Escape');
   const s = await subscriptionTab(page);
-  await expect(s.getByTestId('upgrade-pitch')).toHaveText('Advanced and Premium are coming soon: more values, an automatic weekly report, report comparisons and more AI drafts.');
+  await expect(s.getByTestId('upgrade-pitch')).toHaveText('Premium is coming soon: unlimited values, an automatic weekly report, report comparisons and more AI drafts.');
   await expect(s.getByRole('link', { name: 'Upgrade your plan' })).toHaveCount(0);
   await expect(s.getByRole('button', { name: 'Manage billing' })).toHaveCount(0);
   await expect(s.getByRole('link', { name: 'Compare plans' })).toHaveAttribute('href', '/pricing');
   for (const path of ['/app/report', '/app/report/history']) {
     await page.goto(path);
     if (path === '/app/report') await openDetails(page);
-    await expect(page.getByRole('main').getByRole('note').first()).toContainText(/available on Advanced\./);
+    await expect(page.getByRole('main').getByRole('note').first()).toContainText(/available on Premium\./);
     await expect(page.getByRole('main').getByRole('link', { name: /^Upgrade to / })).toHaveCount(0);
     await expect(page.getByRole('main').getByRole('link', { name: 'See what each plan includes' }).first()).toBeVisible();
   }
 });
 
-for (const [language, soon, pitch] of [['es', '¡Próximamente!', 'llegarán pronto'], ['ru', 'Скоро!', 'скоро появятся']]) {
+for (const [language, soon, pitch] of [['es', '¡Próximamente!', 'llegará pronto'], ['ru', 'Скоро!', 'скоро появится']]) {
   test(`BIL-093 · Beta texts in ${language}`, async ({ page }) => {
     const u = await persona({ language });
     await openApp(page, u);
     await page.goto('/pricing');
-    await expect(page.getByTestId('pricing-advanced').getByText(soon)).toBeVisible();
-    await expect(page.getByRole('table').getByText(soon)).toHaveCount(2);
+    await expect(page.getByTestId('pricing-premium').getByText(soon)).toBeVisible();
+    await expect(page.getByRole('table').getByText(soon)).toHaveCount(1);
     await expectNoRawKeys(page);
     await page.goto('/settings/subscription');
     const s = page.locator('section[aria-labelledby="subscription-title"]');

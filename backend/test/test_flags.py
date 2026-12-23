@@ -68,12 +68,12 @@ def test_variants_split_by_weight_and_dont_move_when_the_rollout_changes():
 # --- targeting, anonymous, kill switch ---------------------------------------------------------------------------------
 
 def test_targeting_needs_every_given_rule():
-    rules = {"locales": ["ru"], "roles": ["advanced"], "cohorts": ["beta"]}
+    rules = {"locales": ["ru"], "roles": ["premium"], "cohorts": ["beta"]}
     doc = flag(targeting=rules)
-    assert evaluate_doc(doc, "u1", "ru", {"advanced", "free"}, {"beta"}) is True
-    assert evaluate_doc(doc, "u1", "en", {"advanced"}, {"beta"}) is False
+    assert evaluate_doc(doc, "u1", "ru", {"premium", "free"}, {"beta"}) is True
+    assert evaluate_doc(doc, "u1", "en", {"premium"}, {"beta"}) is False
     assert evaluate_doc(doc, "u1", "ru", {"free"}, {"beta"}) is False
-    assert evaluate_doc(doc, "u1", "ru", {"advanced"}, set()) is False
+    assert evaluate_doc(doc, "u1", "ru", {"premium"}, set()) is False
     assert evaluate_doc(flag(targeting={"cohorts": ["beta"]}), "u1", None, set(), {"beta", "x"}) is True
 
 

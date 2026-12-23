@@ -1,6 +1,6 @@
 # Plans
 
-CoreSync has three plans. Everything you create stays yours on every plan: if you move to a smaller plan, nothing is deleted at once.
+CoreSync has two plans. Everything you create stays yours on every plan: if you move to a smaller plan, nothing is deleted at once.
 
 ## Free: $0
 
@@ -12,25 +12,17 @@ CoreSync has three plans. Everything you create stays yours on every plan: if yo
 - Community: discover people with similar values and **chat** with your contacts; 3 contacts and 1 invite a week.
 - **AI drafts**: up to 3 a day (turn on "Get AI suggestions" in Settings › Social & privacy).
 
-## Advanced: $2.99 a month
+## Premium: $7.99 a month
 
 Everything in Free, plus:
 
-- Up to **25 values**.
+- **Unlimited** values and report history.
 - An **automatic weekly report** every Sunday evening.
 - **Compare** any two reports.
-- Report history for a year (up to 52 reports).
-- Up to 50 contacts and 10 invites a week.
-- **AI drafts**: up to 10 a day.
-
-## Premium: $7.99 a month
-
-Everything in Advanced, plus:
-
-- **Unlimited** values and report history.
 - **AI coach**: up to 30 drafts a day.
 - **Unlimited contacts** and 30 invites a week.
-- **Webhooks** and integrations.
+
+If you were on Advanced, you now have Premium. A subscription you already pay for keeps its price.
 
 On every plan you can see your actions in Google, Apple or Outlook Calendar through your private calendar feed (Settings › Account).
 
@@ -39,4 +31,4 @@ On every plan you can see your actions in Google, Apple or Outlook Calendar thro
 - When you move to a smaller plan, values over the new limit stay and you can still edit them; you just can't add new ones until you're under the limit.
 - Reports beyond the smaller plan's history are hidden, then deleted after 30 days. Move back within those 30 days and they return.
 
-Prices are in US dollars. Paid plans are coming soon: during the beta everyone is on Free. If you'd like early access, write to us at [info@coresync.me](mailto:info@coresync.me).
+Prices are in US dollars. Premium is coming soon: during the beta everyone is on Free. If you'd like early access, write to us at [info@coresync.me](mailto:info@coresync.me).

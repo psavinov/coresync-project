@@ -55,16 +55,16 @@ def test_assigned_roles_merge_with_the_default(db, user):
 def test_expired_and_revoked_assignments_are_ignored(db, user):
     now = utcnow()
     assign(db, user["_id"], "premium", expires_at=now - datetime.timedelta(seconds=1))
-    assign(db, user["_id"], "advanced", revoked_at=now)        # revoked but flag left: still ignored
+    assign(db, user["_id"], "moderator", revoked_at=now)        # revoked but flag left: still ignored
     assign(db, user["_id"], "admin", active=None)              # flag removed on revoke
     assert compute(db, user["_id"])[0].roles == ("free",)
 
 
 def test_unknown_roles_are_ignored_and_default_role_follows_settings(db, user):
     assign(db, user["_id"], "ghost")
-    db.rbac_settings.update_one({"_id": "global"}, {"$set": {"default_role": "advanced"}})
+    db.rbac_settings.update_one({"_id": "global"}, {"$set": {"default_role": "premium"}})
     ent = compute(db, user["_id"])[0]
-    assert ent.roles == ("advanced",) and ent.limit("values.max") == 25
+    assert ent.roles == ("premium",) and ent.limit("values.max") is None
 
 
 def test_type_mismatch_is_an_error(db, user):
@@ -79,10 +79,10 @@ def test_type_mismatch_is_an_error(db, user):
 
 def test_cached_until_user_version_bump(db, user):
     assert entitlements(user["_id"], db=db).limit("values.max") == 10
-    assign(db, user["_id"], "advanced")
+    assign(db, user["_id"], "premium")
     assert entitlements(user["_id"], db=db).limit("values.max") == 10      # cached (≤ 60 s)
     bump_user_version(db, user["_id"])
-    assert entitlements(user["_id"], db=db).limit("values.max") == 25      # next call after the bump
+    assert entitlements(user["_id"], db=db).limit("values.max") is None      # next call after the bump
 
 
 def test_role_edit_applies_after_global_version_bump(db, user):
@@ -109,23 +109,23 @@ def test_cache_ttl(db, user, monkeypatch):
     clock = [0.0]
     monkeypatch.setattr(service.CACHE, "clock", lambda: clock[0])
     entitlements(user["_id"], db=db)
-    assign(db, user["_id"], "advanced")
+    assign(db, user["_id"], "premium")
     clock[0] += 59
     assert entitlements(user["_id"], db=db).limit("values.max") == 10
     clock[0] += 2
-    assert entitlements(user["_id"], db=db).limit("values.max") == 25
+    assert entitlements(user["_id"], db=db).limit("values.max") is None
 
 
 def test_per_request_memo(app, db, user):
     with app.test_request_context():
         g.current_user = db.users.find_one({"_id": user["_id"]})
         first = entitlements(user["_id"], db=db)
-        assign(db, user["_id"], "advanced")
+        assign(db, user["_id"], "premium")
         bump_user_version(db, user["_id"])
         assert entitlements(user["_id"], db=db) is first                  # same request: same answer
         service.forget(user["_id"])
         g.current_user = db.users.find_one({"_id": user["_id"]})
-        assert entitlements(user["_id"], db=db).limit("values.max") == 25
+        assert entitlements(user["_id"], db=db).limit("values.max") is None
 
 
 def test_as_dict(db, user):

@@ -35,7 +35,7 @@ function planName(upgrade) {
   return i18n.t(`errors:plan.names.${upgrade.plan}`, { defaultValue: upgrade.plan_name || upgrade.plan });
 }
 
-/** "Advanced: up to 25." / "Premium: no limit." / "<feature> is available on Advanced." ('' without a hint). */
+/** "Premium: up to 25." / "Premium: no limit." / "<feature> is available on Premium." ('' without a hint). */
 export function upgradeSentence(feature, upgrade, kind = 'bool') {
   if (!upgrade) return '';
   const plan = planName(upgrade);

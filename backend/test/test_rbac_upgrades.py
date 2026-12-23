@@ -10,13 +10,13 @@ from rbac.upgrades import all_upgrades, plans, upgrade_for
 
 def test_roles_carry_a_rank_and_migration_0033_ran(db):
     assert db.schema_migrations.find_one({"_id": "0033_role_rank"})
-    assert [(d["_id"], d["rank"]) for d in plans(db)] == [("advanced", 1), ("premium", 2)]
+    assert [(d["_id"], d["rank"]) for d in plans(db)] == [("premium", 2)]
 
 
 @pytest.mark.parametrize("feature, expected", [
-    ("reports.compare", {"plan": "advanced", "plan_name": "Advanced"}),
-    ("suggestions.ai", {"plan": "premium", "plan_name": "Premium"}),             # advanced doesn't have it
-    ("values.max", {"plan": "advanced", "plan_name": "Advanced", "limit": 25}),
+    ("reports.compare", {"plan": "premium", "plan_name": "Premium"}),
+    ("suggestions.ai", {"plan": "premium", "plan_name": "Premium"}),
+    ("values.max", {"plan": "premium", "plan_name": "Premium", "limit": None}),
     ("suggestions.actions", None),                                           # already on
     ("admin.access", None),                                                      # staff roles are never offered
 ])
@@ -25,8 +25,16 @@ def test_hint_for_a_free_user(db, user, feature, expected):
     assert upgrade_for(ent, feature, plans(db)) == expected
 
 
-def test_advanced_user_is_offered_premium_for_more(db, user):
-    grant(db, "u1", "advanced", granted_by="t")
+def add_plan(db, role_id, rank, **features):
+    """A second paid plan, as an admin could add one."""
+    premium = db.roles.find_one({"_id": "premium"})
+    db.roles.insert_one({**premium, "_id": role_id, "name": role_id.title(), "rank": rank,
+                         "features": {**premium["features"], **features}})
+
+
+def test_a_user_on_a_smaller_plan_is_offered_the_bigger_one_for_more(db, user):
+    add_plan(db, "plus", 1, **{"values.max": {"limit": 25}})
+    grant(db, "u1", "plus", granted_by="t")
     ent, _ = compute(db, "u1")
     upgrades = all_upgrades(db, ent)
     assert upgrades["values.max"] == {"plan": "premium", "plan_name": "Premium", "limit": None}
@@ -34,14 +42,16 @@ def test_advanced_user_is_offered_premium_for_more(db, user):
 
 
 def test_rank_orders_the_offer(db, user):
-    db.roles.update_one({"_id": "premium"}, {"$set": {"rank": 0}})
     ent, _ = compute(db, "u1")
+    add_plan(db, "plus", 3)
     assert upgrade_for(ent, "reports.compare", plans(db))["plan"] == "premium"
+    db.roles.update_one({"_id": "plus"}, {"$set": {"rank": 0}})
+    assert upgrade_for(ent, "reports.compare", plans(db))["plan"] == "plus"
 
 
 def test_me_entitlements_lists_upgrades(client, user, headers):
     data = client.get("/me/entitlements", headers=headers).get_json()
-    assert data["upgrades"]["reports.compare"] == {"plan": "advanced", "plan_name": "Advanced"}
+    assert data["upgrades"]["reports.compare"] == {"plan": "premium", "plan_name": "Premium"}
     assert "suggestions.actions" not in data["upgrades"]
 
 
@@ -49,14 +59,13 @@ def test_limit_reached_body_carries_the_hint(client, db, user, headers):
     db.values.insert_many([value_doc(_id=f"v{i}", title=f"V{i}") for i in range(10)])
     res = client.post("/users/u1/values", headers=headers, json={"title": "X", "custom": True, "weight": 3,
                                                                   "color": "#00ff00"})
-    assert res.get_json()["upgrade"] == {"plan": "advanced", "plan_name": "Advanced", "limit": 25}
+    assert res.get_json()["upgrade"] == {"plan": "premium", "plan_name": "Premium", "limit": None}
 
 
 def test_no_plan_helps_means_null(client, db, user):
-    for role in ("advanced", "premium"):
-        features = db.roles.find_one({"_id": role})["features"]
-        features["reports.compare"] = {"enabled": False}
-        db.roles.update_one({"_id": role}, {"$set": {"features": features}})
+    features = db.roles.find_one({"_id": "premium"})["features"]
+    features["reports.compare"] = {"enabled": False}
+    db.roles.update_one({"_id": "premium"}, {"$set": {"features": features}})
     bump_global_version(db)
     res = client.get("/users/u1/reports/compare?a=x&b=y", headers=auth("u1"))
     assert res.status_code == 403 and res.get_json()["upgrade"] is None

@@ -30,7 +30,8 @@ test('PLN-001 · Plans help article', async ({ page }) => {
   await page.getByRole('link', { name: /^Plans/ }).first().click();
   const m = page.getByRole('main');
   await expect(m).toContainText('Free');
-  await expect(m).toContainText(/Advanced[\s\S]*\$2\.99/);
+  await expect(m).not.toContainText('$2.99');           // I-07.15: two plans
+  await expect(m).not.toContainText('Webhooks');
   await expect(m).toContainText(/Premium[\s\S]*\$7\.99/);
 });
 
@@ -41,7 +42,7 @@ test('PLN-002 · Upgrade prompt wording (Compare reports, Free)', async ({ page 
   await openApp(page, u);
   await page.goto('/app/report');
   await openDetails(page);
-  await expect(page.getByRole('main')).toContainText(/Compar(e|ing) reports(:| is) available on Advanced\./);
+  await expect(page.getByRole('main')).toContainText(/Compar(e|ing) reports(:| is) available on Premium\./);
   const link = page.getByRole('main').getByRole('link', { name: 'See what each plan includes' }).first();
   const href = await link.getAttribute('href');
   const [tab] = await Promise.all([page.context().waitForEvent('page', { timeout: 5000 }).catch(() => null), link.click()]);
@@ -70,22 +71,22 @@ test('PLN-016/ADM-010 · Plan change applies at once; inbox notice; revert', asy
   await openApp(page, u);
   await page.goto('/app/report');
   await openDetails(page);
-  const LOCK = /Compar(e|ing) reports(:| is) available on Advanced\./;
+  const LOCK = /Compar(e|ing) reports(:| is) available on Premium\./;
   await expect(page.getByRole('main')).toContainText(LOCK);
-  const g = await raw('POST', `/admin/users/${u.id}/roles`, A.token, { role: 'advanced', note: 'e2e triage PLN-016' });
+  const g = await raw('POST', `/admin/users/${u.id}/roles`, A.token, { role: 'premium', note: 'e2e triage PLN-016' });
   expect(g.status, JSON.stringify(g.body)).toBeLessThan(300);
   await expect.poll(async () => { await page.reload(); await openDetails(page); return LOCK.test(await page.getByRole('main').innerText()); }, { timeout: 70_000, intervals: [5000] }).toBe(false);
   expect(JSON.stringify(await inbox(u))).toMatch(/ROLE_CHANGED|plan changed/i);
   await page.getByRole('banner').getByRole('button', { name: /^Notifications/ }).click();
-  await expect(page.getByRole('dialog', { name: 'Notifications' })).toContainText('Your plan changed to Advanced');
-  const d = await raw('DELETE', `/admin/users/${u.id}/roles/advanced`, A.token);
+  await expect(page.getByRole('dialog', { name: 'Notifications' })).toContainText('Your plan changed to Premium');
+  const d = await raw('DELETE', `/admin/users/${u.id}/roles/premium`, A.token);
   expect(d.status).toBeLessThan(300);
 });
 
 test('PLN-017 · Downgrade keeps data', async ({ page }) => {
-  const u = await persona({ plan: 'advanced' });
+  const u = await persona({ plan: 'premium' });
   for (let i = 0; i < 12; i++) await api('POST', `/users/${u.id}/values`, { token: u.token, body: { title: `V${i}`, weight: 3, color: '#1565c0', custom: true } });
-  const d = await raw('DELETE', `/admin/users/${u.id}/roles/advanced`, A.token);
+  const d = await raw('DELETE', `/admin/users/${u.id}/roles/premium`, A.token);
   expect(d.status, JSON.stringify(d.body)).toBeLessThan(300);
   await openApp(page, u);
   await page.goto('/app/values');
@@ -98,7 +99,7 @@ test('PLN-017 · Downgrade keeps data', async ({ page }) => {
 
 test('PLN-018 · Webhooks Premium only', async () => {
   const p = await persona({ plan: 'premium' });
-  const a = await persona({ plan: 'advanced' });
+  const a = await persona();
   const body = { url: 'https://example.com/hook', events: ['goal.achieved'] };
   const rp = await raw('POST', `/users/${p.id}/webhooks`, p.token, body);
   expect(rp.status, JSON.stringify(rp.body)).toBeLessThan(300);

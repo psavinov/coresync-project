@@ -245,11 +245,11 @@ test('SOC-025 · Analytics consent kept', async ({ page }) => {
   await expect(panel(page).getByLabel('Use my activity to improve CoreSync')).toBeChecked({ checked: !before });
 });
 
-test('SOC-026 · AI opt-in (Advanced)', async ({ page }) => {
-  await settings(page, 'social', { plan: 'advanced', data: true });
+test('SOC-026 · AI opt-in (Premium)', async ({ page }) => {
+  await settings(page, 'social', { plan: 'premium', data: true });
   await panel(page).getByLabel('Get AI suggestions').click();
   await expect(page.getByText('Saved.').first()).toBeVisible();
-  await expect(panel(page).getByText('Up to 10 AI drafts per day on your plan.')).toBeVisible();   // B-073
+  await expect(panel(page).getByText('Up to 30 AI drafts per day on your plan.')).toBeVisible();   // B-073
 });
 
 test('SOC-028/029 · Cookie settings on top of Settings; legal links', async ({ page }) => {

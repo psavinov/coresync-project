@@ -206,7 +206,7 @@ test('PUB-018 · Help article opens, breadcrumb back', async ({ page }) => {
   await page.getByRole('contentinfo').getByRole('link', { name: 'Help', exact: true }).click();
   await page.getByRole('main').getByRole('link', { name: /^Plans/ }).first().click();
   const main = page.getByRole('main');
-  for (const p of ['Free', 'Advanced', 'Premium']) await expect(main).toContainText(p);
+  for (const p of ['Free', 'Premium']) await expect(main).toContainText(p);
   await page.getByRole('navigation', { name: 'Help center' }).getByRole('link', { name: 'Help center' }).click();
   await expect(page).toHaveURL(/\/help\/?$/);
 });
@@ -287,13 +287,14 @@ test('PUB-026 · Header Pricing', async ({ page }) => {
   expect(a < p && p < c).toBe(true);
 });
 
-test('PUB-027 · Pricing three cards', async ({ page }) => {
+test('PUB-027 · Pricing two cards', async ({ page }) => {
   await page.goto('/');
   await reject(page);
   await banner(page).getByRole('button', { name: 'Pricing', exact: true }).click();
   const sec = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Pricing', exact: true }) }).first();
-  for (const t of [/Free/, /€0/, /Advanced/, /€2\.99/, /Premium/, /€7\.99/, /Prices include VAT where it applies\./]) await expect(sec).toContainText(t);
-  await expect(sec.getByText('Coming soon!')).toHaveCount(2);   // beta: BIL-091
+  for (const t of [/Free/, /€0/, /Premium/, /€7\.99/, /Prices include VAT where it applies\./]) await expect(sec).toContainText(t);
+  await expect(sec.getByText('Coming soon!')).toHaveCount(1);   // beta: BIL-091
+  await expect(sec).not.toContainText(/Advanced|Webhook/);   // I-07.15
   const cards = sec.getByRole('listitem').filter({ hasText: /\/ month/ });
   const boxes = await sec.locator(':scope h3').evaluateAll((hs) => hs.map((h) => h.getBoundingClientRect().top));
   expect(new Set(boxes.map(Math.round)).size, 'cards side by side').toBeLessThanOrEqual(1);
@@ -302,7 +303,7 @@ test('PUB-027 · Pricing three cards', async ({ page }) => {
 test('PUB-029 · Pricing in Spanish and Russian', async ({ page }) => {
   await page.goto('/');
   await reject(page);
-  for (const [label, title, price, per] of [['Español', 'Precios', '2,99 €', '/ mes'], ['Русский', 'Тарифы', '2,99 €', '/ месяц']]) {
+  for (const [label, title, price, per] of [['Español', 'Precios', '7,99 €', '/ mes'], ['Русский', 'Тарифы', '7,99 €', '/ месяц']]) {
     await banner(page).getByRole('button', { name: /^(Language|Idioma|Язык)/ }).click();
     await page.getByRole('menuitemradio', { name: label }).click();
     await expect(banner(page).getByRole('button', { name: title })).toBeVisible();

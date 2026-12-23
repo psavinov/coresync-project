@@ -110,9 +110,9 @@ A value's goal tree (`/app/values/<id>`), the goal editor and the goal page (`/a
 - Expected: That idea disappears and isn't suggested again for this value.
 
 ### GOAL-021 · More ideas
-- User: Advanced
+- User: Premium
 - Steps: 1. Open ideas for a catalogue value with many ideas. 2. "Show more".
-- Expected: More ideas load (Advanced and Premium aren't limited to 5).
+- Expected: More ideas load (Premium isn't limited to 5).
 
 ### GOAL-022 · AI goal ideas (Premium)
 - User: Premium with "Get AI suggestions" on (Settings › Social & privacy)
@@ -121,13 +121,13 @@ A value's goal tree (`/app/values/<id>`), the goal editor and the goal page (`/a
   "First step: …" hint, and "Was this helpful?" buttons.
 
 ### GOAL-023 · "Improve with AI"
-- User: Advanced with "Get AI suggestions" on
+- User: Premium with "Get AI suggestions" on
 - Steps: 1. Add a goal "get fit". 2. Click "Improve with AI".
 - Expected: "Drafting…", then a sharper goal draft with targets and "Starter actions you could add after saving:".
   "Use this draft" fills the form; "Dismiss" closes it.
 
 ### GOAL-024 · "Improve with AI" hidden without opt-in
-- User: Advanced with "Get AI suggestions" off
+- User: Premium with "Get AI suggestions" off
 - Steps: 1. Open the goal editor.
 - Expected: No "Improve with AI" button.
 
@@ -140,7 +140,7 @@ A value's goal tree (`/app/values/<id>`), the goal editor and the goal page (`/a
 - User: Free with AI on
 - Steps: 1. Use "Improve with AI" on 4 different goal texts.
 - Expected: The first 3 work. The 4th shows "AI drafts per day: you've used all 3 for now. More from <time>." with a
-  link to the plans (no upgrade button during the beta). Advanced stops after 10, Premium after 30.
+  link to the plans (no upgrade button during the beta). Premium stops after 30.
 
 ### GOAL-027 · Rate an AI draft
 - User: Premium with AI on
@@ -165,7 +165,7 @@ A value's goal tree (`/app/values/<id>`), the goal editor and the goal page (`/a
 - Expected: "More options" is open again. Closed, it reads "Importance (<n> of 5) and deadline".
 
 ### GOAL-031 · "Improve with AI" understands meaning, not only words
-- User: Advanced with "Get AI suggestions" on, Health and Financial freedom values (from the catalogue)
+- User: Premium with "Get AI suggestions" on, Health and Financial freedom values (from the catalogue)
 - Steps: 1. Add a goal "Fewer beers" under Health. 2. "Improve with AI". 3. In Spanish: "Menos cervezas" (Health);
   in Russian: "Закрыть кредиты" (Financial freedom).
 - Expected: The draft says "Based on the idea “Drink less alcohol” from our library" ("Beber menos alcohol",
@@ -180,7 +180,7 @@ A value's goal tree (`/app/values/<id>`), the goal editor and the goal page (`/a
   shown as a catalogue idea above.
 
 ### GOAL-033 · Without meaning-based matching nothing breaks
-- User: Admin (flag), then Advanced with AI on
+- User: Admin (flag), then Premium with AI on
 - Steps: 1. Admin › Flags: turn `ai_semantic` off. 2. Repeat GOAL-031 step 1–2.
 - Expected: "Improve with AI" still answers, with the generic weekly targets (word overlap only). Turning the flag
   back on restores GOAL-031.

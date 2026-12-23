@@ -87,7 +87,7 @@ def test_features_and_roles(client, db, admin):
     features = body(client.get(f"{API}/features", headers=admin))
     assert {"key": "values.max", "type": "limit", "default": 10} in features
     roles = body(client.get(f"{API}/roles", headers=admin))
-    assert [r["_id"] for r in roles["items"]] == ["admin", "advanced", "free", "moderator", "premium"]
+    assert [r["_id"] for r in roles["items"]] == ["admin", "free", "moderator", "premium"]
     assert roles["default_role"] == "free"
     assert next(r for r in roles["items"] if r["_id"] == "admin")["active_assignments"] == 1
     free = body(client.get(f"{API}/roles/free", headers=admin))

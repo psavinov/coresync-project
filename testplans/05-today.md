@@ -102,13 +102,13 @@ setup from the README was done.
 
 ## Coach (AI coaching, plans/16-ai-coach-v2.md)
 
-The Coach card shows AI drafts built from your own check-ins. It needs: the Advanced or Premium plan, "Get AI
+The Coach card shows AI drafts built from your own check-ins. It needs: the Premium plan, "Get AI
 suggestions" on (Settings › Social & privacy), and data the app can't fake by clicking, so a developer seeds it:
 `cd backend/src && ../.venv/bin/python -m scripts.seed_coaching_demo --email <account>` (dev stack; it opts the account
 in to AI suggestions and adds a value "Coaching demo"; `--clear` removes it again).
 
 ### TOD-019 · Coach suggests a better time
-- User: Advanced, after the seed script (scenario `times`)
+- User: Premium, after the seed script (scenario `times`)
 - Steps: 1. Open Today.
 - Expected: A "Coach" card labelled "AI suggestion" with "Move to 19:30" and "Not now" for “Coaching demo · Evening
   walk”, and thumbs up/down under it. The text is "You usually check in on … around 19:xx, not 07:00. Move it to
@@ -116,24 +116,24 @@ in to AI suggestions and adds a value "Coaching demo"; `--clear` removes it agai
   times. Moving it to 19:30 could help." (each action shows once, at-risk first; TOD-031).
 
 ### TOD-020 · Move to the suggested time
-- User: Advanced (TOD-019)
+- User: Premium (TOD-019)
 - Steps: 1. Click "Move to 19:30". 2. Open the action in its goal.
 - Expected: "“Coaching demo · Evening walk” is now at 19:30." The draft disappears. The action's time is 19:30 (and
   its reminder, if on, fires at 19:30). Nothing else about the action changed.
 
 ### TOD-021 · "Not now" hides a draft for 4 weeks
-- User: Advanced (seed again first)
+- User: Premium (seed again first)
 - Steps: 1. Click "Not now". 2. Reload. 3. Seed again with `--scenario times`, click "Not now", then "Undo".
 - Expected: 1–2: "Hidden for 4 weeks.", the draft is gone and stays gone after a reload. 3: Undo brings the draft
   back.
 
-### TOD-022 · Coach is for Advanced and Premium, opted in
-- User: Free, then Advanced with AI suggestions off
-- Steps: 1. As Free, run the seed script and open Today. 2. As Advanced, turn "Get AI suggestions" off and open Today.
+### TOD-022 · Coach is for Premium, opted in
+- User: Free, then Premium with AI suggestions off
+- Steps: 1. As Free, run the seed script and open Today. 2. As Premium, turn "Get AI suggestions" off and open Today.
 - Expected: No Coach card in either case, and no error.
 
 ### TOD-023 · Coach in Russian and Spanish
-- User: Advanced (seeded), language Русский, then Español
+- User: Premium (seeded), language Русский, then Español
 - Steps: 1. Switch the language in Settings › Language. 2. Open Today.
 - Expected: The card title is "Подсказки" / "Consejos"; the draft reads naturally ("Обычно вы отмечаете «…» около
   19:xx, а не в 07:00. Перенести на 19:30?" / "Sueles marcar «…» hacia las 19:xx, no a las 07:00. ¿Lo pasamos a las
@@ -152,7 +152,7 @@ in to AI suggestions and adds a value "Coaching demo"; `--clear` removes it agai
 - Expected: The goal "Coaching demo · Move more" opens with the action listed; nothing was changed by the click.
 
 ### TOD-026 · An action at risk isn't suggested twice
-- User: Advanced, seed with both scenarios, then check in "Coaching demo · Evening walk" as Skip for several days via
+- User: Premium, seed with both scenarios, then check in "Coaching demo · Evening walk" as Skip for several days via
   the developer (or wait for real misses)
 - Steps: 1. Open Today.
 - Expected: If the walk is at risk, it appears once, under "At risk this week", with "Move to 19:30"; it is not
@@ -190,7 +190,7 @@ in to AI suggestions and adds a value "Coaching demo"; `--clear` removes it agai
   note ("Too tired after work") never shows it.
 
 ### TOD-031 · The Coach asks one question about a repeated reason
-- User: Advanced, AI on, after the seed script (scenario `reasons`)
+- User: Premium, AI on, after the seed script (scenario `reasons`)
 - Steps: 1. Open Today.
 - Expected: In the Coach card, "One question" (labelled "AI suggestion"): "“Coaching demo · Stretch” keeps slipping
   your mind. Would a reminder help?" with "Set a reminder" (opens the goal) and "Not now".

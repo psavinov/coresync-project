@@ -23,7 +23,7 @@ Coupon = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, m
 
 class CheckoutRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    plan: Literal["advanced", "premium"]
+    plan: Literal["premium"]
     interval: Literal["month", "year"]
     currency: Optional[Literal["eur", "usd"]] = None
     coupon: Optional[Coupon] = None

@@ -23,10 +23,9 @@ describe('help content', () => {
   it.each(HELP_LANGS)('Plans (%s) names each plan with its price and AI drafts, like the Pricing cards', (lang) => {
     const article = readFileSync(join(CONTENT, lang, 'plans.md'), 'utf8');
     const cards = JSON.parse(readFileSync(join(SRC, 'locales', lang, 'landing.json'), 'utf8')).pricing.plans;
-    ['free', 'advanced', 'premium'].forEach((plan) => expect(article).toMatch(new RegExp(`^## ${cards[plan].name}:`, 'm')));
-    expect(article).toMatch(/2[.,]99/);
+    ['free', 'premium'].forEach((plan) => expect(article).toMatch(new RegExp(`^## ${cards[plan].name}:`, 'm')));
     expect(article).toMatch(/7[.,]99/);
-    ['3', '10', '30'].forEach((n) => expect(article).toMatch(new RegExp(`\\b${n}\\b`)));   // AI drafts a day
+    ['3', '30'].forEach((n) => expect(article).toMatch(new RegExp(`\\b${n}\\b`)));   // AI drafts a day
   });
 
   it('has every page in every language, with a title and only links that resolve', () => {

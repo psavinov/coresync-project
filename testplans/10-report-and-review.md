@@ -77,7 +77,7 @@
   readable PDF.
 
 ### REP-013 · Explain a value (AI)
-- User: Advanced with AI on
+- User: Premium with AI on
 - Steps: 1. In "Your values" click "Explain" on a value.
 - Expected: "Explaining…", then a short explanation marked "AI suggestion", with "Hide explanation".
 
@@ -133,7 +133,7 @@
   the plans.
 
 ### REP-032 · Compare reports (paid)
-- User: Advanced with 2+ saved reports
+- User: Premium with 2+ saved reports
 - Steps: 1. Report › "Compare reports" card › "Compare reports". 2. Choose From and To reports.
 - Expected: A page of its own (`/app/report/compare?a=…&b=…`, the latest two preselected). Options read
   "<date> · <saved|weekly|weekly review> · score <n>". The result shows the score and follow-through as "<from> →
@@ -143,19 +143,19 @@
   report from <date>" opens either side. Reload keeps the pair.
 
 ### REP-033 · Compare the same report
-- User: Advanced
+- User: Premium
 - Steps: 1. Choose the same report in From and To.
 - Expected: "Choose two different reports."
 
 ### REP-034 · Compare not on Free
 - User: Free
 - Steps: 1. Open Report.
-- Expected: Instead of the compare card: "Comparing reports is available on Advanced." with "See what each plan
+- Expected: Instead of the compare card: "Comparing reports is available on Premium." with "See what each plan
   includes". Opening `/app/report/compare` directly shows the same note and loads nothing. History has no compare
   links; a saved report has no "Compare with the previous one".
 
 ### REP-035 · Automatic weekly report (paid)
-- User: Advanced
+- User: Premium
 - Before you start: Ask the developer to run the weekly report job on the local stack (or wait for Sunday's run).
 - Steps: 1. Open the inbox.
 - Expected: "Your weekly report is ready" and a "weekly" entry in History. Clicking the inbox line opens that saved
@@ -208,13 +208,13 @@
   Follow-through <n>%"; Enter opens that saved report. 3. Esc clears the selection.
 
 ### REP-042 · Notifications open the saved report
-- User: Advanced (weekly report) / Premium with AI on (AI recap)
+- User: Premium with AI on
 - Steps: 1. Inbox › "Your weekly report is ready". 2. Inbox › "Your AI weekly recap is ready".
 - Expected: Both open `/app/report/<id>` of that week's report; with AI on it shows "Your week" stored on that report.
   A notification whose report has expired lands on "This report is no longer available."
 
 ### REP-043 · Saved report and compare on a phone, in dark mode, printed
-- User: Advanced with 2+ saved reports
+- User: Premium with 2+ saved reports
 - Steps: 1. Open a saved report and the compare page at 375 px and 768 px, light and dark. 2. Save as PDF (browser
   print) on both.
 - Expected: Nothing overflows horizontally; dumbbell numbers stay on one line; chips wrap. Dots and lines are visible
@@ -285,7 +285,7 @@
   403; 429. A valid request changes no document in any collection.
 
 ### REP-051 · Weekly recap
-- User: Advanced (automatic weekly report) with ≥ 2 saved reports; one weekly review finished the week before with
+- User: Premium (automatic weekly report) with ≥ 2 saved reports; one weekly review finished the week before with
   2–3 focus goals; free user with a review snapshot
 - Steps: 1. Open the "Your week: …" notification. 2. Go through the cards with Next, then ← →, then swipe on a phone.
   3. Esc. 4. Saved report page › "Play recap". 5. Screen reader on each card; text at 200 %; 320 px; dark mode.
@@ -316,7 +316,7 @@
   75%). The panel says "Effort is time: 75% …, 25% …" and shows hours for each value.
 
 ### REP-054 · Reports from before the calculation changed
-- User: Advanced with saved reports from before and after December 2026 (calculation 2.0 and 3.0)
+- User: Premium with saved reports from before and after December 2026 (calculation 2.0 and 3.0)
 - Steps: 1. Open an old report. 2. Open today's report. 3. Open History. 4. Compare an old report with a new one.
 - Expected: 1. Its own score, "calculated with an earlier version of the rules", and "half planned … half done" in "How is
   this calculated?". 2. "The calculation has changed since …" instead of a trend. 3. The score line breaks between the

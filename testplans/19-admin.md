@@ -15,7 +15,7 @@ Local user IDs (for admin API calls):
 ### ADM-001 · Staff link in Settings
 - User: Admin
 - Steps: 1. Open Settings.
-- Expected: A "KPI dashboard (staff)" link. Free/Advanced/Premium don't see it.
+- Expected: A "KPI dashboard (staff)" link. Free/Premium don't see it.
 
 ### ADM-002 · Two-step reminder for staff
 - User: Admin (two-step off)
@@ -57,9 +57,9 @@ Local user IDs (for admin API calls):
 
 ### ADM-010 · Give a user a plan
 - User: Admin
-- Steps: 1. `POST /api/v1/admin/users/<Free's ID>/roles` with `{"role": "advanced"}`. 2. Later `DELETE
-  /api/v1/admin/users/<Free's ID>/roles/advanced`.
-- Expected: Free gets Advanced features at once and "Your plan changed to Advanced" in the inbox (NOT-009); after the
+- Steps: 1. `POST /api/v1/admin/users/<Free's ID>/roles` with `{"role": "premium"}`. 2. Later `DELETE
+  /api/v1/admin/users/<Free's ID>/roles/premium`.
+- Expected: Free gets Premium features at once and "Your plan changed to Premium" in the inbox (NOT-009); after the
   delete Free is back on Free. Both changes appear in `GET /api/v1/admin/audit`.
 
 ### ADM-011 · The last admin can't be removed

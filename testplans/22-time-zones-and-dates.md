@@ -29,7 +29,7 @@ settings, or in Chrome DevTools › More tools › Sensors › Location (time zo
   streak still counts yesterday.
 
 ### TZ-005 · Dates in the user's language
-- User: Advanced with two saved reports, language Spanish, then Russian
-- Steps: 1. Open Report › Compare reports (Advanced) and look at the dates in the lists.
+- User: Premium with two saved reports, language Spanish, then Russian
+- Steps: 1. Open Report › Compare reports (Premium) and look at the dates in the lists.
 - Expected: Dates in the compare lists use the language's order: "14/12/2026" in Spanish, "14.12.2026" in Russian
   (English: "12/14/2026").

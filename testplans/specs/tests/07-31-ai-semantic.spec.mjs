@@ -8,7 +8,7 @@ async function catalogueValue(u, key, title) {
 }
 
 test('GOAL-031 · Improve with AI finds the library goal by meaning, not only words', async () => {
-  const u = await persona({ plan: 'advanced' });
+  const u = await persona({ plan: 'premium' });
   await api('POST', `/users/${u.id}/consents`, { token: u.token, body: { kind: 'ai_suggestions', granted: true, source: 'settings' } });
   const health = await catalogueValue(u, 'health', 'Health');
   const sharpen = (title) => api('POST', `/users/${u.id}/ai/goal-sharpening`, { token: u.token,

@@ -42,10 +42,10 @@ describe('AI opt-in (I-16.05)', () => {
     useAuth.mockReturnValue({
       profile: PROFILE, setProfile: vi.fn(),
       entitlements: { features: { 'ai.requests_per_day': 0 }, flags: { ai_kill_switch: true },
-        upgrades: { 'ai.requests_per_day': { plan: 'advanced', plan_name: 'Advanced', limit: 3 } } },
+        upgrades: { 'ai.requests_per_day': { plan: 'premium', plan_name: 'Premium', limit: 3 } } },
     });
     render(<AiSettings />);
-    expect(screen.getByRole('note')).toHaveTextContent('AI drafts per day: up to 0 on your plan. Advanced: up to 3.');
+    expect(screen.getByRole('note')).toHaveTextContent('AI drafts per day: up to 0 on your plan. Premium: up to 3.');
     expect(screen.getByText(/paused for everyone/)).toBeInTheDocument();
   });
 

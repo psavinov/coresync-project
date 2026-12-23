@@ -59,7 +59,7 @@ def test_compare_is_a_paid_feature(client, db, user, headers):
         (403, "FEATURE_NOT_AVAILABLE", "reports.compare")
     assert code(client.get("/users/u1/reports/why?a=x&b=y", headers=headers))[1] == "FEATURE_NOT_AVAILABLE"
     assert client.get("/users/u1/reports/why", headers=headers).status_code == 200      # latest change stays free
-    default_role(db, "advanced")
+    default_role(db, "premium")
     assert client.get("/users/u1/reports/compare?a=x&b=y", headers=headers).status_code == 404   # past the gate
 
 
@@ -76,7 +76,7 @@ def test_auto_weekly_only_on_paid_tiers(app, db, user):
     run_at = dt.datetime(2026, 5, 31, 16, 0)
     assert weekly.create_weekly(db, "u1", run_at) == "not_in_plan"
     assert db.reports.count_documents({}) == 0
-    default_role(db, "advanced")
+    default_role(db, "premium")
     with app.app_context():
         assert weekly.create_weekly(db, "u1", run_at)["trigger"] == "weekly"
 
@@ -88,7 +88,7 @@ def test_free_sees_five_goal_ideas_paid_sees_what_it_asks_for(client, db, planni
     assert stubs["goal_limit"] == 5
     client.get("/users/u1/suggestions/goals?value_id=v1&limit=3", headers=headers)
     assert stubs["goal_limit"] == 3
-    default_role(db, "advanced")
+    default_role(db, "premium")
     client.get("/users/u1/suggestions/goals?value_id=v1&limit=20", headers=headers)
     assert stubs["goal_limit"] == 20
 

@@ -18,7 +18,7 @@ from rbac.features import FeatureError, validate_value
 from util.time_util import utcnow
 
 ROLE_ID_RE = re.compile(r"^[a-z][a-z0-9_-]{1,39}$")
-BUILT_IN_ROLES = ("free", "advanced", "premium", "moderator", "admin")
+BUILT_IN_ROLES = ("free", "premium", "moderator", "admin")
 # Roles the billing webhook may never grant, whatever `assignable_by_billing` says (§7.6).
 STAFF_ROLES = ("moderator", "admin")
 SOURCES = ("manual", "billing", "system")

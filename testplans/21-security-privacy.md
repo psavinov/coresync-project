@@ -1,9 +1,9 @@
 # 21 · Security and privacy (cross-cutting)
 
 ### SEC-001 · Users can't see each other's data
-- Users: Free and Advanced
-- Steps: 1. As Free, open a goal and copy its address (`/app/goals/<id>`). 2. Log in as Advanced and open that address.
-- Expected: Advanced sees "not found" or nothing — never Free's goal.
+- Users: Free and Premium
+- Steps: 1. As Free, open a goal and copy its address (`/app/goals/<id>`). 2. Log in as Premium and open that address.
+- Expected: Premium sees "not found" or nothing — never Free's goal.
 
 ### SEC-002 · Logged-out pages don't leak data
 - User: Free
@@ -27,12 +27,12 @@
 - Expected: "This page is for admins only." until the address is verified.
 
 ### SEC-006 · Contact details are blocked where strangers can read
-- User: Advanced
+- User: Premium
 - Steps: 1. Try email, phone and links in: an invite note, the bio.
 - Expected: Refused in both (COM-008, SOC-009).
 
 ### SEC-007 · Community shows no identity before both accept
-- Users: Advanced and Premium
+- Users: Premium B and Premium
 - Steps: 1. Look at cards, invites and sent invites before acceptance.
 - Expected: Only aliases — never name, email, handle or photo — until an invite is accepted.
 

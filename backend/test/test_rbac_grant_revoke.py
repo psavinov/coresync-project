@@ -43,12 +43,12 @@ def test_grant_is_idempotent_audited_and_bumps_version(db, verified):
 def test_grant_updates_expiry_and_replaces_a_lapsed_row(db, verified):
     now = utcnow()
     soon = now + datetime.timedelta(days=1)
-    grant(db, "v1", "advanced", granted_by="t", expires_at=soon, now=now)
+    grant(db, "v1", "premium", granted_by="t", expires_at=soon, now=now)
     later = now + datetime.timedelta(days=30)
-    assert grant(db, "v1", "advanced", granted_by="t", expires_at=later, now=now)[1] == "updated"
+    assert grant(db, "v1", "premium", granted_by="t", expires_at=later, now=now)[1] == "updated"
     assert db.audit_log.count_documents({"action": "role.update"}) == 1
     after_expiry = later + datetime.timedelta(seconds=1)
-    assert grant(db, "v1", "advanced", granted_by="t", now=after_expiry)[1] == "created"
+    assert grant(db, "v1", "premium", granted_by="t", now=after_expiry)[1] == "created"
     rows = list(db.role_assignments.find({"user_id": "v1"}))
     assert len(rows) == 2 and sum(1 for r in rows if r.get("active")) == 1
     assert any(r.get("revoked_by") == "system:expired" for r in rows)
@@ -132,7 +132,7 @@ def test_only_the_assignments_module_writes_role_assignments():
         text = path.read_text()
         if re.search(r"role_assignments\.(insert|update|replace|find_one_and|bulk_write|delete)", text):
             writers.add(path.relative_to(SRC).as_posix())
-    assert writers == {"rbac/assignments.py"}
+    assert writers == {"rbac/assignments.py", "migrations/versions/0073_two_plans.py"}      # 0073: advanced → premium only
     callers = {p.relative_to(SRC).as_posix() for p in SRC.rglob("*.py")
                if re.search(r"from rbac\.assignments import [^\n]*\bgrant\b|assignments\.grant\(", p.read_text())}
     # The admin API (I-07.10) grants too, but only to a caller who already holds admin.access: never the first admin.

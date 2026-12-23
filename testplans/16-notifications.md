@@ -49,9 +49,9 @@ The bell in the header (inbox), live pop-up messages, and emails (Mailpit).
 
 ### NOT-009 · Plan change notice
 - User: Free
-- Before you start: An admin changes Free's plan to Advanced and back (see 19-admin, ADM-010).
+- Before you start: An admin changes Free's plan to Premium and back (see 19-admin, ADM-010).
 - Steps: 1. Open the inbox.
-- Expected: "Your plan changed to Advanced". The app's limits change without logging out.
+- Expected: "Your plan changed to Premium". The app's limits change without logging out.
 
 ### NOT-010 · Morning summary email
 - User: Free with actions due today, morning summary on

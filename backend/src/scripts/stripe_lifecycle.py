@@ -4,8 +4,8 @@ Runs subscription scenarios in the Stripe sandbox on **test clocks** (simulated 
 (API + worker with STRIPE_SECRET_KEY, and `stripe listen --forward-to localhost:8000/api/v1/billing/webhook`), then
 asserts what CoreSync's database shows for the given user:
 
-* renewal   Advanced monthly → role granted; the clock passes the period end → paid renewal, role extended
-* failure   Advanced monthly; the card starts failing; the renewal fails → past_due, role kept (grace), dunning
+* renewal   Premium monthly → role granted; the clock passes the period end → paid renewal, role extended
+* failure   Premium monthly; the card starts failing; the renewal fails → past_due, role kept (grace), dunning
             email; cancelling → role ended
 * trial     Premium with a 14-day trial → trialing with the role; the clock passes the trial → active, paid
 * tax       what Stripe Tax charges on Premium monthly (€7.99, VAT included) by customer location: Spanish IVA 21 %
@@ -96,34 +96,34 @@ class Run:
         self.out("renewal")
         clock = self.clock("coresync renewal")
         cust = self.customer(clock)
-        sub = self.subscribe(cust, "advanced")
-        self.wait("subscription active and Advanced granted", lambda: self.local(sub["id"]).get("status") == "active"
-                  and self.role("advanced"))
+        sub = self.subscribe(cust, "premium")
+        self.wait("subscription active and Premium granted", lambda: self.local(sub["id"]).get("status") == "active"
+                  and self.role("premium"))
         before = self.local(sub["id"]).get("current_period_end")
         self.advance(clock, 32 * DAY)
         self.wait("renewed: period end moved on and the role extended", lambda: (
             self.local(sub["id"]).get("current_period_end") or before) > before
-            and self.role("advanced") and self.role("advanced")["expires_at"] > before)
+            and self.role("premium") and self.role("premium")["expires_at"] > before)
         self.call("DELETE", f"/v1/subscriptions/{sub['id']}")
-        self.wait("cancelled: role ended", lambda: not self.role("advanced"))
+        self.wait("cancelled: role ended", lambda: not self.role("premium"))
 
     def failure(self):
         self.out("failed payment")
         clock = self.clock("coresync failed payment")
         cust = self.customer(clock)
-        sub = self.subscribe(cust, "advanced")
-        self.wait("subscription active and Advanced granted", lambda: self.role("advanced"))
-        expires = self.role("advanced")["expires_at"] if self.role("advanced") else None
+        sub = self.subscribe(cust, "premium")
+        self.wait("subscription active and Premium granted", lambda: self.role("premium"))
+        expires = self.role("premium")["expires_at"] if self.role("premium") else None
         failing = self.call("POST", "/v1/payment_methods/pm_card_chargeCustomerFail/attach", {"customer": cust["id"]})
         self.call("POST", f"/v1/customers/{cust['id']}", {"invoice_settings": {"default_payment_method": failing["id"]}})
         self.advance(clock, 32 * DAY)
         self.wait("renewal failed: past_due", lambda: self.local(sub["id"]).get("status") == "past_due")
         self.check("role kept during the grace period, expiry unchanged",
-                   bool(self.role("advanced")) and self.role("advanced")["expires_at"] == expires)
+                   bool(self.role("premium")) and self.role("premium")["expires_at"] == expires)
         self.check("dunning email processed (invoice.payment_failed)", self.db[service.EVENTS].count_documents(
             {"type": "invoice.payment_failed", "processed_at": {"$ne": None}}) > 0)
         self.call("DELETE", f"/v1/subscriptions/{sub['id']}")
-        self.wait("cancelled: role ended", lambda: not self.role("advanced"))
+        self.wait("cancelled: role ended", lambda: not self.role("premium"))
 
     def trial(self):
         self.out("trial")

@@ -1,4 +1,4 @@
-"""Upgrade hints (I-07.13, plans/07 §7.5): "Available on Advanced" instead of a dead end.
+"""Upgrade hints (I-07.13, plans/07 §7.5): "Available on Premium" instead of a dead end.
 
 For a feature the user lacks (or a limit they've hit), the hint is the **lowest-ranked** billing-assignable role
 (`assignable_by_billing`, ordered by `rank`) that would improve it: enables a bool feature, or allows more than the

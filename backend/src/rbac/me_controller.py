@@ -2,7 +2,7 @@
 
     {"features": {"<key>": bool | int | null, …}, "roles": ["premium", "free"],
      "plan": "premium", "plan_name": "Premium",
-     "upgrades": {"<key>": {"plan": "advanced", "plan_name": "Advanced", "limit": 25}, …}}   # I-07.13
+     "upgrades": {"<key>": {"plan": "premium", "plan_name": "Premium", "limit": null}, …}}   # I-07.13
 
 The frontend only mirrors this to hide or explain features; the backend still enforces every check.
 """

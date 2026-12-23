@@ -20,15 +20,12 @@ vi.mock('../../util/api/billing.api', () => ({
 
 const FEATURES = {
   free: { 'values.max': { limit: 10 }, 'reports.compare': { enabled: false }, 'ai.requests_per_day': { limit: 0 } },
-  advanced: { 'values.max': { limit: 25 }, 'reports.compare': { enabled: true }, 'ai.requests_per_day': { limit: 3 } },
   premium: { 'values.max': { limit: null }, 'reports.compare': { enabled: true }, 'ai.requests_per_day': { limit: 20 } },
 };
 const PLANS = {
   available: true, primary_currency: 'eur', currencies: ['eur', 'usd'], intervals: ['month', 'year'], vat_included: true,
   free: { id: 'free', name: 'Free', features: FEATURES.free },
   plans: [
-    { id: 'advanced', role: 'advanced', name: 'Advanced', rank: 1, trial_days: 0, features: FEATURES.advanced,
-      prices: { month: { amounts: { eur: 299, usd: 299 } }, year: { amounts: { eur: 2999, usd: 2999 } } } },
     { id: 'premium', role: 'premium', name: 'Premium', rank: 2, trial_days: 14, features: FEATURES.premium,
       prices: { month: { amounts: { eur: 799, usd: 799 } }, year: { amounts: { eur: 7999, usd: 7999 } } } },
   ],
@@ -61,8 +58,8 @@ describe('money (plan 10)', () => {
     expect(formatMoney(2999, 'eur', 'es')).toMatch(/29,99\s€/);
     expect(preferredCurrency('en-US')).toBe('usd');
     expect(preferredCurrency('es-ES')).toBe('eur');
-    expect(priceOf(PLANS.plans[1], 'year', 'usd')).toBe(7999);
-    expect(priceOf(PLANS.plans[1], 'week', 'usd')).toBeNull();
+    expect(priceOf(PLANS.plans[0], 'year', 'usd')).toBe(7999);
+    expect(priceOf(PLANS.plans[0], 'week', 'usd')).toBeNull();
   });
 });
 
@@ -77,7 +74,7 @@ describe('pricing page (E-10.11)', () => {
     expect(premium.getByText("That's €6.67 a month")).toBeInTheDocument();
     expect(screen.getByText('2 months free')).toBeInTheDocument();
     const row = screen.getByRole('row', { name: /^Values/ });
-    expect(within(row).getAllByRole('cell').map((c) => c.textContent)).toEqual(['10', '25', 'Unlimited']);
+    expect(within(row).getAllByRole('cell').map((c) => c.textContent)).toEqual(['10', 'Unlimited']);
     expect(within(screen.getByRole('row', { name: /^AI drafts per day/ })).getAllByLabelText('Not included')).toHaveLength(1);
     expect(within(screen.getByTestId('pricing-free')).getByText('Your plan')).toBeInTheDocument();
     expect(await axeViolations(container)).toEqual([]);
@@ -85,9 +82,9 @@ describe('pricing page (E-10.11)', () => {
 
   test('choosing a plan goes to Stripe Checkout; starting within the withdrawal period is optional (B-097)', async () => {
     renderAt(<PricingPage />, '/pricing?currency=usd');
-    fireEvent.click(await screen.findByRole('button', { name: 'Choose Advanced' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Try Premium free for 14 days' }));
     const dialog = await screen.findByRole('dialog');
-    expect(within(dialog).getByText('$2.99')).toBeInTheDocument();
+    expect(within(dialog).getByText('$7.99')).toBeInTheDocument();
     const box = within(dialog).getByLabelText(/Start my plan within the 14-day withdrawal period/);
     expect(box).not.toBeChecked();
     expect(within(dialog).getByText(/full refund/)).toBeInTheDocument();
@@ -95,21 +92,28 @@ describe('pricing page (E-10.11)', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Continue to payment' }));      // unticked: no error
     await waitFor(() => expect(redirect.to).toHaveBeenCalledWith('https://checkout.stripe.com/c/pay/cs_1'));
     expect(within(dialog).queryByRole('alert')).toBeNull();
-    expect(createCheckoutAPICall).toHaveBeenLastCalledWith({ plan: 'advanced', interval: 'month', currency: 'usd',
+    expect(createCheckoutAPICall).toHaveBeenLastCalledWith({ plan: 'premium', interval: 'month', currency: 'usd',
       immediate_start: false }, PROFILE.token);
   });
 
   test('ticking the box and a discount code are sent along', async () => {
     renderAt(<PricingPage />, '/pricing?currency=usd');
-    fireEvent.click(await screen.findByRole('button', { name: 'Choose Advanced' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Try Premium free for 14 days' }));
     const dialog = await screen.findByRole('dialog');
     fireEvent.click(within(dialog).getByLabelText(/Start my plan within the 14-day withdrawal period/));
     fireEvent.click(within(dialog).getByRole('button', { name: 'Have a discount code?' }));
     fireEvent.change(within(dialog).getByLabelText('Discount code'), { target: { value: ' STUDENT ' } });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Continue to payment' }));
     await waitFor(() => expect(redirect.to).toHaveBeenCalled());
-    expect(createCheckoutAPICall).toHaveBeenLastCalledWith({ plan: 'advanced', interval: 'month', currency: 'usd',
+    expect(createCheckoutAPICall).toHaveBeenLastCalledWith({ plan: 'premium', interval: 'month', currency: 'usd',
       immediate_start: true, coupon: 'STUDENT' }, PROFILE.token);
+  });
+
+  test('a link to the retired Advanced plan opens Premium (I-07.15)', async () => {
+    renderAt(<PricingPage />, '/pricing?plan=advanced');
+    expect(within(await screen.findByRole('dialog')).getByRole('heading', { name: 'Upgrade to Premium' })).toBeInTheDocument();
+    expect(screen.queryByRole('columnheader', { name: 'Advanced' })).toBeNull();
+    expect(screen.queryByRole('row', { name: /Webhooks/ })).toBeNull();
   });
 
   test('an upgrade link opens the preselected plan; errors show in the dialog', async () => {
@@ -124,12 +128,12 @@ describe('pricing page (E-10.11)', () => {
   });
 
   test('subscribers manage billing instead of buying twice; signed-out visitors are sent to log in', async () => {
-    signedIn({ plan: 'advanced', plan_name: 'Advanced', roles: ['advanced'] });
-    getSubscriptionAPICall.mockResolvedValue({ status: 'active', plan: 'advanced', has_billing_account: true });
+    signedIn({ plan: 'premium', plan_name: 'Premium', roles: ['premium'] });
+    getSubscriptionAPICall.mockResolvedValue({ status: 'active', plan: 'premium', has_billing_account: true });
     const { unmount } = renderAt(<PricingPage />);
-    fireEvent.click(await screen.findByRole('button', { name: 'Switch to Premium' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Manage billing' }));
     await waitFor(() => expect(redirect.to).toHaveBeenCalledWith('https://billing.stripe.com/p/session/1'));
-    expect(within(screen.getByTestId('pricing-advanced')).getByRole('button', { name: 'Manage billing' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^(Try|Choose|Switch)/ })).toBeNull();
     unmount();
     useAuth.mockReturnValue({ profile: null, initializing: false, entitlements: null });
     renderAt(<PricingPage />);
@@ -142,15 +146,13 @@ describe('pricing page (E-10.11)', () => {
     const { container } = renderAt(<PricingPage />, '/pricing?checkout=cancelled&plan=advanced&currency=eur');
     expect(await screen.findByText("Paid plans aren't on sale yet. Start free today.")).toBeInTheDocument();
     expect(screen.getByText("Checkout was cancelled: you haven't been charged.")).toBeInTheDocument();
-    for (const id of ['advanced', 'premium']) {
-      const card = within(screen.getByTestId(`pricing-${id}`));
-      expect(card.getByText('Coming soon!')).toBeInTheDocument();
-      expect(card.getByText(id === 'advanced' ? '€2.99' : '€7.99')).toBeInTheDocument();
-      expect(card.queryByRole('button')).toBeNull();
-    }
+    const card = within(screen.getByTestId('pricing-premium'));
+    expect(card.getByText('Coming soon!')).toBeInTheDocument();
+    expect(card.getByText('€7.99')).toBeInTheDocument();
+    expect(card.queryByRole('button')).toBeNull();
     expect(within(screen.getByTestId('pricing-free')).queryByText('Coming soon!')).toBeNull();
     const heads = screen.getAllByRole('columnheader').map((th) => th.textContent);
-    expect(heads).toEqual(['Feature', 'Free', 'AdvancedComing soon!', 'PremiumComing soon!']);
+    expect(heads).toEqual(['Feature', 'Free', 'PremiumComing soon!']);
     expect(screen.queryByRole('dialog')).toBeNull();                 // ?plan= doesn't open a checkout either
     expect(await axeViolations(container)).toEqual([]);
   });
@@ -190,7 +192,7 @@ describe('Settings › Subscription (E-10.13)', () => {
     getSubscriptionAPICall.mockResolvedValue({ ...BASE, status: 'canceled' });
     renderAt(<SubscriptionSettings />, '/settings/subscription');
     expect(await screen.findByText('Your paid plan has ended.')).toBeInTheDocument();
-    expect(screen.getByTestId('upgrade-pitch')).toHaveTextContent('Advanced and Premium are coming soon');
+    expect(screen.getByTestId('upgrade-pitch')).toHaveTextContent('Premium is coming soon');
     expect(screen.queryByRole('link', { name: 'Upgrade your plan' })).toBeNull();
     expect(screen.getByRole('link', { name: 'Compare plans' })).toHaveAttribute('href', '/pricing');
     expect(screen.queryByRole('button', { name: 'Manage billing' })).toBeNull();
@@ -252,20 +254,20 @@ describe('ways to upgrade (plan 10)', () => {
 
 describe('upgrade wherever a plan limits something (plan 10)', () => {
   const UPGRADES = {
-    'reports.auto_weekly': { plan: 'advanced', plan_name: 'Advanced' },
-    'reports.history.max_snapshots': { plan: 'advanced', plan_name: 'Advanced', limit: 52 },
+    'reports.auto_weekly': { plan: 'premium', plan_name: 'Premium' },
+    'reports.history.max_snapshots': { plan: 'premium', plan_name: 'Premium', limit: 52 },
   };
 
-  test('report history: free shows the weekly report upgrade as a button; Advanced the saved-report limit', async () => {
+  test('report history: free shows the weekly report upgrade as a button; a limited plan its saved-report limit', async () => {
     const { HistoryPlanNote } = await import('../../report/ReportHistory');
     signedIn({ plan: 'free', plan_name: 'Free', features: { 'reports.auto_weekly': false, 'reports.history.max_snapshots': 4 },
       upgrades: UPGRADES });
     const { unmount } = renderAt(<HistoryPlanNote />, '/app/report/history');
-    expect(screen.getByRole('note')).toHaveTextContent('The automatic weekly report: available on Advanced.');
-    expect(screen.getByRole('link', { name: 'Upgrade to Advanced' })).toHaveAttribute('href', '/pricing?plan=advanced');
-    expect(screen.getByRole('link', { name: 'Upgrade to Advanced' })).toHaveClass('btn', 'btn-dawn');
+    expect(screen.getByRole('note')).toHaveTextContent('The automatic weekly report: available on Premium.');
+    expect(screen.getByRole('link', { name: 'Upgrade to Premium' })).toHaveAttribute('href', '/pricing?plan=premium');
+    expect(screen.getByRole('link', { name: 'Upgrade to Premium' })).toHaveClass('btn', 'btn-dawn');
     unmount();
-    signedIn({ plan: 'advanced', plan_name: 'Advanced', features: { 'reports.auto_weekly': true, 'reports.history.max_snapshots': 52 },
+    signedIn({ plan: 'premium', plan_name: 'Premium', features: { 'reports.auto_weekly': true, 'reports.history.max_snapshots': 52 },
       upgrades: { 'reports.history.max_snapshots': { plan: 'premium', plan_name: 'Premium', limit: null } } });
     const second = renderAt(<HistoryPlanNote />, '/app/report/history');
     expect(screen.getByRole('note')).toHaveTextContent('Saved reports: up to 52 on your plan. Premium: no limit.');

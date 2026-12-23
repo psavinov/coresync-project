@@ -9,7 +9,7 @@ from test_social_invites import people, send  # noqa: F401  (fixture + helper)
 
 @pytest.fixture
 def chat(client, app, people):  # noqa: F811
-    default_role(people, "advanced")                                  # social.chat is a paid feature
+    default_role(people, "premium")                                  # social.chat is a paid feature
     invite_id = send(client, app, "them").get_json()["id"]
     out = client.post(f"/social/invites/{invite_id}/accept", headers=auth("them")).get_json()
     return people, out["conversation_id"], out["contact_id"]

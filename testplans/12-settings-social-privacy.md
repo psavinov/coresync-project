@@ -125,7 +125,7 @@ Your community card, who can find you, consents and AI. Changes save on their ow
 
 ### SOC-023 · Who can invite you
 - User: Free
-- Steps: 1. Choose "Nobody". 2. Have Advanced try to invite Free (15-community).
+- Steps: 1. Choose "Nobody". 2. Have Premium try to invite Free (15-community).
 - Expected: Saved. Free isn't offered as invitable / the invite is refused. "Only people in my country" and "Anyone
   I'm suggested to" behave as named.
 
@@ -140,9 +140,9 @@ Your community card, who can find you, consents and AI. Changes save on their ow
 - Expected: "Saved." The choice is kept after reload.
 
 ### SOC-026 · AI opt-in
-- User: Advanced
+- User: Premium
 - Steps: 1. Turn on "Get AI suggestions".
-- Expected: "Saved." The help text shows the daily AI limit (3 for Advanced). "Improve with AI" now appears in the goal
+- Expected: "Saved." The help text shows the daily AI limit (30 for Premium). "Improve with AI" now appears in the goal
   editor.
 
 ### SOC-027 · AI paused

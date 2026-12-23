@@ -82,10 +82,10 @@ describe('ValueEditor', () => {
 
   test('[I-07.13] at the plan limit a new value shows the upgrade prompt; a LIMIT_REACHED save does too', () => {
     useAuth.mockReturnValue({ profile: PROFILE, entitlements: { features: { 'values.max': 1 },
-      upgrades: { 'values.max': { plan: 'advanced', plan_name: 'Advanced', limit: 25 } } } });
+      upgrades: { 'values.max': { plan: 'premium', plan_name: 'Premium', limit: 25 } } } });
     const { unmount } = render(<ValueEditor setOpen={vi.fn()} currentValues={[VALUE]} addValue={vi.fn()}
       updateValue={vi.fn()} setSelectedValue={vi.fn()} />);
-    expect(screen.getByRole('note')).toHaveTextContent('Values: up to 1 on your plan. Advanced: up to 25.');
+    expect(screen.getByRole('note')).toHaveTextContent('Values: up to 1 on your plan. Premium: up to 25.');
     unmount();
     renderEditor({ selectedValue: VALUE, currentValues: [VALUE] });                  // editing is never limited
     expect(screen.queryByRole('note')).toBeNull();

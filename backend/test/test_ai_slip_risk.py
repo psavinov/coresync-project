@@ -96,11 +96,11 @@ def runner(db):
                                + [{**log, "user_id": "u1"} for log in _logs("call", ["done"] * 50, today)]
                                + [{"user_id": "u1", "action_id": "call", "occurrence_date": today.isoformat(),
                                    "status": "done"}])
-    default_role(db, "advanced")
+    default_role(db, "premium")
     return user
 
 
-def test_advanced_gets_the_risky_action_with_one_remedy(client, db, runner):
+def test_premium_gets_the_risky_action_with_one_remedy(client, db, runner):
     resp = client.get(URL, headers=auth("u1"))
     assert resp.status_code == 200, resp.get_json()
     data = resp.get_json()

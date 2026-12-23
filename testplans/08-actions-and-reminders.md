@@ -90,22 +90,22 @@ Actions live on a goal's page (`/app/goals/<id>`), at a target level: Minimum, T
   Each idea shows its repeat ("Once", "Weekly"…) and a "+" button.
 
 ### ACT-018 · Add one suggested action
-- User: Advanced
+- User: Premium
 - Steps: 1. In suggested actions click "+" ("Add: <action>").
 - Expected: "Added '<action>'." with Undo; the action appears at that level.
 
 ### ACT-019 · Add all minimum actions at once
-- User: Advanced
+- User: Premium
 - Steps: 1. At the Minimum level click "Add all <n> minimum actions".
 - Expected: "Added <n> actions." Undo removes them all ("Removed again.").
 
 ### ACT-020 · Suggested actions on Free
 - User: Free
 - Steps: 1. Open a goal page of a catalogue value.
-- Expected: "Suggested actions (<n>)" like ACT-017; no "Action ideas: available on Advanced." note.
+- Expected: "Suggested actions (<n>)" like ACT-017; no "Action ideas: available on Premium." note.
 
 ### ACT-021 · Action suggestions while typing
-- User: Advanced
+- User: Premium
 - Steps: 1. In the action editor click into "What will you do?".
 - Expected: "There are <n> suggestions: type, or press the down arrow." Arrow keys move through them; Enter picks one.
 
