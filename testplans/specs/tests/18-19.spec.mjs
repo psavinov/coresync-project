@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { expect, persona, openApp, api, apiLogin, inbox, admin, py, totp, PASSWORD } from '../fx.mjs';
+import { openDetails, expect, persona, openApp, api, apiLogin, inbox, admin, py, totp, PASSWORD } from '../fx.mjs';
 
 async function adminApp(page, A) {
   await page.goto('/');
@@ -40,6 +40,7 @@ test('PLN-002 · Upgrade prompt wording (Compare reports, Free)', async ({ page 
   await api('POST', `/users/${u.id}/reports`, { token: u.token, body: {} });
   await openApp(page, u);
   await page.goto('/app/report');
+  await openDetails(page);
   await expect(page.getByRole('main')).toContainText(/Compar(e|ing) reports(:| is) available on Advanced\./);
   const link = page.getByRole('main').getByRole('link', { name: 'See what each plan includes' }).first();
   const href = await link.getAttribute('href');
@@ -68,11 +69,12 @@ test('PLN-016/ADM-010 · Plan change applies at once; inbox notice; revert', asy
   await api('POST', `/users/${u.id}/reports`, { token: u.token, body: {} });
   await openApp(page, u);
   await page.goto('/app/report');
+  await openDetails(page);
   const LOCK = /Compar(e|ing) reports(:| is) available on Advanced\./;
   await expect(page.getByRole('main')).toContainText(LOCK);
   const g = await raw('POST', `/admin/users/${u.id}/roles`, A.token, { role: 'advanced', note: 'e2e triage PLN-016' });
   expect(g.status, JSON.stringify(g.body)).toBeLessThan(300);
-  await expect.poll(async () => { await page.reload(); return LOCK.test(await page.getByRole('main').innerText()); }, { timeout: 70_000, intervals: [5000] }).toBe(false);
+  await expect.poll(async () => { await page.reload(); await openDetails(page); return LOCK.test(await page.getByRole('main').innerText()); }, { timeout: 70_000, intervals: [5000] }).toBe(false);
   expect(JSON.stringify(await inbox(u))).toMatch(/ROLE_CHANGED|plan changed/i);
   await page.getByRole('banner').getByRole('button', { name: /^Notifications/ }).click();
   await expect(page.getByRole('dialog', { name: 'Notifications' })).toContainText('Your plan changed to Advanced');

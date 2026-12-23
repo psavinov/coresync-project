@@ -13,7 +13,11 @@ test('report, history and weekly review render for a seeded plan', async ({ page
 
   await page.goto('/app/report');
   await expect(page.getByRole('heading', { level: 1, name: 'Report' })).toBeVisible();
-  for (const region of ['Summary', 'Goal health', 'Your values', 'Focus', 'Wins']) {
+  for (const region of ['Summary', 'Best next move', 'Your values']) {
+    await expect(main.getByRole('region', { name: region })).toBeVisible();
+  }
+  await main.locator('summary').filter({ hasText: 'Details' }).click();       // I-02.27: the rest of the report
+  for (const region of ['Goal health', 'Focus', 'Wins']) {
     await expect(main.getByRole('region', { name: region })).toBeVisible();
   }
   await expect(main.getByRole('region', { name: 'Summary' })).toContainText('1 of 1 done');

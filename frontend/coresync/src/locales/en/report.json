@@ -103,7 +103,10 @@
     "hide_named": "Hide \"{{text}}\"",
     "hidden": "Hidden for 30 days.",
     "hide_failed": "We couldn't hide that. Please try again.",
-    "trend_new_rules": "The calculation has changed since {{date}}, so the two scores can't be compared."
+    "trend_new_rules": "The calculation has changed since {{date}}, so the two scores can't be compared.",
+    "best_move": "Best next move",
+    "details": "Details",
+    "details_help": "All next steps, goal health, rhythm, wins and how the score works"
   },
   "cta": {
     "add_goal": "Add a goal",

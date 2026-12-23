@@ -32,6 +32,18 @@ export function moveText(t, move, valueTitle) {
   return move.code === 'MOVE_ADD_WEEKLY_ACTION' ? t('moves.add_weekly', params) : t('moves.pause', params);
 }
 
+/** The button that takes a move to where it's done. */
+export function MoveButton({ move, variant }) {
+  const { t } = useTranslation('report');
+  const adds = move.code === 'MOVE_ADD_WEEKLY_ACTION';
+  return (
+    <Link className={`btn btn-${variant} btn-sm`} to={moveLink(move)}
+      onClick={() => trackEvent('report_move_clicked', { type: adds ? 'add_weekly_action' : 'pause_action' })}>
+      {t(adds ? 'moves.cta_add' : move.goal_id ? 'moves.cta_pause' : 'cta.change_plan')}
+    </Link>
+  );
+}
+
 /**
  * "Biggest moves" (RP-04): up to three computed changes that raise the score most, each with the score it would
  * lead to and a button to the editor that makes it. Computed by the backend from the same engine; never generated.
@@ -49,12 +61,7 @@ export const BestMoves = memo(function BestMoves({ moves, values }) {
           {shown.map((move) => (
             <li key={move.value_id} className={styles.step}>
               <span className={styles.stepText}>{moveText(t, move, titles[move.value_id])}</span>
-              <span className={`${styles.stepButtons} cs-gap`}>
-                <Link className="btn btn-secondary btn-sm" to={moveLink(move)}
-                  onClick={() => trackEvent('report_move_clicked', { type: move.code === 'MOVE_ADD_WEEKLY_ACTION' ? 'add_weekly_action' : 'pause_action' })}>
-                  {t(move.code === 'MOVE_ADD_WEEKLY_ACTION' ? 'moves.cta_add' : 'moves.cta_pause')}
-                </Link>
-              </span>
+              <span className={`${styles.stepButtons} cs-gap`}><MoveButton move={move} variant="secondary" /></span>
             </li>
           ))}
         </ol>

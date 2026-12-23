@@ -122,7 +122,10 @@
     "hide_named": "Ocultar \"{{text}}\"",
     "hidden": "Oculto durante 30 días.",
     "hide_failed": "No pudimos ocultarlo. Inténtalo de nuevo.",
-    "trend_new_rules": "El cálculo ha cambiado desde el {{date}}, así que las dos puntuaciones no se pueden comparar."
+    "trend_new_rules": "El cálculo ha cambiado desde el {{date}}, así que las dos puntuaciones no se pueden comparar.",
+    "best_move": "Mejor próximo paso",
+    "details": "Detalles",
+    "details_help": "Todos los pasos, estado de las metas, ritmo, logros y cómo se calcula"
   },
   "cta": {
     "add_goal": "Añadir una meta",

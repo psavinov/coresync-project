@@ -13,7 +13,8 @@ import {
 import { formatDisplayDate } from '../util/dates';
 import ValueCards from './ValueCards';
 import Rhythm from './Rhythm';
-import { BestMoves, planPage, Simulator } from './WhatIf';
+import { BestMoves, MoveButton, moveText, planPage, Simulator } from './WhatIf';
+import { useRememberedOpen } from '../components/common/MoreOptions';
 import HealthChecklist from './HealthChecklist';
 import { FocusSection, WinsSection } from './FocusAndWins';
 import HowCalculated from './HowCalculated';
@@ -128,15 +129,15 @@ export function NextSteps({ insights, onHide, readOnly = false }) {
       <h2 id="report-next" className={styles.cardTitle}>{t('page.next_steps')}</h2>
       {insights.length ? (
         <ol className={styles.steps}>
-          {/* DS-15 (F14): one primary per screen: the top step; the rest are secondary */}
-          {insights.map((insight, index) => {
+          {/* I-02.27: the page's one primary is the best move above; a saved report has none */}
+          {insights.map((insight) => {
             const text = insightText(t, insight);
             const cta = insightCta(insight);
             return (
               <li key={insight.code} className={styles.step}>
                 <span className={styles.stepText}>{text}</span>
                 {!readOnly && <span className={`${styles.stepButtons} cs-gap`}>
-                  <Link className={`btn ${index === 0 ? 'btn-primary' : 'btn-secondary'} btn-sm`} to={cta.to}>{t(cta.labelKey)}</Link>
+                  <Link className={`btn btn-secondary btn-sm`} to={cta.to}>{t(cta.labelKey)}</Link>
                   <button type="button" className="btn btn-ghost btn-sm" aria-label={t('page.hide_named', { text })}
                     onClick={() => onHide(insight)}>{t('page.hide')}</button>
                 </span>}
@@ -150,11 +151,49 @@ export function NextSteps({ insights, onHide, readOnly = false }) {
 }
 
 /**
+ * The one thing to do next (I-02.27): the move that raises the score most, else the first next step, else "nothing".
+ * The full lists are under Details.
+ */
+function BestMove({ moves, insights, values }) {
+  const { t } = useTranslation('report');
+  const titles = Object.fromEntries(values.map((v) => [v._id, v.title]));
+  const move = (Array.isArray(moves) ? moves : []).find((item) => titles[item.value_id] !== undefined);
+  const cta = !move && insights.length ? insightCta(insights[0]) : null;
+  return (
+    <section aria-labelledby="report-best-move" className={styles.card}>
+      <h2 id="report-best-move" className={styles.cardTitle}>{t('page.best_move')}</h2>
+      <p className={cta || move ? 'mb-2' : 'm-0'}>
+        {move ? moveText(t, move, titles[move.value_id]) : cta ? insightText(t, insights[0]) : t('page.next_none')}
+      </p>
+      {move && <MoveButton move={move} variant="primary" />}
+      {cta && <Link className="btn btn-primary btn-sm" to={cta.to}>{t(cta.labelKey)}</Link>}
+    </section>
+  );
+}
+
+/** Everything beyond the score, the next move and the values (I-02.27); open or closed as the user left it. */
+function Details({ children }) {
+  const { t } = useTranslation('report');
+  const [open, setOpen] = useRememberedOpen('report-details');
+  return (
+    <details className={`${styles.wide} ${styles.more}`} open={open} onToggle={(event) => {
+      if (event.target === event.currentTarget) setOpen(event.currentTarget.open, false);   // also printing, not remembered
+    }}>
+      <summary className={`${styles.card} ${styles.moreSummary}`} onClick={(event) => { event.preventDefault(); setOpen(!open); }}>
+        <h2 className={styles.cardTitle}>{t('page.details')}</h2>
+        <span className={styles.help}>{t('page.details_help')}</span>
+      </summary>
+      <div className={styles.moreBody}>{children}</div>
+    </details>
+  );
+}
+
+/**
  * /app/report (I-02.09, plans/02 §2.5 + §2.8): a page, not a dialog, so the back button and deep links work.
- * The summary card leads: alignment 0–100 with the trend against the latest snapshot, follow-through over 4 weeks,
- * and the top 3 next steps, each with a button to fix it and "Hide for 30 days" (I-02.16, Undo restores).
- * Then the goal health checklist (I-02.11); the second column holds the value cards (I-02.10), Focus and Wins
- * (I-02.12); "How is this calculated?" spans both columns at the end (I-02.13).
+ * I-02.27: one screen answers "how am I doing and what next": the score with its trend and follow-through, the best
+ * next move, and the value cards (I-02.10). Under Details: the AI recap, all moves, the top 3 next steps (fix, or "Hide
+ * for 30 days", I-02.16), goal health (I-02.11), Focus and Wins (I-02.12), rhythm, "Try it yourself", compare and
+ * "How is this calculated?" (I-02.13).
  * Two columns from 992 px, one below.
  */
 const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoal }) {
@@ -257,21 +296,28 @@ const ReportPage = memo(function ReportPage({ values = [], goals = [], updateGoa
         )} />
       <div className={styles.main}>
         <SummaryCard report={report} previous={previous} breakdown={breakdown} />
-        <WeeklyAiSummary />
-        <BestMoves moves={report.moves} values={values} />
-        <NextSteps insights={report.insights?.top || []} onHide={hide} />
-        <HealthChecklist problems={report.insights?.problems || []} goals={goals} onHide={hideEntity} onAchieve={achieve} />
+        <BestMove moves={report.moves} insights={report.insights?.top || []} values={values} />
       </div>
       <div className={styles.side}>
         <ValueCards values={values} byValue={report.metrics?.by_value} rhythm={report.rhythm?.by_value} points={breakdown?.byId} />
-        <FocusSection values={values} goals={goals}
-          focus={(report.insights?.problems || []).find((item) => item.code === 'FOCUS')} />
-        <WinsSection wins={report.insights?.wins || []} goals={goals} streak={report.rhythm?.streak ?? 0} />
       </div>
-      <Rhythm rhythm={report.rhythm} />
-      {simulatorOn && values.length > 1 && <Simulator values={values} goals={goals} current={report.metrics?.alignment ?? null} />}
-      {canCompare ? <CompareLink /> : <UpgradePrompt feature="reports.compare" className={styles.wide} />}
-      <HowCalculated report={report} values={values} />
+      <Details>
+        <div className={styles.main}>
+          <WeeklyAiSummary />
+          <BestMoves moves={report.moves} values={values} />
+          <NextSteps insights={report.insights?.top || []} onHide={hide} />
+          <HealthChecklist problems={report.insights?.problems || []} goals={goals} onHide={hideEntity} onAchieve={achieve} />
+        </div>
+        <div className={styles.side}>
+          <FocusSection values={values} goals={goals}
+            focus={(report.insights?.problems || []).find((item) => item.code === 'FOCUS')} />
+          <WinsSection wins={report.insights?.wins || []} goals={goals} streak={report.rhythm?.streak ?? 0} />
+        </div>
+        <Rhythm rhythm={report.rhythm} />
+        {simulatorOn && values.length > 1 && <Simulator values={values} goals={goals} current={report.metrics?.alignment ?? null} />}
+        {canCompare ? <CompareLink /> : <UpgradePrompt feature="reports.compare" className={styles.wide} />}
+        <HowCalculated report={report} values={values} />
+      </Details>
     </div>
   );
 });

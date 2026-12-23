@@ -115,7 +115,7 @@ describe('ReportPage (I-02.09)', () => {
     expect(reportApi.dismissInsightAPICall).toHaveBeenCalledWith('u1', 'GOALS_OVERDUE', '_', PROFILE.token, expect.any(Function), expect.any(Function));
     expect(screen.queryByText('2 goals are past their deadline.')).toBeNull();
     userEvent.click(await screen.findByRole('button', { name: 'Undo' }));
-    await waitFor(() => expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('2 goals are past their deadline.'));
+    await waitFor(() => expect(within(screen.getByRole('region', { name: 'Next steps' })).getAllByRole('listitem')[0]).toHaveTextContent('2 goals are past their deadline.'));
   });
 
   test('a failed hide puts the insight back and shows an error', async () => {
@@ -128,7 +128,40 @@ describe('ReportPage (I-02.09)', () => {
 
   test('nothing to fix', () => {
     renderPage({ report: { ...REPORT, insights: { problems: [], top: [], wins: [] } } });
-    expect(screen.getByText('Nothing to fix right now. Nice work!')).toBeInTheDocument();
+    expect(screen.getAllByText('Nothing to fix right now. Nice work!')).toHaveLength(2);     // best move, next steps
+  });
+
+  test('I-02.27: score, best move and values first; the rest is in Details, remembered and opened for printing', () => {
+    localStorage.clear();
+    const { unmount } = renderPage();
+    const details = screen.getByRole('heading', { name: 'Details' }).closest('details');
+    const inside = (name) => details.contains(screen.getByRole('heading', { name }));
+    expect(['Summary', 'Best next move', 'Your values'].map((n) => details.contains(screen.getByRole('region', { name: n })))).toEqual([false, false, false]);
+    expect(['Next steps', 'Goal health', 'Focus', 'Wins', 'Your rhythm'].every(inside)).toBe(true);
+    expect(details.open).toBe(false);
+    act(() => { window.dispatchEvent(new Event('beforeprint')); });
+    expect(details.open).toBe(true);
+    unmount();
+    const again = renderPage();                                       // printing isn't the user's choice
+    const summary = () => screen.getByRole('heading', { name: 'Details' }).closest('summary');
+    expect(summary().closest('details').open).toBe(false);
+    userEvent.click(summary());
+    expect(summary().closest('details').open).toBe(true);
+    again.unmount();
+    renderPage();
+    expect(summary().closest('details').open).toBe(true);
+    localStorage.clear();
+  });
+
+  test('I-02.27: the best move is the biggest one, else the first next step, and the only filled button', () => {
+    const { container, unmount } = renderPage({ report: { ...REPORT, moves: [{ code: 'MOVE_ADD_WEEKLY_ACTION', value_id: 'v2', from: 72, to: 79, goal_id: 'g2' }] } });
+    expect(within(screen.getByRole('region', { name: 'Best next move' })).getByText('Plan one more weekly action for Health: 72 → 79')).toBeInTheDocument();
+    expect(container.querySelectorAll('.btn-primary')).toHaveLength(1);
+    unmount();
+    renderPage({ report: { ...REPORT, moves: [] } });
+    const best = within(screen.getByRole('region', { name: 'Best next move' }));
+    expect(best.getByText('2 goals are past their deadline.')).toBeInTheDocument();
+    expect(best.getByRole('link')).toHaveClass('btn-primary');
   });
 
   test('shows loading, then a load error', () => {
@@ -256,7 +289,7 @@ describe('ReportPage (I-02.09)', () => {
     renderPage({ report: { ...REPORT, moves: [{ code: 'MOVE_ADD_WEEKLY_ACTION', value_id: 'v2', goal_id: 'g2', from: 72, to: 79 }] } });
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(headings.indexOf('Biggest moves')).toBe(headings.indexOf('Next steps') - 1);
-    expect(screen.getByText('Plan one more weekly action for Health: 72 → 79')).toBeInTheDocument();
+    expect(within(screen.getByRole('region', { name: 'Biggest moves' })).getByText('Plan one more weekly action for Health: 72 → 79')).toBeInTheDocument();
     expect(screen.getByText('Try it yourself').closest('details')).not.toHaveAttribute('open');
   });
 

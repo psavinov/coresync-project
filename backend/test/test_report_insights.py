@@ -50,11 +50,13 @@ def test_values_without_goals():
                        "priority": 15}
 
 
-def test_goals_without_targets_lists_the_missing_levels():
+def test_goals_without_targets_are_those_with_no_level_at_all():
     values, goals, actions, logs = healthy()
-    goals[0].update(min=None, max="")
+    goals[0].update(min=None, max="")                                      # one level is enough (I-02.27)
+    assert "GOALS_WITHOUT_TARGETS" not in codes(build(values, goals, actions, logs, TODAY))
+    goals[0].update(mid=None)
     insight = codes(build(values, goals, actions, logs, TODAY))["GOALS_WITHOUT_TARGETS"]
-    assert insight["entity_ids"] == ["g1"] and insight["params"]["missing"] == {"g1": ["min", "max"]}
+    assert insight["entity_ids"] == ["g1"] and insight["params"]["missing"] == {"g1": ["min", "mid", "max"]}
     assert insight["priority"] == 2 * 4
 
 
@@ -112,7 +114,7 @@ def fixture_user():
     values = [value("health", 5), value("family", 4), value("fun", 1), value("career", 2)]
     goals = [
         goal("g-run", "health", deadline=dt.datetime(2024, 5, 1)),            # overdue (3 × 5 = 15)
-        goal("g-dinner", "family", min=None),                                 # no targets (2 × 4 = 8) + no actions (2 × 4 = 8)
+        goal("g-dinner", "family", min=None, mid=None, max=None),                                 # no targets (2 × 4 = 8) + no actions (2 × 4 = 8)
         goal("g-trip", "fun", deadline=dt.datetime(2024, 6, 5)),              # due soon (1 × 1)
     ]
     actions = [action("a-run", "g-run", "health"), action("a-trip", "g-trip", "fun")]

@@ -155,6 +155,13 @@ export function rematch(users) {
   return py(`from app_factory import create_app\nfrom util import derived_signals\nfrom social import matching\nctx = create_app().app_context(); ctx.push()\nfor i in ${ids}: derived_signals.recompute(db, i)\nfor i in ${ids}: matching.recompute_for(db, i)\nprint({i: db.match_candidates.count_documents({'user_id': i}) for i in ${ids}})`);
 }
 
+/** I-02.27: open the report's "Details" if it is closed (remembered per user on the device). */
+export async function openDetails(page) {
+  const summary = page.getByRole('main').locator('summary').filter({ has: page.getByRole('heading', { name: 'Details' }) });
+  await summary.waitFor();
+  if (!(await summary.evaluate((el) => el.parentElement.open))) await summary.click();
+}
+
 /** DS-23: open an editor's "More options" section if it is closed (its state is remembered per user). */
 export async function openMore(scope) {
   const toggle = scope.getByRole('button', { name: /^More options/ });

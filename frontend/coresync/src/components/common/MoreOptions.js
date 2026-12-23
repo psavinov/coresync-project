@@ -18,6 +18,15 @@ function storeOpen(key, open) {
   } catch { /* private mode: the choice just isn't remembered */ }
 }
 
+/** `[open, setOpen(open, remember = true)]` for a disclosure that stays as the user left it on this device. */
+export function useRememberedOpen(name) {
+  const { profile } = useAuth() || {};
+  const key = `${profile?._id || 'anon'}:${name}`;
+  const [open, setState] = useState(() => readOpen(key));
+  const setOpen = (next, remember = true) => { setState(next); if (remember) storeOpen(key, next); };
+  return [open, setOpen];
+}
+
 /**
  * "More options" in editors (DS-23, progressive disclosure): optional fields collapsed under a full-width,
  * touch-sized toggle. Open/closed is remembered per user and editor on this device. `summary` names what's inside
@@ -25,12 +34,10 @@ function storeOpen(key, open) {
  */
 export default function MoreOptions({ name, summary, forceOpen = false, children }) {
   const { t } = useTranslation('common');
-  const { profile } = useAuth() || {};
-  const key = `${profile?._id || 'anon'}:${name}`;
-  const [open, setOpen] = useState(() => readOpen(key));
+  const [open, setOpen] = useRememberedOpen(name);
   const id = useId();
   const shown = open || forceOpen;
-  const toggle = () => { setOpen(!shown); storeOpen(key, !shown); };
+  const toggle = () => setOpen(!shown);
   return (
     <div className={styles.more}>
       <button type="button" className={styles.moreToggle} aria-expanded={shown} aria-controls={id} onClick={toggle}>

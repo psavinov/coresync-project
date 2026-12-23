@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { expect, persona, openApp, api, isoDay, inbox, waitForEmail, py, openMore, E2E } from '../fx.mjs';
+import { expect, persona, openApp, api, isoDay, inbox, waitForEmail, py, openMore, E2E, openDetails } from '../fx.mjs';
 
 const main = (page) => page.getByRole('main');
 const toast = (page) => page.getByRole('region', { name: 'Messages' });
@@ -222,6 +222,9 @@ test('REP-001/006/008/010 · Report sections', async ({ page }) => {
   await expect(s).toContainText(/\d+\/100/);
   await expect(s).toContainText(/Your trend shows after your first weekly report\.|(Up|Down) \d+ since/);
   await expect(s).toContainText(/Follow-through/);
+  await expect(main(page).getByRole('region', { name: 'Best next move' })).toBeVisible();
+  await expect(main(page).getByRole('region', { name: 'Next steps' })).toBeHidden();
+  await openDetails(page);
   await expect(main(page).getByRole('region', { name: 'Next steps' })).toBeVisible();
   const v = main(page).getByRole('region', { name: 'Your values' }).getByRole('listitem').first();
   await expect(v).toContainText(/Importance/);
@@ -245,6 +248,7 @@ test('REP-002 · Report without values', async ({ page }) => {
 test('REP-005 · Hide next step', async ({ page }) => {
   await openApp(page, await persona({ data: true }));
   await page.goto('/app/report');
+  await openDetails(page);
   const ns = main(page).getByRole('region', { name: 'Next steps' });
   const first = (await ns.getByRole('listitem').first().innerText()).split('\n')[0];
   await ns.getByRole('button', { name: /^Hide/ }).first().click();
@@ -258,6 +262,7 @@ test('REP-007/009 · Goal health overdue + Mark achieved, wins', async ({ page }
   await api('PATCH', `/users/${u.id}/goals/${u.seed[0].goal._id}`, { token: u.token, body: { deadline: `${isoDay(-2)}T00:00:00` } });
   await openApp(page, u);
   await page.goto('/app/report');
+  await openDetails(page);
   const gh = main(page).getByRole('region', { name: 'Goal health' });
   await expect(gh).toContainText('past its deadline');
   await gh.getByRole('button', { name: /Mark achieved/ }).first().click();
@@ -269,6 +274,7 @@ test('REP-007/009 · Goal health overdue + Mark achieved, wins', async ({ page }
 test('REP-014/034 · Free: no Explain, compare locked', async ({ page }) => {
   await openApp(page, await persona({ data: true }));
   await page.goto('/app/report');
+  await openDetails(page);
   await expect(main(page).getByRole('button', { name: /^Explain/ })).toHaveCount(0);
   await expect(main(page).getByText('Comparing reports: available on Advanced.')).toBeVisible();
   await expect(main(page).getByRole('link', { name: 'See what each plan includes' })).toBeVisible();
@@ -312,6 +318,7 @@ test('REP-030/032/033 · History and compare (Advanced)', async ({ page }) => {
   await expect(main(page).getByRole('link', { name: 'Back to the report' })).toBeVisible();
   await expect(main(page).getByRole('link', { name: 'Compare with the one before' })).toHaveCount(1);
   await page.goto('/app/report');
+  await openDetails(page);
   await main(page).getByRole('link', { name: 'Compare reports' }).click();
   await expect(page).toHaveURL(/\/app\/report\/compare\?a=.+&b=.+/);                 // the latest two
   await expect(main(page).getByRole('heading', { name: 'Value by value' })).toBeVisible();
@@ -391,6 +398,7 @@ test('REP-046 · Your rhythm heatmap; no log download (RP-03)', async ({ page })
   const logRequests = [];
   page.on('request', (req) => { if (/\/action-logs/.test(req.url())) logRequests.push(req.url()); });
   await page.goto('/app/report');
+  await openDetails(page);
   const rhythm = main(page).getByRole('region', { name: 'Your rhythm' });
   await expect(rhythm).toBeVisible();
   const table = rhythm.getByRole('table');
@@ -409,6 +417,7 @@ test('REP-048/049 · Biggest moves and Try it yourself; nothing saved (RP-04)', 
   const u = await persona({ data: true });
   await openApp(page, u);
   await page.goto('/app/report');
+  await openDetails(page);
   const moves = main(page).getByRole('region', { name: 'Biggest moves' });
   await expect(moves).toBeVisible();
   await expect(moves).toContainText('It isn’t a grade.');
@@ -496,16 +505,45 @@ test('ACT-023 · Renew an ended action from Today', async ({ page }) => {
 test('REP-037 · Report header; one filled next-step button', async ({ page }) => {
   await openApp(page, await persona({ data: true }));
   await page.goto('/app/report');
+  await openDetails(page);
   const head = main(page).locator('header').first();
   await expect(head.getByRole('heading', { level: 1, name: 'Report' })).toBeVisible();
   await expect(head).toContainText('How your effort lines up with what matters to you.');
   for (const n of ['Weekly review', 'History', 'Save as PDF']) await expect(head.getByRole('link', { name: n }).or(head.getByRole('button', { name: n })).first()).toBeVisible();
-  const ns = main(page).getByRole('region', { name: 'Next steps' });
-  if (await ns.count()) expect(await ns.locator('.btn-primary').count()).toBeLessThanOrEqual(1);
+  expect(await main(page).locator('.btn-primary').count()).toBeLessThanOrEqual(1);
   await page.setViewportSize({ width: 375, height: 800 });
   for (const n of ['Weekly review', 'History']) {
     const el = head.getByRole('link', { name: n }).or(head.getByRole('button', { name: n })).first();
     const box = await el.boundingBox();
     expect(box.height).toBeLessThan(50);   // one line, no wrapping
   }
+});
+
+test('REP-055 · One screen first; Details remembered', async ({ page }) => {
+  await openApp(page, await persona({ data: true }));
+  await page.goto('/app/report');
+  for (const name of ['Summary', 'Best next move', 'Your values']) await expect(main(page).getByRole('region', { name })).toBeVisible();
+  for (const name of ['Next steps', 'Goal health', 'Focus', 'Wins']) await expect(main(page).getByRole('region', { name })).toBeHidden();
+  await openDetails(page);
+  await expect(main(page).getByRole('region', { name: 'Goal health' })).toBeVisible();
+  await page.reload();
+  await expect(main(page).getByRole('region', { name: 'Goal health' })).toBeVisible();
+});
+
+test('REP-053 · The score counts time, mostly what was done', async ({ page }) => {
+  const u = await persona();
+  const day = isoDay(0);
+  const values = [];
+  for (const title of ['Short', 'Long']) values.push(await api('POST', `/users/${u.id}/values`, { token: u.token, body: { title, weight: 3 } }));
+  const plan = (value, title, repeat_rule, duration_minutes) => api('POST', `/users/${u.id}/actions`, { token: u.token,
+    body: { title, value_id: value._id, repeat: true, repeat_rule, duration_minutes, start_date: `${day}T08:00:00` } });
+  await plan(values[0], 'Stretch', 'daily', 5);
+  await plan(values[1], 'Long walk', 'weekly', 120);
+  const { metrics } = await api('GET', `/users/${u.id}/reports/v2`, { token: u.token });
+  expect(metrics.by_value[values[1]._id].effort).toBeGreaterThan(metrics.by_value[values[0]._id].effort);
+  await openApp(page, u);
+  await page.goto('/app/report');
+  await openDetails(page);
+  await main(page).getByText('How is this calculated?').click();
+  await expect(main(page).getByText(/Effort is time: 75% of it what you did/)).toBeVisible();
 });

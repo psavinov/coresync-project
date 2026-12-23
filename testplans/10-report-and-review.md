@@ -6,7 +6,8 @@
 - User: Free (account has data)
 - Steps: 1. Click "Report".
 - Expected: "Summary" with "Alignment <score> out of 100", a trend line ("Up/Down <n> since <date>", or "Your trend
-  shows after your first weekly report."), "Follow-through <done> of <expected> done" and "Next steps".
+  shows after your first weekly report."), "Follow-through <done> of <expected> done", "Best next move" with one filled button, and "Your values".
+  Everything else is under "Details" (REP-055); the cases below assume it is open.
 
 ### REP-002 · Report without values
 - User: a new account with no values
@@ -171,8 +172,8 @@
 - User: Free (account has data)
 - Steps: 1. Open Report at 1280 px and 375 px.
 - Expected: The title "Report" with "How your effort lines up with what matters to you." and the links "Weekly
-  review", "History" and "Save as PDF" in the header, nothing wrapping. Under "Next steps" only the first step's
-  button is filled blue; the others are outlined.
+  review", "History" and "Save as PDF" in the header, nothing wrapping. Only the "Best next move" button is
+  filled blue; all others are outlined.
 
 ### REP-038 · Open a saved report
 - User: Free with 2+ saved reports (finish the review twice, or save twice via History)
@@ -320,3 +321,13 @@
 - Expected: 1. Its own score, "calculated with an earlier version of the rules", and "half planned … half done" in "How is
   this calculated?". 2. "The calculation has changed since …" instead of a trend. 3. The score line breaks between the
   two; follow-through doesn't. 4. Both scores, no "up / down" and no "What moved the score", with a note.
+
+### REP-055 · One screen first, Details on request
+- User: Free (account has data)
+- Steps: 1. Open Report on a new device. 2. Open "Details", reload. 3. Close it, "Save as PDF". 4. Give one goal only a
+  "Target" level and another no level at all; look at "Goal health".
+- Expected: 1. Score, "Best next move" and "Your values"; the rest is closed. The move is the first of "Biggest moves",
+  or the first next step when no single change helps, or "Nothing to fix right now. Nice work!". 2. Details holds the
+  AI recap, Biggest moves, Next steps, Goal health, Focus, Wins, Your rhythm, "Try it yourself", compare and "How is this
+  calculated?", and stays open after the reload. 3. The PDF has all of it; Details is closed again on the next visit.
+  4. Only the goal without any level is listed as "missing minimum, target, stretch".

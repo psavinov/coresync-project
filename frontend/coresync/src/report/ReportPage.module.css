@@ -957,3 +957,39 @@ td.heat {
   border-radius: var(--cs-radius-pill);
   font-weight: 600;
 }
+
+/* I-02.27: everything beyond the first screen, behind one disclosure. */
+.moreSummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--cs-space-2);
+  cursor: pointer;
+}
+
+.moreSummary .cardTitle {
+  margin: 0;
+}
+
+.moreSummary::after {
+  content: "▾";
+  margin-inline-start: auto;
+  color: var(--cs-text-muted);
+}
+
+.more[open] > .moreSummary::after {
+  content: "▴";
+}
+
+.moreBody {
+  display: grid;
+  gap: var(--cs-space-3);
+  margin-top: var(--cs-space-3);
+}
+
+@media (min-width: 992px) {
+  .moreBody {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}

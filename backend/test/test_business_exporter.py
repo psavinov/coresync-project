@@ -109,7 +109,7 @@ def test_target_fill_and_goal_issues_match_the_hand_built_plan(plan_db):
     fill = {k: v["value"] for k, v in doc["goal_target_fill_ratio"]["buckets"].items()}
     assert fill == {"min": 0.9, "mid": 0.8, "max": 0.7} and doc["goal_target_fill_ratio"]["users"] == 6
     issues = {k: v["value"] for k, v in doc["goal_issues"]["buckets"].items()}
-    assert issues == {"without_actions": 1, "without_targets": 3, "overdue": 1, "due_soon": 1, "stale": 1,
+    assert issues == {"without_actions": 1, "without_targets": 1, "overdue": 1, "due_soon": 1, "stale": 1,
                       "too_many_ongoing": 0}
     assert doc["goal_issues"]["buckets"]["without_targets"]["users"] == 1
     insight = {k: v["value"] for k, v in doc["users_with_insight"]["buckets"].items()}

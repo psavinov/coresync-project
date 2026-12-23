@@ -41,3 +41,5 @@ On paid plans, **Compare reports** shows two saved reports side by side: the sco
 ## Weekly recap and this week's focus
 
 When your weekly report is ready, the notification says your score and check-ins and opens a **recap**: a few cards, one idea each (your week, the biggest mover, last week's focus, wins, one next step). Move with Next, the arrow keys or a swipe; Esc goes back to the full report. Any saved report has "Play recap". The recap is built from saved reports only, so it reads the same later. The goals you pick at the end of the weekly review show on **Today** as "This week's focus" for 14 days, and the next review starts with them ticked, so you can keep, swap or drop them.
+
+The report opens with your score, the best next move and your values. The rest (all next steps, goal health, rhythm, wins and how the score works) is under **Details**, which stays open or closed as you left it.

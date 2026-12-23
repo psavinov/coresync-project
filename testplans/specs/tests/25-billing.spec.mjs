@@ -5,7 +5,7 @@
 //    upgrade buttons on, `useSalesOpen`) and a checkout URL from `page.route` mocks;
 //  - everything that needs Stripe's own pages (payment, portal, test clocks, VAT) is manual: see the plan.
 import { test } from '@playwright/test';
-import { expect, persona, openApp, api, py, inbox, waitForEmail, expectNoRawKeys, E2E } from '../fx.mjs';
+import { openDetails, expect, persona, openApp, api, py, inbox, waitForEmail, expectNoRawKeys, E2E } from '../fx.mjs';
 
 const APP = 'http://localhost:3100';
 const AMOUNTS = { advanced: { month: 299, year: 2999 }, premium: { month: 799, year: 7999 } };
@@ -305,6 +305,7 @@ test('BIL-018 · Upgrade prompt opens /pricing with the Advanced checkout', asyn
   await mockBilling(page);
   await openApp(page, u);
   await page.goto('/app/report');
+  await openDetails(page);
   await page.getByRole('main').getByRole('link', { name: 'Upgrade to Advanced' }).first().click();
   await expect(page).toHaveURL(/\/pricing\?plan=advanced/);
   await expect(page.getByRole('dialog', { name: 'Upgrade to Advanced' })).toBeVisible();
@@ -699,6 +700,7 @@ test('BIL-092 · No upgrade button anywhere in the beta', async ({ page }) => {
   await expect(s.getByRole('link', { name: 'Compare plans' })).toHaveAttribute('href', '/pricing');
   for (const path of ['/app/report', '/app/report/history']) {
     await page.goto(path);
+    if (path === '/app/report') await openDetails(page);
     await expect(page.getByRole('main').getByRole('note').first()).toContainText(/available on Advanced\./);
     await expect(page.getByRole('main').getByRole('link', { name: /^Upgrade to / })).toHaveCount(0);
     await expect(page.getByRole('main').getByRole('link', { name: 'See what each plan includes' }).first()).toBeVisible();

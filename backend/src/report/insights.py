@@ -40,7 +40,7 @@ def build(values, goals, actions, logs, today):
         problems.append(_insight("VALUES_WITHOUT_GOALS", no_goals, _max_weight(no_goals, weights), count=len(no_goals)))
 
     missing = {g["_id"]: [lvl for lvl in TARGET_LEVELS if not level_set(g, lvl)] for g in open_goals}
-    missing = {gid: levels for gid, levels in missing.items() if levels}
+    missing = {gid: levels for gid, levels in missing.items() if len(levels) == len(TARGET_LEVELS)}   # I-02.27: none at all
     if missing:
         problems.append(_insight("GOALS_WITHOUT_TARGETS", missing, _max_weight({value_of[g] for g in missing}, weights),
                                  count=len(missing), missing=missing))
