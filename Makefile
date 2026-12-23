@@ -116,8 +116,8 @@ metrics-docs:
 	cd backend/src && ../.venv/bin/python -m scripts.metrics_catalog
 
 # SF-033: promtool syntax check + unit tests of the alert rules (monitoring/alerts.yml, alerts.test.yml).
-PROMTOOL_IMAGE := prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
-ALERTMANAGER_IMAGE := prom/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba
+PROMTOOL_IMAGE := prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+ALERTMANAGER_IMAGE := prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
 alert-rules-test:
 	docker run --rm -v "$(CURDIR)/monitoring:/m:ro" --entrypoint /bin/promtool $(PROMTOOL_IMAGE) check rules /m/alerts.yml /m/rules.yml
 	docker run --rm -v "$(CURDIR)/monitoring:/m:ro" --entrypoint /bin/promtool $(PROMTOOL_IMAGE) test rules /m/alerts.test.yml

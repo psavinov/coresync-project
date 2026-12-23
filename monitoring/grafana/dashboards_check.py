@@ -19,7 +19,7 @@ REPO = ROOT.parents[1]
 sys.path.insert(0, str(ROOT))
 import build_dashboards as bd  # noqa: E402
 
-PROMTOOL = "prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996"
+PROMTOOL = "prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c"
 FORBIDDEN = ("user", "user_id", "email", "ip", "path", "token", "id", "message", "url", "session", "request_id")
 EXTERNAL_PREFIX = ("node_", "container_", "probe_", "mongodb_", "redis_", "dramatiq_", "alertmanager_", "prometheus_", "process_",
                    "python_", "scrape_", "coresync_backup_", "coresync_restore_drill_")
