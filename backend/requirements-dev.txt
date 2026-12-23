@@ -10,4 +10,4 @@ bandit==1.9.4
 pip-tools==7.4.1
 dkimpy==1.1.8     # I-11.14: verifies DKIM signatures from the Postfix/OpenDKIM container in tests
 moto==5.2.6       # I-05.11: in-process S3 for the storage adapter tests
-hypothesis==6.170.28  # I-06.03: property-based tests of the social relationship rules
+hypothesis==6.177.1  # I-06.03: property-based tests of the social relationship rules
