@@ -1,5 +1,5 @@
 #!/bin/sh
-# Compile the I-16.12 lockfiles inside python:3.12-slim with backend/ mounted at the working directory
+# Compile the I-16.12 lockfiles inside python:3.13-slim with backend/ mounted at the working directory
 # (`make lock-onnx`): requirements-onnx-export.lock (build stage; constrained to requirements-embeddings.lock) and
 # requirements-onnx.lock (API image, installed --no-deps: only the three pinned packages, with every wheel's hash).
 set -eu

@@ -1816,11 +1816,9 @@ typing-extensions==4.16.0 \
     # via
     #   -c /tmp/constraints.txt
     #   anyio
-    #   httpx2
     #   huggingface-hub
     #   pydantic
     #   pydantic-core
-    #   pyopenssl
     #   torch
     #   typing-inspection
 typing-inspection==0.4.5 \

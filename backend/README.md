@@ -1,7 +1,7 @@
 # Backend
 
 The CoreSync API and everything that runs beside it: live notifications, background jobs, the scheduler and the
-database migrations. One Python 3.12 codebase, several processes, all started by the root `docker-compose.yml`.
+database migrations. One Python 3.13 codebase, several processes, all started by the root `docker-compose.yml`.
 
 | Folder | Contents |
 |--------|----------|

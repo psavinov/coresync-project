@@ -1,5 +1,5 @@
 #!/bin/sh
-# Compile requirements-embeddings.lock for the worker image (I-03.18). Run inside python:3.12-slim with backend/
+# Compile requirements-embeddings.lock for the worker image (I-03.18). Run inside python:3.13-slim with backend/
 # mounted at the working directory (`make lock-embeddings`): torch's CPU wheels are Linux-only. Shared packages are
 # constrained to requirements.lock (hashes stripped) so the worker runs the same versions as the API.
 set -eu

@@ -10,8 +10,8 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 PY := backend/.venv/bin/python
-# The backend targets Python 3.12 (as in the Docker image); plain python3 may be an older system build.
-PYTHON312 ?= $(shell command -v python3.12 || echo python3)
+# The backend targets Python 3.13 (as in the Docker image); plain python3 may be an older system build.
+PYTHON313 ?= $(shell command -v python3.13 || echo python3)
 FE := frontend/coresync
 COVERAGE_MIN := 90
 
@@ -21,7 +21,7 @@ check: lockfiles backend frontend security budget metrics-check licences-check
 	@echo "✔ make check passed"
 
 install:
-	cd backend && $(PYTHON312) -m venv .venv && .venv/bin/pip install --require-hashes -r requirements-dev.lock
+	cd backend && $(PYTHON313) -m venv .venv && .venv/bin/pip install --require-hashes -r requirements-dev.lock
 	cd $(FE) && npm ci
 
 lockfiles:
@@ -71,20 +71,20 @@ budget:
 # pip-tools 7.4 doesn't run on the pip the app venv pins (26.x), so it gets its own small venv.
 LOCKTOOLS := backend/.venv-locktools
 lock:
-	test -x $(LOCKTOOLS)/bin/pip-compile || { $(PYTHON312) -m venv $(LOCKTOOLS) && $(LOCKTOOLS)/bin/pip install -q "pip<25.1" pip-tools==7.4.1; }
+	test -x $(LOCKTOOLS)/bin/pip-compile || { $(PYTHON313) -m venv $(LOCKTOOLS) && $(LOCKTOOLS)/bin/pip install -q "pip<25.1" pip-tools==7.4.1; }
 	cd backend && .venv-locktools/bin/pip-compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements.lock requirements.txt
 	cd backend && .venv-locktools/bin/pip-compile -q --generate-hashes --strip-extras --allow-unsafe --no-header -o requirements-dev.lock requirements-dev.txt
 	@# pip-compile writes this machine's absolute path into the "via" comments: keep it relative
 	cd backend && sed -i.bak "s#-r $$PWD/#-r #" requirements-dev.lock && rm requirements-dev.lock.bak
 
 # I-03.18: the worker image's lock (requirements.txt + CPU torch + transformers). Linux wheels, so it is compiled in
-# a python:3.12-slim container (backend/scripts/lock_embeddings.sh).
+# a python:3.13-slim container (backend/scripts/lock_embeddings.sh).
 lock-embeddings:
-	docker run --rm -v "$(CURDIR)/backend:/w" -w /w python:3.12-slim sh scripts/lock_embeddings.sh
+	docker run --rm -v "$(CURDIR)/backend:/w" -w /w python:3.13-slim sh scripts/lock_embeddings.sh
 
 # I-16.12: the API image's onnxruntime set and the build stage's ONNX export tools (Linux wheels, same container).
 lock-onnx:
-	docker run --rm -v "$(CURDIR)/backend:/w" -w /w python:3.12-slim sh scripts/lock_onnx.sh
+	docker run --rm -v "$(CURDIR)/backend:/w" -w /w python:3.13-slim sh scripts/lock_onnx.sh
 
 # I-15.03: breaking-change check of the public API against the committed snapshot (oasdiff in Docker; not part of
 # `make check`). Unacknowledged ERR-level changes fail; acknowledge them in backend/api-contract/CHANGELOG.md (see that file).

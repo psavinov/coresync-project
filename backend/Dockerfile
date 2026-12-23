@@ -21,9 +21,9 @@ RUN /opt/venv/bin/pip install --no-deps --require-hashes -r requirements-onnx.lo
 
 # The runtime venv: onnxruntime's tooling (tools/, transformers/, quantization/) is not needed to run a model.
 FROM build-api AS venv
-RUN rm -rf /opt/venv/lib/python3.12/site-packages/onnxruntime/tools \
-      /opt/venv/lib/python3.12/site-packages/onnxruntime/transformers \
-      /opt/venv/lib/python3.12/site-packages/onnxruntime/quantization
+RUN rm -rf /opt/venv/lib/python3.13/site-packages/onnxruntime/tools \
+      /opt/venv/lib/python3.13/site-packages/onnxruntime/transformers \
+      /opt/venv/lib/python3.13/site-packages/onnxruntime/quantization
 
 # I-03.18: worker extras and the model, fetched at build time only.
 FROM build-api AS build-worker
@@ -60,7 +60,7 @@ ENV PATH="/opt/venv/bin:$PATH" \
 COPY --from=venv /opt/venv /opt/venv
 # Nothing installs packages at runtime: drop pip from the venv and the base Python (I-12.17, fewer scanner findings).
 RUN /usr/local/bin/python -m pip uninstall -y -q pip \
- && rm -rf /opt/venv/bin/pip* /opt/venv/lib/python3.12/site-packages/pip /opt/venv/lib/python3.12/site-packages/pip-*.dist-info
+ && rm -rf /opt/venv/bin/pip* /opt/venv/lib/python3.13/site-packages/pip /opt/venv/lib/python3.13/site-packages/pip-*.dist-info
 WORKDIR /app/src
 COPY --chown=coresync:coresync src/ /app/src/
 USER coresync
@@ -74,7 +74,7 @@ FROM runtime AS worker
 USER root
 COPY --from=build-worker /opt/venv /opt/venv
 COPY --from=build-worker /opt/models /opt/models
-RUN rm -rf /opt/venv/bin/pip* /opt/venv/lib/python3.12/site-packages/pip /opt/venv/lib/python3.12/site-packages/pip-*.dist-info
+RUN rm -rf /opt/venv/bin/pip* /opt/venv/lib/python3.13/site-packages/pip /opt/venv/lib/python3.13/site-packages/pip-*.dist-info
 USER coresync
 ENV SUGGESTIONS_EMBEDDINGS=on \
     EMBEDDINGS_MODEL_DIR=/opt/models/paraphrase-multilingual-MiniLM-L12-v2 \
