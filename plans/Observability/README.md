@@ -48,7 +48,7 @@ Order: OB-01 → OB-02 → (OB-03…OB-09 in any order) · OB-10 → OB-11 → O
 - **Security:** SR-20 (logging/monitoring/IR) consumes OB-14 alerts; SF-033 rules stay and get extended; the prod Grafana is in scope for SR-19 (infrastructure) and SR-17 (secrets).
 - **Plans 12 and 14:** extend §12.6 observability and §14 analytics dashboards; `metrics_daily` stays the single definition of KPIs.
 - **Plan 10 (billing):** revenue metrics (OB-13) wait for it.
-- **Simplification (CS):** none; but keep new code in `backend/src/metrics/` and `monitoring/` (OB-02) so it doesn't spread.
+- **Simplification (CS):** none; but keep new code in [`backend/src/metrics/`](../../backend/src/metrics/README.md) and [`monitoring/`](../../monitoring/README.md) (OB-02) so it doesn't spread.
 
 ## Item priorities
 
@@ -65,7 +65,7 @@ Order: OB-01 → OB-02 → (OB-03…OB-09 in any order) · OB-10 → OB-11 → O
 2. Walk the checklist. Gaps or deferrals found on the way → copy `_TEMPLATE-item.md` to `Items/OI-NNN-<slug>.md` and list it in the task's Items table.
 3. Implement in small commits `[OB-NN] <summary>` (CLAUDE.md format; no body, no trailers). Changing a metric also changes the Metrics-Catalog in the same commit.
 4. Tick the task's progress steps and run `python3 plans/Observability/sync-observability.py` to rebuild [`Observability.md`](Observability.md).
-5. Dashboards, alert rules and Grafana config are committed in `monitoring/` (tracked), never kept only in a Grafana volume or in `plans/`.
+5. Dashboards, alert rules and Grafana config are committed in [`monitoring/`](../../monitoring/README.md) (tracked), never kept only in a Grafana volume or in [`plans/`](../README.md).
 6. A task is ✅ only after step 4 (verified on the `monitoring` stack: series counted, queries return data, promtool and dashboard lint green).
 
 ## Deployment design (summary; details in OB-19 and OB-20)
@@ -99,4 +99,4 @@ Observability/
   Items/OI-NNN-<slug>.md    gaps, deferrals, decisions
 ```
 
-Repo files created during implementation (not now): `backend/src/metrics/` (definitions, enums, helpers), `backend/src/metrics_exporter/`, `monitoring/` (prometheus, alerts, blackbox, rules, grafana provisioning, generator), `docs/observability/`, `docs/runbooks/` additions, Makefile targets `metrics-check`, `alert-rules-test`, `dashboards-check`.
+Repo files created during implementation (not now): [`backend/src/metrics/`](../../backend/src/metrics/README.md) (definitions, enums, helpers), [`backend/src/metrics_exporter/`](../../backend/src/metrics_exporter/README.md), [`monitoring/`](../../monitoring/README.md) (prometheus, alerts, blackbox, rules, grafana provisioning, generator), [`docs/observability/`](../../docs/observability/README.md), [`docs/runbooks/`](../../docs/runbooks/README.md) additions, Makefile targets `metrics-check`, `alert-rules-test`, `dashboards-check`.

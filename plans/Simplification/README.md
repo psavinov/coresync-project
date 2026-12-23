@@ -44,7 +44,7 @@ Order: P0 strictly first → P1 → P2 and P3 in parallel → P4 → P5. Estimat
 ## Tasks vs items
 
 - **CS-NN task** = one angle/area: scope it, find candidates, prioritise, do the P1 ones, summarise.
-- **SI-NNN item** = one concrete, independently committable simplification, in `Items/`. Fields:
+- **SI-NNN item** = one concrete, independently committable simplification, in [`Items/`](Items/README.md). Fields:
   - **Kind:** Remove · Inline · Merge · Extract · Restructure · Rename/Move
   - **Priority:** **P1** high payoff, low risk (do in this cycle) · **P2** worthwhile, moderate effort/risk · **P3** nice to have
   - **Risk:** Low (covered by tests, local change) · Medium (several call sites, partial coverage) · High (hotspot, dynamic usage, weak coverage → add characterization tests first or drop)

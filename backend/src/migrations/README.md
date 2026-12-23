@@ -13,7 +13,7 @@ In Docker: `docker compose run --rm migrate` (runs automatically before `api` st
 ## Suggestion templates (seed)
 
 Migration `0011_suggestion_templates` seeds `value_templates` (and goal/action templates once the content waves
-land) from `content/suggestions/` as an EN draft import. After editing the YAML, publish with:
+land) from [`content/suggestions/`](../../../content/suggestions/README.md) as an EN draft import. After editing the YAML, publish with:
 
 ```bash
 cd backend/src
@@ -21,7 +21,7 @@ cd backend/src
 ../.venv/bin/python -m suggestions.importer --draft             # apply (drop --draft once RU/ES are complete)
 ```
 
-The import never deletes: removed ids are deactivated. In Docker the `migrate` service mounts `./content` and sets
+The import never deletes: removed ids are deactivated. In Docker the `migrate` service mounts [`./content`](../../../content/README.md) and sets
 `SUGGESTIONS_CONTENT_DIR`; set `SUGGESTIONS_SEED=0` to skip the seed. The old `default_values` collection and its
 `GET /default_values` alias were dropped in I-03.19 (migration 0024); the suggestions API (I-03.06) serves the catalogue.
 

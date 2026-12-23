@@ -30,4 +30,4 @@ docker compose --profile monitoring up -d            # the local stack
 make metrics-check dashboards-check alert-rules-test  # what CI-style checks run
 ```
 
-Handover state and the open items of the plan are in `plans/Observability/` (not in git).
+Handover state and the open items of the plan are in [`plans/Observability/`](../../plans/Observability/README.md) (not in git).

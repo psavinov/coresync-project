@@ -1,7 +1,7 @@
 # Email templates (MJML)
 
 Sources: `src/<template>/<lang>.mjml` (HTML) and `src/<template>/<lang>.txt` (plain text; the first
-line is `Subject: …`). Shared pieces live in `src/_partials/`. Placeholders are Jinja2 (`{{ name }}`),
+line is `Subject: …`). Shared pieces live in [`src/_partials/`](src/_partials/README.md). Placeholders are Jinja2 (`{{ name }}`),
 filled in by `backend/src/email_delivery/templates.py`. In the `.mjml` file, use `{{ subject }}` as the
 `<mj-title>`; the subject comes from the `.txt` file.
 

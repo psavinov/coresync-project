@@ -1,6 +1,6 @@
 # AI-assisted coaching: backend module (plans/16)
 
-`backend/src/ai/`: one pipeline for every coaching feature. Nothing leaves our infrastructure with the default
+[`backend/src/ai/`](../../backend/src/ai/README.md): one pipeline for every coaching feature. Nothing leaves our infrastructure with the default
 back-end, and output is always a **draft** the user accepts, edits or dismisses.
 
 ```python
@@ -220,7 +220,7 @@ rhythm has enough history; else spread).
 
 ## Evals (I-16.10)
 
-`backend/src/ai/evals/`: an offline set of 100 synthetic situations per use case × language (4 × 3 × 100 = 1 200;
+[`backend/src/ai/evals/`](../../backend/src/ai/evals/README.md): an offline set of 100 synthetic situations per use case × language (4 × 3 × 100 = 1 200;
 `situations.py`, seeded, no real data, every 10th one with a sensitive topic), a rubric (`rubric.py`) and a runner:
 
 ```
