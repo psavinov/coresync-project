@@ -120,9 +120,10 @@ venv's console scripts may still point at the old project folder until you rebui
 2. `backend/.venv/bin/python scripts/smoke_api.py` (`BASE=http://localhost:8000`) → 15 steps `ok`, "smoke flow
    passed": sign-up with the ALTCHA proof of work, value → goal → daily action, due today, check-in, report v2,
    weekly-review snapshot, morning-summary preference, value reorder, cookie refresh, inbox, account deletion.
-3. In the browser (http://localhost:3000): sign up (the verification email is in Mailpit), add a value from the
+3. Test accounts with sample data: [`testplans/test-users/`](../testplans/test-users/README.md) (`-n 5` makes five).
+4. In the browser (http://localhost:3000): sign up (the verification email is in Mailpit), add a value from the
    catalogue, a goal and an action, check it in on Today, open Report, History, Weekly review and Map (desktop).
-4. Offline/PWA only works on a production build: `npm run build && npm run preview` (port 3000), then DevTools →
+5. Offline/PWA only works on a production build: `npm run build && npm run preview` (port 3000), then DevTools →
    Application → Service workers, and "Offline" to see Today offline: check-ins are queued on the device and sync when you go back online (I-15.12, docs/pwa-offline-check-ins.md).
 
 ## Automated checks

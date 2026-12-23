@@ -26,6 +26,9 @@ Passwords are kept outside these documents — ask the test lead.
 The four fixed accounts are already email-verified and older than 7 days, so community features are available to
 them. When a case says "a new account", sign up a fresh one.
 
+**Need more accounts, or accounts with data already in them?** [test-users/](test-users/README.md) creates as many as
+you want in the local stack, on Free or Premium.
+
 ## Before the first test run: give each fixed account some data
 
 The fixed accounts start empty, so their first login opens the setup wizard. Once per account (Free, Premium,
