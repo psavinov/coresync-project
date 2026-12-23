@@ -1,10 +1,10 @@
 # Reviewed gitleaks findings (I-12.16, 2026-12-02): none of these is a secret. Format: commit:file:rule:line.
 # Test-only SECRET_KEY for the pytest app.
-8d1094646ad40d900bb6c307ad08676a9556baf2:backend/test/conftest.py:generic-api-key:24
+4d996db6ec77599f42312f256f96a2fc1a942d71:backend/test/conftest.py:generic-api-key:24
 # Fake token inside a message that the redaction test checks gets scrubbed.
-8d1094646ad40d900bb6c307ad08676a9556baf2:backend/test/test_error_tracking.py:generic-api-key:130
+4d996db6ec77599f42312f256f96a2fc1a942d71:backend/test/test_error_tracking.py:generic-api-key:130
 # Google reCAPTCHA *site* key (public by design, shipped in every page; reCAPTCHA was replaced by ALTCHA in I-13.08).
-8d1094646ad40d900bb6c307ad08676a9556baf2:docs/aws_guide.txt:generic-api-key:4
-8d1094646ad40d900bb6c307ad08676a9556baf2:backend/src/frontend/static/js/main.304942f4.js:generic-api-key:2
+4d996db6ec77599f42312f256f96a2fc1a942d71:docs/aws_guide.txt:generic-api-key:4
+4d996db6ec77599f42312f256f96a2fc1a942d71:backend/src/frontend/static/js/main.304942f4.js:generic-api-key:2
 # Throwaway sign-up passphrase in the ZAP scan's sample request bodies (I-13.16), for an account on the E2E stack.
-2e07831d8281860a6cee5f5932632fd47d2c74b8:scripts/zap/openapi_spec.py:generic-api-key:41
+6909f9c94ef91e4a85a30d6a1e18255c56b48fb9:scripts/zap/openapi_spec.py:generic-api-key:41
