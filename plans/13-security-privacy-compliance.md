@@ -1,5 +1,9 @@
 # 13. Security, privacy & compliance plan
 
+**Status:** technical part implemented; legal texts are drafted and need a lawyer; the DPIA, records of processing and contracts are pending · [tracker](Decomposition-internal/PROGRESS.md) · [external tracker](Decomposition-external/PROGRESS.md)
+
+The text below is the original plan. "Today" and "current" describe the app before it was implemented.
+
 > **Third-party services policy:** in-house and self-hosted open-source options are the default in this plan. Paid, free-tier or cloud services mentioned here are **last-resort alternatives only**: there's no need to implement them without the author's explicit consent. (Exceptions: the deployment platform choice in plan 0 §5, and Stripe for payments.)
 
 **Why it's needed:** the code-level security work (plans 01–03) is done, but there's no **programme**: no legal documents, GDPR records, browser security headers (FE-17 is still open), MFA, supply-chain controls or incident process. The product stores sensitive personal data (values can reveal health, religion and family situation) and adds social matching (plan 6) and payments (plan 10). That raises the bar, and investors will ask during due diligence.

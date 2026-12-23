@@ -32,7 +32,11 @@ Every issue has an ID. Where an issue can be tested, the suite in `backend/test`
 | BE-21 | ✅ Fixed (one item left to you) | Unused imports removed. `ruff` is configured (`ruff.toml`) and runs in CI. Request-body boilerplate is shared through `util/http.py`. The stale FE build in `backend/src/frontend` is **left in place for you to delete**; nothing serves it. |
 | BE-16+ | ✅ Follow-up (plans/03) | httpOnly rotating refresh-cookie sessions (`sessions` collection, hashed secrets, reuse detection), 15-minute access tokens bound to a session (`sid`), CSRF header and Origin check, `/auth/logout` and `/auth/logout-all`. |
 | BE-23 | ✅ Fixed | `requirements*.txt`, `.python-version` (3.12). |
-| BE-24 | 🟡 Partly done | `.github/workflows/ci.yml` runs both suites (backend coverage gate 95%). **`git init` is still up to you.** |
+| BE-24 | ✅ Fixed | The code is in git and on GitHub; `.github/workflows/ci.yml` runs `make check`. |
+| BE-26 | ✅ Fixed | Structured logs with request ids (I-12.11), in-house error tracking (I-12.12), health endpoints (I-12.04). |
+| BE-27 | 🟡 Partly done | Images, Compose stack and a production override exist (I-12.01–03), and the old build is gone (BI-006). Hosting and infrastructure as code are pending (E-12). |
+| BE-28 | 🟡 Partly done | Deletion, export and retention work (I-13.12, I-13.13), and the privacy policy is drafted. A lawyer's review is pending (E-13.01). |
+| BE-29 | ✅ Fixed | `/api/v1` and a generated OpenAPI spec (I-15.01, I-15.02). |
 | BE-25 | ✅ Fixed | Per-IP sliding-window limits: login 10/min, signup 5/min, refresh 30/min, Google and Facebook 10/min. 429 responses include `Retry-After`. `TRUST_PROXY=true` honours `X-Forwarded-For`. State is in-memory per worker; use Redis or the gateway when you scale out. |
 
 Severity scale: **Critical**: the app is broken or exploitable now. **High**: data loss, a broken feature, or an auth/security flaw. **Medium**: wrong results in edge cases, or fragility. **Low**: hygiene.

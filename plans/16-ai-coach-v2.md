@@ -1,5 +1,9 @@
 # 16 v2. AI features: analysis and improvement proposal (no standalone model servers)
 
+**Status:** implemented · [tracker](Decomposition-internal/PROGRESS.md)
+
+The text below is the original plan. "Today" and "current" describe the app before it was implemented.
+
 > **Constraint:** no standalone AI tools (Ollama, llama.cpp server, vLLM, hosted LLM APIs). Everything below runs
 > **in-process** with our own code and pip libraries: the existing `rules` engine, numpy, the local MiniLM embedding
 > model already shipped in the worker (I-03.18), and at most two small new runtime libraries (`onnxruntime`,

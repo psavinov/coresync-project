@@ -1,6 +1,6 @@
 # Design system, visual identity and UX: plan
 
-**Status:** planned (not implemented) · **Tracker:** [`Design.md`](Design.md) (generated) · **Specs:** [`Design-System.md`](Design-System.md) · [`UX-Hints.md`](UX-Hints.md) · [`Hero-Image.md`](Hero-Image.md)
+**Status:** implemented; two ideas deferred · **Tracker:** [`Design.md`](Design.md) (generated) · **Specs:** [`Design-System.md`](Design-System.md) · [`UX-Hints.md`](UX-Hints.md) · [`Hero-Image.md`](Hero-Image.md)
 
 ## Why
 
@@ -39,7 +39,7 @@ New logo (DI-001, deferred) · switching away from Bootstrap/react-bootstrap (pl
 - **Restyle, don't rebuild.** react-bootstrap keeps behaviour and accessibility; we replace the look via Sass variables and CSS Modules.
 - **Budgets stay.** CSS ≤ 35 KB gzip (DS-03 makes room first; DI-002), fonts ≤ 120 KB per page, hero AVIF ≤ 60/180 KB.
 - **Fix the UI before adding a hint.** A tip exists only for a new concept or an invisible interaction; dismissed means gone on every device.
-- **Plan first, code later.** This folder is the plan; implementation starts on the owner's go, task by task.
+- **Plan first, code later.** This folder was the plan; implementation started on the owner's go, task by task.
 
 ## Item priorities
 
@@ -56,7 +56,7 @@ New logo (DI-001, deferred) · switching away from Bootstrap/react-bootstrap (pl
 2. Walk the checklist. Gaps or deferrals → copy `_TEMPLATE-item.md` to `Items/DI-NNN-<slug>.md` and list it in the task's Items table.
 3. Commit in small steps `[DS-NN] <summary>` (CLAUDE.md format; no body, no trailers). Token changes and the contrast test change in the same commit; intentional snapshot updates in the same commit as the style change.
 4. Tick progress steps and run `python3 plans/Design/sync-design.py` to rebuild [`Design.md`](Design.md).
-5. Plan-only material (screenshots, mock-ups, hero previews) stays in this git-ignored folder; anything the app or docs need goes to the repo (`frontend/coresync/…`, `docs/design-system.md`, `docs/licences/images.md`).
+5. Plan-only material (screenshots, mock-ups, hero previews) stays in this folder; anything the app or docs need goes to the repo (`frontend/coresync/…`, `docs/design-system.md`, `docs/licences/images.md`).
 6. A task is ✅ only after step 4: verified on the full matrix (light + dark × 375 / 768 / 1280 px, `Design-System.md` §10) with budgets green.
 
 ## Relation to other plans

@@ -1,5 +1,9 @@
 # 8. Notifications plan: real-time delivery over Server-Sent Events (SSE)
 
+**Status:** implemented · [tracker](Decomposition-internal/PROGRESS.md)
+
+The text below is the original plan. "Today" and "current" describe the app before it was implemented.
+
 ## 8.1 Current state
 
 | Piece | Today |

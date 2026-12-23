@@ -1,6 +1,6 @@
 # Observability: metrics, dashboards and Grafana for admins: plan
 
-**Status:** planned (not implemented) · **Tracker:** [`Observability.md`](Observability.md) (generated) · **Catalog:** [`Metrics-Catalog.md`](Metrics-Catalog.md) · **Dashboards:** [`Dashboards.md`](Dashboards.md)
+**Status:** implemented; the owner's walk-through and sign-off (OB-21) are left · **Tracker:** [`Observability.md`](Observability.md) (generated) · **Catalog:** [`Metrics-Catalog.md`](Metrics-Catalog.md) · **Dashboards:** [`Dashboards.md`](Dashboards.md)
 
 ## Why
 

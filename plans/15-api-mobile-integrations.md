@@ -1,5 +1,9 @@
 # 15. API v1, mobile apps & integrations plan
 
+**Status:** API part implemented; mobile apps and calendar sync are pending · [tracker](Decomposition-internal/PROGRESS.md) · [external tracker](Decomposition-external/PROGRESS.md)
+
+The text below is the original plan. "Today" and "current" describe the app before it was implemented.
+
 > **Third-party services policy:** in-house and self-hosted open-source options are the default in this plan. Paid, free-tier or cloud services mentioned here are **last-resort alternatives only**: there's no need to implement them without the author's explicit consent. (Exceptions: the deployment platform choice in plan 0 §5, and Stripe for payments.)
 
 **Why it's needed:** the one-pager targets **standalone mobile apps by Q3 2027**. The API has no versioning, documentation or pagination (BE-29 is still open), and its auth is browser-cookie based (plan 03), which native apps can't use as is. The only integration (Google Calendar) is a one-way, client-side export that breaks when the user's Google token expires.

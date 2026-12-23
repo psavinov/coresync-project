@@ -2,7 +2,7 @@
 
 
 
-The beta runs on one server with Docker: the app at **https://coresync.me**, the API at **https://api.coresync.me**. Billing stays off (everyone is on Free, paid plans show "Coming soon!"). Google sign-in and Community (Discover, invites, contacts, chat) are on. Sign-up needs an invite code.
+The beta runs on one server with Docker: the app at **https://coresync.me**, the API at **https://api.coresync.me**. Billing stays off (everyone is on Free, paid plans show "Coming soon!"). Google sign-in is on. Community (Discover, invites, contacts, chat) is off (I-06.27). Sign-up needs an invite code.
 
 ## What you need before you start
 
@@ -177,7 +177,7 @@ Google sign-up also asks for the invite code, like email sign-up.
 
 | Feature | State in this beta | How |
 | --- | --- | --- |
-| Community (Discover, invites, contacts, chat) | On for everyone | The `social` flag, switched on in Step 6 |
+| Community (Discover, invites, contacts, chat) | Off, frozen (I-06.27) | The `social` flag; off on a new database |
 | Sign in with Google | On | `GOOGLE_CLIENT_ID` |
 | Passkeys and two-factor login | On | Nothing to set; they use coresync.me |
 | AI coach | On (built-in rules, no paid AI service) | Default |
@@ -185,7 +185,7 @@ Google sign-up also asks for the invite code, like email sign-up.
 | Photo and file storage | On, stored in the database | Default (`STORAGE_BACKEND=gridfs`) |
 | Billing and paid plans | Off ("Coming soon!") | `BILLING_ENABLED=false` |
 
-Note: `docs/beta.md` planned Community to stay off in wave 1 until the privacy assessment (DPIA) is signed, because matching uses people's values. Turning it on now changes that decision: update `docs/beta.md` and the beta terms to match.
+Note: Community stays off until every condition in `docs/beta.md` ("When Community comes back") is met, including a signed privacy assessment (DPIA), because matching uses people's values.
 
 ## Step 6: Start everything
 
@@ -227,14 +227,8 @@ C="docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile pro
    ```sh
    $C run --rm api python -m scripts.grant_role --email you@example.com --role admin --note "initial admin"
    ```
-6. Turn on Community for everyone:
-
-   ```sh
-   mongo() { $C exec -T -e Q="$1" mongo sh -c 'mongosh --quiet -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin coresync --eval "$Q"'; }
-   mongo 'db.flags.updateOne({_id:"social"},{$set:{enabled:true,rollout:100,"targeting.cohorts":[]}}); db.flag_settings.updateOne({_id:"global"},{$inc:{version:1}},{upsert:true})'
-   ```
-
-   Testers see it after their next page reload, or within 15 minutes. To turn it off again, run the same with `enabled:false`.
+6. Leave Community off. The `social` flag is off on a new database, so there is nothing to do. How to turn it on later is in
+   `docs/beta.md`.
 
 If something fails, see what a service says: `$C logs --tail 100 api` (or `proxy`, `worker`, `migrate`).
 
@@ -249,7 +243,7 @@ Tick each one before you send the first invite.
 - [ ] The confirmation email arrives in the inbox, not in spam (try a Gmail address)
 - [ ] Sign in with Google works in a private browser window
 - [ ] Today, Values, Goals and the AI coach work
-- [ ] Discover and chat show up in the menu (Community is on)
+- [ ] Discover and chat do not show up in the menu (Community is off)
 - [ ] Plans page: paid plans say "Coming soon!", nothing can be bought
 - [ ] Send feedback from the profile menu; a reply to support@ becomes a ticket
 - [ ] Live updates stay connected: `PROD=1 IDLE_SECONDS=330 scripts/proxy_idle_check.sh`

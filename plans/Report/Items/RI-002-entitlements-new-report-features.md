@@ -70,5 +70,5 @@ Why it can wait · until when · accepted by.
 
 ## Acceptance criteria
 
-- [ ] The table above is accepted or changed by the owner and recorded here
-- [ ] Feature keys, seed and the pricing/plan comparison texts agree with it
+- [x] The table above is accepted or changed by the owner and recorded here
+- [x] Feature keys, seed and the pricing/plan comparison texts agree with it

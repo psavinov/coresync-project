@@ -16,7 +16,7 @@
 Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. Tick each step when it's finished and merged locally; then run `python3 plans/sync-progress.py`.
 
 - [ ] 1. Generate VAPID keys; store in secrets
-- [ ] 2. `pywebpush` sender in the delivery router; remove endpoints on 404/410
+- [x] 2. `pywebpush` sender in the delivery router; remove endpoints on 404/410
 - [ ] 3. Mocked push-service harness for tests; real delivery verified via browser push services
 - [ ] 4. Acceptance criteria verified, docs/plans updated, task marked ✅
 

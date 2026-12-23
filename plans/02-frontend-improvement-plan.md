@@ -29,6 +29,11 @@ All coding issues FE-01 to FE-16 are fixed. Every former `knownBug` guard is now
 | FE-15 | ✅ | **Migrated from CRA to Vite 5 + Vitest 2.** `vite.config.js` keeps the `.js` sources (JSX enabled), the `REACT_APP_*` variable names (`envPrefix`, read through `import.meta.env`; unset API URL means same origin), port 3000 and the `build/` output. `index.html` moved to the project root. The tests run on Vitest/jsdom with `@testing-library/jest-dom/vitest` (Jest APIs mapped to `vi.*`), with coverage thresholds of 90% lines and 85% branches. ESLint keeps the `react-app` rules in `.eslintrc.cjs`. `react-scripts` (1,222 packages) is removed, and `node_modules` went from about 930 MB to 300 MB. `Envs.sh` points to port 8000. CI runs lint, tests with coverage, and the build. |
 | FE-19 | ✅ | **`moment` replaced with `date-fns`** through `src/util/dates.js` (parse and format local ISO strings, `atTime`, UTC RRULE `UNTIL`); `DATE_FORMAT` is now `'P'`. `html2pdf.js` is loaded on demand when a PDF is exported, so the main bundle is **474 kB instead of 1,114 kB** (gzip 153 vs 342 kB). |
 | FE-16 | ✅ | `DialogShell` wraps every modal: role=dialog, aria-modal, a labelled title, Escape closes it, Tab is trapped, and focus is restored on close. `clickable()` gives role, tab stop, Enter/Space and an aria-label to every clickable span/icon. The bell and "Get Started" are real buttons. The logo has alt text. Social icons only become links when `REACT_APP_SOCIAL_*` URLs are configured. |
+| FE-17 | ✅ | CSP and security headers (I-13.02). |
+| FE-18 | ✅ | In-app dialogs and toasts (I-04.04), new responsive layout, loading and empty states (plan 04). |
+| FE-20 | ✅ | English, Russian and Spanish (plan 01). |
+| FE-21 | ✅ | The old committed build is removed (BI-006). |
+| FE-22 | ✅ | The unrelated template is removed. |
 
 Verified (after the Vite migration): 362 Vitest tests, 99% lines / 95% branches (v8 coverage), `npm run lint` clean, `vite build` succeeds, and the dev server and preview were smoke-tested. An end-to-end API walk against a real MongoDB with the frontend's request shapes passed all 17 checks.
 

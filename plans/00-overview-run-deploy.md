@@ -77,6 +77,9 @@ Main user flows today:
 
 ## 3. What is missing (functionality)
 
+> **Update:** this list is from before the plans were carried out. All of these gaps are now closed, except that Community and
+> paid plans are switched off for the beta. Facebook login was removed instead of finished. See [README.md](README.md).
+
 Ordered by impact on the core promise ("people actually follow through"):
 
 | # | Gap | Why it matters | Covered by |
@@ -97,6 +100,8 @@ Ordered by impact on the core promise ("people actually follow through"):
 ---
 
 ## 4. Running the app locally
+
+> **Update:** the maintained guide is [`docs/local-development.md`](../docs/local-development.md). Use it if the two differ.
 
 ### 4.0 Quick start with Docker (recommended)
 
@@ -206,6 +211,9 @@ External consoles to configure once:
 ---
 
 ## 5. Production deployment
+
+> **Update:** newer options and prices are in [`docs/deployment-options.md`](../docs/deployment-options.md). The hosting decision
+> (E-00.02) is still pending.
 
 ### 5.1 Target architecture
 
@@ -317,7 +325,7 @@ Whatever the platform: staging plus production environments, infrastructure as c
 
 ## 6. MVP code review
 
-The first code review of the MVP, before the plans above. It covers `backend/src` (Flask + MongoDB API) and `frontend/coresync` (React SPA). It is kept as a record: the fix status and test counts are from that time.
+The first code review of the MVP, before the plans above. It covers `backend/src` (Flask + MongoDB API) and `frontend/coresync` (React SPA). It is kept as a record: the fix status and test counts are from that time. The current status of each issue is in the two review plans below; only hosting (BE-27) and the lawyer's review (BE-28) are left.
 
 | File | Contents |
 |------|----------|

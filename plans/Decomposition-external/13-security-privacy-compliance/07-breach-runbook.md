@@ -4,7 +4,7 @@
 |-------|-------|
 | **ID** | E-13.07 |
 | **Type** | Task |
-| **Status** | ⬜ Not started |
+| **Status** | 🟨 In progress |
 | **Estimate** | 0.5 d |
 | **Depends on** | — |
 | **Source** | [`13-security-privacy-compliance.md`](../../13-security-privacy-compliance.md) §13.2 Breach process |
@@ -21,7 +21,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 _Fill in whenever you pause: what's done, what's half-done (files/branches touched), the exact next step, open questions or blockers._
 
-- —
+- The runbook is `docs/runbooks/security-incident.md`, with a breach register template and a tabletop done on paper (SF-032). Left: the owner fills in the contacts and repeats the tabletop.
 
 ## Value
 

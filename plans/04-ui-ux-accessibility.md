@@ -1,5 +1,9 @@
 # 4. UI/UX and accessibility plan
 
+**Status:** implemented · [tracker](Decomposition-internal/PROGRESS.md)
+
+The text below is the original plan. "Today" and "current" describe the app before it was implemented.
+
 > **Third-party services policy:** in-house and self-hosted open-source options are the default in this plan. Paid, free-tier or cloud services mentioned here are **last-resort alternatives only**: there's no need to implement them without the author's explicit consent. (Exceptions: the deployment platform choice in plan 0 §5, and Stripe for payments.)
 
 ## 4.1 How the "canvas" works today

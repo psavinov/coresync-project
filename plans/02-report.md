@@ -1,5 +1,9 @@
 # 2. Report improvement plan
 
+**Status:** implemented · [tracker](Decomposition-internal/PROGRESS.md) · continued in [Report](Report/README.md)
+
+The text below is the original plan. "Today" and "current" describe the app before it was implemented.
+
 ## 2.1 What the report does today
 
 Backend `GET /users/{id}/report` (`report_controller.py`) returns raw lists plus flags. The frontend (`ReportDisplay.js`) turns them into prose:

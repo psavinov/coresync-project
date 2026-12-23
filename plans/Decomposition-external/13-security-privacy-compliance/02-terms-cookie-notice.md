@@ -4,7 +4,7 @@
 |-------|-------|
 | **ID** | E-13.02 |
 | **Type** | Task |
-| **Status** | ⬜ Not started |
+| **Status** | 🟨 In progress |
 | **Estimate** | 1 d + legal |
 | **Depends on** | — |
 | **Source** | [`13-security-privacy-compliance.md`](../../13-security-privacy-compliance.md) §13.1 |
@@ -22,7 +22,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 _Fill in whenever you pause: what's done, what's half-done (files/branches touched), the exact next step, open questions or blockers._
 
-- —
+- Terms (with acceptable use and moderation) and the cookie notice are written in en, es and ru and shown in the app (SF-039, BR-16). Left: decide whether separate community guidelines are needed, and a lawyer's review.
 
 ## Value
 

@@ -1,6 +1,6 @@
 # Security & data-privacy review: plan
 
-**Status:** planned · **Tracker:** [`Security-Review.md`](Security-Review.md) (generated)
+**Status:** review done and signed off ([REPORT.md](REPORT.md)); a few findings are still open · **Tracker:** [`Security-Review.md`](Security-Review.md) (generated)
 
 ## Why
 
@@ -42,7 +42,7 @@ OWASP ASVS 5.0 L2 (existing sheet `docs/security/asvs-l2.md`), OWASP WSTG, OWASP
 
 - Test only the **local stack** (or a staging stack the owner names), never production or third-party systems beyond their test modes (Stripe test mode, Google test client).
 - Use seeded test accounts per role (anon, user A, user B, premium, moderator, admin). No real user data in tests, fixtures or notes.
-- **Never paste secret values or real personal data** into findings or scan outputs: redact (`sk_live_…REDACTED`). `plans/` is git-ignored; keep it that way.
+- **Never paste secret values or real personal data** into findings or scan outputs: redact (`sk_live_…REDACTED`). `plans/` is in git, so anything written here is shared with everyone who can read the repository.
 - No DoS/load testing beyond simple rate-limit checks.
 - A secret found in git history counts as exposed: rotate it.
 

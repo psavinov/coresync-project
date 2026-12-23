@@ -1,5 +1,9 @@
 # 10. Billing & subscriptions plan
 
+**Status:** built and tested in the Stripe sandbox, switched off for the beta; the live account, terms of sale and VAT registration are pending · [external tracker](Decomposition-external/PROGRESS.md)
+
+The text below is the original plan. "Today" and "current" describe the app before it was implemented.
+
 > **Third-party services policy:** Stripe remains the chosen payment processor (an explicit exception to the in-house-first policy, because payment processing can't be built in-house). Optional Stripe add-ons that have an in-house alternative (e.g. Stripe Tax → our own VAT rate table) default to the in-house option, and the paid add-on needs the author's explicit consent. The alternatives table in §10.2.1 is for reference only; switching providers needs the author's consent.
 
 **Why it's needed:** the business model (one-pager: Basic free / Advanced $0.99 / Premium $2.99 per month) and plan 7's role matrix assume paid tiers exist, but nothing can take payment today. Plan 7 lists Stripe as "later, 4 d"; this plan makes it concrete. It's needed before the public launch if revenue validation is a Seed goal.

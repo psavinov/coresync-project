@@ -1,5 +1,9 @@
 # 14. Product analytics, feature flags, experiments & user feedback plan
 
+**Status:** implemented · [tracker](Decomposition-internal/PROGRESS.md) · the experiments module was later removed (I-14.18)
+
+The text below is the original plan. "Today" and "current" describe the app before it was implemented.
+
 > **Third-party services policy:** in-house and self-hosted open-source options are the default in this plan. Paid, free-tier or cloud services mentioned here are **last-resort alternatives only**: there's no need to implement them without the author's explicit consent. (Exceptions: the deployment platform choice in plan 0 §5, and Stripe for payments.)
 
 **Why it's needed:** the one-pager says the Seed round is for "model validation", and every plan defines success metrics (activation, follow-through, invite acceptance, conversion). There's no way to measure any of them today, no safe way to roll features out gradually, and no in-app channel for user feedback.

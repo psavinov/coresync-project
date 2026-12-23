@@ -12,7 +12,7 @@ The numbers here are a snapshot. The linked trackers are generated from the task
 | Track | Planned | Done | Pending | Tracker |
 |-------|--------:|-----:|---------|---------|
 | Internal tasks (plans 01–16) | 314 | **314** | none | [PROGRESS](Decomposition-internal/PROGRESS.md) |
-| External tasks (need a third party) | 78 | 15 | 7 in progress, 56 not started | [PROGRESS](Decomposition-external/PROGRESS.md) |
+| External tasks (need a third party) | 78 | 19 | 13 in progress, 46 not started | [PROGRESS](Decomposition-external/PROGRESS.md) |
 | Bugs | 126 | **126** | none | [Known-Bugs](Bugs/Known-Bugs.md) |
 | Security review | 25 | **25** | of 47 findings: 38 fixed, 3 accepted, 3 in progress, 3 open | [Security-Review](Security/Security-Review.md) |
 | Simplification | 19 | **19** | none | [Simplification](Simplification/Simplification.md) |
@@ -31,7 +31,7 @@ The product plans, with their tasks split into **internal** (can be done locally
 
 | Plan | Topic | Internal | External |
 |------|-------|---------:|---------:|
-| 00 | [Running and deploying](00-overview-run-deploy.md) | – | 0 / 7 |
+| 00 | [Running and deploying](00-overview-run-deploy.md) | – | 1 / 7 |
 | 01 | [Localization](01-localization.md) (EN, RU, ES) | 20 / 20 ✅ | – |
 | 02 | [Report](02-report.md), check-ins, history | 27 / 27 ✅ | – |
 | 03 | [Suggestions](03-suggestions-engine.md) and onboarding | 20 / 20 ✅ | – |
@@ -41,9 +41,9 @@ The product plans, with their tasks split into **internal** (can be done locally
 | 07 | [Roles and entitlements](07-rbac.md) | 15 / 15 ✅ | – |
 | 08 | [Live notifications](08-notifications-sse.md) | 22 / 22 ✅ | – |
 | 09 | [Graphics and style](09-graphics-style.md) | 24 / 24 ✅ | – |
-| 10 | [Billing](10-billing-subscriptions.md) (Stripe) | – | 15 / 20 |
+| 10 | [Billing](10-billing-subscriptions.md) (Stripe) | – | 16 / 20 |
 | 11 | [Email and push](11-email-push-delivery.md) | 15 / 15 ✅ | 0 / 8 |
-| 12 | [Platform and operations](12-platform-operations.md) | 20 / 20 ✅ | 0 / 17 |
+| 12 | [Platform and operations](12-platform-operations.md) | 20 / 20 ✅ | 2 / 17 |
 | 13 | [Security, privacy, compliance](13-security-privacy-compliance.md) | 20 / 20 ✅ | 0 / 11 |
 | 14 | [Analytics, flags, feedback](14-analytics-flags-feedback.md) | 18 / 18 ✅ | – |
 | 15 | [API, mobile, integrations](15-api-mobile-integrations.md) | 15 / 15 ✅ | 0 / 13 |
@@ -72,7 +72,7 @@ After the product plans came six quality tracks: [Security](Security/README.md),
 | Mail server, DNS records and deliverability | BR-11, E-11.01–04 |
 | Backup, restore and rollback drills on that host | BR-12 |
 | On-call, release process, cost caps | BR-13, BR-14 |
-| Legal minimum: privacy policy, terms, real company details | BR-16, BI-016, E-13.01–03 |
+| Legal minimum: a lawyer's review of the drafted privacy policy and terms, real company details | BR-16, BI-016, E-13.01–03 |
 | Data protection assessment (DPIA) for matching; until then Community stays off | BR-17, BI-010, E-13.06 |
 | Finish the performance, reliability and test-gap reviews | BR-01, BR-02, BR-06 |
 | Phone layouts, real-world pass, usability test | BI-015, BR-21, BR-22 |
@@ -82,14 +82,14 @@ After the product plans came six quality tracks: [Security](Security/README.md),
 
 ### Before taking payments
 
-Final pricing decision, the live Stripe account, trials and coupons, terms of sale and VAT registration
-(E-10.01, 02, 17, 18, 20).
+A check of the P&L against Stripe fees, the live Stripe account, terms of sale and VAT registration
+(E-10.01, 02, 18, 20).
 
 ### Later
 
 - **Web Push** (E-11.05–08): the code is in place; it needs a production key and tests with real browsers.
-- **Automated delivery** (E-12): image builds, deployment, environments. The repository is now on GitHub with a CI
-  workflow, but these tasks haven't been updated for that yet.
+- **Automated delivery** (E-12): the repository, CI workflow and Dependabot are in place; branch protection, image
+  builds, deployment and environments are left.
 - **Mobile apps and integrations** (E-15): Google Calendar sync, Sign in with Apple, app stores.
 - **Report follow-ups** (RI-004–007): use check-in notes, share a report, richer AI explanations, continue a review on another
   device.
@@ -108,8 +108,8 @@ plans/
 ```
 
 Each task file is the source of truth for its own status. After changing one, run the script that rebuilds its tracker:
-`python3 plans/sync-progress.py`, or the `sync-*.py` in the track's folder. A "planned" status at the top of a track's
-README is from when the track was written; go by its tracker. This page is written by hand, so update its numbers too.
+`python3 plans/sync-progress.py`, or the `sync-*.py` in the track's folder. This page
+and the status line at the top of each plan and track README are written by hand, so update them too.
 
 ### IDs
 
