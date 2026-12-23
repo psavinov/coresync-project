@@ -29,6 +29,7 @@ node_modules/
 
 # Claude Code project instructions (local only)
 CLAUDE.md
+.claude
 
 # Database backups (scripts/backup.sh, I-12.14): never commit
 backups/
