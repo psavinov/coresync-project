@@ -84,8 +84,8 @@ outside services. Every option below has to place **each** of these.
 | C5 | **Worker** (Dramatiq) | `coresync-worker` (≈ 1.8 GB: CPU-only torch + the local multilingual embeddings model) | always on, 1–N | **1.5–2 GB RAM**, 1 vCPU | C8, C9, C10, C11, outgoing HTTPS (webhooks) |
 | C6 | **Scheduler** | `coresync-api` (`python -m jobs.scheduler`) | always on, 1–2 replicas (a Redis lock per fire time prevents double runs) | 0.25 vCPU, 256 MB | C9 → queues jobs for C5 |
 | C7 | **Migrations** | `coresync-api` (`python -m migrations upgrade`) | one-off before each deploy (takes a lock, safe to rerun) | — | C8 |
-| C8 | **MongoDB 7** | managed or `mongo:7` | authenticated, TLS off-host; replica set for HA and point-in-time recovery (the code needs no transactions, so a standalone server also works) | TTL indexes, GridFS (default avatar storage), 13 months of analytics events | — |
-| C9 | **Redis 7** | managed (Redis/Valkey) or `redis:7` | rate limits, SSE pub/sub, **Dramatiq job broker**, scheduler locks | **persistence (AOF) and `noeviction`**: it holds queued jobs. `docker-compose.prod.yml` sets it (§0.2 P5); on managed Redis set it in the parameter group | — |
+| C8 | **MongoDB 9** | managed or `mongo:9` | authenticated, TLS off-host; replica set for HA and point-in-time recovery (the code needs no transactions, so a standalone server also works) | TTL indexes, GridFS (default avatar storage), 13 months of analytics events | — |
+| C9 | **Redis 8** | managed (Redis/Valkey) or `redis:8` | rate limits, SSE pub/sub, **Dramatiq job broker**, scheduler locks | **persistence (AOF) and `noeviction`**: it holds queued jobs. `docker-compose.prod.yml` sets it (§0.2 P5); on managed Redis set it in the parameter group | — |
 | C10 | **Outgoing mail** (SMTP) | own `coresync-postfix` (Postfix + OpenDKIM, I-11.14) **or** an SMTP relay | verification, reset, reminders, digests, weekly recap | SPF, DKIM, DMARC, matching reverse DNS (PTR); **port 25 outbound** for own Postfix, which most clouds block by default | internet |
 | C11 | **Incoming mail** (IMAP) | any IMAP mailbox on the domain | bounces (`BOUNCE_IMAP_*`, VERP) and the support inbox (`SUPPORT_IMAP_*`) | two mailboxes, e.g. `bounce@` and `support@` | read by C5 |
 | C12 | **Object storage** (S3 API) | optional | avatars with `STORAGE_BACKEND=s3` (default: GridFS in Mongo); off-site encrypted backups | CORS rule for the SPA origin; lifecycle rule expiring `u/*/avatar-upload/` after 1 day (unconfirmed uploads; the presigned PUT signs the declared length, SF-020) | C3, backup job |
@@ -174,7 +174,7 @@ the first paid invoice), so our own Postfix can send mail. Similar alternatives:
    └───────────────┬─────────────────────┘
                    ▼ private network (TLS + auth)
    ┌─ db-1/2/3 ────────────────────────────┐  ┌─ ops-1 ──────────────────────────────┐
-   │ MongoDB 7 replica set (3 data nodes)  │  │ Prometheus · Grafana · Umami/Metabase │
+   │ MongoDB 9 replica set (3 data nodes)  │  │ Prometheus · Grafana · Umami/Metabase │
    │ + Percona Backup for MongoDB (PITR)   │  │ postfix + OpenDKIM (port 25, PTR set) │
    │ Redis 7 (AOF, noeviction) on db-1     │  └──────────────────────────────────────┘
    └───────────────────────────────────────┘
@@ -241,7 +241,7 @@ one person can run it. Limits: DigitalOcean blocks outgoing SMTP ports, so mail 
                       └─ /events/*    → events   (1–4 instances)   ← verify stream duration (spike)
                     App Platform workers: worker (2 GB+), scheduler ×1–2 · PRE_DEPLOY job: migrate
                       │  VPC (trusted sources only)
-                      ├─ Managed MongoDB 7: 3-node replica set, daily backups + 7-day PITR
+                      ├─ Managed MongoDB 9: 3-node replica set, daily backups + 7-day PITR
                       ├─ Managed Valkey (Redis-compatible): noeviction, persistence on
                       └─ Spaces (S3) + Spaces CDN: avatars, encrypted off-site dumps
  Mail out: SMTP relay on :2525/587 (Amazon SES eu-west-1, or our own Postfix on a VPS outside DO)

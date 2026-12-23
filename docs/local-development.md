@@ -9,7 +9,7 @@ migrations, API, worker, scheduler, `/health/ready`, and the full API smoke flow
 
 | Piece | Needed for | Compose service | Port |
 |-------|-----------|-----------------|------|
-| MongoDB 7 | everything | `mongo` | 27017 |
+| MongoDB 9 | everything | `mongo` | 27017 |
 | Migrations (one-off) | schema, indexes, suggestion catalogue seed | `migrate` | — |
 | API (Flask) | the app; also serves `/events/*` (live inbox) when `DEV_MODE=true` | `api` | 8000 |
 | Redis 7 | rate limits shared across processes, live notifications pub/sub, job queue | `redis` | 6379 |
@@ -79,6 +79,7 @@ overridden like the rest; the API refuses them outside dev mode. Passwords go in
 - A `mongo-data` volume created **before authentication was added** has no users: run `scripts/mongo_enable_auth.sh` once
   (`scripts/mongo_enable_auth.sh e2e` for the E2E stack, or `npm run e2e:reset` to start it empty). Fresh volumes are
   set up automatically.
+- A `mongo-data` volume last used by MongoDB 7 has to go through 8.0 once: [runbook](runbooks/mongo.md#upgrade-from-mongodb-7-to-9).
 - From the host (Compass, `mongosh`, scripts): `mongodb://coresync:local-mongo-app-change-me@localhost:27017/?authSource=admin`,
   Redis `redis://:local-redis-change-me@localhost:6379/0`. Inside the containers `docker compose exec redis redis-cli`
   signs in by itself (`REDISCLI_AUTH`); for Mongo use the `mongo()` helper in `docs/runbooks/README.md`.
@@ -88,10 +89,10 @@ overridden like the rest; the API refuses them outside dev mode. Passwords go in
 ## B. Without Docker (macOS, Homebrew)
 
 ```sh
-brew tap mongodb/brew && brew install mongodb-community redis python@3.12   # verified with MongoDB 8.0, Redis 7.2
+brew tap mongodb/brew && brew install mongodb-community redis python@3.13   # verified with MongoDB 8.0, Redis 7.2
 brew services start mongodb-community && brew services start redis
 
-make install                          # backend/.venv (Python 3.12) from the hashed lockfile + npm ci
+make install                          # backend/.venv (Python 3.13) from the hashed lockfile + npm ci
 cp backend/.env.example backend/.env  # then set at least:
 #   SECRET_KEY=<python -c "import secrets;print(secrets.token_urlsafe(48))">
 #   REDIS_URL=redis://localhost:6379/0
@@ -108,8 +109,8 @@ cd backend/src
 cd frontend/coresync && REACT_APP_CORESYNC_SERVER=http://localhost:8000 npm start   # fourth terminal
 ```
 
-Use `backend/.venv/bin/python`, not the system `python3` (3.9 from Xcode here; the backend needs 3.12 —
-`make install` picks `python3.12`). Call tools as `.venv/bin/python -m <tool>` (`dramatiq`, `piptools`, `pytest`): the
+Use `backend/.venv/bin/python`, not the system `python3` (3.9 from Xcode here; the backend needs 3.13 —
+`make install` picks `python3.13`). Call tools as `.venv/bin/python -m <tool>` (`dramatiq`, `piptools`, `pytest`): the
 venv's console scripts may still point at the old project folder until you rebuild it with `make install`. If your shell exports
 `PYTHON=…`, the scripts here don't read it (`scripts/restore.sh` uses `CORESYNC_PYTHON`).
 
