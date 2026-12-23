@@ -79,7 +79,7 @@ Series figures are per scraped process type (one `api`, one `events`, one `worke
 | `coresync_email_bounces_total` | counter | `kind` (hard, soft, complaint) | 3 | OB-06 |
 | `coresync_email_send_duration_seconds` | histogram | — | 12 | OB-06 |
 | `coresync_inbound_mail_last_poll_timestamp_seconds`, `coresync_inbound_mail_poll_failures_total` | gauge / counter | `mailbox` (bounce, support) | 4 | OB-06 ✅ |
-| `coresync_push_total` | counter | `outcome` (sent, invalid_token_removed, failed, rate_limited). **Declared, not incremented: no push sender exists yet** (OI-009) | 4 | OB-06 |
+| `coresync_push_total` | counter | `outcome` (sent, invalid_token_removed, failed, rate_limited). Counted in `web_push/service.py` (OI-009) | 4 | OB-06 |
 | `coresync_webhook_deliveries_total` | counter | `outcome` (ok, http_4xx, http_5xx, timeout, blocked_ssrf, disabled) | 6 | OB-06 |
 | `coresync_storage_operations_total` / `coresync_storage_operation_duration_seconds` | counter / histogram | `op` (put, get, delete, sign), `outcome` (ok, error), `backend` (s3, gridfs) / `backend` | ≤ 16 + 28 | OB-06 ✅ |
 | `coresync_notifications_created_total` | counter | `kind` (≈ 15 notification kinds) | ≤ 15 | OB-06 |

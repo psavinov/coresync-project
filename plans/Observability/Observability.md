@@ -10,7 +10,7 @@ Update the file's **Status** row and progress checkboxes, then run `python3 plan
 
 **Tasks:** 21/22 done · steps 109/110 · est. 24.25 d
 
-**Items:** 4 open (Blocker: 0 · Must: 1 · Should: 2 · Could: 1) · 5 done · 3 deferred · 12 total
+**Items:** 3 open (Blocker: 0 · Must: 1 · Should: 1 · Could: 1) · 6 done · 3 deferred · 12 total
 
 | Phase | Tasks | ✅ | 🟨 | 🟥 | ⬜ | Steps | Est. d |
 |-------|------:|---:|---:|---:|---:|------:|-------:|
@@ -54,7 +54,6 @@ Update the file's **Status** row and progress checkboxes, then run `python3 plan
 |----|---|---|---|---|---|---|
 | [OI-010](Items/OI-010-privacy-notice-ropa-usage-statistics.md) | Privacy notice sentence and RoPA entry for aggregate usage statistics | Must | Privacy | OB-10 | ⬜ Open | 1/4 |
 | [OI-005](Items/OI-005-external-deadman-uptime.md) | Independent uptime check and dead-man switch outside our own stack | Should | Ops | OB-20 | ⬜ Open | 0/4 |
-| [OI-009](Items/OI-009-push-sender-metrics.md) | `coresync_push_total` has no emit point: there is no push sender yet | Should | Metrics | OB-06 | ⬜ Open | 0/4 |
 | [OI-011](Items/OI-011-privacy-request-age-gauges.md) | Privacy-request age gauges have no source (export and erasure are synchronous) | Could | Metrics · Privacy | OB-12 | ⬜ Open | 1/4 |
 
 ## Closed items
@@ -68,4 +67,5 @@ Update the file's **Status** row and progress checkboxes, then run `python3 plan
 | [OI-006](Items/OI-006-operational-counters-legal-basis.md) | Legal basis for counting operational events regardless of analytics consent | Must | Privacy | OB-10 | ✅ Done | 4/4 |
 | [OI-007](Items/OI-007-nginx-proxy-metrics.md) | nginx proxy metrics: probes and API metrics are enough for now | Could | Metrics | OB-08 | ✅ Done | 4/4 |
 | [OI-008](Items/OI-008-mongo-profiler.md) | Mongo profiler stays off: the app-side listener is the slow-operation source | Could | Metrics | OB-05 | ⚪ Deferred | 0/4 |
+| [OI-009](Items/OI-009-push-sender-metrics.md) | `coresync_push_total` has no emit point: there is no push sender yet | Should | Metrics | OB-06 | ✅ Done | 4/4 |
 | [OI-012](Items/OI-012-grafana-image-upstream-vulnerabilities.md) | Grafana image: High/Critical findings inside the upstream binary need an upstream release or an owner decision | Must | Grafana | OB-19 | ✅ Done | 4/4 |

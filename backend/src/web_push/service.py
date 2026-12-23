@@ -16,6 +16,7 @@ from urllib.parse import quote, urlsplit
 import requests
 from flask import current_app
 
+import metrics
 from devices import service as devices
 from web_push import crypto
 
@@ -27,6 +28,7 @@ TIMEOUT_SECONDS = 10
 TTL_SECONDS = 12 * 3600              # a reminder that waits longer for the device isn't worth showing
 MAX_BODY_CHARS = 300
 GONE = (404, 410)
+TOO_MANY_REQUESTS = 429
 TEXT = json.loads((Path(__file__).parent / "text.json").read_text(encoding="utf-8"))   # the inbox's sentences
 
 
@@ -100,6 +102,10 @@ def has_subscription(db, user_id, config=None):
         db[devices.COLLECTION].count_documents({"user_id": user_id, "platform": devices.WEB}, limit=1) > 0
 
 
+def _count(outcome, amount=1):
+    metrics.count("push_total", amount, outcome=outcome)      # OB-06: per browser; no endpoint, no user
+
+
 def _post(device, body, key, config, urgency, topic):
     return requests.post(device["token"], data=body, timeout=TIMEOUT_SECONDS, allow_redirects=False, headers={
         "Authorization": crypto.vapid_authorization(device["token"], key, subject(config)),
@@ -126,15 +132,19 @@ def send(db, notification, user, config=None):
             status = _post(device, body, key, config, urgency, notification["_id"]).status_code
         except requests.RequestException as exc:
             failures.append(type(exc).__name__)
+            _count("failed")
             continue
         if status in GONE:
             gone.append(device["_id"])
         elif 200 <= status < 300:
             sent += 1
+            _count("sent")
         else:
             failures.append(f"HTTP {status}")
+            _count("rate_limited" if status == TOO_MANY_REQUESTS else "failed")
     if gone:
         db[devices.COLLECTION].delete_many({"_id": {"$in": gone}})
+        _count("invalid_token_removed", len(gone))
     if not sent:
         if failures:
             raise PushFailed(", ".join(failures))        # never the endpoint: it is a capability URL

@@ -37,7 +37,7 @@ _Not counted in the tracker. Tick when done; write `N/A: reason` when it doesn't
 
 - [x] Email: `coresync_email_total{category,outcome}` in `email_delivery/outbox.py` (sent, suppressed_undeliverable, suppressed_preference, failed), `coresync_email_send_duration_seconds`, `coresync_email_bounces_total{kind}` in `bounces.py`/`complaints.py`
 - [x] Inbound support mailbox: `coresync_inbound_mail_last_poll_timestamp_seconds` and a poll failure counter in `jobs/support_mailbox.py`
-- [x] Push: `coresync_push_total{outcome}`; webhooks: `coresync_webhook_deliveries_total{outcome}` including `blocked_ssrf`; no URL, no user, no endpoint labels — _webhooks done; push is declared but has no emit point because no push sender exists (OI-009)_
+- [x] Push: `coresync_push_total{outcome}`; webhooks: `coresync_webhook_deliveries_total{outcome}` including `blocked_ssrf`; no URL, no user, no endpoint labels — _webhooks done; push counted since the Web Push sender exists (OI-009)_
 - [x] Storage: `coresync_storage_operations_total{op,outcome,backend}` + duration histogram in `storage/s3.py` and `gridfs_backend.py`
 - [x] Notifications: `coresync_notifications_created_total{kind}` in `notifications/service.py`
 - [x] Outbox backlog (`pending`, oldest age) is exported by OB-12; confirm which side owns it and avoid duplicates — _owned by the business exporter (OB-12), nothing duplicated here_
@@ -53,7 +53,7 @@ _Not counted in the tracker. Tick when done; write `N/A: reason` when it doesn't
 
 | ID | Item | Priority | Status |
 |----|------|----------|--------|
-| OI-009 | `coresync_push_total` has no emit point: there is no push sender yet | Should | ⬜ Open |
+| OI-009 | `coresync_push_total` has no emit point: there is no push sender yet | Should | ✅ Done |
 
 ## Summary
 
