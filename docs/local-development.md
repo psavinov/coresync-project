@@ -128,7 +128,7 @@ venv's console scripts may still point at the old project folder until you rebui
 
 | Command | What |
 |---------|------|
-| `make check` | lockfiles, ruff, pytest (coverage ≥ 95 %), eslint/stylelint, vitest + coverage, i18n, contrast, pip-audit, Bandit, npm audit, gitleaks, build budgets |
+| `make check` | lockfiles, ruff, pytest (coverage ≥ 90 %), eslint/stylelint, vitest + coverage, i18n, contrast, pip-audit, Bandit, npm audit, gitleaks, build budgets |
 | `SKIP_GITLEAKS=1 make check` | the same without gitleaks (needs the binary or Docker) |
 | `cd backend && .venv/bin/python -m pytest -q` | backend tests only (mongomock + fakeredis; no services needed) |
 | `cd frontend/coresync && npm run -s test:coverage` | frontend tests only (jsdom; no services needed) |

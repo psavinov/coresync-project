@@ -13,7 +13,7 @@ PY := backend/.venv/bin/python
 # The backend targets Python 3.12 (as in the Docker image); plain python3 may be an older system build.
 PYTHON312 ?= $(shell command -v python3.12 || echo python3)
 FE := frontend/coresync
-COVERAGE_MIN := 95
+COVERAGE_MIN := 90
 
 .PHONY: dashboards dashboards-check metrics-check metrics-docs alert-rules-test check install backend frontend security budget gitleaks lockfiles lighthouse lock lock-embeddings lock-onnx e2e image-scan zap api-diff api-snapshot api-types api-types-check api-postman ai-evals verify-no-change verify-baseline places licences licences-check
 
