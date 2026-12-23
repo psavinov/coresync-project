@@ -174,3 +174,9 @@ the background — allow ~10 minutes after changing your card, or ask the develo
 - Expected: 1. No "Community" item. 2. Back on `/app`. 3. No "Community visibility" or matching settings; the general
   privacy and AI settings are there. 4. 404 with code `SOCIAL_OFF`. Blocking and reporting still work. Turning the
   flag on (Admin flags API) brings everything back without a deploy.
+
+### COM-031 · A new database starts with Community off (I-06.27)
+- User: Admin, on a stack with a fresh database
+- Steps: 1. `GET /api/v1/admin/flags`. 2. Log in as any user.
+- Expected: `social` is `enabled: false`, rollout 0, cohort `beta`. Nobody sees Community, not even users in the `beta`
+  cohort. It is turned on only when the criteria in `docs/beta.md` ("When Community comes back") are met.

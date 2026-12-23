@@ -3,8 +3,8 @@
 path on the next entitlements reload (login, token refresh ≤ 15 min, or a page load).
 
 The fallback (used when the flag doesn't exist or the entitlements haven't loaded) is the shipped behaviour, so a
-missing flag never hides a feature. `social` is seeded dark for plan 6: build the social UI behind it and roll it
-out to the `beta` cohort first.
+missing flag never hides a feature. `social` is seeded off: Community is frozen (I-06.27) until the criteria in
+docs/beta.md are met, then it opens for the `beta` cohort first.
 """
 from flags.models import Flag
 from flags.service import bump_version
