@@ -2,7 +2,7 @@
 
 Creates or updates, idempotently:
 
-* a product per plan (`coresync_premium`); a retired plan's product and prices are archived (its subscriptions go on);
+* a product per plan (`coresync_premium`);
 * a recurring price per plan and interval in EUR with a USD currency option, found by lookup key
   (`coresync_<plan>_<interval>`); a changed amount makes a new price take over the lookup key, the old one is archived;
 * Stripe Tax: tax-inclusive prices and the SaaS tax code by default, and the Spanish VAT registration for
@@ -87,20 +87,6 @@ class Sync:
             self.write("POST", f"/v1/prices/{current['id']}", {"active": False}, f"archive old price {current['id']}")
             previous.append(current["id"])
         return created["id"], previous
-
-    def retire(self, plan):
-        """I-07.15: nobody can buy the plan any more. Subscriptions on its prices keep renewing at Stripe."""
-        product_id = f"coresync_{plan}"
-        try:
-            product = self.call("GET", f"/v1/products/{product_id}")
-        except stripe_api.StripeError as exc:
-            if exc.status == 404:                     # never synced to this Stripe account
-                return
-            raise
-        for price in stripe_api.list_all("/v1/prices", {"product": product_id, "active": True}, config=self.config):
-            self.write("POST", f"/v1/prices/{price['id']}", {"active": False}, f"archive {price.get('lookup_key') or price['id']}")
-        if product.get("active"):
-            self.write("POST", f"/v1/products/{product_id}", {"active": False}, f"archive product {product_id}")
 
     # ------------------------------------------------------------ VAT (Stripe Tax)
     def tax(self):
@@ -201,8 +187,6 @@ class Sync:
             catalog_docs.append({"_id": plan, "stripe_product_id": product_id, "role": spec["role"],
                                  "trial_days": spec["trial_days"], "prices": entries, "active": True})
         tax = self.tax()
-        for plan in catalog.RETIRED_PLANS:
-            self.retire(plan)
         portal = self.portal(prices, app_url)
         if webhook_url:
             self.webhook(webhook_url)

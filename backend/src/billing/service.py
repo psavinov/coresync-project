@@ -311,12 +311,13 @@ def _plan_of(db, sub):
     price = (items[0].get("price") or {}) if items else {}
     plan, interval = catalog.plan_for_lookup_key(price.get("lookup_key"))
     if plan is None and price.get("id"):
-        for doc in db[CATALOG].find({}):
+        for doc in db[CATALOG].find({"_id": {"$in": list(catalog.PLANS)}}):
             for name, entry in (doc.get("prices") or {}).items():
                 if price["id"] in ([entry.get("price_id")] + list(entry.get("previous_price_ids") or [])):
-                    plan, interval = catalog.current_plan(doc["_id"]), name
+                    plan, interval = doc["_id"], name
     if plan is None:
-        plan = catalog.current_plan((sub.get("metadata") or {}).get("plan"))
+        plan = (sub.get("metadata") or {}).get("plan")
+        plan = plan if plan in catalog.PLANS else None
         interval = (price.get("recurring") or {}).get("interval")
     return plan, interval, price
 

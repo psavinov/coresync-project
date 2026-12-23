@@ -29,6 +29,7 @@ A few principles explain many of the choices in these docs:
 | Choose where to host it | [deployment-options.md](deployment-options.md) |
 | Deploy to one server | [runbooks/production-host.md](runbooks/production-host.md) |
 | Fix something that is broken in production | [runbooks/README.md](runbooks/README.md) |
+| Take payments with my own Stripe account | [stripe-setup.md](stripe-setup.md) |
 | Run the private beta | [beta.md](beta.md) |
 
 ## What is where
@@ -41,6 +42,7 @@ A few principles explain many of the choices in these docs:
 | [deployment-options.md](deployment-options.md) | Six production designs (A–F) with their components, trade-offs and monthly cost |
 | [beta.md](beta.md) | Private beta: what testers get, invite waves, support, when Community comes back |
 | [billing.md](billing.md) | Stripe subscriptions, VAT, refunds and disputes, testing in the sandbox |
+| [stripe-setup.md](stripe-setup.md) | **Set up your own Stripe account**: keys, products, webhook, tax, going live |
 | [legal-entity.md](legal-entity.md) | The config that says who runs CoreSync; **placeholders, replace before going live** |
 | [design-system.md](design-system.md) | Colours, type, components and writing rules |
 | [a11y-release-checklist.md](a11y-release-checklist.md) | Accessibility checks before a release that changes the UI |

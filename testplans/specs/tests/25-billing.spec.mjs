@@ -374,18 +374,13 @@ test('BIL-042 · Subscription ends → Free, inbox notice, data kept', async () 
   expect((values.items || values).length).toBe(12);
 });
 
-test('BIL-045/046 · Plan change moves the role (monthly → yearly); a subscription on a retired price gives Premium', async () => {
+test('BIL-047 · Monthly → yearly keeps one Premium role', async () => {
   const u = await persona();
   subscribe(u, { interval: 'month' });
   subscribe(u, { interval: 'year' });
   expect((await entitlements(u)).plan).toBe('premium');
   const live = () => JSON.parse(py(`print(json.dumps(sorted(d['role'] for d in db.role_assignments.find({'user_id': ${JSON.stringify(u.id)}, 'active': True, 'source': 'billing'}))))`));
   expect(live()).toEqual(['premium']);
-  // I-07.15: whoever still pays a retired plan's price has Premium (the amount stays Stripe's).
-  const old = await persona();
-  subscribe(old, { plan: 'advanced', amount: 299 });
-  expect((await entitlements(old)).plan).toBe('premium');
-  expect((await raw('GET', `/users/${old.id}/subscription`, { token: old.token })).body).toMatchObject({ plan: 'premium', amount: 299 });
 });
 
 test('BIL-061 · Payment due keeps the plan (grace)', async () => {

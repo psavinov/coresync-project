@@ -317,19 +317,11 @@ Any future expiry date, any CVC, any name.
    Free now.
 - Expected: As BIL-041 / BIL-042.
 
-### BIL-045 · A subscription on a price that is no longer sold
-- User: an account that pays an old price (developer: a subscription on a price of a plan in `catalog.RETIRED_PLANS`)
-- Needs: Stripe
-- Steps: 1. Log in. 2. Settings › Subscription. 3. Manage billing.
-- Expected: The plan is Premium with all its features; the price is still the old one ("€2.99 a month") and renews at
-  that price. Stripe's page offers only Premium to switch to.
-
 ### BIL-046 · Only Premium can be bought
 - User: developer
 - Needs: Stripe
 - Steps: 1. `python -m scripts.stripe_sync`. 2. Look at Products in the sandbox dashboard. 3. Run it again.
-- Expected: "CoreSync Premium" is the only active product; any other CoreSync product and its prices are archived. The second run changes nothing.
-  Existing subscriptions on archived prices stay active.
+- Expected: "CoreSync Premium" is there with a monthly and a yearly price. The second run creates nothing.
 
 ### BIL-047 · Switch monthly → yearly
 - User: an account with Premium monthly

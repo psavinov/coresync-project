@@ -1,5 +1,7 @@
 # Billing (plan 10): Stripe subscriptions
 
+**New owner, or no Stripe account yet?** Start with [stripe-setup.md](stripe-setup.md).
+
 Premium is sold as a Stripe subscription: hosted **Checkout** to pay, the **Customer Portal** to change
 the card or plan, see invoices, cancel or resume. No card data touches our servers. Entitlements change only when
 Stripe's **webhook** says so; the redirect back from Checkout grants nothing.
@@ -18,11 +20,7 @@ Stripe's **webhook** says so; the redirect back from Checkout grants nothing.
 
 ## Two plans: Free and Premium (I-07.15)
 
-A plan that is no longer sold is listed in `catalog.RETIRED_PLANS` with the plan it counts as:
-
-* A subscription on one of its prices keeps renewing at that price and gives that plan's role.
-* `python -m scripts.stripe_sync` archives its product and prices and leaves only the current plans in the portal.
-  **Run it once per Stripe account after deploying**; until then the old prices are only unused, not archived.
+`catalog.PLANS` holds the one paid plan, Premium. A Stripe subscription to any other price is ignored (logged as a warning).
 
 Outgoing webhooks stay in the API for Premium (`integrations.webhooks`) but aren't advertised: they have no screen.
 
@@ -143,14 +141,5 @@ Stripe's page.
 
 ## Production
 
-* `STRIPE_SECRET_KEY` (a restricted key is enough: Customers, Checkout Sessions, Customer portal, Subscriptions,
-  Invoices, Prices/Products read, Promotion codes read), `STRIPE_WEBHOOK_SECRET` in the secret store; the API refuses
-  a key without the webhook secret outside dev mode.
-* `python -m scripts.stripe_sync --webhook-url https://<api host>/api/v1/billing/webhook` creates the products,
-  prices, Stripe Tax settings and registration, portal configuration and the webhook endpoint, and prints its
-  signing secret once. Stripe Tax costs 0.5 % per transaction where tax is calculated.
-* Activate the Stripe account (business details, bank account) before taking live payments.
-* VAT: in the live account, set the head office address (Settings › Tax) and confirm the Spain registration the sync
-  created; switch `VAT_SCHEME` to `oss_union` when the €10,000 threshold is reached (E-10.20, with the gestor).
-* Terms of sale / withdrawal policy (E-10.18) need legal review before launch; the portal links to `/privacy` and
-  `/terms` once `APP_BASE_URL` is https.
+Setting up the live Stripe account, keys, webhook and tax, step by step: [stripe-setup.md](stripe-setup.md).
+Switch `VAT_SCHEME` to `oss_union` when the €10,000 threshold is reached (E-10.20, with the gestor).

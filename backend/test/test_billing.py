@@ -128,7 +128,6 @@ def test_signature_verification():
 def test_lookup_keys_round_trip():
     assert catalog.plan_for_lookup_key("coresync_premium_year") == ("premium", "year")
     assert catalog.plan_for_lookup_key("other") == (None, None)
-    assert catalog.plan_for_lookup_key("coresync_advanced_month") == ("premium", "month")          # retired (I-07.15)
 
 
 # ---------------------------------------------------------------- plans
@@ -352,33 +351,16 @@ def test_a_change_of_interval_keeps_the_role(stripe, db, user):
     assert db[service.SUBSCRIPTIONS].find_one({"_id": "sub_1"})["interval"] == "year"
 
 
-def test_a_subscription_on_the_retired_plan_keeps_its_price_and_gives_premium(client, stripe, headers, db, user):
-    """I-07.15: found by its lookup key, by the catalogue's old price id, or by the checkout's metadata."""
+def test_a_subscription_to_something_we_dont_sell_grants_nothing(client, stripe, headers, db, user):
+    """An unknown price or plan (another product in the same Stripe account, an old catalogue row) is ignored."""
     customer(db)
-    db[service.CATALOG].insert_one({"_id": "advanced", "active": False, "prices": {"month": {"price_id": "price_adv"}}})
-    old = subscription()
-    price = old["items"]["data"][0]["price"]
-    price.update(id="price_adv", lookup_key="coresync_advanced_month", unit_amount=299)
-    for change in ({}, {"lookup_key": None}, {"id": "price_unknown"}):
-        price.update(change)
-        old["metadata"]["plan"] = "advanced"
-        stored = service.sync_subscription(db, old, now=NOW)
-        assert stored["plan"] == "premium" and stored["amount"] == 299 and role_of(db)
-    assert client.get("/billing/plans").get_json()["available"] is True                            # the retired one doesn't count
-    assert checkout(client, headers, plan="advanced").status_code == 400
-
-
-def test_the_sync_takes_the_retired_plan_off_sale(stripe, db):
-    from scripts.stripe_sync import Sync
-    stripe.objects["/v1/products/coresync_advanced"] = {"id": "coresync_advanced", "active": True}
-    stripe.objects["/v1/prices"] = {"data": [{"id": "price_a", "lookup_key": "coresync_advanced_month"}], "has_more": False}
-    stripe.objects["/v1/prices/price_a"] = {"id": "price_a"}
-    lines = []
-    Sync(APP.config, db, out=lines.append).retire("advanced")
-    assert stripe.posted("/v1/prices/price_a") == stripe.posted("/v1/products/coresync_advanced") == [{"active": False}]
-    del stripe.objects["/v1/products/coresync_advanced"]
-    Sync(APP.config, db, out=lines.append).retire("advanced")                                      # never synced: nothing to do
-    assert len(lines) == 2
+    db[service.CATALOG].insert_one({"_id": "other", "active": False, "prices": {"month": {"price_id": "price_other"}}})
+    sub = subscription()
+    sub["items"]["data"][0]["price"].update(id="price_other", lookup_key="coresync_other_month")
+    sub["metadata"]["plan"] = "other"
+    assert service.sync_subscription(db, sub, now=NOW) is None
+    assert not role_of(db) and db[service.SUBSCRIPTIONS].count_documents({}) == 0
+    assert checkout(client, headers, plan="other").status_code == 400
 
 
 def test_manual_grant_is_never_touched(stripe, db, user):

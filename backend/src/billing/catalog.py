@@ -21,10 +21,6 @@ PLANS = {
                 "trial_days": 14},
 }
 
-# No longer sold (I-07.15, 2026-12-23) → the plan it counts as. A subscription still on such a price keeps its price and
-# gets that plan's role; `stripe_sync` archives the product and prices so nobody can buy them again.
-RETIRED_PLANS = {"advanced": "premium"}
-
 # VAT (E-10.03, owner decision 2026-12-14): the seller is a Spanish autónomo; Stripe Tax calculates the tax from
 # the customer's billing address. Consumers only for now (no VAT-number collection: the reverse charge for EU
 # businesses needs ROI registration first).
@@ -42,16 +38,10 @@ def lookup_key(plan, interval):
     return f"coresync_{plan}_{interval}"
 
 
-def current_plan(name):
-    """The plan a name stands for today (a retired plan's successor), or None for an unknown one."""
-    name = RETIRED_PLANS.get(name, name)
-    return name if name in PLANS else None
-
-
 def plan_for_lookup_key(key):
-    """(plan, interval) for one of our price lookup keys, retired ones included, or (None, None)."""
-    for plan in (*PLANS, *RETIRED_PLANS):
+    """(plan, interval) for one of our price lookup keys, or (None, None)."""
+    for plan in PLANS:
         for interval in INTERVALS:
             if key == lookup_key(plan, interval):
-                return current_plan(plan), interval
+                return plan, interval
     return None, None

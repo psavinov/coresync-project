@@ -12,7 +12,7 @@ move the Unreleased entries under the release and run `make api-snapshot` to mak
 ## Unreleased
 
 - Two plans (I-07.15): `advanced` is retired; its holders have `premium` (migration 0073). `GET /billing/plans` lists one paid plan,
-  `POST /billing/checkout-session` takes only `plan: "premium"`, upgrade hints name `premium`. Old subscriptions keep their `amount`.
+  `POST /billing/checkout-session` takes only `plan: "premium"`, upgrade hints name `premium`.
 - Experiments removed (I-14.18): `/admin/experiments…` and `POST /me/experiments/<key>/exposure` are gone; nothing used them.
 - Browser notifications (I-11.15): `GET /push/config` (`{enabled, public_key}`); `POST /users/<id>/devices` takes `platform: "web"` with the
   push endpoint as `token` and `keys {p256dh, auth}` (409 `PUSH_UNAVAILABLE` when off, 400 for an unknown push service).
