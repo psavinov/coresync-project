@@ -1,7 +1,7 @@
 # Local Prometheus for the compose `monitoring` profile (I-12.13). UI: http://localhost:9090
 # OB-02: every job has a sample_limit and a label_limit, so a noisy or broken target fails its own scrape
 # (`up == 0`, alert ScrapeSampleLimit) instead of flooding the TSDB. Limits are ~2x the budget of that job
-# (docs/observability/metrics.md); raise one on purpose, never remove it.
+# (monitoring/metrics.md); raise one on purpose, never remove it.
 global:
   scrape_interval: 10s
   evaluation_interval: 10s

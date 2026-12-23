@@ -4,7 +4,7 @@
 Checks: generated JSON is up to date and every JSON has a spec · valid JSON, unique uid with the `cs-<folder>-` prefix,
 folder known, ≤ 12 panels, every non-text panel has a title and a unit, long queries have a description · every query
 parses (wrapped into a temporary rule file and run through `promtool check rules`) · every metric name is in the
-Metrics catalog (docs/observability/metrics.md), a recording rule, or a known exporter family · no forbidden label in
+Metrics catalog (monitoring/metrics.md), a recording rule, or a known exporter family · no forbidden label in
 any query · dashboard links point to existing uids. Catalog metrics nobody uses are listed as warnings.
 """
 import json
@@ -29,7 +29,7 @@ MAX_PANELS = 12
 
 
 def catalog_names():
-    text = (REPO / "docs" / "observability" / "metrics.md").read_text(encoding="utf-8")
+    text = (REPO / "monitoring" / "metrics.md").read_text(encoding="utf-8")
     return set(re.findall(r"^\| `(coresync_[a-z0-9_]+)` \|", text, re.M))
 
 

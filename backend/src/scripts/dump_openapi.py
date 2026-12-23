@@ -1,7 +1,7 @@
 """Write the public OpenAPI spec to a file (I-15.03): `python -m scripts.dump_openapi <out.json>` from backend/src.
 
 Built from a test-config app (no database or network needed), staff routes excluded, keys sorted, so the output
-only changes when the API does. `make api-diff` compares it with the committed snapshot docs/api/openapi.snapshot.json.
+only changes when the API does. `make api-diff` compares it with the committed snapshot backend/api-contract/openapi.snapshot.json.
 """
 import json
 import os

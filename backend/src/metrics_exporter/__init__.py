@@ -6,5 +6,5 @@ A separate process on its own read-only MongoDB user (`coresync_metrics`, mongo/
 API workers never run these queries and an exporter outage can't touch the API. It reads only aggregates
 (`metrics_daily`, the hourly `plan_stats` document) and field-limited views (collectors.py). Results are cached for
 60 s; every value passes the k-anonymity floor first (privacy.py, docs/privacy/business-metrics.md §5).
-Metrics: `metrics/definitions.py` (scope "exporter"), docs/observability/metrics.md.
+Metrics: `metrics/definitions.py` (scope "exporter"), monitoring/metrics.md.
 """

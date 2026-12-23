@@ -77,7 +77,7 @@ groups:
           runbook: docs/runbooks/job-backlog.md
   - name: coresync-observability                 # OB-02: guards on the metrics pipeline itself
     rules:
-      - alert: SeriesGrowth                      # the budget is ~18k active series (docs/observability/metrics.md)
+      - alert: SeriesGrowth                      # the budget is ~18k active series (monitoring/metrics.md)
         expr: prometheus_tsdb_head_series > 25000
         for: 15m
         labels: {severity: warning}
@@ -161,7 +161,7 @@ groups:
         annotations:
           summary: "Queue {{ $labels.queue }} got new dead-lettered jobs"
           runbook: docs/runbooks/job-backlog.md
-      # JobOverdue: three missed runs (3 h grace for the daily jobs). One rule per interval class (docs/observability/metrics.md).
+      # JobOverdue: three missed runs (3 h grace for the daily jobs). One rule per interval class (monitoring/metrics.md).
       - alert: JobOverdue
         expr: |
           (time() - max by (exported_job) (coresync_job_last_success_timestamp_seconds{exported_job=~"worker_heartbeat|read_bounce_mailbox|read_support_mailbox|dispatch_weekly_reports|dispatch_digests"}) > 900)

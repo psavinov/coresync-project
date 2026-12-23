@@ -1,4 +1,4 @@
-"""Render the metrics table of docs/observability/metrics.md from metrics/definitions.py (OB-02).
+"""Render the metrics table of monitoring/metrics.md from metrics/definitions.py (OB-02).
 
     cd backend/src && ../.venv/bin/python -m scripts.metrics_catalog          # rewrite the table in place
     cd backend/src && ../.venv/bin/python -m scripts.metrics_catalog --check  # exit 1 when the doc is stale
@@ -10,7 +10,7 @@ from pathlib import Path
 
 from metrics.definitions import BY_NAME, DEFINITIONS, EXTERNAL, MAX_BUCKETS  # noqa: F401
 
-DOC = Path(__file__).resolve().parents[3] / "docs" / "observability" / "metrics.md"
+DOC = Path(__file__).resolve().parents[3] / "monitoring" / "metrics.md"
 BEGIN, END = "<!-- metrics:begin -->", "<!-- metrics:end -->"
 EXTERNAL_ROWS = {
     "coresync_http_request_duration_seconds": ("histogram", "service, method, status_class, url_rule", "util/metrics.py"),
@@ -46,7 +46,7 @@ def main(argv=None):
     text = DOC.read_text(encoding="utf-8")
     if "--check" in argv:
         if current(text) != render():
-            print(f"✘ {DOC.relative_to(DOC.parents[2])} is out of date: run `make metrics-docs`")
+            print(f"✘ {DOC.relative_to(DOC.parents[1])} is out of date: run `make metrics-docs`")
             return 1
         return 0
     DOC.write_text(text[:text.index(BEGIN) + len(BEGIN)] + "\n" + render() + "\n" + text[text.index(END):],

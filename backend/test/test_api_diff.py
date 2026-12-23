@@ -47,6 +47,6 @@ def test_the_spec_types_model_responses_without_secrets(app):
 
 def test_the_committed_snapshot_is_a_spec_of_this_api():
     import pathlib
-    snapshot = json.loads((pathlib.Path(__file__).parents[2] / "docs/api/openapi.snapshot.json").read_text())
+    snapshot = json.loads((pathlib.Path(__file__).parents[2] / "backend/api-contract/openapi.snapshot.json").read_text())
     assert snapshot["openapi"].startswith("3.1") and "/api/v1/users/{user_id}/values" in snapshot["paths"]
     assert not any(p.startswith(("/api/v1/admin", "/api/v1/dev")) for p in snapshot["paths"])

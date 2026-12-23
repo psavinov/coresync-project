@@ -6,7 +6,7 @@ tree read-only through the compose volume and `provisioning/dashboards/coresync.
 
 ```sh
 make dashboards          # regenerate the JSON after editing a spec
-make dashboards-check    # stale JSON, uid/folder/panel-count/unit rules, queries parse (promtool), metrics in docs/observability/metrics.md, no forbidden labels
+make dashboards-check    # stale JSON, uid/folder/panel-count/unit rules, queries parse (promtool), metrics in monitoring/metrics.md, no forbidden labels
 ```
 
 Add a dashboard: a `Dashboard(...)` in the folder's spec module (≤ 12 panels; top row = `stat` tiles, then `ts` / `table` panels),

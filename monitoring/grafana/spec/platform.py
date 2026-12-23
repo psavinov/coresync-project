@@ -81,7 +81,7 @@ background_jobs = Dashboard(
                          ("time() - max(coresync_scheduler_last_tick_timestamp_seconds)", "seconds since last tick")], "short",
            "Periodic ticks that could not be enqueued, and the age of the last tick (alert SchedulerStopped at 180 s)."),
         table("Last success of periodic jobs", "sort_desc(coresync:job_last_success_age_seconds)", "s",
-              "Seconds since each periodic job last succeeded; compare with the expected interval in docs/observability/metrics.md.",
+              "Seconds since each periodic job last succeeded; compare with the expected interval in monitoring/metrics.md.",
               {"Value": "age", "exported_job": "job"}, sort="Value"),
     ])
 

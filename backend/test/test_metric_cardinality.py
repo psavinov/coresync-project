@@ -116,7 +116,7 @@ def test_misuse_is_only_logged_outside_tests(monkeypatch, caplog):
 
 
 def test_catalog_doc_matches_the_definitions():
-    """docs/observability/metrics.md lists exactly the declared metrics (regenerate with `make metrics-docs`)."""
+    """monitoring/metrics.md lists exactly the declared metrics (regenerate with `make metrics-docs`)."""
     from scripts import metrics_catalog
     text = metrics_catalog.DOC.read_text(encoding="utf-8")
     assert metrics_catalog.current(text) == metrics_catalog.render()

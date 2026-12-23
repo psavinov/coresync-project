@@ -70,7 +70,7 @@ describe('EN catalogue files (I-01.02)', () => {
     }
     const authors = Object.values(quotes).flat().map((q) => `${q.author}: ${q.text}`).join('\n');
     expect(authors).not.toMatch(/Elvis Presley|Pablo Picasso: Action|Mahatma Gandhi: The future|Albert Einstein: If you want/);
-    // I-01.17: unsourced or misattributed (docs/i18n/quotes-sources.md)
+    // I-01.17: unsourced or misattributed (content/quotes-sources.md)
     expect(authors).not.toMatch(/Ralph Waldo Emerson: To be yourself|Confucius: The man who moves|Dale Carnegie: Inaction|Zig Ziglar: You don/);
   });
 
@@ -81,7 +81,7 @@ describe('EN catalogue files (I-01.02)', () => {
       const other = load(lang);
       for (const kind of Object.keys(en)) expect(other[kind]).toHaveLength(en[kind].length);
     }
-    const sources = readFileSync(resolve(DIR, '../../../../../docs/i18n/quotes-sources.md'), 'utf8');
+    const sources = readFileSync(resolve(DIR, '../../../../../content/quotes-sources.md'), 'utf8');
     Object.values(en).flat().forEach((q) => expect(sources).toContain(q.author.replace('Benjamin Mays', 'Benjamin E. Mays')));
   });
 });

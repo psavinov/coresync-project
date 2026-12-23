@@ -85,14 +85,14 @@ lock-onnx:
 	docker run --rm -v "$(CURDIR)/backend:/w" -w /w python:3.12-slim sh scripts/lock_onnx.sh
 
 # I-15.03: breaking-change check of the public API against the committed snapshot (oasdiff in Docker; not part of
-# `make check`). Unacknowledged ERR-level changes fail; acknowledge them in docs/api/CHANGELOG.md (see that file).
+# `make check`). Unacknowledged ERR-level changes fail; acknowledge them in backend/api-contract/CHANGELOG.md (see that file).
 OASDIFF := tufin/oasdiff:v1.42.0@sha256:e40b7fc48900e9d25da18a3dfe0d81b6df2ffa15f3e118b93ee75292ce3b7f6e
 API_DIFF_DIR := backend/.api-diff
 api-diff:
 	@mkdir -p $(API_DIFF_DIR)
 	cd backend/src && ../.venv/bin/python -m scripts.dump_openapi ../.api-diff/current.json
-	docker run --rm -v "$(CURDIR):/w" -w /w $(OASDIFF) breaking docs/api/openapi.snapshot.json $(API_DIFF_DIR)/current.json --format json > $(API_DIFF_DIR)/breaking.json
-	cd backend/src && ../.venv/bin/python -m scripts.api_diff ../.api-diff/breaking.json ../../docs/api/CHANGELOG.md
+	docker run --rm -v "$(CURDIR):/w" -w /w $(OASDIFF) breaking backend/api-contract/openapi.snapshot.json $(API_DIFF_DIR)/current.json --format json > $(API_DIFF_DIR)/breaking.json
+	cd backend/src && ../.venv/bin/python -m scripts.api_diff ../.api-diff/breaking.json ../../backend/api-contract/CHANGELOG.md
 
 # I-15.07: TypeScript types for the SPA's API layer from the current spec (src/util/api/schema.d.ts, committed).
 api-types:
@@ -101,7 +101,7 @@ api-types:
 	cd $(FE) && npm run -s api:types
 
 # OB-02: metric guardrails (closed label lists, no user data in labels, buckets, gauge modes, docs in sync with the code).
-# `make metrics-docs` regenerates the table in docs/observability/metrics.md after a metric was added.
+# `make metrics-docs` regenerates the table in monitoring/metrics.md after a metric was added.
 metrics-check:
 	cd backend && .venv/bin/python -m pytest -q -p no:cacheprovider test/test_metric_cardinality.py
 	cd backend/src && ../.venv/bin/python -m scripts.metrics_catalog --check
@@ -146,7 +146,7 @@ api-types-check:
 
 # After a release: the current spec becomes the baseline.
 api-snapshot:
-	cd backend/src && ../.venv/bin/python -m scripts.dump_openapi ../../docs/api/openapi.snapshot.json
+	cd backend/src && ../.venv/bin/python -m scripts.dump_openapi ../../backend/api-contract/openapi.snapshot.json
 
 # I-04.26: Lighthouse on the production preview (needs local Chrome; not part of `make check`).
 lighthouse:

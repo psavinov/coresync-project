@@ -1,9 +1,9 @@
 """Fail on breaking API changes that the changelog doesn't acknowledge (I-15.03).
 
 `make api-diff` dumps the current public spec, runs oasdiff (Docker) against the committed snapshot
-docs/api/openapi.snapshot.json and passes its JSON report here:
+backend/api-contract/openapi.snapshot.json and passes its JSON report here:
 
-    python -m scripts.api_diff <oasdiff-breaking.json> <docs/api/CHANGELOG.md>
+    python -m scripts.api_diff <oasdiff-breaking.json> <backend/api-contract/CHANGELOG.md>
 
 Every ERR-level change (removed endpoint, removed response field, new required request field, narrower type, ...)
 needs a line in the changelog's "## Unreleased" section:
@@ -68,7 +68,7 @@ def main(argv):
             print(f"  - BREAKING: {change.get('id')} {change.get('operation')} {change.get('path')} — {change.get('text')}",
                   file=sys.stderr)
         print("\nKeep the old behaviour (add, don't change), or acknowledge each line above under "
-              "'## Unreleased' in docs/api/CHANGELOG.md.", file=sys.stderr)
+              "'## Unreleased' in backend/api-contract/CHANGELOG.md.", file=sys.stderr)
         return 1
     print(f"✔ no unacknowledged breaking API changes ({len(changes)} change(s) checked)")
     return 0

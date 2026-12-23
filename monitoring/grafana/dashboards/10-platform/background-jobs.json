@@ -876,7 +876,7 @@
           "format": "table"
         }
       ],
-      "description": "Seconds since each periodic job last succeeded; compare with the expected interval in docs/observability/metrics.md.",
+      "description": "Seconds since each periodic job last succeeded; compare with the expected interval in monitoring/metrics.md.",
       "transformations": [
         {
           "id": "organize",
