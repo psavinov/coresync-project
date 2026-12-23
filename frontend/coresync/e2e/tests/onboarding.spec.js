@@ -35,6 +35,11 @@ test('new account: wizard sets up values and a goal, survives a reload, ends on 
   await main.getByRole('button', { name: 'Next' }).click();
 
   await expect(main.getByRole('heading', { name: 'Choose your first steps' })).toBeVisible();
+  const reminder = main.getByRole('group', { name: 'Shall we email you your day?' });      // I-08.22: nothing preselected
+  await expect(reminder.getByRole('radio', { checked: true })).toHaveCount(0);
+  await reminder.getByLabel('Email me my day at').check();
+  await reminder.getByLabel('Time of the email').fill('07:30');
+  await expectNoA11yViolations(page, testInfo, 'onboarding-actions');
   await main.getByRole('button', { name: 'Finish' }).click();
 
   await expect(page).toHaveURL(/\/app$/);
@@ -42,4 +47,6 @@ test('new account: wizard sets up values and a goal, survives a reload, ends on 
   await expect(page.getByText("You're all set! Here's your Today page.")).toBeVisible();
   await page.reload();
   await expect(page).toHaveURL(/\/app$/);   // finished: never shown again
+  await page.goto('/settings/notifications');
+  await expect(main.locator('#notif-morning-time')).toHaveValue('07:30');
 });

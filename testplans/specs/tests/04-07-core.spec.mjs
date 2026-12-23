@@ -58,8 +58,15 @@ test('ONB-006..008/010 · Goals per value, first steps, data created, not forced
   expect(await boxes.count()).toBeGreaterThanOrEqual(2);
   for (const box of await boxes.all()) await box.uncheck();   // each goal's first idea starts ticked
   for (let i = 0; i < 2; i++) await boxes.nth(i).check();
+  // ONB-014: the reminder question, nothing preselected
+  const remind = m.getByRole('group', { name: 'Shall we email you your day?' });
+  await expect(remind.getByRole('radio', { checked: true })).toHaveCount(0);
+  await remind.getByLabel('Email me my day at').check();
+  await remind.getByLabel('Time of the email').fill('07:15');
   await m.getByRole('button', { name: 'Finish' }).click();
   await expect(page.getByText("You're all set! Here's your Today page.")).toBeVisible();
+  const prefs = await api('GET', `/users/${u.id}/notification-preferences`, { token: u.token });
+  expect([prefs.morning_summary, prefs.types['reminder.due'].email]).toEqual(['07:15', 'instant']);
   await expect(m.getByRole('region', { name: 'Due today' }).getByRole('listitem')).not.toHaveCount(0);
   const goals = (await api('GET', `/users/${u.id}/goals`, { token: u.token })).items;
   const actions = (await api('GET', `/users/${u.id}/actions`, { token: u.token })).items;

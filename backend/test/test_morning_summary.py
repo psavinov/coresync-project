@@ -93,3 +93,20 @@ def test_daily_sync_repairs_schedules(db, user):
     assert morning.ensure_schedules(db, NOW) == 2
     assert [r["user_id"] for r in db.schedules.find({"kind": "morning_summary"})] == ["u1"]
     assert morning.ensure_schedules(db, NOW) == 0
+
+
+def test_the_setup_answer_sends_one_email_on_a_day_with_actions_and_none_otherwise(client, db, headers, ctx, monkeypatch):
+    """I-08.22: "Email me my day" at the end of setup saves exactly this patch."""
+    from notifications import router
+    sent = []
+    monkeypatch.setitem(router.SENDERS, "email", lambda _db, n, _user: sent.append(n["i18n"]["code"]) or "id")
+    resp = client.patch("/users/u1/notification-preferences", headers=headers,
+                        json={"morning_summary": "07:30", "types": {"reminder.due": {"email": "instant"}}})
+    assert resp.status_code == 200
+    run_at = dt.datetime(2024, 5, 10, 5, 30)
+    assert morning.send(db, "u1", run_at, now=run_at) == "nothing_due"
+    seed(db)
+    doc = morning.send(db, "u1", run_at, now=run_at)
+    for _ in range(2):
+        router.route(db, doc["_id"], now=run_at + dt.timedelta(minutes=3))
+    assert sent == ["MORNING_SUMMARY"]

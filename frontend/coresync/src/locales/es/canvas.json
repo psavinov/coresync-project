@@ -389,7 +389,15 @@
     "skip": "Saltar la configuración",
     "loading": "Cargando…",
     "failed": "Algo salió mal. Inténtalo de nuevo.",
-    "celebrate": "¡Todo listo! Esta es tu página Hoy."
+    "celebrate": "¡Todo listo! Esta es tu página Hoy.",
+    "reminder": {
+      "title": "¿Te enviamos tu día por correo?",
+      "email": "Envíame mi día a las",
+      "time": "Hora del correo",
+      "none": "Ahora no",
+      "help": "Un correo, solo los días con algo planificado. Puedes cambiarlo en Ajustes.",
+      "failed": "No pudimos activar el correo. Puedes hacerlo en Ajustes › Notificaciones."
+    }
   },
   "sharpen": {
     "action": "Mejorar con IA",

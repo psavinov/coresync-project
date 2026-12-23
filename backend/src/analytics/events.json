@@ -20,7 +20,7 @@
     "survey_answered": {"source": "server", "props": {"survey": ["nps", "csat"], "trigger": ["weekly_review", "tenure"], "score": "count"}},
     "survey_dismissed": {"source": "server", "props": {"survey": ["nps", "csat"], "trigger": ["weekly_review", "tenure"]}},
     "onboarding_step_viewed": {"source": "client", "props": {"step": "key"}},
-    "onboarding_completed": {"source": "client", "props": {"values": "count", "goals": "count", "actions": "count"}},
+    "onboarding_completed": {"source": "client", "props": {"values": "count", "goals": "count", "actions": "count", "reminder": ["email", "none", "unanswered"]}},
     "experiment_exposed": {"source": "server", "props": {"experiment": "key", "variant": "key"}},
     "suggestion_shown": {"source": "client", "props": {"kind": ["value", "goal", "action"], "template_id": "key"}},
     "suggestion_accepted": {"source": "client", "props": {"kind": ["value", "goal", "action"], "template_id": "key"}},

@@ -9,6 +9,7 @@ import * as valueApi from '../../util/api/value.api';
 import * as goalApi from '../../util/api/goal.api';
 import * as actionApi from '../../util/api/action.api';
 import * as userApi from '../../util/api/user.api';
+import * as inboxApi from '../../util/api/inbox.api';
 import * as suggestionsApi from '../../util/api/suggestions.api';
 import * as analytics from '../../analytics/client';
 import { PROFILE, VALUE } from '../../test-utils';
@@ -23,6 +24,7 @@ vi.mock('../../util/api/value.api', async (importOriginal) => ({
 vi.mock('../../util/api/goal.api', async (importOriginal) => ({ ...(await importOriginal()), addGoalAPICall: vi.fn(), archiveGoalAPICall: vi.fn() }));
 vi.mock('../../util/api/action.api', async (importOriginal) => ({ ...(await importOriginal()), addActionsBatchAPICall: vi.fn() }));
 vi.mock('../../util/api/user.api', async (importOriginal) => ({ ...(await importOriginal()), saveOnboardingAPICall: vi.fn() }));
+vi.mock('../../util/api/inbox.api', async (importOriginal) => ({ ...(await importOriginal()), updateNotificationPreferencesAPICall: vi.fn() }));
 vi.mock('../../util/api/suggestions.api', async (importOriginal) => ({
   ...(await importOriginal()), getGoalIdeasAPICall: vi.fn(), getActionSuggestionsAPICall: vi.fn(), sendSuggestionEvents: vi.fn(),
 }));
@@ -165,7 +167,7 @@ describe('onboarding wizard (I-04.17)', () => {
       summary: 'Plan the menu together', goal_id: 'g-v-family', type: 'min', repeat_rule: 'weekly', template_id: MENU.id,
     })]);
     expect(saves().at(-1)).toMatchObject({ status: 'done' });
-    expect(analytics.trackEvent).toHaveBeenCalledWith('onboarding_completed', { values: 3, goals: 2, actions: 1 });
+    expect(analytics.trackEvent).toHaveBeenCalledWith('onboarding_completed', { values: 3, goals: 2, actions: 1, reminder: 'unanswered' });
     expect(await screen.findByText("You're all set! Here's your Today page.")).toBeInTheDocument();
   });
 
@@ -293,5 +295,46 @@ describe('onboarding wizard (I-04.17)', () => {
     userEvent.click(screen.getByRole('button', { name: 'Next' }));
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Server is down'));
     expect(heading()).toHaveTextContent('What matters most to you?');
+  });
+
+  describe('I-08.22: reminder question on the last step', () => {
+    const atLastStep = () => {
+      profile = { ...PROFILE, onboarding: { status: 'in_progress', step: 4, value_ids: [], goal_ids: [] } };
+      renderWizard();
+      return within(screen.getByRole('group', { name: 'Shall we email you your day?' }));
+    };
+    const finished = () => analytics.trackEvent.mock.calls.filter(([name]) => name === 'onboarding_completed').at(-1)[1];
+
+    test('nothing is preselected; no answer and "Not now" change no preference', async () => {
+      const group = atLastStep();
+      expect(group.getAllByRole('radio').map((r) => r.checked)).toEqual([false, false]);
+      expect(group.queryByLabelText('Time of the email')).toBeNull();
+      userEvent.click(group.getByLabelText('Not now'));
+      userEvent.click(screen.getByRole('button', { name: 'Finish' }));
+      expect(await screen.findByText('Today page')).toBeInTheDocument();
+      expect(inboxApi.updateNotificationPreferencesAPICall).not.toHaveBeenCalled();
+      expect(finished()).toMatchObject({ reminder: 'none' });
+    });
+
+    test('"Email me my day" saves the time and turns reminder emails on', async () => {
+      inboxApi.updateNotificationPreferencesAPICall.mockImplementation((u, tk, patch, ok) => ok(patch));
+      const group = atLastStep();
+      userEvent.click(group.getByLabelText('Email me my day at'));
+      fireEvent.change(group.getByLabelText('Time of the email'), { target: { value: '07:15' } });
+      userEvent.click(screen.getByRole('button', { name: 'Finish' }));
+      expect(await screen.findByText('Today page')).toBeInTheDocument();
+      expect(inboxApi.updateNotificationPreferencesAPICall.mock.calls[0].slice(0, 3)).toEqual(['u1', PROFILE.token,
+        { morning_summary: '07:15', types: { 'reminder.due': { email: 'instant' } } }]);
+      expect(finished()).toMatchObject({ reminder: 'email' });
+    });
+
+    test('a failure is said, and setup still finishes', async () => {
+      inboxApi.updateNotificationPreferencesAPICall.mockImplementation((u, tk, patch, ok, no) => no({}));
+      const group = atLastStep();
+      userEvent.click(group.getByLabelText('Email me my day at'));
+      userEvent.click(screen.getByRole('button', { name: 'Finish' }));
+      expect(await screen.findByText(/We couldn't turn the email on/)).toBeInTheDocument();
+      expect(await screen.findByText('Today page')).toBeInTheDocument();
+    });
   });
 });

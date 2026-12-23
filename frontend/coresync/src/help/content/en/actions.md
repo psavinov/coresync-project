@@ -26,3 +26,5 @@ On holiday, ill or busy? **Pause** an action from its menu on the goal page, or 
 - Make it small enough to do on a busy day.
 
 See also: [Alignment score and follow-through](/help/report-score).
+
+At the end of setup you can choose one email a day with what's planned, at the time you like. It comes only on days with something due and replaces separate reminder emails. Change or stop it any time in Settings › Notifications.

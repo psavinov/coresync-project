@@ -382,7 +382,15 @@
     "skip": "Skip setup",
     "loading": "Loading…",
     "failed": "Something went wrong. Please try again.",
-    "celebrate": "You're all set! Here's your Today page."
+    "celebrate": "You're all set! Here's your Today page.",
+    "reminder": {
+      "title": "Shall we email you your day?",
+      "email": "Email me my day at",
+      "time": "Time of the email",
+      "none": "Not now",
+      "help": "One email, only on days with something planned. You can change it in Settings.",
+      "failed": "We couldn't turn the email on. You can do it in Settings › Notifications."
+    }
   },
   "sharpen": {
     "action": "Improve with AI",

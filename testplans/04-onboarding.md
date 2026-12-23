@@ -75,3 +75,12 @@ Shown at `/app/welcome` to an account with no values that hasn't finished or ski
 - Steps: 1. Pick 4 values that all have suggested goals (e.g. Health, Family, Knowledge, Learning). 2. Next, Next.
   3. On "Pick a goal for each value", scroll down with the mouse wheel or trackpad.
 - Expected: The page scrolls; Next and Back can be reached and clicked without using Tab (B-094).
+
+### ONB-014 · Reminder question at the end of setup
+- User: two new accounts
+- Steps: 1. Go to the last step of the wizard. 2. First account: "Not now", Finish. 3. Second account: "Email me my day
+  at", change the time to a few minutes from now, Finish. Have one action due today. 4. Check Settings › Notifications
+  and the mailbox of both.
+- Expected: Neither answer is selected at first and Finish works without one. 2. Nothing changes in the settings and no
+  email comes. 3. "Morning summary" is on at that time, Reminders by email is "At once", and exactly one email with the
+  number of actions comes; none on a day with nothing planned.

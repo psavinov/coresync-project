@@ -26,3 +26,5 @@ Cuando llega una repetición, regístrala: **hecha** u **omitida**. Los registro
 - Hazla lo bastante pequeña para cumplirla en un día ocupado.
 
 Ver también: [Puntuación de alineación y cumplimiento](/help/report-score).
+
+Al final de la configuración inicial puedes elegir un correo al día con lo planificado, a la hora que quieras. Solo llega los días con algo pendiente y sustituye a los recordatorios sueltos por correo. Cámbialo o páralo cuando quieras en Ajustes › Notificaciones.

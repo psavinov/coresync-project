@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../components/feedback/FeedbackProvider';
 import { trackEvent } from '../analytics/client';
 import { saveOnboardingAPICall } from '../util/api/user.api';
+import { updateNotificationPreferencesAPICall } from '../util/api/inbox.api';
 import { toApiDate } from '../util/dates';
 import ValueCatalogue from './ValueCatalogue';
 import { goalDraftFrom, useGoalSuggestions } from './GoalInspiration';
@@ -22,6 +23,8 @@ const GOAL_IDEAS = 5;
 const ACTION_IDEAS = 3;
 const OWN = 'own';
 const NONE = 'none';
+const EMAIL = 'email';
+const REMIND_AT = '08:00';
 
 /** A canvas callback API as a promise. */
 const call = (fn, ...args) => new Promise((resolve, reject) => fn(...args, resolve, reject));
@@ -132,9 +135,46 @@ function ActionChoice({ goal, chosen, onChange }) {
 }
 
 /**
+ * I-08.22: the last question. Nothing is preselected and it needn't be answered; only "Email me my day" changes a
+ * preference (one email a day, on days with something planned).
+ */
+function ReminderChoice({ choice, time, onChoice, onTime }) {
+  const { t } = useTranslation('canvas');
+  return (
+    <fieldset className="mb-3">
+      <legend className="h6">{t('onboarding.reminder.title')}</legend>
+      <div className="d-flex flex-wrap align-items-center gap-2">
+        <Form.Check type="radio" id="reminder-email" name="reminder" label={t('onboarding.reminder.email')}
+          checked={choice === EMAIL} onChange={() => onChoice(EMAIL)} />
+        {choice === EMAIL && (
+          <Form.Control type="time" size="sm" style={{ width: '9rem' }} value={time} aria-label={t('onboarding.reminder.time')}
+            onChange={(event) => onTime(event.target.value)} />
+        )}
+      </div>
+      <Form.Check type="radio" id="reminder-none" name="reminder" label={t('onboarding.reminder.none')}
+        checked={choice === NONE} onChange={() => onChoice(NONE)} />
+      <Form.Text muted>{t('onboarding.reminder.help')}</Form.Text>
+    </fieldset>
+  );
+}
+
+/** The last step: actions per goal, then the reminder question. */
+function FirstSteps({ goals, picks, onPick, reminder }) {
+  const { t } = useTranslation('canvas');
+  return (
+    <>
+      {goals.length ? goals.map((goal) => (
+        <ActionChoice key={goal._id} goal={goal} chosen={picks[goal._id]} onChange={(list) => onPick(goal._id, list)} />
+      )) : <p>{t('onboarding.actions.no_goals')}</p>}
+      <ReminderChoice {...reminder} />
+    </>
+  );
+}
+
+/**
  * First-login wizard at /app/welcome (I-04.17, plans/04 §6): a 30-second intro → pick 3–5 values → rate their
- * importance → pick a goal per value (suggestions, your own, or none) → accept suggested actions → Today with a
- * celebration. Each step saves what it made right away and stores the step on the user (`PUT …/onboarding`), so a
+ * importance → pick a goal per value (suggestions, your own, or none) → accept suggested actions, and say whether to
+ * email the day's plan (I-08.22) → Today with a celebration. Each step saves what it made right away and stores the step on the user (`PUT …/onboarding`), so a
  * reload resumes where it stopped; "Skip setup" ends it at any point.
  */
 export default function OnboardingWizard({ values, goals, loaded, addValue, updateValue, deleteValue, addGoal, deleteGoal, addActions }) {
@@ -150,6 +190,8 @@ export default function OnboardingWizard({ values, goals, loaded, addValue, upda
   const [weights, setWeights] = useState({});
   const [goalPicks, setGoalPicks] = useState({});
   const [actionPicks, setActionPicks] = useState({});
+  const [reminder, setReminder] = useState(null);
+  const [remindAt, setRemindAt] = useState(REMIND_AT);
   const [problem, setProblem] = useState('');
   const [busy, setBusy] = useState(false);
   const heading = useRef(null);
@@ -256,13 +298,20 @@ export default function OnboardingWizard({ values, goals, loaded, addValue, upda
       }, fail);
   };
 
+  /** "Email me my day": the morning summary time plus reminder emails. A failure doesn't hold up the finish. */
+  const saveReminder = () => (reminder !== EMAIL ? Promise.resolve()
+    : call((patch, ok, no) => updateNotificationPreferencesAPICall(userId, token, patch, ok, no),
+      { morning_summary: remindAt || REMIND_AT, types: { 'reminder.due': { email: 'instant' } } })
+      .catch((error) => toast.error(error, t('onboarding.reminder.failed'))));
+
   const finishFromActions = () => {
     const batches = myGoals.map((goal) => [goal, actionPicks[goal._id] || []]).filter(([, list]) => list.length);
     setBusy(true);
     Promise.all(batches.map(([goal, list]) => call(addActions, userId, list.map((idea) => actionFromSuggestion(idea, goal)), token)))
-      .then((created) => finish('done', {
+      .then((created) => saveReminder().then(() => finish('done', {
         values: myValues.length, goals: myGoals.length, actions: created.reduce((n, list) => n + list.length, 0),
-      }), fail);
+        reminder: reminder || 'unanswered',
+      })), fail);
   };
 
   const others = values.filter((v) => !valueIds.includes(v._id));   // the wizard's own values stay pickable on Back
@@ -299,10 +348,10 @@ export default function OnboardingWizard({ values, goals, loaded, addValue, upda
         <GoalChoice key={value._id} value={value} pick={goalPicks[value._id]}
           onChange={(pick) => setGoalPicks((all) => ({ ...all, [value._id]: pick }))} />
       ))}
-      {step === 4 && !waiting && (myGoals.length ? myGoals.map((goal) => (
-        <ActionChoice key={goal._id} goal={goal} chosen={actionPicks[goal._id]}
-          onChange={(list) => setActionPicks((all) => ({ ...all, [goal._id]: list }))} />
-      )) : <p>{t('onboarding.actions.no_goals')}</p>)}
+      {step === 4 && !waiting && (
+        <FirstSteps goals={myGoals} picks={actionPicks} reminder={{ choice: reminder, time: remindAt, onChoice: setReminder, onTime: setRemindAt }}
+          onPick={(goalId, list) => setActionPicks((all) => ({ ...all, [goalId]: list }))} />
+      )}
       {waiting && <p className="text-muted" role="status">{t('onboarding.loading')}</p>}
 
       {/* DS-15 (F5): the step's buttons stay in view while a long list scrolls */}
