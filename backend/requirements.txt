@@ -20,7 +20,7 @@ packaging==26.4        # gunicorn imports it for the gevent worker but does not 
 prometheus-client==0.26.0      # metrics (I-12.13): API, events service, worker (dramatiq Prometheus middleware)
 prometheus-flask-exporter==0.23.2
 cryptography==50.0.2   # I-13.04: Fernet for TOTP secrets (was already locked via google-auth)
-webauthn==3.0.1        # I-13.20: passkey registration / sign-in ceremonies
+webauthn==3.1.0        # I-13.20: passkey registration / sign-in ceremonies
 boto3==1.44.18          # I-05.11: S3-compatible object storage (RustFS locally, any S3 in production)
 pillow==13.0.0          # I-05.12: avatar re-encoding (256 px WebP, metadata stripped)
 icalendar==6.3.2       # I-15.08: ICS calendar feed (RRULE, VTIMEZONE from zoneinfo)
