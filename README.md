@@ -33,6 +33,20 @@ REACT_APP_CORESYNC_SERVER=http://localhost:8000 REACT_APP_EVENTS_SERVER=http://l
 
 Emails land in Mailpit (http://localhost:8025). Quality gate: `make check` (what CI runs).
 
+### Test users
+
+Ready-made local accounts with a verified email, values, goals, actions and six weeks of check-ins. With the stack
+running, from the repository root:
+
+```sh
+make install                                     # once: creates backend/.venv (needs Python 3.13)
+backend/.venv/bin/python testplans/test-users/create_test_users.py -n 5
+```
+
+Log in as `tester1@example.com` … `tester5@example.com` with the password `123456`. Add `--plan free` for Free accounts
+(the default is Premium) or `--empty` to start at the setup wizard; `--delete` removes all of them. It only works on a
+MongoDB on your machine. All options: [test users](testplans/test-users/README.md).
+
 ## Google sign-in
 
 Off until you set it up: the repository contains no client ID, and without one the buttons are hidden and the API
