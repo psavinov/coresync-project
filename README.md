@@ -63,5 +63,5 @@ Commit rules: `[<task-id>] <summary>`, one line, ≤ 128 characters.
 ## License
 
 [MIT with commercial attribution](LICENSE): free to use, change and share. **Commercial use, including hosting it as a
-service, requires a visible credit:** "Based on CoreSync (https://coresync.me)". Third-party libraries, data and photos keep
+service, requires a visible credit:** "Based on CoreSync by Pavel Savinov (pavel.savinov@coresync.me)". Third-party libraries, data and photos keep
 their own licenses: [shipped libraries](frontend/coresync/public/third-party-notices.txt), [photos](frontend/coresync/docs/licences/images.md).
