@@ -12,6 +12,9 @@ import { endedOn, formatIsoDay, toDate } from '../util/dates';
 import ActionEditor from './ActionEditor';
 import { ActionMenu, LEVELS, Schedule, useActionCommands } from './ActionItem';
 import GoalEditor from './GoalEditor';
+import { levelNumber, nextNumber } from './goalMeasure';
+import { formatNumber } from '../util/numbers';
+import { getGoalProgressAPICall } from '../util/api/goal.api';
 import { RenewButton } from './EndedActions';
 import { LevelSuggestions, groupByLevel, useActionSuggestions } from './ActionSuggestions';
 import UpgradePrompt from '../components/common/UpgradePrompt';
@@ -21,6 +24,14 @@ import TargetBar from '../components/progress/TargetBar';
 import PageHeader from '../components/layout/PageHeader';
 
 const WEEKS = 4;
+const DOT = ' \u00b7 ';
+
+/** "12 of 20 runs", or "25 runs: every level reached" (I-04.33). */
+function progressText(t, measure, total) {
+  const next = nextNumber(measure, total);
+  return next ? t('measure.progress', { total: formatNumber(total), next: formatNumber(next), unit: measure.unit })
+    : t('measure.complete', { total: formatNumber(total), unit: measure.unit });
+}
 
 /** "due_in" / "due_today" / "overdue" / "none" with the day count, for the countdown. */
 export function deadlineState(deadline, today = new Date()) {
@@ -96,7 +107,16 @@ const GoalDetail = memo(function GoalDetail({
   const [saving, setSaving] = useState(false);
   const userId = profile?._id;
   const token = profile?.token;
-  const reachedIndex = LEVELS.indexOf(goal.reached || '');
+  // I-04.33: a goal counted in numbers gets its level from its check-ins, not from a tick
+  const [progress, setProgress] = useState(null);
+  const measureKey = goal.measure ? JSON.stringify(goal.measure) : '';
+  useEffect(() => {
+    if (!userId || !measureKey) { setProgress(null); return; }
+    getGoalProgressAPICall(userId, token, (data) => setProgress(data?.goals?.[goal._id] || null), () => setProgress(null));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId, goal._id, measureKey]);
+  const reachedLevel = goal.measure ? progress?.reached : goal.reached;
+  const reachedIndex = LEVELS.indexOf(reachedLevel || '');
   const deadline = deadlineState(goal.deadline);
   const actionIds = useMemo(() => actions.map((a) => a._id).join(','), [actions]);
   // I-03.13: action ideas for this goal, grouped by rung.
@@ -189,13 +209,14 @@ const GoalDetail = memo(function GoalDetail({
         {t(`ladder.deadline.${deadline.key}`, { count: deadline.days })}
       </p>
       <h2 className="h6">{t('ladder.title')}</h2>
-      <TargetBar reached={goal.reached || null} className={styles.ladderBar} />
+      <TargetBar reached={reachedLevel || null} className={styles.ladderBar} />
+      {goal.measure && progress && <p className="mb-2"><strong>{progressText(t, goal.measure, progress.total)}</strong></p>}
       <ol className={styles.ladder}>
         {LEVELS.map((level, index) => {
           const reached = index <= reachedIndex;
           const levelActions = actions.filter((action) => action.type === level);
           // DS-23 (F10): an empty level (no target, no actions, not reached) is just its name and one link.
-          if (!goal[level] && !levelActions.length && !reached) {
+          if (!goal[level] && !goal.measure?.[level] && !levelActions.length && !reached) {
             return (
               <li key={level} className={`${styles.step} ${styles.stepEmpty}`}>
                 <p className={styles.stepName}>{t(`target.${level}`)}</p>
@@ -212,12 +233,14 @@ const GoalDetail = memo(function GoalDetail({
               <p className={styles.stepName}>
                 {reached && <Icon name="check" className="me-1" />}{t(`target.${level}`)}
               </p>
-              <p className={styles.stepText}>{goal[level] || t('ladder.no_target')}</p>
-              <button type="button" className={`btn btn-sm ${reached ? 'btn-success' : 'btn-ghost'}`}
+              <p className={styles.stepText}>
+                {[levelNumber(goal.measure, level), goal[level]].filter(Boolean).join(DOT) || t('ladder.no_target')}
+              </p>
+              {!goal.measure && <button type="button" className={`btn btn-sm ${reached ? 'btn-success' : 'btn-ghost'}`}
                 aria-pressed={reached} disabled={saving}
                 onClick={() => climb(level)}>
                 {t(reached ? 'ladder.reached' : 'ladder.mark', { level: t(`target.${level}`) })}
-              </button>
+              </button>}
               {levelActions.length > 0 ? (
                 <ul className="list-unstyled m-0">
                   {levelActions.map((action) => {

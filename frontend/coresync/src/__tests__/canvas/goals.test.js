@@ -31,10 +31,42 @@ describe('GoalEditor', () => {
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(props.addGoal).toHaveBeenCalledWith('u1', {
       title: 'Read more', weight: 4, value_id: 'v1',
-      min: '1 book', mid: '2 books', max: '4 books', update_children: false, deadline: null,
+      min: '1 book', mid: '2 books', max: '4 books', measure: null, update_children: false, deadline: null,
     }, 'jwt-token', expect.any(Function), expect.any(Function));
     expect(props.setSelectedGoal).toHaveBeenCalledWith(expect.objectContaining({ _id: 'new' }));
     expect(props.setOpen).toHaveBeenCalledWith(false);
+  });
+
+  test('[I-04.33] counts in numbers: unit, growing levels, and what is wrong with them', () => {
+    const props = renderEditor({ selectedGoal: { ...GOAL, measure: null } });
+    const type = (label, text) => { userEvent.clear(screen.getByLabelText(label, { selector: 'input' })); if (text) userEvent.type(screen.getByLabelText(label, { selector: 'input' }), text); };
+    const save = () => userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    userEvent.click(screen.getByLabelText('Count it in numbers'));
+    save();
+    expect(screen.getAllByText('Say what you count.').length).toBeGreaterThan(0);
+    type('What do you count?', 'km');
+    save();
+    expect(screen.getAllByText('Enter a number for at least one level.').length).toBeGreaterThan(0);
+    type('Minimum', '10');
+    type('Stretch', '7,5');
+    save();
+    expect(screen.getAllByText('This number must be higher than the level before.').length).toBeGreaterThan(0);
+    type('Stretch', 'many');
+    save();
+    expect(screen.getAllByText('Enter a number above 0.').length).toBeGreaterThan(0);
+    expect(props.updateGoal).not.toHaveBeenCalled();
+    type('Stretch', '42,2');
+    save();
+    expect(props.updateGoal.mock.calls[0][2].measure).toEqual({ unit: 'km', min: 10, mid: null, max: 42.2 });
+  });
+
+  test('[I-04.33] a counted goal opens with its numbers; switching it off clears them', () => {
+    const props = renderEditor({ selectedGoal: { ...GOAL, measure: { unit: 'runs', min: 5, mid: 20, max: null } } });
+    expect(screen.getByLabelText('What do you count?')).toHaveValue('runs');
+    expect(document.getElementById('measure-mid')).toHaveValue('20');
+    userEvent.click(screen.getByLabelText('Count it in numbers'));
+    userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(props.updateGoal.mock.calls[0][2].measure).toBeNull();
   });
 
   test('creates a child goal', () => {

@@ -4,7 +4,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel, Field, model_validator
 
 from db.model.base import BaseMongoModel, new_id
-from db.model.types import ActionType, DurationMinutes, LocalDay, LongText, RepeatRule, TemplateKey, Weekdays
+from db.model.types import ActionType, Amount, DurationMinutes, LocalDay, LongText, RepeatRule, TemplateKey, Weekdays
 from util.time_util import utcnow
 
 
@@ -43,6 +43,7 @@ class Action(BaseMongoModel):
     duration_minutes: Optional[DurationMinutes] = None
     repeat_rule: Optional[RepeatRule] = None
     weekdays: Optional[Weekdays] = None      # weekly / bi-weekly on these days; none: on start_date's weekday (I-04.31)
+    progress_amount: Amount = 1              # what one done check-in adds to its goal's measure (I-04.33)
     pauses: list[Pause] = Field(default_factory=list)   # I-04.28: days that are not due, see Pause
     create_date: datetime = Field(default_factory=utcnow)
     last_modified_date: datetime = Field(default_factory=utcnow)
@@ -60,7 +61,7 @@ class Action(BaseMongoModel):
 
 
 class ActionUpdate(BaseMongoModel):
-    NON_NULLABLE = frozenset({"summary", "repeat", "notify", "type"})
+    NON_NULLABLE = frozenset({"summary", "repeat", "notify", "type", "progress_amount"})
 
     summary: Optional[LongText] = Field(default=None, min_length=1)
     repeat: Optional[bool] = None
@@ -71,6 +72,7 @@ class ActionUpdate(BaseMongoModel):
     duration_minutes: Optional[DurationMinutes] = None
     repeat_rule: Optional[RepeatRule] = None
     weekdays: Optional[Weekdays] = None
+    progress_amount: Optional[Amount] = None
 
     @model_validator(mode="after")
     def _date_order(self):

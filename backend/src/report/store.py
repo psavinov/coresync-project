@@ -18,6 +18,7 @@ from report import insights as report_insights
 from report.occurrences import SCHEDULE_FIELDS
 from util.action_logs import list_logs
 from util.archive import ACTIVE
+from util.goal_measure import level_set
 from util.time_util import utcnow
 
 COLLECTION = "reports"
@@ -29,7 +30,7 @@ CHAR_STATUS = {v: k for k, v in STATUS_CHAR.items()}
 NO_LOG = "."
 VALUE_FIELDS = {"title": 1, "weight": 1}
 GOAL_FIELDS = {"title": 1, "value_id": 1, "parent_goal_id": 1, "weight": 1, "achieved": 1, "deadline": 1, "min": 1, "mid": 1,
-               "max": 1, "create_date": 1, "last_modified_date": 1}
+               "max": 1, "measure": 1, "create_date": 1, "last_modified_date": 1}
 # summary: the live report names actions (RP-03); snapshots leave it out (the insight that names one keeps its title)
 ACTION_FIELDS = {"summary": 1, "goal_id": 1, "value_id": 1, **SCHEDULE_FIELDS}
 
@@ -72,9 +73,9 @@ def unpack_logs(packed):
 def compact(values, goals, actions, logs, today):
     goal_docs = []
     for goal in goals:
-        doc = {k: goal.get(k) for k in GOAL_FIELDS if k not in TARGETS}
+        doc = {k: goal.get(k) for k in GOAL_FIELDS if k not in TARGETS and k != "measure"}
         doc["_id"] = goal["_id"]
-        doc.update({f"has_{level}": bool(goal.get(level)) for level in TARGETS})
+        doc.update({f"has_{level}": level_set(goal, level) for level in TARGETS})
         goal_docs.append(doc)
     return {
         "values": [{"_id": v["_id"], **{k: v.get(k) for k in VALUE_FIELDS}} for v in values],

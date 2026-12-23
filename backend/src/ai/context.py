@@ -63,6 +63,12 @@ def scrub(text, private=()):
     return re.sub(r"\s+", " ", text).strip()[:TITLE_MAX]
 
 
+def _number(goal, level, private):
+    """A level that only has a number (I-04.33): "20 runs"."""
+    measure = goal.get("measure") or {}
+    return f"{measure[level]:g} {scrub(measure.get('unit'), private)}".strip() if measure.get(level) else None
+
+
 def _aliases(values, goals, actions):
     by_weight = sorted(values, key=lambda v: (-(v.get("weight") or 0), str(v["_id"])))
     refs, alias = {}, {}
@@ -139,7 +145,7 @@ def build(db, user, today, use_case, language="en", request=None, catalogue=None
         "goals": sorted(({
             "ref": alias[str(g["_id"])], "value_ref": alias.get(str(g.get("value_id"))),
             "title": scrub(titles.get(str(g["_id"])), private), "weight": g.get("weight", 0),
-            "levels": {lvl: scrub(g.get(lvl), private) or None for lvl in ("min", "mid", "max")},
+            "levels": {lvl: scrub(g.get(lvl), private) or _number(g, lvl, private) for lvl in ("min", "mid", "max")},
             "achieved": bool(g.get("achieved")),
             "days_left": (_day(g["deadline"]) - today).days if g.get("deadline") else None,
         } for g in goals), key=lambda g: int(g["ref"][1:])),

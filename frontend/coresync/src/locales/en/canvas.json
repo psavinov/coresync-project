@@ -477,5 +477,20 @@
   "everyday": {
     "title": "Everyday actions",
     "empty": "Small things for this value that need no goal go here."
+  },
+  "measure": {
+    "toggle": "Count it in numbers",
+    "help": "Each done check-in adds up, and the level is reached by itself.",
+    "unit": "What do you count?",
+    "unit_placeholder": "For example: runs, km, pages",
+    "each": "Each time adds ({{unit}})",
+    "progress": "{{total}} of {{next}} {{unit}}",
+    "complete": "{{total}} {{unit}}: every level reached",
+    "problem": {
+      "unit": "Say what you count.",
+      "number": "Enter a number above 0.",
+      "none": "Enter a number for at least one level.",
+      "order": "This number must be higher than the level before."
+    }
   }
 }

@@ -18,6 +18,7 @@ import { sendSuggestionEvents, suggestionEvents } from '../util/api/suggestions.
 import { groupByLevel, useActionSuggestions } from './ActionSuggestions';
 import { hasWeekdays, normalizeRepeatRule, REPEAT_RULES, weekdayOf } from './repeatRules';
 import WeekdayPicker from './WeekdayPicker';
+import { parseAmount } from './goalMeasure';
 import AppButton from '../components/common/Button';
 import MoreOptions from "../components/common/MoreOptions";
 import Chip from "../components/common/Chip";
@@ -117,6 +118,8 @@ function ActionEditor({value, goal = null, setOpen, type, addAction, updateActio
   const [startTime, setStartTimeState] = useState(timeOf(startDate));
   const setStartTime = (next) => { edited('time'); setStartTimeState(next); };
   const [duration, setDuration] = useState(initial.duration);
+  // I-04.33: what one check-in adds to a goal counted in numbers
+  const [amount, setAmount] = useState(String(action?.progress_amount ?? 1));
 
   // I-03.13 / I-04.18: a new action's summary suggests ideas for this level (the others when it has none).
   const [ideas] = useActionSuggestions(action ? null : goal?._id);
@@ -148,6 +151,7 @@ function ActionEditor({value, goal = null, setOpen, type, addAction, updateActio
     !startDate && { field: 'startDate', message: t('action.editor.date_required') },
     !startTime && { field: 'start-time', message: t('action.editor.start_time_required') },
     !(summary || '').trim() && { field: 'summary', message: t('action.editor.summary_required') },
+    goal?.measure && !(parseAmount(amount) > 0) && { field: 'progress-amount', message: t('measure.problem.number') },
   ].filter(Boolean);
   const validation = useFieldErrors(problems);
 
@@ -174,6 +178,7 @@ function ActionEditor({value, goal = null, setOpen, type, addAction, updateActio
       actionData.repeat_rule = repeatRule;
       actionData.weekdays = hasWeekdays(repeatRule) ? weekdays : null;
     }
+    if (goal?.measure) actionData.progress_amount = parseAmount(amount);
     if (templateId && !action) {
       actionData.template_id = templateId;
     }
@@ -280,6 +285,16 @@ function ActionEditor({value, goal = null, setOpen, type, addAction, updateActio
                 </Form.Select>
               </Col>
             </Row>
+            {goal?.measure && (
+              <Row>
+                <Col className="text-justify">
+                  <Form.Label htmlFor="progress-amount" className="mt-2 mb-1">{t('measure.each', { unit: goal.measure.unit })}</Form.Label>
+                  <Form.Control id="progress-amount" inputMode="decimal" value={amount} isInvalid={validation.invalid('progress-amount')}
+                    onChange={(event) => setAmount(event.target.value)} {...validation.fieldProps('progress-amount')} />
+                  <FieldError id={validation.errorId('progress-amount')}>{validation.messageFor('progress-amount')}</FieldError>
+                </Col>
+              </Row>
+            )}
             <Row>
               <Col className="text-justify">
                 <Form.Check // prettier-ignore

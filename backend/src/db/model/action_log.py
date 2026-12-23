@@ -23,6 +23,7 @@ class ActionLog(BaseMongoModel):
     value_id: str
     occurrence_date: OccurrenceDate
     status: CheckInStatus
+    amount: float = 1                                    # the action's progress_amount when first checked in (I-04.33)
     note: Optional[Annotated[str, StringConstraints(strip_whitespace=True, max_length=280)]] = None
     reason: Optional[SkipReason] = None                  # the user's chip (skips only)
     reason_inferred: Optional[SkipReason] = None         # derived from `note` when there's no chip (AI opt-in only)

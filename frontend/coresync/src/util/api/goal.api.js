@@ -29,6 +29,15 @@ export function updateGoalAPICall(userId, goalId, token, goalUpdate, successCall
     successCallback, errorCallback);
 }
 
+/**
+ * `{ goals: { [goalId]: { total, reached } } }` for goals counted in numbers (I-04.33).
+ * @param {string} userId @param {string} token @param {Done} [successCallback] @param {Fail} [errorCallback]
+ */
+export function getGoalProgressAPICall(userId, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('get', '/api/v1/users/{user_id}/goal-progress', { path: { user_id: userId }, token }),
+    successCallback, errorCallback);
+}
+
 /** @param {string} userId @param {string} goalId @param {string} token @param {Done} [successCallback] @param {Fail} [errorCallback] */
 export function deleteGoalAPICall(userId, goalId, token, successCallback, errorCallback) {
   return withCallbacks(apiCall('delete', ITEM, { path: { user_id: userId, goal_id: goalId }, token }), successCallback, errorCallback);

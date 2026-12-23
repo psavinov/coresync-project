@@ -12,6 +12,7 @@ from report.engine import planned_values
 from report.occurrences import _day
 from report.rhythm import never_done
 from util.date_util import is_paused
+from util.goal_measure import level_set
 
 TARGET_LEVELS = ("min", "mid", "max")
 
@@ -38,7 +39,7 @@ def build(values, goals, actions, logs, today):
     if no_goals:
         problems.append(_insight("VALUES_WITHOUT_GOALS", no_goals, _max_weight(no_goals, weights), count=len(no_goals)))
 
-    missing = {g["_id"]: [lvl for lvl in TARGET_LEVELS if not g.get(lvl)] for g in open_goals}
+    missing = {g["_id"]: [lvl for lvl in TARGET_LEVELS if not level_set(g, lvl)] for g in open_goals}
     missing = {gid: levels for gid, levels in missing.items() if levels}
     if missing:
         problems.append(_insight("GOALS_WITHOUT_TARGETS", missing, _max_weight({value_of[g] for g in missing}, weights),

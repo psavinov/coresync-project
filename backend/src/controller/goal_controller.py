@@ -1,4 +1,5 @@
 from analytics import track
+from api_docs import api_doc
 from util import reminder_schedule
 from util.actions import delete_actions
 import json
@@ -11,6 +12,7 @@ from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from webhooks import service as webhooks
 from util.archive import ACTIVE, archive_goal, list_query, restore_group
+from util.goal_measure import progress
 from util.time_util import utcnow
 from util.concurrency import after_update, etag, guarded_update
 from util.change_log import record_changes, record_lifecycle
@@ -100,6 +102,21 @@ def reorder_goals(user_id):
     for position, goal_id in enumerate(ids):
         get_db().goals.update_one({"_id": goal_id, "user_id": user_id}, {"$set": {"position": position}})
     return json.dumps(list(get_db().goals.find(query).sort(SIBLING_ORDER)), default=custom_json_util)
+
+
+@bp.route("/users/<user_id>/goal-progress", methods=["GET"])
+@returns_json
+@token_required
+@api_doc(response={200: {"type": "object", "required": ["goals"], "properties": {"goals": {
+    "type": "object", "additionalProperties": {
+        "type": "object", "required": ["total", "reached"], "properties": {
+            "total": {"type": "number"},
+            "reached": {"enum": ["min", "mid", "max", None]}}}}}}})
+def get_goal_progress(user_id):
+    """I-04.33: `{goals: {goal_id: {total, reached}}}` for the user's goals with a `measure`: what their done check-ins
+    add up to and the level that reaches."""
+    goals = get_db().goals.find({"user_id": user_id, "measure": {"$ne": None}, **ACTIVE}, {"measure": 1})
+    return json.dumps({"goals": progress(get_db(), user_id, list(goals))})
 
 
 @bp.route("/users/<user_id>/goals/<goal_id>", methods=["PATCH"])

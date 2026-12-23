@@ -1576,6 +1576,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/users/{user_id}/goal-progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** I-04.33: `{goals: {goal_id: {total, reached}}}` for the user's goals with a `measure`: what their done check-ins add up to and the level that reaches. */
+        get: operations["goal_get_goal_progress_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/{user_id}/goals": {
         parameters: {
             query?: never;
@@ -2676,6 +2693,11 @@ export interface components {
              */
             notify?: boolean;
             /**
+             * Progress Amount
+             * @default 1
+             */
+            progress_amount?: number;
+            /**
              * Repeat
              * @default false
              */
@@ -2716,6 +2738,11 @@ export interface components {
             _id: string;
             /** Action Id */
             action_id: string;
+            /**
+             * Amount
+             * @default 1
+             */
+            amount: number;
             /**
              * Created At
              * Format: date-time
@@ -2812,6 +2839,11 @@ export interface components {
             /** Pauses */
             pauses: components["schemas"]["Pause"][];
             /**
+             * Progress Amount
+             * @default 1
+             */
+            progress_amount: number;
+            /**
              * Repeat
              * @default false
              */
@@ -2870,6 +2902,11 @@ export interface components {
              * @default null
              */
             notify?: boolean | null;
+            /**
+             * Progress Amount
+             * @default null
+             */
+            progress_amount?: number | null;
             /**
              * Repeat
              * @default null
@@ -3099,6 +3136,8 @@ export interface components {
              * @default null
              */
             max?: string | null;
+            /** @default null */
+            measure?: components["schemas"]["Measure"] | null;
             /**
              * Mid
              * @default null
@@ -3182,6 +3221,8 @@ export interface components {
              * @default null
              */
             max: string | null;
+            /** @default null */
+            measure: components["schemas"]["Measure"] | null;
             /**
              * Mid
              * @default null
@@ -3248,6 +3289,8 @@ export interface components {
              * @default null
              */
             max?: string | null;
+            /** @default null */
+            measure?: components["schemas"]["Measure"] | null;
             /**
              * Mid
              * @default null
@@ -3303,6 +3346,29 @@ export interface components {
              * @default null
              */
             preset_id?: string | null;
+        };
+        /**
+         * Measure
+         * @description The target levels as numbers of one unit ("20 runs"), see util/goal_measure.py (I-04.33).
+         */
+        Measure: {
+            /**
+             * Max
+             * @default null
+             */
+            max?: number | null;
+            /**
+             * Mid
+             * @default null
+             */
+            mid?: number | null;
+            /**
+             * Min
+             * @default null
+             */
+            min?: number | null;
+            /** Unit */
+            unit: string;
         };
         /** MessageIn */
         MessageIn: {
@@ -11909,6 +11975,72 @@ export interface operations {
                     "application/json": components["schemas"]["Error"] & {
                         /** @enum {unknown} */
                         code?: "VALIDATION_ERROR";
+                    };
+                };
+            };
+            /** @description Unauthorized: `UNAUTHORIZED` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "UNAUTHORIZED";
+                    };
+                };
+            };
+            /** @description Forbidden: `FORBIDDEN` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "FORBIDDEN";
+                    };
+                };
+            };
+            /** @description Internal Server Error: `SERVER_ERROR` */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "SERVER_ERROR";
+                    };
+                };
+            };
+        };
+    };
+    goal_get_goal_progress_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        goals: {
+                            [key: string]: {
+                                /** @enum {unknown} */
+                                reached: "min" | "mid" | "max" | null;
+                                total: number;
+                            };
+                        };
                     };
                 };
             };

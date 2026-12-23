@@ -57,6 +57,42 @@ beforeEach(() => {
 });
 
 describe('GoalDetail (I-04.09)', () => {
+  describe('counted in numbers (I-04.33)', () => {
+    const COUNTED = { ...GOAL, reached: 'max', measure: { unit: 'runs', min: 5, mid: 20, max: 40 } };
+    const answer = (progress) => fetch.mockImplementation((url) => jsonResponse(
+      String(url).includes('/goal-progress') ? { goals: { [GOAL._id]: progress } } : []));
+
+    test('progress to the next level; the level follows the check-ins, with nothing to tick', async () => {
+      answer({ total: 12, reached: 'min' });
+      const { container } = renderDetail(COUNTED);
+      expect(await screen.findByText('12 of 20 runs')).toBeInTheDocument();
+      expect(container.querySelector('[data-reached]')).toHaveAttribute('data-reached', 'min');
+      expect(screen.getByText(/^40 runs/)).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /reached$/ })).toBeNull();
+      expect(await axeViolations(container)).toEqual([]);
+    });
+
+    test('all levels reached', async () => {
+      answer({ total: 41.5, reached: 'max' });
+      renderDetail(COUNTED);
+      expect(await screen.findByText('41.5 runs: every level reached')).toBeInTheDocument();
+    });
+
+    test("an action says what each check-in adds", async () => {
+      answer({ total: 0, reached: null });
+      const { addAction } = renderDetail({ ...COUNTED, measure: { ...COUNTED.measure, unit: 'km' } }, vi.fn(), {}, '?edit=action');
+      const field = await screen.findByLabelText('Each time adds (km)');
+      expect(field).toHaveValue('1');
+      userEvent.clear(field);
+      userEvent.type(document.getElementById('summary'), 'Long run');
+      userEvent.click(screen.getByRole('button', { name: 'Save' }));
+      expect(addAction).not.toHaveBeenCalled();
+      userEvent.type(field, '7.5');
+      userEvent.click(screen.getByRole('button', { name: 'Save' }));
+      expect(addAction.mock.calls[0][1]).toMatchObject({ progress_amount: 7.5 });
+    });
+  });
+
   test('[I-04.31] an action on several weekdays names them', () => {
     renderDetail(GOAL, vi.fn(), { actions: [{ ...ACTIONS[0], weekdays: [0, 2, 4] }] });
     expect(screen.getByText('Weekly · Mon, Wed, Fri · 09:00–10:00')).toBeInTheDocument();

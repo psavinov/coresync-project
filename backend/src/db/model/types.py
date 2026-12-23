@@ -21,6 +21,7 @@ def _weekdays(days):
 
 # I-04.31: 0 = Monday … 6 = Sunday, for weekly and bi-weekly repeats (ignored with other rules)
 Weekdays = Annotated[list[Annotated[int, Field(ge=0, le=6)]], AfterValidator(_weekdays)]
+Amount = Annotated[float, Field(gt=0, le=1_000_000, allow_inf_nan=False)]     # I-04.33: runs, km, pages, €…
 LocalDay = Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}$")]
 
 

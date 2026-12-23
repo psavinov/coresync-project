@@ -484,5 +484,20 @@
   "everyday": {
     "title": "Acciones del día a día",
     "empty": "Aquí van las cosas pequeñas para este valor que no necesitan una meta."
+  },
+  "measure": {
+    "toggle": "Contarlo en números",
+    "help": "Cada registro hecho suma, y el nivel se alcanza solo.",
+    "unit": "¿Qué cuentas?",
+    "unit_placeholder": "Por ejemplo: carreras, km, páginas",
+    "each": "Cada vez suma ({{unit}})",
+    "progress": "{{total}} de {{next}} {{unit}}",
+    "complete": "{{total}} {{unit}}: todos los niveles alcanzados",
+    "problem": {
+      "unit": "Indica qué cuentas.",
+      "number": "Escribe un número mayor que 0.",
+      "none": "Escribe un número para al menos un nivel.",
+      "order": "Este número debe ser mayor que el del nivel anterior."
+    }
   }
 }

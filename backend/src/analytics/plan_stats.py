@@ -61,7 +61,7 @@ def _is_set(field):
 
 
 def goal_pipeline(match):
-    project = {"_id": 1, **{k: 1 for k in GOAL_PLAIN_FIELDS}, **{level: _is_set(level) for level in TARGETS}}
+    project = {"_id": 1, **{k: 1 for k in GOAL_PLAIN_FIELDS}, **{level: {"$or": [_is_set(level), _is_set(f"measure.{level}")]} for level in TARGETS}}
     return [{"$match": match}, {"$project": project}]
 
 

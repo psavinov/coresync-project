@@ -184,3 +184,21 @@ A value's goal tree (`/app/values/<id>`), the goal editor and the goal page (`/a
 - Steps: 1. Admin › Flags: turn `ai_semantic` off. 2. Repeat GOAL-031 step 1–2.
 - Expected: "Improve with AI" still answers, with the generic weekly targets (word overlap only). Turning the flag
   back on restores GOAL-031.
+
+### GOAL-034 · A goal counted in numbers
+- User: Free with a goal that has a daily action
+- Steps: 1. Edit the goal › "Count it in numbers", count "runs", Minimum 1, Target 20 › Save. 2. On Today click Done on
+  the action. 3. Open the goal again.
+- Expected: The goal page says "0 of 1 runs", then "1 of 20 runs" with Minimum reached by itself. There are no "Mark …
+  reached" buttons. Undoing the check-in takes it back.
+
+### GOAL-035 · Different amounts per action
+- User: GOAL-034
+- Steps: 1. Edit the action: "Each time adds (runs)" 5 › Save. 2. Check it in on another day.
+- Expected: The new check-in adds 5; the earlier one still counts 1.
+
+### GOAL-036 · Mistakes in the numbers
+- User: GOAL-034
+- Steps: 1. Edit the goal: Target lower than Minimum › Save. 2. Empty all numbers › Save. 3. "abc" as a number › Save.
+- Expected: "This number must be higher than the level before.", "Enter a number for at least one level.", "Enter a number
+  above 0."; nothing is saved. "7,5" and "7.5" both work.

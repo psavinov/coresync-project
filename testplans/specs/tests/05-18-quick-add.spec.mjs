@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { expect, persona, logIn, api, seedData } from '../fx.mjs';
+import { expect, persona, logIn, openApp, api, seedData } from '../fx.mjs';
 
 // I-16.16: quick add from a sentence on Today (every plan, no AI opt-in).
 const main = (page) => page.getByRole('main');
@@ -49,7 +49,8 @@ test('TOD-034 / ACT-024 · N times a week is one action on weekdays; the days ca
 test('ACT-025..027 · Everyday actions: a value without goals is enough', async ({ page }) => {
   const u = await persona();
   const value = await api('POST', `/users/${u.id}/values`, { token: u.token, body: { title: 'Calm', weight: 3 } });
-  await openApp(page, u, `/app/values/${value._id}`);
+  await openApp(page, u);
+  await page.goto(`/app/values/${value._id}`);
   const everyday = page.getByRole('region', { name: 'Everyday actions' });
   await everyday.getByRole('button', { name: 'Add action' }).click();
   await page.locator('#summary').fill('Take a walk');

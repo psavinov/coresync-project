@@ -1,11 +1,29 @@
 from datetime import datetime
 from typing import Literal, Optional
 
-from pydantic import Field
+from pydantic import BaseModel, Field, StringConstraints, model_validator
+from typing_extensions import Annotated
 
 from db.model.base import BaseMongoModel, new_id
-from db.model.types import LongText, Title, Weight, TemplateKey
+from db.model.types import Amount, LongText, Title, Weight, TemplateKey
 from util.time_util import utcnow
+
+
+class Measure(BaseModel):
+    """The target levels as numbers of one unit ("20 runs"), see util/goal_measure.py (I-04.33)."""
+    unit: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=30, pattern=r"^[^\x00-\x1f\x7f]*$")]
+    min: Optional[Amount] = None
+    mid: Optional[Amount] = None
+    max: Optional[Amount] = None
+
+    @model_validator(mode="after")
+    def _levels(self):
+        numbers = [n for n in (self.min, self.mid, self.max) if n is not None]
+        if not numbers:
+            raise ValueError("measure needs a number for at least one level")
+        if any(b <= a for a, b in zip(numbers, numbers[1:])):
+            raise ValueError("measure numbers must grow from min to max")
+        return self
 
 
 class Goal(BaseMongoModel):
@@ -17,6 +35,7 @@ class Goal(BaseMongoModel):
     min: Optional[LongText] = None
     mid: Optional[LongText] = None
     max: Optional[LongText] = None
+    measure: Optional[Measure] = None    # I-04.33: levels in numbers; check-ins add up to them
     achieved: Optional[bool] = False
     # I-04.09: highest target level reached on the ladder (Minimum → Target → Stretch); null = none yet
     reached: Optional[Literal["min", "mid", "max"]] = None
@@ -43,6 +62,7 @@ class GoalUpdate(BaseMongoModel):
     min: Optional[LongText] = None
     mid: Optional[LongText] = None
     max: Optional[LongText] = None
+    measure: Optional[Measure] = None    # explicit null: back to words only
     achieved: Optional[bool] = None
     reached: Optional[Literal["min", "mid", "max"]] = None  # explicit null clears it (I-04.09)
     deadline: Optional[datetime] = None  # explicit null clears the deadline

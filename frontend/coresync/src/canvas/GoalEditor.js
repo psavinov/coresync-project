@@ -24,6 +24,9 @@ import { useHints } from '../hints/HintsProvider';
 import MoreOptions from "../components/common/MoreOptions";
 import Icon from '../components/common/Icon';
 import { rangeFill } from '../util/rangeFill';
+import MeasureFields from './MeasureFields';
+import { readMeasure } from './goalMeasure';
+import { LEVELS } from './ActionItem';
 
 // DI-005: a new value or goal starts in the middle of the 1–5 scale (as onboarding does), not at "matters a little".
 const DEFAULT_WEIGHT = 3;
@@ -38,6 +41,10 @@ function MoreLevels({ open, onOpen, children }) {
     </button>
   );
 }
+
+/** A stored measure as the text of its fields; null when the goal isn't counted. */
+const measureFields = (measure) => (measure
+  ? { unit: measure.unit, ...Object.fromEntries(LEVELS.map((level) => [level, String(measure[level] ?? '')])) } : null);
 
 function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSelectedGoal, updateGoal, parentGoalId, initialSection = 'details'}) {
   const { profile } = useAuth();
@@ -62,6 +69,8 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
   const [min, setMin] = useState(selectedGoal?.min || "");
   const [max, setMax] = useState(selectedGoal?.max || "");
   const [mid, setMid] = useState(selectedGoal?.mid || "");
+  const [counted, setCounted] = useState(() => measureFields(selectedGoal?.measure));   // I-04.33
+  const read = counted ? readMeasure(counted) : { measure: null };
   // I-03.12: the suggestion the user started from; kept even if they reword it (plans/03 §3.6).
   const [templateId, setTemplateId] = useState(null);
   // I-16.06: the AI draft the user chose to use (fields as applied), so saving can report whether they edited it.
@@ -102,6 +111,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
       min,
       mid,
       max,
+      measure: read.measure,
       update_children: false
     };
 
@@ -170,6 +180,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
   const problems = sameTitle
     ? [{ field: 'customTitle', immediate: true, message: t('goal.editor.duplicate') }]
     : (!title.trim() ? [{ field: 'customTitle', message: t('goal.editor.title_required') }] : []);
+  if (read.problem) problems.push({ field: read.field, message: t(`measure.problem.${read.problem}`) });
   useEffect(() => { setServerErrors({}); }, [title, weight]);
   // I-01.11: server VALIDATION_ERROR fields show next to their inputs (cleared when the user edits).
   if (serverErrors.title && !problems.length) problems.push({ field: 'customTitle', immediate: true, message: serverErrors.title });
@@ -267,6 +278,7 @@ function GoalEditor({value, selectedGoal, setOpen, currentGoals, addGoal, setSel
                   </Col>
                 </Row>
               </MoreLevels>
+              <MeasureFields value={counted} onChange={setCounted} validation={validation} />
             </section>
             <MoreOptions name="goal-editor" forceOpen={validation.invalid('goal-weight')}
               summary={t('goal.editor.more_summary', { weight })}>
