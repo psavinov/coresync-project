@@ -17,6 +17,15 @@ def test_google_key_fetch_is_bounded_and_an_outage_reads_as_a_bad_credential():
             google_auth.verify_google_id_token("cred", "client")
 
 
+@pytest.mark.parametrize("client_id", ["", None])
+def test_google_tokens_are_refused_without_a_client_id(client_id):
+    """google-auth skips the audience check for None: an unconfigured server must not accept anybody's token."""
+    with mock.patch.object(google_auth.id_token, "verify_oauth2_token", return_value={"sub": "g-1"}) as verify:
+        with pytest.raises(ValueError, match="GOOGLE_CLIENT_ID"):
+            google_auth.verify_google_id_token("cred", client_id)
+    verify.assert_not_called()
+
+
 def test_mongo_client_has_connect_and_socket_timeouts(app, monkeypatch):
     from db import connection
     seen = {}

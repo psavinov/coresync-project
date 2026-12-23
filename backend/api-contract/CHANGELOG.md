@@ -6,7 +6,7 @@ Changes to the public `/api/v1` contract. `make api-diff` (I-15.03) compares the
 
     - BREAKING: <change id> <METHOD> <path> — why, and what clients should do
 
-Prefer additive changes (new optional fields, new endpoints); see [versioning.md](../../docs/api/versioning.md). After a release,
+Prefer additive changes (new optional fields, new endpoints). After a release,
 move the Unreleased entries under the release and run `make api-snapshot` to make the current spec the baseline.
 
 ## Unreleased

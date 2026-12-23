@@ -16,7 +16,8 @@ def test_defaults_come_from_config_json_and_env_overrides():
     cfg = load_config({**PROD, "MONGO_URI": "mongodb://db:27017", "DATABASE_NAME": "prod"})
     assert cfg["mongo_uri"] == "mongodb://db:27017"
     assert cfg["database_name"] == "prod"
-    assert cfg["google_client_id"].endswith(".apps.googleusercontent.com")
+    assert cfg["google_client_id"] == ""             # each deployment sets its own GOOGLE_CLIENT_ID
+    assert load_config({**PROD, "GOOGLE_CLIENT_ID": "my-id"})["google_client_id"] == "my-id"
     assert cfg["secret_key"] == STRONG
     assert cfg["dev_mode"] is False and cfg["debug"] is False
 

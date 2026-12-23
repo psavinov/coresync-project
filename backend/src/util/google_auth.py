@@ -34,7 +34,10 @@ _REQUEST = _BoundedRequest(session=requests.Session())
 
 def verify_google_id_token(credential, client_id):
     """`id_token.verify_oauth2_token` with the bounded transport. Raises ValueError for a bad token and also when
-    Google's keys can't be fetched in time, so callers answer with their usual error instead of a 500."""
+    Google's keys can't be fetched in time, so callers answer with their usual error instead of a 500.
+    Without a configured client ID every token is refused: the library skips the audience check for None."""
+    if not client_id:
+        raise ValueError("GOOGLE_CLIENT_ID is not configured")
     try:
         info = id_token.verify_oauth2_token(credential, _REQUEST, client_id)
     except TransportError as exc:

@@ -22,6 +22,7 @@ TEST_ENV = {
     "DEV_MODE": "false",
     "FLASK_DEBUG": "false",
     "SECRET_KEY": "test-secret-key-that-is-long-enough-0123456789",
+    "GOOGLE_CLIENT_ID": "test-client-id.apps.googleusercontent.com",   # without one every Google token is refused
     "RATELIMIT_ENABLED": "false",  # covered explicitly in test_hardening.py
     "EVENTS_IN_API": "true",       # /events/* on the test app (I-08.09)
     "EMAIL_BACKEND": "memory",     # sent emails land in get_email_sender(APP).outbox

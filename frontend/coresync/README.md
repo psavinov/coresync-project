@@ -7,16 +7,16 @@ React 18 SPA built with [Vite](https://vitejs.dev/) and tested with [Vitest](htt
 
 ```bash
 npm ci
-source Envs.sh          # optional, untracked: your REACT_APP_* settings (or export them / use .env.local)
+source Envs.sh          # optional: your REACT_APP_* settings (or export them / use .env.local)
 ```
 
-Running the whole app locally (API, jobs, databases): see [`docs/local-development.md`](../../docs/local-development.md).
+Running the whole app locally (API, jobs, databases): see [Quick start](../../README.md#quick-start).
 
 | Variable | Purpose |
 |----------|---------|
 | `REACT_APP_CORESYNC_SERVER` | API base URL, e.g. `http://localhost:8000`. Unset = same origin. |
 | `REACT_APP_EVENTS_SERVER` | Live notifications (SSE) base URL, e.g. `http://localhost:8001` for the compose events service. Unset = the API URL (production: the reverse proxy routes `/events/*`) |
-| `REACT_APP_GOOGLE_CLIENT_ID` | Google OAuth client id |
+| `REACT_APP_GOOGLE_CLIENT_ID` | Google OAuth client ID, must be set up per deployment: see [Google sign-in](../../README.md#google-sign-in). Unset = no Google buttons |
 | `REACT_APP_STORAGE_SERVER` | Object storage origin for avatar uploads with the s3 backend (added to the CSP) |
 | `VITE_RELEASE` | Release id shown in feedback and error reports (CI sets it to the image tag) |
 | `REACT_APP_SOCIAL_TWITTER` / `_FACEBOOK` / `_INSTAGRAM` / `_LINKEDIN` | Optional social profile URLs (Contact section) |
@@ -46,12 +46,11 @@ Variables are read through `import.meta.env` and inlined at build time. Vite als
 
 ## Wording and translations
 
-Before writing or translating any user-visible text, follow the glossary and tone guide in [`docs/i18n/glossary.md`](../../docs/i18n/glossary.md) (EN · RU · ES terms, tone rules, open decisions).
+Before writing or translating any user-visible text, follow the project glossary and tone guide (EN · RU · ES terms, tone rules).
 
 - Strings live in `src/locales/<lang>/<namespace>.json` (`common`, `auth`, `canvas`, `report`, `settings`, `landing`, `errors`; plus `quotes`). Keys are semantic (`goal.editor.deadline_help`), plurals use `_one`/`_other`, placeholders `{{name}}`.
 - In components: `const { t } = useTranslation('canvas')` and `t('goal.editor.title_new')` (react-i18next, set up in `src/i18n.js`). Each language/namespace file is its own chunk and loads on demand; missing translations fall back to English.
 - Language: profile → `localStorage['coresync.lang']` → browser → `en`. `setLanguage(lang)` from `src/i18n.js` switches and remembers it; `<html lang>` follows.
-- Which files still have hard-coded strings: [`docs/i18n/en-inventory.md`](../../docs/i18n/en-inventory.md).
 - Checks: `npm run i18n:check` (missing keys, locale/placeholder parity, unused keys; also part of `npm test`). ESLint `i18next/no-literal-string` fails on hard-coded JSX text and text props; put brand/data strings in constants, not JSX literals.
 - Translators without git: `npm run i18n:export -- --lang ru` writes `i18n-ru.csv` (key, English, translation, length hint); `npm run i18n:import -- --lang ru` checks placeholders and writes `src/locales/ru/*.json`.
 - Pseudo-locale: in `npm start` the language menu offers "Pseudo (en-XA, dev)" — accented, bracketed, +40 % long text to spot untranslated strings, truncation and tight layouts. Never in tests or builds (`scripts/check-no-pseudo.mjs` runs after `npm run build`).
