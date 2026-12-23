@@ -427,15 +427,17 @@
     "help": "Di qué, cada cuánto y cuándo. Lo revisas antes de guardar nada.",
     "submit": "Crear borrador",
     "draft_label": "Borrador de acción",
-    "goal": "Para la meta",
-    "choose_goal": "Elige una meta…",
+    "goal": "Para qué es",
+    "choose_goal": "Elige una meta o un valor…",
     "review": "Revisar y guardar",
     "cancel": "Cancelar",
     "once": "Una vez",
     "from": "desde el {{date}}",
-    "failed": "No se pudo leer. Inténtalo de nuevo o añádela desde una meta.",
+    "failed": "No se pudo entender. Inténtalo de nuevo o añádela desde un valor o una meta.",
     "saved_one": "Acción añadida.",
-    "saved_other": "{{count}} acciones añadidas."
+    "saved_other": "{{count}} acciones añadidas.",
+    "goals": "Metas",
+    "no_goal": "Del día a día, sin meta"
   },
   "ended": {
     "on": "Terminó el {{date}}",
@@ -478,5 +480,9 @@
     "all_help": "No habrá nada pendiente hasta que reanudes; las acciones que pausaste una a una seguirán en pausa después.",
     "all_paused": "Todo queda en pausa.",
     "all_resumed": "Hola de nuevo. Tus acciones vuelven a tocar desde hoy."
+  },
+  "everyday": {
+    "title": "Acciones del día a día",
+    "empty": "Aquí van las cosas pequeñas para este valor que no necesitan una meta."
   }
 }

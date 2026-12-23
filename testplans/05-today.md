@@ -198,7 +198,7 @@ in to AI suggestions and adds a value "Coaching demo"; `--clear` removes it agai
 ### TOD-032 · Quick add from a sentence
 - User: any plan (Free too), AI off is fine, with a goal "Run a half marathon" (action "Run 5 km")
 - Steps: 1. On Today, in "Quick add", type "Run 8 km every Saturday at 9am", click "Draft it".
-- Expected: A draft "Run 8 km" (Suggested) with "Weekly · Sat · 09:00" and "For the goal: Run a half marathon"
+- Expected: A draft "Run 8 km" (Suggested) with "Weekly · Sat · 09:00" and "What it's for: Run a half marathon"
   (Suggested). Nothing is created yet (the due list and the goal are unchanged).
 
 ### TOD-033 · Review and save
@@ -212,7 +212,7 @@ in to AI suggestions and adds a value "Coaching demo"; `--clear` removes it agai
 - Steps: 1. "Jog three times a week at 7am" → Review and save. 2. A sentence that fits two goals equally. 3. In
   Russian: "Читать по будням в 7 утра"; in Spanish: "Leer los martes y jueves a las 8 de la tarde".
 - Expected: 1. "On these days" has Mon, Wed and Fri on, and Save adds one weekly action ("Weekly · Mon, Wed, Fri"). 2. The goal is
-  "Choose a goal…" and "Review and save" stays disabled until one is chosen. 3. Weekly Mon–Fri 07:00; weekly Tue, Thu
+  "Choose a goal or a value…" and "Review and save" stays disabled until one is chosen. 3. Weekly Mon–Fri 07:00; weekly Tue, Thu
   20:00.
 
 ### TOD-036 · Catch up on yesterday

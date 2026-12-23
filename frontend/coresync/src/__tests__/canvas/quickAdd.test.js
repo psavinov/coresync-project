@@ -51,7 +51,7 @@ describe('Quick add (I-16.16)', () => {
     const [, init] = fetch.mock.calls[0];
     expect(fetch.mock.calls[0][0]).toBe('http://api.test/api/v1/users/u1/ai/quick-add');
     expect(JSON.parse(init.body)).toEqual({ text: 'Run 8 km every Saturday at 9am' });
-    expect(screen.getByLabelText(/For the goal/)).toHaveValue('g2');
+    expect(screen.getByLabelText(/What it's for/)).toHaveValue('g2');
     expect(addAction).not.toHaveBeenCalled();
 
     userEvent.click(screen.getByRole('button', { name: 'Review and save' }));
@@ -84,7 +84,7 @@ describe('Quick add (I-16.16)', () => {
   test('a tie or no goal: the user picks one before reviewing', async () => {
     renderQuickAdd(draft({ goal_id: null, goal_choices: ['g2', 'g1'] }));
     ask('Run with the family');
-    const select = await screen.findByLabelText(/For the goal/);
+    const select = await screen.findByLabelText(/What it's for/);
     expect(select).toHaveValue('');
     expect(screen.getByRole('button', { name: 'Review and save' })).toBeDisabled();
     userEvent.selectOptions(select, 'g1');
@@ -107,8 +107,21 @@ describe('Quick add (I-16.16)', () => {
     expect(screen.queryByRole('group', { name: 'Action draft' })).not.toBeInTheDocument();
   });
 
-  test('hidden without open goals or with the coaching flag off', () => {
-    const { rerender } = render(<QuickAdd values={[VALUE]} goals={[{ ...GOAL, achieved: true }]} addAction={vi.fn()} />, FEEDBACK);
+  test('[I-04.32] no goal fits: the suggested value takes it as an everyday action', async () => {
+    const { addAction } = renderQuickAdd(draft({ goal_id: null, value_id: 'v2', summary: 'Drink water' }), { goals: [] });
+    ask('Drink water every Saturday at 9am');
+    const select = await screen.findByLabelText(/What it's for/);
+    expect(select).toHaveValue('value:v2');
+    expect(within(select).getAllByRole('group').map((g) => g.label)).toEqual(['Everyday, no goal']);
+    userEvent.click(screen.getByRole('button', { name: 'Review and save' }));
+    userEvent.click(await screen.findByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(addAction).toHaveBeenCalledTimes(1));
+    expect(addAction.mock.calls[0][1]).toMatchObject({ goal_id: null, value_id: 'v2', summary: 'Drink water', type: 'min' });
+    expect(analytics.trackEvent).toHaveBeenCalledWith('quick_add_saved', { actions: 1, edited: false });
+  });
+
+  test('hidden without values or with the coaching flag off', () => {
+    const { rerender } = render(<QuickAdd values={[]} goals={[]} addAction={vi.fn()} />, FEEDBACK);
     expect(screen.queryByText('Quick add')).not.toBeInTheDocument();
     useAuth.mockReturnValue({ profile: PROFILE, entitlements: { ...ON, flags: { ai_coaching: false } } });
     rerender(<QuickAdd values={[VALUE]} goals={[GOAL]} addAction={vi.fn()} />);

@@ -420,15 +420,17 @@
     "help": "Say what, how often and when. You review it before anything is saved.",
     "submit": "Draft it",
     "draft_label": "Action draft",
-    "goal": "For the goal",
-    "choose_goal": "Choose a goal…",
+    "goal": "What it's for",
+    "choose_goal": "Choose a goal or a value…",
     "review": "Review and save",
     "cancel": "Cancel",
     "once": "Once",
     "from": "from {{date}}",
-    "failed": "Couldn't read that. Try again or add it from a goal.",
+    "failed": "Couldn't read that. Try again or add it from a value or goal.",
     "saved_one": "Action added.",
-    "saved_other": "{{count}} actions added."
+    "saved_other": "{{count}} actions added.",
+    "goals": "Goals",
+    "no_goal": "Everyday, no goal"
   },
   "ended": {
     "on": "Ended {{date}}",
@@ -471,5 +473,9 @@
     "all_help": "Nothing is due until you resume; actions you paused one by one stay paused after that.",
     "all_paused": "Everything is paused.",
     "all_resumed": "Welcome back. Your actions are due again from today."
+  },
+  "everyday": {
+    "title": "Everyday actions",
+    "empty": "Small things for this value that need no goal go here."
   }
 }

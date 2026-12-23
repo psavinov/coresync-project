@@ -24,11 +24,11 @@ export function RenewButton({ action, renewAction, onRenewed, ...props }) {
   );
 }
 
-/** Repeating actions of open goals that ended in the last RECENT_DAYS days, latest first. */
+/** Repeating actions of open goals (or of no goal) that ended in the last RECENT_DAYS days, latest first. */
 export function recentlyEnded(actions, goals, today = new Date()) {
   const open = new Set(goals.filter((goal) => !goal.achieved).map((goal) => goal._id));
   return actions
-    .filter((action) => open.has(action.goal_id) && endedOn(action, today)
+    .filter((action) => (!action.goal_id || open.has(action.goal_id)) && endedOn(action, today)
       && differenceInCalendarDays(today, endedOn(action, today)) <= RECENT_DAYS)
     .sort((a, b) => endedOn(b, today) - endedOn(a, today));
 }

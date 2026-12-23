@@ -129,3 +129,21 @@ Actions live on a goal's page (`/app/goals/<id>`), at a target level: Minimum, T
 - Expected: The start date's weekday is on at first (it follows the date until you choose days). One action is listed:
   "Weekly · Mon, Wed, Fri"; it's due on exactly those days (for "Every 2 weeks" in every other week). The last day
   can't be switched off. "Daily", "Monthly" and "Yearly" have no days.
+
+### ACT-025 · An everyday action without a goal
+- User: Free with a value and no goals
+- Steps: 1. Open the value. 2. "Everyday actions" › Add action, "Take a walk", Daily › Save. 3. Open Today and click Done.
+  4. Back on the value: edit it, pause it, delete it, Undo.
+- Expected: The action is listed under "Everyday actions" and due on Today with no goal name. The menu has no "Move to…"
+  levels. The report counts it as effort for the value, which is no longer in "values without goals".
+
+### ACT-026 · Quick add without a goal
+- User: ACT-025
+- Steps: 1. On Today, Quick add "Read every evening at 9pm" › Draft it. 2. Under "What it's for" choose the value in
+  "Everyday, no goal" › Review and save › Save.
+- Expected: Quick add is there although the user has no goals; the action is in the value's "Everyday actions".
+
+### ACT-027 · Deleting a value takes its everyday actions along
+- User: ACT-025
+- Steps: 1. Delete the value. 2. Open Today. 3. Undo (within the toast).
+- Expected: The action is gone from Today with the value, and back after Undo.

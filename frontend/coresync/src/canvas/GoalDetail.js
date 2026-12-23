@@ -8,13 +8,11 @@ import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
 import { useConfirm, useToast } from '../components/feedback/FeedbackProvider';
 import { getActionLogsAPICall } from '../util/api/actionLog.api';
-import { actionTimes, endedOn, formatDisplayDate, formatDisplayDateTime, formatIsoDay, openPause, toDate } from '../util/dates';
-import { setNotificationModeAPICall } from '../util/api/notification.api';
+import { endedOn, formatIsoDay, toDate } from '../util/dates';
 import ActionEditor from './ActionEditor';
-import { repeatParts } from './repeatRules';
+import { ActionMenu, LEVELS, Schedule, useActionCommands } from './ActionItem';
 import GoalEditor from './GoalEditor';
 import { RenewButton } from './EndedActions';
-import PauseDialog, { pauseText } from './PauseForm';
 import { LevelSuggestions, groupByLevel, useActionSuggestions } from './ActionSuggestions';
 import UpgradePrompt from '../components/common/UpgradePrompt';
 import { useEntitlement } from '../context/useEntitlement';
@@ -22,9 +20,7 @@ import styles from './GoalDetail.module.css';
 import TargetBar from '../components/progress/TargetBar';
 import PageHeader from '../components/layout/PageHeader';
 
-export const LEVELS = ['min', 'mid', 'max'];
 const WEEKS = 4;
-const DOT = ' \u00b7 ';
 
 /** "due_in" / "due_today" / "overdue" / "none" with the day count, for the countdown. */
 export function deadlineState(deadline, today = new Date()) {
@@ -71,41 +67,6 @@ export function weeklyDone(logs, actionId, today = new Date()) {
     if (ago >= 0 && week < WEEKS) counts[WEEKS - 1 - week] += 1;
   }
   return counts;
-}
-
-function Schedule({ action }) {
-  const { t } = useTranslation('canvas');
-  const paused = openPause(action.pauses);
-  if (!action.repeat) return <>{[formatDisplayDateTime(action.start_date), paused && pauseText(t, paused)].filter(Boolean).join(DOT)}</>;
-  const ended = endedOn(action);       // I-04.28
-  const parts = [...repeatParts(t, action), actionTimes(action),   // B-069
-    ended ? t('ended.on', { date: formatDisplayDate(ended) }) : paused && pauseText(t, paused)];
-  return <>{parts.filter(Boolean).join(DOT)}</>;
-}
-
-/** Per-action menu: edit, delete (with Undo), skip today's reminder, pause / resume (I-04.30). */
-function ActionMenu({ action, onEdit, onDelete, onSkipReminder, onPause, onResume, onMove }) {
-  const { t } = useTranslation('canvas');
-  return (
-    <Dropdown align="end" className="d-inline-block ms-auto">
-      <Dropdown.Toggle variant="ghost" size="sm" aria-label={t('detail.action_menu', { summary: action.summary })}>
-        <Icon name="more" />
-      </Dropdown.Toggle>
-      <Dropdown.Menu>
-        <Dropdown.Item as="button" onClick={() => onEdit(action)}>{t('common:action.edit')}</Dropdown.Item>
-        {LEVELS.filter((level) => level !== action.type).map((level) => (
-          <Dropdown.Item key={level} as="button" onClick={() => onMove(action, level)}>
-            {t('detail.move_to', { level: t(`target.${level}`) })}
-          </Dropdown.Item>
-        ))}
-        {action.notify && <Dropdown.Item as="button" onClick={() => onSkipReminder(action)}>{t('reminder.pause')}</Dropdown.Item>}
-        {openPause(action.pauses)
-          ? <Dropdown.Item as="button" onClick={() => onResume(action)}>{t('pause.resume')}</Dropdown.Item>
-          : action.repeat && !endedOn(action) && <Dropdown.Item as="button" onClick={() => onPause(action)}>{t('pause.action')}</Dropdown.Item>}
-        <Dropdown.Item as="button" className="text-danger" onClick={() => onDelete(action)}>{t('common:action.delete')}</Dropdown.Item>
-      </Dropdown.Menu>
-    </Dropdown>
-  );
 }
 
 /**
@@ -185,12 +146,6 @@ const GoalDetail = memo(function GoalDetail({
     }, (error) => toast.error(error, t('goal.delete_failed')));
   };
 
-  const removeAction = (action) => {
-    deleteAction(userId, action._id, token,
-      (response, undo) => toast.undoable(t('action.deleted', { summary: action.summary }), undo),
-      (error) => toast.error(error, t('action.delete_failed')));
-  };
-
   // I-04.13: same action, another target level; its check-ins stay (they're keyed by the action).
   const moveAction = (action, level) => {
     updateAction(userId, action._id, { type: level }, token,
@@ -198,21 +153,7 @@ const GoalDetail = memo(function GoalDetail({
       (error) => toast.error(error, t('detail.move_failed')));
   };
 
-  const skipReminder = (action) => {
-    setNotificationModeAPICall(userId, action._id, 1, token,
-      () => toast.success(t('reminder.paused', { summary: action.summary })),
-      (error) => toast.error(error, t('reminder.failed')));
-  };
-
-  // I-04.30: a pause takes the action out of Today, reminders, the calendar feed and the report for those days.
-  const [pausing, setPausing] = useState(null);
-  const pause = (action) => (until) => pauseAction(userId, action._id, until, token, () => {
-    setPausing(null);
-    toast.success(t('pause.paused', { summary: action.summary }));
-  }, (error) => toast.error(error, t('pause.failed')));
-  const resume = (action) => resumeAction(userId, action._id, token,
-    () => toast.success(t('pause.resumed', { summary: action.summary })),
-    (error) => toast.error(error, t('pause.failed')));
+  const { pausing, commands } = useActionCommands({ deleteAction, pauseAction, resumeAction });
 
   const closeEditor = (open) => { if (!open) setEditor(null); };
 
@@ -285,8 +226,7 @@ const GoalDetail = memo(function GoalDetail({
                       <li key={action._id} className="mb-2">
                         <span className="d-flex align-items-start gap-1">
                           <span className={styles.stepText}>{action.summary}</span>
-                          <ActionMenu action={action} onDelete={removeAction} onSkipReminder={skipReminder} onPause={setPausing} onResume={resume}
-                            onMove={moveAction}
+                          <ActionMenu action={action} {...commands} onMove={moveAction}
                             onEdit={(item) => setEditor({ kind: 'action', type: level, action: item })} />
                         </span>
                         <small className="text-muted d-block"><Schedule action={action} /></small>
@@ -339,7 +279,7 @@ const GoalDetail = memo(function GoalDetail({
           selectedGoal={editor.kind === 'goal' ? goal : null} parentGoalId={editor.kind === 'sub' ? goal._id : null}
           initialSection={editor.section} setSelectedGoal={() => {}} />
       )}
-      {pausing && <PauseDialog action={pausing} onPause={pause(pausing)} onClose={() => setPausing(null)} />}
+      {pausing}
       {editor?.kind === 'action' && value && (
         <ActionEditor value={value} goal={goal} type={editor.type} action={editor.action || null} setOpen={closeEditor}
           initialRepeatRule={editor.repeatRule}

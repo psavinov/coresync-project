@@ -73,7 +73,7 @@ describe('Try it yourself (RP-04)', () => {
     const user = userEvent;
     wrap(<Simulator values={VALUES} goals={GOALS} current={72} />);
     await user.click(screen.getByText('Try it yourself'));
-    expect(screen.getByLabelText('Extra weekly actions for Art')).toBeDisabled();       // its only goal is achieved
+    expect(screen.getByLabelText('Extra weekly actions for Art')).toBeEnabled();        // no open goal: an everyday action
     await user.selectOptions(screen.getByLabelText('Importance of Career'), '4');
     await user.selectOptions(screen.getByLabelText('Extra weekly actions for Health'), '1');
     expect(await screen.findByText('This would make it 81 (now 72).')).toHaveAttribute('aria-live', 'polite');
@@ -88,6 +88,11 @@ describe('Try it yourself (RP-04)', () => {
     await user.click(screen.getByRole('button', { name: 'Reset' }));
     expect(screen.getByLabelText('Importance of Career')).toHaveValue('2');
     expect(screen.getByText('Change something above to see the score.')).toBeInTheDocument();
+  });
+
+  test('[I-04.32] without a goal the links go to the value page', () => {
+    expect(moveLink({ code: 'MOVE_ADD_WEEKLY_ACTION', value_id: 'v3', goal_id: null })).toBe('/app/values/v3?edit=action&repeat=weekly');
+    expect(moveLink({ code: 'MOVE_PAUSE_ACTION', value_id: 'v3', goal_id: null })).toBe('/app/values/v3');
   });
 
   test('gated plans see the upgrade prompt, no controls', async () => {

@@ -119,8 +119,9 @@ export default function TodayCoach() {
     const goalLabel = {
       weekday: ['coach.change_day', 'coach.change_day_named'],
       reminder: ['coach.set_reminder', 'coach.set_reminder_named'],
-    }[item.kind === 'weekday' ? 'weekday' : item.remedy] || ['coach.open_goal', 'coach.open_goal_named'];
-    const toGoal = action.goal_id && (item.kind === 'weekday' || ['pause', 'smaller', 'goal', 'reminder'].includes(item.remedy));
+    }[item.kind === 'weekday' ? 'weekday' : item.remedy] || (action.goal_id ? ['coach.open_goal', 'coach.open_goal_named'] : ['coach.open_value', 'coach.open_value_named']);
+    const home = action.goal_id ? `/app/goals/${action.goal_id}` : action.value_id && `/app/values/${action.value_id}`;   // I-04.32
+    const toGoal = home && (item.kind === 'weekday' || ['pause', 'smaller', 'goal', 'reminder'].includes(item.remedy));
     const toValue = item.remedy === 'value' && item.value_id;
     return (
       <div className="d-flex flex-wrap gap-2">
@@ -131,7 +132,7 @@ export default function TodayCoach() {
           </Button>
         )}
         {toGoal && (
-          <Link className="btn btn-sm btn-secondary" to={`/app/goals/${action.goal_id}`}
+          <Link className="btn btn-sm btn-secondary" to={home}
             aria-label={t(goalLabel[1], { summary: name })}>
             {t(goalLabel[0])}
           </Link>

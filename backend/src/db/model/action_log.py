@@ -19,7 +19,7 @@ class ActionLog(BaseMongoModel):
     id: str = Field(default_factory=new_id, alias="_id")
     user_id: str
     action_id: str
-    goal_id: str
+    goal_id: Optional[str] = None            # as on the action (I-04.32)
     value_id: str
     occurrence_date: OccurrenceDate
     status: CheckInStatus

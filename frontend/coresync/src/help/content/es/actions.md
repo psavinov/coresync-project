@@ -2,6 +2,10 @@
 
 Una acción es un paso concreto hacia una meta: «Correr 3 km el martes», «Leer 20 páginas antes de dormir».
 
+## Acciones del día a día
+
+No todo necesita una meta. En la página de un valor, **Acciones del día a día** reúne las cosas pequeñas que haces por ese valor; cuentan en tu informe como cualquier otra.
+
 ## Acciones que se repiten
 
 Una acción puede ocurrir una vez o repetirse cada día, semana, dos semanas, mes o año. Las semanales y las de cada dos semanas pueden caer en varios días, por ejemplo lunes, miércoles y viernes. Cada vez que toca es una repetición; aparece en **Hoy** y en tus recordatorios.

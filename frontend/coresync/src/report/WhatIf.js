@@ -18,11 +18,13 @@ const WEIGHTS = [1, 2, 3, 4, 5];
 const DEBOUNCE_MS = 300;
 const NONE = '–';
 
-/** Where a move's button goes: the action editor pre-set to weekly, or the goal holding the action to pause. */
+/** The page an action is planned on: its goal's, or its value's when it has no goal (I-04.32). */
+export const planPage = (goalId, valueId) => (goalId ? `/app/goals/${goalId}` : `/app/values/${valueId}`);
+
+/** Where a move's button goes: the action editor pre-set to weekly, or the page with the action to pause. */
 export function moveLink(move) {
-  return move.code === 'MOVE_ADD_WEEKLY_ACTION'
-    ? `/app/goals/${move.goal_id}?edit=action&repeat=weekly`
-    : `/app/goals/${move.goal_id}`;
+  const page = planPage(move.goal_id, move.value_id);
+  return move.code === 'MOVE_ADD_WEEKLY_ACTION' ? `${page}?edit=action&repeat=weekly` : page;
 }
 
 export function moveText(t, move, valueTitle) {
@@ -145,7 +147,6 @@ export function Simulator({ values, goals, current }) {
                     </td>
                     <td>
                       <select className="form-select form-select-sm" value={extra[value._id] || 0}
-                        disabled={!goalFor[value._id]}
                         aria-label={t('simulator.extra_of', { value: value.title })}
                         onChange={(e) => setExtra({ ...extra, [value._id]: Number(e.target.value) })}>
                         {Array.from({ length: MAX_EXTRA_WEEKLY + 1 }, (_, n) => (
@@ -178,7 +179,7 @@ export function Simulator({ values, goals, current }) {
                 ))}
                 {values.filter((v) => extra[v._id] > 0).map((v) => (
                   <li key={`a-${v._id}`}>
-                    <Link to={`/app/goals/${goalFor[v._id]}?edit=action&repeat=weekly`}>
+                    <Link to={`${planPage(goalFor[v._id], v._id)}?edit=action&repeat=weekly`}>
                       {t('simulator.apply_weekly', { count: extra[v._id], value: titles[v._id] })}
                     </Link>
                   </li>

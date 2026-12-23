@@ -5,7 +5,7 @@
     Done effort        D_v = Σ done occurrences in the last 30 days × goal.weight / 3
     Effort share       E_v = ½·P_v/ΣP + ½·D_v/ΣD   (no logs → P share; no plan → D share; neither → goals share)
     Alignment          A   = round(100 · (1 − ½ Σ |I_v − E_v|))
-    Value status       none (no goals) · aligned (|I − E| < band) · needs_attention (E < I) · over_invested (E > I)
+    Value status       none (no goals, no everyday actions) · aligned (|I − E| < band) · needs_attention (E < I) · over_invested (E > I)
     Follow-through     done / expected over the last 28 days
     Points lost        L_v = 100 · ½ · |I_v − E_v|, so Σ L_v = 100 − the unrounded A (RP-02)
 
@@ -31,18 +31,31 @@ def importance_shares(values):
 
 
 def _goal_factor(goal):
+    """How much a goal's importance scales its actions' effort; an action without a goal is neutral (I-04.32)."""
+    if goal is None:
+        return 1.0
     return goal.get("weight", rules.GOAL_WEIGHT_NEUTRAL) / rules.GOAL_WEIGHT_NEUTRAL
+
+
+def counted_actions(actions, open_goals):
+    """The actions that count as effort: those of open goals, and everyday ones without a goal (I-04.32)."""
+    return [a for a in actions if not a.get("goal_id") or a["goal_id"] in open_goals]
+
+
+def planned_values(goals, actions):
+    """Ids of the values with something under them: a goal or an everyday action."""
+    return {g.get("value_id") for g in goals} | {a.get("value_id") for a in actions if not a.get("goal_id")}
 
 
 def weighted_effort(values, goals, actions, logs, start, end, field):
     """Σ per value of occurrence counts (`expected` or `done`) in [start, end], each × its goal's factor."""
     open_goals = {g["_id"]: g for g in goals if not g.get("achieved")}
     effort = {v["_id"]: 0.0 for v in values}
-    counted = [a for a in actions if a.get("goal_id") in open_goals]
+    counted = counted_actions(actions, open_goals)
     per_action = aggregate(counted, logs, start, end)["actions"]
     for action in counted:
         if action.get("value_id") in effort:
-            effort[action["value_id"]] += per_action[action["_id"]][field] * _goal_factor(open_goals[action["goal_id"]])
+            effort[action["value_id"]] += per_action[action["_id"]][field] * _goal_factor(open_goals.get(action.get("goal_id")))
     return effort
 
 
@@ -60,8 +73,8 @@ def effort_shares(values, goals, planned, done):
     return {v: _share(n, sum(counts.values())) for v, n in counts.items()}, "goals"
 
 
-def value_status(importance, effort, has_goals):
-    if not has_goals:
+def value_status(importance, effort, has_plan):
+    if not has_plan:
         return STATUS_NONE
     if abs(importance - effort) < rules.ALIGNED_BAND:
         return STATUS_ALIGNED
@@ -112,6 +125,7 @@ def compute(values, goals, actions, logs, today):
                            today, "done")
     effort, basis = effort_shares(values, goals, planned, done)
     goal_counts = {v["_id"]: sum(1 for g in goals if g.get("value_id") == v["_id"]) for v in values}
+    with_plan = planned_values(goals, actions)
     rate, ft_inputs = follow_through(actions, logs, today)
 
     by_value = {}
@@ -119,7 +133,7 @@ def compute(values, goals, actions, logs, today):
         vid = value["_id"]
         by_value[vid] = {
             "importance": importance[vid], "effort": effort[vid],
-            "status": value_status(importance[vid], effort[vid], goal_counts[vid] > 0),
+            "status": value_status(importance[vid], effort[vid], vid in with_plan),
             "inputs": {"weight": value.get("weight", 0), "total_weight": total_weight,
                        "planned": planned[vid], "planned_total": sum(planned.values()),
                        "done": done[vid], "done_total": sum(done.values()),

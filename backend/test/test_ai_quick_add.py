@@ -100,7 +100,7 @@ def test_free_plan_gets_a_draft_and_nothing_is_created(client, db, runner):
 
 def test_no_goal_fits_and_validation(client, db, runner):
     out = client.post(URL, headers=auth("u1"), json={"text": "Clean the kitchen tomorrow"}).get_json()["output"]
-    assert (out["goal_id"], out["goal_choices"], out["start"]) == (None, [], None) or out["goal_id"] is None
+    assert (out["goal_id"], out["goal_choices"], out["value_id"]) == (None, [], None)
     assert client.post(URL, headers=auth("u1"), json={"text": ""}).status_code == 400
     assert client.post(URL, headers=auth("u1"), json={"text": "x" * 201}).status_code == 400
 

@@ -154,7 +154,7 @@ class QuickAddRequest(BaseModel):
 @api_doc(request=QuickAddRequest)
 def quick_add(user_id):
     """An action draft from one sentence (I-16.16): `{kind: "draft", label: "suggested", output: {summary,
-    repeat_rule, weekdays, times_per_week, time, start, goal_id, goal_choices, type, confidence}}`. Deterministic
+    repeat_rule, weekdays, times_per_week, time, start, goal_id, goal_choices, value_id, type, confidence}}`. Deterministic
     grammars (en/ru/es) and a goal pick by words and catalogue topics; nothing is saved. Every plan, no AI opt-in or
     quota, works with the AI kill switch on; 404 while the `ai_coaching` flag is off. A sentence that reads like a
     crisis gets `{kind: "resources"}`."""
@@ -174,13 +174,17 @@ def quick_add(user_id):
         draft = quickadd.parse(body.text, today, _weekday_rates(db, user_id, today))
     goals = _quick_add_goals(db, user_id)
     goal_id, choices, goal_confidence = quickadd.pick_goal(draft.summary, goals, quickadd.topics_from_db(db))
+    # I-04.32: no goal fits → the value it belongs to, as an everyday action without a goal
+    value_id = None if goal_id or choices else quickadd.pick_goal(
+        draft.summary, [{"id": v["_id"], "title": v.get("title")} for v in
+                        db.values.find({"user_id": user_id, **ACTIVE}, {"title": 1})], quickadd.topics_from_db(db))[0]
     confidence = {**draft.confidence, **({"goal_id": goal_confidence} if goal_id else {})}
     track("quick_add_drafted", {"repeat": bool(draft.repeat_rule), "time": bool(draft.time),
                                 "goal": "picked" if goal_id else ("choose" if choices else "none")}, user_id=user_id)
     return json.dumps({"kind": "draft", "label": "suggested", "output": {
         "summary": draft.summary, "repeat_rule": draft.repeat_rule, "weekdays": draft.weekdays,
         "times_per_week": draft.times_per_week, "time": draft.time,
-        "start": draft.start.isoformat() if draft.start else None, "goal_id": goal_id, "goal_choices": choices,
+        "start": draft.start.isoformat() if draft.start else None, "goal_id": goal_id, "goal_choices": choices, "value_id": value_id,
         "type": "min", "confidence": confidence}})
 
 
@@ -223,7 +227,7 @@ def _hidden():
     return error(404, "Not found.", code="NOT_FOUND")
 
 
-ACTION_KEYS = ("version", "start_date", "end_date", "duration_minutes", "repeat", "repeat_rule", "goal_id", "summary")
+ACTION_KEYS = ("version", "start_date", "end_date", "duration_minutes", "repeat", "repeat_rule", "goal_id", "value_id", "summary")
 
 
 def _with_actions(result, user_id):

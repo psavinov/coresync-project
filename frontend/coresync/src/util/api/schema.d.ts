@@ -1240,7 +1240,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Undo an action archive; refused while its goal is archived (restore the goal instead). */
+        /** Undo an action archive; refused while its goal (or, without one, its value) is archived. */
         post: operations["action_restore_action_post"];
         delete?: never;
         options?: never;
@@ -1309,7 +1309,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** An action draft from one sentence (I-16.16): `{kind: "draft", label: "suggested", output: {summary, repeat_rule, weekdays, times_per_week, time, start, goal_id, goal_choices, type, confidence}}`. Dete */
+        /** An action draft from one sentence (I-16.16): `{kind: "draft", label: "suggested", output: {summary, repeat_rule, weekdays, times_per_week, time, start, goal_id, goal_choices, value_id, type, confidenc */
         post: operations["ai_quick_add_post"];
         delete?: never;
         options?: never;
@@ -2665,8 +2665,11 @@ export interface components {
              * @default null
              */
             end_date?: string | null;
-            /** Goal Id */
-            goal_id: string;
+            /**
+             * Goal Id
+             * @default null
+             */
+            goal_id?: string | null;
             /**
              * Notify
              * @default false
@@ -2718,8 +2721,11 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
-            /** Goal Id */
-            goal_id: string;
+            /**
+             * Goal Id
+             * @default null
+             */
+            goal_id: string | null;
             /**
              * Note
              * @default null
@@ -2788,8 +2794,11 @@ export interface components {
              * @default null
              */
             end_date: string | null;
-            /** Goal Id */
-            goal_id: string;
+            /**
+             * Goal Id
+             * @default null
+             */
+            goal_id: string | null;
             /**
              * Last Modified Date
              * Format: date-time

@@ -104,7 +104,7 @@ def test_advanced_gets_a_time_draft_with_what_it_needs_to_apply_it(client, db, w
     [item] = data["output"]["items"]
     assert item["action_id"] == "walk" and item["kind"] == "time" and item["to_time"] == "19:30"
     assert "Evening walk" in item["text"] and "07:00" in item["text"]
-    assert data["actions"]["walk"] == {"version": 3, "start_date": "2026-10-01T07:00:00", "goal_id": "goal",
+    assert data["actions"]["walk"] == {"version": 3, "start_date": "2026-10-01T07:00:00", "goal_id": "goal", "value_id": "val",
                                        "summary": "Evening walk",
                                        "end_date": "2027-06-01T07:30:00", "duration_minutes": 30, "repeat": True, "repeat_rule": "daily"}
     after = db.usage_counters.count_documents({}) if "usage_counters" in db.list_collection_names() else 0

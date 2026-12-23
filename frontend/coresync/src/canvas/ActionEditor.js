@@ -80,10 +80,10 @@ function initialState({ action, draft, initialRepeatRule, goal, type }) {
   // DS-23 (F12): a new action starts at the next full hour, not "now".
   return { repeat: !!initialRepeatRule, repeatRule: initialRepeatRule || 'daily', startDate: nextFullHour(), endDate: null, duration: null,
     weekdays: null,
-    summary: goal[type], suggested: new Set() };
+    summary: goal?.[type] || '', suggested: new Set() };
 }
 
-function ActionEditor({value, goal, setOpen, type, addAction, updateAction, action, initialRepeatRule = null, draft = null,
+function ActionEditor({value, goal = null, setOpen, type, addAction, updateAction, action, initialRepeatRule = null, draft = null,
   onSaved }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
@@ -119,7 +119,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
   const [duration, setDuration] = useState(initial.duration);
 
   // I-03.13 / I-04.18: a new action's summary suggests ideas for this level (the others when it has none).
-  const [ideas] = useActionSuggestions(action ? null : goal._id);
+  const [ideas] = useActionSuggestions(action ? null : goal?._id);
   const [templateId, setTemplateId] = useState(null);
   const options = useMemo(() => {
     const byLevel = groupByLevel(ideas || []);
@@ -159,7 +159,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
     const currentStartDate = atTime(startDate, startTime);
 
     const actionData = {
-      goal_id: goal._id,
+      goal_id: goal?._id ?? null,        // I-04.32: none = an everyday action under the value
       value_id: value._id,
       summary,
       repeat,

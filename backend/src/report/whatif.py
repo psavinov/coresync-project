@@ -7,7 +7,7 @@ alignment_score, value_status, with_points). `test_report_whatif.py` checks it e
 the edited inputs.
 
 Change vocabulary (closed): set_value_weight {value_id, weight 1–5} · add_weekly_action {value_id} (a weekly action
-from today under the value's most important open goal) · pause_action {action_id} (no more occurrences from today;
+from today under the value's most important open goal, or without a goal when there is none) · pause_action {action_id} (no more occurrences from today;
 its past check-ins still count).
 """
 import datetime as dt
@@ -27,10 +27,10 @@ class Base:
         self.open_goals = {g["_id"]: g for g in goals if not g.get("achieved")}
         end = today + dt.timedelta(days=rules.PLANNED_WINDOW_DAYS - 1)
         self.window = (today, end)
-        counted = [a for a in actions if a.get("goal_id") in self.open_goals]
+        counted = engine.counted_actions(actions, self.open_goals)
         per_action = aggregate(counted, logs, today, end)["actions"]
         self.contribution = {a["_id"]: (a.get("value_id"), per_action[a["_id"]]["expected"]
-                                        * engine._goal_factor(self.open_goals[a["goal_id"]])) for a in counted}
+                                        * engine._goal_factor(self.open_goals.get(a.get("goal_id")))) for a in counted}
         self.done = engine.weighted_effort(values, goals, actions, logs,
                                            today - dt.timedelta(days=rules.DONE_WINDOW_DAYS - 1), today, "done")
         self.current = self.simulate([])
@@ -41,10 +41,8 @@ class Base:
         return min(goals, key=lambda g: (-g.get("weight", rules.GOAL_WEIGHT_NEUTRAL), g["_id"]), default=None)
 
     def weekly_action(self, value_id, n=0):
-        goal = self.goal_for(value_id)
-        if goal is None:
-            return None
-        return {"_id": f"whatif-{value_id}-{n}", "goal_id": goal["_id"], "value_id": value_id, "repeat": True,
+        goal = self.goal_for(value_id) or {}
+        return {"_id": f"whatif-{value_id}-{n}", "goal_id": goal.get("_id"), "value_id": value_id, "repeat": True,
                 "repeat_rule": "weekly", "start_date": dt.datetime.combine(self.today, dt.time()), "end_date": None}
 
     def simulate(self, changes):
@@ -55,20 +53,21 @@ class Base:
         for aid, (vid, amount) in self.contribution.items():
             if vid in planned and aid not in paused:
                 planned[vid] += amount
+        added = []
         for n, change in enumerate(changes):
             if change["type"] == "set_value_weight" and change["value_id"] in weights:
                 weights[change["value_id"]] = change["weight"]
             elif change["type"] == "add_weekly_action" and change["value_id"] in planned:
                 action = self.weekly_action(change["value_id"], n)
-                if action:
-                    planned[change["value_id"]] += len(occurrences(action, *self.window)) \
-                        * engine._goal_factor(self.open_goals[action["goal_id"]])
+                added.append(action)
+                planned[change["value_id"]] += len(occurrences(action, *self.window)) \
+                    * engine._goal_factor(self.open_goals.get(action["goal_id"]))
         values = [{**v, "weight": weights[v["_id"]]} for v in self.values]
         importance, _ = engine.importance_shares(values)
         effort, _ = engine.effort_shares(values, self.goals, planned, self.done)
-        has_goals = {v["_id"]: any(g.get("value_id") == v["_id"] for g in self.goals) for v in values}
+        with_plan = engine.planned_values(self.goals, self.actions + added)
         by_value = {vid: {"importance": importance[vid], "effort": effort[vid],
-                          "status": engine.value_status(importance[vid], effort[vid], has_goals[vid])}
+                          "status": engine.value_status(importance[vid], effort[vid], vid in with_plan)}
                     for vid in importance}
         return {"alignment": engine.alignment_score(importance, effort), "by_value": engine.with_points(by_value)}
 
@@ -84,9 +83,9 @@ def moves(base):
     for value in base.values:
         vid = value["_id"]
         status = base.current["by_value"][vid]["status"]
-        if status == engine.STATUS_UNDER and base.goal_for(vid):
+        if status == engine.STATUS_UNDER:
             change = {"type": "add_weekly_action", "value_id": vid}
-            move = {"code": "MOVE_ADD_WEEKLY_ACTION", "value_id": vid, "goal_id": base.goal_for(vid)["_id"]}
+            move = {"code": "MOVE_ADD_WEEKLY_ACTION", "value_id": vid, "goal_id": (base.goal_for(vid) or {}).get("_id")}
         elif status == engine.STATUS_OVER:
             mine = [(amount, aid) for aid, (v, amount) in base.contribution.items() if v == vid and amount]
             recurring = {a["_id"]: a for a in base.actions if a.get("repeat")}

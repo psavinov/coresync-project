@@ -13,7 +13,7 @@ import {
 import { formatDisplayDate } from '../util/dates';
 import ValueCards from './ValueCards';
 import Rhythm from './Rhythm';
-import { BestMoves, Simulator } from './WhatIf';
+import { BestMoves, planPage, Simulator } from './WhatIf';
 import HealthChecklist from './HealthChecklist';
 import { FocusSection, WinsSection } from './FocusAndWins';
 import HowCalculated from './HowCalculated';
@@ -43,9 +43,9 @@ export function insightCta(insight) {
     case 'GOALS_DUE_SOON': return goal('cta.open_goal');
     case 'GOALS_NO_ACTIONS': return goal('cta.plan_action');
     case 'GOALS_STALE': return goal('cta.check_in');
-    case 'ACTION_NEVER_DONE': {                          // RP-03: the goal that holds the action, to change its plan
-      const goalId = insight.params?.first?.goal_id;
-      return { labelKey: 'cta.change_plan', to: goalId ? `/app/goals/${goalId}` : '/app/values' };
+    case 'ACTION_NEVER_DONE': {                          // RP-03: the page that holds the action, to change its plan
+      const action = insight.params?.first;
+      return { labelKey: 'cta.change_plan', to: action?.goal_id || action?.value_id ? planPage(action.goal_id, action.value_id) : '/app/values' };
     }
     default: return { labelKey: 'cta.review_importance', to: first ? `/app/values/${first}` : '/app/values' };
   }

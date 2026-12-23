@@ -13,6 +13,7 @@ import { compareGoals } from '../context/CanvasContext';
 import { useToast } from '../components/feedback/FeedbackProvider';
 import { useSortableGrid } from './useSortableGrid';
 import { moveId } from './ValuesGrid';
+import EverydayActions from './EverydayActions';
 
 const STATUS_ICON = { achieved: 'check', overdue: 'warning', on_track: 'flag' };
 
@@ -98,9 +99,9 @@ function GoalNode({ goal, siblingsOf, tree, canMove, cardRef, handleProps, dragg
 /**
  * /app/values/:valueId (I-04.08): the value's goals as an indented tree. Sub-goals are behind disclosure buttons
  * (aria-expanded; Enter/Space toggle, so every node works from the keyboard); each row links to the goal page and
- * shows a status chip (icon + text, never colour alone). "Hide achieved goals" filters the whole tree.
+ * shows a status chip (icon + text, never colour alone). "Hide achieved goals" filters the whole tree. Under it: the value's everyday actions, which have no goal (I-04.32).
  */
-const GoalTree = memo(function GoalTree({ value, goals, actions, onAddGoal, reorderGoals }) {
+const GoalTree = memo(function GoalTree({ value, goals, actions, onAddGoal, reorderGoals, ...actionCalls }) {
   const { t } = useTranslation('canvas');
   const [hideAchieved, setHideAchieved] = useState(false);
   const [expanded, setExpanded] = useState(() => new Set(goals.map((goal) => goal._id)));
@@ -162,6 +163,9 @@ const GoalTree = memo(function GoalTree({ value, goals, actions, onAddGoal, reor
         </EmptyState>
       )}
       </div>
+      {actionCalls.addAction && (
+        <EverydayActions value={value} actions={actions.filter((action) => !action.goal_id)} {...actionCalls} />
+      )}
       <p id="goals-drag-help" className="visually-hidden">{t('tree.drag_help')}</p>
       <p className="visually-hidden" aria-live="polite" role="status">{announcement}</p>
     </section>

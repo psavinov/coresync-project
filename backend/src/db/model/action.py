@@ -30,7 +30,7 @@ class Pause(BaseModel):
 class Action(BaseMongoModel):
     id: str = Field(default_factory=new_id, alias="_id")
     user_id: str = Field(...)
-    goal_id: str = Field(...)
+    goal_id: Optional[str] = None            # none: an everyday action right under its value (I-04.32)
     value_id: str = Field(...)
     summary: LongText = Field(..., min_length=1)
     repeat: bool = Field(default=False)

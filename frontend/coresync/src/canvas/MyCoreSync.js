@@ -134,7 +134,8 @@ const MyCoreSync = memo(function MyCoreSync({
 
         {selectedValue && tree && (
           <GoalTree key={selectedValue._id} value={selectedValue} goals={filteredGoals} actions={filteredActions}
-            reorderGoals={reorderGoals} onAddGoal={() => onAdd && onAdd('goal')} />
+            reorderGoals={reorderGoals} onAddGoal={() => onAdd && onAdd('goal')} addAction={addAction} updateAction={updateAction}
+            renewAction={renewAction} pauseAction={pauseAction} resumeAction={resumeAction} deleteAction={deleteAction} />
         )}
 
         {/* B-091: a value or goal that's gone (deleted, or a mistyped link) says so instead of an empty page */}

@@ -2,6 +2,10 @@
 
 An action is a concrete step towards a goal: "Run 3 km on Tuesday", "Read 20 pages before bed".
 
+## Everyday actions
+
+Not everything needs a goal. On a value's page, **Everyday actions** holds small things you do for that value directly; they count in your report like any other action.
+
 ## Repeating actions
 
 An action can happen once or repeat daily, weekly, every two weeks, monthly or yearly. Weekly and every-two-weeks actions can be on several days, for example Monday, Wednesday and Friday. Each time it's due is an occurrence; it appears in **Today** and in your reminders.

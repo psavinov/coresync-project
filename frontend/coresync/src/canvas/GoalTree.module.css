@@ -129,3 +129,18 @@
   outline: 2px solid var(--cs-primary);
   box-shadow: var(--cs-shadow-md);
 }
+
+/* I-04.32: the value's actions without a goal. */
+.everyday {
+  margin-top: var(--cs-space-3);
+  padding: var(--cs-space-3);
+}
+
+.everydayItem {
+  padding: var(--cs-space-2) 0;
+  border-bottom: 1px solid var(--cs-border);
+}
+
+.everydayItem:last-child {
+  border-bottom: 0;
+}

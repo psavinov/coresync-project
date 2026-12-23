@@ -8,6 +8,7 @@ GOALS_DUE_SOON · ACTION_NEVER_DONE (RP-03) · FOCUS (merges the three old prior
 import datetime as dt
 
 from report import rules
+from report.engine import planned_values
 from report.occurrences import _day
 from report.rhythm import never_done
 from util.date_util import is_paused
@@ -32,7 +33,8 @@ def build(values, goals, actions, logs, today):
     value_of = {g["_id"]: g.get("value_id") for g in goals}
     problems = []
 
-    no_goals = [v["_id"] for v in values if not any(g.get("value_id") == v["_id"] for g in goals)]
+    with_plan = planned_values(goals, actions)          # I-04.32: everyday actions are a plan too
+    no_goals = [v["_id"] for v in values if v["_id"] not in with_plan]
     if no_goals:
         problems.append(_insight("VALUES_WITHOUT_GOALS", no_goals, _max_weight(no_goals, weights), count=len(no_goals)))
 
@@ -75,7 +77,8 @@ def build(values, goals, actions, logs, today):
                                  count=len(stale), days=rules.STALE_AFTER_DAYS))
 
     # RP-03: an action planned again and again but never done (follow-through window); one row per action
-    never = [a for a in never_done(actions, logs, today) if a["value_id"] in weights and a["goal_id"] in {g["_id"] for g in open_goals}]
+    running_goals = {g["_id"] for g in open_goals} | {None}
+    never = [a for a in never_done(actions, logs, today) if a["value_id"] in weights and a["goal_id"] in running_goals]
     if never:
         first = min(never, key=lambda a: (-a["expected"], a["action_id"]))   # named in the sentence; the rest counted
         problems.append(_insight("ACTION_NEVER_DONE", [a["action_id"] for a in never],

@@ -182,8 +182,8 @@ class _Plans:
         for kind, items in (("values", values), ("goals", goals), ("actions", actions)):
             if items:
                 self.per_user[kind].append(len(items))
-        self.stages.add("no_values" if not values else "values_only" if not goals
-                        else "goals_no_actions" if not actions else "active_plan", uid)
+        self.stages.add("no_values" if not values else "active_plan" if actions
+                        else "values_only" if not goals else "goals_no_actions", uid)
         for action in actions:
             self.repeats.add(repeat_type(action), uid)
         if values:

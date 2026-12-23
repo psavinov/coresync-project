@@ -36,18 +36,23 @@ MAX_BATCH = 10   # I-03.13: "Add all 3 minimum actions"; a few more for later bu
 
 def _prepare_action(user_id, action_json):
     """(Action, None) for a valid create body of this user's, else (None, error response)."""
-    # BE-14: the goal must be this user's; the value is always the goal's value.
-    goal_id, problem = body_id(action_json, "goal_id")   # B-027
+    # BE-14: the goal must be this user's; the value is always the goal's value. I-04.32: without a goal the action
+    # belongs to a value of this user's directly.
+    goal_id, problem = body_id(action_json, "goal_id", required=False)   # B-027
     if not problem:
-        _, problem = body_id(action_json, "value_id", required=False)
+        value_id, problem = body_id(action_json, "value_id", required=goal_id is None)
     if problem:
         return None, problem
-    goal = get_db().goals.find_one({"_id": goal_id, "user_id": user_id, **ACTIVE})  # I-04.05
-    if not goal:
-        return None, not_found("Goal")
-    if action_json.get("value_id") not in (None, goal["value_id"]):
-        return None, error(400, "value_id does not match the goal's value.", code="VALUE_MISMATCH")
-    action_json["value_id"] = goal["value_id"]
+    if goal_id is None:
+        if not get_db().values.find_one({"_id": value_id, "user_id": user_id, **ACTIVE}, {"_id": 1}):
+            return None, not_found("Value")
+    else:
+        goal = get_db().goals.find_one({"_id": goal_id, "user_id": user_id, **ACTIVE})  # I-04.05
+        if not goal:
+            return None, not_found("Goal")
+        if value_id not in (None, goal["value_id"]):
+            return None, error(400, "value_id does not match the goal's value.", code="VALUE_MISMATCH")
+        action_json["value_id"] = goal["value_id"]
 
     action = Action(**action_json)
     problem = template_problem(get_db(), "action", action.template_id)   # I-03.05
@@ -66,8 +71,8 @@ def _insert_actions(user_id, actions):
     for action, action_bson in zip(actions, docs):
         reminder_schedule.sync_action(get_db(), action_bson, tz)   # I-08.11
         repeat = (action.repeat_rule or "none").replace("-", "") if action.repeat else "none"
-        track("action_created", {"action_id": action.id, "goal_id": action.goal_id, "level": action.type,
-                                 "repeat": repeat}, user_id=user_id)
+        track("action_created", {"action_id": action.id, "level": action.type, "repeat": repeat,
+                                 **({"goal_id": action.goal_id} if action.goal_id else {})}, user_id=user_id)
 
 
 @bp.route("/users/<user_id>/actions", methods=["POST"])
@@ -332,14 +337,16 @@ def archive_action(user_id, action_id):
 @returns_json
 @token_required
 def restore_action(user_id, action_id):
-    """Undo an action archive; refused while its goal is archived (restore the goal instead)."""
+    """Undo an action archive; refused while its goal (or, without one, its value) is archived."""
     action = get_db().actions.find_one({"_id": action_id, "user_id": user_id})
     if action is None:
         return not_found("Action")
     if action.get("archived_at") is not None:
-        if (action.get("archive_group") or action_id) != action_id or not get_db().goals.find_one(
-                {"_id": action["goal_id"], "user_id": user_id, **ACTIVE}):
-            return error(409, "This action's goal is archived; restore the goal instead.", code="RESTORE_PARENT_FIRST")
+        parents, parent_id, kind = ((get_db().goals, action["goal_id"], "goal") if action.get("goal_id")
+                                    else (get_db().values, action["value_id"], "value"))
+        if (action.get("archive_group") or action_id) != action_id or not parents.find_one(
+                {"_id": parent_id, "user_id": user_id, **ACTIVE}):
+            return error(409, f"This action's {kind} is archived; restore the {kind} instead.", code="RESTORE_PARENT_FIRST")
         restore_group(get_db(), user_id, action_id)
         record_lifecycle(get_db(), user_id, "action", action_id, "restored")
         reminder_schedule.sync_action(get_db(), get_db().actions.find_one({"_id": action_id}), reminder_schedule.user_timezone(g.current_user))

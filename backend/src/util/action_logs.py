@@ -16,7 +16,7 @@ def record_check_in(db, user_id, action, occurrence_date, status, note=None, rea
     `inferred`: (theme, score) derived from the note. Both are kept only for a skip; a new check-in replaces them."""
     skipped = status == "skipped"
     theme, score = inferred if (skipped and inferred and not reason) else (None, None)
-    log = ActionLog(user_id=user_id, action_id=action["_id"], goal_id=action["goal_id"], value_id=action["value_id"],
+    log = ActionLog(user_id=user_id, action_id=action["_id"], goal_id=action.get("goal_id"), value_id=action["value_id"],
                     occurrence_date=occurrence_date, status=status, note=note or None,
                     reason=reason if skipped else None, reason_inferred=theme, reason_score=score)
     now = utcnow()
