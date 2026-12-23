@@ -1,7 +1,7 @@
 # Reviewed gitleaks findings (I-12.16, 2026-12-02): none of these is a secret. Format: commit:file:rule:line.
 # Test-only SECRET_KEY for the pytest app.
-41960b8b544e3a8e2b530cb2e9ae2e2b57f754d3:backend/test/conftest.py:generic-api-key:24
+c6467facef077d7b09950d92ba33b98b2cbfd1f0:backend/test/conftest.py:generic-api-key:24
 # Fake token inside a message that the redaction test checks gets scrubbed.
-41960b8b544e3a8e2b530cb2e9ae2e2b57f754d3:backend/test/test_error_tracking.py:generic-api-key:130
+c6467facef077d7b09950d92ba33b98b2cbfd1f0:backend/test/test_error_tracking.py:generic-api-key:130
 # Throwaway sign-up passphrase in the ZAP scan's sample request bodies (I-13.16), for an account on the E2E stack.
-2424a61920b2c7c58e5520fc5855ae2910742d95:scripts/zap/openapi_spec.py:generic-api-key:41
+d4229bba2c72593e311eec2e0f082397403bb08e:scripts/zap/openapi_spec.py:generic-api-key:41
