@@ -24,6 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
+- **Update:** "open" below means at the time of this review. Now: fixed: SF-006, SF-026, SF-027.
 - Done. SF-026, SF-027 open; SF-006 (dev toolchain advisories) still the open audit item.
 
 ## Objective

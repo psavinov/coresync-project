@@ -24,6 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
+- **Update:** "open" below means at the time of this review. Now: fixed: SF-002, SF-007, SF-014, SF-018, SF-019.
 - Done. SF-018 (reminder subject) and SF-019 (inbound From spoofing) open; both need an owner decision or deployment config.
 
 ## Objective

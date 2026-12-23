@@ -25,7 +25,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 _Fill in whenever you pause: what's done, what's half-done (files/branches touched), the exact next step, open questions or blockers._
 
-- Stack ran after disk freed; all targets up. Blocked on the last acceptance line: Docker Desktop (Darwin) cAdvisor exposes no container series, so restart/OOM can't be shown; needs a Linux host (OI-004, OB-20). Earlier notes: Code, tests and docs are committed (`[OB-09]`). Open: step 4, the live check. Docker VM disk full (58 GB, 0 free), so the monitoring stack couldn't start; `docker volume prune` freed 5 kB (the other 236 unused volumes are named). Next: free ~5 GB (`docker volume prune -a` / `docker image prune -a` need the owner's OK), then `docker compose --profile monitoring up -d`, run `scripts/load/run_k6.sh`, tick the pending boxes.
+- Stack ran after disk freed; all targets up. Blocked on the last acceptance line: Docker Desktop (Darwin) cAdvisor exposes no container series, so restart/OOM can't be shown; needs a Linux host (OI-004, OB-20). Earlier notes: Code, tests and docs are committed (`[OB-09]`). The live check was held up by a full Docker disk and was done later (every step is ticked).
 
 ## Objective
 

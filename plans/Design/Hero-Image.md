@@ -3,7 +3,7 @@
 Owner review for DS-16 (assets) and DS-25 (random selector). Files in [`hero-candidates/`](hero-candidates/):
 `light/` and `dark/` (1 920 px previews), [`_review-light.jpg`](hero-candidates/_review-light.jpg) and [`_review-dark.jpg`](hero-candidates/_review-dark.jpg) (each image behind the real hero layout in its theme, with measured contrast), [`licences.json`](hero-candidates/licences.json) (machine-readable licence record).
 
-## Decision so far (confirmed as D4 in `Design-System.md` §0, provisional until owner review)
+## Decision (D4 in `Design-System.md` §0, confirmed by the owner and implemented in DS-16 and DS-25)
 
 - The hero **rotates randomly** among 5 images, from the set that matches the active theme: **Daylight** gets bright, airy images with a light scrim and dark text; **Night** gets dark images with a dark scrim and light text (DS-25).
 - **Every image is CC0 1.0, verified per file** (see below). The first shortlist (StockSnap / rawpixel previews) is **superseded**: both sites refuse automated access, so its licences could only be read from search-index metadata, not confirmed at the source. It's kept in `hero-candidates/_superseded-unverified/` for reference only. **Don't use it.**

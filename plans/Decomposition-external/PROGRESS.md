@@ -16,9 +16,9 @@ Everything here needs a **third party**: a hosting platform, a hosted repository
 | [11-email-push-delivery](#11-email-push-delivery) | 8 | 0 | 4 | 0 | 4 | 6/26 | 5.25 |
 | [12-platform-operations](#12-platform-operations) | 17 | 2 | 2 | 0 | 13 | 9/47 | 10.5 |
 | [13-security-privacy-compliance](#13-security-privacy-compliance) | 11 | 0 | 5 | 0 | 6 | 2/24 | 6.25 |
-| [15-api-mobile-integrations](#15-api-mobile-integrations) | 13 | 0 | 0 | 0 | 13 | 0/29 | 26 |
+| [15-api-mobile-integrations](#15-api-mobile-integrations) | 13 | 1 | 0 | 0 | 12 | 2/29 | 26 |
 | [16-ai-coach](#16-ai-coach) | 2 | 0 | 0 | 0 | 2 | 0/10 | 3 |
-| **Total** | **78** | 19 | 13 | 0 | 46 | 64/212 | **63.6** |
+| **Total** | **78** | 20 | 13 | 0 | 45 | 66/212 | **63.6** |
 
 ## Resume here
 
@@ -147,7 +147,7 @@ Tasks marked *consent-gated* in the source plans (paid SaaS: PostHog, Sentry Saa
 | E-15.01 | [Google Calendar: OAuth connect (offline access)](15-api-mobile-integrations/01-google-calendar-oauth.md) | Story | 1.5 d | E-00.05, I-15.01 | 0/3 | ⬜ Not started |
 | E-15.02 | [Google Calendar: server-side sync job](15-api-mobile-integrations/02-google-calendar-sync-job.md) | Story | 2 d | E-15.01, I-12.08 | 0/2 | ⬜ Not started |
 | E-15.03 | [Google Calendar push notifications (optional)](15-api-mobile-integrations/03-google-calendar-push.md) | Story | 1 d | E-15.02 | 0/2 | ⬜ Not started |
-| E-15.04 | [Retire the client-side Google Calendar export](15-api-mobile-integrations/04-retire-client-calendar-export.md) | Task | 0.5 d | E-15.02 | 0/2 | ⬜ Not started |
+| E-15.04 | [Retire the client-side Google Calendar export](15-api-mobile-integrations/04-retire-client-calendar-export.md) | Task | 0.5 d | E-15.02 | 2/2 | ✅ Done |
 | E-15.05 | [Sign in with Apple](15-api-mobile-integrations/05-sign-in-with-apple.md) | Story | 1 d | I-15.09 | 0/2 | ⬜ Not started |
 | E-15.06 | [Native push via FCM/APNs](15-api-mobile-integrations/06-fcm-native-push.md) | Technical | 1 d | I-15.10, I-11.07 | 0/2 | ⬜ Not started |
 | E-15.07 | [Capacitor wrapper and native builds](15-api-mobile-integrations/07-capacitor-wrapper.md) | Technical | 5 d | I-04.24, I-15.09 | 0/3 | ⬜ Not started |

@@ -35,7 +35,7 @@ obligation (6(1)(c)). "Erase" = removed by the account-deletion cascade; "Export
 | Object storage (avatars, attachments) | profile picture, support | C | account life | ✅ (prefix) | ❌ avatar bytes | SF-021 |
 | Redis (rate limits, job args incl. email) | abuse prevention, queues | LI / C | minutes–hours | n/a | — | |
 | Access logs (gunicorn, proxy) | operations | LI | host rotation | — | — | SF-001, SF-033 |
-| Backups | disaster recovery | LI / Art. 32 | **not pruned** (must be < 400 d) | via ledger on restore | — | SF-036, SF-023 |
+| Backups | disaster recovery | LI / Art. 32 | every run 35 days, then the first of each month until 1 year | via ledger on restore | — | SF-036, SF-023 |
 | SMTP relay / recipients | service and marketing mail | C / Cons | relay's own | — | — | processor DPA: E-13.04 |
 
 **Not collected (checked):** gender, age range, free-text location (retired); IP stored only hashed (consents,

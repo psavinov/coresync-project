@@ -24,6 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
+- **Update:** "open" below means at the time of this review. Now: fixed: SF-005, SF-007, SF-008, SF-011, SF-014; accepted: SF-013; open: SF-015.
 - Done. SF-013, SF-014, SF-015 filed (open; each needs a behaviour change or an owner decision).
 
 ## Objective

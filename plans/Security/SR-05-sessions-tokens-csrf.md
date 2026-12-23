@@ -24,6 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
+- **Update:** "open" below means at the time of this review. Now: fixed: SF-001, SF-002, SF-005.
 - Done. SF-002 fixed with regression tests (`backend/test/test_session_end_cleanup.py`).
 
 ## Objective

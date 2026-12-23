@@ -25,7 +25,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 _Fill in whenever you pause: what's done, what's half-done (files/branches touched), the exact next step, open questions or blockers._
 
-- Code, tests and docs are committed (`[OB-04]`). Open: step 4, the live check. Docker VM disk full (58 GB, 0 free), so the monitoring stack couldn't start; `docker volume prune` freed 5 kB (the other 236 unused volumes are named). Next: free ~5 GB (`docker volume prune -a` / `docker image prune -a` need the owner's OK), then `docker compose --profile monitoring up -d`, run `scripts/load/run_k6.sh`, tick the pending boxes.
+- Code, tests and docs are committed (`[OB-04]`). The live check was held up by a full Docker disk and was done later (every step is ticked).
 
 ## Objective
 
@@ -58,7 +58,7 @@ _Not counted in the tracker. Tick when done; write `N/A: reason` when it doesn't
 
 ## Summary
 
-`jobs/observability.py`: a middleware records `job_last_success_timestamp_seconds` / `job_last_duration_seconds` for the 25 periodic jobs (also in a Redis hash so a restart keeps them), a sampler thread in the worker sets `jobs_queue_depth{queue,state}` every 15 s, the scheduler records its last tick and `scheduler_enqueue_failures_total` and serves its own `/metrics` on :9194, `worker_heartbeat` sets its gauge. Prometheus now scrapes every worker replica (`dns_sd`) and the scheduler. The expected-interval table is in `docs/observability/metrics.md`.
+`jobs/observability.py`: a middleware records `job_last_success_timestamp_seconds` / `job_last_duration_seconds` for the 25 periodic jobs (also in a Redis hash so a restart keeps them), a sampler thread in the worker sets `jobs_queue_depth{queue,state}` every 15 s, the scheduler records its last tick and `scheduler_enqueue_failures_total` and serves its own `/metrics` on :9194, `worker_heartbeat` sets its gauge. Prometheus now scrapes every worker replica (`dns_sd`) and the scheduler. The expected-interval table is in `monitoring/metrics.md`.
 
 ## Acceptance criteria
 

@@ -24,6 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
+- **Update:** "open" below means at the time of this review. Now: fixed: SF-009, SF-010, SF-011.
 - Done. SF-009 and SF-010 fixed with regression tests; SF-011 open (Low).
 
 ## Objective

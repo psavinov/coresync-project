@@ -24,6 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
+- **Update:** "open" below means at the time of this review. Now: fixed: SF-016, SF-039.
 - Done. SF-039 (High) open: no legal pages published; it also carries the disclosures SR-21/22 found missing and the just-in-time notice. No inline fix (needs legal text).
 
 ## Objective

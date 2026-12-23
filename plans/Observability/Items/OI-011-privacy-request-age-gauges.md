@@ -24,7 +24,7 @@ Status values: ⬜ Open · 🟨 In progress · 🟥 Blocked · ✅ Done · ⚪ D
 
 _Fill in whenever you pause: what's done, what's half-done (files/branches touched), the exact next step, open questions or blockers._
 
-- Found in OB-12. Gauges not declared; the reason is in `docs/privacy/business-metrics.md` §11 and `docs/observability/metrics.md`.
+- Found in OB-12. Gauges not declared; the reason is in `docs/privacy/business-metrics.md` §11 and `monitoring/metrics.md`.
 
 ## Gap
 
