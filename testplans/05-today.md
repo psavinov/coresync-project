@@ -214,3 +214,15 @@ in to AI suggestions and adds a value "Coaching demo"; `--clear` removes it agai
 - Expected: 1. "Creates 3 weekly actions, one per day: Mon, Wed, Fri." and Save adds three actions. 2. The goal is
   "Choose a goal…" and "Review and save" stays disabled until one is chosen. 3. Weekly Mon–Fri 07:00; weekly Tue, Thu
   20:00.
+
+### TOD-036 · Catch up on yesterday
+- User: Free with a daily action that was due yesterday and has no check-in
+- Steps: 1. Open Today. 2. In "Catch up" click "Done" on it. 3. Undo, then "Skip".
+- Expected: "Catch up" lists it with "Yesterday" and its goal. Done records it on yesterday's date: it leaves the list and
+  the streak counts yesterday; today's own occurrence is still due. Undo brings it back; Skip asks "What got in the way?".
+
+### TOD-037 · Move a missed one-off
+- User: Free with a one-off action from 3 days ago that was never checked in
+- Steps: 1. Open Today › "Catch up" › "Move to today". 2. With another one: "Move to tomorrow".
+- Expected: One-offs of the last 7 days are listed with their date. 1. "“<action>” is now due today." and it's in "Due
+  today" at its old time. 2. "… is now due tomorrow."; it leaves the list. Neither counts as missed in the report.

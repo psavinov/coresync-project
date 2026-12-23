@@ -445,5 +445,17 @@
     "renew_named": "Renew {{summary}}",
     "renewed": "“{{summary}}” goes on from today, with no end date.",
     "failed": "We couldn't renew the action. Please try again."
+  },
+  "catch_up": {
+    "title": "Catch up",
+    "help": "Not checked in yet. Did you do these?",
+    "yesterday": "Yesterday",
+    "done_named": "Mark {{summary}} done on {{date}}",
+    "skip_named": "Skip {{summary}} on {{date}}",
+    "move_today": "Move to today",
+    "move_tomorrow": "Move to tomorrow",
+    "moved_today": "“{{summary}}” is now due today.",
+    "moved_tomorrow": "“{{summary}}” is now due tomorrow.",
+    "move_failed": "We couldn't move the action. Please try again."
   }
 }

@@ -10,7 +10,7 @@ from collections import defaultdict
 from util.date_util import is_paused, matches_recurrence
 
 # Mongo projection of everything `occurrences` reads
-SCHEDULE_FIELDS = {"repeat": 1, "repeat_rule": 1, "start_date": 1, "end_date": 1, "pauses": 1}
+SCHEDULE_FIELDS = {"repeat": 1, "repeat_rule": 1, "start_date": 1, "end_date": 1, "duration_minutes": 1, "pauses": 1}
 
 
 def _day(value):

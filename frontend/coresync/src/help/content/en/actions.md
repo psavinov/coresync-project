@@ -10,7 +10,7 @@ A repeating action goes on until you stop it. If you give it an end date, it end
 
 ## Check-ins
 
-When an occurrence comes up, check in: **done** or **skipped**. Check-ins feed your follow-through and the effort side of your alignment score. Missed occurrences from the last week can be answered in the weekly review.
+When an occurrence comes up, check in: **done** or **skipped**. Check-ins feed your follow-through and the effort side of your alignment score. Missed occurrences from the last week can be answered in the weekly review. Yesterday's, and one-time actions from the last 7 days, also wait under **Catch up** on Today; a one-time action can move to today or tomorrow instead.
 
 ## Writing a good action
 

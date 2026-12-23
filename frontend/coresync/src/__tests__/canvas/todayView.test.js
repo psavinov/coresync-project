@@ -1,8 +1,9 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { addDays, subDays } from 'date-fns';
 import TodayView, { dueSoonGoals, insightsAllowed, streakDays } from '../../canvas/TodayView';
+import { catchUpItems } from '../../canvas/CatchUp';
 import { useAuth } from '../../context/AuthContext';
 import FeedbackProvider from '../../components/feedback/FeedbackProvider';
 import { ACTION, GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';
@@ -45,6 +46,66 @@ function renderToday(props = {}) {
 beforeEach(async () => {
   useAuth.mockReturnValue({ profile: PROFILE });
   await clearCheckInQueue();
+});
+
+describe('Catch up (I-04.29)', () => {
+  const YESTERDAY = iso(subDays(NOW, 1));
+  const item = (extra) => ({ action_id: 'm1', goal_id: 'g1', value_id: 'v1', summary: 'Stretch', date: YESTERDAY, repeat: true,
+    start_date: '2024-05-01T07:00:00', duration_minutes: null, ...extra });
+  const missed = (list) => ({ [`${API}/users/u1/missed-occurrences?days=7`]: list });
+  const posts = (path) => fetch.mock.calls.filter(([url, init]) => url.endsWith(path) && init?.method === 'POST');
+
+  test('yesterday\u2019s repeats and one-offs of the last week, latest first', () => {
+    const old = iso(subDays(NOW, 4));
+    expect(catchUpItems([item({ action_id: 'r-old', date: old }), item({ action_id: 'once', date: old, repeat: false }), item()])
+      .map((i) => i.action_id)).toEqual(['m1', 'once']);
+  });
+
+  test('Done records yesterday, the streak counts it and today\u2019s list stays', async () => {
+    routes(missed([item({ action_id: 'a1', summary: 'Call mom' })]));
+    const { container } = renderToday();
+    const section = (await screen.findByRole('heading', { name: 'Catch up' })).closest('section');
+    expect(within(section).getByText('Yesterday \u00b7 Weekly dinner')).toBeInTheDocument();
+    expect(await axeViolations(container)).toEqual([]);
+    userEvent.click(within(section).getByRole('button', { name: /^Mark Call mom done on/ }));
+    expect(await screen.findByText('Done: Call mom')).toBeInTheDocument();
+    expect(JSON.parse(posts('/actions/a1/logs')[0][1].body)).toEqual({ date: YESTERDAY, status: 'done' });
+    expect(screen.queryByRole('heading', { name: 'Catch up' })).not.toBeInTheDocument();
+    expect(screen.getByText('1-day streak')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Mark Call mom done' })).toBeInTheDocument();
+    expect(screen.getByText('0 of 2 done today')).toBeInTheDocument();
+  });
+
+  test('Skip asks for a reason for that day; a failure puts it back', async () => {
+    routes(missed([item()]));
+    renderToday();
+    userEvent.click(await screen.findByRole('button', { name: /^Skip Stretch on/ }));
+    userEvent.click(await screen.findByRole('button', { name: 'Forgot' }));
+    await waitFor(() => expect(posts('/actions/m1/logs')).toHaveLength(2));
+    expect(JSON.parse(posts('/actions/m1/logs')[1][1].body)).toEqual({ date: YESTERDAY, status: 'skipped', reason: 'forgot' });
+  });
+
+  test('a failed check-in puts the item back', async () => {
+    routes({ ...missed([item()]), checkIn: jsonResponse({ code: 'SERVER_ERROR', message: 'x' }, { ok: false, status: 500 }) });
+    renderToday();
+    userEvent.click(await screen.findByRole('button', { name: /^Mark Stretch done on/ }));
+    expect(await screen.findByRole('button', { name: /^Mark Stretch done on/ })).toBeInTheDocument();
+  });
+
+  test('a one-off moves to today or tomorrow at its time; repeats can\u2019t move', async () => {
+    routes(missed([item(), item({ action_id: 'm2', summary: 'Buy shoes', repeat: false, start_date: '2024-05-09T10:30:00', duration_minutes: 45 })]));
+    const updateAction = vi.fn((u, id, data, token, ok) => ok({}));
+    renderToday({ updateAction });
+    userEvent.click(await screen.findByRole('button', { name: 'Move to today: Buy shoes' }));
+    expect(updateAction).toHaveBeenCalledWith('u1', 'm2', { start_date: `${iso(NOW)}T10:30:00`, end_date: null, duration_minutes: 45 },
+      PROFILE.token, expect.any(Function), expect.any(Function));
+    expect(await screen.findByText('“Buy shoes” is now due today.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Move to .*: Stretch/ })).not.toBeInTheDocument();
+    updateAction.mockImplementation((u, id, data, token, ok, fail) => fail({ status: 500 }));
+    userEvent.click(screen.getByRole('button', { name: 'Move to tomorrow: Buy shoes' }));
+    expect(updateAction.mock.calls[1][2].start_date).toBe(`${iso(addDays(NOW, 1))}T10:30:00`);
+    expect(await screen.findByText(/couldn't move the action/)).toBeInTheDocument();
+  });
 });
 
 describe('TodayView (I-04.15)', () => {

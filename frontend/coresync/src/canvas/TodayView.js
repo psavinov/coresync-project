@@ -9,7 +9,7 @@ import { useToast } from '../components/feedback/FeedbackProvider';
 import { useTheme } from '../theme/ThemeContext';
 import { useNotifications } from '../context/NotificationsContext';
 import { valueColorVars } from '../theme/valuePalette';
-import { checkInAPICall, getActionLogsAPICall, undoCheckInAPICall } from '../util/api/actionLog.api';
+import { checkInAPICall, getActionLogsAPICall, getMissedOccurrencesAPICall, undoCheckInAPICall } from '../util/api/actionLog.api';
 import useOnline from '../util/useOnline';
 import { useCheckInQueue } from '../util/offlineQueue';
 import { getNotificationsAPICall } from '../util/api/notification.api';
@@ -29,6 +29,7 @@ import TodayCoach from '../components/ai/TodayCoach';
 import SkipReason from './SkipReason';
 import QuickAdd from './QuickAdd';
 import EndedActions from './EndedActions';
+import CatchUp, { CATCH_UP_DAYS, catchUpItems } from './CatchUp';
 
 const STREAK_LOOKBACK_DAYS = 60;
 const INSIGHT_QUIET_DAYS = 7;   // DS-23 (F9)
@@ -94,10 +95,10 @@ function DueAction({ action, goalTitle, onCheckIn }) {
 
 /**
  * /app (I-04.15): what to do today. Due actions grouped by value (colour stripe) with one-tap Done / Skip (and
- * swipe on touch screens), today's progress and streak (updated without a reload), goals due in the next 14 days
+ * swipe on touch screens), what was missed lately ("Catch up"), today's progress and streak (updated without a reload), goals due in the next 14 days
  * and the report's top insight. With nothing due it suggests planning an action for the most important value.
  */
-const TodayView = memo(function TodayView({ values, goals, actions = [], addAction, renewAction, onAddValue }) {
+const TodayView = memo(function TodayView({ values, goals, actions = [], addAction, updateAction, renewAction, onAddValue }) {
   const { t } = useTranslation('canvas');
   const { t: tr } = useTranslation('report');
   const reportV2 = useFlag(FLAGS.REPORT_V2, true) !== false;      // I-14.09
@@ -109,6 +110,7 @@ const TodayView = memo(function TodayView({ values, goals, actions = [], addActi
   const offline = !online || !!profile?.offline;
   const [due, setDue] = useState(null);
   const [logs, setLogs] = useState([]);
+  const [missed, setMissed] = useState([]);   // I-04.29
   const [insight, setInsight] = useState(null);
   const userId = profile?._id;
   const token = profile?.token;
@@ -121,6 +123,8 @@ const TodayView = memo(function TodayView({ values, goals, actions = [], addActi
     getNotificationsAPICall(userId, tokenRef.current, (data) => setDue(Array.isArray(data) ? data : []), () => setDue([]));
     getActionLogsAPICall(userId, formatIsoDay(subDays(new Date(), STREAK_LOOKBACK_DAYS)), formatIsoDay(new Date()),
       tokenRef.current, (data) => setLogs(Array.isArray(data) ? data : []), () => setLogs([]));
+    getMissedOccurrencesAPICall(userId, CATCH_UP_DAYS, tokenRef.current,
+      (data) => setMissed(Array.isArray(data) ? data : []), () => setMissed([]));
   }, [userId]);
 
   // I-08.17: a reminder arriving now (e.g. 18:00) shows up without a reload.
@@ -143,35 +147,36 @@ const TodayView = memo(function TodayView({ values, goals, actions = [], addActi
     getReportV2APICall(userId, tokenRef.current, (data) => setInsight(data?.insights?.top?.[0] || null), () => setInsight(null));
   }, [load, userId]);
 
-  const queueCheckIn = useCallback((action, status) => {
-    queue(action._id, today, status).then(() => {
-      toast.undoable(t('today.queued', { summary: action.summary }), (done, fail) => unqueue(action._id, today).then(done, fail));
+  const queueCheckIn = useCallback((action, status, date) => {
+    queue(action._id, date, status).then(() => {
+      toast.undoable(t('today.queued', { summary: action.summary }), (done, fail) => unqueue(action._id, date).then(done, fail));
     }, (error) => toast.error(error, t('today.check_in_failed')));
-  }, [queue, unqueue, today, toast, t]);
+  }, [queue, unqueue, toast, t]);
 
   const { done: hintDone } = useHints();
   // DS-20: the review prompt and the insight share the one non-critical banner slot (survey and install too).
   const reviewSlot = useBannerSlot('review', !!reportV2 && shouldPromptReview(userId));
   const insightSlot = useBannerSlot('insight', !!insight && insightsAllowed(profile, logs));
-  const [askReason, setAskReason] = useState(null);
-  const checkIn = useCallback((action, status) => {
+  const [askReason, setAskReason] = useState(null);   // { action, date }
+  /** Check `action` in on `date`: today, or a day it was missed on ("Catch up", I-04.29). */
+  const checkIn = useCallback((action, status, date = today) => {
     hintDone('today.swipe');
-    if (offline) { queueCheckIn(action, status); return; }
-    setDue((prev) => prev.filter((item) => item._id !== action._id));
-    const log = { action_id: action._id, occurrence_date: today, status };
-    setLogs((prev) => [...prev.filter((l) => !(l.action_id === action._id && l.occurrence_date === today)), log]);
-    checkInAPICall(userId, action._id, today, status, tokenRef.current, () => {
+    if (offline) { queueCheckIn(action, status, date); return; }
+    if (date === today) setDue((prev) => prev.filter((item) => item._id !== action._id));
+    const log = { action_id: action._id, occurrence_date: date, status };
+    setLogs((prev) => [...prev.filter((l) => !(l.action_id === action._id && l.occurrence_date === date)), log]);
+    checkInAPICall(userId, action._id, date, status, tokenRef.current, () => {
       // I-16.15: after a skip, "What got in the way?" (optional); Undo takes it away with the skip
-      if (status === 'skipped') setAskReason(action);
-      const undo = (done, fail) => undoCheckInAPICall(userId, action._id, today, tokenRef.current, () => {
-        setAskReason((current) => (current?._id === action._id ? null : current));
+      if (status === 'skipped') setAskReason({ action, date });
+      const undo = (done, fail) => undoCheckInAPICall(userId, action._id, date, tokenRef.current, () => {
+        setAskReason((current) => (current?.action._id === action._id ? null : current));
         load(); done();
       }, fail);
       toast.undoable(t(status === 'done' ? 'today.checked_done' : 'today.checked_skipped', { summary: action.summary }), undo);
     }, (error) => {
-      setDue((prev) => (prev.some((item) => item._id === action._id) ? prev : [...prev, action]));
+      if (date === today) setDue((prev) => (prev.some((item) => item._id === action._id) ? prev : [...prev, action]));
       setLogs((prev) => prev.filter((l) => l !== log));
-      if (error?.status === 0) { queueCheckIn(action, status); return; }   // the connection dropped: keep it for later
+      if (error?.status === 0) { queueCheckIn(action, status, date); return; }   // the connection dropped: keep it for later
       toast.error(error, t('today.check_in_failed'));
     });
   }, [offline, queueCheckIn, userId, today, load, toast, t, hintDone]);
@@ -192,6 +197,9 @@ const TodayView = memo(function TodayView({ values, goals, actions = [], addActi
     ...logs.filter((log) => !queuedKeys.has(`${log.action_id}:${log.occurrence_date}`)),
     ...queued.map((entry) => ({ action_id: entry.actionId, occurrence_date: entry.date, status: entry.status, queued: true })),
   ];
+  // a missed day that has a check-in (or a queued one) by now is caught up
+  const loggedKeys = new Set(shownLogs.map((log) => `${log.action_id}:${log.occurrence_date}`));
+  const catchUp = catchUpItems(missed).filter((item) => !loggedKeys.has(`${item.action_id}:${item.date}`));
   const shownDue = due && due.filter((action) => !queuedKeys.has(`${action._id}:${today}`));
   const todayLogs = shownLogs.filter((log) => log.occurrence_date === today);
   const doneToday = todayLogs.filter((log) => log.status === 'done').length;
@@ -246,7 +254,7 @@ const TodayView = memo(function TodayView({ values, goals, actions = [], addActi
       {/* I-16.13+: AI coaching drafts (opted-in users on a plan with ai.coaching) */}
       <TodayCoach />
 
-      {askReason && <SkipReason key={askReason._id} action={askReason} date={today} onClose={() => setAskReason(null)} />}
+      {askReason && <SkipReason key={`${askReason.action._id}:${askReason.date}`} action={askReason.action} date={askReason.date} onClose={() => setAskReason(null)} />}
 
       {/* I-16.16: one sentence → an action draft, reviewed in the editor */}
       <QuickAdd values={values} goals={goals} addAction={addAction} onAdded={load} />
@@ -283,6 +291,9 @@ const TodayView = memo(function TodayView({ values, goals, actions = [], addActi
           </div>
         ))}
       </section>
+
+      <CatchUp items={catchUp} goalTitle={goalTitle} updateAction={updateAction} onMoved={load}
+        onCheckIn={(item, status) => checkIn({ _id: item.action_id, summary: item.summary }, status, item.date)} />
 
       <EndedActions actions={actions} goals={goals} renewAction={renewAction} onRenewed={load} />
 

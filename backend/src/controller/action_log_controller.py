@@ -22,7 +22,7 @@ from decorator.token_required import token_required
 from webhooks import service as webhooks
 from util.action_logs import delete_check_in, list_logs, record_check_in
 from util.archive import ACTIVE
-from util.date_util import is_action_due
+from util.date_util import action_minutes, is_action_due
 from util.http import error, json_body, not_found
 from util.json_util import custom_json_util
 from util.rate_limit import rate_limit
@@ -133,7 +133,7 @@ MISSED_MAX_DAYS = 14
 @token_required
 def get_missed_occurrences(user_id):
     """Occurrences due in the last `days` (1–14) local days before today with no check-in, oldest first
-    (I-02.22 weekly review: check them in or skip them in bulk). Archived actions don't count."""
+    (I-02.22 weekly review: check them in or skip them in bulk; I-04.29: "Catch up" on Today). Archived actions don't count."""
     from report.occurrences import SCHEDULE_FIELDS, occurrences
     try:
         days = int(request.args.get("days", 7))
@@ -149,10 +149,11 @@ def get_missed_occurrences(user_id):
     logged = {(log["action_id"], log["occurrence_date"]) for log in list_logs(get_db(), user_id, start.isoformat(),
                                                                                end.isoformat())}
     missed = [{"action_id": a["_id"], "goal_id": a.get("goal_id"), "value_id": a.get("value_id"),
-               "summary": a.get("summary"), "date": day.isoformat()}
+               "summary": a.get("summary"), "date": day.isoformat(), "repeat": bool(a.get("repeat")),
+               "start_date": a["start_date"], "duration_minutes": action_minutes(a)}
               for a in actions for day in occurrences(a, start, end) if (a["_id"], day.isoformat()) not in logged]
     missed.sort(key=lambda m: (m["date"], m["summary"] or ""))
-    return json.dumps(missed)
+    return json.dumps(missed, default=custom_json_util)
 
 
 FOLLOW_THROUGH_DAYS = (7, 28)

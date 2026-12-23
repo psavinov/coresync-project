@@ -452,5 +452,17 @@
     "renew_named": "Renovar: {{summary}}",
     "renewed": "«{{summary}}» sigue desde hoy, sin fecha de fin.",
     "failed": "No pudimos renovar la acción. Inténtalo de nuevo."
+  },
+  "catch_up": {
+    "title": "Ponte al día",
+    "help": "Aún sin registrar. ¿Las hiciste?",
+    "yesterday": "Ayer",
+    "done_named": "Marcar {{summary}} como hecha el {{date}}",
+    "skip_named": "Omitir {{summary}} el {{date}}",
+    "move_today": "Pasar a hoy",
+    "move_tomorrow": "Pasar a mañana",
+    "moved_today": "«{{summary}}» queda para hoy.",
+    "moved_tomorrow": "«{{summary}}» queda para mañana.",
+    "move_failed": "No pudimos mover la acción. Inténtalo de nuevo."
   }
 }

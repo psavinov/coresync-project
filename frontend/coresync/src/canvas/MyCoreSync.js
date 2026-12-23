@@ -128,7 +128,7 @@ const MyCoreSync = memo(function MyCoreSync({
         )}
 
         {!routedValueId && today && !startWizard && loaded.values && loaded.goals && (
-          <TodayView values={values} goals={goals} actions={actions} addAction={addAction} renewAction={renewAction}
+          <TodayView values={values} goals={goals} actions={actions} addAction={addAction} updateAction={updateAction} renewAction={renewAction}
             onAddValue={() => onAdd && onAdd('value')} />
         )}
 

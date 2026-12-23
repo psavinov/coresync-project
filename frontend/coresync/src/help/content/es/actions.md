@@ -10,7 +10,7 @@ Una acción que se repite sigue hasta que la detengas. Si le pones fecha de fin,
 
 ## Registros
 
-Cuando llega una repetición, regístrala: **hecha** u **omitida**. Los registros alimentan tu cumplimiento y el esfuerzo de tu puntuación de alineación. Las repeticiones sin responder de la última semana se pueden completar en la revisión semanal.
+Cuando llega una repetición, regístrala: **hecha** u **omitida**. Los registros alimentan tu cumplimiento y el esfuerzo de tu puntuación de alineación. Las repeticiones sin responder de la última semana se pueden completar en la revisión semanal. Las de ayer, y las acciones de una sola vez de los últimos 7 días, también esperan en **Ponte al día**, en Hoy; una acción de una sola vez puede pasar a hoy o a mañana.
 
 ## Cómo escribir una buena acción
 
