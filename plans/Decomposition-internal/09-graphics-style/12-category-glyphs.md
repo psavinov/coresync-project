@@ -30,5 +30,5 @@ Catalogue categories (relationships, health, growth …) get recognisable icons.
 
 ## Acceptance criteria
 
-- [ ] Used in the catalogue grid (pending: the grid is I-03.11; mapping and icons are ready and tested)
+- [x] Used in the catalogue grid (`ValueCatalogue.js`)
 

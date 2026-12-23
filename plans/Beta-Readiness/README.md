@@ -1,10 +1,10 @@
 # Private beta readiness: plan
 
-**Status:** planned · **Tracker:** [`Beta-Readiness.md`](Beta-Readiness.md) (generated)
+**Status:** in progress · **Tracker:** [`Beta-Readiness.md`](Beta-Readiness.md) (generated)
 
 ## Why
 
-All planned features are built (292 internal tasks done). The [Security](../Security/README.md) and [Simplification](../Simplification/README.md) reviews cover safety and code health. This plan covers everything else that has to be true before real people use the product: code readiness beyond security, a rehearsed production environment, legal and safety minimums, the beta programme itself, and one explicit go/no-go decision.
+All planned features are built (all internal tasks are done). The [Security](../Security/README.md) and [Simplification](../Simplification/README.md) reviews cover safety and code health. This plan covers everything else that has to be true before real people use the product: code readiness beyond security, a rehearsed production environment, legal and safety minimums, the beta programme itself, and one explicit go/no-go decision.
 
 ## Tracks (23 tasks, 5 phases)
 

@@ -1,5 +1,9 @@
 # 11. Delivery channels plan: transactional email, Web Push, digests
 
+**Status:** built; the production mail server and push with real browsers are pending · [tracker](Decomposition-internal/PROGRESS.md) · [external tracker](Decomposition-external/PROGRESS.md)
+
+The text below is the original plan. "Today" and "current" describe the app before it was implemented.
+
 > **Third-party services policy:** in-house and self-hosted open-source options are the default in this plan. Paid, free-tier or cloud services mentioned here are **last-resort alternatives only**: there's no need to implement them without the author's explicit consent. (Exceptions: the deployment platform choice in plan 0 §5, and Stripe for payments.)
 
 **Why it's needed:** plans 2, 5, 6, 8 and 10 all say "send an email" or "Web Push later" (verification, password reset, reminders, invite and message digests, weekly report, dunning), but no plan owns the delivery layer. Plan 8 delivers **in-app** (SSE); this plan delivers **out-of-app**. Without it the core promise ("reminders that actually remind") and account recovery don't work.

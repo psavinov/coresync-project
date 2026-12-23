@@ -25,7 +25,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 _Fill in whenever you pause: what's done, what's half-done (files/branches touched), the exact next step, open questions or blockers._
 
-- —
+- Also check here what finished items left for a real deploy: release tag shown (BI-001), a tab left open across a deploy (BI-003), invite codes set and a sign-up through the link (BI-008), one run of the consistency check (BI-011).
 
 ## Objective
 

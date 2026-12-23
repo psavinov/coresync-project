@@ -1,5 +1,9 @@
 # 12. Platform & operations plan: repo, CI/CD, environments, migrations, background jobs, observability, DR
 
+**Status:** local part implemented; repository and CI started; hosting, delivery and production monitoring are pending · [tracker](Decomposition-internal/PROGRESS.md) · [external tracker](Decomposition-external/PROGRESS.md)
+
+The text below is the original plan. "Today" and "current" describe the app before it was implemented.
+
 > **Third-party services policy:** in-house and self-hosted open-source options are the default in this plan. Paid, free-tier or cloud services mentioned here are **last-resort alternatives only**: there's no need to implement them without the author's explicit consent. (Exceptions: the deployment platform choice in plan 0 §5, and Stripe for payments.)
 
 **Why it's needed:** almost every plan adds a worker job (weekly reports, matching, reminders, digests, billing reconciliation, retention) or a data migration (renamed collections, backfills), and they all assume CI/CD, staging, monitoring and backups. Open items from the original review (BE-24 git/CI, BE-26 observability, BE-27 deployment) also land here. This is the foundation that makes the other plans safe to ship.

@@ -23,7 +23,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 _Fill in whenever you pause: what's done, what's half-done (files/branches touched), the exact next step, open questions or blockers._
 
-- —
+- The sandbox account works, and `scripts.stripe_sync` creates the products and prices. Left: the live account, payment methods and live keys.
 
 ## Value
 

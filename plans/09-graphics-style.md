@@ -1,5 +1,9 @@
 # 9. Graphics & style components plan: icons, typography, CSS, Bootstrap, colour
 
+**Status:** implemented · [tracker](Decomposition-internal/PROGRESS.md) · continued in [Design](Design/README.md)
+
+The text below is the original plan. "Today" and "current" describe the app before it was implemented.
+
 ## 9.1 What's there today
 
 | Area | Current state | Problems |

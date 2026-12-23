@@ -11,26 +11,32 @@ Everything here needs a **third party**: a hosting platform, a hosted repository
 
 | Folder | Tasks | ✅ | 🟨 | 🟥 | ⬜ | Steps done | Est. dev-days |
 |--------|------:|---:|---:|---:|---:|-----------:|--------------:|
-| [00-run-deploy](#00-run-deploy) | 7 | 0 | 0 | 0 | 7 | 0/23 | 2.35 |
-| [10-billing-subscriptions](#10-billing-subscriptions) | 20 | 15 | 3 | 0 | 2 | 40/53 | 10.25 |
-| [11-email-push-delivery](#11-email-push-delivery) | 8 | 0 | 4 | 0 | 4 | 5/26 | 5.25 |
-| [12-platform-operations](#12-platform-operations) | 17 | 0 | 0 | 0 | 17 | 0/47 | 10.5 |
-| [13-security-privacy-compliance](#13-security-privacy-compliance) | 11 | 0 | 0 | 0 | 11 | 0/24 | 6.25 |
+| [00-run-deploy](#00-run-deploy) | 7 | 1 | 0 | 0 | 6 | 4/23 | 2.35 |
+| [10-billing-subscriptions](#10-billing-subscriptions) | 20 | 16 | 2 | 0 | 2 | 43/53 | 10.25 |
+| [11-email-push-delivery](#11-email-push-delivery) | 8 | 0 | 4 | 0 | 4 | 6/26 | 5.25 |
+| [12-platform-operations](#12-platform-operations) | 17 | 2 | 2 | 0 | 13 | 9/47 | 10.5 |
+| [13-security-privacy-compliance](#13-security-privacy-compliance) | 11 | 0 | 5 | 0 | 6 | 2/24 | 6.25 |
 | [15-api-mobile-integrations](#15-api-mobile-integrations) | 13 | 0 | 0 | 0 | 13 | 0/29 | 26 |
 | [16-ai-coach](#16-ai-coach) | 2 | 0 | 0 | 0 | 2 | 0/10 | 3 |
-| **Total** | **78** | 15 | 7 | 0 | 56 | 45/212 | **63.6** |
+| **Total** | **78** | 19 | 13 | 0 | 46 | 64/212 | **63.6** |
 
 ## Resume here
 
 Tasks currently in progress or blocked (open the file and read **Resume notes** first):
 
-- 🟨 [E-10.01 · Decide pricing for Advanced (yearly-only vs €1.99/month)](10-billing-subscriptions/01-pricing-decision.md) (0/3 steps)
+- 🟨 [E-10.01 · Decide pricing for Advanced (yearly-only vs €1.99/month)](10-billing-subscriptions/01-pricing-decision.md) (1/3 steps)
 - 🟨 [E-10.02 · Stripe account, products and prices](10-billing-subscriptions/02-stripe-account-products.md) (0/4 steps)
-- 🟨 [E-10.17 · Trials and coupons](10-billing-subscriptions/17-trials-coupons.md) (1/3 steps)
-- 🟨 [E-11.05 · VAPID keys and Web Push sender](11-email-push-delivery/05-vapid-web-push-sender.md) (0/4 steps)
+- 🟨 [E-11.05 · VAPID keys and Web Push sender](11-email-push-delivery/05-vapid-web-push-sender.md) (1/4 steps)
 - 🟨 [E-11.06 · Push subscriptions API](11-email-push-delivery/06-push-subscriptions-api.md) (1/2 steps)
 - 🟨 [E-11.07 · Service worker push handling and deep links](11-email-push-delivery/07-service-worker-push.md) (2/3 steps)
 - 🟨 [E-11.08 · Push permission pre-prompt and iOS install guidance](11-email-push-delivery/08-push-permission-ux.md) (2/3 steps)
+- 🟨 [E-12.02 · Private remote repository with branch protection](12-platform-operations/02-remote-repo-protection.md) (1/4 steps)
+- 🟨 [E-12.04 · CI: lint, test and security stages](12-platform-operations/04-ci-lint-test-security.md) (2/3 steps)
+- 🟨 [E-13.01 · Privacy policy (with legal review)](13-security-privacy-compliance/01-privacy-policy.md) (1/3 steps)
+- 🟨 [E-13.02 · Terms of service, cookie notice, community guidelines](13-security-privacy-compliance/02-terms-cookie-notice.md) (0/3 steps)
+- 🟨 [E-13.03 · Publish legal pages and wire consent versions](13-security-privacy-compliance/03-publish-legal-pages.md) (1/2 steps)
+- 🟨 [E-13.07 · Security incident and breach runbook](13-security-privacy-compliance/07-breach-runbook.md) (0/2 steps)
+- 🟨 [E-13.11 · Publish the accessibility statement](13-security-privacy-compliance/11-publish-a11y-statement.md) (0/2 steps)
 
 How to resume a task: open its file → read the *Resume notes* → continue from the first unchecked step in *Progress tracker* → when pausing, tick finished steps, set **Status**, write Resume notes, and rerun `sync-progress.py`.
 
@@ -56,13 +62,13 @@ Tasks marked *consent-gated* in the source plans (paid SaaS: PostHog, Sentry Saa
 | E-00.05 | [Configure OAuth consoles for staging and production](00-run-deploy/05-oauth-console-origins.md) | Technical | 0.25 d | E-00.04 | 0/3 | ⬜ Not started |
 | E-00.06 | [Production environment configuration](00-run-deploy/06-production-env-config.md) | Technical | 0.25 d | E-12.08 | 0/3 | ⬜ Not started |
 | E-00.07 | [Budget alerts at 80 % of expected spend](00-run-deploy/07-budget-alerts.md) | Technical | 0.1 d | E-00.02 | 0/2 | ⬜ Not started |
-| E-00.08 | [Facebook login: add the button or remove the backend](00-run-deploy/08-facebook-login-decision.md) | Story | 0.5 d | — | 0/4 | ⬜ Not started |
+| E-00.08 | [Facebook login: add the button or remove the backend](00-run-deploy/08-facebook-login-decision.md) | Story | 0.5 d | — | 4/4 | ✅ Done |
 
 ## 10-billing-subscriptions
 
 | ID | Task | Type | Est. | Depends on | Steps | Status |
 |----|------|------|-----:|------------|------:|--------|
-| E-10.01 | [Decide pricing for Advanced (yearly-only vs €1.99/month)](10-billing-subscriptions/01-pricing-decision.md) | Task | 0.25 d | — | 0/3 | 🟨 In progress |
+| E-10.01 | [Decide pricing for Advanced (yearly-only vs €1.99/month)](10-billing-subscriptions/01-pricing-decision.md) | Task | 0.25 d | — | 1/3 | 🟨 In progress |
 | E-10.02 | [Stripe account, products and prices](10-billing-subscriptions/02-stripe-account-products.md) | Technical | 0.5 d | E-10.01 | 0/4 | 🟨 In progress |
 | E-10.03 | [EU VAT via manual tax rates (in-house table)](10-billing-subscriptions/03-vat-manual-tax-rates.md) | Task | 0.5 d | E-10.02 | 4/4 | ✅ Done |
 | E-10.04 | [Billing collections](10-billing-subscriptions/04-billing-collections.md) | Task | 0.5 d | I-12.06 | 2/2 | ✅ Done |
@@ -78,7 +84,7 @@ Tasks marked *consent-gated* in the source plans (paid SaaS: PostHog, Sentry Saa
 | E-10.14 | [Post-checkout confirmation](10-billing-subscriptions/14-post-checkout-flow.md) | Story | 0.5 d | E-10.09 | 2/2 | ✅ Done |
 | E-10.15 | [Dunning, receipt and trial-ending emails](10-billing-subscriptions/15-billing-emails.md) | Story | 0.75 d | E-10.09, I-11.04 | 2/2 | ✅ Done |
 | E-10.16 | [Account deletion cancels the subscription](10-billing-subscriptions/16-deletion-cancels-subscription.md) | Task | 0.25 d | E-10.09, I-05.09 | 2/2 | ✅ Done |
-| E-10.17 | [Trials and coupons](10-billing-subscriptions/17-trials-coupons.md) | Story | 0.75 d | E-10.06, I-14.10 | 1/3 | 🟨 In progress |
+| E-10.17 | [Trials and coupons](10-billing-subscriptions/17-trials-coupons.md) | Story | 0.75 d | E-10.06, I-14.10 | 3/3 | ✅ Done |
 | E-10.18 | [Terms of sale, withdrawal and cancellation policy (legal)](10-billing-subscriptions/18-legal-terms-of-sale.md) | Task | legal | E-13.02 | 0/2 | ⬜ Not started |
 | E-10.19 | [Test-clock E2E in staging](10-billing-subscriptions/19-stripe-test-clock-e2e.md) | Technical | 0.5 d | E-10.09, E-12.09 | 2/2 | ✅ Done |
 | E-10.20 | [EU OSS VAT registration and quarterly filing (accountant)](10-billing-subscriptions/20-oss-vat-registration.md) | Task | accountant | E-10.03 | 0/2 | ⬜ Not started |
@@ -91,7 +97,7 @@ Tasks marked *consent-gated* in the source plans (paid SaaS: PostHog, Sentry Saa
 | E-11.02 | [Mail DNS: SPF, DKIM, DMARC, return-path](11-email-push-delivery/02-mail-dns-auth.md) | Technical | 0.25 d | E-11.01, E-00.04 | 0/3 | ⬜ Not started |
 | E-11.03 | [IP warm-up, blocklist monitoring and seed-list checks](11-email-push-delivery/03-ip-warmup-deliverability.md) | Technical | 0.5 d | E-11.02 | 0/4 | ⬜ Not started |
 | E-11.04 | [Production mailboxes and feedback loops](11-email-push-delivery/04-production-mailboxes-fbl.md) | Technical | 0.5 d | E-11.02 | 0/3 | ⬜ Not started |
-| E-11.05 | [VAPID keys and Web Push sender](11-email-push-delivery/05-vapid-web-push-sender.md) | Technical | 1 d | I-11.07 | 0/4 | 🟨 In progress |
+| E-11.05 | [VAPID keys and Web Push sender](11-email-push-delivery/05-vapid-web-push-sender.md) | Technical | 1 d | I-11.07 | 1/4 | 🟨 In progress |
 | E-11.06 | [Push subscriptions API](11-email-push-delivery/06-push-subscriptions-api.md) | Story | 0.5 d | E-11.05 | 1/2 | 🟨 In progress |
 | E-11.07 | [Service worker push handling and deep links](11-email-push-delivery/07-service-worker-push.md) | Story | 1 d | E-11.06, I-04.24 | 2/3 | 🟨 In progress |
 | E-11.08 | [Push permission pre-prompt and iOS install guidance](11-email-push-delivery/08-push-permission-ux.md) | UX | 0.5 d | E-11.07 | 2/3 | 🟨 In progress |
@@ -100,10 +106,10 @@ Tasks marked *consent-gated* in the source plans (paid SaaS: PostHog, Sentry Saa
 
 | ID | Task | Type | Est. | Depends on | Steps | Status |
 |----|------|------|-----:|------------|------:|--------|
-| E-12.01 | [Initialise git with hygiene and a secret scan](12-platform-operations/01-git-init-hygiene.md) | Technical | 0.5 d | — | 0/4 | ⬜ Not started |
-| E-12.02 | [Private remote repository with branch protection](12-platform-operations/02-remote-repo-protection.md) | Technical | 0.25 d | E-12.01 | 0/4 | ⬜ Not started |
-| E-12.03 | [Renovate or Dependabot](12-platform-operations/03-dependency-bot.md) | Technical | 0.25 d | E-12.02 | 0/2 | ⬜ Not started |
-| E-12.04 | [CI: lint, test and security stages](12-platform-operations/04-ci-lint-test-security.md) | Technical | 1 d | E-12.02, I-12.16 | 0/3 | ⬜ Not started |
+| E-12.01 | [Initialise git with hygiene and a secret scan](12-platform-operations/01-git-init-hygiene.md) | Technical | 0.5 d | — | 4/4 | ✅ Done |
+| E-12.02 | [Private remote repository with branch protection](12-platform-operations/02-remote-repo-protection.md) | Technical | 0.25 d | E-12.01 | 1/4 | 🟨 In progress |
+| E-12.03 | [Renovate or Dependabot](12-platform-operations/03-dependency-bot.md) | Technical | 0.25 d | E-12.02 | 2/2 | ✅ Done |
+| E-12.04 | [CI: lint, test and security stages](12-platform-operations/04-ci-lint-test-security.md) | Technical | 1 d | E-12.02, I-12.16 | 2/3 | 🟨 In progress |
 | E-12.05 | [CI: image build, Trivy scan, SBOM, registry push](12-platform-operations/05-ci-image-build-scan.md) | Technical | 0.5 d | E-12.04, I-12.17 | 0/2 | ⬜ Not started |
 | E-12.06 | [CI: E2E, visual regression and axe](12-platform-operations/06-ci-e2e-visual-a11y.md) | Technical | 0.5 d | E-12.04, I-12.15 | 0/2 | ⬜ Not started |
 | E-12.07 | [Infrastructure as code: staging and production](12-platform-operations/07-iac-environments.md) | Technical | 2 d | E-00.02 | 0/3 | ⬜ Not started |
@@ -122,17 +128,17 @@ Tasks marked *consent-gated* in the source plans (paid SaaS: PostHog, Sentry Saa
 
 | ID | Task | Type | Est. | Depends on | Steps | Status |
 |----|------|------|-----:|------------|------:|--------|
-| E-13.01 | [Privacy policy (with legal review)](13-security-privacy-compliance/01-privacy-policy.md) | Task | 1 d + legal | — | 0/3 | ⬜ Not started |
-| E-13.02 | [Terms of service, cookie notice, community guidelines](13-security-privacy-compliance/02-terms-cookie-notice.md) | Task | 1 d + legal | — | 0/3 | ⬜ Not started |
-| E-13.03 | [Publish legal pages and wire consent versions](13-security-privacy-compliance/03-publish-legal-pages.md) | Task | 0.5 d | E-13.01, E-13.02, I-13.10 | 0/2 | ⬜ Not started |
+| E-13.01 | [Privacy policy (with legal review)](13-security-privacy-compliance/01-privacy-policy.md) | Task | 1 d + legal | — | 1/3 | 🟨 In progress |
+| E-13.02 | [Terms of service, cookie notice, community guidelines](13-security-privacy-compliance/02-terms-cookie-notice.md) | Task | 1 d + legal | — | 0/3 | 🟨 In progress |
+| E-13.03 | [Publish legal pages and wire consent versions](13-security-privacy-compliance/03-publish-legal-pages.md) | Task | 0.5 d | E-13.01, E-13.02, I-13.10 | 1/2 | 🟨 In progress |
 | E-13.04 | [DPAs with every vendor actually used](13-security-privacy-compliance/04-vendor-dpas.md) | Task | 0.25 d | E-00.02 | 0/2 | ⬜ Not started |
 | E-13.05 | [Record of processing activities (Art. 30)](13-security-privacy-compliance/05-ropa.md) | Task | 0.5 d | E-13.01 | 0/2 | ⬜ Not started |
 | E-13.06 | [DPIA for social matching (before social launch)](13-security-privacy-compliance/06-dpia-social.md) | Task | 1 d + legal | E-13.05 | 0/2 | ⬜ Not started |
-| E-13.07 | [Security incident and breach runbook](13-security-privacy-compliance/07-breach-runbook.md) | Task | 0.5 d | — | 0/2 | ⬜ Not started |
+| E-13.07 | [Security incident and breach runbook](13-security-privacy-compliance/07-breach-runbook.md) | Task | 0.5 d | — | 0/2 | 🟨 In progress |
 | E-13.08 | [Digital Services Act basics](13-security-privacy-compliance/08-dsa-basics.md) | Task | 0.5 d | E-13.02, I-06.18 | 0/2 | ⬜ Not started |
 | E-13.09 | [HSTS preload and header verification on production](13-security-privacy-compliance/09-hsts-preload-verify.md) | Technical | 0.25 d | E-12.09, I-13.02 | 0/2 | ⬜ Not started |
 | E-13.10 | [Weekly ZAP baseline against staging in CI](13-security-privacy-compliance/10-zap-ci-weekly.md) | Technical | 0.5 d | E-12.09, I-13.16 | 0/2 | ⬜ Not started |
-| E-13.11 | [Publish the accessibility statement](13-security-privacy-compliance/11-publish-a11y-statement.md) | Task | 0.25 d | I-04.23, E-12.09 | 0/2 | ⬜ Not started |
+| E-13.11 | [Publish the accessibility statement](13-security-privacy-compliance/11-publish-a11y-statement.md) | Task | 0.25 d | I-04.23, E-12.09 | 0/2 | 🟨 In progress |
 
 ## 15-api-mobile-integrations
 

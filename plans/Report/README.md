@@ -1,6 +1,6 @@
 # Report: friendlier, more informative, more helpful: plan
 
-**Status:** proposed (not implemented) · **Tracker:** [`Report.md`](Report.md) (generated) · **Builds on:** [`../02-report.md`](../02-report.md) (report v2, implemented)
+**Status:** implemented; the final checks in the running app are left · **Tracker:** [`Report.md`](Report.md) (generated) · **Builds on:** [`../02-report.md`](../02-report.md) (report v2, implemented)
 
 ## Why
 

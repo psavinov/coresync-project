@@ -1,5 +1,9 @@
 # 7. RBAC plan: roles, configurable feature entitlements, admin-only API
 
+**Status:** implemented · [tracker](Decomposition-internal/PROGRESS.md)
+
+The text below is the original plan. "Today" and "current" describe the app before it was implemented.
+
 ## 7.1 Current state
 - **No roles.** Every authenticated user can do everything; access control is only "you may touch your own `user_id`".
 - No admin, no moderation, no limits per plan. Rate limits are per-IP and technical only.

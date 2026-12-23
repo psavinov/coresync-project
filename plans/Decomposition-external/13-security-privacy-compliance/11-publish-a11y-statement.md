@@ -4,7 +4,7 @@
 |-------|-------|
 | **ID** | E-13.11 |
 | **Type** | Task |
-| **Status** | ⬜ Not started |
+| **Status** | 🟨 In progress |
 | **Estimate** | 0.25 d |
 | **Depends on** | I-04.23, E-12.09 |
 | **Source** | [`13-security-privacy-compliance.md`](../../13-security-privacy-compliance.md) §13.5 |
@@ -21,7 +21,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 _Fill in whenever you pause: what's done, what's half-done (files/branches touched), the exact next step, open questions or blockers._
 
-- —
+- The statement is written, shown at `/accessibility` and linked from the footer (I-04.23). Left: publish it with the production site.
 
 ## Value
 

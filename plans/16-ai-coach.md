@@ -1,5 +1,9 @@
 # 16. AI-assisted coaching plan (optional, Premium)
 
+**Status:** implemented with the in-house rules engine; a language model stays optional · [tracker](Decomposition-internal/PROGRESS.md) · [external tracker](Decomposition-external/PROGRESS.md)
+
+The text below is the original plan. "Today" and "current" describe the app before it was implemented.
+
 > **Third-party services policy:** in-house and self-hosted open-source options are the default in this plan. Paid, free-tier or cloud services mentioned here are **last-resort alternatives only**: there's no need to implement them without the author's explicit consent. (Exceptions: the deployment platform choice in plan 0 §5, and Stripe for payments.)
 
 **Why consider it:** in 2026 most competing self-development apps offer some AI guidance. CoreSync's structured data (weighted values → goals with three target levels → scheduled actions → check-ins → alignment report) is an unusually good foundation for **grounded, specific** coaching, much better than a generic chatbot. Plan 3 mentions an optional `suggestions.ai` flag; this plan scopes it properly. It's optional: ship it only after check-ins (plan 2) and suggestions (plan 3) prove engagement.
