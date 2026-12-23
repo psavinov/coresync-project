@@ -103,7 +103,7 @@ def weekday_hint(action, rhythm):
         return None
     first = _day(action.get("start_date"))
     weak, best = (rhythm or {}).get("weak_weekday"), (rhythm or {}).get("best_weekday")
-    if first is None or weak is None or best is None or first.weekday() != weak:
+    if first is None or weak is None or best is None or (action.get("weekdays") or [first.weekday()]) != [weak]:
         return None
     rows = rhythm["by_weekday"]
     rate = {wd: rows[wd]["done"] / rows[wd]["expected"] for wd in (weak, best) if rows[wd]["expected"]}

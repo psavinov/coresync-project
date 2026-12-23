@@ -28,3 +28,20 @@ test('TOD-032/033 · A sentence becomes a draft; nothing is created before Save'
   const added = actions.find((a) => a.start_date.endsWith('T09:00:00') && a.repeat_rule === 'weekly');
   expect(new Date(added.start_date).getDay()).toBe(6);
 });
+
+test('TOD-034 / ACT-024 · N times a week is one action on weekdays; the days can be changed', async ({ page }) => {
+  const u = await persona({ data: true });
+  await openApp(page, u);
+  await page.getByLabel('Add an action in one sentence').fill('Jog three times a week at 7am');
+  await page.getByRole('button', { name: 'Draft it' }).click();
+  await page.getByLabel(/For the goal/).selectOption(u.seed[0].goal._id);
+  await page.getByRole('button', { name: 'Review and save' }).click();
+  const days = page.getByRole('group', { name: 'On these days' });
+  await expect(days.getByRole('button', { pressed: true })).toHaveText(['Mon', 'Wed', 'Fri']);
+  await days.getByRole('button', { name: 'Fri' }).click();
+  await days.getByRole('button', { name: 'Sat' }).click();
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText('Action added.')).toBeVisible();
+  await page.goto(`/app/goals/${u.seed[0].goal._id}`);
+  await expect(page.getByRole('listitem').filter({ hasText: 'Jog' }).last()).toContainText('Weekly · Mon, Wed, Sat');
+});

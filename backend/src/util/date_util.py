@@ -18,8 +18,13 @@ def _clamp_day(year, month, day):
     return min(day, calendar.monthrange(year, month)[1])
 
 
-def matches_recurrence(start, end, rule, today):
-    """`start`/`end`/`today` are dates; `rule` is a canonical or aliased rule name."""
+def _monday(day):
+    return day - datetime.timedelta(days=day.weekday())
+
+
+def matches_recurrence(start, end, rule, today, weekdays=None):
+    """`start`/`end`/`today` are dates; `rule` is a canonical or aliased rule name. `weekdays` (0 = Monday): the days of
+    a weekly or bi-weekly rule instead of the start's weekday; every other week counts from the Monday of the start's week."""
     rule = normalize_repeat_rule(rule)
     if rule not in REPEAT_RULES:
         raise ValueError(f"Invalid recurrence rule: {rule!r}")
@@ -29,6 +34,9 @@ def matches_recurrence(start, end, rule, today):
     days = (today - start).days
     if rule == "daily":
         return True
+    if weekdays and rule in ("weekly", "bi-weekly"):
+        weeks = (_monday(today) - _monday(start)).days // 7
+        return today.weekday() in weekdays and (rule == "weekly" or weeks % 2 == 0)
     if rule == "weekly":
         return days % 7 == 0
     if rule == "bi-weekly":
@@ -49,7 +57,7 @@ def is_current_date_matching_recurrence(action, today=None):
         return False
     end = action.get("end_date")
     return matches_recurrence(action["start_date"].date(), end.date() if end else None,
-                              action["repeat_rule"], _today(today))
+                              action["repeat_rule"], _today(today), action.get("weekdays"))
 
 
 def is_paused(action, day):

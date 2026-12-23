@@ -8,6 +8,7 @@ Action `start_date`/`end_date` are the user's local wall-clock times (util/time_
   EXDATEs; a pause without an end ends the series the day before it, and a one-off on a paused day is left out.
   Rules match util/date_util.matches_recurrence, including its clamping: a monthly action on the 31st falls on the
   last day of shorter months (`BYMONTHDAY=28,29,30,31;BYSETPOS=-1`), a yearly one on Feb 29 on Feb 28.
+* Weekly and bi-weekly actions on `weekdays` get BYDAY.
 * Midnight start without a duration → all-day event.
 * Archived actions and ones that ended more than `KEEP_PAST` ago are left out.
 """
@@ -26,6 +27,7 @@ KEEP_PAST = dt.timedelta(days=90)
 REFRESH = dt.timedelta(hours=1)
 FREQ = {"daily": ("DAILY", 1), "weekly": ("WEEKLY", 1), "bi-weekly": ("WEEKLY", 2), "monthly": ("MONTHLY", 1),
         "yearly": ("YEARLY", 1)}
+BYDAY = ("MO", "TU", "WE", "TH", "FR", "SA", "SU")
 
 
 def rrule(action, tz, all_day):
@@ -37,6 +39,8 @@ def rrule(action, tz, all_day):
     recur = {"FREQ": freq}
     if interval > 1:
         recur["INTERVAL"] = interval
+    if freq == "WEEKLY" and action.get("weekdays"):
+        recur["BYDAY"] = [BYDAY[day] for day in action["weekdays"]]
     start = action["start_date"]
     if freq == "MONTHLY" and start.day > 28:
         recur["BYMONTHDAY"] = list(range(28, start.day + 1))
@@ -77,6 +81,18 @@ def _paused_starts(action):
             days.update(occurrences(series, dt.date.fromisoformat(pause["from"]),
                                     dt.date.fromisoformat(pause["until"]) - dt.timedelta(days=1)))
     return sorted(days)
+
+
+def _on_first_day(action):
+    """An event's DTSTART counts as an occurrence, so a series on `weekdays` starts on the first of them (its weeks
+    keep their count: RFC 5545 weeks start on Monday too). None when it ends before that."""
+    if not action.get("repeat") or not action.get("weekdays"):
+        return action
+    start = action["start_date"]
+    days = occurrences({**action, "pauses": []}, start.date(), start.date() + dt.timedelta(days=14))
+    if not days:
+        return None
+    return {**action, "duration_minutes": action_minutes(action), "start_date": dt.datetime.combine(days[0], start.time())}
 
 
 def _shown(action):
@@ -129,6 +145,7 @@ def build_calendar(actions, goals, values, tz, app_url=None, now=None):
         if not action.get("start_date"):
             continue
         action = _shown(action)
+        action = action and _on_first_day(action)
         if action is None or _ended_long_ago(action, now_local):
             continue
         start, end, all_day = _times(action)

@@ -16,7 +16,8 @@ import Combobox from '../components/common/Combobox';
 import { activeLanguage } from '../i18n';
 import { sendSuggestionEvents, suggestionEvents } from '../util/api/suggestions.api';
 import { groupByLevel, useActionSuggestions } from './ActionSuggestions';
-import { normalizeRepeatRule, REPEAT_RULES } from './repeatRules';
+import { hasWeekdays, normalizeRepeatRule, REPEAT_RULES, weekdayOf } from './repeatRules';
+import WeekdayPicker from './WeekdayPicker';
 import AppButton from '../components/common/Button';
 import MoreOptions from "../components/common/MoreOptions";
 import Chip from "../components/common/Chip";
@@ -43,23 +44,24 @@ const SUGGESTED = { summary: 'summary', date: 'date', time: 'time', repeat: 'rep
 /** The first of `weekdays` (0 = Monday) on or after `from`. */
 export function nextWeekday(from, weekday) {
   const day = toDate(from);
-  const ahead = (weekday - ((day.getDay() + 6) % 7) + 7) % 7;
+  const ahead = (weekday - weekdayOf(day) + 7) % 7;
   return new Date(day.getFullYear(), day.getMonth(), day.getDate() + ahead, day.getHours(), day.getMinutes());
 }
 
 /**
  * I-16.16: the editor's starting state from a quick-add draft (`POST …/ai/quick-add`): the start day (its date, or
- * the first named weekday from today), time, repeat rule and summary, plus which fields were suggested.
+ * the nearest of its weekdays from today), time, repeat rule, weekdays and summary, plus which fields were suggested.
  */
 export function draftState(draft, now = new Date()) {
   const time = draft.time || timeOf(nextFullHour(now));
   let day = draft.start ? atTime(`${draft.start}T00:00:00`, time) : atTime(now, time);
-  if (!draft.start && draft.weekdays?.length) day = nextWeekday(day, Math.min(...draft.weekdays));
+  if (!draft.start && draft.weekdays?.length) day = new Date(Math.min(...draft.weekdays.map((weekday) => nextWeekday(day, weekday))));
   if (!draft.start && !draft.weekdays?.length && !draft.time) day = nextFullHour(now);
   const repeat = !!draft.repeat_rule;
   return {
     summary: draft.summary || '', repeat, repeatRule: draft.repeat_rule || 'daily', startDate: day,
     startTime: timeOf(day), endDate: null, duration: null,
+    weekdays: repeat && draft.weekdays?.length ? draft.weekdays : null,
     suggested: new Set([
       draft.summary && 'summary', (draft.start || draft.weekdays?.length) && 'date', draft.time && 'time',
       repeat && 'repeat',
@@ -71,11 +73,13 @@ export function draftState(draft, now = new Date()) {
 function initialState({ action, draft, initialRepeatRule, goal, type }) {
   if (action) {
     return { repeat: action.repeat, repeatRule: action.repeat_rule ? normalizeRepeatRule(action.repeat_rule) : 'daily',
-      startDate: toDate(action.start_date), endDate: toDate(action.end_date), duration: actionMinutes(action), summary: action.summary, suggested: new Set() };
+      startDate: toDate(action.start_date), endDate: toDate(action.end_date), duration: actionMinutes(action),
+      weekdays: action.weekdays || null, summary: action.summary, suggested: new Set() };
   }
   if (draft) return draftState(draft);
   // DS-23 (F12): a new action starts at the next full hour, not "now".
   return { repeat: !!initialRepeatRule, repeatRule: initialRepeatRule || 'daily', startDate: nextFullHour(), endDate: null, duration: null,
+    weekdays: null,
     summary: goal[type], suggested: new Set() };
 }
 
@@ -107,9 +111,9 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
   const setStartDate = (next) => { edited('date'); setStartDateState(next); };
   const setRepeat = (next) => { edited('repeat'); setRepeatState(next); };
   const setRepeatRule = (next) => { edited('repeat'); setRepeatRuleState(next); };
-  // "N times a week": one weekly action per weekday (same time and length), while it stays weekly
-  const draftDays = fromDraft && draft.weekdays?.length > 1 && repeat && ['weekly', 'bi-weekly'].includes(repeatRule)
-    ? draft.weekdays : null;
+  // I-04.31: chosen weekdays; null = the start date's weekday, whichever it is
+  const [weekdays, setWeekdaysState] = useState(initial.weekdays);
+  const setWeekdays = (next) => { edited('repeat'); setWeekdaysState(next); };
   const [startTime, setStartTimeState] = useState(timeOf(startDate));
   const setStartTime = (next) => { edited('time'); setStartTimeState(next); };
   const [duration, setDuration] = useState(initial.duration);
@@ -168,6 +172,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
 
     if (repeat) {
       actionData.repeat_rule = repeatRule;
+      actionData.weekdays = hasWeekdays(repeatRule) ? weekdays : null;
     }
     if (templateId && !action) {
       actionData.template_id = templateId;
@@ -182,23 +187,16 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
       setOpen(false);
     };
 
-    const saved = (count) => () => {
-      onSaved?.({ actions: count, edited: suggested.size < (fromDraft?.suggested.size || 0) });
+    const saved = () => {
+      onSaved?.({ actions: 1, edited: suggested.size < (fromDraft?.suggested.size || 0) });
       successCallback();
     };
     const failed = (error) => {
       setErrorMessage(error?.message || t('action.editor.create_failed'));
       setLoading(false);
     };
-    if (!action && draftDays) {
-      const all = draftDays.map((day) => ({ ...actionData, start_date: toApiDateTime(nextWeekday(currentStartDate, day)) }));
-      let left = all.length;
-      all.forEach((data) => addAction(profile._id, data, profile.token, () => {
-        left -= 1;
-        if (left === 0) saved(all.length)();
-      }, failed));
-    } else if (!action) {
-      addAction(profile._id, actionData, profile.token, saved(1), failed);
+    if (!action) {
+      addAction(profile._id, actionData, profile.token, saved, failed);
     } else {
       updateAction(profile._id, action._id, actionData, profile.token,
         successCallback,
@@ -292,12 +290,6 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                   label={<>{t('action.editor.repeat_toggle')}{mark(SUGGESTED.repeat)}</>}
                   onChange={(event) => setRepeat(event.target.checked)}
                 />
-                {draftDays && (
-                  <p className="small text-body-secondary mb-2">
-                    {t('action.editor.creates_per_day', { count: draftDays.length,
-                      days: draftDays.map((day) => t(`action.editor.weekday_short.${day}`)).join(', ') })}
-                  </p>
-                )}
                 {repeat && (
                   <>
                     <Form.Label htmlFor="repeat-rule" className="mt-2 mb-1">{t('action.editor.repeat')}</Form.Label>
@@ -306,6 +298,9 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                         <option key={id} value={id}>{t(`action.repeat.${id}`)}</option>
                       ))}
                     </Form.Select>
+                    {hasWeekdays(repeatRule) && (
+                      <WeekdayPicker value={weekdays || (startDate ? [weekdayOf(startDate)] : [])} onChange={setWeekdays} />
+                    )}
 
                     <label htmlFor="endDate" className="form-label mt-2">{t('action.editor.end_date')}</label>
                     <DateField id="endDate" className="form-control" aria-describedby="end-date-help" value={endDate}

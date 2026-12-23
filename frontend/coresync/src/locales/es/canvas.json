@@ -131,8 +131,6 @@
       "more_on": "Recordatorio activado",
       "more_off": "Recordatorio desactivado",
       "suggested": "Sugerido",
-      "creates_per_day_one": "Crea {{count}} acción semanal: {{days}}.",
-      "creates_per_day_other": "Crea {{count}} acciones semanales, una por día: {{days}}.",
       "weekday_short": {
         "0": "lun",
         "1": "mar",
@@ -144,7 +142,8 @@
       },
       "end_date_help": "Déjala vacía para seguir sin fecha de fin.",
       "duration": "Cuánto dura",
-      "duration_none": "Sin definir"
+      "duration_none": "Sin definir",
+      "weekdays": "Estos días"
     },
     "repeat": {
       "daily": "Diario",

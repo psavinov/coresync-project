@@ -15,6 +15,12 @@ AGE_RANGES = ("0-17", "18-24", "25-34", "35-44", "45-54", "55-64", "65+")
 
 MAX_DURATION_MINUTES = 24 * 60
 DurationMinutes = Annotated[int, Field(ge=1, le=MAX_DURATION_MINUTES)]      # I-04.28: how long an action takes
+def _weekdays(days):
+    return sorted(set(days)) or None
+
+
+# I-04.31: 0 = Monday … 6 = Sunday, for weekly and bi-weekly repeats (ignored with other rules)
+Weekdays = Annotated[list[Annotated[int, Field(ge=0, le=6)]], AfterValidator(_weekdays)]
 LocalDay = Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}$")]
 
 

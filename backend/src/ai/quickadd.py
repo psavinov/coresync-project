@@ -3,7 +3,7 @@
 Deterministic grammars per language (en / ru / es, all applied: people mix them), no model and no network:
 
 * **frequency** → `repeat_rule` daily / weekly / bi-weekly / monthly / yearly; weekdays ("on Tuesdays and Thursdays",
-  "по будням", "los sábados"); "N times a week" → N weekly actions on spread weekdays (the user's best weekdays when
+  "по будням", "los sábados"); "N times a week" → one weekly action on N spread weekdays (the user's best weekdays when
   their rhythm says so);
 * **time** "7am", "19:00", "в 7 утра", "a las 7 de la tarde", noon; "after 10pm" keeps its words in the summary;
 * **start** "tomorrow", "from Wednesday", "starting next week", "с завтрашнего дня", "a partir del lunes"; a one-off

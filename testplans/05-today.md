@@ -211,7 +211,7 @@ in to AI suggestions and adds a value "Coaching demo"; `--clear` removes it agai
 - User: TOD-032
 - Steps: 1. "Jog three times a week at 7am" → Review and save. 2. A sentence that fits two goals equally. 3. In
   Russian: "Читать по будням в 7 утра"; in Spanish: "Leer los martes y jueves a las 8 de la tarde".
-- Expected: 1. "Creates 3 weekly actions, one per day: Mon, Wed, Fri." and Save adds three actions. 2. The goal is
+- Expected: 1. "On these days" has Mon, Wed and Fri on, and Save adds one weekly action ("Weekly · Mon, Wed, Fri"). 2. The goal is
   "Choose a goal…" and "Review and save" stays disabled until one is chosen. 3. Weekly Mon–Fri 07:00; weekly Tue, Thu
   20:00.
 

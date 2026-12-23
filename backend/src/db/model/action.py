@@ -4,7 +4,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel, Field, model_validator
 
 from db.model.base import BaseMongoModel, new_id
-from db.model.types import ActionType, DurationMinutes, LocalDay, LongText, RepeatRule, TemplateKey
+from db.model.types import ActionType, DurationMinutes, LocalDay, LongText, RepeatRule, TemplateKey, Weekdays
 from util.time_util import utcnow
 
 
@@ -42,6 +42,7 @@ class Action(BaseMongoModel):
     end_date: Optional[datetime] = None
     duration_minutes: Optional[DurationMinutes] = None
     repeat_rule: Optional[RepeatRule] = None
+    weekdays: Optional[Weekdays] = None      # weekly / bi-weekly on these days; none: on start_date's weekday (I-04.31)
     pauses: list[Pause] = Field(default_factory=list)   # I-04.28: days that are not due, see Pause
     create_date: datetime = Field(default_factory=utcnow)
     last_modified_date: datetime = Field(default_factory=utcnow)
@@ -69,6 +70,7 @@ class ActionUpdate(BaseMongoModel):
     end_date: Optional[datetime] = None
     duration_minutes: Optional[DurationMinutes] = None
     repeat_rule: Optional[RepeatRule] = None
+    weekdays: Optional[Weekdays] = None
 
     @model_validator(mode="after")
     def _date_order(self):

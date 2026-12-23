@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ActionEditor from '../../canvas/ActionEditor';
 import { useAuth } from '../../context/AuthContext';
@@ -59,7 +59,7 @@ describe('ActionEditor', () => {
       goal_id: 'g1', value_id: 'v1', summary: 'once a month', repeat: true, type: 'min',
       notify: true, start_date: '2024-05-10T09:00:00', end_date: '2024-05-20T00:00:00',   // DS-23: next full hour
       duration_minutes: 90,
-      repeat_rule: 'weekly',
+      repeat_rule: 'weekly', weekdays: null,
     }, 'jwt-token', expect.any(Function), expect.any(Function));
     expect(props.setOpen).toHaveBeenCalledWith(false);
   });
@@ -100,6 +100,36 @@ describe('ActionEditor', () => {
     fireEvent.change(document.getElementById('endDate'), { target: { value: '' } });
     save();
     expect(props.updateAction.mock.calls[0][2]).toMatchObject({ end_date: null, duration_minutes: 25 });
+  });
+
+  describe('weekdays (I-04.31)', () => {
+    const days = () => within(screen.getByRole('group', { name: 'On these days' }));
+    const pressed = () => days().getAllByRole('button', { pressed: true }).map((b) => b.textContent);
+
+    test('weekly follows the start date until days are chosen; one always stays', () => {
+      const { props } = renderEditor();
+      userEvent.click(screen.getByLabelText('Repeat this action'));
+      expect(screen.queryByRole('group', { name: 'On these days' })).not.toBeInTheDocument();   // daily
+      userEvent.selectOptions(screen.getByLabelText('Repeat'), 'weekly');
+      expect(pressed()).toEqual(['Fri']);                                                       // 10 May 2024
+      setDay('startDate', '13');
+      expect(pressed()).toEqual(['Mon']);
+      userEvent.click(days().getByRole('button', { name: 'Mon' }));
+      expect(pressed()).toEqual(['Mon']);
+      userEvent.click(days().getByRole('button', { name: 'Sun' }));
+      userEvent.click(days().getByRole('button', { name: 'Wed' }));
+      expect(pressed()).toEqual(['Sun', 'Mon', 'Wed']);                                          // en: from Sunday
+      save();
+      expect(props.addAction.mock.calls[0][1]).toMatchObject({ repeat_rule: 'weekly', weekdays: [0, 2, 6] });
+    });
+
+    test('editing shows the stored days; another rule drops them', () => {
+      const { props } = renderEditor({ action: { ...ACTION, repeat: true, repeat_rule: 'bi-weekly', weekdays: [1, 3] } });
+      expect(pressed()).toEqual(['Tue', 'Thu']);
+      userEvent.selectOptions(screen.getByLabelText('Repeat'), 'daily');
+      save();
+      expect(props.updateAction.mock.calls[0][2]).toMatchObject({ repeat_rule: 'daily', weekdays: null });
+    });
   });
 
   test('edit mode updates the existing action', () => {

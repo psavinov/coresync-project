@@ -4,7 +4,7 @@ An action is a concrete step towards a goal: "Run 3 km on Tuesday", "Read 20 pag
 
 ## Repeating actions
 
-An action can happen once or repeat daily, weekly, every two weeks, monthly or yearly. Each time it's due is an occurrence; it appears in **Today** and in your reminders.
+An action can happen once or repeat daily, weekly, every two weeks, monthly or yearly. Weekly and every-two-weeks actions can be on several days, for example Monday, Wednesday and Friday. Each time it's due is an occurrence; it appears in **Today** and in your reminders.
 
 A repeating action goes on until you stop it. If you give it an end date, it ends after that day; **Renew** on Today or on the goal page starts it again, and the days in between don't count as missed.
 

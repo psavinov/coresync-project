@@ -128,8 +128,6 @@
       "more_on": "Reminder on",
       "more_off": "Reminder off",
       "suggested": "Suggested",
-      "creates_per_day_one": "Creates {{count}} weekly action: {{days}}.",
-      "creates_per_day_other": "Creates {{count}} weekly actions, one per day: {{days}}.",
       "weekday_short": {
         "0": "Mon",
         "1": "Tue",
@@ -141,7 +139,8 @@
       },
       "end_date_help": "Leave it empty to keep going.",
       "duration": "How long it takes",
-      "duration_none": "Not set"
+      "duration_none": "Not set",
+      "weekdays": "On these days"
     },
     "repeat": {
       "daily": "Daily",

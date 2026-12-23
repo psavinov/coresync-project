@@ -11,7 +11,7 @@ import { getActionLogsAPICall } from '../util/api/actionLog.api';
 import { actionTimes, endedOn, formatDisplayDate, formatDisplayDateTime, formatIsoDay, openPause, toDate } from '../util/dates';
 import { setNotificationModeAPICall } from '../util/api/notification.api';
 import ActionEditor from './ActionEditor';
-import { normalizeRepeatRule } from './repeatRules';
+import { repeatParts } from './repeatRules';
 import GoalEditor from './GoalEditor';
 import { RenewButton } from './EndedActions';
 import PauseDialog, { pauseText } from './PauseForm';
@@ -78,7 +78,7 @@ function Schedule({ action }) {
   const paused = openPause(action.pauses);
   if (!action.repeat) return <>{[formatDisplayDateTime(action.start_date), paused && pauseText(t, paused)].filter(Boolean).join(DOT)}</>;
   const ended = endedOn(action);       // I-04.28
-  const parts = [t(`action.repeat.${normalizeRepeatRule(action.repeat_rule)}`), actionTimes(action),   // B-069
+  const parts = [...repeatParts(t, action), actionTimes(action),   // B-069
     ended ? t('ended.on', { date: formatDisplayDate(ended) }) : paused && pauseText(t, paused)];
   return <>{parts.filter(Boolean).join(DOT)}</>;
 }

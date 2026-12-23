@@ -10,6 +10,7 @@ import Chip from '../components/common/Chip';
 import { quickAddAPICall } from '../util/api/ai.api';
 import { trackEvent } from '../analytics/client';
 import ActionEditor from './ActionEditor';
+import { repeatParts } from './repeatRules';
 
 const TEXT_MAX = 200;
 const SEP = ' · ';
@@ -18,8 +19,7 @@ const SEP = ' · ';
 function understood(output, t) {
   const parts = [];
   if (output.repeat_rule) {
-    const days = (output.weekdays || []).map((day) => t(`action.editor.weekday_short.${day}`)).join(', ');
-    parts.push(days ? `${t(`action.repeat.${output.repeat_rule}`)}${SEP}${days}` : t(`action.repeat.${output.repeat_rule}`));
+    parts.push(...repeatParts(t, output));
   } else if (output.weekdays?.length || output.start) {
     parts.push(t('quick_add.once'));
   }

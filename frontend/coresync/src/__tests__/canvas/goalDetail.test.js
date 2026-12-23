@@ -57,6 +57,11 @@ beforeEach(() => {
 });
 
 describe('GoalDetail (I-04.09)', () => {
+  test('[I-04.31] an action on several weekdays names them', () => {
+    renderDetail(GOAL, vi.fn(), { actions: [{ ...ACTIONS[0], weekdays: [0, 2, 4] }] });
+    expect(screen.getByText('Weekly · Mon, Wed, Fri · 09:00–10:00')).toBeInTheDocument();
+  });
+
   test('[I-04.28] an ended action says when it ended and can be renewed', async () => {
     const renewAction = vi.fn((u, id, token, ok) => ok({}));
     renderDetail(GOAL, vi.fn(), { renewAction, actions: [{ ...ACTIONS[0], end_date: '2024-05-31T00:00:00' }] });

@@ -4,7 +4,7 @@ Una acción es un paso concreto hacia una meta: «Correr 3 km el martes», «Lee
 
 ## Acciones que se repiten
 
-Una acción puede ocurrir una vez o repetirse cada día, semana, dos semanas, mes o año. Cada vez que toca es una repetición; aparece en **Hoy** y en tus recordatorios.
+Una acción puede ocurrir una vez o repetirse cada día, semana, dos semanas, mes o año. Las semanales y las de cada dos semanas pueden caer en varios días, por ejemplo lunes, miércoles y viernes. Cada vez que toca es una repetición; aparece en **Hoy** y en tus recordatorios.
 
 Una acción que se repite sigue hasta que la detengas. Si le pones fecha de fin, termina después de ese día; **Renovar**, en Hoy o en la página de la meta, la pone en marcha otra vez, y los días intermedios no cuentan como perdidos.
 

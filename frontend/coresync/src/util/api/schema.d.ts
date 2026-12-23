@@ -2701,6 +2701,11 @@ export interface components {
             type: "min" | "mid" | "max";
             /** Value Id */
             value_id: string;
+            /**
+             * Weekdays
+             * @default null
+             */
+            weekdays?: number[] | null;
         };
         /** ActionLogResponse */
         ActionLogResponse: {
@@ -2833,6 +2838,11 @@ export interface components {
              * @default 0
              */
             version: number;
+            /**
+             * Weekdays
+             * @default null
+             */
+            weekdays: number[] | null;
         };
         /** ActionUpdate */
         ActionUpdate: {
@@ -2876,6 +2886,11 @@ export interface components {
              * @default null
              */
             type?: ("min" | "mid" | "max") | null;
+            /**
+             * Weekdays
+             * @default null
+             */
+            weekdays?: number[] | null;
         };
         /** BlockIn */
         BlockIn: {

@@ -121,3 +121,11 @@ Actions live on a goal's page (`/app/goals/<id>`), at a target level: Minimum, T
 - Expected: Today lists it under "Ended recently" (for 14 days) and the goal page says "Ended <date>", both with "Renew".
   After Renew: "“<action>” goes on from today, with no end date."; it's due today, and the days in between don't count as
   missed in the report.
+
+### ACT-024 · A weekly action on several days
+- User: Free
+- Steps: 1. Add action › Repeat "Weekly". 2. In "On these days" add two more days › Save. 3. Edit it › Repeat "Every 2
+  weeks". 4. Try to switch off every day.
+- Expected: The start date's weekday is on at first (it follows the date until you choose days). One action is listed:
+  "Weekly · Mon, Wed, Fri"; it's due on exactly those days (for "Every 2 weeks" in every other week). The last day
+  can't be switched off. "Daily", "Monthly" and "Yearly" have no days.

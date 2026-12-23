@@ -34,7 +34,7 @@ GOAL_FIELDS = {"title": 1, "value_id": 1, "parent_goal_id": 1, "weight": 1, "ach
 ACTION_FIELDS = {"summary": 1, "goal_id": 1, "value_id": 1, **SCHEDULE_FIELDS}
 
 LEFT_OUT = {"summary"}
-SPARSE = {"duration_minutes", "pauses"}                # stored only when set: keeps snapshots small
+SPARSE = {"duration_minutes", "pauses", "weekdays"}                # stored only when set: keeps snapshots small
 
 
 def lookback_days():

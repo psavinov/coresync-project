@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import QuickAdd from '../../canvas/QuickAdd';
 import { draftState } from '../../canvas/ActionEditor';
@@ -69,16 +69,16 @@ describe('Quick add (I-16.16)', () => {
     expect(onAdded).toHaveBeenCalled();
   });
 
-  test('"N times a week" creates one weekly action per spread weekday', async () => {
+  test('"N times a week" creates one weekly action on the spread weekdays (I-04.31)', async () => {
     const { addAction } = renderQuickAdd(draft({ summary: 'Jog', weekdays: [0, 2, 4], times_per_week: 3, time: '07:00' }));
     ask('Jog three times a week at 7');
     userEvent.click(await screen.findByRole('button', { name: 'Review and save' }));
-    expect(await screen.findByText('Creates 3 weekly actions, one per day: Mon, Wed, Fri.')).toBeInTheDocument();
+    const days = await screen.findByRole('group', { name: 'On these days' });
+    expect(within(days).getAllByRole('button', { pressed: true }).map((b) => b.textContent)).toEqual(['Mon', 'Wed', 'Fri']);
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
-    await waitFor(() => expect(addAction).toHaveBeenCalledTimes(3));
-    expect(addAction.mock.calls.map(([, data]) => data.start_date))
-      .toEqual(['2024-05-13T07:00:00', '2024-05-15T07:00:00', '2024-05-17T07:00:00']);   // from the first one on
-    expect(await screen.findByText('3 actions added.')).toBeInTheDocument();
+    await waitFor(() => expect(addAction).toHaveBeenCalledTimes(1));
+    expect(addAction.mock.calls[0][1]).toMatchObject({ repeat_rule: 'weekly', weekdays: [0, 2, 4], start_date: '2024-05-10T07:00:00' });
+    expect(await screen.findByText('Action added.')).toBeInTheDocument();
   });
 
   test('a tie or no goal: the user picks one before reviewing', async () => {
@@ -119,6 +119,8 @@ describe('Quick add (I-16.16)', () => {
     const now = new Date(2024, 4, 10, 8, 20);
     expect(draftState({ summary: 'X', weekdays: [0], time: '07:00', repeat_rule: 'weekly' }, now).startDate)
       .toEqual(new Date(2024, 4, 13, 7, 0));
+    expect(draftState({ summary: 'X', weekdays: [0, 5], time: '07:00', repeat_rule: 'weekly' }, now).startDate)
+      .toEqual(new Date(2024, 4, 11, 7, 0));                                            // the nearest one, a Saturday
     expect(draftState({ summary: 'X', start: '2024-05-12', weekdays: [] }, now).startDate).toEqual(new Date(2024, 4, 12, 9, 0));
     expect(draftState({ summary: 'X', weekdays: [] }, now).startDate).toEqual(new Date(2024, 4, 10, 9, 0));
   });
