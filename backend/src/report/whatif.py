@@ -30,7 +30,7 @@ class Base:
         counted = engine.counted_actions(actions, self.open_goals)
         per_action = aggregate(counted, logs, today, end)["actions"]
         self.contribution = {a["_id"]: (a.get("value_id"), per_action[a["_id"]]["expected"]
-                                        * engine._goal_factor(self.open_goals.get(a.get("goal_id")))) for a in counted}
+                                        * engine.occurrence_effort(a, self.open_goals.get(a.get("goal_id")))) for a in counted}
         self.done = engine.weighted_effort(values, goals, actions, logs,
                                            today - dt.timedelta(days=rules.DONE_WINDOW_DAYS - 1), today, "done")
         self.current = self.simulate([])
@@ -61,7 +61,7 @@ class Base:
                 action = self.weekly_action(change["value_id"], n)
                 added.append(action)
                 planned[change["value_id"]] += len(occurrences(action, *self.window)) \
-                    * engine._goal_factor(self.open_goals.get(action["goal_id"]))
+                    * engine.occurrence_effort(action, self.open_goals.get(action["goal_id"]))
         values = [{**v, "weight": weights[v["_id"]]} for v in self.values]
         importance, _ = engine.importance_shares(values)
         effort, _ = engine.effort_shares(values, self.goals, planned, self.done)

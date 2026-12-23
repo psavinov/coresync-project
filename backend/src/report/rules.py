@@ -4,14 +4,16 @@ Bump ALGORITHM_VERSION whenever a number here changes meaning: report snapshots 
 report can be explained with the rules it was computed with. Engine code imports these names; it never hard-codes
 a threshold.
 """
-ALGORITHM_VERSION = "2.0"
+ALGORITHM_VERSION = "3.0"           # 3.0 (I-02.26): effort in minutes, done weighs ¾. 2.0: occurrences, half and half
 
-# --- v2 engine (I-02.06): alignment between importance and effort -------------------------------------------------
+# --- engine (I-02.06, I-02.26): alignment between importance and effort -------------------------------------------------
 ALIGNED_BAND = 0.05              # |importance share − effort share| below this → "Aligned"
 SCORE_MAX = 100                  # alignment score scale (100 = effort exactly matches importance)
-PLANNED_WINDOW_DAYS = 30         # planned effort: expected occurrences in the next N days
-DONE_WINDOW_DAYS = 30            # done effort: done occurrences in the last N days
-PLANNED_WEIGHT = 0.5             # effort share = PLANNED_WEIGHT · planned + (1 − PLANNED_WEIGHT) · done
+PLANNED_WINDOW_DAYS = 30         # planned effort: minutes expected in the next N days
+DONE_WINDOW_DAYS = 30            # done effort: minutes done in the last N days
+PLANNED_WEIGHT = 0.25            # effort share = PLANNED_WEIGHT · planned + (1 − PLANNED_WEIGHT) · done
+EFFORT_DEFAULT_MINUTES = 30      # an action that doesn't say how long it takes
+EFFORT_MAX_MINUTES = 240         # one occurrence counts at most this much, so an all-day event doesn't drown the rest
 GOAL_WEIGHT_NEUTRAL = 3          # goal importance factor = goal.weight / GOAL_WEIGHT_NEUTRAL
 FOLLOW_THROUGH_WINDOW_DAYS = 28  # follow-through = done / expected over the last N days
 

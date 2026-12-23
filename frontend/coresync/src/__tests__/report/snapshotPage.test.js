@@ -15,7 +15,7 @@ vi.mock('../../analytics/client', () => ({ trackEvent: vi.fn() }));
 
 const insight = (code, entityIds, params = {}) => ({ code, severity: 2, entity_ids: entityIds, params, priority: 5 });
 const SNAPSHOT = {
-  _id: 'r2', created_at: '2026-12-06T18:00:00', trigger: 'weekly', algorithm_version: '2.0',
+  _id: 'r2', created_at: '2026-12-06T18:00:00', trigger: 'weekly', algorithm_version: '3.0',
   period: { from: '2026-11-09', to: '2026-12-06' }, rules: { STALE_AFTER_DAYS: 30 },
   metrics: {
     alignment: 64, follow_through: 0.5, effort_basis: 'blend',

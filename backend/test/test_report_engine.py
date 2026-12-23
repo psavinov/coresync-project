@@ -69,9 +69,9 @@ def test_planned_and_done_are_blended_and_weighted_by_goal_importance():
     result = compute(values, goals, actions, logs, TODAY)
     v1 = result["by_value"]["v1"]
     assert result["effort_basis"] == "blend"
-    assert v1["inputs"]["planned"] == 60 and v1["inputs"]["planned_total"] == 90      # 30 days × 2, + 30 × 1
-    assert v1["inputs"]["done"] == 20 and v1["inputs"]["done_total"] == 30
-    assert v1["effort"] == pytest.approx(0.5 * 60 / 90 + 0.5 * 20 / 30)
+    assert v1["inputs"]["planned"] == 1800 and v1["inputs"]["planned_total"] == 2700   # 30 days × 30 min × 2, + × 1
+    assert v1["inputs"]["done"] == 600 and v1["inputs"]["done_total"] == 900
+    assert v1["effort"] == pytest.approx(0.25 * 60 / 90 + 0.75 * 20 / 30)
     assert v1["status"] == "over_invested" and result["by_value"]["v2"]["status"] == "needs_attention"
 
 
@@ -129,7 +129,35 @@ def test_actions_of_unknown_values_are_ignored():
     goals = [goal("g1", "v1"), goal("g9", "gone")]
     actions = [daily("a1", "g1", "v1"), daily("a9", "g9", "gone")]
     result = compute(values, goals, actions, [], TODAY)
-    assert result["by_value"]["v1"]["inputs"]["planned"] == 30
+    assert result["by_value"]["v1"]["inputs"]["planned"] == 900
+
+
+# --- I-02.26: effort is time, and mostly what was done -----------------------------------------------------------
+
+
+def _timed(_id, value_id, minutes, rule="daily"):
+    return {**daily(_id, None, value_id), "repeat_rule": rule, "duration_minutes": minutes}
+
+
+def test_a_weekly_two_hours_outweighs_a_daily_minute():
+    values = [value("v1", 1), value("v2", 1)]
+    result = compute(values, [], [_timed("minute", "v1", 1), _timed("hours", "v2", 120, "weekly")], [], TODAY)["by_value"]
+    assert result["v2"]["effort"] > 0.9 > result["v1"]["effort"]
+
+
+def test_no_duration_counts_as_half_an_hour_and_one_time_as_four_hours_at_most():
+    assert engine.occurrence_effort(_timed("a", "v1", None), None) == 30
+    assert engine.occurrence_effort(_timed("a", "v1", 24 * 60), None) == 240
+    assert engine.occurrence_effort(_timed("a", "v1", 60), {"weight": 5}) == pytest.approx(100)
+    old = {**_timed("a", "v1", None), "end_date": dt.datetime(2025, 1, 1, 9, 15)}                    # 08:00–09:15
+    assert engine.occurrence_effort(old, None) == 75
+
+
+def test_what_was_done_weighs_three_quarters():
+    values = [value("v1", 1), value("v2", 1)]
+    actions = [_timed("a1", "v1", 30), _timed("a2", "v2", 30)]                                        # planned alike
+    result = compute(values, [], actions, done_logs("a1", range(8)), TODAY)                            # only v1 done
+    assert result["by_value"]["v1"]["effort"] == pytest.approx(0.25 * 0.5 + 0.75)
 
 
 # --- RP-02: points lost per value -------------------------------------------------------------------------------

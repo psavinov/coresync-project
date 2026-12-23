@@ -6,7 +6,9 @@ Tu informe muestra dos números.
 
 Cuánto coincide tu esfuerzo con lo que te importa. La **parte de importancia** de cada valor (su importancia sobre el total) se compara con su **parte de esfuerzo**. La puntuación es 100 menos la mitad de la diferencia total: **100 significa que tu esfuerzo coincide exactamente con tus prioridades**.
 
-El esfuerzo es mitad *planificado* (acciones previstas en los próximos días) y mitad *hecho* (registros de los últimos días). Mientras no hay registros, se usan las acciones planificadas; sin acciones, la parte de metas de cada valor. Dentro de un valor, cada meta cuenta según su importancia.
+El esfuerzo es tiempo: tres cuartas partes son lo que *hiciste* (registros de los últimos 30 días) y una cuarta parte lo que *planificaste* (los próximos 30 días). Una acción cuenta lo que dijiste que dura, 30 minutos si no lo dijiste y como máximo 4 horas cada vez, así que dos horas a la semana pesan más que un minuto al día. Mientras no tengas registros se usan las acciones planificadas; si aún no hay acciones, la parte de tus metas que tiene cada valor. Dentro de un valor, una meta cuenta según su importancia; las acciones sin meta cuentan como la media.
+
+El cálculo cambió en diciembre de 2026. Los informes guardados antes conservan sus números, y la app no compara una puntuación de antes con una de después.
 
 Una puntuación baja no es un fracaso: muestra adónde va tu tiempo frente a lo que dijiste que importa.
 

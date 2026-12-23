@@ -115,3 +115,15 @@ def test_snapshot_detail_adds_points_to_old_snapshots(client, db, headers):
     one = body(client.get(f"/users/u1/reports/{doc['_id']}", headers=headers))
     v1 = one["metrics"]["by_value"]["v1"]
     assert v1["points_lost"] == doc["metrics"]["by_value"]["v1"]["points_lost"] and v1["direction"] in ("under", "over", None)
+
+
+def test_scores_of_two_calculations_are_not_a_trend():
+    """I-02.26: across algorithm versions there's no score change, no status change, and a reason saying why."""
+    from report.compare import diff, explain
+    row = {"importance": 1.0, "effort": 0.4, "status": "needs_attention", "inputs": {}}
+    older, newer = _snap("a", 3, alignment=40), {**_snap("b", 3, alignment=90), "algorithm_version": "3.0"}
+    older["metrics"]["by_value"], newer["metrics"]["by_value"] = {"v1": row}, {"v1": {**row, "status": "aligned"}}
+    d = diff(older, newer)
+    assert d["same_algorithm"] is False and d["alignment"] == {"from": 40, "to": 90, "delta": None}
+    codes = [r["code"] for r in explain(older, newer, [])]
+    assert codes[0] == "CALCULATION_CHANGED" and not {"SCORE_CHANGED", "VALUE_STATUS_CHANGED"} & set(codes)

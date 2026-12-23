@@ -135,3 +135,28 @@ def test_recap_and_focus_follow_their_rollout_flag(client, db, headers):
     bump_version(db)
     assert client.get(f"/users/u1/reports/{rid}/recap", headers=headers).status_code == 404
     assert client.get("/users/u1/focus", headers=headers).status_code == 404
+
+
+def test_no_change_or_mover_right_after_the_calculation_changed(db, user):
+    seed(db)
+    first = snap(db, "2026-06-07")
+    db.reports.update_one({"_id": first["_id"]}, {"$set": {"algorithm_version": "2.0", "metrics.alignment": 10}})
+    cards = cards_of(db, snap(db, "2026-06-14"))
+    assert cards["WEEK"]["delta"] is None and "MOVER" not in cards
+
+
+def test_migration_gives_library_actions_their_templates_length(db):
+    import importlib
+    m = importlib.import_module("migrations.versions.0071_durations_from_templates")
+    db.action_templates.insert_many([{"_id": "run", "duration_minutes": 45}, {"_id": "call"}])
+    start = dt.datetime(2026, 5, 1, 8)
+    db.actions.insert_many([
+        {"_id": "unset", "template_id": "run", "start_date": start, "end_date": None, "repeat": True},
+        {"_id": "own", "template_id": "run", "start_date": start, "duration_minutes": 20},
+        {"_id": "old", "template_id": "run", "start_date": start, "end_date": dt.datetime(2026, 8, 1, 9), "repeat": True},
+        {"_id": "nolen", "template_id": "call", "start_date": start}, {"_id": "mine", "start_date": start}])
+    m.up(db)
+    m.up(db)
+    assert {a["_id"]: a.get("duration_minutes") for a in db.actions.find()} == {
+        "unset": 45, "own": 20, "old": None, "nolen": None, "mine": None}
+    m.down(db)

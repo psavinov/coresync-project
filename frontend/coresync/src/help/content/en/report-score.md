@@ -6,7 +6,9 @@ Your report shows two numbers.
 
 How well your effort matches what matters to you. Each value's **importance share** (its importance out of the total) is compared with its **effort share**. The score is 100 minus half the total gap: **100 means your effort matches your priorities exactly**.
 
-Effort is half *planned* (actions expected in the coming days) and half *done* (check-ins in the last days). Before you have check-ins, planned actions are used; with no actions yet, each value's share of your goals is used. Within a value, a goal counts by its importance.
+Effort is time: three quarters of it is what you *did* (check-ins in the last 30 days) and one quarter what you *planned* (the next 30 days). An action counts as long as you said it takes, 30 minutes if you didn't say, and at most 4 hours each time, so a weekly two hours weighs more than a daily minute. Before you have check-ins, planned actions are used; with no actions yet, each value's share of your goals is used. Within a value, a goal counts by its importance; actions without a goal count as average.
+
+The calculation changed in December 2026. Reports saved before keep their own numbers, and the app doesn't compare a score from before with one from after.
 
 A low score isn't a failure: it shows where your time goes compared with what you said matters.
 

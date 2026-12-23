@@ -180,7 +180,7 @@ def build_context(rng, use_case, lang, custom_value=None):
         planned = month["values"].get(v["ref"], {}).get("expected", 0)
         v["importance_pct"] = round(100 * v["weight"] / total_w)
         v["effort_pct"] = round(100 * done / total_done) if total_done else 0
-        v["planned_30d"], v["done_30d"] = float(planned), float(done)
+        v["planned_minutes_30d"], v["done_minutes_30d"] = 30 * planned, 30 * done
         v["status"] = _status(v["goals"], v["importance_pct"], v["effort_pct"])
     expected = month["total"]["expected"]
     return {

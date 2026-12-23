@@ -20,7 +20,7 @@ import { NextSteps, SummaryCard } from './ReportPage';
 import { pointsBreakdown } from './scorePoints';
 import styles from './ReportPage.module.css';
 
-const CURRENT_ALGORITHM = '2.0';   // backend report/rules.py ALGORITHM_VERSION
+const CURRENT_ALGORITHM = '3.0';   // backend report/rules.py ALGORITHM_VERSION
 const SOURCES = ['history', 'notification', 'compare', 'review', 'pager'];
 
 /**

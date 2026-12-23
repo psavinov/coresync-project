@@ -30,6 +30,7 @@ export function historyPoints(snapshots, valueId = '') {
     return {
       id: snap.id,
       date: snap.created_at,
+      newRules: !!prev && prev.algorithm_version !== snap.algorithm_version,      // I-02.26
       first: valueId ? pct(v?.importance) : (typeof snap.alignment === 'number' ? snap.alignment : null),
       second: valueId ? pct(v?.effort) : pct(snap.follow_through),
       achieved: prev ? (snap.goals_achieved || []).filter((id) => !(prev.goals_achieved || []).includes(id)).length : 0,
@@ -41,11 +42,13 @@ export function historyPoints(snapshots, valueId = '') {
 const x = (i, n) => PAD.left + (n <= 1 ? (W - PAD.left - PAD.right) / 2 : (i * (W - PAD.left - PAD.right)) / (n - 1));
 const y = (v) => PAD.top + ((100 - v) * (H - PAD.top - PAD.bottom)) / 100;
 
-function path(points, key) {
+/** `breaks`: the line stops where the calculation changed, so two scales aren't joined into one trend. */
+function path(points, key, breaks = false) {
   let d = '';
   let pen = false;
   points.forEach((p, i) => {
     if (p[key] === null) { pen = false; return; }
+    if (breaks && p.newRules) pen = false;
     d += `${pen ? 'L' : 'M'}${x(i, points.length).toFixed(1)},${y(p[key]).toFixed(1)}`;
     pen = true;
   });
@@ -168,8 +171,8 @@ const ReportHistory = memo(function ReportHistory({ values = [] }) {
                   {formatDisplayDate(points[points.length - 1].date)}
                 </text>
                 {hovered && <line x1={x(hover, points.length)} x2={x(hover, points.length)} y1={PAD.top} y2={H - PAD.bottom} className={styles.crosshair} />}
-                <path d={path(points, 'first')} className={`${styles.line} ${styles.series1Line}`} />
-                <path d={path(points, 'second')} className={`${styles.line} ${styles.series2Line}`} />
+                <path d={path(points, 'first', !valueId)} className={`${styles.line} ${styles.series1Line}`} />
+                <path d={path(points, 'second', !!valueId)} className={`${styles.line} ${styles.series2Line}`} />
                 {points.map((p, i) => (
                   <g key={p.id}>
                     {p.first !== null && <circle cx={x(i, points.length)} cy={y(p.first)} r={hover === i ? 5 : 3} className={styles.series1Dot} />}
@@ -200,6 +203,7 @@ const ReportHistory = memo(function ReportHistory({ values = [] }) {
             )}
             <figcaption className={styles.help}>
               {value ? t('history.caption_value', { title: value.title }) : t('history.caption')}
+              {points.some((p) => p.newRules) && ` ${t('history.new_rules')}`}
             </figcaption>
             <details className={styles.details} open>
               <summary className={styles.detailsSummary}>{t('focus.show_numbers')}</summary>

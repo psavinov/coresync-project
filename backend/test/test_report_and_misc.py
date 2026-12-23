@@ -168,7 +168,7 @@ def test_report_v2_payload(client, db, headers):
     assert resp.status_code == 200
     r = body(resp)
     assert set(r) == {"algorithm_version", "metrics", "insights", "inputs_summary", "rhythm", "moves"}
-    assert r["algorithm_version"] == "2.0" and "values" not in r and "goals" not in r
+    assert r["algorithm_version"] == "3.0" and "values" not in r and "goals" not in r
     assert r["metrics"]["follow_through"] == 14 / 28
     assert r["metrics"]["by_value"]["v2"]["status"] == "none"
     codes = [i["code"] for i in r["insights"]["top"]]

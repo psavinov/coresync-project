@@ -306,3 +306,17 @@
   "Achieved:"); the archived one disappears. The next review's focus step starts with last week's open picks ticked
   and "Last week's focus is ticked: keep, swap or drop."; a review already in progress keeps its own picks. After 14
   days without a review the strip is gone.
+
+### REP-053 · The score counts time, mostly what was done
+- User: Free with two values of the same importance and no goals
+- Steps: 1. Value A: an everyday action of 5 min, Daily. Value B: one of 2 h, Weekly. 2. Open the report. 3. Check in A's
+  action for the last week, reload. 4. Open "How is this calculated?".
+- Expected: B has more effort than A although it happens less often. After the check-ins A gains (what was done weighs
+  75%). The panel says "Effort is time: 75% …, 25% …" and shows hours for each value.
+
+### REP-054 · Reports from before the calculation changed
+- User: Advanced with saved reports from before and after December 2026 (calculation 2.0 and 3.0)
+- Steps: 1. Open an old report. 2. Open today's report. 3. Open History. 4. Compare an old report with a new one.
+- Expected: 1. Its own score, "calculated with an earlier version of the rules", and "half planned … half done" in "How is
+  this calculated?". 2. "The calculation has changed since …" instead of a trend. 3. The score line breaks between the
+  two; follow-through doesn't. 4. Both scores, no "up / down" and no "What moved the score", with a note.

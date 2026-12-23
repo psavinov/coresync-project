@@ -59,12 +59,13 @@ def diff(older, newer):
                          "points": {"from": before, "to": after, "delta": round(after - before, 4)},
                          "weight": {"from": (ov.get(vid) or {}).get("weight"), "to": (nv.get(vid) or {}).get("weight")},
                          "events": _goal_events(vid, og, ng, achieved, targets_added)}
+    same = older.get("algorithm_version") == newer.get("algorithm_version")
     old_ft, new_ft = om.get("follow_through_counts") or {}, nm.get("follow_through_counts") or {}
     named = set(ng.keys() ^ og.keys()) | set(achieved) | set(targets_added)
     return {
         "a": {"id": older["_id"], "created_at": older["created_at"], "period": older["period"]},
         "b": {"id": newer["_id"], "created_at": newer["created_at"], "period": newer["period"]},
-        "same_algorithm": older.get("algorithm_version") == newer.get("algorithm_version"),
+        "same_algorithm": same,
         "values_added": [{"id": i, "title": nv[i].get("title")} for i in nv.keys() - ov.keys()],
         "values_removed": [{"id": i, "title": ov[i].get("title")} for i in ov.keys() - nv.keys()],
         "goals_added": sorted(ng.keys() - og.keys()),
@@ -76,7 +77,7 @@ def diff(older, newer):
         "status_changes": sorted(status_changes, key=lambda c: c["value_id"]),
         "by_value": by_value,
         "alignment": {"from": om.get("alignment"), "to": nm.get("alignment"),
-                      "delta": _delta(nm.get("alignment"), om.get("alignment"))},
+                      "delta": _delta(nm.get("alignment"), om.get("alignment")) if same else None},
         "follow_through": {"from": om.get("follow_through"), "to": nm.get("follow_through"),
                            "delta": _delta(nm.get("follow_through"), om.get("follow_through"))},
         "check_ins_done": {"from": old_ft.get("done"), "to": new_ft.get("done")},
@@ -91,7 +92,9 @@ def explain(older, newer, changes):
     delta = d["alignment"]["delta"]
     if delta is not None:
         reasons.append({"code": "SCORE_CHANGED", "params": {"delta": delta, "since": iso_utc(older["created_at"])}})
-    for change in d["status_changes"]:        # RI-001: what changed for a value before the events behind it
+    if not d["same_algorithm"]:               # I-02.26: the scores (and the statuses behind them) aren't comparable
+        reasons.append({"code": "CALCULATION_CHANGED", "params": {}})
+    for change in d["status_changes"] if d["same_algorithm"] else []:        # RI-001: what changed for a value before the events behind it
         reasons.append({"code": "VALUE_STATUS_CHANGED", "params": change})
     if d["goals_with_new_targets"]:
         reasons.append({"code": "TARGETS_ADDED", "params": {"count": len(d["goals_with_new_targets"])}})

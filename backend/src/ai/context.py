@@ -138,8 +138,8 @@ def build(db, user, today, use_case, language="en", request=None, catalogue=None
             "status": metrics["by_value"][v["_id"]]["status"],
             "importance_pct": round(100 * metrics["by_value"][v["_id"]]["importance"]),
             "effort_pct": round(100 * metrics["by_value"][v["_id"]]["effort"]),
-            "planned_30d": round(metrics["by_value"][v["_id"]]["inputs"]["planned"], 1),
-            "done_30d": round(metrics["by_value"][v["_id"]]["inputs"]["done"], 1),
+            "planned_minutes_30d": round(metrics["by_value"][v["_id"]]["inputs"]["planned"]),
+            "done_minutes_30d": round(metrics["by_value"][v["_id"]]["inputs"]["done"]),
             "goals": metrics["by_value"][v["_id"]]["inputs"]["goals"],
         } for v in values), key=lambda v: int(v["ref"][1:])),
         "goals": sorted(({

@@ -1,9 +1,10 @@
-"""Report engine v2 (I-02.06, plans/02 §2.3): pure functions from the user's plan and check-ins to metrics.
+"""Report engine (I-02.06, plans/02 §2.3; by time since algorithm 3.0, I-02.26): pure functions from the user's plan and check-ins to metrics.
 
     Importance share   I_v = w_v / Σ w
-    Planned effort     P_v = Σ expected occurrences in the next 30 days × goal.weight / 3
-    Done effort        D_v = Σ done occurrences in the last 30 days × goal.weight / 3
-    Effort share       E_v = ½·P_v/ΣP + ½·D_v/ΣD   (no logs → P share; no plan → D share; neither → goals share)
+    Planned effort     P_v = Σ minutes of the occurrences expected in the next 30 days × goal.weight / 3
+    Done effort        D_v = Σ minutes of the occurrences done in the last 30 days × goal.weight / 3
+                       (an action's duration, 30 when it has none, at most 240 per occurrence)
+    Effort share       E_v = ¼·P_v/ΣP + ¾·D_v/ΣD   (no logs → P share; no plan → D share; neither → goals share)
     Alignment          A   = round(100 · (1 − ½ Σ |I_v − E_v|))
     Value status       none (no goals, no everyday actions) · aligned (|I − E| < band) · needs_attention (E < I) · over_invested (E > I)
     Follow-through     done / expected over the last 28 days
@@ -16,6 +17,7 @@ import datetime as dt
 
 from report import rules
 from report.occurrences import aggregate
+from util.date_util import action_minutes
 
 STATUS_NONE, STATUS_ALIGNED, STATUS_UNDER, STATUS_OVER = "none", "aligned", "needs_attention", "over_invested"
 MAX_GAP = 2   # Σ|I − E| of two share distributions is at most 2, so the gap / MAX_GAP is in [0, 1]
@@ -37,6 +39,12 @@ def _goal_factor(goal):
     return goal.get("weight", rules.GOAL_WEIGHT_NEUTRAL) / rules.GOAL_WEIGHT_NEUTRAL
 
 
+def occurrence_effort(action, goal):
+    """What one occurrence of `action` counts: its minutes × the goal's factor."""
+    minutes = min(action_minutes(action) or rules.EFFORT_DEFAULT_MINUTES, rules.EFFORT_MAX_MINUTES)
+    return minutes * _goal_factor(goal)
+
+
 def counted_actions(actions, open_goals):
     """The actions that count as effort: those of open goals, and everyday ones without a goal (I-04.32)."""
     return [a for a in actions if not a.get("goal_id") or a["goal_id"] in open_goals]
@@ -48,14 +56,14 @@ def planned_values(goals, actions):
 
 
 def weighted_effort(values, goals, actions, logs, start, end, field):
-    """Σ per value of occurrence counts (`expected` or `done`) in [start, end], each × its goal's factor."""
+    """Σ per value of the effort of its occurrences (`expected` or `done`) in [start, end]."""
     open_goals = {g["_id"]: g for g in goals if not g.get("achieved")}
     effort = {v["_id"]: 0.0 for v in values}
     counted = counted_actions(actions, open_goals)
     per_action = aggregate(counted, logs, start, end)["actions"]
     for action in counted:
         if action.get("value_id") in effort:
-            effort[action["value_id"]] += per_action[action["_id"]][field] * _goal_factor(open_goals.get(action.get("goal_id")))
+            effort[action["value_id"]] += per_action[action["_id"]][field] * occurrence_effort(action, open_goals.get(action.get("goal_id")))
     return effort
 
 

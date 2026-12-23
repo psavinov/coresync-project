@@ -57,7 +57,7 @@ export const WhyChanged = memo(function WhyChanged() {
     explainScoreAPICall(profile._id, null, null, profile.token, (data) => setWhy(data || null), () => setWhy(null));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profile?._id]);
-  const moves = why?.by_value ? scoreMoves(why.by_value, why.alignment) : null;
+  const moves = why?.by_value && why.same_algorithm !== false ? scoreMoves(why.by_value, why.alignment) : null;
   const reasons = (why?.reasons || []).filter((r) => !(moves && r.code === 'SCORE_CHANGED'));   // the waterfall says it
   if (!reasons.length && !moves) return null;
   return (
@@ -135,10 +135,10 @@ function ValueRow({ row, scale }) {
   );
 }
 
-function Headline({ label, from, to, percent }) {
+function Headline({ label, from, to, percent, comparable = true }) {
   const { t } = useTranslation('report');
   const show = (n) => (typeof n === 'number' ? (percent ? formatPercent(n) : String(n)) : t('compare.none'));
-  const delta = typeof from === 'number' && typeof to === 'number' ? to - from : null;
+  const delta = comparable && typeof from === 'number' && typeof to === 'number' ? to - from : null;
   const key = delta === null ? null : delta > 0.0001 ? 'up' : delta < -0.0001 ? 'down' : 'same';
   const amount = delta === null ? '' : percent ? formatPercent(Math.abs(delta)) : String(Math.abs(delta));
   return (
@@ -222,6 +222,7 @@ export const ComparePage = memo(function ComparePage({ goals = [] }) {
 
   const diff = result?.diff;
   const { rows, scale } = valueRows(diff?.by_value);
+  const listed = (result?.reasons || []).filter((r) => !['SCORE_CHANGED', 'CALCULATION_CHANGED'].includes(r.code));   // said above
   const chips = diff ? changeChips(t, diff, goals) : [];
   const open = (side) => ({ pathname: `/app/report/${diff[side].id}`, state: { from: 'compare' } });
   return (
@@ -257,10 +258,10 @@ export const ComparePage = memo(function ComparePage({ goals = [] }) {
             })}</h2>
             {!diff.same_algorithm && <p className={styles.help}>{t('compare.algorithm_changed')}</p>}
             <div className={styles.metrics}>
-              <Headline label={t('page.score')} from={diff.alignment.from} to={diff.alignment.to} />
+              <Headline label={t('page.score')} from={diff.alignment.from} to={diff.alignment.to} comparable={diff.same_algorithm} />
               <Headline label={t('page.follow_through')} from={diff.follow_through.from} to={diff.follow_through.to} percent />
             </div>
-            <ScoreMoves moves={scoreMoves(diff.by_value, diff.alignment)} />
+            {diff.same_algorithm && <ScoreMoves moves={scoreMoves(diff.by_value, diff.alignment)} />}
             <div className={`${styles.toolbar} cs-gap mt-2`}>
               <Link className="btn btn-ghost btn-sm" to={open('a')}>{t('compare.open', { date: formatDisplayDate(diff.a.created_at) })}</Link>
               <Link className="btn btn-ghost btn-sm" to={open('b')}>{t('compare.open', { date: formatDisplayDate(diff.b.created_at) })}</Link>
@@ -280,10 +281,10 @@ export const ComparePage = memo(function ComparePage({ goals = [] }) {
                 {chips.map((chip) => <li key={chip.key} className={styles.chip}><Icon name={chip.icon} className="me-1" />{chip.text}</li>)}
               </ul>
             ) : <p className={styles.help}>{t('compare.no_changes')}</p>}
-            {result.reasons.some((r) => r.code !== 'SCORE_CHANGED') && (
+            {listed.length > 0 && (
               <>
                 <h3 className={`${styles.metricName} mt-3`}>{t('why_title')}</h3>
-                <Reasons reasons={result.reasons.filter((r) => r.code !== 'SCORE_CHANGED')} />
+                <Reasons reasons={listed} />
               </>
             )}
           </section>

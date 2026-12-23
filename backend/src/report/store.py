@@ -170,12 +170,12 @@ DETAIL_PROJECTION = {"inputs.actions": 0, "inputs.logs": 0, "hidden_at": 0}
 
 def _neighbour(db, user_id, created_at, newer):
     query = {"user_id": user_id, **VISIBLE, "created_at": {"$gt" if newer else "$lt": created_at}}
-    doc = db[COLLECTION].find_one(query, {"created_at": 1, "trigger": 1, "metrics.alignment": 1},
+    doc = db[COLLECTION].find_one(query, {"created_at": 1, "trigger": 1, "metrics.alignment": 1, "algorithm_version": 1},
                                   sort=[("created_at", 1 if newer else -1)])
     if doc is None:
         return None
     return {"id": doc["_id"], "created_at": doc["created_at"], "trigger": doc["trigger"],
-            "alignment": (doc.get("metrics") or {}).get("alignment")}
+            "alignment": (doc.get("metrics") or {}).get("alignment"), "algorithm_version": doc.get("algorithm_version")}
 
 
 def get_snapshot(db, user_id, report_id):

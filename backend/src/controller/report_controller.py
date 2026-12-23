@@ -231,7 +231,7 @@ def explain_score_change(user_id):
     d = diff(older, newer)                               # RP-02: what moved the score, per value
     moved = {vid: {k: row[k] for k in ("title", "points", "weight", "events")} for vid, row in d["by_value"].items()}
     return json.dumps({"a": older["_id"], "b": newer["_id"], "reasons": explain(older, newer, changes),
-                       "alignment": d["alignment"], "by_value": moved}, default=custom_json_util), 200
+                       "same_algorithm": d["same_algorithm"], "alignment": d["alignment"], "by_value": moved}, default=custom_json_util), 200
 
 
 @bp.route("/users/<user_id>/reports/<report_id>/recap", methods=["GET"])

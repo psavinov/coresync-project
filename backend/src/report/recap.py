@@ -8,7 +8,8 @@
 Cards, in order (one left out when it has nothing to say):
 WEEK {alignment, delta, done, expected} · MOVER {value_id, title, delta} or {steady: True} · FOCUS {goals: [{goal_id,
 title, achieved, done, expected, has_actions}], moved, total} · WINS {achieved: [titles], streak, best: score|
-follow_through|None} · NEXT {insight}. A first recap (no previous) is WEEK and NEXT.
+follow_through|None} · NEXT {insight}. A first recap (no previous) is WEEK and NEXT; after a
+change of the calculation there is no delta and no MOVER.
 """
 import datetime as dt
 
@@ -83,12 +84,14 @@ def build(snapshot, previous=None, history=(), focus_from=None):
     metrics = snapshot["metrics"]
     done, expected = _week_counts(actions, logs, today)
     delta = None
-    if previous and previous["metrics"].get("alignment") is not None and metrics.get("alignment") is not None:
+    comparable = bool(previous) and previous.get("algorithm_version") == snapshot.get("algorithm_version")   # I-02.26
+    if comparable and previous["metrics"].get("alignment") is not None and metrics.get("alignment") is not None:
         delta = metrics["alignment"] - previous["metrics"]["alignment"]
     cards = [{"code": "WEEK", "params": {"alignment": metrics.get("alignment"), "delta": delta,
                                          "done": done, "expected": expected}}]
     if previous:
-        cards.append({"code": "MOVER", "params": _mover(previous, snapshot)})
+        if comparable:
+            cards.append({"code": "MOVER", "params": _mover(previous, snapshot)})
         focus = _focus(snapshot, focus_from, actions, logs, today) if focus_from else None
         if focus:
             cards.append({"code": "FOCUS", "params": focus})

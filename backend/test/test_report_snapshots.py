@@ -27,7 +27,7 @@ def test_snapshot_is_small_and_reproducible(db, user):
     seed(db)
     doc = store.create_snapshot(db, "u1", dt.date(2024, 5, 31))
     assert len(bson.encode(doc)) <= 20 * 1024
-    assert doc["algorithm_version"] == "2.0" and doc["period"] == {"from": "2024-05-04", "to": "2024-05-31"}
+    assert doc["algorithm_version"] == "3.0" and doc["period"] == {"from": "2024-05-04", "to": "2024-05-31"}
     stored = db.reports.find_one({"_id": doc["_id"]})
     assert store.reproduce(stored) == stored["metrics"]
     assert stored["metrics"]["follow_through"] is not None and stored["insights"]["problems"]
@@ -62,7 +62,7 @@ def test_api_create_list_get_and_limits(client, db, headers, other_user):
     assert {v["_id"]: v["title"] for v in one["values"]} == {"v0": "Value 0", "v1": "Value 1"}
     assert {g["_id"]: g["title"] for g in one["goals"]} == {"g0": "Goal 0", "g1": "Goal 1"}
     assert one["previous"] is None and one["next"]["id"] == created[1]["id"]
-    assert set(one["next"]) == {"id", "created_at", "trigger", "alignment"}
+    assert set(one["next"]) == {"id", "created_at", "trigger", "alignment", "algorithm_version"}
     middle = body(client.get(f"/users/u1/reports/{created[2]['id']}", headers=headers))
     assert middle["previous"]["id"] == created[1]["id"] and middle["next"]["id"] == created[3]["id"]
     assert client.get("/users/u1/reports/nope", headers=headers).status_code == 404

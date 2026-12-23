@@ -80,7 +80,8 @@
     "check_ins_fewer_one": "You completed {{count}} action in {{days}} days, {{diff}} fewer than before.",
     "check_ins_fewer_other": "You completed {{count}} actions in {{days}} days, {{diff}} fewer than before.",
     "check_ins_same_one": "You completed {{count}} action in {{days}} days, the same as before.",
-    "check_ins_same_other": "You completed {{count}} actions in {{days}} days, the same as before."
+    "check_ins_same_other": "You completed {{count}} actions in {{days}} days, the same as before.",
+    "calculation_changed": "The score is now calculated by time, so it can't be compared with the report before."
   },
   "page": {
     "summary": "Summary",
@@ -101,7 +102,8 @@
     "hide": "Hide",
     "hide_named": "Hide \"{{text}}\"",
     "hidden": "Hidden for 30 days.",
-    "hide_failed": "We couldn't hide that. Please try again."
+    "hide_failed": "We couldn't hide that. Please try again.",
+    "trend_new_rules": "The calculation has changed since {{date}}, so the two scores can't be compared."
   },
   "cta": {
     "add_goal": "Add a goal",
@@ -167,9 +169,9 @@
     "score_yours": "Your score is {{score}} out of 100.",
     "effort_title": "Effort",
     "basis": {
-      "blend": "Effort is half planned (actions expected in the next {{planned_days}} days) and half done (check-ins in the last {{done_days}} days). Each goal counts by its importance divided by {{neutral}}.",
-      "planned": "You have no check-ins yet, so effort is the actions expected in the next {{planned_days}} days. Each goal counts by its importance divided by {{neutral}}.",
-      "done": "No actions are planned ahead, so effort is the check-ins done in the last {{done_days}} days. Each goal counts by its importance divided by {{neutral}}.",
+      "blend": "Effort is time: {{done_part}} of it what you did in the last {{done_days}} days, {{planned_part}} what is planned for the next {{planned_days}}. Each goal counts by its importance divided by {{neutral}}.",
+      "planned": "You have no check-ins yet, so effort is the time planned for the next {{planned_days}} days. Each goal counts by its importance divided by {{neutral}}.",
+      "done": "No actions are planned ahead, so effort is the time of what you did in the last {{done_days}} days. Each goal counts by its importance divided by {{neutral}}.",
       "goals": "There are no actions or check-ins yet, so effort is each value's share of your goals."
     },
     "importance": "importance {{weight}} of {{total}} = {{share}};",
@@ -186,7 +188,15 @@
     "rule_due_soon": "Deadlines in the next {{days}} days count as due soon.",
     "rule_ongoing": "More than {{count}} ongoing goals (no deadline) on one value is flagged.",
     "rule_hide": "\"Hide\" hides an item for {{days}} days.",
-    "version": "Calculation version {{version}}."
+    "version": "Calculation version {{version}}.",
+    "basis_2": {
+      "blend": "Effort is half planned (actions expected in the next {{planned_days}} days) and half done (check-ins in the last {{done_days}} days). Each goal counts by its importance divided by {{neutral}}.",
+      "planned": "You have no check-ins yet, so effort is the actions expected in the next {{planned_days}} days. Each goal counts by its importance divided by {{neutral}}.",
+      "done": "No actions are planned ahead, so effort is the check-ins done in the last {{done_days}} days. Each goal counts by its importance divided by {{neutral}}.",
+      "goals": "There are no actions or check-ins yet, so effort is each value's share of your goals."
+    },
+    "minutes": "An action without a length counts as {{minutes}} minutes; one time counts as {{hours}} hours at most.",
+    "hours": "{{hours}} h"
   },
   "why_title": "Why it changed",
   "compare": {
@@ -248,7 +258,8 @@
     "chart_keys": "Use the left and right arrow keys to move between reports, Enter to open one.",
     "open_date": "Open the report from {{date}}",
     "compare_previous": "Compare with the one before",
-    "point": "{{date}}: {{first}} {{a}}, {{second}} {{b}}"
+    "point": "{{date}}: {{first}} {{a}}, {{second}} {{b}}",
+    "new_rules": "The line breaks where the calculation changed."
   },
   "review": {
     "link": "Weekly review",

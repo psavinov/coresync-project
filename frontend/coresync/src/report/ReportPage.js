@@ -59,9 +59,12 @@ export function withoutEntity(problems, code, id) {
     .filter((item) => item.entity_ids.length || !(code === null || item.code === code));
 }
 
+/** I-02.26: scores of different calculations aren't a trend. */
+const newRules = (previous, version) => !!(previous?.algorithm_version && version && previous.algorithm_version !== version);
+
 /** "up" / "down" / "same" against the previous snapshot, or null when there is nothing to compare. */
-export function trendOf(score, previous) {
-  if (typeof score !== 'number' || typeof previous?.alignment !== 'number') return null;
+export function trendOf(score, previous, version) {
+  if (typeof score !== 'number' || typeof previous?.alignment !== 'number' || newRules(previous, version)) return null;
   const delta = score - previous.alignment;
   return { key: delta > 0 ? 'up' : delta < 0 ? 'down' : 'same', delta: Math.abs(delta), date: previous.created_at };
 }
@@ -74,7 +77,7 @@ export function SummaryCard({ report, previous, why = true, breakdown = null }) 
   const score = report.metrics?.alignment;
   const rate = report.metrics?.follow_through;
   const counts = report.inputs_summary?.follow_through || {};
-  const trend = trendOf(score, previous);
+  const trend = trendOf(score, previous, report.algorithm_version);
   return (
     <section aria-labelledby="report-summary" className={styles.card}>
       <h2 id="report-summary" className={styles.cardTitle}>{t('page.summary')}</h2>
@@ -93,7 +96,8 @@ export function SummaryCard({ report, previous, why = true, breakdown = null }) 
                 {trend ? (
                   <><Icon name={TREND_ICON[trend.key]} className="me-1" />
                     {t(`page.trend_${trend.key}`, { delta: trend.delta, date: formatDisplayDate(trend.date) })}</>
-                ) : t('page.trend_none')}
+                ) : newRules(previous, report.algorithm_version)
+                  ? t('page.trend_new_rules', { date: formatDisplayDate(previous.created_at) }) : t('page.trend_none')}
               </p>
             </>
           ) : <p>{t('page.score_none')}</p>}

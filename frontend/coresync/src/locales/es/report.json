@@ -99,7 +99,8 @@
     "check_ins_fewer_other": "Completaste {{count}} acciones en {{days}} días, {{diff}} menos que antes.",
     "check_ins_same_one": "Completaste {{count}} acción en {{days}} días, igual que antes.",
     "check_ins_same_many": "Completaste {{count}} acciones en {{days}} días, igual que antes.",
-    "check_ins_same_other": "Completaste {{count}} acciones en {{days}} días, igual que antes."
+    "check_ins_same_other": "Completaste {{count}} acciones en {{days}} días, igual que antes.",
+    "calculation_changed": "Ahora la puntuación se calcula por tiempo, así que no se puede comparar con el informe anterior."
   },
   "page": {
     "summary": "Resumen",
@@ -120,7 +121,8 @@
     "hide": "Ocultar",
     "hide_named": "Ocultar \"{{text}}\"",
     "hidden": "Oculto durante 30 días.",
-    "hide_failed": "No pudimos ocultarlo. Inténtalo de nuevo."
+    "hide_failed": "No pudimos ocultarlo. Inténtalo de nuevo.",
+    "trend_new_rules": "El cálculo ha cambiado desde el {{date}}, así que las dos puntuaciones no se pueden comparar."
   },
   "cta": {
     "add_goal": "Añadir una meta",
@@ -190,9 +192,9 @@
     "score_yours": "Tu puntuación es {{score}} de 100.",
     "effort_title": "Esfuerzo",
     "basis": {
-      "blend": "El esfuerzo es mitad planificado (acciones previstas en los próximos {{planned_days}} días) y mitad hecho (registros de los últimos {{done_days}} días). Cada meta cuenta según su importancia dividida entre {{neutral}}.",
-      "planned": "Aún no tienes registros, así que el esfuerzo son las acciones previstas en los próximos {{planned_days}} días. Cada meta cuenta según su importancia dividida entre {{neutral}}.",
-      "done": "No hay acciones planificadas, así que el esfuerzo son los registros de los últimos {{done_days}} días. Cada meta cuenta según su importancia dividida entre {{neutral}}.",
+      "blend": "El esfuerzo es tiempo: el {{done_part}} es lo hecho en los últimos {{done_days}} días y el {{planned_part}}, lo previsto para los próximos {{planned_days}}. Cada meta cuenta según su importancia dividida entre {{neutral}}.",
+      "planned": "Aún no tienes registros, así que el esfuerzo es el tiempo previsto para los próximos {{planned_days}} días. Cada meta cuenta según su importancia dividida entre {{neutral}}.",
+      "done": "No hay acciones planificadas, así que el esfuerzo es el tiempo de lo hecho en los últimos {{done_days}} días. Cada meta cuenta según su importancia dividida entre {{neutral}}.",
       "goals": "Aún no hay acciones ni registros, así que el esfuerzo es la parte de tus metas que tiene cada valor."
     },
     "importance": "importancia {{weight}} de {{total}} = {{share}};",
@@ -210,7 +212,15 @@
     "rule_due_soon": "Las fechas límite de los próximos {{days}} días cuentan como próximas.",
     "rule_ongoing": "Se avisa cuando un valor tiene más de {{count}} metas sin fecha límite.",
     "rule_hide": "«Ocultar» oculta un elemento durante {{days}} días.",
-    "version": "Versión del cálculo {{version}}."
+    "version": "Versión del cálculo {{version}}.",
+    "basis_2": {
+      "blend": "El esfuerzo es mitad planificado (acciones previstas en los próximos {{planned_days}} días) y mitad hecho (registros de los últimos {{done_days}} días). Cada meta cuenta según su importancia dividida entre {{neutral}}.",
+      "planned": "Aún no tienes registros, así que el esfuerzo son las acciones previstas en los próximos {{planned_days}} días. Cada meta cuenta según su importancia dividida entre {{neutral}}.",
+      "done": "No hay acciones planificadas, así que el esfuerzo son los registros de los últimos {{done_days}} días. Cada meta cuenta según su importancia dividida entre {{neutral}}.",
+      "goals": "Aún no hay acciones ni registros, así que el esfuerzo es la parte de tus metas que tiene cada valor."
+    },
+    "minutes": "Una acción sin duración cuenta como {{minutes}} minutos; cada vez cuenta como máximo {{hours}} horas.",
+    "hours": "{{hours}} h"
   },
   "why_title": "Por qué ha cambiado",
   "compare": {
@@ -274,7 +284,8 @@
     "chart_keys": "Usa las flechas izquierda y derecha para moverte entre informes y Intro para abrir uno.",
     "open_date": "Abrir el informe del {{date}}",
     "compare_previous": "Comparar con el anterior",
-    "point": "{{date}}: {{first}} {{a}}, {{second}} {{b}}"
+    "point": "{{date}}: {{first}} {{a}}, {{second}} {{b}}",
+    "new_rules": "La línea se corta donde cambió el cálculo."
   },
   "review": {
     "link": "Repaso semanal",

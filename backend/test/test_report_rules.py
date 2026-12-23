@@ -9,7 +9,7 @@ ENGINE_FILES = [SRC / "controller" / "report_controller.py", *(p for p in (SRC /
 
 
 def test_rules_are_versioned_and_listed():
-    assert rules.ALGORITHM_VERSION == "2.0"
+    assert rules.ALGORITHM_VERSION == "3.0"
     data = rules.as_dict()
     assert data["ALIGNED_BAND"] == 0.05 and data["STALE_AFTER_DAYS"] == 30 and data["DUE_SOON_DAYS"] == 14
     assert "as_dict" not in data and all(name.isupper() for name in data)
