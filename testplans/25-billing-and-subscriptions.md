@@ -149,7 +149,7 @@ Any future expiry date, any CVC, any name.
 - User: a new account with 2 saved reports
 - Steps: 1. Report › the "Comparing reports is available on Premium." prompt. 2. Click **Upgrade to Premium**.
 - Expected: `/pricing?plan=premium` opens with the Premium checkout dialog already open. For an account with a
-  subscription, the dialog doesn't open. An old link `/pricing?plan=advanced` opens the Premium dialog too.
+  subscription, the dialog doesn't open.
 
 ### BIL-019 · Profile menu plan line
 - Users: a new account (Free), an account with Premium bought
@@ -317,20 +317,19 @@ Any future expiry date, any CVC, any name.
    Free now.
 - Expected: As BIL-041 / BIL-042.
 
-### BIL-045 · A subscription bought on Advanced (retired, I-07.15)
-- User: an account that bought Advanced before it was retired (developer: a subscription with the price
-  `coresync_advanced_month`)
+### BIL-045 · A subscription on a price that is no longer sold
+- User: an account that pays an old price (developer: a subscription on a price of a plan in `catalog.RETIRED_PLANS`)
 - Needs: Stripe
 - Steps: 1. Log in. 2. Settings › Subscription. 3. Manage billing.
 - Expected: The plan is Premium with all its features; the price is still the old one ("€2.99 a month") and renews at
   that price. Stripe's page offers only Premium to switch to.
 
-### BIL-046 · Advanced can't be bought any more
+### BIL-046 · Only Premium can be bought
 - User: developer
 - Needs: Stripe
 - Steps: 1. `python -m scripts.stripe_sync`. 2. Look at Products in the sandbox dashboard. 3. Run it again.
-- Expected: "CoreSync Advanced" and its prices are archived; "CoreSync Premium" is active. The second run changes nothing.
-  Existing Advanced subscriptions stay active.
+- Expected: "CoreSync Premium" is the only active product; any other CoreSync product and its prices are archived. The second run changes nothing.
+  Existing subscriptions on archived prices stay active.
 
 ### BIL-047 · Switch monthly → yearly
 - User: an account with Premium monthly
@@ -514,7 +513,7 @@ For the friends-and-family beta everyone is on Free. Plans and prices stay visib
 ### BIL-092 · No upgrade button anywhere
 - User: a new account with 2 saved reports, 10 values
 - Steps: 1. Profile menu. 2. Settings › Subscription. 3. Report (Compare reports prompt), Report › History, the
-   import dialog over the values limit. 4. Open `/pricing?plan=advanced`.
+   import dialog over the values limit. 4. Open `/pricing?plan=premium`.
 - Expected: 1. "Free plan", no "Upgrade plan". 2. "Premium is coming soon: unlimited values, an automatic
   weekly report, report comparisons and more AI drafts." and **Compare plans** (to `/pricing`); no "Upgrade your plan",
   no "Manage billing". 3. Each prompt keeps its sentence ("…: available on Premium.") with a "See what each plan

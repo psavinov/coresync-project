@@ -97,9 +97,3 @@ explain it in plain words and link to "See what each plan includes" — never a 
 - Expected: Premium sees the Coach card (TOD-019); Free doesn't, and the call answers 403
   `FEATURE_NOT_AVAILABLE` ("AI coaching on Today: available on Premium."). Coaching drafts don't use the daily AI
   drafts of PLN-010.
-
-### PLN-020 · Nobody loses a feature when Advanced is retired
-- User: an account that had Advanced (developer: a database from before migration 0073, or Premium B on the local stack)
-- Steps: 1. Run the migrations. 2. Log in; open Settings › Subscription, Values and Report. 3. Open `/pricing?plan=advanced`.
-- Expected: The plan is Premium, with everything Advanced had (compare reports, weekly report, history) and no value limit.
-  A subscription still shows its old price ("€2.99 a month"). The link opens the plans page with Free and Premium only.

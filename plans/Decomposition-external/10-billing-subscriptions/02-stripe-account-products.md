@@ -27,7 +27,7 @@ _Fill in whenever you pause: what's done, what's half-done (files/branches touch
 
 ## Value
 
-Payments can be taken in EUR (plus currency options) for Advanced and Premium.
+Payments can be taken in EUR (plus currency options) for Premium.
 
 ## Acceptance criteria
 

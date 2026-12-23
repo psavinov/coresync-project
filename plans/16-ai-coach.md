@@ -37,7 +37,7 @@ The text below is the original plan. "Today" and "current" describe the app befo
   - JSON-schema validation of responses, with a retry on invalid output;
   - moderation, a cache (same input, same output for 24 h).
 - Calls run as **background jobs** (plan 12) for summaries; interactive ones (goal sharpening) are synchronous with a 10 s timeout and a graceful fallback to catalogue suggestions.
-- **Cost control:** per-user daily quota through plan 7 (`ai.requests_per_day`: Premium 20, Advanced 3 for a trial taste, Free 0 or 1 a week), a global monthly budget kill switch (plan 14 flag), small or fast models for simple tasks and larger ones only for weekly summaries. The in-house engine costs nothing to run. A self-hosted model costs only its compute. A hosted API (consent only) is estimated well under €0.05 per active Premium user per month at these quotas (verify with the chosen model's pricing).
+- **Cost control:** per-user daily quota through plan 7 (`ai.requests_per_day`: Premium 30, Free 3), a global monthly budget kill switch (plan 14 flag), small or fast models for simple tasks and larger ones only for weekly summaries. The in-house engine costs nothing to run. A self-hosted model costs only its compute. A hosted API (consent only) is estimated well under €0.05 per active Premium user per month at these quotas (verify with the chosen model's pricing).
 - **Evaluation:** an offline eval set (~100 anonymised or synthetic user situations per use case and language) scored for groundedness, measurability of targets, tone and safety; run in CI when prompts or models change. Track acceptance rate and thumbs up/down in production (plan 14 events).
 
 ## 16.4 Privacy & compliance

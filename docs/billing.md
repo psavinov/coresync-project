@@ -18,15 +18,11 @@ Stripe's **webhook** says so; the redirect back from Checkout grants nothing.
 
 ## Two plans: Free and Premium (I-07.15)
 
-Advanced ($2.99) is retired. `catalog.RETIRED_PLANS` maps it to `premium`:
+A plan that is no longer sold is listed in `catalog.RETIRED_PLANS` with the plan it counts as:
 
-* Migration 0073 gives everyone who had the `advanced` role Premium (same source and expiry), so nobody loses a feature.
-  If an admin had edited the role so that it gives more than Premium, it stays with its holders and is only taken off
-  sale (the migration logs a warning).
-* A subscription on an old Advanced price keeps renewing at that price and gives Premium.
-* `python -m scripts.stripe_sync` archives the Advanced product and its prices and leaves only Premium in the portal.
+* A subscription on one of its prices keeps renewing at that price and gives that plan's role.
+* `python -m scripts.stripe_sync` archives its product and prices and leaves only the current plans in the portal.
   **Run it once per Stripe account after deploying**; until then the old prices are only unused, not archived.
-* Links to `/pricing?plan=advanced` open Premium.
 
 Outgoing webhooks stay in the API for Premium (`integrations.webhooks`) but aren't advertised: they have no screen.
 

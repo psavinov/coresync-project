@@ -22,8 +22,6 @@ Todo lo del plan Gratis, y además:
 - **Coach de IA**: hasta 30 borradores al día.
 - **Contactos ilimitados** y 30 invitaciones a la semana.
 
-Si tenías Avanzado, ahora tienes Premium. La suscripción que ya pagas mantiene su precio.
-
 En cualquier plan puedes ver tus acciones en Google Calendar, Apple Calendar u Outlook con tu enlace privado de calendario (Ajustes › Cuenta).
 
 ## Cambiar de plan

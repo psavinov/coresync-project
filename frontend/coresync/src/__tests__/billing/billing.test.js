@@ -109,10 +109,10 @@ describe('pricing page (E-10.11)', () => {
       immediate_start: true, coupon: 'STUDENT' }, PROFILE.token);
   });
 
-  test('a link to the retired Advanced plan opens Premium (I-07.15)', async () => {
-    renderAt(<PricingPage />, '/pricing?plan=advanced');
-    expect(within(await screen.findByRole('dialog')).getByRole('heading', { name: 'Upgrade to Premium' })).toBeInTheDocument();
-    expect(screen.queryByRole('columnheader', { name: 'Advanced' })).toBeNull();
+  test('compares only Free and Premium; webhooks are not listed (I-07.15)', async () => {
+    renderAt(<PricingPage />);
+    expect(await screen.findByRole('columnheader', { name: /Premium/ })).toBeInTheDocument();
+    expect(screen.getAllByRole('columnheader')).toHaveLength(3);   // the feature, Free, Premium
     expect(screen.queryByRole('row', { name: /Webhooks/ })).toBeNull();
   });
 
@@ -143,7 +143,7 @@ describe('pricing page (E-10.11)', () => {
 
   test('not on sale yet (beta): prices stay, paid plans say "Coming soon!" with no button; a cancelled checkout', async () => {
     getPlansAPICall.mockResolvedValue({ ...PLANS, enabled: false, available: false });
-    const { container } = renderAt(<PricingPage />, '/pricing?checkout=cancelled&plan=advanced&currency=eur');
+    const { container } = renderAt(<PricingPage />, '/pricing?checkout=cancelled&plan=premium&currency=eur');
     expect(await screen.findByText("Paid plans aren't on sale yet. Start free today.")).toBeInTheDocument();
     expect(screen.getByText("Checkout was cancelled: you haven't been charged.")).toBeInTheDocument();
     const card = within(screen.getByTestId('pricing-premium'));

@@ -24,7 +24,7 @@ Everything here needs a **third party**: a hosting platform, a hosted repository
 
 Tasks currently in progress or blocked (open the file and read **Resume notes** first):
 
-- 🟨 [E-10.01 · Decide pricing for Advanced (yearly-only vs €1.99/month)](10-billing-subscriptions/01-pricing-decision.md) (1/3 steps)
+- 🟨 [E-10.01 · Decide the plan prices](10-billing-subscriptions/01-pricing-decision.md) (1/3 steps)
 - 🟨 [E-10.02 · Stripe account, products and prices](10-billing-subscriptions/02-stripe-account-products.md) (0/4 steps)
 - 🟨 [E-11.05 · VAPID keys and Web Push sender](11-email-push-delivery/05-vapid-web-push-sender.md) (1/4 steps)
 - 🟨 [E-11.06 · Push subscriptions API](11-email-push-delivery/06-push-subscriptions-api.md) (1/2 steps)
@@ -68,7 +68,7 @@ Tasks marked *consent-gated* in the source plans (paid SaaS: PostHog, Sentry Saa
 
 | ID | Task | Type | Est. | Depends on | Steps | Status |
 |----|------|------|-----:|------------|------:|--------|
-| E-10.01 | [Decide pricing for Advanced (yearly-only vs €1.99/month)](10-billing-subscriptions/01-pricing-decision.md) | Task | 0.25 d | — | 1/3 | 🟨 In progress |
+| E-10.01 | [Decide the plan prices](10-billing-subscriptions/01-pricing-decision.md) | Task | 0.25 d | — | 1/3 | 🟨 In progress |
 | E-10.02 | [Stripe account, products and prices](10-billing-subscriptions/02-stripe-account-products.md) | Technical | 0.5 d | E-10.01 | 0/4 | 🟨 In progress |
 | E-10.03 | [EU VAT via manual tax rates (in-house table)](10-billing-subscriptions/03-vat-manual-tax-rates.md) | Task | 0.5 d | E-10.02 | 4/4 | ✅ Done |
 | E-10.04 | [Billing collections](10-billing-subscriptions/04-billing-collections.md) | Task | 0.5 d | I-12.06 | 2/2 | ✅ Done |

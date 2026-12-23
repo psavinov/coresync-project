@@ -15,7 +15,7 @@ Code only ever asks "is feature X enabled / what's the limit for this user?", ne
 
 ## Default roles (migration 0031, `rbac/seed.py`)
 
-`free` (default), `premium` (`assignable_by_billing`; `advanced` was retired by migration 0073, I-07.15), `moderator`, `admin`. The matrix is
+`free` (default), `premium` (`assignable_by_billing`), `moderator`, `admin`. The matrix is
 `ROLE_MATRIX` in `rbac/seed.py` (plans/07 §7.8). Staff roles carry no product features: staff also hold a tier role.
 
 Re-seed after changing the matrix: `cd backend/src && ../.venv/bin/python -m scripts.seed_roles`. It's idempotent.

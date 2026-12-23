@@ -25,7 +25,7 @@ _Fill in whenever you pause: what's done, what's half-done (files/branches touch
 
 ## Value
 
-One click from "Available on Advanced" to paying.
+One click from "Available on Premium" to paying.
 
 ## Acceptance criteria
 

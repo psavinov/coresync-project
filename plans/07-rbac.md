@@ -7,7 +7,7 @@ The text below is the original plan. "Today" and "current" describe the app befo
 ## 7.1 Current state
 - **No roles.** Every authenticated user can do everything; access control is only "you may touch your own `user_id`".
 - No admin, no moderation, no limits per plan. Rate limits are per-IP and technical only.
-- The business model (one-pager) needs tiers: **basic (free), advanced ($0.99), premium ($2.99)**. Plans 2, 3 and 6 add features that should differ per tier: report history depth, social access, suggestions.
+- The business model (one-pager) needs tiers: **free and premium ($7.99 a month)**. Plans 2, 3 and 6 add features that should differ per tier: report history depth, social access, suggestions.
 
 ## 7.2 Concepts
 
@@ -58,7 +58,7 @@ FEATURES = {
 
 ```text
 roles {
-  _id: "free" | "advanced" | "premium" | "moderator" | "admin" | <custom>,
+  _id: "free" | "premium" | "moderator" | "admin" | <custom>,
   name, description,
   features: { "social.enabled": {"enabled": true}, "social.invites_per_week": {"limit": 20}, … },
   built_in: true,               # built-in roles can be edited but not deleted
@@ -111,7 +111,7 @@ def send_invite():
 
 ### Frontend
 - `GET /me/entitlements` → `{features: {...}, roles: ["premium"], plan_name}`, loaded after login and on refresh.
-- `useEntitlement("social.enabled")` hook: hide or disable features, and show **upgrade prompts** ("Available on Advanced") instead of dead buttons.
+- `useEntitlement("social.enabled")` hook: hide or disable features, and show **upgrade prompts** ("Available on Premium") instead of dead buttons.
 - Handle 403 `FEATURE_NOT_AVAILABLE` / `LIMIT_REACHED` gracefully with localized messages (plan 1 error codes).
 
 ## 7.6 Admin-only API (no UI)
@@ -154,19 +154,19 @@ cd backend/src
 
 ## 7.8 Default role matrix (seeded, editable later)
 
-| Feature | free | advanced ($0.99) | premium ($2.99) | moderator | admin |
-|---------|------|------------------|-----------------|-----------|-------|
-| `values.max` | 10 | 25 | unlimited | – | – |
-| `reports.history.max_snapshots` / `max_age_days` | 4 / 30 | 52 / 365 | unlimited | – | – |
-| `reports.auto_weekly` · `reports.compare` | ✗ · ✗ | ✔ · ✔ | ✔ · ✔ | – | – |
-| `suggestions.values` · `.goals` · `.actions` | ✔ · ✔ (5 shown) · ✗ | ✔ · ✔ · ✔ | ✔ · ✔ · ✔ | – | – |
-| `suggestions.requests_per_day` | 50 | 200 | 1000 | – | – |
-| `suggestions.ai` | ✗ | ✗ | ✔ | – | – |
-| `social.enabled` · `social.chat` | ✔ (discover + receive invites) · ✗ | ✔ · ✔ | ✔ · ✔ | – | – |
-| `social.invites_per_week` · `social.max_contacts` | 1 · 3 | 10 · 50 | 30 · unlimited | – | – |
-| `actions.google_calendar` | ✔ | ✔ | ✔ | – | – |
-| `moderation.access` | ✗ | ✗ | ✗ | ✔ | ✔ |
-| `admin.access` | ✗ | ✗ | ✗ | ✗ | ✔ |
+| Feature | free | premium ($7.99) | moderator | admin |
+|---------|------|-----------------|-----------|-------|
+| `values.max` | 10 | unlimited | – | – |
+| `reports.history.max_snapshots` / `max_age_days` | 4 / 30 | unlimited | – | – |
+| `reports.auto_weekly` · `reports.compare` | ✗ · ✗ | ✔ · ✔ | – | – |
+| `suggestions.values` · `.goals` · `.actions` | ✔ · ✔ (5 shown) · ✗ | ✔ · ✔ · ✔ | – | – |
+| `suggestions.requests_per_day` | 50 | 1000 | – | – |
+| `suggestions.ai` | ✗ | ✔ | – | – |
+| `social.enabled` · `social.chat` | ✔ (discover + receive invites) · ✗ | ✔ · ✔ | – | – |
+| `social.invites_per_week` · `social.max_contacts` | 1 · 3 | 30 · unlimited | – | – |
+| `actions.google_calendar` | ✔ | ✔ | – | – |
+| `moderation.access` | ✗ | ✗ | ✔ | ✔ |
+| `admin.access` | ✗ | ✗ | ✗ | ✔ |
 
 Staff roles carry no product features themselves; staff also hold a normal tier role, and the union applies. Seeding is an idempotent migration (`scripts/seed_roles.py`) that creates missing roles and features but **never overwrites** values an admin already changed (it compares against `updated_by`).
 

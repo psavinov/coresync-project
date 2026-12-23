@@ -134,7 +134,7 @@ index (user_id, created_at desc); size ≈ 5–20 KB per snapshot (~1 MB per use
 ```
 
 - **When snapshots are created**: weekly automatically (worker job, Sunday 18:00 in the user's timezone, only for active users), after a weekly review, and on demand (rate-limited: 5 a day).
-- **Retention by role** (plan 7): free keeps the last 4 snapshots, advanced 12 months, premium unlimited. Older ones are pruned by a job; the change log is kept 1 year.
+- **Retention by role** (plan 7): free keeps the last 4 snapshots, premium unlimited. Older ones are pruned by a job; the change log is kept 1 year.
 - **History view**: a line chart of alignment and follow-through over time (per value toggle); markers for "goal achieved" and "value added".
 - **Compare**: pick two snapshots and see a diff (values or goals added/removed, status changes, score delta per value, completion delta).
 - **Association with action completeness**: each snapshot's `logs_summary` holds completion per value for its period, so the history chart can overlay "follow-through %" and the report can say "When you completed > 70 % of Health actions, your alignment for Health stayed above 80."

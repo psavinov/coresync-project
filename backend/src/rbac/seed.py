@@ -59,7 +59,6 @@ ROLE_MATRIX = {
         "assignable_by_billing": False, "rank": 0,
         "features": _tier(10, 4, 30, 50, 1, 3, paid=False, ai=False, goals_shown=5),
     },
-    # I-07.15 (2026-12-23): Advanced ($2.99) is retired, its holders moved here by migration 0073.
     "premium": {
         "name": "Premium", "description": "Paid tier ($7.99 a month).", "assignable_by_billing": True, "rank": 2,
         "features": _tier(UNLIMITED, UNLIMITED, UNLIMITED, 1000, 30, UNLIMITED, paid=True, ai=True, match_pages=10,

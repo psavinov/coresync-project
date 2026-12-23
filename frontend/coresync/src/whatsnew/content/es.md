@@ -8,12 +8,12 @@
 - **Pausa y ponte al día.** Pausa una acción o todo, hasta una fecha o hasta que lo reanudes. En Hoy puedes registrar lo de ayer.
 - **Metas en números.** Cuenta carreras, páginas o lo que quieras y mira cuánto llevas.
 - **Acciones sin meta.** Planea algo sencillo directamente en un valor.
-- **Dos planes.** Gratis y Premium. Si tenías Avanzado, ahora tienes Premium, y la suscripción que ya pagas mantiene su precio. Mira [Planes](/help/plans).
+- **Dos planes.** Gratis y Premium. Mira [Planes](/help/plans).
 
 ## 2026-12-14 · Coach de IA, planes y más
 
-- **Coach de IA.** Activa «Recibir sugerencias de IA» en Ajustes › Comunidad y privacidad (está desactivado hasta que lo hagas). «Mejorar con IA» en el editor de metas redacta una meta más clara, «Explicar» en un valor del informe cuenta qué movió su puntuación, los valores que nombras tú también reciben ideas de metas, y tu informe semanal trae un breve resumen. Avanzado: hasta 3 borradores al día; Premium: hasta 20.
-- **Planes y precios.** La página de inicio tiene una sección de Precios: Gratis, Avanzado (2,99 $ al mes) y Premium (7,99 $ al mes). Mira qué incluye cada uno en [Planes](/help/plans).
+- **Coach de IA.** Activa «Recibir sugerencias de IA» en Ajustes › Comunidad y privacidad (está desactivado hasta que lo hagas). «Mejorar con IA» en el editor de metas redacta una meta más clara, «Explicar» en un valor del informe cuenta qué movió su puntuación, los valores que nombras tú también reciben ideas de metas, y tu informe semanal trae un breve resumen. Premium: hasta 20 borradores al día.
+- **Planes y precios.** La página de inicio tiene una sección de Precios: Gratis y Premium (7,99 $ al mes). Mira qué incluye cada uno en [Planes](/help/plans).
 - **Comunidad.** Comunidad está en el menú al iniciar sesión. Añade una foto de perfil y una breve biografía, y elige los idiomas en los que puedes chatear.
 - **Enlace de calendario e importación.** Suscríbete a tus acciones desde cualquier app de calendario, o importa metas y hábitos desde un archivo CSV o JSON, en Ajustes › Cuenta.
 - **Registros sin conexión.** Los registros que haces sin conexión se guardan en tu dispositivo y se envían cuando vuelves a estar en línea.

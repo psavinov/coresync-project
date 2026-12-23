@@ -137,7 +137,7 @@ remedy), `16.15`, `16.16`. Total ≈ **12 dev-days**. No new running services; n
 1. I-16.12: measure first; ONNX in the API if the budgets hold, else the worker round trip (recommendation taken).
 2. Quick add: outside the `ai_suggestions` consent, labelled "Suggested", no quota (recommendation taken).
 3. "3 times a week": N weekly actions on spread weekdays (recommendation taken).
-4. Best times and slip risk: **Advanced and Premium** (plan feature `ai.coaching`).
+4. Best times and slip risk: **Premium** (plan feature `ai.coaching`).
 
 ## 6a. Open questions as filed
 
@@ -145,4 +145,4 @@ remedy), `16.15`, `16.16`. Total ≈ **12 dev-days**. No new running services; n
 2. Quick add (I-16.16): outside the `ai_suggestions` consent (it only fills a form from the user's own sentence and
    titles), or behind it like the other AI drafts? Proposal: available to everyone, labelled "Suggested", no quota.
 3. "3 times a week": three weekly actions on spread weekdays, or a new `repeat_rule` with weekdays (schema change)?
-4. Plans: best-time and slip-risk for Advanced too (cheap, no quota use), or Premium only?
+4. Plans: best-time and slip-risk on Premium only?

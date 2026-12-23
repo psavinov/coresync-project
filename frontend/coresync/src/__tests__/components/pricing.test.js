@@ -28,7 +28,7 @@ describe('landing Pricing section (B-045)', () => {
     expect(within(screen.getByTestId('plan-premium')).getByText('$7.99')).toBeInTheDocument();
     expect(within(screen.getByTestId('plan-free')).getByText('$0')).toBeInTheDocument();
     expect(screen.getAllByText('/ month')).toHaveLength(2);
-    expect(section).not.toHaveTextContent(/Advanced|Webhook/);
+    expect(section).not.toHaveTextContent(/Webhook/);
   });
 
   test('beta: paid plans are marked "Coming soon!" (billing off on the API), Free is not', async () => {

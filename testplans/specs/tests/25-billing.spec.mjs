@@ -374,14 +374,14 @@ test('BIL-042 · Subscription ends → Free, inbox notice, data kept', async () 
   expect((values.items || values).length).toBe(12);
 });
 
-test('BIL-045/046 · Plan change moves the role (monthly → yearly); a subscription on the retired Advanced price gives Premium', async () => {
+test('BIL-045/046 · Plan change moves the role (monthly → yearly); a subscription on a retired price gives Premium', async () => {
   const u = await persona();
   subscribe(u, { interval: 'month' });
   subscribe(u, { interval: 'year' });
   expect((await entitlements(u)).plan).toBe('premium');
   const live = () => JSON.parse(py(`print(json.dumps(sorted(d['role'] for d in db.role_assignments.find({'user_id': ${JSON.stringify(u.id)}, 'active': True, 'source': 'billing'}))))`));
   expect(live()).toEqual(['premium']);
-  // I-07.15: Advanced is retired; whoever still pays its price has Premium (the amount stays Stripe's).
+  // I-07.15: whoever still pays a retired plan's price has Premium (the amount stays Stripe's).
   const old = await persona();
   subscribe(old, { plan: 'advanced', amount: 299 });
   expect((await entitlements(old)).plan).toBe('premium');
@@ -642,7 +642,7 @@ async function dashed(locator) {
 test('BIL-090 · Plans page in the beta: prices, dashed paid plans, "Coming soon!", no buttons', async ({ page }) => {
   const u = await persona();   // no mocks: the real API, BILLING_ENABLED off, nothing synced to Stripe
   await openApp(page, u);
-  await page.goto('/pricing?plan=advanced');
+  await page.goto('/pricing?plan=premium');
   await expect(page.getByText("Paid plans aren't on sale yet. Start free today.")).toBeVisible();
   await expect(card(page, 'free')).toContainText('Your plan');
   await expect(card(page, 'free')).not.toContainText('Coming soon!');

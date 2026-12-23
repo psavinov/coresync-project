@@ -8,12 +8,12 @@
 - **Pause and catch up.** Pause one action or everything, until a date or until you resume. Today lets you catch up on yesterday's check-ins.
 - **Goals in numbers.** Count a goal in runs, pages or anything else, and see how far you are.
 - **Actions without a goal.** Plan something simple straight under a value.
-- **Two plans.** Free and Premium. If you had Advanced, you now have Premium, and a subscription you already pay for keeps its price. See [Plans](/help/plans).
+- **Two plans.** Free and Premium. See [Plans](/help/plans).
 
 ## 2026-12-14 · AI coach, plans and more
 
-- **AI coach.** Turn on “Get AI suggestions” in Settings › Social & privacy (it's off until you do). “Improve with AI” in the goal editor drafts a sharper goal, “Explain” on a report value says what moved its score, values you name yourself get goal ideas too, and a short recap comes with your weekly report. Advanced: up to 3 drafts a day; Premium: up to 20.
-- **Plans and prices.** The home page has a Pricing section: Free, Advanced ($2.99 a month) and Premium ($7.99 a month). See what each includes in [Plans](/help/plans).
+- **AI coach.** Turn on “Get AI suggestions” in Settings › Social & privacy (it's off until you do). “Improve with AI” in the goal editor drafts a sharper goal, “Explain” on a report value says what moved its score, values you name yourself get goal ideas too, and a short recap comes with your weekly report. Premium: up to 20 drafts a day.
+- **Plans and prices.** The home page has a Pricing section: Free and Premium ($7.99 a month). See what each includes in [Plans](/help/plans).
 - **Community.** Community is in the menu once you log in. Add a profile picture and a short bio, and pick the languages you can chat in.
 - **Calendar feed and import.** Subscribe to your actions from any calendar app, or import goals and habits from a CSV or JSON file, in Settings › Account.
 - **Check-ins offline.** Check-ins you make without a connection are kept on your device and sent when you're back online.

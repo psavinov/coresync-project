@@ -6,13 +6,13 @@ The text below is the original plan. "Today" and "current" describe the app befo
 
 > **Third-party services policy:** Stripe remains the chosen payment processor (an explicit exception to the in-house-first policy, because payment processing can't be built in-house). Optional Stripe add-ons that have an in-house alternative (e.g. Stripe Tax → our own VAT rate table) default to the in-house option, and the paid add-on needs the author's explicit consent. The alternatives table in §10.2.1 is for reference only; switching providers needs the author's consent.
 
-**Why it's needed:** the business model (one-pager: Basic free / Advanced $0.99 / Premium $2.99 per month) and plan 7's role matrix assume paid tiers exist, but nothing can take payment today. Plan 7 lists Stripe as "later, 4 d"; this plan makes it concrete. It's needed before the public launch if revenue validation is a Seed goal.
+**Why it's needed:** the business model (one-pager: Free / Premium $7.99 per month) and plan 7's role matrix assume paid tiers exist, but nothing can take payment today. Plan 7 lists Stripe as "later, 4 d"; this plan makes it concrete. It's needed before the public launch if revenue validation is a Seed goal.
 
 ## 10.1 Scope
 
 | In | Out (later) |
 |----|-------------|
-| Monthly and yearly plans for Advanced and Premium, free tier, trials, coupons | Native in-app purchases (needed only for iOS/Android apps, see plan 15) |
+| Monthly and yearly plans for Premium, free tier, trials, coupons | Native in-app purchases (needed only for iOS/Android apps, see plan 15) |
 | EU VAT / sales tax handling, invoices, receipts | Team / family plans |
 | Upgrade, downgrade, cancel, resume, dunning (failed payments) | Usage-based billing |
 | Mapping subscriptions → plan 7 roles (entitlements) | Marketplace or partner payouts |
@@ -22,7 +22,7 @@ The text below is the original plan. "Today" and "current" describe the app befo
 - **Stripe Customer Portal** for self-service plan changes, payment methods, invoices and cancellation, so we don't build billing UI.
 - **VAT (in-house default):** Stripe *manual tax rates* per EU country, filled from a `vat_rates` table maintained in the repo (EU standard rates, updated when they change). We register for the EU OSS scheme and file quarterly returns from Stripe reports. **Stripe Tax** (automatic calculation, ~0.5 % per transaction) only with the author's consent, e.g. when selling outside the EU.
 - **Prices in EUR** (primary market Spain) with USD and others as Stripe "currency options". Psychological pricing per currency: €0.99 / €2.99, yearly €9.99 / €29.99 (~2 months free).
-- **Fees:** ~1.5 % + €0.25 per EEA card payment, plus Stripe Billing ~0.7 % and Tax ~0.5 %. **At €0.99 the €0.25 fixed fee eats ~30 %.** Recommendation: offer Advanced **yearly only** (€9.99/yr) or raise monthly to €1.99; keep Premium monthly + yearly. Re-check against the P&L sheet in `docs/`.
+- **Fees:** ~1.5 % + €0.25 per EEA card payment, plus Stripe Billing ~0.7 % and Tax ~0.5 %. The €0.25 fixed fee is about 3 % of €7.99 a month. Premium is sold monthly and yearly. Re-check against the P&L sheet in `docs/`.
 
 ### 10.2.1 Stripe alternatives (reference)
 
@@ -44,7 +44,7 @@ Effective cost columns: provider fee on a single **€0.99** monthly charge and 
 | **Polar** (open source) | MoR | ≈ 4 % + $0.40 | ≈ €0.41 (41 %) | ≈ €1.57 (5 %) | Open source, MoR, developer-friendly | Young company, oriented to digital/dev products, micro-price issue |
 
 **Takeaways:**
-- At **€0.99/month**, every card processor loses 20–50 % to fixed fees. That supports the recommendation above: Advanced as **yearly only** (or €1.99/month), or annual-first pricing.
+- Fixed fees make very low monthly prices (around €1) unprofitable with every card processor; keep monthly prices well above that.
 - **Stripe** stays the best balance of features, DX and cost for our model.
 - **Mollie** is the closest EU alternative if Stripe isn't possible (but we'd build the customer portal).
 - An **MoR (Paddle)** only makes sense if the team wants zero tax administration and accepts ~6 % on yearly plans.
@@ -54,11 +54,11 @@ Effective cost columns: provider fee on a single **€0.99** monthly charge and 
 
 ```text
 billing_customers { _id: user_id, stripe_customer_id, email, country, tax_ids?, created_at }
-subscriptions     { _id: stripe_subscription_id, user_id, price_id, plan: "advanced"|"premium",
+subscriptions     { _id: stripe_subscription_id, user_id, price_id, plan: "premium",
                     interval: "month"|"year", status: trialing|active|past_due|canceled|unpaid|incomplete,
                     current_period_end, cancel_at_period_end, trial_end, updated_at }
 billing_events    { _id: stripe_event_id, type, received_at, processed_at, error? }   # idempotency + audit, TTL 1 y
-plans_catalog     { _id: "advanced", stripe_product_id, prices: {month: {...}, year: {...}}, role: "advanced", active }
+plans_catalog     { _id: "premium", stripe_product_id, prices: {month: {...}, year: {...}}, role: "premium", active }
 ```
 
 | Endpoint | Purpose |

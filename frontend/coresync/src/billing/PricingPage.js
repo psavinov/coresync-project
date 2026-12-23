@@ -22,8 +22,6 @@ export const FEATURE_ROWS = [
 ];
 const CURRENT_STATUSES = ['active', 'trialing', 'past_due'];
 const INTERVALS = ['month', 'year'];
-/** I-07.15: links to a plan we no longer sell open its successor. */
-const SUCCESSORS = { advanced: 'premium' };
 
 function Cell({ grant }) {
   const { t } = useTranslation('landing');
@@ -78,7 +76,7 @@ export default function PricingPage() {
   }, [profile, navigate]);
 
   // An upgrade prompt's link preselects a plan: open its checkout once the plans and the session are known.
-  const wanted = SUCCESSORS[query.get('plan')] || query.get('plan');
+  const wanted = query.get('plan');
   useEffect(() => {
     if (!wanted || !data?.available || initializing || !profile || subscription === null || subscribed) return;
     const plan = data.plans.find((p) => p.id === wanted);

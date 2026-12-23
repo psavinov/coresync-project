@@ -298,7 +298,7 @@ test('PUB-027 · Pricing two cards', async ({ page }) => {
   const sec = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Pricing', exact: true }) }).first();
   for (const t of [/Free/, /€0/, /Premium/, /€7\.99/, /Prices include VAT where it applies\./]) await expect(sec).toContainText(t);
   await expect(sec.getByText('Coming soon!')).toHaveCount(1);   // beta: BIL-091
-  await expect(sec).not.toContainText(/Advanced|Webhook/);   // I-07.15
+  await expect(sec).not.toContainText(/Webhook/);   // I-07.15
   const cards = sec.getByRole('listitem').filter({ hasText: /\/ month/ });
   const boxes = await sec.locator(':scope h3').evaluateAll((hs) => hs.map((h) => h.getBoundingClientRect().top));
   expect(new Set(boxes.map(Math.round)).size, 'cards side by side').toBeLessThanOrEqual(1);

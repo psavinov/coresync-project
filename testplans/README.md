@@ -19,7 +19,7 @@ Passwords are kept outside these documents — ask the test lead.
 |---------|-------------|------------|
 | **free@coresync.me** ("Free") | Free plan | Everything a new, non-paying user can do; limits and upgrade prompts |
 | **premium@coresync.me** ("Premium") | Premium plan ($7.99 a month) | Everything, no value limit, 30 AI drafts a day, AI goal ideas |
-| **advanced@coresync.me** ("Premium B") | Premium plan (it had Advanced until that plan was retired, I-07.15) | A second Premium user: community, contacts, chat, access checks |
+| **advanced@coresync.me** ("Premium B") | Premium plan | A second Premium user: community, contacts, chat, access checks |
 | **admin@coresync.me** ("Admin") | Admin (staff) + Free plan | KPI dashboard, staff-only pages and checks |
 | **A new account** | Free plan | Sign-up, email verification, onboarding: create it during the test (use a fresh address such as `tester+<date>@example.com`; all mail goes to Mailpit) |
 

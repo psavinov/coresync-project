@@ -162,7 +162,7 @@ otherwise.
 - Steps: 1. Read each card's list. 2. Compare with "Plans and limits" in the README and with what each test user can do.
 - Expected: Free: up to 10 values, check-ins and reminders, report with 30 days of history, goal and action ideas,
   community and chat, 3 AI drafts a day. Premium: unlimited values and history, automatic weekly report and
-  comparisons, AI coach (30 drafts a day), unlimited contacts and 30 invites a week. No "Advanced" and no webhooks. Nothing on a card is missing from the plan.
+  comparisons, AI coach (30 drafts a day), unlimited contacts and 30 invites a week. No webhooks. Nothing on a card is missing from the plan.
 
 ### PUB-029 · Pricing in Spanish and Russian, light and dark
 - User: nobody

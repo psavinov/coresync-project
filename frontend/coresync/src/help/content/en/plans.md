@@ -22,8 +22,6 @@ Everything in Free, plus:
 - **AI coach**: up to 30 drafts a day.
 - **Unlimited contacts** and 30 invites a week.
 
-If you were on Advanced, you now have Premium. A subscription you already pay for keeps its price.
-
 On every plan you can see your actions in Google, Apple or Outlook Calendar through your private calendar feed (Settings › Account).
 
 ## Moving between plans

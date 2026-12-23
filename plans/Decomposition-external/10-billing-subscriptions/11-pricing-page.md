@@ -26,7 +26,7 @@ _Fill in whenever you pause: what's done, what's half-done (files/branches touch
 
 ## Value
 
-Visitors compare Free, Advanced and Premium clearly, with monthly/yearly toggle and VAT-inclusive prices.
+Visitors compare Free and Premium clearly, with monthly/yearly toggle and VAT-inclusive prices.
 
 ## Acceptance criteria
 
