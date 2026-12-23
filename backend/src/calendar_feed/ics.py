@@ -192,4 +192,6 @@ def build_calendar(actions, goals, values, tz, app_url=None, now=None):
 
 
 def etag_for(body):
-    return '"' + hashlib.sha256(body).hexdigest()[:32] + '"'
+    """Changes only with the calendar: DTSTAMP is the time of this answer, so it doesn't count."""
+    content = b"\r\n".join(line for line in body.split(b"\r\n") if not line.startswith(b"DTSTAMP"))
+    return '"' + hashlib.sha256(content).hexdigest()[:32] + '"'

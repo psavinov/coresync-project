@@ -7,7 +7,7 @@ from dateutil.rrule import rrulestr
 from helpers import action_doc, body, goal_doc, value_doc
 from icalendar import Calendar
 
-from calendar_feed.ics import build_calendar
+from calendar_feed.ics import build_calendar, etag_for
 from report.occurrences import occurrences
 
 BERLIN = ZoneInfo("Europe/Berlin")
@@ -27,6 +27,14 @@ def parse(raw):
 
 def events(cal):
     return {str(e["uid"]): e for e in cal.walk("VEVENT")}
+
+
+def test_the_etag_changes_with_the_calendar_not_with_the_clock():
+    """An app that asks again later gets 304 unless an action changed."""
+    def tag(minute, **change):
+        action = action_doc(start_date=dt.datetime(2026, 12, 10, 9), end_date=dt.datetime(2026, 12, 10, 10), **change)
+        return etag_for(build_calendar([action], {}, {}, ZoneInfo("Europe/Madrid"), now=dt.datetime(2026, 12, 10, 8, minute, tzinfo=dt.timezone.utc)))
+    assert tag(0) == tag(45) != tag(45, summary="Something else")
 
 
 # --- the feed endpoint -------------------------------------------------------------------------------------------
