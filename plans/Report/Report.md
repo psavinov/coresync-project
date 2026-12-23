@@ -33,7 +33,7 @@ Update the file's **Status** row and progress checkboxes, then run `python3 plan
 | ID | Item | Priority | Area | Found in | Status | Steps |
 |----|---|---|---|---|---|---|
 | [RI-007](Items/RI-007-review-progress-on-server.md) | Weekly review progress lives in localStorage, so it doesn't resume on another device | Should | Backend | RP-05 | ⬜ Open | 1/4 |
-| [RI-004](Items/RI-004-check-in-notes-unused.md) | Check-in notes are stored but can't be written or read anywhere | Could | UI | RP-03 | ⬜ Open | 1/4 |
+| [RI-004](Items/RI-004-check-in-notes-unused.md) | Check-in notes are stored but can't be written or read anywhere | Could | UI | RP-03 | 🟨 In progress | 1/4 |
 | [RI-005](Items/RI-005-share-report-read-only.md) | Share one saved report read-only (coach, partner, therapist) | Could | Sharing | RP-01 | ⬜ Open | 0/4 |
 | [RI-006](Items/RI-006-ai-explain-gets-points.md) | The AI "Explain" text doesn't get the points per value | Could | UI | RP-02 | ⬜ Open | 1/4 |
 

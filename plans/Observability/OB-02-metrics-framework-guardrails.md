@@ -25,7 +25,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 _Fill in whenever you pause: what's done, what's half-done (files/branches touched), the exact next step, open questions or blockers._
 
-- Code, tests and docs are committed (`[OB-02]`). Open: step 4, the live check. Docker VM disk full (58 GB, 0 free), so the monitoring stack couldn't start; `docker volume prune` freed 5 kB (the other 236 unused volumes are named). Next: free ~5 GB (`docker volume prune -a` / `docker image prune -a` need the owner's OK), then `docker compose --profile monitoring up -d`, run `scripts/load/run_k6.sh`, tick the pending boxes.
+- Code, tests and docs are committed (`[OB-02]`). The live check was held up by a full Docker disk and was done later (every step is ticked).
 
 ## Objective
 
@@ -39,7 +39,7 @@ _Not counted in the tracker. Tick when done; write `N/A: reason` when it doesn't
 - [x] Helper API (`metrics.count('email_total', category=…, outcome=…)`) that validates label values against the enum and maps unknown values to `other`; a no-op when `METRICS_ENABLED` is false (as today)
 - [x] Move the existing security-event, SSE counters onto the helper without renaming metrics (dashboards and alerts keep working)
 - [x] Test `test_metric_cardinality.py`: imports all definitions, fails on forbidden label names (`user*`, `email`, `ip`, `path`, `token`, `id`, `message`), on label sets without an enum, on histograms > 12 buckets, on missing `multiprocess_mode` for gauges
-- [x] Test that every metric in definitions appears in the Metrics-Catalog (parse the markdown table) and vice versa — _the tracked catalog is `docs/observability/metrics.md`, generated from the definitions and compared by the test; the plan's catalog stays the design document_
+- [x] Test that every metric in definitions appears in the Metrics-Catalog (parse the markdown table) and vice versa — _the tracked catalog is `monitoring/metrics.md`, generated from the definitions and compared by the test; the plan's catalog stays the design document_
 - [x] Prometheus guards: `sample_limit` and `label_limit` per job in `monitoring/prometheus.yml`; alert `SeriesGrowth` (`prometheus_tsdb_head_series` > 25 000) and `ScrapeSampleLimit` (`prometheus_target_scrape_pool_exceeded_target_limit_total` > 0)
 - [x] Makefile `metrics-check` (cardinality test + catalog sync) wired into `make check` and CI (SF-026 pattern)
 - [x] Short contributor guide: how to add a metric (checklist: catalog line, enum, test, consumer)

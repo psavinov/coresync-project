@@ -24,6 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
+- **Update:** the counts and open decisions below are from the sign-off. Current state: 38 fixed, 3 accepted, 3 in progress, 3 open ([tracker](Security-Review.md)).
 - Done. Owner accepted all §3 decisions and signed §6. ⚪ recorded: SF-003, SF-013 (review), SF-012. ASVS sheet updated (V6.4.3 ✅; ✅ 139 · 🟨 41 · ❌ 1), threat model LINDDUN rows link SF-035…SF-039.
 - Still open with the owner: SF-037 (delete vs unlink), SF-038 (fix vs accept).
 

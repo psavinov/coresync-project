@@ -24,6 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
+- **Update:** "open" below means at the time of this review. Now: fixed: SF-022, SF-023.
 - Done. SF-022 fixed (d42105b); SF-023 open. Live testssl.sh against a real edge left for SR-24 (no production edge yet).
 
 ## Objective

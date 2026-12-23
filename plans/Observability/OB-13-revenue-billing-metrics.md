@@ -25,7 +25,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 _Fill in whenever you pause: what's done, what's half-done (files/branches touched), the exact next step, open questions or blockers._
 
-- Done: definitions, billing query stub and tests, Mongo privilege, docs, hidden dashboard. Remaining (plan 10): create `metrics_view_billing`, call `metrics.count("billing_events_total", event=…)` in the verified webhook handlers, move `hidden/revenue.json` into `dashboards/40-product/` (drop `hidden=True`).
+- Done: definitions, billing query stub and tests, Mongo privilege, docs, hidden dashboard. Billing is built now (off in the beta), but this part isn't wired yet. Before billing is switched on: create `metrics_view_billing`, call `metrics.count("billing_events_total", event=…)` in the verified webhook handlers, move `hidden/revenue.json` into `dashboards/40-product/` (drop `hidden=True`).
 
 ## Objective
 
@@ -54,7 +54,7 @@ _Not counted in the tracker. Tick when done; write `N/A: reason` when it doesn't
 
 ## Summary
 
-Revenue metrics are defined and stubbed ahead of billing: `coresync_subscriptions{plan,state}` and `coresync_mrr{currency}` (exporter gauges, from the view `metrics_view_billing` that plan 10 will create) and `coresync_billing_events_total{event}` (8 events; the webhook handlers of plan 10 increment it after signature verification). The exporter's `billing` query returns nothing while the view doesn't exist (tests: silent without it, counts and `other` mapping with it); the Mongo user already holds `find` on the view name. Plan 10's extra statuses (`unpaid`, `incomplete`) land in `other`. Churn, trial→paid and ARPU are written as queries in `docs/observability/metrics.md`; the Revenue dashboard exists as a hidden placeholder (`monitoring/grafana/hidden/revenue.json`). Commit `[OB-13]`.
+Revenue metrics are defined and stubbed ahead of billing: `coresync_subscriptions{plan,state}` and `coresync_mrr{currency}` (exporter gauges, from the view `metrics_view_billing` that plan 10 will create) and `coresync_billing_events_total{event}` (8 events; the webhook handlers of plan 10 increment it after signature verification). The exporter's `billing` query returns nothing while the view doesn't exist (tests: silent without it, counts and `other` mapping with it); the Mongo user already holds `find` on the view name. Plan 10's extra statuses (`unpaid`, `incomplete`) land in `other`. Churn, trial→paid and ARPU are written as queries in `monitoring/metrics.md`; the Revenue dashboard exists as a hidden placeholder (`monitoring/grafana/hidden/revenue.json`). Commit `[OB-13]`.
 
 ## Acceptance criteria
 

@@ -24,6 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
+- **Update:** "open" below means at the time of this review. Now: fixed: SF-028, SF-030; accepted: SF-012; in progress: SF-029.
 - Done. SF-030 fixed (a3530d2, live-verified); SF-028, SF-029 open; SF-012 (ports on all interfaces) already open.
 
 ## Objective

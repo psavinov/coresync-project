@@ -24,6 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
+- **Update:** "open" below means at the time of this review. Now: fixed: SF-001, SF-005, SF-031; in progress: SF-032, SF-033.
 - Done. SF-031, SF-032, SF-033 open; SF-001 (raw paths in access logs) re-confirmed in the local log sample.
 
 ## Objective

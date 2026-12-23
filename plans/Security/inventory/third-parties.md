@@ -9,7 +9,6 @@ clean Chromium profile against the local `web` image (`scans/sr22/third-party-re
 |---|---|---|---|---|---|
 | Google Maps embed (`www.google.com/maps/embed`, `maps.gstatic.com`, `maps.googleapis.com`, `fonts.googleapis.com` from the frame) | landing `/` (Contact section) | only after the visitor allows external media or clicks "Load the map" (since 963eea1) | IP, UA, referrer; Google's own frame cookies possible | no | ✅ SF-038 fixed |
 | Google Identity Services (`accounts.google.com/gsi/`) | sign-in, sign-up, re-auth dialogs; action editor calendar option | only when those screens open and a client id is configured (I-04.26) | IP, UA; Google cookies on accounts.google.com | only on screens the user opened to sign in | needed for the sign-in the user asked for; disclose in cookie notice (SF-039) |
-| Google Calendar API (`www.googleapis.com/calendar/v3`) | action editor | user clicks "add to Google Calendar" and grants the token | event title/time the user chose | no (user action) | user's instruction |
 | Google ID token verification (server) | `/auth/google`, sign-up | sign-in | none sent (public keys fetched) | n/a | ✅ |
 | Facebook Graph (server, dormant) | `/auth/fb` | only if configured | the user's FB token | n/a | SF-004 |
 | SMTP relay / recipients' mail providers | worker | service mail; marketing with consent | email, name, template params | n/a | DPA with the relay: E-13.04 |

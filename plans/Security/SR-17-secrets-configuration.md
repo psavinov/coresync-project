@@ -24,6 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
+- **Update:** "open" below means at the time of this review. Now: fixed: SF-001, SF-024, SF-025.
 - Done. SF-024 fixed (0c23540); SF-025 open.
 
 ## Objective

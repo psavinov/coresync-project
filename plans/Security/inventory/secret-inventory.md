@@ -7,9 +7,9 @@ Values never recorded here. "Refused outside dev" = `config.py` stops the app wh
 | `SECRET_KEY` (+ `_PREVIOUS`) | api, events, worker, scheduler | secret store | compose local value | ✅ (length, `LOCAL_DEV_SECRETS` – SF-024) | ✅ |
 | `MFA_ENCRYPTION_KEY` (+ `_PREVIOUS`) | api | secret store | no | ✅ length/leaked/local | ✅ |
 | `CHAT_ENCRYPTION_KEY` (+ `_PREVIOUS`) | api, worker | secret store | no | ✅ | ✅ |
-| `WEBHOOK_ENCRYPTION_KEY` | api, worker | secret store | no | ✅ | ❌ SF-025 |
-| Mongo app / root passwords (`MONGO_URI`) | all app containers / admin | secret store | compose local values | ✅ (B-028) | ❌ SF-025 |
-| `REDIS_PASSWORD` (`REDIS_URL`) | all app containers | secret store | compose local value | ✅ (B-028) | ❌ SF-025 |
+| `WEBHOOK_ENCRYPTION_KEY` (+ `_PREVIOUS`) | api, worker | secret store | no | ✅ | ✅ (SF-025) |
+| Mongo app / root passwords (`MONGO_URI`) | all app containers / admin | secret store | compose local values | ✅ (B-028) | ✅ (SF-025) |
+| `REDIS_PASSWORD` (`REDIS_URL`) | all app containers | secret store | compose local value | ✅ (B-028) | ✅ (SF-025) |
 | `STORAGE_ACCESS_KEY` / `STORAGE_SECRET_KEY` | api, worker (s3) | secret store | compose local value | ✅ (SF-024) | ✅ |
 | `SMTP_PASSWORD` | worker | secret store | no | n/a | ✅ |
 | `BOUNCE_/SUPPORT_IMAP_PASSWORD` | worker | secret store | GreenMail test users (local profile) | n/a | ✅ |

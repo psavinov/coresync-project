@@ -12,7 +12,7 @@ The numbers here are a snapshot. The linked trackers are generated from the task
 | Track | Planned | Done | Pending | Tracker |
 |-------|--------:|-----:|---------|---------|
 | Internal tasks (plans 01–16) | 314 | **314** | none | [PROGRESS](Decomposition-internal/PROGRESS.md) |
-| External tasks (need a third party) | 78 | 19 | 13 in progress, 46 not started | [PROGRESS](Decomposition-external/PROGRESS.md) |
+| External tasks (need a third party) | 78 | 20 | 13 in progress, 45 not started | [PROGRESS](Decomposition-external/PROGRESS.md) |
 | Bugs | 126 | **126** | none | [Known-Bugs](Bugs/Known-Bugs.md) |
 | Security review | 25 | **25** | of 47 findings: 38 fixed, 3 accepted, 3 in progress, 3 open | [Security-Review](Security/Security-Review.md) |
 | Simplification | 19 | **19** | none | [Simplification](Simplification/Simplification.md) |
@@ -46,7 +46,7 @@ The product plans, with their tasks split into **internal** (can be done locally
 | 12 | [Platform and operations](12-platform-operations.md) | 20 / 20 ✅ | 2 / 17 |
 | 13 | [Security, privacy, compliance](13-security-privacy-compliance.md) | 20 / 20 ✅ | 0 / 11 |
 | 14 | [Analytics, flags, feedback](14-analytics-flags-feedback.md) | 18 / 18 ✅ | – |
-| 15 | [API, mobile, integrations](15-api-mobile-integrations.md) | 15 / 15 ✅ | 0 / 13 |
+| 15 | [API, mobile, integrations](15-api-mobile-integrations.md) | 15 / 15 ✅ | 1 / 13 |
 | 16 | [AI coach](16-ai-coach.md) and [its second version](16-ai-coach-v2.md) | 16 / 16 ✅ | 0 / 2 |
 
 After the product plans came six quality tracks: [Security](Security/README.md), [Simplification](Simplification/README.md),

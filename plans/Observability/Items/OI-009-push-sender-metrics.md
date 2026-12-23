@@ -24,7 +24,7 @@ Status values: ⬜ Open · 🟨 In progress · 🟥 Blocked · ✅ Done · ⚪ D
 
 _Fill in whenever you pause: what's done, what's half-done (files/branches touched), the exact next step, open questions or blockers._
 
-- Blocked on the push sender (plan 15).
+- No longer blocked: the Web Push sender exists (`backend/src/web_push`, I-11.15), but it doesn't count into `coresync_push_total` yet, so the counter stays at zero. Next: count each outcome there. FCM/APNs senders come later (E-15.06).
 
 ## Gap
 

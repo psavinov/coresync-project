@@ -24,6 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
+- **Update:** "open" below means at the time of this review. Now: fixed: SF-001, SF-021, SF-034, SF-036, SF-039; in progress: SF-033; open: SF-015, SF-035.
 - Done. SF-034 fixed (a4980af); SF-035, SF-036 open. Related open: SF-021 (avatar not exported), SF-015, SF-001.
 
 ## Objective

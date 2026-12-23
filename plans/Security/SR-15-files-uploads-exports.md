@@ -24,6 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
+- **Update:** "open" below means at the time of this review. Now: fixed: SF-010, SF-011, SF-020, SF-021.
 - Done. SF-020 (S3 upload size) and SF-021 (export misses avatar) open.
 
 ## Objective

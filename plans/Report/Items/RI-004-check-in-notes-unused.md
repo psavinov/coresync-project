@@ -4,7 +4,7 @@
 |-------|-------|
 | **ID** | RI-004 |
 | **Type** | Report item |
-| **Status** | ⬜ Open |
+| **Status** | 🟨 In progress |
 | **Priority** | Could |
 | **Area** | UI |
 | **Found in** | RP-03 |
@@ -24,7 +24,7 @@ Status values: ⬜ Open · 🟨 In progress · 🟥 Blocked · ✅ Done · ⚪ D
 
 _Fill in whenever you pause: what's done, what's half-done (files/branches touched), the exact next step, open questions or blockers._
 
-- —
+- Partly built since (I-16.15): after Skip, Today offers quick reasons and a note of up to 280 characters (`canvas/SkipReason.js`). Left: a note after Done, and showing notes in the day detail, the review and the recap.
 
 ## Gap
 

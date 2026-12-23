@@ -24,6 +24,7 @@ Status values: ⬜ Open · 🟨 In progress · 🟥 Blocked · ✅ Done · ⚪ D
 
 _Fill in whenever you pause: what's done, what's half-done (files/branches touched), the exact next step, open questions or blockers._
 
+- The privacy policy is in the repository now (SF-039), but it doesn't mention these usage totals yet.
 - RoPA entry drafted in `docs/privacy/business-metrics.md` §7. The owner approved the wording. Still to do: (a) put the sentence in `frontend/coresync/src/legal/pages.js` with the next policy version. That means bumping `LEGAL_VERSIONS` and `auth/consents.py` `CONSENT_VERSIONS`, which re-prompts every user (ReConsent), so it ships with a planned policy release, not on its own. (b) Copy the entry into `docs/compliance/ropa.md` when E-13.05 creates it. Both are needed before the OB-11 counters reach production.
 
 ## Gap

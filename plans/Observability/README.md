@@ -35,7 +35,7 @@ Log aggregation (Loki), distributed tracing (OpenTelemetry), external uptime mon
 |-------|-------|---------|
 | **P0 · Foundation** | OB-01 inventory and cardinality baseline · OB-02 metrics framework and guardrails | Measured starting point; a place and a test for every new metric |
 | **P1 · Technical metrics** | OB-03 API and auth · OB-04 jobs and scheduler · OB-05 Mongo and Redis · OB-06 delivery channels · OB-07 AI coach · OB-08 frontend and edge · OB-09 host, containers, backups · OB-22 web vitals beacon (Should) | The gaps 1–4, 6–8 and 10 closed |
-| **P2 · Business metrics** | OB-10 design and privacy review · OB-11 domain counters · OB-12 business exporter · OB-13 revenue (blocked on billing) | KPIs and stocks in Prometheus |
+| **P2 · Business metrics** | OB-10 design and privacy review · OB-11 domain counters · OB-12 business exporter · OB-13 revenue (defined; to be wired before billing is switched on) | KPIs and stocks in Prometheus |
 | **P3 · Alerts** | OB-14 alert rules and SLOs | New failure modes page someone |
 | **P4 · Dashboards and Grafana** | OB-15 dashboard system · OB-16 platform dashboards · OB-17 delivery, security and alert dashboards · OB-18 product dashboards · OB-19 Grafana deployment · OB-20 Prometheus production deployment | 23 dashboards in 6 folders on a hardened production stack |
 | **P5 · Close** | OB-21 docs, runbooks, acceptance | Handover, final series measurement |

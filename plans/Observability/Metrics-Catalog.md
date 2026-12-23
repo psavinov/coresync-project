@@ -1,7 +1,7 @@
 # Metrics catalog: what exists, what we add, and the cardinality budget
 
-Reference for every task in this plan. Updated by each task at step 5; after OB-21 the living copy is `docs/observability/metrics.md` (in the repo, tracked).
-Snapshot of the code: (`util/metrics.py`, `events/metrics.py`, `jobs/runtime.py`, `monitoring/`). **Implemented (OB-01…OB-09):** the tracked, generated catalog is `docs/observability/metrics.md` (from `backend/src/metrics/definitions.py`, checked by `make metrics-check`); measured numbers: `docs/observability/baseline.md`. This file keeps the design and the later tasks.
+Reference for every task in this plan. Updated by each task at step 5; after OB-21 the living copy is `monitoring/metrics.md` (in the repo, tracked).
+Snapshot of the code: (`util/metrics.py`, `events/metrics.py`, `jobs/runtime.py`, `monitoring/`). **Implemented (OB-01…OB-09):** the tracked, generated catalog is `monitoring/metrics.md` (from `backend/src/metrics/definitions.py`, checked by `make metrics-check`); measured numbers: `docs/observability/baseline.md`. This file keeps the design and the later tasks.
 
 ## 1. What exists today
 
@@ -41,7 +41,7 @@ Facts checked against the code: 4 job queues (`default`, `email`, `analytics`, `
 8. **API detail:** no in-flight gauge, no exception counter, no per-limiter rate-limit counter, no auth success by method; the latency histogram carries `status` × `url_rule` × 229 routes (see §3: needs measuring and tuning).
 9. **Platform of dashboards:** one dashboard mixing API, jobs and SSE; no folders, no business view, no alert view, anonymous access in the only deployment.
 10. **Silent degradation:** paths that fail open or degrade without a signal: the rate limiter allows everything when Redis is down, the SSE fan-out and scheduler lock depend on Redis, gunicorn worker timeouts kill requests outside the Flask metrics, Mongo pool exhaustion looks like latency, refresh-token reuse (stolen token) is only a log line, an OOM-killed container just restarts, clock drift breaks TOTP/JWT unnoticed, Alertmanager failing to send mail isn't monitored.
-11. **Billing:** the backend has no billing code yet (plan 10 not built), so revenue metrics are designed (OB-13) but can't be implemented.
+11. **Billing:** built since this snapshot (plan 10), but the revenue metrics still need the wiring listed in OB-13.
 
 ## 2. What we add
 
@@ -111,7 +111,7 @@ Two sources, both **aggregate-only** (no user id, e-mail, IP, free text or per-u
 | `coresync_social_actions_total` | `action` (invite_sent, invite_accepted, invite_declined, match_computed, message_sent, report_filed, user_blocked, content_filtered) | 8 |
 | `coresync_privacy_requests_total` | `kind` (export, erasure), `outcome` (completed, failed) | 4 |
 
-> **OB-12 (implemented):** the generated, binding list is `docs/observability/metrics.md` (task OB-12; refresh cadence per family in its notes); privacy decisions in `docs/privacy/business-metrics.md` §11. Differences from the table below: `coresync_kpi` has 22 values; entities, users by state/language, social stock and all of B2 are **hourly** (job `aggregate_plan_stats` → `plan_stats` document), the rest is live with a 60 s cache; the exporter's Mongo user reads only `metrics_daily`, `plan_stats` and field-limited `metrics_view_*` views (no `users`, no plan collections); `users_by_state` has no `deletion_pending` and the two privacy-age gauges aren't built (export and erasure are synchronous, OI-011); the support backlog is split by `type` (feedback, bug, feature, support), tickets have no priority; `coresync_value_status` shares and goal-count breakdowns are suppressed by distinct users per bucket. Measured on the k6 data set: 86 samples from the `business` job (budget ≤ 500), one full collection 0.03 s, `plan_stats` job 0.02 s.
+> **OB-12 (implemented):** the generated, binding list is `monitoring/metrics.md` (task OB-12; refresh cadence per family in its notes); privacy decisions in `docs/privacy/business-metrics.md` §11. Differences from the table below: `coresync_kpi` has 22 values; entities, users by state/language, social stock and all of B2 are **hourly** (job `aggregate_plan_stats` → `plan_stats` document), the rest is live with a 60 s cache; the exporter's Mongo user reads only `metrics_daily`, `plan_stats` and field-limited `metrics_view_*` views (no `users`, no plan collections); `users_by_state` has no `deletion_pending` and the two privacy-age gauges aren't built (export and erasure are synchronous, OI-011); the support backlog is split by `type` (feedback, bug, feature, support), tickets have no priority; `coresync_value_status` shares and goal-count breakdowns are suppressed by distinct users per bucket. Measured on the k6 data set: 86 samples from the `business` job (budget ≤ 500), one full collection 0.03 s, `plan_stats` job 0.02 s.
 
 **B. Business exporter** (OB-12): a separate small process (backend image, `python -m metrics_exporter`, port 9192) with a **read-only Mongo user**, 60 s cache, scraped every 60 s. Keeps heavy queries out of the API workers and out of gunicorn multiprocess mode.
 
@@ -150,7 +150,7 @@ Two sources, both **aggregate-only** (no user id, e-mail, IP, free text or per-u
 
 All of B2 is ≈ 67 series. Percentiles and shares are omitted when fewer than 5 users contribute (k-anonymity). Not exposed, ever: titles, descriptions, value/goal categories or any breakdown *by what* a value or goal is about (special-category risk); only *how complete* and *how consistent* the plan is.
 
-**C. Revenue** (OB-13, **blocked on plan 10 billing**): `coresync_subscriptions` gauge `{plan (≤ 4), state (trialing, active, past_due, canceled)}` (16), `coresync_mrr` gauge `{currency (≤ 2)}` in minor units, `coresync_billing_events_total{event}` (≈ 8: trial_started, converted, renewed, canceled, payment_failed, refunded, dunning_recovered, plan_changed). Churn and conversion are queries, not metrics.
+**C. Revenue** (OB-13; defined, not wired to the billing code yet): `coresync_subscriptions` gauge `{plan (≤ 4), state (trialing, active, past_due, canceled)}` (16), `coresync_mrr` gauge `{currency (≤ 2)}` in minor units, `coresync_billing_events_total{event}` (≈ 8: trial_started, converted, renewed, canceled, payment_failed, refunded, dunning_recovered, plan_changed). Churn and conversion are queries, not metrics.
 
 **Why not label business gauges by cohort date or acquisition channel:** an unbounded time label grows series forever. Trends come from the gauge's history in Prometheus (resolution: one value per day); exact per-cohort tables stay in `/admin/kpis`, CSV and Metabase.
 

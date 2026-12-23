@@ -24,6 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
+- **Update:** "open" below means at the time of this review. Now: fixed: SF-016; open: SF-015, SF-017.
 - Done. SF-016 fixed (commit `[SF-016]`), SF-017 open (needs copy/legal with E-13.08). DPIA itself is E-13.06 (not started).
 
 ## Objective

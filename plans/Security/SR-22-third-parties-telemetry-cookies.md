@@ -24,6 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
+- **Update:** "open" below means at the time of this review. Now: fixed: SF-037, SF-038, SF-039; open: SF-035.
 - Done. SF-037, SF-038 open (SF-038 = B-016, owner kept the embed; needs ⚪ or a fix in SR-25). Disclosure gaps go to SF-039.
 
 ## Objective

@@ -57,7 +57,7 @@ _Not counted in the tracker. Tick when done; write `N/A: reason` when it doesn't
 
 ## Summary
 
-`monitoring/grafana/` now holds the generator (`build_dashboards.py`), the specs (`spec/*.py`), the generated JSON (`dashboards/<NN-folder>/`, `hidden/` for placeholders), read-only provisioning with `foldersFromFilesStructure`, an Alertmanager datasource, and `make dashboards` / `make dashboards-check` (stale JSON, uid/folder/panel limit, unit and description rules, every query parsed with promtool, metrics checked against `docs/observability/metrics.md`, forbidden labels, dangling links). Grafana settings (home dashboard, UTC, Monday, 30 s minimum refresh) are in the compose environment. Annotations for releases and firing alerts and sibling/Admin-home links are generated. The old overview was removed in OB-16's commit. Commit `[OB-15]`. `make dashboards-check` needs Docker (promtool) and is not part of `make check`.
+`monitoring/grafana/` now holds the generator (`build_dashboards.py`), the specs (`spec/*.py`), the generated JSON (`dashboards/<NN-folder>/`, `hidden/` for placeholders), read-only provisioning with `foldersFromFilesStructure`, an Alertmanager datasource, and `make dashboards` / `make dashboards-check` (stale JSON, uid/folder/panel limit, unit and description rules, every query parsed with promtool, metrics checked against `monitoring/metrics.md`, forbidden labels, dangling links). Grafana settings (home dashboard, UTC, Monday, 30 s minimum refresh) are in the compose environment. Annotations for releases and firing alerts and sibling/Admin-home links are generated. The old overview was removed in OB-16's commit. Commit `[OB-15]`. `make dashboards-check` needs Docker (promtool) and is not part of `make check`.
 
 ## Acceptance criteria
 

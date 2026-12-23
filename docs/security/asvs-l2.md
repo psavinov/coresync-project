@@ -8,7 +8,7 @@ and at least yearly; requirement texts are shortened, the ASVS document is autho
 Status: ✅ met (evidence cited) · 🟨 partial · ❌ gap · N/A feature not present. Every 🟨/❌ names its tracking
 item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 
-**Summary:** ✅ 140 · 🟨 41 · ❌ 0 · N/A 72.
+**Summary:** ✅ 149 · 🟨 35 · ❌ 0 · N/A 69.
 
 ## Gaps and where they're tracked
 
@@ -24,12 +24,12 @@ item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 | JSON-body ids reach Mongo filters before a type check | V1.2.4, V15.3.5 | **B-027** ✅ fixed |
 | Mongo/Redis without auth or TLS on the internal network | V12.3.x, V13.2.x | **B-028** ✅ auth fixed; TLS documented for production (V12.3.x stays 🟨) |
 | No `Clear-Site-Data` on logout | V14.3.1 | **B-029** ✅ fixed |
-| No MFA (users, then required for staff) | V6.3.3, V6.4.4, V6.5 | I-13.04, I-13.05 |
-| No re-authentication for email change / ending sessions | V7.5.1, V7.5.2 | I-13.06 (+ I-07.08) |
+| No MFA (users, then required for staff) | V6.3.3, V6.4.4, V6.5 | I-13.04, I-13.05 ✅ fixed |
+| No re-authentication for email change | V7.5.1 | I-13.06 (+ I-07.08) ✅ fixed; V7.5.2 stays 🟨 |
 | Admins can't end a user's sessions; no admin audit log | V7.4.5 | ✅ **SF-005** fixed (audit log: I-07.09) |
-| Authorization matrix and field rules undocumented | V8.1.1, V8.1.2 | I-07.02, I-07.09 |
+| Authorization matrix and field rules undocumented | V8.1.1, V8.1.2 | I-07.02, I-07.09 ✅ matrix; V8.1.2 stays 🟨 |
 | Per-user quotas on CRUD | V2.3.2, V2.4.1 | I-07.06 |
-| Smaller documentation gaps (limits list, log inventory, crypto inventory, data classification, remediation time frames, outbound allowlist) | V2.1.2–3, V11.1.x, V13.1.1, V14.1.x, V15.1.1/3, V16.1.1 | follow-up doc pass with I-12.20 runbooks review |
+| Smaller documentation gaps (limits list, log inventory, data classification, remediation time frames, outbound allowlist) | V2.1.2–3, V11.1.x, V13.1.1, V14.1.x, V15.1.1/3, V16.1.1 | follow-up doc pass with I-12.20 runbooks review |
 | Accepted for beta: secrets in env vars (no vault), logs on the same host, no Mongo transactions for multi-document writes, no Google `nonce`, `requests` following redirects on fixed hosts | V13.3.1, V16.4.3, V2.3.3, V10.5.1, V15.3.2 | revisit at production hosting |
 
 ## V1 Encoding and Sanitization
@@ -340,7 +340,7 @@ item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 
 | ID | L | Requirement | Status | Evidence / gap |
 |----|---|-------------|--------|----------------|
-| V7.5.1 | 2 | The application requires full re-authentication before allowing modifications to sensitive account attributes which may affect authentication such as email… | 🟨 | _withheld: open item_ |
+| V7.5.1 | 2 | The application requires full re-authentication before allowing modifications to sensitive account attributes which may affect authentication such as email… | ✅ | Changing the email, password or login factors needs a fresh login or the current password (`decorator/recent_auth.py`, I-13.06); an email change is also confirmed by a link to the new address and can be cancelled from the old one (B-018). |
 | V7.5.2 | 2 | Users are able to view and (having authenticated again with at least one factor) terminate any or all currently active sessions. | 🟨 | _withheld: open item_ |
 
 ### V7.6 Federated Re-authentication
@@ -356,7 +356,7 @@ item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 
 | ID | L | Requirement | Status | Evidence / gap |
 |----|---|-------------|--------|----------------|
-| V8.1.1 | 1 | Authorization documentation defines rules for restricting function-level and data-specific access based on consumer permissions and resource attributes. | 🟨 | _withheld: open item_ |
+| V8.1.1 | 1 | Authorization documentation defines rules for restricting function-level and data-specific access based on consumer permissions and resource attributes. | ✅ | Roles, features and limits: `docs/security/rbac.md`. Every route is classified by role in `test_authz_matrix.py`, and a new route fails the test until it is; object rules (path id = token subject) are in the threat model (A11, A14). |
 | V8.1.2 | 2 | Authorization documentation defines rules for field-level access restrictions (both read and write) based on consumer permissions and resource attributes.… | 🟨 | _withheld: open item_ |
 
 ### V8.2 General Authorization Design
@@ -444,7 +444,7 @@ item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 | ID | L | Requirement | Status | Evidence / gap |
 |----|---|-------------|--------|----------------|
 | V10.5.1 | 2 | The client (as the relying party) mitigates ID Token replay attacks. For example, by ensuring that the 'nonce' claim in the ID Token matches the 'nonce'… | 🟨 | _withheld: open item_ |
-| V10.5.2 | 2 | The client uniquely identifies the user from ID Token claims, usually the 'sub' claim, which cannot be reassigned to other users (for the scope of an… | 🟨 | _withheld: open item_ |
+| V10.5.2 | 2 | The client uniquely identifies the user from ID Token claims, usually the 'sub' claim, which cannot be reassigned to other users (for the scope of an… | ✅ | The Google account id (`sub`) is stored at sign-up or first login and checked on every later one; a mismatch is refused (`util/google_auth.bind_google_account`, SF-046). |
 | V10.5.3 | 2 | The client rejects attempts by a malicious authorization server to impersonate another authorization server through authorization server metadata. The… | ✅ | Google library pins issuer `accounts.google.com`. |
 | V10.5.4 | 2 | The client validates that the ID Token is intended to be used for that client (audience) by checking that the 'aud' claim from the token is equal to the… | ✅ | `aud` = our client id. |
 | V10.5.5 | 2 | Verify that, when using OIDC back-channel logout, the relying party mitigates denial of service through forced logout and cross-JWT confusion in the logout… | N/A | No back-channel logout. |
@@ -471,7 +471,7 @@ item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 | ID | L | Requirement | Status | Evidence / gap |
 |----|---|-------------|--------|----------------|
 | V11.1.1 | 2 | There is a documented policy for management of cryptographic keys and a cryptographic key lifecycle that follows a key management standard such as NIST SP… | 🟨 | _withheld: open item_ |
-| V11.1.2 | 2 | A cryptographic inventory is performed, maintained, regularly updated, and includes all cryptographic keys, algorithms, and certificates used by the… | 🟨 | _withheld: open item_ |
+| V11.1.2 | 2 | A cryptographic inventory is performed, maintained, regularly updated, and includes all cryptographic keys, algorithms, and certificates used by the… | ✅ | `plans/Security/inventory/crypto-inventory.md` (algorithms, keys, certificates) and `secret-inventory.md`. |
 
 ### V11.2 Secure Cryptography Implementation
 
