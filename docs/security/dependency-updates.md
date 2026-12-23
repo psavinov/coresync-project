@@ -24,7 +24,8 @@ regular bump, but critical/high advisories there are still fixed within 30 days)
 | Low / informational | next regular update |
 
 If no fixed version exists: mitigate (feature off, WAF/config rule) within the same time frame and record the decision
-with a review date in `.trivyignore` / the `npm audit` allowlist.
+with a review date in `.trivyignore`, the `npm audit` allowlist or, for Python packages, `PIP_AUDIT_IGNORE` in the
+`Makefile`.
 
 ## Routine
 

@@ -50,8 +50,13 @@ frontend: api-types-check
 	cd $(FE) && npm run -s i18n:check
 	cd $(FE) && npm run -s check:contrast
 
+# Accepted until the review date, then the audit fails again (docs/security/dependency-updates.md).
+# CVE-2026-137940 (Pillow, medium, no fixed release): crash in ImageMath division, which neither our code nor a dependency
+# calls (uploads: backend/src/util/images.py). Owner: repository owner. Review by 2027-03-22, or when Pillow > 13.0.0 is out.
+PIP_AUDIT_IGNORE := $(shell [ $$(date +%Y%m%d) -le 20270322 ] && echo --ignore-vuln CVE-2026-137940)
+
 security: gitleaks
-	cd backend && .venv/bin/python -m pip_audit -r requirements.lock --require-hashes --disable-pip   # full transitive set (I-12.16)
+	cd backend && .venv/bin/python -m pip_audit -r requirements.lock --require-hashes --disable-pip $(PIP_AUDIT_IGNORE)   # full transitive set (I-12.16)
 	cd backend && .venv/bin/python -m bandit -q -r src -x src/frontend -lll
 	cd $(FE) && npm run -s audit
 
