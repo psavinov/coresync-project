@@ -4,7 +4,7 @@ import { useConfirm } from '../components/feedback/FeedbackProvider';
 import { versionTag } from '../util/api/client';
 import { addValueAPICall, archiveValueAPICall, getValuesAPICall, reorderValuesAPICall, restoreValueAPICall, updateValueAPICall } from '../util/api/value.api';
 import { addGoalAPICall, archiveGoalAPICall, getGoalsAPICall, reorderGoalsAPICall, restoreGoalAPICall, updateGoalAPICall } from '../util/api/goal.api';
-import { addActionAPICall, addActionsBatchAPICall, archiveActionAPICall, deleteActionAPICall, getActionsAPICall, restoreActionAPICall, updateActionAPICall } from '../util/api/action.api';
+import { addActionAPICall, addActionsBatchAPICall, archiveActionAPICall, deleteActionAPICall, getActionsAPICall, renewActionAPICall, restoreActionAPICall, updateActionAPICall } from '../util/api/action.api';
 
 const CanvasContext = createContext();
 
@@ -232,6 +232,14 @@ export const CanvasProvider = ({ children }) => {
       (error) => { done(); change.rollback(); offerReload(error, userId, token); errorCallback(error); }, { ifMatch });
   }, [optimisticUpdate, offerReload, guard]);
 
+  // I-04.28: not optimistic (the server works out the pause); its answer replaces the action.
+  const renewAction = useCallback((userId, actionId, token, successCallback, errorCallback) => {
+    renewActionAPICall(userId, actionId, token, (response) => {
+      setActions((list) => list.map((item) => (item._id === actionId ? response : item)));
+      successCallback?.(response);
+    }, errorCallback);
+  }, []);
+
   const deleteAction = useCallback((userId, actionId, token, successCallback, errorCallback) => {
     const change = optimisticRemove(setActions, (item) => item._id !== actionId);
     archiveActionAPICall(userId, actionId, token,
@@ -268,12 +276,12 @@ export const CanvasProvider = ({ children }) => {
     values, goals, actions, loaded,
     getValues, addValue, updateValue, deleteValue, reorderValues,
     getGoals, addGoal, updateGoal, deleteGoal, reorderGoals,
-    getActions, addAction, addActions, updateAction, deleteAction
+    getActions, addAction, addActions, updateAction, renewAction, deleteAction
   }), [
     values, goals, actions, loaded,
     getValues, addValue, updateValue, deleteValue, reorderValues,
     getGoals, addGoal, updateGoal, deleteGoal, reorderGoals,
-    getActions, addAction, addActions, updateAction, deleteAction
+    getActions, addAction, addActions, updateAction, renewAction, deleteAction
   ]);
 
   return (

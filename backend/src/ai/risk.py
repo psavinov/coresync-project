@@ -86,7 +86,7 @@ def load_priors(db):
 def refresh_priors(db, today=None, now=None, max_users=5000):
     """Weekly job: the done rate of past occurrences per repeat rule over the last WINDOW_DAYS, across up to
     `max_users` users with check-ins. Stores counts and rates only (no user ids)."""
-    from report.occurrences import aggregate
+    from report.occurrences import SCHEDULE_FIELDS, aggregate
     from util.archive import ACTIVE
     now = now or utcnow()
     today = today or now.date()
@@ -96,7 +96,7 @@ def refresh_priors(db, today=None, now=None, max_users=5000):
     user_ids = db.action_logs.distinct("user_id", {"occurrence_date": {"$gte": start.isoformat()}})[:max_users]
     for user_id in user_ids:
         actions = list(db.actions.find({"user_id": user_id, **ACTIVE},
-                                       {"repeat": 1, "repeat_rule": 1, "start_date": 1, "end_date": 1}))
+                                       dict(SCHEDULE_FIELDS)))
         if not actions:
             continue
         logs = list(db.action_logs.find({"user_id": user_id, "occurrence_date": {"$gte": start.isoformat(),

@@ -1,10 +1,10 @@
 from datetime import datetime
-from typing import Optional
+from typing import Literal, Optional
 
-from pydantic import Field, model_validator
+from pydantic import BaseModel, Field, model_validator
 
 from db.model.base import BaseMongoModel, new_id
-from db.model.types import ActionType, LongText, RepeatRule, TemplateKey
+from db.model.types import ActionType, DurationMinutes, LocalDay, LongText, RepeatRule, TemplateKey
 from util.time_util import utcnow
 
 
@@ -16,6 +16,17 @@ def _check_schedule(model):
     return model
 
 
+class Pause(BaseModel):
+    """Local days on which the action isn't due: `from` (inclusive) up to `until`, the first active day again
+    (missing: until resumed). Written by the server only."""
+    from_: LocalDay = Field(..., alias="from")
+    until: Optional[LocalDay] = None
+    source: Literal["renew"] = "renew"
+
+    class Config:
+        populate_by_name = True
+
+
 class Action(BaseMongoModel):
     id: str = Field(default_factory=new_id, alias="_id")
     user_id: str = Field(...)
@@ -25,10 +36,13 @@ class Action(BaseMongoModel):
     repeat: bool = Field(default=False)
     notify: bool = Field(default=False)
     type: ActionType = Field(...)
-    # User's local wall-clock times (see util/time_util.py).
+    # User's local wall-clock times (see util/time_util.py). end_date: the last day of a repeating action, or nothing
+    # for an open-ended one (I-04.28); older clients also put the end time in it (util.date_util.action_minutes).
     start_date: Optional[datetime] = None
     end_date: Optional[datetime] = None
+    duration_minutes: Optional[DurationMinutes] = None
     repeat_rule: Optional[RepeatRule] = None
+    pauses: list[Pause] = Field(default_factory=list)   # I-04.28: days that are not due, see Pause
     create_date: datetime = Field(default_factory=utcnow)
     last_modified_date: datetime = Field(default_factory=utcnow)
     version: int = Field(default=0, ge=0)   # I-15.06: bumped by every PATCH; the ETag is "<version>"
@@ -53,6 +67,7 @@ class ActionUpdate(BaseMongoModel):
     type: Optional[ActionType] = None   # I-04.13: move the action to another target level (min | mid | max)
     start_date: Optional[datetime] = None
     end_date: Optional[datetime] = None
+    duration_minutes: Optional[DurationMinutes] = None
     repeat_rule: Optional[RepeatRule] = None
 
     @model_validator(mode="after")

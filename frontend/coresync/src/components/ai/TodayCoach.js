@@ -12,29 +12,20 @@ import {
 } from '../../util/api/ai.api';
 import { updateActionAPICall } from '../../util/api/action.api';
 import { versionTag } from '../../util/api/client';
-import { atTime, toApiDateTime, toDate } from '../../util/dates';
+import { atTime, toApiDate, toApiDateTime, toDate } from '../../util/dates';
 import AiResult from './AiResult';
 import { useAiAvailable, useAiShown } from './useAiAvailable';
 
-const LAST_MINUTE = 23 * 60 + 59;
-const pad = (n) => String(n).padStart(2, '0');
-const minutesOf = (date) => date.getHours() * 60 + date.getMinutes();
-
 /**
- * The PATCH body that moves an action to `time` ("HH:mm") on the same days (I-16.13): the start keeps its date, the
- * end (a repeating action's last day, or a one-off's end) keeps its date and the same length, capped at 23:59.
+ * The PATCH body that moves an action to `time` ("HH:mm") on the same days (I-16.13): the start keeps its date and the
+ * action its length (`duration_minutes`, worked out by the server for older actions); an end date is only a day.
  */
 export function movedTimes(action, time) {
-  const start = toDate(action.start_date);
-  const moved = atTime(start, time);
-  const body = { start_date: toApiDateTime(moved) };
-  const end = toDate(action.end_date);
-  if (end) {
-    const length = Math.max(0, minutesOf(end) - minutesOf(start));
-    const endAt = Math.min(minutesOf(moved) + length, LAST_MINUTE);
-    body.end_date = toApiDateTime(atTime(end, `${pad(Math.floor(endAt / 60))}:${pad(endAt % 60)}`));
-  }
-  return body;
+  return {
+    start_date: toApiDateTime(atTime(toDate(action.start_date), time)),
+    duration_minutes: action.duration_minutes ?? null,
+    end_date: action.repeat ? toApiDate(action.end_date) : null,
+  };
 }
 
 /** Whether to offer coaching on Today: AI available (opt-in, no kill switch, quota), plan feature and rollout flag. */

@@ -14,23 +14,23 @@ Actions live on a goal's page (`/app/goals/<id>`), at a target level: Minimum, T
 
 ### ACT-003 · Repeating action
 - User: Free
-- Steps: 1. Add action › tick "Repeat this action" › Repeat "Weekly" › End date in 2 months › Save.
+- Steps: 1. Add action › tick "Repeat this action" › Repeat "Weekly" › leave "End date (optional)" empty › Save.
 - Expected: The action shows "Weekly". It appears on Today on the right weekday each week.
 
-### ACT-004 · Repeating action needs an end date
+### ACT-004 · A repeating action has no end date unless you give one
 - User: Free
-- Steps: 1. Tick "Repeat this action", leave End date empty › Save.
-- Expected: "Choose an end date for the repeating action."
+- Steps: 1. Tick "Repeat this action", leave "End date (optional)" empty › Save. 2. Edit it › set an End date › Save.
+- Expected: Both save. Without an end date it goes on ("Leave it empty to keep going."); with one, that day is its last.
 
 ### ACT-005 · Each repeat option
 - User: Free
 - Steps: 1. Create actions with Daily, Weekly, Every 2 weeks, Monthly, Yearly.
 - Expected: Each saves and its label shows correctly on the goal page.
 
-### ACT-006 · Start and end time
+### ACT-006 · Start time and length
 - User: Free
-- Steps: 1. Add an action with Start time 07:00 and End time 07:30.
-- Expected: Times are saved and shown; leaving Start time empty when times are required shows "Choose a start
+- Steps: 1. Add an action with Start time 07:00 and "How long it takes" 30 min.
+- Expected: The goal page and Today show "07:00–07:30"; leaving Start time empty when times are required shows "Choose a start
   time.".
 
 ### ACT-007 · Edit an action
@@ -110,5 +110,12 @@ Actions live on a goal's page (`/app/goals/<id>`), at a target level: Minimum, T
 ### ACT-022 · New action defaults
 - User: Free
 - Steps: 1. At 08:20 (any time not on the hour) add an action. 2. Look at date and times.
-- Expected: "What will you do?" is the first field. Date is today, Start time 09:00 (the next full hour), End time 10:00.
+- Expected: "What will you do?" is the first field. Date is today, Start time 09:00 (the next full hour), "How long it takes" is "Not set".
   "More options" shows "Reminder on" or "Reminder off".
+
+### ACT-023 · Renew an action that has ended
+- User: Free (a daily action whose End date was last week)
+- Steps: 1. Open Today. 2. Open its goal page. 3. Click "Renew" on either.
+- Expected: Today lists it under "Ended recently" (for 14 days) and the goal page says "Ended <date>", both with "Renew".
+  After Renew: "“<action>” goes on from today, with no end date."; it's due today, and the days in between don't count as
+  missed in the report.

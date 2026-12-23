@@ -16,7 +16,7 @@ vi.mock('../../util/api/notification.api', () => ({ setNotificationModeAPICall: 
 const TODAY = new Date();
 const day = (ago) => formatIsoDay(subDays(TODAY, ago));
 const ACTIONS = [
-  { ...ACTION, _id: 'a1', type: 'min', summary: 'Call mom', repeat: true, repeat_rule: 'weekly' },
+  { ...ACTION, _id: 'a1', type: 'min', summary: 'Call mom', repeat: true, repeat_rule: 'weekly', end_date: null, duration_minutes: 60 },
   { ...ACTION, _id: 'a2', type: 'max', summary: 'Visit', repeat: false, notify: false },
 ];
 
@@ -57,6 +57,15 @@ beforeEach(() => {
 });
 
 describe('GoalDetail (I-04.09)', () => {
+  test('[I-04.28] an ended action says when it ended and can be renewed', async () => {
+    const renewAction = vi.fn((u, id, token, ok) => ok({}));
+    renderDetail(GOAL, vi.fn(), { renewAction, actions: [{ ...ACTIONS[0], end_date: '2024-05-31T00:00:00' }] });
+    expect(screen.getByText('Weekly · 09:00–10:00 · Ended 05/31/2024')).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Renew Call mom' }));
+    expect(renewAction).toHaveBeenCalledWith('u1', 'a1', PROFILE.token, expect.any(Function), expect.any(Function));
+    expect(await screen.findByText(/goes on from today/)).toBeInTheDocument();
+  });
+
   test('ladder with the three targets, actions per level and 4 weeks of check-ins', async () => {
     renderDetail({ ...GOAL, reached: 'min' });
     const steps = screen.getAllByRole('listitem').filter((li) => li.parentElement.tagName === 'OL');

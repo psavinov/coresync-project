@@ -35,6 +35,15 @@ export function deleteActionAPICall(userId, actionId, token, successCallback, er
 }
 
 /**
+ * I-04.28: go on with a repeating action whose end date has passed: due again from today, no end date.
+ * @param {string} userId @param {string} actionId @param {string} token @param {Done} [successCallback] @param {Fail} [errorCallback]
+ */
+export function renewActionAPICall(userId, actionId, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/actions/{action_id}/renew', { path: { user_id: userId, action_id: actionId }, token }),
+    successCallback, errorCallback);
+}
+
+/**
  * Every action (the canvas needs them all): `?all=true` of the paginated list (I-15.04), unwrapped to an array.
  * @param {string} userId @param {string} token @param {Done} [successCallback] @param {Fail} [errorCallback]
  */

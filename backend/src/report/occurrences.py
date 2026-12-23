@@ -7,7 +7,10 @@ All dates are the user's local calendar days (actions store local wall-clock tim
 import datetime as dt
 from collections import defaultdict
 
-from util.date_util import matches_recurrence
+from util.date_util import is_paused, matches_recurrence
+
+# Mongo projection of everything `occurrences` reads
+SCHEDULE_FIELDS = {"repeat": 1, "repeat_rule": 1, "start_date": 1, "end_date": 1, "pauses": 1}
 
 
 def _day(value):
@@ -21,12 +24,12 @@ def _day(value):
 
 
 def occurrences(action, start, end):
-    """Sorted local dates in [start, end] (inclusive) on which `action` is due. Unknown rules → no occurrences."""
+    """Sorted local dates in [start, end] (inclusive) on which `action` is due, without paused days. Unknown rules → no occurrences."""
     first = _day(action.get("start_date"))
     if first is None or end < start:
         return []
     if not action.get("repeat"):
-        return [first] if start <= first <= end else []
+        return [first] if start <= first <= end and not is_paused(action, first) else []
     rule = action.get("repeat_rule")
     if not rule:
         return []
@@ -37,7 +40,7 @@ def occurrences(action, start, end):
     day = lo
     try:
         while day <= hi:
-            if matches_recurrence(first, last, rule, day):
+            if matches_recurrence(first, last, rule, day) and not is_paused(action, day):
                 days.append(day)
             day += dt.timedelta(days=1)
     except ValueError:

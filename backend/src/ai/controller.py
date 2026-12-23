@@ -29,6 +29,7 @@ from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from rbac.decorators import requires_feature
 from util import insight_dismissals
+from util.date_util import action_minutes
 from util.archive import ACTIVE
 from util.http import error, json_body, not_found
 from util.json_util import custom_json_util
@@ -222,7 +223,7 @@ def _hidden():
     return error(404, "Not found.", code="NOT_FOUND")
 
 
-ACTION_KEYS = ("version", "start_date", "end_date", "repeat", "repeat_rule", "goal_id", "summary")
+ACTION_KEYS = ("version", "start_date", "end_date", "duration_minutes", "repeat", "repeat_rule", "goal_id", "summary")
 
 
 def _with_actions(result, user_id):
@@ -230,9 +231,8 @@ def _with_actions(result, user_id):
     it with `PATCH` + If-Match without another request."""
     ids = [item.get("action_id") for item in (result.get("output") or {}).get("items") or [] if item.get("action_id")]
     docs = get_db().actions.find({"_id": {"$in": ids}, "user_id": user_id, **ACTIVE},
-                                 {"version": 1, "start_date": 1, "end_date": 1, "repeat": 1, "repeat_rule": 1,
-                                  "goal_id": 1, "summary": 1})
-    result["actions"] = {d["_id"]: {k: d.get(k) for k in ACTION_KEYS}
+                                 dict.fromkeys(ACTION_KEYS, 1))
+    result["actions"] = {d["_id"]: {**{k: d.get(k) for k in ACTION_KEYS}, "duration_minutes": action_minutes(d)}
                          for d in docs}
     return result
 
@@ -245,7 +245,7 @@ def _with_actions(result, user_id):
 @api_doc(errors=COACHING_ERRORS)
 def reschedule(user_id):
     """Better times for up to 2 actions, from the user's own check-ins (I-16.13): `{kind, output: {items: [{action_id,
-    kind: "time" | "weekday", text, to_time, to_weekday}]}, actions: {id: {version, start_date, end_date, …}}}`.
+    kind: "time" | "weekday", text, to_time, to_weekday}]}, actions: {id: {version, start_date, end_date, duration_minutes, …}}}`.
     A `time` draft is applied by the SPA (`PATCH` the action's times, If-Match); a `weekday` one is advice (moving
     a weekly action's day rewrites its past occurrences, so the user does it in the editor). Doesn't use the daily
     AI quota. 404 while the `ai_coaching` flag is off."""

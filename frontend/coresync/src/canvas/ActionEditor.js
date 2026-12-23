@@ -5,8 +5,7 @@ import Button from 'react-bootstrap/Button';
 import { useAuth } from "../context/AuthContext";
 import { Row, Col } from "react-bootstrap";
 import DateField from "../components/common/DateField";
-import { addWeeks } from "date-fns";
-import { atTime, plusHours, timeOf, toApiDateTime, toDate } from "../util/dates";
+import { actionMinutes, atTime, timeOf, toApiDate, toApiDateTime, toDate } from "../util/dates";
 import EditorSurface from "../components/common/EditorSurface";
 import FieldHelp from "../components/common/FieldHelp";
 import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/FormErrors";
@@ -16,7 +15,7 @@ import DismissibleError from '../components/common/DismissibleError';
 import Combobox from '../components/common/Combobox';
 import { activeLanguage } from '../i18n';
 import { sendSuggestionEvents, suggestionEvents } from '../util/api/suggestions.api';
-import { groupByLevel, REPEAT_WEEKS, useActionSuggestions } from './ActionSuggestions';
+import { groupByLevel, useActionSuggestions } from './ActionSuggestions';
 import { normalizeRepeatRule, REPEAT_RULES } from './repeatRules';
 import AppButton from '../components/common/Button';
 import MoreOptions from "../components/common/MoreOptions";
@@ -28,6 +27,15 @@ export function nextFullHour(now = new Date()) {
   next.setMinutes(0, 0, 0);
   next.setHours(next.getHours() + 1);
   return next;
+}
+
+export const DURATIONS = [5, 10, 15, 20, 30, 45, 60, 90, 120, 180];
+
+/** "1 h 30 min" */
+export function durationLabel(t, minutes) {
+  const hours = Math.floor(minutes / 60);
+  return [hours && t('action.duration.h', { count: hours }), minutes % 60 && t('action.duration.m', { count: minutes % 60 })]
+    .filter(Boolean).join(' ');
 }
 
 const SUGGESTED = { summary: 'summary', date: 'date', time: 'time', repeat: 'repeat' };
@@ -51,7 +59,7 @@ export function draftState(draft, now = new Date()) {
   const repeat = !!draft.repeat_rule;
   return {
     summary: draft.summary || '', repeat, repeatRule: draft.repeat_rule || 'daily', startDate: day,
-    startTime: timeOf(day), endDate: repeat ? addWeeks(day, REPEAT_WEEKS) : null,
+    startTime: timeOf(day), endDate: null, duration: null,
     suggested: new Set([
       draft.summary && 'summary', (draft.start || draft.weekdays?.length) && 'date', draft.time && 'time',
       repeat && 'repeat',
@@ -63,11 +71,11 @@ export function draftState(draft, now = new Date()) {
 function initialState({ action, draft, initialRepeatRule, goal, type }) {
   if (action) {
     return { repeat: action.repeat, repeatRule: action.repeat_rule ? normalizeRepeatRule(action.repeat_rule) : 'daily',
-      startDate: toDate(action.start_date), endDate: toDate(action.end_date), summary: action.summary, suggested: new Set() };
+      startDate: toDate(action.start_date), endDate: toDate(action.end_date), duration: actionMinutes(action), summary: action.summary, suggested: new Set() };
   }
   if (draft) return draftState(draft);
   // DS-23 (F12): a new action starts at the next full hour, not "now".
-  return { repeat: !!initialRepeatRule, repeatRule: initialRepeatRule || 'daily', startDate: nextFullHour(), endDate: null,
+  return { repeat: !!initialRepeatRule, repeatRule: initialRepeatRule || 'daily', startDate: nextFullHour(), endDate: null, duration: null,
     summary: goal[type], suggested: new Set() };
 }
 
@@ -99,12 +107,12 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
   const setStartDate = (next) => { edited('date'); setStartDateState(next); };
   const setRepeat = (next) => { edited('repeat'); setRepeatState(next); };
   const setRepeatRule = (next) => { edited('repeat'); setRepeatRuleState(next); };
-  // "N times a week": one weekly action per weekday (same time and end), while it stays weekly
+  // "N times a week": one weekly action per weekday (same time and length), while it stays weekly
   const draftDays = fromDraft && draft.weekdays?.length > 1 && repeat && ['weekly', 'bi-weekly'].includes(repeatRule)
     ? draft.weekdays : null;
   const [startTime, setStartTimeState] = useState(timeOf(startDate));
   const setStartTime = (next) => { edited('time'); setStartTimeState(next); };
-  const [endTime, setEndTime] = useState(timeOf(endDate || startDate));
+  const [duration, setDuration] = useState(initial.duration);
 
   // I-03.13 / I-04.18: a new action's summary suggests ideas for this level (the others when it has none).
   const [ideas] = useActionSuggestions(action ? null : goal._id);
@@ -127,19 +135,14 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
     setSummary(idea.summary);
     setTemplateId(idea.id);
     setRepeat(!!idea.repeat_rule);
-    if (idea.repeat_rule) {
-      setRepeatRule(normalizeRepeatRule(idea.repeat_rule));
-      if (!endDate) setEndDate(addWeeks(startDate || new Date(), REPEAT_WEEKS));
-      if (!endTime) setEndTime(startTime);
-    }
+    if (idea.repeat_rule) setRepeatRule(normalizeRepeatRule(idea.repeat_rule));
+    if (idea.duration_minutes) setDuration(idea.duration_minutes);
   };
 
   // I-04.12: inline validation (was: Save disabled with no reason given).
   const problems = [
     !startDate && { field: 'startDate', message: t('action.editor.date_required') },
     !startTime && { field: 'start-time', message: t('action.editor.start_time_required') },
-    repeat && !endDate && { field: 'endDate', message: t('action.editor.end_date_required') },
-    repeat && !endTime && { field: 'end-time', message: t('action.editor.end_time_required') },
     !(summary || '').trim() && { field: 'summary', message: t('action.editor.summary_required') },
   ].filter(Boolean);
   const validation = useFieldErrors(problems);
@@ -150,9 +153,6 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
 
     // FE-01: date-fns never mutates, so the start keeps the chosen time.
     const currentStartDate = atTime(startDate, startTime);
-    const currentEndDate = repeat && endDate
-      ? atTime(endDate, endTime)
-      : plusHours(currentStartDate, 1);
 
     const actionData = {
       goal_id: goal._id,
@@ -162,7 +162,8 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
       type,
       notify: sendNotification,
       start_date: toApiDateTime(currentStartDate),
-      end_date: toApiDateTime(currentEndDate)
+      end_date: repeat ? toApiDate(endDate) : null,   // I-04.28: the last day; none = goes on
+      duration_minutes: duration || null,
     };
 
     if (repeat) {
@@ -190,11 +191,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
       setLoading(false);
     };
     if (!action && draftDays) {
-      const length = currentEndDate - currentStartDate;
-      const all = draftDays.map((day) => {
-        const start = nextWeekday(currentStartDate, day);
-        return { ...actionData, start_date: toApiDateTime(start), end_date: toApiDateTime(new Date(start.getTime() + length)) };
-      });
+      const all = draftDays.map((day) => ({ ...actionData, start_date: toApiDateTime(nextWeekday(currentStartDate, day)) }));
       let left = all.length;
       all.forEach((data) => addAction(profile._id, data, profile.token, () => {
         left -= 1;
@@ -276,6 +273,17 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
             </Row>
             <Row>
               <Col className="text-justify">
+                <Form.Label htmlFor="duration" className="mt-2 mb-1">{t('action.editor.duration')}</Form.Label>
+                <Form.Select id="duration" value={duration || ''} onChange={(event) => setDuration(Number(event.target.value) || null)}>
+                  <option value="">{t('action.editor.duration_none')}</option>
+                  {[...new Set([...DURATIONS, ...(duration ? [duration] : [])])].sort((a, b) => a - b).map((minutes) => (
+                    <option key={minutes} value={minutes}>{durationLabel(t, minutes)}</option>
+                  ))}
+                </Form.Select>
+              </Col>
+            </Row>
+            <Row>
+              <Col className="text-justify">
                 <Form.Check // prettier-ignore
                   type="checkbox"
                   id="repeat-switch"
@@ -299,27 +307,10 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                       ))}
                     </Form.Select>
 
-                    <Row className="pe-0">
-                      <label htmlFor="endDate" className="form-label mt-2">{t('action.editor.end_date')}</label>
-                      <Col className="w-md-70 w-sm-50">
-                        <DateField id="endDate" className="form-control mb-3" {...validation.fieldProps('endDate')} value={endDate}
-                          min={startDate || undefined} onChange={(date) => setEndDate(date)} />
-                        <FieldError id={validation.errorId('endDate')}>{validation.messageFor('endDate')}</FieldError>
-                      </Col>
-                      <Col className="ps-0 w-md-30 w-sm-50">
-                        <input
-                          id="end-time"
-                          type="time"
-                          aria-label={t('action.editor.end_time')}
-                          className={`form-control ${validation.invalid('end-time') ? 'is-invalid' : ''}`}
-                          value={endTime}
-                          onChange={(event) => setEndTime(event.target.value)}
-                          {...validation.fieldProps('end-time')}
-                        />
-                        <FieldError id={validation.errorId('end-time')}>{validation.messageFor('end-time')}</FieldError>
-                      </Col>
-                    </Row>
-
+                    <label htmlFor="endDate" className="form-label mt-2">{t('action.editor.end_date')}</label>
+                    <DateField id="endDate" className="form-control" aria-describedby="end-date-help" value={endDate}
+                      min={startDate || undefined} onChange={(date) => setEndDate(date)} />
+                    <Form.Text id="end-date-help" className="d-block mb-3" muted>{t('action.editor.end_date_help')}</Form.Text>
                   </>
                 )}
               </Col>

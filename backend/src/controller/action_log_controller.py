@@ -134,7 +134,7 @@ MISSED_MAX_DAYS = 14
 def get_missed_occurrences(user_id):
     """Occurrences due in the last `days` (1–14) local days before today with no check-in, oldest first
     (I-02.22 weekly review: check them in or skip them in bulk). Archived actions don't count."""
-    from report.occurrences import occurrences
+    from report.occurrences import SCHEDULE_FIELDS, occurrences
     try:
         days = int(request.args.get("days", 7))
     except ValueError:
@@ -145,8 +145,7 @@ def get_missed_occurrences(user_id):
     today = local_now(resolve_timezone(g.current_user)).date()
     start, end = today - dt.timedelta(days=days), today - dt.timedelta(days=1)
     actions = list(get_db().actions.find({"user_id": user_id, **ACTIVE},
-                                         {"goal_id": 1, "value_id": 1, "summary": 1, "repeat": 1, "repeat_rule": 1,
-                                          "start_date": 1, "end_date": 1}))
+                                         {"goal_id": 1, "value_id": 1, "summary": 1, **SCHEDULE_FIELDS}))
     logged = {(log["action_id"], log["occurrence_date"]) for log in list_logs(get_db(), user_id, start.isoformat(),
                                                                                end.isoformat())}
     missed = [{"action_id": a["_id"], "goal_id": a.get("goal_id"), "value_id": a.get("value_id"),
@@ -165,7 +164,7 @@ FOLLOW_THROUGH_DAYS = (7, 28)
 def get_follow_through(user_id):
     """Expected / done / skipped occurrences per value and goal over the last `days` (7 or 28) local days, ending
     today (I-04.07 value cards). Archived actions don't count."""
-    from report.occurrences import aggregate
+    from report.occurrences import SCHEDULE_FIELDS, aggregate
     try:
         days = int(request.args.get("days", FOLLOW_THROUGH_DAYS[0]))
     except ValueError:
@@ -176,8 +175,7 @@ def get_follow_through(user_id):
     today = local_now(resolve_timezone(g.current_user)).date()
     start = today - dt.timedelta(days=days - 1)
     actions = list(get_db().actions.find({"user_id": user_id, **ACTIVE},
-                                         {"goal_id": 1, "value_id": 1, "repeat": 1, "repeat_rule": 1,
-                                          "start_date": 1, "end_date": 1}))
+                                         {"goal_id": 1, "value_id": 1, **SCHEDULE_FIELDS}))
     logs = list_logs(get_db(), user_id, start.isoformat(), today.isoformat())
     result = aggregate(actions, logs, start, today)
     return json.dumps({"from": start.isoformat(), "to": today.isoformat(), "values": result["values"],

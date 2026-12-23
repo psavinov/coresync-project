@@ -7,7 +7,7 @@ pass the user's `today`. The end date is inclusive and may be absent
 import calendar
 import datetime
 
-from db.model.types import REPEAT_RULES, normalize_repeat_rule
+from db.model.types import MAX_DURATION_MINUTES, REPEAT_RULES, normalize_repeat_rule
 
 
 def _today(today):
@@ -52,9 +52,29 @@ def is_current_date_matching_recurrence(action, today=None):
                               action["repeat_rule"], _today(today))
 
 
+def is_paused(action, day):
+    """True when the local date `day` lies in one of the action's pauses (db.model.action.Pause)."""
+    day = day.isoformat()
+    return any(p["from"] <= day and (not p.get("until") or day < p["until"]) for p in action.get("pauses") or [])
+
+
+def action_minutes(action):
+    """How long the action takes, in minutes, or None when it wasn't said. Actions saved by a client older than
+    I-04.28 have no `duration_minutes`: theirs is the time of day of `end_date` minus that of `start_date`."""
+    if action.get("duration_minutes"):
+        return action["duration_minutes"]
+    start, end = action.get("start_date"), action.get("end_date")
+    if not isinstance(start, datetime.datetime) or not isinstance(end, datetime.datetime):
+        return None
+    if action.get("repeat"):
+        end = datetime.datetime.combine(start.date(), end.time())
+    minutes = int((end - start).total_seconds() // 60)
+    return minutes if 0 < minutes <= MAX_DURATION_MINUTES else None
+
+
 def is_action_due(action, today=None):
     """True if the action should be shown on `today`. Raises ValueError for unknown rules."""
-    if not action.get("start_date"):
+    if not action.get("start_date") or is_paused(action, _today(today)):
         return False
     if not action.get("repeat"):
         return is_current_date_matching(action["start_date"], today)

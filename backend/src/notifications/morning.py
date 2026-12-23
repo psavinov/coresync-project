@@ -57,9 +57,9 @@ def ensure_schedules(db, now=None):
 
 
 def due_count(db, user_id, day):
-    from report.occurrences import occurrences
+    from report.occurrences import SCHEDULE_FIELDS, occurrences
     actions = db.actions.find({"user_id": user_id, **ACTIVE},
-                              {"repeat": 1, "repeat_rule": 1, "start_date": 1, "end_date": 1})
+                              dict(SCHEDULE_FIELDS))
     due = {a["_id"] for a in actions if occurrences(a, day, day)}
     if not due:
         return 0

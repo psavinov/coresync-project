@@ -28,6 +28,7 @@ import FocusStrip from '../report/FocusStrip';
 import TodayCoach from '../components/ai/TodayCoach';
 import SkipReason from './SkipReason';
 import QuickAdd from './QuickAdd';
+import EndedActions from './EndedActions';
 
 const STREAK_LOOKBACK_DAYS = 60;
 const INSIGHT_QUIET_DAYS = 7;   // DS-23 (F9)
@@ -96,7 +97,7 @@ function DueAction({ action, goalTitle, onCheckIn }) {
  * swipe on touch screens), today's progress and streak (updated without a reload), goals due in the next 14 days
  * and the report's top insight. With nothing due it suggests planning an action for the most important value.
  */
-const TodayView = memo(function TodayView({ values, goals, addAction, onAddValue }) {
+const TodayView = memo(function TodayView({ values, goals, actions = [], addAction, renewAction, onAddValue }) {
   const { t } = useTranslation('canvas');
   const { t: tr } = useTranslation('report');
   const reportV2 = useFlag(FLAGS.REPORT_V2, true) !== false;      // I-14.09
@@ -282,6 +283,8 @@ const TodayView = memo(function TodayView({ values, goals, addAction, onAddValue
           </div>
         ))}
       </section>
+
+      <EndedActions actions={actions} goals={goals} renewAction={renewAction} onRenewed={load} />
 
       {soon.length > 0 && (
         <section aria-labelledby="today-soon-title">

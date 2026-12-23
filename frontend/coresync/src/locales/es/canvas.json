@@ -117,16 +117,13 @@
       "start_time": "Hora de inicio",
       "repeat_toggle": "Repetir esta acción",
       "repeat": "Repetir",
-      "end_date": "Fecha de fin",
-      "end_time": "Hora de fin",
+      "end_date": "Fecha de fin (opcional)",
       "summary": "¿Qué vas a hacer?",
       "summary_placeholder": "Por ejemplo: Salir a correr 20 minutos",
       "summary_help": "Una descripción breve. Empieza con tu criterio; añade los detalles que necesites.",
       "notify": "Avisarme",
       "date_required": "Elige una fecha.",
       "start_time_required": "Elige una hora de inicio.",
-      "end_date_required": "Elige una fecha de fin para la acción que se repite.",
-      "end_time_required": "Elige una hora de fin.",
       "summary_required": "Describe la acción.",
       "create_failed": "No pudimos añadir la acción. Inténtalo más tarde.",
       "update_failed": "No pudimos actualizar la acción. Inténtalo más tarde.",
@@ -144,7 +141,10 @@
         "4": "vie",
         "5": "sáb",
         "6": "dom"
-      }
+      },
+      "end_date_help": "Déjala vacía para seguir sin fecha de fin.",
+      "duration": "Cuánto dura",
+      "duration_none": "Sin definir"
     },
     "repeat": {
       "daily": "Diario",
@@ -154,7 +154,11 @@
       "yearly": "Anual"
     },
     "deleted": "Se eliminó «{{summary}}».",
-    "delete_failed": "No pudimos eliminar la acción. Inténtalo de nuevo."
+    "delete_failed": "No pudimos eliminar la acción. Inténtalo de nuevo.",
+    "duration": {
+      "h": "{{count}} h",
+      "m": "{{count}} min"
+    }
   },
   "category": {
     "relationships": "Relaciones",
@@ -440,5 +444,13 @@
     "failed": "No se pudo leer. Inténtalo de nuevo o añádela desde una meta.",
     "saved_one": "Acción añadida.",
     "saved_other": "{{count}} acciones añadidas."
+  },
+  "ended": {
+    "on": "Terminó el {{date}}",
+    "title": "Terminadas hace poco",
+    "renew": "Renovar",
+    "renew_named": "Renovar: {{summary}}",
+    "renewed": "«{{summary}}» sigue desde hoy, sin fecha de fin.",
+    "failed": "No pudimos renovar la acción. Inténtalo de nuevo."
   }
 }

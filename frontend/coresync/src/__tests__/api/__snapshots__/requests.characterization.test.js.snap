@@ -139,6 +139,32 @@ exports[`API layer requests (characterization) > action.api.js › getActionsAPI
 }
 `;
 
+exports[`API layer requests (characterization) > action.api.js › renewActionAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/actions/actionId-1/renew",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "actionId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
 exports[`API layer requests (characterization) > action.api.js › restoreActionAPICall 1`] = `
 {
   "calls": [

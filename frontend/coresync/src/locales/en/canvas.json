@@ -114,16 +114,13 @@
       "start_time": "Start time",
       "repeat_toggle": "Repeat this action",
       "repeat": "Repeat",
-      "end_date": "End date",
-      "end_time": "End time",
+      "end_date": "End date (optional)",
       "summary": "What will you do?",
       "summary_placeholder": "For example: Go for a 20-minute run",
       "summary_help": "A short description. It starts with your target; add any details you need.",
       "notify": "Notify me",
       "date_required": "Choose a date.",
       "start_time_required": "Choose a start time.",
-      "end_date_required": "Choose an end date for the repeating action.",
-      "end_time_required": "Choose an end time.",
       "summary_required": "Describe the action.",
       "create_failed": "We couldn't add the action. Please try again later.",
       "update_failed": "We couldn't update the action. Please try again later.",
@@ -141,7 +138,10 @@
         "4": "Fri",
         "5": "Sat",
         "6": "Sun"
-      }
+      },
+      "end_date_help": "Leave it empty to keep going.",
+      "duration": "How long it takes",
+      "duration_none": "Not set"
     },
     "repeat": {
       "daily": "Daily",
@@ -151,7 +151,11 @@
       "yearly": "Yearly"
     },
     "deleted": "Deleted \"{{summary}}\".",
-    "delete_failed": "We couldn't delete the action. Please try again."
+    "delete_failed": "We couldn't delete the action. Please try again.",
+    "duration": {
+      "h": "{{count}} h",
+      "m": "{{count}} min"
+    }
   },
   "category": {
     "relationships": "Relationships",
@@ -433,5 +437,13 @@
     "failed": "Couldn't read that. Try again or add it from a goal.",
     "saved_one": "Action added.",
     "saved_other": "{{count}} actions added."
+  },
+  "ended": {
+    "on": "Ended {{date}}",
+    "title": "Ended recently",
+    "renew": "Renew",
+    "renew_named": "Renew {{summary}}",
+    "renewed": "“{{summary}}” goes on from today, with no end date.",
+    "failed": "We couldn't renew the action. Please try again."
   }
 }

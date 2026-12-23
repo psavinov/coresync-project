@@ -51,12 +51,14 @@ describe('ActionEditor', () => {
     userEvent.click(screen.getByLabelText('Repeat this action'));
     userEvent.selectOptions(screen.getByLabelText('Repeat'), 'weekly');
     setDay('endDate', '20');
+    userEvent.selectOptions(screen.getByLabelText('How long it takes'), '1 h 30 min');
     userEvent.click(screen.getByRole('button', { name: /More options/ }));   // DS-23: reminders are optional
     userEvent.click(screen.getByLabelText('Notify me'));
     save();
     expect(props.addAction).toHaveBeenCalledWith('u1', {
       goal_id: 'g1', value_id: 'v1', summary: 'once a month', repeat: true, type: 'min',
-      notify: true, start_date: '2024-05-10T09:00:00', end_date: '2024-05-20T09:00:00',   // DS-23: next full hour
+      notify: true, start_date: '2024-05-10T09:00:00', end_date: '2024-05-20T00:00:00',   // DS-23: next full hour
+      duration_minutes: 90,
       repeat_rule: 'weekly',
     }, 'jwt-token', expect.any(Function), expect.any(Function));
     expect(props.setOpen).toHaveBeenCalledWith(false);
@@ -84,12 +86,20 @@ describe('ActionEditor', () => {
     await waitFor(() => expect(summary).toHaveFocus());
   });
 
-  test('repeating actions require an end date', () => {
+  test('[I-04.28] a repeating action goes on without an end date', () => {
     const { props } = renderEditor();
     userEvent.click(screen.getByLabelText('Repeat this action'));
-    userEvent.click(screen.getByRole('button', { name: 'Save' }));
-    expect(props.addAction).not.toHaveBeenCalled();
-    expect(screen.getByRole('alert')).toHaveTextContent('Choose an end date for the repeating action.');
+    expect(screen.getByLabelText('End date (optional)')).toHaveAccessibleDescription('Leave it empty to keep going.');
+    save();
+    expect(props.addAction.mock.calls[0][1]).toMatchObject({ repeat: true, repeat_rule: 'daily', end_date: null, duration_minutes: null });
+  });
+
+  test('[I-04.28] an older action keeps the length its end time said; the end date can be cleared', () => {
+    const { props } = renderEditor({ action: { ...ACTION, repeat: true, repeat_rule: 'daily', end_date: '2024-06-01T09:25:00' } });
+    expect(screen.getByLabelText('How long it takes')).toHaveValue('25');       // not one of the presets
+    fireEvent.change(document.getElementById('endDate'), { target: { value: '' } });
+    save();
+    expect(props.updateAction.mock.calls[0][2]).toMatchObject({ end_date: null, duration_minutes: 25 });
   });
 
   test('edit mode updates the existing action', () => {

@@ -13,6 +13,11 @@ GENDERS = ("male", "female", "other", "preferNotToSay")
 AGE_RANGES = ("0-17", "18-24", "25-34", "35-44", "45-54", "55-64", "65+")
 
 
+MAX_DURATION_MINUTES = 24 * 60
+DurationMinutes = Annotated[int, Field(ge=1, le=MAX_DURATION_MINUTES)]      # I-04.28: how long an action takes
+LocalDay = Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}$")]
+
+
 def normalize_repeat_rule(value):
     if isinstance(value, str):
         return REPEAT_RULE_ALIASES.get(value, value)

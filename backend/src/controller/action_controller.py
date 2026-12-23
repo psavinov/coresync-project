@@ -15,6 +15,7 @@ from db.model.notification import Notification, NotificationUpdate
 from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from util.archive import ACTIVE, list_query, restore_group
+from util.date_util import action_minutes
 from util.concurrency import after_update, etag, guarded_update
 from util.change_log import record_changes, record_lifecycle
 from suggestions.links import template_problem
@@ -123,7 +124,7 @@ def update_action_notification(user_id, action_id):
     if mode == 1:
         expire_at = local_to_utc(end_of_day(local_now(tz)), tz)
     else:
-        last_day = action.get("end_date") or action.get("start_date")
+        last_day = action.get("end_date") or (None if action.get("repeat") else action.get("start_date"))
         expire_at = local_to_utc(end_of_day(last_day), tz) if last_day else END_OF_TIME
     now = utcnow()
 
@@ -158,6 +159,34 @@ def update_action(user_id, action_id):
     reminder_schedule.sync_action(get_db(), updated_action, reminder_schedule.user_timezone(g.current_user))
 
     return Action(**updated_action).to_json(), 200, {"ETag": etag(updated_action)}
+
+
+@bp.route("/users/<user_id>/actions/<action_id>/renew", methods=["POST"])
+@returns_json
+@token_required
+def renew_action(user_id, action_id):
+    """Go on with a repeating action whose last day has passed (I-04.28): it gets no end date, is due again from today,
+    and the days in between count as a pause, not as missed. An action that hasn't ended is answered unchanged."""
+    query = {"_id": action_id, "user_id": user_id, **ACTIVE}
+    action = get_db().actions.find_one(query)
+    if action is None:
+        return not_found("Action")
+    today = local_now(resolve_timezone(g.current_user)).date()
+    last = action["end_date"].date() if action.get("repeat") and action.get("end_date") else None
+    if last is None or last >= today:
+        return Action(**action).to_json(), 200, {"ETag": etag(action)}
+    pauses = list(action.get("pauses") or [])
+    resumes = last + datetime.timedelta(days=1)
+    if resumes < today:
+        pauses.append({"from": resumes.isoformat(), "until": today.isoformat(), "source": "renew"})
+    update = {"end_date": None, "duration_minutes": action_minutes(action), "pauses": pauses, "last_modified_date": utcnow()}
+    before, problem = guarded_update(get_db().actions, query, update, "Action")
+    if problem:
+        return problem
+    record_changes(get_db(), user_id, "action", action_id, before, {"end_date": None})
+    renewed = after_update(before, update)
+    reminder_schedule.sync_action(get_db(), renewed, reminder_schedule.user_timezone(g.current_user))
+    return Action(**renewed).to_json(), 200, {"ETag": etag(renewed)}
 
 
 @bp.route("/users/<user_id>/actions/<action_id>", methods=["DELETE"])

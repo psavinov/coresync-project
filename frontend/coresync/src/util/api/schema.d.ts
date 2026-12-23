@@ -1197,6 +1197,23 @@ export interface paths {
         patch: operations["action_update_action_notification_patch"];
         trace?: never;
     };
+    "/api/v1/users/{user_id}/actions/{action_id}/renew": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Go on with a repeating action whose last day has passed (I-04.28): it gets no end date, is due again from today, and the days in between count as a pause, not as missed. An action that hasn't ended is */
+        post: operations["action_renew_action_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/{user_id}/actions/{action_id}/restore": {
         parameters: {
             query?: never;
@@ -2561,6 +2578,11 @@ export interface components {
              */
             archived_at?: string | null;
             /**
+             * Duration Minutes
+             * @default null
+             */
+            duration_minutes?: number | null;
+            /**
              * End Date
              * @default null
              */
@@ -2674,6 +2696,11 @@ export interface components {
              */
             create_date: string;
             /**
+             * Duration Minutes
+             * @default null
+             */
+            duration_minutes: number | null;
+            /**
              * End Date
              * @default null
              */
@@ -2690,6 +2717,8 @@ export interface components {
              * @default false
              */
             notify: boolean;
+            /** Pauses */
+            pauses: components["schemas"]["Pause"][];
             /**
              * Repeat
              * @default false
@@ -2729,6 +2758,11 @@ export interface components {
         };
         /** ActionUpdate */
         ActionUpdate: {
+            /**
+             * Duration Minutes
+             * @default null
+             */
+            duration_minutes?: number | null;
             /**
              * End Date
              * @default null
@@ -3269,6 +3303,26 @@ export interface components {
             items: Record<string, never>[];
             /** @description Pass as `cursor` for the next page; null on the last page. */
             next_cursor?: string | null;
+        };
+        /**
+         * Pause
+         * @description Local days on which the action isn't due: `from` (inclusive) up to `until`, the first active day again
+         *     (missing: until resumed). Written by the server only.
+         */
+        Pause: {
+            /** From */
+            from: string;
+            /**
+             * Source
+             * @default renew
+             * @constant
+             */
+            source?: "renew";
+            /**
+             * Until
+             * @default null
+             */
+            until?: string | null;
         };
         /** Profile */
         Profile: {
@@ -9539,6 +9593,92 @@ export interface operations {
                     "application/json": components["schemas"]["Error"] & {
                         /** @enum {unknown} */
                         code?: "NOT_FOUND";
+                    };
+                };
+            };
+            /** @description Internal Server Error: `SERVER_ERROR` */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "SERVER_ERROR";
+                    };
+                };
+            };
+        };
+    };
+    action_renew_action_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The item's ETag (`"<version>"`) as loaded; a newer version answers 412 PRECONDITION_FAILED and writes nothing (I-15.06, docs/api/concurrency.md). */
+                "If-Match"?: string;
+            };
+            path: {
+                user_id: string;
+                action_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActionResponse"];
+                };
+            };
+            /** @description Unauthorized: `UNAUTHORIZED` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "UNAUTHORIZED";
+                    };
+                };
+            };
+            /** @description Forbidden: `FORBIDDEN` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "FORBIDDEN";
+                    };
+                };
+            };
+            /** @description Not Found: `NOT_FOUND` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "NOT_FOUND";
+                    };
+                };
+            };
+            /** @description Error: `PRECONDITION_FAILED` */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "PRECONDITION_FAILED";
                     };
                 };
             };

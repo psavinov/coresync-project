@@ -6,6 +6,8 @@ Una acción es un paso concreto hacia una meta: «Correr 3 km el martes», «Lee
 
 Una acción puede ocurrir una vez o repetirse cada día, semana, dos semanas, mes o año. Cada vez que toca es una repetición; aparece en **Hoy** y en tus recordatorios.
 
+Una acción que se repite sigue hasta que la detengas. Si le pones fecha de fin, termina después de ese día; **Renovar**, en Hoy o en la página de la meta, la pone en marcha otra vez, y los días intermedios no cuentan como perdidos.
+
 ## Registros
 
 Cuando llega una repetición, regístrala: **hecha** u **omitida**. Los registros alimentan tu cumplimiento y el esfuerzo de tu puntuación de alineación. Las repeticiones sin responder de la última semana se pueden completar en la revisión semanal.

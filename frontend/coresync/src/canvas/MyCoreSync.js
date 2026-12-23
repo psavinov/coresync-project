@@ -52,7 +52,7 @@ const MyCoreSync = memo(function MyCoreSync({
     values, goals, actions, loaded,
     getValues, addValue, updateValue, deleteValue, reorderValues,
     getGoals, addGoal, updateGoal, deleteGoal, reorderGoals,
-    getActions, addAction, addActions, updateAction, deleteAction
+    getActions, addAction, addActions, updateAction, renewAction, deleteAction
   } = useCanvas();
 
   const routeGoal = routeGoalId ? goals.find((goal) => goal._id === routeGoalId) : null;
@@ -128,7 +128,8 @@ const MyCoreSync = memo(function MyCoreSync({
         )}
 
         {!routedValueId && today && !startWizard && loaded.values && loaded.goals && (
-          <TodayView values={values} goals={goals} addAction={addAction} onAddValue={() => onAdd && onAdd('value')} />
+          <TodayView values={values} goals={goals} actions={actions} addAction={addAction} renewAction={renewAction}
+            onAddValue={() => onAdd && onAdd('value')} />
         )}
 
         {selectedValue && tree && (
@@ -148,7 +149,7 @@ const MyCoreSync = memo(function MyCoreSync({
           <GoalDetail key={routeGoal._id} goal={routeGoal} value={selectedValue} goals={filteredGoals}
             actions={actions.filter((action) => action.goal_id === routeGoal._id)}
             updateGoal={updateGoal} addGoal={addGoal} deleteGoal={deleteGoal} reloadGoals={reloadGoals}
-            addAction={addAction} addActions={addActions} updateAction={updateAction} deleteAction={deleteAction} />
+            addAction={addAction} addActions={addActions} updateAction={updateAction} renewAction={renewAction} deleteAction={deleteAction} />
         )}
 
         {adding?.kind === 'value' && (

@@ -11,7 +11,7 @@ vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../../analytics/client', async (importOriginal) => ({ ...(await importOriginal()), trackEvent: vi.fn() }));
 
 const ON = { features: { 'ai.requests_per_day': 10, 'ai.coaching': true }, flags: { ai_kill_switch: false, ai_coaching: true }, upgrades: {} };
-const WALK = { version: 3, start_date: '2026-10-01T07:00:00', end_date: '2027-06-01T07:30:00', repeat: true,
+const WALK = { version: 3, start_date: '2026-10-01T07:00:00', end_date: '2027-06-01T07:30:00', duration_minutes: 30, repeat: true,
   repeat_rule: 'daily', goal_id: 'g1', summary: 'Evening walk' };
 const DRAFTS = {
   use_case: 'reschedule', kind: 'draft', label: 'ai_suggestion',
@@ -53,10 +53,11 @@ beforeEach(() => {
 
 describe('movedTimes (I-16.13)', () => {
   test('keeps the days and the length, moves the time', () => {
-    expect(movedTimes(WALK, '19:30')).toEqual({ start_date: '2026-10-01T19:30:00', end_date: '2027-06-01T20:00:00' });
-    expect(movedTimes({ start_date: '2026-12-01T21:00:00', end_date: '2026-12-01T22:30:00' }, '23:00'))
-      .toEqual({ start_date: '2026-12-01T23:00:00', end_date: '2026-12-01T23:59:00' });   // capped at 23:59
-    expect(movedTimes({ start_date: '2026-12-01T21:00:00' }, '08:15')).toEqual({ start_date: '2026-12-01T08:15:00' });
+    expect(movedTimes(WALK, '19:30')).toEqual({ start_date: '2026-10-01T19:30:00', duration_minutes: 30, end_date: '2027-06-01T00:00:00' });
+    expect(movedTimes({ start_date: '2026-12-01T21:00:00', end_date: '2026-12-01T22:30:00', duration_minutes: 90 }, '23:00'))
+      .toEqual({ start_date: '2026-12-01T23:00:00', duration_minutes: 90, end_date: null });
+    expect(movedTimes({ repeat: true, start_date: '2026-12-01T21:00:00' }, '08:15'))
+      .toEqual({ start_date: '2026-12-01T08:15:00', duration_minutes: null, end_date: null });
   });
 });
 
@@ -76,7 +77,7 @@ describe('Coach on Today (I-16.13, I-16.14)', () => {
     const [patch] = writes();
     expect(patch.method).toBe('PATCH');
     expect(patch.url).toBe('http://api.test/api/v1/users/u1/actions/a1');
-    expect(patch.body).toEqual({ start_date: '2026-10-01T19:30:00', end_date: '2027-06-01T20:00:00' });
+    expect(patch.body).toEqual({ start_date: '2026-10-01T19:30:00', duration_minutes: 30, end_date: '2027-06-01T00:00:00' });
     expect(patch.headers['If-Match']).toBe('"3"');
     expect(await screen.findByText('“Evening walk” is now at 19:30.')).toBeInTheDocument();
     expect(analytics.trackEvent).toHaveBeenCalledWith('ai_draft_accepted', { use_case: 'reschedule', edited: false });

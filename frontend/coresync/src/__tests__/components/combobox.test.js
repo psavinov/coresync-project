@@ -159,6 +159,6 @@ describe('action ideas in the action dialog (I-03.13 via I-04.18)', () => {
     render(<ActionEditor value={VALUE} goal={GOAL} type="min" setOpen={vi.fn()} addAction={vi.fn()} updateAction={vi.fn()}
       action={{ _id: 'a1', summary: 'Old', type: 'min', repeat: false, start_date: '2024-05-10T09:00:00' }} />, FEEDBACK);
     expect(suggestionsApi.getActionSuggestionsAPICall).not.toHaveBeenCalled();
-    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: /What will you do/ })).not.toBeInTheDocument();
   });
 });

@@ -8,11 +8,12 @@ import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
 import { useConfirm, useToast } from '../components/feedback/FeedbackProvider';
 import { getActionLogsAPICall } from '../util/api/actionLog.api';
-import { actionTimes, formatDisplayDateTime, formatIsoDay, toDate } from '../util/dates';
+import { actionTimes, endedOn, formatDisplayDate, formatDisplayDateTime, formatIsoDay, toDate } from '../util/dates';
 import { setNotificationModeAPICall } from '../util/api/notification.api';
 import ActionEditor from './ActionEditor';
 import { normalizeRepeatRule } from './repeatRules';
 import GoalEditor from './GoalEditor';
+import { RenewButton } from './EndedActions';
 import { LevelSuggestions, groupByLevel, useActionSuggestions } from './ActionSuggestions';
 import UpgradePrompt from '../components/common/UpgradePrompt';
 import { useEntitlement } from '../context/useEntitlement';
@@ -22,6 +23,7 @@ import PageHeader from '../components/layout/PageHeader';
 
 export const LEVELS = ['min', 'mid', 'max'];
 const WEEKS = 4;
+const DOT = ' \u00b7 ';
 
 /** "due_in" / "due_today" / "overdue" / "none" with the day count, for the countdown. */
 export function deadlineState(deadline, today = new Date()) {
@@ -73,8 +75,10 @@ export function weeklyDone(logs, actionId, today = new Date()) {
 function Schedule({ action }) {
   const { t } = useTranslation('canvas');
   if (!action.repeat) return <>{formatDisplayDateTime(action.start_date)}</>;
-  const times = actionTimes(action);   // B-069
-  return <>{t(`action.repeat.${normalizeRepeatRule(action.repeat_rule)}`)}{times && ` · ${times}`}</>;
+  const ended = endedOn(action);       // I-04.28
+  const parts = [t(`action.repeat.${normalizeRepeatRule(action.repeat_rule)}`), actionTimes(action),   // B-069
+    ended && t('ended.on', { date: formatDisplayDate(ended) })];
+  return <>{parts.filter(Boolean).join(DOT)}</>;
 }
 
 /** Per-action menu: edit, delete (with Undo), and the reminder controls that left the bell in I-08.15. */
@@ -111,7 +115,7 @@ function ActionMenu({ action, onEdit, onDelete, onPause, onStop, onMove }) {
  * delete or pause the reminders of each level's actions. One editor surface at a time (I-04.11).
  */
 const GoalDetail = memo(function GoalDetail({
-  goal, value, goals = [], actions, updateGoal, addGoal, deleteGoal, addAction, updateAction, deleteAction,
+  goal, value, goals = [], actions, updateGoal, addGoal, deleteGoal, addAction, updateAction, renewAction, deleteAction,
   reloadGoals = () => {}, addActions = null,
 }) {
   const { t } = useTranslation('canvas');
@@ -289,6 +293,9 @@ const GoalDetail = memo(function GoalDetail({
                             onEdit={(item) => setEditor({ kind: 'action', type: level, action: item })} />
                         </span>
                         <small className="text-muted d-block"><Schedule action={action} /></small>
+                        {endedOn(action) && renewAction && (
+                          <RenewButton action={action} renewAction={renewAction} className="mb-1" />
+                        )}
                         <span className={styles.weeks} role="img"
                           aria-label={t('ladder.weeks', { counts: weeks.join(', ') })}>
                           {weeks.map((n, i) => <span key={i} className={`${styles.week} ${n ? styles.weekDone : ''}`}>{n}</span>)}

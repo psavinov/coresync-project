@@ -6,6 +6,8 @@ An action is a concrete step towards a goal: "Run 3 km on Tuesday", "Read 20 pag
 
 An action can happen once or repeat daily, weekly, every two weeks, monthly or yearly. Each time it's due is an occurrence; it appears in **Today** and in your reminders.
 
+A repeating action goes on until you stop it. If you give it an end date, it ends after that day; **Renew** on Today or on the goal page starts it again, and the days in between don't count as missed.
+
 ## Check-ins
 
 When an occurrence comes up, check in: **done** or **skipped**. Check-ins feed your follow-through and the effort side of your alignment score. Missed occurrences from the last week can be answered in the weekly review.

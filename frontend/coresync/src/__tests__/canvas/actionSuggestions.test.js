@@ -68,11 +68,11 @@ describe('action ideas: helpers (I-03.13)', () => {
     expect(nextFullHour(now)).toEqual(new Date(2026, 4, 10, 10, 0));
     expect(actionFromSuggestion(idea('a', 'mid', { repeat_rule: 'biweekly' }), GOAL, now)).toEqual({
       goal_id: GOAL._id, value_id: GOAL.value_id, summary: 'Idea a', type: 'mid', repeat: true, repeat_rule: 'bi-weekly',
-      notify: false, start_date: '2026-05-10T10:00:00', end_date: '2026-08-02T10:00:00',
+      notify: false, start_date: '2026-05-10T10:00:00', end_date: null, duration_minutes: expect.anything(),
       template_id: 'family.dinner.a',
     });
     const once = actionFromSuggestion(idea('b', 'max', { repeat_rule: null, duration_minutes: 30 }), GOAL, now);
-    expect(once).toMatchObject({ repeat: false, start_date: '2026-05-10T10:00:00', end_date: '2026-05-10T10:30:00' });
+    expect(once).toMatchObject({ repeat: false, start_date: '2026-05-10T10:00:00', end_date: null, duration_minutes: 30 });
     expect(once).not.toHaveProperty('repeat_rule');
   });
 

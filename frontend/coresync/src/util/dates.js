@@ -5,7 +5,7 @@
  * ("2024-05-10T09:30:00", see backend util/time_util.py); they are parsed as
  * local time and formatted back the same way.
  */
-import { addDays, addHours, format, isValid, parseISO, set } from 'date-fns';
+import { addDays, addMinutes, format, isValid, parseISO, set } from 'date-fns';
 import { enUS, es, ru } from 'date-fns/locale';
 import { activeLanguage } from '../i18n';
 
@@ -63,16 +63,35 @@ export function timeOf(value) {
 }
 
 /**
- * B-069: when an action happens, as shown in lists: "07:00–07:30" for a repeating action (its start and end time),
- * "07:00" for a one-off (its end is just start + 1 h) or when both times are the same; '' without a start.
+ * How long an action takes, in minutes, or null when it wasn't said (I-04.28). Actions saved before `duration_minutes`
+ * existed say it with the time of day of their end date (backend: util.date_util.action_minutes).
+ */
+export function actionMinutes(action) {
+  if (action?.duration_minutes) return action.duration_minutes;
+  const start = toDate(action?.start_date);
+  const end = toDate(action?.end_date);
+  if (!start || !end) return null;
+  const until = action.repeat ? atTime(start, timeOf(end)) : end;
+  const minutes = Math.floor((until - start) / 60000);
+  return minutes > 0 && minutes <= 24 * 60 ? minutes : null;
+}
+
+/**
+ * B-069: when an action happens, as shown in lists: "07:00–07:30" when its length is known, else "07:00"; '' without a
+ * start. An older one-off without a length shows its start only (its end was always start + 1 h).
  */
 export function actionTimes(action) {
   const start = toDate(action?.start_date);
   if (!start) return '';
   const from = format(start, 'HH:mm');
-  const end = action.repeat ? toDate(action.end_date) : null;
-  const to = end ? format(end, 'HH:mm') : from;
-  return to === from ? from : `${from}–${to}`;
+  const minutes = action.repeat || action.duration_minutes ? actionMinutes(action) : null;
+  return minutes ? `${from}–${format(addMinutes(start, minutes), 'HH:mm')}` : from;
+}
+
+/** The last day of a repeating action that is over (before `today`), else null (I-04.28). */
+export function endedOn(action, today = new Date()) {
+  const last = action?.repeat ? toDate(action.end_date) : null;
+  return last && formatIsoDay(last) < formatIsoDay(today) ? last : null;
 }
 
 /** Same day as `value`, at the "HH:mm" time (seconds/ms zeroed). Never mutates `value`. */
@@ -82,6 +101,4 @@ export function atTime(value, time) {
 }
 
 export const tomorrow = () => addDays(new Date(), 1);
-
-export const plusHours = (value, hours) => addHours(toDate(value), hours);
 

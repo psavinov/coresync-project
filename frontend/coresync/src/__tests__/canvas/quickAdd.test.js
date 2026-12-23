@@ -62,7 +62,7 @@ describe('Quick add (I-16.16)', () => {
     await waitFor(() => expect(addAction).toHaveBeenCalledTimes(1));
     expect(addAction.mock.calls[0][1]).toMatchObject({
       goal_id: 'g2', value_id: 'v2', summary: 'Run 8 km', repeat: true, repeat_rule: 'weekly', type: 'min',
-      start_date: '2024-05-11T09:00:00', end_date: '2024-08-03T09:00:00',
+      start_date: '2024-05-11T09:00:00', end_date: null, duration_minutes: null,
     });
     expect(await screen.findByText('Action added.')).toBeInTheDocument();
     expect(analytics.trackEvent).toHaveBeenCalledWith('quick_add_saved', { actions: 1, edited: false });

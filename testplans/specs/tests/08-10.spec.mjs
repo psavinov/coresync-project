@@ -46,9 +46,10 @@ test('ACT-003..005 · Repeat options and end date', async ({ page }) => {
   let d = await openAdd(page, 'Target');
   await d.getByLabel('What will you do?').fill('No end');
   await d.getByLabel('Repeat this action').check();
+  await expect(d.getByLabel('End date')).toHaveValue('');
   await d.getByRole('button', { name: 'Save' }).click();
-  await expect(d.getByText('Choose an end date for the repeating action.').first()).toBeVisible();
-  await d.getByRole('button', { name: 'Close' }).first().click();
+  await expect(d).toHaveCount(0);                                 // I-04.28: no end date needed
+  await expect(level(page, 'Target').getByRole('listitem').filter({ hasText: 'No end' })).toContainText('Daily');
   for (const opt of ['Weekly', 'Every 2 weeks', 'Monthly', 'Yearly']) {
     d = await openAdd(page, 'Target');
     await d.getByLabel('What will you do?').fill(`Rep ${opt}`);
@@ -61,14 +62,13 @@ test('ACT-003..005 · Repeat options and end date', async ({ page }) => {
   }
 });
 
-test('ACT-006 · Start and end time', async ({ page }) => {
+test('ACT-006 · Start time and length', async ({ page }) => {
   await goalPage(page);
   const d = await openAdd(page);
   await d.getByLabel('What will you do?').fill('Morning stretch');
   await d.getByLabel('Start time').fill('07:00');
   await d.getByLabel('Repeat this action').check();
-  await d.getByLabel('End date').fill(isoDay(10));
-  await d.getByLabel('End time').fill('07:30');
+  await d.getByLabel('How long it takes').selectOption({ label: '30 min' });
   await d.getByRole('button', { name: 'Save' }).click();
   await expect(d).toHaveCount(0);
   await expect(level(page, 'Minimum').getByRole('listitem').filter({ hasText: 'Morning stretch' })).toContainText('07:00–07:30');
@@ -473,11 +473,27 @@ test('ACT-022 · New action defaults: summary first, next full hour, reminder su
   await expect(d.getByLabel('Date', { exact: true })).toHaveValue(/^\d{4}-\d\d-\d\d$/);
   const start = await d.getByLabel('Start time').inputValue();
   expect(start).toMatch(/^\d\d:00$/);
-  const end = await d.getByLabel('End time').inputValue().catch(() => '');
-  if (end) expect(Number(end.slice(0, 2))).toBe((Number(start.slice(0, 2)) + 1) % 24);
+  await expect(d.getByLabel('How long it takes')).toHaveValue('');
   await expect(d.getByRole('button', { name: /^More options/ }).or(d.getByRole('button', { name: /^Fewer options/ }))).toBeVisible();
   const toggle = d.getByRole('button', { name: /^More options/ });
   if (await toggle.count()) await expect(toggle).toContainText(/Reminder (on|off)/);
+});
+
+test('ACT-023 · Renew an ended action from Today', async ({ page }) => {
+  const u = await persona({ data: true });
+  const { goal, value } = u.seed[0];
+  await api('POST', `/users/${u.id}/actions`, { token: u.token, body: { summary: 'Old habit', goal_id: goal._id, value_id: value._id,
+    type: 'min', repeat: true, repeat_rule: 'daily', notify: false, start_date: `${isoDay(-20)}T07:00:00`, end_date: `${isoDay(-6)}T07:20:00` } });
+  await openApp(page, u);
+  await expect(page.getByRole('heading', { name: 'Ended recently' })).toBeVisible();
+  await page.goto(`/app/goals/${goal._id}`);
+  const item = main(page).getByRole('listitem').filter({ hasText: 'Old habit' }).last();
+  await expect(item).toContainText('Ended');
+  await page.goto('/app');
+  await page.getByRole('button', { name: 'Renew Old habit' }).click();
+  await expect(toast(page)).toContainText('goes on from today');
+  await expect(page.getByRole('heading', { name: 'Ended recently' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Mark Old habit done' })).toBeVisible();
 });
 
 test('REP-037 · Report header; one filled next-step button', async ({ page }) => {

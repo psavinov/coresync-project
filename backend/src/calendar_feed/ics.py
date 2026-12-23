@@ -3,11 +3,12 @@
 Action `start_date`/`end_date` are the user's local wall-clock times (util/time_util), so events are written with
 `TZID=<the user's zone>` plus a VTIMEZONE generated from zoneinfo (Outlook needs it; Apple and Google accept it).
 
-* One-off action: one event, `start_date` → `end_date` (30 min when there's no later end).
-* Repeating action: one event with an RRULE; `end_date` is the last day (UNTIL), its time of day the end time.
+* One-off action: one event of the action's duration (`action_minutes`; 30 min when it has none).
+* Repeating action: one event with an RRULE; `end_date` is the last day (UNTIL), or missing (no end). Paused days are
+  EXDATEs; a pause without an end ends the series the day before it, and a one-off on a paused day is left out.
   Rules match util/date_util.matches_recurrence, including its clamping: a monthly action on the 31st falls on the
   last day of shorter months (`BYMONTHDAY=28,29,30,31;BYSETPOS=-1`), a yearly one on Feb 29 on Feb 28.
-* Midnight start with no end time → all-day event.
+* Midnight start without a duration → all-day event.
 * Archived actions and ones that ended more than `KEEP_PAST` ago are left out.
 """
 import datetime as dt
@@ -15,6 +16,8 @@ import hashlib
 
 from icalendar import Calendar, Event, Timezone, vRecur
 
+from report.occurrences import occurrences
+from util.date_util import action_minutes
 from util.time_util import UTC
 
 PRODID = "-//CoreSync//Calendar feed 1.0//EN"
@@ -54,16 +57,43 @@ def rrule(action, tz, all_day):
 
 def _times(action):
     """(start, end, all_day) as naive local datetimes / dates."""
-    start = action["start_date"]
-    end = action.get("end_date")
-    if action.get("repeat"):   # end_date = last day; its time of day = end time
-        end = dt.datetime.combine(start.date(), end.time()) if end else None
-    all_day = start.time() == dt.time(0) and (end is None or end.time() == dt.time(0))
-    if all_day:
+    start, minutes = action["start_date"], action_minutes(action)
+    if start.time() == dt.time(0) and not minutes:
         return start.date(), start.date() + dt.timedelta(days=1), True
-    if end is None or end <= start:
-        end = start + DEFAULT_DURATION
-    return start, end, False
+    return start, start + (dt.timedelta(minutes=minutes) if minutes else DEFAULT_DURATION), False
+
+
+def _open_pause_from(action):
+    """The first day of the pause that has no end yet, or None."""
+    return min((dt.date.fromisoformat(p["from"]) for p in action.get("pauses") or [] if not p.get("until")), default=None)
+
+
+def _paused_starts(action):
+    """The days the series would fall on inside its finished pauses."""
+    series = {**action, "pauses": []}
+    days = set()
+    for pause in action.get("pauses") or []:
+        if pause.get("until"):
+            days.update(occurrences(series, dt.date.fromisoformat(pause["from"]),
+                                    dt.date.fromisoformat(pause["until"]) - dt.timedelta(days=1)))
+    return sorted(days)
+
+
+def _shown(action):
+    """The action as the calendar shows it (an open pause ends the series), or None when nothing of it is left."""
+    paused = _open_pause_from(action)
+    if paused is None:
+        pass
+    elif paused <= action["start_date"].date():
+        return None
+    elif action.get("repeat"):
+        last = action.get("end_date")
+        before = dt.datetime.combine(paused - dt.timedelta(days=1), dt.time())
+        action = {**action, "duration_minutes": action_minutes(action),
+                  "end_date": min(last, before) if last else before}
+    if not action.get("repeat") and not occurrences(action, action["start_date"].date(), action["start_date"].date()):
+        return None
+    return action
 
 
 def _ended_long_ago(action, now_local):
@@ -96,7 +126,10 @@ def build_calendar(actions, goals, values, tz, app_url=None, now=None):
 
     events, first_day, timed = [], None, False
     for action in sorted(actions, key=lambda a: (a.get("start_date") or dt.datetime.max, a["_id"])):
-        if not action.get("start_date") or _ended_long_ago(action, now_local):
+        if not action.get("start_date"):
+            continue
+        action = _shown(action)
+        if action is None or _ended_long_ago(action, now_local):
             continue
         start, end, all_day = _times(action)
         event = Event()
@@ -115,6 +148,10 @@ def build_calendar(actions, goals, values, tz, app_url=None, now=None):
             if recur is None:
                 continue
             event.add("rrule", recur)
+            skipped = _paused_starts(action)
+            if skipped:
+                event.add("exdate", skipped if all_day else
+                          [dt.datetime.combine(day, start.time(), tzinfo=tz) for day in skipped])
         path = " › ".join(t for t in (values.get(action.get("value_id")), goals.get(action.get("goal_id"))) if t)
         if path:
             event.add("description", path)

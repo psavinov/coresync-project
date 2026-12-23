@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { addHours, addWeeks, addMinutes, setMinutes, setSeconds, setMilliseconds } from 'date-fns';
+import { addHours, setMinutes, setSeconds, setMilliseconds } from 'date-fns';
 import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
 import { useEntitlement } from '../context/useEntitlement';
@@ -13,20 +13,17 @@ import styles from './canvas.module.css';
 
 export const PER_LEVEL = 5;
 export const BULK_COUNT = 3;
-export const REPEAT_WEEKS = 12;
 
 /** The next full hour after `now` (a one-click action starts then, like a new action in the editor). */
 export const nextFullHour = (now = new Date()) => setMilliseconds(setSeconds(setMinutes(addHours(now, 1), 0), 0), 0);
 
 /**
  * The create body for one suggestion (I-03.13): its summary and repeat rule, the goal's level, starting at the next
- * full hour. Repeating actions run for REPEAT_WEEKS weeks (the editor asks for an end date too); one-offs last
- * `duration_minutes` (or an hour). No reminder: that stays a choice made in the editor.
+ * full hour and as long as the suggestion says. Repeating actions have no end date (I-04.28). No reminder: that stays a choice made in the editor.
  */
 export function actionFromSuggestion(suggestion, goal, now = new Date()) {
   const start = nextFullHour(now);
   const repeat = !!suggestion.repeat_rule;
-  const end = repeat ? addWeeks(start, REPEAT_WEEKS) : addMinutes(start, suggestion.duration_minutes || 60);
   return {
     goal_id: goal._id,
     value_id: goal.value_id,
@@ -36,7 +33,8 @@ export function actionFromSuggestion(suggestion, goal, now = new Date()) {
     ...(repeat ? { repeat_rule: normalizeRepeatRule(suggestion.repeat_rule) } : {}),
     notify: false,
     start_date: toApiDateTime(start),
-    end_date: toApiDateTime(end),
+    end_date: null,
+    duration_minutes: suggestion.duration_minutes || null,
     template_id: suggestion.id,
   };
 }

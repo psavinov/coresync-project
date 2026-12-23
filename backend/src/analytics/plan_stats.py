@@ -27,6 +27,7 @@ import time
 from db.model.types import REPEAT_RULES
 from report import insights as report_insights
 from report import rules
+from report.occurrences import SCHEDULE_FIELDS
 from report.engine import STATUS_ALIGNED, STATUS_NONE, STATUS_OVER, STATUS_UNDER
 from util.time_util import utcnow
 
@@ -47,8 +48,7 @@ ACTIVE = {"archived_at": None}
 
 # What is read from the plan collections: never title, description, notes, category, template or target text.
 VALUE_FIELDS = {"_id": 1, "user_id": 1, "weight": 1}
-ACTION_FIELDS = {"_id": 1, "user_id": 1, "goal_id": 1, "value_id": 1, "repeat": 1, "repeat_rule": 1,
-                 "start_date": 1, "end_date": 1}
+ACTION_FIELDS = {"_id": 1, "user_id": 1, "goal_id": 1, "value_id": 1, **SCHEDULE_FIELDS}
 LOG_FIELDS = {"_id": 0, "user_id": 1, "action_id": 1, "occurrence_date": 1, "status": 1}
 GOAL_PLAIN_FIELDS = ("user_id", "value_id", "weight", "achieved", "deadline", "create_date", "last_modified_date")
 REPORT_FIELDS = {"_id": 0, "user_id": 1, "created_at": 1, "metrics.alignment": 1, "metrics.follow_through": 1,
