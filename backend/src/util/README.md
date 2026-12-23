@@ -7,6 +7,7 @@ Look here before writing a helper. Grouped by topic:
 | Requests and responses | [`http.py`](http.py), [`json_util.py`](json_util.py), [`pagination.py`](pagination.py), [`concurrency.py`](concurrency.py), [`idempotency.py`](idempotency.py), [`api_version.py`](api_version.py) |
 | Protection | [`rate_limit.py`](rate_limit.py), [`bot_protection.py`](bot_protection.py), [`security_headers.py`](security_headers.py), [`csp_reports.py`](csp_reports.py), [`passwords.py`](passwords.py), [`email_domains.py`](email_domains.py), [`age.py`](age.py), [`google_auth.py`](google_auth.py) |
 | Encryption | [`field_crypto.py`](field_crypto.py) |
+| Uploaded pictures | [`images.py`](images.py) |
 | Time | [`time_util.py`](time_util.py), [`date_util.py`](date_util.py), [`user_timezone.py`](user_timezone.py) |
 | Planning data | [`actions.py`](actions.py), [`action_logs.py`](action_logs.py), [`archive.py`](archive.py), [`pauses.py`](pauses.py), [`goal_measure.py`](goal_measure.py), [`reminder_schedule.py`](reminder_schedule.py), [`reminder_skips.py`](reminder_skips.py), [`insight_dismissals.py`](insight_dismissals.py), [`change_log.py`](change_log.py) |
 | Users | [`users.py`](users.py), [`profiles.py`](profiles.py), [`derived_signals.py`](derived_signals.py), [`ui_hints.py`](ui_hints.py) |

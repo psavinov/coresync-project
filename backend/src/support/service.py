@@ -25,6 +25,7 @@ from flask import current_app
 
 from db.model.base import new_id
 from metrics import count
+from util.images import InvalidImage, clean_image, webp_bytes
 from util.time_util import utcnow
 from util.users import normalize_email
 
@@ -37,8 +38,10 @@ MAX_SUBJECT = 200
 MAX_BODY = 10_000
 _REF_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"     # no 0/O, 1/I
 MAX_SCREENSHOT = 2 * 1024 * 1024                         # decoded bytes
-# Accepted screenshot formats, checked by their magic bytes (the declared type isn't trusted).
-_IMAGE_MAGIC = {"image/png": (b"\x89PNG\r\n\x1a\n",), "image/jpeg": (b"\xff\xd8\xff",), "image/webp": (b"RIFF",)}
+MAX_STORED_SCREENSHOT = 4 * 1024 * 1024                  # after re-encoding
+SCREENSHOT_QUALITY = 90                                  # small text stays readable
+SCREENSHOT_PIXELS = 15_000_000                           # a 5K screen fits
+MAX_SIDE = 16_383                                        # WebP's limit
 _DATA_URL = re.compile(r"^data:(image/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=\s]+)$")
 
 
@@ -46,8 +49,26 @@ class InvalidScreenshot(ValueError):
     pass
 
 
+def _fit_webp(image):
+    """Scale down what WebP can't hold, and what would keep a request busy for long."""
+    width, height = image.size
+    scale = min(1, MAX_SIDE / max(width, height), (SCREENSHOT_PIXELS / (width * height)) ** 0.5)
+    return image if scale == 1 else image.resize((max(1, int(width * scale)), max(1, int(height * scale))))
+
+
+def _webp(image):
+    """WebP bytes; a picture with too much detail for the encoder is saved at half size."""
+    for attempt in (image, image.reduce(2)):
+        try:
+            return webp_bytes(attempt, SCREENSHOT_QUALITY, method=0)
+        except ValueError:                               # Pillow: "encoding error 6"
+            continue
+    raise InvalidImage("can't be encoded")
+
+
 def decode_screenshot(data_url, now=None):
-    """An attachment dict from a `data:image/...;base64,` URL, or InvalidScreenshot."""
+    """An attachment dict from a `data:image/...;base64,` URL, or InvalidScreenshot. The picture is decoded and saved
+    again as WebP, so staff never open the uploaded file itself (ASVS V5.4.3) and its metadata is gone."""
     match = _DATA_URL.match(data_url or "") if isinstance(data_url, str) else None
     if not match or len(match.group(2)) > MAX_SCREENSHOT * 4 // 3 + 8:
         raise InvalidScreenshot("not a PNG, JPEG or WebP data URL of at most 2 MB")
@@ -55,11 +76,15 @@ def decode_screenshot(data_url, now=None):
         data = base64.b64decode(match.group(2), validate=False)
     except (binascii.Error, ValueError) as exc:
         raise InvalidScreenshot("bad base64") from exc
-    content_type = match.group(1)
-    if not data or len(data) > MAX_SCREENSHOT or not data.startswith(_IMAGE_MAGIC[content_type]) \
-            or (content_type == "image/webp" and data[8:12] != b"WEBP"):
+    if not data or len(data) > MAX_SCREENSHOT:
         raise InvalidScreenshot("not a PNG, JPEG or WebP image of at most 2 MB")
-    return {"_id": new_id(), "content_type": content_type, "size": len(data), "data": data, "at": now or utcnow()}
+    try:
+        data = _webp(clean_image(data, match.group(1), _fit_webp))
+    except InvalidImage as exc:
+        raise InvalidScreenshot(str(exc)) from exc
+    if len(data) > MAX_STORED_SCREENSHOT:
+        raise InvalidScreenshot("too large after re-encoding")
+    return {"_id": new_id(), "content_type": "image/webp", "size": len(data), "data": data, "at": now or utcnow()}
 
 
 def new_ref():

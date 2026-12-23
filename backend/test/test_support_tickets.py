@@ -1,9 +1,16 @@
 """Support tickets (I-14.11): model, admin API (list, status, assignee, reply by email), audited lookups."""
+import io
+import re
+from pathlib import Path
+
 import pytest
+from PIL import Image
 
 from conftest import auth, insert_user, make_admin
 from rbac.assignments import grant
-from support.service import COLLECTION, create_ticket
+from support import service
+from support.controller import MAX_REQUEST
+from support.service import COLLECTION, SCREENSHOT_PIXELS, InvalidScreenshot, create_ticket, decode_screenshot
 
 API = "/api/v1/admin/tickets"
 
@@ -106,7 +113,15 @@ def test_queued_reply_carries_the_reply_to_header(app, monkeypatch):
 # --- in-app feedback widget (I-14.12) --------------------------------------------------------------------------------
 
 WIDGET = "/api/v1/support/tickets"
-PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
+
+
+def _picture(fmt="PNG", size=(40, 30), **save):
+    out = io.BytesIO()
+    Image.new("RGB", size, (20, 90, 200)).save(out, fmt, **save)
+    return out.getvalue()
+
+
+PNG = _picture()
 
 
 def _data_url(data, kind="png"):
@@ -131,7 +146,7 @@ def test_widget_creates_a_ticket_with_metadata_and_screenshot(client, db, admin)
     assert ticket["context"] == {"app_version": "1.4.0", "route": "/app/report", "locale": "en", "theme": "dark",
                                  "request_id": "r-123"}
     shot = ticket["attachments"][0]
-    assert shot["content_type"] == "image/png" and shot["size"] == len(PNG)
+    assert shot["content_type"] == "image/webp" and shot["size"] == len(shot["data"])      # saved again, not the upload
 
     # Staff see the metadata but not the bytes, and download the screenshot separately (audited).
     detail = client.get(f"{API}/{out['_id']}", headers=admin).get_json()
@@ -139,7 +154,7 @@ def test_widget_creates_a_ticket_with_metadata_and_screenshot(client, db, admin)
     assert all("data" not in a for t in client.get(API, headers=admin).get_json()["items"]
                for a in t.get("attachments", []))
     file = client.get(f"{API}/{out['_id']}/attachments/{shot['_id']}", headers=admin)
-    assert file.status_code == 200 and file.data == PNG and file.mimetype == "image/png"
+    assert file.status_code == 200 and file.mimetype == "image/webp" and Image.open(io.BytesIO(file.data)).size == (40, 30)
     assert file.headers["Content-Disposition"].startswith("attachment;")
     assert file.headers["X-Content-Type-Options"] == "nosniff"
     assert db.audit_log.find_one({"action": "ticket.attachment"})["after"]["attachment_id"] == shot["_id"]
@@ -160,6 +175,54 @@ def test_widget_validation(client, db, payload, field):
     res = client.post(WIDGET, headers=auth("w2"), json=payload)
     assert res.status_code == 400 and res.get_json()["fields"][0]["field"] == field
     assert db[COLLECTION].count_documents({}) == 0
+
+
+@pytest.mark.parametrize("fmt, kind", [("PNG", "png"), ("JPEG", "jpeg"), ("WEBP", "webp")])
+def test_screenshot_is_rebuilt_from_its_pixels(fmt, kind):
+    exif = Image.Exif()
+    exif[0x010E] = "secret-metadata"
+    shot = decode_screenshot(_data_url(_picture(fmt, exif=exif) + b"<script>hidden</script>", kind))
+    stored = Image.open(io.BytesIO(shot["data"]))
+    assert stored.format == "WEBP" and stored.size == (40, 30) and not dict(stored.getexif())
+    assert b"secret-metadata" not in shot["data"] and b"hidden" not in shot["data"]
+
+
+def test_screenshot_must_be_readable_and_of_the_declared_type():
+    for data, kind in ((PNG, "jpeg"), (b"\x89PNG\r\n\x1a\n" + b"\x00" * 64, "png"), (PNG[:-30], "png")):
+        with pytest.raises(InvalidScreenshot):
+            decode_screenshot(_data_url(data, kind))
+
+
+def test_a_huge_screenshot_is_scaled_down():
+    shot = decode_screenshot(_data_url(_picture(size=(1000, 20_000))))
+    width, height = Image.open(io.BytesIO(shot["data"])).size
+    assert height <= 16_383 and width * height <= SCREENSHOT_PIXELS and abs(height / width - 20) < 0.2
+
+
+def test_a_picture_the_encoder_refuses_is_halved_then_rejected(monkeypatch):
+    real, sizes = service.webp_bytes, []
+
+    def picky(image, *args, **kwargs):
+        sizes.append(image.size)
+        if image.width > limit:
+            raise ValueError("encoding error 6")
+        return real(image, *args, **kwargs)
+
+    monkeypatch.setattr(service, "webp_bytes", picky)
+    limit = 20
+    assert Image.open(io.BytesIO(decode_screenshot(_data_url(PNG))["data"])).size == (20, 15)
+    limit = 10
+    with pytest.raises(InvalidScreenshot):
+        decode_screenshot(_data_url(PNG))
+    assert sizes == [(40, 30), (20, 15)] * 2
+
+
+def test_the_proxy_lets_the_largest_screenshot_through():
+    """B-127: base64 makes a 2 MB picture a third larger."""
+    root = Path(__file__).resolve().parents[2]
+    for name in ("default.conf", "18-app-vhosts.sh"):
+        limits = [int(m) for m in re.findall(r"client_max_body_size (\d+)m;", (root / "proxy" / name).read_text())]
+        assert max(limits) * 1024 * 1024 >= MAX_REQUEST
 
 
 def test_widget_needs_sign_in_and_rejects_big_screenshots(client, db):

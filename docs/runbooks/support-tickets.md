@@ -20,7 +20,7 @@ Help menu (profile menu → Help & feedback) → *Send feedback*, *Report a bug*
 `POST /api/v1/support/tickets` `{type: feedback|bug|feature, body, subject?, context, screenshot?}` (signed in, 10 per
 hour per IP). The ticket gets `source: widget`, the account's email, and the context (app version `VITE_RELEASE`,
 route without query/hash, locale, theme, the request id of the last failed API call). A screenshot is optional: a
-PNG/JPEG/WebP the user picks, ≤ 2 MB, checked by magic bytes and stored in the ticket's `attachments` (never in
+PNG/JPEG/WebP the user picks, ≤ 2 MB, decoded and saved again as WebP (so staff never open the original file) in the ticket's `attachments` (never in
 lists or the ticket detail; download it through the attachment endpoint).
 
 ## Support mailbox (I-11.13)

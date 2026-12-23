@@ -19,7 +19,6 @@ and an expiry rounded up to the hour (valid 1–2 hours), so the same URL repeat
 browser cache keep working) and stops working soon after the person removed it or stopped being a contact. Who
 gets the URL is decided where profiles are serialized (`db/serializers.py`): the owner, contacts, moderators.
 """
-import io
 import json
 import secrets
 import time
@@ -32,15 +31,14 @@ from decorator.returns_json import returns_json
 from decorator.token_required import token_required
 from storage import PUT_EXPIRES, StorageError, check_key, get_storage, user_prefix
 from util.http import error, json_body
+from util.images import TYPES, InvalidImage, clean_image, webp_bytes
 from util.profiles import ensure_profile
 from util.rate_limit import rate_limit
 from util.time_util import utcnow
 
 bp = Blueprint("avatars", __name__)
 
-TYPES = {"image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WEBP"}
 MAX_BYTES = 2 * 1024 * 1024
-MAX_PIXELS = 40_000_000
 SIZE = 256
 QUALITY = 85
 URL_BUCKET = 3600
@@ -48,36 +46,13 @@ URL_PREFIX = "/api/v1/avatars/"
 UPLOAD_SALT, URL_SALT = "coresync-avatar-upload", "coresync-avatar-url"
 
 
-class InvalidImage(ValueError):
-    pass
-
-
 # --- processing ---------------------------------------------------------------------------------------------------
 
 def process_image(data, content_type):
     """WebP bytes of the cleaned 256 px square. InvalidImage when it isn't a decodable image of the declared type."""
     from PIL import Image, ImageOps
-    Image.MAX_IMAGE_PIXELS = MAX_PIXELS
-    try:
-        with Image.open(io.BytesIO(data)) as probe:
-            if probe.format != TYPES.get(content_type):
-                raise InvalidImage(f"not a {content_type} file")
-            if probe.width * probe.height > MAX_PIXELS:
-                raise InvalidImage("too many pixels")
-            probe.verify()
-        with Image.open(io.BytesIO(data)) as img:
-            img.seek(0)                                    # animated WebP/PNG: the first frame
-            img = ImageOps.exif_transpose(img)             # upright before the orientation tag is dropped
-            mode = "RGBA" if img.mode in ("RGBA", "LA", "PA") or "transparency" in img.info else "RGB"
-            img = ImageOps.fit(img.convert(mode), (SIZE, SIZE), Image.Resampling.LANCZOS)
-            clean = Image.frombytes(mode, img.size, img.tobytes())   # pixels only: no info, EXIF, ICC or XMP
-    except InvalidImage:
-        raise
-    except Exception as exc:                               # truncated, corrupt, decompression bomb, unknown format
-        raise InvalidImage("not a readable image") from exc
-    out = io.BytesIO()
-    clean.save(out, "WEBP", quality=QUALITY, method=4)
-    return out.getvalue()
+    square = clean_image(data, content_type, lambda img: ImageOps.fit(img, (SIZE, SIZE), Image.Resampling.LANCZOS))
+    return webp_bytes(square, QUALITY)
 
 
 # --- signed URLs --------------------------------------------------------------------------------------------------
