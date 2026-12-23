@@ -504,7 +504,7 @@ services:
     restart: "no"
 
   metabase:
-    image: metabase/metabase:v0.65.8@sha256:6ae46d8f7719fd38098cdd79183ded16efe364a74b877dbccad4557396cb32a4
+    image: metabase/metabase:v0.66.2@sha256:1bbd05c2b96eb3010a9334dbc203e7ca073c32f8e6a2562449cc5d0316f0989c
     profiles: [analytics]
     environment:
       MB_DB_FILE: /metabase-data/metabase.db
